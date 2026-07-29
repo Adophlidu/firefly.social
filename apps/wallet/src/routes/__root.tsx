@@ -17,10 +17,10 @@ import { ModalRouteLayer } from '@/components/ModalRouteLayer.js';
 import { PerpsProvider } from '@/components/Perps/PerpsProvider.js';
 import { PrivyReadyRequired } from '@/components/PrivyReadyRequired.js';
 import { RouteChangedHandler } from '@/components/RouteChangedHandler.js';
-import { ThemeHandler } from '@/components/ThemeHandler.js';
 import { Toaster } from '@/components/ui/sonner.js';
 import { TooltipProvider } from '@/components/ui/tooltip.js';
 import { ModalType } from '@/configs/modalRoutes.js';
+import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
 import { cn } from '@/lib/utils.js';
 import { Modals } from '@/modals/index.js';
 
@@ -55,11 +55,16 @@ function RootDocument({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
     const route = `${APP_BASE_PATH}${pathname}`;
     const isPerpsRoute = pathname.startsWith('/perps');
+    const isDarkMode = useIsDarkMode();
 
     return (
         <html
             lang="en"
-            className={cn('overscroll-contain', isPerpsRoute && 'h-full overflow-hidden')}
+            className={cn(
+                'overscroll-contain',
+                isDarkMode ? 'dark' : 'light',
+                isPerpsRoute && 'h-full overflow-hidden',
+            )}
             suppressHydrationWarning
         >
             <head>
@@ -67,15 +72,20 @@ function RootDocument({ children }: { children: ReactNode }) {
                 <ScriptOnce>
                     {`
                         (function() {
+                            var t;
                             try {
                                 var s = localStorage.getItem('global-theme-state');
                                 var m = s ? JSON.parse(s) : null;
-                                var t = m && m.state && m.state.themeMode;
-                                var d = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                                document.documentElement.classList.add(d ? 'dark' : 'light');
+                                t = m && m.state && m.state.themeMode;
                             } catch (e) {
                                 console.error('Error getting theme mode from localStorage', e.message);
                             }
+                            var c = document.cookie.match(/(?:^|; )firefly_root_class=([^;]*)/);
+                            var r = c ? decodeURIComponent(c[1]) : '';
+                            var o = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                            var d = t === 'dark' || (t === 'default' && o) || (!t && (r ? r === 'dark' : o));
+                            document.documentElement.classList.remove(d ? 'light' : 'dark');
+                            document.documentElement.classList.add(d ? 'dark' : 'light');
                         })()`}
                 </ScriptOnce>
             </head>
@@ -97,7 +107,6 @@ function RootDocument({ children }: { children: ReactNode }) {
                                 <LoginRequired>
                                     <PrivyReadyRequired>
                                         <TooltipProvider>
-                                            <ThemeHandler />
                                             <Toaster />
                                             <RouteChangedHandler />
                                             <ErrorBoundary fallback={GlobalError}>
