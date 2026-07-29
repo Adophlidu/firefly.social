@@ -25,6 +25,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs.js';
 import { MarketNotFoundError } from '@/constants/error.js';
 import { getErrorMessage } from '@/helpers/getErrorMessage.js';
 import { optimisticAddBalance, optimisticSubtractBalance } from '@/helpers/polymarketBalanceCache.js';
+import { computePolymarketAvgFillPrice } from '@/helpers/polymarketFillPrice.js';
 import {
     markSoldPosition,
     optimisticAddPosition,
@@ -396,8 +397,14 @@ export default function BetEventClient({ id }: { id: string }) {
             }
 
             if (!isLimitOrder && account?.proxyAddress && variables?.side === 'BUY' && conditionId && selectedTokenId) {
-                const boughtShares = BigNumber(_data?.makingAmount ?? 0);
-                const purchasePrice = variables.overrideLimitPrice ?? outcomePrices?.bestAsk ?? 0;
+                const makingAmount = BigNumber(_data?.makingAmount ?? 0);
+                const boughtShares = makingAmount;
+                // Real executed fill price (USDC spent ÷ shares filled) — falls back to the
+                // order-book best ask when the response lacks usable amounts. The fill price is
+                // preferred because bestAsk can be undefined when the price feed isn't loaded at
+                // fill time, which previously left the optimistic position stuck at "0¢" (FW-7984).
+                const fillPrice = computePolymarketAvgFillPrice(_data?.takingAmount, _data?.makingAmount);
+                const purchasePrice = variables.overrideLimitPrice ?? fillPrice ?? outcomePrices?.bestAsk ?? 0;
 
                 if (boughtShares.isFinite() && boughtShares.gt(0)) {
                     const updated = optimisticUpdatePositionShares(queryClient, {
@@ -405,7 +412,7 @@ export default function BetEventClient({ id }: { id: string }) {
                         matcher: { conditionId, tokenId: selectedTokenId, outcomeLabel },
                         shareDelta: boughtShares,
                         purchasePrice,
-                        curPrice: outcomePrices?.bestAsk,
+                        curPrice: outcomePrices?.bestAsk ?? fillPrice,
                     });
 
                     if (!updated && data) {
@@ -415,7 +422,7 @@ export default function BetEventClient({ id }: { id: string }) {
                             tokenId: selectedTokenId,
                             shares: boughtShares,
                             purchasePrice,
-                            curPrice: outcomePrices?.bestAsk ?? 0,
+                            curPrice: outcomePrices?.bestAsk ?? fillPrice ?? 0,
                             marketData: {
                                 title: data.question ?? '',
                                 image: data.resolvedImage ?? '',
