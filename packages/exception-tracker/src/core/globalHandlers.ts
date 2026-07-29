@@ -1,5 +1,6 @@
 import type { IgnoredErrorPattern } from '@/config.js';
 import { getExceptionTrackerConfig } from '@/config.js';
+import { installAutoBreadcrumbHooks } from '@/core/autoBreadcrumbs.js';
 import { captureException, ExceptionId } from '@/core/captureException.js';
 import { classifyError } from '@/helpers/classifyError.js';
 import { getErrorMessage } from '@/helpers/getErrorMessage.js';
@@ -214,6 +215,10 @@ export function initGlobalErrorHandlers(): void {
     if (getExceptionTrackerConfig()?.reportResourceLoadErrors !== false) {
         window.addEventListener('error', handleResourceError, true);
     }
+
+    // Auto-breadcrumb hooks (fetch/xhr/navigation/console/click). Idempotent, gated
+    // by config flags. Installed here so both apps get breadcrumbs with no extra wiring.
+    installAutoBreadcrumbHooks();
 
     initialized = true;
 }

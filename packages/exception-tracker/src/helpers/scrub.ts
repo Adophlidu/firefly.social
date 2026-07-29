@@ -1,0 +1,61 @@
+/** Header names redacted from breadcrumbs (PII / secret risk). */
+const SENSITIVE_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'x-api-key']);
+
+/**
+ * Coerce an unknown value to a display string without `String(value)` (which
+ * yields "[object Object]" for plain objects). Objects/arrays are JSON-stringified.
+ */
+function coerceToString(value: unknown): string {
+    switch (typeof value) {
+        case 'string':
+            return value;
+        case 'number':
+        case 'boolean':
+        case 'bigint':
+        case 'symbol':
+            return value.toString();
+        case 'function':
+            return 'function';
+        case 'object':
+            if (value === null) return '';
+            try {
+                return JSON.stringify(value) ?? '[object]';
+            } catch {
+                return '[object]';
+            }
+        default:
+            return '';
+    }
+}
+
+/**
+ * Truncate a value to `max` chars, appending "…" when truncated.
+ * Non-strings are JSON-stringified (best-effort); nullish values become "".
+ */
+export function truncateValue(value: unknown, max = 500): string {
+    const str = coerceToString(value);
+    if (str.length > max) return str.slice(0, max) + '…';
+    return str;
+}
+
+/**
+ * Strip the query string and fragment from a URL — keeps origin+path, drops tokens.
+ * Works for both absolute (`https://host/v1/x?token=…`) and relative (`/v1/x?q=…`) URLs.
+ */
+export function scrubUrl(url: string | undefined | null): string {
+    if (!url) return '';
+    const idx = url.search(/[?#]/);
+    return idx === -1 ? url : url.slice(0, idx);
+}
+
+/** Redact sensitive headers; returns a shallow copy of the safe header values. */
+export function scrubHeaders(headers: Record<string, string> | Headers | undefined | null): Record<string, string> {
+    if (!headers) return {};
+    const out: Record<string, string> = {};
+    const entries: Array<[string, string]> =
+        headers instanceof Headers ? [...headers.entries()] : Object.entries(headers);
+    for (const [k, v] of entries) {
+        out[k] = SENSITIVE_HEADERS.has(k.toLowerCase()) ? '[REDACTED]' : v;
+    }
+    return out;
+}

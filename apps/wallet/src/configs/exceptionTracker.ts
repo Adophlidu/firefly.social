@@ -14,6 +14,17 @@ export function initExceptionTracker(): void {
     configureExceptionTracker({
         enabled: IS_PRODUCTION,
         ignoredErrors: ['[iframe-bridge]', 'Window load timeout', 'insufficient funds'],
+        // Breadcrumbs: record what the user did immediately before an error.
+        // No getTraceContext — the wallet bundle isn't OTel-instrumented today; the
+        // SDK's lazy-import fallback no-ops cleanly.
+        breadcrumbs: {
+            enabled: true,
+            max: 50,
+            autoFetch: true,
+            autoXhr: true,
+            autoConsole: true,
+            autoClick: false,
+        },
         getClient: () => ({
             version: envs.shared.VERSION,
             commitHash: envs.shared.COMMIT_HASH ?? '',

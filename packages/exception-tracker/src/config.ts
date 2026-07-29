@@ -1,3 +1,5 @@
+import { configureBreadcrumbs } from '@/core/breadcrumbs.js';
+
 export interface UserContext {
     user_id?: string;
     twitter_username?: string;
@@ -55,6 +57,29 @@ export interface ExceptionTrackerConfig {
      * Defaults to `true` when omitted (backward compatible).
      */
     reportResourceLoadErrors?: boolean;
+    /**
+     * Sync resolver returning the active OTel span's `{ traceId, spanId }`.
+     * Lets an exception report link to its upstream fetch/render spans.
+     * `undefined` when no span is active. See `resolveTraceContextSync()`.
+     */
+    getTraceContext?: () => { traceId?: string; spanId?: string } | undefined;
+    /** Base URL of the trace viewer; when set, the dashboard renders a deep link per exception. */
+    traceViewerUrl?: string;
+    /**
+     * Breadcrumb capture configuration.
+     * - `enabled`: master switch (default `true`).
+     * - `max`: ring-buffer cap (default `50`).
+     * - `auto*`: gate each auto-capture hook (default: navigation/fetch/xhr/console ON, click OFF).
+     */
+    breadcrumbs?: {
+        enabled?: boolean;
+        max?: number;
+        autoNavigation?: boolean;
+        autoFetch?: boolean;
+        autoXhr?: boolean;
+        autoConsole?: boolean;
+        autoClick?: boolean;
+    };
 }
 
 let config: ExceptionTrackerConfig | null = null;
@@ -62,6 +87,11 @@ let config: ExceptionTrackerConfig | null = null;
 export function configureExceptionTracker(c: ExceptionTrackerConfig): void {
     console.info(`[configureExceptionTracker] set config`, c);
     config = c;
+    // Mirror breadcrumb cap + master switch into the store.
+    configureBreadcrumbs({
+        enabled: c.breadcrumbs?.enabled,
+        max: c.breadcrumbs?.max,
+    });
 }
 
 export function getExceptionTrackerConfig(): ExceptionTrackerConfig | null {

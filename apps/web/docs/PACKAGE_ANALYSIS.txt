@@ -649,7 +649,7 @@ Packages with Single Version
  @oozcitak/infra@2.0.2
  @oozcitak/url@3.0.0
  @oozcitak/util@10.0.0
- @opentelemetry/api@1.9.1
+*@opentelemetry/api@1.9.1
  @opentelemetry/api-logs@0.219.0
  @opentelemetry/core@2.8.0
  @opentelemetry/instrumentation@0.219.0

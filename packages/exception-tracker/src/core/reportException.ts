@@ -1,4 +1,6 @@
 import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '@/config.js';
+import { getBreadcrumbsForReport } from '@/core/breadcrumbs.js';
+import { resolveTraceContextSync } from '@/core/traceContext.js';
 import type { ExceptionPayload, ExceptionTags } from '@/types.js';
 
 /**
@@ -60,6 +62,17 @@ export function reportException(payload: ExceptionPayload): boolean {
             tags: Object.fromEntries(Object.entries(tags as ExceptionTags).map(([k, v]) => [k, String(v)])),
         }),
     };
+
+    // OTel trace correlation (sync-only: sendBeacon during unload cannot await).
+    const trace = resolveTraceContextSync();
+    const traceId = payload.trace_id ?? trace.traceId;
+    const spanId = payload.span_id ?? trace.spanId;
+    if (traceId) body.trace_id = traceId;
+    if (spanId) body.span_id = spanId;
+
+    // Breadcrumbs trail (copied, not drained; defensively trimmed to a byte budget).
+    const breadcrumbs = payload.breadcrumbs ?? getBreadcrumbsForReport();
+    if (breadcrumbs.length) body.breadcrumbs = breadcrumbs;
 
     const blob = new Blob([JSON.stringify(body)], { type: 'application/json' });
     return bom.navigator?.sendBeacon?.(cfg.beaconUrl, blob) ?? false;

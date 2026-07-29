@@ -7,6 +7,12 @@ export { reportException } from '@/core/reportException.js';
 export { reportExceptionServer } from '@/core/reportExceptionServer.js';
 
 /**
+ * Breadcrumbs
+ */
+export { installAutoBreadcrumbHooks } from '@/core/autoBreadcrumbs.js';
+export { addBreadcrumb, clearBreadcrumbs, getBreadcrumbs } from '@/core/breadcrumbs.js';
+
+/**
  * Helpers
  */
 export { classifyError, isChunkLoadError } from '@/helpers/classifyError.js';
@@ -31,4 +37,11 @@ export {
 /**
  * Types
  */
-export type { ExceptionPayload, ExceptionServerPayload, ExceptionTags } from '@/types.js';
+export type {
+    Breadcrumb,
+    BreadcrumbLevel,
+    BreadcrumbType,
+    ExceptionPayload,
+    ExceptionServerPayload,
+    ExceptionTags,
+} from '@/types.js';

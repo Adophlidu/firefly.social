@@ -1,4 +1,4 @@
-import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import { addBreadcrumb, captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { MutationCache, QueryCache, QueryClient, type QueryClientConfig } from '@tanstack/react-query';
 
 /**
@@ -32,7 +32,7 @@ function shouldReportQueryError(error: unknown): boolean {
 }
 
 function createQueryCache() {
-    return new QueryCache({
+    const cache = new QueryCache({
         onError: (error, query) => {
             // Only report errors after initial success (reduces noise from expected failures)
             // If query has never succeeded, it might be a permission/auth issue that's expected
@@ -40,35 +40,94 @@ function createQueryCache() {
                 return;
             }
 
-            if (!shouldReportQueryError(error)) {
-                return;
+            if (shouldReportQueryError(error)) {
+                captureException(ExceptionId.REACT_QUERY_ERROR, error, {
+                    queryKey: JSON.stringify(query.queryKey).substring(0, 200),
+                    handler: 'QueryCache.onError',
+                    errorType: 'query',
+                });
             }
 
-            captureException(ExceptionId.REACT_QUERY_ERROR, error, {
-                queryKey: JSON.stringify(query.queryKey).substring(0, 200),
-                handler: 'QueryCache.onError',
-                errorType: 'query',
-            });
+            // Record the failed query as a breadcrumb (browser only — the SDK buffer
+            // is module-level and must not accumulate per-request state on warm SSR instances).
+            if (typeof window !== 'undefined') {
+                addBreadcrumb({
+                    type: 'query',
+                    level: 'error',
+                    category: 'query',
+                    message: error instanceof Error ? error.message : 'query error',
+                    data: { queryKey: JSON.stringify(query.queryKey).substring(0, 200) },
+                });
+            }
         },
     });
+
+    // Emit a "start" breadcrumb when a new query key is registered (browser only).
+    // 'added' fires once per distinct key on mount — bounded, not per-refetch.
+    if (typeof window !== 'undefined') {
+        cache.subscribe((event) => {
+            if (event.type !== 'added') return;
+            addBreadcrumb({
+                type: 'query',
+                level: 'info',
+                category: 'query',
+                message: 'query',
+                data: { queryKey: JSON.stringify(event.query.queryKey).substring(0, 200) },
+            });
+        });
+    }
+
+    return cache;
 }
 
 function createMutationCache() {
-    return new MutationCache({
+    const cache = new MutationCache({
         onError: (error, _variables, _context, mutation) => {
-            if (!shouldReportQueryError(error)) {
-                return;
+            if (shouldReportQueryError(error)) {
+                captureException(ExceptionId.REACT_QUERY_ERROR, error, {
+                    mutationKey: mutation.options.mutationKey
+                        ? JSON.stringify(mutation.options.mutationKey).substring(0, 200)
+                        : 'unknown',
+                    handler: 'MutationCache.onError',
+                    errorType: 'mutation',
+                });
             }
 
-            captureException(ExceptionId.REACT_QUERY_ERROR, error, {
-                mutationKey: mutation.options.mutationKey
-                    ? JSON.stringify(mutation.options.mutationKey).substring(0, 200)
-                    : 'unknown',
-                handler: 'MutationCache.onError',
-                errorType: 'mutation',
-            });
+            if (typeof window !== 'undefined') {
+                addBreadcrumb({
+                    type: 'mutation',
+                    level: 'error',
+                    category: 'mutation',
+                    message: error instanceof Error ? error.message : 'mutation error',
+                    data: {
+                        mutationKey: mutation.options.mutationKey
+                            ? JSON.stringify(mutation.options.mutationKey).substring(0, 200)
+                            : 'unknown',
+                    },
+                });
+            }
         },
     });
+
+    // Emit a "start" breadcrumb when a mutation is invoked (browser only).
+    if (typeof window !== 'undefined') {
+        cache.subscribe((event) => {
+            if (event.type !== 'added') return;
+            addBreadcrumb({
+                type: 'mutation',
+                level: 'info',
+                category: 'mutation',
+                message: 'mutation',
+                data: {
+                    mutationKey: event.mutation.options.mutationKey
+                        ? JSON.stringify(event.mutation.options.mutationKey).substring(0, 200)
+                        : 'unknown',
+                },
+            });
+        });
+    }
+
+    return cache;
 }
 
 const defaultQueryClientOptions: QueryClientConfig['defaultOptions'] = {

@@ -1,4 +1,6 @@
 import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '@/config.js';
+import { getBreadcrumbsForReport } from '@/core/breadcrumbs.js';
+import { resolveTraceContext } from '@/core/traceContext.js';
 import { normalizeError } from '@/helpers/normalizeError.js';
 import type { ExceptionServerPayload } from '@/types.js';
 
@@ -27,6 +29,13 @@ export async function reportExceptionServer(
         const err = normalizeError(error);
         const base = cfg.baseUrl.replace(/\/$/, '');
         const url = `${base}/api/exceptions`;
+
+        // OTel trace correlation (async: callback first, then zero-config OTel fallback).
+        const trace = await resolveTraceContext();
+        const traceId = payload.trace_id ?? trace.traceId;
+        const spanId = payload.span_id ?? trace.spanId;
+        const breadcrumbs = payload.breadcrumbs ?? getBreadcrumbsForReport();
+
         await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -51,6 +60,13 @@ export async function reportExceptionServer(
                 // environment
                 vercel_environment: cfg.vercelEnvironment,
                 environment: cfg.environment,
+
+                // OTel trace correlation
+                ...(traceId ? { trace_id: traceId } : {}),
+                ...(spanId ? { span_id: spanId } : {}),
+
+                // breadcrumbs trail
+                ...(breadcrumbs.length ? { breadcrumbs } : {}),
             }),
         });
     } catch {

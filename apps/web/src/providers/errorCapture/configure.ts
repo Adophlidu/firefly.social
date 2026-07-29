@@ -7,6 +7,7 @@ import { bom } from '@dimensiondev/utils';
 
 import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
+import { getTraceContext } from '@/providers/errorCapture/getTraceContext.js';
 import { settings } from '@/settings/index.js';
 
 /**
@@ -17,6 +18,18 @@ export function configureErrorCapture(): void {
     configureExceptionTracker({
         enabled: IS_PRODUCTION,
         reportResourceLoadErrors: false,
+        // Correlate each report with its active OTel span (sync — sendBeacon can't await).
+        getTraceContext,
+        // Breadcrumbs: record what the user did immediately before an error.
+        breadcrumbs: {
+            enabled: true,
+            max: 50,
+            autoNavigation: true,
+            autoFetch: true,
+            autoXhr: true,
+            autoConsole: true,
+            autoClick: false,
+        },
         getClient: () => ({
             version: envs.shared.VERSION,
             commitHash: envs.shared.COMMIT_HASH,

@@ -1,3 +1,7 @@
+import type { Breadcrumb } from '@/core/breadcrumbs.js';
+
+export type { Breadcrumb, BreadcrumbLevel, BreadcrumbType } from '@/core/breadcrumbs.js';
+
 export type ExceptionTags = {
     /** Handler name */
     handler?: string;
@@ -50,6 +54,13 @@ export interface ExceptionPayload {
 
     // tags
     tags?: ExceptionTags;
+
+    // OTel trace correlation (linked to upstream fetch/render spans)
+    trace_id?: string;
+    span_id?: string;
+
+    // breadcrumbs trail (what the user did immediately before the error)
+    breadcrumbs?: Breadcrumb[];
 }
 
 export interface ExceptionServerPayload {
@@ -57,4 +68,9 @@ export interface ExceptionServerPayload {
     request_url?: string;
     stack_trace?: string;
     severity?: 'error' | 'warning' | 'critical';
+
+    // OTel trace correlation + breadcrumbs (server-side reporter enrichment)
+    trace_id?: string;
+    span_id?: string;
+    breadcrumbs?: Breadcrumb[];
 }
