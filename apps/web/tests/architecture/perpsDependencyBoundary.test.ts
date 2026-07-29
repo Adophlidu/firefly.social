@@ -15,13 +15,15 @@ function sourceFiles(directory: string): string[] {
 }
 
 describe('Perpetuals dependency boundary', () => {
-    it('declares only the headless Perps packages in apps/web', () => {
+    it('declares only the headless Perps and Kline packages in apps/web', () => {
         const packageJson = JSON.parse(readFileSync(join(workspaceRoot, 'apps/web/package.json'), 'utf8')) as {
             dependencies: Record<string, string>;
         };
 
-        expect(packageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?0\.4\./); // ASSERTION (frozen)
-        expect(packageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?0\.4\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/kline-core']).toMatch(/^\^?1\.0\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/kline-hyperliquid']).toMatch(/^\^?1\.0\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.0\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?1\.0\./); // ASSERTION (frozen)
         expect(packageJson.dependencies['@dimensiondev/rn-ui']).toBeUndefined(); // ASSERTION (frozen)
     });
 

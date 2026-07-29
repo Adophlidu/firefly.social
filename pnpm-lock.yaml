@@ -348,9 +348,6 @@ importers:
       jotai-tanstack-query:
         specifier: ^0.11.0
         version: 0.11.0(@tanstack/query-core@5.85.9)(@tanstack/react-query@5.85.9(react@19.2.7))(jotai@2.19.1(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.7))(react@19.2.7)
-      lightweight-charts:
-        specifier: ^5.2.0
-        version: 5.2.0
       localforage:
         specifier: ^1.10.0
         version: 1.10.0
@@ -593,20 +590,20 @@ importers:
         specifier: workspace:^
         version: link:../../packages/iframe-bridge
       '@dimensiondev/kline-core':
-        specifier: ^0.4.0
-        version: 0.4.0(react@19.2.7)
+        specifier: ^1.0.0
+        version: 1.0.0(react@19.2.7)
       '@dimensiondev/kline-hyperliquid':
-        specifier: ^0.4.0
-        version: 0.4.0(@dimensiondev/kline-core@0.4.0(react@19.2.7))(@dimensiondev/perps-core@0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))
+        specifier: ^1.0.0
+        version: 1.0.0(@dimensiondev/kline-core@1.0.0(react@19.2.7))(@dimensiondev/perps-core@1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))
       '@dimensiondev/native-bridge':
         specifier: workspace:^
         version: link:../../packages/native-bridge
       '@dimensiondev/perps-core':
-        specifier: ^0.4.0
-        version: 0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)
+        specifier: ^1.0.0
+        version: 1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)
       '@dimensiondev/perps-react':
-        specifier: ^0.4.0
-        version: 0.4.0(@dimensiondev/perps-core@0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(@tanstack/react-query@5.85.9(react@19.2.7))(react@19.2.7)
+        specifier: ^1.0.0
+        version: 1.0.0(@dimensiondev/perps-core@1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(@tanstack/react-query@5.85.9(react@19.2.7))(react@19.2.7)
       '@dimensiondev/short-link':
         specifier: workspace:^
         version: link:../../packages/short-link
@@ -3001,19 +2998,16 @@ packages:
     resolution: {integrity: sha512-QxULHAm7cNu72w97JUNCBFODFaXpbDg+dP8b/oWFAZ2MTRppA3U00Y2L1HqaS4J6yBqxwa/Y3nMBaxVKbB/NsA==}
     engines: {node: '>=20.19.0'}
 
-  '@dimensiondev/kline-core@0.4.0':
-    resolution: {integrity: sha512-dmxWwFWULDXwYtoM5wQ9ykgt0iNuLWZPxXICp6bEe3JVBAUEK77IZm3LD7GZOZWcsPFnFaAu/TV2mzS/XBPB/Q==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/0.4.0/0be864deb6d0e51a1913e23ced3fd4c5b22a624b}
+  '@dimensiondev/kline-core@1.0.0':
+    resolution: {integrity: sha512-FncAgStyEKwa23c0UtkecAuL67P/7L/4etulK4dWnuQVUHcZ6H8qCAWQYWkvqA2O5gbzuMNWnGOimkeVzrj/CA==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/1.0.0/9b07cb3a9d586d767aef1166f47aba053caa8385}
     peerDependencies:
       react: 19.2.7
-    peerDependenciesMeta:
-      react:
-        optional: true
 
-  '@dimensiondev/kline-hyperliquid@0.4.0':
-    resolution: {integrity: sha512-WlsnpKpqW8XaKu+z4wvmfohyH5VJLRG/QEfBjNYKpXxM1p7mRUN1eGxqYV5P8hnjJXfRzsWzgiXedT8JcEek/g==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/0.4.0/0dd7404002646d3299aaec3201500b3c93c148b6}
+  '@dimensiondev/kline-hyperliquid@1.0.0':
+    resolution: {integrity: sha512-anhYefSC7HzxTJxX6EBVy5hSMsuGzR42eEAJCi6BChBYX44UMCt4G1KtoAFbKXVEpxBwRszpu8fuT77vqp8pGg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/1.0.0/c59fa7d1103e8e48a6eb7592994c7bda1e38c6c9}
     peerDependencies:
-      '@dimensiondev/kline-core': ^0.4.0
-      '@dimensiondev/perps-core': ^0.4.0
+      '@dimensiondev/kline-core': ^1.0.0
+      '@dimensiondev/perps-core': ^1.0.0
       '@nktkas/hyperliquid': ^0.32.2
 
   '@dimensiondev/perps-core@0.3.1':
@@ -3022,8 +3016,8 @@ packages:
       '@nktkas/hyperliquid': ^0.32.2
       bignumber.js: ^9.3.1
 
-  '@dimensiondev/perps-core@0.4.0':
-    resolution: {integrity: sha512-dwYH8/F0eIzfI9A0Cyw661cE7dAPkxWObd5x0quEfnW6hi0xOSnm88HtZZZhJnZCAlsLi2OZXXkN/TR7u/hL1g==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-core/0.4.0/cf0bf7e490a413572fdfc4eb1bd12ea9320228d7}
+  '@dimensiondev/perps-core@1.0.0':
+    resolution: {integrity: sha512-XfPz2wFqCKZoVdeTjXzps8SappPh8uyIk1gIiJ/rZ+ThKFk5ubA8u9zngMnFGwIksSsjQxQj+NrYsRCtTNADmg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-core/1.0.0/f5214a904a65766266f6176a0a0473342acc1d1a}
     peerDependencies:
       '@nktkas/hyperliquid': ^0.32.2
       bignumber.js: ^9.3.1
@@ -3036,10 +3030,10 @@ packages:
       '@tanstack/react-query': 5.85.9
       react: 19.2.7
 
-  '@dimensiondev/perps-react@0.4.0':
-    resolution: {integrity: sha512-OXZc1grbo5OaU5UmyRE/BR0cbwgiY2ER9scmueSEHRGjAkg9qMYd3dckvA1zzeLo/t1YXeiozDTv7G4kLtBKbA==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-react/0.4.0/6601d2498677062c0d6c7fcc7838a21761a0931a}
+  '@dimensiondev/perps-react@1.0.0':
+    resolution: {integrity: sha512-3l9PvCJiOjwZNU/Gx6ZIjP2obhpVxf/n/V5nn+4VAPwYBxVGdvKRNZmfNfZpZeCzX0j2b4/txog3JTxCpg7Ltg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/perps-react/1.0.0/f0a405202c115d081f6980c13fdd6e0cb4c708f2}
     peerDependencies:
-      '@dimensiondev/perps-core': ^0.4.0
+      '@dimensiondev/perps-core': ^1.0.0
       '@nktkas/hyperliquid': ^0.32.2
       '@tanstack/react-query': 5.85.9
       react: 19.2.7
@@ -9714,9 +9708,6 @@ packages:
     resolution: {integrity: sha512-GipyPsXO1anza0AOZdy69Im7hGFCNB7Y/NGjDlZGJ3GJJLtwNSb2vrzYrTYJRrRloVx7pl+bhUaTB8yiccPvFQ==}
     engines: {node: '> 0.1.90'}
 
-  fancy-canvas@2.1.0:
-    resolution: {integrity: sha512-nifxXJ95JNLFR2NgRV4/MxVP45G9909wJTEKz5fg/TZS20JJZA6hfgRVh/bC9bwl2zBtBNcYPjiBE4njQHVBwQ==}
-
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
@@ -10751,9 +10742,6 @@ packages:
   lightningcss@1.32.0:
     resolution: {integrity: sha512-NXYBzinNrblfraPGyrbPoD19C1h9lfI/1mzgWYvXUTe414Gz/X1FD2XBZSZM7rRTrMA8JL3OtAaGifrIKhQ5yQ==}
     engines: {node: '>= 12.0.0'}
-
-  lightweight-charts@5.2.0:
-    resolution: {integrity: sha512-ey3Vas8UhV06ni+LT9TA1nEe4y8So4Mi6CL/oarNHFMyTktz/xy8e8+oh04Q//eO3t6etvFXgayz2fClyFQb5w==}
 
   lilconfig@3.1.3:
     resolution: {integrity: sha512-/vlFKAoH5Cgt3Ie+JLhRbwOsCQePABiU3tJ1egGvyQ+33R/vcwM2Zl2QR/LzjsBeItPt3oSVXapn+m4nQDvpzw==}
@@ -15482,14 +15470,14 @@ snapshots:
 
   '@csstools/css-tokenizer@4.0.0': {}
 
-  '@dimensiondev/kline-core@0.4.0(react@19.2.7)':
-    optionalDependencies:
+  '@dimensiondev/kline-core@1.0.0(react@19.2.7)':
+    dependencies:
       react: 19.2.7
 
-  '@dimensiondev/kline-hyperliquid@0.4.0(@dimensiondev/kline-core@0.4.0(react@19.2.7))(@dimensiondev/perps-core@0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))':
+  '@dimensiondev/kline-hyperliquid@1.0.0(@dimensiondev/kline-core@1.0.0(react@19.2.7))(@dimensiondev/perps-core@1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))':
     dependencies:
-      '@dimensiondev/kline-core': 0.4.0(react@19.2.7)
-      '@dimensiondev/perps-core': 0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)
+      '@dimensiondev/kline-core': 1.0.0(react@19.2.7)
+      '@dimensiondev/perps-core': 1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)
       '@nktkas/hyperliquid': 0.32.2(typescript@7.0.1-rc)
 
   '@dimensiondev/perps-core@0.3.1(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)':
@@ -15497,7 +15485,7 @@ snapshots:
       '@nktkas/hyperliquid': 0.32.2(typescript@7.0.1-rc)
       bignumber.js: 9.3.1
 
-  '@dimensiondev/perps-core@0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)':
+  '@dimensiondev/perps-core@1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)':
     dependencies:
       '@nktkas/hyperliquid': 0.32.2(typescript@7.0.1-rc)
       bignumber.js: 9.3.1
@@ -15509,9 +15497,9 @@ snapshots:
       '@tanstack/react-query': 5.85.9(react@19.2.7)
       react: 19.2.7
 
-  '@dimensiondev/perps-react@0.4.0(@dimensiondev/perps-core@0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(@tanstack/react-query@5.85.9(react@19.2.7))(react@19.2.7)':
+  '@dimensiondev/perps-react@1.0.0(@dimensiondev/perps-core@1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(@tanstack/react-query@5.85.9(react@19.2.7))(react@19.2.7)':
     dependencies:
-      '@dimensiondev/perps-core': 0.4.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)
+      '@dimensiondev/perps-core': 1.0.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1)
       '@nktkas/hyperliquid': 0.32.2(typescript@7.0.1-rc)
       '@tanstack/react-query': 5.85.9(react@19.2.7)
       react: 19.2.7
@@ -23742,8 +23730,6 @@ snapshots:
 
   eyes@0.1.8: {}
 
-  fancy-canvas@2.1.0: {}
-
   fast-deep-equal@3.1.3: {}
 
   fast-equals@5.4.0: {}
@@ -24795,10 +24781,6 @@ snapshots:
       lightningcss-linux-x64-musl: 1.32.0
       lightningcss-win32-arm64-msvc: 1.32.0
       lightningcss-win32-x64-msvc: 1.32.0
-
-  lightweight-charts@5.2.0:
-    dependencies:
-      fancy-canvas: 2.1.0
 
   lilconfig@3.1.3: {}
 
@@ -28769,12 +28751,12 @@ time:
   '@bprogress/next@3.2.12': '2025-04-14T15:15:02.291Z'
   '@cloudflare/workers-types@4.20260613.1': '2026-06-13T01:41:29.469Z'
   '@coral-xyz/anchor@0.32.1': '2025-10-10T02:34:12.654Z'
-  '@dimensiondev/kline-core@0.4.0': '2026-07-27T02:55:06Z'
-  '@dimensiondev/kline-hyperliquid@0.4.0': '2026-07-27T02:55:08Z'
+  '@dimensiondev/kline-core@1.0.0': '2026-07-28T13:03:15Z'
+  '@dimensiondev/kline-hyperliquid@1.0.0': '2026-07-28T13:03:17Z'
   '@dimensiondev/perps-core@0.3.1': '2026-07-21T12:36:36Z'
-  '@dimensiondev/perps-core@0.4.0': '2026-07-27T02:55:02Z'
+  '@dimensiondev/perps-core@1.0.0': '2026-07-28T13:03:09Z'
   '@dimensiondev/perps-react@0.3.1': '2026-07-21T12:36:38Z'
-  '@dimensiondev/perps-react@0.4.0': '2026-07-27T02:55:04Z'
+  '@dimensiondev/perps-react@1.0.0': '2026-07-28T13:03:11Z'
   '@farcaster/core@0.18.11': '2026-05-06T18:59:46.209Z'
   '@farcaster/miniapp-host@0.2.16': '2026-02-05T00:52:21.049Z'
   '@giphy/js-fetch-api@5.8.0': '2026-05-01T15:14:06.896Z'
@@ -28913,7 +28895,6 @@ time:
   jsdom@27.4.0: '2025-12-26T10:56:39.553Z'
   jwt-decode@4.0.0: '2023-10-27T08:54:17.048Z'
   lexical@0.18.0: '2024-09-26T17:26:17.141Z'
-  lightweight-charts@5.2.0: '2026-04-24T15:26:51.830Z'
   linkedom@0.18.12: '2025-08-21T08:56:47.934Z'
   liveline@0.0.7: '2026-03-12T17:27:02.046Z'
   localforage@1.10.0: '2021-08-18T21:22:08.980Z'

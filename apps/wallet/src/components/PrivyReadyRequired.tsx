@@ -1,7 +1,5 @@
 import { lazy, type PropsWithChildren, Suspense } from 'react';
 
-import { useIsPublicRoute } from '@/hooks/useIsPublicRoute.js';
-
 // usePrivyWallet() (used by PrivyReadyBanner) pulls in @reown/appkit/react, so this
 // must stay a dynamic import — a static one would drag AppKit into the eager root
 // chunk. `children` renders immediately via the Suspense fallback either way; the
@@ -11,9 +9,6 @@ const PrivyReadyBanner = lazy(() =>
 );
 
 export function PrivyReadyRequired({ children }: PropsWithChildren) {
-    const isPublicRoute = useIsPublicRoute();
-    if (isPublicRoute) return children;
-
     return (
         <Suspense fallback={children}>
             <PrivyReadyBanner>{children}</PrivyReadyBanner>

@@ -1,6 +1,6 @@
 'use client';
 
-import { KlineChart } from '@dimensiondev/kline-core/react';
+import { KlineChart, type KlineDrawingsToolbarConfig, type KlineToolbarConfig } from '@dimensiondev/kline-core/react';
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
 import { usePerpsClient } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
@@ -15,6 +15,33 @@ interface Props {
     coin: string;
     displayCoin?: string;
 }
+
+const ToolbarConfig: KlineToolbarConfig = {
+    density: 'compact',
+    left: [
+        { type: 'interval', presentation: 'inline' },
+        { type: 'range', presentation: 'dropdown' },
+        { type: 'chartType', presentation: 'dropdown' },
+        { type: 'priceScale', presentation: 'dropdown' },
+        { type: 'indicators', presentation: 'dropdown' },
+    ],
+    right: [{ type: 'screenshot' }, { type: 'fullscreen' }],
+};
+const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
+    density: 'compact',
+    top: [
+        { type: 'cursor' },
+        { type: 'toolGroup', tools: ['trend', 'extended', 'horizontal', 'vertical', 'ray'] },
+        { type: 'toolGroup', tools: ['rect', 'fib'] },
+        { type: 'toolGroup', tools: ['long', 'short'] },
+        { type: 'toolGroup', tools: ['text', 'callout', 'pricelabel'] },
+        { type: 'separator' },
+        { type: 'magnet' },
+        { type: 'undo' },
+        { type: 'redo' },
+        { type: 'delete' },
+    ],
+};
 
 export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin }: Props) {
     const client = usePerpsClient();
@@ -36,8 +63,8 @@ export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin }:
                 symbol={coin}
                 interval="15m"
                 theme={theme}
-                toolbar
-                drawingsToolbar
+                toolbar={ToolbarConfig}
+                drawingsToolbar={DrawingsToolbarConfig}
                 persistDrawings
             />
         </section>

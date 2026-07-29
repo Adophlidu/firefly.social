@@ -4,12 +4,9 @@ import type { PropsWithChildren } from 'react';
 
 import { Button } from '@/components/ui/button.js';
 import { useIsLoginFirefly } from '@/hooks/useIsLogin.js';
-import { useIsPublicRoute } from '@/hooks/useIsPublicRoute.js';
 
 export function LoginRequired({ children }: PropsWithChildren) {
-    const isPublicRoute = useIsPublicRoute();
     const isLogin = useIsLoginFirefly();
-    if (isPublicRoute) return children;
     if (!isLogin) {
         return (
             <div className="flex h-48 w-full flex-col items-center justify-center">
