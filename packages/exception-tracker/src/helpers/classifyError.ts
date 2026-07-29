@@ -9,7 +9,10 @@ export function isChunkLoadError(error: Error | string): boolean {
         message.includes('Loading chunk') ||
         message.includes('ChunkLoadError') ||
         message.includes('Loading CSS chunk') ||
-        message.includes('Failed to fetch dynamically imported module')
+        message.includes('Failed to fetch dynamically imported module') ||
+        // Turbopack (Next.js 16 default bundler) reports chunk-load failures as:
+        // "Failed to load chunk /_next/static/chunks/x.js?dpl=dpl_x from module 123"
+        message.includes('Failed to load chunk')
     );
 }
 
