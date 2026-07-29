@@ -7,6 +7,7 @@ import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
+import { LoadingIcon } from '@/components/LoadingIcon.js';
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '@/components/Perps/perpsKlineTheme.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
@@ -66,6 +67,7 @@ export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin }:
                 toolbar={ToolbarConfig}
                 drawingsToolbar={DrawingsToolbarConfig}
                 persistDrawings
+                loadingFallback={<LoadingIcon size={24} />}
             />
         </section>
     );
