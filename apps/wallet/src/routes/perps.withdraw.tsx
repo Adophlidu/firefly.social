@@ -15,6 +15,7 @@ import ServiceInfoIcon from '@/assets/perps-withdraw/service-info.svg';
 import UsdcIcon from '@/assets/perps-withdraw/usdc.svg';
 import { ChainIcon } from '@/components/ChainIcon.js';
 import { NavigationBar } from '@/components/NavigationBar.js';
+import { Button } from '@/components/ui/button.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '@/components/ui/drawer.js';
 import { ARBITRUM_CHAIN_ID } from '@/constants/hyperliquid.js';
 import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
@@ -124,19 +125,19 @@ function PerpsWithdrawPage() {
     };
 
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-white text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
-            <NavigationBar className="shrink-0 font-[Poppins] leading-6" backIcon={<BackIcon className="size-6" />}>
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-hidden bg-white px-4 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
+            <NavigationBar className="shrink-0 leading-6" backIcon={<BackIcon className="size-6" />}>
                 <Trans>Withdraw</Trans>
             </NavigationBar>
 
             <form
-                className="flex min-h-0 flex-1 flex-col justify-between"
+                className="flex min-h-0 w-full flex-1 flex-col justify-between"
                 onSubmit={(event) => {
                     event.preventDefault();
                     if (!isLoading && !validation && !mutation.isPending && !isBlocked) mutation.mutate();
                 }}
             >
-                <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-4">
+                <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
                     <label htmlFor="perps-withdraw-amount" className="sr-only">
                         <Trans>Amount</Trans>
                     </label>
@@ -155,8 +156,8 @@ function PerpsWithdrawPage() {
                     </p>
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-4 p-4">
-                    <div className="flex items-center justify-between py-3">
+                <div className="flex w-full shrink-0 flex-col gap-4 pb-4">
+                    <div className="flex h-[60px] items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className="relative size-9 shrink-0">
                                 <UsdcIcon className="size-9" />
@@ -180,12 +181,12 @@ function PerpsWithdrawPage() {
                         </strong>
                     </div>
 
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-4">
                         {PERCENTAGES.map((percentage) => (
                             <button
                                 key={percentage}
                                 type="button"
-                                className="h-8 min-w-[69px] rounded-2xl bg-[#f5f5f9] px-4 text-base font-semibold leading-6 dark:bg-neutral-900"
+                                className="h-8 flex-1 rounded-full bg-lightBg text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10"
                                 onClick={() => selectPercentage(percentage)}
                             >
                                 {percentage}%
@@ -193,7 +194,7 @@ function PerpsWithdrawPage() {
                         ))}
                         <button
                             type="button"
-                            className="h-8 min-w-[65px] rounded-2xl bg-[#f5f5f9] px-4 text-base font-semibold leading-6 dark:bg-neutral-900"
+                            className="h-8 flex-1 rounded-full bg-lightBg text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10"
                             onClick={() => setAmount(withdrawable || '0')}
                         >
                             <Trans>Max</Trans>
@@ -210,13 +211,16 @@ function PerpsWithdrawPage() {
                     ) : null}
 
                     <div className="flex flex-col gap-4">
-                        <button
+                        <Button
                             type="submit"
+                            variant="primary"
+                            size="lg"
                             disabled={isLoading || Boolean(validation) || mutation.isPending || isBlocked}
-                            className="h-12 w-full rounded-full bg-lightTextMain text-base font-bold leading-6 text-white disabled:cursor-not-allowed disabled:bg-[#d8d7e1] disabled:text-[#a9a6bc] dark:bg-neutral-50 dark:text-neutral-950 dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500"
+                            loading={mutation.isPending}
+                            className="h-12 w-full rounded-full"
                         >
-                            {mutation.isPending ? <Trans>Submitting…</Trans> : buttonLabel}
-                        </button>
+                            {buttonLabel}
+                        </Button>
                         <button
                             type="button"
                             className="mx-auto flex items-center gap-1 text-xs font-medium leading-3 text-[#767676]"
@@ -236,7 +240,7 @@ function PerpsWithdrawPage() {
                     className="mx-auto max-w-[800px] rounded-t-2xl"
                     bodyClassName="gap-6 overflow-visible px-6 pb-6 pt-6"
                 >
-                    <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left font-[Poppins] text-xl font-semibold leading-6 first:mr-0">
+                    <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 first:mr-0">
                         <ServiceInfoIcon className="size-6" />
                         <Trans>Withdrawal fee</Trans>
                     </DrawerTitle>

@@ -139,7 +139,7 @@ const PositionCard = memo(function PositionCard({
     const isLong = Number(position.szi) >= 0;
     const pnl = Number(position.unrealizedPnl);
     const roe = Number(position.returnOnEquity) * 100;
-    const funding = Number(position.cumFunding.sinceOpen);
+    const fundingPayment = -Number(position.cumFunding.sinceOpen);
     const { tp, sl } = positionTpSl(orders, position.coin);
     const coin = `${position.coin}-USDC`;
     const coinDisplayName = toPerpsCoinDisplayName(position.coin);
@@ -224,8 +224,8 @@ const PositionCard = memo(function PositionCard({
                     align="right"
                     label={<Trans>Funding</Trans>}
                     value={
-                        <span className={funding >= 0 ? 'text-success' : 'text-danger'}>
-                            {formatSignedNumber(funding)}
+                        <span className={fundingPayment >= 0 ? 'text-success' : 'text-danger'}>
+                            {formatSignedNumber(fundingPayment)}
                         </span>
                     }
                 />
@@ -237,7 +237,7 @@ const PositionCard = memo(function PositionCard({
                 <PositionMetric
                     align="right"
                     label={<Trans>Liq. Price</Trans>}
-                    value={formatNumber(position.liquidationPx, 2)}
+                    value={position.liquidationPx ? formatNumber(position.liquidationPx, 2) : 'N/A'}
                 />
             </div>
 
@@ -331,11 +331,6 @@ const OpenOrderCard = memo(function OpenOrderCard({ order }: { order: OpenOrder 
                         >
                             {order.orderType} / <OrderDirectionLabel order={order} />
                         </span>
-                        {!order.isTrigger ? (
-                            <span className="ml-1 rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
-                                3x
-                            </span>
-                        ) : null}
                     </div>
                 </div>
             </div>
@@ -457,7 +452,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                 backIcon={<BackIcon className="size-6" />}
                 onBack={() => navigate({ to: '/', replace: true })}
             >
-                <h1 className="font-[Poppins] text-lg font-semibold">
+                <h1 className="text-lg font-semibold">
                     <Trans>Perpetuals</Trans>
                 </h1>
             </NavigationBar>
@@ -496,7 +491,11 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                         </div>
                         <div className="flex gap-1">
                             <dt>
-                                <Trans>Cross Margin Ratio:</Trans>
+                                {isUnifiedAccount ? (
+                                    <Trans>Unified Account Ratio:</Trans>
+                                ) : (
+                                    <Trans>Cross Margin Ratio:</Trans>
+                                )}
                             </dt>
                             <dd
                                 className={cn(
@@ -533,7 +532,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                                 type="button"
                                 role="tab"
                                 aria-selected={tab === 'positions'}
-                                className="h-9 border-b-[2.5px] border-transparent font-[Poppins] text-base font-semibold text-second aria-selected:border-main aria-selected:text-main"
+                                className="h-9 border-b-[2.5px] border-transparent text-base font-semibold text-second aria-selected:border-main aria-selected:text-main"
                                 onClick={() => setTab('positions')}
                             >
                                 <Trans>Positions</Trans>
@@ -542,7 +541,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                                 type="button"
                                 role="tab"
                                 aria-selected={tab === 'orders'}
-                                className="h-9 border-b-[2.5px] border-transparent font-[Poppins] text-base font-semibold text-second aria-selected:border-main aria-selected:text-main"
+                                className="h-9 border-b-[2.5px] border-transparent text-base font-semibold text-second aria-selected:border-main aria-selected:text-main"
                                 onClick={() => setTab('orders')}
                             >
                                 <Trans>Open Orders</Trans>

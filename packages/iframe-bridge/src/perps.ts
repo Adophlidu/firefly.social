@@ -4,7 +4,13 @@ export type PerpsOrderEditField = 'size' | 'price';
 
 export type PerpsIntent =
     | { kind: 'account' | 'deposit' | 'withdraw' }
-    | { kind: 'place-order'; coin: string; direction: PerpsOrderDirection; orderType?: PerpsOrderType }
+    | {
+          kind: 'place-order';
+          coin: string;
+          direction: PerpsOrderDirection;
+          orderType?: PerpsOrderType;
+          favorite?: boolean;
+      }
     | {
           kind: 'add-margin' | 'edit-tpsl' | 'market-close' | 'limit-close';
           coin: string;
@@ -60,6 +66,7 @@ export function encodePerpsIntent(intent: PerpsIntent): string {
     if ('coin' in intent && intent.coin) params.set('coin', intent.coin);
     if ('direction' in intent) params.set('direction', intent.direction);
     if ('orderType' in intent && intent.orderType) params.set('orderType', intent.orderType);
+    if ('favorite' in intent && intent.favorite !== undefined) params.set('favorite', String(intent.favorite));
     if ('positionId' in intent) params.set('positionId', intent.positionId);
     if ('orderId' in intent) params.set('orderId', intent.orderId);
     if ('field' in intent) params.set('field', intent.field);
@@ -77,15 +84,25 @@ export function decodePerpsIntent(value: string | URLSearchParams): PerpsDecodeR
     if (kind === 'place-order') {
         const direction = params.get('direction');
         const orderType = params.get('orderType');
+        const favorite = params.get('favorite');
         if (!coin || (direction !== 'buy' && direction !== 'sell')) {
             return failure('invalid-intent', 'Order intents require a coin and direction.');
         }
         if (orderType && orderType !== 'market' && orderType !== 'limit') {
             return failure('invalid-intent', 'The order type is not supported.');
         }
+        if (favorite && favorite !== 'true' && favorite !== 'false') {
+            return failure('invalid-intent', 'The favorite state is invalid.');
+        }
         return {
             ok: true,
-            value: { kind, coin, direction, ...(orderType ? { orderType: orderType as PerpsOrderType } : {}) },
+            value: {
+                kind,
+                coin,
+                direction,
+                ...(orderType ? { orderType: orderType as PerpsOrderType } : {}),
+                ...(favorite ? { favorite: favorite === 'true' } : {}),
+            },
         };
     }
 

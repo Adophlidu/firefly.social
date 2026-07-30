@@ -86,7 +86,7 @@ export function PerpsAdjustMarginDrawer({
             >
                 <div className="flex flex-col items-center">
                     <div className="h-1 w-12 rounded-full bg-third" />
-                    <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-[SF_Pro_Rounded] font-bold leading-6 first:mr-0">
+                    <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-bold leading-6 first:mr-0">
                         {mode === 'add' ? <Trans>Add to Position</Trans> : <Trans>Remove from Position</Trans>}
                     </DrawerTitle>
                 </div>

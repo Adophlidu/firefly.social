@@ -491,9 +491,6 @@ msgstr "ポジションから削除"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>解放予定</1>"
 
-msgid "Est. Liq. price"
-msgstr "推定強制決済価格"
-
 msgid "Your funds are now in your predict wallet."
 msgstr "資金が予測ウォレットに入金されました。"
 
@@ -640,9 +637,6 @@ msgstr "次へ"
 msgid "Recipient"
 msgstr "受取人"
 
-msgid "Cost"
-msgstr "コスト"
-
 msgid "Insufficient Gas"
 msgstr "Gas 不足"
 
@@ -661,6 +655,9 @@ msgstr "損失 {0}"
 
 msgid "Login In Firefly"
 msgstr "Firefly にログイン"
+
+msgid "Order Value"
+msgstr ""
 
 msgid "Bridge"
 msgstr "ブリッジ"
@@ -1027,6 +1024,9 @@ msgstr "すべてキャンセル"
 
 msgid "Stop loss"
 msgstr "ストップロス"
+
+msgid "Est. Liquidation"
+msgstr ""
 
 msgid "Restricted Region"
 msgstr "制限地域"
@@ -1400,6 +1400,9 @@ msgstr "現在の設定"
 
 msgid "Maintenance Margin:"
 msgstr "維持証拠金:"
+
+msgid "Unified Account Ratio:"
+msgstr ""
 
 msgid "Failed to cancel order"
 msgstr "注文のキャンセルに失敗しました"

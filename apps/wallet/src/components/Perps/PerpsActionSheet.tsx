@@ -32,6 +32,7 @@ import { getPerpsActionTargetStatus } from '@/components/Perps/getPerpsActionTar
 import { getTopLevelOpenOrders } from '@/components/Perps/getTopLevelOpenOrders.js';
 import { PerpsAdjustMarginDrawer } from '@/components/Perps/PerpsAdjustMarginDrawer.js';
 import { toPerpsCoinDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
+import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
@@ -110,13 +111,7 @@ export function PerpsActionSheet({
         [intent, orders, targetCoin],
     );
     const positionTpsl = useMemo(() => {
-        const positionOrders = orders.filter(
-            (order) => order.coin === targetCoin && order.isPositionTpsl && (order.sz === '0' || order.sz === '0.0'),
-        );
-        return {
-            tp: positionOrders.find((order) => order.orderType.startsWith('Take Profit')),
-            sl: positionOrders.find((order) => order.orderType.startsWith('Stop')),
-        };
+        return selectPerpsPositionTpslOrders({ coin: targetCoin, orders });
     }, [orders, targetCoin]);
     const targetStatus = getPerpsActionTargetStatus({
         intent,
@@ -298,6 +293,7 @@ export function PerpsActionSheet({
                             asset: coinInfo.index,
                             isLong,
                             markPrice: markPrice ?? '0',
+                            positionSize: targetPosition.szi,
                             szDecimals: coinInfo.szDecimals,
                             tpPrice: positionTpsl.tp ? undefined : tpField.priceDisplay,
                             slPrice: positionTpsl.sl ? undefined : slField.priceDisplay,
@@ -494,7 +490,7 @@ export function PerpsActionSheet({
                 >
                     <div className="flex flex-col items-center">
                         <div className="h-1 w-12 rounded-full bg-third" />
-                        <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-[SF_Pro_Rounded] font-bold leading-6 first:mr-0">
+                        <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-bold leading-6 first:mr-0">
                             {isCancelAll ? <Trans>Cancel all orders</Trans> : <Trans>Close all positions</Trans>}
                         </DrawerTitle>
                     </div>
@@ -656,7 +652,7 @@ function PerpsDrawerFrame({
             >
                 <div className="flex flex-col items-center">
                     <div className="h-1 w-12 rounded-full bg-third" />
-                    <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-[SF_Pro_Rounded] font-bold leading-6 first:mr-0">
+                    <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-bold leading-6 first:mr-0">
                         {title}
                     </DrawerTitle>
                 </div>
@@ -807,7 +803,7 @@ function ClosePositionDrawer({
                     className="h-12 rounded-full bg-main text-base font-bold text-primaryBottom disabled:opacity-40"
                     onClick={onConfirm}
                 >
-                    {pending ? <Trans>Submitting…</Trans> : <Trans>Close</Trans>}
+                    {pending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
                 </button>
             </div>
         </PerpsDrawerFrame>

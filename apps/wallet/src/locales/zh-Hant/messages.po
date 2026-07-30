@@ -63,7 +63,7 @@ msgid "Account Activities"
 msgstr "帳戶動態"
 
 msgid "Positions"
-msgstr "部位"
+msgstr "倉位"
 
 msgid "Alphabetically"
 msgstr "按字母順序"
@@ -491,9 +491,6 @@ msgstr "減倉"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>待釋放</1>"
 
-msgid "Est. Liq. price"
-msgstr "預計強平價格"
-
 msgid "Your funds are now in your predict wallet."
 msgstr "資金已到達您的預測錢包。"
 
@@ -640,9 +637,6 @@ msgstr "下一步"
 msgid "Recipient"
 msgstr "收款方"
 
-msgid "Cost"
-msgstr "成本"
-
 msgid "Insufficient Gas"
 msgstr "Gas 費不足"
 
@@ -661,6 +655,9 @@ msgstr "虧損 {0}"
 
 msgid "Login In Firefly"
 msgstr "登入 Firefly"
+
+msgid "Order Value"
+msgstr ""
 
 msgid "Bridge"
 msgstr "跨鏈橋"
@@ -1027,6 +1024,9 @@ msgstr "全部取消"
 
 msgid "Stop loss"
 msgstr "止損"
+
+msgid "Est. Liquidation"
+msgstr ""
 
 msgid "Restricted Region"
 msgstr "受限地區"
@@ -1400,6 +1400,9 @@ msgstr "當前設置"
 
 msgid "Maintenance Margin:"
 msgstr "維持保證金："
+
+msgid "Unified Account Ratio:"
+msgstr ""
 
 msgid "Failed to cancel order"
 msgstr "取消訂單失敗"

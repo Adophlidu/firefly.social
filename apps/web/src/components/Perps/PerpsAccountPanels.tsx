@@ -138,6 +138,12 @@ function formatSignedPercent(value: BigNumber) {
     return `(${sign}${value.toFormat(2)}%)`;
 }
 
+function formatSignedNumber(value: BigNumber, decimalPlaces = 4) {
+    if (!value.isFinite()) return '--';
+    const sign = value.isPositive() ? '+' : '';
+    return `${sign}${value.toFormat(decimalPlaces)}`;
+}
+
 interface TabsProps {
     tab: Tab;
     counts: Record<Tab, number>;
@@ -250,6 +256,10 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
         queryFn: ({ signal }) => client.info.userFills({ user: address, aggregateByTime: true }, signal),
         staleTime: Number.POSITIVE_INFINITY,
     });
+    const tradingHistory = useMemo(
+        () => fills.data?.toSorted((first, second) => second.time - first.time) ?? [],
+        [fills.data],
+    );
     const positions = useMemo(
         () => accountQueries.flatMap((query) => query.data?.assetPositions ?? []),
         [accountQueries],
@@ -263,7 +273,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
         isLoading: orderQueries.some((query) => query.isLoading),
         error: orderQueries.find((query) => query.error)?.error,
     };
-    const counts = { positions: positions.length, orders: orders.length, history: fills.data?.length ?? 0 };
+    const counts = { positions: positions.length, orders: orders.length, history: tradingHistory.length };
     const szDecimalsByCoin = useMemo(
         () =>
             new Map(
@@ -275,10 +285,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
     );
     const attachedOrderIds = useMemo(() => new Set(orders.flatMap(getOpenOrderChildIds)), [orders]);
     const activeQuery = tab === 'positions' ? accountState : tab === 'orders' ? orderState : fills;
-    const tableContainerClassName = classNames(
-        styles.accountTable,
-        'relative overflow-auto [scrollbar-color:var(--color-third)_var(--color-light-bg)] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-third [&::-webkit-scrollbar-track]:bg-lightBg [&::-webkit-scrollbar]:size-2',
-    );
+    const tableContainerClassName = classNames(styles.accountTable, 'no-scrollbar relative overflow-auto');
     const updateOrderActionShadow = useCallback(() => {
         const container = ordersTableContainerRef.current;
         if (!container) return;
@@ -296,7 +303,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
         return () => resizeObserver.disconnect();
     }, [orders.length, tab, updateOrderActionShadow]);
 
-    const orderActionColumnClassName = 'sticky right-0 border-l border-line bg-primaryBottom px-4 text-right';
+    const orderActionColumnClassName = 'sticky right-0 bg-primaryBottom px-4 text-right';
     const orderActionShadow = showOrderActionShadow ? (
         <span
             aria-hidden
@@ -365,7 +372,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             className="text-highlight"
                                             onClick={() => onIntent({ kind: 'cancel-all' })}
                                         >
-                                            <Trans>Clear all</Trans>
+                                            <Trans>Cancel all</Trans>
                                         </button>
                                     </th>
                                 </tr>
@@ -621,6 +628,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                     const isLong = Number(position.szi) >= 0;
                                     const pnl = new BigNumber(position.unrealizedPnl);
                                     const roe = new BigNumber(position.returnOnEquity).times(100);
+                                    const fundingPayment = new BigNumber(position.cumFunding.sinceOpen).negated();
                                     const { takeProfit, stopLoss } = getPositionTpsl(orders, position.coin);
                                     const coin = toDisplayPerpsMarketName(position.coin);
                                     const positionIntent = { coin, positionId: position.coin };
@@ -656,7 +664,9 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     getPositionMarkPrice(position.positionValue, position.szi),
                                                 )}
                                             </td>
-                                            <td>{formatNumber(position.liquidationPx ?? undefined)}</td>
+                                            <td>
+                                                {position.liquidationPx ? formatNumber(position.liquidationPx) : 'N/A'}
+                                            </td>
                                             <td className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
                                                 <span className="block">{formatSignedUsd(pnl)}</span>
                                                 <span className="mt-1 block">{formatSignedPercent(roe)}</span>
@@ -680,7 +690,17 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     </span>
                                                 )}
                                             </td>
-                                            <td>{formatNumber(position.cumFunding.sinceOpen)}</td>
+                                            <td
+                                                className={
+                                                    fundingPayment.isPositive()
+                                                        ? 'text-success'
+                                                        : fundingPayment.isNegative()
+                                                          ? 'text-danger'
+                                                          : undefined
+                                                }
+                                            >
+                                                {formatSignedNumber(fundingPayment)}
+                                            </td>
                                             <td>
                                                 <div className="flex items-center justify-between gap-1">
                                                     <div>
@@ -736,7 +756,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                 )
             ) : null}
             {!activeQuery.isLoading && !activeQuery.error && tab === 'history' ? (
-                fills.data?.length ? (
+                tradingHistory.length ? (
                     <div className={tableContainerClassName}>
                         <table className="w-full min-w-[978px] table-fixed text-left text-[13px]">
                             <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
@@ -765,7 +785,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {fills.data.map((fill) => {
+                                {tradingHistory.map((fill) => {
                                     const { tradeValue, closedPnl, closedPnlPercent } =
                                         buildTradingHistoryFinancials(fill);
                                     const isBuy = fill.side === 'B';

@@ -83,6 +83,7 @@ export const PerpetualsPage = memo(function PerpetualsPage() {
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
+    const [selectedFavorite, setSelectedFavorite] = useState(false);
     usePerpsAccountSubscriptions(accountAddress);
     usePerpsMutationSubscriber(accountAddress);
 
@@ -138,8 +139,9 @@ export const PerpetualsPage = memo(function PerpetualsPage() {
                 coin: selectedCoin,
                 direction: 'buy',
                 orderType: 'market',
+                favorite: selectedFavorite,
             }),
-        [handleWalletIntent, selectedCoin],
+        [handleWalletIntent, selectedCoin, selectedFavorite],
     );
     const sellIntent = useCallback(
         () =>
@@ -148,8 +150,9 @@ export const PerpetualsPage = memo(function PerpetualsPage() {
                 coin: selectedCoin,
                 direction: 'sell',
                 orderType: 'market',
+                favorite: selectedFavorite,
             }),
-        [handleWalletIntent, selectedCoin],
+        [handleWalletIntent, selectedCoin, selectedFavorite],
     );
 
     return (
@@ -173,6 +176,7 @@ export const PerpetualsPage = memo(function PerpetualsPage() {
                             selectedCoin={selectedCoin}
                             leverage={metricValues.leverage}
                             onSelect={handleSelectMarket}
+                            onSelectedFavoriteChange={setSelectedFavorite}
                         />
                         <div className={styles.mobilePriceSummary}>
                             <span className={styles.mobilePrice}>{metricValues.mark}</span>
@@ -272,7 +276,7 @@ export const PerpetualsPage = memo(function PerpetualsPage() {
                             [styles.workspacePaneActive]: workspaceTab === 'chart',
                         })}
                     >
-                        <PerpsChart coin={rawCoin} displayCoin={selectedMarketDisplayName} />
+                        <PerpsChart coin={rawCoin} displayCoin={selectedMarketDisplayName} address={accountAddress} />
                     </div>
                     <div
                         id="perps-order-book-panel"

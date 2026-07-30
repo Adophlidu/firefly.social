@@ -19,7 +19,7 @@ describe('Perpetuals web-to-wallet intent contract', () => {
     );
 
     it.each([
-        { kind: 'place-order', coin: 'BTC-USDC', direction: 'buy', orderType: 'market' },
+        { kind: 'place-order', coin: 'BTC-USDC', direction: 'buy', orderType: 'market', favorite: true },
         { kind: 'place-order', coin: 'BTC-USDC', direction: 'sell', orderType: 'limit' },
     ] satisfies PerpsIntent[])('round-trips an explicit $direction order intent', (intent) => {
         expect(roundTrip(intent)).toEqual({ ok: true, value: intent }); // ASSERTION (frozen)

@@ -191,7 +191,7 @@ msgid "Failed to upload. File type is not supported on X."
 msgstr "上傳失敗。X 暫不支持該文件類型。"
 
 msgid "Open Orders"
-msgstr "目前掛單"
+msgstr "當前委託"
 
 #. placeholder {0}: profile.handle
 msgid "Report @{0}"
@@ -4308,6 +4308,9 @@ msgstr "編輯個人檔案"
 msgid "Confirm you want to mute @{0}?"
 msgstr "你確認要隱藏 @{0} 嗎？"
 
+msgid "Cancel all"
+msgstr ""
+
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 驗證"
 
@@ -5830,9 +5833,6 @@ msgstr "選擇或設定跨平台@所使用的用戶名稱。"
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> recasted"
 msgstr "<0>{0}</0> 轉發了"
-
-msgid "Clear all"
-msgstr "清除全部"
 
 msgid "Close"
 msgstr "關閉"

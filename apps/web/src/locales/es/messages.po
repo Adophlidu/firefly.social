@@ -4331,6 +4331,9 @@ msgstr "Editar perfil"
 msgid "Confirm you want to mute @{0}?"
 msgstr "¿Confirmas que quieres silenciar a @{0}?"
 
+msgid "Cancel all"
+msgstr ""
+
 msgid "Verified by Farcaster"
 msgstr "Verificado por Farcaster"
 
@@ -5859,9 +5862,6 @@ msgstr "Elija o establezca las manijas para el cruce en."
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> recasted"
 msgstr "<0>{0}</0> recompartió"
-
-msgid "Clear all"
-msgstr "Borrar todo"
 
 msgid "Close"
 msgstr "Cerrar"

@@ -491,9 +491,6 @@ msgstr "포지션에서 제거"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>해제 예정</1>"
 
-msgid "Est. Liq. price"
-msgstr "예상 청산가"
-
 msgid "Your funds are now in your predict wallet."
 msgstr "자금이 예측 지갑에 입금되었습니다."
 
@@ -640,9 +637,6 @@ msgstr "다음"
 msgid "Recipient"
 msgstr "수신자"
 
-msgid "Cost"
-msgstr "비용"
-
 msgid "Insufficient Gas"
 msgstr "가스 부족"
 
@@ -661,6 +655,9 @@ msgstr "손실 {0}"
 
 msgid "Login In Firefly"
 msgstr "Firefly 로그인"
+
+msgid "Order Value"
+msgstr ""
 
 msgid "Bridge"
 msgstr "브릿지"
@@ -1027,6 +1024,9 @@ msgstr "모두 취소"
 
 msgid "Stop loss"
 msgstr "스탑 로스"
+
+msgid "Est. Liquidation"
+msgstr ""
 
 msgid "Restricted Region"
 msgstr "제한 지역"
@@ -1400,6 +1400,9 @@ msgstr "현재 설정"
 
 msgid "Maintenance Margin:"
 msgstr "유지 마진:"
+
+msgid "Unified Account Ratio:"
+msgstr ""
 
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"

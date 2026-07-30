@@ -191,7 +191,7 @@ msgid "Failed to upload. File type is not supported on X."
 msgstr "图片格式 X 不支持。上传失败。"
 
 msgid "Open Orders"
-msgstr "当前挂单"
+msgstr "当前委托"
 
 #. placeholder {0}: profile.handle
 msgid "Report @{0}"
@@ -328,7 +328,7 @@ msgid "We are not aware of any code that prevents the sale of tokens."
 msgstr "我们没察觉到有任何阻止代币出售的代码逻辑。"
 
 msgid "Positions"
-msgstr "持仓"
+msgstr "仓位"
 
 #. placeholder {0}: space.participant_count?.toLocaleString()
 msgid "{0} listening"
@@ -4308,6 +4308,9 @@ msgstr "编辑个人资料"
 msgid "Confirm you want to mute @{0}?"
 msgstr "你确定要隐藏 @{0} 吗？"
 
+msgid "Cancel all"
+msgstr ""
+
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 验证"
 
@@ -5830,9 +5833,6 @@ msgstr "选择或设置跨平台@所使用的用户名。"
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> recasted"
 msgstr "<0>{0}</0> 转发了"
-
-msgid "Clear all"
-msgstr "清除全部"
 
 msgid "Close"
 msgstr "关闭"

@@ -1,13 +1,29 @@
 'use client';
 
+import {
+    type ChartApi,
+    createOrderLinesPrimitive,
+    createTradeMarkersPrimitive,
+    type OrderLine,
+    type TradeMarker,
+} from '@dimensiondev/kline-core';
 import { KlineChart, type KlineDrawingsToolbarConfig, type KlineToolbarConfig } from '@dimensiondev/kline-core/react';
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
-import { usePerpsClient } from '@dimensiondev/perps-react';
+import {
+    perpsAccountQueryOptions,
+    type PerpsAddress,
+    perpsOpenOrdersQueryOptions,
+    usePerpsClient,
+    usePerpsMarkets,
+} from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
-import { memo, useMemo } from 'react';
+import { useQueries, useQuery } from '@tanstack/react-query';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
+import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '@/components/Perps/perpsKlineTheme.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
@@ -15,6 +31,7 @@ import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
 interface Props {
     coin: string;
     displayCoin?: string;
+    address?: PerpsAddress;
 }
 
 const ToolbarConfig: KlineToolbarConfig = {
@@ -44,11 +61,104 @@ const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
     ],
 };
 
-export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin }: Props) {
+export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin, address }: Props) {
     const client = usePerpsClient();
+    const markets = usePerpsMarkets();
     const isDarkMode = useIsDarkMode();
+    const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createHyperliquidDataFeed(client), [client]);
     const theme = isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;
+    const dexes = useMemo(() => getPerpsDexes(markets.data), [markets.data]);
+    const accountQueries = useQueries({
+        queries: dexes.map((dex) => ({
+            ...perpsAccountQueryOptions(client, address as PerpsAddress, dex),
+            enabled: Boolean(address),
+            staleTime: Number.POSITIVE_INFINITY,
+        })),
+    });
+    const orderQueries = useQueries({
+        queries: dexes.map((dex) => ({
+            ...perpsOpenOrdersQueryOptions(client, address as PerpsAddress, dex),
+            enabled: Boolean(address),
+            staleTime: Number.POSITIVE_INFINITY,
+        })),
+    });
+    const fills = useQuery({
+        queryKey: address ? perpsAggregatedFillsQueryKey(address) : ['perps', 'fills', 'disconnected'],
+        queryFn: ({ signal }) => client.info.userFills({ user: address!, aggregateByTime: true }, signal),
+        enabled: Boolean(address),
+        staleTime: Number.POSITIVE_INFINITY,
+    });
+    const tradeMarkers = useMemo<TradeMarker[]>(
+        () =>
+            (fills.data ?? [])
+                .filter((fill) => fill.coin === coin)
+                .map((fill) => ({
+                    time: fill.time,
+                    price: Number(fill.px),
+                    side: fill.side === 'B' ? ('buy' as const) : ('sell' as const),
+                    label: `${fill.dir}: ${fill.sz} at ${fill.px}`,
+                }))
+                .filter((marker) => Number.isFinite(marker.price)),
+        [coin, fills.data],
+    );
+    const orderLines = useMemo<OrderLine[]>(() => {
+        const positions = accountQueries.flatMap((query) => query.data?.assetPositions ?? []);
+        const orders = orderQueries.flatMap((query) => query.data ?? []);
+        const position = positions.find((item) => item.position.coin === coin)?.position;
+        const lines: OrderLine[] = [];
+        const entryPrice = Number(position?.entryPx);
+        if (position && Number.isFinite(entryPrice)) {
+            lines.push({
+                id: `position-${coin}`,
+                price: entryPrice,
+                label: 'Position',
+                detail: `${Math.abs(Number(position.szi))} ${displayCoin}`,
+                color: Number(position.szi) >= 0 ? '#3dc233' : '#ff3545',
+                lineStyle: 'solid',
+            });
+        }
+
+        for (const order of orders) {
+            if (order.coin !== coin || !order.reduceOnly || !order.isTrigger) continue;
+            const price = Number(order.triggerPx);
+            if (!Number.isFinite(price)) continue;
+            const isTakeProfit = order.orderType.startsWith('Take Profit');
+            lines.push({
+                id: `trigger-${order.oid}`,
+                price,
+                label: isTakeProfit ? 'TP' : 'SL',
+                detail: order.sz,
+                color: isTakeProfit ? '#3dc233' : '#ff3545',
+            });
+        }
+
+        return lines;
+    }, [accountQueries, coin, displayCoin, orderQueries]);
+    const tradeMarkersRef = useRef(tradeMarkers);
+    const orderLinesRef = useRef(orderLines);
+    tradeMarkersRef.current = tradeMarkers;
+    orderLinesRef.current = orderLines;
+
+    useEffect(() => {
+        if (!chartApi) return;
+        const removeMarkers = chartApi.registerPrimitive(
+            'main',
+            createTradeMarkersPrimitive({ markers: () => tradeMarkersRef.current }),
+        );
+        const removeLines = chartApi.registerPrimitive(
+            'main',
+            createOrderLinesPrimitive({ lines: () => orderLinesRef.current }),
+        );
+        return () => {
+            removeLines();
+            removeMarkers();
+        };
+    }, [chartApi]);
+
+    useEffect(() => {
+        chartApi?.invalidate();
+    }, [chartApi, orderLines, tradeMarkers]);
 
     return (
         <section
@@ -67,6 +177,7 @@ export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin }:
                 toolbar={ToolbarConfig}
                 drawingsToolbar={DrawingsToolbarConfig}
                 persistDrawings
+                apiRef={setChartApi}
                 loadingFallback={<LoadingIcon size={24} />}
             />
         </section>

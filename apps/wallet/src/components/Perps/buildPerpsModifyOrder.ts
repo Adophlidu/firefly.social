@@ -54,7 +54,6 @@ export function buildPerpsModifyOrder({ order, asset, szDecimals, field, value }
             s: field === 'size' ? value : order.sz,
             r: order.reduceOnly,
             t: resolveOrderType(order),
-            ...(order.cloid ? { c: order.cloid } : {}),
         },
     };
 }

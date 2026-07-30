@@ -32,6 +32,23 @@ describe('buildPerpsModifyOrder', () => {
         });
     });
 
+    it('does not reuse the original client order ID for the replacement order', () => {
+        const orderWithClientId = {
+            ...limitOrder,
+            cloid: '0x00000000000000000000000000000007',
+        };
+
+        expect(
+            buildPerpsModifyOrder({
+                order: orderWithClientId,
+                asset: 1,
+                szDecimals: 4,
+                field: 'size',
+                value: '0.02',
+            }).order,
+        ).not.toHaveProperty('c');
+    });
+
     it('changes only the price and enforces the market tick size', () => {
         expect(
             buildPerpsModifyOrder({ order: limitOrder, asset: 1, szDecimals: 4, field: 'price', value: '1918.1' }),

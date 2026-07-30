@@ -5,6 +5,7 @@ interface BuildPerpsPositionTpslOptions {
     asset: number;
     isLong: boolean;
     markPrice: string;
+    positionSize: string;
     szDecimals: number;
     tpPrice?: string;
     slPrice?: string;
@@ -14,12 +15,16 @@ export function buildPerpsPositionTpsl({
     asset,
     isLong,
     markPrice,
+    positionSize,
     szDecimals,
     tpPrice,
     slPrice,
 }: BuildPerpsPositionTpslOptions) {
     const mark = new BigNumber(markPrice);
     if (!mark.isFinite() || mark.lte(0)) throw new Error('Mark price is unavailable.');
+    const size = new BigNumber(positionSize).abs();
+    if (!size.isFinite() || size.lte(0)) throw new Error('Position size is unavailable.');
+    const normalizedSize = new BigNumber(size.toFixed(szDecimals, BigNumber.ROUND_DOWN)).toFixed();
 
     const triggerOrders = [
         tpPrice ? { triggerPx: tpPrice, tpsl: 'tp' as const } : null,
@@ -48,7 +53,7 @@ export function buildPerpsPositionTpsl({
             a: asset,
             b: !isLong,
             p: calculateSlippagePrice({ price: triggerPx, isBuy: !isLong, szDecimals }),
-            s: '0',
+            s: normalizedSize,
             r: true,
             t: { trigger: { isMarket: true, tpsl, triggerPx } } as const,
         })),

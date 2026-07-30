@@ -4308,6 +4308,9 @@ msgstr "프로필 편집"
 msgid "Confirm you want to mute @{0}?"
 msgstr "@{0}을(를) 숨기시겠습니까?"
 
+msgid "Cancel all"
+msgstr ""
+
 msgid "Verified by Farcaster"
 msgstr "Farcaster 인증"
 
@@ -5830,9 +5833,6 @@ msgstr "크로스 @에 사용할 핸들을 선택하거나 설정하세요."
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> recasted"
 msgstr "<0>{0}</0>이(가) 리캐스트함"
-
-msgid "Clear all"
-msgstr "모두 지우기"
 
 msgid "Close"
 msgstr "닫기"

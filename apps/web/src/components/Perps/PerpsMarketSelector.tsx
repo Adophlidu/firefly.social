@@ -13,6 +13,7 @@ import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,
     resolvePerpsMarketIconUrl,
+    toDisplayPerpsMarketName,
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toRawPerpsMarketName,
@@ -47,6 +48,7 @@ interface Props {
     selectedCoin: string;
     leverage?: string;
     onSelect: (coin: string) => void;
+    onSelectedFavoriteChange?: (favorite: boolean) => void;
 }
 
 function formatPrice(value?: string) {
@@ -77,6 +79,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     selectedCoin,
     leverage,
     onSelect,
+    onSelectedFavoriteChange,
 }: Props) {
     const queryClient = useQueryClient();
     const currentProfileSession = useFireflyProfileStore.use.currentProfileSession();
@@ -131,6 +134,10 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         () => new Map((favoritesQuery.data ?? []).map(({ name }, index) => [name.toLowerCase(), index + 1])),
         [favoritesQuery.data],
     );
+    const selectedFavorite = favorites.has(toRawPerpsMarketName(selectedCoin).toLowerCase());
+    useEffect(() => {
+        onSelectedFavoriteChange?.(selectedFavorite);
+    }, [onSelectedFavoriteChange, selectedFavorite]);
     const favoriteMutation = useMutation({
         mutationFn: async ({ name, favorite }: { name: string; favorite: boolean }) => {
             if (favorite) return removePerpsFavorite(name);
@@ -185,9 +192,9 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                 <>
                     <div className="flex items-center gap-1">
                         <PerpsFavoriteButton
-                            favorite={favorites.has(toRawPerpsMarketName(selectedCoin).toLowerCase())}
+                            favorite={selectedFavorite}
                             label={
-                                favorites.has(toRawPerpsMarketName(selectedCoin).toLowerCase())
+                                selectedFavorite
                                     ? t`Remove ${selectedMarketDisplayName} favorite`
                                     : t`Add ${selectedMarketDisplayName} favorite`
                             }
@@ -296,6 +303,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                             const funding = Number(market.fundingRate);
                                             const coinDisplayName = toPerpsCoinDisplayName(market.coin);
                                             const marketDisplayName = toPerpsMarketDisplayName(market.coin);
+                                            const fullMarketDisplayName = toDisplayPerpsMarketName(market.coin);
                                             return (
                                                 <div
                                                     key={market.coin}
@@ -339,9 +347,11 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                             name={coinDisplayName}
                                                             icon={resolvePerpsMarketIconUrl(market.coin)}
                                                             size={18}
-                                                            className="shrink-0"
+                                                            className="shrink-0 rounded-full bg-white"
                                                         />
-                                                        <span className="truncate text-main">{coinDisplayName}</span>
+                                                        <span className="truncate text-main">
+                                                            {fullMarketDisplayName}
+                                                        </span>
                                                         <span className="flex h-5 items-center rounded bg-success/10 px-1 text-xs font-medium leading-[14px] text-success">
                                                             {market.maxLeverage ? `${market.maxLeverage}x` : '--'}
                                                         </span>

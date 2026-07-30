@@ -4331,6 +4331,9 @@ msgstr "Edit Profile"
 msgid "Confirm you want to mute @{0}?"
 msgstr "Confirm you want to mute @{0}?"
 
+msgid "Cancel all"
+msgstr "Cancel all"
+
 msgid "Verified by Farcaster"
 msgstr "Verified by Farcaster"
 
@@ -5859,9 +5862,6 @@ msgstr "Choose or set the handles for cross at."
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> recasted"
 msgstr "<0>{0}</0> recasted"
-
-msgid "Clear all"
-msgstr "Clear all"
 
 msgid "Close"
 msgstr "Close"

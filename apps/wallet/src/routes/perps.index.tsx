@@ -13,6 +13,7 @@ interface PerpsTradeSearch {
     coin?: string;
     direction?: 'buy' | 'sell';
     orderType?: 'market' | 'limit';
+    favorite?: string;
     token?: string;
 }
 
@@ -26,6 +27,7 @@ function PerpsTradePage() {
                 coin={search.coin}
                 direction={search.direction}
                 orderType={search.orderType}
+                favorite={search.favorite === 'true'}
             />
         );
     }

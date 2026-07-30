@@ -4308,6 +4308,9 @@ msgstr "プロフィールを編集"
 msgid "Confirm you want to mute @{0}?"
 msgstr "@{0} をミュートしてもよろしいですか？"
 
+msgid "Cancel all"
+msgstr ""
+
 msgid "Verified by Farcaster"
 msgstr "Farcaster による認証済み"
 
@@ -5830,9 +5833,6 @@ msgstr "クロス @ に使用するハンドルを選択または設定"
 #. placeholder {0}: first(post.mirrors)?.displayName
 msgid "<0>{0}</0> recasted"
 msgstr "<0>{0}</0>がリキャストしました"
-
-msgid "Clear all"
-msgstr "すべてクリア"
 
 msgid "Close"
 msgstr "閉じる"

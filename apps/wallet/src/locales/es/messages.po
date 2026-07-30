@@ -491,9 +491,6 @@ msgstr "Quitar de la posición"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>para liberar</1>"
 
-msgid "Est. Liq. price"
-msgstr "Precio Liq. est."
-
 msgid "Your funds are now in your predict wallet."
 msgstr "Sus fondos ya están en su billetera de predicciones."
 
@@ -640,9 +637,6 @@ msgstr "Siguiente"
 msgid "Recipient"
 msgstr "Destinatario"
 
-msgid "Cost"
-msgstr "Costo"
-
 msgid "Insufficient Gas"
 msgstr "Gas insuficiente"
 
@@ -661,6 +655,9 @@ msgstr "Pérdida de {0}"
 
 msgid "Login In Firefly"
 msgstr "Iniciar sesión en Firefly"
+
+msgid "Order Value"
+msgstr ""
 
 msgid "Bridge"
 msgstr "Puente"
@@ -1027,6 +1024,9 @@ msgstr "Cancelar todo"
 
 msgid "Stop loss"
 msgstr "stop loss"
+
+msgid "Est. Liquidation"
+msgstr ""
 
 msgid "Restricted Region"
 msgstr "Región restringida"
@@ -1400,6 +1400,9 @@ msgstr "Configuración actual"
 
 msgid "Maintenance Margin:"
 msgstr "Margen de mantenimiento:"
+
+msgid "Unified Account Ratio:"
+msgstr ""
 
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"

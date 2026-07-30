@@ -10,9 +10,9 @@ import { memo, useMemo, useState } from 'react';
 import AccountDepositIcon from '@/assets/perps-history/deposit.svg';
 import AccountWithdrawIcon from '@/assets/perps-history/withdraw.svg';
 import BackIcon from '@/assets/perps-profile/back.svg';
-import BtcIcon from '@/assets/perps-profile/btc.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
 import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
+import { TokenIcon } from '@/components/TokenIcon.js';
 import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
 import { cn } from '@/lib/utils.js';
 
@@ -93,15 +93,20 @@ function ledgerPresentation(update: LedgerUpdate) {
 const TradingHistoryCard = memo(function TradingHistoryCard({ fill }: { fill: Fill }) {
     const pnl = new BigNumber(fill.closedPnl || '0');
     const showPnl = !pnl.isZero();
+    const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
 
     return (
         <article className="rounded-xl border border-[#f5f5f5] bg-white p-4 text-lightTextMain dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50">
             <div className="flex items-center gap-2">
-                <BtcIcon className="size-9 shrink-0" />
+                <TokenIcon
+                    size={36}
+                    disableBadge
+                    symbol={coinDisplayName}
+                    icon={`https://app.hyperliquid.xyz/coins/${encodeURIComponent(fill.coin)}.svg`}
+                    className="shrink-0"
+                />
                 <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-sm font-semibold leading-5">
-                        {toPerpsCoinDisplayName(fill.coin)}USDC
-                    </h2>
+                    <h2 className="truncate text-sm font-semibold leading-5">{coinDisplayName}USDC</h2>
                     <p className="text-xs leading-[14px] text-[#767676]">{fill.dir}</p>
                 </div>
                 {showPnl ? (
@@ -174,7 +179,7 @@ function PerpsHistory() {
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-white text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
-            <NavigationBar className="shrink-0 font-[Poppins] leading-6" backIcon={<BackIcon className="size-6" />}>
+            <NavigationBar className="shrink-0 leading-6" backIcon={<BackIcon className="size-6" />}>
                 <Trans>History</Trans>
             </NavigationBar>
 
@@ -229,7 +234,7 @@ function HistoryTab({
             type="button"
             role="tab"
             aria-selected={selected}
-            className="h-9 flex-1 border-b-[2.5px] border-transparent px-1 font-[Poppins] text-base font-semibold leading-6 text-[#767676] aria-selected:border-lightTextMain aria-selected:text-lightTextMain dark:aria-selected:border-neutral-50 dark:aria-selected:text-neutral-50"
+            className="h-9 flex-1 border-b-[2.5px] border-transparent px-1 text-base font-semibold leading-6 text-[#767676] aria-selected:border-lightTextMain aria-selected:text-lightTextMain dark:aria-selected:border-neutral-50 dark:aria-selected:text-neutral-50"
             onClick={onClick}
         >
             {children}

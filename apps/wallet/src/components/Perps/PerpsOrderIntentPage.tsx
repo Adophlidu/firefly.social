@@ -5,7 +5,6 @@ import {
     formatPrice,
     getDefaultLeverage,
     isOpenPositionMarginError,
-    parseMinOrderValueError,
     type PerpsWalletClient,
     resolveValidatedTpSlSubmitPrice,
     validatePerpsPriceInput,
@@ -20,13 +19,16 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
+import { formatPerpsUsd } from '@/components/Perps/formatPerpsHomeBalance.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName } from '@/components/Perps/perpsCoin.js';
+import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { resolvePerpsPriceInput } from '@/components/Perps/resolvePerpsPriceInput.js';
 import { usePerpsAccountValueStream } from '@/components/Perps/usePerpsAccountValueStream.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '@/components/ui/drawer.js';
+import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
 import { publishCurrentPerpsMutation } from '@/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
@@ -37,6 +39,7 @@ interface Props {
     coin: string;
     direction: 'buy' | 'sell';
     orderType?: 'market' | 'limit';
+    favorite?: boolean;
 }
 
 type MarginMode = 'cross' | 'isolated';
@@ -54,6 +57,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     coin,
     direction: initialDirection,
     orderType: initialOrderType = 'market',
+    favorite = false,
 }: Props) {
     const client = usePerpsClient();
     const navigate = useNavigate();
@@ -284,8 +288,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         },
         onError(error) {
             const rawMessage = error instanceof Error ? error.message : '';
-            const minimumOrderValue = parseMinOrderValueError(rawMessage);
-            const message = minimumOrderValue ? `Minimum order value is ${minimumOrderValue} USDC.` : rawMessage;
+            const message = resolvePerpsOrderErrorMessage(rawMessage);
             void publishCurrentPerpsMutation('failed', message || 'Order failed.');
             toast.error(<Trans>Order failed.</Trans>, { description: message || undefined });
         },
@@ -305,8 +308,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     };
 
     const handleSizeInput = (value: string) => {
-        setSizeInput(value);
-        const input = new BigNumber(value || '0');
+        const normalized = normalizeDecimalInput(value, {
+            maxDecimals: sizeUnit === 'USDC' ? 2 : (coinInfo?.szDecimals ?? 4),
+        });
+        setSizeInput(normalized);
+        const input = new BigNumber(normalized || '0');
         const enlargedBalance = new BigNumber(available || '0').multipliedBy(leverage);
         const inputNotional = sizeUnit === 'USDC' ? input : input.multipliedBy(orderPrice || '0');
         const percentage = inputNotional.dividedBy(enlargedBalance).multipliedBy(100);
@@ -343,18 +349,15 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-primaryBottom text-main">
             <header className="flex shrink-0 items-start gap-4 p-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <button
-                        type="button"
+                    <span
                         aria-label="Favorite market"
-                        className="flex size-[30px] items-center justify-center"
+                        className={cn('flex size-[30px] items-center justify-center', favorite && 'text-warn')}
                     >
-                        <Star className="size-[30px] stroke-[1.5]" />
-                    </button>
+                        <Star className="size-[30px] stroke-[1.5]" fill={favorite ? 'currentColor' : 'none'} />
+                    </span>
                     <div className="flex h-10 flex-col justify-center">
                         <div className="flex h-5 items-center gap-0.5">
-                            <h1 className="font-[Poppins] text-lg font-semibold leading-none">
-                                {toPerpsMarketDisplayName(rawCoin)}
-                            </h1>
+                            <h1 className="text-lg font-semibold leading-none">{toPerpsMarketDisplayName(rawCoin)}</h1>
                             <span className="rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium text-third">
                                 {maxLeverage}x
                             </span>
@@ -487,7 +490,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         className="flex items-center gap-1 font-medium"
                         onClick={() => navigate({ to: '/perps/deposit' })}
                     >
-                        {available === undefined ? '--' : `$${formatNumber(available)}`}{' '}
+                        {available === undefined ? '--' : formatPerpsUsd(available)}{' '}
                         <PlusCircle className="size-3 text-highlight" />
                     </button>
                 </div>
@@ -550,11 +553,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 
                 <div className="mt-auto space-y-2 pb-4 pt-8 text-sm">
                     <SummaryRow
-                        label={<Trans>Est. Liq. price</Trans>}
+                        label={<Trans>Est. Liquidation</Trans>}
                         value={estimatedLiquidationPrice ? `$${estimatedLiquidationPrice}` : 'N/A'}
                     />
                     <SummaryRow
-                        label={<Trans>Cost</Trans>}
+                        label={<Trans>Order Value</Trans>}
                         value={canCalculateOrderSummary ? `$${formatNumber(notional, 2)}` : '-'}
                     />
                     <SummaryRow
@@ -938,14 +941,14 @@ function LeverageContent({
     const clamp = (next: number) => Math.min(max, Math.max(1, next));
     return (
         <div className="flex min-h-[325px] flex-col gap-4">
-            <h2 className="pt-3 text-xl font-[SF_Pro_Rounded] font-bold leading-6">
+            <h2 className="pt-3 text-xl font-bold leading-6">
                 <Trans>Adjust Leverage</Trans>
             </h2>
             <div className="flex items-center justify-between">
                 <LeverageStepButton onClick={() => setValue((currentValue) => clamp(currentValue - 1))}>
                     <Minus className="size-6" />
                 </LeverageStepButton>
-                <strong className="font-[Poppins] text-[32px] font-semibold leading-10">{value}x</strong>
+                <strong className="text-[32px] font-semibold leading-10">{value}x</strong>
                 <LeverageStepButton onClick={() => setValue((currentValue) => clamp(currentValue + 1))}>
                     <Plus className="size-6" />
                 </LeverageStepButton>
