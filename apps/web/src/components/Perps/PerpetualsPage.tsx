@@ -7,7 +7,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { DEFAULT_PERPS_MARKET, toPerpsMarketDisplayName } from '@/components/Perps/marketSelection.js';
+import { toPerpsMarketDisplayName } from '@/components/Perps/marketSelection.js';
 import { PerpsAccountHeader } from '@/components/Perps/PerpsAccountHeader.js';
 import { PerpsAccountPanels } from '@/components/Perps/PerpsAccountPanels.js';
 import { PerpsChart } from '@/components/Perps/PerpsChart.js';
@@ -19,7 +19,7 @@ import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccount
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '@/components/Perps/usePerpsMutationSubscriber.js';
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { useRouter, useSearchParams } from '@/esm/navigation.js';
+import { useRouter } from '@/esm/navigation.js';
 import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
 import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '@/hooks/usePrivyAddresses.js';
@@ -27,6 +27,10 @@ import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
 import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
 
 type WorkspaceTab = 'chart' | 'order-book';
+
+interface Props {
+    coin: string;
+}
 
 function formatMetric(value?: string, options?: Intl.NumberFormatOptions) {
     const number = Number(value);
@@ -73,11 +77,9 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
     );
 });
 
-export const PerpetualsPage = memo(function PerpetualsPage() {
+export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin }: Props) {
     const router = useRouter();
-    const searchParams = useSearchParams();
     const openFireflyWallet = useOpenFireflyWallet();
-    const selectedCoin = searchParams.get('coin') || DEFAULT_PERPS_MARKET;
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
     const { coinInfo, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
     const { evm: privyEvmAddress } = usePrivyAddresses();
@@ -89,11 +91,9 @@ export const PerpetualsPage = memo(function PerpetualsPage() {
 
     const handleSelectMarket = useCallback(
         (coin: string) => {
-            const params = new URLSearchParams(searchParams.toString());
-            params.set('coin', coin);
-            router.replace(`/perpetuals?${params.toString()}`);
+            router.replace(`/perpetuals/${encodeURIComponent(coin)}`);
         },
-        [router, searchParams],
+        [router],
     );
 
     const handleWalletIntent = useCallback(

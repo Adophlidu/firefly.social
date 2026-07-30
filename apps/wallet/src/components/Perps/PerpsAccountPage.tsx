@@ -23,7 +23,6 @@ import { memo, useEffect, useMemo, useState } from 'react';
 
 import BackIcon from '@/assets/perps-profile/back.svg';
 import BatchActionIcon from '@/assets/perps-profile/batch-action.svg';
-import BtcIcon from '@/assets/perps-profile/btc.svg';
 import CoinArrowIcon from '@/assets/perps-profile/coin-arrow.svg';
 import DepositIcon from '@/assets/perps-profile/deposit.svg';
 import EditIcon from '@/assets/perps-profile/edit.svg';
@@ -37,8 +36,9 @@ import { formatPerpsHomeBalance } from '@/components/Perps/formatPerpsHomeBalanc
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '@/components/Perps/PerpsActionSheet.js';
-import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
+import { resolvePerpsCoinIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
 import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
+import { TokenIcon } from '@/components/TokenIcon.js';
 import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
 import { cn } from '@/lib/utils.js';
 
@@ -124,7 +124,7 @@ function PerpsIntentButton({
 
 async function openPerpsMarketOnWeb(coin: string) {
     await iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
-        path: `/perpetuals?coin=${encodeURIComponent(coin)}`,
+        path: `/perpetuals/${encodeURIComponent(coin)}`,
     });
     await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_CLOSE, {});
 }
@@ -308,7 +308,13 @@ const OpenOrderCard = memo(function OpenOrderCard({ order }: { order: OpenOrder 
     return (
         <article className="rounded-xl border border-line bg-primaryBottom p-3 text-main">
             <div className="flex gap-3">
-                <BtcIcon className="size-9 shrink-0" />
+                <TokenIcon
+                    size={36}
+                    disableBadge
+                    symbol={coinDisplayName}
+                    icon={resolvePerpsCoinIconUrl(order.coin)}
+                    className="shrink-0"
+                />
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                         <strong className="text-sm font-semibold">{coinDisplayName}</strong>

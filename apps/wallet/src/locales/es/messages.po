@@ -59,6 +59,9 @@ msgstr "Error al cargar"
 msgid "Failed to disable authentication"
 msgstr "Error al deshabilitar la autenticación"
 
+msgid "Failed to remove favorite."
+msgstr ""
+
 msgid "Account Activities"
 msgstr "Actividades de la cuenta"
 
@@ -637,6 +640,9 @@ msgstr "Siguiente"
 msgid "Recipient"
 msgstr "Destinatario"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
+msgstr ""
+
 msgid "Insufficient Gas"
 msgstr "Gas insuficiente"
 
@@ -838,9 +844,6 @@ msgstr "Recompensas por actividad"
 
 msgid "Submitting…"
 msgstr "Enviando…"
-
-msgid "Your positions will all be closed at market price, and any open orders (or reduce-only orders) will be canceled. Options won't be affected."
-msgstr "Todas tus posiciones se cerrarán al precio de mercado y se cancelarán las órdenes abiertas (incluidas las de solo reducir). Las opciones no se verán afectadas."
 
 msgid "Sort closed positions"
 msgstr "Ordenar posiciones cerradas"
@@ -1400,6 +1403,9 @@ msgstr "Configuración actual"
 
 msgid "Maintenance Margin:"
 msgstr "Margen de mantenimiento:"
+
+msgid "Failed to add favorite."
+msgstr ""
 
 msgid "Unified Account Ratio:"
 msgstr ""

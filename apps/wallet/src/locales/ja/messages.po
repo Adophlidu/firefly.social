@@ -59,6 +59,9 @@ msgstr "読み込みに失敗しました"
 msgid "Failed to disable authentication"
 msgstr "認証の無効化に失敗しました"
 
+msgid "Failed to remove favorite."
+msgstr ""
+
 msgid "Account Activities"
 msgstr "アカウントアクティビティ"
 
@@ -637,6 +640,9 @@ msgstr "次へ"
 msgid "Recipient"
 msgstr "受取人"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
+msgstr ""
+
 msgid "Insufficient Gas"
 msgstr "Gas 不足"
 
@@ -838,9 +844,6 @@ msgstr "アクティビティ報酬"
 
 msgid "Submitting…"
 msgstr "送信中…"
-
-msgid "Your positions will all be closed at market price, and any open orders (or reduce-only orders) will be canceled. Options won't be affected."
-msgstr "保有するすべてのポジションが成行価格で決済され、未約定注文（縮小注文を含む）はキャンセルされます。オプションには影響しません。"
 
 msgid "Sort closed positions"
 msgstr "クローズドポジションを並び替え"
@@ -1400,6 +1403,9 @@ msgstr "現在の設定"
 
 msgid "Maintenance Margin:"
 msgstr "維持証拠金:"
+
+msgid "Failed to add favorite."
+msgstr ""
 
 msgid "Unified Account Ratio:"
 msgstr ""

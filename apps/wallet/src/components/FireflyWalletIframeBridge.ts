@@ -1,6 +1,7 @@
 import { web3 } from '@coral-xyz/anchor';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import {
+    decodePerpsFavoriteChanged,
     IframeBridgeMethod,
     iframeBridgeProvider,
     type IframeBridgeRequestArguments,
@@ -26,6 +27,7 @@ import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
 import { decodeFreeGasTxType } from '@/helpers/freeGas/decodeFreeGasTxType.js';
 import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
 import { isRunningInIframe } from '@/helpers/isRunningInIframe.js';
+import { publishPerpsFavoriteState } from '@/helpers/perpsFavoriteSync.js';
 import { resolveEvmConnector } from '@/helpers/resolveEvmConnector.js';
 import {
     signAndBroadcastSolanaTransaction,
@@ -148,8 +150,11 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             [IframeBridgeMethod.DOWNLOAD_APP]: async () => {
                 throw new Error('Not implemented');
             },
-            [IframeBridgeMethod.FIREFLY_WALLET_NOTIFY]: async () => {
-                throw new Error('Not implemented');
+            [IframeBridgeMethod.FIREFLY_WALLET_NOTIFY]: async ({ type, data }) => {
+                if (type !== 'PERPS_FAVORITE_CHANGED') throw new Error('Notification type is not supported');
+                const decoded = decodePerpsFavoriteChanged(data);
+                if (!decoded.ok) throw new Error(decoded.error.message);
+                publishPerpsFavoriteState(decoded.value);
             },
             [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
                 await queryClient.invalidateQueries();

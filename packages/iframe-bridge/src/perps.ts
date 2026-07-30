@@ -34,6 +34,12 @@ export interface PerpsMutationSettled {
     partial?: boolean;
 }
 
+export interface PerpsFavoriteChanged {
+    type: 'PERPS_FAVORITE_CHANGED';
+    name: string;
+    favorite: boolean;
+}
+
 export interface PerpsDecodeError {
     code: 'invalid-intent' | 'invalid-result';
     message: string;
@@ -147,6 +153,20 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         return failure('invalid-result', 'The mutation result is invalid.');
     }
     return { ok: true, value: candidate as PerpsMutationSettled };
+}
+
+export function decodePerpsFavoriteChanged(value: unknown): PerpsDecodeResult<PerpsFavoriteChanged> {
+    if (!value || typeof value !== 'object') return failure('invalid-result', 'The favorite result is invalid.');
+    const candidate = value as Partial<PerpsFavoriteChanged>;
+    if (
+        candidate.type !== 'PERPS_FAVORITE_CHANGED' ||
+        !candidate.name ||
+        typeof candidate.name !== 'string' ||
+        typeof candidate.favorite !== 'boolean'
+    ) {
+        return failure('invalid-result', 'The favorite result is invalid.');
+    }
+    return { ok: true, value: candidate as PerpsFavoriteChanged };
 }
 
 export function toPerpsWalletPath(intent: PerpsIntent): string {

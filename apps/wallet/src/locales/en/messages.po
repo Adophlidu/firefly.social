@@ -59,6 +59,9 @@ msgstr "Load failed"
 msgid "Failed to disable authentication"
 msgstr "Failed to disable authentication"
 
+msgid "Failed to remove favorite."
+msgstr "Failed to remove favorite."
+
 msgid "Account Activities"
 msgstr "Account Activities"
 
@@ -637,6 +640,9 @@ msgstr "Next"
 msgid "Recipient"
 msgstr "Recipient"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
+msgstr "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
+
 msgid "Insufficient Gas"
 msgstr "Insufficient Gas"
 
@@ -838,9 +844,6 @@ msgstr "Activity Rewards"
 
 msgid "Submitting…"
 msgstr "Submitting…"
-
-msgid "Your positions will all be closed at market price, and any open orders (or reduce-only orders) will be canceled. Options won't be affected."
-msgstr "Your positions will all be closed at market price, and any open orders (or reduce-only orders) will be canceled. Options won't be affected."
 
 msgid "Sort closed positions"
 msgstr "Sort closed positions"
@@ -1400,6 +1403,9 @@ msgstr "Current settings"
 
 msgid "Maintenance Margin:"
 msgstr "Maintenance Margin:"
+
+msgid "Failed to add favorite."
+msgstr "Failed to add favorite."
 
 msgid "Unified Account Ratio:"
 msgstr "Unified Account Ratio:"

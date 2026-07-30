@@ -233,14 +233,11 @@ export function PerpsActionSheet({
                             a: resolvePerpCoinIndex(order.coin, markets.data!),
                             o: order.oid,
                         }));
-                    const openingCancels = toCancels(selectedOrders.filter((order) => !order.reduceOnly));
-                    const reduceOnlyCancels = toCancels(selectedOrders.filter((order) => order.reduceOnly));
+                    const selectedPositionCoins = new Set(selected.map((position) => position.coin));
+                    const reduceOnlyCancels = toCancels(
+                        selectedOrders.filter((order) => order.reduceOnly && selectedPositionCoins.has(order.coin)),
+                    );
                     await executePerpsCloseAll({
-                        cancelOpeningOrders: openingCancels.length
-                            ? async () => {
-                                  await exchange.cancel({ cancels: openingCancels });
-                              }
-                            : undefined,
                         closePositions: async () => {
                             await exchange.order({ grouping: 'na', orders: closeOrders });
                         },
@@ -501,8 +498,8 @@ export function PerpsActionSheet({
                             </Trans>
                         ) : (
                             <Trans>
-                                Your positions will all be closed at market price, and any open orders (or reduce-only
-                                orders) will be canceled. Options won't be affected.
+                                Your positions will all be closed at market price. Independent open orders won't be
+                                affected; related reduce-only orders will be canceled. Options won't be affected.
                             </Trans>
                         )}
                     </DrawerDescription>

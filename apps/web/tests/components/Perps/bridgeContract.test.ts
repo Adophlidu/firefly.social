@@ -1,4 +1,5 @@
 import {
+    decodePerpsFavoriteChanged,
     decodePerpsIntent,
     decodePerpsMutationSettled,
     encodePerpsIntent,
@@ -85,6 +86,17 @@ describe('Perpetuals web-to-wallet intent contract', () => {
 });
 
 describe('Perpetuals wallet-to-web result contract', () => {
+    it('decodes favorite changes for cross-frame cache synchronization', () => {
+        const payload = {
+            type: 'PERPS_FAVORITE_CHANGED',
+            name: 'xyz:TSLA',
+            favorite: true,
+        };
+
+        expect(decodePerpsFavoriteChanged(payload)).toEqual({ ok: true, value: payload }); // ASSERTION (frozen)
+        expect(decodePerpsFavoriteChanged({ ...payload, favorite: 'yes' })).toMatchObject({ ok: false }); // ASSERTION (frozen)
+    });
+
     it('decodes a typed completion with operation, status, coin, and stable identifiers', () => {
         const payload = {
             type: 'PERPS_MUTATION_SETTLED',

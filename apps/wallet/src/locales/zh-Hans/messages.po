@@ -59,6 +59,9 @@ msgstr "加载失败"
 msgid "Failed to disable authentication"
 msgstr "禁用身份验证失败"
 
+msgid "Failed to remove favorite."
+msgstr ""
+
 msgid "Account Activities"
 msgstr "账户动态"
 
@@ -637,6 +640,9 @@ msgstr "下一步"
 msgid "Recipient"
 msgstr "收款方"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
+msgstr ""
+
 msgid "Insufficient Gas"
 msgstr "Gas 费不足"
 
@@ -838,9 +844,6 @@ msgstr "活动奖励"
 
 msgid "Submitting…"
 msgstr "提交中…"
-
-msgid "Your positions will all be closed at market price, and any open orders (or reduce-only orders) will be canceled. Options won't be affected."
-msgstr "您的所有仓位都将以市价平仓，所有当前委托（包括只减仓订单）都将被取消。期权不受影响。"
 
 msgid "Sort closed positions"
 msgstr "排序已平仓位"
@@ -1400,6 +1403,9 @@ msgstr "当前设置"
 
 msgid "Maintenance Margin:"
 msgstr "维持保证金："
+
+msgid "Failed to add favorite."
+msgstr ""
 
 msgid "Unified Account Ratio:"
 msgstr ""

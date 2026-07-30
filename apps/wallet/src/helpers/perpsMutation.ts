@@ -2,9 +2,22 @@ import {
     decodePerpsIntent,
     IframeBridgeMethod,
     iframeBridgeProvider,
+    type PerpsFavoriteChanged,
     type PerpsMutationOperation,
     type PerpsMutationStatus,
 } from '@dimensiondev/iframe-bridge';
+
+export function publishPerpsFavoriteChanged(name: string, favorite: boolean) {
+    const data = {
+        type: 'PERPS_FAVORITE_CHANGED',
+        name,
+        favorite,
+    } satisfies PerpsFavoriteChanged;
+    return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
+        type: data.type,
+        data,
+    });
+}
 
 export function publishPerpsMutation(
     operation: PerpsMutationOperation,

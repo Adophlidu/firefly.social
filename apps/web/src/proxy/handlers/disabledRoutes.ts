@@ -7,7 +7,7 @@ export function handleDisabledRoutes(request: NextRequest) {
     const pathname = stripLocalePathname(request.nextUrl.pathname);
     const isDisabled =
         (!FEATURE_FLAGS.messages && pathname === '/messages') ||
-        (!FEATURE_FLAGS.perpetuals && pathname === '/perpetuals');
+        (!FEATURE_FLAGS.perpetuals && (pathname === '/perpetuals' || pathname.startsWith('/perpetuals/')));
 
     if (!isDisabled) return;
 

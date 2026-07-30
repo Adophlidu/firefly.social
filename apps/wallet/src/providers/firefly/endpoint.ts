@@ -79,6 +79,16 @@ function resolvePolymarketLocale(locale?: Locale, rewrites?: Partial<Record<Loca
 }
 
 export class FireflyEndpoint extends Fetch {
+    async createPerpsFavorite(name: string) {
+        const result = await this.post<Response<void>>('/v1/perps/favorites/create', { name });
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async removePerpsFavorite(name: string) {
+        const result = await this.post<Response<void>>('/v1/perps/favorites/remove', { name });
+        return resolveFireflyResponseData(result.data);
+    }
+
     async getMultiChainTokenList(addresses: string[], chains: number[]) {
         const result = await this.get<GetMultiChainTokenListResponse>(
             urlcat('/swap/wallet/asset/muti-chain', {

@@ -59,6 +59,9 @@ msgstr "불러오기 실패"
 msgid "Failed to disable authentication"
 msgstr "인증 비활성화 실패"
 
+msgid "Failed to remove favorite."
+msgstr ""
+
 msgid "Account Activities"
 msgstr "계정 활동"
 
@@ -637,6 +640,9 @@ msgstr "다음"
 msgid "Recipient"
 msgstr "수신자"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
+msgstr ""
+
 msgid "Insufficient Gas"
 msgstr "가스 부족"
 
@@ -838,9 +844,6 @@ msgstr "활동 보상"
 
 msgid "Submitting…"
 msgstr "제출 중…"
-
-msgid "Your positions will all be closed at market price, and any open orders (or reduce-only orders) will be canceled. Options won't be affected."
-msgstr "모든 포지션이 시장가로 청산되며, 미체결 주문(축소 전용 주문 포함)은 취소됩니다. 옵션은 영향을 받지 않습니다."
 
 msgid "Sort closed positions"
 msgstr "종료 포지션 정렬"
@@ -1400,6 +1403,9 @@ msgstr "현재 설정"
 
 msgid "Maintenance Margin:"
 msgstr "유지 마진:"
+
+msgid "Failed to add favorite."
+msgstr ""
 
 msgid "Unified Account Ratio:"
 msgstr ""

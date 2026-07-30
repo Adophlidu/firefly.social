@@ -1,7 +1,8 @@
 'use client';
 
-import PerpetualsIcon from '@dimensiondev/assets/block.svg';
 import CircleShareIcon from '@dimensiondev/assets/circle-share.svg';
+import PerpetualsSelectedIcon from '@dimensiondev/assets/perpetuals.selected.svg';
+import PerpetualsIcon from '@dimensiondev/assets/perpetuals.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
 import SettingsIcon from '@dimensiondev/assets/setting.svg';
 import { PageRoute } from '@dimensiondev/enums';
@@ -10,6 +11,7 @@ import { compact } from 'lodash-es';
 import { memo } from 'react';
 
 import { OpenFireflyAppButton } from '@/components/OpenFireflyAppButton.js';
+import { DEFAULT_PERPS_MARKET } from '@/components/Perps/marketSelection.js';
 import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
 import { BookmarkMenu } from '@/components/SideBar/BookmarkMenu.js';
 import { ExclusiveEvents } from '@/components/SideBar/ExclusiveEvents.js';
@@ -58,10 +60,10 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                             },
                             FEATURE_FLAGS.perpetuals
                                 ? {
-                                      href: PageRoute.Perpetuals,
+                                      href: `${PageRoute.Perpetuals}/${DEFAULT_PERPS_MARKET}`,
                                       name: <Trans>Perpetuals</Trans>,
                                       icon: PerpetualsIcon,
-                                      selectedIcon: PerpetualsIcon,
+                                      selectedIcon: PerpetualsSelectedIcon,
                                       match: () => pathname.startsWith(PageRoute.Perpetuals),
                                   }
                                 : null,
@@ -106,6 +108,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                         ]).map((item) => {
                             const isSelected = Boolean(item.match?.());
                             const Icon = isSelected ? item.selectedIcon : item.icon;
+                            const isPerpetuals = item.href.startsWith(`${PageRoute.Perpetuals}/`);
 
                             return (
                                 <li
@@ -141,7 +144,19 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                             isSelected={isSelected}
                                             collapsed={collapsed}
                                             menuName={item.name}
-                                            icon={Icon ? <Icon width={20} height={20} /> : <></>}
+                                            icon={
+                                                Icon ? (
+                                                    isPerpetuals ? (
+                                                        <span className="flex size-5 items-center justify-center">
+                                                            <Icon />
+                                                        </span>
+                                                    ) : (
+                                                        <Icon width={20} height={20} />
+                                                    )
+                                                ) : (
+                                                    <></>
+                                                )
+                                            }
                                         />
                                     )}
                                 </li>

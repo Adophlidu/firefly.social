@@ -1,6 +1,6 @@
 'use client';
 
-import EditIcon from '@dimensiondev/assets/edit.svg';
+import EditIcon from '@dimensiondev/assets/edit-2.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
 import type { PerpsIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
 import {
@@ -45,6 +45,23 @@ interface OrderEditState {
     orderId: number;
     field: PerpsOrderEditField;
     value: string;
+}
+
+const visibleScrollbarClassName =
+    '[scrollbar-color:var(--color-third)_var(--color-light-bg)] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-third [&::-webkit-scrollbar-track]:bg-lightBg [&::-webkit-scrollbar]:size-2';
+
+const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
+    month: '2-digit',
+    day: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+});
+
+function formatDateTime(timestamp: number) {
+    return dateTimeFormatter.format(timestamp);
 }
 
 function formatNumber(value?: string | number) {
@@ -201,7 +218,7 @@ function InlineOrderEdit({
 }) {
     return (
         <div
-            className="flex items-center gap-2"
+            className="flex w-full min-w-0 items-center gap-1"
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) onCancel();
             }}
@@ -212,7 +229,7 @@ function InlineOrderEdit({
                 aria-invalid={!isValid}
                 value={value}
                 inputMode="decimal"
-                className="aria-invalid:border-danger h-8 w-24 rounded-md border border-second bg-transparent px-2 text-main outline-none focus:border-highlight"
+                className="aria-invalid:border-danger h-8 min-w-0 flex-1 rounded-md border border-second bg-transparent px-2 text-main outline-none focus:border-highlight"
                 onChange={(event) => onChange(normalizeOpenOrderEditInput(event.target.value))}
                 onKeyDown={(event) => {
                     if (event.key === 'Enter' && canConfirm) onConfirm();
@@ -222,7 +239,7 @@ function InlineOrderEdit({
             <button
                 type="button"
                 disabled={!canConfirm}
-                className="font-semibold text-highlight disabled:opacity-40"
+                className="shrink-0 font-semibold text-highlight disabled:opacity-40"
                 onClick={onConfirm}
             >
                 <Trans>Confirm</Trans>
@@ -285,7 +302,11 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
     );
     const attachedOrderIds = useMemo(() => new Set(orders.flatMap(getOpenOrderChildIds)), [orders]);
     const activeQuery = tab === 'positions' ? accountState : tab === 'orders' ? orderState : fills;
-    const tableContainerClassName = classNames(styles.accountTable, 'no-scrollbar relative overflow-auto');
+    const tableContainerClassName = classNames(
+        styles.accountTable,
+        'relative overflow-auto',
+        visibleScrollbarClassName,
+    );
     const updateOrderActionShadow = useCallback(() => {
         const container = ordersTableContainerRef.current;
         if (!container) return;
@@ -303,7 +324,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
         return () => resizeObserver.disconnect();
     }, [orders.length, tab, updateOrderActionShadow]);
 
-    const orderActionColumnClassName = 'sticky right-0 bg-primaryBottom px-4 text-right';
+    const orderActionColumnClassName = 'sticky right-0 bg-primaryBottom px-2 text-right';
     const orderActionShadow = showOrderActionShadow ? (
         <span
             aria-hidden
@@ -333,39 +354,34 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                         className={tableContainerClassName}
                         onScroll={updateOrderActionShadow}
                     >
-                        <table className="w-full min-w-[1260px] text-left text-[13px]">
+                        <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
                             <thead className="sticky top-0 z-20 h-[41px] border-b border-line bg-primaryBottom text-second">
                                 <tr>
-                                    <th className="min-w-[190px] px-4 font-normal">
+                                    <th className="w-[18%] pl-4 pr-1 font-normal">
                                         <Trans>Date</Trans>
                                     </th>
-                                    <th className="min-w-[130px] font-normal">
+                                    <th className="w-[9%] font-normal">
                                         <Trans>Type</Trans>
                                     </th>
-                                    <th className="min-w-[100px] font-normal">
+                                    <th className="w-[7%] font-normal">
                                         <Trans>Market</Trans>
                                     </th>
-                                    <th className="min-w-[200px] font-normal">
+                                    <th className="w-[17%] font-normal">
                                         <Trans>Size</Trans>
                                     </th>
-                                    <th className="min-w-[100px] font-normal">
+                                    <th className="w-[7%] font-normal">
                                         <Trans>Filled</Trans>
                                     </th>
-                                    <th className="min-w-[120px] font-normal">
+                                    <th className="w-[9%] font-normal">
                                         <Trans>Value</Trans>
                                     </th>
-                                    <th className="min-w-[190px] font-normal">
+                                    <th className="w-[17%] font-normal">
                                         <Trans>Price</Trans>
                                     </th>
-                                    <th className="min-w-[120px] font-normal">
+                                    <th className="w-[7%] font-normal">
                                         <Trans>TP/SL</Trans>
                                     </th>
-                                    <th
-                                        className={classNames(
-                                            orderActionColumnClassName,
-                                            'z-30 w-[100px] min-w-[100px] font-normal',
-                                        )}
-                                    >
+                                    <th className={classNames(orderActionColumnClassName, 'z-30 w-[9%] font-normal')}>
                                         {orderActionShadow}
                                         <button
                                             type="button"
@@ -409,10 +425,10 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                     };
                                     return (
                                         <tr key={order.oid} className="h-[60px] border-b border-line text-sm">
-                                            <td className="whitespace-nowrap px-4">
-                                                {new Date(order.timestamp).toLocaleString()}
+                                            <td className="whitespace-nowrap pl-4 pr-1">
+                                                {formatDateTime(order.timestamp)}
                                             </td>
-                                            <td className="min-w-[130px]">
+                                            <td>
                                                 <span className="block">
                                                     <OrderTypeLabel orderType={order.orderType} />
                                                 </span>
@@ -420,7 +436,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     <OrderDirectionLabel direction={presentation.direction} />
                                                 </span>
                                             </td>
-                                            <td className="min-w-[100px]">
+                                            <td>
                                                 <span
                                                     className={classNames(
                                                         'block font-bold',
@@ -430,7 +446,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     {toPerpsCoinDisplayName(order.coin)}
                                                 </span>
                                             </td>
-                                            <td className="min-w-[200px]">
+                                            <td>
                                                 {presentation.isClosePosition ? (
                                                     <Trans>Close Position</Trans>
                                                 ) : isEditingSize && orderEdit ? (
@@ -486,7 +502,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     `$${formatNumber(String(presentation.value))}`
                                                 )}
                                             </td>
-                                            <td className="min-w-[190px]">
+                                            <td>
                                                 {isEditingPrice && orderEdit ? (
                                                     <InlineOrderEdit
                                                         label={t`New order price`}
@@ -546,12 +562,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     {presentation.stopLoss ? formatNumber(presentation.stopLoss) : '--'}
                                                 </span>
                                             </td>
-                                            <td
-                                                className={classNames(
-                                                    orderActionColumnClassName,
-                                                    'z-20 w-[100px] min-w-[100px]',
-                                                )}
-                                            >
+                                            <td className={classNames(orderActionColumnClassName, 'z-20 w-[9%]')}>
                                                 {orderActionShadow}
                                                 <button
                                                     type="button"
@@ -582,7 +593,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
             {!activeQuery.isLoading && !activeQuery.error && tab === 'positions' ? (
                 positions.length ? (
                     <div className={tableContainerClassName}>
-                        <table className="w-full min-w-[978px] table-fixed text-left text-[13px]">
+                        <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
                             <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
                                 <tr>
                                     <th className="w-[10%] px-4 font-normal">
@@ -612,7 +623,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                     <th className="w-[10%] font-normal">
                                         <Trans>TP/SL</Trans>
                                     </th>
-                                    <th className="sticky right-0 z-30 w-[9%] border-l border-line bg-primaryBottom px-4 text-right font-normal">
+                                    <th className="sticky right-0 z-30 w-[9%] bg-primaryBottom px-4 text-right font-normal">
                                         <button
                                             type="button"
                                             className="text-highlight"
@@ -723,7 +734,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     </button>
                                                 </div>
                                             </td>
-                                            <td className="sticky right-0 z-20 border-l border-line bg-primaryBottom px-4 text-right">
+                                            <td className="sticky right-0 z-20 bg-primaryBottom px-4 text-right">
                                                 <div className="flex flex-col items-end gap-2 text-highlight">
                                                     <button
                                                         type="button"
@@ -757,75 +768,82 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
             ) : null}
             {!activeQuery.isLoading && !activeQuery.error && tab === 'history' ? (
                 tradingHistory.length ? (
-                    <div className={tableContainerClassName}>
-                        <table className="w-full min-w-[978px] table-fixed text-left text-[13px]">
-                            <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
-                                <tr>
-                                    <th className="w-[22%] px-4 font-normal">
-                                        <Trans>Date</Trans>
-                                    </th>
-                                    <th className="w-[11%] font-normal">
-                                        <Trans>Direction</Trans>
-                                    </th>
-                                    <th className="w-[12%] font-normal">
-                                        <Trans>Market</Trans>
-                                    </th>
-                                    <th className="w-[12%] font-normal">
-                                        <Trans>Price</Trans>
-                                    </th>
-                                    <th className="w-[16%] font-normal">
-                                        <Trans>Size</Trans>
-                                    </th>
-                                    <th className="w-[17%] font-normal">
-                                        <Trans>Trade Value</Trans>
-                                    </th>
-                                    <th className="w-[10%] font-normal underline decoration-dotted underline-offset-2">
-                                        <Trans>Closed PNL</Trans>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {tradingHistory.map((fill) => {
-                                    const { tradeValue, closedPnl, closedPnlPercent } =
-                                        buildTradingHistoryFinancials(fill);
-                                    const isBuy = fill.side === 'B';
-                                    const directionClassName = isBuy ? 'text-success' : 'text-danger';
-                                    return (
-                                        <tr
-                                            key={`${fill.tid}-${fill.time}`}
-                                            className="h-[60px] border-b border-line text-sm leading-[18px] text-main"
-                                        >
-                                            <td className="px-4">{new Date(fill.time).toLocaleString()}</td>
-                                            <td className={directionClassName}>
-                                                <FillDirectionLabel direction={fill.dir} />
-                                            </td>
-                                            <td className={classNames('font-bold', directionClassName)}>
-                                                {toPerpsCoinDisplayName(fill.coin)}
-                                            </td>
-                                            <td>{formatNumber(fill.px)}</td>
-                                            <td>
-                                                {formatSize(fill.sz)} {toPerpsCoinDisplayName(fill.coin)}
-                                            </td>
-                                            <td>{tradeValue.toFormat(2)} USDC</td>
-                                            <td
-                                                className={
-                                                    closedPnl.isPositive()
-                                                        ? 'text-success'
-                                                        : closedPnl.isNegative()
-                                                          ? 'text-danger'
-                                                          : 'text-main'
-                                                }
+                    <div className={classNames('overflow-x-auto', visibleScrollbarClassName)}>
+                        <div
+                            className={classNames(
+                                styles.accountTable,
+                                'no-scrollbar min-w-[860px] overflow-y-auto overflow-x-hidden',
+                            )}
+                        >
+                            <table className="w-full table-fixed text-left text-[13px]">
+                                <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
+                                    <tr>
+                                        <th className="w-[21%] px-4 font-normal">
+                                            <Trans>Date</Trans>
+                                        </th>
+                                        <th className="w-[13%] font-normal">
+                                            <Trans>Direction</Trans>
+                                        </th>
+                                        <th className="w-[8%] font-normal">
+                                            <Trans>Market</Trans>
+                                        </th>
+                                        <th className="w-[11%] font-normal">
+                                            <Trans>Price</Trans>
+                                        </th>
+                                        <th className="w-[17%] font-normal">
+                                            <Trans>Size</Trans>
+                                        </th>
+                                        <th className="w-[19%] font-normal">
+                                            <Trans>Trade Value</Trans>
+                                        </th>
+                                        <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
+                                            <Trans>Closed PNL</Trans>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {tradingHistory.map((fill) => {
+                                        const { tradeValue, closedPnl, closedPnlPercent } =
+                                            buildTradingHistoryFinancials(fill);
+                                        const isBuy = fill.side === 'B';
+                                        const directionClassName = isBuy ? 'text-success' : 'text-danger';
+                                        return (
+                                            <tr
+                                                key={`${fill.tid}-${fill.time}`}
+                                                className="h-[60px] border-b border-line text-sm leading-[18px] text-main"
                                             >
-                                                <span className="block">{formatSignedUsd(closedPnl)}</span>
-                                                <span className="mt-1 block">
-                                                    {formatSignedPercent(closedPnlPercent)}
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
+                                                <td className="whitespace-nowrap px-4">{formatDateTime(fill.time)}</td>
+                                                <td className={directionClassName}>
+                                                    <FillDirectionLabel direction={fill.dir} />
+                                                </td>
+                                                <td className={classNames('font-bold', directionClassName)}>
+                                                    {toPerpsCoinDisplayName(fill.coin)}
+                                                </td>
+                                                <td>{formatNumber(fill.px)}</td>
+                                                <td>
+                                                    {formatSize(fill.sz)} {toPerpsCoinDisplayName(fill.coin)}
+                                                </td>
+                                                <td>{tradeValue.toFormat(2)} USDC</td>
+                                                <td
+                                                    className={
+                                                        closedPnl.isPositive()
+                                                            ? 'text-success'
+                                                            : closedPnl.isNegative()
+                                                              ? 'text-danger'
+                                                              : 'text-main'
+                                                    }
+                                                >
+                                                    <span className="block">{formatSignedUsd(closedPnl)}</span>
+                                                    <span className="mt-1 block">
+                                                        {formatSignedPercent(closedPnlPercent)}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 ) : (
                     <EmptyState>

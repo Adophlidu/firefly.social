@@ -21,7 +21,7 @@ import { useConnectors, useWalletClient } from 'wagmi';
 
 import { formatPerpsUsd } from '@/components/Perps/formatPerpsHomeBalance.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
-import { toPerpsCoinDisplayName, toPerpsMarketDisplayName } from '@/components/Perps/perpsCoin.js';
+import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { resolvePerpsPriceInput } from '@/components/Perps/resolvePerpsPriceInput.js';
 import { usePerpsAccountValueStream } from '@/components/Perps/usePerpsAccountValueStream.js';
@@ -29,11 +29,13 @@ import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '@/components/ui/drawer.js';
 import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
-import { publishCurrentPerpsMutation } from '@/helpers/perpsMutation.js';
+import { subscribeToPerpsFavoriteChanges } from '@/helpers/perpsFavoriteSync.js';
+import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '@/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '@/hooks/useGeoblock.js';
 import { cn } from '@/lib/utils.js';
+import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
 
 interface Props {
     coin: string;
@@ -84,6 +86,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const [reduceOnly, setReduceOnly] = useState(false);
     const [hasTpSl, setHasTpSl] = useState(false);
     const [sheet, setSheet] = useState<Sheet>(null);
+    const [isFavorite, setIsFavorite] = useState(favorite);
     const handleClose = () => navigate({ to: '/perps', replace: true });
 
     useEffect(() => {
@@ -93,6 +96,19 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     useEffect(() => {
         setOrderType(initialOrderType);
     }, [initialOrderType]);
+
+    useEffect(() => {
+        setIsFavorite(favorite);
+    }, [favorite]);
+
+    useEffect(
+        () =>
+            subscribeToPerpsFavoriteChanges(({ favorite: nextFavorite, name }) => {
+                if (name.toLowerCase() !== toRawPerpsCoin(coin).toLowerCase()) return;
+                setIsFavorite(nextFavorite);
+            }),
+        [coin],
+    );
 
     const markPrice = coinInfo?.assetCtx?.markPx ?? activeAssetData?.markPx;
     const midPrice = coinInfo?.assetCtx?.midPx ?? markPrice;
@@ -199,6 +215,30 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     <Trans>Failed to update position settings.</Trans>
                 ),
                 rawMessage ? { description: rawMessage } : undefined,
+            );
+        },
+    });
+
+    const favoriteMutation = useMutation({
+        mutationFn: async (nextFavorite: boolean) => {
+            const name = toRawPerpsCoin(coin);
+            const endpoint = getFireflyEndpoint();
+            if (nextFavorite) await endpoint.createPerpsFavorite(name);
+            else await endpoint.removePerpsFavorite(name);
+            return { favorite: nextFavorite, name };
+        },
+        onMutate(nextFavorite) {
+            const previousFavorite = isFavorite;
+            setIsFavorite(nextFavorite);
+            return { previousFavorite };
+        },
+        onSuccess({ favorite: nextFavorite, name }) {
+            void publishPerpsFavoriteChanged(name, nextFavorite).catch(() => {});
+        },
+        onError(_error, _nextFavorite, context) {
+            setIsFavorite(context?.previousFavorite ?? favorite);
+            toast.error(
+                isFavorite ? <Trans>Failed to remove favorite.</Trans> : <Trans>Failed to add favorite.</Trans>,
             );
         },
     });
@@ -349,12 +389,19 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-primaryBottom text-main">
             <header className="flex shrink-0 items-start gap-4 p-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <span
+                    <button
+                        type="button"
                         aria-label="Favorite market"
-                        className={cn('flex size-[30px] items-center justify-center', favorite && 'text-warn')}
+                        aria-pressed={isFavorite}
+                        disabled={favoriteMutation.isPending}
+                        className={cn(
+                            'flex size-[30px] items-center justify-center disabled:cursor-not-allowed disabled:opacity-50',
+                            isFavorite && 'text-warn',
+                        )}
+                        onClick={() => favoriteMutation.mutate(!isFavorite)}
                     >
-                        <Star className="size-[30px] stroke-[1.5]" fill={favorite ? 'currentColor' : 'none'} />
-                    </span>
+                        <Star className="size-[30px] stroke-[1.5]" fill={isFavorite ? 'currentColor' : 'none'} />
+                    </button>
                     <div className="flex h-10 flex-col justify-center">
                         <div className="flex h-5 items-center gap-0.5">
                             <h1 className="text-lg font-semibold leading-none">{toPerpsMarketDisplayName(rawCoin)}</h1>

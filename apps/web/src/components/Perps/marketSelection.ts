@@ -50,11 +50,21 @@ export function resolvePerpsMarketIconUrl(coin: string) {
     return `https://app.hyperliquid.xyz/coins/${encodeURIComponent(toRawPerpsMarketName(coin))}.svg`;
 }
 
+export function decodePerpsMarketRouteParam(coin: string): string | null {
+    try {
+        return decodeURIComponent(coin);
+    } catch {
+        return null;
+    }
+}
+
 export function parsePerpsMarketFromUrl(url: URL): string {
-    return url.searchParams.get('coin') || DEFAULT_PERPS_MARKET;
+    const match = url.pathname.match(/\/perpetuals\/([^/]+)\/?$/);
+    if (!match) return DEFAULT_PERPS_MARKET;
+
+    return decodePerpsMarketRouteParam(match[1]) ?? DEFAULT_PERPS_MARKET;
 }
 
 export function toPerpsMarketUrl(locale: string, coin: string): string {
-    const params = new URLSearchParams({ coin });
-    return `/${locale}/perpetuals?${params.toString()}`;
+    return `/${locale}/perpetuals/${encodeURIComponent(coin)}`;
 }

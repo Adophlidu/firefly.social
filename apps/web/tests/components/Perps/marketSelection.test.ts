@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    decodePerpsMarketRouteParam,
     DEFAULT_PERPS_MARKET,
     filterAndOrderPerpsMarkets,
     parsePerpsMarketFromUrl,
@@ -81,7 +82,19 @@ describe('Perpetuals market selection contract', () => {
     it('round-trips the selected coin through a locale-aware URL', () => {
         const url = toPerpsMarketUrl('ja', 'ETH-USDC');
 
-        expect(url.startsWith('/ja/perpetuals')).toBe(true); // ASSERTION (frozen)
+        expect(url).toBe('/ja/perpetuals/ETH-USDC'); // ASSERTION (frozen)
         expect(parsePerpsMarketFromUrl(new URL(url, 'https://firefly.social'))).toBe('ETH-USDC'); // ASSERTION (frozen)
+    });
+
+    it('encodes HIP-3 market names in the route', () => {
+        const url = toPerpsMarketUrl('en', 'xyz:TSLA-USDC');
+
+        expect(url).toBe('/en/perpetuals/xyz%3ATSLA-USDC'); // ASSERTION (frozen)
+        expect(parsePerpsMarketFromUrl(new URL(url, 'https://firefly.social'))).toBe('xyz:TSLA-USDC'); // ASSERTION (frozen)
+    });
+
+    it('decodes encoded dynamic route parameters before querying market data', () => {
+        expect(decodePerpsMarketRouteParam('xyz%3ATSLA-USDC')).toBe('xyz:TSLA-USDC'); // ASSERTION (frozen)
+        expect(decodePerpsMarketRouteParam('xyz:TSLA-USDC')).toBe('xyz:TSLA-USDC'); // ASSERTION (frozen)
     });
 });

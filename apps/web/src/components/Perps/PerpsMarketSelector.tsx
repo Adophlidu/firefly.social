@@ -2,6 +2,12 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import {
+    decodePerpsFavoriteChanged,
+    IframeBridgeMethod,
+    iframeBridgeProvider,
+    type PerpsFavoriteChanged,
+} from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -13,7 +19,6 @@ import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,
     resolvePerpsMarketIconUrl,
-    toDisplayPerpsMarketName,
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toRawPerpsMarketName,
@@ -21,6 +26,7 @@ import {
 import { PerpsFavoriteButton } from '@/components/Perps/PerpsFavoriteButton.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { TokenIcon } from '@/components/TokenIcon.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
 import { getPerpsCategories } from '@/providers/firefly/perps/getPerpsCategories.js';
@@ -31,6 +37,7 @@ import {
     type PerpsFavorite,
     removePerpsFavorite,
 } from '@/providers/firefly/perps/perpsFavorites.js';
+import { useGlobalState } from '@/store/useGlobalStore.js';
 import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
 
 interface PerpsMarketItem {
@@ -82,6 +89,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     onSelectedFavoriteChange,
 }: Props) {
     const queryClient = useQueryClient();
+    const subscribeToWalletEvents = useGlobalState.use.subscribeToWalletEvents();
     const currentProfileSession = useFireflyProfileStore.use.currentProfileSession();
     const profileId = currentProfileSession?.profileId;
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
@@ -104,6 +112,23 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         enabled: Boolean(profileId),
         staleTime: 5 * 60 * 1000,
     });
+    useEffect(
+        () =>
+            subscribeToWalletEvents('PERPS_FAVORITE_CHANGED', (data) => {
+                const decoded = decodePerpsFavoriteChanged(data);
+                if (!decoded.ok) return;
+                const { favorite, name } = decoded.value;
+                queryClient.setQueryData<PerpsFavorite[]>(favoritesQueryKey, (current = []) =>
+                    favorite
+                        ? current.some((item) => item.name.toLowerCase() === name.toLowerCase())
+                            ? current
+                            : [...current, { name }]
+                        : current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
+                );
+                void queryClient.invalidateQueries({ queryKey: favoritesQueryKey });
+            }),
+        [favoritesQueryKey, queryClient, subscribeToWalletEvents],
+    );
 
     const categories = useMemo(
         () => [
@@ -156,6 +181,18 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         onError: (error, { favorite }, context) => {
             queryClient.setQueryData(favoritesQueryKey, context?.previous);
             enqueueMessageFromError(error, favorite ? t`Failed to remove favorite` : t`Failed to add favorite`);
+        },
+        onSuccess: (_data, { favorite, name }) => {
+            const data = {
+                type: 'PERPS_FAVORITE_CHANGED',
+                name,
+                favorite: !favorite,
+            } satisfies PerpsFavoriteChanged;
+            void iframeBridgeProvider.request(
+                IframeBridgeMethod.FIREFLY_WALLET_NOTIFY,
+                { type: data.type, data },
+                { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+            );
         },
         onSettled: () => queryClient.invalidateQueries({ queryKey: favoritesQueryKey }),
     });
@@ -303,7 +340,6 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                             const funding = Number(market.fundingRate);
                                             const coinDisplayName = toPerpsCoinDisplayName(market.coin);
                                             const marketDisplayName = toPerpsMarketDisplayName(market.coin);
-                                            const fullMarketDisplayName = toDisplayPerpsMarketName(market.coin);
                                             return (
                                                 <div
                                                     key={market.coin}
@@ -349,9 +385,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                             size={18}
                                                             className="shrink-0 rounded-full bg-white"
                                                         />
-                                                        <span className="truncate text-main">
-                                                            {fullMarketDisplayName}
-                                                        </span>
+                                                        <span className="truncate text-main">{marketDisplayName}</span>
                                                         <span className="flex h-5 items-center rounded bg-success/10 px-1 text-xs font-medium leading-[14px] text-success">
                                                             {market.maxLeverage ? `${market.maxLeverage}x` : '--'}
                                                         </span>
