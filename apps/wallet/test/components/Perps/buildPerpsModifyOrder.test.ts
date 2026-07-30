@@ -58,6 +58,28 @@ describe('buildPerpsModifyOrder', () => {
         ).toThrow('Enter a valid order price.');
     });
 
+    it('rejects a replacement order below the minimum order value', () => {
+        const order = { ...limitOrder, limitPx: '100', sz: '0.2', origSz: '0.2' };
+
+        expect(() => buildPerpsModifyOrder({ order, asset: 1, szDecimals: 4, field: 'size', value: '0.0999' })).toThrow(
+            'Minimum order value is 10 USDC.',
+        );
+        expect(() => buildPerpsModifyOrder({ order, asset: 1, szDecimals: 4, field: 'price', value: '49' })).toThrow(
+            'Minimum order value is 10 USDC.',
+        );
+    });
+
+    it('allows a replacement order at the minimum order value', () => {
+        const order = { ...limitOrder, limitPx: '100', sz: '0.2', origSz: '0.2' };
+
+        expect(buildPerpsModifyOrder({ order, asset: 1, szDecimals: 4, field: 'size', value: '0.1' })).toMatchObject({
+            order: { p: '100', s: '0.1' },
+        });
+        expect(buildPerpsModifyOrder({ order, asset: 1, szDecimals: 4, field: 'price', value: '50' })).toMatchObject({
+            order: { p: '50', s: '0.2' },
+        });
+    });
+
     it('preserves trigger order parameters when changing its size', () => {
         const triggerOrder = {
             ...limitOrder,
@@ -107,5 +129,31 @@ describe('buildPerpsModifyOrder', () => {
                 value: '0.01',
             }),
         ).toThrow('Close-position TP/SL size cannot be modified.');
+    });
+
+    it('allows changing the price of a full-position TP/SL order', () => {
+        const positionTpslOrder = {
+            ...limitOrder,
+            side: 'A' as const,
+            limitPx: '1800',
+            sz: '0',
+            origSz: '0',
+            triggerPx: '1809.5',
+            isTrigger: true,
+            isPositionTpsl: true,
+            reduceOnly: true,
+            orderType: 'Stop Limit' as const,
+            tif: null,
+        };
+
+        expect(
+            buildPerpsModifyOrder({
+                order: positionTpslOrder,
+                asset: 1,
+                szDecimals: 4,
+                field: 'price',
+                value: '1810',
+            }),
+        ).toMatchObject({ order: { p: '1810', s: '0' } });
     });
 });

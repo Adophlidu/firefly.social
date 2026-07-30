@@ -6,6 +6,8 @@ import BigNumber from 'bignumber.js';
 
 type OpenOrder = FrontendOpenOrdersResponse[number];
 
+const MIN_HYPERLIQUID_ORDER_VALUE_USD = 10;
+
 interface Options {
     order: OpenOrder;
     asset: number;
@@ -44,14 +46,20 @@ export function buildPerpsModifyOrder({ order, asset, szDecimals, field, value }
             throw new Error('Enter a valid order price.');
         }
     }
+    const price = field === 'price' ? value : order.limitPx;
+    const size = field === 'size' ? value : order.sz;
+    const isFullPositionTpsl = order.isPositionTpsl && new BigNumber(size).isZero();
+    if (!isFullPositionTpsl && new BigNumber(price).multipliedBy(size).lt(MIN_HYPERLIQUID_ORDER_VALUE_USD)) {
+        throw new Error(`Minimum order value is ${MIN_HYPERLIQUID_ORDER_VALUE_USD} USDC.`);
+    }
 
     return {
         oid: order.oid,
         order: {
             a: asset,
             b: order.side === 'B',
-            p: field === 'price' ? value : order.limitPx,
-            s: field === 'size' ? value : order.sz,
+            p: price,
+            s: size,
             r: order.reduceOnly,
             t: resolveOrderType(order),
         },
