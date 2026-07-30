@@ -2,6 +2,7 @@
 
 import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { AsyncStatus, SessionType } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { AuthenticationError, bom, ForbiddenError, runInSafeAsync } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
@@ -51,7 +52,13 @@ const state = createProfileState(
                     return;
                 }
 
-                const nextSession = (await runInSafeAsync(() => getSession())) as TwitterNextSession | null;
+                const nextSession = (await runInSafeAsync(() => getSession(), {
+                    onError: (error) =>
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'useTwitterProfileStore',
+                            op: 'getSession',
+                        }),
+                })) as TwitterNextSession | null;
                 const idFromSession = nextSession?.type === SessionType.Twitter ? nextSession?.user?.id : undefined;
                 const createdAt = dayjs((nextSession?.token.createdAt || 0) * 1000);
                 const isNewLogin =

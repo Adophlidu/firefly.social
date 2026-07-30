@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
 import { isSameProfile } from '@/helpers/isSameProfile.js';
@@ -27,7 +28,13 @@ export async function ensureInternalLensAccountCurrent() {
     let internal = find();
     if (!internal) {
         // Not loaded yet (e.g. fresh rehydrate): auto-login managed accounts (idempotent), then retry.
-        await runInSafeAsync(() => autoLoginLensAccounts());
+        await runInSafeAsync(() => autoLoginLensAccounts(), {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'ensureInternalLensAccountCurrent',
+                    op: 'autoLoginLensAccounts',
+                }),
+        });
         internal = find();
     }
     if (!internal) return; // no managed account available — fall back to current

@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { isGreaterThan } from '@dimensiondev/web3/numbers';
 import { SolanaChainResolver } from '@dimensiondev/web3/resolvers';
@@ -26,7 +27,14 @@ export function useSolanaAvailableBalance(
         staleTime: STALE_TIMES.MINUTE_1,
 
         queryFn: async () => {
-            const nativeBalance = await runInSafeAsync(() => getNativeTokenBalance(account, chainId));
+            const nativeBalance = await runInSafeAsync(() => getNativeTokenBalance(account, chainId), {
+                onError: (error) =>
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'useSolanaAvailableBalance',
+                        op: 'getNativeTokenBalance',
+                        chainId,
+                    }),
+            });
             if (isNativeToken) {
                 const nativeToken = SolanaChainResolver.nativeCurrency(chainId);
                 return {
@@ -39,7 +47,14 @@ export function useSolanaAvailableBalance(
                 };
             }
 
-            const tokenAccount = await runInSafeAsync(() => getSplTokenBalance(address, account, chainId));
+            const tokenAccount = await runInSafeAsync(() => getSplTokenBalance(address, account, chainId), {
+                onError: (error) =>
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'useSolanaAvailableBalance',
+                        op: 'getSplTokenBalance',
+                        chainId,
+                    }),
+            });
             return {
                 balance: tokenAccount?.tokenAmount,
                 nativeBalance,

@@ -1,5 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom, createLookupTableResolver, parseJson } from '@dimensiondev/utils';
 
 import { resolveProfileStorageKeyBySessionType } from '@/helpers/resolveProfileStorageKey.js';
@@ -56,6 +57,12 @@ export function getSessionFromStorage<T extends SessionType>(sessionType: T) {
         const session = SessionFactory.createSession(parsed.data.state.currentProfileSession);
         return session as SessionTypes[typeof sessionType];
     } catch (error) {
+        // A failure here silently logs the user out with no signal — capture it.
+        captureException(ExceptionId.RUNTIME_ERROR, error, {
+            handler: 'getSessionFromStorage',
+            op: 'createSession',
+            sessionType,
+        });
         logger.error(`Failed to create session from storage for type ${sessionType}:`, error);
         return null;
     }
@@ -81,6 +88,11 @@ export function getSessionsFromStorage<T extends SessionType>(sessionType: T) {
             SessionTypes[typeof sessionType]
         >;
     } catch (error) {
+        captureException(ExceptionId.RUNTIME_ERROR, error, {
+            handler: 'getSessionsFromStorage',
+            op: 'createSessions',
+            sessionType,
+        });
         logger.error(`Failed to create sessions from storage for type ${sessionType}:`, error);
         return [];
     }

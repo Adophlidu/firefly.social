@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import {
     ConnectionController as CoreConnectionController,
@@ -24,7 +25,13 @@ async function reconnectPrivyWalletInternal() {
         const privyConnector = connectors.find((c) => c.id === PRIVY_CONNECTOR_ID);
         const evmConnector = privyConnector?.connectors?.find((c) => c.chain === 'eip155');
         if (evmConnector) {
-            await runInSafeAsync(() => CoreConnectionController.connectExternal(evmConnector, 'eip155'));
+            await runInSafeAsync(() => CoreConnectionController.connectExternal(evmConnector, 'eip155'), {
+                onError: (error) =>
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'reconnectPrivyWallet',
+                        op: 'connectExternalEvm',
+                    }),
+            });
             logger.info('[privy] reconnect privy evm wallet successful');
         }
     }
@@ -46,6 +53,7 @@ export async function reconnectPrivyWallet() {
         try {
             await reconnectPrivyWalletInternal();
         } catch (error) {
+            captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'reconnectPrivyWallet' });
             logger.error('[privy] reconnect privy wallet failed', error);
         } finally {
             reconnectPrivyWalletTask = null;

@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { leftShift, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
@@ -33,7 +34,14 @@ export function useNativeTokenGasReserve(
                 const gasCostWei = gasPrice * EVM_GAS_LIMIT;
                 const inTokenUnits = leftShift(gasCostWei.toString(), token.decimals);
                 return toFixed(multipliedBy(inTokenUnits, GAS_BUFFER), token.decimals);
-            } catch {
+            } catch (error) {
+                // Returning '0' hides the gas reserve in the swap UI, which can mislead
+                // users into swaps that then fail — surface why estimation failed.
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'useNativeTokenGasReserve',
+                    op: 'estimateFeesPerGas',
+                    chainId: chainId ?? 0,
+                });
                 return '0';
             }
         },

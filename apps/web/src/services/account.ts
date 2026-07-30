@@ -1,6 +1,7 @@
 import { NEXT_AUTH_SOURCES, SORTED_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafe, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { compact, first } from 'lodash-es';
@@ -329,19 +330,28 @@ export async function addAccount(account: Account, options?: AccountOptions) {
     }
 
     // report farcaster signer
-    runInSafeAsync(async () => {
-        if (
-            !skipReportFarcasterSigner &&
-            fireflySessionHolder.session &&
-            account.session.type === SessionType.Farcaster
-        ) {
-            logger.warn('[addAccount] report farcaster signer');
-            reportFarcasterSigner(account.session as FireflySession);
-        }
-    });
+    runInSafeAsync(
+        async () => {
+            if (
+                !skipReportFarcasterSigner &&
+                fireflySessionHolder.session &&
+                account.session.type === SessionType.Farcaster
+            ) {
+                logger.warn('[addAccount] report farcaster signer');
+                reportFarcasterSigner(account.session as FireflySession);
+            }
+        },
+        {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'account', op: 'reportFarcasterSigner' }),
+        },
+    );
 
     if (account.profile.profileSource === Source.Lens && bindLensManager && setAsCurrent && belongsTo) {
-        await runInSafeAsync(() => setPrivyAsLensManager(account));
+        await runInSafeAsync(() => setPrivyAsLensManager(account), {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'account', op: 'setPrivyAsLensManager' }),
+        });
     }
 
     captureAccountLoginEvent(account);
@@ -357,11 +367,19 @@ export async function addAccount(account: Account, options?: AccountOptions) {
             const fireflyAccountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
             if (!fireflyAccountId) return;
 
-            const newLensAccounts = await runInSafeAsync(() =>
-                autoLoginLensAccountsInSignup({
-                    fireflyAccountId: fireflyAccountId.toString(),
-                    forceUseCache: true,
-                }),
+            const newLensAccounts = await runInSafeAsync(
+                () =>
+                    autoLoginLensAccountsInSignup({
+                        fireflyAccountId: fireflyAccountId.toString(),
+                        forceUseCache: true,
+                    }),
+                {
+                    onError: (error) =>
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'account',
+                            op: 'autoLoginLensAccountsInSignup',
+                        }),
+                },
             );
             if (newLensAccounts?.length) {
                 updateLensAccounts(newLensAccounts);
@@ -440,13 +458,22 @@ export async function addAccounts(fireflySession: FireflySession, accounts: Acco
 
     // report farcaster signer
     if (!skipReportFarcasterSigner) {
-        runInSafeAsync(async () => {
-            for (const account of accounts) {
-                if (fireflySessionHolder.session && account.session.type === SessionType.Farcaster) {
-                    await reportFarcasterSigner(account.session as FireflySession);
+        runInSafeAsync(
+            async () => {
+                for (const account of accounts) {
+                    if (fireflySessionHolder.session && account.session.type === SessionType.Farcaster) {
+                        await reportFarcasterSigner(account.session as FireflySession);
+                    }
                 }
-            }
-        });
+            },
+            {
+                onError: (error) =>
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'account',
+                        op: 'reportFarcasterSigner',
+                    }),
+            },
+        );
     }
 
     accounts.forEach((account) => {
@@ -501,7 +528,13 @@ export async function switchAccount(
             } catch (error) {
                 if (prevSession) {
                     twitterSessionHolder.resumeSession(prevSession);
-                    await runInSafeAsync(() => TwitterAuthProvider.login());
+                    await runInSafeAsync(() => TwitterAuthProvider.login(), {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'account',
+                                op: 'twitterLoginRetry',
+                            }),
+                    });
                 }
 
                 throw error;
@@ -533,7 +566,10 @@ export async function switchAccount(
     }
 
     if (profileSource === Source.Lens && bindLensManager) {
-        await runInSafeAsync(() => setPrivyAsLensManager(account));
+        await runInSafeAsync(() => setPrivyAsLensManager(account), {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'account', op: 'setPrivyAsLensManager' }),
+        });
     }
     // only refresh current profile, because session has been updated
     await runInSafeAsync(() => getProfileState(profileSource)?.refreshCurrentAccount(false));

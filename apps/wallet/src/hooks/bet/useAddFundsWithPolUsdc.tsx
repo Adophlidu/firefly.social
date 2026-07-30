@@ -1,4 +1,5 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -85,7 +86,13 @@ export function useAddFundsWithPolUsdc({ depositToken, polymarketAddress, amount
                     account: embeddedAddress as Address,
                 });
                 gas = (estimated * 120n) / 100n;
-            } catch {
+            } catch (error) {
+                // gas=undefined skips the insufficient-gas guard below — surface the cause.
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'useAddFundsWithPolUsdc',
+                    op: 'estimateContractGas',
+                    chainId: depositToken.chainId,
+                });
                 gas = undefined;
             }
 

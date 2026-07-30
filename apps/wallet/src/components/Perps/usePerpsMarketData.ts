@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import {
     buildCoinInfo,
     createStreamFreshness,
@@ -66,7 +67,16 @@ export function usePerpsMarketData(coin: string, address?: string) {
                     [staticPart.dex, assetContexts],
                 ]);
             })
-            .catch(() => undefined);
+            .catch((error) => {
+                // Aborted by the effect cleanup on coin/dex change — not a real failure.
+                if (abortController.signal.aborted) return;
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'usePerpsMarketData',
+                    op: 'metaAndAssetCtxs',
+                    // staticPart is already in this effect's deps (unlike `coin`).
+                    coin: staticPart.meta.name,
+                });
+            });
 
         return () => abortController.abort();
     }, [client, staticPart]);
@@ -85,7 +95,18 @@ export function usePerpsMarketData(coin: string, address?: string) {
             .then((event) => {
                 if (!disposed) setActiveAssetData(event as ActiveAssetData);
             })
-            .catch(() => undefined);
+            .catch((error) => {
+                // Teardown on address/coin change — not a real failure (mirrors the
+                // abortController guard in the metaAndAssetCtxs effect above).
+                if (disposed) return;
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'usePerpsMarketData',
+                    op: 'activeAssetData',
+                    // staticPart is already in this effect's deps (unlike `coin`).
+                    coin: staticPart.meta.name,
+                    address: address ?? 'unknown',
+                });
+            });
         void client.subscriptions
             .activeAssetData(params, (event) => {
                 if (!disposed) setActiveAssetData(event as ActiveAssetData);

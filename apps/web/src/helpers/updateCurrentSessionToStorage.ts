@@ -1,4 +1,5 @@
 import type { ProfileSource } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom, parseJson } from '@dimensiondev/utils';
 import type { z } from 'zod';
 
@@ -46,6 +47,7 @@ export function updateCurrentSessionToStorage(source: ProfileSource, session: Se
     try {
         updateProfileStorage(source, session);
     } catch (error) {
+        captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'updateCurrentSessionToStorage' });
         logger.error('Failed to update current session to storage', error);
     }
 }

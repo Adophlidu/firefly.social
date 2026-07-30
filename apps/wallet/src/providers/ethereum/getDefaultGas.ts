@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { multipliedBy, toFixed, ZERO } from '@dimensiondev/web3/numbers';
 import { getTokenAbiForWagmi, isNativeTokenDebank, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
@@ -71,7 +72,14 @@ export async function getDefaultGas(config: Config, { token, to, amount }: GetDe
         (isNative
             ? estimateGasForNativeToken(config, to, parameters, amount)
             : estimateGasForErc20Token(config, to, parameters, amount)
-        ).catch(() => defaultGasLimit),
+        ).catch((error) => {
+            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                handler: 'getDefaultGas',
+                op: 'estimateGas',
+                chainId: token.chainId,
+            });
+            return defaultGasLimit;
+        }),
     ]);
     const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = feeData;
 

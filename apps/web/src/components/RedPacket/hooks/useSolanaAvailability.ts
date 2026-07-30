@@ -1,5 +1,6 @@
 import { BN, web3 } from '@coral-xyz/anchor';
 import { NetworkType } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { minus } from '@dimensiondev/web3/numbers';
 import { useQuery } from '@tanstack/react-query';
 
@@ -44,6 +45,17 @@ export function useSolanaAvailability(payload: RedPacketJSONPayload, options?: {
                     hasShares: redPacket.claimedNumber < redPacket.totalNumber,
                 };
             } catch (error) {
+                // "Account does not exist" means the red packet simply isn't on-chain
+                // yet (expected during create/refund flows) — anything else is a real
+                // failure that currently vanishes because this queryFn never throws.
+                const isNotPresent =
+                    error instanceof Error && error.message.includes('Account does not exist or has no data');
+                if (!isNotPresent) {
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'useSolanaAvailability',
+                        rpid: payload.rpid,
+                    });
+                }
                 return {
                     balance: '0',
                     total: '0',
@@ -54,8 +66,7 @@ export function useSolanaAvailability(payload: RedPacketJSONPayload, options?: {
                     publicKey: '',
                     isClaimed: false,
                     hasShares: false,
-                    isRefunded:
-                        error instanceof Error && error.message.includes('Account does not exist or has no data'),
+                    isRefunded: isNotPresent,
                 };
             }
         },

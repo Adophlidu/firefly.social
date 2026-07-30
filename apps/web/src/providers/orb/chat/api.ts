@@ -1,4 +1,5 @@
 import { SessionType, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 
 import { FetchError } from '@/constants/error.js';
 import { fetchJson } from '@/helpers/fetchJson.js';
@@ -111,7 +112,8 @@ async function refreshActiveLensSession(account: string): Promise<LensSession | 
         const refreshed = await refreshLensSession(getActiveLensSession(account));
         updateCurrentSessionToStorage(Source.Lens, refreshed);
         return refreshed;
-    } catch {
+    } catch (error) {
+        captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'orb.refreshActiveLensSession' });
         return null;
     }
 }

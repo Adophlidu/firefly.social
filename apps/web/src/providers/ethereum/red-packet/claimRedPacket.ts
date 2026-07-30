@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { EthChainResolver } from '@dimensiondev/web3/resolvers';
@@ -27,23 +28,34 @@ export async function claimRedPacket(context: ClaimRedPacketContext) {
     const globalChainId = getChainId(wagmiConfig);
     if (globalChainId !== chainId) await switchChain(wagmiConfig, { chainId });
 
-    const claimWithSponsorHash = await runInSafeAsync(async () => {
-        const [me, sponsorable] = await Promise.all([
-            getCurrentClaimProfile(source),
-            checkGasFreeStatus(chainId, account),
-        ]);
-        if (!sponsorable || !me?.profileId) return;
-        return claimForGasFree(rpid, account, {
-            needLensAndFarcasterHandle: true,
-            platform: resolveRedPacketPlatformType(source),
-            profileId: me.profileId,
-            handle: me.handle,
-            lensToken: me.lensToken,
-            farcasterMessage: me.farcasterMessage as Hex,
-            farcasterSigner: me.farcasterSigner as Hex,
-            farcasterSignature: me.farcasterSignature as Hex,
-        });
-    });
+    const claimWithSponsorHash = await runInSafeAsync(
+        async () => {
+            const [me, sponsorable] = await Promise.all([
+                getCurrentClaimProfile(source),
+                checkGasFreeStatus(chainId, account),
+            ]);
+            if (!sponsorable || !me?.profileId) return;
+            return claimForGasFree(rpid, account, {
+                needLensAndFarcasterHandle: true,
+                platform: resolveRedPacketPlatformType(source),
+                profileId: me.profileId,
+                handle: me.handle,
+                lensToken: me.lensToken,
+                farcasterMessage: me.farcasterMessage as Hex,
+                farcasterSigner: me.farcasterSigner as Hex,
+                farcasterSignature: me.farcasterSignature as Hex,
+            });
+        },
+        {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'claimRedPacket',
+                    op: 'claimForGasFree',
+                    rpid,
+                    chainId,
+                }),
+        },
+    );
     if (claimWithSponsorHash) return claimWithSponsorHash;
     const signed = await signClaimMessage(context);
 

@@ -1,4 +1,5 @@
 import { SessionType, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { isServer } from '@tanstack/react-query';
 
 import { PUBLIC_SERVICE_URL } from '@/constants/bsky.js';
@@ -77,6 +78,12 @@ export class SessionManager {
                 throw err;
             }
 
+            // Non-expiry refresh failures currently vanish; capture so we know why
+            // Bsky fetches silently fall back to the stale/expired response.
+            captureException(ExceptionId.RUNTIME_ERROR, err, {
+                handler: 'BskySessionManager',
+                op: 'refreshSession',
+            });
             return initialRes;
         }
 

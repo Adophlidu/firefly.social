@@ -1,6 +1,7 @@
 import { FIREFLY_ROOT_URL_DEV } from '@dimensiondev/constants/static';
 import { NODE_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import crypto from 'crypto';
 
 import { logger } from '@/libs/Logger.js';
@@ -36,6 +37,8 @@ export function encryptPassword(password: string, accountId: string) {
         const encrypted = encryptAes256(password, key, iv);
         return iv + ':' + encrypted;
     } catch (error) {
+        // Don't tag accountId — it's the AES key salt.
+        captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'encryptPassword' });
         if (envs.shared.NODE_ENV === NODE_ENV.Development) logger.error('Encryption failed:', error);
         return null;
     }
@@ -49,6 +52,7 @@ export function decryptPassword(encryptedData: string, accountId: string): strin
         const key = crypto.createHash('sha256').update(accountId).digest('hex');
         return decryptAes256(encrypted, key, iv);
     } catch (error) {
+        captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'decryptPassword' });
         if (envs.shared.NODE_ENV === NODE_ENV.Development) logger.error('Decryption failed:', error);
         return null;
     }

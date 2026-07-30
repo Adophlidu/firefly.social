@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
 import { FireflyResponseCode } from '@/constants/responseCode.js';
@@ -15,7 +16,13 @@ import { useTokenPasswordStore } from '@/store/useTokenPasswordStore.js';
 
 export async function reLoginLensCurrentAccountWithPrivy(account: Account) {
     try {
-        const result = await runInSafeAsync(() => autoLoginWithPrivy(account.profile.profileId));
+        const result = await runInSafeAsync(() => autoLoginWithPrivy(account.profile.profileId), {
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'reLoginLensCurrentAccountWithPrivy',
+                    op: 'autoLoginWithPrivy',
+                }),
+        });
         const accountByPrivy = result?.account;
         if (accountByPrivy && isSameAccount(account, accountByPrivy)) {
             useLensProfileStore.getState().updateCurrentAccount(accountByPrivy);
@@ -37,6 +44,7 @@ export async function reLoginLensCurrentAccountWithPrivy(account: Account) {
             });
         }
     } catch (error) {
+        captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'reLoginLensCurrentAccountWithPrivy' });
         logger.error('reLoginLensCurrentAccountWithPrivy failed', error);
 
         // On error, just re-use the existing session

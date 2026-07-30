@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { delay, runInSafeAsync } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
@@ -34,8 +35,15 @@ export async function signMessageWithPrivy(message: string, encoding = 'utf-8') 
 
         return resolveFireflyResponseData(response);
     } catch (error) {
-        const signature = await runInSafeAsync(() =>
-            Promise.race([signMessageWithNativePrivy(message), delay(1000 * 30)]),
+        const signature = await runInSafeAsync(
+            () => Promise.race([signMessageWithNativePrivy(message), delay(1000 * 30)]),
+            {
+                onError: (error) =>
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'signMessageWithPrivy',
+                        op: 'nativePrivyFallback',
+                    }),
+            },
         );
         if (signature) {
             return { signature, encoding };

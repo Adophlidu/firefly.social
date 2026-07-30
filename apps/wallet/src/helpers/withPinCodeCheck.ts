@@ -1,5 +1,6 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { Md5, runInSafeAsync, UserRejectionError } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -19,16 +20,26 @@ async function ensurePinCode(forceRequired = false) {
     // Frontend kill switch: when disabled, never require a PIN code.
     if (envs.external.NEXT_PUBLIC_PIN_CODE !== STATUS.Enabled) return;
 
-    const pinConfig = await runInSafeAsync(() =>
-        queryClient.fetchQuery({
-            ...getSecuritySettingsQuery(),
-            queryFn: async () => {
-                store.set(pinCodeAtom, null); // Clear cached pin code on each check
+    const pinConfig = await runInSafeAsync(
+        () =>
+            queryClient.fetchQuery({
+                ...getSecuritySettingsQuery(),
+                queryFn: async () => {
+                    store.set(pinCodeAtom, null); // Clear cached pin code on each check
 
-                return getFireflyEndpoint().getPinCodeStatus();
-            },
-            staleTime: 1000 * 60 * 5, // 5 minutes
-        }),
+                    return getFireflyEndpoint().getPinCodeStatus();
+                },
+                staleTime: 1000 * 60 * 5, // 5 minutes
+            }),
+        {
+            // A swallowed failure here makes pinConfig undefined → the action proceeds
+            // WITHOUT a PIN check. Surface it so a silently-broken PIN gate is visible.
+            onError: (error) =>
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'withPinCodeCheck',
+                    op: 'getPinCodeStatus',
+                }),
+        },
     );
     if (!pinConfig?.enable && forceRequired) {
         throw new Error(t`A pin code is required to perform this action. Please enable it in your security settings.`);

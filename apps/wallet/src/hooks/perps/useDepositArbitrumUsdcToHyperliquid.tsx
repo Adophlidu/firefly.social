@@ -1,4 +1,5 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -85,7 +86,14 @@ export function useDepositArbitrumUsdcToHyperliquid({ toastId, onSettled }: Opti
                             account: embeddedAddress as Address,
                         });
                         gas = (estimated * 120n) / 100n;
-                    } catch {
+                    } catch (error) {
+                        // gas=undefined skips the insufficient-gas guard below, so the
+                        // deposit can proceed without a balance check — surface the cause.
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'useDepositArbitrumUsdcToHyperliquid',
+                            op: 'estimateContractGas',
+                            chainId: ARBITRUM_CHAIN_ID,
+                        });
                         gas = undefined;
                     }
 

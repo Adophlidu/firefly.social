@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { getBalanceOf, switchEthereumChain, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isGreaterThan, isLessThan, leftShift, minus, multipliedBy, rightShift } from '@dimensiondev/web3/numbers';
 import { getTokenAbiForWagmi, isNativeTokenDebank } from '@dimensiondev/web3/utils';
@@ -74,8 +75,14 @@ export class EthereumTransferProvider implements TransferProvider<number, Addres
                 const { gas } = await getDefaultGas(this.config, options);
                 const available = minus(rawBalance.value.toString(), gas);
                 balance = isLessThan(available, 0) ? '0' : available.toString();
-            } catch {
-                // gas estimation failed, use raw balance without gas deduction
+            } catch (error) {
+                // Gas estimation failed → balance is overstated (no gas deducted), which can
+                // let a send/swap through that then fails on-chain. Surface the cause.
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'Transfer.getAvailableBalance',
+                    op: 'getDefaultGas',
+                    chainId: token.chainId,
+                });
             }
         }
         return leftShift(balance, token.decimals).toString();

@@ -1,5 +1,6 @@
 import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { formatPriceToCents } from '@dimensiondev/utils';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { safe } from '@dimensiondev/web3/numbers';
@@ -96,7 +97,13 @@ async function topUpBetsAccountFromWallet(params: {
             account: fromAddress,
         });
         gas = (estimated * 120n) / 100n;
-    } catch {
+    } catch (error) {
+        // gas=undefined skips the insufficient-gas guard below — surface the cause.
+        captureException(ExceptionId.RUNTIME_ERROR, error, {
+            handler: 'BuyForm',
+            op: 'estimateContractGas',
+            chain: 'polygon',
+        });
         gas = undefined;
     }
 

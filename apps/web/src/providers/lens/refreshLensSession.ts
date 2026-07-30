@@ -1,5 +1,6 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { delay, runInSafeAsync } from '@dimensiondev/utils';
 import { InvariantError } from '@lens-protocol/client';
 import { refresh } from '@lens-protocol/client/actions';
@@ -61,7 +62,13 @@ export async function refreshLensSession(oldSession: LensSession): Promise<LensS
                 (error.message.includes('Invalid JWT format') || error.message.includes('ExpiredSignature')))
         ) {
             // try re-login with privy wallet
-            const result = await runInSafeAsync(() => autoLoginWithPrivy(oldSession.profileId));
+            const result = await runInSafeAsync(() => autoLoginWithPrivy(oldSession.profileId), {
+                onError: (error) =>
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'refreshLensSession',
+                        op: 'autoLoginWithPrivy',
+                    }),
+            });
             if (result) return result.account.session;
 
             const message =

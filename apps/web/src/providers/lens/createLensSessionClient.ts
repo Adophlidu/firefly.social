@@ -1,4 +1,5 @@
 import { SessionType, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { type AccessToken, type IdToken, mainnet, PublicClient, type RefreshToken } from '@lens-protocol/client';
 
 import { SessionExpiredError } from '@/constants/error.js';
@@ -41,7 +42,7 @@ async function uploadMetricsAfterForceRefresh(account: Account) {
     }
 }
 
-async function retryOnAutoRefreshError(error: unknown) {
+async function retryOnAutoRefreshError(_error: unknown) {
     try {
         const lensSession = getSessionFromStorage(SessionType.Lens);
         if (!lensSession) return null;
@@ -71,6 +72,11 @@ async function retryOnAutoRefreshError(error: unknown) {
         if (error instanceof SessionExpiredError) {
             dispatchCustomEvent(EVENT_FIREFLY_SESSION_EXPIRED, {
                 source: Source.Lens,
+            });
+        } else {
+            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                handler: 'createLensSessionClient',
+                op: 'retryOnAutoRefreshError',
             });
         }
 

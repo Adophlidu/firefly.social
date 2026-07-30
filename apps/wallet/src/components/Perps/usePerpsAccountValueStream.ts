@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import type { PerpsClient } from '@dimensiondev/perps-core';
 import { type PerpsAddress, perpsQueryKeys, usePerpsClient } from '@dimensiondev/perps-react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -31,7 +32,14 @@ export function usePerpsAccountValueStream(address: PerpsAddress | undefined) {
                 if (disposed) void value.unsubscribe();
                 else subscription = value;
             })
-            .catch(() => undefined);
+            .catch((error) => {
+                // Stale/empty account value in a leveraged UI is dangerous; capture setup failures.
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'usePerpsAccountValueStream',
+                    op: 'webData2',
+                    address: address ?? 'unknown',
+                });
+            });
 
         return () => {
             disposed = true;

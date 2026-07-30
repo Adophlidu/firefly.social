@@ -1,4 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { EthereumSchemaType } from '@dimensiondev/web3/enums';
@@ -38,27 +39,37 @@ export function useEthereumDefaultGas(context: CreateRedPacketContext, enabled =
 
             const value = toFixed(params.params.token?.schema === EthereumSchemaType.Native ? total : 0);
             const client = createWagmiPublicClient(chainId, resolvePublicRpcUrl(chainId));
-            const result = await runInSafeAsync(async () => {
-                return client.estimateContractGas({
-                    abi: RED_PACKET_ABI,
-                    address: getRedPacketContractAddress(chainId),
-                    functionName: 'create_red_packet',
-                    args: [
-                        params.methodParams.publicKey,
-                        params.methodParams.shares,
-                        params.methodParams.isRandom,
-                        params.methodParams.duration,
-                        params.methodParams.seed,
-                        params.methodParams.message,
-                        params.methodParams.name,
-                        params.methodParams.tokenType,
-                        params.methodParams.tokenAddress,
-                        params.methodParams.total,
-                    ],
-                    value: BigInt(value),
-                    account: account as Address,
-                });
-            });
+            const result = await runInSafeAsync(
+                async () => {
+                    return client.estimateContractGas({
+                        abi: RED_PACKET_ABI,
+                        address: getRedPacketContractAddress(chainId),
+                        functionName: 'create_red_packet',
+                        args: [
+                            params.methodParams.publicKey,
+                            params.methodParams.shares,
+                            params.methodParams.isRandom,
+                            params.methodParams.duration,
+                            params.methodParams.seed,
+                            params.methodParams.message,
+                            params.methodParams.name,
+                            params.methodParams.tokenType,
+                            params.methodParams.tokenAddress,
+                            params.methodParams.total,
+                        ],
+                        value: BigInt(value),
+                        account: account as Address,
+                    });
+                },
+                {
+                    onError: (error) =>
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'useEthereumDefaultGas',
+                            op: 'estimateContractGas',
+                            chainId,
+                        }),
+                },
+            );
 
             return result ? new BigNumber(result.toString()) : ZERO;
         },

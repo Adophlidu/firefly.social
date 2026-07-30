@@ -1,6 +1,7 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { parseJson, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 import { ensureHexPrefix } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -172,6 +173,11 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                         }
                         continue;
                     }
+                    // Unexpected: falls through and reuses a possibly-invalid session.
+                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                        handler: 'metrics',
+                        op: 'ensureLensSessionIsValid',
+                    });
                 }
 
                 const account = {
@@ -182,7 +188,13 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                 profileState.addAccount(account, !currentSession);
                 if (!currentSession) {
                     await lensSessionHolder.resumeSession(session);
-                    await runInSafeAsync(() => setPrivyAsLensManager(account));
+                    await runInSafeAsync(() => setPrivyAsLensManager(account), {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'metrics',
+                                op: 'setPrivyAsLensManager',
+                            }),
+                    });
                 }
 
                 captureAccountLoginEvent(account);
@@ -231,10 +243,18 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                 const session = new TwitterSession(profileId, '', now, now, payload);
 
                 // Validate the token by calling Twitter API with explicit payload headers
-                const meResponse = await runInSafeAsync(() =>
-                    fetchJson<ResponseJson<unknown>>('/api/twitter/me', {
-                        headers: TwitterSession.payloadToHeaders(payload),
-                    }),
+                const meResponse = await runInSafeAsync(
+                    () =>
+                        fetchJson<ResponseJson<unknown>>('/api/twitter/me', {
+                            headers: TwitterSession.payloadToHeaders(payload),
+                        }),
+                    {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'metrics',
+                                op: 'validateTwitterToken',
+                            }),
+                    },
                 );
                 if (!meResponse?.success) {
                     metricIdsToDelete.push(`${SourceInURL.X}:${profileId}`);

@@ -1,3 +1,4 @@
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains';
 import { isSupportedStablecoin, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
@@ -74,7 +75,16 @@ async function executeFreeGasTransaction(params: TryFreeGasParams, privyCodeHash
             tx,
             privy_code_hash: privyCodeHash,
         });
-    } catch {
+    } catch (error) {
+        // Falling back to host signing is intentional, but free-gas submit failures were
+        // entirely invisible — capture them (with chain/txType) for debugging.
+        // (chainId/txType are block-scoped to the try above, so read them off params.)
+        captureException(ExceptionId.RUNTIME_ERROR, error, {
+            handler: 'tryFreeGasTransaction',
+            op: 'submitFreeGasTransaction',
+            chainId: params.chainId,
+            txType: params.txType,
+        });
         return { type: 'fallback' };
     }
 

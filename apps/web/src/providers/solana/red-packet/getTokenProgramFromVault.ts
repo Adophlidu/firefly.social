@@ -1,4 +1,5 @@
 import { web3 } from '@coral-xyz/anchor';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { getAssociatedTokenAddressSync, TOKEN_2022_PROGRAM_ID, TOKEN_PROGRAM_ID } from '@solana/spl-token';
 
 import { requestRPC } from '@/providers/solana/requestRPC.js';
@@ -42,7 +43,15 @@ export async function getTokenProgramFromVault(
                     return programId;
                 }
             }
-        } catch {}
+        } catch (error) {
+            // Vault lookup drives red-packet claiming; a silent failure here makes
+            // claims fail with no signal. Report which program ID probe failed.
+            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                handler: 'getTokenProgramFromVault',
+                chainId,
+                programId: programId.toBase58(),
+            });
+        }
     }
 
     return;

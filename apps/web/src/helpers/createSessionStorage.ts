@@ -1,4 +1,5 @@
 import { AsyncStatus } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { parseJson } from '@dimensiondev/utils';
 import type { z } from 'zod';
 import type { PersistStorage, StorageValue } from 'zustand/middleware';
@@ -80,6 +81,8 @@ export function createSessionStorage(): PersistStorage<SessionState> {
                     },
                 };
             } catch (error) {
+                // Rehydrate failure silently logs the user out — surface it.
+                captureException(ExceptionId.RUNTIME_ERROR, error, { handler: 'createSessionStorage' });
                 return null;
             }
         },
