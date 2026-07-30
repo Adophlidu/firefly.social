@@ -70,7 +70,19 @@ export const Avatar = memo(function Avatar({
     }, [fallbackUrl, preferredSrc, size]);
 
     const resource = useResourceFallback(fallbacks);
-    const imageSrc = resource.src || fallbackUrl;
+    const imageSrc = resource.src;
+
+    // Nothing ever loaded (every candidate failed). Keep the slot's size without
+    // a network request: a CSS circle placeholder. In practice the success cache
+    // means `imageSrc` is the cached default avatar in nearly all cases.
+    if (!imageSrc) {
+        return (
+            <span
+                style={{ height: size, width: size }}
+                className={classNames('max-w-none rounded-full bg-secondary', className)}
+            />
+        );
+    }
 
     return (
         <NextImage

@@ -42,7 +42,7 @@ export const Image = memo(function Image({ onError, onLoad, fallback, fallbackCl
     const isFailed = isStatic ? false : resource.failed || !props.src;
     if (isFailed && fallback === false) return null;
 
-    const displaySrc = isStatic ? props.src : (resource.src ?? fallbackUrl);
+    const displaySrc = isStatic ? props.src : resource.src;
     if (!displaySrc) return null;
 
     return (
