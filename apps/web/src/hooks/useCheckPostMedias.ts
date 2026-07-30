@@ -20,18 +20,18 @@ export function useCheckPostMedias() {
             availableSources.some((source) => !SUPPORTED_VIDEO_SOURCES.includes(source)) &&
             videos.some((x) => x.file)
         ) {
-            enqueueErrorMessage(t`Failed to upload. Video is not supported yet.`);
+            enqueueErrorMessage(t`Failed to upload. Video is not supported yet.`, { noReport: true });
             return true;
         }
 
         if (availableSources.includes(Source.Twitter) && images.some((x) => x.mimeType === FileMimeType.WEBP)) {
-            enqueueErrorMessage(t`Failed to upload. File type is not supported on X.`);
+            enqueueErrorMessage(t`Failed to upload. File type is not supported on X.`, { noReport: true });
             return true;
         }
 
         const maxImageCount = getCurrentPostImageLimits(type, availableSources);
         if (images.length > maxImageCount) {
-            enqueueErrorMessage(t`Failed to upload. More than ${maxImageCount} images.`);
+            enqueueErrorMessage(t`Failed to upload. More than ${maxImageCount} images.`, { noReport: true });
             return true;
         }
 
@@ -41,6 +41,7 @@ export function useCheckPostMedias() {
                 t`Failed to upload on ${resolveSourcesName(
                     availableSources.filter((x) => MAX_FILE_SIZE_PER_VIDEO[x] === videoSizeLimit),
                 )}. Video size exceeds ${formatFileSize(videoSizeLimit)}`,
+                { noReport: true },
             );
             return true;
         }

@@ -111,7 +111,7 @@ export function PostByItem({ source, disabled = false, reason }: PostByItemProps
                 disabled={signInDisabled}
                 onClick={async () => {
                     if (source === Source.Farcaster && images.length > 2) {
-                        enqueueErrorMessage(<Trans>Only up to 2 images can be chosen.</Trans>);
+                        enqueueErrorMessage(<Trans>Only up to 2 images can be chosen.</Trans>, { noReport: true });
                         return;
                     }
 

@@ -16,7 +16,7 @@ export function useUpdateImages() {
             const validFiles = [...files].filter((file) => {
                 const message = isValidPostImage(availableSources, file);
                 if (message) {
-                    enqueueErrorMessage(message);
+                    enqueueErrorMessage(message, { noReport: true });
                     return false;
                 }
                 return true;

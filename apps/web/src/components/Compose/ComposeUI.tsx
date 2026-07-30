@@ -70,7 +70,7 @@ export const ComposeUI = memo(function ComposeUI() {
                 if (!isImageFileType(file.type)) return false;
                 const message = isValidPostImage(availableSources, file);
                 if (message) {
-                    enqueueErrorMessage(message);
+                    enqueueErrorMessage(message, { noReport: true });
                     return false;
                 }
                 return true;

@@ -18,7 +18,8 @@ export function useUpdateVideos() {
             const promises = [...files].map(async (file) => {
                 const message = await isValidPostVideo(availableSources, file);
                 if (message) {
-                    enqueueErrorMessage(message);
+                    // expected user-input validation; don't report to the tracker
+                    enqueueErrorMessage(message, { noReport: true });
                     return null;
                 }
                 return file;
