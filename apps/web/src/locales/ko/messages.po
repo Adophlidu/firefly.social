@@ -395,6 +395,9 @@ msgstr "복구 구문은 비밀번호와 같습니다. 반드시 비밀로 유�
 msgid "Open"
 msgstr "열기"
 
+msgid "Failed to unlike trade."
+msgstr ""
+
 msgid "No"
 msgstr "아니요"
 
@@ -1023,6 +1026,9 @@ msgstr "구매됨"
 msgid "Page not found"
 msgstr "페이지를 찾을 수 없습니다"
 
+msgid "Trade liked."
+msgstr ""
+
 msgid "Connect Email"
 msgstr "이메일 연결"
 
@@ -1407,6 +1413,9 @@ msgstr "거래 보기 전환"
 msgid "Transaction"
 msgstr "거래"
 
+msgid "Reduced"
+msgstr ""
+
 msgid "Paragraph article"
 msgstr "Paragraph 아티클"
 
@@ -1699,6 +1708,9 @@ msgstr "커뮤니티"
 
 msgid "Holders"
 msgstr "보유자"
+
+msgid "Failed to like trade."
+msgstr ""
 
 msgid "Phishing activities found."
 msgstr "피싱 활동이 발견되었습니다."
@@ -2193,6 +2205,9 @@ msgstr "프록시 없음"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0}을(를) 숨겼습니다."
+
+msgid "Increased"
+msgstr ""
 
 msgid "No trading history"
 msgstr "거래 내역이 없습니다"
@@ -3011,6 +3026,9 @@ msgstr "시가총액은 CoinGecko에서 제공하며 다른 블록체인에 발�
 msgid "Remove {marketDisplayName} favorite"
 msgstr "{marketDisplayName} 즐겨찾기 삭제"
 
+msgid "Trade"
+msgstr ""
+
 msgid "The contract owner has restrictions on anti whale."
 msgstr "컨트랙트 소유자에게 반고래 제한이 있습니다."
 
@@ -3782,6 +3800,9 @@ msgstr "{0} 제출함"
 msgid "Your posts have published successfully on {0}."
 msgstr "게시물이 {0}에 성공적으로 게시되었습니다."
 
+msgid "Perps"
+msgstr ""
+
 msgid "Passed"
 msgstr "통과"
 
@@ -3998,6 +4019,9 @@ msgstr "@{0} 신고에 실패했습니다."
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
+
+msgid "Opened"
+msgstr ""
 
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
@@ -4313,6 +4337,9 @@ msgstr ""
 
 msgid "Verified by Farcaster"
 msgstr "Farcaster 인증"
+
+msgid "Trade unliked."
+msgstr ""
 
 msgid "No asks"
 msgstr "매도 호가 없음"
@@ -5168,6 +5195,9 @@ msgstr "원정"
 msgid "Change Password"
 msgstr "비밀번호 변경"
 
+msgid "at"
+msgstr ""
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."
 
@@ -5760,6 +5790,9 @@ msgstr "댓글 더 보기"
 msgid "Different Account Detected"
 msgstr "다른 계정이 감지되었습니다"
 
+msgid "worth"
+msgstr ""
+
 msgid "Market view"
 msgstr "마켓 보기"
 
@@ -5836,6 +5869,9 @@ msgstr "<0>{0}</0>이(가) 리캐스트함"
 
 msgid "Close"
 msgstr "닫기"
+
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
+msgstr ""
 
 msgid "Login"
 msgstr "로그인"

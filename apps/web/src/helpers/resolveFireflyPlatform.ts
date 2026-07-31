@@ -27,6 +27,7 @@ export const resolveFireflyPlatform = createLookupTableResolver<Source, FireflyP
         [Source.Swap]: null,
         [Source.Transactions]: null,
         [Source.Activities]: null,
+        [Source.Perps]: null,
     },
     (source) => {
         throw new UnreachableError('source', source);

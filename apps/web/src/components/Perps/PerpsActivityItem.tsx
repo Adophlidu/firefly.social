@@ -1,0 +1,155 @@
+'use client';
+
+import { Source } from '@dimensiondev/enums';
+import { classNames } from '@dimensiondev/utils';
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
+import { motion } from 'framer-motion';
+import { first, isUndefined } from 'lodash-es';
+import { memo, useRef } from 'react';
+import { useHover } from 'usehooks-ts';
+import type { Address } from 'viem';
+
+import { Avatar } from '@/components/Avatar.js';
+import { ClickableArea } from '@/components/ClickableArea.js';
+import { useDisableScrollRestore } from '@/components/DisableScrollRestore/index.js';
+import { FeedFollowSource } from '@/components/FeedFollowSource.js';
+import { Image } from '@/components/Image.js';
+import { Link } from '@/components/Link.js';
+import { resolvePerpsMarketIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
+import { PerpsActions } from '@/components/Perps/PerpsActions.js';
+import { ShareButtonWithAnimationContext } from '@/components/Posts/ShareButton.js';
+import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
+import { WalletBaseMoreAction } from '@/components/WalletBaseMoreAction.js';
+import { useRouter } from '@/esm/navigation.js';
+import { formatPrice } from '@/helpers/formatPrice.js';
+import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
+import { getProfileUrl } from '@/helpers/getProfileUrl.js';
+import { resolvePerpsActivityTraderInfo } from '@/helpers/resolveTraderInfoForPerpsActivity.js';
+import { stopPropagation } from '@/helpers/stopEvent.js';
+import type { PerpsActivity } from '@/providers/types/Firefly.js';
+import { useGlobalState } from '@/store/useGlobalStore.js';
+
+interface PerpsActivityItemProps {
+    activity: PerpsActivity;
+    listKey?: string;
+    index?: number;
+}
+
+function resolveActionLabel(action: string) {
+    switch (action) {
+        case 'Open':
+            return t`Opened`;
+        case 'Close':
+            return t`Closed`;
+        case 'Increased':
+            return t`Increased`;
+        case 'Reduced':
+            return t`Reduced`;
+        default:
+            return action;
+    }
+}
+
+export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActivityItem({ activity, listKey, index }) {
+    const setScrollIndex = useGlobalState.use.setScrollIndex();
+    const router = useRouter();
+    const disableScrollRestore = useDisableScrollRestore();
+
+    const traderInfo = resolvePerpsActivityTraderInfo(activity);
+    const walletAddress = activity.wallet || activity.owner;
+    const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: walletAddress });
+    const tradePath = `/perpetuals/${encodeURIComponent(activity.coin)}`;
+
+    const isLong = activity.side === 'long';
+    const actionLabel = resolveActionLabel(activity.action);
+    const directionLabel = isLong ? t`Long` : t`Short`;
+    const coinName = toPerpsCoinDisplayName(activity.coin);
+    const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
+
+    const root = useRef(null!);
+    const isHovered = useHover(root);
+
+    return (
+        <motion.article
+            ref={root}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => {
+                const selection = window.getSelection();
+                if (selection && selection.toString().length !== 0) return;
+                if (listKey && !isUndefined(index) && !disableScrollRestore) setScrollIndex(listKey, index);
+
+                router.push(tradePath);
+            }}
+            onMouseEnter={() => {
+                router.prefetch(tradePath);
+            }}
+            className="flex cursor-pointer flex-col border-b border-line px-4 py-3"
+        >
+            {activity.followingSources?.length ? <FeedFollowSource source={first(activity.followingSources)} /> : null}
+            <div className="flex gap-x-3">
+                <div>
+                    <Link href={profileUrl} onClick={stopPropagation}>
+                        <Avatar
+                            alt={walletAddress}
+                            className="size-10 rounded-full"
+                            src={traderInfo.avatarUrl}
+                            size={40}
+                        />
+                    </Link>
+                </div>
+                <div className="min-w-0 flex-1 overflow-hidden">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 max-w-full flex-1 items-center gap-x-1 text-medium text-second">
+                            <Link
+                                href={profileUrl}
+                                className="min-w-0 max-w-full truncate font-bold text-lightMain"
+                                onClick={stopPropagation}
+                            >
+                                {traderInfo.displayName}
+                            </Link>
+                            {activity.event_at ? (
+                                <span className="whitespace-nowrap pl-1">
+                                    · <TimestampFormatter time={Number(activity.event_at) * 1000} /> ·
+                                </span>
+                            ) : null}
+                        </div>
+
+                        <ClickableArea className="shrink-0">
+                            <WalletBaseMoreAction
+                                address={walletAddress as Address}
+                                ens={activity.displayInfo?.ensHandle || undefined}
+                            />
+                        </ClickableArea>
+                    </div>
+                    <ClickableArea className="flex flex-col gap-2">
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm">
+                            <span className="font-bold text-lightMain">{actionLabel}</span>
+                            <span className={classNames('font-bold', isLong ? 'text-success' : 'text-fail')}>
+                                {directionLabel}
+                            </span>
+                            <Image
+                                src={logoUrl}
+                                alt={coinName}
+                                className="size-4 rounded-full"
+                                width={16}
+                                height={16}
+                            />
+                            <span className="font-bold text-lightMain">{coinName}</span>
+                            <span className="text-second">
+                                <Trans>worth</Trans> {formatTokenUSD(activity.notional)} <Trans>at</Trans>{' '}
+                                {formatPrice(activity.avg_px)}
+                            </span>
+                        </div>
+
+                        <ShareButtonWithAnimationContext value={isHovered}>
+                            <PerpsActions activity={activity} />
+                        </ShareButtonWithAnimationContext>
+                    </ClickableArea>
+                </div>
+            </div>
+        </motion.article>
+    );
+});

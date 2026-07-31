@@ -1824,6 +1824,80 @@ export type SwapActivityTimeline = Response<{
     cursor?: string;
 }>;
 
+export interface PerpsCoinInfo {
+    name: string;
+    logo?: string;
+    dex?: string;
+    dex_full_name?: string;
+    szDecimals?: number;
+    /** max leverage the market allows (NOT the user's actual leverage) */
+    maxLeverage?: number;
+    onlyIsolated?: boolean;
+    isDelisted?: boolean;
+    marginMode?: string;
+    marginTableId?: number;
+    growthMode?: string;
+    lastGrowthModeChangeTime?: string;
+    markPx?: string;
+    midPx?: string;
+    oraclePx?: string;
+    funding?: string;
+    openInterest?: string;
+    prevDayPx?: string;
+    dayNtlVlm?: string;
+    dayBaseVlm?: string;
+    premium?: string;
+    impactPxs?: string[];
+}
+
+export interface PerpsActivity {
+    tx_key: string;
+    hash: string;
+    owner: string;
+    wallet: string;
+    coin: string;
+    coin_info?: PerpsCoinInfo;
+    /** 'long' | 'short' */
+    side: string;
+    /** raw Hyperliquid direction, e.g. 'Open Long' */
+    dir: string;
+    /** 'Open' | 'Close' | 'Increased' | 'Reduced' */
+    action: string;
+    pos_before: string;
+    net_sz: string;
+    /** 1 = taker, 0 = maker */
+    crossed: number;
+    /** absolute filled size */
+    total_sz: string;
+    avg_px: string;
+    /** notional value ≈ total_sz * avg_px */
+    notional: string;
+    fee: string;
+    closed_pnl: string;
+    fill_count: number;
+    order_count: number;
+    /** event time, unix seconds */
+    event_at: number;
+    /** timestamp in seconds (string), same as event_at */
+    timestamp: string;
+    like_count: number;
+    is_like: boolean;
+    displayInfo?: FireflyDisplayInfo;
+    followingSources?: FollowingSource[];
+}
+
+export type PerpsResponseData = Response<{
+    result: PerpsActivity[];
+    cursor: string | null;
+}>;
+
+export type PerpsActivityDetail = Response<PerpsActivity | null>;
+
+export type PerpsActivityTimeline = Response<{
+    result: PerpsActivity[];
+    cursor: string | null;
+}>;
+
 export type FollowingTraderCountResponse = Response<{ total: number }>;
 
 type Stat = [number, number];
@@ -1845,6 +1919,10 @@ export type TransactionsItem = {
     | {
           source: Source.Prediction;
           data: BetsActivity;
+      }
+    | {
+          source: Source.Perps;
+          data: PerpsActivity;
       }
 );
 

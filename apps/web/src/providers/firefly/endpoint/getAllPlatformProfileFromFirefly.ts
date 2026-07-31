@@ -53,6 +53,7 @@ function getQueryKey(identity: FireflyIdentity, forceHandle: boolean) {
         case Source.Prediction:
         case Source.Polymarket:
         case Source.WorldCup:
+        case Source.Perps:
             return '';
         default:
             safeUnreachable(identity.source);

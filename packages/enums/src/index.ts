@@ -84,6 +84,7 @@ export enum Source {
     Prediction = 'Prediction',
     Polymarket = 'Polymarket',
     WorldCup = 'WorldCup',
+    Perps = 'Perps',
 }
 
 export enum SourceInURL {
@@ -485,8 +486,10 @@ export enum TxReactionType {
     LikeLimo = 'like_limo',
     LikeDAO = 'like_dao',
     LikeBets = 'like_bets',
+    LikePerps = 'like_perps',
     ShareTip = 'repost_token_tips',
     ShareSwap = 'repost_swap',
+    SharePerps = 'repost_perps',
 }
 
 export enum ActionType {

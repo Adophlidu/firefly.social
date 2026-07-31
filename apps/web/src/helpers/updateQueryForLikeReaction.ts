@@ -10,7 +10,7 @@ import { updateTipsReactionStatus } from '@/helpers/updateTipsReactionStatus.js'
 import type { LikeTarget } from '@/hooks/useToggleLike.js';
 import type { SnapshotActivity } from '@/providers/snapshot/type.js';
 import type { Article } from '@/providers/types/Article.js';
-import type { BetsActivity, SwapActivity } from '@/providers/types/Firefly.js';
+import type { BetsActivity, PerpsActivity, SwapActivity } from '@/providers/types/Firefly.js';
 
 function updateQueryForArticle(article: Article, isLiked: boolean) {
     queryClient.setQueryData<Article>(['article', article.id], (old) => {
@@ -138,6 +138,20 @@ function updateQueryForSwap(activity: SwapActivity, isLiked: boolean) {
         });
     });
 }
+function updateQueryForPerps(activity: PerpsActivity, isLiked: boolean) {
+    // Perps activity items live in the unified transactions caches
+    // (['transactions', ...] and ['profile', 'transactions', ...]) — patch them there.
+    // Do NOT prefix-patch ['perps']: the perps *trading* UI keys its queries under
+    // ['perps', ...] (markets / account / orders / fills via perpsQueryKeys), and those
+    // are not paged PageData<PerpsActivity> — a setQueriesData({ queryKey: ['perps'] })
+    // would match them and throw on draft.pages.forEach().
+    patchTransactionsQuery(Source.Perps, (data) => {
+        if (data.tx_key === activity.tx_key) {
+            data.is_like = !isLiked;
+            data.like_count = data.like_count + (isLiked ? -1 : 1);
+        }
+    });
+}
 
 export function updateQueryForLikeReaction(target: LikeTarget, isLiked: boolean) {
     switch (target.type) {
@@ -149,6 +163,8 @@ export function updateQueryForLikeReaction(target: LikeTarget, isLiked: boolean)
             return updateQueryForPolymarket(target.data, isLiked);
         case Source.Swap:
             return updateQueryForSwap(target.data, isLiked);
+        case Source.Perps:
+            return updateQueryForPerps(target.data, isLiked);
         case ExtraLikeType.Tips:
             return updateTipsReactionStatus(target.data.txHash, TxReactionType.LikeTip, !isLiked);
         default:

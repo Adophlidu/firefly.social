@@ -395,6 +395,9 @@ msgstr "你的助记词就像密码一样，请务必妥善保管并保持私密
 msgid "Open"
 msgstr "打开"
 
+msgid "Failed to unlike trade."
+msgstr "取消点赞交易动态失败。"
+
 msgid "No"
 msgstr "否"
 
@@ -1023,6 +1026,9 @@ msgstr "已购买"
 msgid "Page not found"
 msgstr "找不到网页"
 
+msgid "Trade liked."
+msgstr "已点赞交易动态。"
+
 msgid "Connect Email"
 msgstr "绑定邮箱"
 
@@ -1407,6 +1413,9 @@ msgstr "切换交易视图"
 msgid "Transaction"
 msgstr "交易"
 
+msgid "Reduced"
+msgstr "减仓"
+
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
 
@@ -1699,6 +1708,9 @@ msgstr "圈子"
 
 msgid "Holders"
 msgstr "持有者"
+
+msgid "Failed to like trade."
+msgstr "点赞交易动态失败。"
 
 msgid "Phishing activities found."
 msgstr "发现钓鱼活动。"
@@ -2193,6 +2205,9 @@ msgstr "无代理"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上隐藏 @{0}。"
+
+msgid "Increased"
+msgstr "加仓"
 
 msgid "No trading history"
 msgstr "暂无交易记录"
@@ -3011,6 +3026,9 @@ msgstr "市值数据来自 CoinGecko，包含该代币在其他区块链上的�
 msgid "Remove {marketDisplayName} favorite"
 msgstr "取消收藏{marketDisplayName}"
 
+msgid "Trade"
+msgstr "交易"
+
 msgid "The contract owner has restrictions on anti whale."
 msgstr "合约所有者对反鲸鱼机制有限制。"
 
@@ -3782,6 +3800,9 @@ msgstr "{0} 提交了"
 msgid "Your posts have published successfully on {0}."
 msgstr "您的帖子已成功发布至 {0} 。"
 
+msgid "Perps"
+msgstr "永续"
+
 msgid "Passed"
 msgstr "已通过"
 
@@ -3998,6 +4019,9 @@ msgstr "举报 @{0} 失败。"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "如果你授权此代币给这个网站，你可能会丢失您的资产。"
+
+msgid "Opened"
+msgstr "开仓"
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已激活"
@@ -4313,6 +4337,9 @@ msgstr ""
 
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 验证"
+
+msgid "Trade unliked."
+msgstr "已取消点赞交易动态。"
 
 msgid "No asks"
 msgstr "暂无卖单"
@@ -5168,6 +5195,9 @@ msgstr "客队"
 msgid "Change Password"
 msgstr "修改密码"
 
+msgid "at"
+msgstr "价格"
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合约所有者对交易冷却时间有限制。"
 
@@ -5760,6 +5790,9 @@ msgstr "展示更多评论"
 msgid "Different Account Detected"
 msgstr "检测到账户冲突"
 
+msgid "worth"
+msgstr "价值"
+
 msgid "Market view"
 msgstr "市场视图"
 
@@ -5836,6 +5869,9 @@ msgstr "<0>{0}</0> 转发了"
 
 msgid "Close"
 msgstr "关闭"
+
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
+msgstr "🔥 在 Firefly 上发现一笔犀利的永续交易！一键交易 $BTC 等更多币种。#Perps"
 
 msgid "Login"
 msgstr "登录"

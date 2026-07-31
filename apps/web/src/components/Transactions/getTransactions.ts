@@ -5,11 +5,14 @@ import { polygon } from 'viem/chains';
 
 import { getFollowingSwapTimeline } from '@/providers/firefly/endpoint/getFollowingSwapTimeline.js';
 import { getSwapTimelineByAddress } from '@/providers/firefly/endpoint/getSwapTimelineByAddress.js';
-import type { BetsActivity, SwapActivity, TransactionsItem } from '@/providers/types/Firefly.js';
+import { getFollowingPerpsTimeline } from '@/providers/firefly/perps/getFollowingPerpsTimeline.js';
+import { getPerpsTimelineByAddress } from '@/providers/firefly/perps/getPerpsTimelineByAddress.js';
+import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '@/providers/types/Firefly.js';
 
 function createTransactionsFetcher(
     fetchSwaps: (indicator: PageIndicator, chainId?: number) => Promise<Pageable<SwapActivity, PageIndicator>>,
     fetchBets: (indicator: PageIndicator) => Promise<Pageable<BetsActivity, PageIndicator>>,
+    fetchPerps: (indicator: PageIndicator) => Promise<Pageable<PerpsActivity, PageIndicator>>,
 ) {
     return async function fetchTransactions(source: TransactionsItem['source'], pageParam?: string, chainId?: number) {
         switch (source) {
@@ -41,6 +44,20 @@ function createTransactionsFetcher(
                     })),
                 };
             }
+            case Source.Perps: {
+                // Perps is Hyperliquid-only — there is no chainId concept, so the
+                // selectedChainId filter that swap/prediction apply is intentionally ignored.
+                const result = await fetchPerps(createIndicator(undefined, pageParam ?? ''));
+                return {
+                    ...result,
+                    data: result.data.map((item) => ({
+                        source,
+                        data: item,
+                        timestamp: Number(item.event_at) * 1000,
+                        id: item.tx_key,
+                    })),
+                };
+            }
             default:
                 safeUnreachable(source);
                 return createPageable([], createIndicator(undefined, pageParam));
@@ -51,6 +68,7 @@ function createTransactionsFetcher(
 export const getFollowingTransactions = createTransactionsFetcher(
     (indicator, chainId) => getFollowingSwapTimeline(chainId ? [chainId] : [], undefined, indicator, 30),
     (indicator) => Promise.resolve(createPageable([] as BetsActivity[], createIndicator(indicator))),
+    (indicator) => getFollowingPerpsTimeline(undefined, indicator, 30),
 );
 
 export function getProfileTransactions(
@@ -63,6 +81,7 @@ export function getProfileTransactions(
     const fetcher = createTransactionsFetcher(
         (indicator, chainId) => getSwapTimelineByAddress(addresses, chainId ? [chainId] : [], undefined, indicator),
         () => Promise.resolve(createPageable([] as BetsActivity[], createIndicator(undefined))),
+        (indicator) => getPerpsTimelineByAddress(addresses, undefined, indicator),
     );
 
     return fetcher(source, pageParam, chainId);

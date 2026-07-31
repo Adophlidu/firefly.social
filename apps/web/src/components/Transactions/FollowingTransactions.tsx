@@ -15,7 +15,7 @@ import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
 import type { TransactionsItem } from '@/providers/types/Firefly.js';
 import { useTransactionsStateStore } from '@/store/useTransactionsStore.js';
 
-const availableSources = [Source.Swap, Source.Prediction] as const;
+const availableSources = [Source.Swap, Source.Prediction, Source.Perps] as const;
 
 export function FollowingTransactions() {
     const isLogin = useIsLoginFirefly();

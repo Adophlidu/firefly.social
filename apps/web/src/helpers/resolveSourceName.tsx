@@ -27,6 +27,7 @@ export const resolveSourceName = createLookupTableResolver<Source, string>(
         [Source.Swap]: 'Swaps',
         [Source.Transactions]: 'Transactions',
         [Source.Activities]: 'Activities',
+        [Source.Perps]: 'Perps',
     },
     (source) => {
         throw new UnreachableError('source', source);
@@ -56,6 +57,7 @@ export const resolveSourceUIName = createLookupTableResolver<Source, string | JS
         [Source.Swap]: <Trans>Swaps</Trans>,
         [Source.Transactions]: <Trans>Trades</Trans>,
         [Source.Activities]: <Trans>Activities</Trans>,
+        [Source.Perps]: <Trans>Perps</Trans>,
     },
     (source) => {
         throw new UnreachableError('source', source);

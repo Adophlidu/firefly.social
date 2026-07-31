@@ -395,6 +395,9 @@ msgstr "リカバリーフレーズはパスワードと同様です。秘密に
 msgid "Open"
 msgstr "開く"
 
+msgid "Failed to unlike trade."
+msgstr ""
+
 msgid "No"
 msgstr "いいえ"
 
@@ -1023,6 +1026,9 @@ msgstr "購入済み"
 msgid "Page not found"
 msgstr "ページが見つかりません"
 
+msgid "Trade liked."
+msgstr ""
+
 msgid "Connect Email"
 msgstr "メールアドレスを連携"
 
@@ -1407,6 +1413,9 @@ msgstr "取引ビューを切り替え"
 msgid "Transaction"
 msgstr "取引"
 
+msgid "Reduced"
+msgstr ""
+
 msgid "Paragraph article"
 msgstr "Paragraph 記事"
 
@@ -1699,6 +1708,9 @@ msgstr "コミュニティ"
 
 msgid "Holders"
 msgstr "ホルダー"
+
+msgid "Failed to like trade."
+msgstr ""
 
 msgid "Phishing activities found."
 msgstr "フィッシング行為が検出されました。"
@@ -2193,6 +2205,9 @@ msgstr "プロキシなし"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} をミュートしました。"
+
+msgid "Increased"
+msgstr ""
 
 msgid "No trading history"
 msgstr "取引履歴はありません"
@@ -3011,6 +3026,9 @@ msgstr "時価総額は CoinGecko から取得され、他のブロックチェ�
 msgid "Remove {marketDisplayName} favorite"
 msgstr "{marketDisplayName}をお気に入りから削除"
 
+msgid "Trade"
+msgstr ""
+
 msgid "The contract owner has restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けています。"
 
@@ -3782,6 +3800,9 @@ msgstr "{0} が提出しました"
 msgid "Your posts have published successfully on {0}."
 msgstr "あなたの投稿が {0} に正常に公開されました。"
 
+msgid "Perps"
+msgstr ""
+
 msgid "Passed"
 msgstr "可決"
 
@@ -3998,6 +4019,9 @@ msgstr "@{0} の報告に失敗しました。"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "このトークンのウェブサイトに承認を与えると、資産を失う可能性があります。"
+
+msgid "Opened"
+msgstr ""
 
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
@@ -4313,6 +4337,9 @@ msgstr ""
 
 msgid "Verified by Farcaster"
 msgstr "Farcaster による認証済み"
+
+msgid "Trade unliked."
+msgstr ""
 
 msgid "No asks"
 msgstr "売り注文なし"
@@ -5168,6 +5195,9 @@ msgstr "アウェイ"
 msgid "Change Password"
 msgstr "パスワードを変更"
 
+msgid "at"
+msgstr ""
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"
 
@@ -5760,6 +5790,9 @@ msgstr "コメントをもっと表示"
 msgid "Different Account Detected"
 msgstr "別のアカウントが検出されました"
 
+msgid "worth"
+msgstr ""
+
 msgid "Market view"
 msgstr "マーケットビュー"
 
@@ -5836,6 +5869,9 @@ msgstr "<0>{0}</0>がリキャストしました"
 
 msgid "Close"
 msgstr "閉じる"
+
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
+msgstr ""
 
 msgid "Login"
 msgstr "ログイン"

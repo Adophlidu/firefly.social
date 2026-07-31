@@ -13,7 +13,7 @@ import type { SnapshotActivity } from '@/providers/snapshot/type.js';
 import { captureArticleLikeSuccessEvent } from '@/providers/telemetry/captureClickEvent.js';
 import { captureSwapEvent } from '@/providers/telemetry/captureSwapEvent.js';
 import type { Article } from '@/providers/types/Article.js';
-import type { BetsActivity, SwapActivity, TipsLikeStatusData } from '@/providers/types/Firefly.js';
+import type { BetsActivity, PerpsActivity, SwapActivity, TipsLikeStatusData } from '@/providers/types/Firefly.js';
 import { EventId } from '@/providers/types/Telemetry.js';
 
 export type LikeTarget =
@@ -32,6 +32,10 @@ export type LikeTarget =
     | {
           type: Source.Swap;
           data: SwapActivity;
+      }
+    | {
+          type: Source.Perps;
+          data: PerpsActivity;
       }
     | {
           type: ExtraLikeType.Tips;
@@ -109,6 +113,14 @@ function resolveLikeParams({ type, data }: LikeTarget): LikeParams | undefined {
                 reactionId: data.hash,
                 reactionOwnerId: data.owner,
             };
+        case Source.Perps:
+            return {
+                reactionType: TxReactionType.LikePerps,
+                // Hyperliquid chain id; perps has no EVM chainId concept.
+                platformId: '999',
+                reactionId: data.tx_key,
+                reactionOwnerId: data.owner,
+            };
         case ExtraLikeType.Tips:
             return {
                 reactionType: TxReactionType.LikeTip,
@@ -131,6 +143,8 @@ function getSuccessMessage(type: LikeTarget['type'], liked: boolean) {
             return liked ? <Trans>Prediction liked.</Trans> : <Trans>Prediction unliked.</Trans>;
         case Source.Swap:
             return liked ? <Trans>Swap liked.</Trans> : <Trans>Swap unliked.</Trans>;
+        case Source.Perps:
+            return liked ? <Trans>Trade liked.</Trans> : <Trans>Trade unliked.</Trans>;
         case ExtraLikeType.Tips:
             return liked ? <Trans>Tip liked.</Trans> : <Trans>Tip unliked.</Trans>;
         default:
@@ -148,6 +162,8 @@ function getErrorMessage(type: LikeTarget['type'], liked: boolean) {
             return liked ? <Trans>Failed to like prediction.</Trans> : <Trans>Failed to unlike prediction.</Trans>;
         case Source.Swap:
             return liked ? <Trans>Failed to like swap.</Trans> : <Trans>Failed to unlike swap.</Trans>;
+        case Source.Perps:
+            return liked ? <Trans>Failed to like trade.</Trans> : <Trans>Failed to unlike trade.</Trans>;
         case ExtraLikeType.Tips:
             return liked ? <Trans>Failed to like tip.</Trans> : <Trans>Failed to unlike tip.</Trans>;
         default:
@@ -163,6 +179,7 @@ function captureLikeEvent({ type, data }: LikeTarget, liked: boolean) {
             return liked ? captureSwapEvent(EventId.EVENT_LIKE_SWAP_CLICK) : undefined;
         case Source.DAOs:
         case Source.Prediction:
+        case Source.Perps:
         case ExtraLikeType.Tips:
             return;
         default:

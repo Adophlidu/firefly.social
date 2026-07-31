@@ -1,0 +1,29 @@
+import { EMPTY_LIST } from '@dimensiondev/constants';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import urlcat from 'urlcat';
+
+import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import type { PerpsActivityTimeline } from '@/providers/types/Firefly.js';
+import { settings } from '@/settings/index.js';
+
+export async function getFollowingPerpsTimeline(coin: string | undefined, indicator?: PageIndicator, size = 25) {
+    const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/timeline/perps');
+    const response = await fireflySessionHolder.fetch<PerpsActivityTimeline>(url, {
+        method: 'POST',
+        body: JSON.stringify({
+            platformFollowing: 'all',
+            coin,
+            size,
+            cursor: indicator?.id,
+        }),
+    });
+
+    const data = resolveFireflyResponseData(response);
+
+    return createPageable(
+        data?.result || EMPTY_LIST,
+        createIndicator(indicator),
+        data?.cursor ? createNextIndicator(indicator, data.cursor) : undefined,
+    );
+}

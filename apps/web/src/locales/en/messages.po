@@ -397,6 +397,9 @@ msgstr "Your recovery phrase is like a password, keep it secret."
 msgid "Open"
 msgstr "Open"
 
+msgid "Failed to unlike trade."
+msgstr "Failed to unlike trade."
+
 msgid "No"
 msgstr "No"
 
@@ -1029,6 +1032,9 @@ msgstr "Bought"
 msgid "Page not found"
 msgstr "Page not found"
 
+msgid "Trade liked."
+msgstr "Trade liked."
+
 msgid "Connect Email"
 msgstr "Connect Email"
 
@@ -1414,6 +1420,9 @@ msgstr "Toggle trade view"
 msgid "Transaction"
 msgstr "Transaction"
 
+msgid "Reduced"
+msgstr "Reduced"
+
 msgid "Paragraph article"
 msgstr "Paragraph article"
 
@@ -1707,6 +1716,9 @@ msgstr "Community"
 
 msgid "Holders"
 msgstr "Holders"
+
+msgid "Failed to like trade."
+msgstr "Failed to like trade."
 
 msgid "Phishing activities found."
 msgstr "Phishing activities found."
@@ -2204,6 +2216,9 @@ msgstr "No proxy"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "Muted @{0} on {sourceName}."
+
+msgid "Increased"
+msgstr "Increased"
 
 msgid "No trading history"
 msgstr "No trading history"
@@ -3025,6 +3040,9 @@ msgstr "Market Cap is sourced from CoinGecko and includes token issued on other 
 msgid "Remove {marketDisplayName} favorite"
 msgstr "Remove {marketDisplayName} favorite"
 
+msgid "Trade"
+msgstr "Trade"
+
 msgid "The contract owner has restrictions on anti whale."
 msgstr "The contract owner has restrictions on anti whale."
 
@@ -3801,6 +3819,9 @@ msgstr "{0} turned in"
 msgid "Your posts have published successfully on {0}."
 msgstr "Your posts have published successfully on {0}."
 
+msgid "Perps"
+msgstr "Perps"
+
 msgid "Passed"
 msgstr "Passed"
 
@@ -4019,6 +4040,9 @@ msgstr "Failed to report @{0}."
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "You may lose your assets if giving approval to the website of this token."
+
+msgid "Opened"
+msgstr "Opened"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Your Firefly Identity is now active."
@@ -4336,6 +4360,9 @@ msgstr "Cancel all"
 
 msgid "Verified by Farcaster"
 msgstr "Verified by Farcaster"
+
+msgid "Trade unliked."
+msgstr "Trade unliked."
 
 msgid "No asks"
 msgstr "No asks"
@@ -5194,6 +5221,9 @@ msgstr "Away"
 msgid "Change Password"
 msgstr "Change Password"
 
+msgid "at"
+msgstr "at"
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "The contract owner has restrictions on trading cooldown."
 
@@ -5789,6 +5819,9 @@ msgstr "Show more comments"
 msgid "Different Account Detected"
 msgstr "Different Account Detected"
 
+msgid "worth"
+msgstr "worth"
+
 msgid "Market view"
 msgstr "Market view"
 
@@ -5865,6 +5898,9 @@ msgstr "<0>{0}</0> recasted"
 
 msgid "Close"
 msgstr "Close"
+
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
+msgstr "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
 
 msgid "Login"
 msgstr "Login"

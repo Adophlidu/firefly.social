@@ -19,6 +19,8 @@ function resolveInitialLikeData({ type, data }: LikeTarget) {
             return { isLiked: data.isLiked, likeCount: data.likeCount || 0 };
         case Source.Swap:
             return { isLiked: data.is_like, likeCount: data.like_count || 0 };
+        case Source.Perps:
+            return { isLiked: data.is_like, likeCount: data.like_count || 0 };
         default:
             safeUnreachable(type);
             return { isLiked: false, likeCount: 0 };

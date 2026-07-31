@@ -2,7 +2,7 @@ import type { Source } from '@dimensiondev/enums';
 import { produce, type WritableDraft } from 'immer';
 
 import { queryClient } from '@/configs/queryClient.js';
-import type { BetsActivity, SwapActivity, TransactionsItem } from '@/providers/types/Firefly.js';
+import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '@/providers/types/Firefly.js';
 
 export function patchTransactionsQuery<
     T extends TransactionsItem['source'],
@@ -10,7 +10,9 @@ export function patchTransactionsQuery<
         ? WritableDraft<SwapActivity>
         : T extends Source.Prediction
           ? WritableDraft<BetsActivity>
-          : never,
+          : T extends Source.Perps
+            ? WritableDraft<PerpsActivity>
+            : never,
 >(source: T, updater?: (item: D) => void, filter?: (item: D) => boolean): void {
     const patcher = (old?: { pages: Array<{ data: TransactionsItem[] }> }) => {
         if (!old) return old;

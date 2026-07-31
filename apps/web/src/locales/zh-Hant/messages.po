@@ -395,6 +395,9 @@ msgstr "您的助記詞就像密碼一樣，請務必保密。"
 msgid "Open"
 msgstr "開啟"
 
+msgid "Failed to unlike trade."
+msgstr ""
+
 msgid "No"
 msgstr "否"
 
@@ -1023,6 +1026,9 @@ msgstr "已購買"
 msgid "Page not found"
 msgstr "頁面不存在"
 
+msgid "Trade liked."
+msgstr ""
+
 msgid "Connect Email"
 msgstr "綁定電子郵件"
 
@@ -1407,6 +1413,9 @@ msgstr "切換交易視圖"
 msgid "Transaction"
 msgstr "交易"
 
+msgid "Reduced"
+msgstr ""
+
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
 
@@ -1699,6 +1708,9 @@ msgstr "群組"
 
 msgid "Holders"
 msgstr "擁有者"
+
+msgid "Failed to like trade."
+msgstr ""
 
 msgid "Phishing activities found."
 msgstr "發現釣魚活動。"
@@ -2193,6 +2205,9 @@ msgstr "無代理"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上隱藏 @{0}。"
+
+msgid "Increased"
+msgstr ""
 
 msgid "No trading history"
 msgstr "暫無交易記錄"
@@ -3011,6 +3026,9 @@ msgstr "市值數據來自 CoinGecko，包含該代幣在其他區塊鏈上的�
 msgid "Remove {marketDisplayName} favorite"
 msgstr "取消收藏{marketDisplayName}"
 
+msgid "Trade"
+msgstr ""
+
 msgid "The contract owner has restrictions on anti whale."
 msgstr "合約持有者設有反巨鯨機制。"
 
@@ -3782,6 +3800,9 @@ msgstr "{0} 人參與"
 msgid "Your posts have published successfully on {0}."
 msgstr "您的貼文已成功發佈至 {0}。"
 
+msgid "Perps"
+msgstr ""
+
 msgid "Passed"
 msgstr "已通過"
 
@@ -3998,6 +4019,9 @@ msgstr "檢舉 @{0} 失敗。"
 
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "授權此代幣給此網站，可能導致資產損失。"
+
+msgid "Opened"
+msgstr ""
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已啟用"
@@ -4313,6 +4337,9 @@ msgstr ""
 
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 驗證"
+
+msgid "Trade unliked."
+msgstr ""
 
 msgid "No asks"
 msgstr "暫無賣單"
@@ -5168,6 +5195,9 @@ msgstr "客隊"
 msgid "Change Password"
 msgstr "變更密碼"
 
+msgid "at"
+msgstr ""
+
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合約擁有者對交易冷卻時間有限制。"
 
@@ -5760,6 +5790,9 @@ msgstr "顯示更多留言"
 msgid "Different Account Detected"
 msgstr "檢測到帳戶衝突"
 
+msgid "worth"
+msgstr ""
+
 msgid "Market view"
 msgstr "市場檢視"
 
@@ -5836,6 +5869,9 @@ msgstr "<0>{0}</0> 轉發了"
 
 msgid "Close"
 msgstr "關閉"
+
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
+msgstr ""
 
 msgid "Login"
 msgstr "登入"
