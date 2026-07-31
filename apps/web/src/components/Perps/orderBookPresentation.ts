@@ -42,11 +42,9 @@ function cumulativeTotals(rows: OrderBookLevel[], side: 'ask' | 'bid', unit: Ord
 export function buildOrderBookPresentation(asks: OrderBookLevel[], bids: OrderBookLevel[], unit: OrderBookUnit) {
     const askTotals = cumulativeTotals(asks, 'ask', unit);
     const bidTotals = cumulativeTotals(bids, 'bid', unit);
-    const maxTotal = [...askTotals, ...bidTotals].reduce(
-        (maximum, total) => BigNumber.maximum(maximum, total),
-        new BigNumber(0),
-    );
-    const toRows = (rows: OrderBookLevel[], totals: string[]): OrderBookRow[] =>
+    const getMaxTotal = (totals: string[]) =>
+        totals.reduce((maximum, total) => BigNumber.maximum(maximum, total), new BigNumber(0));
+    const toRows = (rows: OrderBookLevel[], totals: string[], maxTotal: BigNumber): OrderBookRow[] =>
         rows.map((level, index) => ({
             ...level,
             size: levelSize(level, unit).toFixed(),
@@ -58,8 +56,8 @@ export function buildOrderBookPresentation(asks: OrderBookLevel[], bids: OrderBo
     const spread = bestAsk.minus(bestBid);
 
     return {
-        asks: toRows(asks, askTotals),
-        bids: toRows(bids, bidTotals),
+        asks: toRows(asks, askTotals, getMaxTotal(askTotals)),
+        bids: toRows(bids, bidTotals, getMaxTotal(bidTotals)),
         spread: spread.isFinite() ? spread.toFixed() : undefined,
         spreadPercent:
             spread.isFinite() && bestBid.gt(0) ? spread.dividedBy(bestBid).multipliedBy(100).toFixed() : undefined,

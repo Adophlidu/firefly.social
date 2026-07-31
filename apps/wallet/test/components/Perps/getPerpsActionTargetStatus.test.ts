@@ -101,7 +101,7 @@ describe('getPerpsActionTargetStatus', () => {
         ).toBe('ready');
     });
 
-    it('keeps close-all loading until account, order, and market data settle', () => {
+    it('keeps close-all loading until account and market data settle', () => {
         expect(
             getPerpsActionTargetStatus({
                 intent: { kind: 'close-all' },
@@ -121,7 +121,7 @@ describe('getPerpsActionTargetStatus', () => {
                 isOrdersLoading: true,
                 isMarketsLoading: false,
             }),
-        ).toBe('loading');
+        ).toBe('ready');
         expect(
             getPerpsActionTargetStatus({
                 intent: { kind: 'close-all' },

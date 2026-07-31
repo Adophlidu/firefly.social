@@ -109,6 +109,40 @@ describe('Perpetuals wallet-to-web result contract', () => {
         expect(decodePerpsMutationSettled(payload)).toEqual({ ok: true, value: payload }); // ASSERTION (frozen)
     });
 
+    it.each(['filled', 'resting'] as const)('preserves a %s order outcome', (orderOutcome) => {
+        const payload = {
+            type: 'PERPS_MUTATION_SETTLED',
+            operation: 'place-order',
+            status: 'success',
+            coin: 'BTC-USDC',
+            orderOutcome,
+        };
+
+        expect(decodePerpsMutationSettled(payload)).toEqual({ ok: true, value: payload }); // ASSERTION (frozen)
+    });
+
+    it('rejects an invalid order outcome', () => {
+        expect(
+            decodePerpsMutationSettled({
+                type: 'PERPS_MUTATION_SETTLED',
+                operation: 'place-order',
+                status: 'success',
+                orderOutcome: 'pending',
+            }),
+        ).toMatchObject({ ok: false }); // ASSERTION (frozen)
+    });
+
+    it('rejects an order outcome on a non-order mutation', () => {
+        expect(
+            decodePerpsMutationSettled({
+                type: 'PERPS_MUTATION_SETTLED',
+                operation: 'deposit',
+                status: 'success',
+                orderOutcome: 'filled',
+            }),
+        ).toMatchObject({ ok: false }); // ASSERTION (frozen)
+    });
+
     it.each(['failed', 'cancelled'] as const)('preserves a %s terminal status for web reconciliation', (status) => {
         const payload = {
             type: 'PERPS_MUTATION_SETTLED',

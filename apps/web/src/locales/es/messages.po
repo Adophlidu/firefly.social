@@ -1204,6 +1204,9 @@ msgstr "Conectando"
 msgid "Translated"
 msgstr "Traducido"
 
+msgid "Close order submitted."
+msgstr ""
+
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "La función de abuso de gas no está incluida. Si existe una función de abuso de gas, el propietario del proyecto puede tener la capacidad de controlar el contrato."
 
@@ -1230,6 +1233,9 @@ msgstr "<0>hoy</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "Saldo Insuficiente para la Comisión de Gas"
+
+msgid "Withdrawal submitted."
+msgstr ""
 
 msgid "Current Positions"
 msgstr "Posiciones Actuales"
@@ -2188,6 +2194,9 @@ msgstr "Código 2FA inválido. Inténtalo de nuevo."
 msgid "View More"
 msgstr "Ver Más"
 
+msgid "TP/SL update submitted."
+msgstr ""
+
 msgid "Installed"
 msgstr "Instalado"
 
@@ -2264,6 +2273,9 @@ msgstr "Rondas totales"
 
 msgid "Please enter at least 2 characters."
 msgstr "Por favor, introduzca al menos 2 caracteres."
+
+msgid "Close orders submitted."
+msgstr ""
 
 msgid "Remove from Bookmarks"
 msgstr "Eliminar de Marcadores"
@@ -2923,6 +2935,9 @@ msgstr "Se pueden establecer hasta 7 días como hora programada. Por favor, rest
 msgid "Posting..."
 msgstr "Publicando..."
 
+msgid "Order update submitted."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 Tu publicación fue enviada a {0}."
@@ -3366,6 +3381,9 @@ msgstr "No se pudo generar la imagen para compartir. Inténtalo de nuevo."
 
 msgid "Live Stats"
 msgstr "Estadísticas en vivo"
+
+msgid "Order canceled."
+msgstr ""
 
 msgid "Time"
 msgstr "Hora"
@@ -3845,6 +3863,9 @@ msgstr "Este token no es emitido por el equipo que lo declara. Algunas estafas c
 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "El firmante no está autorizado para realizar la operación solicitada. Por favor, apruebe de nuevo."
+
+msgid "Order submitted."
+msgstr ""
 
 msgid "Round Handicap"
 msgstr "Hándicap de rondas"
@@ -4636,6 +4657,9 @@ msgstr "Tamaño/Valor"
 msgid "Topics"
 msgstr "Temas"
 
+msgid "Deposit submitted."
+msgstr ""
+
 msgid "Enter your password to verify your identity."
 msgstr "Introduzca su contraseña para verificar su identidad."
 
@@ -5082,6 +5106,9 @@ msgstr "Sin órdenes abiertas"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "No se pudo obtener la frase de recuperación. Vuelva a intentarlo."
+
+msgid "Orders canceled."
+msgstr ""
 
 msgid "Details"
 msgstr "Detalles"
@@ -5573,6 +5600,9 @@ msgstr "Buscar canal"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "Esto no se puede deshacer y perderás tu borrador."
+
+msgid "Margin added."
+msgstr ""
 
 msgid "PnL%"
 msgstr "PyG%"

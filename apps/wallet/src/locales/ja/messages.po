@@ -232,11 +232,11 @@ msgstr "{riskTokenSymbol} はリスクの高いトークンです"
 msgid "The new email address you entered is the same as your current one. Please enter a different email address."
 msgstr "入力した新しいメールアドレスは現在のものと同じです。別のメールアドレスを入力してください。"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
+msgstr ""
+
 msgid "Confirm"
 msgstr "確認"
-
-msgid "Action partially completed."
-msgstr "操作は一部完了しました。"
 
 msgid "Assets to Release"
 msgstr "解放する資産"
@@ -639,9 +639,6 @@ msgstr "次へ"
 
 msgid "Recipient"
 msgstr "受取人"
-
-msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
-msgstr ""
 
 msgid "Insufficient Gas"
 msgstr "Gas 不足"

@@ -31,7 +31,7 @@ export function getPerpsActionTargetStatus({
         return isMarketsLoading || isOrdersLoading ? 'loading' : 'ready';
     }
     if (intent.kind === 'close-all') {
-        return isMarketsLoading || isAccountLoading || isOrdersLoading ? 'loading' : 'ready';
+        return isMarketsLoading || isAccountLoading ? 'loading' : 'ready';
     }
     return 'ready';
 }

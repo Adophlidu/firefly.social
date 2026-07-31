@@ -47,10 +47,12 @@ import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistory
 interface Props {
     address?: PerpsAddress;
     markPriceByCoin: ReadonlyMap<string, string>;
+    tab: PerpsAccountTab;
+    onTabChange: (tab: PerpsAccountTab) => void;
     onIntent: (intent: PerpsIntent) => void;
 }
 
-type Tab = 'positions' | 'orders' | 'history';
+export type PerpsAccountTab = 'positions' | 'orders' | 'history';
 
 interface OrderEditState {
     orderId: number;
@@ -152,9 +154,9 @@ function formatPositionReturnOnEquity(value: string) {
 }
 
 interface TabsProps {
-    tab: Tab;
-    counts: Record<Tab, number>;
-    onChange: (tab: Tab) => void;
+    tab: PerpsAccountTab;
+    counts: Record<PerpsAccountTab, number>;
+    onChange: (tab: PerpsAccountTab) => void;
 }
 
 function AccountTabs({ tab, counts, onChange }: TabsProps) {
@@ -245,8 +247,7 @@ function InlineOrderEdit({
     );
 }
 
-function AuthenticatedPanels({ address, markPriceByCoin, onIntent }: Required<Props>) {
-    const [tab, setTab] = useState<Tab>('orders');
+function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onIntent }: Required<Props>) {
     const [orderEdit, setOrderEdit] = useState<OrderEditState | null>(null);
     const [showOrderActionShadow, setShowOrderActionShadow] = useState(false);
     const ordersTableContainerRef = useRef<HTMLDivElement>(null);
@@ -331,7 +332,7 @@ function AuthenticatedPanels({ address, markPriceByCoin, onIntent }: Required<Pr
 
     return (
         <section className="bg-primaryBottom text-main">
-            <AccountTabs tab={tab} counts={counts} onChange={setTab} />
+            <AccountTabs tab={tab} counts={counts} onChange={onTabChange} />
             {activeQuery.isLoading ? (
                 <EmptyState>
                     <Trans>Loading account data…</Trans>
@@ -917,12 +918,26 @@ function AuthenticatedPanels({ address, markPriceByCoin, onIntent }: Required<Pr
     );
 }
 
-export const PerpsAccountPanels = memo(function PerpsAccountPanels({ address, markPriceByCoin, onIntent }: Props) {
-    const [tab, setTab] = useState<Tab>('orders');
-    if (address) return <AuthenticatedPanels address={address} markPriceByCoin={markPriceByCoin} onIntent={onIntent} />;
+export const PerpsAccountPanels = memo(function PerpsAccountPanels({
+    address,
+    markPriceByCoin,
+    tab,
+    onTabChange,
+    onIntent,
+}: Props) {
+    if (address)
+        return (
+            <AuthenticatedPanels
+                address={address}
+                markPriceByCoin={markPriceByCoin}
+                tab={tab}
+                onTabChange={onTabChange}
+                onIntent={onIntent}
+            />
+        );
     return (
         <section className="h-[209px] overflow-hidden bg-primaryBottom text-main">
-            <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={setTab} />
+            <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={onTabChange} />
             <div className={classNames(styles.accountTable, 'overflow-auto')}>
                 <table
                     className={classNames(

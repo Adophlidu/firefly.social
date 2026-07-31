@@ -232,11 +232,11 @@ msgstr "{riskTokenSymbol} es un token de alto riesgo"
 msgid "The new email address you entered is the same as your current one. Please enter a different email address."
 msgstr "El nuevo correo electrónico ingresado es igual al actual. Ingrese una dirección diferente."
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
+msgstr ""
+
 msgid "Confirm"
 msgstr "Confirmar"
-
-msgid "Action partially completed."
-msgstr "La acción se completó parcialmente."
 
 msgid "Assets to Release"
 msgstr "Activos a liberar"
@@ -639,9 +639,6 @@ msgstr "Siguiente"
 
 msgid "Recipient"
 msgstr "Destinatario"
-
-msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
-msgstr ""
 
 msgid "Insufficient Gas"
 msgstr "Gas insuficiente"

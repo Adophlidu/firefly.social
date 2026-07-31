@@ -1204,6 +1204,9 @@ msgstr "Connecting"
 msgid "Translated"
 msgstr "Translated"
 
+msgid "Close order submitted."
+msgstr "Close order submitted."
+
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 
@@ -1230,6 +1233,9 @@ msgstr "<0>today</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "Insufficient Balance for Gas Fee"
+
+msgid "Withdrawal submitted."
+msgstr "Withdrawal submitted."
 
 msgid "Current Positions"
 msgstr "Current Positions"
@@ -2188,6 +2194,9 @@ msgstr "Invalid 2FA code. Please try again."
 msgid "View More"
 msgstr "View More"
 
+msgid "TP/SL update submitted."
+msgstr "TP/SL update submitted."
+
 msgid "Installed"
 msgstr "Installed"
 
@@ -2264,6 +2273,9 @@ msgstr "Total Rounds"
 
 msgid "Please enter at least 2 characters."
 msgstr "Please enter at least 2 characters."
+
+msgid "Close orders submitted."
+msgstr "Close orders submitted."
 
 msgid "Remove from Bookmarks"
 msgstr "Remove from Bookmarks"
@@ -2923,6 +2935,9 @@ msgstr "Up to 7 days can be set as the scheduled time. Please reset it"
 msgid "Posting..."
 msgstr "Posting..."
 
+msgid "Order update submitted."
+msgstr "Order update submitted."
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 Your post was sent to {0}."
@@ -3366,6 +3381,9 @@ msgstr "Failed to generate the share image. Please try again."
 
 msgid "Live Stats"
 msgstr "Live Stats"
+
+msgid "Order canceled."
+msgstr "Order canceled."
 
 msgid "Time"
 msgstr "Time"
@@ -3845,6 +3863,9 @@ msgstr "This token is not issued by its declared team. Some scams will create a 
 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "The signer is not authorized to perform the requested operation. Please approve again."
+
+msgid "Order submitted."
+msgstr "Order submitted."
 
 msgid "Round Handicap"
 msgstr "Round Handicap"
@@ -4636,6 +4657,9 @@ msgstr "Size/Value"
 msgid "Topics"
 msgstr "Topics"
 
+msgid "Deposit submitted."
+msgstr "Deposit submitted."
+
 msgid "Enter your password to verify your identity."
 msgstr "Enter your password to verify your identity."
 
@@ -5082,6 +5106,9 @@ msgstr "No open orders"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "Failed to get recovery phrase. Please try again."
+
+msgid "Orders canceled."
+msgstr "Orders canceled."
 
 msgid "Details"
 msgstr "Details"
@@ -5573,6 +5600,9 @@ msgstr "Search channel"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "This can’t be undone and you’ll lose your draft."
+
+msgid "Margin added."
+msgstr "Margin added."
 
 msgid "PnL%"
 msgstr "PnL%"

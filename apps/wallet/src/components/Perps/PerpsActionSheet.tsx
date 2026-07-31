@@ -33,7 +33,6 @@ import { useConnectors, useWalletClient } from 'wagmi';
 import { type AdjustMarginMode, getAdjustMarginInputState } from '@/components/Perps/adjustMarginInput.js';
 import { buildPerpsModifyOrder } from '@/components/Perps/buildPerpsModifyOrder.js';
 import { buildPerpsPositionTpsl } from '@/components/Perps/buildPerpsPositionTpsl.js';
-import { executePerpsCloseAll, PerpsPartialSuccessError } from '@/components/Perps/executePerpsCloseAll.js';
 import { formatPerpsPnlUsdc, formatPerpsPriceUsd } from '@/components/Perps/formatPerpsPresentation.js';
 import { getPerpsActionTargetStatus } from '@/components/Perps/getPerpsActionTargetStatus.js';
 import { getTopLevelOpenOrders } from '@/components/Perps/getTopLevelOpenOrders.js';
@@ -45,6 +44,7 @@ import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer.js';
 import { Spinner } from '@/components/ui/spinner.js';
+import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
 import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
 import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
@@ -236,28 +236,7 @@ export function PerpsActionSheet({
                         }).orders;
                     });
                     if (!closeOrders.length) throw new Error('There are no positions to close.');
-                    const selectedOrders = getTopLevelOpenOrders(
-                        intent.coin ? orders.filter((order) => order.coin === targetCoin) : orders,
-                    );
-                    const toCancels = (selected: typeof selectedOrders) =>
-                        selected.map((order) => ({
-                            a: resolvePerpCoinIndex(order.coin, markets.data!),
-                            o: order.oid,
-                        }));
-                    const selectedPositionCoins = new Set(selected.map((position) => position.coin));
-                    const reduceOnlyCancels = toCancels(
-                        selectedOrders.filter((order) => order.reduceOnly && selectedPositionCoins.has(order.coin)),
-                    );
-                    await executePerpsCloseAll({
-                        closePositions: async () => {
-                            await exchange.order({ grouping: 'na', orders: closeOrders });
-                        },
-                        cancelReduceOnlyOrders: reduceOnlyCancels.length
-                            ? async () => {
-                                  await exchange.cancel({ cancels: reduceOnlyCancels });
-                              }
-                            : undefined,
-                    });
+                    await exchange.order({ grouping: 'na', orders: closeOrders });
                     return;
                 }
                 if (!targetPosition || !coinInfo) throw new Error('The position is no longer available.');
@@ -341,14 +320,14 @@ export function PerpsActionSheet({
                 ...('positionId' in intent ? { positionId: intent.positionId } : {}),
                 ...('orderId' in intent ? { orderId: intent.orderId } : {}),
             });
-            toast.success(<Trans>Action submitted.</Trans>);
+            const didCloseWallet = await closeFireflyWallet();
+            if (!didCloseWallet) toast.success(<Trans>Action submitted.</Trans>);
             onClose();
         },
         async onError(error) {
             const message = error instanceof Error ? error.message : 'Action failed.';
-            const isPartialSuccess = error instanceof PerpsPartialSuccessError;
-            await publishPerpsMutation(intent.kind, 'failed', { message, partial: isPartialSuccess });
-            toast.error(isPartialSuccess ? <Trans>Action partially completed.</Trans> : <Trans>Action failed.</Trans>, {
+            await publishPerpsMutation(intent.kind, 'failed', { message });
+            toast.error(<Trans>Action failed.</Trans>, {
                 description: message,
             });
         },
@@ -529,7 +508,8 @@ export function PerpsActionSheet({
                         ) : (
                             <Trans>
                                 Your positions will all be closed at market price. Independent open orders won't be
-                                affected; related reduce-only orders will be canceled. Options won't be affected.
+                                affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't
+                                be affected.
                             </Trans>
                         )}
                     </DrawerDescription>

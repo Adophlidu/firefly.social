@@ -29,11 +29,13 @@ import { useConnectors, useWalletClient } from 'wagmi';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
+import { resolvePerpsOrderOutcome } from '@/components/Perps/resolvePerpsOrderOutcome.js';
 import { resolvePerpsPriceInput } from '@/components/Perps/resolvePerpsPriceInput.js';
 import { usePerpsAccountValueStream } from '@/components/Perps/usePerpsAccountValueStream.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '@/components/ui/drawer.js';
+import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
 import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
 import { subscribeToPerpsFavoriteChanges } from '@/helpers/perpsFavoriteSync.js';
 import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '@/helpers/perpsMutation.js';
@@ -312,7 +314,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 }
 
                 const exchange = client.createExchangeClient(walletClient as PerpsWalletClient);
-                await exchange.order(
+                return exchange.order(
                     buildPerpsOrderRequest({
                         asset: coinInfo.index,
                         isLong,
@@ -327,17 +329,18 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     }),
                 );
             }),
-        async onSuccess() {
+        async onSuccess(response) {
             setSizeInput('');
             setSizePercentage(0);
-            await publishCurrentPerpsMutation('success');
-            toast.success(<Trans>Order submitted.</Trans>);
+            await publishCurrentPerpsMutation('success', { orderOutcome: resolvePerpsOrderOutcome(response) });
+            const didCloseWallet = await closeFireflyWallet();
+            if (!didCloseWallet) toast.success(<Trans>Order submitted.</Trans>);
             handleClose();
         },
         onError(error) {
             const rawMessage = error instanceof Error ? error.message : '';
             const message = resolvePerpsOrderErrorMessage(rawMessage);
-            void publishCurrentPerpsMutation('failed', message || 'Order failed.');
+            void publishCurrentPerpsMutation('failed', { message: message || 'Order failed.' });
             toast.error(<Trans>Order failed.</Trans>, { description: message || undefined });
         },
     });

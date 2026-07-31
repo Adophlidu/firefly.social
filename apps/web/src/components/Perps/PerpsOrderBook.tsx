@@ -2,7 +2,6 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { formatPerpsPercent, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
-import { usePerpsL2Book } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -18,6 +17,7 @@ import {
     type OrderBookUnit,
 } from '@/components/Perps/orderBookPresentation.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
+import { usePerpsOrderBook } from '@/components/Perps/usePerpsOrderBook.js';
 
 interface Props {
     coin: string;
@@ -83,7 +83,7 @@ const OrderBookSelect = memo(OrderBookSelectInner) as typeof OrderBookSelectInne
 
 function formatBookValue(value: string, unit: OrderBookUnit, szDecimals: number | undefined) {
     if (unit === 'USDC') {
-        return formatPerpsUsd(value, { decimalPlaces: 0, minimumDecimalPlaces: 0, symbol: false });
+        return formatPerpsUsd(value, { decimalPlaces: 2, minimumDecimalPlaces: 0, symbol: false });
     }
     return szDecimals === undefined ? '--' : formatPerpsSize(value, szDecimals);
 }
@@ -98,26 +98,26 @@ interface BookRowsProps {
 function BookRows({ rows, side, unit, szDecimals }: BookRowsProps) {
     return (
         <div className="flex flex-col">
-            {rows.map((level) => (
+            {rows.map((level, index) => (
                 <div
-                    key={`${side}-${level.px}`}
-                    className="grid h-6 grid-cols-2 items-center gap-1 text-xs font-medium tabular-nums leading-[14px]"
+                    // The order book has fixed visual slots; prices update inside them as the market moves.
+                    key={`${side}-slot-${index}`}
+                    className="relative grid h-6 grid-cols-2 items-center gap-1 text-xs font-medium tabular-nums leading-[14px]"
                 >
-                    <div className="relative flex h-full items-center">
-                        <span
-                            aria-hidden
-                            className={
-                                side === 'ask'
-                                    ? 'absolute inset-y-0 left-0 bg-[#ffe6e4] dark:bg-[#502829]'
-                                    : 'absolute inset-y-0 left-0 bg-[#dcf1d9] dark:bg-[#284129]'
-                            }
-                            style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
-                        />
-                        <span className={side === 'ask' ? 'relative z-1 text-fail' : 'relative z-1 text-success'}>
-                            {szDecimals === undefined ? '--' : formatPerpsPrice(level.px, szDecimals)}
-                        </span>
-                    </div>
-                    <span className="text-right text-main">{formatBookValue(level.total, unit, szDecimals)}</span>
+                    <span
+                        aria-hidden
+                        className={classNames(
+                            'absolute inset-y-0 left-0',
+                            side === 'ask' ? 'bg-[#ffe6e4] dark:bg-[#502829]' : 'bg-[#dcf1d9] dark:bg-[#284129]',
+                        )}
+                        style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
+                    />
+                    <span className={side === 'ask' ? 'relative z-1 text-fail' : 'relative z-1 text-success'}>
+                        {szDecimals === undefined ? '--' : formatPerpsPrice(level.px, szDecimals)}
+                    </span>
+                    <span className="relative z-1 text-right text-main">
+                        {formatBookValue(level.total, unit, szDecimals)}
+                    </span>
                 </div>
             ))}
         </div>
@@ -148,7 +148,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     onUnitChange,
 }: PerpsOrderBookContentProps) {
     const coinDisplayName = toPerpsCoinDisplayName(coin);
-    const { book, levels, isLoading, error } = usePerpsL2Book({ coin, stepIndex, maxRows: 7, reverseAsks: false });
+    const { book, levels, isLoading, error } = usePerpsOrderBook(coin, stepIndex, 7);
     const asks = useMemo(() => [...levels.asks].reverse(), [levels.asks]);
     const bids = levels.bids;
     const presentation = useMemo(() => buildOrderBookPresentation(asks, bids, unit), [asks, bids, unit]);

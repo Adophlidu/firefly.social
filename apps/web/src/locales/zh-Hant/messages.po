@@ -1198,6 +1198,9 @@ msgstr "連接中"
 msgid "Translated"
 msgstr "已翻譯"
 
+msgid "Close order submitted."
+msgstr ""
+
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "未包含 Gas 濫用的機制。若存在，項目方可能擁有控制合約的權限。"
 
@@ -1224,6 +1227,9 @@ msgstr "<0>今日</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "餘額不足以支付手續費"
+
+msgid "Withdrawal submitted."
+msgstr ""
 
 msgid "Current Positions"
 msgstr "目前倉位"
@@ -2177,6 +2183,9 @@ msgstr "2FA 驗證碼無效。請重試。"
 msgid "View More"
 msgstr "查看更多"
 
+msgid "TP/SL update submitted."
+msgstr ""
+
 msgid "Installed"
 msgstr "已安裝"
 
@@ -2253,6 +2262,9 @@ msgstr "總回合數"
 
 msgid "Please enter at least 2 characters."
 msgstr "請輸入至少 2 個字元。"
+
+msgid "Close orders submitted."
+msgstr ""
 
 msgid "Remove from Bookmarks"
 msgstr "從書籤移除"
@@ -2909,6 +2921,9 @@ msgstr "預約發布最多可設定 7 天內，請重新設定"
 msgid "Posting..."
 msgstr "發布中..."
 
+msgid "Order update submitted."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 你的貼文已發布至 {0}。"
@@ -3348,6 +3363,9 @@ msgstr "產生分享圖片失敗。請重試。"
 
 msgid "Live Stats"
 msgstr "即時數據"
+
+msgid "Order canceled."
+msgstr ""
 
 msgid "Time"
 msgstr "時間"
@@ -3826,6 +3844,9 @@ msgstr "此代幣非聲明團隊發行，可能是同名詐騙代幣。"
 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "簽名者無權執行此操作，請重新授權。"
+
+msgid "Order submitted."
+msgstr ""
 
 msgid "Round Handicap"
 msgstr "回合讓分"
@@ -4612,6 +4633,9 @@ msgstr "數量/金額"
 msgid "Topics"
 msgstr "主題"
 
+msgid "Deposit submitted."
+msgstr ""
+
 msgid "Enter your password to verify your identity."
 msgstr "請輸入密碼以驗證您的身份。"
 
@@ -5056,6 +5080,9 @@ msgstr "暫無委託訂單"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "無法取得助記詞。請重試。"
+
+msgid "Orders canceled."
+msgstr ""
 
 msgid "Details"
 msgstr "詳細資訊"
@@ -5545,6 +5572,9 @@ msgstr "搜尋群組"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "該行為無法撤銷，您會失去這份草稿"
+
+msgid "Margin added."
+msgstr ""
 
 msgid "PnL%"
 msgstr "盈虧%"

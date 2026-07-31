@@ -19,6 +19,7 @@ import { NavigationBar } from '@/components/NavigationBar.js';
 import { Button } from '@/components/ui/button.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '@/components/ui/drawer.js';
 import { ARBITRUM_CHAIN_ID } from '@/constants/hyperliquid.js';
+import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
 import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
 import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
 import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
@@ -54,9 +55,7 @@ function formatReceiveAmount(value: string) {
     return formatPerpsDecimal(BigNumber.maximum(amount.minus(EXECUTION_FEE), 0), { decimalPlaces: 6 });
 }
 
-function publishResult(status: 'success' | 'failed' | 'cancelled') {
-    publishPerpsMutation('withdraw', status);
-}
+const publishResult = (status: 'success' | 'failed' | 'cancelled') => publishPerpsMutation('withdraw', status);
 
 function PerpsWithdrawPage() {
     const [amount, setAmount] = useState('');
@@ -92,8 +91,9 @@ function PerpsWithdrawPage() {
             }),
         async onSuccess() {
             await invalidatePerpsQueries(queryClient);
-            publishResult('success');
-            toast.success(<Trans>Withdrawal submitted.</Trans>);
+            await publishResult('success');
+            const didCloseWallet = await closeFireflyWallet();
+            if (!didCloseWallet) toast.success(<Trans>Withdrawal submitted.</Trans>);
         },
         onError(error) {
             publishResult('failed');

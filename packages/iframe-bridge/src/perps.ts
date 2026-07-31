@@ -22,6 +22,7 @@ export type PerpsIntent =
 
 export type PerpsMutationOperation = Exclude<PerpsIntent['kind'], 'account'>;
 export type PerpsMutationStatus = 'success' | 'failed' | 'cancelled';
+export type PerpsOrderOutcome = 'filled' | 'resting';
 
 export interface PerpsMutationSettled {
     type: 'PERPS_MUTATION_SETTLED';
@@ -32,6 +33,7 @@ export interface PerpsMutationSettled {
     orderId?: string;
     message?: string;
     partial?: boolean;
+    orderOutcome?: PerpsOrderOutcome;
 }
 
 export interface PerpsFavoriteChanged {
@@ -148,7 +150,11 @@ export function decodePerpsMutationSettled(value: unknown): PerpsDecodeResult<Pe
         !operations.has(candidate.operation) ||
         !candidate.status ||
         !['success', 'failed', 'cancelled'].includes(candidate.status) ||
-        (candidate.partial !== undefined && typeof candidate.partial !== 'boolean')
+        (candidate.partial !== undefined && typeof candidate.partial !== 'boolean') ||
+        (candidate.orderOutcome !== undefined &&
+            (candidate.operation !== 'place-order' ||
+                candidate.status !== 'success' ||
+                !['filled', 'resting'].includes(candidate.orderOutcome)))
     ) {
         return failure('invalid-result', 'The mutation result is invalid.');
     }

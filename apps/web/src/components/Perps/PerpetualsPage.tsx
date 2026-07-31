@@ -1,6 +1,6 @@
 'use client';
 
-import { type PerpsIntent, toPerpsWalletPath } from '@dimensiondev/iframe-bridge';
+import { type PerpsIntent, type PerpsOrderOutcome, toPerpsWalletPath } from '@dimensiondev/iframe-bridge';
 import {
     formatPerpsFunding,
     formatPerpsPercent,
@@ -16,7 +16,7 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
 import { PerpsAccountHeader } from '@/components/Perps/PerpsAccountHeader.js';
-import { PerpsAccountPanels } from '@/components/Perps/PerpsAccountPanels.js';
+import { PerpsAccountPanels, type PerpsAccountTab } from '@/components/Perps/PerpsAccountPanels.js';
 import { PerpsChart } from '@/components/Perps/PerpsChart.js';
 import { PerpsMarketSelector } from '@/components/Perps/PerpsMarketSelector.js';
 import { PerpsMetric } from '@/components/Perps/PerpsMetric.js';
@@ -88,6 +88,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
+    const [accountTab, setAccountTab] = useState<PerpsAccountTab>('orders');
     const [selectedFavorite, setSelectedFavorite] = useState(false);
     const markPriceByCoin = useMemo(
         () =>
@@ -101,7 +102,10 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         [markets],
     );
     usePerpsAccountSubscriptions(accountAddress);
-    usePerpsMutationSubscriber(accountAddress);
+    const handleOrderOutcome = useCallback((outcome: PerpsOrderOutcome) => {
+        setAccountTab(outcome === 'filled' ? 'positions' : 'orders');
+    }, []);
+    usePerpsMutationSubscriber(accountAddress, handleOrderOutcome);
 
     const handleSelectMarket = useCallback(
         (coin: string) => {
@@ -319,6 +323,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                 <PerpsAccountPanels
                     address={accountAddress}
                     markPriceByCoin={markPriceByCoin}
+                    tab={accountTab}
+                    onTabChange={setAccountTab}
                     onIntent={(intent) => void handleWalletIntent(intent)}
                 />
                 <div className={styles.mobileTradeBar} aria-label={t`Trade actions`}>

@@ -232,11 +232,11 @@ msgstr "{riskTokenSymbol} 是高風險代幣"
 msgid "The new email address you entered is the same as your current one. Please enter a different email address."
 msgstr "您輸入的新信箱地址與目前信箱相同。請輸入一個不同的信箱地址。"
 
+msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
+msgstr "您的所有倉位將按市價平倉。獨立的未成交訂單不受影響；相關 TP/SL 訂單由 Hyperliquid 自動處理。期權不受影響。"
+
 msgid "Confirm"
 msgstr "確認"
-
-msgid "Action partially completed."
-msgstr "操作部分完成。"
 
 msgid "Assets to Release"
 msgstr "待釋放資產"
@@ -639,9 +639,6 @@ msgstr "下一步"
 
 msgid "Recipient"
 msgstr "收款方"
-
-msgid "Your positions will all be closed at market price. Independent open orders won't be affected; related reduce-only orders will be canceled. Options won't be affected."
-msgstr ""
 
 msgid "Insufficient Gas"
 msgstr "Gas 費不足"

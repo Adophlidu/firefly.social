@@ -5,6 +5,7 @@ import {
     type PerpsFavoriteChanged,
     type PerpsMutationOperation,
     type PerpsMutationStatus,
+    type PerpsOrderOutcome,
 } from '@dimensiondev/iframe-bridge';
 
 export function publishPerpsFavoriteChanged(name: string, favorite: boolean) {
@@ -22,7 +23,14 @@ export function publishPerpsFavoriteChanged(name: string, favorite: boolean) {
 export function publishPerpsMutation(
     operation: PerpsMutationOperation,
     status: PerpsMutationStatus,
-    details: { coin?: string; positionId?: string; orderId?: string; message?: string; partial?: boolean } = {},
+    details: {
+        coin?: string;
+        positionId?: string;
+        orderId?: string;
+        message?: string;
+        partial?: boolean;
+        orderOutcome?: PerpsOrderOutcome;
+    } = {},
 ) {
     return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
         type: 'PERPS_MUTATION_SETTLED',
@@ -30,7 +38,10 @@ export function publishPerpsMutation(
     });
 }
 
-export async function publishCurrentPerpsMutation(status: PerpsMutationStatus, message?: string) {
+export async function publishCurrentPerpsMutation(
+    status: PerpsMutationStatus,
+    details: { message?: string; orderOutcome?: PerpsOrderOutcome } = {},
+) {
     const decoded = decodePerpsIntent(globalThis.location?.search || '');
     if (!decoded.ok || decoded.value.kind === 'account') return;
     const intent = decoded.value;
@@ -38,6 +49,6 @@ export async function publishCurrentPerpsMutation(status: PerpsMutationStatus, m
         ...('coin' in intent ? { coin: intent.coin } : {}),
         ...('positionId' in intent ? { positionId: intent.positionId } : {}),
         ...('orderId' in intent ? { orderId: intent.orderId } : {}),
-        ...(message ? { message } : {}),
+        ...details,
     });
 }

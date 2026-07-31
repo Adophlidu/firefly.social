@@ -12,6 +12,7 @@ import {
     HYPERLIQUID_CHAIN_ID,
     hyperliquidUsdcTokenFallback,
 } from '@/constants/hyperliquid.js';
+import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
 import { getUserFacingErrorMessage } from '@/helpers/getErrorMessage.js';
 import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
@@ -86,8 +87,11 @@ export function useDepositToHyperliquid({ depositToken, amount, toastId, onSettl
             store.set(showEmbeddedWalletUIAtom, true);
             await invalidatePerpsQueries(queryClient, { includeTokenBalance: true });
             toast.dismiss(toastId);
-            toast.success(<Trans>Deposit submitted. Funds will appear on Hyperliquid shortly.</Trans>);
-            publishPerpsMutation('deposit', 'success');
+            await publishPerpsMutation('deposit', 'success');
+            const didCloseWallet = await closeFireflyWallet();
+            if (!didCloseWallet) {
+                toast.success(<Trans>Deposit submitted. Funds will appear on Hyperliquid shortly.</Trans>);
+            }
             comeback();
         },
         onError(error: unknown) {

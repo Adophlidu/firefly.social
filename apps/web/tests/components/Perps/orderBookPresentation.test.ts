@@ -17,12 +17,14 @@ const bids = [
 ];
 
 describe('order book presentation', () => {
-    it('accumulates asks from the best price upward and bids from the best price downward', () => {
+    it('accumulates each side and scales its depth bars independently', () => {
         const book = buildOrderBookPresentation(asks, bids, 'coin');
 
         expect(book.asks.map((row) => row.total)).toEqual(['3', '1']);
         expect(book.bids.map((row) => row.total)).toEqual(['1', '4']);
-        expect(book.asks[0]?.ratio).toBe(0.75);
+        expect(book.asks[0]?.ratio).toBe(1);
+        expect(book.asks[1]?.ratio).toBeCloseTo(1 / 3);
+        expect(book.bids[0]?.ratio).toBe(0.25);
         expect(book.bids[1]?.ratio).toBe(1);
     });
 

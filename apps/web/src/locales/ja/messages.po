@@ -1198,6 +1198,9 @@ msgstr "接続中"
 msgid "Translated"
 msgstr "翻訳済み"
 
+msgid "Close order submitted."
+msgstr ""
+
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "ガス悪用の仕組みは含まれていません。存在する場合、プロジェクトオーナーがコントラクトを制御できる可能性があります。"
 
@@ -1224,6 +1227,9 @@ msgstr "<0>本日</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "ガス代の残高が不足しています"
+
+msgid "Withdrawal submitted."
+msgstr ""
 
 msgid "Current Positions"
 msgstr "現在のポジション"
@@ -2177,6 +2183,9 @@ msgstr "2FA コードが無効です。もう一度お試しください。"
 msgid "View More"
 msgstr "もっと見る"
 
+msgid "TP/SL update submitted."
+msgstr ""
+
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -2253,6 +2262,9 @@ msgstr "合計ラウンド"
 
 msgid "Please enter at least 2 characters."
 msgstr "2 文字以上入力してください。"
+
+msgid "Close orders submitted."
+msgstr ""
 
 msgid "Remove from Bookmarks"
 msgstr "ブックマークから削除"
@@ -2909,6 +2921,9 @@ msgstr "予約時刻は最大 7 日まで設定できます。再設定してく
 msgid "Posting..."
 msgstr "投稿中..."
 
+msgid "Order update submitted."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 あなたの投稿が {0} に送信されました。"
@@ -3348,6 +3363,9 @@ msgstr "シェア画像を生成できませんでした。もう一度お試し
 
 msgid "Live Stats"
 msgstr "ライブ統計"
+
+msgid "Order canceled."
+msgstr ""
 
 msgid "Time"
 msgstr "時間"
@@ -3826,6 +3844,9 @@ msgstr "このトークンは宣言されたチームによって発行されて
 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "署名者は要求された操作を実行する権限がありません。再度承認してください。"
+
+msgid "Order submitted."
+msgstr ""
 
 msgid "Round Handicap"
 msgstr "ラウンドハンディキャップ"
@@ -4612,6 +4633,9 @@ msgstr "数量/金額"
 msgid "Topics"
 msgstr "トピック"
 
+msgid "Deposit submitted."
+msgstr ""
+
 msgid "Enter your password to verify your identity."
 msgstr "本人確認のためパスワードを入力してください。"
 
@@ -5056,6 +5080,9 @@ msgstr "未約定注文はありません"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "リカバリーフレーズの取得に失敗しました。もう一度お試しください。"
+
+msgid "Orders canceled."
+msgstr ""
 
 msgid "Details"
 msgstr "詳細"
@@ -5545,6 +5572,9 @@ msgstr "チャンネルを検索"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
+
+msgid "Margin added."
+msgstr ""
 
 msgid "PnL%"
 msgstr "損益%"

@@ -1198,6 +1198,9 @@ msgstr "연결 중"
 msgid "Translated"
 msgstr "번역됨"
 
+msgid "Close order submitted."
+msgstr ""
+
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "가스 남용 기능이 포함되어 있지 않습니다. 가스 남용 기능이 있을 경우 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
 
@@ -1224,6 +1227,9 @@ msgstr "<0>오늘</0><1>${0}</1>"
 
 msgid "Insufficient Balance for Gas Fee"
 msgstr "가스 수수료를 위한 잔액이 부족합니다"
+
+msgid "Withdrawal submitted."
+msgstr ""
 
 msgid "Current Positions"
 msgstr "현재 포지션"
@@ -2177,6 +2183,9 @@ msgstr "유효하지 않은 2FA 코드입니다. 다시 시도해 주세요."
 msgid "View More"
 msgstr "더 보기"
 
+msgid "TP/SL update submitted."
+msgstr ""
+
 msgid "Installed"
 msgstr "설치됨"
 
@@ -2253,6 +2262,9 @@ msgstr "총 라운드"
 
 msgid "Please enter at least 2 characters."
 msgstr "최소 2자 이상 입력하세요."
+
+msgid "Close orders submitted."
+msgstr ""
 
 msgid "Remove from Bookmarks"
 msgstr "북마크에서 제거"
@@ -2909,6 +2921,9 @@ msgstr "예약 시간은 최대 7일까지 설정할 수 있습니다. 다시 �
 msgid "Posting..."
 msgstr "게시 중..."
 
+msgid "Order update submitted."
+msgstr ""
+
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 게시물이 {0}에 전송되었습니다."
@@ -3348,6 +3363,9 @@ msgstr "공유 이미지를 생성하지 못했습니다. 다시 시도해 주�
 
 msgid "Live Stats"
 msgstr "실시간 통계"
+
+msgid "Order canceled."
+msgstr ""
 
 msgid "Time"
 msgstr "시간"
@@ -3826,6 +3844,9 @@ msgstr "이 토큰은 선언된 팀이 발행하지 않았습니다. 일부 사�
 
 msgid "The signer is not authorized to perform the requested operation. Please approve again."
 msgstr "서명자가 요청한 작업을 수행할 권한이 없습니다. 다시 승인해 주세요."
+
+msgid "Order submitted."
+msgstr ""
 
 msgid "Round Handicap"
 msgstr "라운드 핸디캡"
@@ -4612,6 +4633,9 @@ msgstr "수량/금액"
 msgid "Topics"
 msgstr "토픽"
 
+msgid "Deposit submitted."
+msgstr ""
+
 msgid "Enter your password to verify your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
 
@@ -5056,6 +5080,9 @@ msgstr "미체결 주문이 없습니다"
 
 msgid "Failed to get recovery phrase. Please try again."
 msgstr "복구 구문을 가져오지 못했습니다. 다시 시도해 주세요."
+
+msgid "Orders canceled."
+msgstr ""
 
 msgid "Details"
 msgstr "상세"
@@ -5545,6 +5572,9 @@ msgstr "채널 검색"
 
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
+
+msgid "Margin added."
+msgstr ""
 
 msgid "PnL%"
 msgstr "손익%"
