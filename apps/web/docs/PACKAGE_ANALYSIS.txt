@@ -1454,7 +1454,7 @@ Packages with Single Version
  fb-watchman@2.0.2
  fdir@6.5.0
  fetchdts@0.1.7
- fflate@0.7.4
+*fflate@0.7.4
  file-entry-cache@8.0.0
  file-uri-to-path@1.0.0
  fill-range@7.1.1

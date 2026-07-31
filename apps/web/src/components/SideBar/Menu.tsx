@@ -175,7 +175,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                     </menu>
                 </li>
             </menu>
-            <Footer />
+            {collapsed ? null : <Footer />}
         </nav>
     );
 });

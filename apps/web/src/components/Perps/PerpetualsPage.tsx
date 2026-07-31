@@ -213,11 +213,11 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         </div>
                     </div>
                     <div className={styles.metricRail}>
-                        <div className={styles.mobileDuplicateMetric}>
+                        <div className={classNames(styles.mobileDuplicateMetric, styles.markMetric)}>
                             <PerpsMetric
                                 label={<Trans>Mark</Trans>}
                                 value={metricValues.mark}
-                                valueClassName="w-14"
+                                valueClassName={styles.markMetricValue}
                                 helpLabel={t`About Mark`}
                                 description={
                                     <Trans>The fair price used for margin and liquidation calculations.</Trans>
@@ -315,6 +315,8 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsOrderBook
                             coin={rawCoin}
                             szDecimals={coinInfo?.szDecimals}
+                            markPrice={coinInfo?.assetCtx?.markPx}
+                            priceDirection={change === undefined ? undefined : change >= 0 ? 'up' : 'down'}
                             onBuy={buyIntent}
                             onSell={sellIntent}
                         />

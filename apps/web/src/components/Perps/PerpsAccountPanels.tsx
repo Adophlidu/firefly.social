@@ -179,7 +179,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
                     aria-selected={tab === item.id}
                     className={classNames(
                         styles.accountTab,
-                        'h-12 border-b-4 border-transparent font-bold leading-6 text-third outline-none focus-visible:ring-2 focus-visible:ring-highlight aria-selected:border-main aria-selected:text-main',
+                        'h-12 border-b-2 border-transparent font-bold leading-6 text-third outline-none focus-visible:ring-2 focus-visible:ring-highlight aria-selected:border-main aria-selected:text-main',
                     )}
                     onClick={() => onChange(item.id)}
                 >
@@ -331,7 +331,7 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
     ) : null;
 
     return (
-        <section className="bg-primaryBottom text-main">
+        <section className={classNames(styles.accountPanel, 'bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={counts} onChange={onTabChange} />
             {activeQuery.isLoading ? (
                 <EmptyState>
@@ -936,7 +936,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
             />
         );
     return (
-        <section className="h-[209px] overflow-hidden bg-primaryBottom text-main">
+        <section className={classNames(styles.accountPanel, 'h-[209px] overflow-hidden bg-primaryBottom text-main')}>
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={onTabChange} />
             <div className={classNames(styles.accountTable, 'overflow-auto')}>
                 <table

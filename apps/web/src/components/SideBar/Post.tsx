@@ -25,10 +25,10 @@ export function Post({ collapsed = false }: PostProps) {
 
     return isLogin && !isSyncing ? (
         collapsed ? (
-            <li className="text-center">
+            <li className="mt-6 flex justify-center">
                 <Tooltip content={<Trans>Post</Trans>} placement="right">
                     <ClickableButton
-                        className="rounded-full bg-main p-1 text-primaryBottom"
+                        className="flex size-10 items-center justify-center rounded-full bg-main p-0 text-primaryBottom"
                         onClick={() =>
                             openComposeModal({
                                 type: 'compose',

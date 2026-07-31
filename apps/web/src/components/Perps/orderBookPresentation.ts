@@ -16,40 +16,43 @@ export interface OrderBookRow extends OrderBookLevel {
 }
 
 function levelSize(level: OrderBookLevel, unit: OrderBookUnit) {
-    const size = new BigNumber(level.sz);
-    return unit === 'USDC' ? new BigNumber(level.px).multipliedBy(size) : size;
+    const size = Number(level.sz);
+    return unit === 'USDC' ? Number(level.px) * size : size;
 }
 
 function cumulativeTotals(rows: OrderBookLevel[], side: 'ask' | 'bid', unit: OrderBookUnit) {
-    const totals = Array.from<string>({ length: rows.length }).fill('0');
-    let cumulative = new BigNumber(0);
+    const totals = Array.from<number>({ length: rows.length }).fill(0);
+    let cumulative = 0;
 
     if (side === 'ask') {
         for (let index = rows.length - 1; index >= 0; index -= 1) {
-            cumulative = cumulative.plus(levelSize(rows[index]!, unit));
-            totals[index] = cumulative.toFixed();
+            cumulative += levelSize(rows[index]!, unit);
+            totals[index] = cumulative;
         }
     } else {
         for (let index = 0; index < rows.length; index += 1) {
-            cumulative = cumulative.plus(levelSize(rows[index]!, unit));
-            totals[index] = cumulative.toFixed();
+            cumulative += levelSize(rows[index]!, unit);
+            totals[index] = cumulative;
         }
     }
 
     return totals;
 }
 
+function toDisplayNumber(value: number) {
+    return Number(value.toPrecision(15)).toString();
+}
+
 export function buildOrderBookPresentation(asks: OrderBookLevel[], bids: OrderBookLevel[], unit: OrderBookUnit) {
     const askTotals = cumulativeTotals(asks, 'ask', unit);
     const bidTotals = cumulativeTotals(bids, 'bid', unit);
-    const getMaxTotal = (totals: string[]) =>
-        totals.reduce((maximum, total) => BigNumber.maximum(maximum, total), new BigNumber(0));
-    const toRows = (rows: OrderBookLevel[], totals: string[], maxTotal: BigNumber): OrderBookRow[] =>
+    const getMaxTotal = (totals: number[]) => Math.max(0, ...totals);
+    const toRows = (rows: OrderBookLevel[], totals: number[], maxTotal: number): OrderBookRow[] =>
         rows.map((level, index) => ({
             ...level,
-            size: levelSize(level, unit).toFixed(),
-            total: totals[index]!,
-            ratio: maxTotal.gt(0) ? new BigNumber(totals[index]!).dividedBy(maxTotal).toNumber() : 0,
+            size: toDisplayNumber(levelSize(level, unit)),
+            total: toDisplayNumber(totals[index]!),
+            ratio: maxTotal > 0 ? totals[index]! / maxTotal : 0,
         }));
     const bestAsk = new BigNumber(asks.at(-1)?.px ?? '');
     const bestBid = new BigNumber(bids[0]?.px ?? '');

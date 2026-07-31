@@ -8,6 +8,10 @@
     padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
 }
 
+.markMetricValue {
+    color: rgb(var(--color-main));
+}
+
 .pageHeader {
     min-height: 3.5rem;
     height: auto;
@@ -213,13 +217,7 @@
 
 @media (min-width: 48rem) {
     .mobileTradeBar {
-        left: 14.6875rem;
-    }
-}
-
-@media (min-width: 64rem) {
-    .mobileTradeBar {
-        left: 18.0625rem;
+        left: 4.5rem;
     }
 }
 
@@ -282,16 +280,22 @@
 
 @container perps (min-width: 56.25rem) {
     .page {
-        padding-bottom: 4rem;
+        position: relative;
+        padding-bottom: 0;
     }
 
     .pageHeader {
-        height: 3.75rem;
-        padding-inline: 1rem;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 10;
+        height: 4.5rem;
+        min-height: 4.5rem;
+        padding: 0 0 0 0.75rem;
     }
 
     .pageTitle {
-        font-size: 1.25rem;
+        display: none;
     }
 
     .desktopAccountSummary {
@@ -304,13 +308,13 @@
 
     .marketBar {
         display: flex;
-        height: 3.625rem;
-        min-height: 3.625rem;
+        height: 4.5rem;
+        min-height: 4.5rem;
         align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
+        justify-content: flex-start;
+        gap: 0.75rem;
         overflow: visible;
-        padding: 0.5rem 0.75rem;
+        padding: 0.5rem 16.5rem 0.5rem 0.75rem;
     }
 
     .marketPrimary {
@@ -323,11 +327,25 @@
     }
 
     .metricRail {
+        flex: 1 1 auto;
+        gap: 0.125rem;
+        overflow: hidden;
         padding: 0;
     }
 
     .mobileDuplicateMetric {
         display: block;
+    }
+
+    .markMetric {
+        border-left: 1px solid var(--color-line);
+        padding-left: 0.25rem;
+    }
+
+    .markMetricValue {
+        min-width: 5rem;
+        font-size: 1.125rem;
+        line-height: 1.5rem;
     }
 
     .workspaceTabs {
@@ -336,7 +354,7 @@
 
     .workspace {
         display: flex;
-        height: 34.8125rem;
+        height: clamp(30rem, calc(100dvh - 18rem), 43rem);
         flex-direction: row;
     }
 
@@ -351,12 +369,12 @@
     }
 
     .workspacePane:last-child {
-        width: 14rem;
-        flex: 0 0 14rem;
+        width: clamp(15.75rem, 23cqi, 19rem);
+        flex: 0 0 clamp(15.75rem, 23cqi, 19rem);
     }
 
     .chart {
-        height: 34.8125rem;
+        height: 100%;
         border-right-width: 1px;
     }
 
@@ -376,18 +394,22 @@
     }
 
     .orderBook {
-        height: 34.8125rem;
-        width: 14rem;
+        height: 100%;
+        width: 100%;
         border-top-width: 1px;
     }
 
     .orderBookActions {
-        display: flex;
+        display: grid;
+        height: 3.75rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 0.5rem 0 0.5rem 0.75rem;
     }
 
     .orderBookBody {
-        margin-top: 0.5rem;
-        padding: 0;
+        margin-top: 0;
+        padding: 0 0 0 0.75rem;
     }
 
     .mobileTradeBar {
@@ -403,6 +425,11 @@
         flex: 0 0 auto;
         padding-inline: 0;
         font-size: 1rem;
+    }
+
+    .accountPanel {
+        min-height: 13rem;
+        border-top: 1px solid var(--color-line);
     }
 }
 

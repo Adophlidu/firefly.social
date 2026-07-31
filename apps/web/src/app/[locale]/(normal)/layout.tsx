@@ -30,7 +30,11 @@ interface Props {
 export default async function Layout({ children, modal, sidebar, subnav }: Props) {
     return (
         <>
-            <IfPathname isOneOf={['/messages', '/perpetuals']}>
+            <IfPathname isOneOf={['/perpetuals']}>
+                <main className="w-full md:pl-[72px]">{children}</main>
+                {modal}
+            </IfPathname>
+            <IfPathname isOneOf={['/messages']}>
                 <main className={classNames('w-full', SIDEBAR_OFFSET)}>{children}</main>
                 {modal}
             </IfPathname>

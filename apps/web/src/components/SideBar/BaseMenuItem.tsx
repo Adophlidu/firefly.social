@@ -17,11 +17,19 @@ export function BaseMenuItem({ isSelected, collapsed, href, icon, menuName, ...r
             {...rest}
             href={href}
             aria-current={isSelected ? 'page' : undefined}
-            className={classNames('sidebar-nav-link group flex w-full text-lg leading-6 outline-none md:pl-2', {
+            className={classNames('sidebar-nav-link group flex w-full text-lg leading-6 outline-none', {
                 'font-bold': isSelected,
+                'justify-center': collapsed,
+                'md:pl-2': !collapsed,
             })}
         >
-            <span className="flex items-center gap-x-3 rounded-lg p-2 md:px-4">
+            <span
+                className={classNames('flex items-center gap-x-3 rounded-lg', {
+                    'size-10 justify-center': collapsed,
+                    'bg-bg': collapsed && isSelected,
+                    'p-2 md:px-4': !collapsed,
+                })}
+            >
                 {collapsed && icon ? (
                     <Tooltip content={menuName} placement="right">
                         {icon}

@@ -65,24 +65,24 @@ export function PerpetualsSkeleton() {
                         </div>
                     </div>
                     <div className={styles.workspacePane}>
-                        <div
-                            className={classNames(
-                                styles.orderBook,
-                                'flex shrink-0 flex-col gap-3 border-y border-line p-3',
-                            )}
-                        >
-                            <Block className="h-12 w-full bg-[#dcf1d9] dark:bg-[#284129]" />
-                            <Block className="h-12 w-full bg-[#ffe6e4] dark:bg-[#502829]" />
-                            <div className="mt-2 flex flex-col gap-1.5">
-                                {BOOK_ROW_KEYS.map((key) => (
-                                    <Block key={key} className="h-4 w-full" />
-                                ))}
+                        <div className={classNames(styles.orderBook, 'flex shrink-0 flex-col border-y border-line')}>
+                            <div className={styles.orderBookActions}>
+                                <Block className="h-11 w-full bg-[#dcf1d9] dark:bg-[#284129]" />
+                                <Block className="h-11 w-full bg-[#ffe6e4] dark:bg-[#502829]" />
+                            </div>
+                            <div className={classNames(styles.orderBookBody, 'flex flex-col gap-1.5')}>
+                                <Block className="mb-1 h-6 w-full" />
+                                <div className="flex flex-col gap-1.5">
+                                    {BOOK_ROW_KEYS.map((key) => (
+                                        <Block key={key} className="h-4 w-full" />
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div className="px-4 pt-3">
+                <div className={classNames(styles.accountPanel, 'px-4 pt-3')}>
                     <div className="flex gap-8 border-b border-line pb-3">
                         <Block className="h-5 w-20" />
                         <Block className="h-5 w-24" />
