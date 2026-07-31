@@ -90,4 +90,20 @@ describe('buildPerpsPositionTpsl', () => {
             }),
         ).toThrow('Stop loss must be above mark price.');
     });
+
+    it('removes trailing zeroes from signed trigger prices', () => {
+        const request = buildPerpsPositionTpsl({
+            asset: 1,
+            isLong: true,
+            markPrice: '1900',
+            positionSize: '0.1000',
+            szDecimals: 4,
+            tpPrice: '2000.0',
+        });
+
+        expect(request.orders[0]).toMatchObject({
+            s: '0.1',
+            t: { trigger: { triggerPx: '2000' } },
+        });
+    });
 });

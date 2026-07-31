@@ -1,4 +1,5 @@
 import { calculateSlippagePrice, validatePerpsPriceInput } from '@dimensiondev/perps-core';
+import { canonicalizePerpsPrice, canonicalizePerpsSize } from '@dimensiondev/perps-core/utils';
 import BigNumber from 'bignumber.js';
 
 interface BuildPerpsPositionTpslOptions {
@@ -24,7 +25,7 @@ export function buildPerpsPositionTpsl({
     if (!mark.isFinite() || mark.lte(0)) throw new Error('Mark price is unavailable.');
     const size = new BigNumber(positionSize).abs();
     if (!size.isFinite() || size.lte(0)) throw new Error('Position size is unavailable.');
-    const normalizedSize = new BigNumber(size.toFixed(szDecimals, BigNumber.ROUND_DOWN)).toFixed();
+    const normalizedSize = canonicalizePerpsSize(size, szDecimals);
 
     const triggerOrders = [
         tpPrice ? { triggerPx: tpPrice, tpsl: 'tp' as const } : null,
@@ -32,7 +33,7 @@ export function buildPerpsPositionTpsl({
     ].filter((value): value is { triggerPx: string; tpsl: 'tp' | 'sl' } => Boolean(value));
     if (!triggerOrders.length) throw new Error('Enter a take-profit or stop-loss price.');
 
-    for (const { triggerPx, tpsl } of triggerOrders) {
+    const normalizedTriggerOrders = triggerOrders.map(({ triggerPx, tpsl }) => {
         const trigger = new BigNumber(triggerPx);
         if (!trigger.isFinite() || trigger.lte(0) || !validatePerpsPriceInput(triggerPx, szDecimals)) {
             throw new Error('Enter a valid TP/SL price.');
@@ -45,11 +46,12 @@ export function buildPerpsPositionTpsl({
         if (invalidSl) {
             throw new Error(isLong ? 'Stop loss must be below mark price.' : 'Stop loss must be above mark price.');
         }
-    }
+        return { triggerPx: canonicalizePerpsPrice(trigger, szDecimals), tpsl };
+    });
 
     return {
         grouping: 'positionTpsl' as const,
-        orders: triggerOrders.map(({ triggerPx, tpsl }) => ({
+        orders: normalizedTriggerOrders.map(({ triggerPx, tpsl }) => ({
             a: asset,
             b: !isLong,
             p: calculateSlippagePrice({ price: triggerPx, isBuy: !isLong, szDecimals }),

@@ -1,3 +1,5 @@
+import BigNumber from 'bignumber.js';
+
 export interface OpenOrderPresentationInput {
     oid?: number;
     side: 'A' | 'B';
@@ -50,12 +52,18 @@ export function getOpenOrderPresentation(
     { isAttachedChild = false }: { isAttachedChild?: boolean } = {},
 ) {
     const isMarket = order.orderType.includes('Market');
-    const originalSize = Number(order.origSz);
-    const remainingSize = Number(order.sz);
-    const isClosePosition = order.isPositionTpsl === true && Number.isFinite(remainingSize) && remainingSize === 0;
-    const limitPrice = Number(order.limitPx);
-    const filled = isClosePosition ? undefined : Math.max(originalSize - remainingSize, 0);
-    const value = isClosePosition || isMarket ? undefined : originalSize * limitPrice;
+    const originalSize = new BigNumber(order.origSz);
+    const remainingSize = new BigNumber(order.sz);
+    const isClosePosition = order.isPositionTpsl === true && remainingSize.isFinite() && remainingSize.isZero();
+    const limitPrice = new BigNumber(order.limitPx);
+    const filled =
+        isClosePosition || !originalSize.isFinite() || !remainingSize.isFinite()
+            ? undefined
+            : BigNumber.maximum(originalSize.minus(remainingSize), 0).toFixed();
+    const value =
+        isClosePosition || isMarket || !originalSize.isFinite() || !limitPrice.isFinite()
+            ? undefined
+            : originalSize.multipliedBy(limitPrice).toFixed();
     const tpslChildren = getTpslChildren(order);
     const takeProfitChild = tpslChildren.find((child) => child.orderType.startsWith('Take Profit'));
     const stopLossChild = tpslChildren.find((child) => child.orderType.startsWith('Stop'));
@@ -66,8 +74,8 @@ export function getOpenOrderPresentation(
         direction: getOpenOrderDirection(order),
         isClosePosition,
         canEditSize: !isClosePosition,
-        filled: Number.isFinite(filled) ? filled : undefined,
-        value: Number.isFinite(value) ? value : undefined,
+        filled,
+        value,
         price: isMarket ? undefined : order.limitPx,
         takeProfit: takeProfitChild?.triggerPx ?? ownTakeProfit,
         stopLoss: stopLossChild?.triggerPx ?? ownStopLoss,

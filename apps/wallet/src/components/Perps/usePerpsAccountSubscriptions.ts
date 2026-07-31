@@ -1,7 +1,8 @@
+import type { PerpAssetContext } from '@dimensiondev/perps-core';
 import { type PerpsAddress, perpsQueryKeys, usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import type { ISubscription } from '@nktkas/hyperliquid';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
 
@@ -11,6 +12,7 @@ export function usePerpsAccountSubscriptions(address?: PerpsAddress) {
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
     const queryClient = useQueryClient();
+    const [assetContexts, setAssetContexts] = useState<Array<[string, PerpAssetContext[]]>>([]);
 
     useEffect(() => {
         if (!address) return;
@@ -45,6 +47,11 @@ export function usePerpsAccountSubscriptions(address?: PerpsAddress) {
                 }
             }),
         );
+        subscribe(() =>
+            client.subscriptions.allDexsAssetCtxs(({ ctxs }) => {
+                if (!disposed) setAssetContexts(ctxs);
+            }),
+        );
 
         for (const dex of dexes) {
             subscribe(() =>
@@ -73,4 +80,6 @@ export function usePerpsAccountSubscriptions(address?: PerpsAddress) {
             subscriptions.forEach((subscription) => void subscription.unsubscribe());
         };
     }, [address, client, markets.data, queryClient]);
+
+    return assetContexts;
 }

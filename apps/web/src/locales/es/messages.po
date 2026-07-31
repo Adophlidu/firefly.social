@@ -5571,9 +5571,6 @@ msgstr "Seguidores"
 msgid "Search channel"
 msgstr "Buscar canal"
 
-msgid "Favorites"
-msgstr "Favoritos"
-
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "Esto no se puede deshacer y perderás tu borrador."
 

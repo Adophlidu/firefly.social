@@ -18,7 +18,7 @@ describe('open order presentation', () => {
             direction: 'close-long',
             isClosePosition: false,
             canEditSize: true,
-            filled: 0,
+            filled: '0',
             value: undefined,
             price: undefined,
             takeProfit: undefined,
@@ -82,8 +82,8 @@ describe('open order presentation', () => {
             }),
         ).toMatchObject({
             direction: 'long',
-            filled: 0.00037,
-            value: 69.85067,
+            filled: '0.00037',
+            value: '69.85067',
             price: '65281',
         });
     });

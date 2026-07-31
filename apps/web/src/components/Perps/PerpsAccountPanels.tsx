@@ -4,6 +4,15 @@ import EditIcon from '@dimensiondev/assets/edit-2.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
 import type { PerpsIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
 import {
+    formatPerpsFundingPayment,
+    formatPerpsPercent,
+    formatPerpsPnl,
+    formatPerpsPrice,
+    formatPerpsReturnOnEquity,
+    formatPerpsSize,
+    formatPerpsUsd,
+} from '@dimensiondev/perps-core/utils';
+import {
     perpsAccountQueryOptions,
     type PerpsAddress,
     type PerpsOpenOrdersData,
@@ -21,6 +30,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
 import { toDisplayPerpsMarketName, toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
 import {
+    canonicalizeOpenOrderEditValue,
     isOpenOrderEditChanged,
     isValidOpenOrderEdit,
     normalizeOpenOrderEditInput,
@@ -36,6 +46,7 @@ import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistory
 
 interface Props {
     address?: PerpsAddress;
+    markPriceByCoin: ReadonlyMap<string, string>;
     onIntent: (intent: PerpsIntent) => void;
 }
 
@@ -62,11 +73,6 @@ const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
 
 function formatDateTime(timestamp: number) {
     return dateTimeFormatter.format(timestamp);
-}
-
-function formatNumber(value?: string | number) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number.toLocaleString(undefined, { maximumFractionDigits: 4 }) : '--';
 }
 
 function EmptyState({ children }: { children: React.ReactNode }) {
@@ -120,19 +126,11 @@ function FillDirectionLabel({ direction }: { direction: string }) {
     }
 }
 
-function formatSize(value: string) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number.toLocaleString(undefined, { maximumFractionDigits: 8 }) : '--';
-}
-
-function formatUsd(value?: string | number) {
-    const number = Number(value);
-    return Number.isFinite(number) ? `$${number.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '--';
-}
-
-function getPositionMarkPrice(positionValue: string, size: string) {
-    const absoluteSize = Math.abs(Number(size));
-    return absoluteSize ? Number(positionValue) / absoluteSize : undefined;
+function getPositionMarkPrice(liveMarkPrice: string | undefined, positionValue: string, size: string) {
+    const markPrice = new BigNumber(liveMarkPrice ?? '');
+    if (markPrice.isFinite() && markPrice.gt(0)) return markPrice.toFixed();
+    const absoluteSize = new BigNumber(size).abs();
+    return absoluteSize.gt(0) ? new BigNumber(positionValue).dividedBy(absoluteSize).toFixed() : undefined;
 }
 
 function getPositionTpsl(orders: PerpsOpenOrdersData, coin: string) {
@@ -143,22 +141,14 @@ function getPositionTpsl(orders: PerpsOpenOrdersData, coin: string) {
     };
 }
 
-function formatSignedUsd(value: BigNumber) {
-    if (!value.isFinite()) return '--';
-    const sign = value.isPositive() ? '+' : value.isNegative() ? '-' : '';
-    return `${sign}$${value.abs().toFormat(2)}`;
-}
-
 function formatSignedPercent(value: BigNumber) {
-    if (!value.isFinite()) return '--';
-    const sign = value.isPositive() ? '+' : '';
-    return `(${sign}${value.toFormat(2)}%)`;
+    const formatted = formatPerpsPercent(value, { signed: true });
+    return formatted === '--' ? formatted : `(${formatted})`;
 }
 
-function formatSignedNumber(value: BigNumber, decimalPlaces = 4) {
-    if (!value.isFinite()) return '--';
-    const sign = value.isPositive() ? '+' : '';
-    return `${sign}${value.toFormat(decimalPlaces)}`;
+function formatPositionReturnOnEquity(value: string) {
+    const formatted = formatPerpsReturnOnEquity(value);
+    return formatted === '--' ? formatted : `(${formatted})`;
 }
 
 interface TabsProps {
@@ -201,6 +191,8 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
 
 function InlineOrderEdit({
     label,
+    field,
+    szDecimals,
     value,
     isValid,
     canConfirm,
@@ -209,6 +201,8 @@ function InlineOrderEdit({
     onCancel,
 }: {
     label: string;
+    field: PerpsOrderEditField;
+    szDecimals: number;
     value: string;
     isValid: boolean;
     canConfirm: boolean;
@@ -230,7 +224,10 @@ function InlineOrderEdit({
                 value={value}
                 inputMode="decimal"
                 className="aria-invalid:border-danger h-8 min-w-0 flex-1 rounded-md border border-second bg-transparent px-2 text-main outline-none focus:border-highlight"
-                onChange={(event) => onChange(normalizeOpenOrderEditInput(event.target.value))}
+                onChange={(event) => {
+                    const normalized = normalizeOpenOrderEditInput(event.target.value, field, szDecimals);
+                    if (normalized !== null) onChange(normalized);
+                }}
                 onKeyDown={(event) => {
                     if (event.key === 'Enter' && canConfirm) onConfirm();
                     if (event.key === 'Escape') onCancel();
@@ -248,7 +245,7 @@ function InlineOrderEdit({
     );
 }
 
-function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
+function AuthenticatedPanels({ address, markPriceByCoin, onIntent }: Required<Props>) {
     const [tab, setTab] = useState<Tab>('orders');
     const [orderEdit, setOrderEdit] = useState<OrderEditState | null>(null);
     const [showOrderActionShadow, setShowOrderActionShadow] = useState(false);
@@ -412,14 +409,19 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             !isValidOpenOrderEdit(orderEdit.value, field, szDecimals)
                                         )
                                             return;
+                                        const canonicalValue = canonicalizeOpenOrderEditValue(
+                                            orderEdit.value,
+                                            field,
+                                            szDecimals,
+                                        );
                                         const currentValue = field === 'size' ? order.sz : order.limitPx;
-                                        if (!isOpenOrderEditChanged(orderEdit.value, currentValue)) return;
+                                        if (!isOpenOrderEditChanged(canonicalValue, currentValue)) return;
                                         onIntent({
                                             kind: 'modify-order',
                                             coin: toDisplayPerpsMarketName(order.coin),
                                             orderId: String(order.oid),
                                             field,
-                                            value: orderEdit.value,
+                                            value: canonicalValue,
                                         });
                                         setOrderEdit(null);
                                     };
@@ -449,9 +451,11 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             <td>
                                                 {presentation.isClosePosition ? (
                                                     <Trans>Close Position</Trans>
-                                                ) : isEditingSize && orderEdit ? (
+                                                ) : isEditingSize && orderEdit && szDecimals !== undefined ? (
                                                     <InlineOrderEdit
                                                         label={t`New order size`}
+                                                        field="size"
+                                                        szDecimals={szDecimals}
                                                         value={orderEdit.value}
                                                         isValid={
                                                             szDecimals !== undefined &&
@@ -468,8 +472,12 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                     />
                                                 ) : (
                                                     <div className="flex items-center gap-2 whitespace-nowrap">
-                                                        <span>{formatNumber(order.sz)}</span>
-                                                        {presentation.canEditSize ? (
+                                                        <span>
+                                                            {szDecimals === undefined
+                                                                ? '--'
+                                                                : formatPerpsSize(order.sz, szDecimals)}
+                                                        </span>
+                                                        {presentation.canEditSize && szDecimals !== undefined ? (
                                                             <button
                                                                 type="button"
                                                                 aria-label={t`Edit order size`}
@@ -478,7 +486,11 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                                     setOrderEdit({
                                                                         orderId: order.oid,
                                                                         field: 'size',
-                                                                        value: order.sz,
+                                                                        value: canonicalizeOpenOrderEditValue(
+                                                                            order.sz,
+                                                                            'size',
+                                                                            szDecimals,
+                                                                        ),
                                                                     })
                                                                 }
                                                             >
@@ -491,7 +503,9 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             <td>
                                                 {presentation.filled === undefined
                                                     ? '--'
-                                                    : formatNumber(String(presentation.filled))}
+                                                    : szDecimals === undefined
+                                                      ? '--'
+                                                      : formatPerpsSize(presentation.filled, szDecimals)}
                                             </td>
                                             <td>
                                                 {presentation.isClosePosition ? (
@@ -499,13 +513,15 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                 ) : presentation.value === undefined ? (
                                                     <Trans>Market</Trans>
                                                 ) : (
-                                                    `$${formatNumber(String(presentation.value))}`
+                                                    formatPerpsUsd(presentation.value)
                                                 )}
                                             </td>
                                             <td>
-                                                {isEditingPrice && orderEdit ? (
+                                                {isEditingPrice && orderEdit && szDecimals !== undefined ? (
                                                     <InlineOrderEdit
                                                         label={t`New order price`}
+                                                        field="price"
+                                                        szDecimals={szDecimals}
                                                         value={orderEdit.value}
                                                         isValid={
                                                             szDecimals !== undefined &&
@@ -529,11 +545,14 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                         <span>
                                                             {presentation.price === undefined ? (
                                                                 <Trans>Market</Trans>
+                                                            ) : szDecimals === undefined ? (
+                                                                '--'
                                                             ) : (
-                                                                formatNumber(presentation.price)
+                                                                formatPerpsPrice(presentation.price, szDecimals)
                                                             )}
                                                         </span>
-                                                        {presentation.price === undefined ? null : (
+                                                        {presentation.price === undefined ||
+                                                        szDecimals === undefined ? null : (
                                                             <button
                                                                 type="button"
                                                                 aria-label={t`Edit order price`}
@@ -542,7 +561,11 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                                     setOrderEdit({
                                                                         orderId: order.oid,
                                                                         field: 'price',
-                                                                        value: order.limitPx,
+                                                                        value: canonicalizeOpenOrderEditValue(
+                                                                            order.limitPx,
+                                                                            'price',
+                                                                            szDecimals,
+                                                                        ),
                                                                     })
                                                                 }
                                                             >
@@ -555,11 +578,15 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             <td>
                                                 <span className="block whitespace-nowrap text-success">
                                                     {presentation.takeProfit
-                                                        ? formatNumber(presentation.takeProfit)
+                                                        ? szDecimals === undefined
+                                                            ? '--'
+                                                            : formatPerpsPrice(presentation.takeProfit, szDecimals)
                                                         : '--'}
                                                 </span>
                                                 <span className="block whitespace-nowrap text-fail">
-                                                    {presentation.stopLoss ? formatNumber(presentation.stopLoss) : '--'}
+                                                    {presentation.stopLoss && szDecimals !== undefined
+                                                        ? formatPerpsPrice(presentation.stopLoss, szDecimals)
+                                                        : '--'}
                                                 </span>
                                             </td>
                                             <td className={classNames(orderActionColumnClassName, 'z-20 w-[9%]')}>
@@ -636,12 +663,13 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                             </thead>
                             <tbody>
                                 {positions.map(({ position }) => {
-                                    const isLong = Number(position.szi) >= 0;
+                                    const isLong = new BigNumber(position.szi).gte(0);
                                     const pnl = new BigNumber(position.unrealizedPnl);
-                                    const roe = new BigNumber(position.returnOnEquity).times(100);
-                                    const fundingPayment = new BigNumber(position.cumFunding.sinceOpen).negated();
+                                    const fundingPaymentValue = new BigNumber(position.cumFunding.sinceOpen).negated();
+                                    const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
                                     const { takeProfit, stopLoss } = getPositionTpsl(orders, position.coin);
                                     const coin = toDisplayPerpsMarketName(position.coin);
+                                    const szDecimals = szDecimalsByCoin.get(position.coin);
                                     const positionIntent = { coin, positionId: position.coin };
                                     return (
                                         <tr
@@ -665,25 +693,47 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             </td>
                                             <td>
                                                 <span className="block">
-                                                    {formatSize(new BigNumber(position.szi).abs().toFixed())}
+                                                    {szDecimals === undefined
+                                                        ? '--'
+                                                        : formatPerpsSize(
+                                                              new BigNumber(position.szi).abs(),
+                                                              szDecimals,
+                                                          )}
                                                 </span>
-                                                <span className="mt-1 block">{formatUsd(position.positionValue)}</span>
-                                            </td>
-                                            <td>{formatNumber(position.entryPx)}</td>
-                                            <td>
-                                                {formatNumber(
-                                                    getPositionMarkPrice(position.positionValue, position.szi),
-                                                )}
+                                                <span className="mt-1 block">
+                                                    {formatPerpsUsd(position.positionValue)}
+                                                </span>
                                             </td>
                                             <td>
-                                                {position.liquidationPx ? formatNumber(position.liquidationPx) : 'N/A'}
+                                                {szDecimals === undefined
+                                                    ? '--'
+                                                    : formatPerpsPrice(position.entryPx, szDecimals)}
+                                            </td>
+                                            <td>
+                                                {szDecimals === undefined
+                                                    ? '--'
+                                                    : formatPerpsPrice(
+                                                          getPositionMarkPrice(
+                                                              markPriceByCoin.get(position.coin),
+                                                              position.positionValue,
+                                                              position.szi,
+                                                          ),
+                                                          szDecimals,
+                                                      )}
+                                            </td>
+                                            <td>
+                                                {position.liquidationPx && szDecimals !== undefined
+                                                    ? formatPerpsPrice(position.liquidationPx, szDecimals)
+                                                    : 'N/A'}
                                             </td>
                                             <td className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
-                                                <span className="block">{formatSignedUsd(pnl)}</span>
-                                                <span className="mt-1 block">{formatSignedPercent(roe)}</span>
+                                                <span className="block">{formatPerpsPnl(pnl)}</span>
+                                                <span className="mt-1 block">
+                                                    {formatPositionReturnOnEquity(position.returnOnEquity)}
+                                                </span>
                                             </td>
                                             <td>
-                                                <span className="block">{formatUsd(position.marginUsed)}</span>
+                                                <span className="block">{formatPerpsUsd(position.marginUsed)}</span>
                                                 {position.leverage.type === 'isolated' ? (
                                                     <button
                                                         type="button"
@@ -703,23 +753,27 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             </td>
                                             <td
                                                 className={
-                                                    fundingPayment.isPositive()
+                                                    fundingPaymentValue.isPositive()
                                                         ? 'text-success'
-                                                        : fundingPayment.isNegative()
+                                                        : fundingPaymentValue.isNegative()
                                                           ? 'text-danger'
                                                           : undefined
                                                 }
                                             >
-                                                {formatSignedNumber(fundingPayment)}
+                                                {fundingPayment}
                                             </td>
                                             <td>
                                                 <div className="flex items-center justify-between gap-1">
                                                     <div>
                                                         <span className="block whitespace-nowrap text-success">
-                                                            {takeProfit ? formatNumber(takeProfit) : '--'}
+                                                            {takeProfit && szDecimals !== undefined
+                                                                ? formatPerpsPrice(takeProfit, szDecimals)
+                                                                : '--'}
                                                         </span>
                                                         <span className="mt-1 block whitespace-nowrap text-fail">
-                                                            {stopLoss ? formatNumber(stopLoss) : '--'}
+                                                            {stopLoss && szDecimals !== undefined
+                                                                ? formatPerpsPrice(stopLoss, szDecimals)
+                                                                : '--'}
                                                         </span>
                                                     </div>
                                                     <button
@@ -807,6 +861,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                             buildTradingHistoryFinancials(fill);
                                         const isBuy = fill.side === 'B';
                                         const directionClassName = isBuy ? 'text-success' : 'text-danger';
+                                        const szDecimals = szDecimalsByCoin.get(fill.coin);
                                         return (
                                             <tr
                                                 key={`${fill.tid}-${fill.time}`}
@@ -819,11 +874,18 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                 <td className={classNames('font-bold', directionClassName)}>
                                                     {toPerpsCoinDisplayName(fill.coin)}
                                                 </td>
-                                                <td>{formatNumber(fill.px)}</td>
                                                 <td>
-                                                    {formatSize(fill.sz)} {toPerpsCoinDisplayName(fill.coin)}
+                                                    {szDecimals === undefined
+                                                        ? '--'
+                                                        : formatPerpsPrice(fill.px, szDecimals)}
                                                 </td>
-                                                <td>{tradeValue.toFormat(2)} USDC</td>
+                                                <td>
+                                                    {szDecimals === undefined
+                                                        ? '--'
+                                                        : formatPerpsSize(fill.sz, szDecimals)}{' '}
+                                                    {toPerpsCoinDisplayName(fill.coin)}
+                                                </td>
+                                                <td>{formatPerpsUsd(tradeValue, { symbol: false })} USDC</td>
                                                 <td
                                                     className={
                                                         closedPnl.isPositive()
@@ -833,7 +895,7 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
                                                               : 'text-main'
                                                     }
                                                 >
-                                                    <span className="block">{formatSignedUsd(closedPnl)}</span>
+                                                    <span className="block">{formatPerpsPnl(closedPnl)}</span>
                                                     <span className="mt-1 block">
                                                         {formatSignedPercent(closedPnlPercent)}
                                                     </span>
@@ -855,9 +917,9 @@ function AuthenticatedPanels({ address, onIntent }: Required<Props>) {
     );
 }
 
-export const PerpsAccountPanels = memo(function PerpsAccountPanels({ address, onIntent }: Props) {
+export const PerpsAccountPanels = memo(function PerpsAccountPanels({ address, markPriceByCoin, onIntent }: Props) {
     const [tab, setTab] = useState<Tab>('orders');
-    if (address) return <AuthenticatedPanels address={address} onIntent={onIntent} />;
+    if (address) return <AuthenticatedPanels address={address} markPriceByCoin={markPriceByCoin} onIntent={onIntent} />;
     return (
         <section className="h-[209px] overflow-hidden bg-primaryBottom text-main">
             <AccountTabs tab={tab} counts={{ positions: 0, orders: 0, history: 0 }} onChange={setTab} />

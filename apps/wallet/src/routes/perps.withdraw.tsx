@@ -1,5 +1,6 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { createPerpsClient } from '@dimensiondev/perps-core';
+import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
 import { usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -42,8 +43,7 @@ function formatInputAmount(value: string) {
 }
 
 function formatAvailable(value?: string) {
-    const amount = new BigNumber(value || '0');
-    return amount.isFinite() ? amount.toFormat(2) : '--';
+    return formatPerpsDecimal(value, { decimalPlaces: 2, minimumDecimalPlaces: 2 });
 }
 
 function formatReceiveAmount(value: string) {
@@ -51,7 +51,7 @@ function formatReceiveAmount(value: string) {
     if (!amount.isFinite() || !amount.isPositive()) return '0';
     // Hyperliquid deducts the fixed execution fee from the withdrawn amount, so the
     // destination wallet receives the requested amount minus the fee (never below 0).
-    return BigNumber.maximum(amount.minus(EXECUTION_FEE), 0).toFormat();
+    return formatPerpsDecimal(BigNumber.maximum(amount.minus(EXECUTION_FEE), 0), { decimalPlaces: 6 });
 }
 
 function publishResult(status: 'success' | 'failed' | 'cancelled') {
@@ -141,16 +141,26 @@ function PerpsWithdrawPage() {
                     <label htmlFor="perps-withdraw-amount" className="sr-only">
                         <Trans>Amount</Trans>
                     </label>
-                    <input
-                        id="perps-withdraw-amount"
-                        inputMode="decimal"
-                        value={`$${formatInputAmount(amount)}`}
+                    <div
                         className={cn(
-                            'h-10 w-full appearance-none border-0 bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-lightTextMain shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 dark:text-neutral-50',
+                            'flex h-10 w-full items-center justify-center text-[40px] font-bold leading-10 text-lightTextMain dark:text-neutral-50',
                             isInsufficient && 'text-[#ff372b] dark:text-[#ff372b]',
                         )}
-                        onChange={(event) => handleAmountChange(event.target.value)}
-                    />
+                    >
+                        <span aria-hidden>$</span>
+                        <input
+                            id="perps-withdraw-amount"
+                            inputMode="decimal"
+                            value={formatInputAmount(amount)}
+                            className="min-w-0 max-w-[80%] appearance-none border-0 bg-transparent p-0 text-left text-inherit shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0"
+                            onChange={(event) => handleAmountChange(event.target.value)}
+                            onBlur={() => {
+                                if (amount) {
+                                    setAmount(new BigNumber(amount).decimalPlaces(6, BigNumber.ROUND_DOWN).toFixed());
+                                }
+                            }}
+                        />
+                    </div>
                     <p className="mt-2 text-xs font-medium leading-3 text-[#767676]">
                         {isAccountLoading ? '--' : formatAvailable(withdrawable)} <Trans>available</Trans>
                     </p>
@@ -195,7 +205,11 @@ function PerpsWithdrawPage() {
                         <button
                             type="button"
                             className="h-8 flex-1 rounded-full bg-lightBg text-base font-semibold leading-8 duration-75 active:scale-95 active:bg-main/10"
-                            onClick={() => setAmount(withdrawable || '0')}
+                            onClick={() =>
+                                setAmount(
+                                    new BigNumber(withdrawable || '0').decimalPlaces(6, BigNumber.ROUND_DOWN).toFixed(),
+                                )
+                            }
                         >
                             <Trans>Max</Trans>
                         </button>

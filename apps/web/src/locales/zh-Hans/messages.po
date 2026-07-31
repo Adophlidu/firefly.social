@@ -5543,9 +5543,6 @@ msgstr "关注者"
 msgid "Search channel"
 msgstr "搜索圈子"
 
-msgid "Favorites"
-msgstr "收藏"
-
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "此操作无法撤销，您将丢失您的草稿。"
 

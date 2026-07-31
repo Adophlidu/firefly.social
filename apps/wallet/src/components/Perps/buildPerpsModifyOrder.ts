@@ -1,5 +1,6 @@
 import type { PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
 import { validatePerpsPriceInput } from '@dimensiondev/perps-core';
+import { canonicalizePerpsPrice, canonicalizePerpsSize } from '@dimensiondev/perps-core/utils';
 import type { ModifyParameters } from '@nktkas/hyperliquid/api/exchange';
 import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import BigNumber from 'bignumber.js';
@@ -46,8 +47,8 @@ export function buildPerpsModifyOrder({ order, asset, szDecimals, field, value }
             throw new Error('Enter a valid order price.');
         }
     }
-    const price = field === 'price' ? value : order.limitPx;
-    const size = field === 'size' ? value : order.sz;
+    const price = canonicalizePerpsPrice(field === 'price' ? value : order.limitPx, szDecimals);
+    const size = canonicalizePerpsSize(field === 'size' ? value : order.sz, szDecimals);
     const isFullPositionTpsl = order.isPositionTpsl && new BigNumber(size).isZero();
     if (!isFullPositionTpsl && new BigNumber(price).multipliedBy(size).lt(MIN_HYPERLIQUID_ORDER_VALUE_USD)) {
         throw new Error(`Minimum order value is ${MIN_HYPERLIQUID_ORDER_VALUE_USD} USDC.`);

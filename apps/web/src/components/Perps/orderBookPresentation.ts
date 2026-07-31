@@ -1,3 +1,7 @@
+import { getOrderBookTickSteps } from '@dimensiondev/perps-core';
+import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
+import BigNumber from 'bignumber.js';
+
 export type OrderBookUnit = 'USDC' | 'coin';
 
 export interface OrderBookLevel {
@@ -6,29 +10,29 @@ export interface OrderBookLevel {
 }
 
 export interface OrderBookRow extends OrderBookLevel {
-    size: number;
-    total: number;
+    size: string;
+    total: string;
     ratio: number;
 }
 
 function levelSize(level: OrderBookLevel, unit: OrderBookUnit) {
-    const size = Number(level.sz);
-    return unit === 'USDC' ? Number(level.px) * size : size;
+    const size = new BigNumber(level.sz);
+    return unit === 'USDC' ? new BigNumber(level.px).multipliedBy(size) : size;
 }
 
 function cumulativeTotals(rows: OrderBookLevel[], side: 'ask' | 'bid', unit: OrderBookUnit) {
-    const totals = Array.from<number>({ length: rows.length }).fill(0);
-    let cumulative = 0;
+    const totals = Array.from<string>({ length: rows.length }).fill('0');
+    let cumulative = new BigNumber(0);
 
     if (side === 'ask') {
         for (let index = rows.length - 1; index >= 0; index -= 1) {
-            cumulative += levelSize(rows[index]!, unit);
-            totals[index] = cumulative;
+            cumulative = cumulative.plus(levelSize(rows[index]!, unit));
+            totals[index] = cumulative.toFixed();
         }
     } else {
         for (let index = 0; index < rows.length; index += 1) {
-            cumulative += levelSize(rows[index]!, unit);
-            totals[index] = cumulative;
+            cumulative = cumulative.plus(levelSize(rows[index]!, unit));
+            totals[index] = cumulative.toFixed();
         }
     }
 
@@ -38,35 +42,36 @@ function cumulativeTotals(rows: OrderBookLevel[], side: 'ask' | 'bid', unit: Ord
 export function buildOrderBookPresentation(asks: OrderBookLevel[], bids: OrderBookLevel[], unit: OrderBookUnit) {
     const askTotals = cumulativeTotals(asks, 'ask', unit);
     const bidTotals = cumulativeTotals(bids, 'bid', unit);
-    const maxTotal = Math.max(...askTotals, ...bidTotals, Number.EPSILON);
-    const toRows = (rows: OrderBookLevel[], totals: number[]): OrderBookRow[] =>
+    const maxTotal = [...askTotals, ...bidTotals].reduce(
+        (maximum, total) => BigNumber.maximum(maximum, total),
+        new BigNumber(0),
+    );
+    const toRows = (rows: OrderBookLevel[], totals: string[]): OrderBookRow[] =>
         rows.map((level, index) => ({
             ...level,
-            size: levelSize(level, unit),
+            size: levelSize(level, unit).toFixed(),
             total: totals[index]!,
-            ratio: totals[index]! / maxTotal,
+            ratio: maxTotal.gt(0) ? new BigNumber(totals[index]!).dividedBy(maxTotal).toNumber() : 0,
         }));
-    const bestAsk = Number(asks.at(-1)?.px);
-    const bestBid = Number(bids[0]?.px);
-    const spread = bestAsk - bestBid;
+    const bestAsk = new BigNumber(asks.at(-1)?.px ?? '');
+    const bestBid = new BigNumber(bids[0]?.px ?? '');
+    const spread = bestAsk.minus(bestBid);
 
     return {
         asks: toRows(asks, askTotals),
         bids: toRows(bids, bidTotals),
-        spread: Number.isFinite(spread) ? spread : undefined,
-        spreadPercent: Number.isFinite(spread) && bestBid ? (spread / bestBid) * 100 : undefined,
+        spread: spread.isFinite() ? spread.toFixed() : undefined,
+        spreadPercent:
+            spread.isFinite() && bestBid.gt(0) ? spread.dividedBy(bestBid).multipliedBy(100).toFixed() : undefined,
     };
 }
 
-export function getOrderBookStepOptions(referencePrice: number) {
-    if (!Number.isFinite(referencePrice) || referencePrice <= 0) return [];
-    const baseStep = 10 ** (Math.floor(Math.log10(referencePrice)) - 4);
-    return [1, 2, 5, 10, 100, 1000].map((multiplier, stepIndex) => ({
+export function getOrderBookStepOptions(referencePrice: string | undefined, szDecimals: number | undefined) {
+    const price = new BigNumber(referencePrice ?? '');
+    if (!price.isFinite() || price.lte(0) || szDecimals === undefined) return [];
+    return getOrderBookTickSteps({ midPrice: price.toFixed(), szDecimals }).map((step, stepIndex) => ({
         stepIndex,
-        label: (baseStep * multiplier).toLocaleString('en-US', {
-            maximumFractionDigits: 8,
-            useGrouping: false,
-        }),
+        label: formatPerpsDecimal(step, { useGrouping: false }),
     }));
 }
 

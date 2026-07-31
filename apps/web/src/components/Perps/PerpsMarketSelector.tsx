@@ -8,24 +8,28 @@ import {
     iframeBridgeProvider,
     type PerpsFavoriteChanged,
 } from '@dimensiondev/iframe-bridge';
+import {
+    formatPerpsFunding,
+    formatPerpsPercent,
+    formatPerpsPrice,
+    formatPerpsUsd,
+} from '@dimensiondev/perps-core/utils';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import BigNumber from 'bignumber.js';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
 import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,
-    resolvePerpsMarketIconUrl,
-    toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toRawPerpsMarketName,
 } from '@/components/Perps/marketSelection.js';
 import { PerpsFavoriteButton } from '@/components/Perps/PerpsFavoriteButton.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
-import { TokenIcon } from '@/components/TokenIcon.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
@@ -43,7 +47,9 @@ import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfil
 interface PerpsMarketItem {
     coin: string;
     maxLeverage?: number;
+    szDecimals?: number;
     lastPrice?: string;
+    priceChange?: string;
     priceChangeRatio?: number;
     fundingRate?: string;
     volume?: string;
@@ -58,27 +64,10 @@ interface Props {
     onSelectedFavoriteChange?: (favorite: boolean) => void;
 }
 
-function formatPrice(value?: string) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return '--';
-    return number.toLocaleString(undefined, { maximumFractionDigits: number >= 1 ? 4 : 6 });
-}
-
-function formatUsd(value?: string) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return '--';
-    return `$${Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(number)}`;
-}
-
-function formatPercent(value?: number) {
-    if (value === undefined || !Number.isFinite(value)) return '--';
-    return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
-}
-
-function formatFunding(value?: string) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return '--';
-    return `${(number * 100).toFixed(4)}%`;
+function formatChange(value: string | undefined, ratio: number | undefined, szDecimals: number | undefined) {
+    const change = new BigNumber(value ?? '');
+    if (!change.isFinite() || ratio === undefined || szDecimals === undefined) return '--';
+    return `${change.gte(0) ? '+' : '-'}${formatPerpsPrice(change.abs(), szDecimals)} / ${formatPerpsPercent(ratio, { signed: true })}`;
 }
 
 export const PerpsMarketSelector = memo(function PerpsMarketSelector({
@@ -132,10 +121,12 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
 
     const categories = useMemo(
         () => [
-            { label: t`Favorites`, value: 'favorites' },
+            { label: t`All`, value: 'all' },
             ...(categoriesQuery.data?.length
-                ? categoriesQuery.data.map(({ display_name, name }) => ({ label: display_name, value: name }))
-                : [{ label: t`All`, value: 'all' }]),
+                ? categoriesQuery.data
+                      .filter(({ name }) => name.toLowerCase() !== 'all')
+                      .map(({ display_name, name }) => ({ label: display_name, value: name }))
+                : []),
         ],
         [categoriesQuery.data],
     );
@@ -211,12 +202,16 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     const orderedMarkets = useMemo(
         () =>
             filterAndOrderPerpsMarkets(
-                markets.map((market) => ({
-                    ...market,
-                    favorite: favorites.has(toRawPerpsMarketName(market.coin).toLowerCase()),
-                    favoritedAt: favorites.get(toRawPerpsMarketName(market.coin).toLowerCase()),
-                    categories: tokenCategories.get(toRawPerpsMarketName(market.coin).toLowerCase()),
-                })),
+                markets.map((market) => {
+                    const name = toRawPerpsMarketName(market.coin).toLowerCase();
+                    return {
+                        ...market,
+                        favorite: favorites.has(name),
+                        favoritedAt: favorites.get(name),
+                        categories: tokenCategories.get(name),
+                        isBackendListed: tokenCategories.has(name),
+                    };
+                }),
                 query,
                 category,
             ),
@@ -337,8 +332,6 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                     {orderedMarkets.length ? (
                                         orderedMarkets.map((market) => {
                                             const change = market.priceChangeRatio;
-                                            const funding = Number(market.fundingRate);
-                                            const coinDisplayName = toPerpsCoinDisplayName(market.coin);
                                             const marketDisplayName = toPerpsMarketDisplayName(market.coin);
                                             return (
                                                 <div
@@ -379,19 +372,15 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                                 toggleFavorite(market.coin);
                                                             }}
                                                         />
-                                                        <TokenIcon
-                                                            name={coinDisplayName}
-                                                            icon={resolvePerpsMarketIconUrl(market.coin)}
-                                                            size={18}
-                                                            className="shrink-0 rounded-full bg-white"
-                                                        />
                                                         <span className="truncate text-main">{marketDisplayName}</span>
                                                         <span className="flex h-5 items-center rounded bg-success/10 px-1 text-xs font-medium leading-[14px] text-success">
                                                             {market.maxLeverage ? `${market.maxLeverage}x` : '--'}
                                                         </span>
                                                     </span>
                                                     <span className="tabular-nums text-main">
-                                                        {formatPrice(market.lastPrice)}
+                                                        {market.szDecimals === undefined
+                                                            ? '--'
+                                                            : formatPerpsPrice(market.lastPrice, market.szDecimals)}
                                                     </span>
                                                     <span
                                                         className={classNames(
@@ -403,25 +392,22 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                                                                   : 'text-fail',
                                                         )}
                                                     >
-                                                        {formatPercent(change)}
-                                                    </span>
-                                                    <span
-                                                        className={classNames(
-                                                            'tabular-nums',
-                                                            !Number.isFinite(funding)
-                                                                ? 'text-second'
-                                                                : funding >= 0
-                                                                  ? 'text-success'
-                                                                  : 'text-fail',
-                                                        )}
-                                                    >
-                                                        {formatFunding(market.fundingRate)}
+                                                        {formatChange(market.priceChange, change, market.szDecimals)}
                                                     </span>
                                                     <span className="tabular-nums text-main">
-                                                        {formatUsd(market.volume)}
+                                                        {formatPerpsFunding(market.fundingRate)}
                                                     </span>
                                                     <span className="tabular-nums text-main">
-                                                        {formatUsd(market.openInterest)}
+                                                        {formatPerpsUsd(market.volume, {
+                                                            decimalPlaces: 0,
+                                                            minimumDecimalPlaces: 0,
+                                                        })}
+                                                    </span>
+                                                    <span className="tabular-nums text-main">
+                                                        {formatPerpsUsd(market.openInterest, {
+                                                            decimalPlaces: 0,
+                                                            minimumDecimalPlaces: 0,
+                                                        })}
                                                     </span>
                                                 </div>
                                             );

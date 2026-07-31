@@ -1,13 +1,20 @@
 'use client';
 
 import { type PerpsIntent, toPerpsWalletPath } from '@dimensiondev/iframe-bridge';
+import {
+    formatPerpsFunding,
+    formatPerpsPercent,
+    formatPerpsPrice,
+    formatPerpsUsd,
+} from '@dimensiondev/perps-core/utils';
 import type { PerpsAddress } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import BigNumber from 'bignumber.js';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { toPerpsMarketDisplayName } from '@/components/Perps/marketSelection.js';
+import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
 import { PerpsAccountHeader } from '@/components/Perps/PerpsAccountHeader.js';
 import { PerpsAccountPanels } from '@/components/Perps/PerpsAccountPanels.js';
 import { PerpsChart } from '@/components/Perps/PerpsChart.js';
@@ -32,12 +39,6 @@ interface Props {
     coin: string;
 }
 
-function formatMetric(value?: string, options?: Intl.NumberFormatOptions) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return '--';
-    return number.toLocaleString(undefined, options ?? { maximumFractionDigits: 4 });
-}
-
 function formatFundingCountdown(now: number) {
     const hour = 60 * 60 * 1000;
     const remainingSeconds = Math.ceil((hour - (now % hour)) / 1000);
@@ -57,16 +58,18 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
         return () => clearInterval(timer);
     }, []);
 
-    const rate = Number(funding);
-    const hasRate = Number.isFinite(rate);
-    const rateText = hasRate ? `${(rate * 100).toFixed(4)}%` : '--';
+    const rate = new BigNumber(funding ?? '');
+    const hasRate = rate.isFinite();
+    const rateText = formatPerpsFunding(funding);
 
     return (
         <PerpsMetric
             label={<Trans>Funding/Countdown</Trans>}
             value={
                 <>
-                    <span className={hasRate ? (rate >= 0 ? 'text-success' : 'text-fail') : undefined}>{rateText}</span>{' '}
+                    <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
+                        {rateText}
+                    </span>{' '}
                     {countdown}
                 </>
             }
@@ -86,6 +89,17 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
     const [selectedFavorite, setSelectedFavorite] = useState(false);
+    const markPriceByCoin = useMemo(
+        () =>
+            new Map(
+                markets.flatMap((market) =>
+                    'lastPrice' in market && market.lastPrice
+                        ? [[toRawPerpsMarketName(market.coin), market.lastPrice] as const]
+                        : [],
+                ),
+            ),
+        [markets],
+    );
     usePerpsAccountSubscriptions(accountAddress);
     usePerpsMutationSubscriber(accountAddress);
 
@@ -109,28 +123,32 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     );
 
     const change = coinInfo?.priceDiffRatio;
-    const markPrice = Number(coinInfo?.assetCtx?.markPx);
-    const previousPrice = Number(coinInfo?.assetCtx?.prevDayPx);
-    const changeAmount =
-        Number.isFinite(markPrice) && Number.isFinite(previousPrice) ? markPrice - previousPrice : undefined;
-    const metricValues = useMemo(
-        () => ({
+    const markPrice = new BigNumber(coinInfo?.assetCtx?.markPx ?? '');
+    const previousPrice = new BigNumber(coinInfo?.assetCtx?.prevDayPx ?? '');
+    const changeAmount = markPrice.isFinite() && previousPrice.isFinite() ? markPrice.minus(previousPrice) : undefined;
+    const metricValues = useMemo(() => {
+        const szDecimals = coinInfo?.szDecimals;
+        const formattedChangeAmount =
+            changeAmount && szDecimals !== undefined
+                ? `${changeAmount.gte(0) ? '+' : '-'}${formatPerpsPrice(changeAmount.abs(), szDecimals)} / `
+                : '';
+        const openInterest =
+            coinInfo?.assetCtx?.openInterest && coinInfo.assetCtx.markPx
+                ? new BigNumber(coinInfo.assetCtx.openInterest).multipliedBy(coinInfo.assetCtx.markPx)
+                : undefined;
+        return {
             leverage: coinInfo ? `${coinInfo.maxLeverage}x` : '--',
-            mark: formatMetric(coinInfo?.assetCtx?.markPx),
-            oracle: formatMetric(coinInfo?.assetCtx?.oraclePx),
+            mark: szDecimals === undefined ? '--' : formatPerpsPrice(coinInfo?.assetCtx?.markPx, szDecimals),
+            oracle: szDecimals === undefined ? '--' : formatPerpsPrice(coinInfo?.assetCtx?.oraclePx, szDecimals),
             change:
-                change === undefined
-                    ? '--'
-                    : `${changeAmount === undefined ? '' : `${changeAmount >= 0 ? '+' : ''}${formatMetric(String(changeAmount), { maximumFractionDigits: 0 })}/`}${change >= 0 ? '+' : ''}${change.toFixed(2)}%`,
-            volume: coinInfo?.assetCtx?.dayNtlVlm
-                ? `$${formatMetric(coinInfo.assetCtx.dayNtlVlm, { maximumFractionDigits: 0 })}`
-                : '--',
-            interest: coinInfo?.assetCtx?.openInterest
-                ? `$${formatMetric(String(Number(coinInfo.assetCtx.openInterest) * Number(coinInfo.assetCtx.markPx)), { maximumFractionDigits: 0 })}`
-                : '--',
-        }),
-        [change, changeAmount, coinInfo],
-    );
+                change === undefined ? '--' : `${formattedChangeAmount}${formatPerpsPercent(change, { signed: true })}`,
+            volume: formatPerpsUsd(coinInfo?.assetCtx?.dayNtlVlm, {
+                decimalPlaces: 0,
+                minimumDecimalPlaces: 0,
+            }),
+            interest: formatPerpsUsd(openInterest, { decimalPlaces: 0, minimumDecimalPlaces: 0 }),
+        };
+    }, [change, changeAmount, coinInfo]);
 
     const buyIntent = useCallback(
         () =>
@@ -276,7 +294,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             [styles.workspacePaneActive]: workspaceTab === 'chart',
                         })}
                     >
-                        <PerpsChart coin={rawCoin} displayCoin={selectedMarketDisplayName} address={accountAddress} />
+                        <PerpsChart
+                            coin={rawCoin}
+                            szDecimals={coinInfo?.szDecimals}
+                            displayCoin={selectedMarketDisplayName}
+                            address={accountAddress}
+                        />
                     </div>
                     <div
                         id="perps-order-book-panel"
@@ -285,10 +308,19 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             [styles.workspacePaneActive]: workspaceTab === 'order-book',
                         })}
                     >
-                        <PerpsOrderBook coin={rawCoin} onBuy={buyIntent} onSell={sellIntent} />
+                        <PerpsOrderBook
+                            coin={rawCoin}
+                            szDecimals={coinInfo?.szDecimals}
+                            onBuy={buyIntent}
+                            onSell={sellIntent}
+                        />
                     </div>
                 </div>
-                <PerpsAccountPanels address={accountAddress} onIntent={(intent) => void handleWalletIntent(intent)} />
+                <PerpsAccountPanels
+                    address={accountAddress}
+                    markPriceByCoin={markPriceByCoin}
+                    onIntent={(intent) => void handleWalletIntent(intent)}
+                />
                 <div className={styles.mobileTradeBar} aria-label={t`Trade actions`}>
                     <button
                         type="button"

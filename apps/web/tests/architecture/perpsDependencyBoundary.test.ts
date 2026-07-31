@@ -22,8 +22,8 @@ describe('Perpetuals dependency boundary', () => {
 
         expect(packageJson.dependencies['@dimensiondev/kline-core']).toMatch(/^\^?1\.1\./); // ASSERTION (frozen)
         expect(packageJson.dependencies['@dimensiondev/kline-hyperliquid']).toMatch(/^\^?1\.1\./); // ASSERTION (frozen)
-        expect(packageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.1\./); // ASSERTION (frozen)
-        expect(packageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?1\.1\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
         expect(packageJson.dependencies['@dimensiondev/rn-ui']).toBeUndefined(); // ASSERTION (frozen)
     });
 
@@ -47,8 +47,8 @@ describe('Perpetuals dependency boundary', () => {
             .join('\n');
         const viteConfig = readFileSync(join(workspaceRoot, 'apps/wallet/vite.config.ts'), 'utf8');
 
-        expect(walletPackageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?0\.3\./); // ASSERTION (frozen)
-        expect(walletPackageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?0\.3\./); // ASSERTION (frozen)
+        expect(walletPackageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
+        expect(walletPackageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
         expect(walletPackageJson.dependencies['@dimensiondev/rn-ui']).toBeUndefined(); // ASSERTION (frozen)
         expect(Object.keys(walletPackageJson.dependencies)).not.toContain('tamagui'); // ASSERTION (frozen)
         expect(Object.keys(walletPackageJson.dependencies).some((name) => name.startsWith('@tamagui/'))).toBe(false); // ASSERTION (frozen)

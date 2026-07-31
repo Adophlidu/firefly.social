@@ -15,7 +15,7 @@ export interface TpSlFieldContext {
     entryPrice: string;
     leverage: number;
     size: string;
-    szDecimals: number;
+    szDecimals?: number;
 }
 
 interface TpSlFieldState {
@@ -33,6 +33,12 @@ export function resolveTpSlDisplays(
     { price, gain, anchor, method }: TpSlFieldState,
     { isTp, isLong, entryPrice, leverage, size, szDecimals }: TpSlFieldContext,
 ): { priceDisplay: string; gainDisplay: string } {
+    if (szDecimals === undefined) {
+        return {
+            priceDisplay: anchor === 'price' ? price : '',
+            gainDisplay: anchor === 'gain' ? gain : '',
+        };
+    }
     return {
         priceDisplay:
             anchor === 'price'
@@ -53,7 +59,7 @@ export function resolveTpSlMethodToggle(
     { isTp, entryPrice, leverage, size, szDecimals }: TpSlFieldContext,
 ): { method: ComputeMethod; gain: string } {
     const nextMethod: ComputeMethod = method === 'usd' ? 'ratio' : 'usd';
-    if (anchor !== 'gain') return { method: nextMethod, gain };
+    if (anchor !== 'gain' || szDecimals === undefined) return { method: nextMethod, gain };
     return {
         method: nextMethod,
         gain: convertTpSlGainMethod({

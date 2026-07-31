@@ -1,5 +1,6 @@
 import type { PerpsClient } from '@dimensiondev/perps-core';
-import { usePerpsClient } from '@dimensiondev/perps-react';
+import { formatPerpsPnl, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
+import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -30,12 +31,6 @@ const tradingDateFormatter = new Intl.DateTimeFormat('en-US', {
     second: '2-digit',
     year: 'numeric',
 });
-
-function formatUSD(value: BigNumber.Value, fractionDigits = 2) {
-    const number = new BigNumber(value);
-    if (!number.isFinite()) return '--';
-    return `$${number.abs().toFormat(fractionDigits)}`;
-}
 
 function formatTradingDate(time: number) {
     return tradingDateFormatter.format(new Date(time));
@@ -84,13 +79,13 @@ function ledgerPresentation(update: LedgerUpdate) {
         (delta.type === 'borrowLend' && delta.operation === 'withdraw');
 
     return {
-        amount: `${isWithdrawal ? '-' : '+'}${formatUSD(amount)}`,
+        amount: formatPerpsUsd(new BigNumber(amount).abs().multipliedBy(isWithdrawal ? -1 : 1), { signed: true }),
         isWithdrawal,
         label: isWithdrawal ? t`Withdraw` : t`Add Funds`,
     };
 }
 
-const TradingHistoryCard = memo(function TradingHistoryCard({ fill }: { fill: Fill }) {
+const TradingHistoryCard = memo(function TradingHistoryCard({ fill, szDecimals }: { fill: Fill; szDecimals: number }) {
     const pnl = new BigNumber(fill.closedPnl || '0');
     const showPnl = !pnl.isZero();
     const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
@@ -116,19 +111,18 @@ const TradingHistoryCard = memo(function TradingHistoryCard({ fill }: { fill: Fi
                             pnl.isPositive() ? 'text-[#3dc233]' : 'text-[#ff3545]',
                         )}
                     >
-                        {pnl.isPositive() ? '+' : '-'}
-                        {formatUSD(pnl)}
+                        {formatPerpsPnl(pnl)}
                     </strong>
                 ) : null}
             </div>
 
             <dl className="mt-3 grid grid-cols-3 gap-2">
-                <HistoryMetric label={<Trans>Price</Trans>} value={`$${new BigNumber(fill.px).toFormat()}`} />
-                <HistoryMetric label={<Trans>Position Size</Trans>} value={new BigNumber(fill.sz).toFormat()} />
+                <HistoryMetric label={<Trans>Price</Trans>} value={`$${formatPerpsPrice(fill.px, szDecimals)}`} />
+                <HistoryMetric label={<Trans>Position Size</Trans>} value={formatPerpsSize(fill.sz, szDecimals)} />
                 <HistoryMetric
                     align="right"
                     label={<Trans>Trade Value</Trans>}
-                    value={formatUSD(new BigNumber(fill.px).multipliedBy(fill.sz))}
+                    value={formatPerpsUsd(new BigNumber(fill.px).multipliedBy(fill.sz))}
                 />
             </dl>
             <time className="mt-3 block text-xs leading-[14px] text-[#767676]">{formatTradingDate(fill.time)}</time>
@@ -161,6 +155,7 @@ const AccountActivityCard = memo(function AccountActivityCard({ update }: { upda
 
 function PerpsHistory() {
     const client = usePerpsClient();
+    const markets = usePerpsMarkets();
     const address = useCachedEvmAddress() as `0x${string}` | null;
     const [tab, setTab] = useState<'trading' | 'account'>('trading');
     const fills = useQuery({
@@ -174,7 +169,16 @@ function PerpsHistory() {
         queryFn: () => client.info.userNonFundingLedgerUpdates({ user: address! }),
     });
     const ledgerData = useMemo(() => [...(ledger.data ?? [])].sort((a, b) => b.time - a.time), [ledger.data]);
-    const isLoading = tab === 'trading' ? fills.isLoading : ledger.isLoading;
+    const szDecimalsByCoin = useMemo(
+        () =>
+            new Map(
+                (markets.data ?? []).flatMap((metadata) =>
+                    metadata.universe.map((coin) => [coin.name, coin.szDecimals] as const),
+                ),
+            ),
+        [markets.data],
+    );
+    const isLoading = tab === 'trading' ? fills.isLoading || markets.isPending : ledger.isLoading;
     const isEmpty = tab === 'trading' ? !fills.data?.length : !ledgerData.length;
 
     return (
@@ -205,9 +209,16 @@ function PerpsHistory() {
                         </p>
                     ) : null}
                     {tab === 'trading'
-                        ? fills.data?.map((fill) => (
-                              <TradingHistoryCard key={`${fill.oid}-${fill.hash}-${fill.time}`} fill={fill} />
-                          ))
+                        ? fills.data?.map((fill) => {
+                              const szDecimals = szDecimalsByCoin.get(fill.coin);
+                              return szDecimals === undefined ? null : (
+                                  <TradingHistoryCard
+                                      key={`${fill.oid}-${fill.hash}-${fill.time}`}
+                                      fill={fill}
+                                      szDecimals={szDecimals}
+                                  />
+                              );
+                          })
                         : null}
                     {tab === 'account'
                         ? ledgerData.map((update) => (

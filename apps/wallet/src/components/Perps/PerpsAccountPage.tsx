@@ -4,6 +4,17 @@ import {
     iframeBridgeProvider,
     type PerpsIntent,
 } from '@dimensiondev/iframe-bridge';
+import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
+import {
+    formatPerpsBalance,
+    formatPerpsFundingPayment,
+    formatPerpsPercent,
+    formatPerpsPnl,
+    formatPerpsPrice,
+    formatPerpsReturnOnEquity,
+    formatPerpsSize,
+    formatPerpsUsd,
+} from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
@@ -19,6 +30,7 @@ import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
+import BigNumber from 'bignumber.js';
 import { memo, useEffect, useMemo, useState } from 'react';
 
 import BackIcon from '@/assets/perps-profile/back.svg';
@@ -32,7 +44,6 @@ import TrashIcon from '@/assets/perps-profile/trash.svg';
 import WithdrawIcon from '@/assets/perps-profile/withdraw.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '@/components/Perps/computeUnifiedAccountRisk.js';
-import { formatPerpsHomeBalance } from '@/components/Perps/formatPerpsHomeBalance.js';
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '@/components/Perps/PerpsActionSheet.js';
@@ -46,38 +57,19 @@ type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdr
 type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];
 type OpenOrder = FrontendOpenOrdersResponse[number];
 
-function formatUSD(value?: string | number, signed = false) {
-    const number = Number(value ?? 0);
-    const formatted = formatPerpsHomeBalance({
-        accountOpened: true,
-        availableBalance: Math.abs(number).toString(),
-    });
-    if (!signed || number === 0) return formatted;
-    return `${number > 0 ? '+' : '-'}${formatted}`;
-}
-
-function formatNumber(value?: string | number | null, maximumFractionDigits = 5) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return '--';
-    return number.toLocaleString(undefined, { maximumFractionDigits });
-}
-
-function formatSignedNumber(value?: string | number, maximumFractionDigits = 2) {
-    const number = Number(value ?? 0);
-    if (!Number.isFinite(number)) return '--';
-    return `${number > 0 ? '+' : ''}${formatNumber(number, maximumFractionDigits)}`;
-}
-
 function accountValueParts(value?: string) {
-    const formatted = formatUSD(value).slice(1);
-    const [integer, decimal = '00'] = formatted.split('.');
+    const formatted = formatPerpsBalance(value);
+    if (!formatted.startsWith('$')) return null;
+    const [integer, decimal = '00'] = formatted.slice(1).split('.');
     return { integer, decimal };
 }
 
-function positionMarkPrice(position: Position) {
-    const size = Math.abs(Number(position.szi));
-    if (!size) return undefined;
-    return Number(position.positionValue) / size;
+function positionMarkPrice(liveMarkPrice: string | undefined, position: Position) {
+    const markPrice = new BigNumber(liveMarkPrice ?? '');
+    if (markPrice.isFinite() && markPrice.gt(0)) return markPrice.toFixed();
+    const size = new BigNumber(position.szi).abs();
+    if (!size.gt(0)) return undefined;
+    return new BigNumber(position.positionValue).dividedBy(size).toFixed();
 }
 
 function positionTpSl(orders: FrontendOpenOrdersResponse, coin: string) {
@@ -132,14 +124,17 @@ async function openPerpsMarketOnWeb(coin: string) {
 const PositionCard = memo(function PositionCard({
     position,
     orders,
+    szDecimals,
+    markPrice,
 }: {
     position: Position;
     orders: FrontendOpenOrdersResponse;
+    szDecimals: number;
+    markPrice?: string;
 }) {
-    const isLong = Number(position.szi) >= 0;
-    const pnl = Number(position.unrealizedPnl);
-    const roe = Number(position.returnOnEquity) * 100;
-    const fundingPayment = -Number(position.cumFunding.sinceOpen);
+    const isLong = new BigNumber(position.szi).gte(0);
+    const pnl = new BigNumber(position.unrealizedPnl);
+    const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
     const { tp, sl } = positionTpSl(orders, position.coin);
     const coin = `${position.coin}-USDC`;
     const coinDisplayName = toPerpsCoinDisplayName(position.coin);
@@ -182,10 +177,10 @@ const PositionCard = memo(function PositionCard({
                     <strong
                         className={cn(
                             'text-sm font-semibold leading-[14px]',
-                            pnl >= 0 ? 'text-success' : 'text-danger',
+                            pnl.gte(0) ? 'text-success' : 'text-danger',
                         )}
                     >
-                        {formatUSD(pnl, true)} ({formatSignedNumber(roe)}%)
+                        {formatPerpsPnl(pnl)} ({formatPerpsReturnOnEquity(position.returnOnEquity)})
                     </strong>
                 </div>
             </div>
@@ -203,7 +198,11 @@ const PositionCard = memo(function PositionCard({
                             <SwapIcon className="size-4" />
                         </button>
                     }
-                    value={sizeInUsd ? formatUSD(position.positionValue) : formatNumber(Math.abs(Number(position.szi)))}
+                    value={
+                        sizeInUsd
+                            ? formatPerpsUsd(position.positionValue)
+                            : formatPerpsSize(new BigNumber(position.szi).abs(), szDecimals)
+                    }
                 />
                 <PositionMetric
                     label={<Trans>Margin</Trans>}
@@ -213,10 +212,10 @@ const PositionCard = memo(function PositionCard({
                                 className="flex items-center gap-1"
                                 intent={{ kind: 'add-margin', coin, positionId }}
                             >
-                                {formatUSD(position.marginUsed)} <EditIcon className="size-4" />
+                                {formatPerpsUsd(position.marginUsed)} <EditIcon className="size-4" />
                             </PerpsIntentButton>
                         ) : (
-                            formatUSD(position.marginUsed)
+                            formatPerpsUsd(position.marginUsed)
                         )
                     }
                 />
@@ -224,20 +223,23 @@ const PositionCard = memo(function PositionCard({
                     align="right"
                     label={<Trans>Funding</Trans>}
                     value={
-                        <span className={fundingPayment >= 0 ? 'text-success' : 'text-danger'}>
-                            {formatSignedNumber(fundingPayment)}
+                        <span className={fundingPayment.startsWith('-') ? 'text-danger' : 'text-success'}>
+                            {fundingPayment}
                         </span>
                     }
                 />
-                <PositionMetric label={<Trans>Entry Price</Trans>} value={formatNumber(position.entryPx, 2)} />
+                <PositionMetric
+                    label={<Trans>Entry Price</Trans>}
+                    value={formatPerpsPrice(position.entryPx, szDecimals)}
+                />
                 <PositionMetric
                     label={<Trans>Mark Price</Trans>}
-                    value={formatNumber(positionMarkPrice(position), 2)}
+                    value={formatPerpsPrice(positionMarkPrice(markPrice, position), szDecimals)}
                 />
                 <PositionMetric
                     align="right"
                     label={<Trans>Liq. Price</Trans>}
-                    value={position.liquidationPx ? formatNumber(position.liquidationPx, 2) : 'N/A'}
+                    value={position.liquidationPx ? formatPerpsPrice(position.liquidationPx, szDecimals) : 'N/A'}
                 />
             </div>
 
@@ -245,9 +247,9 @@ const PositionCard = memo(function PositionCard({
                 <Trans>TP/SL</Trans>
                 {tp || sl ? (
                     <strong className="text-sm font-semibold text-main">
-                        <span className="text-success">{tp ? formatNumber(tp, 2) : '--'}</span>
+                        <span className="text-success">{tp ? formatPerpsPrice(tp, szDecimals) : '--'}</span>
                         {' / '}
-                        <span className="text-danger">{sl ? formatNumber(sl, 2) : '--'}</span>
+                        <span className="text-danger">{sl ? formatPerpsPrice(sl, szDecimals) : '--'}</span>
                     </strong>
                 ) : (
                     <strong className="text-sm font-semibold text-main">--/--</strong>
@@ -297,11 +299,15 @@ function PositionMetric({
     );
 }
 
-const OpenOrderCard = memo(function OpenOrderCard({ order }: { order: OpenOrder }) {
+const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order: OpenOrder; szDecimals: number }) {
     const direction = orderDirection(order);
     const isLong = direction === 'long' || direction === 'close-short';
-    const filled = Math.max(Number(order.origSz) - Number(order.sz), 0);
-    const orderPrice = order.orderType.includes('Market') ? <Trans>Market</Trans> : formatNumber(order.limitPx, 2);
+    const filled = BigNumber.maximum(new BigNumber(order.origSz).minus(order.sz), 0);
+    const orderPrice = order.orderType.includes('Market') ? (
+        <Trans>Market</Trans>
+    ) : (
+        formatPerpsPrice(order.limitPx, szDecimals)
+    );
     const coin = `${order.coin}-USDC`;
     const coinDisplayName = toPerpsCoinDisplayName(order.coin);
 
@@ -342,8 +348,8 @@ const OpenOrderCard = memo(function OpenOrderCard({ order }: { order: OpenOrder 
             </div>
 
             <div className="mt-3 grid grid-cols-3 gap-2">
-                <PositionMetric label={<Trans>Size</Trans>} value={formatNumber(order.origSz)} />
-                <PositionMetric label={<Trans>Filled</Trans>} value={formatNumber(filled)} />
+                <PositionMetric label={<Trans>Size</Trans>} value={formatPerpsSize(order.origSz, szDecimals)} />
+                <PositionMetric label={<Trans>Filled</Trans>} value={formatPerpsSize(filled, szDecimals)} />
                 <PositionMetric align="right" label={<Trans>Order price</Trans>} value={orderPrice} />
             </div>
 
@@ -378,9 +384,36 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
     const address = useCachedEvmAddress();
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
+    const assetContexts = usePerpsAccountSubscriptions(address as PerpsAddress | undefined);
     const dexes = useMemo(() => getPerpsDexes(markets.data), [markets.data]);
+    const szDecimalsByCoin = useMemo(
+        () =>
+            new Map(
+                (markets.data ?? []).flatMap((metadata) =>
+                    metadata.universe.map((coin) => [coin.name, coin.szDecimals] as const),
+                ),
+            ),
+        [markets.data],
+    );
+    const markPriceByCoin = useMemo(() => {
+        const marketMetadata = markets.data;
+        if (!marketMetadata) return new Map<string, string>();
+        return new Map(
+            marketMetadata.flatMap((metadata) =>
+                metadata.universe.flatMap(({ name }) => {
+                    const staticPart = resolveCoinStatic(marketMetadata, name);
+                    if (!staticPart) return [];
+                    const markPrice = pickRawAssetCtxForCoin(
+                        assetContexts,
+                        staticPart.dex,
+                        staticPart.coinIndexInUniverse,
+                    )?.markPx;
+                    return markPrice ? [[name, markPrice] as const] : [];
+                }),
+            ),
+        );
+    }, [assetContexts, markets.data]);
     const queryAddress = (address ?? '0x0000000000000000000000000000000000000000') as PerpsAddress;
-    usePerpsAccountSubscriptions(address as PerpsAddress | undefined);
     const computedAccount = usePerpsComputedAccountValue(address as PerpsAddress | undefined);
     const abstraction = useQuery({
         ...perpsUserAbstractionQueryOptions(client, queryAddress),
@@ -413,8 +446,8 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
         [accountQueries],
     );
     const openOrders = useMemo(() => orderQueries.flatMap((query) => query.data ?? []), [orderQueries]);
-    const isAccountLoading = accountQueries.some((query) => query.isPending);
-    const isOrdersLoading = orderQueries.some((query) => query.isPending);
+    const isAccountLoading = markets.isPending || accountQueries.some((query) => query.isPending);
+    const isOrdersLoading = markets.isPending || orderQueries.some((query) => query.isPending);
     const unifiedRisk = useMemo(
         () =>
             computeUnifiedAccountRisk(
@@ -435,13 +468,15 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
     );
     const isUnifiedAccount = abstraction.data === 'unifiedAccount';
     const unrealizedPnl = useMemo(
-        () => positions.reduce((total, item) => total + Number(item.position.unrealizedPnl), 0),
+        () => positions.reduce((total, item) => total.plus(item.position.unrealizedPnl), new BigNumber(0)),
         [positions],
     );
     const maintenanceMargin = isUnifiedAccount ? unifiedRisk.maintenanceMargin : data?.crossMaintenanceMarginUsed;
     const crossRatio = isUnifiedAccount
-        ? unifiedRisk.ratio
-        : Number(data?.crossMarginSummary.totalMarginUsed || 0) / Number(data?.crossMarginSummary.accountValue || 1);
+        ? new BigNumber(unifiedRisk.ratio)
+        : new BigNumber(data?.crossMarginSummary.totalMarginUsed || 0).dividedBy(
+              data?.crossMarginSummary.accountValue || 1,
+          );
     const balance = accountValueParts(computedAccount.accountValue ?? data?.marginSummary.accountValue);
     const withdrawable = computedAccount.withdrawable ?? data?.withdrawable;
     const isBalanceLoading = isAccountLoading || computedAccount.isQueryPending;
@@ -468,8 +503,8 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                     <div className="flex items-end gap-1 leading-none">
                         <span className="text-5xl font-normal leading-[56px] text-third">$</span>
                         <strong className="text-5xl font-bold leading-[56px]">
-                            {isBalanceLoading ? '--' : balance.integer}
-                            {!isBalanceLoading ? (
+                            {isBalanceLoading || !balance ? '--' : balance.integer}
+                            {!isBalanceLoading && balance ? (
                                 <span className="text-2xl font-semibold leading-8">.{balance.decimal}</span>
                             ) : null}
                         </strong>
@@ -479,21 +514,21 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                             <dt>
                                 <Trans>Unrealized PnL:</Trans>
                             </dt>
-                            <dd className={cn('font-bold', unrealizedPnl >= 0 ? 'text-success' : 'text-danger')}>
-                                {formatUSD(unrealizedPnl, true)}
+                            <dd className={cn('font-bold', unrealizedPnl.gte(0) ? 'text-success' : 'text-danger')}>
+                                {formatPerpsPnl(unrealizedPnl)}
                             </dd>
                         </div>
                         <div className="flex gap-1">
                             <dt>
                                 <Trans>Withdrawable Value:</Trans>
                             </dt>
-                            <dd>{isBalanceLoading ? '--' : formatUSD(withdrawable)}</dd>
+                            <dd>{isBalanceLoading ? '--' : formatPerpsBalance(withdrawable)}</dd>
                         </div>
                         <div className="flex gap-1">
                             <dt>
                                 <Trans>Maintenance Margin:</Trans>
                             </dt>
-                            <dd>{formatUSD(maintenanceMargin)}</dd>
+                            <dd>{formatPerpsUsd(maintenanceMargin)}</dd>
                         </div>
                         <div className="flex gap-1">
                             <dt>
@@ -505,10 +540,10 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                             </dt>
                             <dd
                                 className={cn(
-                                    Number.isFinite(crossRatio) && crossRatio < 0.8 ? 'text-success' : 'text-danger',
+                                    crossRatio.isFinite() && crossRatio.lt(0.8) ? 'text-success' : 'text-danger',
                                 )}
                             >
-                                {Number.isFinite(crossRatio) ? `${(crossRatio * 100).toFixed(2)}%` : '--'}
+                                {crossRatio.isFinite() ? formatPerpsPercent(crossRatio.multipliedBy(100)) : '--'}
                             </dd>
                         </div>
                     </dl>
@@ -577,10 +612,24 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
 
                     <div className="mt-4 space-y-3">
                         {tab === 'positions'
-                            ? positions.map(({ position }) => (
-                                  <PositionCard key={position.coin} position={position} orders={openOrders} />
-                              ))
-                            : openOrders.map((order) => <OpenOrderCard key={order.oid} order={order} />)}
+                            ? positions.map(({ position }) => {
+                                  const szDecimals = szDecimalsByCoin.get(position.coin);
+                                  return szDecimals === undefined ? null : (
+                                      <PositionCard
+                                          key={position.coin}
+                                          position={position}
+                                          orders={openOrders}
+                                          szDecimals={szDecimals}
+                                          markPrice={markPriceByCoin.get(position.coin)}
+                                      />
+                                  );
+                              })
+                            : openOrders.map((order) => {
+                                  const szDecimals = szDecimalsByCoin.get(order.coin);
+                                  return szDecimals === undefined ? null : (
+                                      <OpenOrderCard key={order.oid} order={order} szDecimals={szDecimals} />
+                                  );
+                              })}
 
                         {tab === 'positions' && !isAccountLoading && !positions.length ? (
                             <p className="py-10 text-center text-sm text-second">

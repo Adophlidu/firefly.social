@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    canonicalizeOpenOrderEditValue,
     isOpenOrderEditChanged,
     isValidOpenOrderEdit,
     normalizeOpenOrderEditInput,
@@ -19,7 +20,22 @@ describe('open order inline editing', () => {
     });
 
     it('normalizes localized decimal input', () => {
-        expect(normalizeOpenOrderEditInput('0。02')).toBe('0.02');
+        expect(normalizeOpenOrderEditInput('0。02', 'price', 4)).toBe('0.02');
+        expect(normalizeOpenOrderEditInput('1。23', 'size', 2)).toBe('1.23');
+        expect(normalizeOpenOrderEditInput('1.234', 'size', 2)).toBeNull();
+    });
+
+    it('rejects price input beyond the contract tick rules', () => {
+        expect(normalizeOpenOrderEditInput('62872', 'price', 5)).toBe('62872');
+        expect(normalizeOpenOrderEditInput('62872.', 'price', 5)).toBeNull();
+        expect(normalizeOpenOrderEditInput('62871.3453434', 'price', 5)).toBeNull();
+        expect(normalizeOpenOrderEditInput('1918.1', 'price', 4)).toBe('1918.1');
+        expect(normalizeOpenOrderEditInput('1918.05', 'price', 4)).toBeNull();
+    });
+
+    it('canonicalizes the initial edit value', () => {
+        expect(canonicalizeOpenOrderEditValue('62872.0', 'price', 5)).toBe('62872');
+        expect(canonicalizeOpenOrderEditValue('0.000450', 'size', 5)).toBe('0.00045');
     });
 
     it('only treats numerically different values as changed', () => {

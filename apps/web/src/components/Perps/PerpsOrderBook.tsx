@@ -1,6 +1,7 @@
 'use client';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import { formatPerpsPercent, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import { usePerpsL2Book } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
@@ -20,6 +21,7 @@ import styles from '@/components/Perps/PerpsResponsive.module.css';
 
 interface Props {
     coin: string;
+    szDecimals?: number;
     onBuy: () => void;
     onSell: () => void;
 }
@@ -79,25 +81,21 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
 
 const OrderBookSelect = memo(OrderBookSelectInner) as typeof OrderBookSelectInner;
 
-function formatPrice(value?: string) {
-    if (!value) return '--';
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed.toLocaleString(undefined, { maximumFractionDigits: 8 }) : value;
-}
-
-function formatBookValue(value: number, unit: OrderBookUnit) {
-    return value.toLocaleString(undefined, {
-        maximumFractionDigits: unit === 'USDC' ? 0 : 6,
-    });
+function formatBookValue(value: string, unit: OrderBookUnit, szDecimals: number | undefined) {
+    if (unit === 'USDC') {
+        return formatPerpsUsd(value, { decimalPlaces: 0, minimumDecimalPlaces: 0, symbol: false });
+    }
+    return szDecimals === undefined ? '--' : formatPerpsSize(value, szDecimals);
 }
 
 interface BookRowsProps {
     rows: OrderBookRow[];
     side: 'ask' | 'bid';
     unit: OrderBookUnit;
+    szDecimals?: number;
 }
 
-function BookRows({ rows, side, unit }: BookRowsProps) {
+function BookRows({ rows, side, unit, szDecimals }: BookRowsProps) {
     return (
         <div className="flex flex-col">
             {rows.map((level) => (
@@ -116,10 +114,10 @@ function BookRows({ rows, side, unit }: BookRowsProps) {
                             style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
                         />
                         <span className={side === 'ask' ? 'relative z-1 text-fail' : 'relative z-1 text-success'}>
-                            {formatPrice(level.px)}
+                            {szDecimals === undefined ? '--' : formatPerpsPrice(level.px, szDecimals)}
                         </span>
                     </div>
-                    <span className="text-right text-main">{formatBookValue(level.total, unit)}</span>
+                    <span className="text-right text-main">{formatBookValue(level.total, unit, szDecimals)}</span>
                 </div>
             ))}
         </div>
@@ -138,6 +136,7 @@ interface PerpsOrderBookContentProps extends Props {
 
 const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     coin,
+    szDecimals,
     onBuy,
     onSell,
     retryAttempt,
@@ -153,10 +152,14 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     const asks = useMemo(() => [...levels.asks].reverse(), [levels.asks]);
     const bids = levels.bids;
     const presentation = useMemo(() => buildOrderBookPresentation(asks, bids, unit), [asks, bids, unit]);
-    const referencePrice = Number(bids[0]?.px || asks.at(-1)?.px);
+    const referencePrice = bids[0]?.px || asks.at(-1)?.px;
     const stepOptions = useMemo(
-        () => getOrderBookStepOptions(referencePrice).map(({ label, stepIndex: value }) => ({ label, value })),
-        [referencePrice],
+        () =>
+            getOrderBookStepOptions(referencePrice, szDecimals).map(({ label, stepIndex: value }) => ({
+                label,
+                value,
+            })),
+        [referencePrice, szDecimals],
     );
     const unitOptions = useMemo<Array<SelectOption<OrderBookUnit>>>(
         () => [
@@ -247,21 +250,26 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                 ) : null}
                 {!isLoading && !error ? (
                     <>
-                        <BookRows rows={presentation.asks} side="ask" unit={unit} />
+                        <BookRows rows={presentation.asks} side="ask" unit={unit} szDecimals={szDecimals} />
                         <div className="my-1 flex h-[30px] shrink-0 items-center justify-center gap-3 bg-lightBg text-xs leading-[14px] text-main">
                             <span>
                                 <Trans>Spread</Trans>
                             </span>
                             <span className="tabular-nums">
-                                {presentation.spread === undefined ? '--' : formatPrice(String(presentation.spread))}
+                                {presentation.spread === undefined || szDecimals === undefined
+                                    ? '--'
+                                    : formatPerpsPrice(presentation.spread, szDecimals)}
                             </span>
                             <span className="tabular-nums">
                                 {presentation.spreadPercent === undefined
                                     ? '--'
-                                    : `${presentation.spreadPercent.toFixed(3)}%`}
+                                    : formatPerpsPercent(presentation.spreadPercent, {
+                                          decimalPlaces: 3,
+                                          minimumDecimalPlaces: 3,
+                                      })}
                             </span>
                         </div>
-                        <BookRows rows={presentation.bids} side="bid" unit={unit} />
+                        <BookRows rows={presentation.bids} side="bid" unit={unit} szDecimals={szDecimals} />
                     </>
                 ) : null}
                 {!isLoading && !error && asks.length === 0 && bids.length === 0 ? (

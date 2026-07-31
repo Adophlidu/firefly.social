@@ -404,7 +404,13 @@
         padding-inline: 0;
         font-size: 1rem;
     }
+}
 
+/*
+ * PopoverPanel is portaled outside .shell, so it cannot inherit the perps
+ * container query. Use the viewport for the popover's desktop table layout.
+ */
+@media (min-width: 56.25rem) {
     .marketPopover {
         padding: 1.5rem;
     }

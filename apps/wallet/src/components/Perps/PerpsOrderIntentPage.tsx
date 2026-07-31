@@ -2,13 +2,20 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import {
     buildPerpsOrderRequest,
     type ComputeMethod,
-    formatPrice,
     getDefaultLeverage,
     isOpenPositionMarginError,
     type PerpsWalletClient,
     resolveValidatedTpSlSubmitPrice,
     validatePerpsPriceInput,
 } from '@dimensiondev/perps-core';
+import {
+    canonicalizePerpsPrice,
+    canonicalizePerpsSize,
+    formatPerpsPercent,
+    formatPerpsPrice,
+    formatPerpsUsd as formatPerpsUsdValue,
+    normalizePerpsSizeInput,
+} from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
@@ -19,7 +26,6 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
-import { formatPerpsUsd } from '@/components/Perps/formatPerpsHomeBalance.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
@@ -48,12 +54,6 @@ type MarginMode = 'cross' | 'isolated';
 type Sheet = 'margin' | 'leverage' | null;
 
 const DEFAULT_SLIPPAGE = '0.08';
-
-function formatNumber(value: BigNumber.Value | undefined, maximumFractionDigits = 2) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return '--';
-    return number.toLocaleString(undefined, { maximumFractionDigits });
-}
 
 export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     coin,
@@ -119,18 +119,19 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const estimatedFillPrice =
         orderType === 'limit' ? resolveEstimatedFillPrice({ direction, limitPrice, markPrice }) : orderPrice;
     const size = useMemo(() => {
+        if (!coinInfo) return '0';
         const input = new BigNumber(sizeInput || '0');
         const price = new BigNumber(orderPrice || '0');
         if (!input.isFinite() || input.lte(0) || !price.isFinite() || price.lte(0)) return '0';
         const amount = sizeUnit === 'USDC' ? input.dividedBy(price) : input;
-        return amount.toFixed(coinInfo?.szDecimals ?? 4, BigNumber.ROUND_DOWN);
-    }, [coinInfo?.szDecimals, orderPrice, sizeInput, sizeUnit]);
+        return canonicalizePerpsSize(amount, coinInfo.szDecimals);
+    }, [coinInfo, orderPrice, sizeInput, sizeUnit]);
     const tpSlContext = {
         isLong: direction === 'buy',
         entryPrice: orderPrice || '',
         leverage,
         size,
-        szDecimals: coinInfo?.szDecimals ?? 4,
+        szDecimals: coinInfo?.szDecimals,
     };
     const tpField = useTpSlField({ ...tpSlContext, isTp: true });
     const slField = useTpSlField({ ...tpSlContext, isTp: false });
@@ -152,7 +153,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             maxLeverage,
             crossAccountValue: computedAccount.accountValue,
         });
-        return value ? formatNumber(value, 2) : null;
+        return value && coinInfo ? formatPerpsPrice(value, coinInfo.szDecimals) : null;
     }, [
         canCalculateOrderSummary,
         computedAccount.accountValue,
@@ -161,6 +162,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         leverage,
         marginMode,
         maxLeverage,
+        coinInfo,
         size,
     ]);
     const hasAvailableBalance = available !== undefined && new BigNumber(available).gt(0);
@@ -168,7 +170,13 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const maxPositionAtCurrentLeverage = useMemo(() => {
         const maxSize = activeAssetData?.maxTradeSzs?.[direction === 'buy' ? 0 : 1];
         const value = new BigNumber(maxSize || '0').multipliedBy(markPrice || '0');
-        return value.isFinite() && value.gt(0) ? formatNumber(value, 0) : '--';
+        return value.isFinite() && value.gt(0)
+            ? formatPerpsUsdValue(value, {
+                  decimalPlaces: 0,
+                  minimumDecimalPlaces: 0,
+                  symbol: false,
+              })
+            : '--';
     }, [activeAssetData?.maxTradeSzs, direction, markPrice]);
 
     useEffect(() => {
@@ -184,7 +192,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     useEffect(() => {
         if (orderType !== 'limit' || !midPrice || !coinInfo) return;
         if (!limitPrice || !validatePerpsPriceInput(limitPrice, coinInfo.szDecimals)) {
-            setLimitPrice(formatPrice(midPrice, coinInfo.szDecimals));
+            setLimitPrice(canonicalizePerpsPrice(midPrice, coinInfo.szDecimals));
         }
     }, [coinInfo, limitPrice, midPrice, orderType]);
 
@@ -262,7 +270,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
 
                 const isLong = direction === 'buy';
                 const submitOrderPrice =
-                    orderType === 'limit' ? formatPrice(orderPrice, coinInfo.szDecimals) : orderPrice;
+                    orderType === 'limit' ? canonicalizePerpsPrice(orderPrice, coinInfo.szDecimals) : orderPrice;
                 if (
                     (tpField.anchor === 'price' &&
                         tpField.price &&
@@ -335,22 +343,24 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     });
 
     const handlePercentage = (percentage: number) => {
+        if (!coinInfo) return;
         setSizePercentage(percentage);
         const enlargedBalance = new BigNumber(available || '0')
             .multipliedBy(leverage)
             .multipliedBy(percentage)
             .dividedBy(100);
         if (sizeUnit === 'USDC') setSizeInput(enlargedBalance.toFixed(2, BigNumber.ROUND_DOWN));
-        else
-            setSizeInput(
-                enlargedBalance.dividedBy(orderPrice || '1').toFixed(coinInfo?.szDecimals ?? 4, BigNumber.ROUND_DOWN),
-            );
+        else setSizeInput(canonicalizePerpsSize(enlargedBalance.dividedBy(orderPrice || '1'), coinInfo.szDecimals));
     };
 
     const handleSizeInput = (value: string) => {
-        const normalized = normalizeDecimalInput(value, {
-            maxDecimals: sizeUnit === 'USDC' ? 2 : (coinInfo?.szDecimals ?? 4),
-        });
+        const normalized =
+            sizeUnit === 'USDC'
+                ? normalizeDecimalInput(value, { maxDecimals: 2 })
+                : coinInfo
+                  ? normalizePerpsSizeInput(value, coinInfo.szDecimals)
+                  : null;
+        if (normalized === null) return;
         setSizeInput(normalized);
         const input = new BigNumber(normalized || '0');
         const enlargedBalance = new BigNumber(available || '0').multipliedBy(leverage);
@@ -360,6 +370,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     };
 
     const selectSizeUnit = (unit: 'USDC' | 'coin') => {
+        if (!coinInfo) return;
         if (unit === sizeUnit) {
             setShowUnitMenu(false);
             return;
@@ -369,7 +380,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         setSizeInput(
             currentSize.gt(0)
                 ? unit === 'coin'
-                    ? currentSize.toFixed(coinInfo?.szDecimals ?? 4, BigNumber.ROUND_DOWN)
+                    ? canonicalizePerpsSize(currentSize, coinInfo.szDecimals)
                     : currentSize.multipliedBy(orderPrice || '0').toFixed(2, BigNumber.ROUND_DOWN)
                 : '',
         );
@@ -410,11 +421,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                             </span>
                         </div>
                         <p className="text-[13px] font-medium leading-[17px] text-second">
-                            {formatNumber(markPrice)}{' '}
-                            <span className={cn(Number(priceChange) >= 0 ? 'text-success' : 'text-danger')}>
-                                {priceChange === undefined
-                                    ? '--'
-                                    : `${priceChange >= 0 ? '+' : ''}${priceChange.toFixed(2)}%`}
+                            {coinInfo ? formatPerpsPrice(markPrice, coinInfo.szDecimals) : '--'}{' '}
+                            <span
+                                className={cn(new BigNumber(priceChange ?? '').gte(0) ? 'text-success' : 'text-danger')}
+                            >
+                                {priceChange === undefined ? '--' : formatPerpsPercent(priceChange, { signed: true })}
                             </span>
                         </p>
                     </div>
@@ -463,12 +474,16 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         </span>
                         <input
                             value={limitPrice}
+                            disabled={!coinInfo}
                             onChange={(event) => {
-                                const value = resolvePerpsPriceInput(event.target.value, coinInfo?.szDecimals ?? 4);
+                                if (!coinInfo) return;
+                                const value = resolvePerpsPriceInput(event.target.value, coinInfo.szDecimals);
                                 if (value !== null) setLimitPrice(value);
                             }}
                             onBlur={() => {
-                                if (limitPrice && coinInfo) setLimitPrice(formatPrice(limitPrice, coinInfo.szDecimals));
+                                if (limitPrice && coinInfo) {
+                                    setLimitPrice(canonicalizePerpsPrice(limitPrice, coinInfo.szDecimals));
+                                }
                             }}
                             inputMode="decimal"
                             placeholder="Price"
@@ -479,7 +494,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                             type="button"
                             className="ml-1 shrink-0 text-sm font-medium text-highlight"
                             onClick={() => {
-                                if (midPrice && coinInfo) setLimitPrice(formatPrice(midPrice, coinInfo.szDecimals));
+                                if (midPrice && coinInfo) {
+                                    setLimitPrice(canonicalizePerpsPrice(midPrice, coinInfo.szDecimals));
+                                }
                             }}
                         >
                             <Trans>Mid</Trans>
@@ -493,7 +510,16 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     </span>
                     <input
                         value={sizeInput}
+                        disabled={!coinInfo}
                         onChange={(event) => handleSizeInput(event.target.value)}
+                        onBlur={() => {
+                            if (!sizeInput || !coinInfo) return;
+                            setSizeInput(
+                                sizeUnit === 'USDC'
+                                    ? new BigNumber(sizeInput).toFixed(2, BigNumber.ROUND_DOWN)
+                                    : canonicalizePerpsSize(sizeInput, coinInfo.szDecimals),
+                            );
+                        }}
                         inputMode="decimal"
                         placeholder="Size"
                         className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-main shadow-none outline-none ring-0 placeholder:text-third focus:border-0 focus:outline-none focus:ring-0"
@@ -537,7 +563,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         className="flex items-center gap-1 font-medium"
                         onClick={() => navigate({ to: '/perps/deposit' })}
                     >
-                        {available === undefined ? '--' : formatPerpsUsd(available)}{' '}
+                        {available === undefined ? '--' : formatPerpsUsdValue(available)}{' '}
                         <PlusCircle className="size-3 text-highlight" />
                     </button>
                 </div>
@@ -563,13 +589,13 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     </CheckboxRow>
                 </div>
 
-                {hasTpSl ? (
+                {hasTpSl && coinInfo ? (
                     <div className="mt-3 space-y-1.5">
                         <div className="grid grid-cols-2 gap-2">
                             <CompactPriceField
                                 placeholder="TP Price"
                                 value={tpField.priceDisplay}
-                                szDecimals={coinInfo?.szDecimals ?? 4}
+                                szDecimals={coinInfo.szDecimals}
                                 onChange={tpField.changePrice}
                             />
                             <GainField
@@ -584,7 +610,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                             <CompactPriceField
                                 placeholder="SL Price"
                                 value={slField.priceDisplay}
-                                szDecimals={coinInfo?.szDecimals ?? 4}
+                                szDecimals={coinInfo.szDecimals}
                                 onChange={slField.changePrice}
                             />
                             <GainField
@@ -605,11 +631,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     />
                     <SummaryRow
                         label={<Trans>Order Value</Trans>}
-                        value={canCalculateOrderSummary ? `$${formatNumber(notional, 2)}` : '-'}
+                        value={canCalculateOrderSummary ? formatPerpsUsdValue(notional) : '-'}
                     />
                     <SummaryRow
                         label={<Trans>Margin Required</Trans>}
-                        value={canCalculateOrderSummary ? `$${formatNumber(marginRequired, 2)}` : '-'}
+                        value={canCalculateOrderSummary ? formatPerpsUsdValue(marginRequired) : '-'}
                     />
                     {isBlocked ? (
                         <p role="alert" className="rounded-md bg-dangerBg p-2 text-xs text-danger">
@@ -792,6 +818,9 @@ function CompactPriceField({
                 onChange={(event) => {
                     const nextValue = resolvePerpsPriceInput(event.target.value, szDecimals);
                     if (nextValue !== null) onChange(nextValue);
+                }}
+                onBlur={() => {
+                    if (value) onChange(canonicalizePerpsPrice(value, szDecimals));
                 }}
                 inputMode="decimal"
                 placeholder={placeholder}

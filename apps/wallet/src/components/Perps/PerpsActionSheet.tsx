@@ -7,13 +7,19 @@ import {
     closeRatioToAmount,
     type ComputeMethod,
     computeTpslExpectedPnlUsd,
-    formatPrice,
     isValidSize,
     normalizePriceInput,
     type PerpsWalletClient,
     resolvePerpCoinIndex,
     validatePerpsPriceInput,
 } from '@dimensiondev/perps-core';
+import {
+    canonicalizePerpsPrice,
+    canonicalizePerpsSize,
+    formatPerpsPrice,
+    formatPerpsSize,
+    normalizePerpsSizeInput,
+} from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
@@ -28,6 +34,7 @@ import { type AdjustMarginMode, getAdjustMarginInputState } from '@/components/P
 import { buildPerpsModifyOrder } from '@/components/Perps/buildPerpsModifyOrder.js';
 import { buildPerpsPositionTpsl } from '@/components/Perps/buildPerpsPositionTpsl.js';
 import { executePerpsCloseAll, PerpsPartialSuccessError } from '@/components/Perps/executePerpsCloseAll.js';
+import { formatPerpsPnlUsdc, formatPerpsPriceUsd } from '@/components/Perps/formatPerpsPresentation.js';
 import { getPerpsActionTargetStatus } from '@/components/Perps/getPerpsActionTargetStatus.js';
 import { getTopLevelOpenOrders } from '@/components/Perps/getTopLevelOpenOrders.js';
 import { PerpsAdjustMarginDrawer } from '@/components/Perps/PerpsAdjustMarginDrawer.js';
@@ -38,6 +45,7 @@ import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer.js';
 import { Spinner } from '@/components/ui/spinner.js';
+import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
 import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
 import { cn } from '@/lib/utils.js';
@@ -141,13 +149,15 @@ export function PerpsActionSheet({
         closeDefaultsKeyRef.current = defaultsKey;
         setAmount(absolutePositionSize);
         setAmountRatio(100);
-        setPrice(intent.kind === 'limit-close' && midPrice ? formatPrice(midPrice, coinInfo.szDecimals) : '');
+        setPrice(
+            intent.kind === 'limit-close' && midPrice ? canonicalizePerpsPrice(midPrice, coinInfo.szDecimals) : '',
+        );
     }, [absolutePositionSize, coinInfo, intent.kind, midPrice, targetPosition]);
 
     const tpslSide = new BigNumber(targetPosition?.szi ?? '0').gt(0) ? 'long' : 'short';
     const tpslReferencePrice = targetPosition?.entryPx ?? '';
     const tpslLeverage = targetPosition?.leverage.value ?? 1;
-    const tpslSzDecimals = coinInfo?.szDecimals ?? 0;
+    const tpslSzDecimals = coinInfo?.szDecimals;
     const tpslContext = {
         isLong: tpslSide === 'long',
         entryPrice: tpslReferencePrice,
@@ -159,6 +169,7 @@ export function PerpsActionSheet({
     const tpField = useTpSlField({ ...tpslContext, isTp: true });
     const slField = useTpSlField({ ...tpslContext, isTp: false });
     const changeTpslPrice = (field: typeof tpField, rawValue: string) => {
+        if (tpslSzDecimals === undefined) return;
         const normalized = normalizePriceInput(rawValue);
         if (normalized && !validatePerpsPriceInput(normalized, tpslSzDecimals)) return;
         field.changePrice(normalized);
@@ -219,7 +230,7 @@ export function PerpsActionSheet({
                             asset,
                             positionSize: position.szi,
                             price: mark.toFixed(),
-                            size: size.toFixed(meta.szDecimals, BigNumber.ROUND_DOWN),
+                            size: canonicalizePerpsSize(size, meta.szDecimals),
                             szDecimals: meta.szDecimals,
                             orderType: 'market',
                         }).orders;
@@ -272,14 +283,17 @@ export function PerpsActionSheet({
                         throw new Error('Enter a valid margin amount with no more than 2 decimal places.');
                     }
                     const value = new BigNumber(input.submitAmount);
+                    const ntli = value
+                        .multipliedBy(marginAdjustMode === 'remove' ? -1 : 1)
+                        .multipliedBy(1e6)
+                        .integerValue(BigNumber.ROUND_DOWN);
+                    if (!ntli.isInteger() || ntli.abs().gt(Number.MAX_SAFE_INTEGER)) {
+                        throw new Error('The margin amount is outside the supported range.');
+                    }
                     await exchange.updateIsolatedMargin({
                         asset: coinInfo.index,
                         isBuy: new BigNumber(targetPosition.szi).gt(0),
-                        ntli: value
-                            .multipliedBy(marginAdjustMode === 'remove' ? -1 : 1)
-                            .multipliedBy(1e6)
-                            .integerValue(BigNumber.ROUND_DOWN)
-                            .toNumber(),
+                        ntli: ntli.toNumber(),
                     });
                     return;
                 }
@@ -311,8 +325,11 @@ export function PerpsActionSheet({
                     buildClosePositionOrder({
                         asset: coinInfo.index,
                         positionSize: targetPosition.szi,
-                        price: closePrice,
-                        size: size.toFixed(coinInfo.szDecimals, BigNumber.ROUND_DOWN),
+                        price:
+                            intent.kind === 'limit-close'
+                                ? canonicalizePerpsPrice(closePrice, coinInfo.szDecimals)
+                                : closePrice,
+                        size: canonicalizePerpsSize(size, coinInfo.szDecimals),
                         szDecimals: coinInfo.szDecimals,
                         orderType: intent.kind === 'market-close' ? 'market' : 'limit',
                     }),
@@ -361,6 +378,7 @@ export function PerpsActionSheet({
         return (
             <PerpsAdjustMarginDrawer
                 coin={targetCoin}
+                szDecimals={coinInfo.szDecimals}
                 amount={amount}
                 mode={marginAdjustMode}
                 markPrice={markPrice}
@@ -371,7 +389,7 @@ export function PerpsActionSheet({
                 withdrawable={withdrawable}
                 canRemove={coinInfo.marginMode !== 'strictIsolated'}
                 pending={mutation.isPending}
-                onAmountChange={(value) => setAmount(normalizePriceInput(value))}
+                onAmountChange={(value) => setAmount(normalizeDecimalInput(value, { maxDecimals: 2 }))}
                 onModeChange={(value) => {
                     setMarginAdjustMode(value);
                     setAmount('');
@@ -402,6 +420,7 @@ export function PerpsActionSheet({
             <ClosePositionDrawer
                 type={intent.kind === 'market-close' ? 'market' : 'limit'}
                 coin={targetCoin}
+                szDecimals={coinInfo.szDecimals}
                 markPrice={markPrice}
                 midPrice={midPrice}
                 price={price}
@@ -413,17 +432,27 @@ export function PerpsActionSheet({
                 pending={mutation.isPending}
                 onPriceChange={(value) => {
                     closeDefaultsKeyRef.current = `${intent.kind}:${targetPosition.coin}:${targetPosition.szi}`;
-                    setPrice(normalizePriceInput(value));
+                    const normalized = normalizePriceInput(value);
+                    if (!normalized || validatePerpsPriceInput(normalized, coinInfo.szDecimals)) {
+                        setPrice(normalized);
+                    }
+                }}
+                onPriceCommit={() => {
+                    if (price) setPrice(canonicalizePerpsPrice(price, coinInfo.szDecimals));
                 }}
                 onUseMid={() => {
                     closeDefaultsKeyRef.current = `${intent.kind}:${targetPosition.coin}:${targetPosition.szi}`;
-                    if (midPrice) setPrice(formatPrice(midPrice, coinInfo.szDecimals));
+                    if (midPrice) setPrice(canonicalizePerpsPrice(midPrice, coinInfo.szDecimals));
                 }}
                 onAmountChange={(value) => {
                     closeDefaultsKeyRef.current = `${intent.kind}:${targetPosition.coin}:${targetPosition.szi}`;
-                    const normalized = normalizePriceInput(value);
+                    const normalized = normalizePerpsSizeInput(value, coinInfo.szDecimals);
+                    if (normalized === null) return;
                     setAmount(normalized);
                     setAmountRatio(closeAmountToRatio(absolutePositionSize, normalized));
+                }}
+                onAmountCommit={() => {
+                    if (amount) setAmount(canonicalizePerpsSize(amount, coinInfo.szDecimals));
                 }}
                 onRatioChange={(ratio) => {
                     closeDefaultsKeyRef.current = `${intent.kind}:${targetPosition.coin}:${targetPosition.szi}`;
@@ -443,6 +472,7 @@ export function PerpsActionSheet({
         return (
             <TpslDrawer
                 coin={targetCoin}
+                szDecimals={coinInfo.szDecimals}
                 entryPrice={targetPosition.entryPx}
                 markPrice={markPrice}
                 liquidationPrice={targetPosition.liquidationPx}
@@ -593,11 +623,23 @@ export function PerpsActionSheet({
                             {intent.field === 'size' ? <Trans>Size</Trans> : <Trans>Price</Trans>}
                         </span>
                         <div className="mt-2 flex flex-wrap items-baseline gap-2 text-lg font-semibold leading-6">
-                            <span>{intent.field === 'size' ? targetOrder?.sz : targetOrder?.limitPx}</span>
+                            <span>
+                                {!targetOrder || !coinInfo
+                                    ? '--'
+                                    : intent.field === 'size'
+                                      ? formatPerpsSize(targetOrder.sz, coinInfo.szDecimals)
+                                      : formatPerpsPrice(targetOrder.limitPx, coinInfo.szDecimals)}
+                            </span>
                             <span aria-hidden className="text-third">
                                 →
                             </span>
-                            <span>{intent.value}</span>
+                            <span>
+                                {!coinInfo
+                                    ? '--'
+                                    : intent.field === 'size'
+                                      ? formatPerpsSize(intent.value, coinInfo.szDecimals)
+                                      : formatPerpsPrice(intent.value, coinInfo.szDecimals)}
+                            </span>
                             <span className="text-sm font-medium text-second">
                                 {intent.field === 'size' ? targetCoinDisplayName : 'USDC'}
                             </span>
@@ -659,11 +701,6 @@ function PerpsDrawerFrame({
     );
 }
 
-function formatPerpsValue(value?: string | null, maximumFractionDigits = 4) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number.toLocaleString(undefined, { maximumFractionDigits }) : '--';
-}
-
 function PositionSizeSlider({ value, onChange }: { value: number; onChange(value: number): void }) {
     const steps = [0, 25, 50, 75, 100];
     return (
@@ -704,6 +741,7 @@ function PositionSizeSlider({ value, onChange }: { value: number; onChange(value
 function ClosePositionDrawer({
     type,
     coin,
+    szDecimals,
     markPrice,
     midPrice,
     price,
@@ -714,14 +752,17 @@ function ClosePositionDrawer({
     disabled,
     pending,
     onPriceChange,
+    onPriceCommit,
     onUseMid,
     onAmountChange,
+    onAmountCommit,
     onRatioChange,
     onCancel,
     onConfirm,
 }: {
     type: 'market' | 'limit';
     coin: string;
+    szDecimals: number;
     markPrice?: string;
     midPrice?: string;
     price: string;
@@ -732,8 +773,10 @@ function ClosePositionDrawer({
     disabled: boolean;
     pending: boolean;
     onPriceChange(value: string): void;
+    onPriceCommit(): void;
     onUseMid(): void;
     onAmountChange(value: string): void;
+    onAmountCommit(): void;
     onRatioChange(value: number): void;
     onCancel(): void;
     onConfirm(): void;
@@ -756,10 +799,17 @@ function ClosePositionDrawer({
                         <Trans>Current Price</Trans>
                     </span>
                 </div>
-                <strong className="text-base font-semibold leading-5">${formatPerpsValue(markPrice)}</strong>
+                <strong className="text-base font-semibold leading-5">
+                    {formatPerpsPriceUsd(markPrice, szDecimals)}
+                </strong>
             </div>
             {type === 'limit' ? (
-                <LabeledCompactInput label={<Trans>Price(USDC)</Trans>} value={price} onChange={onPriceChange}>
+                <LabeledCompactInput
+                    label={<Trans>Price(USDC)</Trans>}
+                    value={price}
+                    onChange={onPriceChange}
+                    onBlur={onPriceCommit}
+                >
                     {midPrice ? (
                         <button type="button" className="text-highlight" onClick={onUseMid}>
                             <Trans>Mid</Trans>
@@ -772,6 +822,7 @@ function ClosePositionDrawer({
                     label={<Trans>Amount({coinDisplayName})</Trans>}
                     value={amount}
                     onChange={onAmountChange}
+                    onBlur={onAmountCommit}
                 >
                     <span className="text-xs font-medium text-second">{coinDisplayName}</span>
                 </LabeledCompactInput>
@@ -779,11 +830,11 @@ function ClosePositionDrawer({
             </div>
             <MetaValueRow
                 label={<Trans>Size</Trans>}
-                value={`${formatPerpsValue(positionSize, 8)} ${coinDisplayName}`}
+                value={`${formatPerpsSize(positionSize, szDecimals)} ${coinDisplayName}`}
             />
             <MetaValueRow
                 label={<Trans>Est. Closed PnL</Trans>}
-                value={estimatedPnl ? `${estimatedPnl.gt(0) ? '+' : ''}${estimatedPnl.toFixed(2)} USDC` : '-- USDC'}
+                value={formatPerpsPnlUsdc(estimatedPnl)}
                 valueClassName={estimatedPnl ? (pnlIsNegative ? 'text-danger' : 'text-success') : undefined}
             />
             <div className="grid grid-cols-2 gap-4">
@@ -811,11 +862,13 @@ function LabeledCompactInput({
     label,
     value,
     onChange,
+    onBlur,
     children,
 }: {
     label: React.ReactNode;
     value: string;
     onChange(value: string): void;
+    onBlur?(): void;
     children?: React.ReactNode;
 }) {
     return (
@@ -827,6 +880,7 @@ function LabeledCompactInput({
                     inputMode="decimal"
                     className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 focus-visible:outline-none"
                     onChange={(event) => onChange(event.target.value)}
+                    onBlur={onBlur}
                 />
                 {children}
             </span>
@@ -855,6 +909,7 @@ type TpslOrder = FrontendOpenOrdersResponse[number];
 
 function TpslDrawer({
     coin,
+    szDecimals,
     entryPrice,
     markPrice,
     liquidationPrice,
@@ -882,6 +937,7 @@ function TpslDrawer({
     onConfirm,
 }: {
     coin: string;
+    szDecimals: number;
     entryPrice: string;
     markPrice?: string;
     liquidationPrice: string | null;
@@ -913,14 +969,21 @@ function TpslDrawer({
         <PerpsDrawerFrame title={<Trans>TP/SL</Trans>} onClose={onClose}>
             <div className="space-y-2 text-xs font-medium leading-[14px]">
                 <MetaValueRow label={<Trans>Symbol</Trans>} value={`${coinDisplayName}USDC`} />
-                <MetaValueRow label={<Trans>Entry Price(USDC)</Trans>} value={formatPerpsValue(entryPrice)} />
-                <MetaValueRow label={<Trans>Mark Price(USDC)</Trans>} value={formatPerpsValue(markPrice)} />
-                <MetaValueRow label={<Trans>Est. Liq. Price(USDC)</Trans>} value={formatPerpsValue(liquidationPrice)} />
+                <MetaValueRow
+                    label={<Trans>Entry Price(USDC)</Trans>}
+                    value={formatPerpsPrice(entryPrice, szDecimals)}
+                />
+                <MetaValueRow label={<Trans>Mark Price(USDC)</Trans>} value={formatPerpsPrice(markPrice, szDecimals)} />
+                <MetaValueRow
+                    label={<Trans>Est. Liq. Price(USDC)</Trans>}
+                    value={formatPerpsPrice(liquidationPrice, szDecimals)}
+                />
             </div>
             {existingTp ? (
                 <ExistingTpslRow
                     label={<Trans>Take profit</Trans>}
                     order={existingTp}
+                    szDecimals={szDecimals}
                     entryPrice={entryPrice}
                     positionSize={positionSize}
                     side={side}
@@ -944,6 +1007,7 @@ function TpslDrawer({
                 <ExistingTpslRow
                     label={<Trans>Stop loss</Trans>}
                     order={existingSl}
+                    szDecimals={szDecimals}
                     entryPrice={entryPrice}
                     positionSize={positionSize}
                     side={side}
@@ -978,6 +1042,7 @@ function TpslDrawer({
 function ExistingTpslRow({
     label,
     order,
+    szDecimals,
     entryPrice,
     positionSize,
     side,
@@ -986,6 +1051,7 @@ function ExistingTpslRow({
 }: {
     label: React.ReactNode;
     order: TpslOrder;
+    szDecimals: number;
     entryPrice: string;
     positionSize: string;
     side: 'long' | 'short';
@@ -1003,7 +1069,7 @@ function ExistingTpslRow({
             <div className="flex items-center justify-between text-xs font-medium">
                 <span className="text-third">{label}</span>
                 <div className="flex items-center gap-3">
-                    <strong className="text-sm">{formatPerpsValue(order.triggerPx)}</strong>
+                    <strong className="text-sm">{formatPerpsPrice(order.triggerPx, szDecimals)}</strong>
                     <button
                         type="button"
                         disabled={disabled}

@@ -5543,9 +5543,6 @@ msgstr "フォロワー"
 msgid "Search channel"
 msgstr "チャンネルを検索"
 
-msgid "Favorites"
-msgstr "お気に入り"
-
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
 

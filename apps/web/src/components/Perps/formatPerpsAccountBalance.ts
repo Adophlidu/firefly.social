@@ -1,7 +1,6 @@
-import BigNumber from 'bignumber.js';
+import { formatPerpsBalance } from '@dimensiondev/perps-core/utils';
 
 export function formatPerpsAccountBalance(value?: string) {
-    const amount = new BigNumber(value ?? '');
-    if (!amount.isFinite()) return '$--';
-    return `$${amount.decimalPlaces(2, BigNumber.ROUND_DOWN).toFormat(2)}`;
+    const formatted = formatPerpsBalance(value);
+    return formatted === '--' ? '$--' : formatted;
 }

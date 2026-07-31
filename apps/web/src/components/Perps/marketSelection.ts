@@ -5,6 +5,7 @@ export interface PerpsMarketSelectionItem {
     favorite: boolean;
     favoritedAt?: number;
     categories?: string[];
+    isBackendListed?: boolean;
 }
 
 export type PerpsMarketCategory = string;
@@ -19,7 +20,7 @@ export function filterAndOrderPerpsMarkets<T extends PerpsMarketSelectionItem>(
         category === 'favorites'
             ? markets.filter(({ favorite }) => favorite)
             : category === 'all'
-              ? markets
+              ? markets.filter(({ favorite, isBackendListed = true }) => favorite || isBackendListed)
               : markets.filter(({ categories }) => categories?.includes(category));
     const filtered = normalizedQuery
         ? scoped.filter(({ coin }) => coin.toLowerCase().includes(normalizedQuery))

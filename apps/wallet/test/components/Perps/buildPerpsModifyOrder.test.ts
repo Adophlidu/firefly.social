@@ -49,6 +49,24 @@ describe('buildPerpsModifyOrder', () => {
         ).not.toHaveProperty('c');
     });
 
+    it('canonicalizes the unchanged fields before signing the replacement order', () => {
+        const orderWithTrailingZeros = {
+            ...limitOrder,
+            limitPx: '1814.10',
+            sz: '0.03220',
+        };
+
+        expect(
+            buildPerpsModifyOrder({
+                order: orderWithTrailingZeros,
+                asset: 1,
+                szDecimals: 4,
+                field: 'price',
+                value: '1900.0',
+            }),
+        ).toMatchObject({ order: { p: '1900', s: '0.0322' } });
+    });
+
     it('changes only the price and enforces the market tick size', () => {
         expect(
             buildPerpsModifyOrder({ order: limitOrder, asset: 1, szDecimals: 4, field: 'price', value: '1918.1' }),
@@ -56,6 +74,9 @@ describe('buildPerpsModifyOrder', () => {
         expect(() =>
             buildPerpsModifyOrder({ order: limitOrder, asset: 1, szDecimals: 4, field: 'price', value: '1918.05' }),
         ).toThrow('Enter a valid order price.');
+        expect(
+            buildPerpsModifyOrder({ order: limitOrder, asset: 1, szDecimals: 4, field: 'price', value: '1900.0' }),
+        ).toMatchObject({ order: { p: '1900' } });
     });
 
     it('rejects a replacement order below the minimum order value', () => {

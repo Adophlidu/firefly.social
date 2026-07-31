@@ -1,3 +1,4 @@
+import { formatPerpsPrice, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import { Trans } from '@lingui/react/macro';
 import BigNumber from 'bignumber.js';
 
@@ -6,18 +7,15 @@ import {
     getAdjustMarginInputState,
     MIN_ISOLATED_MARGIN_ADJUST_USD,
 } from '@/components/Perps/adjustMarginInput.js';
+import { formatPerpsPriceUsd } from '@/components/Perps/formatPerpsPresentation.js';
 import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer.js';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.js';
 
-function formatUsd(value?: string | number | null, maximumFractionDigits = 2) {
-    const number = Number(value);
-    return Number.isFinite(number) ? `$${number.toLocaleString(undefined, { maximumFractionDigits })}` : '--';
-}
-
 interface Props {
     coin: string;
+    szDecimals: number;
     amount: string;
     mode: AdjustMarginMode;
     markPrice?: string;
@@ -36,6 +34,7 @@ interface Props {
 
 export function PerpsAdjustMarginDrawer({
     coin,
+    szDecimals,
     amount,
     mode,
     markPrice,
@@ -102,7 +101,9 @@ export function PerpsAdjustMarginDrawer({
                             <Trans>Current Price</Trans>
                         </span>
                     </div>
-                    <strong className="text-base font-semibold leading-5">{formatUsd(markPrice, 4)}</strong>
+                    <strong className="text-base font-semibold leading-5">
+                        {formatPerpsPriceUsd(markPrice, szDecimals)}
+                    </strong>
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-secondaryLine py-3">
@@ -119,6 +120,10 @@ export function PerpsAdjustMarginDrawer({
                                     aria-label="Margin amount"
                                     className="min-w-0 flex-1 appearance-none border-0 bg-transparent px-1 text-right text-sm font-medium shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0"
                                     onChange={(event) => onAmountChange(event.target.value)}
+                                    onBlur={() => {
+                                        if (amount)
+                                            onAmountChange(new BigNumber(amount).toFixed(2, BigNumber.ROUND_DOWN));
+                                    }}
                                 />
                                 <button
                                     type="button"
@@ -150,18 +155,18 @@ export function PerpsAdjustMarginDrawer({
                                 {errorLabel}
                             </p>
                         ) : null}
-                        <MarginValueRow label={<Trans>Current Margin</Trans>} value={formatUsd(currentMargin)} />
-                        <MarginValueRow label={availableLabel} value={formatUsd(state.available.toFixed())} />
+                        <MarginValueRow label={<Trans>Current Margin</Trans>} value={formatPerpsUsd(currentMargin)} />
+                        <MarginValueRow label={availableLabel} value={formatPerpsUsd(state.available)} />
                         <MarginValueRow
                             label={<Trans>Liquidation Price</Trans>}
-                            value={formatUsd(liquidationPrice, 4)}
+                            value={liquidationPrice ? `$${formatPerpsPrice(liquidationPrice, szDecimals)}` : '--'}
                         />
                     </div>
                     <div className="my-1 border-t border-secondaryLine" />
                     <div className="px-3">
                         <MarginValueRow
                             label={<Trans>New Total</Trans>}
-                            value={state.newTotal ? formatUsd(state.newTotal) : '--'}
+                            value={state.newTotal ? formatPerpsUsd(state.newTotal) : '--'}
                         />
                     </div>
                 </div>

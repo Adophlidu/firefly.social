@@ -1,9 +1,16 @@
 import type { PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
 import { normalizePriceInput, validatePerpsPriceInput } from '@dimensiondev/perps-core';
+import { canonicalizePerpsPrice, canonicalizePerpsSize, normalizePerpsSizeInput } from '@dimensiondev/perps-core/utils';
 import BigNumber from 'bignumber.js';
 
-export function normalizeOpenOrderEditInput(value: string) {
-    return normalizePriceInput(value);
+export function normalizeOpenOrderEditInput(value: string, field: PerpsOrderEditField, szDecimals: number) {
+    if (field === 'size') return normalizePerpsSizeInput(value, szDecimals);
+    const normalized = normalizePriceInput(value);
+    return validatePerpsPriceInput(normalized, szDecimals) ? normalized : null;
+}
+
+export function canonicalizeOpenOrderEditValue(value: string, field: PerpsOrderEditField, szDecimals: number) {
+    return field === 'price' ? canonicalizePerpsPrice(value, szDecimals) : canonicalizePerpsSize(value, szDecimals);
 }
 
 export function isOpenOrderEditChanged(value: string, currentValue: string) {

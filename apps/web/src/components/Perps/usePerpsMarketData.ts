@@ -8,6 +8,7 @@ import {
     resolveCoinStatic,
 } from '@dimensiondev/perps-core';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import BigNumber from 'bignumber.js';
 import { useEffect, useMemo, useState } from 'react';
 
 import { toDisplayPerpsMarketName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
@@ -64,18 +65,24 @@ export function usePerpsMarketData(selectedCoin: string) {
                 staticPart,
                 pickRawAssetCtxForCoin(contexts, staticPart.dex, staticPart.coinIndexInUniverse),
             );
-            const markPrice = Number(info.assetCtx?.markPx);
-            const openInterest = Number(info.assetCtx?.openInterest);
+            const markPrice = new BigNumber(info.assetCtx?.markPx ?? '');
+            const previousDayPrice = new BigNumber(info.assetCtx?.prevDayPx ?? '');
+            const openInterest = new BigNumber(info.assetCtx?.openInterest ?? '');
             return {
                 coin: toDisplayPerpsMarketName(staticPart.meta.name),
                 maxLeverage: info.maxLeverage,
+                szDecimals: info.szDecimals,
                 lastPrice: info.assetCtx?.markPx,
+                priceChange:
+                    markPrice.isFinite() && previousDayPrice.isFinite()
+                        ? markPrice.minus(previousDayPrice).toFixed()
+                        : undefined,
                 priceChangeRatio: info.priceDiffRatio,
                 fundingRate: info.assetCtx?.funding,
                 volume: info.assetCtx?.dayNtlVlm,
                 openInterest:
-                    Number.isFinite(markPrice) && Number.isFinite(openInterest)
-                        ? String(markPrice * openInterest)
+                    markPrice.isFinite() && openInterest.isFinite()
+                        ? markPrice.multipliedBy(openInterest).toFixed()
                         : undefined,
             };
         });

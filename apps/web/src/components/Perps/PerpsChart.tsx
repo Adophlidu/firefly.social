@@ -9,6 +9,7 @@ import {
 } from '@dimensiondev/kline-core';
 import { KlineChart, type KlineDrawingsToolbarConfig, type KlineToolbarConfig } from '@dimensiondev/kline-core/react';
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
+import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
     type PerpsAddress,
@@ -30,6 +31,7 @@ import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
 
 interface Props {
     coin: string;
+    szDecimals?: number;
     displayCoin?: string;
     address?: PerpsAddress;
 }
@@ -61,7 +63,7 @@ const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
     ],
 };
 
-export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin, address }: Props) {
+export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCoin = coin, address }: Props) {
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
     const isDarkMode = useIsDarkMode();
@@ -97,10 +99,13 @@ export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin, a
                     time: fill.time,
                     price: Number(fill.px),
                     side: fill.side === 'B' ? ('buy' as const) : ('sell' as const),
-                    label: `${fill.dir}: ${fill.sz} at ${fill.px}`,
+                    label:
+                        szDecimals === undefined
+                            ? fill.dir
+                            : `${fill.dir}: ${formatPerpsSize(fill.sz, szDecimals)} at ${formatPerpsPrice(fill.px, szDecimals)}`,
                 }))
                 .filter((marker) => Number.isFinite(marker.price)),
-        [coin, fills.data],
+        [coin, fills.data, szDecimals],
     );
     const orderLines = useMemo<OrderLine[]>(() => {
         const positions = accountQueries.flatMap((query) => query.data?.assetPositions ?? []);
@@ -113,7 +118,10 @@ export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin, a
                 id: `position-${coin}`,
                 price: entryPrice,
                 label: 'Position',
-                detail: `${Math.abs(Number(position.szi))} ${displayCoin}`,
+                detail:
+                    szDecimals === undefined
+                        ? displayCoin
+                        : `${formatPerpsSize(position.szi.replace('-', ''), szDecimals)} ${displayCoin}`,
                 color: Number(position.szi) >= 0 ? '#3dc233' : '#ff3545',
                 lineStyle: 'solid',
             });
@@ -128,13 +136,13 @@ export const PerpsChart = memo(function PerpsChart({ coin, displayCoin = coin, a
                 id: `trigger-${order.oid}`,
                 price,
                 label: isTakeProfit ? 'TP' : 'SL',
-                detail: order.sz,
+                detail: szDecimals === undefined ? order.sz : formatPerpsSize(order.sz, szDecimals),
                 color: isTakeProfit ? '#3dc233' : '#ff3545',
             });
         }
 
         return lines;
-    }, [accountQueries, coin, displayCoin, orderQueries]);
+    }, [accountQueries, coin, displayCoin, orderQueries, szDecimals]);
     const tradeMarkersRef = useRef(tradeMarkers);
     const orderLinesRef = useRef(orderLines);
     tradeMarkersRef.current = tradeMarkers;

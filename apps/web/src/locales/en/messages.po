@@ -5571,9 +5571,6 @@ msgstr "Followers"
 msgid "Search channel"
 msgstr "Search channel"
 
-msgid "Favorites"
-msgstr "Favorites"
-
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "This can’t be undone and you’ll lose your draft."
 

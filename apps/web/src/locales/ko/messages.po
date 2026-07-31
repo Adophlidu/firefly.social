@@ -5543,9 +5543,6 @@ msgstr "팔로워"
 msgid "Search channel"
 msgstr "채널 검색"
 
-msgid "Favorites"
-msgstr "즐겨찾기"
-
 msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
 

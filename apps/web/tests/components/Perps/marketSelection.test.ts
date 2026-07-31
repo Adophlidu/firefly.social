@@ -16,6 +16,7 @@ interface MarketFixture {
     favorite: boolean;
     favoritedAt?: number;
     categories?: string[];
+    isBackendListed?: boolean;
 }
 
 const markets: MarketFixture[] = [
@@ -43,6 +44,19 @@ describe('Perpetuals market selection contract', () => {
             'SOL-USDC',
             'BTC-USDC',
             'ETH-USDC',
+        ]); // ASSERTION (frozen)
+    });
+
+    it('limits All to backend-listed markets plus favorites', () => {
+        const scopedMarkets: MarketFixture[] = [
+            { coin: 'BTC-USDC', favorite: false, isBackendListed: true },
+            { coin: 'SOL-USDC', favorite: true, favoritedAt: 100, isBackendListed: false },
+            { coin: 'HYPE-USDC', favorite: false, isBackendListed: false },
+        ];
+
+        expect(filterAndOrderPerpsMarkets(scopedMarkets, '').map((market) => market.coin)).toEqual([
+            'SOL-USDC',
+            'BTC-USDC',
         ]); // ASSERTION (frozen)
     });
 
