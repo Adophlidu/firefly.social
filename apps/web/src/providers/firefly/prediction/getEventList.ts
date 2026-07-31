@@ -27,6 +27,10 @@ export async function getEventList({ slug, subSlug, indicator, locale }: Options
         tag_slug: slug !== 'trending' && slug !== 'new' ? slug : undefined,
         children_tag_slug: subSlug,
         locale,
+        // Every caller is a list view; ask the backend to strip heavy fields
+        // (description/resolutionSource/series/clobRewards/nested events) it would
+        // otherwise ship for the full Gamma object. ~2.5MB → ~0.5MB per page.
+        view: 'list',
     });
     const response =
         await fetchJson<Response<{ events: PolymarketEventListData[] | null; cursor: string | null }>>(url);

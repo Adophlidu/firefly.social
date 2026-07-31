@@ -22,10 +22,33 @@ export interface PredictionCategoryPageData {
     initialPropsListPage?: PredictionCategoryPropsInitialData;
 }
 
+// Primary categories whose event-list query is fully derivable from the URL: getEventList
+// sends tag_slug only for non-trending/new slugs, and order branches on the slug alone, so for
+// these the event list does NOT depend on the slug-list response. We can therefore fire the
+// slug-list fetch and the event-list fetch concurrently on SSR (saves the slug-list latency).
+const URL_DERIVABLE_PRIMARY_SLUGS = new Set(['trending', 'new']);
+
 export const getPredictionCategoryPageData = cache(
     async (slugs: string[], locale: string): Promise<PredictionCategoryPageData> => {
         const resolvedLocale = resolveLocale(locale);
-        const slugListRaw = await runInSafeAsync(() => getEventSlugList());
+        const primarySlug = slugs[0];
+        const canPrefetchInParallel = slugs.length === 1 && URL_DERIVABLE_PRIMARY_SLUGS.has(primarySlug);
+
+        // Kick off the slug-list fetch always; start the event-list fetch concurrently for the
+        // URL-derivable paths above. The prefetch is only consumed if the resolved category
+        // actually matches; otherwise it is discarded (worst case one wasted fetch, never wrong).
+        const slugListPromise = runInSafeAsync(() => getEventSlugList());
+        const prefetchPromise = canPrefetchInParallel
+            ? runInSafeAsync(() =>
+                  getEventList({
+                      slug: primarySlug,
+                      indicator: createIndicator(undefined, ''),
+                      locale: resolvedLocale,
+                  }),
+              )
+            : null;
+
+        const slugListRaw = await slugListPromise;
         // Graft the frontend-defined Crypto tab tree so crypto/quick-buy/1h etc. resolve on SSR.
         const slugList = enrichSlugListWithCryptoTree((slugListRaw ?? []).filter((item) => item.slug !== FIFA_SLUG));
 
@@ -49,14 +72,20 @@ export const getPredictionCategoryPageData = cache(
         }
 
         const { slug, subSlug } = getPropsListSlugParams(context);
-        const page = await runInSafeAsync(() =>
-            getEventList({
-                slug,
-                subSlug,
-                indicator: createIndicator(undefined, ''),
-                locale: resolvedLocale,
-            }),
-        );
+        // Consume the concurrent prefetch only when its params match the resolved category
+        // (depth-1 trending/new). Otherwise fall back to the sequential fetch with the real
+        // params — identical to the pre-parallelization behavior.
+        const page =
+            prefetchPromise && slug === primarySlug && !subSlug
+                ? await prefetchPromise
+                : await runInSafeAsync(() =>
+                      getEventList({
+                          slug,
+                          subSlug,
+                          indicator: createIndicator(undefined, ''),
+                          locale: resolvedLocale,
+                      }),
+                  );
 
         return {
             slugList,
