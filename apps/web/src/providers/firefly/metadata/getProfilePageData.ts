@@ -40,6 +40,56 @@ function fixIdentity(identity: FireflyIdentity, profiles: FireflyProfile[]) {
     return identity;
 }
 
+/** Fetch the first page of a social profile's feed, or undefined if empty/unsupported. Both the
+ *  fetch and the compaction run under runInSafeAsync so a malformed post drops the initial feed
+ *  (the client FeedList refetches) rather than failing the whole profile page. */
+async function fetchProfileFeedPage(sp: Profile): Promise<ProfileFeedInitialData | undefined> {
+    return runInSafeAsync(async () => {
+        const page = await resolveSocialMediaProvider(sp.source).getPostsByProfileId(
+            sp.profileId,
+            createIndicator(undefined, ''),
+        );
+        return page?.data.length ? buildProfileFeedInitialData(page) : undefined;
+    });
+}
+
+/** Resolve the page's social profile, classifying lookup errors into suspended/sessionless states. */
+async function resolveSocialProfile(args: {
+    identityFromUrl: FireflyIdentity;
+    identity: FireflyIdentity;
+    walletProfile: WalletProfile | null;
+    socialProfilePromise: Promise<Profile | null> | null;
+    sessionless: boolean;
+}): Promise<{ socialProfile: Profile | null; accountSuspended: boolean }> {
+    // Wallet-address pages and pages without an id have no social profile to resolve.
+    if (!args.identityFromUrl.id || args.walletProfile) return { socialProfile: null, accountSuspended: false };
+
+    try {
+        const socialProfile = await (args.socialProfilePromise ??
+            getSocialProfileByHandlePageData(narrowToSocialSource(args.identity.source), args.identityFromUrl.id));
+        return { socialProfile, accountSuspended: false };
+    } catch (error) {
+        if (error instanceof AccountSuspendedError) return { socialProfile: null, accountSuspended: true };
+        if (args.sessionless) return { socialProfile: null, accountSuspended: false }; // public shell + NotLoginFallback
+        throw error;
+    }
+}
+
+/** Resolve the feed page that seeds the client FeedList, mirroring the original gating. */
+async function resolveInitialFeedPage(args: {
+    walletProfile: WalletProfile | null;
+    socialProfilePromise: Promise<Profile | null> | null;
+    socialProfile: Profile | null;
+    feedPrefetchPromise: Promise<ProfileFeedInitialData | undefined> | undefined;
+    sessionless: boolean;
+}): Promise<ProfileFeedInitialData | undefined> {
+    if (args.walletProfile) return undefined; // wallet-address page: no social feed
+    if (args.socialProfilePromise) return args.feedPrefetchPromise; // social source: prefetched concurrently
+    // Non-social edge (no eager handle lookup): fetch now, gated like the original.
+    if (!args.socialProfile || args.sessionless || args.socialProfile.source === Source.Twitter) return undefined;
+    return fetchProfileFeedPage(args.socialProfile);
+}
+
 // react `cache()` memoizes by argument identity, so keep the arguments primitive: the layout
 // and generateMetadata must land on the same cache entry to share one fetch per request.
 export const getProfilePageData = cache(
@@ -49,19 +99,32 @@ export const getProfilePageData = cache(
         const sessionless = isRequestedLoginSource(source) && !resolveSessionHolder(source).session;
         const identityFromUrl = resolveSpecialProfileIdentity({ source, id: urlId });
 
-        // The wallet-profile lookup below and the social-profile-by-handle lookup don't
-        // depend on each other: fixIdentity() never changes `.source`, and the handle
-        // lookup is keyed off the URL id directly, not anything derived from
-        // relatedProfile. Fire the handle lookup concurrently instead of waterfalling
-        // ~300-900ms of avoidable sequential wait. Gated on isSocialSource so wallet-address
-        // profile pages (where this fetch is skipped once walletProfile resolves below)
-        // don't grow an extra unneeded request.
+        // Concurrent flow — the wallet chain and the feed run in parallel, not in series:
+        //
+        //   ┌─ getAllRelatedProfilesWithDefault ──────────────────────────────┐
+        //   │   profileinfo ──(addresses)──► wallet/status   (hacked flag)    │
+        //   └────────────────────────────┬───────────────────────────────────┘
+        //                                │ await → relatedProfile
+        //                                └──► profiles, identity, walletProfile
+        //
+        //   ┌─ getSocialProfileByHandlePageData  (handle) ───────────────────┐   (gated on isSocialSource so
+        //   └────────────────────────────┬───────────────────────────────────┘    wallet-address pages skip it)
+        //                                └──► feed prefetch (timeline)   ◄ runs alongside the wallet chain
+        //
+        //   resolveSocialProfile   → { socialProfile, accountSuspended }
+        //   resolveInitialFeedPage → initialFeedPage
+        //   critical path ≈ profileinfo + wallet/status; the timeline overlaps it.
         const relatedProfilePromise = runInSafeAsync(() => getAllRelatedProfilesWithDefault(identityFromUrl));
         const socialProfilePromise =
             identityFromUrl.id && isSocialSource(identityFromUrl.source)
                 ? getSocialProfileByHandlePageData(narrowToSocialSource(identityFromUrl.source), identityFromUrl.id)
                 : null;
         socialProfilePromise?.catch(() => {});
+
+        // Prefetch the feed concurrently with the wallet chain (see diagram above).
+        const feedPrefetchPromise = socialProfilePromise
+            ?.then((sp) => (sessionless || !sp || sp.source === Source.Twitter ? undefined : fetchProfileFeedPage(sp)))
+            .catch(() => undefined);
 
         const relatedProfile = await relatedProfilePromise;
         if (!relatedProfile) return null;
@@ -70,37 +133,21 @@ export const getProfilePageData = cache(
         const identity = fixIdentity(identityFromUrl, profiles);
         const { walletProfile } = resolveFireflyProfiles(identity, profiles);
 
-        let socialProfile: Profile | null = null;
-        let initialFeedPage: ProfileFeedInitialData | undefined;
-        let accountSuspended = false;
+        const { socialProfile, accountSuspended } = await resolveSocialProfile({
+            identityFromUrl,
+            identity,
+            walletProfile,
+            socialProfilePromise,
+            sessionless,
+        });
 
-        if (identityFromUrl.id && !walletProfile) {
-            try {
-                socialProfile = await (socialProfilePromise ??
-                    getSocialProfileByHandlePageData(narrowToSocialSource(identity.source), identityFromUrl.id));
-
-                if (socialProfile && !sessionless && socialProfile.source !== Source.Twitter) {
-                    const page = await runInSafeAsync(() =>
-                        resolveSocialMediaProvider(socialProfile!.source).getPostsByProfileId(
-                            socialProfile!.profileId,
-                            createIndicator(undefined, ''),
-                        ),
-                    );
-                    if (page?.data.length) {
-                        initialFeedPage = buildProfileFeedInitialData(page);
-                    }
-                }
-            } catch (error) {
-                if (error instanceof AccountSuspendedError) {
-                    accountSuspended = true;
-                } else if (sessionless) {
-                    // No session to retry with — render the public shell + NotLoginFallback.
-                    socialProfile = null;
-                } else {
-                    throw error;
-                }
-            }
-        }
+        const initialFeedPage = await resolveInitialFeedPage({
+            walletProfile,
+            socialProfilePromise,
+            socialProfile,
+            feedPrefetchPromise,
+            sessionless,
+        });
 
         return {
             relatedProfile,
