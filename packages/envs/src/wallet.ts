@@ -15,7 +15,7 @@ const ExternalEnvSchema = z.object({
     NEXT_PUBLIC_BASE_PATH: z.string().default('/wallet-iframe'),
     NEXT_PUBLIC_FIREFLY_ROOT_URL: z.string().default('https://api.firefly.land'),
     NEXT_PUBLIC_FIREFLY_DEV_API: z.nativeEnum(STATUS).default(STATUS.Disabled),
-    NEXT_PUBLIC_FIREFLY_JWT_V3: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    NEXT_PUBLIC_FIREFLY_JWT_V3: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_DEV_SITE: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_PERPS_FEATURES: z.nativeEnum(STATUS).default(STATUS.Disabled),
     NEXT_PUBLIC_PIN_CODE: z.nativeEnum(STATUS).default(STATUS.Disabled),
