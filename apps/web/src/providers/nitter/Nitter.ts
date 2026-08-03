@@ -106,11 +106,28 @@ class NitterAPI {
                   cursor,
               });
 
-        const response = await fetchJson<GetUserTimelineResponse>(url, {
-            next: {
-                revalidate: 1,
+        const response = await fetchJson<GetUserTimelineResponse>(
+            url,
+            {
+                next: {
+                    revalidate: 1,
+                },
             },
-        });
+            { noStrictOK: true },
+        );
+
+        // A user nitter/X can't resolve has no posts. Return an empty timeline
+        // instead of throwing, so missing-user views render cleanly (the profile
+        // header already reflects the not-found/suspended state). Returning empty
+        // avoids NotFoundError retries/tracker noise and matches the list callers'
+        // degradation to EMPTY_LIST.
+        if (response.error_type === 'not_found') {
+            return {
+                pagination: { beginning: true, top: '', bottom: '' },
+                timeline: [],
+            };
+        }
+
         return resolveNitterJsonResponse(url, response);
     }
 

@@ -14,7 +14,15 @@ function dedupePromise<T extends (...args: unknown[]) => Promise<unknown>>(
         }
         const result = func.apply(this, args);
         inFlight.set(key, result);
-        result.finally(() => inFlight.delete(key));
+        // Use then() instead of finally(): finally() re-rejects the returned
+        // promise with the original reason, and since this promise is discarded
+        // (no handler attached), a rejecting underlying call would surface as an
+        // unhandled rejection. then() with both handlers resolves the discarded
+        // promise on either outcome, so nothing escapes. (Mirrors MemoizePromise.)
+        result.then(
+            () => inFlight.delete(key),
+            () => inFlight.delete(key),
+        );
         return result;
     };
 
