@@ -45,6 +45,13 @@ export function getPositionsQueryKeys(proxyAddress: Address) {
     } as const;
 }
 
+export const POSITION_POLL_INTERVAL_MS = 5_000;
+
+/** true while any current position is still missing its avg price (backend not yet settled). */
+export function hasUnsettledPosition(data: PositionsInfiniteData | undefined): boolean {
+    return (data?.pages ?? []).some((page) => (page?.data ?? []).some((p) => p.shares > 0 && p.avg_price <= 0));
+}
+
 /**
  * Check if a position matches the given criteria.
  * Match by tokenId first; if no tokenId, fall back to outcomeLabel (only when isUniqueCondition).

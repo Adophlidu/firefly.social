@@ -162,7 +162,9 @@ export function PositionCard({ position, showAction = true }: { position: Polyma
                             {formatPercentRate(position.pnl_rate)})
                         </span>
                     </Item>
-                    <Item field={<Trans>Avg</Trans>}>{formatPriceToCents(position.avg_price, 1)}</Item>
+                    <Item field={<Trans>Avg</Trans>}>
+                        {position.avg_price > 0 ? formatPriceToCents(position.avg_price, 1) : '--'}
+                    </Item>
                     <Item field={<Trans>Current</Trans>}>{formatPriceToCents(position.cur_price, 1)}</Item>
                 </div>
             </button>

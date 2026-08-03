@@ -11,6 +11,8 @@ import {
     filterSoldPositions,
     getPositionsQueryKeys,
     getSoldPositionsQueryKey,
+    hasUnsettledPosition,
+    POSITION_POLL_INTERVAL_MS,
     type SoldPositionMatcher,
 } from '@/helpers/polymarketPositionsCache.js';
 import { mapPolymarketV2ToLegacy, type PolymarketPosition } from '@/providers/types/Firefly.js';
@@ -51,6 +53,9 @@ export function Positions() {
             };
         },
         getNextPageParam: (lastPage) => lastPage.nextOffset,
+        // poll until every position's avg price settles, then stop automatically.
+        refetchInterval: (query) => (hasUnsettledPosition(query.state.data) ? POSITION_POLL_INTERVAL_MS : false),
+        refetchIntervalInBackground: false,
         select: (data) => data.pages.flatMap((p) => p.data || []).filter((x) => x.shares > 0),
     });
 

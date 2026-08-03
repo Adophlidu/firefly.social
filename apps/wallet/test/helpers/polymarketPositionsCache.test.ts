@@ -7,6 +7,7 @@ import {
     filterSoldPositions,
     getPositionsQueryKey,
     getSoldPositionsQueryKey,
+    hasUnsettledPosition,
     markSoldPosition,
     optimisticAddPosition,
     optimisticSubtractPositionShares,
@@ -107,6 +108,56 @@ describe('positionMatches', () => {
     it('returns false for non-unique condition with only conditionId', () => {
         const result = positionMatches(basePosition, { conditionId: 'cond-1' }, false);
         expect(result).toBe(false);
+    });
+});
+
+describe('hasUnsettledPosition', () => {
+    function pagesOf(positions: PolymarketPosition[]): PositionsInfiniteData {
+        return { pages: [{ data: positions }], pageParams: [undefined] };
+    }
+
+    it('returns false when there is no data', () => {
+        expect(hasUnsettledPosition(undefined)).toBe(false);
+    });
+
+    it('returns false when there are no pages', () => {
+        expect(hasUnsettledPosition({ pages: [], pageParams: [] })).toBe(false);
+    });
+
+    it('returns false when all positions have settled avg prices', () => {
+        const settled = createMockPosition({ shares: 100, avg_price: 0.5 });
+        expect(hasUnsettledPosition(pagesOf([settled]))).toBe(false);
+    });
+
+    it('returns true when a position has shares but no avg price yet', () => {
+        const unsettled = createMockPosition({ shares: 100, avg_price: 0 });
+        expect(hasUnsettledPosition(pagesOf([unsettled]))).toBe(true);
+    });
+
+    it('returns true when at least one of several positions is unsettled', () => {
+        const settled = createMockPosition({ shares: 100, avg_price: 0.5 });
+        const unsettled = createMockPosition({ shares: 50, avg_price: 0 });
+        expect(hasUnsettledPosition(pagesOf([settled, unsettled]))).toBe(true);
+    });
+
+    it('ignores positions with no shares (avg_price 0 is valid there)', () => {
+        const noShares = createMockPosition({ shares: 0, avg_price: 0 });
+        expect(hasUnsettledPosition(pagesOf([noShares]))).toBe(false);
+    });
+
+    it('treats a negative avg price as unsettled', () => {
+        const unsettled = createMockPosition({ shares: 100, avg_price: -1 });
+        expect(hasUnsettledPosition(pagesOf([unsettled]))).toBe(true);
+    });
+
+    it('checks across multiple pages', () => {
+        const settled = createMockPosition({ shares: 100, avg_price: 0.5 });
+        const unsettled = createMockPosition({ shares: 50, avg_price: 0 });
+        const data: PositionsInfiniteData = {
+            pages: [{ data: [settled] }, { data: [unsettled] }],
+            pageParams: [undefined, undefined],
+        };
+        expect(hasUnsettledPosition(data)).toBe(true);
     });
 });
 
