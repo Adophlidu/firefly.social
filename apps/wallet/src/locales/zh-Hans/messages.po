@@ -66,7 +66,7 @@ msgid "Failed to disable authentication"
 msgstr "禁用身份验证失败"
 
 msgid "Failed to remove favorite."
-msgstr ""
+msgstr "移除收藏失败。"
 
 msgid "Account Activities"
 msgstr "账户动态"
@@ -675,7 +675,7 @@ msgid "Login In Firefly"
 msgstr "登录 Firefly"
 
 msgid "Order Value"
-msgstr ""
+msgstr "委托价值"
 
 msgid "Bridge"
 msgstr "跨链桥"
@@ -1055,7 +1055,7 @@ msgid "Stop loss"
 msgstr "止损"
 
 msgid "Est. Liquidation"
-msgstr ""
+msgstr "预计强平"
 
 msgid "Restricted Region"
 msgstr "受限地区"
@@ -1434,10 +1434,10 @@ msgid "Maintenance Margin:"
 msgstr "维持保证金："
 
 msgid "Failed to add favorite."
-msgstr ""
+msgstr "添加收藏失败。"
 
 msgid "Unified Account Ratio:"
-msgstr ""
+msgstr "统一账户保证金率："
 
 msgid "Failed to cancel order"
 msgstr "取消订单失败"

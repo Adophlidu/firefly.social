@@ -401,7 +401,7 @@ msgid "Open"
 msgstr "Abrir"
 
 msgid "Failed to unlike trade."
-msgstr ""
+msgstr "No se pudo quitar el me gusta de la operación."
 
 msgid "No"
 msgstr "No"
@@ -1036,7 +1036,7 @@ msgid "Page not found"
 msgstr "Página no encontrada"
 
 msgid "Trade liked."
-msgstr ""
+msgstr "Operación marcada con Me gusta."
 
 msgid "Connect Email"
 msgstr "Conectar correo electrónico"
@@ -1208,7 +1208,7 @@ msgid "Translated"
 msgstr "Traducido"
 
 msgid "Close order submitted."
-msgstr ""
+msgstr "Orden de cierre enviada."
 
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "La función de abuso de gas no está incluida. Si existe una función de abuso de gas, el propietario del proyecto puede tener la capacidad de controlar el contrato."
@@ -1238,7 +1238,7 @@ msgid "Insufficient Balance for Gas Fee"
 msgstr "Saldo Insuficiente para la Comisión de Gas"
 
 msgid "Withdrawal submitted."
-msgstr ""
+msgstr "Retiro enviado."
 
 msgid "Current Positions"
 msgstr "Posiciones Actuales"
@@ -1430,7 +1430,7 @@ msgid "Transaction"
 msgstr "Transacción"
 
 msgid "Reduced"
-msgstr ""
+msgstr "Reducido"
 
 msgid "Paragraph article"
 msgstr "Artículo de párrafo"
@@ -1727,7 +1727,7 @@ msgid "Holders"
 msgstr "Titulares"
 
 msgid "Failed to like trade."
-msgstr ""
+msgstr "No se pudo marcar la operación como Me gusta."
 
 msgid "Phishing activities found."
 msgstr "Actividades de phishing detectadas."
@@ -2029,7 +2029,7 @@ msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "No se pudo dejar de seguir a {handleOrEnsOrAddress} en Firefly."
 
 msgid "Sign in to modify this order"
-msgstr ""
+msgstr "Inicia sesión para modificar esta orden"
 
 msgid "Corners Odd/Even"
 msgstr "Córners par/impar"
@@ -2201,7 +2201,7 @@ msgid "View More"
 msgstr "Ver Más"
 
 msgid "TP/SL update submitted."
-msgstr ""
+msgstr "Actualización de TP/SL enviada."
 
 msgid "Installed"
 msgstr "Instalado"
@@ -2236,7 +2236,7 @@ msgid "Muted @{0} on {sourceName}."
 msgstr "Silenciaste a @{0} en {sourceName}."
 
 msgid "Increased"
-msgstr ""
+msgstr "Aumentado"
 
 msgid "No trading history"
 msgstr "Sin historial de operaciones"
@@ -2284,7 +2284,7 @@ msgid "Please enter at least 2 characters."
 msgstr "Por favor, introduzca al menos 2 caracteres."
 
 msgid "Close orders submitted."
-msgstr ""
+msgstr "Órdenes de cierre enviadas."
 
 msgid "Remove from Bookmarks"
 msgstr "Eliminar de Marcadores"
@@ -2951,7 +2951,7 @@ msgid "Posting..."
 msgstr "Publicando..."
 
 msgid "Order update submitted."
-msgstr ""
+msgstr "Actualización de la orden enviada."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
@@ -3071,7 +3071,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "Quitar {marketDisplayName} de favoritos"
 
 msgid "Trade"
-msgstr ""
+msgstr "Operar"
 
 msgid "The contract owner has restrictions on anti whale."
 msgstr "El propietario del contrato tiene restricciones sobre medidas anti-ballena."
@@ -3138,10 +3138,10 @@ msgid "Collected"
 msgstr "Coleccionado"
 
 msgid "Failed to modify order"
-msgstr ""
+msgstr "No se pudo modificar la orden"
 
 msgid "Updating…"
-msgstr ""
+msgstr "Actualizando…"
 
 msgid "Trading History"
 msgstr "Historial de operaciones"
@@ -3417,7 +3417,7 @@ msgid "Live Stats"
 msgstr "Estadísticas en vivo"
 
 msgid "Order canceled."
-msgstr ""
+msgstr "Orden cancelada."
 
 msgid "Time"
 msgstr "Hora"
@@ -3879,7 +3879,7 @@ msgid "Your posts have published successfully on {0}."
 msgstr "Tus publicaciones se han publicado con éxito en {0}."
 
 msgid "Perps"
-msgstr ""
+msgstr "Perps"
 
 msgid "Passed"
 msgstr "Aprobado"
@@ -3906,7 +3906,7 @@ msgid "The signer is not authorized to perform the requested operation. Please a
 msgstr "El firmante no está autorizado para realizar la operación solicitada. Por favor, apruebe de nuevo."
 
 msgid "Order submitted."
-msgstr ""
+msgstr "Orden enviada."
 
 msgid "Round Handicap"
 msgstr "Hándicap de rondas"
@@ -4107,7 +4107,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
 
 msgid "Opened"
-msgstr ""
+msgstr "Abierto"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
@@ -4421,13 +4421,13 @@ msgid "Confirm you want to mute @{0}?"
 msgstr "¿Confirmas que quieres silenciar a @{0}?"
 
 msgid "Cancel all"
-msgstr ""
+msgstr "Cancelar todo"
 
 msgid "Verified by Farcaster"
 msgstr "Verificado por Farcaster"
 
 msgid "Trade unliked."
-msgstr ""
+msgstr "Ya no me gusta la operación."
 
 msgid "No asks"
 msgstr "Sin solicitudes"
@@ -4702,7 +4702,7 @@ msgid "Topics"
 msgstr "Temas"
 
 msgid "Deposit submitted."
-msgstr ""
+msgstr "Depósito enviado."
 
 msgid "Enter your password to verify your identity."
 msgstr "Introduzca su contraseña para verificar su identidad."
@@ -5155,7 +5155,7 @@ msgid "Failed to get recovery phrase. Please try again."
 msgstr "No se pudo obtener la frase de recuperación. Vuelva a intentarlo."
 
 msgid "Orders canceled."
-msgstr ""
+msgstr "Órdenes canceladas."
 
 msgid "Details"
 msgstr "Detalles"
@@ -5299,7 +5299,7 @@ msgid "Change Password"
 msgstr "Cambiar contraseña"
 
 msgid "at"
-msgstr ""
+msgstr "a"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "El propietario del contrato tiene restricciones sobre el periodo de enfriamiento de negociación."
@@ -5658,7 +5658,7 @@ msgid "This can’t be undone and you’ll lose your draft."
 msgstr "Esto no se puede deshacer y perderás tu borrador."
 
 msgid "Margin added."
-msgstr ""
+msgstr "Margen añadido."
 
 msgid "PnL%"
 msgstr "PyG%"
@@ -5906,7 +5906,7 @@ msgid "Different Account Detected"
 msgstr "Cuenta Diferente Detectada"
 
 msgid "worth"
-msgstr ""
+msgstr "valor de"
 
 msgid "Market view"
 msgstr "Vista del mercado"
@@ -5986,7 +5986,7 @@ msgid "Close"
 msgstr "Cerrar"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 ¡Se detectó una operación de perps impresionante en Firefly! Opera $BTC y más con un solo toque. #Perps"
 
 msgid "Login"
 msgstr "Iniciar sesión"

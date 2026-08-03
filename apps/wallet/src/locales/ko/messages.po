@@ -66,7 +66,7 @@ msgid "Failed to disable authentication"
 msgstr "인증 비활성화 실패"
 
 msgid "Failed to remove favorite."
-msgstr ""
+msgstr "즐겨찾기 삭제에 실패했습니다."
 
 msgid "Account Activities"
 msgstr "계정 활동"
@@ -242,7 +242,7 @@ msgid "The new email address you entered is the same as your current one. Please
 msgstr "입력한 새 이메일 주소가 현재 이메일과 동일합니다. 다른 이메일 주소를 입력해 주세요."
 
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
-msgstr ""
+msgstr "모든 포지션이 시장가로 청산됩니다. 독립적인 미체결 주문은 영향을 받지 않습니다. 관련 TP/SL 주문은 Hyperliquid에서 자동으로 처리됩니다. 옵션은 영향을 받지 않습니다."
 
 msgid "Confirm"
 msgstr "확인"
@@ -675,7 +675,7 @@ msgid "Login In Firefly"
 msgstr "Firefly 로그인"
 
 msgid "Order Value"
-msgstr ""
+msgstr "주문 금액"
 
 msgid "Bridge"
 msgstr "브릿지"
@@ -1055,7 +1055,7 @@ msgid "Stop loss"
 msgstr "스탑 로스"
 
 msgid "Est. Liquidation"
-msgstr ""
+msgstr "예상 청산"
 
 msgid "Restricted Region"
 msgstr "제한 지역"
@@ -1434,10 +1434,10 @@ msgid "Maintenance Margin:"
 msgstr "유지 마진:"
 
 msgid "Failed to add favorite."
-msgstr ""
+msgstr "즐겨찾기 추가에 실패했습니다."
 
 msgid "Unified Account Ratio:"
-msgstr ""
+msgstr "통합 계좌 비율:"
 
 msgid "Failed to cancel order"
 msgstr "주문 취소 실패"

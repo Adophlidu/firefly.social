@@ -399,7 +399,7 @@ msgid "Open"
 msgstr "開く"
 
 msgid "Failed to unlike trade."
-msgstr ""
+msgstr "取引のいいね取り消しに失敗しました。"
 
 msgid "No"
 msgstr "いいえ"
@@ -1030,7 +1030,7 @@ msgid "Page not found"
 msgstr "ページが見つかりません"
 
 msgid "Trade liked."
-msgstr ""
+msgstr "取引にいいねしました。"
 
 msgid "Connect Email"
 msgstr "メールアドレスを連携"
@@ -1202,7 +1202,7 @@ msgid "Translated"
 msgstr "翻訳済み"
 
 msgid "Close order submitted."
-msgstr ""
+msgstr "決済注文を送信しました。"
 
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "ガス悪用の仕組みは含まれていません。存在する場合、プロジェクトオーナーがコントラクトを制御できる可能性があります。"
@@ -1232,7 +1232,7 @@ msgid "Insufficient Balance for Gas Fee"
 msgstr "ガス代の残高が不足しています"
 
 msgid "Withdrawal submitted."
-msgstr ""
+msgstr "出金を送信しました。"
 
 msgid "Current Positions"
 msgstr "現在のポジション"
@@ -1423,7 +1423,7 @@ msgid "Transaction"
 msgstr "取引"
 
 msgid "Reduced"
-msgstr ""
+msgstr "減少"
 
 msgid "Paragraph article"
 msgstr "Paragraph 記事"
@@ -1719,7 +1719,7 @@ msgid "Holders"
 msgstr "ホルダー"
 
 msgid "Failed to like trade."
-msgstr ""
+msgstr "取引へのいいねに失敗しました。"
 
 msgid "Phishing activities found."
 msgstr "フィッシング行為が検出されました。"
@@ -2020,7 +2020,7 @@ msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly で {handleOrEnsOrAddress} のフォロー解除に失敗しました。"
 
 msgid "Sign in to modify this order"
-msgstr ""
+msgstr "この注文を変更するにはログインしてください"
 
 msgid "Corners Odd/Even"
 msgstr "コーナーキック 奇数/偶数"
@@ -2190,7 +2190,7 @@ msgid "View More"
 msgstr "もっと見る"
 
 msgid "TP/SL update submitted."
-msgstr ""
+msgstr "TP/SLの更新を送信しました。"
 
 msgid "Installed"
 msgstr "インストール済み"
@@ -2225,7 +2225,7 @@ msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} をミュートしました。"
 
 msgid "Increased"
-msgstr ""
+msgstr "増加"
 
 msgid "No trading history"
 msgstr "取引履歴はありません"
@@ -2273,7 +2273,7 @@ msgid "Please enter at least 2 characters."
 msgstr "2 文字以上入力してください。"
 
 msgid "Close orders submitted."
-msgstr ""
+msgstr "決済注文を送信しました。"
 
 msgid "Remove from Bookmarks"
 msgstr "ブックマークから削除"
@@ -2937,7 +2937,7 @@ msgid "Posting..."
 msgstr "投稿中..."
 
 msgid "Order update submitted."
-msgstr ""
+msgstr "注文の更新を送信しました。"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
@@ -3057,7 +3057,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "{marketDisplayName}をお気に入りから削除"
 
 msgid "Trade"
-msgstr ""
+msgstr "取引"
 
 msgid "The contract owner has restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けています。"
@@ -3123,10 +3123,10 @@ msgid "Collected"
 msgstr "コレクト済み"
 
 msgid "Failed to modify order"
-msgstr ""
+msgstr "注文の変更に失敗しました"
 
 msgid "Updating…"
-msgstr ""
+msgstr "更新中…"
 
 msgid "Trading History"
 msgstr "取引履歴"
@@ -3399,7 +3399,7 @@ msgid "Live Stats"
 msgstr "ライブ統計"
 
 msgid "Order canceled."
-msgstr ""
+msgstr "注文をキャンセルしました。"
 
 msgid "Time"
 msgstr "時間"
@@ -3860,7 +3860,7 @@ msgid "Your posts have published successfully on {0}."
 msgstr "あなたの投稿が {0} に正常に公開されました。"
 
 msgid "Perps"
-msgstr ""
+msgstr "パープス"
 
 msgid "Passed"
 msgstr "可決"
@@ -3887,7 +3887,7 @@ msgid "The signer is not authorized to perform the requested operation. Please a
 msgstr "署名者は要求された操作を実行する権限がありません。再度承認してください。"
 
 msgid "Order submitted."
-msgstr ""
+msgstr "注文を送信しました。"
 
 msgid "Round Handicap"
 msgstr "ラウンドハンディキャップ"
@@ -4086,7 +4086,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "このトークンのウェブサイトに承認を与えると、資産を失う可能性があります。"
 
 msgid "Opened"
-msgstr ""
+msgstr "開始"
 
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
@@ -4398,13 +4398,13 @@ msgid "Confirm you want to mute @{0}?"
 msgstr "@{0} をミュートしてもよろしいですか？"
 
 msgid "Cancel all"
-msgstr ""
+msgstr "すべてキャンセル"
 
 msgid "Verified by Farcaster"
 msgstr "Farcaster による認証済み"
 
 msgid "Trade unliked."
-msgstr ""
+msgstr "取引のいいねを取り消しました。"
 
 msgid "No asks"
 msgstr "売り注文なし"
@@ -4678,7 +4678,7 @@ msgid "Topics"
 msgstr "トピック"
 
 msgid "Deposit submitted."
-msgstr ""
+msgstr "入金を送信しました。"
 
 msgid "Enter your password to verify your identity."
 msgstr "本人確認のためパスワードを入力してください。"
@@ -5129,7 +5129,7 @@ msgid "Failed to get recovery phrase. Please try again."
 msgstr "リカバリーフレーズの取得に失敗しました。もう一度お試しください。"
 
 msgid "Orders canceled."
-msgstr ""
+msgstr "注文をキャンセルしました。"
 
 msgid "Details"
 msgstr "詳細"
@@ -5273,7 +5273,7 @@ msgid "Change Password"
 msgstr "パスワードを変更"
 
 msgid "at"
-msgstr ""
+msgstr "価格"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "コントラクトオーナーは取引クールダウンに制限を設けています。"
@@ -5630,7 +5630,7 @@ msgid "This can’t be undone and you’ll lose your draft."
 msgstr "この操作は元に戻せず、下書きが失われます。"
 
 msgid "Margin added."
-msgstr ""
+msgstr "証拠金を追加しました。"
 
 msgid "PnL%"
 msgstr "損益%"
@@ -5877,7 +5877,7 @@ msgid "Different Account Detected"
 msgstr "別のアカウントが検出されました"
 
 msgid "worth"
-msgstr ""
+msgstr "価値"
 
 msgid "Market view"
 msgstr "マーケットビュー"
@@ -5957,7 +5957,7 @@ msgid "Close"
 msgstr "閉じる"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 Fireflyで鋭いパープス取引を発見！ワンタップで$BTCなどを取引しよう。#Perps"
 
 msgid "Login"
 msgstr "ログイン"

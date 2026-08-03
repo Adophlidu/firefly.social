@@ -399,7 +399,7 @@ msgid "Open"
 msgstr "開啟"
 
 msgid "Failed to unlike trade."
-msgstr ""
+msgstr "取消按讚交易動態失敗。"
 
 msgid "No"
 msgstr "否"
@@ -1030,7 +1030,7 @@ msgid "Page not found"
 msgstr "頁面不存在"
 
 msgid "Trade liked."
-msgstr ""
+msgstr "已按讚交易動態。"
 
 msgid "Connect Email"
 msgstr "綁定電子郵件"
@@ -1202,7 +1202,7 @@ msgid "Translated"
 msgstr "已翻譯"
 
 msgid "Close order submitted."
-msgstr ""
+msgstr "平倉訂單已提交。"
 
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "未包含 Gas 濫用的機制。若存在，項目方可能擁有控制合約的權限。"
@@ -1232,7 +1232,7 @@ msgid "Insufficient Balance for Gas Fee"
 msgstr "餘額不足以支付手續費"
 
 msgid "Withdrawal submitted."
-msgstr ""
+msgstr "提現已提交。"
 
 msgid "Current Positions"
 msgstr "目前倉位"
@@ -1423,7 +1423,7 @@ msgid "Transaction"
 msgstr "交易"
 
 msgid "Reduced"
-msgstr ""
+msgstr "減倉"
 
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
@@ -1719,7 +1719,7 @@ msgid "Holders"
 msgstr "擁有者"
 
 msgid "Failed to like trade."
-msgstr ""
+msgstr "按讚交易動態失敗。"
 
 msgid "Phishing activities found."
 msgstr "發現釣魚活動。"
@@ -2020,7 +2020,7 @@ msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "無法在 Firefly 上取消追蹤 {handleOrEnsOrAddress} 。"
 
 msgid "Sign in to modify this order"
-msgstr ""
+msgstr "登入以修改此訂單"
 
 msgid "Corners Odd/Even"
 msgstr "角球單雙"
@@ -2190,7 +2190,7 @@ msgid "View More"
 msgstr "查看更多"
 
 msgid "TP/SL update submitted."
-msgstr ""
+msgstr "TP/SL 更新已提交。"
 
 msgid "Installed"
 msgstr "已安裝"
@@ -2225,7 +2225,7 @@ msgid "Muted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上隱藏 @{0}。"
 
 msgid "Increased"
-msgstr ""
+msgstr "加倉"
 
 msgid "No trading history"
 msgstr "暫無交易記錄"
@@ -2273,7 +2273,7 @@ msgid "Please enter at least 2 characters."
 msgstr "請輸入至少 2 個字元。"
 
 msgid "Close orders submitted."
-msgstr ""
+msgstr "平倉訂單已提交。"
 
 msgid "Remove from Bookmarks"
 msgstr "從書籤移除"
@@ -2937,7 +2937,7 @@ msgid "Posting..."
 msgstr "發布中..."
 
 msgid "Order update submitted."
-msgstr ""
+msgstr "訂單更新已提交。"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
@@ -3057,7 +3057,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "取消收藏{marketDisplayName}"
 
 msgid "Trade"
-msgstr ""
+msgstr "交易"
 
 msgid "The contract owner has restrictions on anti whale."
 msgstr "合約持有者設有反巨鯨機制。"
@@ -3123,10 +3123,10 @@ msgid "Collected"
 msgstr "已收集"
 
 msgid "Failed to modify order"
-msgstr ""
+msgstr "修改訂單失敗"
 
 msgid "Updating…"
-msgstr ""
+msgstr "更新中…"
 
 msgid "Trading History"
 msgstr "交易記錄"
@@ -3399,7 +3399,7 @@ msgid "Live Stats"
 msgstr "即時數據"
 
 msgid "Order canceled."
-msgstr ""
+msgstr "訂單已取消。"
 
 msgid "Time"
 msgstr "時間"
@@ -3860,7 +3860,7 @@ msgid "Your posts have published successfully on {0}."
 msgstr "您的貼文已成功發佈至 {0}。"
 
 msgid "Perps"
-msgstr ""
+msgstr "永續"
 
 msgid "Passed"
 msgstr "已通過"
@@ -3887,7 +3887,7 @@ msgid "The signer is not authorized to perform the requested operation. Please a
 msgstr "簽名者無權執行此操作，請重新授權。"
 
 msgid "Order submitted."
-msgstr ""
+msgstr "訂單已提交。"
 
 msgid "Round Handicap"
 msgstr "回合讓分"
@@ -4086,7 +4086,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "授權此代幣給此網站，可能導致資產損失。"
 
 msgid "Opened"
-msgstr ""
+msgstr "開倉"
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已啟用"
@@ -4398,13 +4398,13 @@ msgid "Confirm you want to mute @{0}?"
 msgstr "你確認要隱藏 @{0} 嗎？"
 
 msgid "Cancel all"
-msgstr ""
+msgstr "全部取消"
 
 msgid "Verified by Farcaster"
 msgstr "由 Farcaster 驗證"
 
 msgid "Trade unliked."
-msgstr ""
+msgstr "已取消按讚交易動態。"
 
 msgid "No asks"
 msgstr "暫無賣單"
@@ -4678,7 +4678,7 @@ msgid "Topics"
 msgstr "主題"
 
 msgid "Deposit submitted."
-msgstr ""
+msgstr "充值已提交。"
 
 msgid "Enter your password to verify your identity."
 msgstr "請輸入密碼以驗證您的身份。"
@@ -5129,7 +5129,7 @@ msgid "Failed to get recovery phrase. Please try again."
 msgstr "無法取得助記詞。請重試。"
 
 msgid "Orders canceled."
-msgstr ""
+msgstr "訂單已取消。"
 
 msgid "Details"
 msgstr "詳細資訊"
@@ -5273,7 +5273,7 @@ msgid "Change Password"
 msgstr "變更密碼"
 
 msgid "at"
-msgstr ""
+msgstr "價格"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "合約擁有者對交易冷卻時間有限制。"
@@ -5630,7 +5630,7 @@ msgid "This can’t be undone and you’ll lose your draft."
 msgstr "該行為無法撤銷，您會失去這份草稿"
 
 msgid "Margin added."
-msgstr ""
+msgstr "保證金已添加。"
 
 msgid "PnL%"
 msgstr "盈虧%"
@@ -5877,7 +5877,7 @@ msgid "Different Account Detected"
 msgstr "檢測到帳戶衝突"
 
 msgid "worth"
-msgstr ""
+msgstr "價值"
 
 msgid "Market view"
 msgstr "市場檢視"
@@ -5957,7 +5957,7 @@ msgid "Close"
 msgstr "關閉"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 在 Firefly 上發現一筆犀利的永續交易！一鍵交易 $BTC 等更多幣種。#Perps"
 
 msgid "Login"
 msgstr "登入"

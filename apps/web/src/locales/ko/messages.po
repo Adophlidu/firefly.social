@@ -399,7 +399,7 @@ msgid "Open"
 msgstr "열기"
 
 msgid "Failed to unlike trade."
-msgstr ""
+msgstr "거래 좋아요 취소에 실패했습니다."
 
 msgid "No"
 msgstr "아니요"
@@ -1030,7 +1030,7 @@ msgid "Page not found"
 msgstr "페이지를 찾을 수 없습니다"
 
 msgid "Trade liked."
-msgstr ""
+msgstr "거래에 좋아요를 눌렀습니다."
 
 msgid "Connect Email"
 msgstr "이메일 연결"
@@ -1202,7 +1202,7 @@ msgid "Translated"
 msgstr "번역됨"
 
 msgid "Close order submitted."
-msgstr ""
+msgstr "종료 주문이 제출되었습니다."
 
 msgid "The gas abuse function is not included. If there is a gas abuse function, the project owner may have the ability to control the contract."
 msgstr "가스 남용 기능이 포함되어 있지 않습니다. 가스 남용 기능이 있을 경우 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
@@ -1232,7 +1232,7 @@ msgid "Insufficient Balance for Gas Fee"
 msgstr "가스 수수료를 위한 잔액이 부족합니다"
 
 msgid "Withdrawal submitted."
-msgstr ""
+msgstr "출금이 제출되었습니다."
 
 msgid "Current Positions"
 msgstr "현재 포지션"
@@ -1423,7 +1423,7 @@ msgid "Transaction"
 msgstr "거래"
 
 msgid "Reduced"
-msgstr ""
+msgstr "감소됨"
 
 msgid "Paragraph article"
 msgstr "Paragraph 아티클"
@@ -1719,7 +1719,7 @@ msgid "Holders"
 msgstr "보유자"
 
 msgid "Failed to like trade."
-msgstr ""
+msgstr "거래 좋아요에 실패했습니다."
 
 msgid "Phishing activities found."
 msgstr "피싱 활동이 발견되었습니다."
@@ -2020,7 +2020,7 @@ msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우 취소에 실패했습니다."
 
 msgid "Sign in to modify this order"
-msgstr ""
+msgstr "이 주문을 수정하려면 로그인하세요"
 
 msgid "Corners Odd/Even"
 msgstr "코너킥 홀짝"
@@ -2190,7 +2190,7 @@ msgid "View More"
 msgstr "더 보기"
 
 msgid "TP/SL update submitted."
-msgstr ""
+msgstr "TP/SL 업데이트가 제출되었습니다."
 
 msgid "Installed"
 msgstr "설치됨"
@@ -2225,7 +2225,7 @@ msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0}을(를) 숨겼습니다."
 
 msgid "Increased"
-msgstr ""
+msgstr "증가됨"
 
 msgid "No trading history"
 msgstr "거래 내역이 없습니다"
@@ -2273,7 +2273,7 @@ msgid "Please enter at least 2 characters."
 msgstr "최소 2자 이상 입력하세요."
 
 msgid "Close orders submitted."
-msgstr ""
+msgstr "종료 주문이 제출되었습니다."
 
 msgid "Remove from Bookmarks"
 msgstr "북마크에서 제거"
@@ -2937,7 +2937,7 @@ msgid "Posting..."
 msgstr "게시 중..."
 
 msgid "Order update submitted."
-msgstr ""
+msgstr "주문 업데이트가 제출되었습니다."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
@@ -3057,7 +3057,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "{marketDisplayName} 즐겨찾기 삭제"
 
 msgid "Trade"
-msgstr ""
+msgstr "거래"
 
 msgid "The contract owner has restrictions on anti whale."
 msgstr "컨트랙트 소유자에게 반고래 제한이 있습니다."
@@ -3123,10 +3123,10 @@ msgid "Collected"
 msgstr "수집함"
 
 msgid "Failed to modify order"
-msgstr ""
+msgstr "주문 수정에 실패했습니다"
 
 msgid "Updating…"
-msgstr ""
+msgstr "업데이트 중…"
 
 msgid "Trading History"
 msgstr "거래 내역"
@@ -3399,7 +3399,7 @@ msgid "Live Stats"
 msgstr "실시간 통계"
 
 msgid "Order canceled."
-msgstr ""
+msgstr "주문이 취소되었습니다."
 
 msgid "Time"
 msgstr "시간"
@@ -3860,7 +3860,7 @@ msgid "Your posts have published successfully on {0}."
 msgstr "게시물이 {0}에 성공적으로 게시되었습니다."
 
 msgid "Perps"
-msgstr ""
+msgstr "퍼프"
 
 msgid "Passed"
 msgstr "통과"
@@ -3887,7 +3887,7 @@ msgid "The signer is not authorized to perform the requested operation. Please a
 msgstr "서명자가 요청한 작업을 수행할 권한이 없습니다. 다시 승인해 주세요."
 
 msgid "Order submitted."
-msgstr ""
+msgstr "주문이 제출되었습니다."
 
 msgid "Round Handicap"
 msgstr "라운드 핸디캡"
@@ -4086,7 +4086,7 @@ msgid "You may lose your assets if giving approval to the website of this token.
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
 
 msgid "Opened"
-msgstr ""
+msgstr "개설됨"
 
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
@@ -4398,13 +4398,13 @@ msgid "Confirm you want to mute @{0}?"
 msgstr "@{0}을(를) 숨기시겠습니까?"
 
 msgid "Cancel all"
-msgstr ""
+msgstr "모두 취소"
 
 msgid "Verified by Farcaster"
 msgstr "Farcaster 인증"
 
 msgid "Trade unliked."
-msgstr ""
+msgstr "거래 좋아요가 취소되었습니다."
 
 msgid "No asks"
 msgstr "매도 호가 없음"
@@ -4678,7 +4678,7 @@ msgid "Topics"
 msgstr "토픽"
 
 msgid "Deposit submitted."
-msgstr ""
+msgstr "입금이 제출되었습니다."
 
 msgid "Enter your password to verify your identity."
 msgstr "신원 확인을 위해 비밀번호를 입력하세요."
@@ -5129,7 +5129,7 @@ msgid "Failed to get recovery phrase. Please try again."
 msgstr "복구 구문을 가져오지 못했습니다. 다시 시도해 주세요."
 
 msgid "Orders canceled."
-msgstr ""
+msgstr "주문이 취소되었습니다."
 
 msgid "Details"
 msgstr "상세"
@@ -5273,7 +5273,7 @@ msgid "Change Password"
 msgstr "비밀번호 변경"
 
 msgid "at"
-msgstr ""
+msgstr "가격"
 
 msgid "The contract owner has restrictions on trading cooldown."
 msgstr "컨트랙트 소유자에게 거래 쿨다운 제한이 있습니다."
@@ -5630,7 +5630,7 @@ msgid "This can’t be undone and you’ll lose your draft."
 msgstr "이 작업은 취소할 수 없으며 초안이 사라집니다."
 
 msgid "Margin added."
-msgstr ""
+msgstr "마진이 추가되었습니다."
 
 msgid "PnL%"
 msgstr "손익%"
@@ -5877,7 +5877,7 @@ msgid "Different Account Detected"
 msgstr "다른 계정이 감지되었습니다"
 
 msgid "worth"
-msgstr ""
+msgstr "가치"
 
 msgid "Market view"
 msgstr "마켓 보기"
@@ -5957,7 +5957,7 @@ msgid "Close"
 msgstr "닫기"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 Firefly에서 날카로운 퍼프 거래를 포착했어요! 한 번의 탭으로 $BTC 등을 거래하세요. #Perps"
 
 msgid "Login"
 msgstr "로그인"

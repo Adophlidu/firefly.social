@@ -66,7 +66,7 @@ msgid "Failed to disable authentication"
 msgstr "Error al deshabilitar la autenticación"
 
 msgid "Failed to remove favorite."
-msgstr ""
+msgstr "No se pudo quitar de favoritos."
 
 msgid "Account Activities"
 msgstr "Actividades de la cuenta"
@@ -242,7 +242,7 @@ msgid "The new email address you entered is the same as your current one. Please
 msgstr "El nuevo correo electrónico ingresado es igual al actual. Ingrese una dirección diferente."
 
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
-msgstr ""
+msgstr "Todas tus posiciones se cerrarán a precio de mercado. Las órdenes abiertas independientes no se verán afectadas. Las órdenes TP/SL relacionadas son procesadas automáticamente por Hyperliquid. Las opciones no se verán afectadas."
 
 msgid "Confirm"
 msgstr "Confirmar"
@@ -675,7 +675,7 @@ msgid "Login In Firefly"
 msgstr "Iniciar sesión en Firefly"
 
 msgid "Order Value"
-msgstr ""
+msgstr "Valor de la orden"
 
 msgid "Bridge"
 msgstr "Puente"
@@ -1055,7 +1055,7 @@ msgid "Stop loss"
 msgstr "stop loss"
 
 msgid "Est. Liquidation"
-msgstr ""
+msgstr "Liquidación est."
 
 msgid "Restricted Region"
 msgstr "Región restringida"
@@ -1434,10 +1434,10 @@ msgid "Maintenance Margin:"
 msgstr "Margen de mantenimiento:"
 
 msgid "Failed to add favorite."
-msgstr ""
+msgstr "No se pudo añadir a favoritos."
 
 msgid "Unified Account Ratio:"
-msgstr ""
+msgstr "Ratio de cuenta unificada:"
 
 msgid "Failed to cancel order"
 msgstr "Error al cancelar la orden"

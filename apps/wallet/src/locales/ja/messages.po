@@ -66,7 +66,7 @@ msgid "Failed to disable authentication"
 msgstr "認証の無効化に失敗しました"
 
 msgid "Failed to remove favorite."
-msgstr ""
+msgstr "お気に入りの削除に失敗しました。"
 
 msgid "Account Activities"
 msgstr "アカウントアクティビティ"
@@ -242,7 +242,7 @@ msgid "The new email address you entered is the same as your current one. Please
 msgstr "入力した新しいメールアドレスは現在のものと同じです。別のメールアドレスを入力してください。"
 
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
-msgstr ""
+msgstr "すべてのポジションが成行価格で決済されます。独立した未約定注文は影響を受けません。関連するTP/SL注文はHyperliquidによって自動的に処理されます。オプションは影響を受けません。"
 
 msgid "Confirm"
 msgstr "確認"
@@ -675,7 +675,7 @@ msgid "Login In Firefly"
 msgstr "Firefly にログイン"
 
 msgid "Order Value"
-msgstr ""
+msgstr "注文金額"
 
 msgid "Bridge"
 msgstr "ブリッジ"
@@ -1055,7 +1055,7 @@ msgid "Stop loss"
 msgstr "ストップロス"
 
 msgid "Est. Liquidation"
-msgstr ""
+msgstr "推定強制決済"
 
 msgid "Restricted Region"
 msgstr "制限地域"
@@ -1434,10 +1434,10 @@ msgid "Maintenance Margin:"
 msgstr "維持証拠金:"
 
 msgid "Failed to add favorite."
-msgstr ""
+msgstr "お気に入りの追加に失敗しました。"
 
 msgid "Unified Account Ratio:"
-msgstr ""
+msgstr "統合口座証拠金率:"
 
 msgid "Failed to cancel order"
 msgstr "注文のキャンセルに失敗しました"
