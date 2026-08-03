@@ -2019,6 +2019,9 @@ msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우 취소에 실패했습니다."
 
+msgid "Sign in to modify this order"
+msgstr ""
+
 msgid "Corners Odd/Even"
 msgstr "코너킥 홀짝"
 
@@ -3118,6 +3121,12 @@ msgstr "일치하는 토큰이 없습니다"
 
 msgid "Collected"
 msgstr "수집함"
+
+msgid "Failed to modify order"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
 
 msgid "Trading History"
 msgstr "거래 내역"

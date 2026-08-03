@@ -20,6 +20,8 @@ export type PerpsIntent =
     | { kind: 'modify-order'; coin: string; orderId: string; field: PerpsOrderEditField; value: string }
     | { kind: 'cancel-all' | 'close-all'; coin?: string };
 
+export type PerpsModifyOrderIntent = Extract<PerpsIntent, { kind: 'modify-order' }>;
+
 export type PerpsMutationOperation = Exclude<PerpsIntent['kind'], 'account'>;
 export type PerpsMutationStatus = 'success' | 'failed' | 'cancelled';
 export type PerpsOrderOutcome = 'filled' | 'resting';

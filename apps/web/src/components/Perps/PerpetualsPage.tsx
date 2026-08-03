@@ -1,17 +1,31 @@
 'use client';
 
-import { type PerpsIntent, type PerpsOrderOutcome, toPerpsWalletPath } from '@dimensiondev/iframe-bridge';
+import {
+    encodePerpsIntent,
+    IframeBridgeMethod,
+    iframeBridgeProvider,
+    type PerpsIntent,
+    type PerpsModifyOrderIntent,
+    type PerpsOrderOutcome,
+    toPerpsWalletPath,
+} from '@dimensiondev/iframe-bridge';
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import type { PerpsAddress } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import BigNumber from 'bignumber.js';
+import { useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
 import { PerpsAccountHeader } from '@/components/Perps/PerpsAccountHeader.js';
-import { PerpsAccountPanels, type PerpsAccountTab } from '@/components/Perps/PerpsAccountPanels.js';
+import { PerpsAccountPanels } from '@/components/Perps/PerpsAccountPanels.js';
+import {
+    type PerpsAccountTab,
+    perpsAccountTabParser,
+    resolvePerpsMarketPath,
+} from '@/components/Perps/perpsAccountTab.js';
 import { PerpsChart } from '@/components/Perps/PerpsChart.js';
 import { PerpsMarketSelector } from '@/components/Perps/PerpsMarketSelector.js';
 import { PerpsMetric } from '@/components/Perps/PerpsMetric.js';
@@ -21,8 +35,9 @@ import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '@/components/Perps/usePerpsMutationSubscriber.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
 import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { useRouter } from '@/esm/navigation.js';
+import { useRouter, useSearchParams } from '@/esm/navigation.js';
 import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
 import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '@/hooks/usePrivyAddresses.js';
@@ -65,11 +80,11 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
                 <>
                     <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
                         {rateText}
-                    </span>{' '}
-                    {countdown}
+                    </span>
+                    <span>{countdown}</span>
                 </>
             }
-            valueClassName="w-32"
+            valueClassName="flex items-center gap-1"
             helpLabel={t`About Funding`}
             description={<Trans>The current hourly funding rate paid between long and short positions.</Trans>}
         />
@@ -78,13 +93,14 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
 
 export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin }: Props) {
     const router = useRouter();
+    const searchParams = useSearchParams();
     const openFireflyWallet = useOpenFireflyWallet();
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
     const { coinInfo, markets, rawCoin, error } = usePerpsMarketData(selectedCoin);
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
-    const [accountTab, setAccountTab] = useState<PerpsAccountTab>('orders');
+    const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [selectedFavorite, setSelectedFavorite] = useState(false);
     const markPriceByCoin = useMemo(
         () =>
@@ -98,16 +114,25 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         [markets],
     );
     usePerpsAccountSubscriptions(accountAddress);
-    const handleOrderOutcome = useCallback((outcome: PerpsOrderOutcome) => {
-        setAccountTab(outcome === 'filled' ? 'positions' : 'orders');
-    }, []);
+    const handleAccountTabChange = useCallback(
+        (tab: PerpsAccountTab) => {
+            void setAccountTab(tab);
+        },
+        [setAccountTab],
+    );
+    const handleOrderOutcome = useCallback(
+        (outcome: PerpsOrderOutcome) => {
+            handleAccountTabChange(outcome === 'filled' ? 'positions' : 'orders');
+        },
+        [handleAccountTabChange],
+    );
     usePerpsMutationSubscriber(accountAddress, handleOrderOutcome);
 
     const handleSelectMarket = useCallback(
         (coin: string) => {
-            router.replace(`/perpetuals/${encodeURIComponent(coin)}`);
+            router.replace(resolvePerpsMarketPath(coin, accountTab, searchParams));
         },
-        [router],
+        [accountTab, router, searchParams],
     );
 
     const handleWalletIntent = useCallback(
@@ -121,6 +146,18 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         },
         [openFireflyWallet],
     );
+    const handleModifyOrder = useCallback(async (intent: PerpsModifyOrderIntent) => {
+        if (!useFireflyProfileStore.getState().currentProfileSession) {
+            openLoginModal();
+            throw new Error(t`Sign in to modify this order`);
+        }
+        if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
+        await iframeBridgeProvider.request(
+            IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER,
+            { encodedIntent: encodePerpsIntent(intent) },
+            { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+        );
+    }, []);
 
     const change = coinInfo?.priceDiffRatio;
     const markPrice = new BigNumber(coinInfo?.assetCtx?.markPx ?? '');
@@ -323,8 +360,9 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     address={accountAddress}
                     markPriceByCoin={markPriceByCoin}
                     tab={accountTab}
-                    onTabChange={setAccountTab}
+                    onTabChange={handleAccountTabChange}
                     onIntent={(intent) => void handleWalletIntent(intent)}
+                    onModifyOrder={handleModifyOrder}
                     onSelectMarket={handleSelectMarket}
                 />
                 <div className={styles.mobileTradeBar} aria-label={t`Trade actions`}>

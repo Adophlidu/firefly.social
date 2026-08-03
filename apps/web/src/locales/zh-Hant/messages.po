@@ -2019,6 +2019,9 @@ msgstr "用戶名稱不應超過 {extra} 個字元"
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "無法在 Firefly 上取消追蹤 {handleOrEnsOrAddress} 。"
 
+msgid "Sign in to modify this order"
+msgstr ""
+
 msgid "Corners Odd/Even"
 msgstr "角球單雙"
 
@@ -3118,6 +3121,12 @@ msgstr "無符合的代幣"
 
 msgid "Collected"
 msgstr "已收集"
+
+msgid "Failed to modify order"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
 
 msgid "Trading History"
 msgstr "交易記錄"

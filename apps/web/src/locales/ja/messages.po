@@ -2019,6 +2019,9 @@ msgstr "ユーザー名は {extra} 文字以内にしてください"
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Firefly で {handleOrEnsOrAddress} のフォロー解除に失敗しました。"
 
+msgid "Sign in to modify this order"
+msgstr ""
+
 msgid "Corners Odd/Even"
 msgstr "コーナーキック 奇数/偶数"
 
@@ -3118,6 +3121,12 @@ msgstr "一致するトークンがありません"
 
 msgid "Collected"
 msgstr "コレクト済み"
+
+msgid "Failed to modify order"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
 
 msgid "Trading History"
 msgstr "取引履歴"

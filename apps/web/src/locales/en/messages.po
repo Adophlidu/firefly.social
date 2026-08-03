@@ -2028,6 +2028,9 @@ msgstr "User Name should not exceed {extra} characters"
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 
+msgid "Sign in to modify this order"
+msgstr "Sign in to modify this order"
+
 msgid "Corners Odd/Even"
 msgstr "Corners Odd/Even"
 
@@ -3133,6 +3136,12 @@ msgstr "No matching token"
 
 msgid "Collected"
 msgstr "Collected"
+
+msgid "Failed to modify order"
+msgstr "Failed to modify order"
+
+msgid "Updating…"
+msgstr "Updating…"
 
 msgid "Trading History"
 msgstr "Trading History"

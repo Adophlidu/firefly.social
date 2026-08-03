@@ -305,6 +305,9 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             // Default: forward to wallet event pub/sub system
             useGlobalState.getState().publishWalletEvent(params.type, params.data);
         },
+        [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: async () => {
+            throw new NotImplementedError();
+        },
         [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
             throw new NotImplementedError();
         },

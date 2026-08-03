@@ -2,7 +2,7 @@
 
 import EditIcon from '@dimensiondev/assets/edit-2.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
-import type { PerpsIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
+import type { PerpsIntent, PerpsModifyOrderIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
 import {
     formatPerpsFundingPayment,
     formatPerpsPercent,
@@ -23,7 +23,7 @@ import {
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useQueries, useQuery } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -40,11 +40,14 @@ import {
     getOpenOrderTpslChildren,
     type OpenOrderDirection,
 } from '@/components/Perps/openOrderPresentation.js';
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/components/Perps/perpsAccountOrdering.js';
 import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
+import type { PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '@/components/Perps/PerpsTpslDetailsModal.js';
 import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistoryPresentation.js';
+import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
 
 interface Props {
     address?: PerpsAddress;
@@ -52,10 +55,9 @@ interface Props {
     tab: PerpsAccountTab;
     onTabChange: (tab: PerpsAccountTab) => void;
     onIntent: (intent: PerpsIntent) => void;
+    onModifyOrder: (intent: PerpsModifyOrderIntent) => Promise<void>;
     onSelectMarket: (coin: string) => void;
 }
-
-export type PerpsAccountTab = 'positions' | 'orders' | 'history';
 
 interface OrderEditState {
     orderId: number;
@@ -203,6 +205,7 @@ function InlineOrderEdit({
     value,
     isValid,
     canConfirm,
+    isPending,
     onChange,
     onConfirm,
     onCancel,
@@ -213,6 +216,7 @@ function InlineOrderEdit({
     value: string;
     isValid: boolean;
     canConfirm: boolean;
+    isPending: boolean;
     onChange(value: string): void;
     onConfirm(): void;
     onCancel(): void;
@@ -221,13 +225,14 @@ function InlineOrderEdit({
         <div
             className="flex w-full min-w-0 max-w-[140px] items-center gap-1"
             onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) onCancel();
+                if (!isPending && !event.currentTarget.contains(event.relatedTarget)) onCancel();
             }}
         >
             <input
                 autoFocus
                 aria-label={label}
                 aria-invalid={!isValid}
+                disabled={isPending}
                 value={value}
                 inputMode="decimal"
                 className="aria-invalid:border-danger h-8 min-w-0 flex-1 rounded-md border border-second bg-transparent px-2 text-main outline-none focus:border-highlight"
@@ -237,7 +242,7 @@ function InlineOrderEdit({
                 }}
                 onKeyDown={(event) => {
                     if (event.key === 'Enter' && canConfirm) onConfirm();
-                    if (event.key === 'Escape') onCancel();
+                    if (event.key === 'Escape' && !isPending) onCancel();
                 }}
             />
             <button
@@ -246,7 +251,7 @@ function InlineOrderEdit({
                 className="shrink-0 font-semibold text-highlight disabled:opacity-40"
                 onClick={onConfirm}
             >
-                <Trans>Confirm</Trans>
+                {isPending ? <Trans>Updating…</Trans> : <Trans>Confirm</Trans>}
             </button>
         </div>
     );
@@ -258,12 +263,22 @@ function AuthenticatedPanels({
     tab,
     onTabChange,
     onIntent,
+    onModifyOrder,
     onSelectMarket,
 }: Required<Props>) {
     const [orderEdit, setOrderEdit] = useState<OrderEditState | null>(null);
     const [tpslOrder, setTpslOrder] = useState<PerpsOpenOrdersData[number] | null>(null);
     const [showOrderActionShadow, setShowOrderActionShadow] = useState(false);
     const ordersTableContainerRef = useRef<HTMLDivElement>(null);
+    const isModifyOrderPendingRef = useRef(false);
+    const modifyOrderMutation = useMutation({
+        mutationFn: onModifyOrder,
+        onSuccess: () => setOrderEdit(null),
+        onError: (error) => enqueueMessageFromError(error, t`Failed to modify order`),
+        onSettled: () => {
+            isModifyOrderPendingRef.current = false;
+        },
+    });
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
     const dexes = useMemo(() => getPerpsDexes(markets.data), [markets.data]);
@@ -289,12 +304,19 @@ function AuthenticatedPanels({
         [fills.data],
     );
     const positions = useMemo(
-        () => accountQueries.flatMap((query) => query.data?.assetPositions ?? []),
-        [accountQueries],
+        () =>
+            sortPerpsPositionsNewestFirst(
+                accountQueries.flatMap((query) => query.data?.assetPositions ?? []),
+                fills.data ?? [],
+            ),
+        [accountQueries, fills.data],
     );
-    const orders = useMemo(() => orderQueries.flatMap((query) => query.data ?? []), [orderQueries]);
+    const orders = useMemo(
+        () => sortPerpsOrdersNewestFirst(orderQueries.flatMap((query) => query.data ?? [])),
+        [orderQueries],
+    );
     const accountState = {
-        isLoading: accountQueries.some((query) => query.isLoading),
+        isLoading: accountQueries.some((query) => query.isLoading) || fills.isLoading,
         error: accountQueries.find((query) => query.error)?.error,
     };
     const orderState = {
@@ -367,13 +389,13 @@ function AuthenticatedPanels({
                         <table className="w-full min-w-[1080px] table-fixed text-left text-[13px]">
                             <thead className="sticky top-0 z-20 h-[41px] border-b border-line bg-primaryBottom text-second">
                                 <tr>
-                                    <th className="w-[16%] pl-4 pr-1 font-normal">
+                                    <th className="w-[14%] pl-4 pr-1 font-normal">
                                         <Trans>Date</Trans>
                                     </th>
                                     <th className="w-[8%] font-normal">
                                         <Trans>Type</Trans>
                                     </th>
-                                    <th className="w-[6%] font-normal">
+                                    <th className="w-[9%] font-normal">
                                         <Trans>Market</Trans>
                                     </th>
                                     <th className="w-[13%] font-normal">
@@ -394,7 +416,7 @@ function AuthenticatedPanels({
                                     <th className="w-[8%] font-normal">
                                         <Trans>TP/SL</Trans>
                                     </th>
-                                    <th className={classNames(orderActionColumnClassName, 'z-30 w-[9%] font-normal')}>
+                                    <th className={classNames(orderActionColumnClassName, 'z-30 w-[8%] font-normal')}>
                                         {orderActionShadow}
                                         <button
                                             type="button"
@@ -409,6 +431,7 @@ function AuthenticatedPanels({
                             <tbody>
                                 {orders.map((order) => {
                                     const presentation = getOpenOrderPresentation(order);
+                                    const coinDisplayName = toPerpsCoinDisplayName(order.coin);
                                     const hasAttachedTpsl = getOpenOrderTpslChildren(order).length > 0;
                                     const isLong =
                                         presentation.direction === 'long' || presentation.direction === 'close-short';
@@ -431,14 +454,15 @@ function AuthenticatedPanels({
                                         );
                                         const currentValue = field === 'size' ? order.sz : order.limitPx;
                                         if (!isOpenOrderEditChanged(canonicalValue, currentValue)) return;
-                                        onIntent({
+                                        if (isModifyOrderPendingRef.current) return;
+                                        isModifyOrderPendingRef.current = true;
+                                        modifyOrderMutation.mutate({
                                             kind: 'modify-order',
                                             coin: toDisplayPerpsMarketName(order.coin),
                                             orderId: String(order.oid),
                                             field,
                                             value: canonicalValue,
                                         });
-                                        setOrderEdit(null);
                                     };
                                     return (
                                         <tr key={order.oid} className="h-[60px] border-b border-line text-sm">
@@ -453,16 +477,17 @@ function AuthenticatedPanels({
                                                     <OrderDirectionLabel direction={presentation.direction} />
                                                 </span>
                                             </td>
-                                            <td>
+                                            <td className="pr-2">
                                                 <button
                                                     type="button"
+                                                    title={coinDisplayName}
                                                     className={classNames(
-                                                        'block font-bold',
+                                                        'block max-w-full truncate font-bold',
                                                         isLong ? 'text-success' : 'text-fail',
                                                     )}
                                                     onClick={() => onSelectMarket(toDisplayPerpsMarketName(order.coin))}
                                                 >
-                                                    {toPerpsCoinDisplayName(order.coin)}
+                                                    {coinDisplayName}
                                                 </button>
                                             </td>
                                             <td>
@@ -479,10 +504,12 @@ function AuthenticatedPanels({
                                                             isValidOpenOrderEdit(orderEdit.value, 'size', szDecimals)
                                                         }
                                                         canConfirm={
+                                                            !modifyOrderMutation.isPending &&
                                                             szDecimals !== undefined &&
                                                             isValidOpenOrderEdit(orderEdit.value, 'size', szDecimals) &&
                                                             isOpenOrderEditChanged(orderEdit.value, order.sz)
                                                         }
+                                                        isPending={modifyOrderMutation.isPending}
                                                         onChange={(value) => setOrderEdit({ ...orderEdit, value })}
                                                         onConfirm={() => submitEdit('size')}
                                                         onCancel={() => setOrderEdit(null)}
@@ -497,8 +524,9 @@ function AuthenticatedPanels({
                                                         {presentation.canEditSize && szDecimals !== undefined ? (
                                                             <button
                                                                 type="button"
+                                                                disabled={modifyOrderMutation.isPending}
                                                                 aria-label={t`Edit order size`}
-                                                                className="flex size-5 items-center justify-center"
+                                                                className="flex size-5 items-center justify-center disabled:opacity-40"
                                                                 onClick={() =>
                                                                     setOrderEdit({
                                                                         orderId: order.oid,
@@ -545,6 +573,7 @@ function AuthenticatedPanels({
                                                             isValidOpenOrderEdit(orderEdit.value, 'price', szDecimals)
                                                         }
                                                         canConfirm={
+                                                            !modifyOrderMutation.isPending &&
                                                             szDecimals !== undefined &&
                                                             isValidOpenOrderEdit(
                                                                 orderEdit.value,
@@ -553,6 +582,7 @@ function AuthenticatedPanels({
                                                             ) &&
                                                             isOpenOrderEditChanged(orderEdit.value, order.limitPx)
                                                         }
+                                                        isPending={modifyOrderMutation.isPending}
                                                         onChange={(value) => setOrderEdit({ ...orderEdit, value })}
                                                         onConfirm={() => submitEdit('price')}
                                                         onCancel={() => setOrderEdit(null)}
@@ -572,8 +602,9 @@ function AuthenticatedPanels({
                                                         szDecimals === undefined ? null : (
                                                             <button
                                                                 type="button"
+                                                                disabled={modifyOrderMutation.isPending}
                                                                 aria-label={t`Edit order price`}
-                                                                className="flex size-5 items-center justify-center"
+                                                                className="flex size-5 items-center justify-center disabled:opacity-40"
                                                                 onClick={() =>
                                                                     setOrderEdit({
                                                                         orderId: order.oid,
@@ -979,6 +1010,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
     tab,
     onTabChange,
     onIntent,
+    onModifyOrder,
     onSelectMarket,
 }: Props) {
     if (address)
@@ -989,6 +1021,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
                 tab={tab}
                 onTabChange={onTabChange}
                 onIntent={onIntent}
+                onModifyOrder={onModifyOrder}
                 onSelectMarket={onSelectMarket}
             />
         );

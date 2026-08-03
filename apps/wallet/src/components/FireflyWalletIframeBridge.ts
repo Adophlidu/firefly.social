@@ -2,6 +2,7 @@ import { web3 } from '@coral-xyz/anchor';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import {
     decodePerpsFavoriteChanged,
+    decodePerpsIntent,
     IframeBridgeMethod,
     iframeBridgeProvider,
     type IframeBridgeRequestArguments,
@@ -10,6 +11,7 @@ import {
     type SolanaRequestArguments,
     type SolanaResponse,
 } from '@dimensiondev/iframe-bridge';
+import type { PerpsWalletClient } from '@dimensiondev/perps-core';
 import { delay, NotImplementedError, unreachable } from '@dimensiondev/utils';
 import { solana } from '@dimensiondev/web3/chains';
 import { isVersionedTransaction } from '@solana/wallet-adapter-base';
@@ -18,9 +20,10 @@ import { getWalletClient } from '@wagmi/core';
 import bs58 from 'bs58';
 import { useSetAtom } from 'jotai';
 import { memo, useEffect, useRef } from 'react';
-import { type Address, isHex, toHex } from 'viem';
+import { type Address, isAddress, isHex, toHex } from 'viem';
 import { useConnectors, useSignMessage } from 'wagmi';
 
+import { executePerpsModifyOrder } from '@/components/Perps/executePerpsModifyOrder.js';
 import { queryClient } from '@/configs/queryClient.js';
 import { config } from '@/configs/wagmiClient.js';
 import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
@@ -28,6 +31,7 @@ import { decodeFreeGasTxType } from '@/helpers/freeGas/decodeFreeGasTxType.js';
 import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
 import { isRunningInIframe } from '@/helpers/isRunningInIframe.js';
 import { publishPerpsFavoriteState } from '@/helpers/perpsFavoriteSync.js';
+import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
 import { resolveEvmConnector } from '@/helpers/resolveEvmConnector.js';
 import {
     signAndBroadcastSolanaTransaction,
@@ -155,6 +159,39 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
                 const decoded = decodePerpsFavoriteChanged(data);
                 if (!decoded.ok) throw new Error(decoded.error.message);
                 publishPerpsFavoriteState(decoded.value);
+            },
+            [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: async ({ encodedIntent }) => {
+                if (typeof encodedIntent !== 'string') throw new Error('The Perpetuals action is invalid.');
+                const decoded = decodePerpsIntent(encodedIntent);
+                if (!decoded.ok || decoded.value.kind !== 'modify-order') {
+                    throw new Error(decoded.ok ? 'The Perpetuals action is not supported.' : decoded.error.message);
+                }
+                const intent = decoded.value;
+                try {
+                    await handlersRef.current.waitForPrivyLogin();
+                    const address = evmAddressRef.current;
+                    if (!address || !isAddress(address)) throw new Error('Wallet is unavailable.');
+                    const connector = await resolveEvmConnector(address, PRIVY_CONNECTOR_ID);
+                    if (!connector) throw new Error('Wallet is unavailable.');
+                    const walletClient = await getWalletClient(config, { connector });
+                    await executePerpsModifyOrder({
+                        intent,
+                        address,
+                        walletClient: walletClient as PerpsWalletClient,
+                    });
+                    await publishPerpsMutation(intent.kind, 'success', {
+                        coin: intent.coin,
+                        orderId: intent.orderId,
+                    });
+                } catch (error) {
+                    const message = error instanceof Error ? error.message : 'Action failed.';
+                    await publishPerpsMutation(intent.kind, 'failed', {
+                        coin: intent.coin,
+                        orderId: intent.orderId,
+                        message,
+                    }).catch(() => undefined);
+                    throw error;
+                }
             },
             [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
                 await queryClient.invalidateQueries();

@@ -123,6 +123,7 @@ export enum IframeBridgeMethod {
     FIREFLY_WALLET_SIGN_MESSAGE = 'firefly_wallet_sign_message',
     FIREFLY_WALLET_ADD_SESSION_SIGNER = 'firefly_wallet_add_session_signer',
     FIREFLY_WALLET_NOTIFY = 'firefly_wallet_notify',
+    FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER = 'firefly_wallet_execute_perps_modify_order',
     FIREFLY_WALLET_REFRESH = 'firefly_wallet_refresh',
     FIREFLY_WALLET_SKIP_WALLET_AUTH = 'firefly_wallet_skip_wallet_auth',
     /** Wallet iframe asks the host to play a full-screen confetti animation (the iframe canvas is clipped to its box). */
@@ -211,6 +212,9 @@ export interface IframeBridgeRequestArguments {
         type: string;
         data?: unknown;
     };
+    [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: {
+        encodedIntent: string;
+    };
     [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: {};
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: {
         motionType: number;
@@ -244,6 +248,7 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE]: string;
     [IframeBridgeMethod.FIREFLY_WALLET_ADD_SESSION_SIGNER]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_NOTIFY]: void;
+    [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: void;
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: void;
     [IframeBridgeMethod.MASKO_SHOW_TEXT]: void;

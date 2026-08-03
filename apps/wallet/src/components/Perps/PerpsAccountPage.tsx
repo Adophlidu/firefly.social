@@ -42,6 +42,8 @@ import { getPerpsFundingPaymentPresentation } from '@/components/Perps/formatPer
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
 import { isClosePositionOpenOrder } from '@/components/Perps/openOrderPresentation.js';
 import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/components/Perps/perpsAccountOrdering.js';
+import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '@/components/Perps/PerpsActionSheet.js';
 import { resolvePerpsCoinIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
@@ -477,12 +479,25 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
             staleTime: Number.POSITIVE_INFINITY,
         })),
     });
+    const fills = useQuery({
+        queryKey: perpsAggregatedFillsQueryKey(queryAddress),
+        queryFn: ({ signal }) => client.info.userFills({ user: queryAddress, aggregateByTime: true }, signal),
+        enabled: Boolean(address),
+        staleTime: Number.POSITIVE_INFINITY,
+    });
     const data = accountQueries[0]?.data;
     const positions = useMemo(
-        () => accountQueries.flatMap((query) => query.data?.assetPositions ?? []),
-        [accountQueries],
+        () =>
+            sortPerpsPositionsNewestFirst(
+                accountQueries.flatMap((query) => query.data?.assetPositions ?? []),
+                fills.data ?? [],
+            ),
+        [accountQueries, fills.data],
     );
-    const openOrders = useMemo(() => orderQueries.flatMap((query) => query.data ?? []), [orderQueries]);
+    const openOrders = useMemo(
+        () => sortPerpsOrdersNewestFirst(orderQueries.flatMap((query) => query.data ?? [])),
+        [orderQueries],
+    );
     const isAccountLoading = markets.isPending || accountQueries.some((query) => query.isPending);
     const isOrdersLoading = markets.isPending || orderQueries.some((query) => query.isPending);
     const unifiedRisk = useMemo(
@@ -517,7 +532,8 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
     const balance = accountValueParts(computedAccount.accountValue ?? data?.marginSummary.accountValue);
     const withdrawable = computedAccount.withdrawable ?? data?.withdrawable;
     const isBalanceLoading = isAccountLoading || computedAccount.isQueryPending;
-    const hasBatchAction = tab === 'positions' ? Boolean(positions.length) : openOrders.length > 0;
+    const visiblePositions = fills.isLoading ? [] : positions;
+    const hasBatchAction = tab === 'positions' ? Boolean(visiblePositions.length) : openOrders.length > 0;
 
     useEffect(() => {
         if (intent) setTab(getPerpsAccountTab(intent));
@@ -649,7 +665,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
 
                     <div className="mt-4 space-y-3">
                         {tab === 'positions'
-                            ? positions.map(({ position }) => {
+                            ? visiblePositions.map(({ position }) => {
                                   const szDecimals = szDecimalsByCoin.get(position.coin);
                                   return szDecimals === undefined ? null : (
                                       <PositionCard
@@ -669,7 +685,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                                   );
                               })}
 
-                        {tab === 'positions' && !isAccountLoading && !positions.length ? (
+                        {tab === 'positions' && !isAccountLoading && !fills.isLoading && !positions.length ? (
                             <p className="py-10 text-center text-sm text-second">
                                 <Trans>No open positions</Trans>
                             </p>

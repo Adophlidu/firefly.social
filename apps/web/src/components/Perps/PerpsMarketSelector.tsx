@@ -219,10 +219,10 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     );
 
     return (
-        <Popover className="relative">
+        <Popover className="relative min-w-0">
             {({ open, close }) => (
                 <>
-                    <div className="flex items-center gap-1">
+                    <div className="flex min-w-0 items-center gap-1">
                         <PerpsFavoriteButton
                             favorite={selectedFavorite}
                             label={
@@ -236,19 +236,19 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                         />
                         <PopoverButton
                             aria-label={t`Select market`}
-                            className="flex h-[41px] items-center gap-1 text-left outline-none hover:opacity-80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-highlight"
+                            className="flex min-h-[41px] min-w-0 items-center gap-1 text-left outline-none hover:opacity-80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-highlight"
                         >
                             <span
                                 data-testid="perps-selected-market"
-                                className="font-[Poppins] text-2xl font-semibold leading-9 text-main"
+                                className="min-w-0 break-words font-[Poppins] text-2xl font-semibold leading-9 text-main"
                             >
                                 {selectedMarketDisplayName}
                             </span>
-                            <span className="rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
+                            <span className="shrink-0 rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
                                 {leverage ?? '--'}
                             </span>
                             <ArrowDownIcon
-                                className={classNames('size-4 text-main transition-transform', {
+                                className={classNames('size-4 shrink-0 text-main transition-transform', {
                                     'rotate-180': open,
                                 })}
                             />
