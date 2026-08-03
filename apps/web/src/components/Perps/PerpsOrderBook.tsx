@@ -1,7 +1,7 @@
 'use client';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
-import { formatPerpsPercent, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
+import { formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -11,6 +11,8 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
 import {
     buildOrderBookPresentation,
+    formatOrderBookExactValue,
+    formatOrderBookValue,
     getOrderBookRetryDelay,
     getOrderBookStepOptions,
     type OrderBookRow,
@@ -83,13 +85,6 @@ function OrderBookSelectInner<T extends string | number>({ label, options, value
 
 const OrderBookSelect = memo(OrderBookSelectInner) as typeof OrderBookSelectInner;
 
-function formatBookValue(value: string, unit: OrderBookUnit, szDecimals: number | undefined) {
-    if (unit === 'USDC') {
-        return formatPerpsUsd(value, { decimalPlaces: 2, minimumDecimalPlaces: 0, symbol: false });
-    }
-    return szDecimals === undefined ? '--' : formatPerpsSize(value, szDecimals);
-}
-
 interface BookRowsProps {
     rows: OrderBookRow[];
     side: 'ask' | 'bid';
@@ -114,14 +109,25 @@ const BookRows = memo(function BookRows({ rows, side, unit, szDecimals }: BookRo
                         )}
                         style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
                     />
-                    <span className={side === 'ask' ? 'relative z-1 text-fail' : 'relative z-1 text-success'}>
+                    <span
+                        className={classNames(
+                            'relative z-1 min-w-0 truncate',
+                            side === 'ask' ? 'text-fail' : 'text-success',
+                        )}
+                    >
                         {szDecimals === undefined ? '--' : formatPerpsPrice(level.px, szDecimals)}
                     </span>
-                    <span className="relative z-1 text-right text-main">
-                        {formatBookValue(level.size, unit, szDecimals)}
+                    <span
+                        title={formatOrderBookExactValue(level.size, unit, szDecimals)}
+                        className="relative z-1 min-w-0 truncate text-right text-main"
+                    >
+                        {formatOrderBookValue(level.size, unit, szDecimals)}
                     </span>
-                    <span className="relative z-1 text-right text-main">
-                        {formatBookValue(level.total, unit, szDecimals)}
+                    <span
+                        title={formatOrderBookExactValue(level.total, unit, szDecimals)}
+                        className="relative z-1 min-w-0 truncate text-right text-main"
+                    >
+                        {formatOrderBookValue(level.total, unit, szDecimals)}
                     </span>
                 </div>
             ))}

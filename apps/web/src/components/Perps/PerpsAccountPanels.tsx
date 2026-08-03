@@ -36,12 +36,14 @@ import {
     normalizeOpenOrderEditInput,
 } from '@/components/Perps/openOrderEdit.js';
 import {
-    getOpenOrderChildIds,
     getOpenOrderPresentation,
+    getOpenOrderTpslChildren,
     type OpenOrderDirection,
 } from '@/components/Perps/openOrderPresentation.js';
 import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
+import { PerpsTpslDetailsModal } from '@/components/Perps/PerpsTpslDetailsModal.js';
+import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistoryPresentation.js';
 
 interface Props {
@@ -50,6 +52,7 @@ interface Props {
     tab: PerpsAccountTab;
     onTabChange: (tab: PerpsAccountTab) => void;
     onIntent: (intent: PerpsIntent) => void;
+    onSelectMarket: (coin: string) => void;
 }
 
 export type PerpsAccountTab = 'positions' | 'orders' | 'history';
@@ -128,19 +131,21 @@ function FillDirectionLabel({ direction }: { direction: string }) {
     }
 }
 
+function TriggerConditionLabel({ condition }: { condition: string }) {
+    const priceAbove = condition.match(/^Price above (.+)$/);
+    if (priceAbove) return <Trans>Price above {priceAbove[1]}</Trans>;
+
+    const priceBelow = condition.match(/^Price below (.+)$/);
+    if (priceBelow) return <Trans>Price below {priceBelow[1]}</Trans>;
+
+    return condition;
+}
+
 function getPositionMarkPrice(liveMarkPrice: string | undefined, positionValue: string, size: string) {
     const markPrice = new BigNumber(liveMarkPrice ?? '');
     if (markPrice.isFinite() && markPrice.gt(0)) return markPrice.toFixed();
     const absoluteSize = new BigNumber(size).abs();
     return absoluteSize.gt(0) ? new BigNumber(positionValue).dividedBy(absoluteSize).toFixed() : undefined;
-}
-
-function getPositionTpsl(orders: PerpsOpenOrdersData, coin: string) {
-    const triggerOrders = orders.filter((order) => order.coin === coin && order.reduceOnly && order.isTrigger);
-    return {
-        takeProfit: triggerOrders.find((order) => order.orderType.startsWith('Take Profit'))?.triggerPx,
-        stopLoss: triggerOrders.find((order) => order.orderType.startsWith('Stop'))?.triggerPx,
-    };
 }
 
 function formatSignedPercent(value: BigNumber) {
@@ -214,7 +219,7 @@ function InlineOrderEdit({
 }) {
     return (
         <div
-            className="flex w-full min-w-0 items-center gap-1"
+            className="flex w-full min-w-0 max-w-[140px] items-center gap-1"
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) onCancel();
             }}
@@ -247,8 +252,16 @@ function InlineOrderEdit({
     );
 }
 
-function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onIntent }: Required<Props>) {
+function AuthenticatedPanels({
+    address,
+    markPriceByCoin,
+    tab,
+    onTabChange,
+    onIntent,
+    onSelectMarket,
+}: Required<Props>) {
     const [orderEdit, setOrderEdit] = useState<OrderEditState | null>(null);
+    const [tpslOrder, setTpslOrder] = useState<PerpsOpenOrdersData[number] | null>(null);
     const [showOrderActionShadow, setShowOrderActionShadow] = useState(false);
     const ordersTableContainerRef = useRef<HTMLDivElement>(null);
     const client = usePerpsClient();
@@ -298,7 +311,6 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
             ),
         [markets.data],
     );
-    const attachedOrderIds = useMemo(() => new Set(orders.flatMap(getOpenOrderChildIds)), [orders]);
     const activeQuery = tab === 'positions' ? accountState : tab === 'orders' ? orderState : fills;
     const tableContainerClassName = classNames(
         styles.accountTable,
@@ -352,31 +364,34 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                         className={tableContainerClassName}
                         onScroll={updateOrderActionShadow}
                     >
-                        <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
+                        <table className="w-full min-w-[1080px] table-fixed text-left text-[13px]">
                             <thead className="sticky top-0 z-20 h-[41px] border-b border-line bg-primaryBottom text-second">
                                 <tr>
-                                    <th className="w-[18%] pl-4 pr-1 font-normal">
+                                    <th className="w-[16%] pl-4 pr-1 font-normal">
                                         <Trans>Date</Trans>
                                     </th>
-                                    <th className="w-[9%] font-normal">
+                                    <th className="w-[8%] font-normal">
                                         <Trans>Type</Trans>
                                     </th>
-                                    <th className="w-[7%] font-normal">
+                                    <th className="w-[6%] font-normal">
                                         <Trans>Market</Trans>
                                     </th>
-                                    <th className="w-[17%] font-normal">
+                                    <th className="w-[13%] font-normal">
                                         <Trans>Size</Trans>
                                     </th>
-                                    <th className="w-[7%] font-normal">
-                                        <Trans>Filled</Trans>
+                                    <th className="w-[9%] whitespace-nowrap pr-3 font-normal">
+                                        <Trans>Original Size</Trans>
                                     </th>
-                                    <th className="w-[9%] font-normal">
+                                    <th className="w-[8%] pl-3 font-normal">
                                         <Trans>Value</Trans>
                                     </th>
-                                    <th className="w-[17%] font-normal">
+                                    <th className="w-[11%] font-normal">
                                         <Trans>Price</Trans>
                                     </th>
-                                    <th className="w-[7%] font-normal">
+                                    <th className="w-[12%] whitespace-nowrap font-normal">
+                                        <Trans>Trigger Conditions</Trans>
+                                    </th>
+                                    <th className="w-[8%] font-normal">
                                         <Trans>TP/SL</Trans>
                                     </th>
                                     <th className={classNames(orderActionColumnClassName, 'z-30 w-[9%] font-normal')}>
@@ -393,9 +408,8 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                             </thead>
                             <tbody>
                                 {orders.map((order) => {
-                                    const presentation = getOpenOrderPresentation(order, {
-                                        isAttachedChild: attachedOrderIds.has(order.oid),
-                                    });
+                                    const presentation = getOpenOrderPresentation(order);
+                                    const hasAttachedTpsl = getOpenOrderTpslChildren(order).length > 0;
                                     const isLong =
                                         presentation.direction === 'long' || presentation.direction === 'close-short';
                                     const szDecimals = szDecimalsByCoin.get(order.coin);
@@ -440,14 +454,16 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                                 </span>
                                             </td>
                                             <td>
-                                                <span
+                                                <button
+                                                    type="button"
                                                     className={classNames(
                                                         'block font-bold',
                                                         isLong ? 'text-success' : 'text-fail',
                                                     )}
+                                                    onClick={() => onSelectMarket(toDisplayPerpsMarketName(order.coin))}
                                                 >
                                                     {toPerpsCoinDisplayName(order.coin)}
-                                                </span>
+                                                </button>
                                             </td>
                                             <td>
                                                 {presentation.isClosePosition ? (
@@ -501,14 +517,14 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                                     </div>
                                                 )}
                                             </td>
-                                            <td>
-                                                {presentation.filled === undefined
+                                            <td className="pr-3">
+                                                {presentation.originalSize === undefined
                                                     ? '--'
                                                     : szDecimals === undefined
                                                       ? '--'
-                                                      : formatPerpsSize(presentation.filled, szDecimals)}
+                                                      : formatPerpsSize(presentation.originalSize, szDecimals)}
                                             </td>
-                                            <td>
+                                            <td className="pl-3">
                                                 {presentation.isClosePosition ? (
                                                     '--'
                                                 ) : presentation.value === undefined ? (
@@ -576,19 +592,21 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                                     </div>
                                                 )}
                                             </td>
+                                            <td className="whitespace-nowrap">
+                                                <TriggerConditionLabel condition={order.triggerCondition} />
+                                            </td>
                                             <td>
-                                                <span className="block whitespace-nowrap text-success">
-                                                    {presentation.takeProfit
-                                                        ? szDecimals === undefined
-                                                            ? '--'
-                                                            : formatPerpsPrice(presentation.takeProfit, szDecimals)
-                                                        : '--'}
-                                                </span>
-                                                <span className="block whitespace-nowrap text-fail">
-                                                    {presentation.stopLoss && szDecimals !== undefined
-                                                        ? formatPerpsPrice(presentation.stopLoss, szDecimals)
-                                                        : '--'}
-                                                </span>
+                                                {hasAttachedTpsl ? (
+                                                    <button
+                                                        type="button"
+                                                        className="font-medium text-highlight"
+                                                        onClick={() => setTpslOrder(order)}
+                                                    >
+                                                        <Trans>View</Trans>
+                                                    </button>
+                                                ) : (
+                                                    '--'
+                                                )}
                                             </td>
                                             <td className={classNames(orderActionColumnClassName, 'z-20 w-[9%]')}>
                                                 {orderActionShadow}
@@ -668,7 +686,11 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                     const pnl = new BigNumber(position.unrealizedPnl);
                                     const fundingPaymentValue = new BigNumber(position.cumFunding.sinceOpen).negated();
                                     const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
-                                    const { takeProfit, stopLoss } = getPositionTpsl(orders, position.coin);
+                                    const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({
+                                        coin: position.coin,
+                                        orders,
+                                    });
+                                    const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
                                     const coin = toDisplayPerpsMarketName(position.coin);
                                     const szDecimals = szDecimalsByCoin.get(position.coin);
                                     const positionIntent = { coin, positionId: position.coin };
@@ -685,9 +707,15 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                                         isLong ? 'bg-success' : 'bg-fail',
                                                     )}
                                                 />
-                                                <span className="block font-bold">
+                                                <button
+                                                    type="button"
+                                                    className="block font-bold"
+                                                    onClick={() =>
+                                                        onSelectMarket(toDisplayPerpsMarketName(position.coin))
+                                                    }
+                                                >
                                                     {toPerpsCoinDisplayName(position.coin)}
-                                                </span>
+                                                </button>
                                                 <span className="mt-1 inline-flex rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
                                                     {position.leverage.value}x
                                                 </span>
@@ -754,29 +782,41 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                             </td>
                                             <td
                                                 className={
-                                                    fundingPaymentValue.isPositive()
-                                                        ? 'text-success'
-                                                        : fundingPaymentValue.isNegative()
-                                                          ? 'text-danger'
-                                                          : undefined
+                                                    fundingPaymentValue.isZero()
+                                                        ? undefined
+                                                        : fundingPaymentValue.isPositive()
+                                                          ? 'text-success'
+                                                          : fundingPaymentValue.isNegative()
+                                                            ? 'text-danger'
+                                                            : undefined
                                                 }
                                             >
                                                 {fundingPayment}
                                             </td>
                                             <td>
                                                 <div className="flex items-center justify-between gap-1">
-                                                    <div>
-                                                        <span className="block whitespace-nowrap text-success">
-                                                            {takeProfit && szDecimals !== undefined
-                                                                ? formatPerpsPrice(takeProfit, szDecimals)
-                                                                : '--'}
-                                                        </span>
-                                                        <span className="mt-1 block whitespace-nowrap text-fail">
-                                                            {stopLoss && szDecimals !== undefined
-                                                                ? formatPerpsPrice(stopLoss, szDecimals)
-                                                                : '--'}
-                                                        </span>
-                                                    </div>
+                                                    {showAttachedOrders ? (
+                                                        <button
+                                                            type="button"
+                                                            className="whitespace-nowrap text-highlight"
+                                                            onClick={() => onTabChange('orders')}
+                                                        >
+                                                            <Trans>View orders</Trans>
+                                                        </button>
+                                                    ) : (
+                                                        <div>
+                                                            <span className="block whitespace-nowrap text-success">
+                                                                {tp && szDecimals !== undefined
+                                                                    ? formatPerpsPrice(tp.triggerPx, szDecimals)
+                                                                    : '--'}
+                                                            </span>
+                                                            <span className="mt-1 block whitespace-nowrap text-fail">
+                                                                {sl && szDecimals !== undefined
+                                                                    ? formatPerpsPrice(sl.triggerPx, szDecimals)
+                                                                    : '--'}
+                                                            </span>
+                                                        </div>
+                                                    )}
                                                     <button
                                                         type="button"
                                                         aria-label={t`Edit TP/SL`}
@@ -872,8 +912,16 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                                                 <td className={directionClassName}>
                                                     <FillDirectionLabel direction={fill.dir} />
                                                 </td>
-                                                <td className={classNames('font-bold', directionClassName)}>
-                                                    {toPerpsCoinDisplayName(fill.coin)}
+                                                <td className={directionClassName}>
+                                                    <button
+                                                        type="button"
+                                                        className="font-bold"
+                                                        onClick={() =>
+                                                            onSelectMarket(toDisplayPerpsMarketName(fill.coin))
+                                                        }
+                                                    >
+                                                        {toPerpsCoinDisplayName(fill.coin)}
+                                                    </button>
                                                 </td>
                                                 <td>
                                                     {szDecimals === undefined
@@ -914,6 +962,13 @@ function AuthenticatedPanels({ address, markPriceByCoin, tab, onTabChange, onInt
                     </EmptyState>
                 )
             ) : null}
+            <PerpsTpslDetailsModal
+                coin={tpslOrder ? toPerpsCoinDisplayName(tpslOrder.coin) : ''}
+                open={tpslOrder !== null}
+                order={tpslOrder}
+                szDecimals={tpslOrder ? szDecimalsByCoin.get(tpslOrder.coin) : undefined}
+                onClose={() => setTpslOrder(null)}
+            />
         </section>
     );
 }
@@ -924,6 +979,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
     tab,
     onTabChange,
     onIntent,
+    onSelectMarket,
 }: Props) {
     if (address)
         return (
@@ -933,6 +989,7 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
                 tab={tab}
                 onTabChange={onTabChange}
                 onIntent={onIntent}
+                onSelectMarket={onSelectMarket}
             />
         );
     return (
@@ -960,13 +1017,16 @@ export const PerpsAccountPanels = memo(function PerpsAccountPanels({
                                 <Trans>Size</Trans>
                             </th>
                             <th className="font-normal">
-                                <Trans>Filled</Trans>
+                                <Trans>Original Size</Trans>
                             </th>
                             <th className="font-normal">
                                 <Trans>Value</Trans>
                             </th>
                             <th className="font-normal">
                                 <Trans>Price</Trans>
+                            </th>
+                            <th className="font-normal">
+                                <Trans>Trigger Conditions</Trans>
                             </th>
                             <th className="font-normal">
                                 <Trans>TP/SL</Trans>

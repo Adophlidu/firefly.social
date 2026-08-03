@@ -13,13 +13,24 @@ export interface OpenOrderPresentationInput {
     orderType: 'Market' | 'Limit' | 'Stop Market' | 'Stop Limit' | 'Take Profit Market' | 'Take Profit Limit';
 }
 
-interface TpslChildOrder {
+export interface OpenOrderTpslChild {
     oid?: number;
+    side?: 'A' | 'B';
+    limitPx?: string;
+    sz?: string;
+    origSz?: string;
     triggerPx: string;
+    triggerCondition?: string;
     orderType: OpenOrderPresentationInput['orderType'];
 }
 
-function parseTpslChildOrder(value: unknown): TpslChildOrder | undefined {
+function getStringProperty(value: object, property: string) {
+    if (!(property in value)) return;
+    const result = value[property as keyof typeof value];
+    return typeof result === 'string' ? result : undefined;
+}
+
+function parseTpslChildOrder(value: unknown): OpenOrderTpslChild | undefined {
     if (!value || typeof value !== 'object') return;
     const candidate = 'order' in value && value.order && typeof value.order === 'object' ? value.order : value;
     if (!('orderType' in candidate) || !('triggerPx' in candidate)) return;
@@ -27,17 +38,18 @@ function parseTpslChildOrder(value: unknown): TpslChildOrder | undefined {
     if (!candidate.orderType.startsWith('Take Profit') && !candidate.orderType.startsWith('Stop')) return;
     return {
         oid: 'oid' in candidate && typeof candidate.oid === 'number' ? candidate.oid : undefined,
+        side: 'side' in candidate && (candidate.side === 'A' || candidate.side === 'B') ? candidate.side : undefined,
+        limitPx: getStringProperty(candidate, 'limitPx'),
+        sz: getStringProperty(candidate, 'sz'),
+        origSz: getStringProperty(candidate, 'origSz'),
         triggerPx: candidate.triggerPx,
-        orderType: candidate.orderType as TpslChildOrder['orderType'],
+        triggerCondition: getStringProperty(candidate, 'triggerCondition'),
+        orderType: candidate.orderType as OpenOrderTpslChild['orderType'],
     };
 }
 
-function getTpslChildren(order: OpenOrderPresentationInput) {
+export function getOpenOrderTpslChildren(order: OpenOrderPresentationInput) {
     return (order.children ?? []).map(parseTpslChildOrder).filter((child) => child !== undefined);
-}
-
-export function getOpenOrderChildIds(order: OpenOrderPresentationInput) {
-    return getTpslChildren(order).flatMap((child) => child.oid ?? []);
 }
 
 export type OpenOrderDirection = 'long' | 'short' | 'close-long' | 'close-short';
@@ -47,37 +59,24 @@ export function getOpenOrderDirection(order: OpenOrderPresentationInput): OpenOr
     return order.side === 'B' ? 'close-short' : 'close-long';
 }
 
-export function getOpenOrderPresentation(
-    order: OpenOrderPresentationInput,
-    { isAttachedChild = false }: { isAttachedChild?: boolean } = {},
-) {
+export function getOpenOrderPresentation(order: OpenOrderPresentationInput) {
     const isMarket = order.orderType.includes('Market');
     const originalSize = new BigNumber(order.origSz);
     const remainingSize = new BigNumber(order.sz);
     const isClosePosition = order.isPositionTpsl === true && remainingSize.isFinite() && remainingSize.isZero();
     const limitPrice = new BigNumber(order.limitPx);
-    const filled =
-        isClosePosition || !originalSize.isFinite() || !remainingSize.isFinite()
-            ? undefined
-            : BigNumber.maximum(originalSize.minus(remainingSize), 0).toFixed();
+    const displayOriginalSize = isClosePosition || !originalSize.isFinite() ? undefined : originalSize.toFixed();
     const value =
         isClosePosition || isMarket || !originalSize.isFinite() || !limitPrice.isFinite()
             ? undefined
             : originalSize.multipliedBy(limitPrice).toFixed();
-    const tpslChildren = getTpslChildren(order);
-    const takeProfitChild = tpslChildren.find((child) => child.orderType.startsWith('Take Profit'));
-    const stopLossChild = tpslChildren.find((child) => child.orderType.startsWith('Stop'));
-    const ownTakeProfit = !isAttachedChild && order.orderType.startsWith('Take Profit') ? order.triggerPx : undefined;
-    const ownStopLoss = !isAttachedChild && order.orderType.startsWith('Stop') ? order.triggerPx : undefined;
 
     return {
         direction: getOpenOrderDirection(order),
         isClosePosition,
         canEditSize: !isClosePosition,
-        filled,
+        originalSize: displayOriginalSize,
         value,
         price: isMarket ? undefined : order.limitPx,
-        takeProfit: takeProfitChild?.triggerPx ?? ownTakeProfit,
-        stopLoss: stopLossChild?.triggerPx ?? ownStopLoss,
     };
 }

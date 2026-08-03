@@ -7,11 +7,19 @@ interface Props {
     label: ReactNode;
     value: ReactNode;
     valueClassName?: string;
+    valueTitle?: string;
     description?: ReactNode;
     helpLabel?: string;
 }
 
-export const PerpsMetric = memo(function PerpsMetric({ label, value, valueClassName, description, helpLabel }: Props) {
+export const PerpsMetric = memo(function PerpsMetric({
+    label,
+    value,
+    valueClassName,
+    valueTitle,
+    description,
+    helpLabel,
+}: Props) {
     const [isOpen, setIsOpen] = useState(false);
     return (
         <div
@@ -36,6 +44,7 @@ export const PerpsMetric = memo(function PerpsMetric({ label, value, valueClassN
             )}
             <span
                 data-testid="perps-market-metric-value"
+                title={valueTitle}
                 className={classNames(
                     'block whitespace-nowrap text-sm font-semibold tabular-nums leading-5',
                     valueClassName ?? 'text-main',

@@ -31,7 +31,7 @@ import {
 import { PerpsFavoriteButton } from '@/components/Perps/PerpsFavoriteButton.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
+import { openLoginModal } from '@/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
 import { getPerpsCategories } from '@/providers/firefly/perps/getPerpsCategories.js';
 import { getPerpsTokens } from '@/providers/firefly/perps/getPerpsTokens.js';
@@ -190,7 +190,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     const toggleFavorite = useCallback(
         (coin: string) => {
             if (!profileId) {
-                openLoginModalWithGuard();
+                openLoginModal();
                 return;
             }
             const name = toRawPerpsMarketName(coin);

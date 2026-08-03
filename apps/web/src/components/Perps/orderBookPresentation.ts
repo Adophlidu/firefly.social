@@ -1,6 +1,8 @@
 import { getOrderBookTickSteps } from '@dimensiondev/perps-core';
-import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
+import { formatPerpsDecimal, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import BigNumber from 'bignumber.js';
+
+import { formatPerpsCompactNumber } from '@/components/Perps/perpsNumberPresentation.js';
 
 export type OrderBookUnit = 'USDC' | 'coin';
 
@@ -13,6 +15,19 @@ export interface OrderBookRow extends OrderBookLevel {
     size: string;
     total: string;
     ratio: number;
+}
+
+export function formatOrderBookExactValue(value: string, unit: OrderBookUnit, szDecimals: number | undefined) {
+    if (unit === 'USDC') {
+        return formatPerpsUsd(value, { decimalPlaces: 2, minimumDecimalPlaces: 0, symbol: false });
+    }
+    return szDecimals === undefined ? '--' : formatPerpsSize(value, szDecimals);
+}
+
+export function formatOrderBookValue(value: string, unit: OrderBookUnit, szDecimals: number | undefined) {
+    const exactValue = formatOrderBookExactValue(value, unit, szDecimals);
+    if (exactValue === '--') return exactValue;
+    return formatPerpsCompactNumber(value) ?? exactValue;
 }
 
 function levelSize(level: OrderBookLevel, unit: OrderBookUnit) {

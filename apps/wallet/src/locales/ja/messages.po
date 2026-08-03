@@ -31,6 +31,12 @@ msgstr "宛先"
 msgid "Unlimited Amount"
 msgstr "無制限"
 
+msgid "Open Short"
+msgstr "ショートを建てる"
+
+msgid "View orders"
+msgstr "注文を表示"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid は Arbitrum のガス代を賄うため、{EXECUTION_FEE} USDC の固定出金手数料を請求します。"
 
@@ -116,6 +122,9 @@ msgstr "今回は逃しましたが、次の予測があなたを待っていま
 
 msgid "Upgrade Now"
 msgstr "今すぐアップグレード"
+
+msgid "Stop Limit"
+msgstr "ストップリミット"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -369,7 +378,7 @@ msgid "Margin Required"
 msgstr "必要証拠金"
 
 msgid "TP/SL"
-msgstr "TP/SL"
+msgstr "利確/損切"
 
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "このポジションまたは注文はすでに利用できません。ウェブページを更新して、もう一度お試しください。"
@@ -424,6 +433,9 @@ msgstr "利用可能"
 
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
+
+msgid "Open Long"
+msgstr "ロングを建てる"
 
 msgid "No more history"
 msgstr "これ以上の履歴はありません"
@@ -656,6 +668,9 @@ msgstr "金額を入力"
 msgid "Lost {0}"
 msgstr "損失 {0}"
 
+msgid "Take Profit Market"
+msgstr "テイクプロフィットマーケット"
+
 msgid "Login In Firefly"
 msgstr "Firefly にログイン"
 
@@ -792,6 +807,10 @@ msgstr "EVM"
 msgid "Confirming your transaction..."
 msgstr "トランザクションを確認中..."
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "価格が{0}を下回る"
+
 msgid "Refresh"
 msgstr "更新"
 
@@ -817,6 +836,10 @@ msgstr "証拠金"
 
 msgid "Interacted"
 msgstr "操作済み"
+
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "価格が{0}を上回る"
 
 msgid "The address could not be found."
 msgstr "アドレスが見つかりませんでした。"
@@ -918,8 +941,14 @@ msgstr "受取ウォレットを入力または検索"
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "有効なメールアドレスを入力してください。PIN コードをリセットする場合は、確認コードがこのメールに送信されます。"
 
+msgid "Take Profit Limit"
+msgstr "テイクプロフィットリミット"
+
 msgid "Email"
 msgstr "メール"
+
+msgid "Stop Market"
+msgstr "ストップマーケット"
 
 msgid "Issue reported."
 msgstr "問題を報告しました。"
@@ -1170,6 +1199,9 @@ msgstr "注文をキャンセル"
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
 
+msgid "Original Size"
+msgstr "元の数量"
+
 msgid "Take Profit"
 msgstr "テイクプロフィット"
 
@@ -1417,6 +1449,3 @@ msgstr "残高：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "このウォレットアドレスは無効です"
-
-msgid "Filled"
-msgstr "約定済み"

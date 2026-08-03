@@ -283,7 +283,6 @@ export function PerpsActionSheet({
                             asset: coinInfo.index,
                             isLong,
                             markPrice: markPrice ?? '0',
-                            positionSize: targetPosition.szi,
                             szDecimals: coinInfo.szDecimals,
                             tpPrice: positionTpsl.tp ? undefined : tpField.priceDisplay,
                             slPrice: positionTpsl.sl ? undefined : slField.priceDisplay,

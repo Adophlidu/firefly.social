@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
     buildOrderBookPresentation,
+    formatOrderBookExactValue,
+    formatOrderBookValue,
     getOrderBookRetryDelay,
     getOrderBookStepOptions,
 } from '@/components/Perps/orderBookPresentation.js';
@@ -34,6 +36,13 @@ describe('order book presentation', () => {
         expect(book.asks[1]?.size).toBe('1928.6');
         expect(book.asks[0]?.total).toBe('5786');
         expect(book.bids[1]?.total).toBe('7713.7');
+    });
+
+    it('compacts large values while preserving the exact display value', () => {
+        expect(formatOrderBookValue('4404412.08', 'USDC', undefined)).toBe('4.4M');
+        expect(formatOrderBookValue('279303315.02', 'USDC', undefined)).toBe('279.3M');
+        expect(formatOrderBookExactValue('279303315.02', 'USDC', undefined)).toBe('279,303,315.02');
+        expect(formatOrderBookValue('999.99', 'USDC', undefined)).toBe('999.99');
     });
 
     it('uses the best ask and best bid for the spread', () => {

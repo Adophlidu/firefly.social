@@ -1,12 +1,7 @@
 'use client';
 
 import { type PerpsIntent, type PerpsOrderOutcome, toPerpsWalletPath } from '@dimensiondev/iframe-bridge';
-import {
-    formatPerpsFunding,
-    formatPerpsPercent,
-    formatPerpsPrice,
-    formatPerpsUsd,
-} from '@dimensiondev/perps-core/utils';
+import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import type { PerpsAddress } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -20,12 +15,13 @@ import { PerpsAccountPanels, type PerpsAccountTab } from '@/components/Perps/Per
 import { PerpsChart } from '@/components/Perps/PerpsChart.js';
 import { PerpsMarketSelector } from '@/components/Perps/PerpsMarketSelector.js';
 import { PerpsMetric } from '@/components/Perps/PerpsMetric.js';
+import { formatPerpsMarketUsd } from '@/components/Perps/perpsNumberPresentation.js';
 import { PerpsOrderBook } from '@/components/Perps/PerpsOrderBook.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '@/components/Perps/usePerpsMutationSubscriber.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
+import { openLoginModal } from '@/controllers/openLoginModal.js';
 import { useRouter } from '@/esm/navigation.js';
 import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
 import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
@@ -117,7 +113,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const handleWalletIntent = useCallback(
         async (intent: PerpsIntent) => {
             if (!useFireflyProfileStore.getState().currentProfileSession) {
-                openLoginModalWithGuard();
+                openLoginModal();
                 return;
             }
             if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
@@ -140,17 +136,16 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
             coinInfo?.assetCtx?.openInterest && coinInfo.assetCtx.markPx
                 ? new BigNumber(coinInfo.assetCtx.openInterest).multipliedBy(coinInfo.assetCtx.markPx)
                 : undefined;
+        const volume = formatPerpsMarketUsd(coinInfo?.assetCtx?.dayNtlVlm);
+        const interest = formatPerpsMarketUsd(openInterest);
         return {
             leverage: coinInfo ? `${coinInfo.maxLeverage}x` : '--',
             mark: szDecimals === undefined ? '--' : formatPerpsPrice(coinInfo?.assetCtx?.markPx, szDecimals),
             oracle: szDecimals === undefined ? '--' : formatPerpsPrice(coinInfo?.assetCtx?.oraclePx, szDecimals),
             change:
                 change === undefined ? '--' : `${formattedChangeAmount}${formatPerpsPercent(change, { signed: true })}`,
-            volume: formatPerpsUsd(coinInfo?.assetCtx?.dayNtlVlm, {
-                decimalPlaces: 0,
-                minimumDecimalPlaces: 0,
-            }),
-            interest: formatPerpsUsd(openInterest, { decimalPlaces: 0, minimumDecimalPlaces: 0 }),
+            volume,
+            interest,
         };
     }, [change, changeAmount, coinInfo]);
 
@@ -227,7 +222,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsMetric
                             label={<Trans>Oracle</Trans>}
                             value={metricValues.oracle}
-                            valueClassName="w-16"
+                            valueClassName="w-14"
                             helpLabel={t`About Oracle`}
                             description={<Trans>The external reference price reported to Hyperliquid.</Trans>}
                         />
@@ -236,20 +231,22 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                                 label={<Trans>24h Change</Trans>}
                                 value={metricValues.change}
                                 valueClassName={classNames(
-                                    'w-24',
+                                    'w-28',
                                     change === undefined ? 'text-main' : change >= 0 ? 'text-success' : 'text-fail',
                                 )}
                             />
                         </div>
                         <PerpsMetric
                             label={<Trans>24h Volume</Trans>}
-                            value={metricValues.volume}
-                            valueClassName="w-28"
+                            value={metricValues.volume.display}
+                            valueClassName="w-24"
+                            valueTitle={metricValues.volume.exact}
                         />
                         <PerpsMetric
                             label={<Trans>Open Interest</Trans>}
-                            value={metricValues.interest}
-                            valueClassName="w-28"
+                            value={metricValues.interest.display}
+                            valueClassName="w-24"
+                            valueTitle={metricValues.interest.exact}
                             helpLabel={t`About Open Interest`}
                             description={<Trans>The notional value of currently open contracts.</Trans>}
                         />
@@ -328,6 +325,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     tab={accountTab}
                     onTabChange={setAccountTab}
                     onIntent={(intent) => void handleWalletIntent(intent)}
+                    onSelectMarket={handleSelectMarket}
                 />
                 <div className={styles.mobileTradeBar} aria-label={t`Trade actions`}>
                     <button

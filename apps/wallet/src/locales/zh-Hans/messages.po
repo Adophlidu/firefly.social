@@ -31,6 +31,12 @@ msgstr "至"
 msgid "Unlimited Amount"
 msgstr "无限额度"
 
+msgid "Open Short"
+msgstr "开空"
+
+msgid "View orders"
+msgstr "查看订单"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid 收取固定的 {EXECUTION_FEE} USDC 提现手续费，用于支付 Arbitrum 网络的 Gas 费用。"
 
@@ -116,6 +122,9 @@ msgstr "错过了这一轮？下一场预测在等你！"
 
 msgid "Upgrade Now"
 msgstr "立即升级"
+
+msgid "Stop Limit"
+msgstr "止损限价"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -369,7 +378,7 @@ msgid "Margin Required"
 msgstr "所需保证金"
 
 msgid "TP/SL"
-msgstr "TP/SL"
+msgstr "止盈/止损"
 
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "该持仓或订单已不可用。请刷新网页后重试。"
@@ -424,6 +433,9 @@ msgstr "可用"
 
 msgid "Connect Wallet"
 msgstr "连接钱包"
+
+msgid "Open Long"
+msgstr "开多"
 
 msgid "No more history"
 msgstr "没有更多历史记录"
@@ -656,6 +668,9 @@ msgstr "输入金额"
 msgid "Lost {0}"
 msgstr "亏损 {0}"
 
+msgid "Take Profit Market"
+msgstr "止盈市价"
+
 msgid "Login In Firefly"
 msgstr "登录 Firefly"
 
@@ -792,6 +807,10 @@ msgstr "EVM"
 msgid "Confirming your transaction..."
 msgstr "正在确认交易..."
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "价格低于 {0}"
+
 msgid "Refresh"
 msgstr "刷新"
 
@@ -817,6 +836,10 @@ msgstr "保证金"
 
 msgid "Interacted"
 msgstr "已交互"
+
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "价格高于 {0}"
 
 msgid "The address could not be found."
 msgstr "找不到该地址。"
@@ -918,8 +941,14 @@ msgstr "输入或搜索收款钱包"
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "请输入有效的邮箱地址。如果您想重置 PIN 码，验证码将发送到此邮箱。"
 
+msgid "Take Profit Limit"
+msgstr "止盈限价"
+
 msgid "Email"
 msgstr "邮箱"
+
+msgid "Stop Market"
+msgstr "止损市价"
 
 msgid "Issue reported."
 msgstr "问题已上报。"
@@ -1170,6 +1199,9 @@ msgstr "取消订单"
 msgid "into your perps account"
 msgstr "到您的永续合约账户"
 
+msgid "Original Size"
+msgstr "原始数量"
+
 msgid "Take Profit"
 msgstr "止盈"
 
@@ -1417,6 +1449,3 @@ msgstr "余额：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "钱包地址无效"
-
-msgid "Filled"
-msgstr "已成交"

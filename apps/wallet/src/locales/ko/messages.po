@@ -31,6 +31,12 @@ msgstr "받는 주소"
 msgid "Unlimited Amount"
 msgstr "무제한 금액"
 
+msgid "Open Short"
+msgstr "숏 진입"
+
+msgid "View orders"
+msgstr "주문 보기"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid는 Arbitrum 가스 비용을 충당하기 위해 {EXECUTION_FEE} USDC의 고정 출금 수수료를 부과합니다."
 
@@ -116,6 +122,9 @@ msgstr "이번 라운드를 놓쳤지만, 다음 예측이 기다리고 있어�
 
 msgid "Upgrade Now"
 msgstr "지금 업그레이드"
+
+msgid "Stop Limit"
+msgstr "스탑 리밋"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -369,7 +378,7 @@ msgid "Margin Required"
 msgstr "필요 마진"
 
 msgid "TP/SL"
-msgstr "TP/SL"
+msgstr "익절/손절"
 
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "포지션 또는 주문을 더 이상 사용할 수 없습니다. 웹페이지를 새로고침한 후 다시 시도하세요."
@@ -424,6 +433,9 @@ msgstr "사용 가능"
 
 msgid "Connect Wallet"
 msgstr "지갑 연결"
+
+msgid "Open Long"
+msgstr "롱 진입"
 
 msgid "No more history"
 msgstr "더 이상 기록이 없습니다"
@@ -656,6 +668,9 @@ msgstr "금액을 입력하세요"
 msgid "Lost {0}"
 msgstr "손실 {0}"
 
+msgid "Take Profit Market"
+msgstr "테이크 프로핏 마켓"
+
 msgid "Login In Firefly"
 msgstr "Firefly 로그인"
 
@@ -792,6 +807,10 @@ msgstr "EVM"
 msgid "Confirming your transaction..."
 msgstr "트랜잭션 확인 중..."
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "가격이 {0} 미만"
+
 msgid "Refresh"
 msgstr "새로고침"
 
@@ -817,6 +836,10 @@ msgstr "마진"
 
 msgid "Interacted"
 msgstr "상호작용됨"
+
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "가격이 {0} 초과"
 
 msgid "The address could not be found."
 msgstr "주소를 찾을 수 없습니다."
@@ -918,8 +941,14 @@ msgstr "수신 지갑 입력 또는 검색"
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "유효한 이메일 주소를 입력해 주세요. PIN 코드를 재설정하려면 인증 코드가 이 이메일로 전송됩니다."
 
+msgid "Take Profit Limit"
+msgstr "테이크 프로핏 리밋"
+
 msgid "Email"
 msgstr "이메일"
+
+msgid "Stop Market"
+msgstr "스탑 마켓"
 
 msgid "Issue reported."
 msgstr "문제가 신고되었습니다."
@@ -1170,6 +1199,9 @@ msgstr "주문 취소"
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
 
+msgid "Original Size"
+msgstr "원래 수량"
+
 msgid "Take Profit"
 msgstr "테이크 프로핏"
 
@@ -1417,6 +1449,3 @@ msgstr "잔액: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "유효하지 않은 지갑 주소입니다"
-
-msgid "Filled"
-msgstr "체결됨"

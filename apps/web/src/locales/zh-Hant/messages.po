@@ -124,6 +124,9 @@ msgstr "目前在線"
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "請輸入您的電子郵件地址，我們將發送一次性驗證碼進行確認"
 
+msgid "View orders"
+msgstr "查看訂單"
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "已在 {sourceName} 上追蹤 @{0}"
@@ -1591,7 +1594,7 @@ msgid "Tomorrow"
 msgstr "明天"
 
 msgid "TP/SL"
-msgstr "TP/SL"
+msgstr "止盈/止損"
 
 msgid "Go the Distance?"
 msgstr "是否打滿全程？"
@@ -2192,6 +2195,9 @@ msgstr "已安裝"
 msgid "Primary wallet"
 msgstr "主要錢包"
 
+msgid "Trigger Conditions"
+msgstr "觸發條件"
+
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>發送打賞</2></0><3>給</3>{targetAccount}"
 
@@ -2612,6 +2618,9 @@ msgstr "刪除帳戶將永久解除您的社交帳號綁定並移除您的 Firef
 msgid "Try searching for something else."
 msgstr "請嘗試搜尋其他關鍵字。"
 
+msgid "Trigger"
+msgstr "觸發條件"
+
 #. placeholder {0}: provider.chain
 msgid "No connector found for {0}"
 msgstr "未找到 {0} 的連接器"
@@ -2643,6 +2652,9 @@ msgstr "您無權解密此貼文，請使用符合資格的 {sourceName} 帳戶�
 
 msgid "Copy"
 msgstr "複製"
+
+msgid "Amount"
+msgstr "數量"
 
 msgid "Enter Amount Each"
 msgstr "輸入單筆數額"
@@ -3212,6 +3224,12 @@ msgstr "提案已加入書籤"
 msgid "No any positions found in this wallet"
 msgstr "此錢包內查無任何持倉"
 
+msgid "Order C"
+msgstr "訂單 C"
+
+msgid "Order B"
+msgstr "訂單 B"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -3293,6 +3311,10 @@ msgstr "此電子郵件已綁定"
 msgid "Yes"
 msgstr "是"
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "價格低於 {0}"
+
 msgid "Failed to set schedule time."
 msgstr "設定預約時間失敗。"
 
@@ -3357,6 +3379,9 @@ msgstr "成功領取 {0} {symbol} 紅包"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "發布失敗的預約貼文，僅可恢復文字內容。請重新進行<0/>跨平台 @、媒體上傳等操作。"
+
+msgid "Side"
+msgstr "方向"
 
 msgid "Failed to generate the share image. Please try again."
 msgstr "產生分享圖片失敗。請重試。"
@@ -3431,6 +3456,10 @@ msgstr "盤數讓分"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "共同追蹤者包含 {0}、{1} 及 {2}"
 
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "價格高於 {0}"
+
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "多空雙方之間目前支付的每小時資金費率。"
 
@@ -3444,7 +3473,7 @@ msgid "Hide resolved"
 msgstr "隱藏已結算"
 
 msgid "PNL(ROE%)"
-msgstr "PNL(ROE%)"
+msgstr "盈虧(ROE%)"
 
 #. placeholder {0}: dayjs(space.ended_at).format('MMM DD')
 msgid "Ended on {0}"
@@ -3777,6 +3806,9 @@ msgstr "第 {setNum} 盤總局數"
 msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 msgstr "<0>發起了一項預測</0><1>價值 ${0} 於 <2/></1>"
 
+msgid "If order B is filled, cancel order C"
+msgstr "如果訂單 B 成交，取消訂單 C"
+
 msgid "New messages"
 msgstr "新訊息"
 
@@ -3905,6 +3937,9 @@ msgstr "Email"
 
 msgid "Disconnected from your social graph"
 msgstr "已從你的社交圖譜中斷開綁定"
+
+msgid "Order A"
+msgstr "訂單 A"
 
 msgid "Malicious mining activities."
 msgstr "惡意挖礦活動。"
@@ -4970,6 +5005,9 @@ msgstr "選擇錢包"
 msgid "Final results"
 msgstr "最終結果"
 
+msgid "Original Size"
+msgstr "原始數量"
+
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "透過 Firefly 的紅包功能，提升你的粉絲數與互動率！"
 
@@ -5141,6 +5179,9 @@ msgstr "訂單簿"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}時： {1}分： {2}秒"
 
+msgid "Take Profit / Stop Loss"
+msgstr "止盈 / 止損"
+
 msgid "Prediction unliked."
 msgstr "已取消收藏預測。"
 
@@ -5247,6 +5288,9 @@ msgstr "請妥善保管，切勿分享"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "如果您在其他應用程式中輸入助記詞，可能會導致您的資金和 Farcaster 帳戶被盜。"
+
+msgid "If order A is filled, the attached order will be placed"
+msgstr "如果訂單 A 成交，將下達關聯訂單"
 
 msgid "1 hour"
 msgstr "1 小時"
@@ -5389,6 +5433,9 @@ msgstr "雙方球隊均得分 - 下半場"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "如果你使用不同的社交帳號建立了多個 Firefly 帳戶，刪除此帳戶可以幫助你整合所有社交帳戶。但如果你仍想存取綁定至另一個社交帳號的 Firefly 錢包，建議你切換帳戶，而不是刪除帳戶。"
+
+msgid "If order A is filled, orders B and C will be placed"
+msgstr "如果訂單 A 成交，將下達訂單 B 和 C"
 
 msgid "Both Teams Destroy Inhibitors"
 msgstr "雙方均摧毀抑制器"
@@ -5797,6 +5844,9 @@ msgstr "未發現暗網交易。"
 msgid "Show More"
 msgstr "顯示更多"
 
+msgid "Order Type"
+msgstr "訂單類型"
+
 msgid "Search..."
 msgstr "搜尋中..."
 
@@ -5946,6 +5996,9 @@ msgstr "請使用擁有者錢包{0}重新登入此帳戶，以繼續使用更多
 msgid "Quarterfinals"
 msgstr "8強"
 
+msgid "If order C is filled, cancel order B"
+msgstr "如果訂單 C 成交，取消訂單 B"
+
 msgid "Tip liked."
 msgstr "按赞成功。"
 
@@ -6041,9 +6094,6 @@ msgstr "成功"
 
 msgid "The contract owner has restrictions on selling."
 msgstr "合約擁有者設有銷售限制。"
-
-msgid "Filled"
-msgstr "已成交"
 
 msgid "Likes"
 msgstr "讚"

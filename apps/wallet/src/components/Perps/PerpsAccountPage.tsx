@@ -1,13 +1,7 @@
-import {
-    encodePerpsIntent,
-    IframeBridgeMethod,
-    iframeBridgeProvider,
-    type PerpsIntent,
-} from '@dimensiondev/iframe-bridge';
+import { encodePerpsIntent, type PerpsIntent } from '@dimensiondev/iframe-bridge';
 import { pickRawAssetCtxForCoin, resolveCoinStatic } from '@dimensiondev/perps-core';
 import {
     formatPerpsBalance,
-    formatPerpsFundingPayment,
     formatPerpsPercent,
     formatPerpsPnl,
     formatPerpsPrice,
@@ -44,10 +38,14 @@ import TrashIcon from '@/assets/perps-profile/trash.svg';
 import WithdrawIcon from '@/assets/perps-profile/withdraw.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '@/components/Perps/computeUnifiedAccountRisk.js';
+import { getPerpsFundingPaymentPresentation } from '@/components/Perps/formatPerpsPresentation.js';
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
+import { isClosePositionOpenOrder } from '@/components/Perps/openOrderPresentation.js';
+import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '@/components/Perps/PerpsActionSheet.js';
 import { resolvePerpsCoinIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
+import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
 import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
@@ -72,14 +70,6 @@ function positionMarkPrice(liveMarkPrice: string | undefined, position: Position
     return new BigNumber(position.positionValue).dividedBy(size).toFixed();
 }
 
-function positionTpSl(orders: FrontendOpenOrdersResponse, coin: string) {
-    const triggerOrders = orders.filter((order) => order.coin === coin && order.reduceOnly && order.isTrigger);
-    return {
-        tp: triggerOrders.find((order) => order.orderType.startsWith('Take Profit'))?.triggerPx,
-        sl: triggerOrders.find((order) => order.orderType.startsWith('Stop'))?.triggerPx,
-    };
-}
-
 function orderDirection(order: OpenOrder) {
     if (!order.reduceOnly) return order.side === 'B' ? 'long' : 'short';
     return order.side === 'A' ? 'close-long' : 'close-short';
@@ -91,6 +81,35 @@ function OrderDirectionLabel({ order }: { order: OpenOrder }) {
     if (direction === 'short') return <Trans>Short</Trans>;
     if (direction === 'close-long') return <Trans>Close Long</Trans>;
     return <Trans>Close Short</Trans>;
+}
+
+function OrderTypeLabel({ orderType }: { orderType: string }) {
+    switch (orderType) {
+        case 'Market':
+            return <Trans>Market</Trans>;
+        case 'Limit':
+            return <Trans>Limit</Trans>;
+        case 'Stop Market':
+            return <Trans>Stop Market</Trans>;
+        case 'Stop Limit':
+            return <Trans>Stop Limit</Trans>;
+        case 'Take Profit Market':
+            return <Trans>Take Profit Market</Trans>;
+        case 'Take Profit Limit':
+            return <Trans>Take Profit Limit</Trans>;
+        default:
+            return orderType;
+    }
+}
+
+function TriggerConditionLabel({ condition }: { condition: string }) {
+    const priceAbove = condition.match(/^Price above (.+)$/);
+    if (priceAbove) return <Trans>Price above {priceAbove[1]}</Trans>;
+
+    const priceBelow = condition.match(/^Price below (.+)$/);
+    if (priceBelow) return <Trans>Price below {priceBelow[1]}</Trans>;
+
+    return condition;
 }
 
 function PerpsIntentButton({
@@ -114,28 +133,24 @@ function PerpsIntentButton({
     );
 }
 
-async function openPerpsMarketOnWeb(coin: string) {
-    await iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
-        path: `/perpetuals/${encodeURIComponent(coin)}`,
-    });
-    await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_CLOSE, {});
-}
-
 const PositionCard = memo(function PositionCard({
     position,
     orders,
     szDecimals,
     markPrice,
+    onViewOrders,
 }: {
     position: Position;
     orders: FrontendOpenOrdersResponse;
     szDecimals: number;
     markPrice?: string;
+    onViewOrders: () => void;
 }) {
     const isLong = new BigNumber(position.szi).gte(0);
     const pnl = new BigNumber(position.unrealizedPnl);
-    const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
-    const { tp, sl } = positionTpSl(orders, position.coin);
+    const fundingPayment = getPerpsFundingPaymentPresentation(position.cumFunding.sinceOpen);
+    const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({ coin: position.coin, orders });
+    const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
     const coin = `${position.coin}-USDC`;
     const coinDisplayName = toPerpsCoinDisplayName(position.coin);
     const positionId = position.coin;
@@ -223,8 +238,13 @@ const PositionCard = memo(function PositionCard({
                     align="right"
                     label={<Trans>Funding</Trans>}
                     value={
-                        <span className={fundingPayment.startsWith('-') ? 'text-danger' : 'text-success'}>
-                            {fundingPayment}
+                        <span
+                            className={cn(
+                                fundingPayment.direction === 'positive' && 'text-success',
+                                fundingPayment.direction === 'negative' && 'text-danger',
+                            )}
+                        >
+                            {fundingPayment.formatted}
                         </span>
                     }
                 />
@@ -245,11 +265,15 @@ const PositionCard = memo(function PositionCard({
 
             <div className="mt-3 flex items-center gap-1 text-xs text-second">
                 <Trans>TP/SL</Trans>
-                {tp || sl ? (
+                {showAttachedOrders ? (
+                    <button type="button" className="text-sm font-semibold text-highlight" onClick={onViewOrders}>
+                        <Trans>View orders</Trans>
+                    </button>
+                ) : tp || sl ? (
                     <strong className="text-sm font-semibold text-main">
-                        <span className="text-success">{tp ? formatPerpsPrice(tp, szDecimals) : '--'}</span>
+                        <span className="text-success">{tp ? formatPerpsPrice(tp.triggerPx, szDecimals) : '--'}</span>
                         {' / '}
-                        <span className="text-danger">{sl ? formatPerpsPrice(sl, szDecimals) : '--'}</span>
+                        <span className="text-danger">{sl ? formatPerpsPrice(sl.triggerPx, szDecimals) : '--'}</span>
                     </strong>
                 ) : (
                     <strong className="text-sm font-semibold text-main">--/--</strong>
@@ -302,7 +326,7 @@ function PositionMetric({
 const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order: OpenOrder; szDecimals: number }) {
     const direction = orderDirection(order);
     const isLong = direction === 'long' || direction === 'close-short';
-    const filled = BigNumber.maximum(new BigNumber(order.origSz).minus(order.sz), 0);
+    const isClosePosition = isClosePositionOpenOrder(order);
     const orderPrice = order.orderType.includes('Market') ? (
         <Trans>Market</Trans>
     ) : (
@@ -323,7 +347,14 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                 />
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                        <strong className="text-sm font-semibold">{coinDisplayName}</strong>
+                        <button
+                            type="button"
+                            className="flex items-center gap-1 text-sm font-semibold"
+                            onClick={() => void openPerpsMarketOnWeb(order.coin)}
+                        >
+                            {coinDisplayName}
+                            <CoinArrowIcon className="size-3" />
+                        </button>
                         <PerpsIntentButton
                             intent={{ kind: 'cancel-order', coin, orderId: String(order.oid) }}
                             className="flex size-6 items-center justify-center text-second"
@@ -341,15 +372,21 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                                 isLong ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger',
                             )}
                         >
-                            {order.orderType} / <OrderDirectionLabel order={order} />
+                            <OrderTypeLabel orderType={order.orderType} /> / <OrderDirectionLabel order={order} />
                         </span>
                     </div>
                 </div>
             </div>
 
             <div className="mt-3 grid grid-cols-3 gap-2">
-                <PositionMetric label={<Trans>Size</Trans>} value={formatPerpsSize(order.origSz, szDecimals)} />
-                <PositionMetric label={<Trans>Filled</Trans>} value={formatPerpsSize(filled, szDecimals)} />
+                <PositionMetric
+                    label={<Trans>Size</Trans>}
+                    value={isClosePosition ? <Trans>Close position</Trans> : formatPerpsSize(order.sz, szDecimals)}
+                />
+                <PositionMetric
+                    label={<Trans>Original Size</Trans>}
+                    value={isClosePosition ? '--' : formatPerpsSize(order.origSz, szDecimals)}
+                />
                 <PositionMetric align="right" label={<Trans>Order price</Trans>} value={orderPrice} />
             </div>
 
@@ -361,7 +398,7 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                                 <Trans>Trigger Condition</Trans>
                             </div>
                             <strong className="block truncate text-sm font-semibold leading-5">
-                                {order.triggerCondition}
+                                <TriggerConditionLabel condition={order.triggerCondition} />
                             </strong>
                         </>
                     ) : (
@@ -621,6 +658,7 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                                           orders={openOrders}
                                           szDecimals={szDecimals}
                                           markPrice={markPriceByCoin.get(position.coin)}
+                                          onViewOrders={() => setTab('orders')}
                                       />
                                   );
                               })

@@ -11,7 +11,10 @@ import { memo, useMemo, useState } from 'react';
 import AccountDepositIcon from '@/assets/perps-history/deposit.svg';
 import AccountWithdrawIcon from '@/assets/perps-history/withdraw.svg';
 import BackIcon from '@/assets/perps-profile/back.svg';
+import CoinArrowIcon from '@/assets/perps-profile/coin-arrow.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
+import { getPerpsNetClosedPnl } from '@/components/Perps/formatPerpsPresentation.js';
+import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
 import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
@@ -85,9 +88,23 @@ function ledgerPresentation(update: LedgerUpdate) {
     };
 }
 
+function FillDirectionLabel({ direction }: { direction: string }) {
+    switch (direction) {
+        case 'Open Long':
+            return <Trans>Open Long</Trans>;
+        case 'Close Long':
+            return <Trans>Close Long</Trans>;
+        case 'Open Short':
+            return <Trans>Open Short</Trans>;
+        case 'Close Short':
+            return <Trans>Close Short</Trans>;
+        default:
+            return direction;
+    }
+}
+
 const TradingHistoryCard = memo(function TradingHistoryCard({ fill, szDecimals }: { fill: Fill; szDecimals: number }) {
-    const pnl = new BigNumber(fill.closedPnl || '0');
-    const showPnl = !pnl.isZero();
+    const pnl = getPerpsNetClosedPnl(fill.closedPnl, fill.fee);
     const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
 
     return (
@@ -101,19 +118,27 @@ const TradingHistoryCard = memo(function TradingHistoryCard({ fill, szDecimals }
                     className="shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-sm font-semibold leading-5">{coinDisplayName}USDC</h2>
-                    <p className="text-xs leading-[14px] text-[#767676]">{fill.dir}</p>
-                </div>
-                {showPnl ? (
-                    <strong
-                        className={cn(
-                            'shrink-0 text-sm font-semibold leading-5',
-                            pnl.isPositive() ? 'text-[#3dc233]' : 'text-[#ff3545]',
-                        )}
+                    <button
+                        type="button"
+                        className="flex max-w-full items-center gap-1 text-sm font-semibold leading-5"
+                        onClick={() => void openPerpsMarketOnWeb(fill.coin)}
                     >
-                        {formatPerpsPnl(pnl)}
-                    </strong>
-                ) : null}
+                        <span className="truncate">{coinDisplayName}USDC</span>
+                        <CoinArrowIcon className="size-3 shrink-0" />
+                    </button>
+                    <p className="text-xs leading-[14px] text-[#767676]">
+                        <FillDirectionLabel direction={fill.dir} />
+                    </p>
+                </div>
+                <strong
+                    className={cn(
+                        'shrink-0 text-sm font-semibold leading-5',
+                        pnl.isPositive() && 'text-[#3dc233]',
+                        pnl.isNegative() && 'text-[#ff3545]',
+                    )}
+                >
+                    {formatPerpsPnl(pnl)}
+                </strong>
             </div>
 
             <dl className="mt-3 grid grid-cols-3 gap-2">

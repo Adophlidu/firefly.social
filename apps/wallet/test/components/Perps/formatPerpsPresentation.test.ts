@@ -1,6 +1,49 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPerpsPnlUsdc, formatPerpsPriceUsd } from '@/components/Perps/formatPerpsPresentation.js';
+import {
+    formatPerpsPnlUsdc,
+    formatPerpsPriceUsd,
+    getPerpsFundingPaymentPresentation,
+    getPerpsNetClosedPnl,
+} from '@/components/Perps/formatPerpsPresentation.js';
+
+describe('getPerpsNetClosedPnl', () => {
+    it('uses the fee as the net loss for an opening fill', () => {
+        expect(getPerpsNetClosedPnl('0', '0.02').toFixed(2)).toBe('-0.02');
+    });
+
+    it('subtracts the fee from realized pnl for a closing fill', () => {
+        expect(getPerpsNetClosedPnl('0.03', '0.02').toFixed(2)).toBe('0.01');
+    });
+
+    it('includes a maker rebate in net closed pnl', () => {
+        expect(getPerpsNetClosedPnl('1', '-0.01').toFixed(2)).toBe('1.01');
+    });
+});
+
+describe('getPerpsFundingPaymentPresentation', () => {
+    it('uses payment direction before formatting rounds the amount', () => {
+        expect(getPerpsFundingPaymentPresentation('0.004')).toEqual({
+            formatted: '-$0.00',
+            direction: 'negative',
+        });
+        expect(getPerpsFundingPaymentPresentation('-0.004')).toEqual({
+            formatted: '$0.00',
+            direction: 'positive',
+        });
+    });
+
+    it('uses a neutral direction for zero and unavailable values', () => {
+        expect(getPerpsFundingPaymentPresentation('0')).toEqual({
+            formatted: '$0.00',
+            direction: 'neutral',
+        });
+        expect(getPerpsFundingPaymentPresentation(undefined)).toEqual({
+            formatted: '--',
+            direction: 'neutral',
+        });
+    });
+});
 
 describe('formatPerpsPriceUsd', () => {
     it('uses contract-dependent price precision', () => {

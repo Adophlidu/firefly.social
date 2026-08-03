@@ -31,6 +31,12 @@ msgstr "Para"
 msgid "Unlimited Amount"
 msgstr "Monto ilimitado"
 
+msgid "Open Short"
+msgstr "Abrir Short"
+
+msgid "View orders"
+msgstr "Ver órdenes"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid cobra una comisión fija de retiro de {EXECUTION_FEE} USDC para cubrir los costes de gas de Arbitrum."
 
@@ -116,6 +122,9 @@ msgstr "¡Se perdió esta ronda, pero la próxima predicción lo está esperando
 
 msgid "Upgrade Now"
 msgstr "Actualizar ahora"
+
+msgid "Stop Limit"
+msgstr "Stop Limit"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -369,7 +378,7 @@ msgid "Margin Required"
 msgstr "Margen requerido"
 
 msgid "TP/SL"
-msgstr "TP/SL"
+msgstr "Beneficio/Pérdida"
 
 msgid "The position or order is no longer available. Refresh the web page and try again."
 msgstr "La posición o la orden ya no está disponible. Actualiza la página web e inténtalo de nuevo."
@@ -424,6 +433,9 @@ msgstr "Disponible"
 
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
+
+msgid "Open Long"
+msgstr "Abrir Long"
 
 msgid "No more history"
 msgstr "No hay más historial"
@@ -656,6 +668,9 @@ msgstr "Ingrese un monto"
 msgid "Lost {0}"
 msgstr "Pérdida de {0}"
 
+msgid "Take Profit Market"
+msgstr "Take Profit Market"
+
 msgid "Login In Firefly"
 msgstr "Iniciar sesión en Firefly"
 
@@ -792,6 +807,10 @@ msgstr "EVM"
 msgid "Confirming your transaction..."
 msgstr "Confirmando su transacción..."
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "Precio inferior a {0}"
+
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -817,6 +836,10 @@ msgstr "Margen"
 
 msgid "Interacted"
 msgstr "Interactuado"
+
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "Precio superior a {0}"
 
 msgid "The address could not be found."
 msgstr "No se pudo encontrar la dirección."
@@ -918,8 +941,14 @@ msgstr "Ingrese o busque una billetera destinataria"
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Ingrese una dirección de correo válida. Si desea restablecer su PIN, se enviará un código de verificación a este correo."
 
+msgid "Take Profit Limit"
+msgstr "Take Profit Limit"
+
 msgid "Email"
 msgstr "Correo electrónico"
+
+msgid "Stop Market"
+msgstr "Stop Market"
 
 msgid "Issue reported."
 msgstr "Problema reportado."
@@ -1170,6 +1199,9 @@ msgstr "Cancelar orden"
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
 
+msgid "Original Size"
+msgstr "Tamaño original"
+
 msgid "Take Profit"
 msgstr "Take Profit"
 
@@ -1417,6 +1449,3 @@ msgstr "Saldo: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "Esta dirección de billetera no es válida"
-
-msgid "Filled"
-msgstr "Ejecutada"

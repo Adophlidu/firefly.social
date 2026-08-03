@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getOpenOrderChildIds, getOpenOrderPresentation } from '@/components/Perps/openOrderPresentation.js';
+import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '@/components/Perps/openOrderPresentation.js';
 
 describe('open order presentation', () => {
     it('presents a stop-market order as a market close-long trigger', () => {
@@ -18,11 +18,9 @@ describe('open order presentation', () => {
             direction: 'close-long',
             isClosePosition: false,
             canEditSize: true,
-            filled: '0',
+            originalSize: '0.00107',
             value: undefined,
             price: undefined,
-            takeProfit: undefined,
-            stopLoss: '65000',
         });
     });
 
@@ -42,11 +40,9 @@ describe('open order presentation', () => {
             direction: 'close-long',
             isClosePosition: true,
             canEditSize: false,
-            filled: undefined,
+            originalSize: undefined,
             value: undefined,
             price: undefined,
-            takeProfit: undefined,
-            stopLoss: '1800',
         });
     });
 
@@ -65,11 +61,10 @@ describe('open order presentation', () => {
             direction: 'close-long',
             value: undefined,
             price: undefined,
-            takeProfit: '68000',
         });
     });
 
-    it('uses the original size and limit price for a limit order value', () => {
+    it('presents the original size for a partially filled limit order', () => {
         expect(
             getOpenOrderPresentation({
                 side: 'B',
@@ -82,13 +77,13 @@ describe('open order presentation', () => {
             }),
         ).toMatchObject({
             direction: 'long',
-            filled: '0.00037',
+            originalSize: '0.00107',
             value: '69.85067',
             price: '65281',
         });
     });
 
-    it('shows attached take-profit and stop-loss prices on the parent order', () => {
+    it('normalizes attached take-profit and stop-loss orders for the parent details view', () => {
         const order = {
             oid: 1,
             side: 'B' as const,
@@ -99,36 +94,67 @@ describe('open order presentation', () => {
             reduceOnly: false,
             orderType: 'Limit' as const,
             children: [
-                { oid: 2, orderType: 'Take Profit Market', triggerPx: '1918.6' },
-                { order: { oid: 3, orderType: 'Stop Market', triggerPx: '1809.5' } },
-            ],
-        };
-
-        expect(getOpenOrderPresentation(order)).toMatchObject({
-            takeProfit: '1918.6',
-            stopLoss: '1809.5',
-        });
-        expect(getOpenOrderChildIds(order)).toEqual([2, 3]);
-    });
-
-    it('does not repeat TP/SL on an attached child order row', () => {
-        expect(
-            getOpenOrderPresentation(
                 {
                     oid: 2,
                     side: 'A',
                     limitPx: '0',
                     sz: '0.0322',
                     origSz: '0.0322',
-                    triggerPx: '1918.6',
-                    reduceOnly: true,
                     orderType: 'Take Profit Market',
+                    triggerPx: '1918.6',
+                    triggerCondition: 'Price above 1918.6',
                 },
-                { isAttachedChild: true },
-            ),
-        ).toMatchObject({
-            takeProfit: undefined,
-            stopLoss: undefined,
-        });
+                {
+                    order: {
+                        oid: 3,
+                        side: 'A',
+                        limitPx: '0',
+                        sz: '0.0322',
+                        origSz: '0.0322',
+                        orderType: 'Stop Market',
+                        triggerPx: '1809.5',
+                        triggerCondition: 'Price below 1809.5',
+                    },
+                },
+            ],
+        };
+
+        expect(getOpenOrderTpslChildren(order)).toEqual([
+            {
+                oid: 2,
+                side: 'A',
+                limitPx: '0',
+                sz: '0.0322',
+                origSz: '0.0322',
+                orderType: 'Take Profit Market',
+                triggerPx: '1918.6',
+                triggerCondition: 'Price above 1918.6',
+            },
+            {
+                oid: 3,
+                side: 'A',
+                limitPx: '0',
+                sz: '0.0322',
+                origSz: '0.0322',
+                orderType: 'Stop Market',
+                triggerPx: '1809.5',
+                triggerCondition: 'Price below 1809.5',
+            },
+        ]);
+    });
+
+    it('does not treat a standalone trigger order as a parent with attached TP/SL', () => {
+        expect(
+            getOpenOrderTpslChildren({
+                oid: 2,
+                side: 'A',
+                limitPx: '0',
+                sz: '0.0322',
+                origSz: '0.0322',
+                triggerPx: '1918.6',
+                reduceOnly: true,
+                orderType: 'Take Profit Market',
+            }),
+        ).toEqual([]);
     });
 });

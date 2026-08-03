@@ -39,16 +39,35 @@ describe('selectPerpsPositionTpslOrders', () => {
         expect(selectPerpsPositionTpslOrders({ coin: 'BTC', orders: [takeProfit, stopLoss] })).toEqual({
             tp: takeProfit,
             sl: stopLoss,
+            hasAttachedTpslOrders: false,
         });
     });
 
-    it('does not treat fixed-size or another coin trigger as position TP/SL', () => {
+    it('identifies attached TP/SL without treating it as position TP/SL', () => {
         const fixedSize = createTriggerOrder(21, { isPositionTpsl: false });
         const otherCoin = createTriggerOrder(22, { coin: 'ETH' });
 
         expect(selectPerpsPositionTpslOrders({ coin: 'BTC', orders: [fixedSize, otherCoin] })).toEqual({
             tp: undefined,
             sl: undefined,
+            hasAttachedTpslOrders: true,
+        });
+    });
+
+    it('classifies Trigger-form position TP/SL from its condition and side', () => {
+        const takeProfit = createTriggerOrder(31, {
+            orderType: 'Trigger' as OpenOrder['orderType'],
+            triggerCondition: 'Price above 100000',
+        });
+        const stopLoss = createTriggerOrder(32, {
+            orderType: 'Trigger' as OpenOrder['orderType'],
+            triggerCondition: 'Price below 90000',
+        });
+
+        expect(selectPerpsPositionTpslOrders({ coin: 'BTC', orders: [takeProfit, stopLoss] })).toEqual({
+            tp: takeProfit,
+            sl: stopLoss,
+            hasAttachedTpslOrders: false,
         });
     });
 });

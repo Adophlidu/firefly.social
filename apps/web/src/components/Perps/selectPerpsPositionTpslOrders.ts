@@ -1,0 +1,35 @@
+import type { PerpsOpenOrdersData } from '@dimensiondev/perps-react';
+
+type OpenOrder = PerpsOpenOrdersData[number];
+
+interface Options {
+    coin: string;
+    orders: PerpsOpenOrdersData;
+}
+
+function getPositionTpslKind(order: OpenOrder) {
+    if (order.orderType.startsWith('Take Profit')) return 'tp';
+    if (order.orderType.startsWith('Stop')) return 'sl';
+    if (!order.orderType.startsWith('Trigger')) return;
+
+    const triggerCondition = order.triggerCondition.toLowerCase();
+    const isAbove = triggerCondition.includes('above');
+    const isBelow = triggerCondition.includes('below');
+    if (order.side === 'A') return isAbove ? 'tp' : isBelow ? 'sl' : undefined;
+    return isBelow ? 'tp' : isAbove ? 'sl' : undefined;
+}
+
+export function selectPerpsPositionTpslOrders({ coin, orders }: Options) {
+    const coinOrders = orders.filter((order) => order.coin === coin);
+    const positionOrders = coinOrders.filter((order) => order.isPositionTpsl);
+    return {
+        tp: positionOrders.find((order) => getPositionTpslKind(order) === 'tp'),
+        sl: positionOrders.find((order) => getPositionTpslKind(order) === 'sl'),
+        hasAttachedTpslOrders: coinOrders.some(
+            (order) =>
+                !order.isPositionTpsl &&
+                order.isTrigger &&
+                (order.orderType.startsWith('Take Profit') || order.orderType.startsWith('Stop')),
+        ),
+    };
+}

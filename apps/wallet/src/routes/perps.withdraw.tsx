@@ -32,12 +32,12 @@ export const Route = createFileRoute('/perps/withdraw')({
     component: PerpsWithdrawPage,
 });
 
-const MINIMUM_WITHDRAWAL = '1';
+const MINIMUM_WITHDRAWAL = '1.5';
 const EXECUTION_FEE = '1';
 const PERCENTAGES = [25, 50, 75] as const;
 
 function formatInputAmount(value: string) {
-    if (!value) return '0';
+    if (!value) return '';
     const [integer = '0', fraction] = value.split('.');
     const formattedInteger = new BigNumber(integer || '0').toFormat(0);
     return fraction === undefined ? formattedInteger : `${formattedInteger}.${fraction}`;
@@ -114,8 +114,9 @@ function PerpsWithdrawPage() {
     const isLoading = isWalletLoading || isAccountLoading || isGeoblockLoading;
     const hasAmount = new BigNumber(amount || '0').isPositive();
     const isInsufficient = validation === 'insufficient-balance';
+    const formattedAmount = formatInputAmount(amount);
     const handleAmountChange = (value: string) => {
-        setAmount(normalizeDecimalInput(value.replaceAll(',', ''), { maxDecimals: 6 }));
+        setAmount(normalizeDecimalInput(value.replaceAll(/[$,]/g, ''), { maxDecimals: 6 }));
     };
 
     const selectPercentage = (percentage: number) => {
@@ -141,26 +142,24 @@ function PerpsWithdrawPage() {
                     <label htmlFor="perps-withdraw-amount" className="sr-only">
                         <Trans>Amount</Trans>
                     </label>
-                    <div
+                    <input
+                        id="perps-withdraw-amount"
+                        inputMode="decimal"
+                        value={formattedAmount ? `$${formattedAmount}` : ''}
+                        autoComplete="off"
+                        autoFocus
+                        placeholder="$0"
                         className={cn(
-                            'flex h-10 w-full items-center justify-center text-[40px] font-bold leading-10 text-lightTextMain dark:text-neutral-50',
+                            'h-10 w-full appearance-none border-0 bg-transparent p-0 text-center text-[40px] font-bold leading-10 text-lightTextMain shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 dark:text-neutral-50',
                             isInsufficient && 'text-[#ff372b] dark:text-[#ff372b]',
                         )}
-                    >
-                        <span aria-hidden>$</span>
-                        <input
-                            id="perps-withdraw-amount"
-                            inputMode="decimal"
-                            value={formatInputAmount(amount)}
-                            className="min-w-0 max-w-[80%] appearance-none border-0 bg-transparent p-0 text-left text-inherit shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0"
-                            onChange={(event) => handleAmountChange(event.target.value)}
-                            onBlur={() => {
-                                if (amount) {
-                                    setAmount(new BigNumber(amount).decimalPlaces(6, BigNumber.ROUND_DOWN).toFixed());
-                                }
-                            }}
-                        />
-                    </div>
+                        onChange={(event) => handleAmountChange(event.target.value)}
+                        onBlur={() => {
+                            if (amount) {
+                                setAmount(new BigNumber(amount).decimalPlaces(6, BigNumber.ROUND_DOWN).toFixed());
+                            }
+                        }}
+                    />
                     <p className="mt-2 text-xs font-medium leading-3 text-[#767676]">
                         {isAccountLoading ? '--' : formatAvailable(withdrawable)} <Trans>available</Trans>
                     </p>

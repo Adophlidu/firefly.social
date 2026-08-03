@@ -125,6 +125,9 @@ msgstr "Active now"
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 
+msgid "View orders"
+msgstr "View orders"
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "Followed @{0} on {sourceName}"
@@ -2203,6 +2206,9 @@ msgstr "Installed"
 msgid "Primary wallet"
 msgstr "Primary wallet"
 
+msgid "Trigger Conditions"
+msgstr "Trigger Conditions"
+
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 
@@ -2625,6 +2631,9 @@ msgstr "Deleting your account will permanently disconnect your linked social acc
 msgid "Try searching for something else."
 msgstr "Try searching for something else."
 
+msgid "Trigger"
+msgstr "Trigger"
+
 #. placeholder {0}: provider.chain
 msgid "No connector found for {0}"
 msgstr "No connector found for {0}"
@@ -2656,6 +2665,9 @@ msgstr "You are not eligible to decrypt this post, try again with eligible {sour
 
 msgid "Copy"
 msgstr "Copy"
+
+msgid "Amount"
+msgstr "Amount"
 
 msgid "Enter Amount Each"
 msgstr "Enter Amount Each"
@@ -3228,6 +3240,12 @@ msgstr "Snapshot added to your Bookmarks"
 msgid "No any positions found in this wallet"
 msgstr "No any positions found in this wallet"
 
+msgid "Order C"
+msgstr "Order C"
+
+msgid "Order B"
+msgstr "Order B"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -3310,6 +3328,10 @@ msgstr "This Email is already linked"
 msgid "Yes"
 msgstr "Yes"
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "Price below {0}"
+
 msgid "Failed to set schedule time."
 msgstr "Failed to set schedule time."
 
@@ -3375,6 +3397,9 @@ msgstr "Claimed lucky drop with {0} {symbol} successfully"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
+
+msgid "Side"
+msgstr "Side"
 
 msgid "Failed to generate the share image. Please try again."
 msgstr "Failed to generate the share image. Please try again."
@@ -3448,6 +3473,10 @@ msgstr "Set Handicap"
 #. placeholder {2}: mutuals[2].displayName
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "Followed by {0} , {1}, and {2}"
+
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "Price above {0}"
 
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "The current hourly funding rate paid between long and short positions."
@@ -3796,6 +3825,9 @@ msgstr "Set {setNum} Total Games"
 msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 msgstr "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 
+msgid "If order B is filled, cancel order C"
+msgstr "If order B is filled, cancel order C"
+
 msgid "New messages"
 msgstr "New messages"
 
@@ -3925,6 +3957,9 @@ msgstr "Email"
 
 msgid "Disconnected from your social graph"
 msgstr "Disconnected from your social graph"
+
+msgid "Order A"
+msgstr "Order A"
 
 msgid "Malicious mining activities."
 msgstr "Malicious mining activities."
@@ -4996,6 +5031,9 @@ msgstr "Choose Wallet"
 msgid "Final results"
 msgstr "Final results"
 
+msgid "Original Size"
+msgstr "Original Size"
+
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Grow your followers and engagement with Lucky Drop on Firefly!"
 
@@ -5167,6 +5205,9 @@ msgstr "Order Book"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}h: {1}m: {2}s"
 
+msgid "Take Profit / Stop Loss"
+msgstr "Take Profit / Stop Loss"
+
 msgid "Prediction unliked."
 msgstr "Prediction unliked."
 
@@ -5273,6 +5314,9 @@ msgstr "Keep it safe and do not share"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "If you enter it in another app, it can steal your funds and Farcaster account."
+
+msgid "If order A is filled, the attached order will be placed"
+msgstr "If order A is filled, the attached order will be placed"
 
 msgid "1 hour"
 msgstr "1 hour"
@@ -5416,6 +5460,9 @@ msgstr "Both Teams To Score - 2nd Half"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
+
+msgid "If order A is filled, orders B and C will be placed"
+msgstr "If order A is filled, orders B and C will be placed"
 
 msgid "Both Teams Destroy Inhibitors"
 msgstr "Both Teams Destroy Inhibitors"
@@ -5825,6 +5872,9 @@ msgstr "No darkweb transactions involved."
 msgid "Show More"
 msgstr "Show More"
 
+msgid "Order Type"
+msgstr "Order Type"
+
 msgid "Search..."
 msgstr "Search..."
 
@@ -5975,6 +6025,9 @@ msgstr "Please re-login this account with owner wallet{0} to continue using more
 msgid "Quarterfinals"
 msgstr "Quarterfinals"
 
+msgid "If order C is filled, cancel order B"
+msgstr "If order C is filled, cancel order B"
+
 msgid "Tip liked."
 msgstr "Tip liked."
 
@@ -6071,9 +6124,6 @@ msgstr "Success"
 
 msgid "The contract owner has restrictions on selling."
 msgstr "The contract owner has restrictions on selling."
-
-msgid "Filled"
-msgstr "Filled"
 
 msgid "Likes"
 msgstr "Likes"

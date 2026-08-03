@@ -28,6 +28,7 @@ import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSub
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '@/components/Perps/perpsKlineTheme.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+import { useMounted } from '@/hooks/useMounted.js';
 
 interface Props {
     coin: string;
@@ -66,6 +67,7 @@ const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
 export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCoin = coin, address }: Props) {
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
+    const mounted = useMounted();
     const isDarkMode = useIsDarkMode();
     const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createHyperliquidDataFeed(client), [client]);
@@ -177,17 +179,23 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
                 'min-w-0 overflow-hidden border-b border-r border-line bg-primaryBottom text-main',
             )}
         >
-            <KlineChart
-                datafeed={datafeed}
-                symbol={coin}
-                interval="15m"
-                theme={theme}
-                toolbar={ToolbarConfig}
-                drawingsToolbar={DrawingsToolbarConfig}
-                persistDrawings
-                apiRef={setChartApi}
-                loadingFallback={<LoadingIcon size={24} />}
-            />
+            {mounted ? (
+                <KlineChart
+                    datafeed={datafeed}
+                    symbol={coin}
+                    interval="15m"
+                    theme={theme}
+                    toolbar={ToolbarConfig}
+                    drawingsToolbar={DrawingsToolbarConfig}
+                    persistDrawings
+                    apiRef={setChartApi}
+                    loadingFallback={<LoadingIcon size={24} />}
+                />
+            ) : (
+                <div className="flex size-full items-center justify-center">
+                    <LoadingIcon size={24} />
+                </div>
+            )}
         </section>
     );
 });

@@ -10,13 +10,12 @@ import { cn } from '@/lib/utils.js';
 export function PerpsEntry({ className }: { className?: string }) {
     const { evmAddress, isLoading: isWalletAddressesLoading } = useCachedWalletAddresses();
     const hasEvmAddress = Boolean(evmAddress);
-    const { accountValue, withdrawable, isQueryPending } = usePerpsComputedAccountValue(
-        evmAddress as PerpsAddress | undefined,
-        { enabled: hasEvmAddress },
-    );
+    const { accountValue, isQueryPending } = usePerpsComputedAccountValue(evmAddress as PerpsAddress | undefined, {
+        enabled: hasEvmAddress,
+    });
     const portfolioText = formatPerpsHomeBalance({
         accountOpened: Boolean(accountValue && Number(accountValue) > 0),
-        availableBalance: withdrawable,
+        portfolioValue: accountValue,
     });
     const isLoadingSection = isWalletAddressesLoading || (hasEvmAddress && isQueryPending);
 

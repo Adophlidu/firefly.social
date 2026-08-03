@@ -124,6 +124,9 @@ msgstr "현재 온라인"
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "이메일 주소를 입력하시면 이메일 확인을 위해 일회성 인증 코드를 보내드립니다."
 
+msgid "View orders"
+msgstr "주문 보기"
+
 #. placeholder {0}: profile.handle
 msgid "Followed @{0} on {sourceName}"
 msgstr "{sourceName}에서 @{0}을(를) 팔로우했습니다"
@@ -1591,7 +1594,7 @@ msgid "Tomorrow"
 msgstr "내일"
 
 msgid "TP/SL"
-msgstr "TP/SL"
+msgstr "익절/손절"
 
 msgid "Go the Distance?"
 msgstr "풀라운드 진행 여부?"
@@ -2192,6 +2195,9 @@ msgstr "설치됨"
 msgid "Primary wallet"
 msgstr "기본 지갑"
 
+msgid "Trigger Conditions"
+msgstr "트리거 조건"
+
 msgid "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 msgstr "<0><1/><2>팁을 보냈습니다</2></0><3>대상:</3>{targetAccount}"
 
@@ -2612,6 +2618,9 @@ msgstr "계정을 삭제하면 연결된 소셜 계정이 영구적으로 해제
 msgid "Try searching for something else."
 msgstr "다른 항목을 검색해 보세요."
 
+msgid "Trigger"
+msgstr "트리거"
+
 #. placeholder {0}: provider.chain
 msgid "No connector found for {0}"
 msgstr "{0}용 커넥터를 찾을 수 없습니다"
@@ -2643,6 +2652,9 @@ msgstr "이 게시물을 복호화할 자격이 없습니다. 자격이 있는 {
 
 msgid "Copy"
 msgstr "복사"
+
+msgid "Amount"
+msgstr "수량"
 
 msgid "Enter Amount Each"
 msgstr "각 금액 입력"
@@ -3212,6 +3224,12 @@ msgstr "스냅샷이 북마크에 추가되었습니다"
 msgid "No any positions found in this wallet"
 msgstr "이 지갑에서 포지션을 찾을 수 없습니다"
 
+msgid "Order C"
+msgstr "주문 C"
+
+msgid "Order B"
+msgstr "주문 B"
+
 #. placeholder {0}: Math.floor(span / YEAR_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+year%7D+other+%7B%23+years%7D%7D&pluralize_on=0
 msgid "# year"
@@ -3293,6 +3311,10 @@ msgstr "이 이메일은 이미 연결되어 있습니다"
 msgid "Yes"
 msgstr "예"
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "가격이 {0} 미만"
+
 msgid "Failed to set schedule time."
 msgstr "예약 시간 설정에 실패했습니다."
 
@@ -3357,6 +3379,9 @@ msgstr "{0} {symbol} 럭키 드롭을 성공적으로 수령했습니다"
 
 msgid "For a failed scheduled post, only the text content can be restored. Please redo the<0/>cross @, media uploads, and other actions."
 msgstr "실패한 예약 게시물은 텍스트만 복원할 수 있습니다. <0/>교차 @, 미디어 업로드 등을 다시 진행해 주세요."
+
+msgid "Side"
+msgstr "포지션 방향"
 
 msgid "Failed to generate the share image. Please try again."
 msgstr "공유 이미지를 생성하지 못했습니다. 다시 시도해 주세요."
@@ -3431,6 +3456,10 @@ msgstr "세트 핸디캡"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "{0}, {1}, {2}님이 팔로우함"
 
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "가격이 {0} 초과"
+
 msgid "The current hourly funding rate paid between long and short positions."
 msgstr "롱과 숏 포지션 간에 지급되는 현재 시간당 펀딩비율입니다."
 
@@ -3444,7 +3473,7 @@ msgid "Hide resolved"
 msgstr "결산된 항목 숨기기"
 
 msgid "PNL(ROE%)"
-msgstr "PNL(ROE%)"
+msgstr "손익(ROE%)"
 
 #. placeholder {0}: dayjs(space.ended_at).format('MMM DD')
 msgid "Ended on {0}"
@@ -3777,6 +3806,9 @@ msgstr "{setNum}세트 총 게임"
 msgid "<0>Made a prediction</0><1>worth ${0} at <2/></1>"
 msgstr "<2/>에서 <1>${0} 상당의</1> <0>예측을 함</0>"
 
+msgid "If order B is filled, cancel order C"
+msgstr "주문 B가 체결되면 주문 C 취소"
+
 msgid "New messages"
 msgstr "새 메시지"
 
@@ -3905,6 +3937,9 @@ msgstr "이메일"
 
 msgid "Disconnected from your social graph"
 msgstr "소셜 그래프에서 연결 해제되었습니다"
+
+msgid "Order A"
+msgstr "주문 A"
 
 msgid "Malicious mining activities."
 msgstr "악성 채굴 활동."
@@ -4970,6 +5005,9 @@ msgstr "지갑 선택"
 msgid "Final results"
 msgstr "최종 결과"
 
+msgid "Original Size"
+msgstr "원래 수량"
+
 msgid "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgstr "Firefly 럭키 드롭으로 팔로워와 참여를 늘려 보세요!"
 
@@ -5141,6 +5179,9 @@ msgstr "호가창"
 msgid "{0}h: {1}m: {2}s"
 msgstr "{0}시: {1}분: {2}초"
 
+msgid "Take Profit / Stop Loss"
+msgstr "익절 / 손절"
+
 msgid "Prediction unliked."
 msgstr "예측 좋아요가 취소되었습니다."
 
@@ -5247,6 +5288,9 @@ msgstr "안전하게 보관하고 공유하지 마세요"
 
 msgid "If you enter it in another app, it can steal your funds and Farcaster account."
 msgstr "다른 앱에 입력하면 자금과 Farcaster 계정이 도난당할 수 있습니다."
+
+msgid "If order A is filled, the attached order will be placed"
+msgstr "주문 A가 체결되면 연결된 주문이 제출됩니다"
 
 msgid "1 hour"
 msgstr "1시간"
@@ -5389,6 +5433,9 @@ msgstr "양 팀 득점 - 후반"
 
 msgid "If you have multiple Firefly accounts created with different social logins, deleting this account will help you consolidate your social accounts into one. However, if you're trying to access a different Firefly wallet linked to another social account, consider switching accounts instead of deleting."
 msgstr "다른 소셜 로그인으로 여러 Firefly 계정을 만든 경우 이 계정을 삭제하면 소셜 계정을 하나로 통합하는 데 도움이 됩니다. 그러나 다른 소셜 계정에 연결된 다른 Firefly 지갑에 액세스하려는 경우 삭제 대신 계정 전환을 고려하세요."
+
+msgid "If order A is filled, orders B and C will be placed"
+msgstr "주문 A가 체결되면 주문 B와 C가 제출됩니다"
 
 msgid "Both Teams Destroy Inhibitors"
 msgstr "양 팀 억제기 파괴"
@@ -5797,6 +5844,9 @@ msgstr "다크웹 거래가 관련되지 않았습니다."
 msgid "Show More"
 msgstr "더 보기"
 
+msgid "Order Type"
+msgstr "주문 유형"
+
 msgid "Search..."
 msgstr "검색..."
 
@@ -5946,6 +5996,9 @@ msgstr "더 많은 기능을 계속 이용하려면 소유자 지갑{0}으로 �
 msgid "Quarterfinals"
 msgstr "8강"
 
+msgid "If order C is filled, cancel order B"
+msgstr "주문 C가 체결되면 주문 B 취소"
+
 msgid "Tip liked."
 msgstr "팁에 좋아요를 눌렀습니다."
 
@@ -6041,9 +6094,6 @@ msgstr "성공"
 
 msgid "The contract owner has restrictions on selling."
 msgstr "컨트랙트 소유자는 판매에 제한이 있습니다."
-
-msgid "Filled"
-msgstr "체결됨"
 
 msgid "Likes"
 msgstr "좋아요"

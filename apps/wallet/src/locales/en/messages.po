@@ -31,6 +31,12 @@ msgstr "To"
 msgid "Unlimited Amount"
 msgstr "Unlimited Amount"
 
+msgid "Open Short"
+msgstr "Open Short"
+
+msgid "View orders"
+msgstr "View orders"
+
 msgid "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 msgstr "Hyperliquid charges a fixed {EXECUTION_FEE} USDC withdrawal fee to cover Arbitrum gas costs."
 
@@ -116,6 +122,9 @@ msgstr "Missed this round, but the next prediction is waiting for you!"
 
 msgid "Upgrade Now"
 msgstr "Upgrade Now"
+
+msgid "Stop Limit"
+msgstr "Stop Limit"
 
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
@@ -425,6 +434,9 @@ msgstr "Available"
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
 
+msgid "Open Long"
+msgstr "Open Long"
+
 msgid "No more history"
 msgstr "No more history"
 
@@ -656,6 +668,9 @@ msgstr "Enter an amount"
 msgid "Lost {0}"
 msgstr "Lost {0}"
 
+msgid "Take Profit Market"
+msgstr "Take Profit Market"
+
 msgid "Login In Firefly"
 msgstr "Login In Firefly"
 
@@ -792,6 +807,10 @@ msgstr "EVM"
 msgid "Confirming your transaction..."
 msgstr "Confirming your transaction..."
 
+#. placeholder {0}: priceBelow[1]
+msgid "Price below {0}"
+msgstr "Price below {0}"
+
 msgid "Refresh"
 msgstr "Refresh"
 
@@ -817,6 +836,10 @@ msgstr "Margin"
 
 msgid "Interacted"
 msgstr "Interacted"
+
+#. placeholder {0}: priceAbove[1]
+msgid "Price above {0}"
+msgstr "Price above {0}"
 
 msgid "The address could not be found."
 msgstr "The address could not be found."
@@ -918,8 +941,14 @@ msgstr "Enter or search for a recipient wallet"
 msgid "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 msgstr "Please enter a valid email address. If you want to reset your PIN code, a verification code will be sent to this email to reset it."
 
+msgid "Take Profit Limit"
+msgstr "Take Profit Limit"
+
 msgid "Email"
 msgstr "Email"
+
+msgid "Stop Market"
+msgstr "Stop Market"
 
 msgid "Issue reported."
 msgstr "Issue reported."
@@ -1170,6 +1199,9 @@ msgstr "Cancel order"
 msgid "into your perps account"
 msgstr "into your perps account"
 
+msgid "Original Size"
+msgstr "Original Size"
+
 msgid "Take Profit"
 msgstr "Take Profit"
 
@@ -1417,6 +1449,3 @@ msgstr "Balance: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "This wallet address is invalid"
-
-msgid "Filled"
-msgstr "Filled"

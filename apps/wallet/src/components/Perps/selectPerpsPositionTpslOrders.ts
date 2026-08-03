@@ -7,10 +7,29 @@ interface Options {
     orders: OpenOrder[];
 }
 
+function getPositionTpslKind(order: OpenOrder) {
+    if (order.orderType.startsWith('Take Profit')) return 'tp';
+    if (order.orderType.startsWith('Stop')) return 'sl';
+    if (!order.orderType.startsWith('Trigger')) return;
+
+    const triggerCondition = order.triggerCondition.toLowerCase();
+    const isAbove = triggerCondition.includes('above');
+    const isBelow = triggerCondition.includes('below');
+    if (order.side === 'A') return isAbove ? 'tp' : isBelow ? 'sl' : undefined;
+    return isBelow ? 'tp' : isAbove ? 'sl' : undefined;
+}
+
 export function selectPerpsPositionTpslOrders({ coin, orders }: Options) {
-    const positionOrders = orders.filter((order) => order.coin === coin && order.isPositionTpsl);
+    const coinOrders = orders.filter((order) => order.coin === coin);
+    const positionOrders = coinOrders.filter((order) => order.isPositionTpsl);
     return {
-        tp: positionOrders.find((order) => order.orderType.startsWith('Take Profit')),
-        sl: positionOrders.find((order) => order.orderType.startsWith('Stop')),
+        tp: positionOrders.find((order) => getPositionTpslKind(order) === 'tp'),
+        sl: positionOrders.find((order) => getPositionTpslKind(order) === 'sl'),
+        hasAttachedTpslOrders: coinOrders.some(
+            (order) =>
+                !order.isPositionTpsl &&
+                order.isTrigger &&
+                (order.orderType.startsWith('Take Profit') || order.orderType.startsWith('Stop')),
+        ),
     };
 }
