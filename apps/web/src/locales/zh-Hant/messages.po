@@ -2133,6 +2133,9 @@ msgstr[0] "次瀏覽"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 已在 {0} 留言。"
 
+msgid "Failed to reconnect X"
+msgstr ""
+
 msgid "Unknown"
 msgstr "未知"
 
@@ -3211,6 +3214,9 @@ msgstr "未發現代幣"
 msgid "Sorry, we are not able to find this token"
 msgstr "抱歉，找不到此代幣"
 
+msgid "Reconnect X"
+msgstr ""
+
 msgid "Muting..."
 msgstr "隱藏中..."
 
@@ -4285,6 +4291,9 @@ msgstr "中立"
 #. placeholder {0}: profile.handle
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上取消對 @{0} 的隱藏。"
+
+msgid "Your X connection needs to be renewed."
+msgstr ""
 
 msgid "Turn on notifications to never miss important alerts."
 msgstr "開啟通知以掌握重要提醒"

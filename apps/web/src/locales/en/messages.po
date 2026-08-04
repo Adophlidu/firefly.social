@@ -2144,6 +2144,9 @@ msgstr[1] "views"
 msgid "🎭 Replied on {0}."
 msgstr "🎭 Replied on {0}."
 
+msgid "Failed to reconnect X"
+msgstr "Failed to reconnect X"
+
 msgid "Unknown"
 msgstr "Unknown"
 
@@ -3226,6 +3229,9 @@ msgstr "No tokens found"
 msgid "Sorry, we are not able to find this token"
 msgstr "Sorry, we are not able to find this token"
 
+msgid "Reconnect X"
+msgstr "Reconnect X"
+
 msgid "Muting..."
 msgstr "Muting..."
 
@@ -4307,6 +4313,9 @@ msgstr "Neutral"
 #. placeholder {0}: profile.handle
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "Unmuted @{0} on {sourceName}."
+
+msgid "Your X connection needs to be renewed."
+msgstr "Your X connection needs to be renewed."
 
 msgid "Turn on notifications to never miss important alerts."
 msgstr "Turn on notifications to never miss important alerts."

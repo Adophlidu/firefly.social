@@ -1,3 +1,4 @@
+import { PageRoute } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import type { ReactNode } from 'react';
 
@@ -9,6 +10,9 @@ import { LinkCloud } from '@/components/LinkCloud.js';
 import { NavigatorBar } from '@/components/NavigatorBar/index.js';
 import { AsideSearchBar, HeaderSearchBar } from '@/components/Search/SearchBar.js';
 import { SearchPredictionFilterSidebar } from '@/components/Search/SearchPredictionFilterSidebar.js';
+import { TwitterDeveloperAccountBanner } from '@/components/TwitterDeveloperAccountBanner.js';
+
+const twitterDeveloperAccountBannerRoutes: Array<`/${string}`> = ['/posts', '/activities', '/prediction'];
 
 // Left offset that clears the fixed navigation sidebar; shared by every main content column.
 const SIDEBAR_OFFSET = 'md:pl-[235px] lg:pl-[289px]';
@@ -46,6 +50,10 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
                     )}
                 >
                     <div className="sticky top-0 z-40 bg-primaryBottom">
+                        <IfPathname exact isOneOf={[...twitterDeveloperAccountBannerRoutes, PageRoute.Following]}>
+                            <TwitterDeveloperAccountBanner />
+                        </IfPathname>
+
                         <IfPathname
                             isNotOneOf={[
                                 {
