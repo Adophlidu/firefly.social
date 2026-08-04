@@ -15,7 +15,7 @@ import BackIcon from '@/assets/perps-profile/back.svg';
 import CoinArrowIcon from '@/assets/perps-profile/coin-arrow.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
 import { formatRelativeTime, formatTradingDate } from '@/components/Perps/formatPerpsHistoryTime.js';
-import { getPerpsNetClosedPnl } from '@/components/Perps/formatPerpsPresentation.js';
+import { getPerpsClosedPnl } from '@/components/Perps/formatPerpsPresentation.js';
 import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
@@ -77,7 +77,7 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
     szDecimals: number;
     locale: string;
 }) {
-    const pnl = getPerpsNetClosedPnl(fill.closedPnl, fill.fee);
+    const pnl = getPerpsClosedPnl(fill.dir, fill.closedPnl);
     const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
 
     return (
@@ -103,15 +103,17 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                         <FillDirectionLabel direction={fill.dir} />
                     </p>
                 </div>
-                <strong
-                    className={cn(
-                        'shrink-0 text-sm font-semibold leading-5',
-                        pnl.isPositive() && 'text-[#3dc233]',
-                        pnl.isNegative() && 'text-[#ff3545]',
-                    )}
-                >
-                    {formatPerpsPnl(pnl)}
-                </strong>
+                {pnl === null ? null : (
+                    <strong
+                        className={cn(
+                            'shrink-0 text-sm font-semibold leading-5',
+                            pnl.isPositive() && 'text-[#3dc233]',
+                            pnl.isNegative() && 'text-[#ff3545]',
+                        )}
+                    >
+                        {formatPerpsPnl(pnl)}
+                    </strong>
+                )}
             </div>
 
             <dl className="mt-3 grid grid-cols-3 gap-2">

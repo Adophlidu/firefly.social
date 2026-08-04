@@ -959,6 +959,9 @@ msgstr "Orb 登录失败"
 msgid "Followed by {0} , {1}, and {2} others you follow"
 msgstr "被您关注的 {0}、{1} 和其他 {2} 人关注着"
 
+msgid "Net funding payments since the position was opened."
+msgstr "自仓位开立以来的净资金费支付。"
+
 msgid "Ensure the pair code matches"
 msgstr "请确保配对码一致"
 
@@ -2031,6 +2034,9 @@ msgstr "登录以修改此订单"
 msgid "Market close"
 msgstr "市价平仓"
 
+msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+msgstr "仅计算平仓产生的盈亏，不包含交易手续费。"
+
 msgid "Corners Odd/Even"
 msgstr "角球单双"
 
@@ -2871,6 +2877,9 @@ msgstr "即将推出"
 
 msgid "Accounts Connected"
 msgstr "已连接的账户"
+
+msgid "Mark price is used to estimate unrealized PNL. Only trade prices are used for realized PNL."
+msgstr "标记价格用于估算未实现盈亏。已实现盈亏仅使用成交价格计算。"
 
 msgid "No money laundering found."
 msgstr "不涉及洗钱。"
@@ -4246,6 +4255,9 @@ msgstr "双方均摧毁兵营"
 
 msgid "Failed to switch."
 msgstr "切换失败。"
+
+msgid "Fee"
+msgstr "手续费"
 
 #. placeholder {0}: Math.floor(span / MINUTE_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+minute%7D+other+%7B%23+minutes%7D%7D&pluralize_on=0
@@ -5949,6 +5961,9 @@ msgstr "创建定时帖失败。"
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "将您的 Firefly 钱包设置为 Lens 账户管理员，以授权 Firefly 自动登录。"
+
+msgid "For isolated positions, margin includes unrealized PNL."
+msgstr "对于逐仓仓位，保证金包含未实现盈亏。"
 
 msgid "2nd Half Totals"
 msgstr "下半场总分"

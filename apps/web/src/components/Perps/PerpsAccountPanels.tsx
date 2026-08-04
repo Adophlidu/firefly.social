@@ -46,10 +46,12 @@ import {
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/components/Perps/perpsAccountOrdering.js';
 import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
 import type { PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
+import { formatPerpsMarginUsd } from '@/components/Perps/perpsNumberPresentation.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '@/components/Perps/PerpsTpslDetailsModal.js';
 import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistoryPresentation.js';
+import { Tooltip } from '@/components/Tooltip.js';
 import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
 
 interface Props {
@@ -283,6 +285,19 @@ function MobileField({
 
 function MarginModeLabel({ type }: { type: 'cross' | 'isolated' }) {
     return type === 'isolated' ? <Trans>(Isolated)</Trans> : <Trans>(Cross)</Trans>;
+}
+
+function PositionHeaderTooltip({ label, content }: { label: React.ReactNode; content: React.ReactNode }) {
+    return (
+        <Tooltip placement="top" trigger="mouseenter focus" content={content} className="!max-w-[360px]">
+            <button
+                type="button"
+                className="font-normal underline decoration-dotted underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-highlight"
+            >
+                {label}
+            </button>
+        </Tooltip>
+    );
 }
 
 const MobileAccountCard = memo(function MobileAccountCard({
@@ -792,7 +807,7 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
     return (
         <div className={styles.mobileAccountCards}>
             {fills.map((fill) => {
-                const { tradeValue, closedPnl, closedPnlPercent } = buildTradingHistoryFinancials(fill);
+                const { tradeValue, fee, closedPnl, closedPnlPercent } = buildTradingHistoryFinancials(fill);
                 const isBuy = fill.side === 'B';
                 const directionClassName = isBuy ? 'text-success' : 'text-danger';
                 const szDecimals = szDecimalsByCoin.get(fill.coin);
@@ -821,15 +836,25 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                         primary={
                             <div
                                 className={
-                                    closedPnl.isPositive()
+                                    closedPnl?.isPositive()
                                         ? 'text-success'
-                                        : closedPnl.isNegative()
+                                        : closedPnl?.isNegative()
                                           ? 'text-danger'
                                           : 'text-main'
                                 }
                             >
-                                <span className="block text-sm font-bold leading-5">{formatPerpsPnl(closedPnl)}</span>
-                                <span className="block text-xs leading-4">{formatSignedPercent(closedPnlPercent)}</span>
+                                {closedPnl === null || closedPnlPercent === null ? (
+                                    <span className="block text-sm font-bold leading-5">--</span>
+                                ) : (
+                                    <>
+                                        <span className="block text-sm font-bold leading-5">
+                                            {formatPerpsPnl(closedPnl)}
+                                        </span>
+                                        <span className="block text-xs leading-4">
+                                            {formatSignedPercent(closedPnlPercent)}
+                                        </span>
+                                    </>
+                                )}
                             </div>
                         }
                         summary={
@@ -849,6 +874,11 @@ const MobileHistoryCards = memo(function MobileHistoryCards({
                                 <MobileField
                                     label={<Trans>Trade Value</Trans>}
                                     value={`${formatPerpsUsd(tradeValue, { symbol: false })} USDC`}
+                                />
+                                <MobileField
+                                    label={<Trans>Fee</Trans>}
+                                    value={formatPerpsUsd(fee)}
+                                    valueClassName={fee.isNegative() ? 'text-success' : undefined}
                                 />
                                 <MobileField label={<Trans>Date</Trans>} value={formatDateTime(fill.time)} />
                             </>
@@ -1332,14 +1362,34 @@ function AuthenticatedPanels({
                                         <th className="w-[10%] font-normal">
                                             <Trans>Liq. Price</Trans>
                                         </th>
-                                        <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
-                                            <Trans>PNL(ROE%)</Trans>
+                                        <th className="w-[11%] font-normal">
+                                            <PositionHeaderTooltip
+                                                label={<Trans>PNL(ROE%)</Trans>}
+                                                content={
+                                                    <Trans>
+                                                        Mark price is used to estimate unrealized PNL. Only trade prices
+                                                        are used for realized PNL.
+                                                    </Trans>
+                                                }
+                                            />
                                         </th>
-                                        <th className="w-[10%] font-normal underline decoration-dotted underline-offset-2">
-                                            <Trans>Margin</Trans>
+                                        <th className="w-[12%] font-normal">
+                                            <PositionHeaderTooltip
+                                                label={<Trans>Margin</Trans>}
+                                                content={
+                                                    <Trans>
+                                                        For isolated positions, margin includes unrealized PNL.
+                                                    </Trans>
+                                                }
+                                            />
                                         </th>
-                                        <th className="w-[9%] font-normal underline decoration-dotted underline-offset-2">
-                                            <Trans>Funding</Trans>
+                                        <th className="w-[7%] font-normal">
+                                            <PositionHeaderTooltip
+                                                label={<Trans>Funding</Trans>}
+                                                content={
+                                                    <Trans>Net funding payments since the position was opened.</Trans>
+                                                }
+                                            />
                                         </th>
                                         <th className="w-[10%] font-normal">
                                             <Trans>TP/SL</Trans>
@@ -1371,6 +1421,7 @@ function AuthenticatedPanels({
                                         const coin = toDisplayPerpsMarketName(position.coin);
                                         const szDecimals = szDecimalsByCoin.get(position.coin);
                                         const positionIntent = { coin, positionId: position.coin };
+                                        const margin = formatPerpsMarginUsd(position.marginUsed);
                                         return (
                                             <tr
                                                 key={position.coin}
@@ -1439,16 +1490,22 @@ function AuthenticatedPanels({
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <div className="flex items-center gap-1">
-                                                        <span>
-                                                            {formatPerpsUsd(position.marginUsed)}{' '}
+                                                    <div className="flex min-w-0 max-w-full items-center gap-0.5">
+                                                        <span
+                                                            aria-label={margin.exact}
+                                                            title={margin.exact}
+                                                            className="min-w-0 truncate tabular-nums"
+                                                        >
+                                                            {margin.display}
+                                                        </span>
+                                                        <span className="shrink-0 text-xs leading-4 text-third">
                                                             <MarginModeLabel type={position.leverage.type} />
                                                         </span>
                                                         {position.leverage.type === 'isolated' ? (
                                                             <button
                                                                 type="button"
                                                                 aria-label={t`Edit margin`}
-                                                                className="flex size-4 shrink-0 items-center justify-center"
+                                                                className="flex size-4 shrink-0 items-center justify-center text-main"
                                                                 onClick={() =>
                                                                     onIntent({
                                                                         kind: 'add-margin',
@@ -1567,32 +1624,43 @@ function AuthenticatedPanels({
                                 <table className="w-full table-fixed text-left text-[13px]">
                                     <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
                                         <tr>
-                                            <th className="w-[21%] px-4 font-normal">
+                                            <th className="w-[19%] px-4 font-normal">
                                                 <Trans>Date</Trans>
                                             </th>
-                                            <th className="w-[13%] font-normal">
+                                            <th className="w-[12%] font-normal">
                                                 <Trans>Direction</Trans>
                                             </th>
                                             <th className="w-[8%] font-normal">
                                                 <Trans>Market</Trans>
                                             </th>
-                                            <th className="w-[11%] font-normal">
+                                            <th className="w-[10%] font-normal">
                                                 <Trans>Price</Trans>
                                             </th>
-                                            <th className="w-[17%] font-normal">
+                                            <th className="w-[15%] font-normal">
                                                 <Trans>Size</Trans>
                                             </th>
-                                            <th className="w-[19%] font-normal">
+                                            <th className="w-[15%] font-normal">
                                                 <Trans>Trade Value</Trans>
                                             </th>
-                                            <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
-                                                <Trans>Closed PNL</Trans>
+                                            <th className="w-[9%] font-normal">
+                                                <Trans>Fee</Trans>
+                                            </th>
+                                            <th className="w-[12%] font-normal">
+                                                <PositionHeaderTooltip
+                                                    label={<Trans>Closed PNL</Trans>}
+                                                    content={
+                                                        <Trans>
+                                                            Only includes profit or loss realized when a position is
+                                                            closed. Trading fees are excluded.
+                                                        </Trans>
+                                                    }
+                                                />
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {tradingHistory.map((fill) => {
-                                            const { tradeValue, closedPnl, closedPnlPercent } =
+                                            const { tradeValue, fee, closedPnl, closedPnlPercent } =
                                                 buildTradingHistoryFinancials(fill);
                                             const isBuy = fill.side === 'B';
                                             const directionClassName = isBuy ? 'text-success' : 'text-danger';
@@ -1631,19 +1699,30 @@ function AuthenticatedPanels({
                                                         {toPerpsCoinDisplayName(fill.coin)}
                                                     </td>
                                                     <td>{formatPerpsUsd(tradeValue, { symbol: false })} USDC</td>
+                                                    <td className={fee.isNegative() ? 'text-success' : 'text-main'}>
+                                                        {formatPerpsUsd(fee)}
+                                                    </td>
                                                     <td
                                                         className={
-                                                            closedPnl.isPositive()
+                                                            closedPnl?.isPositive()
                                                                 ? 'text-success'
-                                                                : closedPnl.isNegative()
+                                                                : closedPnl?.isNegative()
                                                                   ? 'text-danger'
                                                                   : 'text-main'
                                                         }
                                                     >
-                                                        <span className="block">{formatPerpsPnl(closedPnl)}</span>
-                                                        <span className="mt-1 block">
-                                                            {formatSignedPercent(closedPnlPercent)}
-                                                        </span>
+                                                        {closedPnl === null || closedPnlPercent === null ? (
+                                                            '--'
+                                                        ) : (
+                                                            <>
+                                                                <span className="block">
+                                                                    {formatPerpsPnl(closedPnl)}
+                                                                </span>
+                                                                <span className="mt-1 block">
+                                                                    {formatSignedPercent(closedPnlPercent)}
+                                                                </span>
+                                                            </>
+                                                        )}
                                                     </td>
                                                 </tr>
                                             );

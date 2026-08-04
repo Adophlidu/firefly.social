@@ -959,6 +959,9 @@ msgstr "Orb によるログインに失敗しました"
 msgid "Followed by {0} , {1}, and {2} others you follow"
 msgstr "あなたがフォローしている {0}、{1}、他 {2} 人にフォローされています"
 
+msgid "Net funding payments since the position was opened."
+msgstr "ポジションを建ててからの資金調達料の純支払額です。"
+
 msgid "Ensure the pair code matches"
 msgstr "ペアコードが一致していることを確認してください"
 
@@ -2031,6 +2034,9 @@ msgstr "この注文を変更するにはログインしてください"
 msgid "Market close"
 msgstr "成行決済"
 
+msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+msgstr "ポジションを決済した際に確定した損益のみを含みます。取引手数料は含まれません。"
+
 msgid "Corners Odd/Even"
 msgstr "コーナーキック 奇数/偶数"
 
@@ -2871,6 +2877,9 @@ msgstr "近日公開"
 
 msgid "Accounts Connected"
 msgstr "接続済みアカウント"
+
+msgid "Mark price is used to estimate unrealized PNL. Only trade prices are used for realized PNL."
+msgstr "マーク価格は未実現損益の推定に使用されます。実現損益には約定価格のみが使用されます。"
 
 msgid "No money laundering found."
 msgstr "マネーロンダリングは検出されませんでした。"
@@ -4246,6 +4255,9 @@ msgstr "両チームが兵舎を破壊"
 
 msgid "Failed to switch."
 msgstr "切り替えに失敗しました。"
+
+msgid "Fee"
+msgstr "手数料"
 
 #. placeholder {0}: Math.floor(span / MINUTE_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+minute%7D+other+%7B%23+minutes%7D%7D&pluralize_on=0
@@ -5949,6 +5961,9 @@ msgstr "予約投稿の作成に失敗しました。"
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly ウォレットを Lens アカウントマネージャーに設定し、Firefly の自動ログインを許可します。"
+
+msgid "For isolated positions, margin includes unrealized PNL."
+msgstr "分離マージンのポジションでは、証拠金に未実現損益が含まれます。"
 
 msgid "2nd Half Totals"
 msgstr "後半合計"

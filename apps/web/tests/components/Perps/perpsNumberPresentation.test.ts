@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPerpsMarketUsd } from '@/components/Perps/perpsNumberPresentation.js';
+import { formatPerpsMarginUsd, formatPerpsMarketUsd } from '@/components/Perps/perpsNumberPresentation.js';
 
 describe('formatPerpsMarketUsd', () => {
     it('compacts million and billion values while preserving the exact value', () => {
@@ -18,6 +18,26 @@ describe('formatPerpsMarketUsd', () => {
         expect(formatPerpsMarketUsd('999999')).toEqual({
             display: '$999,999',
             exact: '$999,999',
+        });
+    });
+});
+
+describe('formatPerpsMarginUsd', () => {
+    it('compacts large margin values while preserving cents in the exact value', () => {
+        expect(formatPerpsMarginUsd('66666666666.666')).toEqual({
+            display: '$66.67B',
+            exact: '$66,666,666,666.67',
+        });
+        expect(formatPerpsMarginUsd('1234.56')).toEqual({
+            display: '$1.23K',
+            exact: '$1,234.56',
+        });
+    });
+
+    it('keeps smaller margin values unabridged', () => {
+        expect(formatPerpsMarginUsd('999.99')).toEqual({
+            display: '$999.99',
+            exact: '$999.99',
         });
     });
 });

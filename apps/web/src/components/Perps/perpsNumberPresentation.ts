@@ -21,3 +21,9 @@ export function formatPerpsMarketUsd(value: BigNumber.Value | undefined) {
     const compact = formatPerpsCompactNumber(value, 1_000_000);
     return { display: compact ? `$${compact}` : exact, exact };
 }
+
+export function formatPerpsMarginUsd(value: BigNumber.Value | undefined) {
+    const exact = formatPerpsUsd(value);
+    const compact = formatPerpsCompactNumber(value);
+    return { display: compact ? `$${compact}` : exact, exact };
+}

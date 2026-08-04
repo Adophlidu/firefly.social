@@ -964,6 +964,9 @@ msgstr "No se pudo iniciar sesión en el perfil con orb"
 msgid "Followed by {0} , {1}, and {2} others you follow"
 msgstr "Seguido por {0}, {1} y {2} más que sigues"
 
+msgid "Net funding payments since the position was opened."
+msgstr "Pagos netos de financiación desde que se abrió la posición."
+
 msgid "Ensure the pair code matches"
 msgstr "Asegúrese de que el código de emparejamiento coincida"
 
@@ -2040,6 +2043,9 @@ msgstr "Inicia sesión para modificar esta orden"
 msgid "Market close"
 msgstr "Cierre de mercado"
 
+msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+msgstr "Solo incluye las ganancias o pérdidas realizadas al cerrar una posición. No incluye las comisiones de trading."
+
 msgid "Corners Odd/Even"
 msgstr "Córners par/impar"
 
@@ -2885,6 +2891,9 @@ msgstr "Próximos"
 
 msgid "Accounts Connected"
 msgstr "Cuentas Conectadas"
+
+msgid "Mark price is used to estimate unrealized PNL. Only trade prices are used for realized PNL."
+msgstr "El precio de marca se utiliza para estimar las pérdidas y ganancias no realizadas. Solo los precios de ejecución se utilizan para las pérdidas y ganancias realizadas."
 
 msgid "No money laundering found."
 msgstr "No se encontró lavado de dinero."
@@ -4267,6 +4276,9 @@ msgstr "Ambos equipos destruyen barracones"
 
 msgid "Failed to switch."
 msgstr "No se pudo cambiar."
+
+msgid "Fee"
+msgstr "Comisión"
 
 #. placeholder {0}: Math.floor(span / MINUTE_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+minute%7D+other+%7B%23+minutes%7D%7D&pluralize_on=0
@@ -5978,6 +5990,9 @@ msgstr "No se pudo crear la publicación programada."
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Asigna tu Firefly Wallet como administrador de tu cuenta de Lens para autorizar a Firefly el inicio de sesión automático."
+
+msgid "For isolated positions, margin includes unrealized PNL."
+msgstr "Para las posiciones aisladas, el margen incluye las pérdidas y ganancias no realizadas."
 
 msgid "2nd Half Totals"
 msgstr "Totales 2.ª parte"

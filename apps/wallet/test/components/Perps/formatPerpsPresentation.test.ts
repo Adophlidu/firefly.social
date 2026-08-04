@@ -3,21 +3,21 @@ import { describe, expect, it } from 'vitest';
 import {
     formatPerpsPnlUsdc,
     formatPerpsPriceUsd,
+    getPerpsClosedPnl,
     getPerpsFundingPaymentPresentation,
-    getPerpsNetClosedPnl,
 } from '@/components/Perps/formatPerpsPresentation.js';
 
-describe('getPerpsNetClosedPnl', () => {
-    it('uses the fee as the net loss for an opening fill', () => {
-        expect(getPerpsNetClosedPnl('0', '0.02').toFixed(2)).toBe('-0.02');
+describe('getPerpsClosedPnl', () => {
+    it.each(['Open Long', 'Open Short'])('omits pnl for an %s fill', (direction) => {
+        expect(getPerpsClosedPnl(direction, '0')).toBeNull();
     });
 
-    it('subtracts the fee from realized pnl for a closing fill', () => {
-        expect(getPerpsNetClosedPnl('0.03', '0.02').toFixed(2)).toBe('0.01');
+    it.each(['Close Long', 'Close Short'])('uses the reported pnl for a %s fill', (direction) => {
+        expect(getPerpsClosedPnl(direction, '0.03')?.toFixed(2)).toBe('0.03');
     });
 
-    it('includes a maker rebate in net closed pnl', () => {
-        expect(getPerpsNetClosedPnl('1', '-0.01').toFixed(2)).toBe('1.01');
+    it('retains zero pnl for a break-even closing fill', () => {
+        expect(getPerpsClosedPnl('Close Long', '0')?.toFixed(2)).toBe('0.00');
     });
 });
 

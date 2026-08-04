@@ -964,6 +964,9 @@ msgstr "Failed to login profile by orb"
 msgid "Followed by {0} , {1}, and {2} others you follow"
 msgstr "Followed by {0} , {1}, and {2} others you follow"
 
+msgid "Net funding payments since the position was opened."
+msgstr "Net funding payments since the position was opened."
+
 msgid "Ensure the pair code matches"
 msgstr "Ensure the pair code matches"
 
@@ -2040,6 +2043,9 @@ msgstr "Sign in to modify this order"
 msgid "Market close"
 msgstr "Market close"
 
+msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+msgstr "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+
 msgid "Corners Odd/Even"
 msgstr "Corners Odd/Even"
 
@@ -2885,6 +2891,9 @@ msgstr "Upcoming"
 
 msgid "Accounts Connected"
 msgstr "Accounts Connected"
+
+msgid "Mark price is used to estimate unrealized PNL. Only trade prices are used for realized PNL."
+msgstr "Mark price is used to estimate unrealized PNL. Only trade prices are used for realized PNL."
 
 msgid "No money laundering found."
 msgstr "No money laundering found."
@@ -4267,6 +4276,9 @@ msgstr "Both Teams Destroy Barracks"
 
 msgid "Failed to switch."
 msgstr "Failed to switch."
+
+msgid "Fee"
+msgstr "Fee"
 
 #. placeholder {0}: Math.floor(span / MINUTE_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+minute%7D+other+%7B%23+minutes%7D%7D&pluralize_on=0
@@ -5978,6 +5990,9 @@ msgstr "Failed to create schedule post."
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
+
+msgid "For isolated positions, margin includes unrealized PNL."
+msgstr "For isolated positions, margin includes unrealized PNL."
 
 msgid "2nd Half Totals"
 msgstr "2nd Half Totals"

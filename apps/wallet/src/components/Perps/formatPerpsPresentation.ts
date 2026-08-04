@@ -20,8 +20,9 @@ export function getPerpsFundingPaymentPresentation(value: PerpsNumericValue) {
     } as const;
 }
 
-export function getPerpsNetClosedPnl(closedPnl: PerpsNumericValue, fee: PerpsNumericValue) {
-    return new BigNumber(closedPnl?.toString() ?? '0').minus(fee?.toString() ?? '0');
+export function getPerpsClosedPnl(direction: string, closedPnl: PerpsNumericValue) {
+    if (direction !== 'Close Long' && direction !== 'Close Short') return null;
+    return new BigNumber(closedPnl?.toString() ?? '0');
 }
 
 export function formatPerpsPriceUsd(value: PerpsNumericValue, szDecimals: number) {

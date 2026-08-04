@@ -959,6 +959,9 @@ msgstr "Orb로 프로필 로그인에 실패했습니다"
 msgid "Followed by {0} , {1}, and {2} others you follow"
 msgstr "회원님이 팔로우하는 {0}, {1} 및 {2}명이 팔로우합니다"
 
+msgid "Net funding payments since the position was opened."
+msgstr "포지션을 개설한 이후의 순 펀딩 지급액입니다."
+
 msgid "Ensure the pair code matches"
 msgstr "페어 코드가 일치하는지 확인하세요"
 
@@ -2031,6 +2034,9 @@ msgstr "이 주문을 수정하려면 로그인하세요"
 msgid "Market close"
 msgstr "시장가 청산"
 
+msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
+msgstr "포지션을 종료할 때 확정된 손익만 포함합니다. 거래 수수료는 포함되지 않습니다."
+
 msgid "Corners Odd/Even"
 msgstr "코너킥 홀짝"
 
@@ -2871,6 +2877,9 @@ msgstr "예정"
 
 msgid "Accounts Connected"
 msgstr "연결된 계정"
+
+msgid "Mark price is used to estimate unrealized PNL. Only trade prices are used for realized PNL."
+msgstr "미실현 손익은 표시 가격을 기준으로 추정합니다. 실현 손익에는 체결 가격만 사용됩니다."
 
 msgid "No money laundering found."
 msgstr "자금 세탁이 발견되지 않았습니다."
@@ -4246,6 +4255,9 @@ msgstr "양 팀 막사 파괴"
 
 msgid "Failed to switch."
 msgstr "전환에 실패했습니다."
+
+msgid "Fee"
+msgstr "수수료"
 
 #. placeholder {0}: Math.floor(span / MINUTE_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+minute%7D+other+%7B%23+minutes%7D%7D&pluralize_on=0
@@ -5949,6 +5961,9 @@ msgstr "예약 게시물 생성에 실패했습니다."
 
 msgid "Assign your Firefly Wallet as your Lens account manager to authorize Firefly for auto login."
 msgstr "Firefly 지갑을 Lens 계정 관리자로 지정하여 Firefly 자동 로그인을 승인하세요."
+
+msgid "For isolated positions, margin includes unrealized PNL."
+msgstr "격리 포지션의 증거금에는 미실현 손익이 포함됩니다."
 
 msgid "2nd Half Totals"
 msgstr "후반 합계"
