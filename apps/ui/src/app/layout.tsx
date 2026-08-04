@@ -9,6 +9,7 @@ import { inter } from '#/fonts/inter.js';
 export const metadata: Metadata = {
     title: 'Firefly UI',
     description: 'Component catalog for the Firefly design system.',
+    icons: [{ rel: 'icon', url: '/favicon.ico' }],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
