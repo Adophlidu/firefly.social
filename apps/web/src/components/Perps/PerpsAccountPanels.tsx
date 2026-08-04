@@ -281,6 +281,10 @@ function MobileField({
     );
 }
 
+function MarginModeLabel({ type }: { type: 'cross' | 'isolated' }) {
+    return type === 'isolated' ? <Trans>(Isolated)</Trans> : <Trans>(Cross)</Trans>;
+}
+
 const MobileAccountCard = memo(function MobileAccountCard({
     id,
     header,
@@ -452,7 +456,12 @@ const MobilePositionCards = memo(function MobilePositionCards({
                                     />
                                     <MobileField
                                         label={<Trans>Margin</Trans>}
-                                        value={formatPerpsUsd(position.marginUsed)}
+                                        value={
+                                            <>
+                                                {formatPerpsUsd(position.marginUsed)}{' '}
+                                                <MarginModeLabel type={position.leverage.type} />
+                                            </>
+                                        }
                                     />
                                     <MobileField
                                         label={<Trans>Funding</Trans>}
@@ -1430,23 +1439,27 @@ function AuthenticatedPanels({
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <span className="block">{formatPerpsUsd(position.marginUsed)}</span>
-                                                    {position.leverage.type === 'isolated' ? (
-                                                        <button
-                                                            type="button"
-                                                            aria-label={t`Edit margin`}
-                                                            className="mt-1 flex size-4 items-center justify-center"
-                                                            onClick={() =>
-                                                                onIntent({ kind: 'add-margin', ...positionIntent })
-                                                            }
-                                                        >
-                                                            <EditIcon className="size-4" />
-                                                        </button>
-                                                    ) : (
-                                                        <span className="mt-1 block">
-                                                            <Trans>(Cross)</Trans>
+                                                    <div className="flex items-center gap-1">
+                                                        <span>
+                                                            {formatPerpsUsd(position.marginUsed)}{' '}
+                                                            <MarginModeLabel type={position.leverage.type} />
                                                         </span>
-                                                    )}
+                                                        {position.leverage.type === 'isolated' ? (
+                                                            <button
+                                                                type="button"
+                                                                aria-label={t`Edit margin`}
+                                                                className="flex size-4 shrink-0 items-center justify-center"
+                                                                onClick={() =>
+                                                                    onIntent({
+                                                                        kind: 'add-margin',
+                                                                        ...positionIntent,
+                                                                    })
+                                                                }
+                                                            >
+                                                                <EditIcon className="size-4" />
+                                                            </button>
+                                                        ) : null}
+                                                    </div>
                                                 </td>
                                                 <td
                                                     className={

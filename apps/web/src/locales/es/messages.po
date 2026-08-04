@@ -4094,6 +4094,9 @@ msgstr "Poseedores de {homeLabel}"
 msgid "No trade records"
 msgstr "No hay registros de operaciones"
 
+msgid "(Isolated)"
+msgstr "(Aislado)"
+
 msgid "Failed to login."
 msgstr "No se pudo iniciar sesión."
 
@@ -4468,6 +4471,9 @@ msgstr "Sin solicitudes"
 msgid "<0/> PnL(%)"
 msgstr "<0/> PnL(%)"
 
+msgid "Buy at {displayPrice}"
+msgstr "Comprar a {displayPrice}"
+
 msgid "OR"
 msgstr "O"
 
@@ -4552,6 +4558,9 @@ msgstr "¡Bienvenido de nuevo a Firefly!"
 
 msgid "Failed to download image."
 msgstr "No se pudo descargar la imagen."
+
+msgid "Sell at {displayPrice}"
+msgstr "Vender a {displayPrice}"
 
 #. js-lingui:icu=%7BriskyFactors%2C+plural%2C+one+%7B%23+Risky+item%7D+other+%7B%23+Risky+items%7D%7D&pluralize_on=riskyFactors
 msgid "# Risky item"

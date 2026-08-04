@@ -27,6 +27,10 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
+import {
+    getPerpsLeveragePositionLimit,
+    type PerpsMarginTier,
+} from '@/components/Perps/getPerpsLeveragePositionLimit.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
@@ -34,6 +38,7 @@ import { resolvePerpsOrderOutcome } from '@/components/Perps/resolvePerpsOrderOu
 import { resolvePerpsPriceInput } from '@/components/Perps/resolvePerpsPriceInput.js';
 import { usePerpsAccountValueStream } from '@/components/Perps/usePerpsAccountValueStream.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
+import { usePerpsOrderIntentState } from '@/components/Perps/usePerpsOrderIntentState.js';
 import { useTpSlField } from '@/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '@/components/ui/drawer.js';
 import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
@@ -50,6 +55,8 @@ interface Props {
     coin: string;
     direction: 'buy' | 'sell';
     orderType?: 'market' | 'limit';
+    initialLimitPrice?: string;
+    requestId?: string;
     favorite?: boolean;
 }
 
@@ -62,6 +69,8 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     coin,
     direction: initialDirection,
     orderType: initialOrderType = 'market',
+    initialLimitPrice,
+    requestId,
     favorite = false,
 }: Props) {
     const client = usePerpsClient();
@@ -77,28 +86,23 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const { isBlocked, isLoading: isGeoblockLoading } = useIsPerpsBlocked();
     const { activeAssetData, coinInfo, isMarketDataFresh, rawCoin } = usePerpsMarketData(coin, address ?? undefined);
     const coinDisplayName = toPerpsCoinDisplayName(rawCoin);
-    const [direction, setDirection] = useState(initialDirection);
     const [marginMode, setMarginMode] = useState<MarginMode>('isolated');
     const [leverage, setLeverage] = useState(() => getDefaultLeverage(coinInfo?.maxLeverage));
-    const [orderType, setOrderType] = useState(initialOrderType);
     const [sizeUnit, setSizeUnit] = useState<'USDC' | 'coin'>('USDC');
     const [showUnitMenu, setShowUnitMenu] = useState(false);
     const [sizeInput, setSizeInput] = useState('');
     const [sizePercentage, setSizePercentage] = useState(0);
-    const [limitPrice, setLimitPrice] = useState('');
+    const { direction, limitPrice, orderType, setDirection, setLimitPrice, setOrderType } = usePerpsOrderIntentState({
+        direction: initialDirection,
+        initialLimitPrice,
+        orderType: initialOrderType,
+        requestId,
+    });
     const [reduceOnly, setReduceOnly] = useState(false);
     const [hasTpSl, setHasTpSl] = useState(false);
     const [sheet, setSheet] = useState<Sheet>(null);
     const [isFavorite, setIsFavorite] = useState(favorite);
     const handleClose = () => navigate({ to: '/perps', replace: true });
-
-    useEffect(() => {
-        setDirection(initialDirection);
-    }, [initialDirection]);
-
-    useEffect(() => {
-        setOrderType(initialOrderType);
-    }, [initialOrderType]);
 
     useEffect(() => {
         setIsFavorite(favorite);
@@ -174,18 +178,6 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     ]);
     const hasAvailableBalance = available !== undefined && new BigNumber(available).gt(0);
     const hasInsufficientMargin = available !== undefined && marginRequired.gt(available);
-    const maxPositionAtCurrentLeverage = useMemo(() => {
-        const maxSize = activeAssetData?.maxTradeSzs?.[direction === 'buy' ? 0 : 1];
-        const value = new BigNumber(maxSize || '0').multipliedBy(markPrice || '0');
-        return value.isFinite() && value.gt(0)
-            ? formatPerpsUsdValue(value, {
-                  decimalPlaces: 0,
-                  minimumDecimalPlaces: 0,
-                  symbol: false,
-              })
-            : '--';
-    }, [activeAssetData?.maxTradeSzs, direction, markPrice]);
-
     useEffect(() => {
         if (!coinInfo) return;
         if (!activeAssetData) {
@@ -201,7 +193,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         if (!limitPrice || !validatePerpsPriceInput(limitPrice, coinInfo.szDecimals)) {
             setLimitPrice(canonicalizePerpsPrice(midPrice, coinInfo.szDecimals));
         }
-    }, [coinInfo, limitPrice, midPrice, orderType]);
+    }, [coinInfo, limitPrice, midPrice, orderType, setLimitPrice]);
 
     const settingMutation = useMutation({
         mutationFn: ({ mode, nextLeverage }: { mode: MarginMode; nextLeverage: number }) =>
@@ -682,7 +674,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 leverage={leverage}
                 maxLeverage={maxLeverage}
                 loading={settingMutation.isPending}
-                maxPosition={maxPositionAtCurrentLeverage}
+                marginTiers={coinInfo?.marginTable?.marginTiers}
                 rawCoin={rawCoin}
                 onConfirmMargin={(mode) => settingMutation.mutate({ mode, nextLeverage: leverage })}
                 onConfirmLeverage={(nextLeverage) => settingMutation.mutate({ mode: marginMode, nextLeverage })}
@@ -884,7 +876,7 @@ interface OrderControlDrawerProps {
     leverage: number;
     maxLeverage: number;
     loading: boolean;
-    maxPosition: string;
+    marginTiers?: PerpsMarginTier[];
     rawCoin: string;
     onConfirmMargin(value: MarginMode): void;
     onConfirmLeverage(value: number): void;
@@ -916,7 +908,7 @@ function OrderControlDrawer(props: OrderControlDrawerProps) {
                         max={props.maxLeverage}
                         coin={toPerpsCoinDisplayName(props.rawCoin)}
                         loading={props.loading}
-                        maxPosition={props.maxPosition}
+                        marginTiers={props.marginTiers}
                         onConfirm={props.onConfirmLeverage}
                     />
                 ) : null}
@@ -1010,19 +1002,27 @@ function LeverageContent({
     max,
     coin,
     loading,
-    maxPosition,
+    marginTiers,
     onConfirm,
 }: {
     current: number;
     max: number;
     coin: string;
     loading: boolean;
-    maxPosition: string;
+    marginTiers?: PerpsMarginTier[];
     onConfirm(value: number): void;
 }) {
     const [value, setValue] = useState(current);
     useEffect(() => setValue(Math.min(current, max)), [current, max]);
     const clamp = (next: number) => Math.min(max, Math.max(1, next));
+    const positionLimit = getPerpsLeveragePositionLimit(marginTiers, value);
+    const maxPosition = positionLimit
+        ? formatPerpsUsdValue(positionLimit, {
+              decimalPlaces: 0,
+              minimumDecimalPlaces: 0,
+              symbol: false,
+          })
+        : undefined;
     return (
         <div className="flex min-h-[325px] flex-col gap-4">
             <h2 className="pt-3 text-xl font-bold leading-6">
@@ -1044,9 +1044,11 @@ function LeverageContent({
                         Control the leverage used for {coin} positions. The maximum leverage is {max}x.
                     </Trans>
                 </li>
-                <li>
-                    <Trans>Maximum position at current leverage: {maxPosition} USDC.</Trans>
-                </li>
+                {maxPosition ? (
+                    <li>
+                        <Trans>Maximum position at current leverage: {maxPosition} USDC.</Trans>
+                    </li>
+                ) : null}
                 <li>
                     <Trans>Max position size decreases the higher your leverage.</Trans>
                 </li>

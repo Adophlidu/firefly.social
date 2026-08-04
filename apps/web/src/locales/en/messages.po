@@ -4094,6 +4094,9 @@ msgstr "{homeLabel} holders"
 msgid "No trade records"
 msgstr "No trade records"
 
+msgid "(Isolated)"
+msgstr "(Isolated)"
+
 msgid "Failed to login."
 msgstr "Failed to login."
 
@@ -4468,6 +4471,9 @@ msgstr "No asks"
 msgid "<0/> PnL(%)"
 msgstr "<0/> PnL(%)"
 
+msgid "Buy at {displayPrice}"
+msgstr "Buy at {displayPrice}"
+
 msgid "OR"
 msgstr "OR"
 
@@ -4552,6 +4558,9 @@ msgstr "Welcome back to Firefly!"
 
 msgid "Failed to download image."
 msgstr "Failed to download image."
+
+msgid "Sell at {displayPrice}"
+msgstr "Sell at {displayPrice}"
 
 #. js-lingui:icu=%7BriskyFactors%2C+plural%2C+one+%7B%23+Risky+item%7D+other+%7B%23+Risky+items%7D%7D&pluralize_on=riskyFactors
 msgid "# Risky item"

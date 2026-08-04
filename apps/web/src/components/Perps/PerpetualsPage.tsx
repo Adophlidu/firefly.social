@@ -20,6 +20,7 @@ import { useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
+import { createPerpsOrderBookIntent } from '@/components/Perps/orderBookIntent.js';
 import { PerpsAccountHeader } from '@/components/Perps/PerpsAccountHeader.js';
 import { PerpsAccountPanels } from '@/components/Perps/PerpsAccountPanels.js';
 import {
@@ -210,6 +211,18 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
             }),
         [handleWalletIntent, selectedCoin, selectedFavorite],
     );
+    const handleOrderBookPriceSelect = useCallback(
+        (limitPrice: string, side: 'ask' | 'bid') =>
+            void handleWalletIntent(
+                createPerpsOrderBookIntent({
+                    coin: selectedCoin,
+                    limitPrice,
+                    side,
+                    favorite: selectedFavorite,
+                }),
+            ),
+        [handleWalletIntent, selectedCoin, selectedFavorite],
+    );
 
     return (
         <div className={styles.shell}>
@@ -380,6 +393,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             priceDirection={change === undefined ? undefined : change >= 0 ? 'up' : 'down'}
                             onBuy={buyIntent}
                             onSell={sellIntent}
+                            onSelectPrice={handleOrderBookPriceSelect}
                         />
                     </div>
                 </div>

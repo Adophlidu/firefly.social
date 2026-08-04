@@ -28,6 +28,7 @@ interface Props {
     priceDirection?: 'up' | 'down';
     onBuy: () => void;
     onSell: () => void;
+    onSelectPrice(price: string, side: 'ask' | 'bid'): void;
 }
 
 interface SelectOption<T extends string | number> {
@@ -90,47 +91,57 @@ interface BookRowsProps {
     side: 'ask' | 'bid';
     unit: OrderBookUnit;
     szDecimals?: number;
+    onSelectPrice(price: string, side: 'ask' | 'bid'): void;
 }
 
-const BookRows = memo(function BookRows({ rows, side, unit, szDecimals }: BookRowsProps) {
+const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelectPrice }: BookRowsProps) {
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            {rows.map((level, index) => (
-                <div
-                    // The order book has fixed visual slots; prices update inside them as the market moves.
-                    key={`${side}-slot-${index}`}
-                    className="relative grid min-h-4 flex-1 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 text-xs font-medium tabular-nums leading-[14px]"
-                >
-                    <span
-                        aria-hidden
+            {rows.map((level, index) => {
+                const displayPrice = szDecimals === undefined ? level.px : formatPerpsPrice(level.px, szDecimals);
+                return (
+                    <button
+                        // The order book has fixed visual slots; prices update inside them as the market moves.
+                        key={`${side}-slot-${index}`}
+                        type="button"
+                        aria-label={side === 'ask' ? t`Buy at ${displayPrice}` : t`Sell at ${displayPrice}`}
                         className={classNames(
-                            'absolute inset-y-0 right-0 transition-[width] duration-75 ease-linear motion-reduce:transition-none',
-                            side === 'ask' ? 'bg-[#ffe6e4] dark:bg-[#502829]' : 'bg-[#dcf1d9] dark:bg-[#284129]',
+                            'relative grid min-h-4 flex-1 grid-cols-[minmax(0,0.9fr)_minmax(0,0.8fr)_minmax(0,1.1fr)] items-center gap-2 border-0 bg-transparent p-0 text-left text-xs font-medium tabular-nums leading-[14px] outline-none focus-visible:ring-2 focus-visible:ring-highlight',
+                            side === 'ask' ? 'hover:bg-fail/10' : 'hover:bg-success/10',
                         )}
-                        style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
-                    />
-                    <span
-                        className={classNames(
-                            'relative z-1 min-w-0 truncate',
-                            side === 'ask' ? 'text-fail' : 'text-success',
-                        )}
+                        onClick={() => onSelectPrice(level.px, side)}
                     >
-                        {szDecimals === undefined ? '--' : formatPerpsPrice(level.px, szDecimals)}
-                    </span>
-                    <span
-                        title={formatOrderBookExactValue(level.size, unit, szDecimals)}
-                        className="relative z-1 min-w-0 truncate text-right text-main"
-                    >
-                        {formatOrderBookValue(level.size, unit, szDecimals)}
-                    </span>
-                    <span
-                        title={formatOrderBookExactValue(level.total, unit, szDecimals)}
-                        className="relative z-1 min-w-0 truncate text-right text-main"
-                    >
-                        {formatOrderBookValue(level.total, unit, szDecimals)}
-                    </span>
-                </div>
-            ))}
+                        <span
+                            aria-hidden
+                            className={classNames(
+                                'absolute inset-y-0 right-0 transition-[width] duration-75 ease-linear motion-reduce:transition-none',
+                                side === 'ask' ? 'bg-[#ffe6e4] dark:bg-[#502829]' : 'bg-[#dcf1d9] dark:bg-[#284129]',
+                            )}
+                            style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
+                        />
+                        <span
+                            className={classNames(
+                                'relative z-1 min-w-0 truncate',
+                                side === 'ask' ? 'text-fail' : 'text-success',
+                            )}
+                        >
+                            {szDecimals === undefined ? '--' : displayPrice}
+                        </span>
+                        <span
+                            title={formatOrderBookExactValue(level.size, unit, szDecimals)}
+                            className="relative z-1 min-w-0 truncate text-right text-main"
+                        >
+                            {formatOrderBookValue(level.size, unit, szDecimals)}
+                        </span>
+                        <span
+                            title={formatOrderBookExactValue(level.total, unit, szDecimals)}
+                            className="relative z-1 min-w-0 truncate text-right text-main"
+                        >
+                            {formatOrderBookValue(level.total, unit, szDecimals)}
+                        </span>
+                    </button>
+                );
+            })}
         </div>
     );
 });
@@ -152,6 +163,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     priceDirection,
     onBuy,
     onSell,
+    onSelectPrice,
     retryAttempt,
     stepIndex,
     unit,
@@ -268,7 +280,13 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                 ) : null}
                 {!isLoading && !error ? (
                     <>
-                        <BookRows rows={presentation.asks} side="ask" unit={unit} szDecimals={szDecimals} />
+                        <BookRows
+                            rows={presentation.asks}
+                            side="ask"
+                            unit={unit}
+                            szDecimals={szDecimals}
+                            onSelectPrice={onSelectPrice}
+                        />
                         <div className="my-1 flex h-9 shrink-0 items-center justify-between bg-lightBg px-2 text-xs leading-[14px] text-main">
                             <span
                                 className={classNames('text-base font-bold tabular-nums', {
@@ -298,7 +316,13 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                                 </span>
                             </span>
                         </div>
-                        <BookRows rows={presentation.bids} side="bid" unit={unit} szDecimals={szDecimals} />
+                        <BookRows
+                            rows={presentation.bids}
+                            side="bid"
+                            unit={unit}
+                            szDecimals={szDecimals}
+                            onSelectPrice={onSelectPrice}
+                        />
                     </>
                 ) : null}
                 {!isLoading && !error && asks.length === 0 && bids.length === 0 ? (

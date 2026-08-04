@@ -21,9 +21,24 @@ describe('Perpetuals web-to-wallet intent contract', () => {
 
     it.each([
         { kind: 'place-order', coin: 'BTC-USDC', direction: 'buy', orderType: 'market', favorite: true },
-        { kind: 'place-order', coin: 'BTC-USDC', direction: 'sell', orderType: 'limit' },
+        {
+            kind: 'place-order',
+            coin: 'BTC-USDC',
+            direction: 'sell',
+            orderType: 'limit',
+            limitPrice: '65123.5',
+            requestId: 'order-book-click-1',
+        },
     ] satisfies PerpsIntent[])('round-trips an explicit $direction order intent', (intent) => {
         expect(roundTrip(intent)).toEqual({ ok: true, value: intent }); // ASSERTION (frozen)
+    });
+
+    it.each([
+        'kind=place-order&coin=BTC-USDC&direction=buy&orderType=limit&limitPrice=0',
+        'kind=place-order&coin=BTC-USDC&direction=buy&orderType=limit&limitPrice=invalid',
+        'kind=place-order&coin=BTC-USDC&direction=buy&orderType=market&limitPrice=65123.5',
+    ])('rejects an invalid limit-price intent: %s', (encodedIntent) => {
+        expect(decodePerpsIntent(encodedIntent)).toMatchObject({ ok: false }); // ASSERTION (frozen)
     });
 
     it.each(['add-margin', 'edit-tpsl', 'market-close', 'limit-close'] as const)(

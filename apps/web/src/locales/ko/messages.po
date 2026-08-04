@@ -4073,6 +4073,9 @@ msgstr "{homeLabel} 보유자"
 msgid "No trade records"
 msgstr "거래 기록 없음"
 
+msgid "(Isolated)"
+msgstr "(격리)"
+
 msgid "Failed to login."
 msgstr "로그인에 실패했습니다."
 
@@ -4445,6 +4448,9 @@ msgstr "매도 호가 없음"
 msgid "<0/> PnL(%)"
 msgstr "<0/> 손익(%)"
 
+msgid "Buy at {displayPrice}"
+msgstr "{displayPrice}에 매수"
+
 msgid "OR"
 msgstr "또는"
 
@@ -4529,6 +4535,9 @@ msgstr "Firefly에 다시 오신 것을 환영합니다!"
 
 msgid "Failed to download image."
 msgstr "이미지 다운로드에 실패했습니다."
+
+msgid "Sell at {displayPrice}"
+msgstr "{displayPrice}에 매도"
 
 #. js-lingui:icu=%7BriskyFactors%2C+plural%2C+one+%7B%23+Risky+item%7D+other+%7B%23+Risky+items%7D%7D&pluralize_on=riskyFactors
 msgid "# Risky item"

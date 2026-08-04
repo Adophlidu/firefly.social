@@ -4073,6 +4073,9 @@ msgstr "{homeLabel} 持有者"
 msgid "No trade records"
 msgstr "暂无交易记录"
 
+msgid "(Isolated)"
+msgstr "（逐仓）"
+
 msgid "Failed to login."
 msgstr "登录失败。"
 
@@ -4445,6 +4448,9 @@ msgstr "暂无卖单"
 msgid "<0/> PnL(%)"
 msgstr "<0/> 盈亏(%)"
 
+msgid "Buy at {displayPrice}"
+msgstr "以 {displayPrice} 买入"
+
 msgid "OR"
 msgstr "或"
 
@@ -4529,6 +4535,9 @@ msgstr "欢迎回到 Firefly！"
 
 msgid "Failed to download image."
 msgstr "图片下载失败。"
+
+msgid "Sell at {displayPrice}"
+msgstr "以 {displayPrice} 卖出"
 
 #. js-lingui:icu=%7BriskyFactors%2C+plural%2C+one+%7B%23+Risky+item%7D+other+%7B%23+Risky+items%7D%7D&pluralize_on=riskyFactors
 msgid "# Risky item"

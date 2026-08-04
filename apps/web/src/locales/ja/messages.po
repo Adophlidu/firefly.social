@@ -4073,6 +4073,9 @@ msgstr "{homeLabel} 保有者"
 msgid "No trade records"
 msgstr "取引記録がありません"
 
+msgid "(Isolated)"
+msgstr "(分離)"
+
 msgid "Failed to login."
 msgstr "ログインに失敗しました。"
 
@@ -4445,6 +4448,9 @@ msgstr "売り注文なし"
 msgid "<0/> PnL(%)"
 msgstr "<0/> 損益(%)"
 
+msgid "Buy at {displayPrice}"
+msgstr "{displayPrice} で買い"
+
 msgid "OR"
 msgstr "または"
 
@@ -4529,6 +4535,9 @@ msgstr "Firefly へようこそ！"
 
 msgid "Failed to download image."
 msgstr "画像のダウンロードに失敗しました。"
+
+msgid "Sell at {displayPrice}"
+msgstr "{displayPrice} で売り"
 
 #. js-lingui:icu=%7BriskyFactors%2C+plural%2C+one+%7B%23+Risky+item%7D+other+%7B%23+Risky+items%7D%7D&pluralize_on=riskyFactors
 msgid "# Risky item"

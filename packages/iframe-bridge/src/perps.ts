@@ -9,6 +9,8 @@ export type PerpsIntent =
           coin: string;
           direction: PerpsOrderDirection;
           orderType?: PerpsOrderType;
+          limitPrice?: string;
+          requestId?: string;
           favorite?: boolean;
       }
     | {
@@ -76,6 +78,8 @@ export function encodePerpsIntent(intent: PerpsIntent): string {
     if ('coin' in intent && intent.coin) params.set('coin', intent.coin);
     if ('direction' in intent) params.set('direction', intent.direction);
     if ('orderType' in intent && intent.orderType) params.set('orderType', intent.orderType);
+    if ('limitPrice' in intent && intent.limitPrice) params.set('limitPrice', intent.limitPrice);
+    if ('requestId' in intent && intent.requestId) params.set('requestId', intent.requestId);
     if ('favorite' in intent && intent.favorite !== undefined) params.set('favorite', String(intent.favorite));
     if ('positionId' in intent) params.set('positionId', intent.positionId);
     if ('orderId' in intent) params.set('orderId', intent.orderId);
@@ -94,12 +98,20 @@ export function decodePerpsIntent(value: string | URLSearchParams): PerpsDecodeR
     if (kind === 'place-order') {
         const direction = params.get('direction');
         const orderType = params.get('orderType');
+        const limitPrice = params.get('limitPrice');
+        const requestId = params.get('requestId');
         const favorite = params.get('favorite');
         if (!coin || (direction !== 'buy' && direction !== 'sell')) {
             return failure('invalid-intent', 'Order intents require a coin and direction.');
         }
         if (orderType && orderType !== 'market' && orderType !== 'limit') {
             return failure('invalid-intent', 'The order type is not supported.');
+        }
+        if (limitPrice !== null && (!Number.isFinite(Number(limitPrice)) || Number(limitPrice) <= 0)) {
+            return failure('invalid-intent', 'The limit price is invalid.');
+        }
+        if (limitPrice !== null && orderType !== 'limit') {
+            return failure('invalid-intent', 'A limit price requires a limit order.');
         }
         if (favorite && favorite !== 'true' && favorite !== 'false') {
             return failure('invalid-intent', 'The favorite state is invalid.');
@@ -111,6 +123,8 @@ export function decodePerpsIntent(value: string | URLSearchParams): PerpsDecodeR
                 coin,
                 direction,
                 ...(orderType ? { orderType: orderType as PerpsOrderType } : {}),
+                ...(limitPrice ? { limitPrice } : {}),
+                ...(requestId ? { requestId } : {}),
                 ...(favorite ? { favorite: favorite === 'true' } : {}),
             },
         };
