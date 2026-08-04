@@ -299,7 +299,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsMetric
                             label={<Trans>Oracle</Trans>}
                             value={metricValues.oracle}
-                            valueClassName="w-14"
+                            valueClassName="min-w-14"
                             helpLabel={t`About Oracle`}
                             description={<Trans>The external reference price reported to Hyperliquid.</Trans>}
                         />
@@ -308,7 +308,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                                 label={<Trans>24h Change</Trans>}
                                 value={metricValues.change}
                                 valueClassName={classNames(
-                                    'w-28',
+                                    'min-w-28',
                                     change === undefined ? 'text-main' : change >= 0 ? 'text-success' : 'text-fail',
                                 )}
                             />
@@ -316,13 +316,13 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <PerpsMetric
                             label={<Trans>24h Volume</Trans>}
                             value={metricValues.volume.display}
-                            valueClassName="w-24"
+                            valueClassName="min-w-24"
                             valueTitle={metricValues.volume.exact}
                         />
                         <PerpsMetric
                             label={<Trans>Open Interest</Trans>}
                             value={metricValues.interest.display}
-                            valueClassName="w-24"
+                            valueClassName="min-w-24"
                             valueTitle={metricValues.interest.exact}
                             helpLabel={t`About Open Interest`}
                             description={<Trans>The notional value of currently open contracts.</Trans>}

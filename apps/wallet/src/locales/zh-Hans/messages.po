@@ -437,6 +437,9 @@ msgstr "忘记 PIN 码？"
 msgid "Cancel All Orders"
 msgstr "取消所有订单"
 
+msgid "Switching to Unified Account…"
+msgstr "正在切换至统一账户…"
+
 msgid "Recent"
 msgstr "最近"
 
@@ -608,6 +611,9 @@ msgstr "至少收到"
 msgid "Unable to open this market."
 msgstr "无法打开该市场。"
 
+msgid "Unified Account required"
+msgstr "需要使用统一账户"
+
 msgid "Approved Failed"
 msgstr "授权失败"
 
@@ -637,6 +643,9 @@ msgstr "保证金金额超出支持范围。"
 
 msgid "Custom (0.5-100%)"
 msgstr "自定义 (0.5-100%)"
+
+msgid "Switch to Unified Account"
+msgstr "切换至统一账户"
 
 msgid "Upgrade your Firefly prediction account NOW to ensure your predictions continue seamlessly."
 msgstr "立即升级您的 Firefly 预测账户，确保您的预测活动无缝延续。"
@@ -949,6 +958,9 @@ msgstr "活动奖励"
 msgid "Submitting…"
 msgstr "提交中…"
 
+msgid "Check your connection and try again."
+msgstr "请检查网络连接后重试。"
+
 msgid "Sort closed positions"
 msgstr "排序已平仓位"
 
@@ -1097,6 +1109,9 @@ msgstr "错过了这一轮"
 msgid "Authentication"
 msgstr "身份验证"
 
+msgid "Add funds to continue"
+msgstr "充值后继续"
+
 msgid "Sent Failed"
 msgstr "发送失败"
 
@@ -1110,6 +1125,9 @@ msgstr "取消所有订单"
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "最低 ${0}"
+
+msgid "Unable to switch account mode. Please try again."
+msgstr "无法切换账户模式，请重试。"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "请输入您的新邮箱地址。我们将发送验证码以确认更改。更新后，PIN 码重置代码和安全验证将发送到这个新邮箱。"
@@ -1295,6 +1313,9 @@ msgstr "最低 $1.00"
 msgid "Cancel order"
 msgstr "取消订单"
 
+msgid "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
+msgstr "充值到账后，Firefly 会将此 Hyperliquid 账户切换为统一账户。"
+
 msgid "into your perps account"
 msgstr "到您的永续合约账户"
 
@@ -1433,8 +1454,14 @@ msgstr "卖出 {outcome}"
 msgid "Add to Position"
 msgstr "加仓"
 
+msgid "Unable to verify account mode"
+msgstr "无法验证账户模式"
+
 msgid "Reset PIN Code"
 msgstr "重置 PIN 码"
+
+msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
+msgstr "Firefly 合约仅支持统一账户。切换后，你的现货余额可能会用作合约交易的抵押品。"
 
 msgid "Close all"
 msgstr "全部平仓"
@@ -1524,6 +1551,9 @@ msgstr "将平仓 {0}/{1} 个仓位"
 
 msgid "Security & Privacy"
 msgstr "安全与隐私"
+
+msgid "Checking account mode…"
+msgstr "正在检查账户模式…"
 
 msgid "Approve"
 msgstr "授权"

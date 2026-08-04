@@ -437,6 +437,9 @@ msgstr "¿Olvidó su PIN?"
 msgid "Cancel All Orders"
 msgstr "Cancelar todas las órdenes"
 
+msgid "Switching to Unified Account…"
+msgstr "Cambiando a Cuenta unificada…"
+
 msgid "Recent"
 msgstr "Recientes"
 
@@ -608,6 +611,9 @@ msgstr "Recibir al menos"
 msgid "Unable to open this market."
 msgstr "No se puede abrir este mercado."
 
+msgid "Unified Account required"
+msgstr "Se requiere una Cuenta unificada"
+
 msgid "Approved Failed"
 msgstr "Error al aprobar"
 
@@ -637,6 +643,9 @@ msgstr "La cantidad de margen está fuera del rango admitido."
 
 msgid "Custom (0.5-100%)"
 msgstr "Personalizado (0.5-100%)"
+
+msgid "Switch to Unified Account"
+msgstr "Cambiar a Cuenta unificada"
 
 msgid "Upgrade your Firefly prediction account NOW to ensure your predictions continue seamlessly."
 msgstr "Actualice su cuenta de predicciones de Firefly AHORA para asegurar que sus predicciones continúen sin interrupciones."
@@ -949,6 +958,9 @@ msgstr "Recompensas por actividad"
 msgid "Submitting…"
 msgstr "Enviando…"
 
+msgid "Check your connection and try again."
+msgstr "Comprueba tu conexión e inténtalo de nuevo."
+
 msgid "Sort closed positions"
 msgstr "Ordenar posiciones cerradas"
 
@@ -1097,6 +1109,9 @@ msgstr "Se perdió esta ronda"
 msgid "Authentication"
 msgstr "Autenticación"
 
+msgid "Add funds to continue"
+msgstr "Añade fondos para continuar"
+
 msgid "Sent Failed"
 msgstr "Error al enviar"
 
@@ -1110,6 +1125,9 @@ msgstr "Cancelar todas las órdenes"
 #. placeholder {0}: minCheckoutUsd.toFixed(2)
 msgid "Minimum ${0}"
 msgstr "Mínimo ${0}"
+
+msgid "Unable to switch account mode. Please try again."
+msgstr "No se pudo cambiar el modo de cuenta. Inténtalo de nuevo."
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "Ingrese su nueva dirección de correo. Le enviaremos un código de verificación para confirmar el cambio. Una vez actualizado, los códigos de restablecimiento de PIN y las verificaciones de seguridad se enviarán a este nuevo correo."
@@ -1295,6 +1313,9 @@ msgstr "Mínimo $1.00"
 msgid "Cancel order"
 msgstr "Cancelar orden"
 
+msgid "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
+msgstr "Firefly cambiará esta cuenta de Hyperliquid a Cuenta unificada cuando tu depósito esté disponible."
+
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
 
@@ -1433,8 +1454,14 @@ msgstr "Vender {outcome}"
 msgid "Add to Position"
 msgstr "Añadir a la posición"
 
+msgid "Unable to verify account mode"
+msgstr "No se pudo verificar el modo de cuenta"
+
 msgid "Reset PIN Code"
 msgstr "Restablecer PIN"
+
+msgid "Firefly Perpetuals only supports Unified Account. After switching, your spot balances may be used as collateral for perpetuals trading."
+msgstr "Firefly Perpetuals solo admite la Cuenta unificada. Después del cambio, tus saldos spot podrán utilizarse como garantía para operar con perpetuos."
 
 msgid "Close all"
 msgstr "Cerrar todo"
@@ -1524,6 +1551,9 @@ msgstr "{0} de {1} posiciones serán cerradas"
 
 msgid "Security & Privacy"
 msgstr "Seguridad y privacidad"
+
+msgid "Checking account mode…"
+msgstr "Comprobando el modo de cuenta…"
 
 msgid "Approve"
 msgstr "Aprobar"
