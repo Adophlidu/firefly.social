@@ -1,6 +1,6 @@
 import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '@/config.js';
 import { getBreadcrumbsForReport } from '@/core/breadcrumbs.js';
-import { resolveTraceContext } from '@/core/traceContext.js';
+import { resolveTraceContextSync } from '@/core/traceContext.js';
 import { normalizeError } from '@/helpers/normalizeError.js';
 import type { ExceptionServerPayload } from '@/types.js';
 
@@ -30,8 +30,8 @@ export async function reportExceptionServer(
         const base = cfg.baseUrl.replace(/\/$/, '');
         const url = `${base}/api/exceptions`;
 
-        // OTel trace correlation (async: callback first, then zero-config OTel fallback).
-        const trace = await resolveTraceContext();
+        // OTel trace correlation (sync callback — getTraceContext in config).
+        const trace = resolveTraceContextSync();
         const traceId = payload.trace_id ?? trace.traceId;
         const spanId = payload.span_id ?? trace.spanId;
         const breadcrumbs = payload.breadcrumbs ?? getBreadcrumbsForReport();

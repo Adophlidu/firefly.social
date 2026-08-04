@@ -1,4 +1,5 @@
 import { isChunkLoadError } from '@/helpers/classifyError.js';
+import { isPageTearingDown } from '@/helpers/pageLifecycle.js';
 
 /**
  * Per-tab, survives-reload guard key. sessionStorage is scoped to the tab and
@@ -48,10 +49,23 @@ export function clearChunkReloadGuard(): void {
 }
 
 /**
+ * True when a chunk-error reload was already attempted this cycle (guard set).
+ * Exposed so reports can be tagged with `reloadAttempted` for triage:
+ * `reloadAttempted:1` + still failing = the reload didn't recover it (likely
+ * post-deploy skew — stale client); `reloadAttempted:0` = first failure.
+ */
+export function hasReloadedForChunkError(): boolean {
+    return hasReloadGuard();
+}
+
+/**
  * Recovers from a transient ChunkLoadError by reloading the page exactly once
  * per failure cycle.
  *
  * - Returns false (does nothing) off the server or for non-chunk errors.
+ * - Returns false when the page is tearing down (navigation/close/background) —
+ *   the failure there is an aborted fetch, not an outage; reloading would fight
+ *   the navigation and can loop. Idle crashes (page still up) still reload once.
  * - Returns false if a reload was already attempted (guard set) — the caller
  *   should render a minimal, indexable fallback instead of reloading again.
  * - Otherwise persists the guard and reloads, returning true. If persisting the
@@ -60,6 +74,11 @@ export function clearChunkReloadGuard(): void {
 export function reloadOnceForChunkError(error: Error | string): boolean {
     if (typeof window === 'undefined') return false;
     if (!isChunkLoadError(error)) return false;
+
+    // Skip during teardown: the chunk fetch was aborted by navigation/close,
+    // not a real outage. Single chokepoint covering global handlers + every
+    // error boundary with zero call-site edits.
+    if (isPageTearingDown()) return false;
 
     // A reload was already attempted this cycle: don't loop. Let the caller
     // fall through to a fallback render.

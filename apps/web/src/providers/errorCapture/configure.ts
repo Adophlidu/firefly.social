@@ -18,6 +18,12 @@ export function configureErrorCapture(): void {
     configureExceptionTracker({
         enabled: IS_PRODUCTION,
         reportResourceLoadErrors: false,
+        // Static <script>/<link> chunk failures (post-deploy skew / aborted nav
+        // fetches) surface as capture-phase `error` events, which
+        // reportResourceLoadErrors:false leaves silent. Report *only* Next
+        // chunk/css assets as CHUNK_LOAD_ERROR (+ one-shot reload) and keep the
+        // rest (IMG/etc.) silent.
+        reportChunkResourceErrors: true,
         // Correlate each report with its active OTel span (sync — sendBeacon can't await).
         getTraceContext,
         // Breadcrumbs: record what the user did immediately before an error.

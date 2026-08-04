@@ -58,6 +58,16 @@ export interface ExceptionTrackerConfig {
      */
     reportResourceLoadErrors?: boolean;
     /**
+     * When `true`, reports *only* Next.js chunk/css asset load failures (from
+     * static `<script>`/`<link>`) as `CHUNK_LOAD_ERROR` and attempts a one-shot
+     * reload, leaving all other resource failures (IMG/etc.) silent. Closes the
+     * gap left by `reportResourceLoadErrors: false` (which disables the listener
+     * entirely) without re-introducing noisy full resource reporting.
+     * Defaults to `false` when omitted (backward compatible). Wallet/SDK don't
+     * set it, so they are unaffected.
+     */
+    reportChunkResourceErrors?: boolean;
+    /**
      * Sync resolver returning the active OTel span's `{ traceId, spanId }`.
      * Lets an exception report link to its upstream fetch/render spans.
      * `undefined` when no span is active. See `resolveTraceContextSync()`.

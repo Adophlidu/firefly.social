@@ -17,6 +17,49 @@ export function isChunkLoadError(error: Error | string): boolean {
 }
 
 /**
+ * Parsed asset + version from a chunk-load error message. `undefined` keys when
+ * nothing could be parsed. Used for triage tags so analysts can bucket residual
+ * failures (e.g. a `chunkVersion` that mismatches the current deploy = skew).
+ */
+export interface ChunkAsset {
+    /** Failing chunk path without query string, e.g. `/_next/static/chunks/x.js`. */
+    chunkAsset?: string;
+    /** Deployment/version suffix, e.g. the `dpl_xxx` from `?dpl=dpl_xxx`. */
+    chunkVersion?: string;
+}
+
+/**
+ * Extracts the failing chunk asset path and the deployment/version suffix from a
+ * chunk-load error message. Bundler-agnostic:
+ *
+ * - Turbopack (Next 16): "Failed to load chunk /_next/static/chunks/x.js?dpl=dpl_x from module 123"
+ * - Webpack: "Loading chunk 123 failed. (/static/chunks/123.[hash].js)"
+ *
+ * Returns `{}` when nothing matches.
+ */
+export function extractChunkAsset(error: Error | string): ChunkAsset {
+    const message = typeof error === 'string' ? error : error.message;
+    const result: ChunkAsset = {};
+
+    // Asset path: a path-like token under /static or /_next/static, stopping at
+    // the query string (`?`), fragment (`#`), closing paren, quote, or whitespace.
+    const assetMatch = message.match(/(\/(?:_next\/)?static\/[^\s'"?#)]+)/);
+    if (assetMatch) {
+        result.chunkAsset = assetMatch[1];
+    }
+
+    // Version: the `dpl` deployment id Next bakes onto chunk URLs
+    // (`deploymentId: process.env.VERCEL_DEPLOYMENT_ID`). Stop at the next
+    // delimiter (`&`, `#`, `)`, quote, whitespace).
+    const versionMatch = message.match(/[?&]dpl=([^&#\s)'"]+)/);
+    if (versionMatch) {
+        result.chunkVersion = versionMatch[1];
+    }
+
+    return result;
+}
+
+/**
  * Detects if error is a network connectivity issue
  */
 function isNetworkError(error: Error | string): boolean {

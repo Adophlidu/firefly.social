@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/wallet
 
-Total packages: 2141
-Packages with multiple versions: 267
+Total packages: 2143
+Packages with multiple versions: 308
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -15,15 +15,15 @@ Packages with Multiple Versions
  @atproto/syntax@0.4.3,0.5.4
  @babel/code-frame@7.27.1,7.29.7
  @babel/generator@7.29.7,7.29.8,8.0.0-rc.3
- @babel/helper-string-parser@7.29.7,8.0.0-rc.6
- @babel/helper-validator-identifier@7.29.7,8.0.0-rc.3
- @babel/parser@7.29.7,7.29.8,8.0.0-rc.3
+ @babel/helper-string-parser@7.29.7,8.0.0
+ @babel/helper-validator-identifier@7.29.7,8.0.0-rc.3,8.0.4
+ @babel/parser@7.29.7,7.29.8,8.0.0-rc.3,8.0.4
  @babel/plugin-transform-regenerator@7.29.7,7.29.8
  @babel/traverse@7.29.7,7.29.8
- @babel/types@7.29.7,7.29.8,8.0.0-rc.3
- @emnapi/core@1.10.0,1.11.3
- @emnapi/runtime@1.10.0,1.11.3
- @emnapi/wasi-threads@1.2.1,1.2.3
+ @babel/types@7.29.7,7.29.8,8.0.0-rc.3,8.0.4
+ @emnapi/core@1.10.0,1.11.3,2.0.0-alpha.3
+ @emnapi/runtime@1.10.0,1.11.3,2.0.0-alpha.3
+ @emnapi/wasi-threads@1.2.1,1.2.3,2.0.1
  @esbuild/aix-ppc64@0.25.12,0.27.3,0.27.7,0.28.1
  @esbuild/android-arm@0.25.12,0.27.3,0.27.7,0.28.1
  @esbuild/android-arm64@0.25.12,0.27.3,0.27.7,0.28.1
@@ -51,9 +51,35 @@ Packages with Multiple Versions
  @esbuild/win32-ia32@0.25.12,0.27.3,0.27.7,0.28.1
  @esbuild/win32-x64@0.25.12,0.27.3,0.27.7,0.28.1
  @eslint-community/eslint-utils@4.10.1,4.9.1
+ @img/sharp-darwin-arm64@0.34.5,0.35.3
+ @img/sharp-darwin-x64@0.34.5,0.35.3
+ @img/sharp-libvips-darwin-arm64@1.2.4,1.3.2
+ @img/sharp-libvips-darwin-x64@1.2.4,1.3.2
+ @img/sharp-libvips-linux-arm@1.2.4,1.3.2
+ @img/sharp-libvips-linux-arm64@1.2.4,1.3.2
+ @img/sharp-libvips-linux-ppc64@1.2.4,1.3.2
+ @img/sharp-libvips-linux-riscv64@1.2.4,1.3.2
+ @img/sharp-libvips-linux-s390x@1.2.4,1.3.2
+ @img/sharp-libvips-linux-x64@1.2.4,1.3.2
+ @img/sharp-libvips-linuxmusl-arm64@1.2.4,1.3.2
+ @img/sharp-libvips-linuxmusl-x64@1.2.4,1.3.2
+ @img/sharp-linux-arm@0.34.5,0.35.3
+ @img/sharp-linux-arm64@0.34.5,0.35.3
+ @img/sharp-linux-ppc64@0.34.5,0.35.3
+ @img/sharp-linux-riscv64@0.34.5,0.35.3
+ @img/sharp-linux-s390x@0.34.5,0.35.3
+ @img/sharp-linux-x64@0.34.5,0.35.3
+ @img/sharp-linuxmusl-arm64@0.34.5,0.35.3
+ @img/sharp-linuxmusl-x64@0.34.5,0.35.3
+ @img/sharp-wasm32@0.34.5,0.35.3
+ @img/sharp-win32-arm64@0.34.5,0.35.3
+ @img/sharp-win32-ia32@0.34.5,0.35.3
+ @img/sharp-win32-x64@0.34.5,0.35.3
  @jridgewell/trace-mapping@0.3.31,0.3.9
  @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.2
+*@next/eslint-plugin-next@16.2.12,16.3.0
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
+ @oxc-project/types@0.127.0,0.142.0
  @radix-ui/primitive@1.1.4,1.1.7
  @radix-ui/react-compose-refs@1.1.3,1.1.5
  @radix-ui/react-context@1.1.4,1.2.2
@@ -70,7 +96,22 @@ Packages with Multiple Versions
  @radix-ui/react-use-controllable-state@1.2.3,1.2.6
  @radix-ui/react-use-effect-event@0.0.3,0.0.5
  @radix-ui/react-use-layout-effect@1.1.2,1.1.4
- @rolldown/pluginutils@1.0.0-rc.17,1.0.0-rc.3
+ @rolldown/binding-android-arm64@1.0.0-rc.17,1.2.1
+ @rolldown/binding-darwin-arm64@1.0.0-rc.17,1.2.1
+ @rolldown/binding-darwin-x64@1.0.0-rc.17,1.2.1
+ @rolldown/binding-freebsd-x64@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-arm64-gnu@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-arm64-musl@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-ppc64-gnu@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-s390x-gnu@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-x64-gnu@1.0.0-rc.17,1.2.1
+ @rolldown/binding-linux-x64-musl@1.0.0-rc.17,1.2.1
+ @rolldown/binding-openharmony-arm64@1.0.0-rc.17,1.2.1
+ @rolldown/binding-wasm32-wasi@1.0.0-rc.17,1.2.1
+ @rolldown/binding-win32-arm64-msvc@1.0.0-rc.17,1.2.1
+ @rolldown/binding-win32-x64-msvc@1.0.0-rc.17,1.2.1
+ @rolldown/pluginutils@1.0.0-rc.17,1.0.0-rc.3,1.0.1
  @smithy/fetch-http-handler@3.2.9,4.1.3
  @smithy/is-array-buffer@2.2.0,3.0.0
  @smithy/util-buffer-from@2.2.0,3.0.0
@@ -120,18 +161,17 @@ Packages with Multiple Versions
  @tybys/wasm-util@0.10.2,0.10.3
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
-*@typescript-eslint/eslint-plugin@8.61.1,8.65.0
-*@typescript-eslint/parser@8.61.1,8.65.0
- @typescript-eslint/project-service@8.61.1,8.65.0
- @typescript-eslint/scope-manager@8.61.1,8.65.0
- @typescript-eslint/tsconfig-utils@8.61.1,8.65.0
- @typescript-eslint/type-utils@8.61.1,8.65.0
- @typescript-eslint/types@8.61.1,8.65.0
- @typescript-eslint/typescript-estree@8.61.1,8.65.0
- @typescript-eslint/utils@8.61.1,8.65.0
- @typescript-eslint/visitor-keys@8.61.1,8.65.0
+*@typescript-eslint/eslint-plugin@8.61.0,8.65.0
+*@typescript-eslint/parser@8.61.0,8.65.0
+ @typescript-eslint/project-service@8.61.0,8.65.0
+ @typescript-eslint/scope-manager@8.61.0,8.65.0
+ @typescript-eslint/tsconfig-utils@8.61.0,8.65.0
+ @typescript-eslint/type-utils@8.61.0,8.65.0
+ @typescript-eslint/types@8.61.0,8.65.0
+ @typescript-eslint/typescript-estree@8.61.0,8.65.0
+ @typescript-eslint/utils@8.61.0,8.65.0
+ @typescript-eslint/visitor-keys@8.61.0,8.65.0
  @upstash/redis@1.25.1,1.38.1
- @wagmi/connectors@8.0.15,8.0.26
  @wallet-standard/base@1.1.0,1.1.1
  @wallet-standard/features@1.1.0,1.1.1
  @walletconnect/types@2.23.7,2.23.9
@@ -146,7 +186,6 @@ Packages with Multiple Versions
  balanced-match@1.0.2,4.0.4
  base-x@3.0.11,4.0.1,5.0.1
  base64-js@0.0.8,1.5.1
- baseline-browser-mapping@2.10.37,2.11.10
  bn.js@4.12.3,5.2.3
  boolbase@1.0.0,2.0.0
  brace-expansion@1.1.18,2.1.1,5.0.6,5.0.9
@@ -154,7 +193,6 @@ Packages with Multiple Versions
 *buffer@5.6.0,5.7.1,6.0.3
  cac@6.7.14,7.0.0
  camelcase@5.3.1,6.3.0
- caniuse-lite@1.0.30001799,1.0.30001806
  chalk@4.1.2,5.6.2
  chokidar@3.5.1,3.6.0,5.0.0
  ci-info@2.0.0,3.9.0,4.4.0
@@ -184,6 +222,7 @@ Packages with Multiple Versions
  es-module-lexer@1.7.0,2.1.0,2.3.1
  esbuild@0.25.12,0.27.3,0.27.7,0.28.1
  escape-string-regexp@1.0.5,4.0.0,5.0.0
+*eslint-config-next@16.2.12,16.3.0
 *eslint-plugin-react-hooks@5.2.0,7.1.1
  eslint-scope@5.1.1,8.4.0
  eslint-visitor-keys@3.4.3,4.2.1,5.0.1
@@ -223,7 +262,6 @@ Packages with Multiple Versions
  mime-types@2.1.35,3.0.2
  minimatch@10.2.5,10.2.6,3.1.5,5.1.9
  ms@2.0.0,2.1.3
- nanoid@3.3.12,3.3.16
  neverthrow@6.2.2,8.2.0
  nth-check@2.1.1,3.0.1
  object-hash@2.2.0,3.0.0
@@ -235,7 +273,7 @@ Packages with Multiple Versions
  p-locate@4.1.0,5.0.0
  pako@0.2.9,1.0.11,2.1.0
  picomatch@4.0.4,4.0.5
-*postcss@8.4.31,8.5.15,8.5.25
+*postcss@8.5.15,8.5.23,8.5.25
  pretty-format@27.5.1,29.7.0,3.8.0
 *punycode@1.4.1,2.3.1
  react-is@16.13.1,17.0.2,18.3.1
@@ -244,8 +282,10 @@ Packages with Multiple Versions
  readdirp@3.5.0,3.6.0,5.0.0
  real-require@0.2.0,1.0.0
  resolve@1.22.12,2.0.0-next.7
+ rolldown@1.0.0-rc.17,1.2.1
  safe-buffer@5.1.2,5.2.1
  semver@6.3.1,7.7.2,7.8.4,7.8.5
+ sharp@0.34.5,0.35.3
  source-map@0.5.6,0.5.7,0.6.1,0.7.6
  srvx@0.10.1,0.11.16,0.11.22
  statuses@1.5.0,2.0.2
@@ -261,7 +301,8 @@ Packages with Multiple Versions
  tslib@1.14.1,2.8.1
  twemoji-parser@11.0.2,14.0.0
  type-fest@0.7.1,4.41.0
-*typescript@5.9.3,7.0.1-rc
+*typescript@6.0.3,7.0.1-rc
+ typescript-eslint@8.61.0,8.65.0
  undici-types@6.21.0,7.29.0
  unist-util-is@2.1.3,6.0.1
  unist-util-visit-parents@2.0.1,6.0.2
@@ -554,30 +595,8 @@ Packages with Single Version
  @humanwhocodes/module-importer@1.0.1
  @humanwhocodes/retry@0.4.3
  @img/colour@1.1.0
- @img/sharp-darwin-arm64@0.34.5
- @img/sharp-darwin-x64@0.34.5
- @img/sharp-libvips-darwin-arm64@1.2.4
- @img/sharp-libvips-darwin-x64@1.2.4
- @img/sharp-libvips-linux-arm@1.2.4
- @img/sharp-libvips-linux-arm64@1.2.4
- @img/sharp-libvips-linux-ppc64@1.2.4
- @img/sharp-libvips-linux-riscv64@1.2.4
- @img/sharp-libvips-linux-s390x@1.2.4
- @img/sharp-libvips-linux-x64@1.2.4
- @img/sharp-libvips-linuxmusl-arm64@1.2.4
- @img/sharp-libvips-linuxmusl-x64@1.2.4
- @img/sharp-linux-arm@0.34.5
- @img/sharp-linux-arm64@0.34.5
- @img/sharp-linux-ppc64@0.34.5
- @img/sharp-linux-riscv64@0.34.5
- @img/sharp-linux-s390x@0.34.5
- @img/sharp-linux-x64@0.34.5
- @img/sharp-linuxmusl-arm64@0.34.5
- @img/sharp-linuxmusl-x64@0.34.5
- @img/sharp-wasm32@0.34.5
- @img/sharp-win32-arm64@0.34.5
- @img/sharp-win32-ia32@0.34.5
- @img/sharp-win32-x64@0.34.5
+ @img/sharp-freebsd-wasm32@0.35.3
+ @img/sharp-webcontainers-wasm32@0.35.3
  @internationalized/date@3.12.2
  @internationalized/number@3.6.7
  @internationalized/string@3.2.9
@@ -669,18 +688,17 @@ Packages with Single Version
  @napi-rs/magic-string-win32-arm64-msvc@0.3.4
  @napi-rs/magic-string-win32-ia32-msvc@0.3.4
  @napi-rs/magic-string-win32-x64-msvc@0.3.4
- @next/bundle-analyzer@16.2.12
- @next/env@16.2.12
-*@next/eslint-plugin-next@16.2.12
- @next/swc-darwin-arm64@16.2.12
- @next/swc-darwin-x64@16.2.12
- @next/swc-linux-arm64-gnu@16.2.12
- @next/swc-linux-arm64-musl@16.2.12
- @next/swc-linux-x64-gnu@16.2.12
- @next/swc-linux-x64-musl@16.2.12
- @next/swc-win32-arm64-msvc@16.2.12
- @next/swc-win32-x64-msvc@16.2.12
- @next/third-parties@16.2.12
+ @next/bundle-analyzer@16.3.0
+ @next/env@16.3.0
+ @next/swc-darwin-arm64@16.3.0
+ @next/swc-darwin-x64@16.3.0
+ @next/swc-linux-arm64-gnu@16.3.0
+ @next/swc-linux-arm64-musl@16.3.0
+ @next/swc-linux-x64-gnu@16.3.0
+ @next/swc-linux-x64-musl@16.3.0
+ @next/swc-win32-arm64-msvc@16.3.0
+ @next/swc-win32-x64-msvc@16.3.0
+ @next/third-parties@16.3.0
 *@nktkas/hyperliquid@0.32.2
  @nktkas/rews@2.1.2
  @noble/ciphers@1.3.0
@@ -723,7 +741,6 @@ Packages with Single Version
  @oxc-minify/binding-win32-arm64-msvc@0.110.0
  @oxc-minify/binding-win32-ia32-msvc@0.110.0
  @oxc-minify/binding-win32-x64-msvc@0.110.0
- @oxc-project/types@0.127.0
  @oxc-resolver/binding-android-arm-eabi@11.20.0
  @oxc-resolver/binding-android-arm64@11.20.0
  @oxc-resolver/binding-darwin-arm64@11.20.0
@@ -828,21 +845,6 @@ Packages with Single Version
  @reown/appkit-ui@1.8.23
  @reown/appkit-utils@1.8.23
  @reown/appkit-wallet@1.8.23
- @rolldown/binding-android-arm64@1.0.0-rc.17
- @rolldown/binding-darwin-arm64@1.0.0-rc.17
- @rolldown/binding-darwin-x64@1.0.0-rc.17
- @rolldown/binding-freebsd-x64@1.0.0-rc.17
- @rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.17
- @rolldown/binding-linux-arm64-gnu@1.0.0-rc.17
- @rolldown/binding-linux-arm64-musl@1.0.0-rc.17
- @rolldown/binding-linux-ppc64-gnu@1.0.0-rc.17
- @rolldown/binding-linux-s390x-gnu@1.0.0-rc.17
- @rolldown/binding-linux-x64-gnu@1.0.0-rc.17
- @rolldown/binding-linux-x64-musl@1.0.0-rc.17
- @rolldown/binding-openharmony-arm64@1.0.0-rc.17
- @rolldown/binding-wasm32-wasi@1.0.0-rc.17
- @rolldown/binding-win32-arm64-msvc@1.0.0-rc.17
- @rolldown/binding-win32-x64-msvc@1.0.0-rc.17
  @rollup/plugin-commonjs@25.0.8
  @rollup/plugin-inject@5.0.5
  @rollup/plugin-node-resolve@15.3.1
@@ -1109,7 +1111,7 @@ Packages with Single Version
  @typescript/typescript-sunos-x64@7.0.1-rc
  @typescript/typescript-win32-arm64@7.0.1-rc
  @typescript/typescript-win32-x64@7.0.1-rc
- @typescript/typescript6@6.0.1
+ @typescript/typescript6@6.0.2
  @ungap/structured-clone@1.3.1
  @unrs/resolver-binding-android-arm-eabi@1.12.2
  @unrs/resolver-binding-android-arm64@1.12.2
@@ -1147,6 +1149,7 @@ Packages with Single Version
  @vitest/snapshot@3.2.7
  @vitest/spy@3.2.7
  @vitest/utils@3.2.7
+ @wagmi/connectors@8.0.26
 *@wagmi/core@3.6.4
  @wallet-standard/app@1.1.0
  @wallet-standard/wallet@1.1.0
@@ -1218,7 +1221,7 @@ Packages with Single Version
  asn1.js@4.10.1
  assert@2.1.0
  assertion-error@2.0.1
- ast-kit@3.0.0-beta.1
+ ast-kit@3.0.0
  ast-types-flow@0.0.8
  async-function@1.0.0
  asynckit@0.4.0
@@ -1238,6 +1241,7 @@ Packages with Single Version
  babel-plugin-syntax-hermes-parser@0.36.0
  babel-plugin-transform-flow-enums@0.0.2
  bail@2.0.2
+ baseline-browser-mapping@2.10.37
  bidi-js@1.0.3
  big.js@6.2.2
 *bignumber.js@9.3.1
@@ -1273,6 +1277,7 @@ Packages with Single Version
  callsites@3.1.0
  camelcase-css@2.0.1
  camelize@1.0.1
+ caniuse-lite@1.0.30001799
  canvas-confetti@1.9.4
  ccount@2.0.1
  chai@5.3.3
@@ -1416,7 +1421,6 @@ Packages with Single Version
  escalade@3.2.0
  escape-html@1.0.3
 *eslint@9.39.5
-*eslint-config-next@16.2.12
  eslint-import-resolver-node@0.3.10
 *eslint-import-resolver-typescript@3.10.1
  eslint-module-utils@2.13.0
@@ -1746,11 +1750,12 @@ Packages with Single Version
  mz@2.7.0
  n-gram@2.0.2
  nano-css@5.6.2
+ nanoid@3.3.16
  napi-postinstall@0.3.4
  natural-compare@1.4.0
  negotiator@1.0.0
  neo-async@2.6.2
- next@16.2.12
+ next@16.3.0
  next-auth@4.24.15
  nf3@0.3.17
 *nitro@3.0.1-alpha.2
@@ -1780,7 +1785,7 @@ Packages with Single Version
  object.groupby@1.0.3
  object.values@1.2.1
  observable-fns@0.6.1
- obug@2.1.3
+ obug@2.1.4
  ohash@2.0.11
  oidc-token-hash@5.2.0
  on-exit-leak-free@2.1.2
@@ -1914,7 +1919,6 @@ Packages with Single Version
  restore-cursor@3.1.0
  reusify@1.1.0
  ripemd160@2.0.3
- rolldown@1.0.0-rc.17
  rolldown-plugin-dts@0.23.2
  rollup@4.62.4
  rollup-plugin-swc3@0.10.4
@@ -1951,7 +1955,6 @@ Packages with Single Version
  setimmediate@1.0.5
  setprototypeof@1.2.0
  sha.js@2.4.12
- sharp@0.34.5
  shebang-command@2.0.0
  shebang-regex@3.0.0
  shell-quote@1.10.0
@@ -2063,7 +2066,6 @@ Packages with Single Version
  typed-array-byte-length@1.0.3
  typed-array-byte-offset@1.0.4
  typed-array-length@1.0.8
- typescript-eslint@8.65.0
  ufo@1.6.4
  uhyphen@0.2.0
  uint8arrays@3.1.1
