@@ -2,6 +2,7 @@ import type { PerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsPnl, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { t } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
@@ -13,6 +14,7 @@ import AccountWithdrawIcon from '@/assets/perps-history/withdraw.svg';
 import BackIcon from '@/assets/perps-profile/back.svg';
 import CoinArrowIcon from '@/assets/perps-profile/coin-arrow.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
+import { formatRelativeTime, formatTradingDate } from '@/components/Perps/formatPerpsHistoryTime.js';
 import { getPerpsNetClosedPnl } from '@/components/Perps/formatPerpsPresentation.js';
 import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
@@ -24,43 +26,6 @@ export const Route = createFileRoute('/perps/history')({ component: PerpsHistory
 
 type Fill = Awaited<ReturnType<PerpsClient['info']['userFills']>>[number];
 type LedgerUpdate = Awaited<ReturnType<PerpsClient['info']['userNonFundingLedgerUpdates']>>[number];
-
-const tradingDateFormatter = new Intl.DateTimeFormat('en-US', {
-    day: '2-digit',
-    hour: '2-digit',
-    hour12: false,
-    minute: '2-digit',
-    month: '2-digit',
-    second: '2-digit',
-    year: 'numeric',
-});
-
-function formatTradingDate(time: number) {
-    return tradingDateFormatter.format(new Date(time));
-}
-
-function formatRelativeTime(time: number) {
-    const elapsedSeconds = Math.round((time - Date.now()) / 1_000);
-    const intervals = [
-        { limit: 60, seconds: 1, unit: 'second' },
-        { limit: 60, seconds: 60, unit: 'minute' },
-        { limit: 24, seconds: 3_600, unit: 'hour' },
-        { limit: 7, seconds: 86_400, unit: 'day' },
-        { limit: 5, seconds: 604_800, unit: 'week' },
-        { limit: 12, seconds: 2_629_800, unit: 'month' },
-        { limit: Number.POSITIVE_INFINITY, seconds: 31_557_600, unit: 'year' },
-    ] as const;
-
-    let value = elapsedSeconds;
-    let unit: Intl.RelativeTimeFormatUnit = 'second';
-    for (const interval of intervals) {
-        value = Math.round(elapsedSeconds / interval.seconds);
-        unit = interval.unit;
-        if (Math.abs(value) < interval.limit) break;
-    }
-
-    return new Intl.RelativeTimeFormat(undefined, { numeric: 'always' }).format(value, unit);
-}
 
 function ledgerPresentation(update: LedgerUpdate) {
     const { delta } = update;
@@ -103,7 +68,15 @@ function FillDirectionLabel({ direction }: { direction: string }) {
     }
 }
 
-const TradingHistoryCard = memo(function TradingHistoryCard({ fill, szDecimals }: { fill: Fill; szDecimals: number }) {
+const TradingHistoryCard = memo(function TradingHistoryCard({
+    fill,
+    szDecimals,
+    locale,
+}: {
+    fill: Fill;
+    szDecimals: number;
+    locale: string;
+}) {
     const pnl = getPerpsNetClosedPnl(fill.closedPnl, fill.fee);
     const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
 
@@ -150,12 +123,20 @@ const TradingHistoryCard = memo(function TradingHistoryCard({ fill, szDecimals }
                     value={formatPerpsUsd(new BigNumber(fill.px).multipliedBy(fill.sz))}
                 />
             </dl>
-            <time className="mt-3 block text-xs leading-[14px] text-[#767676]">{formatTradingDate(fill.time)}</time>
+            <time className="mt-3 block text-xs leading-[14px] text-[#767676]">
+                {formatTradingDate(fill.time, locale)}
+            </time>
         </article>
     );
 });
 
-const AccountActivityCard = memo(function AccountActivityCard({ update }: { update: LedgerUpdate }) {
+const AccountActivityCard = memo(function AccountActivityCard({
+    update,
+    locale,
+}: {
+    update: LedgerUpdate;
+    locale: string;
+}) {
     const presentation = ledgerPresentation(update);
     const ActivityIcon = presentation.isWithdrawal ? AccountWithdrawIcon : AccountDepositIcon;
 
@@ -164,7 +145,9 @@ const AccountActivityCard = memo(function AccountActivityCard({ update }: { upda
             <ActivityIcon className="size-10 shrink-0" />
             <div className="min-w-0 flex-1">
                 <h2 className="truncate text-sm font-semibold leading-5">{presentation.label}</h2>
-                <time className="block text-xs leading-[14px] text-[#767676]">{formatRelativeTime(update.time)}</time>
+                <time className="block text-xs leading-[14px] text-[#767676]">
+                    {formatRelativeTime(update.time, locale)}
+                </time>
             </div>
             <strong
                 className={cn(
@@ -179,6 +162,7 @@ const AccountActivityCard = memo(function AccountActivityCard({ update }: { upda
 });
 
 function PerpsHistory() {
+    const { i18n } = useLingui();
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
     const address = useCachedEvmAddress() as `0x${string}` | null;
@@ -241,13 +225,18 @@ function PerpsHistory() {
                                       key={`${fill.oid}-${fill.hash}-${fill.time}`}
                                       fill={fill}
                                       szDecimals={szDecimals}
+                                      locale={i18n.locale}
                                   />
                               );
                           })
                         : null}
                     {tab === 'account'
                         ? ledgerData.map((update) => (
-                              <AccountActivityCard key={`${update.hash}-${update.time}`} update={update} />
+                              <AccountActivityCard
+                                  key={`${update.hash}-${update.time}`}
+                                  update={update}
+                                  locale={i18n.locale}
+                              />
                           ))
                         : null}
                 </div>

@@ -31,6 +31,9 @@ msgstr "Para"
 msgid "Unlimited Amount"
 msgstr "Monto ilimitado"
 
+msgid "Market order prices cannot be modified."
+msgstr "No se pueden modificar los precios de las órdenes de mercado."
+
 msgid "Open Short"
 msgstr "Abrir Short"
 
@@ -49,6 +52,9 @@ msgstr "Disponible: {availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos menores a 1 USD"
+
+msgid "Minimum order value is {minimumOrderValue} USDC."
+msgstr "El valor mínimo de la orden es de {minimumOrderValue} USDC."
 
 msgid "History"
 msgstr "Historial"
@@ -98,8 +104,14 @@ msgstr "Descartar"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "Su frase de recuperación es como una contraseña, manténgala en secreto."
 
+msgid "Enter a valid limit price."
+msgstr "Introduce un precio límite válido."
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "Mínimo {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Enter a valid order price."
+msgstr "Introduce un precio de orden válido."
 
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "¿Saldo insuficiente? Su Firefly Wallet puede cubrir el resto automáticamente."
@@ -122,6 +134,9 @@ msgstr "¡Se perdió esta ronda, pero la próxima predicción lo está esperando
 
 msgid "Upgrade Now"
 msgstr "Actualizar ahora"
+
+msgid "SL Price"
+msgstr "Precio de SL"
 
 msgid "Stop Limit"
 msgstr "Stop Limit"
@@ -165,6 +180,9 @@ msgstr "Error al reclamar las ganancias"
 msgid "Transactions"
 msgstr "Transacciones"
 
+msgid "Enter a valid TP/SL price."
+msgstr "Introduce un precio de TP/SL válido."
+
 msgid "Add Margin"
 msgstr "Añadir margen"
 
@@ -191,6 +209,9 @@ msgstr "¡Excelente trabajo prediciendo el futuro!"
 
 msgid "Invalid amount"
 msgstr "Monto inválido"
+
+msgid "Insufficient margin."
+msgstr "Margen insuficiente."
 
 msgid "I understand"
 msgstr "Entiendo"
@@ -244,6 +265,9 @@ msgstr "El nuevo correo electrónico ingresado es igual al actual. Ingrese una d
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "Todas tus posiciones se cerrarán a precio de mercado. Las órdenes abiertas independientes no se verán afectadas. Las órdenes TP/SL relacionadas son procesadas automáticamente por Hyperliquid. Las opciones no se verán afectadas."
 
+msgid "The minimum margin amount is 0.01 USDC."
+msgstr "La cantidad mínima de margen es de 0,01 USDC."
+
 msgid "Confirm"
 msgstr "Confirmar"
 
@@ -279,6 +303,9 @@ msgstr "Símbolo"
 
 msgid "Failed to enable authentication"
 msgstr "Error al habilitar la autenticación"
+
+msgid "Gain"
+msgstr "Ganancia"
 
 msgid "Mid"
 msgstr "Medio"
@@ -356,8 +383,14 @@ msgstr "Tamaño de la posición"
 msgid "Shares"
 msgstr "Acciones"
 
+msgid "Market metadata is unavailable."
+msgstr "Los metadatos del mercado no están disponibles."
+
 msgid "Your prediction account will be ready shortly."
 msgstr "Su cuenta de predicciones estará lista en breve."
+
+msgid "The amount exceeds the available margin."
+msgstr "La cantidad supera el margen disponible."
 
 msgid "Change Recovery Email"
 msgstr "Cambiar correo de recuperación"
@@ -425,6 +458,9 @@ msgstr "Máx."
 msgid "Transaction Detail"
 msgstr "Detalle de la transacción"
 
+msgid "Wallet or market is unavailable."
+msgstr "La cartera o el mercado no están disponibles."
+
 msgid "Slippage"
 msgstr "Deslizamiento"
 
@@ -467,6 +503,9 @@ msgstr "Cancelar"
 msgid "Share position"
 msgstr "Compartir posición"
 
+msgid "Perpetuals are unavailable in this region."
+msgstr "Los contratos perpetuos no están disponibles en tu región."
+
 msgid "Place Order"
 msgstr "Realizar orden"
 
@@ -493,6 +532,9 @@ msgstr "Billetera de pago"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Controla el apalancamiento utilizado para las posiciones de {coin}. El apalancamiento máximo es {max}x."
+
+msgid "Margin can only be added to isolated positions."
+msgstr "Solo se puede añadir margen a posiciones aisladas."
 
 msgid "Open orders"
 msgstr "Órdenes abiertas"
@@ -532,6 +574,9 @@ msgstr "Pago con Firefly Wallet"
 
 msgid "Outcome"
 msgstr "Resultado"
+
+msgid "Enter a take-profit or stop-loss price."
+msgstr "Introduce un precio de toma de ganancias o de límite de pérdidas."
 
 msgid "Failed to upgrade"
 msgstr "Error al actualizar"
@@ -581,8 +626,14 @@ msgstr "No hay más posiciones"
 msgid "Received"
 msgstr "Recibido"
 
+msgid "Enter a valid take-profit or stop-loss price."
+msgstr "Introduce un precio válido de toma de ganancias o de límite de pérdidas."
+
 msgid "Perpetuals account"
 msgstr "Cuenta de perpetuos"
+
+msgid "The margin amount is outside the supported range."
+msgstr "La cantidad de margen está fuera del rango admitido."
 
 msgid "Custom (0.5-100%)"
 msgstr "Personalizado (0.5-100%)"
@@ -649,6 +700,9 @@ msgstr "Ilimitado {0}"
 msgid "Next"
 msgstr "Siguiente"
 
+msgid "The market price is stale. Check your connection and try again."
+msgstr "El precio de mercado está desactualizado. Comprueba tu conexión e inténtalo de nuevo."
+
 msgid "Recipient"
 msgstr "Destinatario"
 
@@ -657,6 +711,9 @@ msgstr "Gas insuficiente"
 
 msgid "Back"
 msgstr "Atrás"
+
+msgid "Margin cannot be removed from this market."
+msgstr "No se puede retirar margen de este mercado."
 
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "Las direcciones vinculadas a cuentas sociales pueden cambiar o ser inexactas. Verifique siempre antes de enviar."
@@ -673,6 +730,9 @@ msgstr "Take Profit Market"
 
 msgid "Login In Firefly"
 msgstr "Iniciar sesión en Firefly"
+
+msgid "There are no open orders."
+msgstr "No hay órdenes abiertas."
 
 msgid "Order Value"
 msgstr "Valor de la orden"
@@ -691,6 +751,9 @@ msgstr "Se requiere un código PIN para realizar esta acción. Actívalo en tu c
 msgid "Available {0}"
 msgstr "Disponible {0}"
 
+msgid "This order cannot be modified."
+msgstr "Esta orden no se puede modificar."
+
 msgid "Trade"
 msgstr "Operar"
 
@@ -705,6 +768,9 @@ msgstr "No hay tokens disponibles"
 
 msgid "Send"
 msgstr "Enviar"
+
+msgid "Enter a valid order size."
+msgstr "Introduce una cantidad de orden válida."
 
 msgid "You've hit rock bottom."
 msgstr "Has llegado al fondo."
@@ -771,6 +837,9 @@ msgstr "{0} disponible"
 msgid "Current Price"
 msgstr "Precio actual"
 
+msgid "Wallet is unavailable."
+msgstr "La cartera no está disponible."
+
 msgid "Contract"
 msgstr "Contrato"
 
@@ -811,6 +880,9 @@ msgstr "Confirmando su transacción..."
 msgid "Price below {0}"
 msgstr "Precio inferior a {0}"
 
+msgid "Failed to cancel TP/SL."
+msgstr "No se pudo cancelar el TP/SL."
+
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -836,6 +908,18 @@ msgstr "Margen"
 
 msgid "Interacted"
 msgstr "Interactuado"
+
+msgid "Mark price is unavailable."
+msgstr "El precio de marca no está disponible."
+
+msgid "TP Price"
+msgstr "Precio de TP"
+
+msgid "Enter an order size."
+msgstr "Introduce una cantidad de orden."
+
+msgid "The position is no longer available."
+msgstr "La posición ya no está disponible."
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -953,6 +1037,9 @@ msgstr "Stop Market"
 msgid "Issue reported."
 msgstr "Problema reportado."
 
+msgid "Loss"
+msgstr "Pérdida"
+
 msgid "PnL"
 msgstr "P/G"
 
@@ -979,6 +1066,9 @@ msgstr "Precio(USDC)"
 
 msgid "Close all the losses"
 msgstr "Cerrar todas las posiciones con pérdida"
+
+msgid "Enter a limit price."
+msgstr "Introduce un precio límite."
 
 msgid "Network"
 msgstr "Red"
@@ -1010,6 +1100,9 @@ msgstr "Autenticación"
 msgid "Sent Failed"
 msgstr "Error al enviar"
 
+msgid "Close-position TP/SL size cannot be modified."
+msgstr "La cantidad de TP/SL de una posición de cierre no se puede modificar."
+
 msgid "Cancel all orders"
 msgstr "Cancelar todas las órdenes"
 
@@ -1020,6 +1113,9 @@ msgstr "Mínimo ${0}"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "Ingrese su nueva dirección de correo. Le enviaremos un código de verificación para confirmar el cambio. Una vez actualizado, los códigos de restablecimiento de PIN y las verificaciones de seguridad se enviarán a este nuevo correo."
+
+msgid "The order is no longer available."
+msgstr "La orden ya no está disponible."
 
 msgid "Received Failed"
 msgstr "Error al recibir"
@@ -1068,6 +1164,9 @@ msgstr "El PIN es demasiado débil. Evite dígitos secuenciales."
 
 msgid "Amount exceeds the available margin"
 msgstr "El importe supera el margen disponible"
+
+msgid "Market price is unavailable."
+msgstr "El precio de mercado no está disponible."
 
 msgid "Auto"
 msgstr "Automático"
@@ -1272,6 +1371,12 @@ msgstr "Escanee este código o copie su dirección de billetera para recibir fon
 msgid "Limit Close"
 msgstr "Cierre límite"
 
+msgid "Enter a valid close size."
+msgstr "Introduce una cantidad de cierre válida."
+
+msgid "Enter a valid margin amount with no more than 2 decimal places."
+msgstr "Introduce una cantidad de margen válida con un máximo de 2 decimales."
+
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "Sus fondos han sido retirados a su billetera Firefly."
 
@@ -1405,6 +1510,9 @@ msgstr "Ocultar activos menores a 1 USD"
 
 msgid "You lost"
 msgstr "Perdió"
+
+msgid "There are no positions to close."
+msgstr "No hay posiciones que cerrar."
 
 msgid "Close"
 msgstr "Cerrar"

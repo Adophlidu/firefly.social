@@ -21,6 +21,7 @@ import {
     normalizePerpsSizeInput,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { useMutation } from '@tanstack/react-query';
@@ -38,6 +39,7 @@ import { getPerpsActionTargetStatus } from '@/components/Perps/getPerpsActionTar
 import { getTopLevelOpenOrders } from '@/components/Perps/getTopLevelOpenOrders.js';
 import { PerpsAdjustMarginDrawer } from '@/components/Perps/PerpsAdjustMarginDrawer.js';
 import { toPerpsCoinDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
+import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
 import { useTpSlField } from '@/components/Perps/useTpSlField.js';
@@ -168,6 +170,10 @@ export function PerpsActionSheet({
     };
     const tpField = useTpSlField({ ...tpslContext, isTp: true });
     const slField = useTpSlField({ ...tpslContext, isTp: false });
+    const toggleTpSlMethod = () => {
+        tpField.toggleMethod();
+        slField.toggleMethod();
+    };
     const changeTpslPrice = (field: typeof tpField, rawValue: string) => {
         if (tpslSzDecimals === undefined) return;
         const normalized = normalizePriceInput(rawValue);
@@ -324,7 +330,8 @@ export function PerpsActionSheet({
             onClose();
         },
         async onError(error) {
-            const message = error instanceof Error ? error.message : 'Action failed.';
+            const rawMessage = error instanceof Error ? error.message : '';
+            const message = resolvePerpsOrderErrorMessage(rawMessage) || t`Action failed.`;
             await publishPerpsMutation(intent.kind, 'failed', { message });
             toast.error(<Trans>Action failed.</Trans>, {
                 description: message,
@@ -342,8 +349,9 @@ export function PerpsActionSheet({
             toast.success(<Trans>TP/SL canceled.</Trans>);
         },
         onError(error) {
+            const rawMessage = error instanceof Error ? error.message : '';
             toast.error(<Trans>Action failed.</Trans>, {
-                description: error instanceof Error ? error.message : 'Failed to cancel TP/SL.',
+                description: resolvePerpsOrderErrorMessage(rawMessage) || t`Failed to cancel TP/SL.`,
             });
         },
     });
@@ -470,8 +478,8 @@ export function PerpsActionSheet({
                 onSlPriceChange={(value) => changeTpslPrice(slField, value)}
                 onTpGainChange={(value) => tpField.changeGain(normalizePriceInput(value))}
                 onSlGainChange={(value) => slField.changeGain(normalizePriceInput(value))}
-                onToggleTpGainMethod={tpField.toggleMethod}
-                onToggleSlGainMethod={slField.toggleMethod}
+                onToggleTpGainMethod={toggleTpSlMethod}
+                onToggleSlGainMethod={toggleTpSlMethod}
                 onCancelTp={() => positionTpsl.tp && cancelTpslMutation.mutate(positionTpsl.tp.oid)}
                 onCancelSl={() => positionTpsl.sl && cancelTpslMutation.mutate(positionTpsl.sl.oid)}
                 onClose={onClose}
@@ -971,8 +979,8 @@ function TpslDrawer({
                 />
             ) : (
                 <TpslInputRow
-                    pricePlaceholder="TP Price"
-                    percentPlaceholder="Gain"
+                    pricePlaceholder={t`TP Price`}
+                    percentPlaceholder={t`Gain`}
                     sign="+"
                     price={tpPrice}
                     gain={tpGain}
@@ -995,8 +1003,8 @@ function TpslDrawer({
                 />
             ) : (
                 <TpslInputRow
-                    pricePlaceholder="SL Price"
-                    percentPlaceholder="Loss"
+                    pricePlaceholder={t`SL Price`}
+                    percentPlaceholder={t`Loss`}
                     sign="-"
                     price={slPrice}
                     gain={slGain}

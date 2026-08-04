@@ -31,6 +31,9 @@ msgstr "至"
 msgid "Unlimited Amount"
 msgstr "无限额度"
 
+msgid "Market order prices cannot be modified."
+msgstr "市价单价格无法修改。"
+
 msgid "Open Short"
 msgstr "开空"
 
@@ -49,6 +52,9 @@ msgstr "可用余额：{availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "显示小于 1 美元的资产"
+
+msgid "Minimum order value is {minimumOrderValue} USDC."
+msgstr "最低订单价值为 {minimumOrderValue} USDC。"
 
 msgid "History"
 msgstr "历史记录"
@@ -98,8 +104,14 @@ msgstr "关闭"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助记词等同于最高控制权限，请严格保密。"
 
+msgid "Enter a valid limit price."
+msgstr "请输入有效的限价。"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低 {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Enter a valid order price."
+msgstr "请输入有效的委托价格。"
 
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "余额不足？您的 Firefly 钱包可以自动补足差额。"
@@ -122,6 +134,9 @@ msgstr "错过了这一轮？下一场预测在等你！"
 
 msgid "Upgrade Now"
 msgstr "立即升级"
+
+msgid "SL Price"
+msgstr "止损价格"
 
 msgid "Stop Limit"
 msgstr "止损限价"
@@ -165,6 +180,9 @@ msgstr "领取奖金失败"
 msgid "Transactions"
 msgstr "交易记录"
 
+msgid "Enter a valid TP/SL price."
+msgstr "请输入有效的止盈/止损价格。"
+
 msgid "Add Margin"
 msgstr "追加保证金"
 
@@ -191,6 +209,9 @@ msgstr "预测精准！干得漂亮！"
 
 msgid "Invalid amount"
 msgstr "无效金额"
+
+msgid "Insufficient margin."
+msgstr "保证金不足。"
 
 msgid "I understand"
 msgstr "我已知晓并理解"
@@ -244,6 +265,9 @@ msgstr "您输入的新邮箱地址与当前邮箱相同。请输入一个不同
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "您的所有仓位将按市价平仓。独立的当前委托不受影响；相关 TP/SL 订单由 Hyperliquid 自动处理。期权不受影响。"
 
+msgid "The minimum margin amount is 0.01 USDC."
+msgstr "最低保证金金额为 0.01 USDC。"
+
 msgid "Confirm"
 msgstr "确认"
 
@@ -279,6 +303,9 @@ msgstr "币种"
 
 msgid "Failed to enable authentication"
 msgstr "启用身份验证失败"
+
+msgid "Gain"
+msgstr "收益"
 
 msgid "Mid"
 msgstr "中间价"
@@ -356,8 +383,14 @@ msgstr "持仓数量"
 msgid "Shares"
 msgstr "份额"
 
+msgid "Market metadata is unavailable."
+msgstr "市场元数据不可用。"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "您的预测账户即将准备就绪。"
+
+msgid "The amount exceeds the available margin."
+msgstr "该金额超过可用保证金。"
 
 msgid "Change Recovery Email"
 msgstr "更改恢复邮箱"
@@ -425,6 +458,9 @@ msgstr "最大"
 msgid "Transaction Detail"
 msgstr "交易详情"
 
+msgid "Wallet or market is unavailable."
+msgstr "钱包或市场不可用。"
+
 msgid "Slippage"
 msgstr "滑点"
 
@@ -467,6 +503,9 @@ msgstr "取消"
 msgid "Share position"
 msgstr "分享持仓"
 
+msgid "Perpetuals are unavailable in this region."
+msgstr "您所在地区暂不支持永续合约。"
+
 msgid "Place Order"
 msgstr "下单"
 
@@ -493,6 +532,9 @@ msgstr "支付钱包"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "控制用于 {coin} 仓位的杠杆。最大杠杆为 {max} 倍。"
+
+msgid "Margin can only be added to isolated positions."
+msgstr "只有逐仓仓位可以追加保证金。"
 
 msgid "Open orders"
 msgstr "当前订单"
@@ -532,6 +574,9 @@ msgstr "Firefly 钱包支付"
 
 msgid "Outcome"
 msgstr "预测结果"
+
+msgid "Enter a take-profit or stop-loss price."
+msgstr "请输入止盈或止损价格。"
 
 msgid "Failed to upgrade"
 msgstr "升级失败"
@@ -581,8 +626,14 @@ msgstr "没有更多仓位"
 msgid "Received"
 msgstr "已收到"
 
+msgid "Enter a valid take-profit or stop-loss price."
+msgstr "请输入有效的止盈或止损价格。"
+
 msgid "Perpetuals account"
 msgstr "永续合约账户"
+
+msgid "The margin amount is outside the supported range."
+msgstr "保证金金额超出支持范围。"
 
 msgid "Custom (0.5-100%)"
 msgstr "自定义 (0.5-100%)"
@@ -649,6 +700,9 @@ msgstr "无限 {0}"
 msgid "Next"
 msgstr "下一步"
 
+msgid "The market price is stale. Check your connection and try again."
+msgstr "市场价格已过期，请检查网络连接后重试。"
+
 msgid "Recipient"
 msgstr "收款方"
 
@@ -657,6 +711,9 @@ msgstr "Gas 费不足"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Margin cannot be removed from this market."
+msgstr "无法从该市场移除保证金。"
 
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "绑定到社交账号的地址可能会变动。发送前请务必仔细核实。"
@@ -673,6 +730,9 @@ msgstr "止盈市价"
 
 msgid "Login In Firefly"
 msgstr "登录 Firefly"
+
+msgid "There are no open orders."
+msgstr "当前没有未成交订单。"
 
 msgid "Order Value"
 msgstr "委托价值"
@@ -691,6 +751,9 @@ msgstr "执行此操作需要 PIN 码。请在安全设置中将其启用。"
 msgid "Available {0}"
 msgstr "可用 {0}"
 
+msgid "This order cannot be modified."
+msgstr "此订单无法修改。"
+
 msgid "Trade"
 msgstr "交易"
 
@@ -705,6 +768,9 @@ msgstr "没有可用代币"
 
 msgid "Send"
 msgstr "发送"
+
+msgid "Enter a valid order size."
+msgstr "请输入有效的委托数量。"
 
 msgid "You've hit rock bottom."
 msgstr "已经到底啦。"
@@ -771,6 +837,9 @@ msgstr "{0} 可用"
 msgid "Current Price"
 msgstr "当前价格"
 
+msgid "Wallet is unavailable."
+msgstr "钱包不可用。"
+
 msgid "Contract"
 msgstr "合约"
 
@@ -811,6 +880,9 @@ msgstr "正在确认交易..."
 msgid "Price below {0}"
 msgstr "价格低于 {0}"
 
+msgid "Failed to cancel TP/SL."
+msgstr "取消止盈/止损失败。"
+
 msgid "Refresh"
 msgstr "刷新"
 
@@ -836,6 +908,18 @@ msgstr "保证金"
 
 msgid "Interacted"
 msgstr "已交互"
+
+msgid "Mark price is unavailable."
+msgstr "标记价格不可用。"
+
+msgid "TP Price"
+msgstr "止盈价格"
+
+msgid "Enter an order size."
+msgstr "请输入委托数量。"
+
+msgid "The position is no longer available."
+msgstr "该仓位已不存在。"
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -953,6 +1037,9 @@ msgstr "止损市价"
 msgid "Issue reported."
 msgstr "问题已上报。"
 
+msgid "Loss"
+msgstr "亏损"
+
 msgid "PnL"
 msgstr "盈亏"
 
@@ -979,6 +1066,9 @@ msgstr "价格(USDC)"
 
 msgid "Close all the losses"
 msgstr "平掉所有亏损仓位"
+
+msgid "Enter a limit price."
+msgstr "请输入限价。"
 
 msgid "Network"
 msgstr "网络"
@@ -1010,6 +1100,9 @@ msgstr "身份验证"
 msgid "Sent Failed"
 msgstr "发送失败"
 
+msgid "Close-position TP/SL size cannot be modified."
+msgstr "平仓止盈/止损的数量无法修改。"
+
 msgid "Cancel all orders"
 msgstr "取消所有订单"
 
@@ -1020,6 +1113,9 @@ msgstr "最低 ${0}"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "请输入您的新邮箱地址。我们将发送验证码以确认更改。更新后，PIN 码重置代码和安全验证将发送到这个新邮箱。"
+
+msgid "The order is no longer available."
+msgstr "该订单已不存在。"
 
 msgid "Received Failed"
 msgstr "接收失败"
@@ -1068,6 +1164,9 @@ msgstr "PIN 码太弱。请避免使用连续数字。"
 
 msgid "Amount exceeds the available margin"
 msgstr "金额超出可用保证金"
+
+msgid "Market price is unavailable."
+msgstr "市场价格不可用。"
 
 msgid "Auto"
 msgstr "自动"
@@ -1272,6 +1371,12 @@ msgstr "扫描此二维码或复制您的钱包地址，以在以太坊网络接
 msgid "Limit Close"
 msgstr "限价平仓"
 
+msgid "Enter a valid close size."
+msgstr "请输入有效的平仓数量。"
+
+msgid "Enter a valid margin amount with no more than 2 decimal places."
+msgstr "请输入有效的保证金金额，且小数位数不超过 2 位。"
+
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "资金已成功提现至您的 Firefly 钱包。"
 
@@ -1405,6 +1510,9 @@ msgstr "隐藏小于 1 美元的资产"
 
 msgid "You lost"
 msgstr "亏损"
+
+msgid "There are no positions to close."
+msgstr "当前没有可平仓的仓位。"
 
 msgid "Close"
 msgstr "关闭"

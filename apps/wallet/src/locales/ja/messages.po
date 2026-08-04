@@ -31,6 +31,9 @@ msgstr "宛先"
 msgid "Unlimited Amount"
 msgstr "無制限"
 
+msgid "Market order prices cannot be modified."
+msgstr "成行注文の価格は変更できません。"
+
 msgid "Open Short"
 msgstr "ショートを建てる"
 
@@ -49,6 +52,9 @@ msgstr "利用可能：{availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "1ドル未満の資産を表示"
+
+msgid "Minimum order value is {minimumOrderValue} USDC."
+msgstr "最低注文金額は {minimumOrderValue} USDC です。"
 
 msgid "History"
 msgstr "履歴"
@@ -98,8 +104,14 @@ msgstr "閉じる"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "リカバリーフレーズはパスワードと同じです。絶対に秘密にしてください。"
 
+msgid "Enter a valid limit price."
+msgstr "有効な指値価格を入力してください。"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低{MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Enter a valid order price."
+msgstr "有効な注文価格を入力してください。"
 
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "残高不足ですか？Firefly ウォレットが不足分を自動補填できます。"
@@ -122,6 +134,9 @@ msgstr "今回は逃しましたが、次の予測があなたを待っていま
 
 msgid "Upgrade Now"
 msgstr "今すぐアップグレード"
+
+msgid "SL Price"
+msgstr "SL 価格"
 
 msgid "Stop Limit"
 msgstr "ストップリミット"
@@ -165,6 +180,9 @@ msgstr "賞金の受け取りに失敗しました"
 msgid "Transactions"
 msgstr "トランザクション"
 
+msgid "Enter a valid TP/SL price."
+msgstr "有効な TP/SL 価格を入力してください。"
+
 msgid "Add Margin"
 msgstr "証拠金を追加"
 
@@ -191,6 +209,9 @@ msgstr "予測が当たりました！素晴らしい！"
 
 msgid "Invalid amount"
 msgstr "無効な金額"
+
+msgid "Insufficient margin."
+msgstr "証拠金が不足しています。"
 
 msgid "I understand"
 msgstr "理解しました"
@@ -244,6 +265,9 @@ msgstr "入力した新しいメールアドレスは現在のものと同じで
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "すべてのポジションが成行価格で決済されます。独立した未約定注文は影響を受けません。関連するTP/SL注文はHyperliquidによって自動的に処理されます。オプションは影響を受けません。"
 
+msgid "The minimum margin amount is 0.01 USDC."
+msgstr "最低証拠金額は 0.01 USDC です。"
+
 msgid "Confirm"
 msgstr "確認"
 
@@ -279,6 +303,9 @@ msgstr "銘柄"
 
 msgid "Failed to enable authentication"
 msgstr "認証の有効化に失敗しました"
+
+msgid "Gain"
+msgstr "利益"
 
 msgid "Mid"
 msgstr "仲値"
@@ -356,8 +383,14 @@ msgstr "ポジション数量"
 msgid "Shares"
 msgstr "口数"
 
+msgid "Market metadata is unavailable."
+msgstr "市場メタデータを利用できません。"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "予測アカウントはまもなく準備完了します。"
+
+msgid "The amount exceeds the available margin."
+msgstr "金額が利用可能な証拠金を超えています。"
 
 msgid "Change Recovery Email"
 msgstr "リカバリーメールを変更"
@@ -425,6 +458,9 @@ msgstr "最大"
 msgid "Transaction Detail"
 msgstr "トランザクション詳細"
 
+msgid "Wallet or market is unavailable."
+msgstr "ウォレットまたは市場を利用できません。"
+
 msgid "Slippage"
 msgstr "スリッページ"
 
@@ -467,6 +503,9 @@ msgstr "キャンセル"
 msgid "Share position"
 msgstr "ポジションをシェア"
 
+msgid "Perpetuals are unavailable in this region."
+msgstr "お住まいの地域では無期限先物を利用できません。"
+
 msgid "Place Order"
 msgstr "注文する"
 
@@ -493,6 +532,9 @@ msgstr "支払いウォレット"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin}ポジションに使用するレバレッジを設定します。最大レバレッジは{max}倍です。"
+
+msgid "Margin can only be added to isolated positions."
+msgstr "証拠金は分離マージンポジションにのみ追加できます。"
 
 msgid "Open orders"
 msgstr "未決注文"
@@ -532,6 +574,9 @@ msgstr "Firefly ウォレット支払い"
 
 msgid "Outcome"
 msgstr "結果"
+
+msgid "Enter a take-profit or stop-loss price."
+msgstr "利確または損切り価格を入力してください。"
 
 msgid "Failed to upgrade"
 msgstr "アップグレードに失敗しました"
@@ -581,8 +626,14 @@ msgstr "これ以上のポジションはありません"
 msgid "Received"
 msgstr "受取済み"
 
+msgid "Enter a valid take-profit or stop-loss price."
+msgstr "有効な利確または損切り価格を入力してください。"
+
 msgid "Perpetuals account"
 msgstr "無期限契約アカウント"
+
+msgid "The margin amount is outside the supported range."
+msgstr "証拠金額が対応範囲外です。"
 
 msgid "Custom (0.5-100%)"
 msgstr "カスタム (0.5-100%)"
@@ -649,6 +700,9 @@ msgstr "無制限 {0}"
 msgid "Next"
 msgstr "次へ"
 
+msgid "The market price is stale. Check your connection and try again."
+msgstr "市場価格が古くなっています。接続を確認してもう一度お試しください。"
+
 msgid "Recipient"
 msgstr "受取人"
 
@@ -657,6 +711,9 @@ msgstr "Gas 不足"
 
 msgid "Back"
 msgstr "戻る"
+
+msgid "Margin cannot be removed from this market."
+msgstr "この市場から証拠金を引き出せません。"
 
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "ソーシャルアカウントに紐付けられたウォレットアドレスは変更される場合があります。送金前に必ず確認してください。"
@@ -673,6 +730,9 @@ msgstr "テイクプロフィットマーケット"
 
 msgid "Login In Firefly"
 msgstr "Firefly にログイン"
+
+msgid "There are no open orders."
+msgstr "未約定注文はありません。"
 
 msgid "Order Value"
 msgstr "注文金額"
@@ -691,6 +751,9 @@ msgstr "この操作を行うにはPINコードが必要です。セキュリテ
 msgid "Available {0}"
 msgstr "利用可能 {0}"
 
+msgid "This order cannot be modified."
+msgstr "この注文は変更できません。"
+
 msgid "Trade"
 msgstr "取引"
 
@@ -705,6 +768,9 @@ msgstr "利用可能なトークンがありません"
 
 msgid "Send"
 msgstr "送金"
+
+msgid "Enter a valid order size."
+msgstr "有効な注文数量を入力してください。"
 
 msgid "You've hit rock bottom."
 msgstr "一番下まで来ました。"
@@ -771,6 +837,9 @@ msgstr "{0} 利用可能"
 msgid "Current Price"
 msgstr "現在価格"
 
+msgid "Wallet is unavailable."
+msgstr "ウォレットを利用できません。"
+
 msgid "Contract"
 msgstr "コントラクト"
 
@@ -811,6 +880,9 @@ msgstr "トランザクションを確認中..."
 msgid "Price below {0}"
 msgstr "価格が{0}を下回る"
 
+msgid "Failed to cancel TP/SL."
+msgstr "TP/SL のキャンセルに失敗しました。"
+
 msgid "Refresh"
 msgstr "更新"
 
@@ -836,6 +908,18 @@ msgstr "証拠金"
 
 msgid "Interacted"
 msgstr "操作済み"
+
+msgid "Mark price is unavailable."
+msgstr "マーク価格を利用できません。"
+
+msgid "TP Price"
+msgstr "TP 価格"
+
+msgid "Enter an order size."
+msgstr "注文数量を入力してください。"
+
+msgid "The position is no longer available."
+msgstr "ポジションは利用できなくなりました。"
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -953,6 +1037,9 @@ msgstr "ストップマーケット"
 msgid "Issue reported."
 msgstr "問題を報告しました。"
 
+msgid "Loss"
+msgstr "損失"
+
 msgid "PnL"
 msgstr "損益"
 
@@ -979,6 +1066,9 @@ msgstr "価格(USDC)"
 
 msgid "Close all the losses"
 msgstr "すべての損失ポジションをクローズ"
+
+msgid "Enter a limit price."
+msgstr "指値価格を入力してください。"
 
 msgid "Network"
 msgstr "ネットワーク"
@@ -1010,6 +1100,9 @@ msgstr "認証"
 msgid "Sent Failed"
 msgstr "送信に失敗しました"
 
+msgid "Close-position TP/SL size cannot be modified."
+msgstr "決済ポジションの TP/SL 数量は変更できません。"
+
 msgid "Cancel all orders"
 msgstr "すべての注文をキャンセル"
 
@@ -1020,6 +1113,9 @@ msgstr "最低 ${0}"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "新しいメールアドレスを入力してください。変更確認のために確認コードを送信します。更新後は、PIN リセットコードとセキュリティ確認がこの新しいメールに送信されます。"
+
+msgid "The order is no longer available."
+msgstr "注文は利用できなくなりました。"
 
 msgid "Received Failed"
 msgstr "受取に失敗しました"
@@ -1068,6 +1164,9 @@ msgstr "PIN が弱すぎます。連続した数字は避けてください。"
 
 msgid "Amount exceeds the available margin"
 msgstr "金額が利用可能な証拠金を超えています"
+
+msgid "Market price is unavailable."
+msgstr "市場価格を利用できません。"
 
 msgid "Auto"
 msgstr "自動"
@@ -1272,6 +1371,12 @@ msgstr "このコードをスキャンするか、ウォレットアドレスを
 msgid "Limit Close"
 msgstr "指値決済"
 
+msgid "Enter a valid close size."
+msgstr "有効な決済数量を入力してください。"
+
+msgid "Enter a valid margin amount with no more than 2 decimal places."
+msgstr "小数点以下 2 桁以内の有効な証拠金額を入力してください。"
+
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "Firefly ウォレットへの出金が完了しました。"
 
@@ -1405,6 +1510,9 @@ msgstr "1ドル未満の資産を非表示"
 
 msgid "You lost"
 msgstr "損失"
+
+msgid "There are no positions to close."
+msgstr "決済するポジションはありません。"
 
 msgid "Close"
 msgstr "閉じる"

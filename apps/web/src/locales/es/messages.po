@@ -634,7 +634,7 @@ msgid "Minimize"
 msgstr "Minimizar"
 
 msgid "Show market details"
-msgstr ""
+msgstr "Mostrar detalles del mercado"
 
 msgid "Liked."
 msgstr "Me gustó."
@@ -1582,7 +1582,7 @@ msgid "Mute {handleOrEnsOrAddress}"
 msgstr "Silenciar a {handleOrEnsOrAddress}"
 
 msgid "Show details"
-msgstr ""
+msgstr "Mostrar detalles"
 
 msgid "Unknown transaction method: {method}."
 msgstr "Método de transacción desconocido: {method}."
@@ -2038,7 +2038,7 @@ msgid "Sign in to modify this order"
 msgstr "Inicia sesión para modificar esta orden"
 
 msgid "Market close"
-msgstr ""
+msgstr "Cierre de mercado"
 
 msgid "Corners Odd/Even"
 msgstr "Córners par/impar"
@@ -2210,7 +2210,7 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "Código 2FA inválido. Inténtalo de nuevo."
 
 msgid "Hide market details"
-msgstr ""
+msgstr "Ocultar detalles del mercado"
 
 msgid "View More"
 msgstr "Ver Más"
@@ -2509,7 +2509,7 @@ msgid "1st Set Winner"
 msgstr "Ganador del 1.er set"
 
 msgid "Edit price"
-msgstr ""
+msgstr "Editar precio"
 
 msgid "To post in this club you must be a member."
 msgstr "Para publicar en este club debes ser miembro."
@@ -3137,7 +3137,7 @@ msgid "Sign in on mobile"
 msgstr "Iniciar sesión en el móvil"
 
 msgid "Limit close"
-msgstr ""
+msgstr "Cierre con límite"
 
 #. placeholder {0}: toFixedTrimmed(holder.shares, 1)
 msgid "{0} Shares"
@@ -3564,6 +3564,9 @@ msgstr "Por favor, cambia a la cartera asociada a tu cuenta de Lens para firmar.
 
 msgid "No mint function"
 msgstr "Sin función de acuñación"
+
+msgid "Stop Loss"
+msgstr "Límite de pérdidas"
 
 msgid "Add"
 msgstr "Añadir"
@@ -4153,6 +4156,9 @@ msgstr "Filtro de cadena"
 
 msgid "Post with link"
 msgstr "Publicación con enlace"
+
+msgid "Position"
+msgstr "Posición"
 
 msgid "Unfollow"
 msgstr "Dejar de seguir"
@@ -5076,6 +5082,9 @@ msgstr "Aumenta tus seguidores y tu engagement con Lucky Drop en Firefly!"
 msgid "Watch Stream"
 msgstr "Ver transmisión"
 
+msgid "Take Profit"
+msgstr "Toma de ganancias"
+
 msgid "Transaction failed"
 msgstr "Transacción fallida"
 
@@ -5277,7 +5286,7 @@ msgid "Bio should be at least {extra} characters"
 msgstr "La biografía debe tener al menos {extra} caracteres"
 
 msgid "Edit size"
-msgstr ""
+msgstr "Editar cantidad"
 
 msgid "No opinion event found."
 msgstr "No se encontró evento de opinión."
@@ -5346,7 +5355,7 @@ msgid "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{t
 msgstr "<0>Reclamado: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
 
 msgid "Hide details"
-msgstr ""
+msgstr "Ocultar detalles"
 
 msgid "Comment on X once"
 msgstr "Comentar una vez en X"
@@ -5901,6 +5910,11 @@ msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
 
 msgid "Non-honeypot related address."
 msgstr "Dirección no relacionada con honeypot."
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{direction}: {0} at {1}"
+msgstr "{direction}: {0} a {1}"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "El nombre para mostrar no debe exceder {extra} caracteres"

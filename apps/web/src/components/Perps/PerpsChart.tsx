@@ -37,6 +37,21 @@ interface Props {
     address?: PerpsAddress;
 }
 
+function translateFillDirection(direction: string) {
+    switch (direction) {
+        case 'Open Long':
+            return t`Open Long`;
+        case 'Close Long':
+            return t`Close Long`;
+        case 'Open Short':
+            return t`Open Short`;
+        case 'Close Short':
+            return t`Close Short`;
+        default:
+            return direction;
+    }
+}
+
 const ToolbarConfig: KlineToolbarConfig = {
     density: 'compact',
     left: [
@@ -63,6 +78,7 @@ const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
         { type: 'delete' },
     ],
 };
+const ORDER_LINE_DETAIL_SPACER = '\u00A0\u00A0';
 
 export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCoin = coin, address }: Props) {
     const client = usePerpsClient();
@@ -97,15 +113,18 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
         () =>
             (fills.data ?? [])
                 .filter((fill) => fill.coin === coin)
-                .map((fill) => ({
-                    time: fill.time,
-                    price: Number(fill.px),
-                    side: fill.side === 'B' ? ('buy' as const) : ('sell' as const),
-                    label:
-                        szDecimals === undefined
-                            ? fill.dir
-                            : `${fill.dir}: ${formatPerpsSize(fill.sz, szDecimals)} at ${formatPerpsPrice(fill.px, szDecimals)}`,
-                }))
+                .map((fill) => {
+                    const direction = translateFillDirection(fill.dir);
+                    return {
+                        time: fill.time,
+                        price: Number(fill.px),
+                        side: fill.side === 'B' ? ('buy' as const) : ('sell' as const),
+                        label:
+                            szDecimals === undefined
+                                ? direction
+                                : t`${direction}: ${formatPerpsSize(fill.sz, szDecimals)} at ${formatPerpsPrice(fill.px, szDecimals)}`,
+                    };
+                })
                 .filter((marker) => Number.isFinite(marker.price)),
         [coin, fills.data, szDecimals],
     );
@@ -119,11 +138,11 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
             lines.push({
                 id: `position-${coin}`,
                 price: entryPrice,
-                label: 'Position',
+                label: t`Position`,
                 detail:
                     szDecimals === undefined
-                        ? displayCoin
-                        : `${formatPerpsSize(position.szi.replace('-', ''), szDecimals)} ${displayCoin}`,
+                        ? `${ORDER_LINE_DETAIL_SPACER}${displayCoin}`
+                        : `${ORDER_LINE_DETAIL_SPACER}${formatPerpsSize(position.szi.replace('-', ''), szDecimals)} ${displayCoin}`,
                 color: Number(position.szi) >= 0 ? '#3dc233' : '#ff3545',
                 lineStyle: 'solid',
             });
@@ -134,11 +153,15 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
             const price = Number(order.triggerPx);
             if (!Number.isFinite(price)) continue;
             const isTakeProfit = order.orderType.startsWith('Take Profit');
+            const size = order.isPositionTpsl && Number(order.sz) === 0 ? position?.szi.replace('-', '') : order.sz;
             lines.push({
                 id: `trigger-${order.oid}`,
                 price,
-                label: isTakeProfit ? 'TP' : 'SL',
-                detail: szDecimals === undefined ? order.sz : formatPerpsSize(order.sz, szDecimals),
+                label: isTakeProfit ? t`Take Profit` : t`Stop Loss`,
+                detail:
+                    size === undefined
+                        ? undefined
+                        : `${ORDER_LINE_DETAIL_SPACER}${szDecimals === undefined ? size : formatPerpsSize(size, szDecimals)}`,
                 color: isTakeProfit ? '#3dc233' : '#ff3545',
             });
         }

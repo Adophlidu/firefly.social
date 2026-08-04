@@ -31,6 +31,9 @@ msgstr "至"
 msgid "Unlimited Amount"
 msgstr "無限額度"
 
+msgid "Market order prices cannot be modified."
+msgstr "市價單價格無法修改。"
+
 msgid "Open Short"
 msgstr "開空"
 
@@ -49,6 +52,9 @@ msgstr "可用餘額：{availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "顯示小於 1 美元的資產"
+
+msgid "Minimum order value is {minimumOrderValue} USDC."
+msgstr "最低訂單價值為 {minimumOrderValue} USDC。"
 
 msgid "History"
 msgstr "歷史紀錄"
@@ -98,8 +104,14 @@ msgstr "關閉"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "助記詞等同於最高控制權限，請嚴格保密。"
 
+msgid "Enter a valid limit price."
+msgstr "請輸入有效的限價。"
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "最低 {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Enter a valid order price."
+msgstr "請輸入有效的委託價格。"
 
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "餘額不足？您的 Firefly 錢包可以自動補足差額。"
@@ -122,6 +134,9 @@ msgstr "錯過了這一輪？下一個預測等著你！"
 
 msgid "Upgrade Now"
 msgstr "立即升級"
+
+msgid "SL Price"
+msgstr "止損價格"
 
 msgid "Stop Limit"
 msgstr "止損限價"
@@ -165,6 +180,9 @@ msgstr "領取獎金失敗"
 msgid "Transactions"
 msgstr "交易紀錄"
 
+msgid "Enter a valid TP/SL price."
+msgstr "請輸入有效的止盈/止損價格。"
+
 msgid "Add Margin"
 msgstr "追加保證金"
 
@@ -191,6 +209,9 @@ msgstr "預測精準！做得好！"
 
 msgid "Invalid amount"
 msgstr "無效金額"
+
+msgid "Insufficient margin."
+msgstr "保證金不足。"
 
 msgid "I understand"
 msgstr "我已知曉並理解"
@@ -244,6 +265,9 @@ msgstr "您輸入的新信箱地址與目前信箱相同。請輸入一個不同
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "您的所有倉位將按市價平倉。獨立的未成交訂單不受影響；相關 TP/SL 訂單由 Hyperliquid 自動處理。期權不受影響。"
 
+msgid "The minimum margin amount is 0.01 USDC."
+msgstr "最低保證金金額為 0.01 USDC。"
+
 msgid "Confirm"
 msgstr "確認"
 
@@ -279,6 +303,9 @@ msgstr "幣種"
 
 msgid "Failed to enable authentication"
 msgstr "啟用身份驗證失敗"
+
+msgid "Gain"
+msgstr "收益"
 
 msgid "Mid"
 msgstr "中間價"
@@ -356,8 +383,14 @@ msgstr "持倉數量"
 msgid "Shares"
 msgstr "份額"
 
+msgid "Market metadata is unavailable."
+msgstr "市場資料無法使用。"
+
 msgid "Your prediction account will be ready shortly."
 msgstr "您的預測帳戶即將準備就緒。"
+
+msgid "The amount exceeds the available margin."
+msgstr "該金額超過可用保證金。"
 
 msgid "Change Recovery Email"
 msgstr "更改備援信箱"
@@ -425,6 +458,9 @@ msgstr "最大"
 msgid "Transaction Detail"
 msgstr "交易詳情"
 
+msgid "Wallet or market is unavailable."
+msgstr "錢包或市場無法使用。"
+
 msgid "Slippage"
 msgstr "滑點"
 
@@ -467,6 +503,9 @@ msgstr "取消"
 msgid "Share position"
 msgstr "分享持倉"
 
+msgid "Perpetuals are unavailable in this region."
+msgstr "您所在的地區暫不支援永續合約。"
+
 msgid "Place Order"
 msgstr "下單"
 
@@ -493,6 +532,9 @@ msgstr "支付錢包"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "控制用於 {coin} 倉位的槓桿。最大槓桿為 {max} 倍。"
+
+msgid "Margin can only be added to isolated positions."
+msgstr "只有逐倉倉位可以追加保證金。"
 
 msgid "Open orders"
 msgstr "當前訂單"
@@ -532,6 +574,9 @@ msgstr "Firefly 錢包支付"
 
 msgid "Outcome"
 msgstr "預測結果"
+
+msgid "Enter a take-profit or stop-loss price."
+msgstr "請輸入止盈或止損價格。"
 
 msgid "Failed to upgrade"
 msgstr "升級失敗"
@@ -581,8 +626,14 @@ msgstr "沒有更多部位"
 msgid "Received"
 msgstr "已收到"
 
+msgid "Enter a valid take-profit or stop-loss price."
+msgstr "請輸入有效的止盈或止損價格。"
+
 msgid "Perpetuals account"
 msgstr "永續合約帳戶"
+
+msgid "The margin amount is outside the supported range."
+msgstr "保證金金額超出支援範圍。"
 
 msgid "Custom (0.5-100%)"
 msgstr "自定義 (0.5-100%)"
@@ -649,6 +700,9 @@ msgstr "無限 {0}"
 msgid "Next"
 msgstr "下一步"
 
+msgid "The market price is stale. Check your connection and try again."
+msgstr "市場價格已過期，請檢查網路連線後再試一次。"
+
 msgid "Recipient"
 msgstr "收款方"
 
@@ -657,6 +711,9 @@ msgstr "Gas 費不足"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Margin cannot be removed from this market."
+msgstr "無法從該市場移除保證金。"
 
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "綁定到社交帳號的地址可能會變動。發送前請務必仔細核實。"
@@ -673,6 +730,9 @@ msgstr "止盈市價"
 
 msgid "Login In Firefly"
 msgstr "登入 Firefly"
+
+msgid "There are no open orders."
+msgstr "目前沒有未成交訂單。"
 
 msgid "Order Value"
 msgstr "委託價值"
@@ -691,6 +751,9 @@ msgstr "執行此操作需要 PIN 碼。請在安全性設定中將其啟用。"
 msgid "Available {0}"
 msgstr "可用 {0}"
 
+msgid "This order cannot be modified."
+msgstr "此訂單無法修改。"
+
 msgid "Trade"
 msgstr "交易"
 
@@ -705,6 +768,9 @@ msgstr "沒有可用代幣"
 
 msgid "Send"
 msgstr "發送"
+
+msgid "Enter a valid order size."
+msgstr "請輸入有效的委託數量。"
 
 msgid "You've hit rock bottom."
 msgstr "已經到底啦。"
@@ -771,6 +837,9 @@ msgstr "{0} 可用"
 msgid "Current Price"
 msgstr "目前價格"
 
+msgid "Wallet is unavailable."
+msgstr "錢包無法使用。"
+
 msgid "Contract"
 msgstr "合約"
 
@@ -811,6 +880,9 @@ msgstr "正在確認交易..."
 msgid "Price below {0}"
 msgstr "價格低於 {0}"
 
+msgid "Failed to cancel TP/SL."
+msgstr "取消止盈/止損失敗。"
+
 msgid "Refresh"
 msgstr "重新整理"
 
@@ -836,6 +908,18 @@ msgstr "保證金"
 
 msgid "Interacted"
 msgstr "已互動"
+
+msgid "Mark price is unavailable."
+msgstr "標記價格無法使用。"
+
+msgid "TP Price"
+msgstr "止盈價格"
+
+msgid "Enter an order size."
+msgstr "請輸入委託數量。"
+
+msgid "The position is no longer available."
+msgstr "該倉位已不存在。"
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -953,6 +1037,9 @@ msgstr "止損市價"
 msgid "Issue reported."
 msgstr "問題已回報。"
 
+msgid "Loss"
+msgstr "虧損"
+
 msgid "PnL"
 msgstr "盈虧"
 
@@ -979,6 +1066,9 @@ msgstr "價格(USDC)"
 
 msgid "Close all the losses"
 msgstr "平掉所有虧損倉位"
+
+msgid "Enter a limit price."
+msgstr "請輸入限價。"
 
 msgid "Network"
 msgstr "網路"
@@ -1010,6 +1100,9 @@ msgstr "身份驗證"
 msgid "Sent Failed"
 msgstr "發送失敗"
 
+msgid "Close-position TP/SL size cannot be modified."
+msgstr "平倉止盈/止損的數量無法修改。"
+
 msgid "Cancel all orders"
 msgstr "取消所有訂單"
 
@@ -1020,6 +1113,9 @@ msgstr "最低 ${0}"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "請輸入您的新信箱地址。我們將發送驗證碼以確認更改。更新後，PIN 碼重設代碼和安全驗證將發送到這個新信箱。"
+
+msgid "The order is no longer available."
+msgstr "該訂單已不存在。"
 
 msgid "Received Failed"
 msgstr "接收失敗"
@@ -1068,6 +1164,9 @@ msgstr "PIN 碼太弱。請避免使用連續數字。"
 
 msgid "Amount exceeds the available margin"
 msgstr "金額超出可用保證金"
+
+msgid "Market price is unavailable."
+msgstr "市場價格無法使用。"
 
 msgid "Auto"
 msgstr "自動"
@@ -1272,6 +1371,12 @@ msgstr "掃描此行動條碼或複製您的錢包地址，以在以太坊網路
 msgid "Limit Close"
 msgstr "限價平倉"
 
+msgid "Enter a valid close size."
+msgstr "請輸入有效的平倉數量。"
+
+msgid "Enter a valid margin amount with no more than 2 decimal places."
+msgstr "請輸入有效的保證金金額，且小數位數不超過 2 位。"
+
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "資金已成功提現至您的 Firefly 錢包。"
 
@@ -1405,6 +1510,9 @@ msgstr "隱藏小於 1 美元的資產"
 
 msgid "You lost"
 msgstr "虧損"
+
+msgid "There are no positions to close."
+msgstr "目前沒有可平倉的倉位。"
 
 msgid "Close"
 msgstr "關閉"

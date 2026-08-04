@@ -3565,6 +3565,9 @@ msgstr "Please switch to the wallet associated with your Lens account for signat
 msgid "No mint function"
 msgstr "No mint function"
 
+msgid "Stop Loss"
+msgstr "Stop Loss"
+
 msgid "Add"
 msgstr "Add"
 
@@ -4153,6 +4156,9 @@ msgstr "Chain filter"
 
 msgid "Post with link"
 msgstr "Post with link"
+
+msgid "Position"
+msgstr "Position"
 
 msgid "Unfollow"
 msgstr "Unfollow"
@@ -5076,6 +5082,9 @@ msgstr "Grow your followers and engagement with Lucky Drop on Firefly!"
 msgid "Watch Stream"
 msgstr "Watch Stream"
 
+msgid "Take Profit"
+msgstr "Take Profit"
+
 msgid "Transaction failed"
 msgstr "Transaction failed"
 
@@ -5901,6 +5910,11 @@ msgstr "This Lens account has expired, please log in again."
 
 msgid "Non-honeypot related address."
 msgstr "Non-honeypot related address."
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{direction}: {0} at {1}"
+msgstr "{direction}: {0} at {1}"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"

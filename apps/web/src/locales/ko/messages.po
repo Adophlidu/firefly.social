@@ -630,7 +630,7 @@ msgid "Minimize"
 msgstr "최소화"
 
 msgid "Show market details"
-msgstr ""
+msgstr "시장 세부 정보 표시"
 
 msgid "Liked."
 msgstr "좋아요를 눌렀습니다."
@@ -1574,7 +1574,7 @@ msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} 숨기기"
 
 msgid "Show details"
-msgstr ""
+msgstr "세부 정보 표시"
 
 msgid "Unknown transaction method: {method}."
 msgstr "알 수 없는 거래 방법: {method}."
@@ -2029,7 +2029,7 @@ msgid "Sign in to modify this order"
 msgstr "이 주문을 수정하려면 로그인하세요"
 
 msgid "Market close"
-msgstr ""
+msgstr "시장가 청산"
 
 msgid "Corners Odd/Even"
 msgstr "코너킥 홀짝"
@@ -2199,7 +2199,7 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "유효하지 않은 2FA 코드입니다. 다시 시도해 주세요."
 
 msgid "Hide market details"
-msgstr ""
+msgstr "시장 세부 정보 숨기기"
 
 msgid "View More"
 msgstr "더 보기"
@@ -2497,7 +2497,7 @@ msgid "1st Set Winner"
 msgstr "1세트 승자"
 
 msgid "Edit price"
-msgstr ""
+msgstr "가격 수정"
 
 msgid "To post in this club you must be a member."
 msgstr "이 클럽에 게시하려면 멤버여야 합니다."
@@ -3122,7 +3122,7 @@ msgid "Sign in on mobile"
 msgstr "모바일에서 로그인"
 
 msgid "Limit close"
-msgstr ""
+msgstr "지정가 청산"
 
 #. placeholder {0}: toFixedTrimmed(holder.shares, 1)
 msgid "{0} Shares"
@@ -3546,6 +3546,9 @@ msgstr "서명을 위해 Lens 계정과 연결된 지갑으로 전환하세요."
 
 msgid "No mint function"
 msgstr "민팅 기능 없음"
+
+msgid "Stop Loss"
+msgstr "손절"
 
 msgid "Add"
 msgstr "추가"
@@ -4132,6 +4135,9 @@ msgstr "체인 필터"
 
 msgid "Post with link"
 msgstr "링크와 함께 게시"
+
+msgid "Position"
+msgstr "포지션"
 
 msgid "Unfollow"
 msgstr "팔로우 취소"
@@ -5050,6 +5056,9 @@ msgstr "Firefly 럭키 드롭으로 팔로워와 참여를 늘려 보세요!"
 msgid "Watch Stream"
 msgstr "스트림 보기"
 
+msgid "Take Profit"
+msgstr "익절"
+
 msgid "Transaction failed"
 msgstr "거래 실패"
 
@@ -5251,7 +5260,7 @@ msgid "Bio should be at least {extra} characters"
 msgstr "소개는 최소 {extra}자 이상이어야 합니다"
 
 msgid "Edit size"
-msgstr ""
+msgstr "수량 수정"
 
 msgid "No opinion event found."
 msgstr "Opinion 이벤트를 찾을 수 없습니다."
@@ -5320,7 +5329,7 @@ msgid "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{t
 msgstr "<0>수령: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
 
 msgid "Hide details"
-msgstr ""
+msgstr "세부 정보 숨기기"
 
 msgid "Comment on X once"
 msgstr "X에 한 번 댓글 달기"
@@ -5873,6 +5882,11 @@ msgstr "이 Lens 계정이 만료되었습니다. 다시 로그인해 주세요.
 
 msgid "Non-honeypot related address."
 msgstr "허니팟 관련이 아닌 주소."
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{direction}: {0} at {1}"
+msgstr "{direction}: {0}, 가격 {1}"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "표시 이름은 {extra}자를 초과할 수 없습니다"

@@ -17,6 +17,7 @@ import {
     normalizePerpsSizeInput,
 } from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -137,6 +138,10 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     };
     const tpField = useTpSlField({ ...tpSlContext, isTp: true });
     const slField = useTpSlField({ ...tpSlContext, isTp: false });
+    const toggleTpSlMethod = () => {
+        tpField.toggleMethod();
+        slField.toggleMethod();
+    };
     const notional = useMemo(() => new BigNumber(size || '0').multipliedBy(orderPrice || '0'), [orderPrice, size]);
     const marginRequired = notional.dividedBy(leverage || 1);
     const canCalculateOrderSummary =
@@ -489,7 +494,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                                 }
                             }}
                             inputMode="decimal"
-                            placeholder="Price"
+                            placeholder={t`Price`}
                             className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-main shadow-none outline-none ring-0 placeholder:text-third focus:border-0 focus:outline-none focus:ring-0"
                         />
                         <span className="shrink-0 text-xs font-medium">USDC</span>
@@ -524,7 +529,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                             );
                         }}
                         inputMode="decimal"
-                        placeholder="Size"
+                        placeholder={t`Size`}
                         className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-main shadow-none outline-none ring-0 placeholder:text-third focus:border-0 focus:outline-none focus:ring-0"
                     />
                     <button
@@ -596,32 +601,32 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     <div className="mt-3 space-y-1.5">
                         <div className="grid grid-cols-2 gap-2">
                             <CompactPriceField
-                                placeholder="TP Price"
+                                placeholder={t`TP Price`}
                                 value={tpField.priceDisplay}
                                 szDecimals={coinInfo.szDecimals}
                                 onChange={tpField.changePrice}
                             />
                             <GainField
-                                placeholder="Gain"
+                                placeholder={t`Gain`}
                                 value={tpField.gainDisplay}
                                 method={tpField.method}
                                 onChange={tpField.changeGain}
-                                onToggleMethod={tpField.toggleMethod}
+                                onToggleMethod={toggleTpSlMethod}
                             />
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                             <CompactPriceField
-                                placeholder="SL Price"
+                                placeholder={t`SL Price`}
                                 value={slField.priceDisplay}
                                 szDecimals={coinInfo.szDecimals}
                                 onChange={slField.changePrice}
                             />
                             <GainField
-                                placeholder="Loss"
+                                placeholder={t`Loss`}
                                 value={slField.gainDisplay}
                                 method={slField.method}
                                 onChange={slField.changeGain}
-                                onToggleMethod={slField.toggleMethod}
+                                onToggleMethod={toggleTpSlMethod}
                             />
                         </div>
                     </div>

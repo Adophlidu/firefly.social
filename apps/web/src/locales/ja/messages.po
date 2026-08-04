@@ -630,7 +630,7 @@ msgid "Minimize"
 msgstr "最小化"
 
 msgid "Show market details"
-msgstr ""
+msgstr "市場の詳細を表示"
 
 msgid "Liked."
 msgstr "いいねしました。"
@@ -1574,7 +1574,7 @@ msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をミュート"
 
 msgid "Show details"
-msgstr ""
+msgstr "詳細を表示"
 
 msgid "Unknown transaction method: {method}."
 msgstr "不明な取引メソッド: {method}。"
@@ -2029,7 +2029,7 @@ msgid "Sign in to modify this order"
 msgstr "この注文を変更するにはログインしてください"
 
 msgid "Market close"
-msgstr ""
+msgstr "成行決済"
 
 msgid "Corners Odd/Even"
 msgstr "コーナーキック 奇数/偶数"
@@ -2199,7 +2199,7 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "2FA コードが無効です。もう一度お試しください。"
 
 msgid "Hide market details"
-msgstr ""
+msgstr "市場の詳細を非表示"
 
 msgid "View More"
 msgstr "もっと見る"
@@ -2497,7 +2497,7 @@ msgid "1st Set Winner"
 msgstr "第1セットの勝者"
 
 msgid "Edit price"
-msgstr ""
+msgstr "価格を編集"
 
 msgid "To post in this club you must be a member."
 msgstr "このクラブに投稿するにはメンバーである必要があります。"
@@ -3122,7 +3122,7 @@ msgid "Sign in on mobile"
 msgstr "モバイルでログイン"
 
 msgid "Limit close"
-msgstr ""
+msgstr "指値決済"
 
 #. placeholder {0}: toFixedTrimmed(holder.shares, 1)
 msgid "{0} Shares"
@@ -3546,6 +3546,9 @@ msgstr "署名のため、Lens アカウントに関連付けられたウォレ�
 
 msgid "No mint function"
 msgstr "ミント機能なし"
+
+msgid "Stop Loss"
+msgstr "損切り"
 
 msgid "Add"
 msgstr "追加"
@@ -4132,6 +4135,9 @@ msgstr "チェーンフィルター"
 
 msgid "Post with link"
 msgstr "リンク付きで投稿"
+
+msgid "Position"
+msgstr "ポジション"
 
 msgid "Unfollow"
 msgstr "フォロー解除"
@@ -5050,6 +5056,9 @@ msgstr "Firefly のラッキードロップでフォロワーとエンゲージ�
 msgid "Watch Stream"
 msgstr "配信を見る"
 
+msgid "Take Profit"
+msgstr "利確"
+
 msgid "Transaction failed"
 msgstr "取引に失敗しました"
 
@@ -5251,7 +5260,7 @@ msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
 
 msgid "Edit size"
-msgstr ""
+msgstr "数量を編集"
 
 msgid "No opinion event found."
 msgstr "Opinion イベントが見つかりません。"
@@ -5320,7 +5329,7 @@ msgid "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{t
 msgstr "<0>受け取り済み: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
 
 msgid "Hide details"
-msgstr ""
+msgstr "詳細を非表示"
 
 msgid "Comment on X once"
 msgstr "Xに一度コメントする"
@@ -5873,6 +5882,11 @@ msgstr "この Lens アカウントは期限切れです。再度ログインし
 
 msgid "Non-honeypot related address."
 msgstr "ハニーポット関連ではないアドレス。"
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{direction}: {0} at {1}"
+msgstr "{direction}: {0}、価格 {1}"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "表示名は {extra} 文字を超えてはいけません"

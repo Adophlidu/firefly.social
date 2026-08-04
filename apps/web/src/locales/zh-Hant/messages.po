@@ -630,7 +630,7 @@ msgid "Minimize"
 msgstr "最小化"
 
 msgid "Show market details"
-msgstr ""
+msgstr "顯示市場詳情"
 
 msgid "Liked."
 msgstr "已按讚。"
@@ -1574,7 +1574,7 @@ msgid "Mute {handleOrEnsOrAddress}"
 msgstr "隱藏 {handleOrEnsOrAddress}"
 
 msgid "Show details"
-msgstr ""
+msgstr "顯示詳情"
 
 msgid "Unknown transaction method: {method}."
 msgstr "未知交易方法：{method}。"
@@ -2029,7 +2029,7 @@ msgid "Sign in to modify this order"
 msgstr "登入以修改此訂單"
 
 msgid "Market close"
-msgstr ""
+msgstr "市價平倉"
 
 msgid "Corners Odd/Even"
 msgstr "角球單雙"
@@ -2199,7 +2199,7 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "2FA 驗證碼無效。請重試。"
 
 msgid "Hide market details"
-msgstr ""
+msgstr "隱藏市場詳情"
 
 msgid "View More"
 msgstr "查看更多"
@@ -2497,7 +2497,7 @@ msgid "1st Set Winner"
 msgstr "第一盤勝者"
 
 msgid "Edit price"
-msgstr ""
+msgstr "編輯價格"
 
 msgid "To post in this club you must be a member."
 msgstr "要在此群組發文，你必須是成員。"
@@ -3122,7 +3122,7 @@ msgid "Sign in on mobile"
 msgstr "登入行動應用程式"
 
 msgid "Limit close"
-msgstr ""
+msgstr "限價平倉"
 
 #. placeholder {0}: toFixedTrimmed(holder.shares, 1)
 msgid "{0} Shares"
@@ -3546,6 +3546,9 @@ msgstr "請切換至 Lens 關聯錢包以簽名。"
 
 msgid "No mint function"
 msgstr "無鑄造功能"
+
+msgid "Stop Loss"
+msgstr "止損"
 
 msgid "Add"
 msgstr "新增"
@@ -4132,6 +4135,9 @@ msgstr "鏈篩選"
 
 msgid "Post with link"
 msgstr "發布分享連結"
+
+msgid "Position"
+msgstr "倉位"
 
 msgid "Unfollow"
 msgstr "取消追蹤"
@@ -5050,6 +5056,9 @@ msgstr "透過 Firefly 的紅包功能，提升你的粉絲數與互動率！"
 msgid "Watch Stream"
 msgstr "觀看直播"
 
+msgid "Take Profit"
+msgstr "止盈"
+
 msgid "Transaction failed"
 msgstr "交易失敗"
 
@@ -5251,7 +5260,7 @@ msgid "Bio should be at least {extra} characters"
 msgstr "個人簡介至少需要 {extra} 個字元"
 
 msgid "Edit size"
-msgstr ""
+msgstr "編輯數量"
 
 msgid "No opinion event found."
 msgstr "未找到 Opinion 市場。"
@@ -5320,7 +5329,7 @@ msgid "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{t
 msgstr "<0>已領取: </0><1>{claim_numbers}/{total_numbers}</1> <2>{0}/{1}</2> <3>{token_symbol}</3>"
 
 msgid "Hide details"
-msgstr ""
+msgstr "隱藏詳情"
 
 msgid "Comment on X once"
 msgstr "在 X 上留言一次"
@@ -5873,6 +5882,11 @@ msgstr "此 Lens 帳號已過期，請重新登入。"
 
 msgid "Non-honeypot related address."
 msgstr "非詐騙相關地址。"
+
+#. placeholder {0}: formatPerpsSize(fill.sz, szDecimals)
+#. placeholder {1}: formatPerpsPrice(fill.px, szDecimals)
+msgid "{direction}: {0} at {1}"
+msgstr "{direction}：{0}，價格 {1}"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "顯示名稱不能超過 {extra} 個字元"

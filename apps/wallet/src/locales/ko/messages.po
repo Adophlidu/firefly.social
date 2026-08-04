@@ -31,6 +31,9 @@ msgstr "받는 주소"
 msgid "Unlimited Amount"
 msgstr "무제한 금액"
 
+msgid "Market order prices cannot be modified."
+msgstr "시장가 주문 가격은 수정할 수 없습니다."
+
 msgid "Open Short"
 msgstr "숏 진입"
 
@@ -49,6 +52,9 @@ msgstr "사용 가능: {availableText} {0}"
 
 msgid "Show assets < 1 USD"
 msgstr "1 USD 미만 자산 표시"
+
+msgid "Minimum order value is {minimumOrderValue} USDC."
+msgstr "최소 주문 금액은 {minimumOrderValue} USDC입니다."
 
 msgid "History"
 msgstr "기록"
@@ -98,8 +104,14 @@ msgstr "닫기"
 msgid "Your recovery phrase is like a password, keep it secret."
 msgstr "복구 구문은 비밀번호와 같으니 절대 공유하지 마세요."
 
+msgid "Enter a valid limit price."
+msgstr "유효한 지정가를 입력하세요."
+
 msgid "Minimum {MINIMUM_WITHDRAWAL} USDC"
 msgstr "최소 {MINIMUM_WITHDRAWAL} USDC"
+
+msgid "Enter a valid order price."
+msgstr "유효한 주문 가격을 입력하세요."
 
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "잔액이 부족한가요? Firefly 지갑이 자동으로 나머지를 보충해 드립니다."
@@ -122,6 +134,9 @@ msgstr "이번 라운드를 놓쳤지만, 다음 예측이 기다리고 있어�
 
 msgid "Upgrade Now"
 msgstr "지금 업그레이드"
+
+msgid "SL Price"
+msgstr "손절 가격"
 
 msgid "Stop Limit"
 msgstr "스탑 리밋"
@@ -165,6 +180,9 @@ msgstr "상금 수령 실패"
 msgid "Transactions"
 msgstr "트랜잭션"
 
+msgid "Enter a valid TP/SL price."
+msgstr "유효한 TP/SL 가격을 입력하세요."
+
 msgid "Add Margin"
 msgstr "마진 추가"
 
@@ -191,6 +209,9 @@ msgstr "훌륭한 예측입니다!"
 
 msgid "Invalid amount"
 msgstr "유효하지 않은 금액"
+
+msgid "Insufficient margin."
+msgstr "증거금이 부족합니다."
 
 msgid "I understand"
 msgstr "이해했습니다"
@@ -244,6 +265,9 @@ msgstr "입력한 새 이메일 주소가 현재 이메일과 동일합니다. �
 msgid "Your positions will all be closed at market price. Independent open orders won't be affected. Related TP/SL orders are managed automatically by Hyperliquid. Options won't be affected."
 msgstr "모든 포지션이 시장가로 청산됩니다. 독립적인 미체결 주문은 영향을 받지 않습니다. 관련 TP/SL 주문은 Hyperliquid에서 자동으로 처리됩니다. 옵션은 영향을 받지 않습니다."
 
+msgid "The minimum margin amount is 0.01 USDC."
+msgstr "최소 증거금 금액은 0.01 USDC입니다."
+
 msgid "Confirm"
 msgstr "확인"
 
@@ -279,6 +303,9 @@ msgstr "심볼"
 
 msgid "Failed to enable authentication"
 msgstr "인증 활성화 실패"
+
+msgid "Gain"
+msgstr "수익"
 
 msgid "Mid"
 msgstr "중간가"
@@ -356,8 +383,14 @@ msgstr "포지션 수량"
 msgid "Shares"
 msgstr "주식 수"
 
+msgid "Market metadata is unavailable."
+msgstr "시장 메타데이터를 사용할 수 없습니다."
+
 msgid "Your prediction account will be ready shortly."
 msgstr "예측 계정이 곧 준비됩니다."
+
+msgid "The amount exceeds the available margin."
+msgstr "금액이 사용 가능한 증거금을 초과합니다."
 
 msgid "Change Recovery Email"
 msgstr "복구 이메일 변경"
@@ -425,6 +458,9 @@ msgstr "최대"
 msgid "Transaction Detail"
 msgstr "트랜잭션 상세"
 
+msgid "Wallet or market is unavailable."
+msgstr "지갑 또는 시장을 사용할 수 없습니다."
+
 msgid "Slippage"
 msgstr "슬리피지"
 
@@ -467,6 +503,9 @@ msgstr "취소"
 msgid "Share position"
 msgstr "포지션 공유"
 
+msgid "Perpetuals are unavailable in this region."
+msgstr "이 지역에서는 무기한 선물을 이용할 수 없습니다."
+
 msgid "Place Order"
 msgstr "주문하기"
 
@@ -493,6 +532,9 @@ msgstr "결제 지갑"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin} 포지션에 사용되는 레버리지를 조정합니다. 최대 레버리지는 {max}x입니다."
+
+msgid "Margin can only be added to isolated positions."
+msgstr "격리 포지션에만 증거금을 추가할 수 있습니다."
 
 msgid "Open orders"
 msgstr "미체결 주문"
@@ -532,6 +574,9 @@ msgstr "Firefly 지갑 결제"
 
 msgid "Outcome"
 msgstr "결과"
+
+msgid "Enter a take-profit or stop-loss price."
+msgstr "익절 또는 손절 가격을 입력하세요."
 
 msgid "Failed to upgrade"
 msgstr "업그레이드 실패"
@@ -581,8 +626,14 @@ msgstr "더 이상 포지션이 없습니다"
 msgid "Received"
 msgstr "수신됨"
 
+msgid "Enter a valid take-profit or stop-loss price."
+msgstr "유효한 익절 또는 손절 가격을 입력하세요."
+
 msgid "Perpetuals account"
 msgstr "무기한 계약 계정"
+
+msgid "The margin amount is outside the supported range."
+msgstr "증거금 금액이 지원 범위를 벗어났습니다."
 
 msgid "Custom (0.5-100%)"
 msgstr "사용자 지정 (0.5-100%)"
@@ -649,6 +700,9 @@ msgstr "무제한 {0}"
 msgid "Next"
 msgstr "다음"
 
+msgid "The market price is stale. Check your connection and try again."
+msgstr "시장 가격 정보가 오래되었습니다. 연결을 확인하고 다시 시도하세요."
+
 msgid "Recipient"
 msgstr "수신자"
 
@@ -657,6 +711,9 @@ msgstr "가스 부족"
 
 msgid "Back"
 msgstr "뒤로"
+
+msgid "Margin cannot be removed from this market."
+msgstr "이 시장에서는 증거금을 제거할 수 없습니다."
 
 msgid "Wallet addresses linked to social accounts may change or be inaccurate. Always verify before sending."
 msgstr "소셜 계정에 연결된 지갑 주소는 변경되거나 부정확할 수 있습니다. 전송 전 반드시 확인하세요."
@@ -673,6 +730,9 @@ msgstr "테이크 프로핏 마켓"
 
 msgid "Login In Firefly"
 msgstr "Firefly 로그인"
+
+msgid "There are no open orders."
+msgstr "미체결 주문이 없습니다."
 
 msgid "Order Value"
 msgstr "주문 금액"
@@ -691,6 +751,9 @@ msgstr "이 작업을 수행하려면 PIN 코드가 필요합니다. 보안 설�
 msgid "Available {0}"
 msgstr "사용 가능 {0}"
 
+msgid "This order cannot be modified."
+msgstr "이 주문은 수정할 수 없습니다."
+
 msgid "Trade"
 msgstr "거래"
 
@@ -705,6 +768,9 @@ msgstr "사용 가능한 토큰 없음"
 
 msgid "Send"
 msgstr "전송"
+
+msgid "Enter a valid order size."
+msgstr "유효한 주문 수량을 입력하세요."
 
 msgid "You've hit rock bottom."
 msgstr "더 이상 없습니다."
@@ -771,6 +837,9 @@ msgstr "{0} 사용 가능"
 msgid "Current Price"
 msgstr "현재가"
 
+msgid "Wallet is unavailable."
+msgstr "지갑을 사용할 수 없습니다."
+
 msgid "Contract"
 msgstr "컨트랙트"
 
@@ -811,6 +880,9 @@ msgstr "트랜잭션 확인 중..."
 msgid "Price below {0}"
 msgstr "가격이 {0} 미만"
 
+msgid "Failed to cancel TP/SL."
+msgstr "TP/SL 취소에 실패했습니다."
+
 msgid "Refresh"
 msgstr "새로고침"
 
@@ -836,6 +908,18 @@ msgstr "마진"
 
 msgid "Interacted"
 msgstr "상호작용됨"
+
+msgid "Mark price is unavailable."
+msgstr "표시 가격을 사용할 수 없습니다."
+
+msgid "TP Price"
+msgstr "익절 가격"
+
+msgid "Enter an order size."
+msgstr "주문 수량을 입력하세요."
+
+msgid "The position is no longer available."
+msgstr "포지션을 더 이상 사용할 수 없습니다."
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -953,6 +1037,9 @@ msgstr "스탑 마켓"
 msgid "Issue reported."
 msgstr "문제가 신고되었습니다."
 
+msgid "Loss"
+msgstr "손실"
+
 msgid "PnL"
 msgstr "손익"
 
@@ -979,6 +1066,9 @@ msgstr "가격(USDC)"
 
 msgid "Close all the losses"
 msgstr "모든 손실 포지션 종료"
+
+msgid "Enter a limit price."
+msgstr "지정가를 입력하세요."
 
 msgid "Network"
 msgstr "네트워크"
@@ -1010,6 +1100,9 @@ msgstr "인증"
 msgid "Sent Failed"
 msgstr "전송 실패"
 
+msgid "Close-position TP/SL size cannot be modified."
+msgstr "청산 포지션의 TP/SL 수량은 수정할 수 없습니다."
+
 msgid "Cancel all orders"
 msgstr "모든 주문 취소"
 
@@ -1020,6 +1113,9 @@ msgstr "최소 ${0}"
 
 msgid "Please enter your new email address. We will send a verification code to confirm the change. Once updated, PIN reset codes and security verifications will be sent to this new email."
 msgstr "새 이메일 주소를 입력해 주세요. 변경 확인을 위해 인증 코드가 전송됩니다. 업데이트 후 PIN 재설정 코드와 보안 인증은 새 이메일로 발송됩니다."
+
+msgid "The order is no longer available."
+msgstr "주문을 더 이상 사용할 수 없습니다."
 
 msgid "Received Failed"
 msgstr "수신 실패"
@@ -1068,6 +1164,9 @@ msgstr "PIN이 너무 약합니다. 연속된 숫자를 사용하지 마세요."
 
 msgid "Amount exceeds the available margin"
 msgstr "금액이 사용 가능한 마진을 초과합니다"
+
+msgid "Market price is unavailable."
+msgstr "시장 가격을 사용할 수 없습니다."
 
 msgid "Auto"
 msgstr "자동"
@@ -1272,6 +1371,12 @@ msgstr "이 코드를 스캔하거나 지갑 주소를 복사하여 Ethereum에�
 msgid "Limit Close"
 msgstr "지정가 청산"
 
+msgid "Enter a valid close size."
+msgstr "유효한 청산 수량을 입력하세요."
+
+msgid "Enter a valid margin amount with no more than 2 decimal places."
+msgstr "소수점 이하 2자리 이내의 유효한 증거금 금액을 입력하세요."
+
 msgid "Your funds have been withdrawn to your Firefly wallet."
 msgstr "자금이 Firefly 지갑으로 출금되었습니다."
 
@@ -1405,6 +1510,9 @@ msgstr "1 USD 미만 자산 숨기기"
 
 msgid "You lost"
 msgstr "손실"
+
+msgid "There are no positions to close."
+msgstr "청산할 포지션이 없습니다."
 
 msgid "Close"
 msgstr "닫기"
