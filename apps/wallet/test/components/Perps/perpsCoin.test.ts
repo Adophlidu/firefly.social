@@ -1,11 +1,7 @@
+import { resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { describe, expect, it } from 'vitest';
 
-import {
-    resolvePerpsCoinIconUrl,
-    toPerpsCoinDisplayName,
-    toPerpsMarketDisplayName,
-    toRawPerpsCoin,
-} from '@/components/Perps/perpsCoin.js';
+import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
 
 describe('perps coin presentation', () => {
     it('keeps the DEX prefix in raw names and hides it in display names', () => {
@@ -16,7 +12,7 @@ describe('perps coin presentation', () => {
     });
 
     it('resolves the icon URL for each market instead of using a fixed asset', () => {
-        expect(resolvePerpsCoinIconUrl('SOL')).toBe('https://app.hyperliquid.xyz/coins/SOL.svg');
-        expect(resolvePerpsCoinIconUrl('xyz:TSLA-USDC')).toBe('https://app.hyperliquid.xyz/coins/xyz%3ATSLA.svg');
+        expect(resolvePerpsMarketIconUrl('SOL')).toBe('https://app.hyperliquid.xyz/coins/SOL.svg');
+        expect(resolvePerpsMarketIconUrl('xyz:TSLA-USDC')).toBe('https://app.hyperliquid.xyz/coins/xyz%3ATSLA.svg');
     });
 });

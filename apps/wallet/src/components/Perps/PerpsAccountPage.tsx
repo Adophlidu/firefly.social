@@ -8,6 +8,8 @@ import {
     formatPerpsReturnOnEquity,
     formatPerpsSize,
     formatPerpsUsd,
+    resolvePerpsMarketIconBackground,
+    resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import {
     perpsAccountQueryOptions,
@@ -46,7 +48,7 @@ import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/com
 import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
 import { getPerpsAccountTab, type PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
 import { PerpsActionSheet } from '@/components/Perps/PerpsActionSheet.js';
-import { resolvePerpsCoinIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
+import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
 import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
 import { TokenIcon } from '@/components/TokenIcon.js';
@@ -344,7 +346,11 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
                     size={36}
                     disableBadge
                     symbol={coinDisplayName}
-                    icon={resolvePerpsCoinIconUrl(order.coin)}
+                    icon={resolvePerpsMarketIconUrl(order.coin)}
+                    style={{
+                        background: resolvePerpsMarketIconBackground(order.coin),
+                        borderRadius: '50%',
+                    }}
                     className="shrink-0"
                 />
                 <div className="min-w-0 flex-1">

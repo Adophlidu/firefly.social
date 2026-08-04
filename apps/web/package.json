@@ -42,7 +42,7 @@
         "@dimensiondev/kline-core": "^1.1.0",
         "@dimensiondev/kline-hyperliquid": "^1.1.0",
         "@dimensiondev/native-bridge": "workspace:^",
-        "@dimensiondev/perps-core": "^1.2.2",
+        "@dimensiondev/perps-core": "^1.2.5",
         "@dimensiondev/perps-react": "^1.2.2",
         "@dimensiondev/short-link": "workspace:^",
         "@dimensiondev/types": "workspace:^",

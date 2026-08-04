@@ -1,3 +1,4 @@
+import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -5,7 +6,6 @@ import {
     DEFAULT_PERPS_MARKET,
     filterAndOrderPerpsMarkets,
     parsePerpsMarketFromUrl,
-    resolvePerpsMarketIconUrl,
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toPerpsMarketUrl,
@@ -91,6 +91,12 @@ describe('Perpetuals market selection contract', () => {
     it('builds official Hyperliquid icon URLs from raw market names', () => {
         expect(resolvePerpsMarketIconUrl('BTC-USDC')).toBe('https://app.hyperliquid.xyz/coins/BTC.svg'); // ASSERTION (frozen)
         expect(resolvePerpsMarketIconUrl('xyz:TSLA-USDC')).toBe('https://app.hyperliquid.xyz/coins/xyz%3ATSLA.svg'); // ASSERTION (frozen)
+    });
+
+    it('resolves official Hyperliquid icon background colors', () => {
+        expect(resolvePerpsMarketIconBackground('WLD-USDC')).toBe('white'); // ASSERTION (frozen)
+        expect(resolvePerpsMarketIconBackground('FET-USDC')).toBe('#202944'); // ASSERTION (frozen)
+        expect(resolvePerpsMarketIconBackground('BTC-USDC')).toBeUndefined(); // ASSERTION (frozen)
     });
 
     it('round-trips the selected coin through a locale-aware URL', () => {

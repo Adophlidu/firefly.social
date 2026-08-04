@@ -507,7 +507,7 @@ Packages with Single Version
  @csstools/css-tokenizer@4.0.0
 *@dimensiondev/kline-core@1.1.0
 *@dimensiondev/kline-hyperliquid@1.1.0
-*@dimensiondev/perps-core@1.2.2
+*@dimensiondev/perps-core@1.2.5
 *@dimensiondev/perps-react@1.2.2
  @discoveryjs/json-ext@0.5.7
  @discoveryjs/natural-compare@1.1.0

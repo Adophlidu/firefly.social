@@ -2,6 +2,7 @@
 
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
+import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import type { NextRequestContext } from '@dimensiondev/types';
 import { compose, removeTrailingZeros } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -10,7 +11,7 @@ import type { NextRequest } from 'next/server.js';
 import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
-import { resolvePerpsMarketIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
+import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
 import { createProxyImageResponse } from '@/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '@/helpers/fetchAvatarAsBase64.js';
 import { formatPrice } from '@/helpers/formatPrice.js';
@@ -119,7 +120,16 @@ async function PerpsOpenGraphImage({
 
             <div style={{ display: 'flex', position: 'absolute', top: '180px', left: '156px' }}>
                 {coinLogo ? (
-                    <Image src={coinLogo} alt="coin" width={128} height={128} style={{ borderRadius: '999px' }} />
+                    <Image
+                        src={coinLogo}
+                        alt="coin"
+                        width={128}
+                        height={128}
+                        style={{
+                            background: resolvePerpsMarketIconBackground(activity.coin),
+                            borderRadius: '999px',
+                        }}
+                    />
                 ) : (
                     <div
                         style={{

@@ -38,6 +38,7 @@ export const TokenIcon = memo(function TokenIcon({
     disableBadge = false,
     className,
     badgeClassName,
+    style,
     ...rest
 }: TokenIconProps) {
     const defaultBadgeSize = Math.max(24, Math.floor(size / 2));
@@ -58,7 +59,7 @@ export const TokenIcon = memo(function TokenIcon({
     const resource = useResourceFallback([resolvedIcon, tokenIcon]);
 
     return (
-        <span className={classNames('relative', className)} style={{ width: size, height: size }} {...rest}>
+        <span className={classNames('relative', className)} style={{ width: size, height: size, ...style }} {...rest}>
             {!resource.failed ? (
                 <Image
                     unoptimized

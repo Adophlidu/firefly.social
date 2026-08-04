@@ -88,7 +88,7 @@ minimumReleaseAgeExclude:
     - '@dimensiondev/rn-ui@0.2.0 || 0.3.0'
     - '@dimensiondev/kline-core@1.0.0 || 1.1.0'
     - '@dimensiondev/kline-hyperliquid@1.0.0 || 1.1.0'
-    - '@dimensiondev/perps-core@0.3.0 || 0.3.1 || 0.4.0 || 1.0.0 || 1.1.0 || 1.2.0 || 1.2.1 || 1.2.2'
+    - '@dimensiondev/perps-core@0.3.0 || 0.3.1 || 0.4.0 || 1.0.0 || 1.1.0 || 1.2.0 || 1.2.1 || 1.2.2 || 1.2.5'
     - '@dimensiondev/perps-react@0.3.0 || 0.3.1 || 0.4.0 || 1.0.0 || 1.1.0 || 1.2.0 || 1.2.1 || 1.2.2'
     - '@dimensiondev/kline-core@0.4.0'
     - '@dimensiondev/kline-hyperliquid@0.4.0'

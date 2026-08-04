@@ -13,6 +13,8 @@ import {
     formatPerpsPercent,
     formatPerpsPrice,
     formatPerpsUsd,
+    resolvePerpsMarketIconBackground,
+    resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
@@ -25,11 +27,13 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,
+    toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toRawPerpsMarketName,
 } from '@/components/Perps/marketSelection.js';
 import { PerpsFavoriteButton } from '@/components/Perps/PerpsFavoriteButton.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
+import { TokenIcon } from '@/components/TokenIcon.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
 import { openLoginModal } from '@/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
@@ -82,6 +86,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
     const currentProfileSession = useFireflyProfileStore.use.currentProfileSession();
     const profileId = currentProfileSession?.profileId;
     const selectedMarketDisplayName = toPerpsMarketDisplayName(selectedCoin);
+    const selectedCoinDisplayName = toPerpsCoinDisplayName(selectedCoin);
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState<PerpsMarketCategory>('all');
     const categoriesQuery = useQuery({
@@ -222,7 +227,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
         <Popover className="relative min-w-0">
             {({ open, close }) => (
                 <>
-                    <div className="flex min-w-0 items-center gap-1">
+                    <div className="flex min-w-0 items-center gap-2">
                         <PerpsFavoriteButton
                             favorite={selectedFavorite}
                             label={
@@ -238,6 +243,18 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                             aria-label={t`Select market`}
                             className="flex min-h-[41px] min-w-0 items-center gap-1 text-left outline-none hover:opacity-80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-highlight"
                         >
+                            <TokenIcon
+                                aria-hidden
+                                className="mr-1 shrink-0"
+                                name={selectedCoinDisplayName}
+                                icon={resolvePerpsMarketIconUrl(selectedCoin)}
+                                size={28}
+                                style={{
+                                    background: resolvePerpsMarketIconBackground(selectedCoin),
+                                    borderRadius: '50%',
+                                }}
+                                disableBadge
+                            />
                             <span
                                 data-testid="perps-selected-market"
                                 className="min-w-0 truncate font-[Poppins] text-2xl font-semibold leading-9 text-main"

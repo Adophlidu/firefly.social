@@ -19,6 +19,8 @@ import {
     formatPerpsPrice,
     formatPerpsSize,
     normalizePerpsSizeInput,
+    resolvePerpsMarketIconBackground,
+    resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { t } from '@lingui/core/macro';
@@ -780,7 +782,11 @@ function ClosePositionDrawer({
                     <TokenIcon
                         size={30}
                         symbol={coinDisplayName}
-                        icon={`https://app.hyperliquid.xyz/coins/${encodeURIComponent(coin)}.svg`}
+                        icon={resolvePerpsMarketIconUrl(coin)}
+                        style={{
+                            background: resolvePerpsMarketIconBackground(coin),
+                            borderRadius: '50%',
+                        }}
                     />
                     <span className="text-sm font-semibold leading-[14px]">
                         <Trans>Current Price</Trans>

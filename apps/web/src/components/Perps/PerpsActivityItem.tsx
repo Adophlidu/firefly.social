@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -16,7 +17,7 @@ import { useDisableScrollRestore } from '@/components/DisableScrollRestore/index
 import { FeedFollowSource } from '@/components/FeedFollowSource.js';
 import { Image } from '@/components/Image.js';
 import { Link } from '@/components/Link.js';
-import { resolvePerpsMarketIconUrl, toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
+import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
 import { PerpsActions } from '@/components/Perps/PerpsActions.js';
 import { ShareButtonWithAnimationContext } from '@/components/Posts/ShareButton.js';
 import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
@@ -141,6 +142,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                                     className="size-4 rounded-full"
                                     width={16}
                                     height={16}
+                                    style={{ background: resolvePerpsMarketIconBackground(activity.coin) }}
                                 />
                                 <span className="text-lightMain">{coinName}</span>
                             </span>

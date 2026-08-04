@@ -9,7 +9,3 @@ export function toPerpsCoinDisplayName(coin: string) {
 export function toPerpsMarketDisplayName(coin: string) {
     return `${toPerpsCoinDisplayName(coin)}-USDC`;
 }
-
-export function resolvePerpsCoinIconUrl(coin: string) {
-    return `https://app.hyperliquid.xyz/coins/${encodeURIComponent(toRawPerpsCoin(coin))}.svg`;
-}

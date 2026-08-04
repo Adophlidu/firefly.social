@@ -1,4 +1,9 @@
-import { formatPerpsPrice, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
+import {
+    formatPerpsPrice,
+    formatPerpsUsd,
+    resolvePerpsMarketIconBackground,
+    resolvePerpsMarketIconUrl,
+} from '@dimensiondev/perps-core/utils';
 import { Trans } from '@lingui/react/macro';
 import BigNumber from 'bignumber.js';
 
@@ -95,7 +100,11 @@ export function PerpsAdjustMarginDrawer({
                         <TokenIcon
                             size={30}
                             symbol={coinDisplayName}
-                            icon={`https://app.hyperliquid.xyz/coins/${encodeURIComponent(coin)}.svg`}
+                            icon={resolvePerpsMarketIconUrl(coin)}
+                            style={{
+                                background: resolvePerpsMarketIconBackground(coin),
+                                borderRadius: '50%',
+                            }}
                         />
                         <span className="text-sm font-semibold leading-[14px]">
                             <Trans>Current Price</Trans>

@@ -1,5 +1,12 @@
 import type { PerpsClient } from '@dimensiondev/perps-core';
-import { formatPerpsPnl, formatPerpsPrice, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
+import {
+    formatPerpsPnl,
+    formatPerpsPrice,
+    formatPerpsSize,
+    formatPerpsUsd,
+    resolvePerpsMarketIconBackground,
+    resolvePerpsMarketIconUrl,
+} from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
@@ -87,7 +94,11 @@ const TradingHistoryCard = memo(function TradingHistoryCard({
                     size={36}
                     disableBadge
                     symbol={coinDisplayName}
-                    icon={`https://app.hyperliquid.xyz/coins/${encodeURIComponent(fill.coin)}.svg`}
+                    icon={resolvePerpsMarketIconUrl(fill.coin)}
+                    style={{
+                        background: resolvePerpsMarketIconBackground(fill.coin),
+                        borderRadius: '50%',
+                    }}
                     className="shrink-0"
                 />
                 <div className="min-w-0 flex-1">
