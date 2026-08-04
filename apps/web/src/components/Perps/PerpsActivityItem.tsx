@@ -1,7 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -64,6 +64,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const isLong = activity.side === 'long';
     const actionLabel = resolveActionLabel(activity.action);
     const directionLabel = isLong ? t`Long` : t`Short`;
+    const leverage = activity.leverage_setting ? removeTrailingZeros(activity.leverage_setting) : '';
     const coinName = toPerpsCoinDisplayName(activity.coin);
     const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
 
@@ -126,19 +127,24 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                     </div>
                     <ClickableArea className="flex flex-col gap-2">
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm">
-                            <span className="font-bold text-lightMain">{actionLabel}</span>
-                            <span className={classNames('font-bold', isLong ? 'text-success' : 'text-fail')}>
+                            <span className="flex h-[22px] items-center whitespace-nowrap rounded-lg border border-main px-2 font-normal leading-[22px] text-lightMain">
+                                {actionLabel}
+                            </span>
+                            <span className={classNames(isLong ? 'text-success' : 'text-fail')}>
+                                {leverage ? `${leverage}x ` : ''}
                                 {directionLabel}
                             </span>
-                            <Image
-                                src={logoUrl}
-                                alt={coinName}
-                                className="size-4 rounded-full"
-                                width={16}
-                                height={16}
-                            />
-                            <span className="font-bold text-lightMain">{coinName}</span>
-                            <span className="text-second">
+                            <span className="flex items-center gap-1 rounded-lg bg-bg px-2 py-1">
+                                <Image
+                                    src={logoUrl}
+                                    alt={coinName}
+                                    className="size-4 rounded-full"
+                                    width={16}
+                                    height={16}
+                                />
+                                <span className="text-lightMain">{coinName}</span>
+                            </span>
+                            <span className="text-lightMain">
                                 <Trans>worth</Trans> {formatTokenUSD(activity.notional)} <Trans>at</Trans>{' '}
                                 {formatPrice(activity.avg_px)}
                             </span>

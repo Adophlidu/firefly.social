@@ -32,6 +32,7 @@ function makeActivity(overrides: Partial<PerpsActivity> = {}): PerpsActivity {
         total_sz: '0.5',
         avg_px: '65000',
         notional: '32500',
+        leverage_setting: '2.00',
         fee: '1',
         closed_pnl: '0',
         fill_count: 1,
@@ -102,7 +103,7 @@ describe('resolvePerpsActivityTraderInfo', () => {
     it('uses wallet || owner as the profile address', () => {
         mocks.getStampAvatarByProfileId.mockReturnValue('wallet-stamp');
         const wallet = '0xaabbccdd00000000000000000000000000000000';
-        resolvePerpsActivityTraderInfo(makeActivity({ wallet, owner: OWNER }));
+        resolvePerpsActivityTraderInfo(makeActivity({ wallet, owner: OWNER, leverage_setting: '' }));
         expect(mocks.getStampAvatarByProfileId).toHaveBeenCalledWith(Source.Wallet, wallet);
     });
 });

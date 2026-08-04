@@ -3,7 +3,7 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose } from '@dimensiondev/utils';
+import { compose, removeTrailingZeros } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
@@ -71,7 +71,9 @@ async function PerpsOpenGraphImage({
 
     const isLong = activity.side === 'long';
     const actionLabel = resolveActionLabel(activity.action);
-    const directionLabel = isLong ? 'Long' : 'Short';
+    const directionLabel =
+        (activity.leverage_setting ? `${removeTrailingZeros(activity.leverage_setting)}x ` : '') +
+        (isLong ? 'Long' : 'Short');
     const notional = formatTokenUSD(activity.notional);
     const price = formatPrice(activity.avg_px);
 

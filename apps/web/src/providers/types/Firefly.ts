@@ -1872,6 +1872,8 @@ export interface PerpsActivity {
     avg_px: string;
     /** notional value ≈ total_sz * avg_px */
     notional: string;
+    /** user's leverage setting for the trade, e.g. "2.00"; "" when unavailable */
+    leverage_setting?: string;
     fee: string;
     closed_pnl: string;
     fill_count: number;
