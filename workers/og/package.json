@@ -20,20 +20,20 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
+        "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/workers-bsky": "workspace:*",
         "@dimensiondev/workers-frame": "workspace:*",
         "@dimensiondev/workers-oembed": "workspace:*",
         "@dimensiondev/workers-shared": "workspace:*",
         "@dimensiondev/workers-snap": "workspace:*",
         "@dimensiondev/workers-snapshot": "workspace:*",
-        "@dimensiondev/enums": "workspace:^",
         "@hono/zod-validator": "^0.7.6",
         "hono": "^4.12.34",
         "zod": "^4.0.17"
     },
     "devDependencies": {
         "@cloudflare/workers-types": "^4.20251011.0",
-        "@types/node": "^24.0.15",
+        "@types/node": "22.19.21",
         "wrangler": "^4.45.4"
     },
     "peerDependencies": {
