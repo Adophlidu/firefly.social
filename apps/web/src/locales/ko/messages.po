@@ -1428,9 +1428,6 @@ msgstr "거래 보기 전환"
 msgid "Transaction"
 msgstr "거래"
 
-msgid "Reduced"
-msgstr "감소됨"
-
 msgid "Paragraph article"
 msgstr "Paragraph 아티클"
 
@@ -2244,9 +2241,6 @@ msgstr "프록시 없음"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0}을(를) 숨겼습니다."
-
-msgid "Increased"
-msgstr "증가됨"
 
 msgid "No trading history"
 msgstr "거래 내역이 없습니다"
@@ -4124,9 +4118,6 @@ msgstr "@{0} 신고에 실패했습니다."
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 있습니다."
 
-msgid "Opened"
-msgstr "개설됨"
-
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
 
@@ -4222,6 +4213,22 @@ msgstr "5분"
 
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "표시 이름은 {maxDisplayNameSize}자를 초과할 수 없습니다"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.closed"
+msgstr "종료됨"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.increased"
+msgstr "증가됨"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.opened"
+msgstr "개설됨"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reduced"
+msgstr "감소됨"
 
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} 보유자"
@@ -5569,6 +5576,9 @@ msgstr "{0}주"
 msgid "Members"
 msgstr "멤버"
 
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
+msgstr ""
+
 msgid "Value"
 msgstr "가치"
 
@@ -6026,9 +6036,6 @@ msgstr "<0>{0}</0>이(가) 리캐스트함"
 
 msgid "Close"
 msgstr "닫기"
-
-msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr "🔥 Firefly에서 날카로운 퍼프 거래를 포착했어요! 한 번의 탭으로 $BTC 등을 거래하세요. #Perps"
 
 msgid "Login"
 msgstr "로그인"

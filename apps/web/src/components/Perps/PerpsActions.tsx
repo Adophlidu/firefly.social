@@ -2,7 +2,6 @@
 
 import LightningIcon from '@dimensiondev/assets/lightning-sharp.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
-import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { Source, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { classNames } from '@dimensiondev/utils';
@@ -15,15 +14,14 @@ import { useAsyncFn } from 'react-use';
 
 import { CopyLinkButton } from '@/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '@/components/Actions/LikeButton.js';
-import { MenuButton } from '@/components/Actions/MenuButton.js';
 import { ClickableButton } from '@/components/ClickableButton.js';
 import { MenuGroup } from '@/components/MenuGroup.js';
 import { MoreActionMenu } from '@/components/MoreActionMenu.js';
+import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
 import { ShareButtonWithAnimation } from '@/components/Posts/ShareButton.js';
 import { Tooltip } from '@/components/Tooltip.js';
 import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { openShareImageModal } from '@/controllers/openShareImageModal.js';
 import { useRouter } from '@/esm/navigation.js';
 import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
 import { useShareUrl } from '@/hooks/useShareUrl.js';
@@ -46,6 +44,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
     const [isReposted, setIsReposted] = useState(false);
 
     const tradePath = resolvePerpsTradeUrl(activity.coin);
+    const coinName = toPerpsCoinDisplayName(activity.coin); // "BTC-USDC" → "BTC"
     const longShareUrl = useShareUrl(`${SITE_URL}${tradePath}`);
     const { register } = useShortShareUrl(longShareUrl);
 
@@ -58,7 +57,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
         const result = await openAndWaitForCloseComposeModal({
             type: 'compose',
             chars: [
-                t`🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps`,
+                t`🔥 Spotted a sharp perps trade on Firefly! Trade $${coinName} and more with one tap. #Perps`,
                 ' \n\n',
                 longShareUrl,
             ],
@@ -68,7 +67,7 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
             await createTxReaction(TxReactionType.SharePerps, '999', activity.tx_key, activity.owner);
             setIsReposted(true);
         }
-    }, [isLogin, longShareUrl, activity]);
+    }, [isLogin, longShareUrl, activity, coinName]);
 
     return (
         <div className={classNames('mt-2 flex items-center justify-between gap-2')}>
@@ -117,27 +116,6 @@ export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ acti
                 >
                     <MenuGroup>
                         <MenuItem>{({ close }) => <CopyLinkButton getLink={register} onClick={close} />}</MenuItem>
-                        <MenuItem>
-                            {({ close }) => (
-                                <MenuButton
-                                    onClick={() => {
-                                        close();
-                                        openShareImageModal({
-                                            imageUrl: `${SITE_URL}/api/og/perps/${activity.tx_key}/image`,
-                                            aspectRatio: '432 / 226',
-                                            fileName: 'firefly_perps_share.jpg',
-                                            enableCopy: true,
-                                            onPost: handleMirror,
-                                        });
-                                    }}
-                                >
-                                    <ShareImageIcon width={18} height={18} className="text-main" />
-                                    <span className="font-bold leading-[22px] text-main">
-                                        <Trans>Share Image</Trans>
-                                    </span>
-                                </MenuButton>
-                            )}
-                        </MenuItem>
                     </MenuGroup>
                 </MoreActionMenu>
             </div>

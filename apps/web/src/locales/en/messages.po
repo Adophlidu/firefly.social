@@ -1435,9 +1435,6 @@ msgstr "Toggle trade view"
 msgid "Transaction"
 msgstr "Transaction"
 
-msgid "Reduced"
-msgstr "Reduced"
-
 msgid "Paragraph article"
 msgstr "Paragraph article"
 
@@ -2255,9 +2252,6 @@ msgstr "No proxy"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "Muted @{0} on {sourceName}."
-
-msgid "Increased"
-msgstr "Increased"
 
 msgid "No trading history"
 msgstr "No trading history"
@@ -4145,9 +4139,6 @@ msgstr "Failed to report @{0}."
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "You may lose your assets if giving approval to the website of this token."
 
-msgid "Opened"
-msgstr "Opened"
-
 msgid "Your Firefly Identity is now active."
 msgstr "Your Firefly Identity is now active."
 
@@ -4243,6 +4234,22 @@ msgstr "5 minutes"
 
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "Display Name should not exceed {maxDisplayNameSize} characters"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.closed"
+msgstr "Closed"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.increased"
+msgstr "Increased"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.opened"
+msgstr "Opened"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reduced"
+msgstr "Reduced"
 
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} holders"
@@ -5596,6 +5603,9 @@ msgstr "{0} shares"
 msgid "Members"
 msgstr "Members"
 
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
+msgstr "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
+
 msgid "Value"
 msgstr "Value"
 
@@ -6055,9 +6065,6 @@ msgstr "<0>{0}</0> recasted"
 
 msgid "Close"
 msgstr "Close"
-
-msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
 
 msgid "Login"
 msgstr "Login"

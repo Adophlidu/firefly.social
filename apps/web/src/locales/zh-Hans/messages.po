@@ -1428,9 +1428,6 @@ msgstr "切换交易视图"
 msgid "Transaction"
 msgstr "交易"
 
-msgid "Reduced"
-msgstr "减仓"
-
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
 
@@ -2244,9 +2241,6 @@ msgstr "无代理"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上隐藏 @{0}。"
-
-msgid "Increased"
-msgstr "加仓"
 
 msgid "No trading history"
 msgstr "暂无交易记录"
@@ -4124,9 +4118,6 @@ msgstr "举报 @{0} 失败。"
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "如果你授权此代币给这个网站，你可能会丢失您的资产。"
 
-msgid "Opened"
-msgstr "开仓"
-
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已激活"
 
@@ -4222,6 +4213,22 @@ msgstr "5 分钟"
 
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "全名不可以超过 {maxDisplayNameSize} 个字"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.closed"
+msgstr "平仓"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.increased"
+msgstr "加仓"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.opened"
+msgstr "开仓"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reduced"
+msgstr "减仓"
 
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} 持有者"
@@ -5569,6 +5576,9 @@ msgstr "{0} 份"
 msgid "Members"
 msgstr "成员"
 
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
+msgstr ""
+
 msgid "Value"
 msgstr "价值"
 
@@ -6026,9 +6036,6 @@ msgstr "<0>{0}</0> 转发了"
 
 msgid "Close"
 msgstr "关闭"
-
-msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr "🔥 在 Firefly 上发现一笔犀利的永续交易！一键交易 $BTC 等更多币种。#Perps"
 
 msgid "Login"
 msgstr "登录"

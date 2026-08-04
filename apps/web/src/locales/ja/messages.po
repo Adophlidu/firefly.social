@@ -1428,9 +1428,6 @@ msgstr "取引ビューを切り替え"
 msgid "Transaction"
 msgstr "取引"
 
-msgid "Reduced"
-msgstr "減少"
-
 msgid "Paragraph article"
 msgstr "Paragraph 記事"
 
@@ -2244,9 +2241,6 @@ msgstr "プロキシなし"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} をミュートしました。"
-
-msgid "Increased"
-msgstr "増加"
 
 msgid "No trading history"
 msgstr "取引履歴はありません"
@@ -4124,9 +4118,6 @@ msgstr "@{0} の報告に失敗しました。"
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "このトークンのウェブサイトに承認を与えると、資産を失う可能性があります。"
 
-msgid "Opened"
-msgstr "開始"
-
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
 
@@ -4222,6 +4213,22 @@ msgstr "5 分"
 
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "表示名は {maxDisplayNameSize} 文字以内にしてください"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.closed"
+msgstr "終了"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.increased"
+msgstr "増加"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.opened"
+msgstr "開始"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reduced"
+msgstr "減少"
 
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} 保有者"
@@ -5569,6 +5576,9 @@ msgstr "{0} シェア"
 msgid "Members"
 msgstr "メンバー"
 
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
+msgstr ""
+
 msgid "Value"
 msgstr "価値"
 
@@ -6026,9 +6036,6 @@ msgstr "<0>{0}</0>がリキャストしました"
 
 msgid "Close"
 msgstr "閉じる"
-
-msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr "🔥 Fireflyで鋭いパープス取引を発見！ワンタップで$BTCなどを取引しよう。#Perps"
 
 msgid "Login"
 msgstr "ログイン"

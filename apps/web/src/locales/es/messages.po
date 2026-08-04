@@ -1435,9 +1435,6 @@ msgstr "Alternar vista de operaciones"
 msgid "Transaction"
 msgstr "Transacción"
 
-msgid "Reduced"
-msgstr "Reducido"
-
 msgid "Paragraph article"
 msgstr "Artículo de párrafo"
 
@@ -2255,9 +2252,6 @@ msgstr "Sin proxy"
 #. placeholder {0}: profile.handle
 msgid "Muted @{0} on {sourceName}."
 msgstr "Silenciaste a @{0} en {sourceName}."
-
-msgid "Increased"
-msgstr "Aumentado"
 
 msgid "No trading history"
 msgstr "Sin historial de operaciones"
@@ -4145,9 +4139,6 @@ msgstr "No se pudo denunciar a @{0}."
 msgid "You may lose your assets if giving approval to the website of this token."
 msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
 
-msgid "Opened"
-msgstr "Abierto"
-
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
 
@@ -4243,6 +4234,22 @@ msgstr "5 minutos"
 
 msgid "Display Name should not exceed {maxDisplayNameSize} characters"
 msgstr "El nombre para mostrar no debe exceder {maxDisplayNameSize} caracteres"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.closed"
+msgstr "Cerrado"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.increased"
+msgstr "Aumentado"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.opened"
+msgstr "Abierto"
+
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reduced"
+msgstr "Reducido"
 
 msgid "{awayLabel} holders"
 msgstr "tenedores de {awayLabel}"
@@ -5596,6 +5603,9 @@ msgstr "{0} acciones"
 msgid "Members"
 msgstr "Miembros"
 
+msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
+msgstr ""
+
 msgid "Value"
 msgstr "Valor"
 
@@ -6055,9 +6065,6 @@ msgstr "<0>{0}</0> recompartió"
 
 msgid "Close"
 msgstr "Cerrar"
-
-msgid "🔥 Spotted a sharp perps trade on Firefly! Trade $BTC and more with one tap. #Perps"
-msgstr "🔥 ¡Se detectó una operación de perps impresionante en Firefly! Opera $BTC y más con un solo toque. #Perps"
 
 msgid "Login"
 msgstr "Iniciar sesión"

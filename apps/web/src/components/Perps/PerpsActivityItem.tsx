@@ -6,7 +6,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { first, isUndefined } from 'lodash-es';
-import { memo, useRef } from 'react';
+import { memo, type ReactNode, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 import type { Address } from 'viem';
 
@@ -36,16 +36,16 @@ interface PerpsActivityItemProps {
     index?: number;
 }
 
-function resolveActionLabel(action: string) {
+function resolveActionLabel(action: string): ReactNode {
     switch (action) {
         case 'Open':
-            return t`Opened`;
+            return <Trans id="perps.feed.action.opened">Opened</Trans>;
         case 'Close':
-            return t`Closed`;
+            return <Trans id="perps.feed.action.closed">Closed</Trans>;
         case 'Increased':
-            return t`Increased`;
+            return <Trans id="perps.feed.action.increased">Increased</Trans>;
         case 'Reduced':
-            return t`Reduced`;
+            return <Trans id="perps.feed.action.reduced">Reduced</Trans>;
         default:
             return action;
     }
