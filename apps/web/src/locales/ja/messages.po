@@ -629,6 +629,9 @@ msgstr "スワップへのいいねに失敗しました。"
 msgid "Minimize"
 msgstr "最小化"
 
+msgid "Show market details"
+msgstr ""
+
 msgid "Liked."
 msgstr "いいねしました。"
 
@@ -1570,6 +1573,9 @@ msgstr[0] "リキャストまたは引用"
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "{handleOrEnsOrAddress} をミュート"
 
+msgid "Show details"
+msgstr ""
+
 msgid "Unknown transaction method: {method}."
 msgstr "不明な取引メソッド: {method}。"
 
@@ -2022,6 +2028,9 @@ msgstr "Firefly で {handleOrEnsOrAddress} のフォロー解除に失敗しま�
 msgid "Sign in to modify this order"
 msgstr "この注文を変更するにはログインしてください"
 
+msgid "Market close"
+msgstr ""
+
 msgid "Corners Odd/Even"
 msgstr "コーナーキック 奇数/偶数"
 
@@ -2185,6 +2194,9 @@ msgstr "ソーシャルアカウント"
 
 msgid "Invalid 2FA code. Please try again."
 msgstr "2FA コードが無効です。もう一度お試しください。"
+
+msgid "Hide market details"
+msgstr ""
 
 msgid "View More"
 msgstr "もっと見る"
@@ -2480,6 +2492,9 @@ msgstr "無期限契約アカウント"
 
 msgid "1st Set Winner"
 msgstr "第1セットの勝者"
+
+msgid "Edit price"
+msgstr ""
 
 msgid "To post in this club you must be a member."
 msgstr "このクラブに投稿するにはメンバーである必要があります。"
@@ -3102,6 +3117,9 @@ msgstr "兵舎最多"
 
 msgid "Sign in on mobile"
 msgstr "モバイルでログイン"
+
+msgid "Limit close"
+msgstr ""
 
 #. placeholder {0}: toFixedTrimmed(holder.shares, 1)
 msgid "{0} Shares"
@@ -5223,6 +5241,9 @@ msgstr "24 時間"
 msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
 
+msgid "Edit size"
+msgstr ""
+
 msgid "No opinion event found."
 msgstr "Opinion イベントが見つかりません。"
 
@@ -5288,6 +5309,9 @@ msgstr "非表示"
 #. placeholder {1}: formatBalance(total_amounts || '0', token_decimal ?? 18, { isFixed: true, fixedDecimals: token_decimal ?? 18, isPrecise: true, })
 msgid "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
 msgstr "<0>受け取り済み: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
+
+msgid "Hide details"
+msgstr ""
 
 msgid "Comment on X once"
 msgstr "Xに一度コメントする"

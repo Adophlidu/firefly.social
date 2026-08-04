@@ -1,8 +1,10 @@
 'use client';
 
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import EditIcon from '@dimensiondev/assets/edit-2.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
 import type { PerpsIntent, PerpsModifyOrderIntent, PerpsOrderEditField } from '@dimensiondev/iframe-bridge';
+import type { PerpsUserFill } from '@dimensiondev/perps-core';
 import {
     formatPerpsFundingPayment,
     formatPerpsPercent,
@@ -13,6 +15,7 @@ import {
     formatPerpsUsd,
 } from '@dimensiondev/perps-core/utils';
 import {
+    type PerpsAccountData,
     perpsAccountQueryOptions,
     type PerpsAddress,
     type PerpsOpenOrdersData,
@@ -176,7 +179,7 @@ function AccountTabs({ tab, counts, onChange }: TabsProps) {
         <div
             role="tablist"
             aria-label={t`Perpetuals account`}
-            className={classNames(styles.accountTabs, 'flex h-12 items-start border-b border-line')}
+            className={classNames(styles.accountTabs, 'h-12 items-start border-b border-line')}
         >
             {tabs.map((item) => (
                 <button
@@ -256,6 +259,597 @@ function InlineOrderEdit({
         </div>
     );
 }
+
+function MobileField({
+    label,
+    value,
+    valueClassName,
+}: {
+    label: React.ReactNode;
+    value: React.ReactNode;
+    valueClassName?: string;
+}) {
+    return (
+        <div className="min-w-0">
+            <span className="block text-xs leading-4 text-third">{label}</span>
+            <span
+                className={classNames('mt-1 block min-w-0 break-words text-sm font-medium leading-5', valueClassName)}
+            >
+                {value}
+            </span>
+        </div>
+    );
+}
+
+const MobileAccountCard = memo(function MobileAccountCard({
+    id,
+    header,
+    primary,
+    summary,
+    details,
+}: {
+    id: string;
+    header: React.ReactNode;
+    primary: React.ReactNode;
+    summary: React.ReactNode;
+    details?: React.ReactNode;
+}) {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const detailsId = `${id}-details`;
+    return (
+        <article className={styles.mobileAccountCard}>
+            <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">{header}</div>
+                <div className="flex shrink-0 items-center gap-1 text-right">
+                    {primary}
+                    {details ? (
+                        <button
+                            type="button"
+                            aria-label={isExpanded ? t`Hide details` : t`Show details`}
+                            aria-expanded={isExpanded}
+                            aria-controls={detailsId}
+                            className={styles.mobileCardToggle}
+                            onClick={() => setIsExpanded((value) => !value)}
+                        >
+                            <ArrowDownIcon
+                                className={classNames('size-4 transition-transform motion-reduce:transition-none', {
+                                    'rotate-180': isExpanded,
+                                })}
+                            />
+                        </button>
+                    ) : null}
+                </div>
+            </div>
+            <div className={styles.mobileCardSummary}>{summary}</div>
+            {details && isExpanded ? (
+                <div id={detailsId} className={styles.mobileCardDetails}>
+                    {details}
+                </div>
+            ) : null}
+        </article>
+    );
+});
+
+const MobilePositionCards = memo(function MobilePositionCards({
+    positions,
+    orders,
+    markPriceByCoin,
+    szDecimalsByCoin,
+    onIntent,
+    onTabChange,
+    onSelectMarket,
+}: {
+    positions: PerpsAccountData['assetPositions'];
+    orders: PerpsOpenOrdersData;
+    markPriceByCoin: ReadonlyMap<string, string>;
+    szDecimalsByCoin: ReadonlyMap<string, number>;
+    onIntent: (intent: PerpsIntent) => void;
+    onTabChange: (tab: PerpsAccountTab) => void;
+    onSelectMarket: (coin: string) => void;
+}) {
+    return (
+        <div className={styles.mobileAccountCards}>
+            <div className={styles.mobileAccountListHeader}>
+                <span className="text-xs text-third">
+                    <Trans>Positions</Trans> ({positions.length})
+                </span>
+                <button
+                    type="button"
+                    className={styles.mobileAccountListAction}
+                    onClick={() => onIntent({ kind: 'close-all' })}
+                >
+                    <Trans>Close all</Trans>
+                </button>
+            </div>
+            {positions.map(({ position }) => {
+                const isLong = new BigNumber(position.szi).gte(0);
+                const pnl = new BigNumber(position.unrealizedPnl);
+                const fundingPaymentValue = new BigNumber(position.cumFunding.sinceOpen).negated();
+                const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({
+                    coin: position.coin,
+                    orders,
+                });
+                const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
+                const coin = toDisplayPerpsMarketName(position.coin);
+                const coinDisplayName = toPerpsCoinDisplayName(position.coin);
+                const szDecimals = szDecimalsByCoin.get(position.coin);
+                const positionIntent = { coin, positionId: position.coin };
+                const markPrice =
+                    szDecimals === undefined
+                        ? '--'
+                        : formatPerpsPrice(
+                              getPositionMarkPrice(
+                                  markPriceByCoin.get(position.coin),
+                                  position.positionValue,
+                                  position.szi,
+                              ),
+                              szDecimals,
+                          );
+                return (
+                    <MobileAccountCard
+                        key={position.coin}
+                        id={`perps-mobile-position-${position.coin}`}
+                        header={
+                            <>
+                                <button
+                                    type="button"
+                                    className={classNames(
+                                        'block max-w-full truncate text-left text-base font-bold leading-5',
+                                        isLong ? 'text-success' : 'text-fail',
+                                    )}
+                                    onClick={() => onSelectMarket(coin)}
+                                >
+                                    {coinDisplayName}
+                                </button>
+                                <span className="mt-1 inline-flex items-center gap-1 text-xs leading-4 text-third">
+                                    <span>{isLong ? <Trans>Long</Trans> : <Trans>Short</Trans>}</span>
+                                    <span>·</span>
+                                    <span>{position.leverage.value}x</span>
+                                </span>
+                            </>
+                        }
+                        primary={
+                            <div className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
+                                <span className="block text-sm font-bold leading-5">{formatPerpsPnl(pnl)}</span>
+                                <span className="block text-xs leading-4">
+                                    {formatPositionReturnOnEquity(position.returnOnEquity)}
+                                </span>
+                            </div>
+                        }
+                        summary={
+                            <>
+                                <MobileField
+                                    label={<Trans>Size</Trans>}
+                                    value={
+                                        szDecimals === undefined
+                                            ? '--'
+                                            : formatPerpsSize(new BigNumber(position.szi).abs(), szDecimals)
+                                    }
+                                />
+                                <MobileField
+                                    label={<Trans>Value</Trans>}
+                                    value={formatPerpsUsd(position.positionValue)}
+                                />
+                                <MobileField
+                                    label={<Trans>Entry Price</Trans>}
+                                    value={
+                                        szDecimals === undefined ? '--' : formatPerpsPrice(position.entryPx, szDecimals)
+                                    }
+                                />
+                                <MobileField label={<Trans>Mark Price</Trans>} value={markPrice} />
+                            </>
+                        }
+                        details={
+                            <>
+                                <div className={styles.mobileCardDetailGrid}>
+                                    <MobileField
+                                        label={<Trans>Liq. Price</Trans>}
+                                        value={
+                                            position.liquidationPx && szDecimals !== undefined
+                                                ? formatPerpsPrice(position.liquidationPx, szDecimals)
+                                                : 'N/A'
+                                        }
+                                    />
+                                    <MobileField
+                                        label={<Trans>Margin</Trans>}
+                                        value={formatPerpsUsd(position.marginUsed)}
+                                    />
+                                    <MobileField
+                                        label={<Trans>Funding</Trans>}
+                                        value={formatPerpsFundingPayment(position.cumFunding.sinceOpen)}
+                                        valueClassName={
+                                            fundingPaymentValue.isZero()
+                                                ? undefined
+                                                : fundingPaymentValue.isPositive()
+                                                  ? 'text-success'
+                                                  : 'text-danger'
+                                        }
+                                    />
+                                    <MobileField
+                                        label={<Trans>TP/SL</Trans>}
+                                        value={
+                                            showAttachedOrders ? (
+                                                <button
+                                                    type="button"
+                                                    className="text-highlight"
+                                                    onClick={() => onTabChange('orders')}
+                                                >
+                                                    <Trans>View orders</Trans>
+                                                </button>
+                                            ) : (
+                                                <span>
+                                                    <span className="text-success">
+                                                        {tp && szDecimals !== undefined
+                                                            ? formatPerpsPrice(tp.triggerPx, szDecimals)
+                                                            : '--'}
+                                                    </span>{' '}
+                                                    /{' '}
+                                                    <span className="text-fail">
+                                                        {sl && szDecimals !== undefined
+                                                            ? formatPerpsPrice(sl.triggerPx, szDecimals)
+                                                            : '--'}
+                                                    </span>
+                                                </span>
+                                            )
+                                        }
+                                    />
+                                </div>
+                                <div className={styles.mobileCardActions}>
+                                    {position.leverage.type === 'isolated' ? (
+                                        <button
+                                            type="button"
+                                            className={styles.mobileCardSecondaryAction}
+                                            onClick={() => onIntent({ kind: 'add-margin', ...positionIntent })}
+                                        >
+                                            <Trans>Edit margin</Trans>
+                                        </button>
+                                    ) : null}
+                                    <button
+                                        type="button"
+                                        className={styles.mobileCardSecondaryAction}
+                                        onClick={() => onIntent({ kind: 'edit-tpsl', ...positionIntent })}
+                                    >
+                                        <Trans>Edit TP/SL</Trans>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={styles.mobileCardSecondaryAction}
+                                        onClick={() => onIntent({ kind: 'limit-close', ...positionIntent })}
+                                    >
+                                        <Trans>Limit close</Trans>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={styles.mobileCardPrimaryAction}
+                                        onClick={() => onIntent({ kind: 'market-close', ...positionIntent })}
+                                    >
+                                        <Trans>Market close</Trans>
+                                    </button>
+                                </div>
+                            </>
+                        }
+                    />
+                );
+            })}
+        </div>
+    );
+});
+
+const MobileOrderCards = memo(function MobileOrderCards({
+    orders,
+    szDecimalsByCoin,
+    orderEdit,
+    isPending,
+    onChangeEdit,
+    onSubmitEdit,
+    onIntent,
+    onSelectMarket,
+    onViewTpsl,
+}: {
+    orders: PerpsOpenOrdersData;
+    szDecimalsByCoin: ReadonlyMap<string, number>;
+    orderEdit: OrderEditState | null;
+    isPending: boolean;
+    onChangeEdit: (state: OrderEditState | null) => void;
+    onSubmitEdit: (order: PerpsOpenOrdersData[number], field: PerpsOrderEditField, szDecimals: number) => void;
+    onIntent: (intent: PerpsIntent) => void;
+    onSelectMarket: (coin: string) => void;
+    onViewTpsl: (order: PerpsOpenOrdersData[number]) => void;
+}) {
+    return (
+        <div className={styles.mobileAccountCards}>
+            <div className={styles.mobileAccountListHeader}>
+                <span className="text-xs text-third">
+                    <Trans>Open Orders</Trans> ({orders.length})
+                </span>
+                <button
+                    type="button"
+                    className={styles.mobileAccountListAction}
+                    onClick={() => onIntent({ kind: 'cancel-all' })}
+                >
+                    <Trans>Cancel all</Trans>
+                </button>
+            </div>
+            {orders.map((order) => {
+                const presentation = getOpenOrderPresentation(order);
+                const coinDisplayName = toPerpsCoinDisplayName(order.coin);
+                const hasAttachedTpsl = getOpenOrderTpslChildren(order).length > 0;
+                const isLong = presentation.direction === 'long' || presentation.direction === 'close-short';
+                const szDecimals = szDecimalsByCoin.get(order.coin);
+                const isEditingSize = orderEdit?.orderId === order.oid && orderEdit.field === 'size';
+                const isEditingPrice = orderEdit?.orderId === order.oid && orderEdit.field === 'price';
+                const formattedSize = szDecimals === undefined ? '--' : formatPerpsSize(order.sz, szDecimals);
+                const formattedPrice =
+                    presentation.price === undefined ? (
+                        <Trans>Market</Trans>
+                    ) : szDecimals === undefined ? (
+                        '--'
+                    ) : (
+                        formatPerpsPrice(presentation.price, szDecimals)
+                    );
+                return (
+                    <MobileAccountCard
+                        key={order.oid}
+                        id={`perps-mobile-order-${order.oid}`}
+                        header={
+                            <>
+                                <button
+                                    type="button"
+                                    className={classNames(
+                                        'block max-w-full truncate text-left text-base font-bold leading-5',
+                                        isLong ? 'text-success' : 'text-fail',
+                                    )}
+                                    onClick={() => onSelectMarket(toDisplayPerpsMarketName(order.coin))}
+                                >
+                                    {coinDisplayName}
+                                </button>
+                                <span className="mt-1 flex min-w-0 items-center gap-1 text-xs leading-4 text-third">
+                                    <OrderDirectionLabel direction={presentation.direction} />
+                                    <span>·</span>
+                                    <OrderTypeLabel orderType={order.orderType} />
+                                </span>
+                            </>
+                        }
+                        primary={<span className="text-sm font-bold leading-5 text-main">{formattedPrice}</span>}
+                        summary={
+                            <>
+                                <MobileField
+                                    label={<Trans>Size</Trans>}
+                                    value={presentation.isClosePosition ? <Trans>Close Position</Trans> : formattedSize}
+                                />
+                                <MobileField
+                                    label={<Trans>Value</Trans>}
+                                    value={
+                                        presentation.isClosePosition ? (
+                                            '--'
+                                        ) : presentation.value === undefined ? (
+                                            <Trans>Market</Trans>
+                                        ) : (
+                                            formatPerpsUsd(presentation.value)
+                                        )
+                                    }
+                                />
+                                <MobileField label={<Trans>Price</Trans>} value={formattedPrice} />
+                                <MobileField label={<Trans>Date</Trans>} value={formatDateTime(order.timestamp)} />
+                            </>
+                        }
+                        details={
+                            <>
+                                <div className={styles.mobileCardDetailGrid}>
+                                    <MobileField
+                                        label={<Trans>Original Size</Trans>}
+                                        value={
+                                            presentation.originalSize === undefined || szDecimals === undefined
+                                                ? '--'
+                                                : formatPerpsSize(presentation.originalSize, szDecimals)
+                                        }
+                                    />
+                                    <MobileField
+                                        label={<Trans>Trigger Conditions</Trans>}
+                                        value={<TriggerConditionLabel condition={order.triggerCondition} />}
+                                    />
+                                    <MobileField
+                                        label={<Trans>TP/SL</Trans>}
+                                        value={
+                                            hasAttachedTpsl ? (
+                                                <button
+                                                    type="button"
+                                                    className="text-highlight"
+                                                    onClick={() => onViewTpsl(order)}
+                                                >
+                                                    <Trans>View</Trans>
+                                                </button>
+                                            ) : (
+                                                '--'
+                                            )
+                                        }
+                                    />
+                                    {isEditingSize && orderEdit && szDecimals !== undefined ? (
+                                        <MobileField
+                                            label={<Trans>New order size</Trans>}
+                                            value={
+                                                <InlineOrderEdit
+                                                    label={t`New order size`}
+                                                    field="size"
+                                                    szDecimals={szDecimals}
+                                                    value={orderEdit.value}
+                                                    isValid={isValidOpenOrderEdit(orderEdit.value, 'size', szDecimals)}
+                                                    canConfirm={
+                                                        !isPending &&
+                                                        isValidOpenOrderEdit(orderEdit.value, 'size', szDecimals) &&
+                                                        isOpenOrderEditChanged(orderEdit.value, order.sz)
+                                                    }
+                                                    isPending={isPending}
+                                                    onChange={(value) => onChangeEdit({ ...orderEdit, value })}
+                                                    onConfirm={() => onSubmitEdit(order, 'size', szDecimals)}
+                                                    onCancel={() => onChangeEdit(null)}
+                                                />
+                                            }
+                                        />
+                                    ) : null}
+                                    {isEditingPrice && orderEdit && szDecimals !== undefined ? (
+                                        <MobileField
+                                            label={<Trans>New order price</Trans>}
+                                            value={
+                                                <InlineOrderEdit
+                                                    label={t`New order price`}
+                                                    field="price"
+                                                    szDecimals={szDecimals}
+                                                    value={orderEdit.value}
+                                                    isValid={isValidOpenOrderEdit(orderEdit.value, 'price', szDecimals)}
+                                                    canConfirm={
+                                                        !isPending &&
+                                                        isValidOpenOrderEdit(orderEdit.value, 'price', szDecimals) &&
+                                                        isOpenOrderEditChanged(orderEdit.value, order.limitPx)
+                                                    }
+                                                    isPending={isPending}
+                                                    onChange={(value) => onChangeEdit({ ...orderEdit, value })}
+                                                    onConfirm={() => onSubmitEdit(order, 'price', szDecimals)}
+                                                    onCancel={() => onChangeEdit(null)}
+                                                />
+                                            }
+                                        />
+                                    ) : null}
+                                </div>
+                                <div className={styles.mobileCardActions}>
+                                    {presentation.canEditSize && szDecimals !== undefined ? (
+                                        <button
+                                            type="button"
+                                            disabled={isPending}
+                                            className={styles.mobileCardSecondaryAction}
+                                            onClick={() =>
+                                                onChangeEdit({
+                                                    orderId: order.oid,
+                                                    field: 'size',
+                                                    value: canonicalizeOpenOrderEditValue(order.sz, 'size', szDecimals),
+                                                })
+                                            }
+                                        >
+                                            <Trans>Edit size</Trans>
+                                        </button>
+                                    ) : null}
+                                    {presentation.price !== undefined && szDecimals !== undefined ? (
+                                        <button
+                                            type="button"
+                                            disabled={isPending}
+                                            className={styles.mobileCardSecondaryAction}
+                                            onClick={() =>
+                                                onChangeEdit({
+                                                    orderId: order.oid,
+                                                    field: 'price',
+                                                    value: canonicalizeOpenOrderEditValue(
+                                                        order.limitPx,
+                                                        'price',
+                                                        szDecimals,
+                                                    ),
+                                                })
+                                            }
+                                        >
+                                            <Trans>Edit price</Trans>
+                                        </button>
+                                    ) : null}
+                                    <button
+                                        type="button"
+                                        className={styles.mobileCardDangerAction}
+                                        onClick={() =>
+                                            onIntent({
+                                                kind: 'cancel-order',
+                                                coin: toDisplayPerpsMarketName(order.coin),
+                                                orderId: String(order.oid),
+                                            })
+                                        }
+                                    >
+                                        <Trans>Cancel order</Trans>
+                                    </button>
+                                </div>
+                            </>
+                        }
+                    />
+                );
+            })}
+        </div>
+    );
+});
+
+const MobileHistoryCards = memo(function MobileHistoryCards({
+    fills,
+    szDecimalsByCoin,
+    onSelectMarket,
+}: {
+    fills: PerpsUserFill[];
+    szDecimalsByCoin: ReadonlyMap<string, number>;
+    onSelectMarket: (coin: string) => void;
+}) {
+    return (
+        <div className={styles.mobileAccountCards}>
+            {fills.map((fill) => {
+                const { tradeValue, closedPnl, closedPnlPercent } = buildTradingHistoryFinancials(fill);
+                const isBuy = fill.side === 'B';
+                const directionClassName = isBuy ? 'text-success' : 'text-danger';
+                const szDecimals = szDecimalsByCoin.get(fill.coin);
+                const coinDisplayName = toPerpsCoinDisplayName(fill.coin);
+                return (
+                    <MobileAccountCard
+                        key={`${fill.tid}-${fill.time}`}
+                        id={`perps-mobile-fill-${fill.tid}-${fill.time}`}
+                        header={
+                            <>
+                                <button
+                                    type="button"
+                                    className={classNames(
+                                        'block max-w-full truncate text-left text-base font-bold leading-5',
+                                        directionClassName,
+                                    )}
+                                    onClick={() => onSelectMarket(toDisplayPerpsMarketName(fill.coin))}
+                                >
+                                    {coinDisplayName}
+                                </button>
+                                <span className={classNames('mt-1 block text-xs leading-4', directionClassName)}>
+                                    <FillDirectionLabel direction={fill.dir} />
+                                </span>
+                            </>
+                        }
+                        primary={
+                            <div
+                                className={
+                                    closedPnl.isPositive()
+                                        ? 'text-success'
+                                        : closedPnl.isNegative()
+                                          ? 'text-danger'
+                                          : 'text-main'
+                                }
+                            >
+                                <span className="block text-sm font-bold leading-5">{formatPerpsPnl(closedPnl)}</span>
+                                <span className="block text-xs leading-4">{formatSignedPercent(closedPnlPercent)}</span>
+                            </div>
+                        }
+                        summary={
+                            <>
+                                <MobileField
+                                    label={<Trans>Price</Trans>}
+                                    value={szDecimals === undefined ? '--' : formatPerpsPrice(fill.px, szDecimals)}
+                                />
+                                <MobileField
+                                    label={<Trans>Size</Trans>}
+                                    value={
+                                        szDecimals === undefined
+                                            ? '--'
+                                            : `${formatPerpsSize(fill.sz, szDecimals)} ${coinDisplayName}`
+                                    }
+                                />
+                                <MobileField
+                                    label={<Trans>Trade Value</Trans>}
+                                    value={`${formatPerpsUsd(tradeValue, { symbol: false })} USDC`}
+                                />
+                                <MobileField label={<Trans>Date</Trans>} value={formatDateTime(fill.time)} />
+                            </>
+                        }
+                    />
+                );
+            })}
+        </div>
+    );
+});
 
 function AuthenticatedPanels({
     address,
@@ -363,6 +957,24 @@ function AuthenticatedPanels({
             className="pointer-events-none absolute inset-y-0 -left-3 w-3 bg-gradient-to-l from-[rgba(34,33,47,0.12)] to-transparent"
         />
     ) : null;
+    const handleSubmitOrderEdit = (
+        order: PerpsOpenOrdersData[number],
+        field: PerpsOrderEditField,
+        szDecimals: number,
+    ) => {
+        if (!orderEdit || !isValidOpenOrderEdit(orderEdit.value, field, szDecimals)) return;
+        const canonicalValue = canonicalizeOpenOrderEditValue(orderEdit.value, field, szDecimals);
+        const currentValue = field === 'size' ? order.sz : order.limitPx;
+        if (!isOpenOrderEditChanged(canonicalValue, currentValue) || isModifyOrderPendingRef.current) return;
+        isModifyOrderPendingRef.current = true;
+        modifyOrderMutation.mutate({
+            kind: 'modify-order',
+            coin: toDisplayPerpsMarketName(order.coin),
+            orderId: String(order.oid),
+            field,
+            value: canonicalValue,
+        });
+    };
 
     return (
         <section className={classNames(styles.accountPanel, 'bg-primaryBottom text-main')}>
@@ -381,286 +993,299 @@ function AuthenticatedPanels({
             ) : null}
             {!activeQuery.isLoading && !activeQuery.error && tab === 'orders' ? (
                 orders.length ? (
-                    <div
-                        ref={ordersTableContainerRef}
-                        className={tableContainerClassName}
-                        onScroll={updateOrderActionShadow}
-                    >
-                        <table className="w-full min-w-[1080px] table-fixed text-left text-[13px]">
-                            <thead className="sticky top-0 z-20 h-[41px] border-b border-line bg-primaryBottom text-second">
-                                <tr>
-                                    <th className="w-[14%] pl-4 pr-1 font-normal">
-                                        <Trans>Date</Trans>
-                                    </th>
-                                    <th className="w-[8%] font-normal">
-                                        <Trans>Type</Trans>
-                                    </th>
-                                    <th className="w-[9%] font-normal">
-                                        <Trans>Market</Trans>
-                                    </th>
-                                    <th className="w-[13%] font-normal">
-                                        <Trans>Size</Trans>
-                                    </th>
-                                    <th className="w-[9%] whitespace-nowrap pr-3 font-normal">
-                                        <Trans>Original Size</Trans>
-                                    </th>
-                                    <th className="w-[8%] pl-3 font-normal">
-                                        <Trans>Value</Trans>
-                                    </th>
-                                    <th className="w-[11%] font-normal">
-                                        <Trans>Price</Trans>
-                                    </th>
-                                    <th className="w-[12%] whitespace-nowrap font-normal">
-                                        <Trans>Trigger Conditions</Trans>
-                                    </th>
-                                    <th className="w-[8%] font-normal">
-                                        <Trans>TP/SL</Trans>
-                                    </th>
-                                    <th className={classNames(orderActionColumnClassName, 'z-30 w-[8%] font-normal')}>
-                                        {orderActionShadow}
-                                        <button
-                                            type="button"
-                                            className="text-highlight"
-                                            onClick={() => onIntent({ kind: 'cancel-all' })}
+                    <>
+                        <MobileOrderCards
+                            orders={orders}
+                            szDecimalsByCoin={szDecimalsByCoin}
+                            orderEdit={orderEdit}
+                            isPending={modifyOrderMutation.isPending}
+                            onChangeEdit={setOrderEdit}
+                            onSubmitEdit={handleSubmitOrderEdit}
+                            onIntent={onIntent}
+                            onSelectMarket={onSelectMarket}
+                            onViewTpsl={setTpslOrder}
+                        />
+                        <div
+                            ref={ordersTableContainerRef}
+                            className={classNames(styles.desktopAccountTable, tableContainerClassName)}
+                            onScroll={updateOrderActionShadow}
+                        >
+                            <table className="w-full min-w-[1080px] table-fixed text-left text-[13px]">
+                                <thead className="sticky top-0 z-20 h-[41px] border-b border-line bg-primaryBottom text-second">
+                                    <tr>
+                                        <th className="w-[14%] pl-4 pr-1 font-normal">
+                                            <Trans>Date</Trans>
+                                        </th>
+                                        <th className="w-[8%] font-normal">
+                                            <Trans>Type</Trans>
+                                        </th>
+                                        <th className="w-[9%] font-normal">
+                                            <Trans>Market</Trans>
+                                        </th>
+                                        <th className="w-[13%] font-normal">
+                                            <Trans>Size</Trans>
+                                        </th>
+                                        <th className="w-[9%] whitespace-nowrap pr-3 font-normal">
+                                            <Trans>Original Size</Trans>
+                                        </th>
+                                        <th className="w-[8%] pl-3 font-normal">
+                                            <Trans>Value</Trans>
+                                        </th>
+                                        <th className="w-[11%] font-normal">
+                                            <Trans>Price</Trans>
+                                        </th>
+                                        <th className="w-[12%] whitespace-nowrap font-normal">
+                                            <Trans>Trigger Conditions</Trans>
+                                        </th>
+                                        <th className="w-[8%] font-normal">
+                                            <Trans>TP/SL</Trans>
+                                        </th>
+                                        <th
+                                            className={classNames(
+                                                orderActionColumnClassName,
+                                                'z-30 w-[8%] font-normal',
+                                            )}
                                         >
-                                            <Trans>Cancel all</Trans>
-                                        </button>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {orders.map((order) => {
-                                    const presentation = getOpenOrderPresentation(order);
-                                    const coinDisplayName = toPerpsCoinDisplayName(order.coin);
-                                    const hasAttachedTpsl = getOpenOrderTpslChildren(order).length > 0;
-                                    const isLong =
-                                        presentation.direction === 'long' || presentation.direction === 'close-short';
-                                    const szDecimals = szDecimalsByCoin.get(order.coin);
-                                    const isEditingSize =
-                                        orderEdit?.orderId === order.oid && orderEdit.field === 'size';
-                                    const isEditingPrice =
-                                        orderEdit?.orderId === order.oid && orderEdit.field === 'price';
-                                    const submitEdit = (field: PerpsOrderEditField) => {
-                                        if (
-                                            !orderEdit ||
-                                            szDecimals === undefined ||
-                                            !isValidOpenOrderEdit(orderEdit.value, field, szDecimals)
-                                        )
-                                            return;
-                                        const canonicalValue = canonicalizeOpenOrderEditValue(
-                                            orderEdit.value,
-                                            field,
-                                            szDecimals,
-                                        );
-                                        const currentValue = field === 'size' ? order.sz : order.limitPx;
-                                        if (!isOpenOrderEditChanged(canonicalValue, currentValue)) return;
-                                        if (isModifyOrderPendingRef.current) return;
-                                        isModifyOrderPendingRef.current = true;
-                                        modifyOrderMutation.mutate({
-                                            kind: 'modify-order',
-                                            coin: toDisplayPerpsMarketName(order.coin),
-                                            orderId: String(order.oid),
-                                            field,
-                                            value: canonicalValue,
-                                        });
-                                    };
-                                    return (
-                                        <tr key={order.oid} className="h-[60px] border-b border-line text-sm">
-                                            <td className="whitespace-nowrap pl-4 pr-1">
-                                                {formatDateTime(order.timestamp)}
-                                            </td>
-                                            <td>
-                                                <span className="block">
-                                                    <OrderTypeLabel orderType={order.orderType} />
-                                                </span>
-                                                <span className="block">
-                                                    <OrderDirectionLabel direction={presentation.direction} />
-                                                </span>
-                                            </td>
-                                            <td className="pr-2">
-                                                <button
-                                                    type="button"
-                                                    title={coinDisplayName}
-                                                    className={classNames(
-                                                        'block max-w-full truncate font-bold',
-                                                        isLong ? 'text-success' : 'text-fail',
-                                                    )}
-                                                    onClick={() => onSelectMarket(toDisplayPerpsMarketName(order.coin))}
-                                                >
-                                                    {coinDisplayName}
-                                                </button>
-                                            </td>
-                                            <td>
-                                                {presentation.isClosePosition ? (
-                                                    <Trans>Close Position</Trans>
-                                                ) : isEditingSize && orderEdit && szDecimals !== undefined ? (
-                                                    <InlineOrderEdit
-                                                        label={t`New order size`}
-                                                        field="size"
-                                                        szDecimals={szDecimals}
-                                                        value={orderEdit.value}
-                                                        isValid={
-                                                            szDecimals !== undefined &&
-                                                            isValidOpenOrderEdit(orderEdit.value, 'size', szDecimals)
-                                                        }
-                                                        canConfirm={
-                                                            !modifyOrderMutation.isPending &&
-                                                            szDecimals !== undefined &&
-                                                            isValidOpenOrderEdit(orderEdit.value, 'size', szDecimals) &&
-                                                            isOpenOrderEditChanged(orderEdit.value, order.sz)
-                                                        }
-                                                        isPending={modifyOrderMutation.isPending}
-                                                        onChange={(value) => setOrderEdit({ ...orderEdit, value })}
-                                                        onConfirm={() => submitEdit('size')}
-                                                        onCancel={() => setOrderEdit(null)}
-                                                    />
-                                                ) : (
-                                                    <div className="flex items-center gap-2 whitespace-nowrap">
-                                                        <span>
-                                                            {szDecimals === undefined
-                                                                ? '--'
-                                                                : formatPerpsSize(order.sz, szDecimals)}
-                                                        </span>
-                                                        {presentation.canEditSize && szDecimals !== undefined ? (
-                                                            <button
-                                                                type="button"
-                                                                disabled={modifyOrderMutation.isPending}
-                                                                aria-label={t`Edit order size`}
-                                                                className="flex size-5 items-center justify-center disabled:opacity-40"
-                                                                onClick={() =>
-                                                                    setOrderEdit({
-                                                                        orderId: order.oid,
-                                                                        field: 'size',
-                                                                        value: canonicalizeOpenOrderEditValue(
-                                                                            order.sz,
-                                                                            'size',
-                                                                            szDecimals,
-                                                                        ),
-                                                                    })
-                                                                }
-                                                            >
-                                                                <EditIcon className="size-4" />
-                                                            </button>
-                                                        ) : null}
-                                                    </div>
-                                                )}
-                                            </td>
-                                            <td className="pr-3">
-                                                {presentation.originalSize === undefined
-                                                    ? '--'
-                                                    : szDecimals === undefined
-                                                      ? '--'
-                                                      : formatPerpsSize(presentation.originalSize, szDecimals)}
-                                            </td>
-                                            <td className="pl-3">
-                                                {presentation.isClosePosition ? (
-                                                    '--'
-                                                ) : presentation.value === undefined ? (
-                                                    <Trans>Market</Trans>
-                                                ) : (
-                                                    formatPerpsUsd(presentation.value)
-                                                )}
-                                            </td>
-                                            <td>
-                                                {isEditingPrice && orderEdit && szDecimals !== undefined ? (
-                                                    <InlineOrderEdit
-                                                        label={t`New order price`}
-                                                        field="price"
-                                                        szDecimals={szDecimals}
-                                                        value={orderEdit.value}
-                                                        isValid={
-                                                            szDecimals !== undefined &&
-                                                            isValidOpenOrderEdit(orderEdit.value, 'price', szDecimals)
-                                                        }
-                                                        canConfirm={
-                                                            !modifyOrderMutation.isPending &&
-                                                            szDecimals !== undefined &&
-                                                            isValidOpenOrderEdit(
-                                                                orderEdit.value,
-                                                                'price',
-                                                                szDecimals,
-                                                            ) &&
-                                                            isOpenOrderEditChanged(orderEdit.value, order.limitPx)
-                                                        }
-                                                        isPending={modifyOrderMutation.isPending}
-                                                        onChange={(value) => setOrderEdit({ ...orderEdit, value })}
-                                                        onConfirm={() => submitEdit('price')}
-                                                        onCancel={() => setOrderEdit(null)}
-                                                    />
-                                                ) : (
-                                                    <div className="flex items-center gap-2 whitespace-nowrap">
-                                                        <span>
-                                                            {presentation.price === undefined ? (
-                                                                <Trans>Market</Trans>
-                                                            ) : szDecimals === undefined ? (
-                                                                '--'
-                                                            ) : (
-                                                                formatPerpsPrice(presentation.price, szDecimals)
-                                                            )}
-                                                        </span>
-                                                        {presentation.price === undefined ||
-                                                        szDecimals === undefined ? null : (
-                                                            <button
-                                                                type="button"
-                                                                disabled={modifyOrderMutation.isPending}
-                                                                aria-label={t`Edit order price`}
-                                                                className="flex size-5 items-center justify-center disabled:opacity-40"
-                                                                onClick={() =>
-                                                                    setOrderEdit({
-                                                                        orderId: order.oid,
-                                                                        field: 'price',
-                                                                        value: canonicalizeOpenOrderEditValue(
-                                                                            order.limitPx,
-                                                                            'price',
-                                                                            szDecimals,
-                                                                        ),
-                                                                    })
-                                                                }
-                                                            >
-                                                                <EditIcon className="size-4" />
-                                                            </button>
-                                                        )}
-                                                    </div>
-                                                )}
-                                            </td>
-                                            <td className="whitespace-nowrap">
-                                                <TriggerConditionLabel condition={order.triggerCondition} />
-                                            </td>
-                                            <td>
-                                                {hasAttachedTpsl ? (
+                                            {orderActionShadow}
+                                            <button
+                                                type="button"
+                                                className="text-highlight"
+                                                onClick={() => onIntent({ kind: 'cancel-all' })}
+                                            >
+                                                <Trans>Cancel all</Trans>
+                                            </button>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {orders.map((order) => {
+                                        const presentation = getOpenOrderPresentation(order);
+                                        const coinDisplayName = toPerpsCoinDisplayName(order.coin);
+                                        const hasAttachedTpsl = getOpenOrderTpslChildren(order).length > 0;
+                                        const isLong =
+                                            presentation.direction === 'long' ||
+                                            presentation.direction === 'close-short';
+                                        const szDecimals = szDecimalsByCoin.get(order.coin);
+                                        const isEditingSize =
+                                            orderEdit?.orderId === order.oid && orderEdit.field === 'size';
+                                        const isEditingPrice =
+                                            orderEdit?.orderId === order.oid && orderEdit.field === 'price';
+                                        return (
+                                            <tr key={order.oid} className="h-[60px] border-b border-line text-sm">
+                                                <td className="whitespace-nowrap pl-4 pr-1">
+                                                    {formatDateTime(order.timestamp)}
+                                                </td>
+                                                <td>
+                                                    <span className="block">
+                                                        <OrderTypeLabel orderType={order.orderType} />
+                                                    </span>
+                                                    <span className="block">
+                                                        <OrderDirectionLabel direction={presentation.direction} />
+                                                    </span>
+                                                </td>
+                                                <td className="pr-2">
                                                     <button
                                                         type="button"
-                                                        className="font-medium text-highlight"
-                                                        onClick={() => setTpslOrder(order)}
+                                                        title={coinDisplayName}
+                                                        className={classNames(
+                                                            'block max-w-full truncate font-bold',
+                                                            isLong ? 'text-success' : 'text-fail',
+                                                        )}
+                                                        onClick={() =>
+                                                            onSelectMarket(toDisplayPerpsMarketName(order.coin))
+                                                        }
                                                     >
-                                                        <Trans>View</Trans>
+                                                        {coinDisplayName}
                                                     </button>
-                                                ) : (
-                                                    '--'
-                                                )}
-                                            </td>
-                                            <td className={classNames(orderActionColumnClassName, 'z-20 w-[9%]')}>
-                                                {orderActionShadow}
-                                                <button
-                                                    type="button"
-                                                    aria-label={t`Cancel order`}
-                                                    onClick={() =>
-                                                        onIntent({
-                                                            kind: 'cancel-order',
-                                                            coin: toDisplayPerpsMarketName(order.coin),
-                                                            orderId: String(order.oid),
-                                                        })
-                                                    }
-                                                >
-                                                    <TrashIcon className="ml-auto size-4 text-second" />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                                                </td>
+                                                <td>
+                                                    {presentation.isClosePosition ? (
+                                                        <Trans>Close Position</Trans>
+                                                    ) : isEditingSize && orderEdit && szDecimals !== undefined ? (
+                                                        <InlineOrderEdit
+                                                            label={t`New order size`}
+                                                            field="size"
+                                                            szDecimals={szDecimals}
+                                                            value={orderEdit.value}
+                                                            isValid={
+                                                                szDecimals !== undefined &&
+                                                                isValidOpenOrderEdit(
+                                                                    orderEdit.value,
+                                                                    'size',
+                                                                    szDecimals,
+                                                                )
+                                                            }
+                                                            canConfirm={
+                                                                !modifyOrderMutation.isPending &&
+                                                                szDecimals !== undefined &&
+                                                                isValidOpenOrderEdit(
+                                                                    orderEdit.value,
+                                                                    'size',
+                                                                    szDecimals,
+                                                                ) &&
+                                                                isOpenOrderEditChanged(orderEdit.value, order.sz)
+                                                            }
+                                                            isPending={modifyOrderMutation.isPending}
+                                                            onChange={(value) => setOrderEdit({ ...orderEdit, value })}
+                                                            onConfirm={() =>
+                                                                handleSubmitOrderEdit(order, 'size', szDecimals)
+                                                            }
+                                                            onCancel={() => setOrderEdit(null)}
+                                                        />
+                                                    ) : (
+                                                        <div className="flex items-center gap-2 whitespace-nowrap">
+                                                            <span>
+                                                                {szDecimals === undefined
+                                                                    ? '--'
+                                                                    : formatPerpsSize(order.sz, szDecimals)}
+                                                            </span>
+                                                            {presentation.canEditSize && szDecimals !== undefined ? (
+                                                                <button
+                                                                    type="button"
+                                                                    disabled={modifyOrderMutation.isPending}
+                                                                    aria-label={t`Edit order size`}
+                                                                    className="flex size-5 items-center justify-center disabled:opacity-40"
+                                                                    onClick={() =>
+                                                                        setOrderEdit({
+                                                                            orderId: order.oid,
+                                                                            field: 'size',
+                                                                            value: canonicalizeOpenOrderEditValue(
+                                                                                order.sz,
+                                                                                'size',
+                                                                                szDecimals,
+                                                                            ),
+                                                                        })
+                                                                    }
+                                                                >
+                                                                    <EditIcon className="size-4" />
+                                                                </button>
+                                                            ) : null}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="pr-3">
+                                                    {presentation.originalSize === undefined
+                                                        ? '--'
+                                                        : szDecimals === undefined
+                                                          ? '--'
+                                                          : formatPerpsSize(presentation.originalSize, szDecimals)}
+                                                </td>
+                                                <td className="pl-3">
+                                                    {presentation.isClosePosition ? (
+                                                        '--'
+                                                    ) : presentation.value === undefined ? (
+                                                        <Trans>Market</Trans>
+                                                    ) : (
+                                                        formatPerpsUsd(presentation.value)
+                                                    )}
+                                                </td>
+                                                <td>
+                                                    {isEditingPrice && orderEdit && szDecimals !== undefined ? (
+                                                        <InlineOrderEdit
+                                                            label={t`New order price`}
+                                                            field="price"
+                                                            szDecimals={szDecimals}
+                                                            value={orderEdit.value}
+                                                            isValid={
+                                                                szDecimals !== undefined &&
+                                                                isValidOpenOrderEdit(
+                                                                    orderEdit.value,
+                                                                    'price',
+                                                                    szDecimals,
+                                                                )
+                                                            }
+                                                            canConfirm={
+                                                                !modifyOrderMutation.isPending &&
+                                                                szDecimals !== undefined &&
+                                                                isValidOpenOrderEdit(
+                                                                    orderEdit.value,
+                                                                    'price',
+                                                                    szDecimals,
+                                                                ) &&
+                                                                isOpenOrderEditChanged(orderEdit.value, order.limitPx)
+                                                            }
+                                                            isPending={modifyOrderMutation.isPending}
+                                                            onChange={(value) => setOrderEdit({ ...orderEdit, value })}
+                                                            onConfirm={() =>
+                                                                handleSubmitOrderEdit(order, 'price', szDecimals)
+                                                            }
+                                                            onCancel={() => setOrderEdit(null)}
+                                                        />
+                                                    ) : (
+                                                        <div className="flex items-center gap-2 whitespace-nowrap">
+                                                            <span>
+                                                                {presentation.price === undefined ? (
+                                                                    <Trans>Market</Trans>
+                                                                ) : szDecimals === undefined ? (
+                                                                    '--'
+                                                                ) : (
+                                                                    formatPerpsPrice(presentation.price, szDecimals)
+                                                                )}
+                                                            </span>
+                                                            {presentation.price === undefined ||
+                                                            szDecimals === undefined ? null : (
+                                                                <button
+                                                                    type="button"
+                                                                    disabled={modifyOrderMutation.isPending}
+                                                                    aria-label={t`Edit order price`}
+                                                                    className="flex size-5 items-center justify-center disabled:opacity-40"
+                                                                    onClick={() =>
+                                                                        setOrderEdit({
+                                                                            orderId: order.oid,
+                                                                            field: 'price',
+                                                                            value: canonicalizeOpenOrderEditValue(
+                                                                                order.limitPx,
+                                                                                'price',
+                                                                                szDecimals,
+                                                                            ),
+                                                                        })
+                                                                    }
+                                                                >
+                                                                    <EditIcon className="size-4" />
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="whitespace-nowrap">
+                                                    <TriggerConditionLabel condition={order.triggerCondition} />
+                                                </td>
+                                                <td>
+                                                    {hasAttachedTpsl ? (
+                                                        <button
+                                                            type="button"
+                                                            className="font-medium text-highlight"
+                                                            onClick={() => setTpslOrder(order)}
+                                                        >
+                                                            <Trans>View</Trans>
+                                                        </button>
+                                                    ) : (
+                                                        '--'
+                                                    )}
+                                                </td>
+                                                <td className={classNames(orderActionColumnClassName, 'z-20 w-[9%]')}>
+                                                    {orderActionShadow}
+                                                    <button
+                                                        type="button"
+                                                        aria-label={t`Cancel order`}
+                                                        onClick={() =>
+                                                            onIntent({
+                                                                kind: 'cancel-order',
+                                                                coin: toDisplayPerpsMarketName(order.coin),
+                                                                orderId: String(order.oid),
+                                                            })
+                                                        }
+                                                    >
+                                                        <TrashIcon className="ml-auto size-4 text-second" />
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
                 ) : (
                     <EmptyState>
                         <Trans>No open orders</Trans>
@@ -669,223 +1294,236 @@ function AuthenticatedPanels({
             ) : null}
             {!activeQuery.isLoading && !activeQuery.error && tab === 'positions' ? (
                 positions.length ? (
-                    <div className={tableContainerClassName}>
-                        <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
-                            <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
-                                <tr>
-                                    <th className="w-[10%] px-4 font-normal">
-                                        <Trans>Market</Trans>
-                                    </th>
-                                    <th className="w-[11%] font-normal">
-                                        <Trans>Size/Value</Trans>
-                                    </th>
-                                    <th className="w-[10%] font-normal">
-                                        <Trans>Entry Price</Trans>
-                                    </th>
-                                    <th className="w-[10%] font-normal">
-                                        <Trans>Mark Price</Trans>
-                                    </th>
-                                    <th className="w-[10%] font-normal">
-                                        <Trans>Liq. Price</Trans>
-                                    </th>
-                                    <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
-                                        <Trans>PNL(ROE%)</Trans>
-                                    </th>
-                                    <th className="w-[10%] font-normal underline decoration-dotted underline-offset-2">
-                                        <Trans>Margin</Trans>
-                                    </th>
-                                    <th className="w-[9%] font-normal underline decoration-dotted underline-offset-2">
-                                        <Trans>Funding</Trans>
-                                    </th>
-                                    <th className="w-[10%] font-normal">
-                                        <Trans>TP/SL</Trans>
-                                    </th>
-                                    <th className="sticky right-0 z-30 w-[9%] bg-primaryBottom px-4 text-right font-normal">
-                                        <button
-                                            type="button"
-                                            className="text-highlight"
-                                            onClick={() => onIntent({ kind: 'close-all' })}
-                                        >
-                                            <Trans>Close all</Trans>
-                                        </button>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {positions.map(({ position }) => {
-                                    const isLong = new BigNumber(position.szi).gte(0);
-                                    const pnl = new BigNumber(position.unrealizedPnl);
-                                    const fundingPaymentValue = new BigNumber(position.cumFunding.sinceOpen).negated();
-                                    const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
-                                    const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({
-                                        coin: position.coin,
-                                        orders,
-                                    });
-                                    const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
-                                    const coin = toDisplayPerpsMarketName(position.coin);
-                                    const szDecimals = szDecimalsByCoin.get(position.coin);
-                                    const positionIntent = { coin, positionId: position.coin };
-                                    return (
-                                        <tr
-                                            key={position.coin}
-                                            className="relative h-[60px] border-b border-line text-sm leading-[18px] text-main"
-                                        >
-                                            <td className="relative px-4">
-                                                <span
-                                                    aria-hidden
-                                                    className={classNames(
-                                                        'absolute inset-y-px left-0 w-1.5',
-                                                        isLong ? 'bg-success' : 'bg-fail',
-                                                    )}
-                                                />
-                                                <button
-                                                    type="button"
-                                                    className="block font-bold"
-                                                    onClick={() =>
-                                                        onSelectMarket(toDisplayPerpsMarketName(position.coin))
-                                                    }
-                                                >
-                                                    {toPerpsCoinDisplayName(position.coin)}
-                                                </button>
-                                                <span className="mt-1 inline-flex rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
-                                                    {position.leverage.value}x
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <span className="block">
+                    <>
+                        <MobilePositionCards
+                            positions={positions}
+                            orders={orders}
+                            markPriceByCoin={markPriceByCoin}
+                            szDecimalsByCoin={szDecimalsByCoin}
+                            onIntent={onIntent}
+                            onTabChange={onTabChange}
+                            onSelectMarket={onSelectMarket}
+                        />
+                        <div className={classNames(styles.desktopAccountTable, tableContainerClassName)}>
+                            <table className="w-full min-w-[920px] table-fixed text-left text-[13px]">
+                                <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
+                                    <tr>
+                                        <th className="w-[10%] px-4 font-normal">
+                                            <Trans>Market</Trans>
+                                        </th>
+                                        <th className="w-[11%] font-normal">
+                                            <Trans>Size/Value</Trans>
+                                        </th>
+                                        <th className="w-[10%] font-normal">
+                                            <Trans>Entry Price</Trans>
+                                        </th>
+                                        <th className="w-[10%] font-normal">
+                                            <Trans>Mark Price</Trans>
+                                        </th>
+                                        <th className="w-[10%] font-normal">
+                                            <Trans>Liq. Price</Trans>
+                                        </th>
+                                        <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
+                                            <Trans>PNL(ROE%)</Trans>
+                                        </th>
+                                        <th className="w-[10%] font-normal underline decoration-dotted underline-offset-2">
+                                            <Trans>Margin</Trans>
+                                        </th>
+                                        <th className="w-[9%] font-normal underline decoration-dotted underline-offset-2">
+                                            <Trans>Funding</Trans>
+                                        </th>
+                                        <th className="w-[10%] font-normal">
+                                            <Trans>TP/SL</Trans>
+                                        </th>
+                                        <th className="sticky right-0 z-30 w-[9%] bg-primaryBottom px-4 text-right font-normal">
+                                            <button
+                                                type="button"
+                                                className="text-highlight"
+                                                onClick={() => onIntent({ kind: 'close-all' })}
+                                            >
+                                                <Trans>Close all</Trans>
+                                            </button>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {positions.map(({ position }) => {
+                                        const isLong = new BigNumber(position.szi).gte(0);
+                                        const pnl = new BigNumber(position.unrealizedPnl);
+                                        const fundingPaymentValue = new BigNumber(
+                                            position.cumFunding.sinceOpen,
+                                        ).negated();
+                                        const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
+                                        const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({
+                                            coin: position.coin,
+                                            orders,
+                                        });
+                                        const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
+                                        const coin = toDisplayPerpsMarketName(position.coin);
+                                        const szDecimals = szDecimalsByCoin.get(position.coin);
+                                        const positionIntent = { coin, positionId: position.coin };
+                                        return (
+                                            <tr
+                                                key={position.coin}
+                                                className="relative h-[60px] border-b border-line text-sm leading-[18px] text-main"
+                                            >
+                                                <td className="relative px-4">
+                                                    <span
+                                                        aria-hidden
+                                                        className={classNames(
+                                                            'absolute inset-y-px left-0 w-1.5',
+                                                            isLong ? 'bg-success' : 'bg-fail',
+                                                        )}
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        className="block font-bold"
+                                                        onClick={() =>
+                                                            onSelectMarket(toDisplayPerpsMarketName(position.coin))
+                                                        }
+                                                    >
+                                                        {toPerpsCoinDisplayName(position.coin)}
+                                                    </button>
+                                                    <span className="mt-1 inline-flex rounded-full bg-lightBg px-1.5 py-0.5 text-xs font-medium leading-[14px] text-third">
+                                                        {position.leverage.value}x
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span className="block">
+                                                        {szDecimals === undefined
+                                                            ? '--'
+                                                            : formatPerpsSize(
+                                                                  new BigNumber(position.szi).abs(),
+                                                                  szDecimals,
+                                                              )}
+                                                    </span>
+                                                    <span className="mt-1 block">
+                                                        {formatPerpsUsd(position.positionValue)}
+                                                    </span>
+                                                </td>
+                                                <td>
                                                     {szDecimals === undefined
                                                         ? '--'
-                                                        : formatPerpsSize(
-                                                              new BigNumber(position.szi).abs(),
+                                                        : formatPerpsPrice(position.entryPx, szDecimals)}
+                                                </td>
+                                                <td>
+                                                    {szDecimals === undefined
+                                                        ? '--'
+                                                        : formatPerpsPrice(
+                                                              getPositionMarkPrice(
+                                                                  markPriceByCoin.get(position.coin),
+                                                                  position.positionValue,
+                                                                  position.szi,
+                                                              ),
                                                               szDecimals,
                                                           )}
-                                                </span>
-                                                <span className="mt-1 block">
-                                                    {formatPerpsUsd(position.positionValue)}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                {szDecimals === undefined
-                                                    ? '--'
-                                                    : formatPerpsPrice(position.entryPx, szDecimals)}
-                                            </td>
-                                            <td>
-                                                {szDecimals === undefined
-                                                    ? '--'
-                                                    : formatPerpsPrice(
-                                                          getPositionMarkPrice(
-                                                              markPriceByCoin.get(position.coin),
-                                                              position.positionValue,
-                                                              position.szi,
-                                                          ),
-                                                          szDecimals,
-                                                      )}
-                                            </td>
-                                            <td>
-                                                {position.liquidationPx && szDecimals !== undefined
-                                                    ? formatPerpsPrice(position.liquidationPx, szDecimals)
-                                                    : 'N/A'}
-                                            </td>
-                                            <td className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
-                                                <span className="block">{formatPerpsPnl(pnl)}</span>
-                                                <span className="mt-1 block">
-                                                    {formatPositionReturnOnEquity(position.returnOnEquity)}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <span className="block">{formatPerpsUsd(position.marginUsed)}</span>
-                                                {position.leverage.type === 'isolated' ? (
-                                                    <button
-                                                        type="button"
-                                                        aria-label={t`Edit margin`}
-                                                        className="mt-1 flex size-4 items-center justify-center"
-                                                        onClick={() =>
-                                                            onIntent({ kind: 'add-margin', ...positionIntent })
-                                                        }
-                                                    >
-                                                        <EditIcon className="size-4" />
-                                                    </button>
-                                                ) : (
+                                                </td>
+                                                <td>
+                                                    {position.liquidationPx && szDecimals !== undefined
+                                                        ? formatPerpsPrice(position.liquidationPx, szDecimals)
+                                                        : 'N/A'}
+                                                </td>
+                                                <td className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
+                                                    <span className="block">{formatPerpsPnl(pnl)}</span>
                                                     <span className="mt-1 block">
-                                                        <Trans>(Cross)</Trans>
+                                                        {formatPositionReturnOnEquity(position.returnOnEquity)}
                                                     </span>
-                                                )}
-                                            </td>
-                                            <td
-                                                className={
-                                                    fundingPaymentValue.isZero()
-                                                        ? undefined
-                                                        : fundingPaymentValue.isPositive()
-                                                          ? 'text-success'
-                                                          : fundingPaymentValue.isNegative()
-                                                            ? 'text-danger'
-                                                            : undefined
-                                                }
-                                            >
-                                                {fundingPayment}
-                                            </td>
-                                            <td>
-                                                <div className="flex items-center justify-between gap-1">
-                                                    {showAttachedOrders ? (
+                                                </td>
+                                                <td>
+                                                    <span className="block">{formatPerpsUsd(position.marginUsed)}</span>
+                                                    {position.leverage.type === 'isolated' ? (
                                                         <button
                                                             type="button"
-                                                            className="whitespace-nowrap text-highlight"
-                                                            onClick={() => onTabChange('orders')}
+                                                            aria-label={t`Edit margin`}
+                                                            className="mt-1 flex size-4 items-center justify-center"
+                                                            onClick={() =>
+                                                                onIntent({ kind: 'add-margin', ...positionIntent })
+                                                            }
                                                         >
-                                                            <Trans>View orders</Trans>
+                                                            <EditIcon className="size-4" />
                                                         </button>
                                                     ) : (
-                                                        <div>
-                                                            <span className="block whitespace-nowrap text-success">
-                                                                {tp && szDecimals !== undefined
-                                                                    ? formatPerpsPrice(tp.triggerPx, szDecimals)
-                                                                    : '--'}
-                                                            </span>
-                                                            <span className="mt-1 block whitespace-nowrap text-fail">
-                                                                {sl && szDecimals !== undefined
-                                                                    ? formatPerpsPrice(sl.triggerPx, szDecimals)
-                                                                    : '--'}
-                                                            </span>
-                                                        </div>
+                                                        <span className="mt-1 block">
+                                                            <Trans>(Cross)</Trans>
+                                                        </span>
                                                     )}
-                                                    <button
-                                                        type="button"
-                                                        aria-label={t`Edit TP/SL`}
-                                                        className="flex size-4 items-center justify-center"
-                                                        onClick={() =>
-                                                            onIntent({ kind: 'edit-tpsl', ...positionIntent })
-                                                        }
-                                                    >
-                                                        <EditIcon className="size-4" />
-                                                    </button>
-                                                </div>
-                                            </td>
-                                            <td className="sticky right-0 z-20 bg-primaryBottom px-4 text-right">
-                                                <div className="flex flex-col items-end gap-2 text-highlight">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            onIntent({ kind: 'market-close', ...positionIntent })
-                                                        }
-                                                    >
-                                                        <Trans>Market</Trans>
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            onIntent({ kind: 'limit-close', ...positionIntent })
-                                                        }
-                                                    >
-                                                        <Trans>Limit</Trans>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                                                </td>
+                                                <td
+                                                    className={
+                                                        fundingPaymentValue.isZero()
+                                                            ? undefined
+                                                            : fundingPaymentValue.isPositive()
+                                                              ? 'text-success'
+                                                              : fundingPaymentValue.isNegative()
+                                                                ? 'text-danger'
+                                                                : undefined
+                                                    }
+                                                >
+                                                    {fundingPayment}
+                                                </td>
+                                                <td>
+                                                    <div className="flex items-center justify-between gap-1">
+                                                        {showAttachedOrders ? (
+                                                            <button
+                                                                type="button"
+                                                                className="whitespace-nowrap text-highlight"
+                                                                onClick={() => onTabChange('orders')}
+                                                            >
+                                                                <Trans>View orders</Trans>
+                                                            </button>
+                                                        ) : (
+                                                            <div>
+                                                                <span className="block whitespace-nowrap text-success">
+                                                                    {tp && szDecimals !== undefined
+                                                                        ? formatPerpsPrice(tp.triggerPx, szDecimals)
+                                                                        : '--'}
+                                                                </span>
+                                                                <span className="mt-1 block whitespace-nowrap text-fail">
+                                                                    {sl && szDecimals !== undefined
+                                                                        ? formatPerpsPrice(sl.triggerPx, szDecimals)
+                                                                        : '--'}
+                                                                </span>
+                                                            </div>
+                                                        )}
+                                                        <button
+                                                            type="button"
+                                                            aria-label={t`Edit TP/SL`}
+                                                            className="flex size-4 items-center justify-center"
+                                                            onClick={() =>
+                                                                onIntent({ kind: 'edit-tpsl', ...positionIntent })
+                                                            }
+                                                        >
+                                                            <EditIcon className="size-4" />
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                                <td className="sticky right-0 z-20 bg-primaryBottom px-4 text-right">
+                                                    <div className="flex flex-col items-end gap-2 text-highlight">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                onIntent({ kind: 'market-close', ...positionIntent })
+                                                            }
+                                                        >
+                                                            <Trans>Market</Trans>
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                onIntent({ kind: 'limit-close', ...positionIntent })
+                                                            }
+                                                        >
+                                                            <Trans>Limit</Trans>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
                 ) : (
                     <EmptyState>
                         <Trans>No open positions</Trans>
@@ -894,99 +1532,114 @@ function AuthenticatedPanels({
             ) : null}
             {!activeQuery.isLoading && !activeQuery.error && tab === 'history' ? (
                 tradingHistory.length ? (
-                    <div className={classNames('overflow-x-auto', visibleScrollbarClassName)}>
+                    <>
+                        <MobileHistoryCards
+                            fills={tradingHistory}
+                            szDecimalsByCoin={szDecimalsByCoin}
+                            onSelectMarket={onSelectMarket}
+                        />
                         <div
                             className={classNames(
-                                styles.accountTable,
-                                'no-scrollbar min-w-[860px] overflow-y-auto overflow-x-hidden',
+                                styles.desktopAccountTable,
+                                'overflow-x-auto',
+                                visibleScrollbarClassName,
                             )}
                         >
-                            <table className="w-full table-fixed text-left text-[13px]">
-                                <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
-                                    <tr>
-                                        <th className="w-[21%] px-4 font-normal">
-                                            <Trans>Date</Trans>
-                                        </th>
-                                        <th className="w-[13%] font-normal">
-                                            <Trans>Direction</Trans>
-                                        </th>
-                                        <th className="w-[8%] font-normal">
-                                            <Trans>Market</Trans>
-                                        </th>
-                                        <th className="w-[11%] font-normal">
-                                            <Trans>Price</Trans>
-                                        </th>
-                                        <th className="w-[17%] font-normal">
-                                            <Trans>Size</Trans>
-                                        </th>
-                                        <th className="w-[19%] font-normal">
-                                            <Trans>Trade Value</Trans>
-                                        </th>
-                                        <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
-                                            <Trans>Closed PNL</Trans>
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {tradingHistory.map((fill) => {
-                                        const { tradeValue, closedPnl, closedPnlPercent } =
-                                            buildTradingHistoryFinancials(fill);
-                                        const isBuy = fill.side === 'B';
-                                        const directionClassName = isBuy ? 'text-success' : 'text-danger';
-                                        const szDecimals = szDecimalsByCoin.get(fill.coin);
-                                        return (
-                                            <tr
-                                                key={`${fill.tid}-${fill.time}`}
-                                                className="h-[60px] border-b border-line text-sm leading-[18px] text-main"
-                                            >
-                                                <td className="whitespace-nowrap px-4">{formatDateTime(fill.time)}</td>
-                                                <td className={directionClassName}>
-                                                    <FillDirectionLabel direction={fill.dir} />
-                                                </td>
-                                                <td className={directionClassName}>
-                                                    <button
-                                                        type="button"
-                                                        className="font-bold"
-                                                        onClick={() =>
-                                                            onSelectMarket(toDisplayPerpsMarketName(fill.coin))
+                            <div
+                                className={classNames(
+                                    styles.accountTable,
+                                    'no-scrollbar min-w-[860px] overflow-y-auto overflow-x-hidden',
+                                )}
+                            >
+                                <table className="w-full table-fixed text-left text-[13px]">
+                                    <thead className="sticky top-0 z-20 h-[41px] border-y border-line bg-primaryBottom font-normal leading-[17px] text-second">
+                                        <tr>
+                                            <th className="w-[21%] px-4 font-normal">
+                                                <Trans>Date</Trans>
+                                            </th>
+                                            <th className="w-[13%] font-normal">
+                                                <Trans>Direction</Trans>
+                                            </th>
+                                            <th className="w-[8%] font-normal">
+                                                <Trans>Market</Trans>
+                                            </th>
+                                            <th className="w-[11%] font-normal">
+                                                <Trans>Price</Trans>
+                                            </th>
+                                            <th className="w-[17%] font-normal">
+                                                <Trans>Size</Trans>
+                                            </th>
+                                            <th className="w-[19%] font-normal">
+                                                <Trans>Trade Value</Trans>
+                                            </th>
+                                            <th className="w-[11%] font-normal underline decoration-dotted underline-offset-2">
+                                                <Trans>Closed PNL</Trans>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {tradingHistory.map((fill) => {
+                                            const { tradeValue, closedPnl, closedPnlPercent } =
+                                                buildTradingHistoryFinancials(fill);
+                                            const isBuy = fill.side === 'B';
+                                            const directionClassName = isBuy ? 'text-success' : 'text-danger';
+                                            const szDecimals = szDecimalsByCoin.get(fill.coin);
+                                            return (
+                                                <tr
+                                                    key={`${fill.tid}-${fill.time}`}
+                                                    className="h-[60px] border-b border-line text-sm leading-[18px] text-main"
+                                                >
+                                                    <td className="whitespace-nowrap px-4">
+                                                        {formatDateTime(fill.time)}
+                                                    </td>
+                                                    <td className={directionClassName}>
+                                                        <FillDirectionLabel direction={fill.dir} />
+                                                    </td>
+                                                    <td className={directionClassName}>
+                                                        <button
+                                                            type="button"
+                                                            className="font-bold"
+                                                            onClick={() =>
+                                                                onSelectMarket(toDisplayPerpsMarketName(fill.coin))
+                                                            }
+                                                        >
+                                                            {toPerpsCoinDisplayName(fill.coin)}
+                                                        </button>
+                                                    </td>
+                                                    <td>
+                                                        {szDecimals === undefined
+                                                            ? '--'
+                                                            : formatPerpsPrice(fill.px, szDecimals)}
+                                                    </td>
+                                                    <td>
+                                                        {szDecimals === undefined
+                                                            ? '--'
+                                                            : formatPerpsSize(fill.sz, szDecimals)}{' '}
+                                                        {toPerpsCoinDisplayName(fill.coin)}
+                                                    </td>
+                                                    <td>{formatPerpsUsd(tradeValue, { symbol: false })} USDC</td>
+                                                    <td
+                                                        className={
+                                                            closedPnl.isPositive()
+                                                                ? 'text-success'
+                                                                : closedPnl.isNegative()
+                                                                  ? 'text-danger'
+                                                                  : 'text-main'
                                                         }
                                                     >
-                                                        {toPerpsCoinDisplayName(fill.coin)}
-                                                    </button>
-                                                </td>
-                                                <td>
-                                                    {szDecimals === undefined
-                                                        ? '--'
-                                                        : formatPerpsPrice(fill.px, szDecimals)}
-                                                </td>
-                                                <td>
-                                                    {szDecimals === undefined
-                                                        ? '--'
-                                                        : formatPerpsSize(fill.sz, szDecimals)}{' '}
-                                                    {toPerpsCoinDisplayName(fill.coin)}
-                                                </td>
-                                                <td>{formatPerpsUsd(tradeValue, { symbol: false })} USDC</td>
-                                                <td
-                                                    className={
-                                                        closedPnl.isPositive()
-                                                            ? 'text-success'
-                                                            : closedPnl.isNegative()
-                                                              ? 'text-danger'
-                                                              : 'text-main'
-                                                    }
-                                                >
-                                                    <span className="block">{formatPerpsPnl(closedPnl)}</span>
-                                                    <span className="mt-1 block">
-                                                        {formatSignedPercent(closedPnlPercent)}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
+                                                        <span className="block">{formatPerpsPnl(closedPnl)}</span>
+                                                        <span className="mt-1 block">
+                                                            {formatSignedPercent(closedPnlPercent)}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    </div>
+                    </>
                 ) : (
                     <EmptyState>
                         <Trans>No trading history</Trans>

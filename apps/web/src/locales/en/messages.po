@@ -633,6 +633,9 @@ msgstr "Failed to like swap."
 msgid "Minimize"
 msgstr "Minimize"
 
+msgid "Show market details"
+msgstr "Show market details"
+
 msgid "Liked."
 msgstr "Liked."
 
@@ -1578,6 +1581,9 @@ msgstr[1] "Recasts or Quotes"
 msgid "Mute {handleOrEnsOrAddress}"
 msgstr "Mute {handleOrEnsOrAddress}"
 
+msgid "Show details"
+msgstr "Show details"
+
 msgid "Unknown transaction method: {method}."
 msgstr "Unknown transaction method: {method}."
 
@@ -2031,6 +2037,9 @@ msgstr "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgid "Sign in to modify this order"
 msgstr "Sign in to modify this order"
 
+msgid "Market close"
+msgstr "Market close"
+
 msgid "Corners Odd/Even"
 msgstr "Corners Odd/Even"
 
@@ -2196,6 +2205,9 @@ msgstr "Social accounts"
 
 msgid "Invalid 2FA code. Please try again."
 msgstr "Invalid 2FA code. Please try again."
+
+msgid "Hide market details"
+msgstr "Hide market details"
 
 msgid "View More"
 msgstr "View More"
@@ -2492,6 +2504,9 @@ msgstr "Perpetuals account"
 
 msgid "1st Set Winner"
 msgstr "1st Set Winner"
+
+msgid "Edit price"
+msgstr "Edit price"
 
 msgid "To post in this club you must be a member."
 msgstr "To post in this club you must be a member."
@@ -3117,6 +3132,9 @@ msgstr "Most Barracks"
 
 msgid "Sign in on mobile"
 msgstr "Sign in on mobile"
+
+msgid "Limit close"
+msgstr "Limit close"
 
 #. placeholder {0}: toFixedTrimmed(holder.shares, 1)
 msgid "{0} Shares"
@@ -5249,6 +5267,9 @@ msgstr "24 hours"
 msgid "Bio should be at least {extra} characters"
 msgstr "Bio should be at least {extra} characters"
 
+msgid "Edit size"
+msgstr "Edit size"
+
 msgid "No opinion event found."
 msgstr "No opinion event found."
 
@@ -5314,6 +5335,9 @@ msgstr "Hide"
 #. placeholder {1}: formatBalance(total_amounts || '0', token_decimal ?? 18, { isFixed: true, fixedDecimals: token_decimal ?? 18, isPrecise: true, })
 msgid "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
 msgstr "<0>Claimed: </0><1>{claim_numbers}/{total_numbers}</1><2>{0}/{1}</2><3>{token_symbol}</3>"
+
+msgid "Hide details"
+msgstr "Hide details"
 
 msgid "Comment on X once"
 msgstr "Comment on X once"

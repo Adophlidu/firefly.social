@@ -240,7 +240,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                         >
                             <span
                                 data-testid="perps-selected-market"
-                                className="min-w-0 break-words font-[Poppins] text-2xl font-semibold leading-9 text-main"
+                                className="min-w-0 truncate font-[Poppins] text-2xl font-semibold leading-9 text-main"
                             >
                                 {selectedMarketDisplayName}
                             </span>

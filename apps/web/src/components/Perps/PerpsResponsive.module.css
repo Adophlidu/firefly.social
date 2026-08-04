@@ -57,7 +57,7 @@
 }
 
 .marketBar {
-    min-height: 6.5rem;
+    min-height: 3.75rem;
     height: auto;
     display: grid;
     grid-template-rows: auto auto;
@@ -83,6 +83,33 @@
     text-align: right;
 }
 
+.mobileMarketSummary {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.mobileMetricsToggle {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    color: rgb(var(--color-main));
+    outline: none;
+}
+
+.mobileMetricsToggle:hover {
+    background: var(--color-light-bg);
+}
+
+.mobileMetricsToggle:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-highlight));
+}
+
 .mobilePrice {
     overflow: hidden;
     max-width: 9rem;
@@ -101,16 +128,15 @@
 }
 
 .metricRail {
-    display: flex;
+    display: none;
     min-width: 0;
-    align-items: center;
-    overflow-x: auto;
-    padding-inline: 0.25rem;
-    scrollbar-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem 0.5rem;
 }
 
-.metricRail::-webkit-scrollbar {
-    display: none;
+.metricRailExpanded {
+    display: grid;
 }
 
 .mobileDuplicateMetric {
@@ -235,21 +261,16 @@
 }
 
 .accountTabs {
-    gap: 0;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-inline: 0.5rem;
-    scrollbar-width: none;
-}
-
-.accountTabs::-webkit-scrollbar {
-    display: none;
 }
 
 .accountTab {
-    min-width: max-content;
-    flex: 1 0 auto;
-    padding-inline: 0.625rem;
-    font-size: 0.875rem;
+    min-width: 0;
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
 }
 
 .accountTable {
@@ -257,7 +278,130 @@
     overscroll-behavior-inline: contain;
 }
 
+.desktopAccountTable {
+    display: none;
+}
+
+.mobileAccountCards {
+    display: flex;
+    max-height: min(28rem, 58vh);
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+    padding: 0.75rem;
+    overscroll-behavior-block: contain;
+}
+
+.mobileAccountCard {
+    flex-shrink: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-light-bg);
+    padding: 0.75rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 11rem;
+}
+
+.mobileAccountListHeader {
+    display: flex;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.25rem;
+}
+
+.mobileAccountListAction {
+    min-height: 2rem;
+    border-radius: 0.5rem;
+    padding-inline: 0.5rem;
+    color: rgb(var(--color-highlight));
+    font-size: 0.8125rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.mobileAccountListAction:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-highlight));
+}
+
+.mobileCardToggle {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    color: rgb(var(--color-main));
+    outline: none;
+}
+
+.mobileCardToggle:hover {
+    background: rgb(var(--color-bottom));
+}
+
+.mobileCardToggle:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-highlight));
+}
+
+.mobileCardSummary,
+.mobileCardDetailGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.mobileCardSummary {
+    margin-top: 0.75rem;
+}
+
+.mobileCardDetails {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 0.75rem;
+}
+
+.mobileCardActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.mobileCardSecondaryAction,
+.mobileCardPrimaryAction,
+.mobileCardDangerAction {
+    min-height: 2.5rem;
+    border-radius: 0.625rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.mobileCardSecondaryAction {
+    border: 1px solid var(--color-line2);
+    color: rgb(var(--color-main));
+}
+
+.mobileCardPrimaryAction {
+    background: rgb(var(--color-main));
+    color: rgb(var(--color-bottom));
+}
+
+.mobileCardDangerAction {
+    border: 1px solid rgb(var(--color-danger));
+    color: rgb(var(--color-danger));
+}
+
+.mobileCardSecondaryAction:focus-visible,
+.mobileCardPrimaryAction:focus-visible,
+.mobileCardDangerAction:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-highlight));
+}
+
 .unauthenticatedAccountTable {
+    display: none;
     min-width: 48rem;
 }
 
@@ -307,35 +451,36 @@
     }
 
     .marketBar {
-        display: flex;
+        display: grid;
+        grid-template-rows: auto auto;
         height: auto;
-        min-height: 4.5rem;
-        flex-wrap: wrap;
+        min-height: 6.5rem;
         align-content: center;
         align-items: center;
-        justify-content: flex-start;
-        column-gap: 0.75rem;
         row-gap: 0.25rem;
         overflow: visible;
-        padding: 0.5rem 16.5rem 0.5rem 0.75rem;
+        padding: 0.5rem 0.75rem;
     }
 
     .marketPrimary {
         max-width: 100%;
-        flex: 0 1 auto;
-        padding: 0;
+        padding: 0 15.75rem 0 0;
     }
 
     .mobilePriceSummary {
         display: none;
     }
 
+    .mobileMarketSummary,
+    .mobileMetricsToggle {
+        display: none;
+    }
+
     .metricRail {
-        min-width: min(100%, 40rem);
-        flex: 1 1 40rem;
-        flex-wrap: wrap;
+        display: flex;
+        width: 100%;
+        flex-wrap: nowrap;
         column-gap: 0.125rem;
-        row-gap: 0.25rem;
         overflow: visible;
         padding: 0;
     }
@@ -345,7 +490,6 @@
     }
 
     .markMetric {
-        border-left: 1px solid var(--color-line);
         padding-left: 0.25rem;
     }
 
@@ -424,6 +568,7 @@
     }
 
     .accountTabs {
+        display: flex;
         gap: 2rem;
         padding-inline: 1rem;
     }
@@ -432,6 +577,18 @@
         flex: 0 0 auto;
         padding-inline: 0;
         font-size: 1rem;
+    }
+
+    .desktopAccountTable {
+        display: block;
+    }
+
+    .mobileAccountCards {
+        display: none;
+    }
+
+    .unauthenticatedAccountTable {
+        display: table;
     }
 
     .accountPanel {

@@ -1,5 +1,6 @@
 'use client';
 
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -100,6 +101,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
+    const [areMobileMetricsExpanded, setAreMobileMetricsExpanded] = useState(false);
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [selectedFavorite, setSelectedFavorite] = useState(false);
     const markPriceByCoin = useMemo(
@@ -232,19 +234,44 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             onSelect={handleSelectMarket}
                             onSelectedFavoriteChange={setSelectedFavorite}
                         />
-                        <div className={styles.mobilePriceSummary}>
-                            <span className={styles.mobilePrice}>{metricValues.mark}</span>
-                            <span
-                                className={classNames(
-                                    styles.mobileChange,
-                                    change === undefined ? 'text-second' : change >= 0 ? 'text-success' : 'text-fail',
-                                )}
+                        <div className={styles.mobileMarketSummary}>
+                            <div className={styles.mobilePriceSummary}>
+                                <span className={styles.mobilePrice}>{metricValues.mark}</span>
+                                <span
+                                    className={classNames(
+                                        styles.mobileChange,
+                                        change === undefined
+                                            ? 'text-second'
+                                            : change >= 0
+                                              ? 'text-success'
+                                              : 'text-fail',
+                                    )}
+                                >
+                                    {metricValues.change}
+                                </span>
+                            </div>
+                            <button
+                                type="button"
+                                aria-label={areMobileMetricsExpanded ? t`Hide market details` : t`Show market details`}
+                                aria-expanded={areMobileMetricsExpanded}
+                                aria-controls="perps-mobile-market-metrics"
+                                className={styles.mobileMetricsToggle}
+                                onClick={() => setAreMobileMetricsExpanded((value) => !value)}
                             >
-                                {metricValues.change}
-                            </span>
+                                <ArrowDownIcon
+                                    className={classNames('size-4 transition-transform motion-reduce:transition-none', {
+                                        'rotate-180': areMobileMetricsExpanded,
+                                    })}
+                                />
+                            </button>
                         </div>
                     </div>
-                    <div className={styles.metricRail}>
+                    <div
+                        id="perps-mobile-market-metrics"
+                        className={classNames(styles.metricRail, {
+                            [styles.metricRailExpanded]: areMobileMetricsExpanded,
+                        })}
+                    >
                         <div className={classNames(styles.mobileDuplicateMetric, styles.markMetric)}>
                             <PerpsMetric
                                 label={<Trans>Mark</Trans>}
