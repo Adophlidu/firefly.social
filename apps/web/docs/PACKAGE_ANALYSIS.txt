@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2139
-Packages with multiple versions: 226
+Total packages: 2140
+Packages with multiple versions: 245
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -54,6 +54,22 @@ Packages with Multiple Versions
  @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.2
 *@next/eslint-plugin-next@16.0.11,16.2.7,16.2.9
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
+ @radix-ui/primitive@1.1.4,1.1.7
+ @radix-ui/react-compose-refs@1.1.3,1.1.5
+ @radix-ui/react-context@1.1.4,1.2.2
+ @radix-ui/react-dialog@1.1.16,1.1.23
+ @radix-ui/react-dismissable-layer@1.1.12,1.1.19
+ @radix-ui/react-focus-guards@1.1.4,1.1.6
+ @radix-ui/react-focus-scope@1.1.16,1.1.9
+ @radix-ui/react-id@1.1.2,1.1.4
+ @radix-ui/react-portal@1.1.11,1.1.17
+ @radix-ui/react-presence@1.1.10,1.1.6
+ @radix-ui/react-primitive@2.1.10,2.1.5
+ @radix-ui/react-slot@1.2.5,1.3.3
+ @radix-ui/react-use-callback-ref@1.1.2,1.1.4
+ @radix-ui/react-use-controllable-state@1.2.3,1.2.6
+ @radix-ui/react-use-effect-event@0.0.3,0.0.5
+ @radix-ui/react-use-layout-effect@1.1.2,1.1.4
  @rolldown/pluginutils@1.0.0-rc.17,1.0.0-rc.3
  @smithy/fetch-http-handler@3.2.9,4.1.3
  @smithy/is-array-buffer@2.2.0,3.0.0
@@ -64,6 +80,7 @@ Packages with Multiple Versions
  @solana/accounts@4.0.0,5.5.1
  @solana/addresses@4.0.0,5.5.1
  @solana/assertions@4.0.0,5.5.1
+ @solana/buffer-layout-utils@0.2.0,0.3.0
  @solana/codecs@2.0.0-rc.1,4.0.0,5.5.1
  @solana/codecs-core@2.0.0-rc.1,2.3.0,4.0.0,5.5.1
  @solana/codecs-data-structures@2.0.0-rc.1,4.0.0,5.5.1
@@ -93,6 +110,7 @@ Packages with Multiple Versions
  @solana/rpc-transport-http@4.0.0,5.5.1
  @solana/rpc-types@4.0.0,5.5.1
  @solana/signers@4.0.0,5.5.1
+*@solana/spl-token@0.4.14,0.4.15
  @solana/subscribable@4.0.0,5.5.1
  @solana/sysvars@4.0.0,5.5.1
  @solana/transaction-confirmation@4.0.0,5.5.1
@@ -103,6 +121,7 @@ Packages with Multiple Versions
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
 *@upstash/redis@1.25.1,1.38.0
+ @wagmi/connectors@8.0.15,8.0.26
  @wallet-standard/base@1.1.0,1.1.1
  @wallet-standard/features@1.1.0,1.1.1
  @walletconnect/types@2.23.7,2.23.9
@@ -741,38 +760,23 @@ Packages with Single Version
  @protobufjs/pool@1.1.0
  @protobufjs/utf8@1.1.1
  @quansync/fs@1.0.0
- @radix-ui/number@1.1.2
- @radix-ui/primitive@1.1.4
- @radix-ui/react-arrow@1.1.9
- @radix-ui/react-collection@1.1.9
- @radix-ui/react-compose-refs@1.1.3
- @radix-ui/react-context@1.1.4
- @radix-ui/react-dialog@1.1.16
- @radix-ui/react-direction@1.1.2
- @radix-ui/react-dismissable-layer@1.1.12
- @radix-ui/react-focus-guards@1.1.4
- @radix-ui/react-focus-scope@1.1.9
- @radix-ui/react-id@1.1.2
- @radix-ui/react-popper@1.3.0
- @radix-ui/react-portal@1.1.11
- @radix-ui/react-presence@1.1.6
- @radix-ui/react-primitive@2.1.5
- @radix-ui/react-roving-focus@1.1.12
- @radix-ui/react-select@2.3.0
- @radix-ui/react-slot@1.2.5
- @radix-ui/react-switch@1.3.0
- @radix-ui/react-tabs@1.1.14
- @radix-ui/react-tooltip@1.2.9
- @radix-ui/react-use-callback-ref@1.1.2
- @radix-ui/react-use-controllable-state@1.2.3
- @radix-ui/react-use-effect-event@0.0.3
+ @radix-ui/number@1.1.3
+ @radix-ui/react-arrow@1.1.15
+ @radix-ui/react-collection@1.1.15
+ @radix-ui/react-direction@1.1.4
+ @radix-ui/react-popper@1.3.7
+ @radix-ui/react-roving-focus@1.1.19
+ @radix-ui/react-select@2.3.7
+ @radix-ui/react-switch@1.3.7
+ @radix-ui/react-tabs@1.1.21
+ @radix-ui/react-tooltip@1.2.16
  @radix-ui/react-use-escape-keydown@1.1.2
- @radix-ui/react-use-layout-effect@1.1.2
- @radix-ui/react-use-previous@1.1.2
- @radix-ui/react-use-rect@1.1.2
- @radix-ui/react-use-size@1.1.2
- @radix-ui/react-visually-hidden@1.2.5
- @radix-ui/rect@1.1.2
+ @radix-ui/react-use-is-hydrated@0.1.3
+ @radix-ui/react-use-previous@1.1.4
+ @radix-ui/react-use-rect@1.1.4
+ @radix-ui/react-use-size@1.1.4
+ @radix-ui/react-visually-hidden@1.2.11
+ @radix-ui/rect@1.1.3
  @react-aria/focus@3.22.1
  @react-aria/interactions@3.28.1
  @react-native/assets-registry@0.86.0
@@ -790,17 +794,17 @@ Packages with Single Version
  @react-native/normalize-colors@0.86.0
  @react-native/virtualized-lists@0.86.0
  @react-types/shared@3.35.0
-*@reown/appkit@1.8.20
-*@reown/appkit-adapter-solana@1.8.20
-*@reown/appkit-adapter-wagmi@1.8.20
- @reown/appkit-common@1.8.20
-*@reown/appkit-controllers@1.8.20
- @reown/appkit-pay@1.8.20
- @reown/appkit-polyfills@1.8.20
- @reown/appkit-scaffold-ui@1.8.20
- @reown/appkit-ui@1.8.20
-*@reown/appkit-utils@1.8.20
- @reown/appkit-wallet@1.8.20
+*@reown/appkit@1.8.23
+*@reown/appkit-adapter-solana@1.8.23
+*@reown/appkit-adapter-wagmi@1.8.23
+ @reown/appkit-common@1.8.23
+*@reown/appkit-controllers@1.8.23
+ @reown/appkit-pay@1.8.23
+ @reown/appkit-polyfills@1.8.23
+ @reown/appkit-scaffold-ui@1.8.23
+ @reown/appkit-ui@1.8.23
+*@reown/appkit-utils@1.8.23
+ @reown/appkit-wallet@1.8.23
  @rolldown/binding-android-arm64@1.0.0-rc.17
  @rolldown/binding-darwin-arm64@1.0.0-rc.17
  @rolldown/binding-darwin-x64@1.0.0-rc.17
@@ -916,10 +920,8 @@ Packages with Single Version
  @smithy/util-waiter@3.2.0
  @solana-program/memo@0.8.0
  @solana/buffer-layout@4.0.1
- @solana/buffer-layout-utils@0.2.0
  @solana/offchain-messages@5.5.1
  @solana/plugin-core@5.5.1
-*@solana/spl-token@0.4.14
  @solana/spl-token-group@0.0.7
  @solana/spl-token-metadata@0.1.6
 *@solana/wallet-adapter-base@0.9.27
@@ -982,22 +984,22 @@ Packages with Single Version
 *@tanstack/react-query@5.85.9
 *@tanstack/react-query-next-experimental@5.85.9
 *@tanstack/react-ranger@0.0.5
-*@tanstack/react-router@1.170.15
- @tanstack/react-start@1.168.25
- @tanstack/react-start-client@1.168.13
- @tanstack/react-start-rsc@0.1.24
- @tanstack/react-start-server@1.167.19
+*@tanstack/react-router@1.170.18
+ @tanstack/react-start@1.168.34
+ @tanstack/react-start-client@1.168.16
+ @tanstack/react-start-rsc@0.1.33
+ @tanstack/react-start-server@1.167.22
  @tanstack/react-store@0.9.3
  @tanstack/react-virtual@3.14.2
- @tanstack/router-core@1.171.13
- @tanstack/router-generator@1.167.17
- @tanstack/router-plugin@1.168.18
+ @tanstack/router-core@1.171.15
+ @tanstack/router-generator@1.167.21
+ @tanstack/router-plugin@1.168.23
  @tanstack/router-utils@1.162.2
- @tanstack/start-client-core@1.170.12
+ @tanstack/start-client-core@1.170.14
  @tanstack/start-fn-stubs@1.162.0
- @tanstack/start-plugin-core@1.171.17
- @tanstack/start-server-core@1.169.14
- @tanstack/start-storage-context@1.167.15
+ @tanstack/start-plugin-core@1.171.25
+ @tanstack/start-server-core@1.169.17
+ @tanstack/start-storage-context@1.167.17
  @tanstack/store@0.9.3
  @tanstack/virtual-core@3.17.0
  @tanstack/virtual-file-routes@1.162.0
@@ -1132,8 +1134,7 @@ Packages with Single Version
  @vitest/snapshot@3.2.6
  @vitest/spy@3.2.6
  @vitest/utils@3.2.6
- @wagmi/connectors@8.0.15
-*@wagmi/core@3.5.0
+*@wagmi/core@3.6.4
  @wallet-standard/app@1.1.0
  @wallet-standard/wallet@1.1.0
  @walletconnect/core@2.23.9
@@ -1885,7 +1886,7 @@ Packages with Single Version
  react-transition-group@4.4.5
  react-universal-interface@0.6.2
 *react-use@17.6.1
-*react-virtuoso@4.18.7
+*react-virtuoso@4.18.11
  read-cache@1.0.0
 *recharts@2.15.4
  recharts-scale@0.4.5
@@ -2117,7 +2118,7 @@ Packages with Single Version
  vlq@1.0.1
  vm-browserify@1.1.2
  w3c-xmlserializer@5.0.0
-*wagmi@3.6.16
+*wagmi@3.7.5
  walker@1.0.8
  watchpack@2.5.2
  wcwidth@1.0.1

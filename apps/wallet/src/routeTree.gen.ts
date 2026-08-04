@@ -9,70 +9,49 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SwapRouteImport } from './routes/swap'
-import { Route as SendRouteImport } from './routes/send'
-import { Route as SecurityRouteImport } from './routes/security'
-import { Route as PerpsRouteImport } from './routes/perps'
-import { Route as DevRouteImport } from './routes/dev'
-import { Route as BetRouteImport } from './routes/bet'
 import { Route as HomeRouteImport } from './routes/_home'
-import { Route as SwapIndexRouteImport } from './routes/swap.index'
-import { Route as SendIndexRouteImport } from './routes/send.index'
-import { Route as SecurityIndexRouteImport } from './routes/security.index'
-import { Route as PerpsIndexRouteImport } from './routes/perps.index'
+import { Route as BetRouteImport } from './routes/bet'
+import { Route as DevRouteImport } from './routes/dev'
+import { Route as PerpsRouteImport } from './routes/perps'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SendRouteImport } from './routes/send'
+import { Route as SwapRouteImport } from './routes/swap'
 import { Route as HomeIndexRouteImport } from './routes/_home.index'
-import { Route as SwapSelectTokenRouteImport } from './routes/swap.select-token'
-import { Route as SendTokensRouteImport } from './routes/send.tokens'
-import { Route as SendSuccessRouteImport } from './routes/send.success'
-import { Route as SendRecipientsRouteImport } from './routes/send.recipients'
-import { Route as SendFormRouteImport } from './routes/send.form'
-import { Route as SendFailedRouteImport } from './routes/send.failed'
-import { Route as PerpsWithdrawRouteImport } from './routes/perps.withdraw'
-import { Route as PerpsTokenRouteImport } from './routes/perps.token'
-import { Route as PerpsHistoryRouteImport } from './routes/perps.history'
-import { Route as PerpsDepositRouteImport } from './routes/perps.deposit'
-import { Route as DevSolanaRouteImport } from './routes/dev.solana'
-import { Route as DevEthereumRouteImport } from './routes/dev.ethereum'
-import { Route as BetWithdrawRouteImport } from './routes/bet.withdraw'
-import { Route as BetPositionRouteImport } from './routes/bet.position'
-import { Route as BetDepositViaCryptoRouteImport } from './routes/bet.deposit-via-crypto'
-import { Route as BetDepositRouteImport } from './routes/bet.deposit'
-import { Route as BetHomeRouteImport } from './routes/bet._home'
-import { Route as HomeTransactionsRouteImport } from './routes/_home.transactions'
 import { Route as HomeReceiveRouteImport } from './routes/_home.receive'
-import { Route as BetHomeIndexRouteImport } from './routes/bet._home.index'
-import { Route as SendRecipientChooseRouteImport } from './routes/send.recipient.choose'
-import { Route as BetEventIdRouteImport } from './routes/bet.event.$id'
-import { Route as BetHomeHistoryRouteImport } from './routes/bet._home.history'
-import { Route as BetHomeExportKeyRouteImport } from './routes/bet._home.export-key'
-import { Route as ApiPolymarketSplatRouteImport } from './routes/api/polymarket.$'
-import { Route as ApiPolymarketDataSplatRouteImport } from './routes/api/polymarket-data.$'
+import { Route as HomeTransactionsRouteImport } from './routes/_home.transactions'
+import { Route as BetHomeRouteImport } from './routes/bet._home'
+import { Route as BetDepositRouteImport } from './routes/bet.deposit'
+import { Route as BetDepositViaCryptoRouteImport } from './routes/bet.deposit-via-crypto'
+import { Route as BetPositionRouteImport } from './routes/bet.position'
+import { Route as BetWithdrawRouteImport } from './routes/bet.withdraw'
+import { Route as DevEthereumRouteImport } from './routes/dev.ethereum'
+import { Route as DevSolanaRouteImport } from './routes/dev.solana'
+import { Route as PerpsIndexRouteImport } from './routes/perps.index'
+import { Route as PerpsDepositRouteImport } from './routes/perps.deposit'
+import { Route as PerpsHistoryRouteImport } from './routes/perps.history'
+import { Route as PerpsTokenRouteImport } from './routes/perps.token'
+import { Route as PerpsWithdrawRouteImport } from './routes/perps.withdraw'
+import { Route as SecurityIndexRouteImport } from './routes/security.index'
+import { Route as SendIndexRouteImport } from './routes/send.index'
+import { Route as SendFailedRouteImport } from './routes/send.failed'
+import { Route as SendFormRouteImport } from './routes/send.form'
+import { Route as SendRecipientsRouteImport } from './routes/send.recipients'
+import { Route as SendSuccessRouteImport } from './routes/send.success'
+import { Route as SendTokensRouteImport } from './routes/send.tokens'
+import { Route as SwapIndexRouteImport } from './routes/swap.index'
+import { Route as SwapSelectTokenRouteImport } from './routes/swap.select-token'
 import { Route as ApiPolymarketClobSplatRouteImport } from './routes/api/polymarket-clob.$'
+import { Route as ApiPolymarketDataSplatRouteImport } from './routes/api/polymarket-data.$'
+import { Route as ApiPolymarketSplatRouteImport } from './routes/api/polymarket.$'
+import { Route as BetHomeIndexRouteImport } from './routes/bet._home.index'
+import { Route as BetHomeExportKeyRouteImport } from './routes/bet._home.export-key'
+import { Route as BetHomeHistoryRouteImport } from './routes/bet._home.history'
+import { Route as BetEventIdRouteImport } from './routes/bet.event.$id'
+import { Route as SendRecipientChooseRouteImport } from './routes/send.recipient.choose'
 import { Route as BetHomeOrderOpenRouteImport } from './routes/bet._home.order.open'
 
-const SwapRoute = SwapRouteImport.update({
-  id: '/swap',
-  path: '/swap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SendRoute = SendRouteImport.update({
-  id: '/send',
-  path: '/send',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SecurityRoute = SecurityRouteImport.update({
-  id: '/security',
-  path: '/security',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PerpsRoute = PerpsRouteImport.update({
-  id: '/perps',
-  path: '/perps',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DevRoute = DevRouteImport.update({
-  id: '/dev',
-  path: '/dev',
+const HomeRoute = HomeRouteImport.update({
+  id: '/_home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BetRoute = BetRouteImport.update({
@@ -80,122 +59,34 @@ const BetRoute = BetRouteImport.update({
   path: '/bet',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/_home',
+const DevRoute = DevRouteImport.update({
+  id: '/dev',
+  path: '/dev',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SwapIndexRoute = SwapIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SwapRoute,
+const PerpsRoute = PerpsRouteImport.update({
+  id: '/perps',
+  path: '/perps',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const SendIndexRoute = SendIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SendRoute,
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const SecurityIndexRoute = SecurityIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SecurityRoute,
+const SendRoute = SendRouteImport.update({
+  id: '/send',
+  path: '/send',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const PerpsIndexRoute = PerpsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PerpsRoute,
+const SwapRoute = SwapRouteImport.update({
+  id: '/swap',
+  path: '/swap',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const HomeIndexRoute = HomeIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => HomeRoute,
-} as any)
-const SwapSelectTokenRoute = SwapSelectTokenRouteImport.update({
-  id: '/select-token',
-  path: '/select-token',
-  getParentRoute: () => SwapRoute,
-} as any)
-const SendTokensRoute = SendTokensRouteImport.update({
-  id: '/tokens',
-  path: '/tokens',
-  getParentRoute: () => SendRoute,
-} as any)
-const SendSuccessRoute = SendSuccessRouteImport.update({
-  id: '/success',
-  path: '/success',
-  getParentRoute: () => SendRoute,
-} as any)
-const SendRecipientsRoute = SendRecipientsRouteImport.update({
-  id: '/recipients',
-  path: '/recipients',
-  getParentRoute: () => SendRoute,
-} as any)
-const SendFormRoute = SendFormRouteImport.update({
-  id: '/form',
-  path: '/form',
-  getParentRoute: () => SendRoute,
-} as any)
-const SendFailedRoute = SendFailedRouteImport.update({
-  id: '/failed',
-  path: '/failed',
-  getParentRoute: () => SendRoute,
-} as any)
-const PerpsWithdrawRoute = PerpsWithdrawRouteImport.update({
-  id: '/withdraw',
-  path: '/withdraw',
-  getParentRoute: () => PerpsRoute,
-} as any)
-const PerpsTokenRoute = PerpsTokenRouteImport.update({
-  id: '/token',
-  path: '/token',
-  getParentRoute: () => PerpsRoute,
-} as any)
-const PerpsHistoryRoute = PerpsHistoryRouteImport.update({
-  id: '/history',
-  path: '/history',
-  getParentRoute: () => PerpsRoute,
-} as any)
-const PerpsDepositRoute = PerpsDepositRouteImport.update({
-  id: '/deposit',
-  path: '/deposit',
-  getParentRoute: () => PerpsRoute,
-} as any)
-const DevSolanaRoute = DevSolanaRouteImport.update({
-  id: '/solana',
-  path: '/solana',
-  getParentRoute: () => DevRoute,
-} as any)
-const DevEthereumRoute = DevEthereumRouteImport.update({
-  id: '/ethereum',
-  path: '/ethereum',
-  getParentRoute: () => DevRoute,
-} as any)
-const BetWithdrawRoute = BetWithdrawRouteImport.update({
-  id: '/withdraw',
-  path: '/withdraw',
-  getParentRoute: () => BetRoute,
-} as any)
-const BetPositionRoute = BetPositionRouteImport.update({
-  id: '/position',
-  path: '/position',
-  getParentRoute: () => BetRoute,
-} as any)
-const BetDepositViaCryptoRoute = BetDepositViaCryptoRouteImport.update({
-  id: '/deposit-via-crypto',
-  path: '/deposit-via-crypto',
-  getParentRoute: () => BetRoute,
-} as any)
-const BetDepositRoute = BetDepositRouteImport.update({
-  id: '/deposit',
-  path: '/deposit',
-  getParentRoute: () => BetRoute,
-} as any)
-const BetHomeRoute = BetHomeRouteImport.update({
-  id: '/_home',
-  getParentRoute: () => BetRoute,
-} as any)
-const HomeTransactionsRoute = HomeTransactionsRouteImport.update({
-  id: '/transactions',
-  path: '/transactions',
   getParentRoute: () => HomeRoute,
 } as any)
 const HomeReceiveRoute = HomeReceiveRouteImport.update({
@@ -203,34 +94,118 @@ const HomeReceiveRoute = HomeReceiveRouteImport.update({
   path: '/receive',
   getParentRoute: () => HomeRoute,
 } as any)
-const BetHomeIndexRoute = BetHomeIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => BetHomeRoute,
+const HomeTransactionsRoute = HomeTransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => HomeRoute,
 } as any)
-const SendRecipientChooseRoute = SendRecipientChooseRouteImport.update({
-  id: '/recipient/choose',
-  path: '/recipient/choose',
-  getParentRoute: () => SendRoute,
-} as any)
-const BetEventIdRoute = BetEventIdRouteImport.update({
-  id: '/event/$id',
-  path: '/event/$id',
+const BetHomeRoute = BetHomeRouteImport.update({
+  id: '/_home',
   getParentRoute: () => BetRoute,
 } as any)
-const BetHomeHistoryRoute = BetHomeHistoryRouteImport.update({
+const BetDepositRoute = BetDepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
+  getParentRoute: () => BetRoute,
+} as any)
+const BetDepositViaCryptoRoute = BetDepositViaCryptoRouteImport.update({
+  id: '/deposit-via-crypto',
+  path: '/deposit-via-crypto',
+  getParentRoute: () => BetRoute,
+} as any)
+const BetPositionRoute = BetPositionRouteImport.update({
+  id: '/position',
+  path: '/position',
+  getParentRoute: () => BetRoute,
+} as any)
+const BetWithdrawRoute = BetWithdrawRouteImport.update({
+  id: '/withdraw',
+  path: '/withdraw',
+  getParentRoute: () => BetRoute,
+} as any)
+const DevEthereumRoute = DevEthereumRouteImport.update({
+  id: '/ethereum',
+  path: '/ethereum',
+  getParentRoute: () => DevRoute,
+} as any)
+const DevSolanaRoute = DevSolanaRouteImport.update({
+  id: '/solana',
+  path: '/solana',
+  getParentRoute: () => DevRoute,
+} as any)
+const PerpsIndexRoute = PerpsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PerpsRoute,
+} as any)
+const PerpsDepositRoute = PerpsDepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
+  getParentRoute: () => PerpsRoute,
+} as any)
+const PerpsHistoryRoute = PerpsHistoryRouteImport.update({
   id: '/history',
   path: '/history',
-  getParentRoute: () => BetHomeRoute,
+  getParentRoute: () => PerpsRoute,
 } as any)
-const BetHomeExportKeyRoute = BetHomeExportKeyRouteImport.update({
-  id: '/export-key',
-  path: '/export-key',
-  getParentRoute: () => BetHomeRoute,
+const PerpsTokenRoute = PerpsTokenRouteImport.update({
+  id: '/token',
+  path: '/token',
+  getParentRoute: () => PerpsRoute,
 } as any)
-const ApiPolymarketSplatRoute = ApiPolymarketSplatRouteImport.update({
-  id: '/api/polymarket/$',
-  path: '/api/polymarket/$',
+const PerpsWithdrawRoute = PerpsWithdrawRouteImport.update({
+  id: '/withdraw',
+  path: '/withdraw',
+  getParentRoute: () => PerpsRoute,
+} as any)
+const SecurityIndexRoute = SecurityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SecurityRoute,
+} as any)
+const SendIndexRoute = SendIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SendRoute,
+} as any)
+const SendFailedRoute = SendFailedRouteImport.update({
+  id: '/failed',
+  path: '/failed',
+  getParentRoute: () => SendRoute,
+} as any)
+const SendFormRoute = SendFormRouteImport.update({
+  id: '/form',
+  path: '/form',
+  getParentRoute: () => SendRoute,
+} as any)
+const SendRecipientsRoute = SendRecipientsRouteImport.update({
+  id: '/recipients',
+  path: '/recipients',
+  getParentRoute: () => SendRoute,
+} as any)
+const SendSuccessRoute = SendSuccessRouteImport.update({
+  id: '/success',
+  path: '/success',
+  getParentRoute: () => SendRoute,
+} as any)
+const SendTokensRoute = SendTokensRouteImport.update({
+  id: '/tokens',
+  path: '/tokens',
+  getParentRoute: () => SendRoute,
+} as any)
+const SwapIndexRoute = SwapIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SwapRoute,
+} as any)
+const SwapSelectTokenRoute = SwapSelectTokenRouteImport.update({
+  id: '/select-token',
+  path: '/select-token',
+  getParentRoute: () => SwapRoute,
+} as any)
+const ApiPolymarketClobSplatRoute = ApiPolymarketClobSplatRouteImport.update({
+  id: '/api/polymarket-clob/$',
+  path: '/api/polymarket-clob/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPolymarketDataSplatRoute = ApiPolymarketDataSplatRouteImport.update({
@@ -238,10 +213,35 @@ const ApiPolymarketDataSplatRoute = ApiPolymarketDataSplatRouteImport.update({
   path: '/api/polymarket-data/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPolymarketClobSplatRoute = ApiPolymarketClobSplatRouteImport.update({
-  id: '/api/polymarket-clob/$',
-  path: '/api/polymarket-clob/$',
+const ApiPolymarketSplatRoute = ApiPolymarketSplatRouteImport.update({
+  id: '/api/polymarket/$',
+  path: '/api/polymarket/$',
   getParentRoute: () => rootRouteImport,
+} as any)
+const BetHomeIndexRoute = BetHomeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BetHomeRoute,
+} as any)
+const BetHomeExportKeyRoute = BetHomeExportKeyRouteImport.update({
+  id: '/export-key',
+  path: '/export-key',
+  getParentRoute: () => BetHomeRoute,
+} as any)
+const BetHomeHistoryRoute = BetHomeHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => BetHomeRoute,
+} as any)
+const BetEventIdRoute = BetEventIdRouteImport.update({
+  id: '/event/$id',
+  path: '/event/$id',
+  getParentRoute: () => BetRoute,
+} as any)
+const SendRecipientChooseRoute = SendRecipientChooseRouteImport.update({
+  id: '/recipient/choose',
+  path: '/recipient/choose',
+  getParentRoute: () => SendRoute,
 } as any)
 const BetHomeOrderOpenRoute = BetHomeOrderOpenRouteImport.update({
   id: '/order/open',
@@ -502,39 +502,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/swap': {
-      id: '/swap'
-      path: '/swap'
-      fullPath: '/swap'
-      preLoaderRoute: typeof SwapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/send': {
-      id: '/send'
-      path: '/send'
-      fullPath: '/send'
-      preLoaderRoute: typeof SendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/security': {
-      id: '/security'
-      path: '/security'
-      fullPath: '/security'
-      preLoaderRoute: typeof SecurityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/perps': {
-      id: '/perps'
-      path: '/perps'
-      fullPath: '/perps'
-      preLoaderRoute: typeof PerpsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dev': {
-      id: '/dev'
-      path: '/dev'
-      fullPath: '/dev'
-      preLoaderRoute: typeof DevRouteImport
+    '/_home': {
+      id: '/_home'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bet': {
@@ -544,172 +516,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BetRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_home': {
-      id: '/_home'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof HomeRouteImport
+    '/dev': {
+      id: '/dev'
+      path: '/dev'
+      fullPath: '/dev'
+      preLoaderRoute: typeof DevRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/swap/': {
-      id: '/swap/'
-      path: '/'
-      fullPath: '/swap/'
-      preLoaderRoute: typeof SwapIndexRouteImport
-      parentRoute: typeof SwapRoute
+    '/perps': {
+      id: '/perps'
+      path: '/perps'
+      fullPath: '/perps'
+      preLoaderRoute: typeof PerpsRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/send/': {
-      id: '/send/'
-      path: '/'
-      fullPath: '/send/'
-      preLoaderRoute: typeof SendIndexRouteImport
-      parentRoute: typeof SendRoute
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/security/': {
-      id: '/security/'
-      path: '/'
-      fullPath: '/security/'
-      preLoaderRoute: typeof SecurityIndexRouteImport
-      parentRoute: typeof SecurityRoute
+    '/send': {
+      id: '/send'
+      path: '/send'
+      fullPath: '/send'
+      preLoaderRoute: typeof SendRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/perps/': {
-      id: '/perps/'
-      path: '/'
-      fullPath: '/perps/'
-      preLoaderRoute: typeof PerpsIndexRouteImport
-      parentRoute: typeof PerpsRoute
+    '/swap': {
+      id: '/swap'
+      path: '/swap'
+      fullPath: '/swap'
+      preLoaderRoute: typeof SwapRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_home/': {
       id: '/_home/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof HomeIndexRouteImport
-      parentRoute: typeof HomeRoute
-    }
-    '/swap/select-token': {
-      id: '/swap/select-token'
-      path: '/select-token'
-      fullPath: '/swap/select-token'
-      preLoaderRoute: typeof SwapSelectTokenRouteImport
-      parentRoute: typeof SwapRoute
-    }
-    '/send/tokens': {
-      id: '/send/tokens'
-      path: '/tokens'
-      fullPath: '/send/tokens'
-      preLoaderRoute: typeof SendTokensRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/send/success': {
-      id: '/send/success'
-      path: '/success'
-      fullPath: '/send/success'
-      preLoaderRoute: typeof SendSuccessRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/send/recipients': {
-      id: '/send/recipients'
-      path: '/recipients'
-      fullPath: '/send/recipients'
-      preLoaderRoute: typeof SendRecipientsRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/send/form': {
-      id: '/send/form'
-      path: '/form'
-      fullPath: '/send/form'
-      preLoaderRoute: typeof SendFormRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/send/failed': {
-      id: '/send/failed'
-      path: '/failed'
-      fullPath: '/send/failed'
-      preLoaderRoute: typeof SendFailedRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/perps/withdraw': {
-      id: '/perps/withdraw'
-      path: '/withdraw'
-      fullPath: '/perps/withdraw'
-      preLoaderRoute: typeof PerpsWithdrawRouteImport
-      parentRoute: typeof PerpsRoute
-    }
-    '/perps/token': {
-      id: '/perps/token'
-      path: '/token'
-      fullPath: '/perps/token'
-      preLoaderRoute: typeof PerpsTokenRouteImport
-      parentRoute: typeof PerpsRoute
-    }
-    '/perps/history': {
-      id: '/perps/history'
-      path: '/history'
-      fullPath: '/perps/history'
-      preLoaderRoute: typeof PerpsHistoryRouteImport
-      parentRoute: typeof PerpsRoute
-    }
-    '/perps/deposit': {
-      id: '/perps/deposit'
-      path: '/deposit'
-      fullPath: '/perps/deposit'
-      preLoaderRoute: typeof PerpsDepositRouteImport
-      parentRoute: typeof PerpsRoute
-    }
-    '/dev/solana': {
-      id: '/dev/solana'
-      path: '/solana'
-      fullPath: '/dev/solana'
-      preLoaderRoute: typeof DevSolanaRouteImport
-      parentRoute: typeof DevRoute
-    }
-    '/dev/ethereum': {
-      id: '/dev/ethereum'
-      path: '/ethereum'
-      fullPath: '/dev/ethereum'
-      preLoaderRoute: typeof DevEthereumRouteImport
-      parentRoute: typeof DevRoute
-    }
-    '/bet/withdraw': {
-      id: '/bet/withdraw'
-      path: '/withdraw'
-      fullPath: '/bet/withdraw'
-      preLoaderRoute: typeof BetWithdrawRouteImport
-      parentRoute: typeof BetRoute
-    }
-    '/bet/position': {
-      id: '/bet/position'
-      path: '/position'
-      fullPath: '/bet/position'
-      preLoaderRoute: typeof BetPositionRouteImport
-      parentRoute: typeof BetRoute
-    }
-    '/bet/deposit-via-crypto': {
-      id: '/bet/deposit-via-crypto'
-      path: '/deposit-via-crypto'
-      fullPath: '/bet/deposit-via-crypto'
-      preLoaderRoute: typeof BetDepositViaCryptoRouteImport
-      parentRoute: typeof BetRoute
-    }
-    '/bet/deposit': {
-      id: '/bet/deposit'
-      path: '/deposit'
-      fullPath: '/bet/deposit'
-      preLoaderRoute: typeof BetDepositRouteImport
-      parentRoute: typeof BetRoute
-    }
-    '/bet/_home': {
-      id: '/bet/_home'
-      path: ''
-      fullPath: '/bet'
-      preLoaderRoute: typeof BetHomeRouteImport
-      parentRoute: typeof BetRoute
-    }
-    '/_home/transactions': {
-      id: '/_home/transactions'
-      path: '/transactions'
-      fullPath: '/transactions'
-      preLoaderRoute: typeof HomeTransactionsRouteImport
       parentRoute: typeof HomeRoute
     }
     '/_home/receive': {
@@ -719,46 +565,165 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeReceiveRouteImport
       parentRoute: typeof HomeRoute
     }
-    '/bet/_home/': {
-      id: '/bet/_home/'
-      path: '/'
-      fullPath: '/bet/'
-      preLoaderRoute: typeof BetHomeIndexRouteImport
-      parentRoute: typeof BetHomeRoute
+    '/_home/transactions': {
+      id: '/_home/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof HomeTransactionsRouteImport
+      parentRoute: typeof HomeRoute
     }
-    '/send/recipient/choose': {
-      id: '/send/recipient/choose'
-      path: '/recipient/choose'
-      fullPath: '/send/recipient/choose'
-      preLoaderRoute: typeof SendRecipientChooseRouteImport
-      parentRoute: typeof SendRoute
-    }
-    '/bet/event/$id': {
-      id: '/bet/event/$id'
-      path: '/event/$id'
-      fullPath: '/bet/event/$id'
-      preLoaderRoute: typeof BetEventIdRouteImport
+    '/bet/_home': {
+      id: '/bet/_home'
+      path: ''
+      fullPath: '/bet'
+      preLoaderRoute: typeof BetHomeRouteImport
       parentRoute: typeof BetRoute
     }
-    '/bet/_home/history': {
-      id: '/bet/_home/history'
+    '/bet/deposit': {
+      id: '/bet/deposit'
+      path: '/deposit'
+      fullPath: '/bet/deposit'
+      preLoaderRoute: typeof BetDepositRouteImport
+      parentRoute: typeof BetRoute
+    }
+    '/bet/deposit-via-crypto': {
+      id: '/bet/deposit-via-crypto'
+      path: '/deposit-via-crypto'
+      fullPath: '/bet/deposit-via-crypto'
+      preLoaderRoute: typeof BetDepositViaCryptoRouteImport
+      parentRoute: typeof BetRoute
+    }
+    '/bet/position': {
+      id: '/bet/position'
+      path: '/position'
+      fullPath: '/bet/position'
+      preLoaderRoute: typeof BetPositionRouteImport
+      parentRoute: typeof BetRoute
+    }
+    '/bet/withdraw': {
+      id: '/bet/withdraw'
+      path: '/withdraw'
+      fullPath: '/bet/withdraw'
+      preLoaderRoute: typeof BetWithdrawRouteImport
+      parentRoute: typeof BetRoute
+    }
+    '/dev/ethereum': {
+      id: '/dev/ethereum'
+      path: '/ethereum'
+      fullPath: '/dev/ethereum'
+      preLoaderRoute: typeof DevEthereumRouteImport
+      parentRoute: typeof DevRoute
+    }
+    '/dev/solana': {
+      id: '/dev/solana'
+      path: '/solana'
+      fullPath: '/dev/solana'
+      preLoaderRoute: typeof DevSolanaRouteImport
+      parentRoute: typeof DevRoute
+    }
+    '/perps/': {
+      id: '/perps/'
+      path: '/'
+      fullPath: '/perps/'
+      preLoaderRoute: typeof PerpsIndexRouteImport
+      parentRoute: typeof PerpsRoute
+    }
+    '/perps/deposit': {
+      id: '/perps/deposit'
+      path: '/deposit'
+      fullPath: '/perps/deposit'
+      preLoaderRoute: typeof PerpsDepositRouteImport
+      parentRoute: typeof PerpsRoute
+    }
+    '/perps/history': {
+      id: '/perps/history'
       path: '/history'
-      fullPath: '/bet/history'
-      preLoaderRoute: typeof BetHomeHistoryRouteImport
-      parentRoute: typeof BetHomeRoute
+      fullPath: '/perps/history'
+      preLoaderRoute: typeof PerpsHistoryRouteImport
+      parentRoute: typeof PerpsRoute
     }
-    '/bet/_home/export-key': {
-      id: '/bet/_home/export-key'
-      path: '/export-key'
-      fullPath: '/bet/export-key'
-      preLoaderRoute: typeof BetHomeExportKeyRouteImport
-      parentRoute: typeof BetHomeRoute
+    '/perps/token': {
+      id: '/perps/token'
+      path: '/token'
+      fullPath: '/perps/token'
+      preLoaderRoute: typeof PerpsTokenRouteImport
+      parentRoute: typeof PerpsRoute
     }
-    '/api/polymarket/$': {
-      id: '/api/polymarket/$'
-      path: '/api/polymarket/$'
-      fullPath: '/api/polymarket/$'
-      preLoaderRoute: typeof ApiPolymarketSplatRouteImport
+    '/perps/withdraw': {
+      id: '/perps/withdraw'
+      path: '/withdraw'
+      fullPath: '/perps/withdraw'
+      preLoaderRoute: typeof PerpsWithdrawRouteImport
+      parentRoute: typeof PerpsRoute
+    }
+    '/security/': {
+      id: '/security/'
+      path: '/'
+      fullPath: '/security/'
+      preLoaderRoute: typeof SecurityIndexRouteImport
+      parentRoute: typeof SecurityRoute
+    }
+    '/send/': {
+      id: '/send/'
+      path: '/'
+      fullPath: '/send/'
+      preLoaderRoute: typeof SendIndexRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/send/failed': {
+      id: '/send/failed'
+      path: '/failed'
+      fullPath: '/send/failed'
+      preLoaderRoute: typeof SendFailedRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/send/form': {
+      id: '/send/form'
+      path: '/form'
+      fullPath: '/send/form'
+      preLoaderRoute: typeof SendFormRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/send/recipients': {
+      id: '/send/recipients'
+      path: '/recipients'
+      fullPath: '/send/recipients'
+      preLoaderRoute: typeof SendRecipientsRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/send/success': {
+      id: '/send/success'
+      path: '/success'
+      fullPath: '/send/success'
+      preLoaderRoute: typeof SendSuccessRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/send/tokens': {
+      id: '/send/tokens'
+      path: '/tokens'
+      fullPath: '/send/tokens'
+      preLoaderRoute: typeof SendTokensRouteImport
+      parentRoute: typeof SendRoute
+    }
+    '/swap/': {
+      id: '/swap/'
+      path: '/'
+      fullPath: '/swap/'
+      preLoaderRoute: typeof SwapIndexRouteImport
+      parentRoute: typeof SwapRoute
+    }
+    '/swap/select-token': {
+      id: '/swap/select-token'
+      path: '/select-token'
+      fullPath: '/swap/select-token'
+      preLoaderRoute: typeof SwapSelectTokenRouteImport
+      parentRoute: typeof SwapRoute
+    }
+    '/api/polymarket-clob/$': {
+      id: '/api/polymarket-clob/$'
+      path: '/api/polymarket-clob/$'
+      fullPath: '/api/polymarket-clob/$'
+      preLoaderRoute: typeof ApiPolymarketClobSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/polymarket-data/$': {
@@ -768,12 +733,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPolymarketDataSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/polymarket-clob/$': {
-      id: '/api/polymarket-clob/$'
-      path: '/api/polymarket-clob/$'
-      fullPath: '/api/polymarket-clob/$'
-      preLoaderRoute: typeof ApiPolymarketClobSplatRouteImport
+    '/api/polymarket/$': {
+      id: '/api/polymarket/$'
+      path: '/api/polymarket/$'
+      fullPath: '/api/polymarket/$'
+      preLoaderRoute: typeof ApiPolymarketSplatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/bet/_home/': {
+      id: '/bet/_home/'
+      path: '/'
+      fullPath: '/bet/'
+      preLoaderRoute: typeof BetHomeIndexRouteImport
+      parentRoute: typeof BetHomeRoute
+    }
+    '/bet/_home/export-key': {
+      id: '/bet/_home/export-key'
+      path: '/export-key'
+      fullPath: '/bet/export-key'
+      preLoaderRoute: typeof BetHomeExportKeyRouteImport
+      parentRoute: typeof BetHomeRoute
+    }
+    '/bet/_home/history': {
+      id: '/bet/_home/history'
+      path: '/history'
+      fullPath: '/bet/history'
+      preLoaderRoute: typeof BetHomeHistoryRouteImport
+      parentRoute: typeof BetHomeRoute
+    }
+    '/bet/event/$id': {
+      id: '/bet/event/$id'
+      path: '/event/$id'
+      fullPath: '/bet/event/$id'
+      preLoaderRoute: typeof BetEventIdRouteImport
+      parentRoute: typeof BetRoute
+    }
+    '/send/recipient/choose': {
+      id: '/send/recipient/choose'
+      path: '/recipient/choose'
+      fullPath: '/send/recipient/choose'
+      preLoaderRoute: typeof SendRecipientChooseRouteImport
+      parentRoute: typeof SendRoute
     }
     '/bet/_home/order/open': {
       id: '/bet/_home/order/open'
