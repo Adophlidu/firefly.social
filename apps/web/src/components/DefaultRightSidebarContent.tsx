@@ -8,7 +8,7 @@ import { WithinDiscover } from '@/components/WithinDiscover.js';
 export function DefaultRightSidebarContent() {
     return (
         <>
-            <Section title="Advertisement" className="mt-[26px]">
+            <Section title="Advertisement" className="first:mt-4">
                 <Advertisement />
             </Section>
             <WithinDiscover

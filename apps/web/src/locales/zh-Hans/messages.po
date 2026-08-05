@@ -1955,6 +1955,9 @@ msgstr "白名单功能"
 msgid "Sign in via Firefly App"
 msgstr "通过 Firefly App 登录"
 
+msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
+msgstr "你的 X 登录状态需要刷新，请在 8 月 15 日前<0>重新连接</0>。"
+
 msgid "Explore and follow accounts to see the feed"
 msgstr "探索并关注账户，获取新鲜资讯"
 
@@ -2137,7 +2140,7 @@ msgid "🎭 Replied on {0}."
 msgstr "🎭 已在 {0} 评论。"
 
 msgid "Failed to reconnect X"
-msgstr ""
+msgstr "重新连接 X 失败"
 
 msgid "Unknown"
 msgstr "未知"
@@ -3216,9 +3219,6 @@ msgstr "未找到代币"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "对不起，我们未找到此代币"
-
-msgid "Reconnect X"
-msgstr ""
 
 msgid "Muting..."
 msgstr "隐藏中..."
@@ -4319,9 +4319,6 @@ msgstr "中性"
 #. placeholder {0}: profile.handle
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "已在 {sourceName} 上取消对 @{0} 的隐藏。"
-
-msgid "Your X connection needs to be renewed."
-msgstr ""
 
 msgid "Turn on notifications to never miss important alerts."
 msgstr "开启通知，重要动态不错过"

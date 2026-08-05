@@ -1955,6 +1955,9 @@ msgstr "ホワイトリスト機能"
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
 
+msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
+msgstr "X のセッションを更新する必要があります。8月15日までに<0>再接続</0>してください。"
+
 msgid "Explore and follow accounts to see the feed"
 msgstr "アカウントを探索してフォローし、フィードを表示"
 
@@ -2137,7 +2140,7 @@ msgid "🎭 Replied on {0}."
 msgstr "🎭 {0} で返信しました。"
 
 msgid "Failed to reconnect X"
-msgstr ""
+msgstr "X の再接続に失敗しました"
 
 msgid "Unknown"
 msgstr "不明"
@@ -3216,9 +3219,6 @@ msgstr "トークンが見つかりません"
 
 msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
-
-msgid "Reconnect X"
-msgstr ""
 
 msgid "Muting..."
 msgstr "ミュート中..."
@@ -4319,9 +4319,6 @@ msgstr "中立"
 #. placeholder {0}: profile.handle
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のミュートを解除しました。"
-
-msgid "Your X connection needs to be renewed."
-msgstr ""
 
 msgid "Turn on notifications to never miss important alerts."
 msgstr "重要なアラートを見逃さないよう、通知をオンにしてください。"

@@ -1964,6 +1964,9 @@ msgstr "Whitelist function"
 msgid "Sign in via Firefly App"
 msgstr "Sign in via Firefly App"
 
+msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
+msgstr "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
+
 msgid "Explore and follow accounts to see the feed"
 msgstr "Explore and follow accounts to see the feed"
 
@@ -3232,9 +3235,6 @@ msgstr "No tokens found"
 msgid "Sorry, we are not able to find this token"
 msgstr "Sorry, we are not able to find this token"
 
-msgid "Reconnect X"
-msgstr "Reconnect X"
-
 msgid "Muting..."
 msgstr "Muting..."
 
@@ -4341,9 +4341,6 @@ msgstr "Neutral"
 #. placeholder {0}: profile.handle
 msgid "Unmuted @{0} on {sourceName}."
 msgstr "Unmuted @{0} on {sourceName}."
-
-msgid "Your X connection needs to be renewed."
-msgstr "Your X connection needs to be renewed."
 
 msgid "Turn on notifications to never miss important alerts."
 msgstr "Turn on notifications to never miss important alerts."

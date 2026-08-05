@@ -1,6 +1,8 @@
 'use client';
 
+import InfoIcon from '@dimensiondev/assets/info.svg';
 import { Source } from '@dimensiondev/enums';
+import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
@@ -19,7 +21,13 @@ function hasStaleTwitterConsumerKey(consumerKey: string | undefined) {
     return consumerKey === LEGACY_TWITTER_CONSUMER_KEY;
 }
 
-export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccountBanner() {
+interface TwitterDeveloperAccountBannerProps {
+    className?: string;
+}
+
+export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccountBanner({
+    className,
+}: TwitterDeveloperAccountBannerProps) {
     const currentProfile = useTwitterProfileStore.use.currentProfile();
     const currentProfileSession = useTwitterProfileStore.use.currentProfileSession() as TwitterSession | null;
 
@@ -39,17 +47,27 @@ export const TwitterDeveloperAccountBanner = memo(function TwitterDeveloperAccou
     if (!isStale || !currentProfile) return null;
 
     return (
-        <div className="flex w-full items-center justify-center gap-3 bg-warn px-4 py-2 text-sm font-medium text-white">
-            <span>
-                <Trans>Your X connection needs to be renewed.</Trans>
-            </span>
-            <ClickableButton
-                className="shrink-0 rounded-full bg-white/20 px-3 py-1 disabled:cursor-wait"
-                loading={loading}
-                onClick={reconnect}
-            >
-                <Trans>Reconnect X</Trans>
-            </ClickableButton>
+        <div
+            className={classNames(
+                'relative z-50 flex w-full items-start gap-3 rounded-2xl bg-warn p-4 text-sm font-bold text-white',
+                className,
+            )}
+        >
+            <InfoIcon className="mt-0.5 size-5 shrink-0 text-white" />
+            <div>
+                <Trans>
+                    Your X session needs to be refreshed. Please{' '}
+                    <ClickableButton
+                        className="underline disabled:cursor-wait"
+                        loading={loading}
+                        loadingSize={14}
+                        onClick={reconnect}
+                    >
+                        reconnect
+                    </ClickableButton>{' '}
+                    again before Aug 15.
+                </Trans>
+            </div>
         </div>
     );
 });
