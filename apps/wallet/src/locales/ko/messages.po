@@ -1204,6 +1204,9 @@ msgstr "사용자가 거부함"
 msgid "Reduce Only"
 msgstr "축소 전용"
 
+msgid "Minimum $2 required"
+msgstr ""
+
 msgid "Close Long"
 msgstr "롱 종료"
 
@@ -1306,9 +1309,6 @@ msgstr "컨트랙트 주소"
 
 msgid "Trade Value"
 msgstr "거래 금액"
-
-msgid "Minimum $1.00"
-msgstr "최소 $1.00"
 
 msgid "Cancel order"
 msgstr "주문 취소"

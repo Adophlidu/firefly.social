@@ -27,6 +27,7 @@ import { Skeleton } from '@/components/Skeleton.js';
 import { Button } from '@/components/ui/button.js';
 import { InsufficientGasError } from '@/constants/error.js';
 import { P_USDC_POLYGON_ADDRESS } from '@/constants/ethereum.js';
+import { meetsPolymarketMarketBuyMinimum } from '@/constants/polymarket.js';
 import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
 import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
 import { getUserFacingErrorMessage } from '@/helpers/getErrorMessage.js';
@@ -47,7 +48,6 @@ import { getPolymarketUserValueQueryOptions } from '@/queries/polymarket/getPoly
 import { showEmbeddedWalletUIAtom } from '@/store/embeddedWallets.js';
 import { store } from '@/store/index.js';
 
-const MINIMUM_USD = 0;
 const POLYMARKET_QUOTE_POLL_MS = 3000;
 
 function useWalletUsdcPolBalance() {
@@ -274,7 +274,7 @@ export function BuyMarketForm({
     const totalBalance = betsBalance.plus(walletUsdcBalance || 0);
     const isOverTotalBalance = totalSpendUsd.gt(totalBalance);
     const isOverBetsBalance = totalSpendUsd.gt(betsBalance);
-    const isLessThanMinimum = Boolean(amount) && amountBN.lt(MINIMUM_USD);
+    const isLessThanMinimum = Boolean(amount) && !meetsPolymarketMarketBuyMinimum(amountBN.toNumber());
     const inputValid = amountBN.gt(0);
     const canNormalBuy = inputValid && !isOverBetsBalance && !isLessThanMinimum;
     const canQuickBuy = inputValid && !isOverTotalBalance && !isLessThanMinimum;
@@ -350,7 +350,7 @@ export function BuyMarketForm({
                                 placeholder: '$0',
                             }}
                             inputClassName={cn({
-                                'text-danger': isOverTotalBalance,
+                                'text-danger': isOverTotalBalance || isLessThanMinimum,
                             })}
                         />
                         <Skeleton className="h-5 w-full max-w-[100px]" isLoading={isLoadingAvailableAmount}>
@@ -488,7 +488,7 @@ export function BuyMarketForm({
                         {isOverTotalBalance ? (
                             <Trans>Insufficient Balance</Trans>
                         ) : isLessThanMinimum ? (
-                            <Trans>Minimum $1.00</Trans>
+                            <Trans>Minimum $2 required</Trans>
                         ) : (
                             <Trans>Buy {outcome}</Trans>
                         )}
@@ -580,7 +580,7 @@ export function BuyLimitForm({
         },
     });
 
-    const meetsMinimum = totalUSD.gte(MINIMUM_USD);
+    const meetsMinimum = totalUSD.gt(0);
     const canQuickBuy =
         sharesBN.isFinite() &&
         sharesBN.gt(0) &&
@@ -595,7 +595,6 @@ export function BuyLimitForm({
         limitPriceDollars.gt(0) &&
         limitPriceDollars.lt(1) &&
         meetsMinimum;
-    const isLessThanMinimum = totalUSD.lt(MINIMUM_USD);
     const showQuickBuyButtons = canQuickBuy && !canNormalBuy;
     const [quickBuyConfirmOpen, setQuickBuyConfirmOpen] = useState(false);
 
@@ -837,13 +836,7 @@ export function BuyLimitForm({
                         title={isOverTotalBalance ? t`Insufficient Balance` : undefined}
                         onClick={runNormalBuy}
                     >
-                        {isOverTotalBalance ? (
-                            <Trans>Insufficient Balance</Trans>
-                        ) : isLessThanMinimum ? (
-                            <Trans>Minimum $1.00</Trans>
-                        ) : (
-                            <Trans>Buy {outcome}</Trans>
-                        )}
+                        {isOverTotalBalance ? <Trans>Insufficient Balance</Trans> : <Trans>Buy {outcome}</Trans>}
                     </Button>
                 )}
             </div>

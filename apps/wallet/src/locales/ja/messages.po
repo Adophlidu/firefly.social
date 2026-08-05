@@ -1204,6 +1204,9 @@ msgstr "ユーザーが拒否しました"
 msgid "Reduce Only"
 msgstr "ポジション縮小のみ"
 
+msgid "Minimum $2 required"
+msgstr ""
+
 msgid "Close Long"
 msgstr "ロングを決済"
 
@@ -1306,9 +1309,6 @@ msgstr "コントラクトアドレス"
 
 msgid "Trade Value"
 msgstr "取引金額"
-
-msgid "Minimum $1.00"
-msgstr "最低 $1.00"
 
 msgid "Cancel order"
 msgstr "注文をキャンセル"

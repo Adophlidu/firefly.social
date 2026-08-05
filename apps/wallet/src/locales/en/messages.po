@@ -1204,6 +1204,9 @@ msgstr "User rejected"
 msgid "Reduce Only"
 msgstr "Reduce Only"
 
+msgid "Minimum $2 required"
+msgstr "Minimum $2 required"
+
 msgid "Close Long"
 msgstr "Close Long"
 
@@ -1306,9 +1309,6 @@ msgstr "Contract address"
 
 msgid "Trade Value"
 msgstr "Trade Value"
-
-msgid "Minimum $1.00"
-msgstr "Minimum $1.00"
 
 msgid "Cancel order"
 msgstr "Cancel order"

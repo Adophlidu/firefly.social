@@ -23,6 +23,7 @@ import { Image } from '@/components/Image.js';
 import { Button } from '@/components/ui/button.js';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs.js';
 import { MarketNotFoundError } from '@/constants/error.js';
+import { meetsPolymarketMarketBuyMinimum } from '@/constants/polymarket.js';
 import { getErrorMessage } from '@/helpers/getErrorMessage.js';
 import { optimisticAddBalance, optimisticSubtractBalance } from '@/helpers/polymarketBalanceCache.js';
 import { computePolymarketAvgFillPrice } from '@/helpers/polymarketFillPrice.js';
@@ -333,6 +334,10 @@ export default function BetEventClient({ id }: { id: string }) {
                     amount: amountNum,
                     price: limitPrice,
                 });
+            }
+
+            if (args.side === 'BUY' && !meetsPolymarketMarketBuyMinimum(amountNum)) {
+                throw new Error('Minimum $2 required');
             }
 
             const order = await getFireflyEndpoint().createPolymarketMarketOrder({

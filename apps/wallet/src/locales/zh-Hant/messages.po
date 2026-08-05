@@ -1204,6 +1204,9 @@ msgstr "用戶已拒絕交易"
 msgid "Reduce Only"
 msgstr "只減倉"
 
+msgid "Minimum $2 required"
+msgstr ""
+
 msgid "Close Long"
 msgstr "平多"
 
@@ -1306,9 +1309,6 @@ msgstr "合約地址"
 
 msgid "Trade Value"
 msgstr "成交額"
-
-msgid "Minimum $1.00"
-msgstr "最低 $1.00"
 
 msgid "Cancel order"
 msgstr "取消訂單"
