@@ -1,6 +1,6 @@
-import { first } from '@/shared/src/helpers/first.js';
-import { parseJson } from '@/shared/src/helpers/parseJson.js';
-import type { ParagraphContentJson } from '@/shared/src/types/paragraph.js';
+import { first } from '#/helpers/first.js';
+import { parseJson } from '#/helpers/parseJson.js';
+import type { ParagraphContentJson } from '#/types/paragraph.js';
 
 export async function parseParagraphHtml(htmlString: string, jsonString: string) {
     if (!htmlString || !jsonString) return;

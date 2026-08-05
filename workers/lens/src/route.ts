@@ -11,8 +11,8 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { getLensGroupsData } from '@/lens/src/getLensGroupData.js';
-import type { ChannelWithOwner, ExploreClubsData, OrbClub, TrendingClubsResponse } from '@/lens/src/types.js';
+import { getLensGroupsData } from '#/getLensGroupData.js';
+import type { ChannelWithOwner, ExploreClubsData, OrbClub, TrendingClubsResponse } from '#/types.js';
 
 interface Env {
     LENS_CLUBS_CACHE: KVNamespace;

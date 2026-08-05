@@ -3,8 +3,8 @@ import { first } from '@dimensiondev/workers-shared/helpers/first.js';
 import { resolveFireflyResponseData } from '@dimensiondev/workers-shared/helpers/resolveFireflyResponseData.js';
 import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly.js';
 
-import type { ChainId } from '@/ens/src/enums.js';
-import type { Context, Provider } from '@/ens/src/types.js';
+import type { ChainId } from '#/enums.js';
+import type { Context, Provider } from '#/types.js';
 
 export const FIREFLY_API_URL = 'https://api-dev.firefly.land';
 

@@ -4,7 +4,7 @@ import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/reso
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 
-import type { DetectAddressResponse } from '@/token/src/types.js';
+import type { DetectAddressResponse } from '#/types.js';
 
 export async function detectAddress(address: string, chainId: string | undefined, c: Context) {
     if (!address) return null;

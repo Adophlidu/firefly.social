@@ -3,7 +3,7 @@ import { Upload } from '@aws-sdk/lib-storage';
 import type { Context } from 'hono';
 import type z from 'zod';
 
-import type { MediaTokenSchema } from '@/s3/src/schema.js';
+import type { MediaTokenSchema } from '#/schema.js';
 
 export async function uploadToS3(
     file: File,

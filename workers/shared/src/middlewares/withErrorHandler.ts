@@ -1,4 +1,4 @@
-import { createErrorResponseJsonFromError } from '@/shared/src/helpers/createResponseJson.js';
+import { createErrorResponseJsonFromError } from '#/helpers/createResponseJson.js';
 
 export async function withErrorHandler(next: () => Promise<Response>) {
     try {

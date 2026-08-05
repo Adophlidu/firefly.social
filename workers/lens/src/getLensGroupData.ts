@@ -1,7 +1,7 @@
 import { compact } from '@dimensiondev/workers-shared/helpers/compact.js';
 import { fetchJsonNoCache } from '@dimensiondev/workers-shared/helpers/fetchJsonNoCache.js';
 
-import type { LensGroupData } from '@/lens/src/types.js';
+import type { LensGroupData } from '#/types.js';
 
 const LENS_API_URL = 'https://api.lens.xyz/graphql';
 

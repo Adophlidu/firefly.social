@@ -11,8 +11,8 @@ import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { ChainId } from '@/ens/src/enums.js';
-import { FireflyDomain } from '@/ens/src/providers/FireflyDomainAPI.js';
+import { ChainId } from '#/enums.js';
+import { FireflyDomain } from '#/providers/FireflyDomainAPI.js';
 
 const VERSION = 1;
 

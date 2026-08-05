@@ -1,5 +1,5 @@
-import { first } from '@/shared/src/helpers/first.js';
-import type { FireflyResponse } from '@/shared/src/types/firefly.js';
+import { first } from '#/helpers/first.js';
+import type { FireflyResponse } from '#/types/firefly.js';
 
 export function resolveFireflyResponseData<T>({ data, error }: FireflyResponse<T>): T {
     if (error) {

@@ -4,7 +4,7 @@ import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/reso
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 
-import type { CoinGeckoCoinInfoResponse } from '@/token/src/types.js';
+import type { CoinGeckoCoinInfoResponse } from '#/types.js';
 
 export async function getCoinInfo(coinId: string, c: Context) {
     if (coinId.trim().includes(' ')) throw new Error('Invalid coinId');

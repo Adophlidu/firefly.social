@@ -4,7 +4,7 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { checkIframeBlocking } from '@/iframe-blocker/src/checkIframeBlocking.js';
+import { checkIframeBlocking } from '#/checkIframeBlocking.js';
 
 const VERSION = 1;
 

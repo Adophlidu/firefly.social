@@ -1,6 +1,6 @@
 import { checksumAddress } from 'viem';
 
-import { isValidAddressEthereum, isValidAddressSolana } from '@/shared/src/helpers/isAddress.js';
+import { isValidAddressEthereum, isValidAddressSolana } from '#/helpers/isAddress.js';
 
 type Offset = 0 | 2;
 

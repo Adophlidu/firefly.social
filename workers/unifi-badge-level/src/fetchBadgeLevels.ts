@@ -2,8 +2,8 @@ import { ONE_DAY } from '@dimensiondev/workers-shared/constants/duration.js';
 import { withCache } from '@dimensiondev/workers-shared/middlewares/withCache.js';
 import type { Context } from 'hono';
 
-import { fetchBadgeLevel } from '@/unifi-badge-level/src/fetchBadgeLevel.js';
-import type { BadgeLevelQuery, BadgeLevelResult } from '@/unifi-badge-level/src/types.js';
+import { fetchBadgeLevel } from '#/fetchBadgeLevel.js';
+import type { BadgeLevelQuery, BadgeLevelResult } from '#/types.js';
 
 const CACHE_VERSION = 2;
 

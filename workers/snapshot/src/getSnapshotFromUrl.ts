@@ -1,10 +1,10 @@
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import type { Context } from 'hono';
 
-import { SNAPSHOT_GRAPHQL_URL } from '@/snapshot/src/constants.js';
-import { ProposalQuery } from '@/snapshot/src/queries.js';
-import { SNAPSHOT_NEW_PROPOSAL_REGEXP, SNAPSHOT_PROPOSAL_REGEXP } from '@/snapshot/src/regexp.js';
-import type { SnapshotProposal } from '@/snapshot/src/types.js';
+import { SNAPSHOT_GRAPHQL_URL } from '#/constants.js';
+import { ProposalQuery } from '#/queries.js';
+import { SNAPSHOT_NEW_PROPOSAL_REGEXP, SNAPSHOT_PROPOSAL_REGEXP } from '#/regexp.js';
+import type { SnapshotProposal } from '#/types.js';
 
 interface SnapshotProposalResponse {
     data: {

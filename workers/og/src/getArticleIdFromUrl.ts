@@ -1,7 +1,7 @@
 import { Md5 } from '@dimensiondev/workers-shared/helpers/md5.js';
 import type { Context } from 'hono';
 
-import { getParagraphArticleIdWithLink } from '@/og/src/getParagraphArticleIdWithLink.js';
+import { getParagraphArticleIdWithLink } from '#/getParagraphArticleIdWithLink.js';
 
 export const PARAGRAPH_ARTICLE_REGEXP = /https?:\/\/paragraph\.xyz(\/view)?\/@([^/]+)\/(.+)/;
 export const MIRROR_SUBDOMAIN_ARTICLE_REGEXP = /^https:\/\/.*\.mirror\.xyz\/(.*)$/;

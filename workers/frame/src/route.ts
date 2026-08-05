@@ -16,9 +16,9 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { digestDocument, digestDocumentUrl } from '@/frame/src/digestDocumentUrl.js';
-import { getFrameErrorMessage } from '@/frame/src/getFrameErrorMessage.js';
-import { getGatewayErrorMessage } from '@/frame/src/getGatewayErrorMessage.js';
+import { digestDocument, digestDocumentUrl } from '#/digestDocumentUrl.js';
+import { getFrameErrorMessage } from '#/getFrameErrorMessage.js';
+import { getGatewayErrorMessage } from '#/getGatewayErrorMessage.js';
 
 const VERSION = 1;
 
