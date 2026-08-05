@@ -18,6 +18,7 @@ import type { Address } from 'viem';
 import { MoreActionMenu } from '@/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
 import { usePathname } from '@/esm/navigation.js';
+import { reconnectPrivyWallet } from '@/helpers/reconnectPrivyWallet.js';
 import { useAllConnections } from '@/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '@/hooks/useAppKitAccounts.js';
 import { useIsCreatedPrivyWallet } from '@/hooks/useIsCreatedPrivyWallet.js';
@@ -30,6 +31,9 @@ import { useGlobalState } from '@/store/useGlobalStore.js';
 // Auto-reload the crashed wallet iframe at most once per this window, so an iframe that keeps
 // crashing on load can't trigger an infinite reload loop.
 const AUTO_RELOAD_COOLDOWN = 10_000;
+// Reload the wallet iframe when returning after the tab was backgrounded long enough for the
+// cross-app AppKit/Privy connection to wedge — a soft refresh can't unwedge it (see FW-7975).
+const STANDBY_THRESHOLD = 180_000;
 
 export function FireflyWallet() {
     const isLogin = useIsLoginFirefly();
@@ -47,6 +51,8 @@ export function FireflyWallet() {
     // sticks. We reload the iframe to recover — but only when it actually crashed, tracked here.
     const hasWalletErrorRef = useRef(false);
     const lastReloadAtRef = useRef(0);
+    // Timestamp the tab was last hidden; consumed by the standby-reload branch on visibilitychange.
+    const hiddenAtRef = useRef(0);
 
     const handleRefresh = useCallback(() => {
         const iframe = document.getElementById(FIREFLY_WALLET_IFRAME_ID) as HTMLIFrameElement | null;
@@ -144,20 +150,38 @@ export function FireflyWallet() {
         });
     }, [subscribeToWalletEvents, isOpen, autoReloadCrashedIframe]);
 
-    // Case 1: wallet is expanded and the page regains focus/visibility — reload the crashed iframe.
+    // Case 1: reload the iframe when the page regains focus/visibility — either because it crashed
+    // (only when expanded) or because the tab was backgrounded past STANDBY_THRESHOLD and the
+    // cross-app AppKit/Privy connection wedged on standby. The iframe is always mounted once
+    // rendered, so the standby branch fires regardless of isOpen to pre-warm a fresh state.
     useEffect(() => {
-        const reloadIfCrashed = () => {
-            if (!isOpen) return;
+        const reloadIfCrashedOrStale = () => {
+            if (document.visibilityState === 'hidden') {
+                hiddenAtRef.current = Date.now(); // record hide time regardless of isOpen
+                return;
+            }
             if (document.visibilityState !== 'visible') return;
-            autoReloadCrashedIframe();
+
+            // existing crash recovery — unchanged behavior
+            if (isOpen) autoReloadCrashedIframe();
+
+            // standby recovery — shares lastReloadAtRef + cooldown with the crash path so the two
+            // can't double-fire on the same return
+            if (Date.now() - lastReloadAtRef.current < AUTO_RELOAD_COOLDOWN) return;
+            if (!hiddenAtRef.current) return;
+            if (Date.now() - hiddenAtRef.current >= STANDBY_THRESHOLD) {
+                hiddenAtRef.current = 0; // consume — prevents re-fire on a later focus
+                handleRefresh(); // sets lastReloadAtRef + resets hasWalletErrorRef
+                void reconnectPrivyWallet(); // recover host-side AppKit drift too
+            }
         };
-        document.addEventListener('visibilitychange', reloadIfCrashed);
-        window.addEventListener('focus', reloadIfCrashed);
+        document.addEventListener('visibilitychange', reloadIfCrashedOrStale);
+        window.addEventListener('focus', reloadIfCrashedOrStale);
         return () => {
-            document.removeEventListener('visibilitychange', reloadIfCrashed);
-            window.removeEventListener('focus', reloadIfCrashed);
+            document.removeEventListener('visibilitychange', reloadIfCrashedOrStale);
+            window.removeEventListener('focus', reloadIfCrashedOrStale);
         };
-    }, [isOpen, autoReloadCrashedIframe]);
+    }, [isOpen, autoReloadCrashedIframe, handleRefresh]);
 
     // Case 2: wallet was collapsed while crashed — reload the iframe when it is expanded again.
     useUpdateEffect(() => {

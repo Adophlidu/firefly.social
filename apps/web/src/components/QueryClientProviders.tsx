@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { getQueryClient } from '@/configs/queryClient.js';
+import { RefetchOnResume } from '@/hooks/useRefetchOnResume.js';
 
 export function QueryClientProviders({ children }: { children: ReactNode }) {
     // `useState(getQueryClient)` runs the initializer once: a fresh isolated QueryClient per
@@ -15,6 +16,7 @@ export function QueryClientProviders({ children }: { children: ReactNode }) {
     return (
         <QueryClientProvider client={client}>
             <ReactQueryStreamedHydration>{children}</ReactQueryStreamedHydration>
+            <RefetchOnResume />
         </QueryClientProvider>
     );
 }
