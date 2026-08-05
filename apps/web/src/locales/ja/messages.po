@@ -599,6 +599,9 @@ msgstr "{handleOrEnsOrAddress} をミュートしました。"
 msgid "Swap liked."
 msgstr "いいねしました。"
 
+msgid "Settlement Countdown"
+msgstr "精算までの時間"
+
 msgid "Most Inhibitors"
 msgstr "インヒビター最多"
 
@@ -631,9 +634,6 @@ msgstr "スワップへのいいねに失敗しました。"
 
 msgid "Minimize"
 msgstr "最小化"
-
-msgid "Show market details"
-msgstr "市場の詳細を表示"
 
 msgid "Liked."
 msgstr "いいねしました。"
@@ -1274,6 +1274,9 @@ msgstr "ゲームライン"
 
 msgid "Remove Address"
 msgstr "アドレスを削除"
+
+msgid "Funding Rate"
+msgstr "資金調達率"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> が提供するトップ 200 Web3 プロフィール"
@@ -2213,9 +2216,6 @@ msgstr "ソーシャルアカウント"
 msgid "Invalid 2FA code. Please try again."
 msgstr "2FA コードが無効です。もう一度お試しください。"
 
-msgid "Hide market details"
-msgstr "市場の詳細を非表示"
-
 msgid "View More"
 msgstr "もっと見る"
 
@@ -2236,6 +2236,9 @@ msgstr "<0><1/><2>チップを送りました</2></0><3>宛先</3>{targetAccount
 
 msgid "(Cross)"
 msgstr "(クロス)"
+
+msgid "Data source"
+msgstr "データソース"
 
 msgid "Verified by Lens"
 msgstr "Lens による認証済み"
@@ -2917,6 +2920,9 @@ msgstr "投票済み"
 
 msgid "Lucky Drop"
 msgstr "ラッキードロップ"
+
+msgid "Select Market"
+msgstr "市場を選択"
 
 msgid "Back"
 msgstr "戻る"
@@ -4217,6 +4223,9 @@ msgstr "コントラクトオーナーは個人のスリッページに制限を
 msgid "Number of winners"
 msgstr "当選者数"
 
+msgid "Loading contract overview"
+msgstr "コントラクト概要を読み込み中"
+
 msgid "5 minutes"
 msgstr "5 分"
 
@@ -4809,6 +4818,9 @@ msgstr "ゲームの勝者"
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
+msgid "Contract Overview"
+msgstr "コントラクト概要"
+
 msgid "Halftime"
 msgstr "ハーフタイム"
 
@@ -5395,6 +5407,9 @@ msgstr "<0>{0}</0> によってラベル付けされました。"
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "メンションされたプロフィールのみがこの投稿にコメントできます。"
+
+msgid "Oracle Price"
+msgstr "オラクル価格"
 
 msgid "Collect"
 msgstr "収集"

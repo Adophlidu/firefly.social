@@ -28,6 +28,7 @@ import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSub
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '@/components/Perps/perpsKlineTheme.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+import { useIsMedium } from '@/hooks/useMediaQuery.js';
 import { useMounted } from '@/hooks/useMounted.js';
 
 interface Props {
@@ -52,7 +53,7 @@ function translateFillDirection(direction: string) {
     }
 }
 
-const ToolbarConfig: KlineToolbarConfig = {
+const DesktopToolbarConfig: KlineToolbarConfig = {
     density: 'compact',
     left: [
         { type: 'interval', presentation: 'inline' },
@@ -62,6 +63,17 @@ const ToolbarConfig: KlineToolbarConfig = {
         { type: 'indicators', presentation: 'dropdown' },
     ],
     right: [{ type: 'screenshot' }, { type: 'fullscreen' }],
+};
+const MobileToolbarConfig: KlineToolbarConfig = {
+    density: 'compact',
+    left: [
+        { type: 'interval', presentation: 'dropdown' },
+        { type: 'range', presentation: 'dropdown' },
+        { type: 'chartType', presentation: 'dropdown' },
+        { type: 'priceScale', presentation: 'dropdown' },
+        { type: 'indicators', presentation: 'dropdown' },
+    ],
+    right: [{ type: 'fullscreen' }],
 };
 const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
     density: 'compact',
@@ -85,6 +97,7 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
     const markets = usePerpsMarkets();
     const mounted = useMounted();
     const isDarkMode = useIsDarkMode();
+    const isMobile = useIsMedium('max');
     const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createHyperliquidDataFeed(client), [client]);
     const theme = isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;
@@ -208,8 +221,8 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
                     symbol={coin}
                     interval="15m"
                     theme={theme}
-                    toolbar={ToolbarConfig}
-                    drawingsToolbar={DrawingsToolbarConfig}
+                    toolbar={isMobile ? MobileToolbarConfig : DesktopToolbarConfig}
+                    drawingsToolbar={isMobile ? false : DrawingsToolbarConfig}
                     persistDrawings
                     apiRef={setChartApi}
                     loadingFallback={<LoadingIcon size={24} />}

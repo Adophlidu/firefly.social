@@ -24,8 +24,6 @@ import { usePerpsOrderBook } from '@/components/Perps/usePerpsOrderBook.js';
 interface Props {
     coin: string;
     szDecimals?: number;
-    markPrice?: string;
-    priceDirection?: 'up' | 'down';
     onBuy: () => void;
     onSell: () => void;
     onSelectPrice(price: string, side: 'ask' | 'bid'): void;
@@ -96,7 +94,12 @@ interface BookRowsProps {
 
 const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelectPrice }: BookRowsProps) {
     return (
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div
+            className={classNames(
+                'flex min-h-0 flex-1 flex-col',
+                side === 'ask' ? styles.orderBookAsks : styles.orderBookBids,
+            )}
+        >
             {rows.map((level, index) => {
                 const displayPrice = szDecimals === undefined ? level.px : formatPerpsPrice(level.px, szDecimals);
                 return (
@@ -159,8 +162,6 @@ interface PerpsOrderBookContentProps extends Props {
 const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
     coin,
     szDecimals,
-    markPrice,
-    priceDirection,
     onBuy,
     onSell,
     onSelectPrice,
@@ -287,18 +288,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                             szDecimals={szDecimals}
                             onSelectPrice={onSelectPrice}
                         />
-                        <div className="my-1 flex h-9 shrink-0 items-center justify-between bg-lightBg px-2 text-xs leading-[14px] text-main">
-                            <span
-                                className={classNames('text-base font-bold tabular-nums', {
-                                    'text-success': priceDirection === 'up',
-                                    'text-fail': priceDirection === 'down',
-                                })}
-                            >
-                                {markPrice === undefined || szDecimals === undefined
-                                    ? '--'
-                                    : formatPerpsPrice(markPrice, szDecimals)}{' '}
-                                {priceDirection === 'up' ? '↑' : priceDirection === 'down' ? '↓' : ''}
-                            </span>
+                        <div className="my-1 flex h-9 shrink-0 items-center justify-end bg-lightBg px-2 text-xs leading-[14px] text-main">
                             <span className="flex items-center gap-2 text-second">
                                 <Trans>Spread</Trans>
                                 <span className="tabular-nums text-main">

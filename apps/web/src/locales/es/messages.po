@@ -603,6 +603,9 @@ msgstr "Silenciaste a {handleOrEnsOrAddress}."
 msgid "Swap liked."
 msgstr "Me gustó el intercambio."
 
+msgid "Settlement Countdown"
+msgstr "Cuenta atrás para la liquidación"
+
 msgid "Most Inhibitors"
 msgstr "Más Inhibidores"
 
@@ -635,9 +638,6 @@ msgstr "No se pudo dar Me gusta al intercambio."
 
 msgid "Minimize"
 msgstr "Minimizar"
-
-msgid "Show market details"
-msgstr "Mostrar detalles del mercado"
 
 msgid "Liked."
 msgstr "Me gustó."
@@ -1280,6 +1280,9 @@ msgstr "Líneas de Apuestas"
 
 msgid "Remove Address"
 msgstr "Eliminar Dirección"
+
+msgid "Funding Rate"
+msgstr "Tasa de financiación"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 perfiles Web3 impulsados por <0>Rootdata</0>"
@@ -2224,9 +2227,6 @@ msgstr "Cuentas sociales"
 msgid "Invalid 2FA code. Please try again."
 msgstr "Código 2FA inválido. Inténtalo de nuevo."
 
-msgid "Hide market details"
-msgstr "Ocultar detalles del mercado"
-
 msgid "View More"
 msgstr "Ver Más"
 
@@ -2247,6 +2247,9 @@ msgstr "<0><1/><2>Enviaste una propina</2></0><3>a</3>{targetAccount}"
 
 msgid "(Cross)"
 msgstr "(Cruzado)"
+
+msgid "Data source"
+msgstr "Fuente de datos"
 
 msgid "Verified by Lens"
 msgstr "Verificado por Lens"
@@ -2931,6 +2934,9 @@ msgstr "Votado"
 
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
+
+msgid "Select Market"
+msgstr "Seleccionar mercado"
 
 msgid "Back"
 msgstr "Atrás"
@@ -4238,6 +4244,9 @@ msgstr "El propietario del contrato no tiene restricciones sobre el deslizamient
 msgid "Number of winners"
 msgstr "Número de ganadores"
 
+msgid "Loading contract overview"
+msgstr "Cargando descripción del contrato"
+
 msgid "5 minutes"
 msgstr "5 minutos"
 
@@ -4834,6 +4843,9 @@ msgstr "Ganador del juego"
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
+msgid "Contract Overview"
+msgstr "Descripción del contrato"
+
 msgid "Halftime"
 msgstr "Descanso"
 
@@ -5421,6 +5433,9 @@ msgstr "Etiquetado por <0>{0}</0>."
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "Solo los perfiles mencionados pueden comentar esta publicación."
+
+msgid "Oracle Price"
+msgstr "Precio del oráculo"
 
 msgid "Collect"
 msgstr "Coleccionar"

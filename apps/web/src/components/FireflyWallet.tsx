@@ -11,8 +11,16 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import {
+    type PointerEvent as ReactPointerEvent,
+    type TransitionEvent as ReactTransitionEvent,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+} from 'react';
 import { useUpdateEffect } from 'react-use';
+import { useMediaQuery } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { MoreActionMenu } from '@/components/MoreActionMenu.js';
@@ -31,6 +39,9 @@ import { useGlobalState } from '@/store/useGlobalStore.js';
 // Auto-reload the crashed wallet iframe at most once per this window, so an iframe that keeps
 // crashing on load can't trigger an infinite reload loop.
 const AUTO_RELOAD_COOLDOWN = 10_000;
+const MOBILE_WALLET_QUERY = '(max-width: 618px)';
+const DRAWER_DISMISS_OFFSET = 96;
+const DRAWER_DISMISS_VELOCITY = 0.5;
 // Reload the wallet iframe when returning after the tab was backgrounded long enough for the
 // cross-app AppKit/Privy connection to wedge — a soft refresh can't unwedge it (see FW-7975).
 const STANDBY_THRESHOLD = 180_000;
@@ -45,6 +56,10 @@ export function FireflyWallet() {
     const { updateFireflyWalletIsOpen, subscribeToWalletEvents } = useGlobalState();
     const allConnectionsQuery = useAllConnections();
     const appKitAccounts = useAppKitAccounts();
+    const isMobile = useMediaQuery(MOBILE_WALLET_QUERY, { defaultValue: false });
+    const walletPanelRef = useRef<HTMLDivElement>(null);
+    const dragStartYRef = useRef<number | null>(null);
+    const dragStartedAtRef = useRef(0);
 
     // The wallet content lives in a cross-app iframe (apps/wallet) that can crash into its own
     // error boundary after the tab is idle. Collapse/expand only toggles opacity, so the crash
@@ -188,10 +203,90 @@ export function FireflyWallet() {
         if (isOpen) autoReloadCrashedIframe();
     }, [isOpen, autoReloadCrashedIframe]);
 
+    useEffect(() => {
+        if (!isOpen || !isMobile) return;
+        const previousOverflow = document.body.style.overflow;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') updateFireflyWalletIsOpen(false);
+        };
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isMobile, isOpen, updateFireflyWalletIsOpen]);
+
+    const resetDrawerPosition = useCallback(() => {
+        dragStartYRef.current = null;
+        const panel = walletPanelRef.current;
+        if (!panel) return;
+        if (!panel.style.translate) {
+            panel.style.transition = '';
+            return;
+        }
+        panel.style.transition = 'translate 200ms ease-out';
+        panel.style.translate = '';
+    }, []);
+
+    const handleDrawerTransitionEnd = useCallback((event: ReactTransitionEvent<HTMLDivElement>) => {
+        if (event.propertyName === 'translate') event.currentTarget.style.transition = '';
+    }, []);
+
+    const handleDrawerPointerDown = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            if (!isMobile || (event.target as HTMLElement).closest('button')) return;
+            dragStartYRef.current = event.clientY;
+            dragStartedAtRef.current = performance.now();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            const panel = walletPanelRef.current;
+            if (panel) panel.style.transition = 'none';
+        },
+        [isMobile],
+    );
+
+    const handleDrawerPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+        const dragStartY = dragStartYRef.current;
+        const panel = walletPanelRef.current;
+        if (dragStartY === null || !panel) return;
+        panel.style.translate = `0 ${Math.max(0, event.clientY - dragStartY)}px`;
+    }, []);
+
+    const handleDrawerPointerUp = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            const dragStartY = dragStartYRef.current;
+            if (dragStartY === null) return;
+            const offset = Math.max(0, event.clientY - dragStartY);
+            const elapsed = Math.max(1, performance.now() - dragStartedAtRef.current);
+            const shouldDismiss = offset >= DRAWER_DISMISS_OFFSET || offset / elapsed >= DRAWER_DISMISS_VELOCITY;
+            if (!shouldDismiss) {
+                resetDrawerPosition();
+                return;
+            }
+            dragStartYRef.current = null;
+            updateFireflyWalletIsOpen(false);
+            requestAnimationFrame(() => {
+                const panel = walletPanelRef.current;
+                if (!panel) return;
+                panel.style.transition = '';
+                panel.style.translate = '';
+            });
+        },
+        [resetDrawerPosition, updateFireflyWalletIsOpen],
+    );
+
     if (!isLogin || !isCreatedPrivyWallet) return null;
 
     return (
         <>
+            {isOpen ? (
+                <button
+                    type="button"
+                    aria-label="Close Firefly Wallet"
+                    className="fixed inset-0 z-40 hidden cursor-default bg-main/25 backdrop-blur-sm max-md:block"
+                    onClick={() => updateFireflyWalletIsOpen(false)}
+                />
+            ) : null}
             <div
                 className={classNames(
                     'fixed bottom-0 left-1/2 h-0 w-full max-w-[1265px] -translate-x-1/2 duration-100',
@@ -202,19 +297,36 @@ export function FireflyWallet() {
                 )}
             >
                 <div
+                    ref={walletPanelRef}
+                    role={isMobile ? 'dialog' : undefined}
+                    aria-label={isMobile ? 'Firefly Wallet' : undefined}
+                    aria-modal={isMobile || undefined}
+                    aria-hidden={isMobile ? !isOpen : undefined}
+                    onTransitionEnd={handleDrawerTransitionEnd}
                     className={classNames(
-                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 lg:right-0',
-                        { 'translate-y-[calc(100%-56px)] max-lg:scale-0 max-lg:opacity-0': !isOpen },
+                        'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
+                        {
+                            'translate-y-[calc(100%-56px)] max-lg:scale-0 max-lg:opacity-0 max-md:translate-y-full max-md:scale-100':
+                                !isOpen,
+                        },
                     )}
                 >
                     <div
-                        className="absolute left-0 top-0 flex h-14 w-full items-center justify-between whitespace-nowrap border-b border-b-line bg-lightBg px-5"
+                        className="absolute left-0 top-0 flex h-14 w-full touch-none items-center justify-between whitespace-nowrap border-b border-b-line bg-lightBg px-5 max-md:h-16 max-md:pt-2"
+                        onPointerDown={handleDrawerPointerDown}
+                        onPointerMove={handleDrawerPointerMove}
+                        onPointerUp={handleDrawerPointerUp}
+                        onPointerCancel={resetDrawerPosition}
                         onClick={() => {
                             if (!isOpen) {
                                 updateFireflyWalletIsOpen(true);
                             }
                         }}
                     >
+                        <span
+                            aria-hidden
+                            className="absolute left-1/2 top-2 hidden h-1 w-10 -translate-x-1/2 rounded-full bg-secondaryLine max-md:block"
+                        />
                         <div className="flex items-center text-medium font-medium">
                             <WalletIcon width={24} height={24} className="mr-2" />
                             <Trans>Firefly Wallet</Trans>
@@ -227,7 +339,7 @@ export function FireflyWallet() {
                                     className="relative"
                                     menuOnClick={(e) => e.stopPropagation()}
                                     menuButton={
-                                        <MenuButton className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main">
+                                        <MenuButton className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg text-main max-md:size-10">
                                             <MoreIcon width={12} height={12} />
                                         </MenuButton>
                                     }
@@ -279,7 +391,9 @@ export function FireflyWallet() {
                                 </MoreActionMenu>
                             ) : null}
                             <button
-                                className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg"
+                                type="button"
+                                aria-label={isOpen ? 'Close Firefly Wallet' : 'Open Firefly Wallet'}
+                                className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-secondaryLine bg-bg max-md:size-10"
                                 onClick={() => updateFireflyWalletIsOpen(!isOpen)}
                             >
                                 <ArrowLineDownIcon
@@ -294,6 +408,8 @@ export function FireflyWallet() {
                     </div>
                     <iframe
                         id={FIREFLY_WALLET_IFRAME_ID}
+                        title="Firefly Wallet"
+                        tabIndex={isOpen ? 0 : -1}
                         src={'/wallet-iframe'}
                         className={classNames('size-full duration-100', {
                             'opacity-0': !isOpen,
@@ -301,6 +417,8 @@ export function FireflyWallet() {
                     />
                 </div>
                 <button
+                    type="button"
+                    aria-label="Open Firefly Wallet"
                     className={classNames(
                         'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0 lg:hidden',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',

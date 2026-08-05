@@ -57,10 +57,11 @@
 }
 
 .marketBar {
-    min-height: 3.75rem;
-    height: auto;
+    min-height: 5.5rem;
+    height: 5.5rem;
     display: grid;
     grid-template-rows: auto auto;
+    align-items: center;
     gap: 0.25rem;
     overflow: hidden;
     padding: 0.5rem 0;
@@ -71,8 +72,57 @@
     min-width: 0;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem;
     padding-inline: 0.75rem;
+}
+
+.marketSelector {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.marketSelectorRow {
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.marketFavorite {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+.marketSelectorTrigger {
+    flex: 1 1 auto;
+}
+
+.marketCopy {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, auto) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.25rem;
+    text-align: left;
+}
+
+.marketName {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(1rem, 4.8cqi, 1.25rem);
+    line-height: 1.5rem;
+}
+
+.marketLeverage {
+    grid-column: 1;
+    grid-row: 2;
+    width: max-content;
+    margin-top: 0.125rem;
+}
+
+.marketArrow {
+    grid-column: 2;
+    grid-row: 1;
 }
 
 .mobilePriceSummary {
@@ -85,43 +135,25 @@
 
 .mobileMarketSummary {
     display: flex;
-    min-width: 0;
+    min-width: 6rem;
+    flex: 0 0 auto;
     align-items: center;
-    gap: 0.25rem;
-}
-
-.mobileMetricsToggle {
-    display: flex;
-    width: 2.5rem;
-    height: 2.5rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.625rem;
-    color: rgb(var(--color-main));
-    outline: none;
-}
-
-.mobileMetricsToggle:hover {
-    background: var(--color-light-bg);
-}
-
-.mobileMetricsToggle:focus-visible {
-    box-shadow: 0 0 0 2px rgb(var(--color-highlight));
+    justify-content: flex-end;
 }
 
 .mobilePrice {
     overflow: hidden;
     max-width: 9rem;
     color: rgb(var(--color-main));
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    line-height: 1.5rem;
+    line-height: 1.625rem;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .mobileChange {
+    white-space: nowrap;
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1rem;
@@ -135,17 +167,13 @@
     padding: 0.25rem 0.5rem 0.5rem;
 }
 
-.metricRailExpanded {
-    display: grid;
-}
-
 .mobileDuplicateMetric {
     display: none;
 }
 
 .workspaceTabs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     height: 2.75rem;
     border-bottom: 1px solid var(--color-line);
     background: rgb(var(--color-bottom));
@@ -171,11 +199,17 @@
 }
 
 .workspace {
+    height: 24rem;
     min-width: 0;
+}
+
+.workspaceDetails {
+    height: auto;
 }
 
 .workspacePane {
     display: none;
+    height: 100%;
     min-width: 0;
 }
 
@@ -183,8 +217,108 @@
     display: block;
 }
 
+.marketDetailsPane {
+    height: auto;
+}
+
+.marketDetails {
+    width: 100%;
+    background: rgb(var(--color-bottom));
+}
+
+.marketDetailsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.marketDetailsMetric {
+    min-width: 0;
+    min-height: 5.5rem;
+    border-bottom: 1px solid var(--color-line);
+    padding: 1rem 1.5rem;
+}
+
+.marketDetailsMetric:nth-child(odd) {
+    border-right: 1px solid var(--color-line);
+}
+
+.marketDetailsMetric dt {
+    color: rgb(var(--color-second));
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+}
+
+.marketDetailsMetric dd {
+    overflow: hidden;
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.marketDescription {
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.marketDescription h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+}
+
+.marketDescription p {
+    margin-top: 0.75rem;
+    color: rgb(var(--color-second));
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+}
+
+.marketDescriptionSource {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 1rem;
+    color: rgb(var(--color-third));
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.marketDescriptionSource a {
+    color: rgb(var(--color-highlight));
+}
+
+.marketDescriptionSource a:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid rgb(var(--color-highlight));
+    outline-offset: 2px;
+}
+
+.marketDescriptionLoading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.marketDescriptionLoading span {
+    width: 100%;
+    height: 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--color-light-bg);
+}
+
+.marketDescriptionLoading span:nth-child(2) {
+    width: 88%;
+}
+
+.marketDescriptionLoading span:nth-child(3) {
+    width: 64%;
+}
+
 .chart {
-    height: min(24rem, 58vh);
+    height: 100%;
     width: 100%;
     border-right-width: 0;
 }
@@ -211,9 +345,14 @@
 }
 
 .orderBook {
-    height: 29rem;
+    height: 100%;
     width: 100%;
     border-top-width: 0;
+}
+
+.orderBookAsks > :nth-child(-n + 2),
+.orderBookBids > :nth-last-child(-n + 2) {
+    display: none;
 }
 
 .orderBookActions {
@@ -276,6 +415,11 @@
 .accountTable {
     max-height: min(22.5rem, 52vh);
     overscroll-behavior-inline: contain;
+}
+
+.hideVerticalScrollbar::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0.5rem;
 }
 
 .desktopAccountTable {
@@ -410,6 +554,84 @@
     padding: 1rem;
 }
 
+.mobileMarketSheet {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    height: min(82dvh, 46rem);
+    min-height: 28rem;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: rgb(var(--color-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -0.75rem 2rem rgb(64 61 87 / 12%);
+}
+
+.mobileMarketSheetContent {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    padding: 0 1rem;
+}
+
+.mobileMarketCategoryGrid {
+    display: grid;
+    height: 3.25rem;
+    flex-shrink: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    border-bottom: 1px solid var(--color-line);
+    margin-top: 0.5rem;
+}
+
+.mobileMarketCategoryButton {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    border-bottom: 0.1875rem solid transparent;
+    padding: 0 0.25rem;
+    color: rgb(var(--color-second));
+    font-size: 0.875rem;
+    font-weight: 500;
+    outline: none;
+}
+
+.mobileMarketCategoryButton:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(var(--color-highlight));
+}
+
+.mobileMarketCategoryButtonActive {
+    border-bottom-color: rgb(var(--color-highlight));
+    color: rgb(var(--color-highlight));
+}
+
+.mobileMarketTableViewport,
+.mobileMarketTable {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mobileMarketList {
+    min-height: 0;
+    max-height: none;
+    flex: 1;
+    overscroll-behavior: contain;
+}
+
 .marketTable {
     min-width: 0;
 }
@@ -464,15 +686,40 @@
 
     .marketPrimary {
         max-width: 100%;
+        gap: 0.75rem;
         padding: 0 15.75rem 0 0;
+    }
+
+    .marketSelectorRow {
+        width: auto;
+        gap: 0.5rem;
+    }
+
+    .marketFavorite {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .marketCopy {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .marketName {
+        font-size: 1.5rem;
+        line-height: 2.25rem;
+    }
+
+    .marketLeverage {
+        margin-top: 0;
     }
 
     .mobilePriceSummary {
         display: none;
     }
 
-    .mobileMarketSummary,
-    .mobileMetricsToggle {
+    .mobileMarketSummary {
         display: none;
     }
 
@@ -514,14 +761,18 @@
         display: flex;
     }
 
-    .workspacePane:first-child {
+    .chartPane {
         min-width: 0;
         flex: 1 1 auto;
     }
 
-    .workspacePane:last-child {
+    .orderBookPane {
         width: clamp(15.75rem, 23cqi, 19rem);
         flex: 0 0 clamp(15.75rem, 23cqi, 19rem);
+    }
+
+    .marketDetailsPane {
+        display: none;
     }
 
     .chart {
@@ -548,6 +799,11 @@
         height: 100%;
         width: 100%;
         border-top-width: 1px;
+    }
+
+    .orderBookAsks > :nth-child(-n + 2),
+    .orderBookBids > :nth-last-child(-n + 2) {
+        display: grid;
     }
 
     .orderBookActions {

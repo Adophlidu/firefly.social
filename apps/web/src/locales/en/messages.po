@@ -603,6 +603,9 @@ msgstr "Muted {handleOrEnsOrAddress}."
 msgid "Swap liked."
 msgstr "Swap liked."
 
+msgid "Settlement Countdown"
+msgstr "Settlement Countdown"
+
 msgid "Most Inhibitors"
 msgstr "Most Inhibitors"
 
@@ -635,9 +638,6 @@ msgstr "Failed to like swap."
 
 msgid "Minimize"
 msgstr "Minimize"
-
-msgid "Show market details"
-msgstr "Show market details"
 
 msgid "Liked."
 msgstr "Liked."
@@ -1280,6 +1280,9 @@ msgstr "Game Lines"
 
 msgid "Remove Address"
 msgstr "Remove Address"
+
+msgid "Funding Rate"
+msgstr "Funding Rate"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 Web3 profiles powered by <0>Rootdata</0>"
@@ -2224,9 +2227,6 @@ msgstr "Social accounts"
 msgid "Invalid 2FA code. Please try again."
 msgstr "Invalid 2FA code. Please try again."
 
-msgid "Hide market details"
-msgstr "Hide market details"
-
 msgid "View More"
 msgstr "View More"
 
@@ -2247,6 +2247,9 @@ msgstr "<0><1/><2>Sent a tip</2></0><3>to</3>{targetAccount}"
 
 msgid "(Cross)"
 msgstr "(Cross)"
+
+msgid "Data source"
+msgstr "Data source"
 
 msgid "Verified by Lens"
 msgstr "Verified by Lens"
@@ -2931,6 +2934,9 @@ msgstr "Voted"
 
 msgid "Lucky Drop"
 msgstr "Lucky Drop"
+
+msgid "Select Market"
+msgstr "Select Market"
 
 msgid "Back"
 msgstr "Back"
@@ -4238,6 +4244,9 @@ msgstr "The contract owner has no restrictions on personal slippage."
 msgid "Number of winners"
 msgstr "Number of winners"
 
+msgid "Loading contract overview"
+msgstr "Loading contract overview"
+
 msgid "5 minutes"
 msgstr "5 minutes"
 
@@ -4834,6 +4843,9 @@ msgstr "Game Winner"
 msgid "View on explorer"
 msgstr "View on explorer"
 
+msgid "Contract Overview"
+msgstr "Contract Overview"
+
 msgid "Halftime"
 msgstr "Halftime"
 
@@ -5421,6 +5433,9 @@ msgstr "Labeled by <0>{0}</0>."
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "Only mentioned profiles can comment on this post."
+
+msgid "Oracle Price"
+msgstr "Oracle Price"
 
 msgid "Collect"
 msgstr "Collect"

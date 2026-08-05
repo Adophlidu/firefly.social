@@ -46,7 +46,11 @@ import {
 import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/components/Perps/perpsAccountOrdering.js';
 import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
 import type { PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
-import { formatPerpsMarginUsd } from '@/components/Perps/perpsNumberPresentation.js';
+import {
+    formatPerpsFundingPaymentUsd,
+    formatPerpsMarginUsd,
+    formatPerpsPnlUsd,
+} from '@/components/Perps/perpsNumberPresentation.js';
 import styles from '@/components/Perps/PerpsResponsive.module.css';
 import { PerpsTpslDetailsModal } from '@/components/Perps/PerpsTpslDetailsModal.js';
 import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
@@ -70,8 +74,12 @@ interface OrderEditState {
     value: string;
 }
 
-const visibleScrollbarClassName =
-    '[scrollbar-color:var(--color-third)_var(--color-light-bg)] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-third [&::-webkit-scrollbar-track]:bg-lightBg [&::-webkit-scrollbar]:size-2';
+const webkitScrollbarClassName =
+    '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-third [&::-webkit-scrollbar-track]:bg-lightBg [&::-webkit-scrollbar]:size-2';
+const visibleScrollbarClassName = classNames(
+    '[scrollbar-color:var(--color-third)_var(--color-light-bg)] [scrollbar-width:thin]',
+    webkitScrollbarClassName,
+);
 
 const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
     month: '2-digit',
@@ -969,8 +977,9 @@ function AuthenticatedPanels({
     const activeQuery = tab === 'positions' ? accountState : tab === 'orders' ? orderState : fills;
     const tableContainerClassName = classNames(
         styles.accountTable,
+        styles.hideVerticalScrollbar,
         'relative overflow-auto',
-        visibleScrollbarClassName,
+        webkitScrollbarClassName,
     );
     const updateOrderActionShadow = useCallback(() => {
         const container = ordersTableContainerRef.current;
@@ -1302,7 +1311,7 @@ function AuthenticatedPanels({
                                                         '--'
                                                     )}
                                                 </td>
-                                                <td className={classNames(orderActionColumnClassName, 'z-20 w-[9%]')}>
+                                                <td className={classNames(orderActionColumnClassName, 'z-10 w-[9%]')}>
                                                     {orderActionShadow}
                                                     <button
                                                         type="button"
@@ -1409,10 +1418,13 @@ function AuthenticatedPanels({
                                     {positions.map(({ position }) => {
                                         const isLong = new BigNumber(position.szi).gte(0);
                                         const pnl = new BigNumber(position.unrealizedPnl);
+                                        const formattedPnl = formatPerpsPnlUsd(pnl);
                                         const fundingPaymentValue = new BigNumber(
                                             position.cumFunding.sinceOpen,
                                         ).negated();
-                                        const fundingPayment = formatPerpsFundingPayment(position.cumFunding.sinceOpen);
+                                        const fundingPayment = formatPerpsFundingPaymentUsd(
+                                            position.cumFunding.sinceOpen,
+                                        );
                                         const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({
                                             coin: position.coin,
                                             orders,
@@ -1484,7 +1496,13 @@ function AuthenticatedPanels({
                                                         : 'N/A'}
                                                 </td>
                                                 <td className={pnl.isNegative() ? 'text-fail' : 'text-success'}>
-                                                    <span className="block">{formatPerpsPnl(pnl)}</span>
+                                                    <span
+                                                        aria-label={formattedPnl.exact}
+                                                        title={formattedPnl.exact}
+                                                        className="block min-w-0 truncate tabular-nums"
+                                                    >
+                                                        {formattedPnl.display}
+                                                    </span>
                                                     <span className="mt-1 block">
                                                         {formatPositionReturnOnEquity(position.returnOnEquity)}
                                                     </span>
@@ -1529,7 +1547,13 @@ function AuthenticatedPanels({
                                                                 : undefined
                                                     }
                                                 >
-                                                    {fundingPayment}
+                                                    <span
+                                                        aria-label={fundingPayment.exact}
+                                                        title={fundingPayment.exact}
+                                                        className="block min-w-0 truncate tabular-nums"
+                                                    >
+                                                        {fundingPayment.display}
+                                                    </span>
                                                 </td>
                                                 <td>
                                                     <div className="flex items-center justify-between gap-1">
@@ -1567,7 +1591,7 @@ function AuthenticatedPanels({
                                                         </button>
                                                     </div>
                                                 </td>
-                                                <td className="sticky right-0 z-20 bg-primaryBottom px-4 text-right">
+                                                <td className="sticky right-0 z-10 bg-primaryBottom px-4 text-right">
                                                     <div className="flex flex-col items-end gap-2 text-highlight">
                                                         <button
                                                             type="button"

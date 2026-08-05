@@ -40,7 +40,12 @@ import TrashIcon from '@/assets/perps-profile/trash.svg';
 import WithdrawIcon from '@/assets/perps-profile/withdraw.svg';
 import { NavigationBar } from '@/components/NavigationBar.js';
 import { computeUnifiedAccountRisk } from '@/components/Perps/computeUnifiedAccountRisk.js';
-import { getPerpsFundingPaymentPresentation } from '@/components/Perps/formatPerpsPresentation.js';
+import {
+    formatPerpsFundingPaymentUsd,
+    formatPerpsMarginUsd,
+    formatPerpsPnlUsd,
+    getPerpsFundingPaymentPresentation,
+} from '@/components/Perps/formatPerpsPresentation.js';
 import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
 import { isClosePositionOpenOrder } from '@/components/Perps/openOrderPresentation.js';
 import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
@@ -153,6 +158,9 @@ const PositionCard = memo(function PositionCard({
     const isLong = new BigNumber(position.szi).gte(0);
     const pnl = new BigNumber(position.unrealizedPnl);
     const fundingPayment = getPerpsFundingPaymentPresentation(position.cumFunding.sinceOpen);
+    const formattedFundingPayment = formatPerpsFundingPaymentUsd(position.cumFunding.sinceOpen);
+    const formattedMargin = formatPerpsMarginUsd(position.marginUsed);
+    const formattedPnl = formatPerpsPnlUsd(position.unrealizedPnl);
     const { tp, sl, hasAttachedTpslOrders } = selectPerpsPositionTpslOrders({ coin: position.coin, orders });
     const showAttachedOrders = hasAttachedTpslOrders && !tp && !sl;
     const coin = `${position.coin}-USDC`;
@@ -199,7 +207,10 @@ const PositionCard = memo(function PositionCard({
                             pnl.gte(0) ? 'text-success' : 'text-danger',
                         )}
                     >
-                        {formatPerpsPnl(pnl)} ({formatPerpsReturnOnEquity(position.returnOnEquity)})
+                        <span aria-label={formattedPnl.exact} title={formattedPnl.exact}>
+                            {formattedPnl.display}
+                        </span>{' '}
+                        ({formatPerpsReturnOnEquity(position.returnOnEquity)})
                     </strong>
                 </div>
             </div>
@@ -231,10 +242,15 @@ const PositionCard = memo(function PositionCard({
                                 className="flex items-center gap-1"
                                 intent={{ kind: 'add-margin', coin, positionId }}
                             >
-                                {formatPerpsUsd(position.marginUsed)} <EditIcon className="size-4" />
+                                <span aria-label={formattedMargin.exact} title={formattedMargin.exact}>
+                                    {formattedMargin.display}
+                                </span>{' '}
+                                <EditIcon className="size-4" />
                             </PerpsIntentButton>
                         ) : (
-                            formatPerpsUsd(position.marginUsed)
+                            <span aria-label={formattedMargin.exact} title={formattedMargin.exact}>
+                                {formattedMargin.display}
+                            </span>
                         )
                     }
                 />
@@ -248,7 +264,9 @@ const PositionCard = memo(function PositionCard({
                                 fundingPayment.direction === 'negative' && 'text-danger',
                             )}
                         >
-                            {fundingPayment.formatted}
+                            <span aria-label={formattedFundingPayment.exact} title={formattedFundingPayment.exact}>
+                                {formattedFundingPayment.display}
+                            </span>
                         </span>
                     }
                 />

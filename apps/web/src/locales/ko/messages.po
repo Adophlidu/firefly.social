@@ -599,6 +599,9 @@ msgstr "{handleOrEnsOrAddress}을(를) 숨겼습니다."
 msgid "Swap liked."
 msgstr "스왑에 좋아요를 눌렀습니다."
 
+msgid "Settlement Countdown"
+msgstr "정산까지 남은 시간"
+
 msgid "Most Inhibitors"
 msgstr "최다 억제기"
 
@@ -631,9 +634,6 @@ msgstr "스왑 좋아요에 실패했습니다."
 
 msgid "Minimize"
 msgstr "최소화"
-
-msgid "Show market details"
-msgstr "시장 세부 정보 표시"
 
 msgid "Liked."
 msgstr "좋아요를 눌렀습니다."
@@ -1274,6 +1274,9 @@ msgstr "게임 라인"
 
 msgid "Remove Address"
 msgstr "주소 삭제"
+
+msgid "Funding Rate"
+msgstr "펀딩 비율"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> 기반 상위 200개 Web3 프로필"
@@ -2213,9 +2216,6 @@ msgstr "소셜 계정"
 msgid "Invalid 2FA code. Please try again."
 msgstr "유효하지 않은 2FA 코드입니다. 다시 시도해 주세요."
 
-msgid "Hide market details"
-msgstr "시장 세부 정보 숨기기"
-
 msgid "View More"
 msgstr "더 보기"
 
@@ -2236,6 +2236,9 @@ msgstr "<0><1/><2>팁을 보냈습니다</2></0><3>대상:</3>{targetAccount}"
 
 msgid "(Cross)"
 msgstr "(교차)"
+
+msgid "Data source"
+msgstr "데이터 출처"
 
 msgid "Verified by Lens"
 msgstr "Lens 인증"
@@ -2917,6 +2920,9 @@ msgstr "투표함"
 
 msgid "Lucky Drop"
 msgstr "럭키 드롭"
+
+msgid "Select Market"
+msgstr "마켓 선택"
 
 msgid "Back"
 msgstr "뒤로"
@@ -4217,6 +4223,9 @@ msgstr "컨트랙트 소유자에게 개인 슬리피지 제한이 없습니다.
 msgid "Number of winners"
 msgstr "수령자 수"
 
+msgid "Loading contract overview"
+msgstr "계약 개요 불러오는 중"
+
 msgid "5 minutes"
 msgstr "5분"
 
@@ -4809,6 +4818,9 @@ msgstr "게임 승자"
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
 
+msgid "Contract Overview"
+msgstr "계약 개요"
+
 msgid "Halftime"
 msgstr "하프타임"
 
@@ -5395,6 +5407,9 @@ msgstr "<0>{0}</0>이(가) 라벨을 지정했습니다."
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "멘션된 프로필만 이 게시물에 댓글을 달 수 있습니다."
+
+msgid "Oracle Price"
+msgstr "오라클 가격"
 
 msgid "Collect"
 msgstr "수집"

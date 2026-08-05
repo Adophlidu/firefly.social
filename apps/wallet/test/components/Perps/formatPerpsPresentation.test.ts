@@ -1,11 +1,51 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    formatPerpsFundingPaymentUsd,
+    formatPerpsMarginUsd,
+    formatPerpsPnlUsd,
     formatPerpsPnlUsdc,
     formatPerpsPriceUsd,
     getPerpsClosedPnl,
     getPerpsFundingPaymentPresentation,
 } from '@/components/Perps/formatPerpsPresentation.js';
+
+describe('compact position amounts', () => {
+    it('formats large PnL values and preserves the exact value', () => {
+        expect(formatPerpsPnlUsd('587845.8')).toEqual({
+            display: '+$587.85K',
+            exact: '+$587,845.80',
+        });
+        expect(formatPerpsPnlUsd('-587845.8')).toEqual({
+            display: '-$587.85K',
+            exact: '-$587,845.80',
+        });
+    });
+
+    it('formats large margin values and preserves the exact value', () => {
+        expect(formatPerpsMarginUsd('66666666666.666')).toEqual({
+            display: '$66.67B',
+            exact: '$66,666,666,666.67',
+        });
+    });
+
+    it('formats large funding payments and preserves the payment direction', () => {
+        expect(formatPerpsFundingPaymentUsd('-226206.55')).toEqual({
+            display: '$226.21K',
+            exact: '$226,206.55',
+        });
+        expect(formatPerpsFundingPaymentUsd('226206.55')).toEqual({
+            display: '-$226.21K',
+            exact: '-$226,206.55',
+        });
+    });
+
+    it('keeps smaller amounts unabridged', () => {
+        expect(formatPerpsPnlUsd('999.99').display).toBe('+$999.99');
+        expect(formatPerpsMarginUsd('999.99').display).toBe('$999.99');
+        expect(formatPerpsFundingPaymentUsd('-999.99').display).toBe('$999.99');
+    });
+});
 
 describe('getPerpsClosedPnl', () => {
     it.each(['Open Long', 'Open Short'])('omits pnl for an %s fill', (direction) => {

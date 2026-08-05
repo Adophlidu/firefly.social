@@ -599,6 +599,9 @@ msgstr "隐藏 {handleOrEnsOrAddress}"
 msgid "Swap liked."
 msgstr "已点赞。"
 
+msgid "Settlement Countdown"
+msgstr "结算倒计时"
+
 msgid "Most Inhibitors"
 msgstr "最多抑制器"
 
@@ -631,9 +634,6 @@ msgstr "点赞失败。"
 
 msgid "Minimize"
 msgstr "最小化"
-
-msgid "Show market details"
-msgstr "显示市场详情"
 
 msgid "Liked."
 msgstr "已点赞。"
@@ -1274,6 +1274,9 @@ msgstr "单局盘口"
 
 msgid "Remove Address"
 msgstr "删除地址"
+
+msgid "Funding Rate"
+msgstr "资金费率"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "热门前 200 榜单｜数据来源：<0> Rootdata </0>"
@@ -2213,9 +2216,6 @@ msgstr "社交账户"
 msgid "Invalid 2FA code. Please try again."
 msgstr "2FA 验证码无效。请重试。"
 
-msgid "Hide market details"
-msgstr "隐藏市场详情"
-
 msgid "View More"
 msgstr "查看更多"
 
@@ -2236,6 +2236,9 @@ msgstr "<0><1/><2>发送打赏</2></0><3>给</3>{targetAccount}"
 
 msgid "(Cross)"
 msgstr "（全仓）"
+
+msgid "Data source"
+msgstr "数据来源"
 
 msgid "Verified by Lens"
 msgstr "由 Lens 验证"
@@ -2917,6 +2920,9 @@ msgstr "已投票"
 
 msgid "Lucky Drop"
 msgstr "红包"
+
+msgid "Select Market"
+msgstr "选择市场"
 
 msgid "Back"
 msgstr "返回"
@@ -4217,6 +4223,9 @@ msgstr "合约所有者对个人滑点没有限制。"
 msgid "Number of winners"
 msgstr "获奖人数"
 
+msgid "Loading contract overview"
+msgstr "正在加载合约介绍"
+
 msgid "5 minutes"
 msgstr "5 分钟"
 
@@ -4809,6 +4818,9 @@ msgstr "单局胜者"
 msgid "View on explorer"
 msgstr "在区块链浏览器查看"
 
+msgid "Contract Overview"
+msgstr "合约介绍"
+
 msgid "Halftime"
 msgstr "中场"
 
@@ -5395,6 +5407,9 @@ msgstr "由 <0>{0}</0> 标记。"
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "只有被提及的账号才能评论此帖子。"
+
+msgid "Oracle Price"
+msgstr "预言机价格"
 
 msgid "Collect"
 msgstr "收集"

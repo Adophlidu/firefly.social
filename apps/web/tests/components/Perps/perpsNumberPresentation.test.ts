@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPerpsMarginUsd, formatPerpsMarketUsd } from '@/components/Perps/perpsNumberPresentation.js';
+import {
+    formatPerpsFundingPaymentUsd,
+    formatPerpsMarginUsd,
+    formatPerpsMarketUsd,
+    formatPerpsPnlUsd,
+} from '@/components/Perps/perpsNumberPresentation.js';
 
 describe('formatPerpsMarketUsd', () => {
     it('compacts million and billion values while preserving the exact value', () => {
@@ -38,6 +43,46 @@ describe('formatPerpsMarginUsd', () => {
         expect(formatPerpsMarginUsd('999.99')).toEqual({
             display: '$999.99',
             exact: '$999.99',
+        });
+    });
+});
+
+describe('formatPerpsFundingPaymentUsd', () => {
+    it('compacts large funding payments while preserving the exact value', () => {
+        expect(formatPerpsFundingPaymentUsd('-226206.55')).toEqual({
+            display: '$226.21K',
+            exact: '$226,206.55',
+        });
+        expect(formatPerpsFundingPaymentUsd('226206.55')).toEqual({
+            display: '-$226.21K',
+            exact: '-$226,206.55',
+        });
+    });
+
+    it('keeps smaller funding payments unabridged', () => {
+        expect(formatPerpsFundingPaymentUsd('-999.99')).toEqual({
+            display: '$999.99',
+            exact: '$999.99',
+        });
+    });
+});
+
+describe('formatPerpsPnlUsd', () => {
+    it('compacts large profit and loss values while preserving the exact value', () => {
+        expect(formatPerpsPnlUsd('587845.8')).toEqual({
+            display: '+$587.85K',
+            exact: '+$587,845.80',
+        });
+        expect(formatPerpsPnlUsd('-587845.8')).toEqual({
+            display: '-$587.85K',
+            exact: '-$587,845.80',
+        });
+    });
+
+    it('keeps smaller profit and loss values unabridged', () => {
+        expect(formatPerpsPnlUsd('999.99')).toEqual({
+            display: '+$999.99',
+            exact: '+$999.99',
         });
     });
 });

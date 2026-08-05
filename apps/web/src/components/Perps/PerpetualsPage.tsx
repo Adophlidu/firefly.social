@@ -1,6 +1,5 @@
 'use client';
 
-import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -11,10 +10,11 @@ import {
     toPerpsWalletPath,
 } from '@dimensiondev/iframe-bridge';
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
-import type { PerpsAddress } from '@dimensiondev/perps-react';
+import { type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
@@ -46,7 +46,7 @@ import { usePrivyAddresses } from '@/hooks/usePrivyAddresses.js';
 import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
 import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
 
-type WorkspaceTab = 'chart' | 'order-book';
+type WorkspaceTab = 'chart' | 'order-book' | 'details';
 
 interface Props {
     coin: string;
@@ -93,7 +93,88 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
     );
 });
 
+interface PerpsMarketDetailsProps {
+    mark: string;
+    oracle: string;
+    volume: ReturnType<typeof formatPerpsMarketUsd>;
+    interest: ReturnType<typeof formatPerpsMarketUsd>;
+    funding?: string;
+    description?: string;
+    isDescriptionLoading: boolean;
+}
+
+const PerpsMarketDetails = memo(function PerpsMarketDetails({
+    mark,
+    oracle,
+    volume,
+    interest,
+    funding,
+    description,
+    isDescriptionLoading,
+}: PerpsMarketDetailsProps) {
+    const [countdown, setCountdown] = useState('--:--:--');
+
+    useEffect(() => {
+        const updateCountdown = () => setCountdown(formatFundingCountdown(Date.now()));
+        updateCountdown();
+        const timer = setInterval(updateCountdown, 1_000);
+        return () => clearInterval(timer);
+    }, []);
+
+    const rate = new BigNumber(funding ?? '');
+    const hasRate = rate.isFinite();
+    const metrics = [
+        { key: 'mark', label: <Trans>Mark Price</Trans>, value: mark },
+        { key: 'oracle', label: <Trans>Oracle Price</Trans>, value: oracle },
+        { key: 'volume', label: <Trans>24h Volume</Trans>, value: volume.display, title: volume.exact },
+        { key: 'interest', label: <Trans>Open Interest</Trans>, value: interest.display, title: interest.exact },
+        {
+            key: 'funding',
+            label: <Trans>Funding Rate</Trans>,
+            value: formatPerpsFunding(funding),
+            valueClassName: hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined,
+        },
+        { key: 'countdown', label: <Trans>Settlement Countdown</Trans>, value: countdown },
+    ];
+
+    return (
+        <div className={styles.marketDetails}>
+            <dl className={styles.marketDetailsGrid}>
+                {metrics.map((metric) => (
+                    <div key={metric.key} className={styles.marketDetailsMetric}>
+                        <dt>{metric.label}</dt>
+                        <dd className={metric.valueClassName} title={metric.title}>
+                            {metric.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+            {isDescriptionLoading ? (
+                <div className={styles.marketDescriptionLoading} aria-label={t`Loading contract overview`}>
+                    <span />
+                    <span />
+                    <span />
+                </div>
+            ) : description ? (
+                <section className={styles.marketDescription}>
+                    <h2>
+                        <Trans>Contract Overview</Trans>
+                    </h2>
+                    <p dir="auto">{description}</p>
+                    <div className={styles.marketDescriptionSource}>
+                        <Trans>Data source</Trans>
+                        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener noreferrer">
+                            Hyperliquid
+                        </a>
+                    </div>
+                </section>
+            ) : null}
+        </div>
+    );
+});
+
 export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin }: Props) {
+    const client = usePerpsClient();
     const router = useRouter();
     const searchParams = useSearchParams();
     const openFireflyWallet = useOpenFireflyWallet();
@@ -102,9 +183,13 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const { evm: privyEvmAddress } = usePrivyAddresses();
     const accountAddress = privyEvmAddress as PerpsAddress | undefined;
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
-    const [areMobileMetricsExpanded, setAreMobileMetricsExpanded] = useState(false);
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [selectedFavorite, setSelectedFavorite] = useState(false);
+    const annotationQuery = useQuery({
+        queryKey: ['hyperliquid', 'perp-annotation', rawCoin],
+        queryFn: ({ signal }) => client.info.perpAnnotation({ coin: rawCoin }, signal),
+        staleTime: Number.POSITIVE_INFINITY,
+    });
     const markPriceByCoin = useMemo(
         () =>
             new Map(
@@ -244,6 +329,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             markets={markets}
                             selectedCoin={selectedCoin}
                             leverage={metricValues.leverage}
+                            description={annotationQuery.data?.description}
                             onSelect={handleSelectMarket}
                             onSelectedFavoriteChange={setSelectedFavorite}
                         />
@@ -263,28 +349,9 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                                     {metricValues.change}
                                 </span>
                             </div>
-                            <button
-                                type="button"
-                                aria-label={areMobileMetricsExpanded ? t`Hide market details` : t`Show market details`}
-                                aria-expanded={areMobileMetricsExpanded}
-                                aria-controls="perps-mobile-market-metrics"
-                                className={styles.mobileMetricsToggle}
-                                onClick={() => setAreMobileMetricsExpanded((value) => !value)}
-                            >
-                                <ArrowDownIcon
-                                    className={classNames('size-4 transition-transform motion-reduce:transition-none', {
-                                        'rotate-180': areMobileMetricsExpanded,
-                                    })}
-                                />
-                            </button>
                         </div>
                     </div>
-                    <div
-                        id="perps-mobile-market-metrics"
-                        className={classNames(styles.metricRail, {
-                            [styles.metricRailExpanded]: areMobileMetricsExpanded,
-                        })}
-                    >
+                    <div className={styles.metricRail}>
                         <div className={classNames(styles.mobileDuplicateMetric, styles.markMetric)}>
                             <PerpsMetric
                                 label={<Trans>Mark</Trans>}
@@ -363,12 +430,26 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     >
                         <Trans>Order Book</Trans>
                     </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={workspaceTab === 'details'}
+                        aria-controls="perps-details-panel"
+                        className={styles.workspaceTab}
+                        onClick={() => setWorkspaceTab('details')}
+                    >
+                        <Trans>Details</Trans>
+                    </button>
                 </div>
-                <div className={styles.workspace}>
+                <div
+                    className={classNames(styles.workspace, {
+                        [styles.workspaceDetails]: workspaceTab === 'details',
+                    })}
+                >
                     <div
                         id="perps-chart-panel"
                         role="tabpanel"
-                        className={classNames(styles.workspacePane, {
+                        className={classNames(styles.workspacePane, styles.chartPane, {
                             [styles.workspacePaneActive]: workspaceTab === 'chart',
                         })}
                     >
@@ -382,20 +463,39 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                     <div
                         id="perps-order-book-panel"
                         role="tabpanel"
-                        className={classNames(styles.workspacePane, {
+                        className={classNames(styles.workspacePane, styles.orderBookPane, {
                             [styles.workspacePaneActive]: workspaceTab === 'order-book',
                         })}
                     >
                         <PerpsOrderBook
                             coin={rawCoin}
                             szDecimals={coinInfo?.szDecimals}
-                            markPrice={coinInfo?.assetCtx?.markPx}
-                            priceDirection={change === undefined ? undefined : change >= 0 ? 'up' : 'down'}
                             onBuy={buyIntent}
                             onSell={sellIntent}
                             onSelectPrice={handleOrderBookPriceSelect}
                         />
                     </div>
+                    {workspaceTab === 'details' ? (
+                        <div
+                            id="perps-details-panel"
+                            role="tabpanel"
+                            className={classNames(
+                                styles.workspacePane,
+                                styles.marketDetailsPane,
+                                styles.workspacePaneActive,
+                            )}
+                        >
+                            <PerpsMarketDetails
+                                mark={metricValues.mark}
+                                oracle={metricValues.oracle}
+                                volume={metricValues.volume}
+                                interest={metricValues.interest}
+                                funding={coinInfo?.assetCtx?.funding}
+                                description={annotationQuery.data?.description}
+                                isDescriptionLoading={annotationQuery.isLoading}
+                            />
+                        </div>
+                    ) : null}
                 </div>
                 <PerpsAccountPanels
                     address={accountAddress}

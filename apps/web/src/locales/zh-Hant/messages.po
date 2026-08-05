@@ -599,6 +599,9 @@ msgstr "隱藏 {handleOrEnsOrAddress}。"
 msgid "Swap liked."
 msgstr "已收藏兌換動態。"
 
+msgid "Settlement Countdown"
+msgstr "結算倒數"
+
 msgid "Most Inhibitors"
 msgstr "最多抑制器"
 
@@ -631,9 +634,6 @@ msgstr "按赞失敗。"
 
 msgid "Minimize"
 msgstr "最小化"
-
-msgid "Show market details"
-msgstr "顯示市場詳情"
 
 msgid "Liked."
 msgstr "已按讚。"
@@ -1274,6 +1274,9 @@ msgstr "單局盤口"
 
 msgid "Remove Address"
 msgstr "移除地址"
+
+msgid "Funding Rate"
+msgstr "資金費率"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Web3 前 200 大個人檔案（由 <0>Rootdata</0> 提供技術支持）"
@@ -2213,9 +2216,6 @@ msgstr "社交帳戶"
 msgid "Invalid 2FA code. Please try again."
 msgstr "2FA 驗證碼無效。請重試。"
 
-msgid "Hide market details"
-msgstr "隱藏市場詳情"
-
 msgid "View More"
 msgstr "查看更多"
 
@@ -2236,6 +2236,9 @@ msgstr "<0><1/><2>發送打賞</2></0><3>給</3>{targetAccount}"
 
 msgid "(Cross)"
 msgstr "（全倉）"
+
+msgid "Data source"
+msgstr "資料來源"
 
 msgid "Verified by Lens"
 msgstr "由 Lens 驗證"
@@ -2917,6 +2920,9 @@ msgstr "已投票"
 
 msgid "Lucky Drop"
 msgstr "紅包"
+
+msgid "Select Market"
+msgstr "選擇市場"
 
 msgid "Back"
 msgstr "返回"
@@ -4217,6 +4223,9 @@ msgstr "合約持有者未設定個人滑點限制。"
 msgid "Number of winners"
 msgstr "獲獎人數"
 
+msgid "Loading contract overview"
+msgstr "正在載入合約介紹"
+
 msgid "5 minutes"
 msgstr "5 分鐘"
 
@@ -4809,6 +4818,9 @@ msgstr "單局勝者"
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
 
+msgid "Contract Overview"
+msgstr "合約介紹"
+
 msgid "Halftime"
 msgstr "中場"
 
@@ -5395,6 +5407,9 @@ msgstr "由 <0>{0}</0> 標註。"
 
 msgid "Only mentioned profiles can comment on this post."
 msgstr "只有被提及的帳號才能回覆此貼文。"
+
+msgid "Oracle Price"
+msgstr "預言機價格"
 
 msgid "Collect"
 msgstr "收集"

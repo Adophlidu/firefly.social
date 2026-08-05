@@ -1,4 +1,4 @@
-import { formatPerpsUsd } from '@dimensiondev/perps-core/utils';
+import { formatPerpsFundingPayment, formatPerpsPnl, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import BigNumber from 'bignumber.js';
 
 const compactNumberFormatter = new Intl.NumberFormat('en-US', {
@@ -26,4 +26,22 @@ export function formatPerpsMarginUsd(value: BigNumber.Value | undefined) {
     const exact = formatPerpsUsd(value);
     const compact = formatPerpsCompactNumber(value);
     return { display: compact ? `$${compact}` : exact, exact };
+}
+
+export function formatPerpsFundingPaymentUsd(value: BigNumber.Value | undefined) {
+    const exact = formatPerpsFundingPayment(value);
+    const compact = formatPerpsCompactNumber(new BigNumber(value ?? '').negated());
+    if (!compact) return { display: exact, exact };
+    return { display: compact.startsWith('-') ? `-$${compact.slice(1)}` : `$${compact}`, exact };
+}
+
+export function formatPerpsPnlUsd(value: BigNumber.Value | undefined) {
+    const numericValue = new BigNumber(value ?? '');
+    const exact = formatPerpsPnl(value);
+    const compact = formatPerpsCompactNumber(numericValue);
+    if (!compact) return { display: exact, exact };
+    return {
+        display: `${numericValue.isPositive() ? '+' : '-'}$${compact.replace('-', '')}`,
+        exact,
+    };
 }
