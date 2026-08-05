@@ -11,7 +11,6 @@ import { ActivitiesFilter } from '@/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '@/components/HomeTab/DiscoverFilter.js';
 import { Link } from '@/components/Link.js';
 import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { PredictionPlatformFilter } from '@/components/Prediction/PredictionPlatformFilter.js';
 import { ChainFilter } from '@/components/Swap/ChainFilter.js';
 import { SolidTabs } from '@/components/Tabs/SolidTabs.js';
 import { usePathname } from '@/esm/navigation.js';
@@ -25,7 +24,6 @@ import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
 import { TelemetryProvider } from '@/providers/telemetry/index.js';
 import { EventId } from '@/providers/types/Telemetry.js';
 import { ActivitiesFilterNamespace } from '@/store/useActivitiesFilterStore.js';
-import { PredictionFilterNamespace } from '@/store/usePredictionSourceFilterStore.js';
 import { useTransactionsStateStore } from '@/store/useTransactionsStore.js';
 
 const types = {
@@ -219,14 +217,6 @@ export function HomeTabs({
                         />
                     ) : source === Source.Activities ? (
                         <ActivitiesFilter namespace={ActivitiesFilterNamespace.Home} hasMatters={!isFollowingTab} />
-                    ) : source === Source.Prediction ? (
-                        <PredictionPlatformFilter
-                            namespace={
-                                isFollowingTab
-                                    ? PredictionFilterNamespace.Following
-                                    : PredictionFilterNamespace.Discover
-                            }
-                        />
                     ) : null}
                 </div>
             ) : null}

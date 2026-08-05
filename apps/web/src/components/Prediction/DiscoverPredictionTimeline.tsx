@@ -1,6 +1,6 @@
 'use client';
 
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
@@ -9,7 +9,8 @@ import { PredictionActivityItem } from '@/components/Prediction/PredictionActivi
 import { useLocale } from '@/hooks/useLocale.js';
 import { getDiscoverPredictionList } from '@/providers/firefly/prediction/getDiscoverPredictionList.js';
 import type { BetsActivity } from '@/providers/types/Firefly.js';
-import { PredictionFilterNamespace, usePredictionSourceFilterStore } from '@/store/usePredictionSourceFilterStore.js';
+
+const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 
 function getPredictionActivityItem(index: number, activity: BetsActivity, onClick?: () => void) {
     return <PredictionActivityItem activity={activity} key={`${activity.slug}-${index}`} onLinkClick={onClick} />;
@@ -17,16 +18,15 @@ function getPredictionActivityItem(index: number, activity: BetsActivity, onClic
 
 export function DiscoverPredictionTimeline() {
     const locale = useLocale();
-    const { platforms } = usePredictionSourceFilterStore(PredictionFilterNamespace.Discover);
 
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'list', 'discover', platforms, locale],
+        queryKey: ['bets', 'list', 'discover', locale],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             try {
                 return await getDiscoverPredictionList({
                     indicator,
-                    platforms,
+                    platforms: PLATFORMS,
                     locale,
                 });
             } catch {
