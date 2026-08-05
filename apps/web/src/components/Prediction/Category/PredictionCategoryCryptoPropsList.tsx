@@ -20,9 +20,13 @@ import {
 } from '@/helpers/prediction/category/cryptoCategoryConfig.js';
 import { filterAndSortCryptoQuickBuyEvents } from '@/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
 import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
+import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
 import { useLocale } from '@/hooks/useLocale.js';
 import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
-import { GAMMA_EVENTS_PAGE_SIZE, getGammaEvents } from '@/providers/firefly/prediction/getGammaEvents.js';
+import {
+    GAMMA_EVENTS_PAGE_SIZE,
+    getGammaEventsWithBookmarkStatus,
+} from '@/providers/firefly/prediction/getGammaEvents.js';
 import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
 
 interface Props {
@@ -79,10 +83,20 @@ const CryptoGammaEventsList = memo<{
     listKeySuffix,
 }) {
     const locale = useLocale();
+    const fireflyAccountId = useFireflyAccountId();
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['prediction', 'category', 'crypto', 'gamma', listKeySuffix, tagIds ?? tagSlug ?? null, locale],
+        queryKey: [
+            'prediction',
+            'category',
+            'crypto',
+            'gamma',
+            listKeySuffix,
+            tagIds ?? tagSlug ?? null,
+            locale,
+            fireflyAccountId,
+        ],
         queryFn: ({ pageParam }) =>
-            getGammaEvents(
+            getGammaEventsWithBookmarkStatus(
                 tagIds
                     ? {
                           tag_id: tagIds,
@@ -148,8 +162,9 @@ const CryptoGammaEventsList = memo<{
 /** "All Crypto" — the `crypto` event-list endpoint (volume-ordered). Client-fetched (no SSR prefetch). */
 const CryptoAllEventsList = memo(function CryptoAllEventsList() {
     const locale = useLocale();
+    const fireflyAccountId = useFireflyAccountId();
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['prediction', 'category', 'crypto', CRYPTO_ALL_SLUG, locale],
+        queryKey: ['prediction', 'category', 'crypto', CRYPTO_ALL_SLUG, locale, fireflyAccountId],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             return getEventList({ slug: CRYPTO_PRIMARY_SLUG, indicator, locale });

@@ -59,6 +59,7 @@ export enum FireflyPlatform {
     DAOs = 'snapshot',
     Polymarket = 'polymarket',
     Prediction = 'bets',
+    BetsPMEvent = 'bets_pm_event',
 }
 
 export enum Source {

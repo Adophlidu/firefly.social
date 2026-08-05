@@ -103,6 +103,7 @@ export const resolveSourceFromFireflyPlatform = createLookupTableResolver<Firefl
         [FireflyPlatform.DAOs]: Source.DAOs,
         [FireflyPlatform.Polymarket]: Source.Prediction,
         [FireflyPlatform.Prediction]: Source.Prediction,
+        [FireflyPlatform.BetsPMEvent]: Source.Prediction,
     },
     (walletSource) => {
         throw new UnreachableError('FireflyPlatform', walletSource);

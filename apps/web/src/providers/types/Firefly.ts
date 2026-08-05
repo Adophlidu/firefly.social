@@ -2813,6 +2813,7 @@ export interface PolymarketEventListData {
     is_ff_activity: boolean;
     series?: PolymarketSeriesData[] | null;
     sortBy?: string;
+    has_bookmarked?: boolean;
 }
 
 export interface PolymarketSeriesData {

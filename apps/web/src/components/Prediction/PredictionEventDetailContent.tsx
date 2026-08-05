@@ -1,5 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import type { PredictionPlatform } from '@dimensiondev/enums';
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
@@ -7,6 +7,7 @@ import { EventSeriesPills } from '@/components/Prediction/EventSeriesPills/index
 import { PolymarketEventTracker } from '@/components/Prediction/PolymarketEventTracker.js';
 import { PredictionBaseInfoTabContent } from '@/components/Prediction/PredictionBaseInfoTabContent.js';
 import { PredictionBaseInfoTabs } from '@/components/Prediction/PredictionBaseInfoTabs.js';
+import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
 import { PredictionContextProvider } from '@/components/Prediction/PredictionContext.js';
 import { PredictionEventOverview } from '@/components/Prediction/PredictionEventOverview.js';
 import { PredictionEventPageHeader } from '@/components/Prediction/PredictionEventPageHeader.js';
@@ -67,6 +68,14 @@ export async function PredictionEventDetailContent({
                     <div className="flex items-center gap-3">
                         {shouldShowSuperfortuneEntry(event) ? (
                             <SuperfortuneEntry matchKey={eventSlug} locale={resolvedLocale} />
+                        ) : null}
+                        {platform === PredictionPlatform.Polymarket ? (
+                            <PredictionBookmarkButton
+                                eventId={event.id}
+                                eventSlug={eventSlug}
+                                bookmarked={event.has_bookmarked}
+                                queryStatus
+                            />
                         ) : null}
                         <PredictionEventShareButton platform={platform} eventId={eventSlug} isMulti={isMutil} />
                     </div>

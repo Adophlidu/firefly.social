@@ -449,6 +449,9 @@ msgstr "Not sent"
 msgid "Feeds"
 msgstr "Feeds"
 
+msgid "Market removed from your favorites"
+msgstr "Market removed from your favorites"
+
 msgid "An unknown error occurred."
 msgstr "An unknown error occurred."
 
@@ -1306,6 +1309,9 @@ msgstr "Buy {firstOutcome}"
 msgid "Payment requested"
 msgstr "Payment requested"
 
+msgid "Failed to remove from favorites"
+msgstr "Failed to remove from favorites"
+
 msgid "Minutes"
 msgstr "Minutes"
 
@@ -2042,6 +2048,9 @@ msgstr "Sign in to modify this order"
 
 msgid "Market close"
 msgstr "Market close"
+
+msgid "Failed to add to favorites"
+msgstr "Failed to add to favorites"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
@@ -4412,6 +4421,9 @@ msgstr "{formattedVol} Vol."
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
 
+msgid "Market added to your favorites"
+msgstr "Market added to your favorites"
+
 msgid "No tax changes found for personal addresses."
 msgstr "No tax changes found for personal addresses."
 
@@ -5179,6 +5191,9 @@ msgstr "Contract source code not verified"
 
 msgid "Game Handicap"
 msgstr "Game Handicap"
+
+msgid "Show Resolved"
+msgstr "Show resolved"
 
 msgid "Total Games"
 msgstr "Total Games"

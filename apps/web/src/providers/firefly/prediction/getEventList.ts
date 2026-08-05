@@ -3,8 +3,8 @@ import type { Locale } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
 import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
 import type { PolymarketEventListData, Response } from '@/providers/types/Firefly.js';
 import { settings } from '@/settings/index.js';
 
@@ -33,7 +33,9 @@ export async function getEventList({ slug, subSlug, indicator, locale }: Options
         view: 'list',
     });
     const response =
-        await fetchJson<Response<{ events: PolymarketEventListData[] | null; cursor: string | null }>>(url);
+        await fireflySessionHolder.fetch<Response<{ events: PolymarketEventListData[] | null; cursor: string | null }>>(
+            url,
+        );
     const data = resolveFireflyResponseData(response);
     if (!data?.events) {
         return createPageable<PolymarketEventListData>(EMPTY_LIST, createIndicator(indicator), undefined);

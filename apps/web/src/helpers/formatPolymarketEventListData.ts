@@ -64,5 +64,6 @@ export function formatPolymarketEventListData(event: PolymarketEventListData): B
             label: tag.label,
             slug: tag.slug,
         })),
+        has_bookmarked: event.has_bookmarked,
     };
 }

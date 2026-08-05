@@ -11,6 +11,7 @@ import { ListInPage } from '@/components/ListInPage.js';
 import { PredictionPolymarketListItem } from '@/components/Prediction/PredictionPolymarketListItem.js';
 import { useSearchParams } from '@/esm/navigation.js';
 import { usePolymarketListSportsPrices } from '@/hooks/prediction/usePolymarketListSportsPrices.js';
+import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
 import { useLocale } from '@/hooks/useLocale.js';
 import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
 import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
@@ -21,11 +22,12 @@ interface Props {
 
 export function PredictionList({ source }: Props) {
     const locale = useLocale();
+    const fireflyAccountId = useFireflyAccountId();
     const searchParams = useSearchParams();
 
     const subSlug = searchParams.get('subSlug') || undefined;
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['explore', 'bets', source, subSlug, locale],
+        queryKey: ['explore', 'bets', source, subSlug, locale, fireflyAccountId],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             return getEventList({ slug: source, indicator, subSlug, locale });

@@ -22,10 +22,14 @@ import type { CategorySlugContext } from '@/helpers/prediction/category/resolveC
 import { shouldShowGamesPropsTabs } from '@/helpers/prediction/category/shouldShowGamesTab.js';
 import { usePolymarketListSportsPrices } from '@/hooks/prediction/usePolymarketListSportsPrices.js';
 import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
+import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
 import { useLocale } from '@/hooks/useLocale.js';
 import { useRefetchWhenReady } from '@/hooks/useRefetchWhenReady.js';
 import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
-import { GAMMA_EVENTS_PAGE_SIZE, getGammaEvents } from '@/providers/firefly/prediction/getGammaEvents.js';
+import {
+    GAMMA_EVENTS_PAGE_SIZE,
+    getGammaEventsWithBookmarkStatus,
+} from '@/providers/firefly/prediction/getGammaEvents.js';
 import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
 
 interface Props {
@@ -48,10 +52,11 @@ function getBetsItemContent(_: number, data: PolymarketEventListData) {
 
 const SportsCategoryPropsListContent = memo<{ tagSlug: string }>(function SportsCategoryPropsListContent({ tagSlug }) {
     const locale = useLocale();
+    const fireflyAccountId = useFireflyAccountId();
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['prediction', 'category', 'gamma-events', tagSlug, locale],
+        queryKey: ['prediction', 'category', 'gamma-events', tagSlug, locale, fireflyAccountId],
         queryFn: ({ pageParam }) =>
-            getGammaEvents({
+            getGammaEventsWithBookmarkStatus({
                 tag_slug: tagSlug,
                 offset: pageParam,
                 exclude_tag_id: FIFA_EXCLUDE_TAG_ID,
@@ -106,11 +111,12 @@ const CategoryEventListPropsList = memo<{
     initialPropsListPage?: PredictionCategoryPropsInitialData;
 }>(function CategoryEventListPropsList({ context, initialPropsListPage }) {
     const locale = useLocale();
+    const fireflyAccountId = useFireflyAccountId();
     const { slug, subSlug } = getPropsListSlugParams(context);
     const isSyncing = useAsyncStatusAll();
 
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['prediction', 'category', 'props-list', slug, subSlug, locale],
+        queryKey: ['prediction', 'category', 'props-list', slug, subSlug, locale, fireflyAccountId],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             return getEventList({ slug, subSlug, indicator, locale });
@@ -125,11 +131,11 @@ const CategoryEventListPropsList = memo<{
                 data.pages.flatMap((page) => page?.data || []),
                 'id',
             ),
-        initialData: initialPropsListPage,
-        initialDataUpdatedAt: initialPropsListPage ? 0 : undefined,
+        initialData: fireflyAccountId ? undefined : initialPropsListPage,
+        initialDataUpdatedAt: !fireflyAccountId && initialPropsListPage ? 0 : undefined,
     });
 
-    useRefetchWhenReady(!!initialPropsListPage && !isSyncing, queryResult.refetch);
+    useRefetchWhenReady(!fireflyAccountId && !!initialPropsListPage && !isSyncing, queryResult.refetch);
 
     const items = queryResult.data;
     const liveMarketPrices = usePolymarketListSportsPrices(items);

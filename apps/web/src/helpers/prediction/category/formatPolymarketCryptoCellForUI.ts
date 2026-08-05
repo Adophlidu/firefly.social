@@ -41,6 +41,8 @@ export interface PredictionCryptoCellMultiBody {
 
 export interface PredictionCryptoCellViewModel {
     eventSlug: string;
+    eventId: string;
+    hasBookmarked?: boolean;
     title: string;
     /** Resolved image src (`event.image || event.icon`). */
     image: string;
@@ -112,6 +114,8 @@ export function formatPolymarketCryptoCellForUI(event: PolymarketEventListData):
         ];
         return {
             eventSlug,
+            eventId: event.id,
+            hasBookmarked: event.has_bookmarked,
             title: formatted.title,
             image,
             coinLabel,
@@ -145,6 +149,8 @@ export function formatPolymarketCryptoCellForUI(event: PolymarketEventListData):
 
     return {
         eventSlug,
+        eventId: event.id,
+        hasBookmarked: event.has_bookmarked,
         title: formatted.title,
         image,
         coinLabel,

@@ -9,6 +9,7 @@ import { useAsyncFn } from 'react-use';
 import { ClickableButton } from '@/components/ClickableButton.js';
 import { Link } from '@/components/Link.js';
 import { BUTTON_COLORS } from '@/components/Prediction/PredictionActivityRate.js';
+import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
 import { PredictionEventImage } from '@/components/Prediction/PredictionEventImage.js';
 import { ActiveTag } from '@/components/Prediction/PredictionSeries/ActiveTag.js';
 import { openPredictionPage } from '@/helpers/openPredictionPage.js';
@@ -79,6 +80,11 @@ const CryptoCellHeader = memo<{ model: PredictionCryptoCellViewModel }>(function
                 </h3>
                 <LiveSubtitle model={model} />
             </div>
+            <PredictionBookmarkButton
+                eventId={model.eventId}
+                eventSlug={model.eventSlug}
+                bookmarked={model.hasBookmarked}
+            />
         </div>
     );
 });

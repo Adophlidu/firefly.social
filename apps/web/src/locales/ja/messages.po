@@ -446,6 +446,9 @@ msgstr "未送信"
 msgid "Feeds"
 msgstr "フィード"
 
+msgid "Market removed from your favorites"
+msgstr ""
+
 msgid "An unknown error occurred."
 msgstr "不明なエラーが発生しました。"
 
@@ -1300,6 +1303,9 @@ msgstr "{firstOutcome} を購入"
 msgid "Payment requested"
 msgstr "支払いをリクエスト済み"
 
+msgid "Failed to remove from favorites"
+msgstr ""
+
 msgid "Minutes"
 msgstr "分"
 
@@ -2033,6 +2039,9 @@ msgstr "この注文を変更するにはログインしてください"
 
 msgid "Market close"
 msgstr "成行決済"
+
+msgid "Failed to add to favorites"
+msgstr ""
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "ポジションを決済した際に確定した損益のみを含みます。取引手数料は含まれません。"
@@ -4389,6 +4398,9 @@ msgstr "出来高 {formattedVol}"
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
 
+msgid "Market added to your favorites"
+msgstr ""
+
 msgid "No tax changes found for personal addresses."
 msgstr "個人アドレスの税変更は見つかりませんでした。"
 
@@ -5153,6 +5165,9 @@ msgstr "コントラクトのソースコードが未検証"
 
 msgid "Game Handicap"
 msgstr "ゲームハンディキャップ"
+
+msgid "Show Resolved"
+msgstr "解決済みを表示"
 
 msgid "Total Games"
 msgstr "合計ゲーム"

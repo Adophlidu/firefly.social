@@ -323,6 +323,7 @@ export enum EventId {
 
     // polymarket
     PROFILE_POLYMARKET_LINK_CLICK = 'profile_wallet_bets_click',
+    POLYMARKET_EVENT_ADD_TO_FAVORITES_SUCCESS = 'polymarket_event_add_to_favorites_success',
     POLYMARKET_EVENT_OPEN_SUCCESS = 'polymarket_event_open_success',
     OPINION_EVENT_OPEN_SUCCESS = 'opinion_event_open_success',
     POLYMARKET_CATEGORY_VIEW = 'polymarket_category_view',
@@ -1969,6 +1970,13 @@ export interface Events extends Record<EventId, Event> {
     // ----------------
     // polymarket
     // ----------------
+    [EventId.POLYMARKET_EVENT_ADD_TO_FAVORITES_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+            event_slug: string;
+        };
+    };
     [EventId.POLYMARKET_EVENT_OPEN_SUCCESS]: {
         type: EventType.Interact;
         parameters: {

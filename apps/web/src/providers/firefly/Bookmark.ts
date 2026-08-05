@@ -17,6 +17,14 @@ class FireflyBookmark {
         const bookmarkContentId = resolveTokenBookmarkId(options);
         return unbookmark(bookmarkContentId);
     }
+
+    async bookmarkEvent(eventId: string) {
+        return bookmark(eventId, FireflyPlatform.BetsPMEvent, undefined, BookmarkType.All);
+    }
+
+    async unbookmarkEvent(eventId: string) {
+        return unbookmark(eventId);
+    }
 }
 
 export { FireflyBookmark };

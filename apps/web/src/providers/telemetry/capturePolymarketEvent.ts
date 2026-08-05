@@ -3,6 +3,13 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { TelemetryProvider } from '@/providers/telemetry/index.js';
 import { EventId } from '@/providers/types/Telemetry.js';
 
+export function capturePolymarketEventAddToFavoritesSuccess(eventSlug: string, fireflyAccountId: string) {
+    return TelemetryProvider.captureEventInSafe(EventId.POLYMARKET_EVENT_ADD_TO_FAVORITES_SUCCESS, {
+        event_slug: eventSlug,
+        firefly_account_id: fireflyAccountId,
+    });
+}
+
 // Home tab events - renamed from bets to predictions
 export function captureFollowingPredictionsClick() {
     return TelemetryProvider.captureEventInSafe(EventId.EVENT_FOLLOWING_PREDICTIONS_CLICK, {});

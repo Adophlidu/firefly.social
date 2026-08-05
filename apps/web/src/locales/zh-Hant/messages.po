@@ -446,6 +446,9 @@ msgstr "未傳送"
 msgid "Feeds"
 msgstr "社交貼文"
 
+msgid "Market removed from your favorites"
+msgstr ""
+
 msgid "An unknown error occurred."
 msgstr "抱歉，系統出了點問題。"
 
@@ -1300,6 +1303,9 @@ msgstr "購買 {firstOutcome}"
 msgid "Payment requested"
 msgstr "已請求付款"
 
+msgid "Failed to remove from favorites"
+msgstr ""
+
 msgid "Minutes"
 msgstr "分鐘"
 
@@ -2033,6 +2039,9 @@ msgstr "登入以修改此訂單"
 
 msgid "Market close"
 msgstr "市價平倉"
+
+msgid "Failed to add to favorites"
+msgstr ""
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "僅計算平倉產生的盈虧，不包含交易手續費。"
@@ -4389,6 +4398,9 @@ msgstr "{formattedVol} 交易量"
 msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
 
+msgid "Market added to your favorites"
+msgstr ""
+
 msgid "No tax changes found for personal addresses."
 msgstr "未檢測到個人地址稅率變更。"
 
@@ -5153,6 +5165,9 @@ msgstr "合約源代碼未驗證"
 
 msgid "Game Handicap"
 msgstr "單局讓分"
+
+msgid "Show Resolved"
+msgstr "顯示已結算"
 
 msgid "Total Games"
 msgstr "總局數"

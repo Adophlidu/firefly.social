@@ -1,10 +1,11 @@
 'use client';
 
-import type { PredictionPlatform } from '@dimensiondev/enums';
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
 import { Link } from '@/components/Link.js';
+import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
 import { SportActivityCell } from '@/components/Prediction/Sport/SportActivityCell.js';
 import { RouteResolver } from '@/helpers/RouteResolver.js';
 import type { BetsEventDataForUI } from '@/types/prediction.js';
@@ -37,7 +38,17 @@ export const SportBetItem = memo(function SportBetItem({
             target={openLinkInNewTab ? '_blank' : '_self'}
             onClick={onLinkClick}
         >
-            <SportActivityCell event={event} />
+            <div className="flex items-start justify-between gap-2">
+                <SportActivityCell event={event} />
+                {platform === PredictionPlatform.Polymarket ? (
+                    <PredictionBookmarkButton
+                        eventId={event.id}
+                        eventSlug={eventSlug}
+                        bookmarked={event.has_bookmarked}
+                        className="shrink-0"
+                    />
+                ) : null}
+            </div>
         </Link>
     );
 });

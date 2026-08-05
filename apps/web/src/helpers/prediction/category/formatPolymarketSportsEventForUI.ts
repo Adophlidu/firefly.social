@@ -48,6 +48,7 @@ export interface PredictionSportsTeamForUI {
 export interface PredictionSportsCellViewModel {
     eventSlug: string;
     eventId: string;
+    hasBookmarked?: boolean;
     layout: PredictionSportsLayout;
     homeTeam: PredictionSportsTeamForUI;
     awayTeam: PredictionSportsTeamForUI;
@@ -418,6 +419,7 @@ function formatThreeWayEvent(event: PolymarketSportsEvent): PredictionSportsCell
     return {
         eventSlug: event.slug,
         eventId: event.id,
+        hasBookmarked: event.has_bookmarked,
         layout: 'threeWay',
         homeTeam: normalizeTeam(
             homeTeamData,
@@ -529,6 +531,7 @@ export function formatPolymarketSportsEventForUI(event: PolymarketSportsEvent): 
     return {
         eventSlug: event.slug,
         eventId: event.id,
+        hasBookmarked: event.has_bookmarked,
         layout: 'binary',
         homeTeam: teams[0],
         awayTeam: teams[1],

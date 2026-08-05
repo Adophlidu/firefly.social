@@ -146,6 +146,7 @@ export interface BetsEventDataForUI {
         finalPrice?: number;
     };
     sportData?: SportEventData;
+    has_bookmarked?: boolean;
 }
 
 export interface BetsTopHolderForUI {

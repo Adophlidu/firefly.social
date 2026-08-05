@@ -6,6 +6,7 @@ import { memo, useMemo } from 'react';
 import { SportRecommendationsSidebar } from '@/components/Prediction/Sport/SportRecommendationsSidebar.js';
 import { STALE_TIMES } from '@/constants/query.js';
 import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
 import { getSportRecommendations } from '@/providers/firefly/prediction/getSportRecommendations.js';
 
 interface SportRecommendationsSectionProps {
@@ -17,8 +18,9 @@ export const SportRecommendationsSection = memo(function SportRecommendationsSec
     leagueSlug,
     excludeGameId,
 }: SportRecommendationsSectionProps) {
+    const fireflyAccountId = useFireflyAccountId();
     const { data: rawEvents } = useQuery({
-        queryKey: ['sport', 'recommendations', leagueSlug, excludeGameId],
+        queryKey: ['sport', 'recommendations', leagueSlug, excludeGameId, fireflyAccountId],
         enabled: !!leagueSlug,
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: async () => getSportRecommendations(leagueSlug!, excludeGameId),

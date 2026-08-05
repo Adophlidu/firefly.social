@@ -31,6 +31,7 @@ import { applySportsMarketPriceOverrides } from '@/helpers/prediction/category/s
 import { enrichSportsEventWithFifa } from '@/helpers/prediction/fifaMatchResults.js';
 import { FIFA_LIVE_REFETCH_INTERVAL_MS, useFifaMatchResults } from '@/hooks/prediction/useFifaMatchResults.js';
 import { useLiveSportsMarketPrices } from '@/hooks/prediction/useLiveSportsMarketPrices.js';
+import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
 import { useLocale } from '@/hooks/useLocale.js';
 import { getSportsEventList } from '@/providers/firefly/prediction/getSportsEventList.js';
 import type {
@@ -75,9 +76,10 @@ export const PredictionCategoryGamesList = memo<Props>(function PredictionCatego
     );
     const [showFinishedClosed, setShowFinishedClosed] = useState(false);
     const locale = useLocale();
+    const fireflyAccountId = useFireflyAccountId();
 
     const { data, isPending, isError } = useQuery({
-        queryKey: ['prediction', 'category', 'sports-list', sportsRequest, locale],
+        queryKey: ['prediction', 'category', 'sports-list', sportsRequest, locale, fireflyAccountId],
         queryFn: () =>
             getSportsEventList({
                 ...sportsRequest,

@@ -10,6 +10,7 @@ import { useAsyncFn } from 'react-use';
 import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
 import { Link } from '@/components/Link.js';
 import { AnimatedText } from '@/components/Prediction/AnimatedText.js';
+import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
 import { ActiveTag } from '@/components/Prediction/PredictionSeries/ActiveTag.js';
 import { PenaltyShootoutDots } from '@/components/Prediction/Sport/PenaltyShootoutDots.js';
 import { SportScoreWithPenalty } from '@/components/Prediction/Sport/SportScoreWithPenalty.js';
@@ -72,7 +73,14 @@ const SportsCellHeader = memo<{ model: PredictionSportsCellViewModel }>(function
     return (
         <div className="flex h-7 items-center justify-between gap-2">
             <SportsCellHeaderInfo model={model} />
-            {showStream ? <LivestreamButton eventSlug={model.eventSlug} isFifa={isFifa} /> : null}
+            <div className="pointer-events-auto relative z-20 flex items-center gap-2">
+                <PredictionBookmarkButton
+                    eventId={model.eventId}
+                    eventSlug={model.eventSlug}
+                    bookmarked={model.hasBookmarked}
+                />
+                {showStream ? <LivestreamButton eventSlug={model.eventSlug} isFifa={isFifa} /> : null}
+            </div>
         </div>
     );
 });

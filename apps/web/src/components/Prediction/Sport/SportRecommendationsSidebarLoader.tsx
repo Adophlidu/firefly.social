@@ -8,6 +8,7 @@ import { SportRecommendationsSidebar } from '@/components/Prediction/Sport/Sport
 import { SportRecommendationsSkeleton } from '@/components/Prediction/Sport/SportRecommendationsSkeleton.js';
 import { STALE_TIMES } from '@/constants/query.js';
 import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
 import { getEventDetail } from '@/providers/firefly/prediction/getEventDetail.js';
 import { getSportRecommendationsResult } from '@/providers/firefly/prediction/getSportRecommendations.js';
 
@@ -22,6 +23,7 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
     advertisement,
     fallback,
 }: SportRecommendationsSidebarLoaderProps) {
+    const fireflyAccountId = useFireflyAccountId();
     // fetch event detail to get sport data (league, gameId, tags)
     const { data: detail, isLoading: detailLoading } = useQuery({
         queryKey: ['prediction', 'sidebar-event-detail', id],
@@ -44,7 +46,7 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
 
     // fetch recommendations based on sport data
     const { data: result, isLoading: recommendationsLoading } = useQuery({
-        queryKey: ['prediction', 'sidebar-recommendations', id, leagueSlug],
+        queryKey: ['prediction', 'sidebar-recommendations', id, leagueSlug, fireflyAccountId],
         enabled: !!sportData?.gameId,
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: sportData?.gameId

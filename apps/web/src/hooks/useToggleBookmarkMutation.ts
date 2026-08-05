@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 
-import type { SnackbarMessage } from '@/components/Snackbar.js';
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
 
@@ -9,8 +9,9 @@ export interface UseToggleBookmarkMutationOptions<T> {
     openLogin?: () => void;
     getHasBookmarked: (item: T) => boolean;
     mutationFn: (item: T) => Promise<unknown>;
-    successMessages: { add: SnackbarMessage; remove: SnackbarMessage };
-    errorMessages: { add: SnackbarMessage; remove: SnackbarMessage };
+    onSuccess?: (item: T) => Promise<unknown> | unknown;
+    successMessages: { add: ReactNode; remove: ReactNode };
+    errorMessages: { add: ReactNode; remove: ReactNode };
 }
 
 export function useToggleBookmarkMutation<T>({
@@ -18,6 +19,7 @@ export function useToggleBookmarkMutation<T>({
     openLogin = openLoginModalWithGuard,
     getHasBookmarked,
     mutationFn,
+    onSuccess,
     successMessages,
     errorMessages,
 }: UseToggleBookmarkMutationOptions<T>) {
@@ -38,5 +40,6 @@ export function useToggleBookmarkMutation<T>({
                 throw error;
             }
         },
+        onSuccess: (_, item) => onSuccess?.(item),
     });
 }

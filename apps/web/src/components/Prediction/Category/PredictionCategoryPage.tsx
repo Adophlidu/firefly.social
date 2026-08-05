@@ -9,6 +9,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary/index.js';
 import { FootballLoading } from '@/components/FootballLoading.js';
 import { Loading } from '@/components/Loading.js';
 import { NotFound } from '@/components/NotFound.js';
+import { PredictionBookmarkContent } from '@/components/Prediction/Category/PredictionBookmarkContent.js';
 import { PredictionCategoryBracketList } from '@/components/Prediction/Category/PredictionCategoryBracketList.js';
 import { PredictionCategoryCryptoPeriodSwitcher } from '@/components/Prediction/Category/PredictionCategoryCryptoPeriodSwitcher.js';
 import { PredictionCategoryCryptoPropsList } from '@/components/Prediction/Category/PredictionCategoryCryptoPropsList.js';
@@ -101,6 +102,18 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
         return resolveCategorySlugContext(enrichSlugListWithCryptoTree(slugList), slugs);
     }, [slugList, slugs]);
 
+    const isBookmarkPage = slugs[0] === 'bookmark';
+
+    // Bookmark is a virtual category not in the API slugList; build a minimal context so the
+    // PrimaryTabs render with the bookmark tab highlighted.
+    const bookmarkContext = useMemo<CategorySlugContext | null>(() => {
+        if (!isBookmarkPage || !slugList) return null;
+        const dummyPrimary: PolymarketEventSlugListData = { slug: 'bookmark', label: 'Bookmarks', sub_slug: [] };
+        return { primaryItem: dummyPrimary, activeItem: dummyPrimary, depth: 1 };
+    }, [isBookmarkPage, slugList]);
+
+    const effectiveContext = isBookmarkPage ? bookmarkContext : context;
+
     const shouldRedirectToDefaultSecondary = useMemo(() => {
         if (context?.depth !== 1) return false;
         return !!getDefaultSecondaryCategoryItem(context.primaryItem);
@@ -187,7 +200,35 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
         );
     }
 
-    if (!context || !slugList) {
+    if (!slugList) {
+        return (
+            <div className="flex flex-col">
+                <PredictionCategoryStickyNav />
+                <NotFound />
+            </div>
+        );
+    }
+
+    if (isBookmarkPage && effectiveContext) {
+        return (
+            <div className="flex flex-col">
+                <PredictionCategoryStickyNav slugs={slugList} context={effectiveContext} />
+                <ErrorBoundary>
+                    <Suspense
+                        fallback={
+                            <div className="flex justify-center py-12">
+                                <Loading />
+                            </div>
+                        }
+                    >
+                        <PredictionBookmarkContent />
+                    </Suspense>
+                </ErrorBoundary>
+            </div>
+        );
+    }
+
+    if (!context) {
         return (
             <div className="flex flex-col">
                 <PredictionCategoryStickyNav />

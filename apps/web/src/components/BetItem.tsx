@@ -13,6 +13,7 @@ import { useAsyncFn } from 'react-use';
 import { ClickableButton } from '@/components/ClickableButton.js';
 import { Link } from '@/components/Link.js';
 import { BUTTON_COLORS } from '@/components/Prediction/PredictionActivityRate.js';
+import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
 import { PredictionEventImage } from '@/components/Prediction/PredictionEventImage.js';
 import { SportBetItem } from '@/components/Prediction/Sport/SportBetItem.js';
 import { Timer } from '@/components/RedPacket/Timer.js';
@@ -241,241 +242,255 @@ export const BetItem = memo(function BetItem({
     }
 
     return (
-        <Link
-            className={classNames(
-                'flex flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4 hover:bg-bg',
-                className,
-            )}
-            href={RouteResolver.betsEventDetail(platform, eventSlug, { multiple: isMultiMarket })}
-            target={openLinkInNewTab ? '_blank' : '_self'}
-            onClick={onLinkClick}
-        >
-            <div className="flex items-center gap-2">
-                <PredictionEventImage
-                    platform={platform}
-                    src={event.image || event.icon || ''}
-                    alt={event.title}
-                    className="shrink-0"
-                    width={40}
-                    height={40}
-                />
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <h3 className="line-clamp-1 text-left text-base font-semibold leading-5 text-lightMain">
-                        {event.title}
-                    </h3>
+        <div className="relative">
+            <Link
+                className={classNames(
+                    'flex flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4 hover:bg-bg',
+                    className,
+                )}
+                href={RouteResolver.betsEventDetail(platform, eventSlug, { multiple: isMultiMarket })}
+                target={openLinkInNewTab ? '_blank' : '_self'}
+                onClick={onLinkClick}
+            >
+                <div className="flex items-center gap-2">
+                    <PredictionEventImage
+                        platform={platform}
+                        src={event.image || event.icon || ''}
+                        alt={event.title}
+                        className="shrink-0"
+                        width={40}
+                        height={40}
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <h3 className="line-clamp-1 text-left text-base font-semibold leading-5 text-lightMain">
+                            {event.title}
+                        </h3>
 
-                    {formattedTime}
+                        {formattedTime}
+                    </div>
                 </div>
-            </div>
 
-            <div className="flex flex-col gap-2">
-                {isMultiMarket ? (
-                    <div className="flex flex-col gap-2">
-                        {displayedMarkets.map((market) => {
-                            const {
-                                outcomes,
-                                firstPercentage,
-                                winningOutcome,
-                                winningPercentage,
-                                isFirstOutcomeWinner,
-                                isMarketResolved,
-                            } = getMarketData(market);
+                <div className="flex flex-col gap-2">
+                    {isMultiMarket ? (
+                        <div className="flex flex-col gap-2">
+                            {displayedMarkets.map((market) => {
+                                const {
+                                    outcomes,
+                                    firstPercentage,
+                                    winningOutcome,
+                                    winningPercentage,
+                                    isFirstOutcomeWinner,
+                                    isMarketResolved,
+                                } = getMarketData(market);
 
-                            const firstOutcome = outcomes[0] || 'Yes';
-                            const secondOutcome = outcomes[1] || 'No';
-                            const ratio = isMarketResolved ? winningPercentage : firstPercentage;
-                            const ratioForBg = Math.ceil(ratio);
+                                const firstOutcome = outcomes[0] || 'Yes';
+                                const secondOutcome = outcomes[1] || 'No';
+                                const ratio = isMarketResolved ? winningPercentage : firstPercentage;
+                                const ratioForBg = Math.ceil(ratio);
 
-                            return (
-                                <div key={market.id} className="flex flex-col items-center gap-3 sm:gap-4 md:flex-row">
+                                return (
                                     <div
-                                        className="flex h-5 w-full min-w-0 flex-1 items-center gap-3 rounded-full px-2 md:w-auto"
-                                        style={{
-                                            background:
-                                                ratioForBg >= MIN_RATIO_FOR_BACKGROUND
-                                                    ? `linear-gradient(90deg, var(--polymarket-yes-background, #DCF1D9) 0%, var(--polymarket-yes-background-end, rgba(220, 241, 217, 0)) ${ratioForBg}%)`
-                                                    : undefined,
-                                        }}
+                                        key={market.id}
+                                        className="flex flex-col items-center gap-3 sm:gap-4 md:flex-row"
                                     >
-                                        <div className="min-w-0 flex-1">
-                                            <p className="truncate text-left text-sm leading-5 text-lightMain">
-                                                {market.groupItemTitle || market.question || market.title}
-                                            </p>
+                                        <div
+                                            className="flex h-5 w-full min-w-0 flex-1 items-center gap-3 rounded-full px-2 md:w-auto"
+                                            style={{
+                                                background:
+                                                    ratioForBg >= MIN_RATIO_FOR_BACKGROUND
+                                                        ? `linear-gradient(90deg, var(--polymarket-yes-background, #DCF1D9) 0%, var(--polymarket-yes-background-end, rgba(220, 241, 217, 0)) ${ratioForBg}%)`
+                                                        : undefined,
+                                            }}
+                                        >
+                                            <div className="min-w-0 flex-1">
+                                                <p className="truncate text-left text-sm leading-5 text-lightMain">
+                                                    {market.groupItemTitle || market.question || market.title}
+                                                </p>
+                                            </div>
+                                            <div className="flex shrink-0 flex-col text-right">
+                                                <p className="text-sm font-semibold leading-5 text-lightMain">
+                                                    {formatWinRate(ratio)}
+                                                </p>
+                                            </div>
                                         </div>
-                                        <div className="flex shrink-0 flex-col text-right">
-                                            <p className="text-sm font-semibold leading-5 text-lightMain">
-                                                {formatWinRate(ratio)}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    {isMarketResolved && winningOutcome ? (
-                                        <div className="flex w-full min-w-6 shrink-0 md:w-auto">
-                                            <span
-                                                className={classNames(
-                                                    bedStead.className,
-                                                    'text-sm font-semibold leading-5',
-                                                    {
-                                                        'text-success': isFirstOutcomeWinner,
-                                                        'text-danger': !isFirstOutcomeWinner,
-                                                    },
-                                                )}
-                                            >
-                                                {winningOutcome}
-                                            </span>
-                                        </div>
-                                    ) : platform !== PredictionPlatform.Opinion ? (
-                                        <div className="flex w-full min-w-0 shrink-0 gap-2 md:w-auto">
-                                            <PredictionOutcomeButton
-                                                className={classNames(
-                                                    'min-w-0 flex-1 overflow-hidden rounded-lg px-3 py-1.5 text-sm font-bold leading-6 sm:w-[100px] md:w-[120px]',
-                                                    BUTTON_COLORS.success.bg,
-                                                    BUTTON_COLORS.success.text,
-                                                )}
-                                                slug={market.slug}
-                                                outcome={0}
-                                            >
-                                                <span className="block truncate">{firstOutcome}</span>
-                                            </PredictionOutcomeButton>
-                                            {secondOutcome ? (
+                                        {isMarketResolved && winningOutcome ? (
+                                            <div className="flex w-full min-w-6 shrink-0 md:w-auto">
+                                                <span
+                                                    className={classNames(
+                                                        bedStead.className,
+                                                        'text-sm font-semibold leading-5',
+                                                        {
+                                                            'text-success': isFirstOutcomeWinner,
+                                                            'text-danger': !isFirstOutcomeWinner,
+                                                        },
+                                                    )}
+                                                >
+                                                    {winningOutcome}
+                                                </span>
+                                            </div>
+                                        ) : platform !== PredictionPlatform.Opinion ? (
+                                            <div className="flex w-full min-w-0 shrink-0 gap-2 md:w-auto">
                                                 <PredictionOutcomeButton
                                                     className={classNames(
                                                         'min-w-0 flex-1 overflow-hidden rounded-lg px-3 py-1.5 text-sm font-bold leading-6 sm:w-[100px] md:w-[120px]',
-                                                        BUTTON_COLORS.danger.bg,
-                                                        BUTTON_COLORS.danger.text,
+                                                        BUTTON_COLORS.success.bg,
+                                                        BUTTON_COLORS.success.text,
                                                     )}
                                                     slug={market.slug}
-                                                    outcome={1}
+                                                    outcome={0}
                                                 >
-                                                    <span className="block truncate">{secondOutcome}</span>
+                                                    <span className="block truncate">{firstOutcome}</span>
                                                 </PredictionOutcomeButton>
-                                            ) : null}
+                                                {secondOutcome ? (
+                                                    <PredictionOutcomeButton
+                                                        className={classNames(
+                                                            'min-w-0 flex-1 overflow-hidden rounded-lg px-3 py-1.5 text-sm font-bold leading-6 sm:w-[100px] md:w-[120px]',
+                                                            BUTTON_COLORS.danger.bg,
+                                                            BUTTON_COLORS.danger.text,
+                                                        )}
+                                                        slug={market.slug}
+                                                        outcome={1}
+                                                    >
+                                                        <span className="block truncate">{secondOutcome}</span>
+                                                    </PredictionOutcomeButton>
+                                                ) : null}
+                                            </div>
+                                        ) : null}
+                                    </div>
+                                );
+                            })}
+                            {remainingCount > 0 && (
+                                <div className="flex items-center">
+                                    <p className="text-sm leading-5 text-second">
+                                        <Trans>+{remainingCount} others</Trans>
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <>
+                            {isResolved && resolvedOutcome ? (
+                                <div
+                                    className={classNames('flex items-center rounded-lg text-sm font-bold leading-6', {
+                                        'text-success': resolvedOutcome.isFirst,
+                                        'text-danger': !resolvedOutcome.isFirst,
+                                    })}
+                                >
+                                    <Trans>Settled as {resolvedOutcome.outcome}</Trans>
+                                </div>
+                            ) : (
+                                <div className="flex items-center gap-2">
+                                    {firstOutcome ? (
+                                        <div className="flex flex-1 items-center gap-1">
+                                            <span className="max-w-[64px] truncate text-sm font-bold leading-5 text-success">
+                                                {firstOutcome}
+                                            </span>
+                                            <span className="text-sm font-semibold leading-5 text-success">
+                                                {formatPriceCents(firstPrice)}
+                                            </span>
+                                        </div>
+                                    ) : null}
+                                    {secondOutcome ? (
+                                        <div className="flex flex-1 items-center justify-end gap-1">
+                                            <span className="max-w-[64px] truncate text-sm font-bold leading-5 text-danger">
+                                                {secondOutcome}
+                                            </span>
+                                            <span className="text-sm font-semibold leading-5 text-danger">
+                                                {formatPriceCents(secondPrice)}
+                                            </span>
                                         </div>
                                     ) : null}
                                 </div>
-                            );
-                        })}
-                        {remainingCount > 0 && (
-                            <div className="flex items-center">
-                                <p className="text-sm leading-5 text-second">
-                                    <Trans>+{remainingCount} others</Trans>
-                                </p>
-                            </div>
-                        )}
-                    </div>
-                ) : (
-                    <>
-                        {isResolved && resolvedOutcome ? (
-                            <div
-                                className={classNames('flex items-center rounded-lg text-sm font-bold leading-6', {
-                                    'text-success': resolvedOutcome.isFirst,
-                                    'text-danger': !resolvedOutcome.isFirst,
-                                })}
-                            >
-                                <Trans>Settled as {resolvedOutcome.outcome}</Trans>
-                            </div>
-                        ) : (
-                            <div className="flex items-center gap-2">
-                                {firstOutcome ? (
-                                    <div className="flex flex-1 items-center gap-1">
-                                        <span className="max-w-[64px] truncate text-sm font-bold leading-5 text-success">
-                                            {firstOutcome}
-                                        </span>
-                                        <span className="text-sm font-semibold leading-5 text-success">
-                                            {formatPriceCents(firstPrice)}
-                                        </span>
-                                    </div>
-                                ) : null}
-                                {secondOutcome ? (
-                                    <div className="flex flex-1 items-center justify-end gap-1">
-                                        <span className="max-w-[64px] truncate text-sm font-bold leading-5 text-danger">
-                                            {secondOutcome}
-                                        </span>
-                                        <span className="text-sm font-semibold leading-5 text-danger">
-                                            {formatPriceCents(secondPrice)}
-                                        </span>
-                                    </div>
-                                ) : null}
-                            </div>
-                        )}
+                            )}
 
-                        {isResolved && resolvedOutcome ? (
-                            <div className="flex h-1 overflow-hidden">
-                                <div
-                                    className={classNames('size-full', {
-                                        'bg-success': resolvedOutcome.isFirst,
-                                        'bg-danger': !resolvedOutcome.isFirst,
-                                    })}
-                                />
-                            </div>
-                        ) : (
-                            primaryOutcomes.length === 2 && (
+                            {isResolved && resolvedOutcome ? (
                                 <div className="flex h-1 overflow-hidden">
-                                    <div className="h-full bg-success" style={{ width: `${firstPercentage}%` }} />
-                                    <div className="h-full bg-danger" style={{ width: `${secondPercentage}%` }} />
+                                    <div
+                                        className={classNames('size-full', {
+                                            'bg-success': resolvedOutcome.isFirst,
+                                            'bg-danger': !resolvedOutcome.isFirst,
+                                        })}
+                                    />
                                 </div>
-                            )
-                        )}
+                            ) : (
+                                primaryOutcomes.length === 2 && (
+                                    <div className="flex h-1 overflow-hidden">
+                                        <div className="h-full bg-success" style={{ width: `${firstPercentage}%` }} />
+                                        <div className="h-full bg-danger" style={{ width: `${secondPercentage}%` }} />
+                                    </div>
+                                )
+                            )}
 
-                        {!isResolved || !resolvedOutcome ? (
-                            platform !== PredictionPlatform.Opinion ? (
-                                <div className="flex min-w-0 gap-2">
-                                    {firstOutcome ? (
-                                        <PredictionOutcomeButton
-                                            className={classNames(
-                                                'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
-                                                BUTTON_COLORS.success.bg,
-                                                BUTTON_COLORS.success.text,
-                                            )}
-                                            slug={primaryMarket?.slug}
-                                            outcome={0}
-                                        >
-                                            <span className="block truncate">
-                                                <Trans>Buy {firstOutcome}</Trans>
-                                            </span>
-                                        </PredictionOutcomeButton>
-                                    ) : null}
-                                    {secondOutcome ? (
-                                        <PredictionOutcomeButton
-                                            className={classNames(
-                                                'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
-                                                BUTTON_COLORS.danger.bg,
-                                                BUTTON_COLORS.danger.text,
-                                            )}
-                                            slug={primaryMarket?.slug}
-                                            outcome={1}
-                                        >
-                                            <span className="block truncate">
-                                                <Trans>Buy {secondOutcome}</Trans>
-                                            </span>
-                                        </PredictionOutcomeButton>
-                                    ) : null}
-                                </div>
-                            ) : null
-                        ) : null}
-                    </>
-                )}
+                            {!isResolved || !resolvedOutcome ? (
+                                platform !== PredictionPlatform.Opinion ? (
+                                    <div className="flex min-w-0 gap-2">
+                                        {firstOutcome ? (
+                                            <PredictionOutcomeButton
+                                                className={classNames(
+                                                    'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
+                                                    BUTTON_COLORS.success.bg,
+                                                    BUTTON_COLORS.success.text,
+                                                )}
+                                                slug={primaryMarket?.slug}
+                                                outcome={0}
+                                            >
+                                                <span className="block truncate">
+                                                    <Trans>Buy {firstOutcome}</Trans>
+                                                </span>
+                                            </PredictionOutcomeButton>
+                                        ) : null}
+                                        {secondOutcome ? (
+                                            <PredictionOutcomeButton
+                                                className={classNames(
+                                                    'min-w-0 flex-1 overflow-hidden rounded-lg px-4 py-2 text-sm font-bold leading-6',
+                                                    BUTTON_COLORS.danger.bg,
+                                                    BUTTON_COLORS.danger.text,
+                                                )}
+                                                slug={primaryMarket?.slug}
+                                                outcome={1}
+                                            >
+                                                <span className="block truncate">
+                                                    <Trans>Buy {secondOutcome}</Trans>
+                                                </span>
+                                            </PredictionOutcomeButton>
+                                        ) : null}
+                                    </div>
+                                ) : null
+                            ) : null}
+                        </>
+                    )}
 
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-sm leading-[17px] text-second">
-                        <span>
-                            <Trans>${nFormatter(eventVolume, 2, true)} Vol.</Trans>
-                        </span>
-                        {series?.recurrence ? <span>{capitalize(series.recurrence)}</span> : null}
-                    </div>
-                    {isNew ? (
-                        <div className="flex justify-center rounded bg-[#ffedce] px-1.5 py-[2px]">
-                            <span
-                                className={classNames(
-                                    bedStead.className,
-                                    'text-xs font-bold leading-[14px] text-[#d98c09]',
-                                )}
-                            >
-                                <Trans>NEW</Trans>
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-sm leading-[17px] text-second">
+                            <span>
+                                <Trans>${nFormatter(eventVolume, 2, true)} Vol.</Trans>
                             </span>
+                            {series?.recurrence ? <span>{capitalize(series.recurrence)}</span> : null}
                         </div>
-                    ) : null}
+                        {isNew ? (
+                            <div className="flex justify-center rounded bg-[#ffedce] px-1.5 py-[2px]">
+                                <span
+                                    className={classNames(
+                                        bedStead.className,
+                                        'text-xs font-bold leading-[14px] text-[#d98c09]',
+                                    )}
+                                >
+                                    <Trans>NEW</Trans>
+                                </span>
+                            </div>
+                        ) : null}
+                    </div>
                 </div>
-            </div>
-        </Link>
+            </Link>
+            {platform === PredictionPlatform.Polymarket ? (
+                <div className="pointer-events-auto absolute right-4 top-4 z-10">
+                    <PredictionBookmarkButton
+                        eventId={event.id}
+                        eventSlug={eventSlug}
+                        bookmarked={event.has_bookmarked}
+                    />
+                </div>
+            ) : null}
+        </div>
     );
 });
