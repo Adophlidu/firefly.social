@@ -12,6 +12,7 @@ import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
+import { isPerpsActivityLong } from '@/components/Perps/perpsDirectionPresentation.js';
 import { createProxyImageResponse } from '@/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '@/helpers/fetchAvatarAsBase64.js';
 import { formatPrice } from '@/helpers/formatPrice.js';
@@ -70,7 +71,7 @@ async function PerpsOpenGraphImage({
         getStampAvatarByProfileId(Source.Wallet, walletAddress);
     const avatar = await fetchImageAsBase64(avatarUrl, OG_FALLBACK_AVATAR);
 
-    const isLong = activity.side === 'long';
+    const isLong = isPerpsActivityLong(activity);
     const actionLabel = resolveActionLabel(activity.action);
     const directionLabel =
         (activity.leverage_setting ? `${removeTrailingZeros(activity.leverage_setting)}x ` : '') +

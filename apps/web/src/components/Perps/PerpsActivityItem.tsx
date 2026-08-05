@@ -19,6 +19,7 @@ import { Image } from '@/components/Image.js';
 import { Link } from '@/components/Link.js';
 import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
 import { PerpsActions } from '@/components/Perps/PerpsActions.js';
+import { isPerpsActivityLong } from '@/components/Perps/perpsDirectionPresentation.js';
 import { ShareButtonWithAnimationContext } from '@/components/Posts/ShareButton.js';
 import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '@/components/WalletBaseMoreAction.js';
@@ -62,7 +63,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: walletAddress });
     const tradePath = `/perpetuals/${encodeURIComponent(activity.coin)}`;
 
-    const isLong = activity.side === 'long';
+    const isLong = isPerpsActivityLong(activity);
     const actionLabel = resolveActionLabel(activity.action);
     const directionLabel = isLong ? t`Long` : t`Short`;
     const leverage = activity.leverage_setting ? removeTrailingZeros(activity.leverage_setting) : '';
