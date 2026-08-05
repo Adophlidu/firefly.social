@@ -23,6 +23,16 @@ const config: NextConfig = {
 
     serverExternalPackages: ['@napi-rs/image'],
 
+    // `next-auth@4` ships CJS and calls `React.createContext` at
+    // module-evaluation time. Under Turbopack (Next 16's default bundler) the
+    // CJS→ESM default-export interop for the internal `require("react")` is
+    // mis-shaped, so importing `next-auth/react` throws
+    // `_react.default.createContext is not a function` in the browser and X
+    // login silently fails before reaching the server (FW-8040, regressed by
+    // the Next 16.3 bump in PR #9593). Forcing it through the SWC pipeline
+    // applies Next's interop so `createContext` resolves. (vercel/next.js#66761)
+    transpilePackages: ['next-auth'],
+
     // Note: we run tsc and eslint in other places
     typescript: {
         ignoreBuildErrors: true,
