@@ -1,6 +1,5 @@
 import type { NODE_ENV, RequestedLoginSource, SocialSource } from '@dimensiondev/enums';
 import { NODE_ENV as NodeEnv, Source, STATUS, VERCEL_ENV } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
 import { z } from 'zod';
 
 const InternalEnvSchema = z.object({
@@ -111,10 +110,12 @@ export const envs = {
         VERSION: process.env.VERSION || '',
         COMMIT_HASH: process.env.COMMIT_HASH,
     },
-    internal: ((!bom.window || process.env.VITEST) &&
-    !process.env.GITHUB_ACTIONS &&
-    !process.env.VITEST &&
-    !('browser' in (process as any))
+    // Server-only secrets — populated only on the server. Gate on `typeof window`,
+    // NOT `'browser' in process`: Next.js ≥16.3 defines `process.browser=false` at
+    // runtime, which would make the latter true on the server and drop every secret
+    // (FW-8040: Twitter got an empty oauth_consumer_key → code 215). The browser
+    // bundle still gets `{}` (no leak) since `window` is defined there.
+    internal: (typeof window === 'undefined' && !process.env.GITHUB_ACTIONS && !process.env.VITEST
         ? InternalEnvSchema.parse(process.env)
         : {}) as z.infer<typeof InternalEnvSchema>,
     external: ExternalEnvSchema.parse({
