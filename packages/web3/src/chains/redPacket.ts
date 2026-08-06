@@ -20,7 +20,7 @@ import {
     zkSync,
 } from 'viem/chains';
 
-import { visibleChains } from '@/chains/eth.js';
+import { visibleChains } from '#/chains/eth.js';
 
 /**
  * Red-packet contract address for every chain where the contract is deployed.

@@ -1,6 +1,6 @@
-import { chains } from '@/chains/eth.js';
-import { isSolanaChain } from '@/chains/isSolanaChain.js';
-import { solana, solanaChains } from '@/chains/sol.js';
+import { chains } from '#/chains/eth.js';
+import { isSolanaChain } from '#/chains/isSolanaChain.js';
+import { solana, solanaChains } from '#/chains/sol.js';
 
 const ALL_CHAINS = [...chains, ...solanaChains];
 

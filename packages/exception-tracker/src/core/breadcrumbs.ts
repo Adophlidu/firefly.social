@@ -1,4 +1,4 @@
-import { truncateValue } from '@/helpers/scrub.js';
+import { truncateValue } from '#/helpers/scrub.js';
 
 export type BreadcrumbType =
     | 'navigation'

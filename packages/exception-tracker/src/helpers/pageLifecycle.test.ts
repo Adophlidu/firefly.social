@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { decideTearingDown } from '@/helpers/pageLifecycle.js';
+import { decideTearingDown } from '#/helpers/pageLifecycle.js';
 
 describe('decideTearingDown', () => {
     describe('teardown signal', () => {

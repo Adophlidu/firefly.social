@@ -1,6 +1,6 @@
 import { BigNumber } from 'bignumber.js';
 
-import { isGreaterThan } from '@/numbers.js';
+import { isGreaterThan } from '#/numbers.js';
 
 const DEFAULT_DUST_THRESHOLD = '0.000001';
 const DEFAULT_DUST_LABEL = '<0.000001';

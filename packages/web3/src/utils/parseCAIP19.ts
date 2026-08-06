@@ -1,4 +1,4 @@
-import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '@/constants.js';
+import { ETH_ZERO_ADDRESS, SOL_ZERO_ADDRESS } from '#/constants.js';
 
 export interface CAIP19Token {
     chainNamespace: string;

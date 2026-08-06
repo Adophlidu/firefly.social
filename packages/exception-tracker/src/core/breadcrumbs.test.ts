@@ -6,7 +6,7 @@ import {
     configureBreadcrumbs,
     getBreadcrumbs,
     getBreadcrumbsForReport,
-} from '@/core/breadcrumbs.js';
+} from '#/core/breadcrumbs.js';
 
 beforeEach(() => {
     clearBreadcrumbs();

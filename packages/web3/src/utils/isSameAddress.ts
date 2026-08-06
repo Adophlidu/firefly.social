@@ -1,7 +1,7 @@
 import { isAddressEqual } from 'viem';
 
-import { decodeBase58 } from '@/utils/decodeBase58.js';
-import { isValidAddressEthereum, isValidAddressSolana, isValidAddressTron } from '@/utils/isValidAddress.js';
+import { decodeBase58 } from '#/utils/decodeBase58.js';
+import { isValidAddressEthereum, isValidAddressSolana, isValidAddressTron } from '#/utils/isValidAddress.js';
 
 export function isSameEthereumAddress(
     address: string | null | undefined,

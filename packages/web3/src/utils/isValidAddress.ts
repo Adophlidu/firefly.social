@@ -1,6 +1,6 @@
 import { type Address, isAddress } from 'viem';
 
-import { decodeBase58 } from '@/utils/decodeBase58.js';
+import { decodeBase58 } from '#/utils/decodeBase58.js';
 
 /** A Solana address is an ed25519 public key: exactly 32 bytes, base58-encoded. */
 const SOLANA_ADDRESS_BYTE_LENGTH = 32;

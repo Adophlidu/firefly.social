@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { extractChunkAsset } from '@/helpers/classifyError.js';
+import { extractChunkAsset } from '#/helpers/classifyError.js';
 
 describe('extractChunkAsset', () => {
     describe('Turbopack format (Next 16)', () => {

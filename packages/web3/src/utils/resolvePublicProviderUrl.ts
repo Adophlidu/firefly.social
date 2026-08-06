@@ -1,4 +1,4 @@
-import { chains } from '@/chains/eth.js';
+import { chains } from '#/chains/eth.js';
 
 type ResolvePublicProviderUrlRpcOverrides = Readonly<Partial<Record<number, string | null | undefined>>>;
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { configureExceptionTracker } from '@/config.js';
-import { resolveTraceContextSync } from '@/core/traceContext.js';
+import { configureExceptionTracker } from '#/config.js';
+import { resolveTraceContextSync } from '#/core/traceContext.js';
 
 afterEach(() => {
     // Reset config so tests don't leak into each other.

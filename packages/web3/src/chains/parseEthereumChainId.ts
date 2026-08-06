@@ -1,4 +1,4 @@
-import { isValidChainIdEthereum } from '@/chains/isValidChainIdEthereum.js';
+import { isValidChainIdEthereum } from '#/chains/isValidChainIdEthereum.js';
 
 export function parseEthereumChainId(chainId?: string | number): number | null {
     if (!chainId) return null;

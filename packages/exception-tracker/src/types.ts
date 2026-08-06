@@ -1,6 +1,6 @@
-import type { Breadcrumb } from '@/core/breadcrumbs.js';
+import type { Breadcrumb } from '#/core/breadcrumbs.js';
 
-export type { Breadcrumb, BreadcrumbLevel, BreadcrumbType } from '@/core/breadcrumbs.js';
+export type { Breadcrumb, BreadcrumbLevel, BreadcrumbType } from '#/core/breadcrumbs.js';
 
 export type ExceptionTags = {
     /** Handler name */

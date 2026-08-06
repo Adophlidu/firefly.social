@@ -19,7 +19,7 @@ import {
     zkSync,
 } from 'viem/chains';
 
-import { robinhood } from '@/chains/robinhood.js';
+import { robinhood } from '#/chains/robinhood.js';
 
 const DEBANK_CHAIN_TO_CHAIN_ID_MAP: Record<string, number> = {
     arb: arbitrum.id,

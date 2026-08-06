@@ -1,7 +1,7 @@
-import { getChainIcon } from '@/chains/getChainIcon.js';
-import { getChainName } from '@/chains/getChainName.js';
-import { parseEthereumChainId } from '@/chains/parseEthereumChainId.js';
-import { parseSolanaChainId } from '@/chains/parseSolanaChainId.js';
+import { getChainIcon } from '#/chains/getChainIcon.js';
+import { getChainName } from '#/chains/getChainName.js';
+import { parseEthereumChainId } from '#/chains/parseEthereumChainId.js';
+import { parseSolanaChainId } from '#/chains/parseSolanaChainId.js';
 
 export interface ChainInfo {
     name: string;

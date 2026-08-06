@@ -1,7 +1,7 @@
-import { solana, solanaChains, solanaDevnet, solanaTestnet } from '@/chains/sol.js';
-import { SOL_ZERO_ADDRESS } from '@/constants.js';
-import type { ChainDescriptor } from '@/resolvers/base.js';
-import { ChainResolver, ExplorerResolver } from '@/resolvers/base.js';
+import { solana, solanaChains, solanaDevnet, solanaTestnet } from '#/chains/sol.js';
+import { SOL_ZERO_ADDRESS } from '#/constants.js';
+import type { ChainDescriptor } from '#/resolvers/base.js';
+import { ChainResolver, ExplorerResolver } from '#/resolvers/base.js';
 
 type SolanaSupportedChain = (typeof solanaChains)[number];
 

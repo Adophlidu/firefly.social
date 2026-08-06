@@ -6,8 +6,8 @@ import {
     SCROLL_NATIVE_TOKEN_ADDRESS,
     SOL_NATIVE_TOKEN_ADDRESS,
     SOL_ZERO_ADDRESS,
-} from '@/constants.js';
-import { isSameEthereumAddress, isSameSolanaAddress } from '@/utils/isSameAddress.js';
+} from '#/constants.js';
+import { isSameEthereumAddress, isSameSolanaAddress } from '#/utils/isSameAddress.js';
 
 const NATIVE_TOKEN_ADDRESSES = new Set(
     [

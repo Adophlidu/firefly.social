@@ -1,8 +1,8 @@
-import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '@/config.js';
-import { getBreadcrumbsForReport } from '@/core/breadcrumbs.js';
-import { resolveTraceContextSync } from '@/core/traceContext.js';
-import { normalizeError } from '@/helpers/normalizeError.js';
-import type { ExceptionServerPayload } from '@/types.js';
+import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '#/config.js';
+import { getBreadcrumbsForReport } from '#/core/breadcrumbs.js';
+import { resolveTraceContextSync } from '#/core/traceContext.js';
+import { normalizeError } from '#/helpers/normalizeError.js';
+import type { ExceptionServerPayload } from '#/types.js';
 
 /**
  * Reports an exception from the server (e.g. API route) to the firefly-exception-tracker.

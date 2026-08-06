@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { scrubHeaders, scrubUrl, truncateValue } from '@/helpers/scrub.js';
+import { scrubHeaders, scrubUrl, truncateValue } from '#/helpers/scrub.js';
 
 describe('truncateValue', () => {
     it('passes strings through unchanged when under the limit', () => {

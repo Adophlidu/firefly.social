@@ -1,4 +1,4 @@
-import { ExceptionId } from '@/enums.js';
+import { ExceptionId } from '#/enums.js';
 
 /**
  * Detects if error is a Next.js chunk loading failure

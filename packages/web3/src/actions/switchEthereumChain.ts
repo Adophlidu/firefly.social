@@ -1,7 +1,7 @@
 import type { Config, Connector } from 'wagmi';
 import { switchChain } from 'wagmi/actions';
 
-import { chains } from '@/chains.js';
+import { chains } from '#/chains.js';
 
 export async function switchEthereumChain(
     config: Config,

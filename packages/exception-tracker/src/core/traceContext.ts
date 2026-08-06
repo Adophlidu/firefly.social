@@ -1,4 +1,4 @@
-import { getExceptionTrackerConfig } from '@/config.js';
+import { getExceptionTrackerConfig } from '#/config.js';
 
 export interface TraceContext {
     traceId?: string;

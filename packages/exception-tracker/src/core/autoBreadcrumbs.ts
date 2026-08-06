@@ -1,6 +1,6 @@
-import { getExceptionTrackerConfig } from '@/config.js';
-import { addBreadcrumb } from '@/core/breadcrumbs.js';
-import { scrubUrl, truncateValue } from '@/helpers/scrub.js';
+import { getExceptionTrackerConfig } from '#/config.js';
+import { addBreadcrumb } from '#/core/breadcrumbs.js';
+import { scrubUrl, truncateValue } from '#/helpers/scrub.js';
 
 const FETCH_WRAPPED = Symbol.for('firefly.exception-tracker.fetchWrapped');
 const XHR_OPEN_WRAPPED = Symbol.for('firefly.exception-tracker.xhrOpenWrapped');

@@ -1,9 +1,9 @@
 import type { Address } from 'viem';
 import type { Config } from 'wagmi';
 
-import { getBalanceOf } from '@/actions/getBalanceOf.js';
-import { isLessThan, minus } from '@/numbers.js';
-import { isNativeTokenAddress } from '@/utils/isZeroAddress.js';
+import { getBalanceOf } from '#/actions/getBalanceOf.js';
+import { isLessThan, minus } from '#/numbers.js';
+import { isNativeTokenAddress } from '#/utils/isZeroAddress.js';
 
 export async function getAvailableBalance(
     config: Config,

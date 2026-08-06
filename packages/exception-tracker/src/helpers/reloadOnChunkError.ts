@@ -1,5 +1,5 @@
-import { isChunkLoadError } from '@/helpers/classifyError.js';
-import { isPageTearingDown } from '@/helpers/pageLifecycle.js';
+import { isChunkLoadError } from '#/helpers/classifyError.js';
+import { isPageTearingDown } from '#/helpers/pageLifecycle.js';
 
 /**
  * Per-tab, survives-reload guard key. sessionStorage is scoped to the tab and

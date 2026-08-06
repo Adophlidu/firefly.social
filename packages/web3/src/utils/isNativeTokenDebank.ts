@@ -1,6 +1,6 @@
-import { resolveDebankChainId } from '@/chains/resolveDebankChainId.js';
-import { isValidAddressEthereum } from '@/utils/isValidAddress.js';
-import { isZeroAddressEthereum } from '@/utils/isZeroAddress.js';
+import { resolveDebankChainId } from '#/chains/resolveDebankChainId.js';
+import { isValidAddressEthereum } from '#/utils/isValidAddress.js';
+import { isZeroAddressEthereum } from '#/utils/isZeroAddress.js';
 
 /** Minimal token shape used by Debank-style native token checks. */
 export interface NativeTokenDebankLike {

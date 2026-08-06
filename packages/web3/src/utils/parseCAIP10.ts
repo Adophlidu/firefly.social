@@ -1,6 +1,6 @@
 import { arbitrum, base, baseSepolia, gnosis, mainnet, optimism, polygon, zora } from 'viem/chains';
 
-import { isValidAddressEthereum } from '@/utils/isValidAddress.js';
+import { isValidAddressEthereum } from '#/utils/isValidAddress.js';
 
 /**
  * EVM chain IDs supported by Farcaster Frame v1 `eip155:` CAIP-10 accounts.

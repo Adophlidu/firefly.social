@@ -1,4 +1,4 @@
-import { configureBreadcrumbs } from '@/core/breadcrumbs.js';
+import { configureBreadcrumbs } from '#/core/breadcrumbs.js';
 
 export interface UserContext {
     user_id?: string;

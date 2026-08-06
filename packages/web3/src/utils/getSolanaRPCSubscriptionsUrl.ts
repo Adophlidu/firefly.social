@@ -1,4 +1,4 @@
-import { getSolanaRPCUrl } from '@/utils/getSolanaRPCUrl.js';
+import { getSolanaRPCUrl } from '#/utils/getSolanaRPCUrl.js';
 
 function toWebSocketUrl(rpcUrl: string) {
     try {

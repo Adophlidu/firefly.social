@@ -1,7 +1,7 @@
-import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '@/config.js';
-import { getBreadcrumbsForReport } from '@/core/breadcrumbs.js';
-import { resolveTraceContextSync } from '@/core/traceContext.js';
-import type { ExceptionPayload, ExceptionTags } from '@/types.js';
+import { getExceptionTrackerConfig, isExceptionTrackerEnabled } from '#/config.js';
+import { getBreadcrumbsForReport } from '#/core/breadcrumbs.js';
+import { resolveTraceContextSync } from '#/core/traceContext.js';
+import type { ExceptionPayload, ExceptionTags } from '#/types.js';
 
 /**
  * Sends an exception report to the remote exception tracker via sendBeacon.

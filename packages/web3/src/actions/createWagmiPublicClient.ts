@@ -1,7 +1,7 @@
 import type { Chain, PublicClient } from 'viem';
 import { createPublicClient, http } from 'viem';
 
-import { chains } from '@/chains/eth.js';
+import { chains } from '#/chains/eth.js';
 
 const map = new Map<string, PublicClient>();
 

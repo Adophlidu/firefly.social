@@ -6,7 +6,7 @@ import {
     isValidAddressSolana,
     isValidAddressTron,
     isValidTokenAddressSui,
-} from '@/utils/isValidAddress.js';
+} from '#/utils/isValidAddress.js';
 
 type Offset = 0 | 2;
 

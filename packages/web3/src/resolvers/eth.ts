@@ -1,7 +1,7 @@
-import { chains } from '@/chains/eth.js';
-import { ETH_NATIVE_TOKEN_ADDRESS } from '@/constants.js';
-import type { ChainDescriptor } from '@/resolvers/base.js';
-import { ChainResolver, ExplorerResolver } from '@/resolvers/base.js';
+import { chains } from '#/chains/eth.js';
+import { ETH_NATIVE_TOKEN_ADDRESS } from '#/constants.js';
+import type { ChainDescriptor } from '#/resolvers/base.js';
+import { ChainResolver, ExplorerResolver } from '#/resolvers/base.js';
 
 type SupportedChain = (typeof chains)[number];
 

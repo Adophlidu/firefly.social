@@ -27,7 +27,7 @@ import {
     zora,
 } from 'viem/chains';
 
-import { robinhood } from '@/chains/robinhood.js';
+import { robinhood } from '#/chains/robinhood.js';
 
 /**
  * Full list of supported chains (Firefly web / wagmi).

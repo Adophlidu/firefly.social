@@ -23,8 +23,8 @@ import {
     zora,
 } from 'viem/chains';
 
-import { robinhood } from '@/chains/robinhood.js';
-import { solana, solanaDevnet, solanaTestnet } from '@/chains/sol.js';
+import { robinhood } from '#/chains/robinhood.js';
+import { solana, solanaDevnet, solanaTestnet } from '#/chains/sol.js';
 
 export const CHAIN_ICON_MAP: Readonly<Record<number, string>> = {
     [mainnet.id]: '/image/chains/ethereum.png',

@@ -1,12 +1,12 @@
-import type { IgnoredErrorPattern } from '@/config.js';
-import { getExceptionTrackerConfig } from '@/config.js';
-import { installAutoBreadcrumbHooks } from '@/core/autoBreadcrumbs.js';
-import { captureException, ExceptionId } from '@/core/captureException.js';
-import { classifyError, extractChunkAsset } from '@/helpers/classifyError.js';
-import { getErrorMessage } from '@/helpers/getErrorMessage.js';
-import { installPageLifecycleListeners, isPageTearingDown } from '@/helpers/pageLifecycle.js';
-import { hasReloadedForChunkError, reloadOnceForChunkError } from '@/helpers/reloadOnChunkError.js';
-import type { ExceptionTags } from '@/types.js';
+import type { IgnoredErrorPattern } from '#/config.js';
+import { getExceptionTrackerConfig } from '#/config.js';
+import { installAutoBreadcrumbHooks } from '#/core/autoBreadcrumbs.js';
+import { captureException, ExceptionId } from '#/core/captureException.js';
+import { classifyError, extractChunkAsset } from '#/helpers/classifyError.js';
+import { getErrorMessage } from '#/helpers/getErrorMessage.js';
+import { installPageLifecycleListeners, isPageTearingDown } from '#/helpers/pageLifecycle.js';
+import { hasReloadedForChunkError, reloadOnceForChunkError } from '#/helpers/reloadOnChunkError.js';
+import type { ExceptionTags } from '#/types.js';
 
 let initialized = false;
 

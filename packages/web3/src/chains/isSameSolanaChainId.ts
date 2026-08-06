@@ -1,4 +1,4 @@
-import { normalizeSolChainId } from '@/chains/normalizeSolChainId.js';
+import { normalizeSolChainId } from '#/chains/normalizeSolChainId.js';
 
 /**
  * Compares two chain IDs for equality, normalizing Solana chain IDs.

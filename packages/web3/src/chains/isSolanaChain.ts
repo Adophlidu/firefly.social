@@ -1,4 +1,4 @@
-import { solana } from '@/chains/sol.js';
+import { solana } from '#/chains/sol.js';
 
 /**
  * Checks if a chain ID represents a Solana network.

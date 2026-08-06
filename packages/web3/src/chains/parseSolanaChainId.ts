@@ -1,4 +1,4 @@
-import { isValidChainIdSolana } from '@/chains/isValidChainIdSolana.js';
+import { isValidChainIdSolana } from '#/chains/isValidChainIdSolana.js';
 
 export function parseSolanaChainId(chainId?: string | number): number | null {
     if (!chainId) return null;

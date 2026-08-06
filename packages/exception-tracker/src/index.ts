@@ -1,24 +1,24 @@
 /**
  * Core features
  */
-export { captureException, ExceptionId } from '@/core/captureException.js';
-export { initGlobalErrorHandlers } from '@/core/globalHandlers.js';
-export { reportException } from '@/core/reportException.js';
-export { reportExceptionServer } from '@/core/reportExceptionServer.js';
+export { captureException, ExceptionId } from '#/core/captureException.js';
+export { initGlobalErrorHandlers } from '#/core/globalHandlers.js';
+export { reportException } from '#/core/reportException.js';
+export { reportExceptionServer } from '#/core/reportExceptionServer.js';
 
 /**
  * Breadcrumbs
  */
-export { installAutoBreadcrumbHooks } from '@/core/autoBreadcrumbs.js';
-export { addBreadcrumb, clearBreadcrumbs, getBreadcrumbs } from '@/core/breadcrumbs.js';
+export { installAutoBreadcrumbHooks } from '#/core/autoBreadcrumbs.js';
+export { addBreadcrumb, clearBreadcrumbs, getBreadcrumbs } from '#/core/breadcrumbs.js';
 
 /**
  * Helpers
  */
-export { classifyError, isChunkLoadError } from '@/helpers/classifyError.js';
-export { getErrorMessage } from '@/helpers/getErrorMessage.js';
-export { normalizeError } from '@/helpers/normalizeError.js';
-export { clearChunkReloadGuard, reloadOnceForChunkError } from '@/helpers/reloadOnChunkError.js';
+export { classifyError, isChunkLoadError } from '#/helpers/classifyError.js';
+export { getErrorMessage } from '#/helpers/getErrorMessage.js';
+export { normalizeError } from '#/helpers/normalizeError.js';
+export { clearChunkReloadGuard, reloadOnceForChunkError } from '#/helpers/reloadOnChunkError.js';
 
 /**
  * Configuration
@@ -32,7 +32,7 @@ export {
     isExceptionTrackerEnabled,
     type ServerReportConfig,
     type UserContext,
-} from '@/config.js';
+} from '#/config.js';
 
 /**
  * Types
@@ -44,4 +44,4 @@ export type {
     ExceptionPayload,
     ExceptionServerPayload,
     ExceptionTags,
-} from '@/types.js';
+} from '#/types.js';
