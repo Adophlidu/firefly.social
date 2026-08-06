@@ -2,7 +2,7 @@ import { SORTED_NOTIFICATIONS_SOURCES, X_WEBHOOK_WHITELIST_CLIENT_IDS } from '@d
 import { Source } from '@dimensiondev/enums';
 import { useMemo } from 'react';
 
-import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
 export function useNotificationSources() {
     const currentTwitterProfile = useTwitterProfileStore.use.currentProfile();

@@ -1,8 +1,8 @@
 import type { NextRequest } from 'next/server.js';
 
-import { isStaleStreamEndPlaylist } from '@/helpers/prediction/isStaleStreamEndPlaylist.js';
-import { logger } from '@/libs/Logger.js';
-import { getFifaLiveStreams } from '@/providers/firefly/prediction/getFifaLiveStreams.js';
+import { isStaleStreamEndPlaylist } from '#/helpers/prediction/isStaleStreamEndPlaylist.js';
+import { logger } from '#/libs/Logger.js';
+import { getFifaLiveStreams } from '#/providers/firefly/prediction/getFifaLiveStreams.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

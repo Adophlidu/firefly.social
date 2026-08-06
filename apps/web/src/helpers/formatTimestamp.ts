@@ -6,8 +6,8 @@ import relativeTime from 'dayjs/plugin/relativeTime.js';
 import utc from 'dayjs/plugin/utc.js';
 import dayjsTwitter from 'dayjs-twitter';
 
-import { getDayjsLocaleName } from '@/helpers/dayjsLocale.js';
-import { getLocalFromClientCookies } from '@/helpers/getCookies.js';
+import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
+import { getLocalFromClientCookies } from '#/helpers/getCookies.js';
 
 dayjs.extend(relativeTime);
 dayjs.extend(utc);

@@ -3,10 +3,10 @@ import { createIndicator, createNextIndicator, createPageable, type PageIndicato
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import type { ActivityListResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import type { ActivityListResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /** Cache tag for the activity list; use with revalidateTag for on-demand invalidation. */
 const FIREFLY_ACTIVITY_LIST_TAG = 'firefly-activity-list';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolvePerpsAccountTab, resolvePerpsMarketPath } from '@/components/Perps/perpsAccountTab.js';
+import { resolvePerpsAccountTab, resolvePerpsMarketPath } from '#/components/Perps/perpsAccountTab.js';
 
 describe('perps account tab routing', () => {
     it.each(['positions', 'orders', 'history'] as const)('restores the %s tab', (tab) => {

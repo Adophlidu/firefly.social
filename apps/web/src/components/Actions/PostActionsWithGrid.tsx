@@ -6,18 +6,18 @@ import { classNames } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';
 
-import { Collect } from '@/components/Actions/Collect.js';
-import { Comment } from '@/components/Actions/Comment.js';
-import { Like } from '@/components/Actions/Like.js';
-import { Mirror } from '@/components/Actions/Mirror.js';
-import { PostBookmark } from '@/components/Actions/PostBookmark.js';
-import { Share } from '@/components/Actions/Share.js';
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { Tips } from '@/components/Tips/index.js';
-import { resolveFireflyProfileId } from '@/helpers/resolveFireflyProfileId.js';
-import { useDetailPostForActions } from '@/hooks/useDetailPostForActions.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { Collect } from '#/components/Actions/Collect.js';
+import { Comment } from '#/components/Actions/Comment.js';
+import { Like } from '#/components/Actions/Like.js';
+import { Mirror } from '#/components/Actions/Mirror.js';
+import { PostBookmark } from '#/components/Actions/PostBookmark.js';
+import { Share } from '#/components/Actions/Share.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { Tips } from '#/components/Tips/index.js';
+import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
+import { useDetailPostForActions } from '#/hooks/useDetailPostForActions.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface PostActionsWithGridProps extends HTMLProps<HTMLDivElement> {
     disablePadding?: boolean;

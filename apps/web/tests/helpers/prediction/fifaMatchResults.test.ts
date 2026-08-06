@@ -7,10 +7,10 @@ import {
     mapFifaKickStatus,
     overlaySportEventDataWithFifa,
     toPenaltyShootout,
-} from '@/helpers/prediction/fifaMatchResults.js';
-import type { BetsActivity, FifaMatchResultData, PolymarketSportsEvent } from '@/providers/types/Firefly.js';
-import type { SportEventData } from '@/types/prediction.js';
-import { SportScoreType } from '@/types/prediction.js';
+} from '#/helpers/prediction/fifaMatchResults.js';
+import type { BetsActivity, FifaMatchResultData, PolymarketSportsEvent } from '#/providers/types/Firefly.js';
+import type { SportEventData } from '#/types/prediction.js';
+import { SportScoreType } from '#/types/prediction.js';
 
 const SHOOTOUT_SLUG = 'fifwc-nld-mar-2026-06-29';
 

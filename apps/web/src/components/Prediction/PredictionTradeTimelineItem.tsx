@@ -6,18 +6,18 @@ import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ProfileSourceIcon } from '@/components/ProfileSourceIcon.js';
-import { Link } from '@/esm/Link.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { resolveBetActivityTraderInfo } from '@/helpers/resolveTraderInfoForBetActivity.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
+import { Link } from '#/esm/Link.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { resolveBetActivityTraderInfo } from '#/helpers/resolveTraderInfoForBetActivity.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 import {
     captureOpinionEventTradesProfileClick,
     capturePolymarketEventTradesProfileClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface PredictionTradeTimelineItemProps {
     trade: BetsActivity;

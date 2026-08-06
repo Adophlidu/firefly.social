@@ -5,16 +5,16 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
-import { useDebouncedDmSearch } from '@/components/DirectMessages/useDebouncedDmSearch.js';
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { Popover } from '@/components/Popover.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { createDmGifDraft } from '@/providers/orb/chat/media.js';
-import type { DmAttachmentDraft } from '@/providers/orb/chat/types.js';
-import { fetchDmGifs } from '@/services/fetchDmGifs.js';
+import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { Popover } from '#/components/Popover.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { createDmGifDraft } from '#/providers/orb/chat/media.js';
+import type { DmAttachmentDraft } from '#/providers/orb/chat/types.js';
+import { fetchDmGifs } from '#/services/fetchDmGifs.js';
 
 interface DmGifPickerProps {
     open: boolean;

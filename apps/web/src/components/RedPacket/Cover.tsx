@@ -1,10 +1,10 @@
-import { AmountProgressText } from '@/components/RedPacket/AmountProgressText.js';
-import { AuthorText } from '@/components/RedPacket/AuthorText.js';
-import { ClaimProgressText } from '@/components/RedPacket/ClaimProgressText.js';
-import { CoverContainer } from '@/components/RedPacket/CoverContainer.js';
-import { MessageText } from '@/components/RedPacket/MessageText.js';
-import type { ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
-import { UsageType } from '@/types/rp.js';
+import { AmountProgressText } from '#/components/RedPacket/AmountProgressText.js';
+import { AuthorText } from '#/components/RedPacket/AuthorText.js';
+import { ClaimProgressText } from '#/components/RedPacket/ClaimProgressText.js';
+import { CoverContainer } from '#/components/RedPacket/CoverContainer.js';
+import { MessageText } from '#/components/RedPacket/MessageText.js';
+import type { ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
+import { UsageType } from '#/types/rp.js';
 
 interface CoverProps {
     theme: ThemeGroupSettings;

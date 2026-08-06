@@ -2,8 +2,8 @@
 
 import ComeBackIcon from '@dimensiondev/assets/comeback.svg';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { useComeBack } from '@/hooks/useComeback.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { useComeBack } from '#/hooks/useComeback.js';
 
 export function ComeBackButton() {
     const comeback = useComeBack();

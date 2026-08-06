@@ -11,17 +11,17 @@ import dayjs from 'dayjs';
 import { memo, useContext } from 'react';
 import urlcat from 'urlcat';
 
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { Image } from '@/esm/Image.js';
-import { formatBalance } from '@/helpers/formatBalance.js';
-import { resolveSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { resolveTokenLogoURL } from '@/helpers/resolveTokenLogoURL.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { RedPacketAccountItem } from '@/modals/RedPacketModal/RedPacketAccountItem.js';
-import { RedPacketActionButton } from '@/modals/RedPacketModal/RedPacketActionButton.js';
-import { RedPacketContext } from '@/modals/RedPacketModal/RedPacketContext.js';
-import type { ClaimStrategy, FireflyRedPacketStatus } from '@/providers/types/FireflyRedPacket.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { Image } from '#/esm/Image.js';
+import { formatBalance } from '#/helpers/formatBalance.js';
+import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { RedPacketAccountItem } from '#/modals/RedPacketModal/RedPacketAccountItem.js';
+import { RedPacketActionButton } from '#/modals/RedPacketModal/RedPacketActionButton.js';
+import { RedPacketContext } from '#/modals/RedPacketModal/RedPacketContext.js';
+import type { ClaimStrategy, FireflyRedPacketStatus } from '#/providers/types/FireflyRedPacket.js';
 
 interface HistoryInfo {
     rp_msg: string;

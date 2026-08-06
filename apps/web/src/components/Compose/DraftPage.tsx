@@ -6,11 +6,11 @@ import { useLocation } from '@tanstack/react-router';
 import { memo, Suspense, useState } from 'react';
 import { useMount } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { DraftList } from '@/components/Compose/DraftList/index.js';
-import { ScheduleTaskList } from '@/components/Compose/ScheduleTaskList.js';
-import { Loading } from '@/components/Loading.js';
-import { captureScheduleTabClickEvent } from '@/providers/telemetry/captureClickEvent.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { DraftList } from '#/components/Compose/DraftList/index.js';
+import { ScheduleTaskList } from '#/components/Compose/ScheduleTaskList.js';
+import { Loading } from '#/components/Loading.js';
+import { captureScheduleTabClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 
 export enum DraftPageTab {
     Draft = 'Draft',

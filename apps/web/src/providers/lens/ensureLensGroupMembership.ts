@@ -1,8 +1,8 @@
-import { HOME_CLUB, WORLDCUP_2026_GROUP, WORLDCUP_2026_GROUP_ADDRESS } from '@/constants/channel.js';
-import { lensSocialMediaProvider } from '@/providers/lens/SocialMedia.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Channel, Profile } from '@/providers/types/SocialMedia.js';
-import { useJoinedChannelStore } from '@/store/useJoinedChannelStore.js';
+import { HOME_CLUB, WORLDCUP_2026_GROUP, WORLDCUP_2026_GROUP_ADDRESS } from '#/constants/channel.js';
+import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Channel, Profile } from '#/providers/types/SocialMedia.js';
+import { useJoinedChannelStore } from '#/store/useJoinedChannelStore.js';
 
 interface LensAccountControl {
     origin?: Account['origin'];

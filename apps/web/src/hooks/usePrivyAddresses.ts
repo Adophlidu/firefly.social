@@ -1,7 +1,7 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { getAddressType } from '@dimensiondev/web3/utils';
 
-import { usePrivyConnections } from '@/hooks/usePrivyConnections.js';
+import { usePrivyConnections } from '#/hooks/usePrivyConnections.js';
 
 export function usePrivyAddresses() {
     const { connections, isLoading } = usePrivyConnections();

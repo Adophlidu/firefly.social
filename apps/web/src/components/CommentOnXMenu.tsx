@@ -6,18 +6,18 @@ import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { humanize } from '@/helpers/formatCommentCounts.js';
-import { openUrl } from '@/helpers/openUrl.js';
-import { resolveMessageForCommentDisabled } from '@/helpers/resolveMessageForCommentDisabled.js';
-import { resolveXReplyUrl } from '@/helpers/resolveXReplyUrl.js';
-import { stopEvent } from '@/helpers/stopEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { humanize } from '#/helpers/formatCommentCounts.js';
+import { openUrl } from '#/helpers/openUrl.js';
+import { resolveMessageForCommentDisabled } from '#/helpers/resolveMessageForCommentDisabled.js';
+import { resolveXReplyUrl } from '#/helpers/resolveXReplyUrl.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
 
 interface CommentOnXMenuProps {
     /** The reply-restricted X post. */

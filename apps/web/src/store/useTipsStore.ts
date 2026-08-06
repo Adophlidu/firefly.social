@@ -7,10 +7,10 @@ import { useDebounceValue } from 'usehooks-ts';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
-import type { FireflyIdentity, FireflyTipsProfile, Profile } from '@/providers/types/Firefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { Token } from '@/providers/types/Transfer.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import type { FireflyIdentity, FireflyTipsProfile, Profile } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 interface TipsBaseState {
     open: boolean;

@@ -6,11 +6,11 @@ import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { getFollowInList } from '@/components/FollowInList.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { getFollowInList } from '#/components/FollowInList.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function MutualFollowersList({ profileId, source }: { profileId: string; source: SocialSource }) {
     const myProfile = useCurrentProfile(source);

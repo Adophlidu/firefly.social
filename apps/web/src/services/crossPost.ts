@@ -6,37 +6,37 @@ import { t } from '@lingui/core/macro';
 import { produce } from 'immer';
 import { compact, difference, first } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { LensClubGatedError, SessionExpiredError } from '@/constants/error.js';
-import { closeSnackbar } from '@/controllers/openSnackbar.js';
-import { canQuotePost } from '@/helpers/canQuotePost.js';
-import { readChars } from '@/helpers/chars.js';
-import { createDummyCommentPost } from '@/helpers/createDummyPost.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { LensClubGatedError, SessionExpiredError } from '#/constants/error.js';
+import { closeSnackbar } from '#/controllers/openSnackbar.js';
+import { canQuotePost } from '#/helpers/canQuotePost.js';
+import { readChars } from '#/helpers/chars.js';
+import { createDummyCommentPost } from '#/helpers/createDummyPost.js';
 import {
     enqueueErrorsMessage,
     enqueueSuccessMessage,
     enqueueWarningMessage,
     MessageKey,
-} from '@/helpers/enqueueMessage.js';
-import { getCompositePost } from '@/helpers/getCompositePost.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getDetailedErrorMessage } from '@/helpers/getDetailedErrorMessage.js';
-import { getPostFailedAt } from '@/helpers/getPostFailedAt.js';
-import { resolveClubGatedMessage } from '@/helpers/resolveClubGatedMessage.js';
-import { resolvePostTo } from '@/helpers/resolvePostTo.js';
-import { resolveRedPacketPlatformType } from '@/helpers/resolveRedPacketPlatformType.js';
-import { resolveSourceName, resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { logger } from '@/libs/Logger.js';
-import { commitPoll } from '@/providers/firefly/poll/commitPoll.js';
-import { updateClaimStrategy } from '@/providers/firefly/red-packet/updateClaimStrategy.js';
-import { postToFireflyLens } from '@/providers/firefly-lens/postToFireflyLens.js';
-import { captureComposeEvent } from '@/providers/telemetry/captureComposeEvent.js';
-import { captureCreatePollEvent } from '@/providers/telemetry/capturePollEvent.js';
-import type { PostOn } from '@/providers/types/FireflyRedPacket.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { reportCrossedPost } from '@/services/reportCrossedPost.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+} from '#/helpers/enqueueMessage.js';
+import { getCompositePost } from '#/helpers/getCompositePost.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getDetailedErrorMessage } from '#/helpers/getDetailedErrorMessage.js';
+import { getPostFailedAt } from '#/helpers/getPostFailedAt.js';
+import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
+import { resolvePostTo } from '#/helpers/resolvePostTo.js';
+import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
+import { resolveSourceName, resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { logger } from '#/libs/Logger.js';
+import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
+import { updateClaimStrategy } from '#/providers/firefly/red-packet/updateClaimStrategy.js';
+import { postToFireflyLens } from '#/providers/firefly-lens/postToFireflyLens.js';
+import { captureComposeEvent } from '#/providers/telemetry/captureComposeEvent.js';
+import { captureCreatePollEvent } from '#/providers/telemetry/capturePollEvent.js';
+import type { PostOn } from '#/providers/types/FireflyRedPacket.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { reportCrossedPost } from '#/services/reportCrossedPost.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 async function refreshProfileFeed(source: SocialSource) {
     const currentProfile = getCurrentProfileFromStorage(source);

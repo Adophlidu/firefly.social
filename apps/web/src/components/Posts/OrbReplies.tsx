@@ -7,12 +7,12 @@ import { Plural, Trans } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
-import { OrbCommentCell } from '@/components/Posts/OrbCommentCell.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { resolveProviderOptions, resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { SportTeam } from '@/types/prediction.js';
+import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 export interface OrbRepliesProps {
     /** The parent post whose Lens comments (replies) are rendered. */

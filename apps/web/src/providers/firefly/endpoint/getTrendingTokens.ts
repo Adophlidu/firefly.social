@@ -2,12 +2,12 @@ import type { TimeRangeFilter } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { formatTrendingToken } from '@/helpers/formatTrendingToken.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { resolveTimeRangeSortString } from '@/helpers/resolveTimeRangeName.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { TrendingTokensResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatTrendingToken } from '#/helpers/formatTrendingToken.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveTimeRangeSortString } from '#/helpers/resolveTimeRangeName.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { TrendingTokensResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTrendingTokens({
     network,

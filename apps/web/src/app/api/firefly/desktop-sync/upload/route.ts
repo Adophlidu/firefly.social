@@ -3,16 +3,16 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { decrypt, encrypt } from '@/helpers/encodec.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getHeadersWithZodSchema } from '@/helpers/getHeadersWithZodSchema.js';
-import { getJsonBodyWithZodSchema } from '@/helpers/getJsonBodyWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { getTwitterAccountsServerSide } from '@/providers/twitter/getTwitterAccountsServerSide.js';
-import type { DesktopLinkInfoStatusResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
-import type { AuthDataToUpload, DesktopSyncPayload } from '@/types/sync.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { decrypt, encrypt } from '#/helpers/encodec.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { getTwitterAccountsServerSide } from '#/providers/twitter/getTwitterAccountsServerSide.js';
+import type { DesktopLinkInfoStatusResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
+import type { AuthDataToUpload, DesktopSyncPayload } from '#/types/sync.js';
 
 export const runtime = 'edge';
 

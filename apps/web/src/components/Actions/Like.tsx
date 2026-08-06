@@ -4,14 +4,14 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { LikeButtonUI } from '@/components/Actions/LikeButtonUI.js';
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { capturePostActionEvent } from '@/providers/telemetry/capturePostActionEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { LikeButtonUI } from '#/components/Actions/LikeButtonUI.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface LikeProps {
     post: Post;

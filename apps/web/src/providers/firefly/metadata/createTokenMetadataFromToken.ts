@@ -3,8 +3,8 @@ import type { CoinGeckoToken } from '@dimensiondev/workers-token';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { getDefaultOgImageUrl } from '@/helpers/getDefaultOgImageUrl.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 
 function resolveTokenOgImageUrl(token: CoinGeckoToken, pathname: string) {
     if (pathname.startsWith('/token/dex/') || pathname.startsWith('/token/cex/')) {

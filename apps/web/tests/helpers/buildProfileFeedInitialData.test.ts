@@ -1,8 +1,8 @@
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { describe, expect, it } from 'vitest';
 
-import { buildProfileFeedInitialData } from '@/helpers/buildProfileFeedInitialData.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { buildProfileFeedInitialData } from '#/helpers/buildProfileFeedInitialData.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function createPost(id: string): Post {
     return {

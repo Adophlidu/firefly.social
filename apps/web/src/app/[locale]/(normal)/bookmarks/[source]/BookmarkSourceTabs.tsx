@@ -4,10 +4,10 @@ import { BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import type { BookmarkSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 
-import { SolidSourceTabs } from '@/components/Tabs/SolidSourceTabs.js';
-import { resolveBookmarkUrl } from '@/helpers/resolveBookmarkUrl.js';
-import { captureBookmarkTabClick } from '@/providers/telemetry/captureBookmarkTabEvent.js';
-import { captureBookmarkTokenViewEvent } from '@/providers/telemetry/captureTokenEvent.js';
+import { SolidSourceTabs } from '#/components/Tabs/SolidSourceTabs.js';
+import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
+import { captureBookmarkTabClick } from '#/providers/telemetry/captureBookmarkTabEvent.js';
+import { captureBookmarkTokenViewEvent } from '#/providers/telemetry/captureTokenEvent.js';
 
 interface Props {
     source: BookmarkSource;

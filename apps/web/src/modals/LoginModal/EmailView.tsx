@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 
-import { LoginEmail } from '@/components/Login/LoginEmail.js';
+import { LoginEmail } from '#/components/Login/LoginEmail.js';
 
 export const EmailViewBeforeLoad = () => {
     return {

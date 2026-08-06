@@ -7,10 +7,10 @@ import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon, XCircleIcon } from '
 import { Trans } from '@lingui/react/macro';
 import { type ForwardedRef, type ReactNode, useCallback, useMemo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { type SnackbarMessage, useSnackbar } from '@/components/Snackbar.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { type SnackbarMessage, useSnackbar } from '#/components/Snackbar.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
 
 export interface ErrorReportSnackbarProps {
     id: string;

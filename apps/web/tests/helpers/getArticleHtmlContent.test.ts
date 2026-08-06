@@ -1,7 +1,7 @@
 import { ArticlePlatform } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { getArticleHtmlContent } from '@/helpers/getArticleHtmlContent.js';
+import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
 
 describe('getArticleHtmlContent', () => {
     it('prefers htmlContent for Matters articles', () => {

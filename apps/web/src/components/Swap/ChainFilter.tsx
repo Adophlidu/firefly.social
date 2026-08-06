@@ -1,8 +1,8 @@
 import type { NetworkType } from '@dimensiondev/enums';
 import { memo, type ReactNode } from 'react';
 
-import { FilterPanel } from '@/components/FilterPanel.js';
-import { useTransactionsStateStore } from '@/store/useTransactionsStore.js';
+import { FilterPanel } from '#/components/FilterPanel.js';
+import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 interface ChainFilterProps {
     networkType?: NetworkType;

@@ -21,7 +21,7 @@ export async function createPageTitleSSR(
     }
 
     // Fallback: if i18n not yet initialized (e.g., generateMetadata race), set up from cookies
-    const { setupLocaleForSSR } = await import('@/i18n/index.js');
+    const { setupLocaleForSSR } = await import('#/i18n/index.js');
     const i18n = await setupLocaleForSSR();
     const title = i18n._(descriptor);
     const withSiteName = options?.withSiteName ?? true;

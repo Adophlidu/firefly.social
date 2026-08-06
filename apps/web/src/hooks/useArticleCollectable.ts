@@ -4,9 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useConnection } from 'wagmi';
 import { estimateFeesPerGas, getBalance } from 'wagmi/actions';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { getArticleCollectStatus } from '@/providers/firefly/wallet-transaction/getArticleCollectStatus.js';
-import type { Article } from '@/providers/types/Article.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { getArticleCollectStatus } from '#/providers/firefly/wallet-transaction/getArticleCollectStatus.js';
+import type { Article } from '#/providers/types/Article.js';
 
 export function useArticleCollectStatus(article: Article) {
     const account = useConnection();

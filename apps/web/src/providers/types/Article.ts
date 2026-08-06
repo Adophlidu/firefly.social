@@ -1,7 +1,7 @@
 import type { ArticlePlatform, ArticleType } from '@dimensiondev/enums';
 import type { Address } from 'viem';
 
-import type { ArticlePostInfo, FireflyDisplayInfo, FollowingSource } from '@/providers/types/Firefly.js';
+import type { ArticlePostInfo, FireflyDisplayInfo, FollowingSource } from '#/providers/types/Firefly.js';
 
 export interface Article {
     platform: ArticlePlatform;

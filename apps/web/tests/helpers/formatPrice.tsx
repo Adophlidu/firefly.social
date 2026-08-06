@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatPrice } from '@/helpers/formatPrice.js';
+import { formatPrice } from '#/helpers/formatPrice.js';
 
 describe('formatPrice', () => {
     test.each([

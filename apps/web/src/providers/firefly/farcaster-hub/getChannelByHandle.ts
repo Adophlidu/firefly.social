@@ -1,12 +1,12 @@
 import { NotFoundError } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { formatBriefChannelFromFirefly } from '@/providers/farcaster/formatFarcasterChannelFromFirefly.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { ChannelResponse } from '@/providers/types/Firefly.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { formatBriefChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { ChannelResponse } from '#/providers/types/Firefly.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function getChannelByHandle(channelHandle: string): Promise<Channel> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/farcaster-hub/channel_v2', {

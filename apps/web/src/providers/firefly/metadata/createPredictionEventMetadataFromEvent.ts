@@ -3,8 +3,8 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 export function createPredictionEventMetadataFromEvent(
     event: BetsEventDataForUI,

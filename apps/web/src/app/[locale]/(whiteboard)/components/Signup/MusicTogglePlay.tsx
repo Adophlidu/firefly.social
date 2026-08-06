@@ -5,7 +5,7 @@ import { SIGNUP_AUDIO_ID } from '@dimensiondev/constants/static';
 import { motion } from 'framer-motion';
 import { memo, useEffect, useState } from 'react';
 
-import { toggleSignupAudio } from '@/app/[locale]/(whiteboard)/signup/pages/audio.js';
+import { toggleSignupAudio } from '#/app/[locale]/(whiteboard)/signup/pages/audio.js';
 
 export const MusicTogglePlay = memo(function MusicTogglePlay() {
     const [isPlaying, setIsPlaying] = useState(false);

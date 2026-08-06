@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getNextHorizontalScrollLeft } from '@/helpers/prediction/category/getNextHorizontalScrollLeft.js';
+import { getNextHorizontalScrollLeft } from '#/helpers/prediction/category/getNextHorizontalScrollLeft.js';
 
 describe('getNextHorizontalScrollLeft', () => {
     const metrics = {

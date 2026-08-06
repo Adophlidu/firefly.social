@@ -1,8 +1,8 @@
-import { SuggestedFollowsSkeleton } from '@/components/SuggestedFollows/SuggestedFollowsSkeleton.js';
-import { dynamic } from '@/esm/dynamic.js';
+import { SuggestedFollowsSkeleton } from '#/components/SuggestedFollows/SuggestedFollowsSkeleton.js';
+import { dynamic } from '#/esm/dynamic.js';
 
 const SuggestedFollowsCard = dynamic(
-    () => import('@/components/SuggestedFollows/SuggestedFollowsCard.js').then((x) => x.SuggestedFollowsCard),
+    () => import('#/components/SuggestedFollows/SuggestedFollowsCard.js').then((x) => x.SuggestedFollowsCard),
     {
         ssr: false,
         loading: () => <SuggestedFollowsSkeleton />,

@@ -1,11 +1,11 @@
 import { Suspense } from 'react';
 
-import { decodePerpsMarketRouteParam } from '@/components/Perps/marketSelection.js';
-import { PerpetualsPage } from '@/components/Perps/PerpetualsPage.js';
-import { PerpetualsSkeleton } from '@/components/Perps/PerpetualsSkeleton.js';
-import { PerpsClientProvider } from '@/components/Perps/PerpsClientProvider.js';
-import { FEATURE_FLAGS } from '@/constants/featureFlags.js';
-import { notFound } from '@/esm/navigation/server.js';
+import { decodePerpsMarketRouteParam } from '#/components/Perps/marketSelection.js';
+import { PerpetualsPage } from '#/components/Perps/PerpetualsPage.js';
+import { PerpetualsSkeleton } from '#/components/Perps/PerpetualsSkeleton.js';
+import { PerpsClientProvider } from '#/components/Perps/PerpsClientProvider.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+import { notFound } from '#/esm/navigation/server.js';
 
 interface Props {
     params: Promise<{ coin: string }>;

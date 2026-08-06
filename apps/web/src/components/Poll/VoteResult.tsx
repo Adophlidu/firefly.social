@@ -2,7 +2,7 @@ import RightAnswerIcon from '@dimensiondev/assets/right-answer.svg';
 import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
 import { motion } from 'framer-motion';
 
-import type { PollOption } from '@/providers/types/Poll.js';
+import type { PollOption } from '#/providers/types/Poll.js';
 
 interface VoteResultProps {
     option: PollOption;

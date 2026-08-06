@@ -7,9 +7,9 @@ import {
     POLL_OPTIONS_MAX_COUNT,
     POLL_OPTIONS_MIN_COUNT,
     POLL_STRATEGIES,
-} from '@/constants/poll.js';
-import { trimify } from '@/helpers/trimify.js';
-import type { CompositePoll, PollOption } from '@/providers/types/Poll.js';
+} from '#/constants/poll.js';
+import { trimify } from '#/helpers/trimify.js';
+import type { CompositePoll, PollOption } from '#/providers/types/Poll.js';
 
 export const createPollOption = (): PollOption => {
     return { id: crypto.randomUUID(), label: '' };

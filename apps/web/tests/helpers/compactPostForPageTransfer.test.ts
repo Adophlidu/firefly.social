@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { compactPostForPageTransfer, compactPostsForPageTransfer } from '@/helpers/compactPostForPageTransfer.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { compactPostForPageTransfer, compactPostsForPageTransfer } from '#/helpers/compactPostForPageTransfer.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function createPost(overrides: Partial<Post> = {}): Post {
     return {

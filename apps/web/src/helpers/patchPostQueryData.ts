@@ -2,10 +2,10 @@ import type { Source } from '@dimensiondev/enums';
 import type { Pageable } from '@dimensiondev/utils';
 import { type Draft, isDraft, original, produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { patchNotificationQueryDataOnPost } from '@/helpers/patchNotificationQueryData.js';
-import { updateQueryForPosts } from '@/helpers/updateQueryForPosts.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { patchNotificationQueryDataOnPost } from '#/helpers/patchNotificationQueryData.js';
+import { updateQueryForPosts } from '#/helpers/updateQueryForPosts.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 type Patcher = (old: Draft<Post>) => void;
 type MatcherFn = (post: Draft<Post> | null | undefined) => boolean;

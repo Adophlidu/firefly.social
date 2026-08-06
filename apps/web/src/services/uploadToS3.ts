@@ -1,9 +1,9 @@
 import { SUFFIX_NAMES } from '@dimensiondev/constants/computed';
 
-import { memoizePromiseWithTime } from '@/helpers/memoizePromise.js';
-import { uploadMediaToken } from '@/providers/firefly/farcaster-hub/uploadMediaToken.js';
-import { uploadToS3ByBase64 } from '@/providers/firefly/worker/uploadToS3ByBase64.js';
-import { uploadToS3ByChunk } from '@/providers/firefly/worker/uploadToS3ByChunk.js';
+import { memoizePromiseWithTime } from '#/helpers/memoizePromise.js';
+import { uploadMediaToken } from '#/providers/firefly/farcaster-hub/uploadMediaToken.js';
+import { uploadToS3ByBase64 } from '#/providers/firefly/worker/uploadToS3ByBase64.js';
+import { uploadToS3ByChunk } from '#/providers/firefly/worker/uploadToS3ByChunk.js';
 
 const FIVE_MB = 5 * 1024 * 1024;
 const uploadedCache = new WeakMap<File, string | Promise<string>>();

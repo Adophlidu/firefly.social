@@ -2,17 +2,17 @@ import { FireflyPlatform } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { isEventBookmarkAwareQueryKey } from '@/helpers/prediction/isEventBookmarkAwareQueryKey.js';
+import { isEventBookmarkAwareQueryKey } from '#/helpers/prediction/isEventBookmarkAwareQueryKey.js';
 import {
     type EventBookmarkQueryData,
     removeEventFromBookmarkQueryData,
-} from '@/helpers/prediction/removeEventFromBookmarkQueryData.js';
-import { updateEventBookmarkStatusInQueryData } from '@/helpers/prediction/updateEventBookmarkStatusInQueryData.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useToggleBookmarkMutation } from '@/hooks/useToggleBookmarkMutation.js';
-import { fireflyBookmarkProvider } from '@/providers/firefly/Bookmark.js';
-import { capturePolymarketEventAddToFavoritesSuccess } from '@/providers/telemetry/capturePolymarketEvent.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+} from '#/helpers/prediction/removeEventFromBookmarkQueryData.js';
+import { updateEventBookmarkStatusInQueryData } from '#/helpers/prediction/updateEventBookmarkStatusInQueryData.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useToggleBookmarkMutation } from '#/hooks/useToggleBookmarkMutation.js';
+import { fireflyBookmarkProvider } from '#/providers/firefly/Bookmark.js';
+import { capturePolymarketEventAddToFavoritesSuccess } from '#/providers/telemetry/capturePolymarketEvent.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface EventBookmarkItem {
     eventId: string;

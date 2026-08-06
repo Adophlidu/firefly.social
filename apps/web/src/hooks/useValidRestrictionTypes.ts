@@ -3,7 +3,7 @@ import { RestrictionType } from '@dimensiondev/enums';
 import { getEnumAsArray } from '@dimensiondev/utils';
 import { useMemo } from 'react';
 
-import { isValidRestrictionType } from '@/helpers/isValidRestrictionType.js';
+import { isValidRestrictionType } from '#/helpers/isValidRestrictionType.js';
 
 export function useValidRestrictionTypes(sources: SocialSource[]) {
     return useMemo(() => {

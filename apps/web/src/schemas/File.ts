@@ -1,7 +1,7 @@
 import { ALLOWED_MEDIA_MIMES } from '@dimensiondev/constants/computed';
 import { z, ZodError, ZodIssueCode } from 'zod';
 
-import { isMediaFileType } from '@/helpers/isMediaFileType.js';
+import { isMediaFileType } from '#/helpers/isMediaFileType.js';
 
 export const AnyFileSchema = z.custom<File>((value) => {
     if (!(value instanceof File)) {

@@ -1,16 +1,16 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 
-import { readChars } from '@/helpers/chars.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { createS3MediaObject, resolveImageUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { createPostFragments } from '@/providers/lens/fragments/post/CreatePost.js';
-import { GroveStorageProvider } from '@/providers/lens/Grove.js';
-import { createLensPostMetadata, createPayloadAttachments } from '@/providers/lens/postToLens.js';
-import { uploadAndConvertToM3u8 } from '@/services/uploadAndConvertToM3u8.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+import { readChars } from '#/helpers/chars.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { createS3MediaObject, resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { createPostFragments } from '#/providers/lens/fragments/post/CreatePost.js';
+import { GroveStorageProvider } from '#/providers/lens/Grove.js';
+import { createLensPostMetadata, createPayloadAttachments } from '#/providers/lens/postToLens.js';
+import { uploadAndConvertToM3u8 } from '#/services/uploadAndConvertToM3u8.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 export interface LensSchedulePayload {
     operationName: 'CreatePost';

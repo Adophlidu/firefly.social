@@ -3,14 +3,14 @@
 import { first } from 'lodash-es';
 import { memo, use } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { PredictionMarketsPriceLineChart } from '@/components/Prediction/PredictionMarketsPriceLineChart/index.js';
-import { PredictionChartType } from '@/constants/bets.js';
-import { dynamic } from '@/esm/dynamic.js';
+import { Loading } from '#/components/Loading.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { PredictionMarketsPriceLineChart } from '#/components/Prediction/PredictionMarketsPriceLineChart/index.js';
+import { PredictionChartType } from '#/constants/bets.js';
+import { dynamic } from '#/esm/dynamic.js';
 
 const AssetPriceChart = dynamic(
-    () => import('@/components/Prediction/AssetPriceChart/index.js').then((m) => m.AssetPriceChart),
+    () => import('#/components/Prediction/AssetPriceChart/index.js').then((m) => m.AssetPriceChart),
     {
         ssr: false,
         loading: () => <Loading minHeight={255} />,

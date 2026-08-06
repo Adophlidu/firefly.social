@@ -11,30 +11,30 @@ import { compact } from 'lodash-es';
 import { useMemo } from 'react';
 import urlcat from 'urlcat';
 
-import { ShareAction } from '@/components/Actions/ShareAction.js';
-import { Avatar } from '@/components/Avatar.js';
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { formatPolymarketNumber } from '@/components/Polymarket/formatPolymarketNumber.js';
-import { PolymarketVolumeTraded } from '@/components/Polymarket/PolymarketVolumeTraded.js';
-import { toRate } from '@/components/Polymarket/toRate.js';
-import { PredictionPlatformName } from '@/components/Prediction/PredictionPlatformName.js';
-import { PredictionProfileFollowButton } from '@/components/Prediction/PredictionProfileFollowButton.js';
-import { ProfileSourceIcon } from '@/components/ProfileSourceIcon.js';
-import { Link } from '@/esm/Link.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { resolveProfileUrl } from '@/helpers/resolveProfileUrl.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { usePredictionProfileData } from '@/hooks/prediction/usePredictionProfileData.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import { getPolymarketProfileBalance } from '@/providers/firefly/prediction/getPolymarketProfileBalance.js';
+import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { Avatar } from '#/components/Avatar.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
+import { PolymarketVolumeTraded } from '#/components/Polymarket/PolymarketVolumeTraded.js';
+import { toRate } from '#/components/Polymarket/toRate.js';
+import { PredictionPlatformName } from '#/components/Prediction/PredictionPlatformName.js';
+import { PredictionProfileFollowButton } from '#/components/Prediction/PredictionProfileFollowButton.js';
+import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
+import { Link } from '#/esm/Link.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import { getPolymarketProfileBalance } from '#/providers/firefly/prediction/getPolymarketProfileBalance.js';
 import {
     captureOpinionProfileDetailClick,
     capturePolymarketProfileDetailClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PredictionProfileDataForUI } from '@/types/prediction.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PredictionProfileDataForUI } from '#/types/prediction.js';
 
 interface PredictionProfileOverviewProps {
     profile: PredictionProfileDataForUI;

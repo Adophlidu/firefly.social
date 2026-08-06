@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPerpsAccountBalance } from '@/components/Perps/formatPerpsAccountBalance.js';
+import { formatPerpsAccountBalance } from '#/components/Perps/formatPerpsAccountBalance.js';
 
 describe('formatPerpsAccountBalance', () => {
     it('rounds balances to two decimal places', () => {

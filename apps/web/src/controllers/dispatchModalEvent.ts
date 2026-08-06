@@ -1,9 +1,9 @@
 import { bom } from '@dimensiondev/utils';
 
-import { EVENT_MODAL } from '@/constants/event.js';
-import { activateAppModals } from '@/controllers/activateAppModals.js';
-import { activateWalletStack } from '@/controllers/activateWalletStack.js';
-import { logger } from '@/libs/Logger.js';
+import { EVENT_MODAL } from '#/constants/event.js';
+import { activateAppModals } from '#/controllers/activateAppModals.js';
+import { activateWalletStack } from '#/controllers/activateWalletStack.js';
+import { logger } from '#/libs/Logger.js';
 
 export interface ModalEvents {
     'compose-modal': {

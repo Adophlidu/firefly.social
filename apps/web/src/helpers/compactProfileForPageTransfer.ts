@@ -1,4 +1,4 @@
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 /** Whitelist: only listed fields survive. Add any new rendered field here, or it'll be
  *  missing from SSR (ProfileContextProvider refetches the full profile after hydration). */

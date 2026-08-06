@@ -1,4 +1,4 @@
-import type { BracketColumnId } from '@/helpers/prediction/category/bracket/types.js';
+import type { BracketColumnId } from '#/helpers/prediction/category/bracket/types.js';
 
 export const ROUND_SEQUENCE: BracketColumnId[] = ['r32', 'r16', 'qf', 'sf', 'final', 'champion'];
 

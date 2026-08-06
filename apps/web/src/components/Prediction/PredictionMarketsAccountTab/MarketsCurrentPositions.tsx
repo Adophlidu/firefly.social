@@ -8,19 +8,19 @@ import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { memo, useMemo, useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { formatPolymarketNumber } from '@/components/Polymarket/formatPolymarketNumber.js';
-import { getPredictionPositionList } from '@/components/Prediction/getPredictionPositionList.js';
+import { Loading } from '#/components/Loading.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
+import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
 import {
     type PolymarketWallet,
     WalletsFilter,
-} from '@/components/Prediction/PredictionMarketsAccountTab/WalletsFilter.js';
-import { PredictionPositionAction } from '@/components/Prediction/PredictionPositionAction.js';
-import { PredictionPositionItem } from '@/components/Prediction/PredictionPositionItem.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '@/types/prediction.js';
+} from '#/components/Prediction/PredictionMarketsAccountTab/WalletsFilter.js';
+import { PredictionPositionAction } from '#/components/Prediction/PredictionPositionAction.js';
+import { PredictionPositionItem } from '#/components/Prediction/PredictionPositionItem.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 
 interface Props {
     markets: BetsMarketDataForUI[];

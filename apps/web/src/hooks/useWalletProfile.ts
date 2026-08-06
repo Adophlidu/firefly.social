@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 import { isSameAddress } from '@dimensiondev/web3/utils';
 
-import { useWalletRelatedProfiles } from '@/hooks/useWalletRelatedProfiles.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
+import { useWalletRelatedProfiles } from '#/hooks/useWalletRelatedProfiles.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 export function useWalletProfile(address: string, enabled = true) {
     const query = useWalletRelatedProfiles(address, enabled);

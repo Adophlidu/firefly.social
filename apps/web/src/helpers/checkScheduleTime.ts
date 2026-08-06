@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 
-import { CreateScheduleError } from '@/constants/error.js';
+import { CreateScheduleError } from '#/constants/error.js';
 
 export function checkScheduleTime(scheduleTime: Date) {
     if (dayjs().add(7, 'day').isBefore(scheduleTime)) {

@@ -8,8 +8,8 @@ import { NetworkType, Source } from '@dimensiondev/enums';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
 
-import { isFollowCategory } from '@/helpers/isFollowCategory.js';
-import { resolveProfileSourceInURL } from '@/helpers/resolveSourceInUrl.js';
+import { isFollowCategory } from '#/helpers/isFollowCategory.js';
+import { resolveProfileSourceInURL } from '#/helpers/resolveSourceInUrl.js';
 
 function getDefaultProfileCategory(source: ProfilePageSource, handle?: string, isCurrentProfile = false) {
     if (source === Source.Wallet || source === Source.WalletMix) {

@@ -1,11 +1,11 @@
 import { parseUrl } from '@dimensiondev/utils';
 
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { PureLink } from '@/components/Posts/PureLink.js';
-import { isSelfReference } from '@/helpers/isLinkMatchingHost.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import type { OpenGraph } from '@/types/og.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { PureLink } from '#/components/Posts/PureLink.js';
+import { isSelfReference } from '#/helpers/isLinkMatchingHost.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import type { OpenGraph } from '#/types/og.js';
 
 interface EmbedProps {
     og: OpenGraph;

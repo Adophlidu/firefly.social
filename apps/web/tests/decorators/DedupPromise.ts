@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { DedupPromise } from '@/decorators/DedupPromise.js';
+import { DedupPromise } from '#/decorators/DedupPromise.js';
 
 // Without this mock, bom.window is undefined on the server and the decorator
 // becomes a no-op (returns the original descriptor), so none of the behaviour

@@ -1,7 +1,7 @@
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
-import type { WalletProfileInfo, WalletProfileInfoListResponse } from '@/providers/types/Firefly.js';
+import type { WalletProfileInfo, WalletProfileInfoListResponse } from '#/providers/types/Firefly.js';
 
 /**
  * Picks a wallet's social profile out of a `/v2/wallet/profileinfo/list` response. The response keys

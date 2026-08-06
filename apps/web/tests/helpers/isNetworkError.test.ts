@@ -1,7 +1,7 @@
 import { NetworkError } from '@dimensiondev/utils';
 import { describe, expect, test } from 'vitest';
 
-import { isNetworkError } from '@/helpers/isNetworkError.js';
+import { isNetworkError } from '#/helpers/isNetworkError.js';
 
 describe('isNetworkError', () => {
     test('matches the browser "Failed to fetch" TypeError verbatim', () => {

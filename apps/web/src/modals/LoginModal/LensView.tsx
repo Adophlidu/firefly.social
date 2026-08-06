@@ -17,38 +17,38 @@ import { memo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { CircleCheckboxIcon } from '@/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SignupEntry } from '@/components/Profile/SignupEntry.js';
-import { ProfileAvatar } from '@/components/ProfileAvatar.js';
-import { FireflyAlreadyBoundError } from '@/constants/error.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
+import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SignupEntry } from '#/components/Profile/SignupEntry.js';
+import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { FireflyAlreadyBoundError } from '#/constants/error.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useAbortController } from '@/hooks/useAbortController.js';
-import { useCanBindMoreAccount } from '@/hooks/useCanBindMoreAccount.js';
-import { logger } from '@/libs/Logger.js';
-import { createAccountForProfileId } from '@/providers/lens/createAccountForProfileId.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { getProfilesByAddress } from '@/providers/lens/getProfilesByAddress.js';
-import { lensClientHolder } from '@/providers/lens/LensClientHolder.js';
-import { reLoginLensCurrentAccountWithPrivy } from '@/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
-import { lensSessionHolder } from '@/providers/lens/SessionHolder.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { addAccount } from '@/services/account.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+} from '#/helpers/enqueueMessage.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useAbortController } from '#/hooks/useAbortController.js';
+import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
+import { logger } from '#/libs/Logger.js';
+import { createAccountForProfileId } from '#/providers/lens/createAccountForProfileId.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
+import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import { reLoginLensCurrentAccountWithPrivy } from '#/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { addAccount } from '#/services/account.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 export const LensViewBeforeLoad = () => {
     return {

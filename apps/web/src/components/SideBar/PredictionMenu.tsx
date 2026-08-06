@@ -6,11 +6,11 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { getEventSlugList } from '@/providers/firefly/prediction/getEventSlugList.js';
-import { POLYMARKET_FIREFLY_SLUG } from '@/providers/prediction/polymarket/constants.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
+import { POLYMARKET_FIREFLY_SLUG } from '#/providers/prediction/polymarket/constants.js';
 
 interface PredictionMenuProps {
     isSelected: boolean;

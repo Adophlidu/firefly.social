@@ -1,10 +1,10 @@
 import { Locale } from '@dimensiondev/enums';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
-import { LayoutBody } from '@/app/layout-body.js';
-import { AgentProvider } from '@/components/AgentProvider.js';
-import { NotFoundView } from '@/components/NotFoundView.js';
-import { setupLocaleFromParams } from '@/i18n/static.js';
+import { LayoutBody } from '#/app/layout-body.js';
+import { AgentProvider } from '#/components/AgentProvider.js';
+import { NotFoundView } from '#/components/NotFoundView.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
 
 // The root not-found boundary must not touch dynamic APIs (cookies/headers). In Next 16 a
 // dynamic API here forces every route in the app to render as ƒ Dynamic, silently disabling

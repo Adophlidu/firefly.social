@@ -3,15 +3,15 @@ import { SessionType, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 
-import { FetchError, FireflyUnauthorizedError } from '@/constants/error.js';
-import { EVENT_FIREFLY_SESSION_REFRESHED, EVENT_FIREFLY_SESSION_UNAUTHORIZED } from '@/constants/event.js';
-import { dispatchCustomEvent } from '@/helpers/dispatchCustomEvents.js';
-import type { NextFetchersOptions } from '@/helpers/fetch.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { SessionHolder } from '@/providers/base/SessionHolder.js';
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import { settings } from '@/settings/index.js';
+import { FetchError, FireflyUnauthorizedError } from '#/constants/error.js';
+import { EVENT_FIREFLY_SESSION_REFRESHED, EVENT_FIREFLY_SESSION_UNAUTHORIZED } from '#/constants/event.js';
+import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import type { NextFetchersOptions } from '#/helpers/fetch.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { SessionHolder } from '#/providers/base/SessionHolder.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { settings } from '#/settings/index.js';
 
 /** A 401 from the API — the only response a token refresh can recover from. */
 function isUnauthorizedResponse(error: unknown): boolean {

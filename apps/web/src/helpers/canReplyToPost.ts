@@ -2,12 +2,12 @@ import { RestrictionType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { isUndefined } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveChannelMembershipStatus } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Post, Profile, ProfileLike } from '@/providers/types/SocialMedia.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveChannelMembershipStatus } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Post, Profile, ProfileLike } from '#/providers/types/SocialMedia.js';
 
 function isSameProfileInStrict(profile: ProfileLike | null | undefined, otherProfile: ProfileLike | null | undefined) {
     if (!profile || !otherProfile) return false;

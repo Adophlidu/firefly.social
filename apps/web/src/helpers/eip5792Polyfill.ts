@@ -2,7 +2,7 @@ import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { isValidAddressEthereum as isAddress } from '@dimensiondev/web3/utils';
 import type { Address, Hex } from 'viem';
 
-import type { RequestArguments } from '@/types/ethereum.js';
+import type { RequestArguments } from '#/types/ethereum.js';
 
 interface Call {
     to?: Hex; // allow contract creation if omitted

@@ -1,8 +1,8 @@
 import { PostRuleUnsatisfiedReason } from '@lens-protocol/client';
 import { describe, expect, it } from 'vitest';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { resolveClubGateAddress } from '@/providers/lens/resolveClubGateAddress.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { resolveClubGateAddress } from '#/providers/lens/resolveClubGateAddress.js';
 
 const GROUP_ADDRESS = '0x1234567890123456789012345678901234567890';
 const RULE_ADDRESS = safeEvmAddress('0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');

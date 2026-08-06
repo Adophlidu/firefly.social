@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { TipMessage } from '@/components/DirectMessages/TipMessage.js';
+import { TipMessage } from '#/components/DirectMessages/TipMessage.js';
 
 const { useDmInteractiveActionMock } = vi.hoisted(() => ({ useDmInteractiveActionMock: vi.fn() }));
 

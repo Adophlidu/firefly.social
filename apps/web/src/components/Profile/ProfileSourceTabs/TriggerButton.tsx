@@ -6,20 +6,20 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type Ref, useLayoutEffect, useRef } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PROFILE_SOURCE_TABS_CONTAINER_ID } from '@/components/Profile/ProfileSourceTabs/constants.js';
-import { ProfileTriggerContent } from '@/components/Profile/ProfileSourceTabs/SourceIcon.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isMPCWallet } from '@/helpers/isMPCWallet.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { isProfilePageSource, isSocialSource } from '@/helpers/isSource.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { captureProfileAccountClickSimple } from '@/providers/telemetry/captureProfileAccountEvent.js';
-import { captureProfileChangeAccountClick } from '@/providers/telemetry/captureProfileActionEvent.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { Link } from '#/components/Link.js';
+import { PROFILE_SOURCE_TABS_CONTAINER_ID } from '#/components/Profile/ProfileSourceTabs/constants.js';
+import { ProfileTriggerContent } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isMPCWallet } from '#/helpers/isMPCWallet.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { captureProfileAccountClickSimple } from '#/providers/telemetry/captureProfileAccountEvent.js';
+import { captureProfileChangeAccountClick } from '#/providers/telemetry/captureProfileActionEvent.js';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function TriggerButton({
     profile,

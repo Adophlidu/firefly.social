@@ -7,8 +7,8 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { Link } from '@/esm/Link.js';
-import { resolveChannelUrl } from '@/helpers/resolveChannelUrl.js';
+import { Link } from '#/esm/Link.js';
+import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
 
 interface ChannelTabsProps {
     channelId: string;

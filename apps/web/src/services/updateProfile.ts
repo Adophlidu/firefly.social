@@ -4,19 +4,19 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { produce } from 'immer';
 import { pickBy } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { type Matcher, patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import { bskySocialMediaProvider } from '@/providers/bsky/SocialMedia.js';
-import { farcasterSocialMediaProvider } from '@/providers/farcaster/SocialMedia.js';
-import { lensSocialMediaProvider } from '@/providers/lens/SocialMedia.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
-import type { Profile, ProfileEditable, ProfileLike } from '@/providers/types/SocialMedia.js';
-import { useBskyProfileStore } from '@/store/useProfileStore/useBskyProfileStore.js';
-import { useFarcasterProfileStore } from '@/store/useProfileStore/useFarcasterProfileStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
-import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
+import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
+import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import type { Profile, ProfileEditable, ProfileLike } from '#/providers/types/SocialMedia.js';
+import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
+import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
 function setCurrentProfileInPosts(profile: ProfileLike, params: ProfileEditable) {
     if (!profile) return;

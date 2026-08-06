@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server.js';
 import { describe, expect, test } from 'vitest';
 
-import { handleCSP } from '@/proxy/handlers/cspHandler.js';
+import { handleCSP } from '#/proxy/handlers/cspHandler.js';
 
 describe('CSP handler', () => {
     test('allows the Orb Chat Supabase HTTP and WebSocket origins', () => {

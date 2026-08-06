@@ -1,10 +1,10 @@
 import { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 
-import { useToggleBookmarkMutation } from '@/hooks/useToggleBookmarkMutation.js';
-import { farcasterSocialMediaProvider } from '@/providers/farcaster/SocialMedia.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
+import { useToggleBookmarkMutation } from '#/hooks/useToggleBookmarkMutation.js';
+import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
 
 export function useToggleSnapshotBookmark() {
     return useToggleBookmarkMutation<SnapshotActivity>({

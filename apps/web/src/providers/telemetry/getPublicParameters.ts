@@ -1,10 +1,10 @@
 import { SessionType, Source } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { getSharerSessionId } from '@/helpers/sharerSession.js';
-import { useDeveloperSettingsState } from '@/store/useDeveloperSettingsStore.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { getSharerSessionId } from '#/helpers/sharerSession.js';
+import { useDeveloperSettingsState } from '#/store/useDeveloperSettingsStore.js';
 
 export function getPublicParameters(eventId: string, previousEventId: string | null) {
     const fireflySession = getSessionFromStorage(SessionType.Firefly);

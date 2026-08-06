@@ -5,9 +5,9 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { ReactNode } from 'react';
 
-import { createPageTitleSSR } from '@/helpers/createPageTitle.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 
 export function generateStaticParams() {
     return [

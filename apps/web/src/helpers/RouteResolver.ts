@@ -9,7 +9,7 @@ import type {
 import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 
 export class RouteResolver {
     static tx(chainId: number | string, hash: string, view?: TipsDetailViewType) {

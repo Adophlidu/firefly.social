@@ -4,13 +4,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     collectLiveSportsMarketAssetIds,
     resolveWsOutcomeDisplayPrice,
-} from '@/helpers/prediction/category/sportsMarketLivePrices.js';
+} from '#/helpers/prediction/category/sportsMarketLivePrices.js';
 import {
     type MarketMessage,
     type MarketPriceChangeData,
     MarketsWebSocketProvider,
-} from '@/providers/prediction/polymarket/MarketsWebSocketProvider.js';
-import type { PolymarketSportsEvent } from '@/providers/types/Firefly.js';
+} from '#/providers/prediction/polymarket/MarketsWebSocketProvider.js';
+import type { PolymarketSportsEvent } from '#/providers/types/Firefly.js';
 
 /** Cap UI refresh rate while WS may push many price_change events per second. */
 const LIVE_SPORTS_PRICE_THROTTLE_MS = 400;

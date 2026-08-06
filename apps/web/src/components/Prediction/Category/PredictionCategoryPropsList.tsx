@@ -7,30 +7,30 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo, useCallback } from 'react';
 
-import { BetItem } from '@/components/BetItem.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionPolymarketListItem } from '@/components/Prediction/PredictionPolymarketListItem.js';
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import type { PredictionCategoryPropsInitialData } from '@/helpers/buildPredictionCategoryPropsInitialData.js';
-import { formatPolymarketEventListData } from '@/helpers/formatPolymarketEventListData.js';
-import { FIFA_EXCLUDE_TAG_ID } from '@/helpers/prediction/category/isFifaCategoryContext.js';
+import { BetItem } from '#/components/BetItem.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import type { PredictionCategoryPropsInitialData } from '#/helpers/buildPredictionCategoryPropsInitialData.js';
+import { formatPolymarketEventListData } from '#/helpers/formatPolymarketEventListData.js';
+import { FIFA_EXCLUDE_TAG_ID } from '#/helpers/prediction/category/isFifaCategoryContext.js';
 import {
     getCategoryPropsTagSlug,
     getPropsListSlugParams,
-} from '@/helpers/prediction/category/parseCategoryRouteParams.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { shouldShowGamesPropsTabs } from '@/helpers/prediction/category/shouldShowGamesTab.js';
-import { usePolymarketListSportsPrices } from '@/hooks/prediction/usePolymarketListSportsPrices.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { useRefetchWhenReady } from '@/hooks/useRefetchWhenReady.js';
-import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
+} from '#/helpers/prediction/category/parseCategoryRouteParams.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { shouldShowGamesPropsTabs } from '#/helpers/prediction/category/shouldShowGamesTab.js';
+import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useRefetchWhenReady } from '#/hooks/useRefetchWhenReady.js';
+import { getEventList } from '#/providers/firefly/prediction/getEventList.js';
 import {
     GAMMA_EVENTS_PAGE_SIZE,
     getGammaEventsWithBookmarkStatus,
-} from '@/providers/firefly/prediction/getGammaEvents.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+} from '#/providers/firefly/prediction/getGammaEvents.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     context: CategorySlugContext;

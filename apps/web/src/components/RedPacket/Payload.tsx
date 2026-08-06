@@ -1,9 +1,9 @@
-import { AmountProgressText } from '@/components/RedPacket/AmountProgressText.js';
-import { AuthorText } from '@/components/RedPacket/AuthorText.js';
-import { MessageText } from '@/components/RedPacket/MessageText.js';
-import { PayloadContainer } from '@/components/RedPacket/PayloadContainer.js';
-import type { ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
-import { UsageType } from '@/types/rp.js';
+import { AmountProgressText } from '#/components/RedPacket/AmountProgressText.js';
+import { AuthorText } from '#/components/RedPacket/AuthorText.js';
+import { MessageText } from '#/components/RedPacket/MessageText.js';
+import { PayloadContainer } from '#/components/RedPacket/PayloadContainer.js';
+import type { ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
+import { UsageType } from '#/types/rp.js';
 
 interface PayloadProps {
     theme: ThemeGroupSettings;

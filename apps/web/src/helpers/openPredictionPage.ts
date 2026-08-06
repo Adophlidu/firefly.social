@@ -1,11 +1,11 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { type BetEventQuery, createBetEventPath } from '@/helpers/createBetEventPath.js';
-import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { type BetEventQuery, createBetEventPath } from '#/helpers/createBetEventPath.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export async function openPredictionPage(slug: string, options: BetEventQuery) {
     if (!useFireflyProfileStore.getState().currentProfileSession) {

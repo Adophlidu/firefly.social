@@ -6,18 +6,18 @@ import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { Empty } from '@/components/Search/Empty.js';
-import { SearchableProfileItem } from '@/components/Search/SearchableProfileItem.js';
-import { toFireflyPlatformId } from '@/helpers/isSameProfile.js';
-import { resolveFireflyPlatform } from '@/helpers/resolveFireflyPlatform.js';
-import { resolveSearchUrlType, SearchUrlKind } from '@/helpers/resolveSearchUrlType.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { logger } from '@/libs/Logger.js';
-import type { Profile as FireflyProfile } from '@/providers/types/Firefly.js';
-import { searchProfilesByKeyword } from '@/services/searchProfilesByKeyword.js';
-import { searchWalletAddress } from '@/services/searchWalletAddress.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Empty } from '#/components/Search/Empty.js';
+import { SearchableProfileItem } from '#/components/Search/SearchableProfileItem.js';
+import { toFireflyPlatformId } from '#/helpers/isSameProfile.js';
+import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
+import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { logger } from '#/libs/Logger.js';
+import type { Profile as FireflyProfile } from '#/providers/types/Firefly.js';
+import { searchProfilesByKeyword } from '#/services/searchProfilesByKeyword.js';
+import { searchWalletAddress } from '#/services/searchWalletAddress.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 const getSearchItemContent = ({ profile, related }: { profile: FireflyProfile; related: FireflyProfile[] }) => {
     return (

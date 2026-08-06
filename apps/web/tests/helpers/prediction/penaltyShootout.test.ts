@@ -5,7 +5,7 @@ import {
     getPenaltyDotVariant,
     getPenaltyScore,
     sanitizePenaltyKicks,
-} from '@/helpers/prediction/penaltyShootout.js';
+} from '#/helpers/prediction/penaltyShootout.js';
 
 describe('getPenaltyDotVariant', () => {
     it('maps each outcome to its dot variant', () => {

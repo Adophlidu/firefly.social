@@ -4,13 +4,13 @@ import { Trans } from '@lingui/react/macro';
 import { useCallback } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { CloseButton } from '@/components/IconButton.js';
-import { Image } from '@/components/Image.js';
-import { ProfileVerifyBadge } from '@/components/ProfileVerifyBadge/index.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { useFrameAuthor } from '@/hooks/frame/useFrameAuthor.js';
-import type { FrameViewerModalOpenProps } from '@/modals/FrameViewerModal/FrameViewerModalContent.js';
-import { MoreAction } from '@/modals/FrameViewerModal/FrameViewerMoreAction.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { Image } from '#/components/Image.js';
+import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { useFrameAuthor } from '#/hooks/frame/useFrameAuthor.js';
+import type { FrameViewerModalOpenProps } from '#/modals/FrameViewerModal/FrameViewerModalContent.js';
+import { MoreAction } from '#/modals/FrameViewerModal/FrameViewerMoreAction.js';
 
 interface FrameViewerModalHeaderProps {
     onClose?: () => void;

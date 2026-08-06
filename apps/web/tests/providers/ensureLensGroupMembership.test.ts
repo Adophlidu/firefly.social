@@ -1,13 +1,13 @@
 import { Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { HOME_CLUB, WORLDCUP_2026_GROUP, WORLDCUP_2026_GROUP_ADDRESS } from '@/constants/channel.js';
+import { HOME_CLUB, WORLDCUP_2026_GROUP, WORLDCUP_2026_GROUP_ADDRESS } from '#/constants/channel.js';
 import {
     ensureLensGroupMembership,
     resolveLensGroupAddressForSilentJoin,
-} from '@/providers/lens/ensureLensGroupMembership.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Channel, Profile } from '@/providers/types/SocialMedia.js';
+} from '#/providers/lens/ensureLensGroupMembership.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Channel, Profile } from '#/providers/types/SocialMedia.js';
 
 // Hoist the mocks so vi.mock factories (which are hoisted above imports) can
 // reference them without hitting the temporal-dead-zone.

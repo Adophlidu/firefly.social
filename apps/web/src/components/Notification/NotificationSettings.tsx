@@ -10,15 +10,15 @@ import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { Switch } from '@/components/Switch/index.js';
-import { TypeFilter } from '@/components/TypeFilter/index.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { useAsyncStatus } from '@/hooks/useAsyncStatus.js';
-import { getBskyNotificationSettings } from '@/providers/bsky/getBskyNotificationSettings.js';
-import { setBskyNotificationSettings } from '@/providers/bsky/setBskyNotificationSettings.js';
-import { farcasterSocialMediaProvider } from '@/providers/farcaster/SocialMedia.js';
-import { captureQualityFilterOffEvent } from '@/providers/telemetry/captureFilterTabEvent.js';
-import { useNotificationStateStore } from '@/store/useNotificationStore.js';
+import { Switch } from '#/components/Switch/index.js';
+import { TypeFilter } from '#/components/TypeFilter/index.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
+import { getBskyNotificationSettings } from '#/providers/bsky/getBskyNotificationSettings.js';
+import { setBskyNotificationSettings } from '#/providers/bsky/setBskyNotificationSettings.js';
+import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
+import { captureQualityFilterOffEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
+import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
 export function NotificationSettings({ source }: { source: NotificationSource }) {
     const { setTypes, setEnableQualityFilter, ...typesState } = useNotificationStateStore();

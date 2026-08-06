@@ -8,13 +8,13 @@
 import { Locale } from '@dimensiondev/enums';
 import type { I18n, Messages } from '@lingui/core';
 
-import { activateI18n, createI18nInstance, resolveLocale } from '@/i18n/core.js';
-import { messages as en } from '@/locales/en/messages.js';
-import { messages as es } from '@/locales/es/messages.js';
-import { messages as ja } from '@/locales/ja/messages.js';
-import { messages as ko } from '@/locales/ko/messages.js';
-import { messages as zhHans } from '@/locales/zh-Hans/messages.js';
-import { messages as zhHant } from '@/locales/zh-Hant/messages.js';
+import { activateI18n, createI18nInstance, resolveLocale } from '#/i18n/core.js';
+import { messages as en } from '#/locales/en/messages.js';
+import { messages as es } from '#/locales/es/messages.js';
+import { messages as ja } from '#/locales/ja/messages.js';
+import { messages as ko } from '#/locales/ko/messages.js';
+import { messages as zhHans } from '#/locales/zh-Hans/messages.js';
+import { messages as zhHant } from '#/locales/zh-Hant/messages.js';
 
 const messages: Record<Locale, Messages> = {
     [Locale.en]: en,

@@ -2,20 +2,20 @@ import type { LoginFallbackSource } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { FireflyAccountInfo } from '@/components/Profile/FireflyAccountInfo.js';
-import { ProfileContextProvider } from '@/components/Profile/ProfileContext.js';
-import { ProfileInfoCard } from '@/components/Profile/ProfileInfoCard.js';
-import { ProfileSourceTabs } from '@/components/Profile/ProfileSourceTabs/index.js';
-import { SuspendedAccountFallback } from '@/components/SuspendedAccountFallback.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { createProfileJsonLd, serializeJsonLd } from '@/helpers/createProfileJsonLd.js';
-import { isRequestedLoginSource } from '@/helpers/isRequestedLoginSource.js';
-import { isProfilePageSource } from '@/helpers/isSource.js';
-import { resolveSessionHolder } from '@/helpers/resolveSessionHolder.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
-import { getProfilePageData } from '@/providers/firefly/metadata/getProfilePageData.js';
-import type { FireflyIdentity, WalletProfile, WalletProfiles } from '@/providers/types/Firefly.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';
+import { ProfileContextProvider } from '#/components/Profile/ProfileContext.js';
+import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
+import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
+import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { createProfileJsonLd, serializeJsonLd } from '#/helpers/createProfileJsonLd.js';
+import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
+import { isProfilePageSource } from '#/helpers/isSource.js';
+import { resolveSessionHolder } from '#/helpers/resolveSessionHolder.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
+import { getProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
+import type { FireflyIdentity, WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
 export const revalidate = 300;
 

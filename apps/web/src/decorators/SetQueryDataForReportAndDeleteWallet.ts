@@ -1,10 +1,10 @@
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import { produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { FireflyWallet } from '@/providers/firefly/Wallet.js';
-import type { FireflyWalletConnection } from '@/providers/types/Firefly.js';
-import type { ClassType } from '@/types/utility.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { FireflyWallet } from '#/providers/firefly/Wallet.js';
+import type { FireflyWalletConnection } from '#/providers/types/Firefly.js';
+import type { ClassType } from '#/types/utility.js';
 
 const METHODS_BE_OVERRIDDEN_FOR_REPORT = ['reportAndDeleteWallet'] as const;
 

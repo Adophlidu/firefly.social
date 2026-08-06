@@ -4,15 +4,15 @@ import YesIcon from '@dimensiondev/assets/green-yes.svg';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { ComposeContent } from '@/components/Compose/ComposeContent.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { ProfileAvatar } from '@/components/ProfileAvatar.js';
-import { isEmptyPost } from '@/helpers/isEmptyPost.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { useCurrentAvailableProfile } from '@/hooks/useCurrentProfile.js';
-import { useSetEditorContent } from '@/hooks/useSetEditorContent.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { ComposeContent } from '#/components/Compose/ComposeContent.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { isEmptyPost } from '#/helpers/isEmptyPost.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useCurrentAvailableProfile } from '#/hooks/useCurrentProfile.js';
+import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface ComposeThreadContentProps {}
 

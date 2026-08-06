@@ -2,11 +2,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { getSessionFromStorageBySource } from '@/helpers/getSessionFromStorage.js';
-import { type Matcher, patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import type { Channel, Provider } from '@/providers/types/SocialMedia.js';
-import type { ClassType } from '@/types/utility.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
+import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import type { Channel, Provider } from '#/providers/types/SocialMedia.js';
+import type { ClassType } from '#/types/utility.js';
 
 function setBlockStatus(source: SocialSource, channelId: string, status: boolean) {
     const matcher: Matcher = (post) => post?.channel?.id === channelId;

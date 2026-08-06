@@ -1,8 +1,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 
-import { useAllConnections } from '@/hooks/useAllConnections.js';
-import { useProfileStoreAll } from '@/hooks/useProfileStore.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
 
 const maxAccountCountPeerSource: Record<SocialSource, number> = {
     [Source.Farcaster]: 3,

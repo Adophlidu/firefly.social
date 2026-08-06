@@ -1,7 +1,7 @@
 import type { SVGAttributes } from 'react';
 
-import { measureChars } from '@/helpers/chars.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
+import { measureChars } from '#/helpers/chars.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
 
 interface Props extends SVGAttributes<SVGElement> {}
 

@@ -37,6 +37,6 @@
         "wrangler": "^4.45.4"
     },
     "peerDependencies": {
-        "typescript": ">=5.0.0"
+        "typescript": "*"
     }
 }

@@ -1,4 +1,4 @@
-import { fetch, type NextFetchersOptions } from '@/helpers/fetch.js';
+import { fetch, type NextFetchersOptions } from '#/helpers/fetch.js';
 
 export async function fetchJson<T = unknown>(
     input: RequestInfo | URL,

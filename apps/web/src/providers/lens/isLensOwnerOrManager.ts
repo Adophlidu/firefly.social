@@ -2,11 +2,11 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { ManagedAccountsVisibility, PageSize } from '@lens-protocol/client';
 import { fetchAccountsAvailable } from '@lens-protocol/client/actions';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { getLensProfileOwner } from '@/providers/lens/getLensProfileOwner.js';
-import { lensClientHolder } from '@/providers/lens/LensClientHolder.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { getLensProfileOwner } from '#/providers/lens/getLensProfileOwner.js';
+import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export async function isLensOwnerOrManager(
     address: string,

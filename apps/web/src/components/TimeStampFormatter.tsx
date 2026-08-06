@@ -1,8 +1,8 @@
 'use client';
 
-import { getTwitterFormat } from '@/helpers/formatTimestamp.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { useMounted } from '@/hooks/useMounted.js';
+import { getTwitterFormat } from '#/helpers/formatTimestamp.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useMounted } from '#/hooks/useMounted.js';
 
 export function TimestampFormatter({ time }: { time: string | number | Date | undefined }) {
     const isMounted = useMounted();

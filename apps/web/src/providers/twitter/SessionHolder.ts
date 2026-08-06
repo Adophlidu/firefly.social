@@ -3,11 +3,11 @@ import { bom } from '@dimensiondev/utils';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import type { NextFetchersOptions } from '@/helpers/fetch.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { SessionHolder } from '@/providers/base/SessionHolder.js';
-import { TwitterAuthProvider } from '@/providers/twitter/Auth.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
+import type { NextFetchersOptions } from '#/helpers/fetch.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { SessionHolder } from '#/providers/base/SessionHolder.js';
+import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
 
 class TwitterSessionHolder extends SessionHolder<TwitterSession> {
     override async fetch<T>(

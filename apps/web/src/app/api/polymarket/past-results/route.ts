@@ -3,11 +3,11 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import z from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { POLYMARKET_API_DOMAIN } from '@/providers/prediction/polymarket/constants.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { POLYMARKET_API_DOMAIN } from '#/providers/prediction/polymarket/constants.js';
 
 export const runtime = 'edge';
 

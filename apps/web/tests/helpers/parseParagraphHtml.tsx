@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseParagraphHtml } from '@/helpers/parseParagraphHtml.js';
+import { parseParagraphHtml } from '#/helpers/parseParagraphHtml.js';
 
 describe('parseParagraphHtml', () => {
     it('should return undefined when htmlString is empty', () => {

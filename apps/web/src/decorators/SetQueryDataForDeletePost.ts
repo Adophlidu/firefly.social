@@ -1,8 +1,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 
-import { deletePostFromQueryData } from '@/helpers/deletePostFromQueryData.js';
-import type { Provider } from '@/providers/types/SocialMedia.js';
-import type { ClassType } from '@/types/utility.js';
+import { deletePostFromQueryData } from '#/helpers/deletePostFromQueryData.js';
+import type { Provider } from '#/providers/types/SocialMedia.js';
+import type { ClassType } from '#/types/utility.js';
 
 export function SetQueryDataForDeletePost(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {

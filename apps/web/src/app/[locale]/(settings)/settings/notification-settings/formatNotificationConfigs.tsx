@@ -9,7 +9,7 @@ import {
     type NotificationConfigsResponse,
     NotificationPlatform,
     NotificationPushType,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 type NotificationData = Required<NotificationConfigsResponse>['data'];
 type ConfigItem = NotificationData['list'][number]['list'][number];

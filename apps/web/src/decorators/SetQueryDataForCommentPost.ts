@@ -1,9 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
-import { patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import type { Post, Provider } from '@/providers/types/SocialMedia.js';
-import type { ClassType } from '@/types/utility.js';
+import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import type { Post, Provider } from '#/providers/types/SocialMedia.js';
+import type { ClassType } from '#/types/utility.js';
 
 function commentPost(source: SocialSource, postId: string) {
     patchPostQueryData(source, postId, (draft) => {

@@ -2,10 +2,10 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
-import { getCurrentSourceFromUrl } from '@/helpers/getCurrentSourceFromUrl.js';
-import type { FireflyIdentity, WalletProfile } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import { getCurrentSourceFromUrl } from '#/helpers/getCurrentSourceFromUrl.js';
+import type { FireflyIdentity, WalletProfile } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface FireflyIdentityState {
     identity: FireflyIdentity;

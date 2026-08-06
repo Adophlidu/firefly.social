@@ -1,4 +1,4 @@
-import { DEFAULT_SERVICE_URL } from '@/constants/bsky.js';
+import { DEFAULT_SERVICE_URL } from '#/constants/bsky.js';
 
 function createBskyFullHandle(name: string, domain: string): string {
     const parsedName = (name || '').replace(/[.]+$/, '');

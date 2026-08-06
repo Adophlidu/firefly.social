@@ -1,6 +1,6 @@
 import { isZero } from '@dimensiondev/web3/numbers';
 
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 const calculateRatio = (market: BetsMarketDataForUI): number => {
     const prices = market.outcomes.map((outcome) => outcome.price ?? '0');

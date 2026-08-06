@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest';
 
-import { buildFireflyLensSessionFromResponse } from '@/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
-import { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import type { LensAccountV2StatusResponse } from '@/providers/types/Firefly.js';
+import { buildFireflyLensSessionFromResponse } from '#/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
+import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import type { LensAccountV2StatusResponse } from '#/providers/types/Firefly.js';
 
 const baseRecord: LensAccountV2StatusResponse = {
     id: '1',

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Comeback } from '@/components/Comeback.js';
+import { Comeback } from '#/components/Comeback.js';
 
 interface PredictionProfilePageHeaderProps {
     pageTitle?: ReactNode;

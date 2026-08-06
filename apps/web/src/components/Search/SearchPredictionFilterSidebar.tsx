@@ -9,17 +9,17 @@ import { memo, type PropsWithChildren } from 'react';
 import {
     type SearchPredictionContentPagedData,
     useSearchPredictionContent,
-} from '@/app/[locale]/(normal)/search/[...slug]/pages/useSearchPredictionContent.js';
-import { CircleCheckboxIcon } from '@/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { SEARCH_PREDICTION_EVENT_STATUS_OPTIONS } from '@/components/Search/SearchPredictionEventStatusTabs.js';
-import type { PredictionSearchTag } from '@/providers/firefly/prediction/searchPrediction.js';
-import { capturePolymarketSearchTopicClick } from '@/providers/telemetry/capturePolymarketEvent.js';
+} from '#/app/[locale]/(normal)/search/[...slug]/pages/useSearchPredictionContent.js';
+import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { SEARCH_PREDICTION_EVENT_STATUS_OPTIONS } from '#/components/Search/SearchPredictionEventStatusTabs.js';
+import type { PredictionSearchTag } from '#/providers/firefly/prediction/searchPrediction.js';
+import { capturePolymarketSearchTopicClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import {
     type SearchPredictionEventStatus,
     useSearchPredictionEventStatus,
-} from '@/store/useSearchPredictionFilterStore.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+} from '#/store/useSearchPredictionFilterStore.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 const TopicPill = memo(function TopicPill({ topic, onClick }: { topic: PredictionSearchTag; onClick: () => void }) {
     return (

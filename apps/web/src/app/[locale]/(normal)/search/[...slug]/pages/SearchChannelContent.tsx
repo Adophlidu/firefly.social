@@ -6,15 +6,15 @@ import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 
-import { ChannelInList } from '@/components/ChannelInList.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { Empty } from '@/components/Search/Empty.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+import { ChannelInList } from '#/components/ChannelInList.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Empty } from '#/components/Search/Empty.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 const getSearchItemContent = (channel: Channel, index: number, listKey: string) => {
     return (

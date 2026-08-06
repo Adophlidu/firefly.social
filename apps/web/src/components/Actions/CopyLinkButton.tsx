@@ -5,9 +5,9 @@ import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
 
 interface CopyLinkButtonProps extends Omit<HTMLProps<HTMLButtonElement>, 'onClick'> {
     /** Resolves the link to copy — called (and awaited) only when this button is clicked. */

@@ -1,6 +1,6 @@
-import { isAllowedPrefixSlug } from '@/helpers/prediction/polymarket/eventSeriesPills/allowedPrefixes.js';
-import { isFutureOpenEvent } from '@/helpers/prediction/polymarket/eventSeriesPills/filterAndSortSeriesEvents.js';
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { isAllowedPrefixSlug } from '#/helpers/prediction/polymarket/eventSeriesPills/allowedPrefixes.js';
+import { isFutureOpenEvent } from '#/helpers/prediction/polymarket/eventSeriesPills/filterAndSortSeriesEvents.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 /**
  * Polymarket `ep` — slugs considered "live" (first open event with endDate > serverNow).

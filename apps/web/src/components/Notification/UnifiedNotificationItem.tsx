@@ -9,22 +9,22 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo, useCallback, useMemo } from 'react';
 
-import { ActivityCellSnapshotAction } from '@/components/ActivityCell/Snapshot/ActivityCellSnapshotAction.js';
-import { ArticleBody } from '@/components/Article/ArticleBody.js';
-import { Avatar } from '@/components/Avatar.js';
-import { PredictionActivityBody } from '@/components/Prediction/PredictionActivityBody.js';
-import { SnapshotBody } from '@/components/Snapshot/SnapshotBody.js';
-import { SnapshotFallbackContent } from '@/components/Snapshot/SnapshotFallbackContent.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
-import { useRouter } from '@/esm/navigation.js';
-import { formatArticleFromNotification } from '@/helpers/formatArticleFromNotification.js';
-import { formatPolymarketFromFirefly } from '@/helpers/formatPolymarketFromFirefly.js';
-import { formatSnapshotChoice } from '@/helpers/formatSnapshotChoice.js';
-import { formatSnapshotActivityFromNotification } from '@/helpers/formatSnapshotFromNotification.js';
-import { getArticleUrl } from '@/helpers/getArticleUrl.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
-import type { UnifiedNotification } from '@/providers/types/Firefly.js';
+import { ActivityCellSnapshotAction } from '#/components/ActivityCell/Snapshot/ActivityCellSnapshotAction.js';
+import { ArticleBody } from '#/components/Article/ArticleBody.js';
+import { Avatar } from '#/components/Avatar.js';
+import { PredictionActivityBody } from '#/components/Prediction/PredictionActivityBody.js';
+import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
+import { SnapshotFallbackContent } from '#/components/Snapshot/SnapshotFallbackContent.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
+import { useRouter } from '#/esm/navigation.js';
+import { formatArticleFromNotification } from '#/helpers/formatArticleFromNotification.js';
+import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
+import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';
+import { formatSnapshotActivityFromNotification } from '#/helpers/formatSnapshotFromNotification.js';
+import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
+import type { UnifiedNotification } from '#/providers/types/Firefly.js';
 
 interface UnifiedNotificationItemProps {
     notification: UnifiedNotification;

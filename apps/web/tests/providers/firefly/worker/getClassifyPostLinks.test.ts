@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getClassifyPostLinks } from '@/providers/firefly/worker/getClassifyPostLinks.js';
+import { getClassifyPostLinks } from '#/providers/firefly/worker/getClassifyPostLinks.js';
 
 const { ogGet } = vi.hoisted(() => ({ ogGet: vi.fn() }));
 

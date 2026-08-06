@@ -2,11 +2,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, runInSafeAsync, UnreachableError } from '@dimensiondev/utils';
 
-import { getPostEventParameters, getSelfPostEventParameters } from '@/providers/telemetry/getPostEventParameters.js';
-import { getWalletEventParameters } from '@/providers/telemetry/getWalletEventParameters.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { getPostEventParameters, getSelfPostEventParameters } from '#/providers/telemetry/getPostEventParameters.js';
+import { getWalletEventParameters } from '#/providers/telemetry/getWalletEventParameters.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 type PostActionType =
     | 'like'

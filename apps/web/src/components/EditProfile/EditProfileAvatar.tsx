@@ -3,7 +3,7 @@ import { FIREFLY_STAMP_URL } from '@dimensiondev/constants/static';
 import { useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
-import { Avatar } from '@/components/Avatar.js';
+import { Avatar } from '#/components/Avatar.js';
 
 export function EditProfileAvatar({ pfp, name, size = 108 }: { pfp: string; name: string; size?: number }) {
     const { control } = useFormContext();

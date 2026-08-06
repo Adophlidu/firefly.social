@@ -2,8 +2,8 @@
 
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
 
 interface WalletEnsNameProps {
     address: string;

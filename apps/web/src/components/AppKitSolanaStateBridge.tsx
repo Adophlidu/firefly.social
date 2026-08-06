@@ -5,7 +5,7 @@ import type { Provider } from '@reown/appkit-adapter-solana';
 import { useAppKitConnection } from '@reown/appkit-adapter-solana/react';
 import { useEffect } from 'react';
 
-import { useAppKitSolanaStore } from '@/store/useAppKitSolanaStore.js';
+import { useAppKitSolanaStore } from '#/store/useAppKitSolanaStore.js';
 
 /**
  * Bridges the AppKit Solana react-hook state into `useAppKitSolanaStore`.

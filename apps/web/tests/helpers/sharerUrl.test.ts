@@ -6,7 +6,7 @@ import {
     getSharerParam,
     isFireflyOwnedUrl,
     removeSharerParam,
-} from '@/helpers/sharerUrl.js';
+} from '#/helpers/sharerUrl.js';
 
 describe('isFireflyOwnedUrl', () => {
     it('recognizes Firefly-owned domains with or without protocol', () => {

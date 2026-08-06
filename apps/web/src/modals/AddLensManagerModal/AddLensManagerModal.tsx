@@ -1,16 +1,16 @@
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { AddLensManagerModalOpenProps, AddLensManagerModalRefType } from '@/modals/AddLensManagerModal/refs.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { AddLensManagerModalOpenProps, AddLensManagerModalRefType } from '#/modals/AddLensManagerModal/refs.js';
 
 const AddLensManagerModalContent = dynamic(
     () =>
-        import('@/modals/AddLensManagerModal/AddLensManagerModalContent.js').then((m) => m.AddLensManagerModalContent),
+        import('#/modals/AddLensManagerModal/AddLensManagerModalContent.js').then((m) => m.AddLensManagerModalContent),
     {
         ssr: false,
         loading: () => <Loading minHeight={144.5} />,

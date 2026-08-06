@@ -2,12 +2,12 @@ import { web3 } from '@coral-xyz/anchor';
 import { solana } from '@dimensiondev/web3/chains';
 import { useAsyncFn } from 'react-use';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { type ChainContextOverrides, useChainContext } from '@/hooks/useChainContext.js';
-import { getTokenAccountByMint } from '@/providers/solana/getTokenAccountByMint.js';
-import { getRedPacket } from '@/providers/solana/red-packet/getRedPacket.js';
-import { refundNativeToken } from '@/providers/solana/red-packet/refundNativeToken.js';
-import { refundSplToken } from '@/providers/solana/red-packet/refundSplToken.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';
+import { getTokenAccountByMint } from '#/providers/solana/getTokenAccountByMint.js';
+import { getRedPacket } from '#/providers/solana/red-packet/getRedPacket.js';
+import { refundNativeToken } from '#/providers/solana/red-packet/refundNativeToken.js';
+import { refundSplToken } from '#/providers/solana/red-packet/refundSplToken.js';
 
 export function useRefundSolanaCallback(rpid?: string, overrides?: ChainContextOverrides) {
     const { account } = useChainContext(overrides);

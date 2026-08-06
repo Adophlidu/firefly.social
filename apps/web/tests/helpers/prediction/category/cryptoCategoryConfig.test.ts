@@ -13,7 +13,7 @@ import {
     getCryptoPeriod,
     getCryptoSecondaryCategory,
     resolveCryptoCategoryTitle,
-} from '@/helpers/prediction/category/cryptoCategoryConfig.js';
+} from '#/helpers/prediction/category/cryptoCategoryConfig.js';
 
 describe('cryptoCategoryConfig', () => {
     describe('CRYPTO_SECONDARY_CATEGORIES', () => {

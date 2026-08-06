@@ -5,28 +5,28 @@ import { t } from '@lingui/core/macro';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { SuperfortuneModal } from '@/components/Prediction/Superfortune/SuperfortuneModal.js';
-import { SuperfortuneSpinningIcon } from '@/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { downloadImage } from '@/helpers/downloadImage.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { fetchImageAsPNG } from '@/helpers/fetchImageAsPNG.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { SuperfortuneModal } from '#/components/Prediction/Superfortune/SuperfortuneModal.js';
+import { SuperfortuneSpinningIcon } from '#/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { downloadImage } from '#/helpers/downloadImage.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
 import {
     getSuperfortuneDetailUrl,
     getSuperfortuneGameUrl,
     getSuperfortuneShareImageDownloadUrl,
     getSuperfortuneShareImageUrl,
     resolveSuperfortuneLang,
-} from '@/helpers/prediction/superfortune.js';
-import { createLocalMediaObject } from '@/helpers/resolveMediaObjectUrl.js';
-import { useCurrentFireflyAccountUID } from '@/hooks/useCurrentFireflyAccountUID.js';
+} from '#/helpers/prediction/superfortune.js';
+import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import {
     captureBetsSuperfortuneClickEvent,
     captureBetsSuperfortuneDownloadEvent,
     captureBetsSuperfortuneJumpEvent,
     captureBetsSuperfortuneShareEvent,
-} from '@/providers/telemetry/captureClickEvent.js';
+} from '#/providers/telemetry/captureClickEvent.js';
 
 interface SuperfortuneEntryProps {
     /** The match slug, used verbatim as the card `match_key` (e.g. `fifwc-ecu-ger-2026-06-25`). */

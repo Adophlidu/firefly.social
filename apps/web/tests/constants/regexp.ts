@@ -1,7 +1,7 @@
 import { first } from 'lodash-es';
 import { describe, expect, it } from 'vitest';
 
-import { LINK_MARK_RE } from '@/constants/linkRegExp.js';
+import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
 import {
     BSKY_MENTION_REGEX,
     CHANNEL_REGEX,
@@ -11,7 +11,7 @@ import {
     SYMBOL_REGEX,
     URL_INPUT_REGEX,
     URL_REGEX,
-} from '@/constants/regexp.js';
+} from '#/constants/regexp.js';
 
 function matchUrl(regExp: RegExp) {
     return () => {
@@ -19,11 +19,11 @@ function matchUrl(regExp: RegExp) {
             [
                 `
                     I almost never re-read any of my own writing
-    
+
                     But there's one exception: this "Part Time Degen" essay
-            
+
                     TLDR I tried to capture all my pain, seethe, mistakes & cope from the last crypto cycle in one spot
-            
+
                     Check it out 👇 https://benroy.beehiiv.com/p/parttime-degen-notes-speculation-crypto-markets-20192022
                 `,
                 'https://benroy.beehiiv.com/p/parttime-degen-notes-speculation-crypto-markets-20192022',
@@ -119,9 +119,9 @@ function matchCorrectUrl(regExp: RegExp) {
                     I almost never re-read any of my own writing
 
                     But there's one exception: this "Part Time Degen" essay
-            
+
                     TLDR I tried to capture all my pain, seethe, mistakes & cope from the last crypto cycle in one spot
-            
+
                     Check it out 👇 https://benroy.beehiiv.com/p/parttime-degen-notes-speculation-crypto-markets-20192022 some text after link
                 `,
                 'https://benroy.beehiiv.com/p/parttime-degen-notes-speculation-crypto-markets-20192022',
@@ -137,7 +137,7 @@ function matchCorrectUrl(regExp: RegExp) {
                     }
                     app.twitscription.xyz/tokens?v=2&mint=𝐅
                     🌔🍰📂😇🚑
-                    https://frames.twitscription.xyz                
+                    https://frames.twitscription.xyz
                 `,
                 'app.twitscription.xyz/tokens?v=2&mint=𝐅',
             ],
@@ -146,12 +146,12 @@ function matchCorrectUrl(regExp: RegExp) {
                 'https://github.com/ethereum/go-ethereum/releases/tag/v1.13.14',
             ],
             [
-                `jesse just called this the most consequential consumer web3 product in last five years. 
+                `jesse just called this the most consequential consumer web3 product in last five years.
 
                 "- fully non-custodial
                 - fully open source (http://github.com/coinbase/smart-wallet)
                 - supporting best-in-class standards (e.g. 4337)"
-                
+
                 thank u @wilsoncusack`,
                 'http://github.com/coinbase/smart-wallet',
             ],

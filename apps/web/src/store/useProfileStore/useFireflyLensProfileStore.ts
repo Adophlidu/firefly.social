@@ -3,13 +3,13 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils';
 
-import { createSelectors } from '@/helpers/createSelector.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { fireflyLensSessionHolder } from '@/providers/firefly-lens/SessionHolder.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { ensureFireflyLensSessionInStore } from '@/services/ensureFireflyLensSessionInStore.js';
-import { createProfileState, customSelectors } from '@/store/useProfileStore/createProfileState.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { fireflyLensSessionHolder } from '#/providers/firefly-lens/SessionHolder.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { ensureFireflyLensSessionInStore } from '#/services/ensureFireflyLensSessionInStore.js';
+import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
 
 const state = createProfileState(
     {

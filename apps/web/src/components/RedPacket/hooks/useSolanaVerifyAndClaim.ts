@@ -6,17 +6,17 @@ import { isZeroAddressSolana } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { useClaimStrategyStatus } from '@/components/RedPacket/hooks/useClaimStrategyStatus.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { enqueueErrorMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { formatBalance } from '@/helpers/formatBalance.js';
-import { usePrivyAppkitAccountByNetwork } from '@/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
-import { signClaimMessage } from '@/providers/ethereum/signClaimMessage.js';
-import { claimWithNativeToken } from '@/providers/solana/red-packet/claimWithNativeToken.js';
-import { claimWithSplToken } from '@/providers/solana/red-packet/claimWithSplToken.js';
-import { getClaimedRecord } from '@/providers/solana/red-packet/getClaimedRecord.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import { useClaimStrategyStatus } from '#/components/RedPacket/hooks/useClaimStrategyStatus.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { enqueueErrorMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { formatBalance } from '#/helpers/formatBalance.js';
+import { usePrivyAppkitAccountByNetwork } from '#/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
+import { signClaimMessage } from '#/providers/ethereum/signClaimMessage.js';
+import { claimWithNativeToken } from '#/providers/solana/red-packet/claimWithNativeToken.js';
+import { claimWithSplToken } from '#/providers/solana/red-packet/claimWithSplToken.js';
+import { getClaimedRecord } from '#/providers/solana/red-packet/getClaimedRecord.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 export function useSolanaVerifyAndClaim(payload: RedPacketJSONPayload, source: SocialSource, enabled = true) {
     const isNativeToken = isZeroAddressSolana(payload.token?.address);

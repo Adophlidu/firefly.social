@@ -8,9 +8,9 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils';
 
-import { getBlockedRelations } from '@/providers/firefly/endpoint/getBlockedRelations.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { getProfilesByIds } from '@/services/getProfilesByIds.js';
+import { getBlockedRelations } from '#/providers/firefly/endpoint/getBlockedRelations.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { getProfilesByIds } from '#/services/getProfilesByIds.js';
 
 export async function getBlockedProfiles(
     indicator?: PageIndicator,

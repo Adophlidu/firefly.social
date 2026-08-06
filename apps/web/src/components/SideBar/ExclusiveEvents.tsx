@@ -5,7 +5,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type MutableRefObject, useCallback, useEffect, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
 
 interface ExclusiveEventsProps {
     isSelected: boolean;

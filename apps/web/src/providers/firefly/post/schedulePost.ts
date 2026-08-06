@@ -1,9 +1,9 @@
 import dayjs from 'dayjs';
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { PostMediaType, Response, SchedulePostPayload } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { PostMediaType, Response, SchedulePostPayload } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function schedulePost(
     scheduleTime: Date,

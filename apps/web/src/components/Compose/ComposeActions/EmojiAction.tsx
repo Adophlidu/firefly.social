@@ -7,20 +7,20 @@ import type { Theme } from 'emoji-picker-react';
 import { $getRoot, $getSelection } from 'lexical';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { EmojiPickerPlaceholder } from '@/components/Compose/ComposeActions/EmojiPickerPlaceholder.js';
-import { Popover as PopoverModal } from '@/components/Popover.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { Tippy } from '@/esm/Tippy.js';
-import { writeChars } from '@/helpers/chars.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useStateStable } from '@/hooks/useStateStable.js';
-import { captureEmojiClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { EmojiPickerPlaceholder } from '#/components/Compose/ComposeActions/EmojiPickerPlaceholder.js';
+import { Popover as PopoverModal } from '#/components/Popover.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { Tippy } from '#/esm/Tippy.js';
+import { writeChars } from '#/helpers/chars.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useStateStable } from '#/hooks/useStateStable.js';
+import { captureEmojiClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
-const DynamicEmojiPicker = dynamic(() => import('@/esm/EmojiPicker.js').then((m) => m.EmojiPicker), {
+const DynamicEmojiPicker = dynamic(() => import('#/esm/EmojiPicker.js').then((m) => m.EmojiPicker), {
     ssr: false,
     loading: () => <EmojiPickerPlaceholder />,
 });

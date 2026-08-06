@@ -2,7 +2,7 @@ import type { PageIndicator } from '@dimensiondev/utils';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { addDays, startOfDay } from 'date-fns';
 
-import { getEventList } from '@/providers/calendar/getEventList.js';
+import { getEventList } from '#/providers/calendar/getEventList.js';
 
 export function useLumaEvents(date: Date) {
     const startTime = startOfDay(date).getTime();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPolymarketEvent } from '@/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent, PolymarketMarket } from '@/providers/prediction/polymarket/type.js';
+import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
+import type { PolymarketEvent, PolymarketMarket } from '#/providers/prediction/polymarket/type.js';
 
 /** Minimal active binary (Yes/No) sub-market; only `id`/`description` vary between siblings. */
 function buildMarket(id: string, description: string): PolymarketMarket {

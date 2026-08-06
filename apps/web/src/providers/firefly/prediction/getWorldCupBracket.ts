@@ -1,11 +1,11 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { normalizeFifaBracketDto } from '@/helpers/prediction/category/bracket/normalizeFifaBracketDto.js';
-import type { FifaBracketData } from '@/helpers/prediction/category/bracket/types.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import type { FifaBracketDataDto, Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { normalizeFifaBracketDto } from '#/helpers/prediction/category/bracket/normalizeFifaBracketDto.js';
+import type { FifaBracketData } from '#/helpers/prediction/category/bracket/types.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import type { FifaBracketDataDto, Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /**
  * Single data-source seam for the FIFWC bracket: backend Firefly endpoint → snake_case DTO

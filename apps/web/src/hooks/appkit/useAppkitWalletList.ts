@@ -6,8 +6,8 @@ import {
 } from '@reown/appkit-controllers';
 import { useEffect, useMemo, useState } from 'react';
 
-import { walletConnectId } from '@/constants/reown.js';
-import { ConnectorUtil } from '@/libs/appkit/ConnectorUtil.js';
+import { walletConnectId } from '#/constants/reown.js';
+import { ConnectorUtil } from '#/libs/appkit/ConnectorUtil.js';
 
 export interface AppkitConnectorItem {
     kind: 'connector';

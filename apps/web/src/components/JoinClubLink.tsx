@@ -4,8 +4,8 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { useJoinClub } from '@/hooks/useJoinClub.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { useJoinClub } from '#/hooks/useJoinClub.js';
 
 interface JoinClubLinkProps {
     clubAddress?: string;

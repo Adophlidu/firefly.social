@@ -1,9 +1,9 @@
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Report a post

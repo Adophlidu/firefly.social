@@ -1,9 +1,9 @@
 import { EnsNameSource } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { resolveAddressFromProfile } from '@/helpers/resolveAddressFromProfile.js';
-import { searchIdentity } from '@/providers/firefly/endpoint/searchIdentity.js';
-import { lookup } from '@/services/ens.js';
+import { resolveAddressFromProfile } from '#/helpers/resolveAddressFromProfile.js';
+import { searchIdentity } from '#/providers/firefly/endpoint/searchIdentity.js';
+import { lookup } from '#/services/ens.js';
 
 async function searchAddressByEnsName(ensName: string, nameSource: EnsNameSource) {
     const identitiesData = await searchIdentity(ensName, { web3Platforms: [nameSource] });

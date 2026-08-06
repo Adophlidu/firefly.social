@@ -2,8 +2,8 @@ import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import type { SessionClient } from '@lens-protocol/client';
 
-import { ensureLensResultSync } from '@/providers/lens/ensureLensResultSync.js';
-import { LensSession } from '@/providers/lens/Session.js';
+import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
+import { LensSession } from '#/providers/lens/Session.js';
 
 export function createLensSession(profileId: string, sessionClient: SessionClient) {
     const now = Date.now();

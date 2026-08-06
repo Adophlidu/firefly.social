@@ -1,5 +1,5 @@
-import type { PolymarketSharePositionStatus } from '@/helpers/polymarketShareImage.js';
-import type { PredictionPositionDataForUI } from '@/types/prediction.js';
+import type { PolymarketSharePositionStatus } from '#/helpers/polymarketShareImage.js';
+import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 export interface PositionShareMetrics {
     status: PolymarketSharePositionStatus;

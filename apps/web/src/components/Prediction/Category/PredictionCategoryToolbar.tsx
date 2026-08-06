@@ -3,7 +3,7 @@
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { PredictionCategoryWalletEntry } from '@/components/Prediction/Category/PredictionCategoryWalletEntry.js';
+import { PredictionCategoryWalletEntry } from '#/components/Prediction/Category/PredictionCategoryWalletEntry.js';
 
 export const PredictionCategoryToolbar = memo(function PredictionCategoryToolbar() {
     return (

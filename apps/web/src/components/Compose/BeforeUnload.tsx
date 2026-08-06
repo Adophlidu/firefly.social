@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo } from 'react';
 
-import { isEmptyPost } from '@/helpers/isEmptyPost.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { isEmptyPost } from '#/helpers/isEmptyPost.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 const handleBeforeUnload = (event: BeforeUnloadEvent) => {
     event.preventDefault();

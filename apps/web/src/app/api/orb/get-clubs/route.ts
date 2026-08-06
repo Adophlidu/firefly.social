@@ -4,12 +4,12 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { createResponseJsonFromOrb } from '@/helpers/createResponseJsonFromOrb.js';
-import { fetchOrbJson } from '@/helpers/fetchOrbJson.js';
-import { getHeadersWithZodSchema } from '@/helpers/getHeadersWithZodSchema.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import type { GetClubsResponse } from '@/providers/orb/type.js';
+import { createResponseJsonFromOrb } from '#/helpers/createResponseJsonFromOrb.js';
+import { fetchOrbJson } from '#/helpers/fetchOrbJson.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import type { GetClubsResponse } from '#/providers/orb/type.js';
 
 export const runtime = 'edge';
 

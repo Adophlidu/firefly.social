@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveSportData } from '@/helpers/prediction/polymarket/resolveSportData.js';
-import type { PolymarketEvent } from '@/providers/prediction/polymarket/type.js';
-import { SportScoreType } from '@/types/prediction.js';
+import { resolveSportData } from '#/helpers/prediction/polymarket/resolveSportData.js';
+import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
+import { SportScoreType } from '#/types/prediction.js';
 
 function baseEvent(overrides: Partial<PolymarketEvent> = {}): PolymarketEvent {
     return {

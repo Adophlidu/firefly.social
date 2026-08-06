@@ -2,9 +2,9 @@ import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
 import type { SearchType, Source } from '@dimensiondev/enums';
 import type { ReactNode } from 'react';
 
-import { Comeback } from '@/components/Comeback.js';
-import { Link } from '@/components/Link.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
+import { Comeback } from '#/components/Comeback.js';
+import { Link } from '#/components/Link.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 
 interface NotFoundProps {
     text?: ReactNode;

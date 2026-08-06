@@ -7,7 +7,7 @@ import { Fragment, useCallback, useRef, useState } from 'react';
 import type { AvatarEditorProps } from 'react-avatar-editor';
 import AvatarEditor from 'react-avatar-editor';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 
 export interface ImageEditorContentProps {
     file: string | File;

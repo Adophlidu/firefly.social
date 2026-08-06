@@ -7,20 +7,20 @@ import { classNames } from '@dimensiondev/utils';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Loading } from '@/components/Loading.js';
-import { PredictionMarketBuyButtons } from '@/components/Prediction/PredictionMarketBuyButtons.js';
-import { ChartLabels } from '@/components/Prediction/PredictionMarketsPriceLineChart/ChartLabels.js';
-import { MarketSettings } from '@/components/Prediction/PredictionMarketsPriceLineChart/MarketSettings.js';
-import { TimeRangeSettings } from '@/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
-import { MAX_MARKETS_COUNT_SELECTABLE, PLATFORMS_SUPPORTING_ORDER_BOOK } from '@/constants/bets.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import type { BetsMarketDataForUI, BetsMarketWithSettings } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Loading } from '#/components/Loading.js';
+import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
+import { ChartLabels } from '#/components/Prediction/PredictionMarketsPriceLineChart/ChartLabels.js';
+import { MarketSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/MarketSettings.js';
+import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
+import { MAX_MARKETS_COUNT_SELECTABLE, PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import type { BetsMarketDataForUI, BetsMarketWithSettings } from '#/types/prediction.js';
 
 const PriceHistoryChart = dynamic(
     () =>
-        import('@/components/Prediction/PredictionMarketsPriceLineChart/PriceHistoryChart.js').then(
+        import('#/components/Prediction/PredictionMarketsPriceLineChart/PriceHistoryChart.js').then(
             (m) => m.PriceHistoryChart,
         ),
     {

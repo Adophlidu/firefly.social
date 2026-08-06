@@ -7,9 +7,9 @@ import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { resolveExploreUrl } from '@/helpers/resolveExploreUrl.js';
-import { useExploreTabs } from '@/hooks/useExploreTabs.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
+import { useExploreTabs } from '#/hooks/useExploreTabs.js';
 
 interface ExploreEntranceMenuProps {
     isSelected: boolean;

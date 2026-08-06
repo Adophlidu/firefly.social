@@ -6,10 +6,10 @@ import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useMemo } from 'react';
 
-import { TypeFilter } from '@/components/TypeFilter/index.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { captureArticlePlatformFilterTabEvent } from '@/providers/telemetry/captureFilterTabEvent.js';
-import { type ActivitiesFilterNamespace, useActivitiesFilterStore } from '@/store/useActivitiesFilterStore.js';
+import { TypeFilter } from '#/components/TypeFilter/index.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { captureArticlePlatformFilterTabEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
+import { type ActivitiesFilterNamespace, useActivitiesFilterStore } from '#/store/useActivitiesFilterStore.js';
 
 interface ActivitiesFilterProps {
     namespace: ActivitiesFilterNamespace;

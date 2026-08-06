@@ -1,7 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { getClassifyPostLinks } from '@/providers/firefly/worker/getClassifyPostLinks.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getClassifyPostLinks } from '#/providers/firefly/worker/getClassifyPostLinks.js';
 
 export function useClassifyPostLink(url: string | null | undefined) {
     return useQuery({

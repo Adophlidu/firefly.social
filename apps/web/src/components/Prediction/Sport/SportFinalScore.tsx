@@ -4,8 +4,8 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import type { SportScore, SportScoreType, SportTeam } from '@/types/prediction.js';
-import { SportScoreType as SportScoreTypeEnum } from '@/types/prediction.js';
+import type { SportScore, SportScoreType, SportTeam } from '#/types/prediction.js';
+import { SportScoreType as SportScoreTypeEnum } from '#/types/prediction.js';
 
 interface SportFinalScoreProps {
     homeTeam: SportTeam;

@@ -1,7 +1,7 @@
 import type { BetsMarketResolveStatus, PredictionPlatform, SocialSource } from '@dimensiondev/enums';
 
-import type { PredictionCrypto, SPREAD_SETTING_OPTIONS } from '@/constants/bets.js';
-import type { PolymarketOpenOrderDetail } from '@/providers/types/Firefly.js';
+import type { PredictionCrypto, SPREAD_SETTING_OPTIONS } from '#/constants/bets.js';
+import type { PolymarketOpenOrderDetail } from '#/providers/types/Firefly.js';
 
 export type MarketOrderBookSpread = (typeof SPREAD_SETTING_OPTIONS)[number];
 

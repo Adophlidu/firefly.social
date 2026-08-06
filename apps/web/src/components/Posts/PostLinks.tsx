@@ -5,20 +5,20 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { compact, last, uniq } from 'lodash-es';
 import { memo, useEffect, useMemo } from 'react';
 
-import { FrameSwiper } from '@/components/Posts/FrameSwiper.js';
-import { PostLinkContent } from '@/components/Posts/PostLinkContent.js';
-import { LINK_MARK_RE } from '@/constants/linkRegExp.js';
-import { readChars } from '@/helpers/chars.js';
-import { createDummyPost } from '@/helpers/createDummyPost.js';
-import { patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import { removeAtEnd } from '@/helpers/removeAtEnd.js';
-import { resolveAllOembedUrls, resolveOembedUrl } from '@/helpers/resolveOembedUrl.js';
-import { useClassifyPostLink, useClassifyPostLinks } from '@/hooks/useClassifyPostLink.js';
-import type { ClassifyPostLinkResult } from '@/providers/firefly/worker/getClassifyPostLinks.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { Chars } from '@/types/chars.js';
-import type { ComposeType } from '@/types/compose.js';
-import type { Frame } from '@/types/frame.js';
+import { FrameSwiper } from '#/components/Posts/FrameSwiper.js';
+import { PostLinkContent } from '#/components/Posts/PostLinkContent.js';
+import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
+import { readChars } from '#/helpers/chars.js';
+import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import { removeAtEnd } from '#/helpers/removeAtEnd.js';
+import { resolveAllOembedUrls, resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
+import { useClassifyPostLink, useClassifyPostLinks } from '#/hooks/useClassifyPostLink.js';
+import type { ClassifyPostLinkResult } from '#/providers/firefly/worker/getClassifyPostLinks.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Chars } from '#/types/chars.js';
+import type { ComposeType } from '#/types/compose.js';
+import type { Frame } from '#/types/frame.js';
 
 /**
  * Returns a stable identity key for a classified result so that two different

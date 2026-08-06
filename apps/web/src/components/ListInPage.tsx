@@ -7,13 +7,13 @@ import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '@/components/NoResultsFallback.js';
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { VirtualList, type VirtualListProps } from '@/components/VirtualList/VirtualList.js';
-import { VirtualListFooter } from '@/components/VirtualList/VirtualListFooter.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { VirtualList, type VirtualListProps } from '#/components/VirtualList/VirtualList.js';
+import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> {
     queryResult: UseSuspenseInfiniteQueryResult<T[]>;

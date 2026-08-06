@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveCategoryGamesPropsTabs } from '@/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
+import { resolveCategoryGamesPropsTabs } from '#/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
 import {
     PREDICTION_CATEGORY_BRACKET_TAB,
     PREDICTION_CATEGORY_GAMES_TAB,
     PREDICTION_CATEGORY_GROUPS_TAB,
-} from '@/helpers/prediction/category/constants.js';
+} from '#/helpers/prediction/category/constants.js';
 
 describe('resolveCategoryGamesPropsTabs — bracket', () => {
     it('appends bracket after groups when hasBracket', () => {

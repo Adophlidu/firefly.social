@@ -2,17 +2,17 @@ import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { memo, useCallback, useMemo } from 'react';
 import type { Address } from 'viem';
 
-import { Bookmark } from '@/components/Actions/Bookmark.js';
-import { LikeButton } from '@/components/Actions/LikeButton.js';
-import { ShareAction } from '@/components/Actions/ShareAction.js';
-import { getActivityShareImagePayload } from '@/components/Prediction/getPolymarketSharePayload.js';
-import { Tips } from '@/components/Tips/index.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import { useTogglePredictionBookmark } from '@/hooks/useTogglePredictionBookmark.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { Bookmark } from '#/components/Actions/Bookmark.js';
+import { LikeButton } from '#/components/Actions/LikeButton.js';
+import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { getActivityShareImagePayload } from '#/components/Prediction/getPolymarketSharePayload.js';
+import { Tips } from '#/components/Tips/index.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import { useTogglePredictionBookmark } from '#/hooks/useTogglePredictionBookmark.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface PredictionActivityActionProps {
     activity: BetsActivity;

@@ -1,8 +1,8 @@
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { describe, expect, it } from 'vitest';
 
-import { buildActivityListInitialData } from '@/helpers/buildActivityListInitialData.js';
-import type { ActivityListItem } from '@/providers/types/Firefly.js';
+import { buildActivityListInitialData } from '#/helpers/buildActivityListInitialData.js';
+import type { ActivityListItem } from '#/providers/types/Firefly.js';
 
 function createActivity(id: number): ActivityListItem {
     return {

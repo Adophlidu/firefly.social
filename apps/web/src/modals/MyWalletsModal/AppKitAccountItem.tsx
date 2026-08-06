@@ -14,15 +14,15 @@ import {
 import type { FunctionComponent, SVGAttributes } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { CircleCheckboxIcon } from '@/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Image } from '@/components/Image.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { appkit } from '@/configs/appkit.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import type { AppKitAccount } from '@/hooks/useAppKitAccounts.js';
-import type { ChainNamespace } from '@/types/utility.js';
+import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Image } from '#/components/Image.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { appkit } from '#/configs/appkit.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import type { AppKitAccount } from '#/hooks/useAppKitAccounts.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 const IconMap: Record<ChainNamespace, FunctionComponent<SVGAttributes<SVGElement>>> = {
     eip155: EvmIcon,

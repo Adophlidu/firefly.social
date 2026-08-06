@@ -22,29 +22,29 @@ import {
     useState,
 } from 'react';
 
-import { HlsPlayer } from '@/components/HlsPlayer/index.js';
-import { Loading } from '@/components/Loading.js';
-import { TimeRangeSettings } from '@/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { resolveSportLiveBoardUrl } from '@/helpers/prediction/resolveSportLiveBoardUrl.js';
-import { resolveSportLivestreamPlayback } from '@/helpers/prediction/resolveSportLivestreamPlayback.js';
-import { resolveStreamProxyUrl } from '@/helpers/prediction/resolveStreamProxyUrl.js';
-import { getPrimaryMarket } from '@/helpers/prediction/sportScoreUtils.js';
-import { parseAsBetsPriceTimeRange } from '@/hooks/prediction/parsers.js';
-import { useFifaLiveStreams } from '@/hooks/prediction/useFifaLiveStreams.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useLocale } from '@/hooks/useLocale.js';
+import { HlsPlayer } from '#/components/HlsPlayer/index.js';
+import { Loading } from '#/components/Loading.js';
+import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { resolveSportLiveBoardUrl } from '#/helpers/prediction/resolveSportLiveBoardUrl.js';
+import { resolveSportLivestreamPlayback } from '#/helpers/prediction/resolveSportLivestreamPlayback.js';
+import { resolveStreamProxyUrl } from '#/helpers/prediction/resolveStreamProxyUrl.js';
+import { getPrimaryMarket } from '#/helpers/prediction/sportScoreUtils.js';
+import { parseAsBetsPriceTimeRange } from '#/hooks/prediction/parsers.js';
+import { useFifaLiveStreams } from '#/hooks/prediction/useFifaLiveStreams.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useLocale } from '#/hooks/useLocale.js';
 import {
     capturePolymarketEventMarketOptionClick,
     capturePolymarketEventStatsOptionClick,
     capturePolymarketEventSteamOptionClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 const SportPriceLineChart = dynamic(
-    () => import('@/components/Prediction/Sport/SportPriceLineChart.js').then((m) => m.SportPriceLineChart),
+    () => import('#/components/Prediction/Sport/SportPriceLineChart.js').then((m) => m.SportPriceLineChart),
     {
         ssr: false,
         loading: () => <Loading minHeight={232} />,

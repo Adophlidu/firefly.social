@@ -1,8 +1,8 @@
 import type { Source } from '@dimensiondev/enums';
 import { produce, type WritableDraft } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '@/providers/types/Firefly.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '#/providers/types/Firefly.js';
 
 export function patchTransactionsQuery<
     T extends TransactionsItem['source'],

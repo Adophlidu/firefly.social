@@ -5,23 +5,23 @@ import type { SessionClient } from '@lens-protocol/client';
 import { canCreateUsername, createAccountWithUsername, fetchAccount } from '@lens-protocol/client/actions';
 import { mainnet } from 'viem/chains';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { getWalletClientRequired } from '@/helpers/getWalletClientRequired.js';
-import { memoizePromise } from '@/helpers/memoizePromise.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { reportLensAccount } from '@/providers/firefly/report/reportLensAccount.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { createLensPublicClient } from '@/providers/lens/createLensPublicClient.js';
-import { createLensSession } from '@/providers/lens/createLensSession.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { formatLensProfileV3 } from '@/providers/lens/formatLensProfile.js';
-import { getWalletClientForLensChain } from '@/providers/lens/getWalletClientForLensChain.js';
-import { handleOperationWithLensChain } from '@/providers/lens/handleOperationWithLensChain.js';
-import { account } from '@/providers/lens/metadata/Account.js';
-import { uploadLensMetadataToS3 } from '@/providers/lens/uploadLensMetadataToS3.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Profile, ProfileForSignup } from '@/providers/types/SocialMedia.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { memoizePromise } from '#/helpers/memoizePromise.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { reportLensAccount } from '#/providers/firefly/report/reportLensAccount.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
+import { createLensSession } from '#/providers/lens/createLensSession.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
+import { getWalletClientForLensChain } from '#/providers/lens/getWalletClientForLensChain.js';
+import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
+import { account } from '#/providers/lens/metadata/Account.js';
+import { uploadLensMetadataToS3 } from '#/providers/lens/uploadLensMetadataToS3.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Profile, ProfileForSignup } from '#/providers/types/SocialMedia.js';
 
 const loginOnboardingUser = memoizePromise(
     async (address: string) => {

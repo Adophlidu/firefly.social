@@ -1,11 +1,11 @@
 import type { Locale } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import type { PolymarketEventListData, Response } from '@/providers/types/Firefly.js';
-import { fillEventBookmarkStatusForEvents } from '@/services/fillEventBookmarkStatusForEvents.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import type { PolymarketEventListData, Response } from '#/providers/types/Firefly.js';
+import { fillEventBookmarkStatusForEvents } from '#/services/fillEventBookmarkStatusForEvents.js';
+import { settings } from '#/settings/index.js';
 
 export const GAMMA_EVENTS_PAGE_SIZE = 20;
 

@@ -5,8 +5,8 @@ import { act, renderHook } from '@testing-library/react';
 import { createElement, type PropsWithChildren } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { usePerpsMutationSubscriber } from '@/components/Perps/usePerpsMutationSubscriber.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 const mocks = vi.hoisted(() => ({
     enqueueSuccessMessage: vi.fn(),

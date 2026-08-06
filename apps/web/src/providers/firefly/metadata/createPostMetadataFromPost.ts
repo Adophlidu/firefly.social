@@ -6,11 +6,11 @@ import { compact } from 'lodash-es';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { getPostDescriptionFromPost } from '@/helpers/getPostDescriptionFromPost.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { getPostDescriptionFromPost } from '#/helpers/getPostDescriptionFromPost.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function formatOgSearchParams(searchParams?: { s?: string; sid?: string }) {
     const sidValue = searchParams?.sid ?? searchParams?.s;

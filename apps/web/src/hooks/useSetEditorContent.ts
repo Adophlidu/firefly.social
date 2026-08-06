@@ -4,8 +4,8 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { $createParagraphNode, $createTextNode, $getRoot, type ParagraphNode } from 'lexical';
 import { useCallback } from 'react';
 
-import { $createMentionNode } from '@/components/Lexical/nodes/MentionsNode.js';
-import type { Chars, ComplexChars } from '@/types/chars.js';
+import { $createMentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
+import type { Chars, ComplexChars } from '#/types/chars.js';
 
 function updateParagraphNode(paragraphNode: ParagraphNode, chars: ComplexChars) {
     const { tag, visible } = chars;

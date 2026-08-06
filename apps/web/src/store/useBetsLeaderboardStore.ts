@@ -2,7 +2,7 @@ import { BetsLeaderboardTab } from '@dimensiondev/enums';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
+import { createSelectors } from '#/helpers/createSelector.js';
 
 interface BetsLeaderboardState {
     tab: BetsLeaderboardTab;

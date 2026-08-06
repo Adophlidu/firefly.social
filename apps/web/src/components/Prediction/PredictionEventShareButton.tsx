@@ -3,10 +3,10 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import { ShareAction } from '@/components/Actions/ShareAction.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
+import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 
 interface PredictionEventShareButtonProps {
     platform: PredictionPlatform;

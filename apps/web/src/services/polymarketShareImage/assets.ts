@@ -1,4 +1,4 @@
-import { fetchImageAsPNG } from '@/helpers/fetchImageAsPNG.js';
+import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
 
 // Route remote images through the same-origin proxy so the canvas isn't tainted by non-CORS hosts
 // (Polymarket market icons / team logos). data:/blob:/same-origin sources are loaded directly.

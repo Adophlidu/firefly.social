@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { MemoizePromise } from '@/decorators/MemoizePromise.js';
+import { MemoizePromise } from '#/decorators/MemoizePromise.js';
 
 vi.mock('@dimensiondev/utils', () => ({
     bom: { window: {} },

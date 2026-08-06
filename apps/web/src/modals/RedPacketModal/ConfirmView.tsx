@@ -14,35 +14,35 @@ import { compact, flatten } from 'lodash-es';
 import { memo, useCallback, useContext, useMemo, useRef } from 'react';
 import { useAsync, useAsyncFn } from 'react-use';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { useCreateRedPacketCallback } from '@/components/RedPacket/hooks/useCreateRedPacketCallback.js';
-import { RedPacketEnvelope } from '@/components/RedPacket/RedPacketEnvelope.js';
-import { Tab, Tabs } from '@/components/Tabs/index.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { DEFAULT_THEME_ID } from '@/constants/rp.js';
-import { openAndWaitForCloseImageEditorModal } from '@/controllers/openImageEditorModal.js';
-import { closeRedPacketModal } from '@/controllers/openRedPacketModal.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { formatCurrency } from '@/helpers/formatCurrency.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useFungibleTokenPrice } from '@/hooks/useFungibleTokenPrice.js';
-import { useProfileStoreAll } from '@/hooks/useProfileStore.js';
-import { useSelectFiles } from '@/hooks/useSelectFiles.js';
-import { REQUIREMENT_ICON_MAP, REQUIREMENT_TITLE_MAP } from '@/modals/RedPacketModal/common.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { useCreateRedPacketCallback } from '#/components/RedPacket/hooks/useCreateRedPacketCallback.js';
+import { RedPacketEnvelope } from '#/components/RedPacket/RedPacketEnvelope.js';
+import { Tab, Tabs } from '#/components/Tabs/index.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { DEFAULT_THEME_ID } from '#/constants/rp.js';
+import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
+import { closeRedPacketModal } from '#/controllers/openRedPacketModal.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { formatCurrency } from '#/helpers/formatCurrency.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useFungibleTokenPrice } from '#/hooks/useFungibleTokenPrice.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
+import { useSelectFiles } from '#/hooks/useSelectFiles.js';
+import { REQUIREMENT_ICON_MAP, REQUIREMENT_TITLE_MAP } from '#/modals/RedPacketModal/common.js';
 import {
     RedPacketContext,
     redPacketCoverTabs,
     redPacketFontColorTabs,
-} from '@/modals/RedPacketModal/RedPacketContext.js';
-import { ShareAccountsPopover } from '@/modals/RedPacketModal/ShareAccountsPopover.js';
-import { createPublicKey } from '@/providers/firefly/red-packet/createPublicKey.js';
-import { createTheme as createFireflyTheme } from '@/providers/firefly/red-packet/createTheme.js';
-import { getTheme as getFireflyTheme } from '@/providers/firefly/red-packet/getTheme.js';
-import type { ClaimStrategy, ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
-import { PlatformType, RequirementType, StrategyType } from '@/providers/types/FireflyRedPacket.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
+} from '#/modals/RedPacketModal/RedPacketContext.js';
+import { ShareAccountsPopover } from '#/modals/RedPacketModal/ShareAccountsPopover.js';
+import { createPublicKey } from '#/providers/firefly/red-packet/createPublicKey.js';
+import { createTheme as createFireflyTheme } from '#/providers/firefly/red-packet/createTheme.js';
+import { getTheme as getFireflyTheme } from '#/providers/firefly/red-packet/getTheme.js';
+import type { ClaimStrategy, ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
+import { PlatformType, RequirementType, StrategyType } from '#/providers/types/FireflyRedPacket.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
 
 interface ThemeVariant {
     neutral: ThemeGroupSettings;

@@ -4,11 +4,11 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { minus } from '@dimensiondev/web3/numbers';
 import { useQuery } from '@tanstack/react-query';
 
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { getClaimedRecord } from '@/providers/solana/red-packet/getClaimedRecord.js';
-import { getRedPacket } from '@/providers/solana/red-packet/getRedPacket.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { getClaimedRecord } from '#/providers/solana/red-packet/getClaimedRecord.js';
+import { getRedPacket } from '#/providers/solana/red-packet/getRedPacket.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 export function useSolanaAvailability(payload: RedPacketJSONPayload, options?: { enabled?: boolean }) {
     const networkType = getNetworkTypeFromRpPayload(payload);

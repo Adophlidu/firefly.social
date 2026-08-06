@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 describe('waitForAuthorization', () => {
     afterEach(() => {

@@ -1,9 +1,9 @@
 import { SearchType, Source } from '@dimensiondev/enums';
 import { type Draft, produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { PageData } from '@/decorators/types.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { PageData } from '#/decorators/types.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function updateQueryForPosts(source: Source, patcher: (posts: Array<Draft<Post>>) => void) {
     const postsPatcher = (old?: PageData<Post>) => {

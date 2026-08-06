@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
+import { Link } from '#/components/Link.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 
 interface ConditionalLinkProps {
     href: string | null;

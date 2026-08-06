@@ -10,10 +10,10 @@ import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next
 import { type HTMLProps, memo, type ReactNode } from 'react';
 import urlcat from 'urlcat';
 
-import { SourceTabs } from '@/components/SourceTabs/index.js';
-import { SourceTab } from '@/components/SourceTabs/SourceTab.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { CoinGeckoToken } from '@/providers/types/CoinGecko.js';
+import { SourceTabs } from '#/components/SourceTabs/index.js';
+import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     token: CoinGeckoToken;

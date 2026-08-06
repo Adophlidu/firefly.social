@@ -1,9 +1,9 @@
 import type { PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { ClaimHistoryResponse, RedPacketClaimListInfo } from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { ClaimHistoryResponse, RedPacketClaimListInfo } from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function getClaimHistory(
     redpacket_id: string,

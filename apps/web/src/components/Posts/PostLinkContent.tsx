@@ -1,26 +1,26 @@
 import { PostType } from '@dimensiondev/enums';
 import { memo, useMemo } from 'react';
 
-import { ArticleBody } from '@/components/Article/ArticleBody.js';
-import { TokenCard } from '@/components/EmbedCards/TokenCard.js';
-import { FrameLayout } from '@/components/Frame/Layout.js';
-import { OembedLayout } from '@/components/Oembed/index.js';
-import { Player } from '@/components/Oembed/Player.js';
-import { checkIfHasRedPacket } from '@/components/Posts/PostBodyContent.js';
-import { PredictionEventCard } from '@/components/Posts/PredictionEventCard.js';
-import { PredictionProfileCard } from '@/components/Posts/PredictionProfileCard.js';
-import { PureLink } from '@/components/Posts/PureLink.js';
-import { Quote } from '@/components/Posts/Quote.js';
-import { TweetSpace } from '@/components/Posts/TweetSpace.js';
-import { SnapLayout } from '@/components/Snap/Layout.js';
-import { SnapshotBody } from '@/components/Snapshot/SnapshotBody.js';
-import { TWITTER_ARTICLE_REGEX } from '@/constants/regexp.js';
-import { useRouter } from '@/esm/navigation.js';
-import { getArticleUrl } from '@/helpers/getArticleUrl.js';
-import { isLinkMatchingHost } from '@/helpers/isLinkMatchingHost.js';
-import { parseFarcasterTokenUrl } from '@/helpers/parseFarcasterTokenUrl.js';
-import type { ClassifyPostLinkResult } from '@/providers/firefly/worker/getClassifyPostLinks.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ArticleBody } from '#/components/Article/ArticleBody.js';
+import { TokenCard } from '#/components/EmbedCards/TokenCard.js';
+import { FrameLayout } from '#/components/Frame/Layout.js';
+import { OembedLayout } from '#/components/Oembed/index.js';
+import { Player } from '#/components/Oembed/Player.js';
+import { checkIfHasRedPacket } from '#/components/Posts/PostBodyContent.js';
+import { PredictionEventCard } from '#/components/Posts/PredictionEventCard.js';
+import { PredictionProfileCard } from '#/components/Posts/PredictionProfileCard.js';
+import { PureLink } from '#/components/Posts/PureLink.js';
+import { Quote } from '#/components/Posts/Quote.js';
+import { TweetSpace } from '#/components/Posts/TweetSpace.js';
+import { SnapLayout } from '#/components/Snap/Layout.js';
+import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
+import { TWITTER_ARTICLE_REGEX } from '#/constants/regexp.js';
+import { useRouter } from '#/esm/navigation.js';
+import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { isLinkMatchingHost } from '#/helpers/isLinkMatchingHost.js';
+import { parseFarcasterTokenUrl } from '#/helpers/parseFarcasterTokenUrl.js';
+import type { ClassifyPostLinkResult } from '#/providers/firefly/worker/getClassifyPostLinks.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface PostLinkContentProps {
     data: ClassifyPostLinkResult | null;

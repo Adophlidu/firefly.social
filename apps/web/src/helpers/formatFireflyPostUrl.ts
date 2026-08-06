@@ -2,7 +2,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 
 export function formatFireflyPostUrl(source: SocialSource, articleId: string): string {
     if (!articleId) return '';

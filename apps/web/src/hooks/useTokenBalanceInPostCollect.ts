@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 
-import { useTokenBalanceForLoggedInLensProfile } from '@/hooks/useTokenBalanceForCurrentProfile.js';
+import { useTokenBalanceForLoggedInLensProfile } from '#/hooks/useTokenBalanceForCurrentProfile.js';
 
 export function useTokenBalanceInPostCollect(source: SocialSource, tokenAddress?: string) {
     const isLens = source === Source.Lens;

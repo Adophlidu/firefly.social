@@ -1,9 +1,9 @@
 import { msg } from '@lingui/core/macro';
 
-import { EventLayoutBody } from '@/app/[locale]/(event)/EventLayoutBody.js';
-import { createPageTitleSSR } from '@/helpers/createPageTitle.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { setupLocaleFromParams } from '@/i18n/static.js';
+import { EventLayoutBody } from '#/app/[locale]/(event)/EventLayoutBody.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;

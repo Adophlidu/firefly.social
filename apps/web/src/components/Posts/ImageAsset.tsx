@@ -2,8 +2,8 @@
 
 import { memo, type SyntheticEvent, useCallback, useState } from 'react';
 
-import { Image, type ImageProps } from '@/components/Image.js';
-import { useMounted } from '@/hooks/useMounted.js';
+import { Image, type ImageProps } from '#/components/Image.js';
+import { useMounted } from '#/hooks/useMounted.js';
 
 export interface ImageAssetProps extends ImageProps {
     disableLoadHandler?: boolean;

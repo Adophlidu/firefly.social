@@ -2,9 +2,9 @@ import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import type { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { type Profile, ProfileStatus } from '@/providers/types/SocialMedia.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import type { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 export function createDummyProfile(source: SocialSource, profileSource: ProfileSource = source) {
     return {

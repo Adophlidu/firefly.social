@@ -4,15 +4,15 @@ import { envs } from '@dimensiondev/envs/web';
 import { parseUrl, runInSafeAsync } from '@dimensiondev/utils';
 import { Suspense } from 'react';
 
-import { AdvertisementItem } from '@/components/Advertisement/AdvertisementItem.js';
-import { AdvertisementSkeleton } from '@/components/Advertisement/AdvertisementSkeleton.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { logger } from '@/libs/Logger.js';
-import { getFireflyActivityList } from '@/providers/firefly/activity/getFireflyActivityList.js';
-import type { Advertisement as AdvertisementInterface } from '@/types/advertisement.js';
+import { AdvertisementItem } from '#/components/Advertisement/AdvertisementItem.js';
+import { AdvertisementSkeleton } from '#/components/Advertisement/AdvertisementSkeleton.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { logger } from '#/libs/Logger.js';
+import { getFireflyActivityList } from '#/providers/firefly/activity/getFireflyActivityList.js';
+import type { Advertisement as AdvertisementInterface } from '#/types/advertisement.js';
 
 const AdvertisementSwiper = dynamic(
-    () => import('@/components/Advertisement/AdvertisementSwiper.js').then((m) => m.AdvertisementSwiper),
+    () => import('#/components/Advertisement/AdvertisementSwiper.js').then((m) => m.AdvertisementSwiper),
     {
         ssr: false,
         loading: () => <AdvertisementSkeleton />,

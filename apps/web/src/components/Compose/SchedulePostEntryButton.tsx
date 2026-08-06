@@ -9,15 +9,15 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLProps, useCallback } from 'react';
 
-import { SchedulePostSettings } from '@/components/Compose/SchedulePostSettings.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { closeDraggablePopover, openDraggablePopover } from '@/controllers/openDraggablePopover.js';
-import { openSchedulePostModal } from '@/controllers/openSchedulePostModal.js';
-import { resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { captureSchedulePostClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { useComposeScheduleStateStore } from '@/store/useComposeScheduleStore.js';
+import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
+import { openSchedulePostModal } from '#/controllers/openSchedulePostModal.js';
+import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { captureSchedulePostClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 
 interface SchedulePostEntryButtonProps extends HTMLProps<HTMLDivElement> {
     showText?: boolean;

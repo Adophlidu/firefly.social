@@ -1,4 +1,4 @@
-import '@/components/Posts/ShareButton.css';
+import '#/components/Posts/ShareButton.css';
 
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import Send2FilledIcon from '@dimensiondev/assets/send2filled.svg';

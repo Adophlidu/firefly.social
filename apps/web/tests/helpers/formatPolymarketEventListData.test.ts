@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import {
     formatPolymarketEventListData,
     formatPolymarketMarketToBetsMarket,
-} from '@/helpers/formatPolymarketEventListData.js';
-import type { PolymarketEventListData, PolymarketMarketData } from '@/providers/types/Firefly.js';
-import { PolymarketUmaResolutionStatus } from '@/providers/types/Firefly.js';
+} from '#/helpers/formatPolymarketEventListData.js';
+import type { PolymarketEventListData, PolymarketMarketData } from '#/providers/types/Firefly.js';
+import { PolymarketUmaResolutionStatus } from '#/providers/types/Firefly.js';
 
 function baseMarket(overrides: Partial<PolymarketMarketData> = {}): PolymarketMarketData {
     return {

@@ -4,11 +4,11 @@ import { createNextIndicator, createPageable, type PageIndicator } from '@dimens
 import { uniq } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { resolveSourceInUrlForApi } from '@/helpers/resolveSourceInUrl.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { SearchProfileResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { SearchProfileResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 const allWeb3Platforms = [
     'lens',

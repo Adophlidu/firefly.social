@@ -1,6 +1,6 @@
 import { removeTrailingZeros } from '@dimensiondev/utils';
 
-import type { FifaGroupScoreTeam } from '@/providers/types/Firefly.js';
+import type { FifaGroupScoreTeam } from '#/providers/types/Firefly.js';
 
 type FifaAdvancePercentInput = Pick<FifaGroupScoreTeam, 'advance_probability' | 'advance_probability_percent'>;
 

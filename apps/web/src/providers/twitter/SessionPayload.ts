@@ -2,7 +2,7 @@ import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { KeyType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 
-import { redisReader, redisWriter } from '@/libs/Redis.js';
+import { redisReader, redisWriter } from '#/libs/Redis.js';
 
 export interface SessionPayload {
     clientId: string;

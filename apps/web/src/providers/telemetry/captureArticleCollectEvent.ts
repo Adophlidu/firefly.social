@@ -1,8 +1,8 @@
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { getWalletEventParameters } from '@/providers/telemetry/getWalletEventParameters.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import type { EventId } from '@/providers/types/Telemetry.js';
+import { getWalletEventParameters } from '#/providers/telemetry/getWalletEventParameters.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { EventId } from '#/providers/types/Telemetry.js';
 
 export function captureArticleCollectEvent(
     eventId: EventId.ARTICLE_COLLECT_SUBMIT | EventId.ARTICLE_COLLECT_SUCCESS,

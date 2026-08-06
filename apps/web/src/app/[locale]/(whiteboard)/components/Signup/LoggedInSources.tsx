@@ -4,8 +4,8 @@ import { Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo, useMemo } from 'react';
 
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 
 export const LoggedInSources = memo(function LoggedInSources() {
     const profilesAll = useCurrentProfilesAll();

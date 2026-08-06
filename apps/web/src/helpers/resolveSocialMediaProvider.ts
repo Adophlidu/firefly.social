@@ -3,12 +3,12 @@ import { Source } from '@dimensiondev/enums';
 import { attemptUntil, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 import { isServer } from '@tanstack/react-query';
 
-import { bskySocialMediaProvider } from '@/providers/bsky/SocialMedia.js';
-import { farcasterSocialMediaProvider } from '@/providers/farcaster/SocialMedia.js';
-import { lensSocialMediaProvider } from '@/providers/lens/SocialMedia.js';
-import type { OfficialSocialMedia } from '@/providers/twitter/OfficialSocialMedia.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import { nitterSocialMediaProxy, twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
+import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
+import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
+import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
+import type { OfficialSocialMedia } from '#/providers/twitter/OfficialSocialMedia.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import { nitterSocialMediaProxy, twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 
 interface Options {
     /**

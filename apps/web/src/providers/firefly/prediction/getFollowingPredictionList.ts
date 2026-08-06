@@ -3,12 +3,12 @@ import type { Locale, PredictionPlatform, SourceInURL } from '@dimensiondev/enum
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { formatPolymarketFromFirefly } from '@/helpers/formatPolymarketFromFirefly.js';
-import { resolvePolymarketLocale } from '@/helpers/prediction/resolvePolymarketLocale.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { BetsActivity, Response as FireflyResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
+import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { BetsActivity, Response as FireflyResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 interface Options {
     platformFollowing?: SourceInURL | 'all';

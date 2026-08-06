@@ -1,7 +1,7 @@
 import type { PerpsMutationOperation, PerpsMutationStatus } from '@dimensiondev/iframe-bridge';
 import { describe, expect, it } from 'vitest';
 
-import { getPerpsMutationSuccessMessage } from '@/components/Perps/getPerpsMutationSuccessMessage.js';
+import { getPerpsMutationSuccessMessage } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
 
 describe('Perpetuals mutation success messages', () => {
     it.each<[PerpsMutationOperation, string]>([

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveCategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { resolveCategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(slug: string, sub_slug: PolymarketEventSlugListData[] = []): PolymarketEventSlugListData {
     return { slug, label: slug, sub_slug };

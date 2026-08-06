@@ -1,8 +1,8 @@
-import { SingletonModal, type SingletonModalRefCreator } from '@/libs/SingletonModal.js';
+import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 import type {
     FrameViewerModalCloseProps,
     FrameViewerModalOpenProps,
-} from '@/modals/FrameViewerModal/FrameViewerModalContent.js';
+} from '#/modals/FrameViewerModal/FrameViewerModalContent.js';
 
 export type { FrameViewerModalCloseProps, FrameViewerModalOpenProps };
 

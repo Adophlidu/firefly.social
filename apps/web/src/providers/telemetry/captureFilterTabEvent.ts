@@ -1,8 +1,8 @@
 import type { ActivitiesPlatform, SocialSource } from '@dimensiondev/enums';
 
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export function capturePostPlatformFilterTabEvent(pageSource: 'home', source?: SocialSource) {
     return TelemetryProvider.captureEventInSafe(EventId.POSTS_FILTER_CHANGE, {

@@ -2,12 +2,12 @@ import { ExploreSwitchType } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 import { useAsyncFn } from 'react-use';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { getExploreSwitchConfigList } from '@/providers/firefly/endpoint/getExploreSwitchConfigList.js';
-import { setExploreSwitchConfig } from '@/providers/firefly/endpoint/setExploreSwitchConfig.js';
-import type { GetExploreSwitchConfigResponse } from '@/providers/types/Firefly.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getExploreSwitchConfigList } from '#/providers/firefly/endpoint/getExploreSwitchConfigList.js';
+import { setExploreSwitchConfig } from '#/providers/firefly/endpoint/setExploreSwitchConfig.js';
+import type { GetExploreSwitchConfigResponse } from '#/providers/types/Firefly.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 function updateQuery(accountId: string | number, switchType: ExploreSwitchType, status: boolean) {
     queryClient.setQueryData<GetExploreSwitchConfigResponse['data']>(['explore-switch', accountId], (data) => {

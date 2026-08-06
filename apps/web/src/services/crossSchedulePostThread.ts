@@ -5,24 +5,24 @@ import { t } from '@lingui/core/macro';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import { first } from 'lodash-es';
 
-import { CreateScheduleError } from '@/constants/error.js';
-import { readChars } from '@/helpers/chars.js';
-import { checkScheduleTime } from '@/helpers/checkScheduleTime.js';
+import { CreateScheduleError } from '#/constants/error.js';
+import { readChars } from '#/helpers/chars.js';
+import { checkScheduleTime } from '#/helpers/checkScheduleTime.js';
 import {
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
     MessageKey,
-} from '@/helpers/enqueueMessage.js';
-import { getPostMediaTypes } from '@/helpers/getPostMediaTypes.js';
-import type { SchedulePayload } from '@/helpers/resolveCreateSchedulePostPayload.js';
-import { schedulePost } from '@/providers/firefly/post/schedulePost.js';
-import { captureComposeSchedulePostEvent } from '@/providers/telemetry/captureComposeEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { createSchedulePostsPayload } from '@/services/crossSchedulePost.js';
-import { ensureSchedulePostPassword } from '@/services/ensureSchedulePostPassword.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+} from '#/helpers/enqueueMessage.js';
+import { getPostMediaTypes } from '#/helpers/getPostMediaTypes.js';
+import type { SchedulePayload } from '#/helpers/resolveCreateSchedulePostPayload.js';
+import { schedulePost } from '#/providers/firefly/post/schedulePost.js';
+import { captureComposeSchedulePostEvent } from '#/providers/telemetry/captureComposeEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { createSchedulePostsPayload } from '#/services/crossSchedulePost.js';
+import { ensureSchedulePostPassword } from '#/services/ensureSchedulePostPassword.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 export async function crossPostScheduleThread(scheduleTime: Date, signal?: AbortSignal) {
     try {

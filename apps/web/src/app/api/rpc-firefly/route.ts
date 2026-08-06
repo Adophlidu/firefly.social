@@ -2,15 +2,15 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getHeadersWithZodSchema } from '@/helpers/getHeadersWithZodSchema.js';
-import { getJsonBodyWithZodSchema } from '@/helpers/getJsonBodyWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { getTruthSocialPostById } from '@/providers/firefly/endpoint/getTruthSocialPostById.js';
-import { getWalletProfileByAddressOrEns } from '@/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
-import { getPostByShortId } from '@/providers/firefly/farcaster-hub/getPostByShortId.js';
-import { FireflySession } from '@/providers/firefly/Session.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { getTruthSocialPostById } from '#/providers/firefly/endpoint/getTruthSocialPostById.js';
+import { getWalletProfileByAddressOrEns } from '#/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
+import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
+import { FireflySession } from '#/providers/firefly/Session.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 
 const HeadersSchema = z.object({
     authorization: z.string().min(1, 'Unauthorized').optional(),

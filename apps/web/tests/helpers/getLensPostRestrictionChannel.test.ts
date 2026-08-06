@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 import { describe, expect, it, vi } from 'vitest';
 
-import { HOME_CLUB } from '@/constants/channel.js';
-import type { Channel, ChannelMembershipStatus } from '@/providers/types/SocialMedia.js';
+import { HOME_CLUB } from '#/constants/channel.js';
+import type { Channel, ChannelMembershipStatus } from '#/providers/types/SocialMedia.js';
 
 const mocks = vi.hoisted(() => ({
     getChannelById: vi.fn(),
@@ -14,7 +14,7 @@ vi.mock('@/helpers/resolveSocialMediaProvider.js', () => ({
     }),
 }));
 
-const { getLensPostRestrictionChannel } = await import('@/helpers/getLensPostRestrictionChannel.js');
+const { getLensPostRestrictionChannel } = await import('#/helpers/getLensPostRestrictionChannel.js');
 
 function channel(id: string, membershipStatus: ChannelMembershipStatus): Channel {
     return {

@@ -3,21 +3,21 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { AssetPrices } from '@/components/Prediction/AssetPriceChart/AssetPrices.js';
-import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '@/constants/bets.js';
-import { dynamic } from '@/esm/dynamic.js';
-import type { PredictionRecurrence } from '@/types/prediction.js';
+import { Loading } from '#/components/Loading.js';
+import { AssetPrices } from '#/components/Prediction/AssetPriceChart/AssetPrices.js';
+import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
+import { dynamic } from '#/esm/dynamic.js';
+import type { PredictionRecurrence } from '#/types/prediction.js';
 
 const LivePriceChart = dynamic(
-    () => import('@/components/Prediction/AssetPriceChart/LivePriceChart.js').then((m) => m.LivePriceChart),
+    () => import('#/components/Prediction/AssetPriceChart/LivePriceChart.js').then((m) => m.LivePriceChart),
     {
         ssr: false,
         loading: () => <Loading minHeight={CRYPTO_PRICE_CHART_HEIGHT} />,
     },
 );
 const HistoryPriceChart = dynamic(
-    () => import('@/components/Prediction/AssetPriceChart/HistoryPriceChart.js').then((m) => m.HistoryPriceChart),
+    () => import('#/components/Prediction/AssetPriceChart/HistoryPriceChart.js').then((m) => m.HistoryPriceChart),
     {
         ssr: false,
         loading: () => <Loading minHeight={CRYPTO_PRICE_CHART_HEIGHT} />,

@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
+import { createSelectors } from '#/helpers/createSelector.js';
 
 interface SearchHistoryState {
     records: string[];

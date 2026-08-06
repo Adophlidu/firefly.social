@@ -3,13 +3,13 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import z from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { CryptoPriceVariant, POLYMARKET_API_DOMAIN } from '@/providers/prediction/polymarket/constants.js';
-import { resolvePolymarketResponse } from '@/providers/prediction/polymarket/resolvePolymarketResponse.js';
-import type { CryptoPrice, PolymarketResponse } from '@/providers/prediction/polymarket/type.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { CryptoPriceVariant, POLYMARKET_API_DOMAIN } from '#/providers/prediction/polymarket/constants.js';
+import { resolvePolymarketResponse } from '#/providers/prediction/polymarket/resolvePolymarketResponse.js';
+import type { CryptoPrice, PolymarketResponse } from '#/providers/prediction/polymarket/type.js';
 
 export const runtime = 'edge';
 

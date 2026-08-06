@@ -1,9 +1,9 @@
 import { PageRoute, Source } from '@dimensiondev/enums';
 
-import { TWITTER_TIMELINE_WHITELIST_UID_SET } from '@/constants/twitterTimelineWhitelist.js';
-import { getCurrentAvailableSources } from '@/helpers/getCurrentAvailableSources.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { logger } from '@/libs/Logger.js';
+import { TWITTER_TIMELINE_WHITELIST_UID_SET } from '#/constants/twitterTimelineWhitelist.js';
+import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { logger } from '#/libs/Logger.js';
 
 export function getSignupRedirectPath() {
     try {

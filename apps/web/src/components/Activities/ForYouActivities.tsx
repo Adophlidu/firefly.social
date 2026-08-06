@@ -3,10 +3,10 @@
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
 
-import { getForYouActivities } from '@/components/Activities/getActivities.js';
-import { getActivitiesItemContent } from '@/components/Activities/getActivitiesItemContent.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { ActivitiesFilterNamespace, useActivitiesFilterStore } from '@/store/useActivitiesFilterStore.js';
+import { getForYouActivities } from '#/components/Activities/getActivities.js';
+import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { ActivitiesFilterNamespace, useActivitiesFilterStore } from '#/store/useActivitiesFilterStore.js';
 
 export function ForYouActivities() {
     const { selectedPlatforms } = useActivitiesFilterStore(ActivitiesFilterNamespace.Home);

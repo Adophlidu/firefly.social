@@ -3,10 +3,10 @@ import {
     NotificationPushType,
     type NotificationSettings,
     NotificationTitle,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 export async function getLensNotificationSettings(): Promise<NotificationSettings> {
-    const { getNotificationPushSwitch } = await import('@/providers/firefly/endpoint/getNotificationPushSwitch.js');
+    const { getNotificationPushSwitch } = await import('#/providers/firefly/endpoint/getNotificationPushSwitch.js');
     const settings = await getNotificationPushSwitch();
     const current = settings.list.find((x) => x.title === NotificationTitle.NotificationsMode);
 

@@ -9,18 +9,18 @@ import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { MuteWalletButton } from '@/components/Actions/MuteWalletButton.js';
-import { WatchWalletButton } from '@/components/Actions/WatchWalletButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useIsMyRelatedProfile } from '@/hooks/useIsMyRelatedProfile.js';
-import { useToggleSnapshotBookmark } from '@/hooks/useToggleSnapshotBookmark.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
+import { WatchWalletButton } from '#/components/Actions/WatchWalletButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
+import { useToggleSnapshotBookmark } from '#/hooks/useToggleSnapshotBookmark.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
 
 interface MoreProps {
     data: SnapshotActivity;

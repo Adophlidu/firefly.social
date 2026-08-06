@@ -8,12 +8,12 @@ import {
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { getProfilesByIds } from '@/providers/firefly/endpoint/getProfilesByIds.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { SearchProfileResponse } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { getProfilesByIds } from '#/providers/firefly/endpoint/getProfilesByIds.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { SearchProfileResponse } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function searchProfiles(q: string, indicator?: PageIndicator): Promise<Pageable<Profile, PageIndicator>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/search/identity', {

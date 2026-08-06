@@ -4,9 +4,9 @@ import type { PageRoute } from '@dimensiondev/enums';
 import { memo, type ReactNode, useState } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { stripLocalePathname } from '@/helpers/stripLocalePathname.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { stripLocalePathname } from '#/helpers/stripLocalePathname.js';
 
 interface RE {
     r: string;

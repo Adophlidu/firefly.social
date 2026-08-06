@@ -4,13 +4,13 @@ import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useCallback, useMemo, useState } from 'react';
 
-import { TipsModelRouter, TipsRoutePath } from '@/components/Tips/TipsModalRouter.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { getEnsNameFromWalletProfile } from '@/helpers/getEnsNameFromWalletProfile.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { TipsModalRefType, TipsSuccessResult } from '@/modals/TipsModal/refs.js';
-import type { FireflyProfile, FireflyTipsProfile, Profile, WalletProfile } from '@/providers/types/Firefly.js';
-import { useTipsStore } from '@/store/useTipsStore.js';
+import { TipsModelRouter, TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { TipsModalRefType, TipsSuccessResult } from '#/modals/TipsModal/refs.js';
+import type { FireflyProfile, FireflyTipsProfile, Profile, WalletProfile } from '#/providers/types/Firefly.js';
+import { useTipsStore } from '#/store/useTipsStore.js';
 
 function formatTipsProfiles(profiles: FireflyProfile[]) {
     const socialProfiles = profiles

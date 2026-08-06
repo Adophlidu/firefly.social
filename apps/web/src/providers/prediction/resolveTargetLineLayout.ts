@@ -1,4 +1,4 @@
-import { resolveTargetLinePosition, type TargetLineClamp } from '@/providers/prediction/resolveTargetLinePosition.js';
+import { resolveTargetLinePosition, type TargetLineClamp } from '#/providers/prediction/resolveTargetLinePosition.js';
 
 /** Half-height of the target pill — keep badge inside the plot when pinned to an edge. */
 export const TARGET_BADGE_HALF_HEIGHT = 7;

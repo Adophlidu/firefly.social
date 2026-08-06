@@ -2,10 +2,10 @@ import { Locale } from '@dimensiondev/enums';
 import type { PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import type { RootdataPeopleResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import type { RootdataPeopleResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTwitterTopPeople(indicator?: PageIndicator, locale?: Locale) {
     const page = indicator?.id ? Number.parseInt(indicator.id, 10) : 1;

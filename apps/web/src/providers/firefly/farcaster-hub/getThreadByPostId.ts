@@ -1,13 +1,13 @@
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { formatFarcasterPostFromFirefly } from '@/providers/farcaster/formatFarcasterPostFromFirefly.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { getPostById } from '@/providers/firefly/farcaster-hub/getPostById.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { ThreadResponse } from '@/providers/types/Firefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { getPostById } from '#/providers/firefly/farcaster-hub/getPostById.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { ThreadResponse } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function getThreadByPostId(postId: string, localPost?: Post): Promise<Post[]> {
     return farcasterSessionHolder.withSession(async (session) => {

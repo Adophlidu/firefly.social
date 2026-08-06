@@ -2,9 +2,9 @@ import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { Hex } from 'viem';
 
-import { getHistory } from '@/providers/firefly/red-packet/getHistory.js';
-import type { ActionType } from '@/providers/types/FireflyRedPacket.js';
-import { SourceType } from '@/providers/types/FireflyRedPacket.js';
+import { getHistory } from '#/providers/firefly/red-packet/getHistory.js';
+import type { ActionType } from '#/providers/types/FireflyRedPacket.js';
+import { SourceType } from '#/providers/types/FireflyRedPacket.js';
 
 export function useRedPacketHistory(address: string, historyType: ActionType, platform = SourceType.All) {
     return useSuspenseInfiniteQuery({

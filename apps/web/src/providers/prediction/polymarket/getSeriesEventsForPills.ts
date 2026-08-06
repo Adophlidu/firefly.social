@@ -1,11 +1,11 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { formatPolymarketEvent } from '@/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent } from '@/providers/prediction/polymarket/type.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
+import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 interface SeriesEventsQuery {
     seriesId: string;

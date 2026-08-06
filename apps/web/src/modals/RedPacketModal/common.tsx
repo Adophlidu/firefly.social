@@ -5,7 +5,7 @@ import Repost from '@dimensiondev/assets/repost.svg';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
-import { RequirementType } from '@/providers/types/FireflyRedPacket.js';
+import { RequirementType } from '#/providers/types/FireflyRedPacket.js';
 
 export const REQUIREMENT_TITLE_MAP: Record<RequirementType, ReactNode> = {
     [RequirementType.Follow]: <Trans>Follow me</Trans>,

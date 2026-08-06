@@ -6,18 +6,18 @@ import { Trans } from '@lingui/react/macro';
 import { compact, first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { readChars } from '@/helpers/chars.js';
-import { enqueueErrorMessage, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { createS3MediaObject, resolveImageUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { getFarcasterMediaObjects } from '@/providers/farcaster/getFarcasterMediaObjects.js';
-import { createAnonymousPost as createAnonymousPostByEndpoint } from '@/providers/firefly/endpoint/createAnonymousPost.js';
-import { getAnonymousPostById } from '@/providers/firefly/endpoint/getAnonymousPostById.js';
-import { uploadAndConvertToM3u8 } from '@/services/uploadAndConvertToM3u8.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
-import type { ComposeType, CompositePost, OrphanPost } from '@/types/compose.js';
+import { readChars } from '#/helpers/chars.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { createS3MediaObject, resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { getFarcasterMediaObjects } from '#/providers/farcaster/getFarcasterMediaObjects.js';
+import { createAnonymousPost as createAnonymousPostByEndpoint } from '#/providers/firefly/endpoint/createAnonymousPost.js';
+import { getAnonymousPostById } from '#/providers/firefly/endpoint/getAnonymousPostById.js';
+import { uploadAndConvertToM3u8 } from '#/services/uploadAndConvertToM3u8.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
+import type { ComposeType, CompositePost, OrphanPost } from '#/types/compose.js';
 
 const postByFireflySources: SocialSource[] = [Source.Farcaster, Source.Twitter];
 

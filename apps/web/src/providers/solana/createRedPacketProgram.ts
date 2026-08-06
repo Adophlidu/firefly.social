@@ -4,12 +4,12 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
 
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { WalletNotConnectedError } from '@/constants/error.js';
-import { getAnchorProvider } from '@/helpers/getAnchorProvider.js';
-import type { Redpacket } from '@/idls/redpacket.js';
-import RedPacketIDL from '@/idls/redpacket.json' with { type: 'json' };
-import { getWalletAdaptorConnected } from '@/providers/solana/getWalletAdapter.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { WalletNotConnectedError } from '#/constants/error.js';
+import { getAnchorProvider } from '#/helpers/getAnchorProvider.js';
+import type { Redpacket } from '#/idls/redpacket.js';
+import RedPacketIDL from '#/idls/redpacket.json' with { type: 'json' };
+import { getWalletAdaptorConnected } from '#/providers/solana/getWalletAdapter.js';
 
 const storage = new Map<string, Program<Redpacket>>();
 

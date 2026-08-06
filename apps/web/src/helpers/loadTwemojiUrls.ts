@@ -1,6 +1,6 @@
 import { parse } from 'twemoji-parser';
 
-import { fetchText } from '@/helpers/fetchText.js';
+import { fetchText } from '#/helpers/fetchText.js';
 
 function fixMaxCDN(url: string) {
     return url.replace(

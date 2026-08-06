@@ -1,8 +1,8 @@
 import { MediaSource } from '@dimensiondev/enums';
 import { proxyImageWorker } from '@dimensiondev/workers-client';
 
-import { resolveMediaObjectUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import type { MediaObject } from '@/types/compose.js';
+import { resolveMediaObjectUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import type { MediaObject } from '#/types/compose.js';
 
 async function downloadUrl(url: string, name: string) {
     const response = await fetch(url);

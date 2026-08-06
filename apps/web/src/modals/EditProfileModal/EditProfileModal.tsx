@@ -2,12 +2,12 @@ import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
-import { EditProfileDialogContent } from '@/components/EditProfile/EditProfileDialogContent.js';
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { EditProfileModalRefType } from '@/modals/EditProfileModal/refs.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { EditProfileDialogContent } from '#/components/EditProfile/EditProfileDialogContent.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { EditProfileModalRefType } from '#/modals/EditProfileModal/refs.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     ref: Ref<EditProfileModalRefType>;

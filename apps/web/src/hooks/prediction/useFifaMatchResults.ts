@@ -2,9 +2,9 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { indexFifaMatchResultsBySlug } from '@/helpers/prediction/fifaMatchResults.js';
-import { getFifaMatchResults } from '@/providers/firefly/prediction/getFifaMatchResults.js';
-import type { FifaMatchResultData } from '@/providers/types/Firefly.js';
+import { indexFifaMatchResultsBySlug } from '#/helpers/prediction/fifaMatchResults.js';
+import { getFifaMatchResults } from '#/providers/firefly/prediction/getFifaMatchResults.js';
+import type { FifaMatchResultData } from '#/providers/types/Firefly.js';
 
 /** FIFA feed poll cadence for live matches (faster than the Polymarket cache). */
 export const FIFA_LIVE_REFETCH_INTERVAL_MS = 5_000;

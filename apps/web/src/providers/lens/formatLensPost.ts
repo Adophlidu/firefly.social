@@ -14,22 +14,22 @@ import type {
 } from '@lens-protocol/client';
 import { compact, first, isEmpty, last, uniqBy } from 'lodash-es';
 
-import { URL_REGEX } from '@/constants/regexp.js';
-import { formatLensImageUrl } from '@/helpers/formatImageUrl.js';
-import { getEmbedUrls } from '@/helpers/getEmbedUrls.js';
-import { getPollFrameUrl } from '@/helpers/getPollFrameUrl.js';
-import { resolveSizeFromS3Url } from '@/helpers/resolveSizeFromS3Url.js';
-import { formatLensChannelFromPostGroup } from '@/providers/lens/formatLensChannel.js';
+import { URL_REGEX } from '#/constants/regexp.js';
+import { formatLensImageUrl } from '#/helpers/formatImageUrl.js';
+import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
+import { getPollFrameUrl } from '#/helpers/getPollFrameUrl.js';
+import { resolveSizeFromS3Url } from '#/helpers/resolveSizeFromS3Url.js';
+import { formatLensChannelFromPostGroup } from '#/providers/lens/formatLensChannel.js';
 import {
     formatLensMediaAudioMimeType,
     formatLensMediaImageMimeType,
     formatLensMediaVideoMimeType,
-} from '@/providers/lens/formatLensMediaType.js';
-import { formatLensPostOperations, formatLensPostStats } from '@/providers/lens/formatLensPostStatsAndOperations.js';
-import { formatLensProfileByMention, formatLensProfileV3 } from '@/providers/lens/formatLensProfile.js';
-import { isMutedLensAccount } from '@/providers/lens/isMutedLensAccount.js';
-import { LensMetadataAttributeKey } from '@/providers/types/Lens.js';
-import type { Attachment, MediaObject, Post, Profile } from '@/providers/types/SocialMedia.js';
+} from '#/providers/lens/formatLensMediaType.js';
+import { formatLensPostOperations, formatLensPostStats } from '#/providers/lens/formatLensPostStatsAndOperations.js';
+import { formatLensProfileByMention, formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
+import { isMutedLensAccount } from '#/providers/lens/isMutedLensAccount.js';
+import { LensMetadataAttributeKey } from '#/providers/types/Lens.js';
+import type { Attachment, MediaObject, Post, Profile } from '#/providers/types/SocialMedia.js';
 
 const PLACEHOLDER_IMAGE = 'https://static-assets.hey.xyz/images/placeholder.webp';
 

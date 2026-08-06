@@ -2,10 +2,10 @@ import { PageRoute } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { IfPathname } from '@/components/IfPathname.js';
-import { Link } from '@/components/Link.js';
-import { Menu } from '@/components/SideBar/Menu.js';
-import { SideBarLogo } from '@/components/SideBar/SidebarLogo.js';
+import { IfPathname } from '#/components/IfPathname.js';
+import { Link } from '#/components/Link.js';
+import { Menu } from '#/components/SideBar/Menu.js';
+import { SideBarLogo } from '#/components/SideBar/SidebarLogo.js';
 
 const DesktopSidebar = memo(function DesktopSidebar({ compact = false }: { compact?: boolean }) {
     return (

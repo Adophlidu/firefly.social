@@ -7,19 +7,19 @@ import { I18nProvider } from '@lingui/react';
 import { isServer } from '@tanstack/react-query';
 import { type PropsWithChildren, use } from 'react';
 
-import { activateI18n, createI18nInstance } from '@/i18n/core.js';
+import { activateI18n, createI18nInstance } from '#/i18n/core.js';
 
 type LinguiClientProviderProps = PropsWithChildren<{ locale?: string }>;
 
 // Static specifiers keep each catalog in its own lazily-loaded chunk, so the
 // client bundle ships only the active locale instead of all six (~30KB gzip each).
 const catalogLoaders: Record<Locale, () => Promise<{ messages: Messages }>> = {
-    [Locale.en]: () => import('@/locales/en/messages.js'),
-    [Locale.es]: () => import('@/locales/es/messages.js'),
-    [Locale.ja]: () => import('@/locales/ja/messages.js'),
-    [Locale.ko]: () => import('@/locales/ko/messages.js'),
-    [Locale.zhHans]: () => import('@/locales/zh-Hans/messages.js'),
-    [Locale.zhHant]: () => import('@/locales/zh-Hant/messages.js'),
+    [Locale.en]: () => import('#/locales/en/messages.js'),
+    [Locale.es]: () => import('#/locales/es/messages.js'),
+    [Locale.ja]: () => import('#/locales/ja/messages.js'),
+    [Locale.ko]: () => import('#/locales/ko/messages.js'),
+    [Locale.zhHans]: () => import('#/locales/zh-Hans/messages.js'),
+    [Locale.zhHant]: () => import('#/locales/zh-Hant/messages.js'),
 };
 
 const i18nInstances = new Map<Locale, Promise<I18n>>();

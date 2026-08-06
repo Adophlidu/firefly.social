@@ -3,10 +3,10 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import type { ComposeEventParameters } from '@/providers/types/Telemetry.js';
-import { useComposeScheduleStateStore } from '@/store/useComposeScheduleStore.js';
-import type { CompositePost } from '@/types/compose.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import type { ComposeEventParameters } from '#/providers/types/Telemetry.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import type { CompositePost } from '#/types/compose.js';
 
 export interface Options {
     draftId?: string;

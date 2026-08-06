@@ -6,21 +6,21 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { WalletAddressMismatchError } from '@/constants/error.js';
-import { POLL_CHOICE_TYPE } from '@/constants/poll.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { WalletAddressMismatchError } from '#/constants/error.js';
+import { POLL_CHOICE_TYPE } from '#/constants/poll.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import {
     enqueueErrorMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { resolvePollProvider } from '@/helpers/resolvePollProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { Poll, PollOption } from '@/providers/types/Poll.js';
-import { useOrbPollResultStore } from '@/store/useOrbPollResultStore.js';
+} from '#/helpers/enqueueMessage.js';
+import { resolvePollProvider } from '#/helpers/resolvePollProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Poll, PollOption } from '#/providers/types/Poll.js';
+import { useOrbPollResultStore } from '#/store/useOrbPollResultStore.js';
 
 interface VoteButtonPanelProps {
     source: SocialSource;

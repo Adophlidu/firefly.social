@@ -11,19 +11,19 @@ import QRCode from 'react-qr-code';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Modal } from '@/components/Modal.js';
-import { openAndWaitForCloseConfirmModal } from '@/controllers/openConfirmModal.js';
-import { Link } from '@/esm/Link.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { generateCryptoKey } from '@/helpers/generateCryptoKey.js';
-import { usePollingSyncChannelStatus } from '@/hooks/usePollingSyncChannelStatus.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { SignInToFireflyAppModalRefType } from '@/modals/SignInToFireflyAppModal/refs.js';
-import { confirmSyncChannel } from '@/providers/firefly/endpoint/confirmSyncChannel.js';
-import { getDesktopSyncLinkInfo } from '@/providers/firefly/endpoint/getDesktopSyncLinkInfo.js';
-import { captureSignInToAppClickEvent } from '@/providers/telemetry/captureSyncTokenEvent.js';
-import { syncDesktopAccounts } from '@/services/syncDesktopAccounts.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Modal } from '#/components/Modal.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { Link } from '#/esm/Link.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { generateCryptoKey } from '#/helpers/generateCryptoKey.js';
+import { usePollingSyncChannelStatus } from '#/hooks/usePollingSyncChannelStatus.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { SignInToFireflyAppModalRefType } from '#/modals/SignInToFireflyAppModal/refs.js';
+import { confirmSyncChannel } from '#/providers/firefly/endpoint/confirmSyncChannel.js';
+import { getDesktopSyncLinkInfo } from '#/providers/firefly/endpoint/getDesktopSyncLinkInfo.js';
+import { captureSignInToAppClickEvent } from '#/providers/telemetry/captureSyncTokenEvent.js';
+import { syncDesktopAccounts } from '#/services/syncDesktopAccounts.js';
 
 interface Props {
     ref: React.Ref<SignInToFireflyAppModalRefType>;

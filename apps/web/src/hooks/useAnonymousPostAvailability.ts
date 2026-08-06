@@ -5,10 +5,10 @@ import { envs } from '@dimensiondev/envs/web';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { getPostByAnonymousRateLimits } from '@/providers/firefly/endpoint/getPostByAnonymousRateLimits.js';
-import type { PostByAnonymousRateLimitsResponse } from '@/providers/types/Firefly.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { getPostByAnonymousRateLimits } from '#/providers/firefly/endpoint/getPostByAnonymousRateLimits.js';
+import type { PostByAnonymousRateLimitsResponse } from '#/providers/types/Firefly.js';
 
 export function useAnonymousPostAvailability(): {
     data: PostByAnonymousRateLimitsResponse['data'];

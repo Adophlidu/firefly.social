@@ -8,7 +8,7 @@ import {
     type SecurityMessage,
     SecurityMessageLevel,
     type TokenContractSecurity,
-} from '@/providers/types/Security.js';
+} from '#/providers/types/Security.js';
 
 interface RiskCardProps extends Omit<HTMLProps<HTMLDivElement>, 'security'> {
     level: SecurityMessageLevel;

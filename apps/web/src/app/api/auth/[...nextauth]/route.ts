@@ -2,9 +2,9 @@ import type { NextRequestContext } from '@dimensiondev/types';
 import { type NextRequest, NextResponse } from 'next/server.js';
 import urlcat from 'urlcat';
 
-import { authOptions } from '@/app/api/auth/[...nextauth]/options.js';
-import { DeleteCookieScript, MaskDelegateCookieName } from '@/app/api/mask/delegate-x-token/shared.js';
-import { Auth } from '@/esm/Auth.js';
+import { authOptions } from '#/app/api/auth/[...nextauth]/options.js';
+import { DeleteCookieScript, MaskDelegateCookieName } from '#/app/api/mask/delegate-x-token/shared.js';
+import { Auth } from '#/esm/Auth.js';
 
 const handler = Auth(authOptions);
 

@@ -1,4 +1,4 @@
-import { truncateDecimal } from '@/helpers/truncateDecimal.js';
+import { truncateDecimal } from '#/helpers/truncateDecimal.js';
 
 /**
  * Returns the specified number as a string with commas added to separate groups of three digits.

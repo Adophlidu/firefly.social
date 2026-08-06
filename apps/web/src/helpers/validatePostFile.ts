@@ -2,11 +2,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { FileMimeType } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 
-import { formatFileSize } from '@/helpers/formatFileSize.js';
-import { getPostGifSizeLimit, getPostImageSizeLimit, getPostVideoSizeLimit } from '@/helpers/getPostLimitation.js';
-import { getVideoMetadata } from '@/helpers/getVideoMetadata.js';
-import { isMediaFileType } from '@/helpers/isMediaFileType.js';
-import { validateVideoDuration, validateVideoSize } from '@/helpers/validateVideo.js';
+import { formatFileSize } from '#/helpers/formatFileSize.js';
+import { getPostGifSizeLimit, getPostImageSizeLimit, getPostVideoSizeLimit } from '#/helpers/getPostLimitation.js';
+import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
+import { isMediaFileType } from '#/helpers/isMediaFileType.js';
+import { validateVideoDuration, validateVideoSize } from '#/helpers/validateVideo.js';
 
 export async function isValidPostVideo(availableSources: SocialSource[], file: File) {
     const maxVideoSize = getPostVideoSizeLimit(availableSources);

@@ -2,8 +2,8 @@ import { X_WEBHOOK_RECEIVER_URL } from '@dimensiondev/constants/static';
 import { envs } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { MessagesResponse } from '@/providers/types/WebhookReceiver.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { MessagesResponse } from '#/providers/types/WebhookReceiver.js';
 
 interface Options {
     size?: number;

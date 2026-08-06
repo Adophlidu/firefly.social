@@ -1,6 +1,6 @@
 'use client';
 
-import { useWalletStackStore } from '@/store/useWalletStackStore.js';
+import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 /**
  * Mount the deferred `AppModals` cluster (compose, tips, red packet, collect,
@@ -17,7 +17,7 @@ export async function activateAppModals(): Promise<void> {
     if (useWalletStackStore.getState().appModalsActive) return;
 
     try {
-        await import('@/modals/AppModals.js');
+        await import('#/modals/AppModals.js');
     } catch {
         // Ignore preload failures; the dynamic boundary will retry the load on render.
     }

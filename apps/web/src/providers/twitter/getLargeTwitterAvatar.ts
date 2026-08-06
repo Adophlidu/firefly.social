@@ -1,4 +1,4 @@
-import { TWITTER_NORMAL_AVATAR } from '@/constants/regexp.js';
+import { TWITTER_NORMAL_AVATAR } from '#/constants/regexp.js';
 
 export function getLargeTwitterAvatar(url: string) {
     if (!TWITTER_NORMAL_AVATAR.test(url)) return url;

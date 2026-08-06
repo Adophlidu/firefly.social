@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
 import { first } from 'lodash-es';
 
-import { CastType } from '@/constants/farcaster.js';
-import { FARCASTER_MENTION_REGEX } from '@/constants/regexp.js';
-import { logger } from '@/libs/Logger.js';
-import { searchProfiles } from '@/providers/neynar/searchProfiles.js';
-import { resolveLengthCalculator } from '@/services/resolveLengthCalculator.js';
+import { CastType } from '#/constants/farcaster.js';
+import { FARCASTER_MENTION_REGEX } from '#/constants/regexp.js';
+import { logger } from '#/libs/Logger.js';
+import { searchProfiles } from '#/providers/neynar/searchProfiles.js';
+import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
 
 export async function getAllMentionsForFarcaster(text: string) {
     const replacedIndices = [];

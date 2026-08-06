@@ -8,12 +8,12 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { copyImageToClipboard, supportsImageClipboard } from '@/helpers/copyImageToClipboard.js';
-import { downloadImage } from '@/helpers/downloadImage.js';
-import { enqueueInfoMessage, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { copyImageToClipboard, supportsImageClipboard } from '#/helpers/copyImageToClipboard.js';
+import { downloadImage } from '#/helpers/downloadImage.js';
+import { enqueueInfoMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 
 interface ShareImageModalContentProps {
     imageUrl: string;

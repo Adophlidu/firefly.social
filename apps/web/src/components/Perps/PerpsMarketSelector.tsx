@@ -1,6 +1,6 @@
 'use client';
 
-import '@/styles/tippy.css';
+import '#/styles/tippy.css';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import CloseIcon from '@dimensiondev/assets/close.svg';
@@ -37,32 +37,32 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { Fragment, memo, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { InteractiveTippy } from '@/components/InteractiveTippy.js';
+import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toRawPerpsMarketName,
-} from '@/components/Perps/marketSelection.js';
-import { PerpsFavoriteButton } from '@/components/Perps/PerpsFavoriteButton.js';
-import styles from '@/components/Perps/PerpsResponsive.module.css';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { getPerpsCategories } from '@/providers/firefly/perps/getPerpsCategories.js';
-import { getPerpsTokens } from '@/providers/firefly/perps/getPerpsTokens.js';
+} from '#/components/Perps/marketSelection.js';
+import { PerpsFavoriteButton } from '#/components/Perps/PerpsFavoriteButton.js';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { getPerpsCategories } from '#/providers/firefly/perps/getPerpsCategories.js';
+import { getPerpsTokens } from '#/providers/firefly/perps/getPerpsTokens.js';
 import {
     createPerpsFavorite,
     getPerpsFavorites,
     type PerpsFavorite,
     removePerpsFavorite,
-} from '@/providers/firefly/perps/perpsFavorites.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+} from '#/providers/firefly/perps/perpsFavorites.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface PerpsMarketItem {
     coin: string;

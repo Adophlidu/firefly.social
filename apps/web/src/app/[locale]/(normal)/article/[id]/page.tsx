@@ -1,8 +1,8 @@
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 
-import { ArticleDetailPage } from '@/app/[locale]/(normal)/article/[id]/pages/DetailPage.js';
-import { getArticleDetailPageMetadata } from '@/providers/firefly/metadata/getArticleDetailPageMetadata.js';
+import { ArticleDetailPage } from '#/app/[locale]/(normal)/article/[id]/pages/DetailPage.js';
+import { getArticleDetailPageMetadata } from '#/providers/firefly/metadata/getArticleDetailPageMetadata.js';
 
 export const revalidate = 300;
 

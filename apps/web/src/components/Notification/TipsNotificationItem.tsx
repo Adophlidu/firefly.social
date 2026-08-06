@@ -11,20 +11,20 @@ import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
 import type { Address } from 'viem';
 
-import { NoSSR } from '@/components/NoSSR.js';
-import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
-import { TipsTransactionActions } from '@/components/Tips/TipsTransactionActions.js';
-import { WalletBaseMoreAction } from '@/components/WalletBaseMoreAction.js';
-import { Image } from '@/esm/Image.js';
-import { Link } from '@/esm/Link.js';
-import { useRouter } from '@/esm/navigation.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import { useDefaultFireflyAvatar } from '@/hooks/useDefaultFireflyAvatar.js';
-import type { TipsNotificationData } from '@/providers/types/Firefly.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
+import { TipsTransactionActions } from '#/components/Tips/TipsTransactionActions.js';
+import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
+import { Image } from '#/esm/Image.js';
+import { Link } from '#/esm/Link.js';
+import { useRouter } from '#/esm/navigation.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useDefaultFireflyAvatar } from '#/hooks/useDefaultFireflyAvatar.js';
+import type { TipsNotificationData } from '#/providers/types/Firefly.js';
 
 interface TipsNotificationItemProps {
     data: TipsNotificationData;

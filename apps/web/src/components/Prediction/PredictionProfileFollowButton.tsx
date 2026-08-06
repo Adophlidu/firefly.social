@@ -6,17 +6,17 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 import type { Address } from 'viem';
 
-import { FollowButton } from '@/components/Profile/FollowButton.js';
-import { WatchButton } from '@/components/Profile/WatchButton.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { usePredictionProfileData } from '@/hooks/prediction/usePredictionProfileData.js';
-import { useCurrentFireflyProfilesAll } from '@/hooks/useCurrentFireflyProfiles.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { captureBetProfileFollowEvent } from '@/providers/telemetry/captureBetProfileFollowEvent.js';
+import { FollowButton } from '#/components/Profile/FollowButton.js';
+import { WatchButton } from '#/components/Profile/WatchButton.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
+import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { captureBetProfileFollowEvent } from '#/providers/telemetry/captureBetProfileFollowEvent.js';
 
 interface Props {
     address: string;

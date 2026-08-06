@@ -5,18 +5,18 @@ import { SignupStep } from '@dimensiondev/enums';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { AccountConnectButton } from '@/components/AccountConnectButton.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { WalletConnectButton } from '@/components/WalletConnectButton.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { restoreFarcasterAccountsIfNeeded } from '@/services/restoreFarcasterAccounts.js';
-import { useNavigatorState } from '@/store/useNavigatorStore.js';
-import { useFarcasterProfileStore } from '@/store/useProfileStore/useFarcasterProfileStore.js';
+import { AccountConnectButton } from '#/components/AccountConnectButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { WalletConnectButton } from '#/components/WalletConnectButton.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { restoreFarcasterAccountsIfNeeded } from '#/services/restoreFarcasterAccounts.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
+import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
 
 export function Footer() {
     const isLogin = useIsLogin();

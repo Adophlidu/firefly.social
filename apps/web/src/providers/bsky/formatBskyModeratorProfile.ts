@@ -1,6 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 
-import { type Profile, ProfileStatus } from '@/providers/types/SocialMedia.js';
+import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 export function formatBskyModeratorProfile(did: string): Profile | undefined {
     if (did === 'did:plc:ar7c4by46qjdydhdevvrndac') {

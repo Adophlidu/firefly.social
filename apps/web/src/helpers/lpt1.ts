@@ -1,7 +1,7 @@
 import { MetadataAttributeType } from '@dimensiondev/enums';
 
-import { FIFA_SLUG } from '@/constants/bets.js';
-import type { MetadataAttribute } from '@/providers/lens/metadata/Base.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
 
 /**
  * Lens Post Tag Protocol (LPT-1) producer/consumer helpers.

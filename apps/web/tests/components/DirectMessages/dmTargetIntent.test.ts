@@ -7,7 +7,7 @@ import {
     getDmRetainedConversation,
     replaceDmConversationInUrl,
     replaceDmInboxTabInUrl,
-} from '@/components/DirectMessages/dmTargetIntent.js';
+} from '#/components/DirectMessages/dmTargetIntent.js';
 
 describe('clearDmTargetIntent', () => {
     beforeEach(() => {

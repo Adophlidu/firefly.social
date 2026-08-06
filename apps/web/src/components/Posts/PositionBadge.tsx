@@ -2,10 +2,10 @@
 
 import { memo } from 'react';
 
-import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '@/helpers/lpt1.js';
-import { resolveOutcomeTeam } from '@/helpers/prediction/sportScoreUtils.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { SportTeam } from '@/types/prediction.js';
+import { parseLpt1Tags, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
+import { resolveOutcomeTeam } from '#/helpers/prediction/sportScoreUtils.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 export interface PositionBadgeProps {
     post: Post;

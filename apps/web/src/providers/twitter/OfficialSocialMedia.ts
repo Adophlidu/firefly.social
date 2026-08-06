@@ -20,45 +20,45 @@ import type {
 } from 'twitter-api-v2';
 import urlcat from 'urlcat';
 
-import { TWITTER_PROFILE_SEARCH_REGEXP } from '@/constants/regexp.js';
-import { AddLikeStatusToTwitterPosts } from '@/decorators/AddLikeStatusToTwitterPosts.js';
-import { SetQueryDataForActPost } from '@/decorators/SetQueryDataForActPost.js';
-import { SetQueryDataForBlockProfile } from '@/decorators/SetQueryDataForBlockProfile.js';
-import { SetQueryDataForBookmarkPost } from '@/decorators/SetQueryDataForBookmarkPost.js';
-import { SetQueryDataForCommentPost } from '@/decorators/SetQueryDataForCommentPost.js';
-import { SetQueryDataForDeletePost } from '@/decorators/SetQueryDataForDeletePost.js';
-import { SetQueryDataForFollowProfile } from '@/decorators/SetQueryDataForFollowProfile.js';
-import { SetQueryDataForLikePost } from '@/decorators/SetQueryDataForLikePost.js';
-import { SetQueryDataForMirrorPost } from '@/decorators/SetQueryDataForMirrorPost.js';
-import { SetQueryDataForPosts } from '@/decorators/SetQueryDataForPosts.js';
-import { Throw } from '@/decorators/Throw.js';
-import { UndoRepostStatusToTwitterPosts } from '@/decorators/UndoRepostStatusToTwitterPosts.js';
-import { WithMutedProfilesQuery } from '@/decorators/WithMutedProfilesQuery.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isNumericalProfileId } from '@/helpers/isNumericalProfileId.js';
-import { resolveTcoLink } from '@/helpers/resolveTcoLink.js';
-import { getTwitterTopPeople } from '@/providers/firefly/endpoint/getTwitterTopPeople.js';
-import { getTwitterUserInfo } from '@/providers/firefly/endpoint/getTwitterUserInfo.js';
-import { blockProfileFor } from '@/providers/firefly/farcaster-account/blockProfileFor.js';
-import { unblockProfileFor } from '@/providers/firefly/farcaster-account/unblockProfileFor.js';
-import { formatTweetsPage } from '@/providers/twitter/formatTwitterPost.js';
-import { formatTwitterProfile, formatTwitterProfilePage } from '@/providers/twitter/formatTwitterProfile.js';
-import { formatTwitterProfileFromRootdata } from '@/providers/twitter/formatTwitterProfileFromRootdata.js';
-import { getProfilesByIdsFromOfficial } from '@/providers/twitter/getProfilesByIdsFromOfficial.js';
-import { getTwitterNotifications } from '@/providers/twitter/getTwitterNotifications.js';
-import { getTwitterProfileHandleFromUrl } from '@/providers/twitter/getTwitterProfileHandleFromUrl.js';
-import { resolveTwitterPaginationToken } from '@/providers/twitter/resolveTwitterPaginationToken.js';
-import { resolveTwitterReplyRestriction } from '@/providers/twitter/resolveTwitterReplyRestriction.js';
-import { resolveTwitterResponseData } from '@/providers/twitter/resolveTwitterResponseData.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
+import { TWITTER_PROFILE_SEARCH_REGEXP } from '#/constants/regexp.js';
+import { AddLikeStatusToTwitterPosts } from '#/decorators/AddLikeStatusToTwitterPosts.js';
+import { SetQueryDataForActPost } from '#/decorators/SetQueryDataForActPost.js';
+import { SetQueryDataForBlockProfile } from '#/decorators/SetQueryDataForBlockProfile.js';
+import { SetQueryDataForBookmarkPost } from '#/decorators/SetQueryDataForBookmarkPost.js';
+import { SetQueryDataForCommentPost } from '#/decorators/SetQueryDataForCommentPost.js';
+import { SetQueryDataForDeletePost } from '#/decorators/SetQueryDataForDeletePost.js';
+import { SetQueryDataForFollowProfile } from '#/decorators/SetQueryDataForFollowProfile.js';
+import { SetQueryDataForLikePost } from '#/decorators/SetQueryDataForLikePost.js';
+import { SetQueryDataForMirrorPost } from '#/decorators/SetQueryDataForMirrorPost.js';
+import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
+import { Throw } from '#/decorators/Throw.js';
+import { UndoRepostStatusToTwitterPosts } from '#/decorators/UndoRepostStatusToTwitterPosts.js';
+import { WithMutedProfilesQuery } from '#/decorators/WithMutedProfilesQuery.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
+import { resolveTcoLink } from '#/helpers/resolveTcoLink.js';
+import { getTwitterTopPeople } from '#/providers/firefly/endpoint/getTwitterTopPeople.js';
+import { getTwitterUserInfo } from '#/providers/firefly/endpoint/getTwitterUserInfo.js';
+import { blockProfileFor } from '#/providers/firefly/farcaster-account/blockProfileFor.js';
+import { unblockProfileFor } from '#/providers/firefly/farcaster-account/unblockProfileFor.js';
+import { formatTweetsPage } from '#/providers/twitter/formatTwitterPost.js';
+import { formatTwitterProfile, formatTwitterProfilePage } from '#/providers/twitter/formatTwitterProfile.js';
+import { formatTwitterProfileFromRootdata } from '#/providers/twitter/formatTwitterProfileFromRootdata.js';
+import { getProfilesByIdsFromOfficial } from '#/providers/twitter/getProfilesByIdsFromOfficial.js';
+import { getTwitterNotifications } from '#/providers/twitter/getTwitterNotifications.js';
+import { getTwitterProfileHandleFromUrl } from '#/providers/twitter/getTwitterProfileHandleFromUrl.js';
+import { resolveTwitterPaginationToken } from '#/providers/twitter/resolveTwitterPaginationToken.js';
+import { resolveTwitterReplyRestriction } from '#/providers/twitter/resolveTwitterReplyRestriction.js';
+import { resolveTwitterResponseData } from '#/providers/twitter/resolveTwitterResponseData.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
 import {
     type NotificationSettings,
     TwitterUserInfoProfileImageShape,
     TwitterUserInfoVerifiedType,
-} from '@/providers/types/Firefly.js';
-import type { Session } from '@/providers/types/Session.js';
+} from '#/providers/types/Firefly.js';
+import type { Session } from '#/providers/types/Session.js';
 import {
     type Channel,
     type Friendship,
@@ -70,10 +70,10 @@ import {
     type ProfileEditable,
     type ProfileForSignup,
     type Provider,
-} from '@/providers/types/SocialMedia.js';
-import { useTwitterLikeStore } from '@/store/useTwitterLikeStore.js';
-import { useTwitterRetweetStore } from '@/store/useTwitterRetweetStore.js';
-import type { PartialWith, ResponseJson } from '@/types/utility.js';
+} from '#/providers/types/SocialMedia.js';
+import { useTwitterLikeStore } from '#/store/useTwitterLikeStore.js';
+import { useTwitterRetweetStore } from '#/store/useTwitterRetweetStore.js';
+import type { PartialWith, ResponseJson } from '#/types/utility.js';
 
 /** fires when the PageIndicator arg looks like a Nitter/v1.1 cursor (contains uppercase). */
 function whenNotV2Cursor(argIndex: number): (...args: unknown[]) => boolean {

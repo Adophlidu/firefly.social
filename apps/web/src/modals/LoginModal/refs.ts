@@ -1,6 +1,6 @@
 import type { FarcasterSignType, LensSignType, ProfileSource } from '@dimensiondev/enums';
 
-import { SingletonModal, type SingletonModalRefCreator } from '@/libs/SingletonModal.js';
+import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 
 export interface LoginModalOpenProps {
     source?: ProfileSource;

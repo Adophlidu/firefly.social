@@ -3,14 +3,14 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { buildPredictionCategoryHref } from '@/helpers/prediction/category/buildPredictionCategoryHref.js';
-import { CRYPTO_QUICK_BUY_PERIODS } from '@/helpers/prediction/category/cryptoCategoryConfig.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { capturePolymarketHomeCategoryClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { Link } from '#/components/Link.js';
+import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
+import { CRYPTO_QUICK_BUY_PERIODS } from '#/helpers/prediction/category/cryptoCategoryConfig.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { capturePolymarketHomeCategoryClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     context: CategorySlugContext;

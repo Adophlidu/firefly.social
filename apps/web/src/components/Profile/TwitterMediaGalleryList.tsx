@@ -7,15 +7,15 @@ import { classNames, createIndicator, createPageable } from '@dimensiondev/utils
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
 
-import { ProtectedPostsMessage } from '@/components/fallbacks/ProtectedPostsMessage.js';
-import { GridListInPage } from '@/components/GridListInPage.js';
-import { TwitterMediaGalleryItem } from '@/components/Profile/TwitterMediaGalleryItem.js';
-import { hasPostPreviewAttachments } from '@/helpers/getPostPreviewAttachments.js';
-import { getPostsSelector } from '@/helpers/getPostsSelector.js';
-import { resolveProviderOptions, resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useIsProfileProtected } from '@/hooks/useIsProfileProtected.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ProtectedPostsMessage } from '#/components/fallbacks/ProtectedPostsMessage.js';
+import { GridListInPage } from '#/components/GridListInPage.js';
+import { TwitterMediaGalleryItem } from '#/components/Profile/TwitterMediaGalleryItem.js';
+import { hasPostPreviewAttachments } from '#/helpers/getPostPreviewAttachments.js';
+import { getPostsSelector } from '#/helpers/getPostsSelector.js';
+import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsProfileProtected } from '#/hooks/useIsProfileProtected.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function GridList({ className, children, ...props }: GridListProps) {
     return (

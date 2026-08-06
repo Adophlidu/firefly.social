@@ -4,10 +4,10 @@ import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { getEventSlugList } from '@/providers/firefly/prediction/getEventSlugList.js';
-import { POLYMARKET_FIREFLY_SLUG } from '@/providers/prediction/polymarket/constants.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
+import { POLYMARKET_FIREFLY_SLUG } from '#/providers/prediction/polymarket/constants.js';
 
 export function useExploreTabs() {
     const { data } = useQuery({

@@ -7,9 +7,9 @@ import {
     isFirstLineDefaultMarket,
     isPenaltyPeriod,
     type ResolvedSportOutcomeContext,
-} from '@/helpers/prediction/sportScoreUtils.js';
-import type { BetsMarketDataForUI, BetsMarketOutcome } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+} from '#/helpers/prediction/sportScoreUtils.js';
+import type { BetsMarketDataForUI, BetsMarketOutcome } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 describe('isPenaltyPeriod', () => {
     it('matches explicit penalty / shootout labels regardless of case', () => {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { constructPastMarketSlug } from '@/helpers/prediction/polymarket/eventSeriesPills/constructPastMarketSlug.js';
-import { selectCurrentPills } from '@/helpers/prediction/polymarket/eventSeriesPills/selectCurrentPills.js';
-import { selectLiveSlugSet } from '@/helpers/prediction/polymarket/eventSeriesPills/selectLiveSlugs.js';
-import { selectMoreEvents } from '@/helpers/prediction/polymarket/eventSeriesPills/selectMoreEvents.js';
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { constructPastMarketSlug } from '#/helpers/prediction/polymarket/eventSeriesPills/constructPastMarketSlug.js';
+import { selectCurrentPills } from '#/helpers/prediction/polymarket/eventSeriesPills/selectCurrentPills.js';
+import { selectLiveSlugSet } from '#/helpers/prediction/polymarket/eventSeriesPills/selectLiveSlugs.js';
+import { selectMoreEvents } from '#/helpers/prediction/polymarket/eventSeriesPills/selectMoreEvents.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 function event(slug: string, endDate: string, closed = false): SeriesEventForPills {
     return { slug, endDate, closed };

@@ -1,9 +1,9 @@
 import { Trans } from '@lingui/react/macro';
 import { Outlet, rootRouteId, useMatch, useRouter, useRouterState } from '@tanstack/react-router';
 
-import { BackButton, CloseButton } from '@/components/IconButton.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import type { LoginModalOpenProps } from '@/modals/LoginModal/refs.js';
+import { BackButton, CloseButton } from '#/components/IconButton.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import type { LoginModalOpenProps } from '#/modals/LoginModal/refs.js';
 
 export function RootView() {
     const router = useRouter();

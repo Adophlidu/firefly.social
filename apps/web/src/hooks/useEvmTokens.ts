@@ -3,11 +3,11 @@ import { isValidChainIdEthereum, visibleChains } from '@dimensiondev/web3/chains
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { useCustomFungibleTokens } from '@/hooks/useCustomFungibleTokens.js';
-import { getMultiChainTokenList } from '@/providers/firefly/endpoint/getMultiChainTokenList.js';
-import type { TokenAsset } from '@/providers/types/Firefly.js';
-import type { Token } from '@/providers/types/Transfer.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { useCustomFungibleTokens } from '#/hooks/useCustomFungibleTokens.js';
+import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
+import type { TokenAsset } from '#/providers/types/Firefly.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 function sortTokensByUsdValue(tokens: Token[]) {
     return tokens.slice().sort((a, b) => b.usdValue - a.usdValue);

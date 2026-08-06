@@ -2,13 +2,13 @@ import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useLayoutEffect } from 'react';
 
-import { ContractCard } from '@/components/EmbedCards/ContractCard.js';
-import { Indicator, type IndicatorProps } from '@/components/EmbedCards/Indicator.js';
-import type { AddressCardProps } from '@/components/EmbedCards/types.js';
-import { WalletCard } from '@/components/EmbedCards/WalletCard.js';
-import { useTokenInfo } from '@/hooks/useTokenInfo.js';
-import { useWalletProfile } from '@/hooks/useWalletProfile.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
+import { ContractCard } from '#/components/EmbedCards/ContractCard.js';
+import { Indicator, type IndicatorProps } from '#/components/EmbedCards/Indicator.js';
+import type { AddressCardProps } from '#/components/EmbedCards/types.js';
+import { WalletCard } from '#/components/EmbedCards/WalletCard.js';
+import { useTokenInfo } from '#/hooks/useTokenInfo.js';
+import { useWalletProfile } from '#/hooks/useWalletProfile.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 export const AddressCard = memo<AddressCardProps>(function AddressCard(props) {
     const address = props.address;

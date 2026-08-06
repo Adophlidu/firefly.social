@@ -7,30 +7,30 @@ import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type MouseEvent, type ReactNode, type SVGProps } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { Link } from '@/components/Link.js';
-import { AnimatedText } from '@/components/Prediction/AnimatedText.js';
-import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
-import { ActiveTag } from '@/components/Prediction/PredictionSeries/ActiveTag.js';
-import { PenaltyShootoutDots } from '@/components/Prediction/Sport/PenaltyShootoutDots.js';
-import { SportScoreWithPenalty } from '@/components/Prediction/Sport/SportScoreWithPenalty.js';
-import { SportTeamAvatar } from '@/components/Prediction/Sport/SportTeamAvatar.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { useRouter } from '@/esm/navigation.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { Link } from '#/components/Link.js';
+import { AnimatedText } from '#/components/Prediction/AnimatedText.js';
+import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
+import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
+import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShootoutDots.js';
+import { SportScoreWithPenalty } from '#/components/Prediction/Sport/SportScoreWithPenalty.js';
+import { SportTeamAvatar } from '#/components/Prediction/Sport/SportTeamAvatar.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { useRouter } from '#/esm/navigation.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import {
     parseSportsPriceCentsLabel,
     type PredictionSportsCellViewModel,
     type PredictionSportsDrawOutcomeForUI,
     type PredictionSportsTeamForUI,
-} from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { getPenaltyScore } from '@/helpers/prediction/penaltyShootout.js';
-import { isPenaltyPeriod } from '@/helpers/prediction/sportScoreUtils.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
-import type { PenaltyKickOutcome } from '@/types/prediction.js';
+} from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
+import { isPenaltyPeriod } from '#/helpers/prediction/sportScoreUtils.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import type { PenaltyKickOutcome } from '#/types/prediction.js';
 
 interface Props {
     model: PredictionSportsCellViewModel;

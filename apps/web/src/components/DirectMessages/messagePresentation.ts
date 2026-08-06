@@ -1,4 +1,4 @@
-import type { DirectMessageItem } from '@/components/DirectMessages/types.js';
+import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
 
 const MESSAGE_GROUP_WINDOW_MS = 5 * 60_000;
 

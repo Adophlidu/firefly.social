@@ -4,11 +4,11 @@ import { Source } from '@dimensiondev/enums';
 import { compact, first } from 'lodash-es';
 import { useMemo } from 'react';
 
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { useBskyProfileStore } from '@/store/useProfileStore/useBskyProfileStore.js';
-import { useFarcasterProfileStore } from '@/store/useProfileStore/useFarcasterProfileStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
-import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
+import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
 export function useCurrentProfilesAll() {
     const currentLensProfile = useLensProfileStore.use.currentProfile();

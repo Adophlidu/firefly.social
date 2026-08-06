@@ -1,10 +1,10 @@
 import { CharTag, FireflyPlatform } from '@dimensiondev/enums';
 import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
-import { MENTION_REGEX } from '@/constants/regexp.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { lensClientHolder } from '@/providers/lens/LensClientHolder.js';
-import type { Chars } from '@/types/chars.js';
+import { MENTION_REGEX } from '#/constants/regexp.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import type { Chars } from '#/types/chars.js';
 
 export async function detectMentionsForLens(chars: Chars) {
     const list = (Array.isArray(chars) ? chars : [chars]).slice();

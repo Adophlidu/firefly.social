@@ -5,9 +5,9 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { PostMarkup } from '@/components/Markup/PostMarkup.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { PostMarkup } from '#/components/Markup/PostMarkup.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     post: Post;

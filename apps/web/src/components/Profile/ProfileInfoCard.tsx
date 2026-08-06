@@ -5,11 +5,11 @@ import { Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { useContext } from 'react';
 
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { SocialProfileInfo } from '@/components/Profile/SocialProfileInfo.js';
-import { WalletInfo } from '@/components/Profile/WalletInfo.js';
-import { WalletMixInfo } from '@/components/Profile/WalletMixInfo.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { SocialProfileInfo } from '#/components/Profile/SocialProfileInfo.js';
+import { WalletInfo } from '#/components/Profile/WalletInfo.js';
+import { WalletMixInfo } from '#/components/Profile/WalletMixInfo.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 interface Props {
     walletProfile?: WalletProfile | null;

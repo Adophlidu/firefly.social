@@ -6,16 +6,16 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { useQuery } from '@tanstack/react-query';
 import { Suspense, use, useMemo } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { LoginRequiredGuard } from '@/components/LoginRequiredGuard.js';
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { ProfilePageTimeline } from '@/components/Profile/ProfilePageTimeline.js';
-import { notFound, useSearchParams } from '@/esm/navigation.js';
-import { isRequestedLoginSource } from '@/helpers/isRequestedLoginSource.js';
-import { isProfilePageSource } from '@/helpers/isSource.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
-import { resolveSpecialProfileIdentity } from '@/helpers/resolveSpecialProfileIdentity.js';
+import { Loading } from '#/components/Loading.js';
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ProfilePageTimeline } from '#/components/Profile/ProfilePageTimeline.js';
+import { notFound, useSearchParams } from '#/esm/navigation.js';
+import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
+import { isProfilePageSource } from '#/helpers/isSource.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
+import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';
 
 interface Props extends LayoutProps<{ id: string; category: ProfileCategory; source: ProfilePageSourceInURL }> {}
 

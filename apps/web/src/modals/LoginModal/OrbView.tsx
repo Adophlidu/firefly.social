@@ -10,33 +10,33 @@ import { useState } from 'react';
 import { useAsync, useAsyncRetry, useUnmount } from 'react-use';
 import { useCountdown } from 'usehooks-ts';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { ScannableQRCode } from '@/components/ScannableQRCode.js';
-import { InvalidOrbPermissionError } from '@/constants/error.js';
-import { FAKE_REFRESH_TOKEN } from '@/constants/lens.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import { Link } from '@/esm/Link.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { ScannableQRCode } from '#/components/ScannableQRCode.js';
+import { InvalidOrbPermissionError } from '#/constants/error.js';
+import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { Link } from '#/esm/Link.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useAbortController } from '@/hooks/useAbortController.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import { LensSession } from '@/providers/lens/Session.js';
-import { lensSessionHolder } from '@/providers/lens/SessionHolder.js';
-import { initSignIn } from '@/providers/orb/initSignIn.js';
-import { pollSignIn } from '@/providers/orb/pollSignIn.js';
-import { getAccountPairs } from '@/providers/telemetry/captureAccountEvent.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { addAccount } from '@/services/account.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+} from '#/helpers/enqueueMessage.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useAbortController } from '#/hooks/useAbortController.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import { LensSession } from '#/providers/lens/Session.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
+import { initSignIn } from '#/providers/orb/initSignIn.js';
+import { pollSignIn } from '#/providers/orb/pollSignIn.js';
+import { getAccountPairs } from '#/providers/telemetry/captureAccountEvent.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { addAccount } from '#/services/account.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export const OrbViewBeforeLoad = () => {
     return {

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import { createSelectors } from '@/helpers/createSelector.js';
+import { createSelectors } from '#/helpers/createSelector.js';
 
 interface LeafwatchPersistState {
     viewerId: string | null;

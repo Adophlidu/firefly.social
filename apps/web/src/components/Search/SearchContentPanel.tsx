@@ -6,9 +6,9 @@ import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/re
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { NoResultsFallback, type NoResultsFallbackProps } from '@/components/NoResultsFallback.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
 
 interface FilterPopoverProps<F> {
     placeholder?: string;

@@ -5,10 +5,10 @@ import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 import { useMemo } from 'react';
 import { useBalance, useEstimateFeesPerGas } from 'wagmi';
 
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { formatBalance } from '@/helpers/formatBalance.js';
-import { useBalanceOf } from '@/hooks/useBalanceOf.js';
-import { type ChainContextOverrides, useChainContext } from '@/hooks/useChainContext.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { formatBalance } from '#/helpers/formatBalance.js';
+import { useBalanceOf } from '#/hooks/useBalanceOf.js';
+import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';
 
 export function useEVMAvailableBalance(
     address: `0x${string}`,

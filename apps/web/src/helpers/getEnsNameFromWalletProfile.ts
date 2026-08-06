@@ -2,7 +2,7 @@ import { NetworkType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 
-import type { WalletProfile } from '@/providers/types/Firefly.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 /**
  * Get the ENS name from a wallet profile. The priority is as follows:

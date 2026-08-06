@@ -1,12 +1,12 @@
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
-import { applyOptimisticLensChannelMembership } from '@/providers/lens/applyOptimisticLensChannelMembership.js';
-import { getGroupWithMemberCount, getGroupWithOwner } from '@/providers/lens/getFullGroup.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import { searchOrbLensClubs } from '@/providers/lens/getOrbLensClubs.js';
-import { mergeOrbChannelMembership } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { applyOptimisticLensChannelMembership } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
+import { getGroupWithMemberCount, getGroupWithOwner } from '#/providers/lens/getFullGroup.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import { searchOrbLensClubs } from '#/providers/lens/getOrbLensClubs.js';
+import { mergeOrbChannelMembership } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 async function mergeOrbMembership(channel: Channel, viewerProfileId?: string): Promise<Channel> {
     if (!viewerProfileId || channel.membershipStatus !== 'requestToJoin') return channel;

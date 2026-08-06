@@ -1,19 +1,19 @@
 import { PostType, Source } from '@dimensiondev/enums';
 import { first, uniqBy } from 'lodash-es';
 
-import { readChars } from '@/helpers/chars.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { downloadMediaObjects } from '@/helpers/downloadMediaObjects.js';
-import { createTwitterMediaObject, resolveImageUrl, resolveUploadId } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { TwitterPollProvider } from '@/providers/twitter/Poll.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
-import { uploadToTwitter, uploadVideoToTwitter } from '@/providers/twitter/uploadToTwitter.js';
-import type { Poll } from '@/providers/types/Poll.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { createPostTo } from '@/services/createPostTo.js';
-import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
-import type { MediaObject, PostFunctionParams } from '@/types/compose.js';
+import { readChars } from '#/helpers/chars.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { downloadMediaObjects } from '#/helpers/downloadMediaObjects.js';
+import { createTwitterMediaObject, resolveImageUrl, resolveUploadId } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { TwitterPollProvider } from '#/providers/twitter/Poll.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import { uploadToTwitter, uploadVideoToTwitter } from '#/providers/twitter/uploadToTwitter.js';
+import type { Poll } from '#/providers/types/Poll.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { createPostTo } from '#/services/createPostTo.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
+import type { MediaObject, PostFunctionParams } from '#/types/compose.js';
 
 export async function postToTwitter({ type, compositePost, keepPostLinks, signal }: PostFunctionParams) {
     const { chars, images, videos, postId, parentPost, restriction, poll, excludeReplyProfileIds } = compositePost;

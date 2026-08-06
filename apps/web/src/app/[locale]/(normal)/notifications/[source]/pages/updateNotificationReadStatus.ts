@@ -1,4 +1,4 @@
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
 
 export function updateNotificationReadStatus() {
     const { setPreference } = usePreferencesState.getState();

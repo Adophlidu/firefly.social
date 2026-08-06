@@ -1,7 +1,7 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import type { ChainNamespace } from '@/types/utility.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 export function networkTypeToChainNamespace(networkType: NetworkType): ChainNamespace | null {
     switch (networkType) {

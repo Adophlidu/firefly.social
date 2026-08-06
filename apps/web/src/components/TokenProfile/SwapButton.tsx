@@ -9,16 +9,16 @@ import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 import { useConnection } from 'wagmi';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { walletConnectIcon, walletConnectId, WalletId } from '@/constants/reown.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { useWalletAccountAll } from '@/hooks/useAccountByNetwork.js';
-import { fetchEnsName, useEnsName } from '@/hooks/useEnsName.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
-import { captureSwapEvent } from '@/providers/telemetry/captureSwapEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { walletConnectIcon, walletConnectId, WalletId } from '#/constants/reown.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
+import { fetchEnsName, useEnsName } from '#/hooks/useEnsName.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { captureSwapEvent } from '#/providers/telemetry/captureSwapEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 interface SwapParams {
     chainId?: number;

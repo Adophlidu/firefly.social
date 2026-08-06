@@ -2,10 +2,10 @@ import { NetworkType } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 import type { Hex } from 'viem';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { ClaimStrategy, PublicKeyResponse } from '@/providers/types/FireflyRedPacket.js';
-import { SourceType } from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { ClaimStrategy, PublicKeyResponse } from '#/providers/types/FireflyRedPacket.js';
+import { SourceType } from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function createPublicKey(
     themeId: string,

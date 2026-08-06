@@ -8,14 +8,14 @@ import { type HTMLProps, memo } from 'react';
 import urlcat from 'urlcat';
 import { useEnsAvatar } from 'wagmi';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/components/Link.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveSocialSourceFromFireflyPlatform, resolveSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import type { Profile } from '@/providers/types/Firefly.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/components/Link.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveSocialSourceFromFireflyPlatform, resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import type { Profile } from '#/providers/types/Firefly.js';
 
 interface CrossProfileItemProps extends HTMLProps<HTMLAnchorElement> {
     profile: Profile;

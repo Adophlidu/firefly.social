@@ -2,10 +2,10 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import { postToBsky } from '@/providers/bsky/postToBsky.js';
-import { postToFarcaster } from '@/providers/farcaster/postToFarcaster.js';
-import { postToLens } from '@/providers/lens/postToLens.js';
-import { postToTwitter } from '@/providers/twitter/postToTwitter.js';
+import { postToBsky } from '#/providers/bsky/postToBsky.js';
+import { postToFarcaster } from '#/providers/farcaster/postToFarcaster.js';
+import { postToLens } from '#/providers/lens/postToLens.js';
+import { postToTwitter } from '#/providers/twitter/postToTwitter.js';
 
 export const resolvePostTo = createLookupTableResolver<SocialSource, typeof postToLens>(
     {

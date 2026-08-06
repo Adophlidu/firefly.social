@@ -2,8 +2,8 @@ import { ArticlePlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { cache } from 'react';
 
-import { getMirrorCoverFromArticleUrl } from '@/providers/firefly/metadata/getMirrorCoverFromArticleUrl.js';
-import type { Article } from '@/providers/types/Article.js';
+import { getMirrorCoverFromArticleUrl } from '#/providers/firefly/metadata/getMirrorCoverFromArticleUrl.js';
+import type { Article } from '#/providers/types/Article.js';
 
 /**
  * Some platforms (e.g. Mirror) don't return a cover URL on the article itself; scrape one

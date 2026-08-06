@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTwitterRetweetStatus } from '@/providers/twitter/resolveTwitterRetweetStatus.js';
+import { resolveTwitterRetweetStatus } from '#/providers/twitter/resolveTwitterRetweetStatus.js';
 
 describe('resolveTwitterRetweetStatus', () => {
     it('returns true when the API says the original tweet is retweeted by the viewer', () => {

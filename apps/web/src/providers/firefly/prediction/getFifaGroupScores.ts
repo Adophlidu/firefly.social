@@ -1,10 +1,10 @@
 import type { Locale } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import type { FifaGroupScoreListData, Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import type { FifaGroupScoreListData, Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getFifaGroupScores(locale?: Locale): Promise<FifaGroupScoreListData> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/fifa/groups/score', { locale });

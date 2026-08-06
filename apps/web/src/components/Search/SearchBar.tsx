@@ -8,21 +8,21 @@ import { skipToken, useQuery } from '@tanstack/react-query';
 import { type HTMLProps, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useOnClickOutside } from 'usehooks-ts';
 
-import { BackButton } from '@/components/IconButton.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
-import { SearchRecommendation } from '@/components/Search/SearchRecommendation.js';
-import { Section } from '@/components/Semantic/Section.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { usePathname, useRouter } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolveExploreUrl } from '@/helpers/resolveExploreUrl.js';
-import { resolveSearchTypeFromQuery } from '@/helpers/resolveSearchTypeFromQuery.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { resolveSearchUrlType, SearchUrlKind } from '@/helpers/resolveSearchUrlType.js';
-import { useComeBack } from '@/hooks/useComeback.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import { useSearchHistoryStateStore } from '@/store/useSearchHistoryStore.js';
-import { type SearchState, useSearchStateStore } from '@/store/useSearchStore.js';
+import { BackButton } from '#/components/IconButton.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
+import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
+import { Section } from '#/components/Semantic/Section.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { usePathname, useRouter } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
+import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
+import { useComeBack } from '#/hooks/useComeback.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import { useSearchHistoryStateStore } from '#/store/useSearchHistoryStore.js';
+import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js';
 
 interface SearchBarProps extends HTMLProps<HTMLDivElement> {
     slot: 'header' | 'secondary';

@@ -1,5 +1,5 @@
-import type { PastMarketVariant } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import { classifyPolymarketCryptoSlug } from '@/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
+import type { PastMarketVariant } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { classifyPolymarketCryptoSlug } from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
 
 /** Resolve past-results `variant` from slug (Polymarket `eO` inner logic). */
 export function resolvePastMarketVariant(slug: string): PastMarketVariant | null {

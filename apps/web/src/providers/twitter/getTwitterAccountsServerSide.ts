@@ -2,8 +2,8 @@ import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { KeyType } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 
-import { redisReader } from '@/libs/Redis.js';
-import type { SocialAccountTwitter } from '@/types/sync.js';
+import { redisReader } from '#/libs/Redis.js';
+import type { SocialAccountTwitter } from '#/types/sync.js';
 
 export async function getTwitterAccountsServerSide(accounts: SocialAccountTwitter[]): Promise<SocialAccountTwitter[]> {
     const promises = await Promise.allSettled(

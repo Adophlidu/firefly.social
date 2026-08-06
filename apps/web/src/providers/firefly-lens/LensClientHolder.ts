@@ -1,6 +1,6 @@
 import type { PublicClient } from '@lens-protocol/client';
 
-import { createLensPublicClient } from '@/providers/lens/createLensPublicClient.js';
+import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
 
 /** Public Lens client dedicated to the Firefly Social Account — kept separate from `lensClientHolder`. */
 class FireflyLensClientHolder {

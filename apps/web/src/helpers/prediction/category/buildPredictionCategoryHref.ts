@@ -1,6 +1,6 @@
-import { getDefaultSecondaryCategoryItem } from '@/helpers/prediction/category/getDefaultSecondaryCategoryItem.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { getDefaultSecondaryCategoryItem } from '#/helpers/prediction/category/getDefaultSecondaryCategoryItem.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 /**
  * Build a category href whose path mirrors the slug tree: `/<ancestor slugs>/<item.slug>`.

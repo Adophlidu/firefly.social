@@ -8,9 +8,9 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { PropsWithChildren } from 'react';
 
-import { ActivityCellActionTag } from '@/components/ActivityCell/ActivityCellActionTag.js';
-import { PredictionPlatformName } from '@/components/Prediction/PredictionPlatformName.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
+import { ActivityCellActionTag } from '#/components/ActivityCell/ActivityCellActionTag.js';
+import { PredictionPlatformName } from '#/components/Prediction/PredictionPlatformName.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
 
 interface Props {
     type: PolymarketBetType;

@@ -10,10 +10,10 @@ import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { resolveTimeRangeName, resolveTimeRangeShortName } from '@/helpers/resolveTimeRangeName.js';
-import { captureChainFilterTabEvent } from '@/providers/telemetry/captureFilterTabEvent.js';
-import { chainsList } from '@/store/useTransactionsStore.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { resolveTimeRangeName, resolveTimeRangeShortName } from '#/helpers/resolveTimeRangeName.js';
+import { captureChainFilterTabEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
+import { chainsList } from '#/store/useTransactionsStore.js';
 
 interface FilterPanelProps {
     selectedChainId: number | null;

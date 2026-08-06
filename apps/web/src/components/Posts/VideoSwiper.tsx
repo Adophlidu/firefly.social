@@ -1,9 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { memo, useState } from 'react';
 
-import { SwiperIndicator } from '@/components/Posts/SwiperIndicator.js';
-import { VideoAsset } from '@/components/Posts/VideoAsset.js';
-import type { Attachment } from '@/providers/types/SocialMedia.js';
+import { SwiperIndicator } from '#/components/Posts/SwiperIndicator.js';
+import { VideoAsset } from '#/components/Posts/VideoAsset.js';
+import type { Attachment } from '#/providers/types/SocialMedia.js';
 
 interface VideoSwiperProps {
     videos: Attachment[];

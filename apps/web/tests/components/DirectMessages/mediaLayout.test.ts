@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { resolveDmMediaLayout } from '@/components/DirectMessages/mediaLayout.js';
-import type { DirectMessageMedia } from '@/components/DirectMessages/types.js';
+import { resolveDmMediaLayout } from '#/components/DirectMessages/mediaLayout.js';
+import type { DirectMessageMedia } from '#/components/DirectMessages/types.js';
 
 function createMedia(overrides: Partial<DirectMessageMedia> = {}): DirectMessageMedia {
     return {

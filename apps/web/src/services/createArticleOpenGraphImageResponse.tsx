@@ -8,13 +8,13 @@ import dayjs from 'dayjs';
 import { ImageResponse } from 'next/og.js';
 import type { HTMLProps } from 'react';
 
-import { fetchImageAsBase64 } from '@/helpers/fetchAvatarAsBase64.js';
-import { getArticleHtmlContent } from '@/helpers/getArticleHtmlContent.js';
-import { getImageMetaFromUrl } from '@/helpers/getImageMetaFromUrl.js';
-import { getPublicUrl } from '@/helpers/getPublicUrl.js';
-import { removeCombiningCharacters } from '@/helpers/removeCombiningCharacters.js';
-import type { Article } from '@/providers/types/Article.js';
-import { getSatoriFonts } from '@/services/getSatoriFonts.js';
+import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
+import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
+import { getImageMetaFromUrl } from '#/helpers/getImageMetaFromUrl.js';
+import { getPublicUrl } from '#/helpers/getPublicUrl.js';
+import { removeCombiningCharacters } from '#/helpers/removeCombiningCharacters.js';
+import type { Article } from '#/providers/types/Article.js';
+import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
 const OG_FONT_FAMILY = ['Inter', 'Noto Sans Symbols 2'];
 const CJK_FONT_FAMILY = ['NotoSansSC'];

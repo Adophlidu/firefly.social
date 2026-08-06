@@ -1,10 +1,10 @@
 import type { FireflyPlatform } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { UpdateArticlePayload, UpdateArticleResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { UpdateArticlePayload, UpdateArticleResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /**
  * Update article with platform post information

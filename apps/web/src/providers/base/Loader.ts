@@ -1,6 +1,6 @@
 import { compact } from 'lodash-es';
 
-import { FetchError } from '@/constants/error.js';
+import { FetchError } from '#/constants/error.js';
 
 export abstract class BaseLoader<T> {
     protected ab: AbortController | null = null;

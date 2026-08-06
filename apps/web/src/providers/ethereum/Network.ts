@@ -3,9 +3,9 @@ import { EthExplorerResolver } from '@dimensiondev/web3/resolvers';
 import type { Address, Hash } from 'viem';
 import { getAccount, getChainId } from 'wagmi/actions';
 
-import { getWagmiConfig } from '@/configs/wagmiConfigHolder.js';
-import { BlockScanExplorerResolver } from '@/providers/ethereum/ExplorerResolver.js';
-import type { NetworkProvider } from '@/providers/types/Network.js';
+import { getWagmiConfig } from '#/configs/wagmiConfigHolder.js';
+import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
+import type { NetworkProvider } from '#/providers/types/Network.js';
 
 class Provider implements NetworkProvider<number, Address, Hash> {
     async connect(): Promise<void> {

@@ -1,4 +1,4 @@
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 export function resolveCategorySlugIcon(item: PolymarketEventSlugListData, isDarkMode: boolean): string | undefined {
     const icon = isDarkMode ? item.icon_night : item.icon_day;

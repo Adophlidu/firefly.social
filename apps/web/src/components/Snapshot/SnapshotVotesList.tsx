@@ -5,19 +5,19 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/components/Link.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { VirtualList } from '@/components/VirtualList/VirtualList.js';
-import { VirtualListFooter } from '@/components/VirtualList/VirtualListFooter.js';
-import { humanize, nFormatter } from '@/helpers/formatCommentCounts.js';
-import { formatSnapshotChoice } from '@/helpers/formatSnapshotChoice.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { sanitizeDStorageUrl } from '@/helpers/sanitizeDStorageUrl.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { getVotesById } from '@/providers/snapshot/getVotesById.js';
-import type { SnapshotVote } from '@/providers/snapshot/type.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/components/Link.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { VirtualList } from '#/components/VirtualList/VirtualList.js';
+import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
+import { humanize, nFormatter } from '#/helpers/formatCommentCounts.js';
+import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { getVotesById } from '#/providers/snapshot/getVotesById.js';
+import type { SnapshotVote } from '#/providers/snapshot/type.js';
 
 interface SnapshotVotesListItemProps {
     vote: SnapshotVote;

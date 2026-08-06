@@ -3,11 +3,11 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { parseUrl } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { getFarcasterProfileById } from '@/providers/firefly/farcaster-hub/getFarcasterProfileById.js';
-import type { Account } from '@/providers/types/Account.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { getFarcasterProfileById } from '#/providers/firefly/farcaster-hub/getFarcasterProfileById.js';
+import type { Account } from '#/providers/types/Account.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
 
 interface FarcasterReplyResponse {
     channelToken: string;

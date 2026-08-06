@@ -2,20 +2,20 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
-import { CloseButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Modal } from '@/components/Modal.js';
-import { Popover } from '@/components/Popover.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { AddWalletModalOpenProps, AddWalletModalRefType } from '@/modals/AddWalletModal/refs.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Modal } from '#/components/Modal.js';
+import { Popover } from '#/components/Popover.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { AddWalletModalOpenProps, AddWalletModalRefType } from '#/modals/AddWalletModal/refs.js';
 
 interface Props {
     ref: Ref<AddWalletModalRefType>;
 }
 
-const SelectNetworkModalContent = dynamic(() => import('@/modals/AddWalletModal/SelectNetworkModalUI.js'), {
+const SelectNetworkModalContent = dynamic(() => import('#/modals/AddWalletModal/SelectNetworkModalUI.js'), {
     ssr: false,
     loading: () => null,
 });

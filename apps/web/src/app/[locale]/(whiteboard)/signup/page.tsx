@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 
-import { Signup } from '@/app/[locale]/(whiteboard)/signup/pages/Signup.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
+import { Signup } from '#/app/[locale]/(whiteboard)/signup/pages/Signup.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export const metadata = createSiteMetadata('/signup');
 

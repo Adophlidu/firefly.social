@@ -2,10 +2,10 @@ import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { formatAddress, formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
-import { extractFallbackInfo } from '@/components/Prediction/extractFallbackInfo.js';
-import { mapV2ToUI } from '@/components/Prediction/getPredictionPositionList.js';
-import { getEnsNameFromDisplayInfo } from '@/helpers/getEnsNameFromDisplayInfo.js';
-import { getWalletProfileAvatar } from '@/helpers/getWalletProfileAvatar.js';
+import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
+import { mapV2ToUI } from '#/components/Prediction/getPredictionPositionList.js';
+import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
+import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import {
     buildPolymarketEventShareUrl,
     computeTimelinePnlRate,
@@ -14,19 +14,19 @@ import {
     type PolymarketShareSportInfo,
     type PolymarketShareSportTeam,
     resolvePredictedSide,
-} from '@/helpers/polymarketShareImage.js';
-import { pickWalletProfileByAddress } from '@/helpers/prediction/pickWalletProfileByAddress.js';
-import { computePositionShareMetrics } from '@/helpers/prediction/polymarket/computePositionShareMetrics.js';
-import { findMatchingPosition } from '@/helpers/prediction/polymarket/findMatchingPosition.js';
-import type { PolymarketShareImagePayload } from '@/hooks/prediction/usePolymarketShareImageActions.js';
-import { getClosedPositions } from '@/providers/firefly/prediction/getClosedPositions.js';
-import { getCurrentPositions } from '@/providers/firefly/prediction/getCurrentPositions.js';
-import { getEventDetail } from '@/providers/firefly/prediction/getEventDetail.js';
-import { getProfile } from '@/providers/firefly/prediction/getProfile.js';
-import { getRedeemablePositions } from '@/providers/firefly/prediction/getRedeemablePositions.js';
-import { getWalletProfileInfoList } from '@/providers/firefly/prediction/getWalletProfileInfoList.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
-import type { BetsEventDataForUI, PredictionPositionDataForUI } from '@/types/prediction.js';
+} from '#/helpers/polymarketShareImage.js';
+import { pickWalletProfileByAddress } from '#/helpers/prediction/pickWalletProfileByAddress.js';
+import { computePositionShareMetrics } from '#/helpers/prediction/polymarket/computePositionShareMetrics.js';
+import { findMatchingPosition } from '#/helpers/prediction/polymarket/findMatchingPosition.js';
+import type { PolymarketShareImagePayload } from '#/hooks/prediction/usePolymarketShareImageActions.js';
+import { getClosedPositions } from '#/providers/firefly/prediction/getClosedPositions.js';
+import { getCurrentPositions } from '#/providers/firefly/prediction/getCurrentPositions.js';
+import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js';
+import { getProfile } from '#/providers/firefly/prediction/getProfile.js';
+import { getRedeemablePositions } from '#/providers/firefly/prediction/getRedeemablePositions.js';
+import { getWalletProfileInfoList } from '#/providers/firefly/prediction/getWalletProfileInfoList.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
+import type { BetsEventDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 
 /** Minimal team shape shared by `SportActivityTeam` (timeline) and `SportTeam` (event detail). */
 interface RawShareTeam {

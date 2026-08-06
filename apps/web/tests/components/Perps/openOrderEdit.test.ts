@@ -5,7 +5,7 @@ import {
     isOpenOrderEditChanged,
     isValidOpenOrderEdit,
     normalizeOpenOrderEditInput,
-} from '@/components/Perps/openOrderEdit.js';
+} from '#/components/Perps/openOrderEdit.js';
 
 describe('open order inline editing', () => {
     it('validates size against the market lot precision', () => {

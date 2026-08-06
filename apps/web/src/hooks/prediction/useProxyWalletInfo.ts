@@ -1,8 +1,8 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 
-import { pickWalletProfileByAddress } from '@/helpers/prediction/pickWalletProfileByAddress.js';
-import { getWalletProfileInfoList } from '@/providers/firefly/prediction/getWalletProfileInfoList.js';
+import { pickWalletProfileByAddress } from '#/helpers/prediction/pickWalletProfileByAddress.js';
+import { getWalletProfileInfoList } from '#/providers/firefly/prediction/getWalletProfileInfoList.js';
 
 export function useProxyWalletInfo(platform: PredictionPlatform, proxyAddress: string) {
     return useQuery({

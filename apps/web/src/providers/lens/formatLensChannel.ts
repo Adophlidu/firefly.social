@@ -1,9 +1,9 @@
 import { Source } from '@dimensiondev/enums';
 import type { Group, LoggedInGroupOperations, PostGroupInfo } from '@lens-protocol/client';
 
-import { formatLensImageUrl } from '@/helpers/formatImageUrl.js';
-import { resolveLensGroupMembershipStatus } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { formatLensImageUrl } from '#/helpers/formatImageUrl.js';
+import { resolveLensGroupMembershipStatus } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 function formatOperations(operations?: LoggedInGroupOperations) {
     return {

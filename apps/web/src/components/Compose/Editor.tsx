@@ -14,14 +14,14 @@ import { compact, debounce } from 'lodash-es';
 import { memo, type PropsWithChildren, useMemo, useTransition } from 'react';
 import { useDebounce } from 'react-use';
 
-import { $isMentionNode, type MentionNode } from '@/components/Lexical/nodes/MentionsNode.js';
-import { MentionsPlugin } from '@/components/Lexical/plugins/AtMentionsPlugin.js';
-import { LexicalAutoLinkPlugin } from '@/components/Lexical/plugins/AutoLinkPlugin.js';
-import { SharerLinkPastePlugin } from '@/components/Lexical/plugins/SharerLinkPastePlugin.js';
-import { writeChars } from '@/helpers/chars.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { Chars, ComplexChars } from '@/types/chars.js';
-import type { CompositePost } from '@/types/compose.js';
+import { $isMentionNode, type MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
+import { MentionsPlugin } from '#/components/Lexical/plugins/AtMentionsPlugin.js';
+import { LexicalAutoLinkPlugin } from '#/components/Lexical/plugins/AutoLinkPlugin.js';
+import { SharerLinkPastePlugin } from '#/components/Lexical/plugins/SharerLinkPastePlugin.js';
+import { writeChars } from '#/helpers/chars.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { Chars, ComplexChars } from '#/types/chars.js';
+import type { CompositePost } from '#/types/compose.js';
 
 function extractTextFromNode(node: LexicalNode): string {
     if ($isMentionNode(node)) {

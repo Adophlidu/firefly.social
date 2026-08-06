@@ -2,12 +2,12 @@ import { Locale } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { resolvePolymarketResponse } from '@/providers/prediction/polymarket/resolvePolymarketResponse.js';
-import type { PolymarketEventResponse } from '@/providers/prediction/polymarket/type.js';
-import type { Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolvePolymarketResponse } from '#/providers/prediction/polymarket/resolvePolymarketResponse.js';
+import type { PolymarketEventResponse } from '#/providers/prediction/polymarket/type.js';
+import type { Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 function resolvePolymarketLocale(locale?: Locale) {
     if (!locale) return;

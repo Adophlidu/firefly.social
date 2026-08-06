@@ -7,7 +7,7 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type ReactNode } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 
 export interface PolymarketWallet {
     wallet: string;

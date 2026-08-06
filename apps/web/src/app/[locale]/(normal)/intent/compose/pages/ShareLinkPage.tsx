@@ -6,16 +6,16 @@ import { CharTag, FireflyPlatform } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 import { useEffect, useRef } from 'react';
 
-import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { formatSearchProfile } from '@/helpers/formatSearchProfile.js';
-import { getCurrentAvailableSources } from '@/helpers/getCurrentAvailableSources.js';
-import { resolveSocialSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { trimify } from '@/helpers/trimify.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { searchIdentity } from '@/providers/firefly/endpoint/searchIdentity.js';
-import type { MentionChars } from '@/types/chars.js';
+import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { formatSearchProfile } from '#/helpers/formatSearchProfile.js';
+import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
+import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { trimify } from '#/helpers/trimify.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { searchIdentity } from '#/providers/firefly/endpoint/searchIdentity.js';
+import type { MentionChars } from '#/types/chars.js';
 
 const FIREFLY_MENTION: MentionChars = {
     tag: CharTag.MENTION,

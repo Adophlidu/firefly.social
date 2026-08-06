@@ -1,6 +1,6 @@
 import { createLookupTableResolver, safeUnreachable } from '@dimensiondev/utils';
 
-import { PredictionCrypto } from '@/constants/bets.js';
+import { PredictionCrypto } from '#/constants/bets.js';
 
 export const resolveCryptoPriceDecimal = createLookupTableResolver<PredictionCrypto, number>(
     {

@@ -1,21 +1,21 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { sortBy, toInteger } from 'lodash-es';
 
-import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '@/constants/limitation.js';
-import { URL_REGEX } from '@/constants/regexp.js';
-import { readChars } from '@/helpers/chars.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { isYouTubeUrl } from '@/helpers/isYouTubeUrl.js';
-import { createS3MediaObject, resolveImageUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { farcasterPostIdToHash } from '@/providers/farcaster/farcasterPostIdToHash.js';
-import { getAllMentionsForFarcaster } from '@/providers/farcaster/getAllMentionsForFarcaster.js';
-import { getFarcasterMediaObjects } from '@/providers/farcaster/getFarcasterMediaObjects.js';
-import { FarcasterPollProvider } from '@/providers/farcaster/Poll.js';
-import { uploadAndConvertToM3u8 } from '@/services/uploadAndConvertToM3u8.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '#/constants/limitation.js';
+import { URL_REGEX } from '#/constants/regexp.js';
+import { readChars } from '#/helpers/chars.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
+import { createS3MediaObject, resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
+import { getAllMentionsForFarcaster } from '#/providers/farcaster/getAllMentionsForFarcaster.js';
+import { getFarcasterMediaObjects } from '#/providers/farcaster/getFarcasterMediaObjects.js';
+import { FarcasterPollProvider } from '#/providers/farcaster/Poll.js';
+import { uploadAndConvertToM3u8 } from '#/services/uploadAndConvertToM3u8.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 export interface FarcasterSchedulePostPayload {
     text: string;

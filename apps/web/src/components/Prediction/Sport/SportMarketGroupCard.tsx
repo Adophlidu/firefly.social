@@ -7,34 +7,34 @@ import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 
-import { TimeRangeSettings } from '@/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
-import { SportBuyButtons } from '@/components/Prediction/Sport/SportBuyButtons.js';
-import { SportMarketResultLabel } from '@/components/Prediction/Sport/SportMarketResultLabel.js';
-import type { SportChartConfig } from '@/components/Prediction/Sport/SportPriceLineChart.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
+import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
+import { SportBuyButtons } from '#/components/Prediction/Sport/SportBuyButtons.js';
+import { SportMarketResultLabel } from '#/components/Prediction/Sport/SportMarketResultLabel.js';
+import type { SportChartConfig } from '#/components/Prediction/Sport/SportPriceLineChart.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import {
     formatLine,
     getMarketLine,
     getSpreadSignedLine,
     isFirstLineDefaultMarket,
     resolveOutcomeTeams,
-} from '@/helpers/prediction/sportScoreUtils.js';
-import { parseAsBetsPriceTimeRange } from '@/hooks/prediction/parsers.js';
-import type { BetsMarketDataForUI, SportEventData } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+} from '#/helpers/prediction/sportScoreUtils.js';
+import { parseAsBetsPriceTimeRange } from '#/hooks/prediction/parsers.js';
+import type { BetsMarketDataForUI, SportEventData } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 const PredictionMarketOrderBook = dynamic(
-    () => import('@/components/Prediction/PredictionMarketOrderBook/index.js').then((m) => m.PredictionMarketOrderBook),
+    () => import('#/components/Prediction/PredictionMarketOrderBook/index.js').then((m) => m.PredictionMarketOrderBook),
     { ssr: false },
 );
 const PredictionMarketResolution = dynamic(
-    () => import('@/components/Prediction/PredictionMarketResolution.js').then((m) => m.PredictionMarketResolution),
+    () => import('#/components/Prediction/PredictionMarketResolution.js').then((m) => m.PredictionMarketResolution),
     { ssr: false },
 );
 const SportPriceLineChart = dynamic(
-    () => import('@/components/Prediction/Sport/SportPriceLineChart.js').then((m) => m.SportPriceLineChart),
+    () => import('#/components/Prediction/Sport/SportPriceLineChart.js').then((m) => m.SportPriceLineChart),
     { ssr: false },
 );
 

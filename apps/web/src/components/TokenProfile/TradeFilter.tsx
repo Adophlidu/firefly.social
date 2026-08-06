@@ -5,8 +5,8 @@ import FilterIcon from '@dimensiondev/assets/filter.svg';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import type { TradeRecord } from '@/types/token.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import type { TradeRecord } from '#/types/token.js';
 
 interface Props {
     value: TradeRecord['type'] | undefined;

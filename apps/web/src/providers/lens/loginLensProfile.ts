@@ -2,9 +2,9 @@ import { envs } from '@dimensiondev/envs/web';
 import { SeverityError } from '@dimensiondev/utils';
 import type { ChallengeRequest, SignMessage } from '@lens-protocol/client';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { createLensPublicClient } from '@/providers/lens/createLensPublicClient.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface LoginOptions {
     ownerOrManager: string;

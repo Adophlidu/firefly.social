@@ -2,21 +2,21 @@ import { SessionType } from '@dimensiondev/enums';
 import { parseJson, parseUrl, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 import { z } from 'zod';
 
-import { decodeAsciiPayload, decodeNoAsciiPayload } from '@/helpers/encodeSessionPayload.js';
-import { logger } from '@/libs/Logger.js';
-import { BskySession } from '@/providers/bsky/Session.js';
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
+import { decodeAsciiPayload, decodeNoAsciiPayload } from '#/helpers/encodeSessionPayload.js';
+import { logger } from '#/libs/Logger.js';
+import { BskySession } from '#/providers/bsky/Session.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
 import {
     FireflyJwtPayload,
     FireflySession,
     FireflySessionPayload,
     type FireflySessionSignature,
-} from '@/providers/firefly/Session.js';
-import { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { LensSession } from '@/providers/lens/Session.js';
-import { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import type { Session } from '@/providers/types/Session.js';
+} from '#/providers/firefly/Session.js';
+import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { LensSession } from '#/providers/lens/Session.js';
+import { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import type { Session } from '#/providers/types/Session.js';
 
 const SessionSchema = z.object({
     profileId: z.string(),

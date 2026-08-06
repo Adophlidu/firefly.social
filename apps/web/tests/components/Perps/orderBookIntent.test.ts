@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { createPerpsOrderBookIntent } from '@/components/Perps/orderBookIntent.js';
+import { createPerpsOrderBookIntent } from '#/components/Perps/orderBookIntent.js';
 
 afterEach(() => vi.restoreAllMocks());
 

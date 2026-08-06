@@ -1,9 +1,9 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { uniq } from 'lodash-es';
 
-import { getFireflyBookmarksByIds } from '@/providers/firefly/endpoint/getFireflyBookmarkIds.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { GetBookmarksResponse, PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { getFireflyBookmarksByIds } from '#/providers/firefly/endpoint/getFireflyBookmarkIds.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { GetBookmarksResponse, PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 type EventBookmarkData = Required<GetBookmarksResponse>['data']['list'];
 

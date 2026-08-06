@@ -7,7 +7,7 @@ import {
     formatOrderBookValue,
     getOrderBookRetryDelay,
     getOrderBookStepOptions,
-} from '@/components/Perps/orderBookPresentation.js';
+} from '#/components/Perps/orderBookPresentation.js';
 
 const asks = [
     { px: '1928.7', sz: '2' },

@@ -9,16 +9,16 @@ import { Plural, Trans } from '@lingui/react/macro';
 import { compact, first } from 'lodash-es';
 import type { HTMLProps } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PredictionTime } from '@/components/Prediction/PredictionTime.js';
-import { Image } from '@/esm/Image.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
+import { Link } from '#/components/Link.js';
+import { PredictionTime } from '#/components/Prediction/PredictionTime.js';
+import { Image } from '#/esm/Image.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 import {
     captureOpinionProfileTradesEventClick,
     capturePolymarketProfileTradesEventClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface PredictionTradeItemProps extends HTMLProps<HTMLDivElement> {
     trade: BetsActivity;

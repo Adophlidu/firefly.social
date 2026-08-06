@@ -1,7 +1,7 @@
 import { CharTag, SourceInURL } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
-import { recoverCharsByMentions } from '@/helpers/recoverCharsByMentions.js';
+import { recoverCharsByMentions } from '#/helpers/recoverCharsByMentions.js';
 
 type Mention = Parameters<typeof recoverCharsByMentions>[1][number];
 

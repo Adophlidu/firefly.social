@@ -10,13 +10,13 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 import { useInterval } from 'usehooks-ts';
 
-import { ContactAvatar } from '@/components/DirectMessages/ContactAvatar.js';
-import { isConversationVisibleInTab } from '@/components/DirectMessages/conversationNavigation.js';
+import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
+import { isConversationVisibleInTab } from '#/components/DirectMessages/conversationNavigation.js';
 import {
     formatConversationTime,
     getConversationTimeRefreshInterval,
-} from '@/components/DirectMessages/conversationTime.js';
-import type { DirectMessageConversation, InboxTab } from '@/components/DirectMessages/types.js';
+} from '#/components/DirectMessages/conversationTime.js';
+import type { DirectMessageConversation, InboxTab } from '#/components/DirectMessages/types.js';
 
 interface ConversationListProps {
     activeConversationId: string;

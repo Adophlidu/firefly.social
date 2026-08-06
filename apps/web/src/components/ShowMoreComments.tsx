@@ -6,7 +6,7 @@ import { Trans } from '@lingui/react/macro';
 import { uniq } from 'lodash-es';
 import type { HTMLProps } from 'react';
 
-import { Image } from '@/components/Image.js';
+import { Image } from '#/components/Image.js';
 
 interface ShowMoreCommentsProps extends HTMLProps<HTMLDivElement> {
     avatarUrls?: string[];

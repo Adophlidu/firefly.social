@@ -1,4 +1,4 @@
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 export function isPrivyAddress(address: string) {
     const { isAuthorized, wallets } = useFireflyWalletStore.getState();

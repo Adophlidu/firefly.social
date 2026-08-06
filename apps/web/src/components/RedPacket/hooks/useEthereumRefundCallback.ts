@@ -2,11 +2,11 @@ import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { useAsyncFn } from 'react-use';
 import { getChainId, switchChain, writeContract } from 'wagmi/actions';
 
-import RED_PACKET_ABI from '@/abis/RedPacket.json' with { type: 'json' };
-import { queryClient } from '@/configs/queryClient.js';
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { type ChainContextOverrides, useChainContext } from '@/hooks/useChainContext.js';
-import { getRedPacketContractAddress } from '@/providers/ethereum/getRedPacketContract.js';
+import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
+import { queryClient } from '#/configs/queryClient.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';
+import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketContract.js';
 
 export function useEthereumRefundCallback(rpid?: string, overrides?: ChainContextOverrides) {
     const { chainId, account } = useChainContext(overrides);

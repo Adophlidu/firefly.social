@@ -1,9 +1,9 @@
 import { SOCIAL_DISCOVER_SOURCE } from '@dimensiondev/constants/computed';
 import { HomeTab, type SocialDiscoverSource } from '@dimensiondev/enums';
 
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useDiscoverStoreWithTab } from '@/hooks/useDiscoverStoreWithTab.js';
-import { useSocialDiscoverSourcesWithWhitelist } from '@/hooks/useSocialDiscoverSourcesWithWhitelist.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useDiscoverStoreWithTab } from '#/hooks/useDiscoverStoreWithTab.js';
+import { useSocialDiscoverSourcesWithWhitelist } from '#/hooks/useSocialDiscoverSourcesWithWhitelist.js';
 
 const LOGIN_REQUEST = [HomeTab.Following];
 

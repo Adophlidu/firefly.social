@@ -4,8 +4,8 @@ import { ExceptionId, isChunkLoadError, reloadOnceForChunkError } from '@dimensi
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
 import { useEffect } from 'react';
 
-import { ErrorHandler } from '@/components/ErrorHandler.js';
-import { usePathname } from '@/esm/navigation.js';
+import { ErrorHandler } from '#/components/ErrorHandler.js';
+import { usePathname } from '#/esm/navigation.js';
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
     const pathname = usePathname();

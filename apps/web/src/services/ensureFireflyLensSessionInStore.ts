@@ -1,12 +1,12 @@
 import { Source } from '@dimensiondev/enums';
 
-import { logger } from '@/libs/Logger.js';
-import { ensureFireflyLensSessionIsValid } from '@/providers/firefly-lens/ensureFireflyLensSessionIsValid.js';
-import { fetchFireflyLensSession } from '@/providers/firefly-lens/fetchFireflyLensSession.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { ProfileState } from '@/store/useProfileStore/createProfileState.js';
+import { logger } from '#/libs/Logger.js';
+import { ensureFireflyLensSessionIsValid } from '#/providers/firefly-lens/ensureFireflyLensSessionIsValid.js';
+import { fetchFireflyLensSession } from '#/providers/firefly-lens/fetchFireflyLensSession.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { ProfileState } from '#/store/useProfileStore/createProfileState.js';
 
 /**
  * Populate the Firefly Social Account store on boot. If a session is already

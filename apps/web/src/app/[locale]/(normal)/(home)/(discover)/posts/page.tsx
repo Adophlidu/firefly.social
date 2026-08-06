@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 
-import { getDiscoverPostsPageData } from '@/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
-import { DiscoverPostList } from '@/components/Posts/DiscoverPostList.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
+import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
+import { DiscoverPostList } from '#/components/Posts/DiscoverPostList.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export const metadata = createSiteMetadata('/posts');
 

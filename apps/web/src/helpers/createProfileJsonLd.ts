@@ -1,8 +1,8 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import urlcat from 'urlcat';
 
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 type ProfileJsonLdSource = Pick<Profile, 'source' | 'profileId' | 'displayName' | 'handle'> &
     Partial<Pick<Profile, 'bio' | 'pfp' | 'followerCount'>>;

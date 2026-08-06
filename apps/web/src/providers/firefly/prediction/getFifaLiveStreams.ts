@@ -1,9 +1,9 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import type { Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import type { Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /** A single FIFA live stream source. */
 export interface FifaLiveStreamItem {

@@ -1,9 +1,9 @@
 import type { Source } from '@dimensiondev/enums';
 import { produce, type WritableDraft } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { ActivitiesItem, FollowingSnapshotActivity } from '@/providers/types/Firefly.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { ActivitiesItem, FollowingSnapshotActivity } from '#/providers/types/Firefly.js';
 
 export function patchActivitiesQuery<
     T extends ActivitiesItem['source'],

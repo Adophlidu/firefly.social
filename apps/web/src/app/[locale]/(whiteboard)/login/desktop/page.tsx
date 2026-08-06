@@ -6,8 +6,8 @@ import { Trans } from '@lingui/react/macro';
 import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
 
-import { OpenFireflyAppButton } from '@/components/OpenFireflyAppButton.js';
-import { DeviceType } from '@/types/device.js';
+import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
+import { DeviceType } from '#/types/device.js';
 
 export default function Page() {
     const searchParams = useSearchParams();

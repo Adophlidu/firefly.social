@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     getFastL2SubscriptionParams,
     getPerpsOrderBookSubscriptionParams,
-} from '@/components/Perps/usePerpsOrderBook.js';
+} from '#/components/Perps/usePerpsOrderBook.js';
 
 describe('perps order book subscription', () => {
     it('uses full precision for the first price step', () => {

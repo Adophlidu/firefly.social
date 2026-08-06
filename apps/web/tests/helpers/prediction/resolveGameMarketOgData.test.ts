@@ -1,9 +1,9 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { resolveGameMarketOgData } from '@/helpers/prediction/resolveGameMarketOgData.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI, BetsMarketOutcome, SportEventData } from '@/types/prediction.js';
-import { SportScoreType } from '@/types/prediction.js';
+import { resolveGameMarketOgData } from '#/helpers/prediction/resolveGameMarketOgData.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, BetsMarketOutcome, SportEventData } from '#/types/prediction.js';
+import { SportScoreType } from '#/types/prediction.js';
 
 function outcome(label: string, price: string): BetsMarketOutcome {
     return { id: `o-${label}`, label, price };

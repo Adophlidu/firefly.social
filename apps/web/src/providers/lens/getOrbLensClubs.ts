@@ -1,14 +1,14 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { applyOptimisticLensChannelMemberships } from '@/providers/lens/applyOptimisticLensChannelMembership.js';
-import { createLensSession } from '@/providers/lens/createLensSession.js';
-import { formatChannelFromOrb } from '@/providers/lens/formatChannelFromOrb.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import type { GetClubsData, SearchClubsData } from '@/providers/orb/type.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
+import { createLensSession } from '#/providers/lens/createLensSession.js';
+import { formatChannelFromOrb } from '#/providers/lens/formatChannelFromOrb.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import type { GetClubsData, SearchClubsData } from '#/providers/orb/type.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 function getLensTokenHeaders(profileId?: string) {
     const session = profileId ? createLensSession(profileId, lensSessionClientHolder.sessionClient) : null;

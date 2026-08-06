@@ -10,10 +10,10 @@ import {
 import { memo, useEffect, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { walletConnectIcon, walletConnectId, WalletId } from '@/constants/reown.js';
-import type { AppkitConnectorItem } from '@/hooks/appkit/useAppkitWalletList.js';
-import { walletRouter } from '@/modals/WalletConnectModal/routes.js';
-import { WalletItem } from '@/modals/WalletConnectModal/WalletItem.js';
+import { walletConnectIcon, walletConnectId, WalletId } from '#/constants/reown.js';
+import type { AppkitConnectorItem } from '#/hooks/appkit/useAppkitWalletList.js';
+import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
+import { WalletItem } from '#/modals/WalletConnectModal/WalletItem.js';
 
 interface AppkitConnectorProps {
     item: AppkitConnectorItem;

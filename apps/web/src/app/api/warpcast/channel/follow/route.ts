@@ -4,11 +4,11 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getHeadersWithZodSchema } from '@/helpers/getHeadersWithZodSchema.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
 export const runtime = 'edge';
 

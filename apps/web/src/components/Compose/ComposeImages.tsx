@@ -6,14 +6,14 @@ import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback } from 'react';
 
-import { SingleImage } from '@/components/Posts/SingleImage.js';
-import { RemoveButton } from '@/components/RemoveButton.js';
-import { openAndWaitForCloseConfirmModal } from '@/controllers/openConfirmModal.js';
-import { formatImageUrl } from '@/helpers/formatImageUrl.js';
-import { resolveMediaObjectUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { sanitizeDStorageUrl } from '@/helpers/sanitizeDStorageUrl.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { MediaObject } from '@/types/compose.js';
+import { SingleImage } from '#/components/Posts/SingleImage.js';
+import { RemoveButton } from '#/components/RemoveButton.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import { resolveMediaObjectUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { MediaObject } from '#/types/compose.js';
 
 const getClass = (size: number) => {
     if (size === 1) {

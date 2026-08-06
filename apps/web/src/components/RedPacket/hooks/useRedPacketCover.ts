@@ -3,10 +3,10 @@ import { minus, toFixed } from '@dimensiondev/web3/numbers';
 import { useQuery } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import { formatSenderName } from '@/components/RedPacket/helpers.js';
-import { DEFAULT_THEME } from '@/constants/rp.js';
-import { getTheme } from '@/providers/firefly/red-packet/getTheme.js';
-import type { RedPacketJSONPayload, ThemeByIdOptions, ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
+import { formatSenderName } from '#/components/RedPacket/helpers.js';
+import { DEFAULT_THEME } from '#/constants/rp.js';
+import { getTheme } from '#/providers/firefly/red-packet/getTheme.js';
+import type { RedPacketJSONPayload, ThemeByIdOptions, ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
 
 /** pass rpid or themeId */
 export interface RedPacketCoverOptions {

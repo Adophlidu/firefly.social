@@ -4,10 +4,10 @@ import { formatAddress } from '@dimensiondev/web3/utils';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { getEnsNameFromWalletProfile } from '@/helpers/getEnsNameFromWalletProfile.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 export function createWalletProfileMetadataFromProfile(
     walletProfile: WalletProfile,

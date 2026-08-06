@@ -5,8 +5,8 @@ import { NetworkError } from '@dimensiondev/utils';
 import { useMutation } from '@tanstack/react-query';
 import { useRef } from 'react';
 
-import { FetchError } from '@/constants/error.js';
-import { createShortlink, type ShortlinkRecord } from '@/providers/firefly/endpoint/createShortlink.js';
+import { FetchError } from '#/constants/error.js';
+import { createShortlink, type ShortlinkRecord } from '#/providers/firefly/endpoint/createShortlink.js';
 
 const MAX_CREATE_RETRIES = 2;
 

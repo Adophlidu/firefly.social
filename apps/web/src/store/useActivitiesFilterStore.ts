@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
+import { createSelectors } from '#/helpers/createSelector.js';
 
 export enum ActivitiesFilterNamespace {
     Profile = 'profile',

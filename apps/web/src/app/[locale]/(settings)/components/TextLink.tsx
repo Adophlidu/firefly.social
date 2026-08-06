@@ -3,9 +3,9 @@
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import type { ReactNode } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
+import { Link } from '#/components/Link.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 
 interface TextLinkProps {
     name: ReactNode;

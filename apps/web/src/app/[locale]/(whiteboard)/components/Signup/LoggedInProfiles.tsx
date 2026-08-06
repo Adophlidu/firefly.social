@@ -4,13 +4,13 @@ import { Source } from '@dimensiondev/enums';
 import { motion } from 'framer-motion';
 import { Fragment } from 'react';
 
-import { ProfileSourceIcon } from '@/components/ProfileSourceIcon.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { formatAccountFromConnections } from '@/helpers/formatAccountFromConnections.js';
-import { useAllConnections } from '@/hooks/useAllConnections.js';
-import { useProfileStoreAll } from '@/hooks/useProfileStore.js';
-import { formatThirdPartyProfileName } from '@/providers/lens/formatThirdPartyProfileName.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
+import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
+import { formatThirdPartyProfileName } from '#/providers/lens/formatThirdPartyProfileName.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 interface LoggedInProfilesProps {
     source: SocialSource;

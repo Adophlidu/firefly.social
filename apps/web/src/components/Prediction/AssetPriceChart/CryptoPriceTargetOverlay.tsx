@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 
-import { resolveTargetLineLayout } from '@/providers/prediction/resolveTargetLineLayout.js';
-import type { TargetLineClamp } from '@/providers/prediction/resolveTargetLinePosition.js';
+import { resolveTargetLineLayout } from '#/providers/prediction/resolveTargetLineLayout.js';
+import type { TargetLineClamp } from '#/providers/prediction/resolveTargetLinePosition.js';
 
 const TARGET_BADGE_HEIGHT = 14;
 const TARGET_CHEVRON_WIDTH = 6;

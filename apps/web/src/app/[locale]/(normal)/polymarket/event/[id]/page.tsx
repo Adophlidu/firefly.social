@@ -2,10 +2,10 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 
-import { PredictionEventDetailContent } from '@/components/Prediction/PredictionEventDetailContent.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { getPolymarketEventPageData } from '@/providers/firefly/metadata/getPolymarketEventPageData.js';
-import { getPredictionEventPageMetadata } from '@/providers/firefly/metadata/getPredictionEventPageMetadata.js';
+import { PredictionEventDetailContent } from '#/components/Prediction/PredictionEventDetailContent.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { getPolymarketEventPageData } from '#/providers/firefly/metadata/getPolymarketEventPageData.js';
+import { getPredictionEventPageMetadata } from '#/providers/firefly/metadata/getPredictionEventPageMetadata.js';
 
 // Reads ?type= searchParams, so this route is fully dynamic. Do NOT add `revalidate`:
 // it makes Next attempt ISR prerenders that bail out with DYNAMIC_SERVER_USAGE on every

@@ -1,7 +1,7 @@
 import { memo, type SVGAttributes, useState } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 
 export const TraderAvatar = memo(function UserAvatar(props: SVGAttributes<SVGImageElement>) {
     const [failed, setFailed] = useState(false);

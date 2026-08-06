@@ -1,4 +1,4 @@
-import { type SecurityMessage, SecurityMessageLevel } from '@/providers/types/Security.js';
+import { type SecurityMessage, SecurityMessageLevel } from '#/providers/types/Security.js';
 
 type Params<T> = [security: T, messages: Array<SecurityMessage<T>>, skip?: (info: T) => boolean];
 

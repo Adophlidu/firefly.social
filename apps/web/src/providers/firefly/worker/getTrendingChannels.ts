@@ -1,9 +1,9 @@
 import { uiWorker } from '@dimensiondev/workers-client';
 import type { SuggestedChannel } from '@dimensiondev/workers-ui';
 
-import { formatSuggestedChannel } from '@/helpers/formatSuggestedChannel.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { formatSuggestedChannel } from '#/helpers/formatSuggestedChannel.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTrendingChannels(): Promise<Channel[]> {
     const res = await uiWorker.ui['suggested-channels'].$get(

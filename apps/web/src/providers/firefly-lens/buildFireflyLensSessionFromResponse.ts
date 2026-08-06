@@ -1,7 +1,7 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 
-import { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import type { CreateLensAccountV2Response, LensAccountV2StatusResponse } from '@/providers/types/Firefly.js';
+import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import type { CreateLensAccountV2Response, LensAccountV2StatusResponse } from '#/providers/types/Firefly.js';
 
 /** Shared by `create` and `account` responses — both carry the same token/address fields when a session is live. */
 export function buildFireflyLensSessionFromResponse(

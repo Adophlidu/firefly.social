@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { fetchImageAsMediaObject } from '@/helpers/fetchImageAsMediaObject.js';
+import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
 
 describe('fetchImageAsMediaObject', () => {
     afterEach(() => {

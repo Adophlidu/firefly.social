@@ -3,11 +3,11 @@ import { unreachable } from '@dimensiondev/utils';
 import dayjs from 'dayjs';
 import { compact, first } from 'lodash-es';
 
-import { getOpinionMarketPriceHistory } from '@/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
-import { getPriceHistory } from '@/providers/prediction/polymarket/getPriceHistory.js';
-import type { PolymarketPriceHistory } from '@/providers/prediction/polymarket/type.js';
-import type { OpinionPriceHistory } from '@/providers/types/Firefly.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import { getOpinionMarketPriceHistory } from '#/providers/firefly/prediction/getOpinionMarketPriceHistory.js';
+import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
+import type { PolymarketPriceHistory } from '#/providers/prediction/polymarket/type.js';
+import type { OpinionPriceHistory } from '#/providers/types/Firefly.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 interface Options {
     markets: BetsMarketDataForUI[];

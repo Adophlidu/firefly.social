@@ -1,14 +1,14 @@
 import { t } from '@lingui/core/macro';
 import { useIsMutating, useMutation } from '@tanstack/react-query';
 
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { checkFarcasterInvalidSignerKey } from '@/providers/farcaster/checkFarcasterInvalidSignerKey.js';
-import { captureProfileActionEvent } from '@/providers/telemetry/captureProfileActionEvent.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { checkFarcasterInvalidSignerKey } from '#/providers/farcaster/checkFarcasterInvalidSignerKey.js';
+import { captureProfileActionEvent } from '#/providers/telemetry/captureProfileActionEvent.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function useToggleFollow(profile: Profile) {
     const { source } = profile;

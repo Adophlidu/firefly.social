@@ -3,7 +3,7 @@
 import { SearchType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 
-import { NotFound } from '@/components/NotFound.js';
+import { NotFound } from '#/components/NotFound.js';
 
 export default function ArticleNotFound() {
     return (

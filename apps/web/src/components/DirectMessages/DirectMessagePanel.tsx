@@ -9,18 +9,18 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useMemo, useState } from 'react';
 
-import { ContactAvatar } from '@/components/DirectMessages/ContactAvatar.js';
-import { MessageThread } from '@/components/DirectMessages/MessageThread.js';
-import type { DirectMessageConversation } from '@/components/DirectMessages/types.js';
-import { IconButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import type { DirectMessagePanelTarget } from '@/controllers/openDirectMessagePanel.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { resolveInitials } from '@/helpers/resolveInitials.js';
-import { useAuthenticatedDmAccount, useDmTargetChannel } from '@/hooks/useDirectMessages.js';
-import { useDmRealtime } from '@/hooks/useDmRealtime.js';
-import type { ChatChannel } from '@/providers/orb/chat/types.js';
+import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
+import { MessageThread } from '#/components/DirectMessages/MessageThread.js';
+import type { DirectMessageConversation } from '#/components/DirectMessages/types.js';
+import { IconButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { resolveInitials } from '#/helpers/resolveInitials.js';
+import { useAuthenticatedDmAccount, useDmTargetChannel } from '#/hooks/useDirectMessages.js';
+import { useDmRealtime } from '#/hooks/useDmRealtime.js';
+import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
 interface DirectMessagePanelProps {
     openRequestId: number;

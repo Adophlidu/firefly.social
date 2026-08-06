@@ -5,10 +5,10 @@ import { MuteType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ContentCard } from '@/app/[locale]/(settings)/settings/privacy-and-security/pages/ContentCard.js';
-import { Link } from '@/esm/Link.js';
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { useMuteMenuList } from '@/hooks/useMuteMenuList.js';
+import { ContentCard } from '#/app/[locale]/(settings)/settings/privacy-and-security/pages/ContentCard.js';
+import { Link } from '#/esm/Link.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { useMuteMenuList } from '#/hooks/useMuteMenuList.js';
 
 function resolveMutedContentHref(menu: { source: Parameters<typeof resolveSourceInUrl>[0]; type: MuteType }) {
     // wallet mutes aren't scoped by source — their own static route, no [source] segment

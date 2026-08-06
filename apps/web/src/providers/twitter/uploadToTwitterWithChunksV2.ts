@@ -3,9 +3,9 @@ import { delay, safeUnreachable, TimeoutError, UnreachableError } from '@dimensi
 import type { UploadMediaV1Params } from 'twitter-api-v2';
 import urlcat from 'urlcat';
 
-import { getTwitterMediaCategory } from '@/providers/twitter/getTwitterMediaCategory.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { FinishUploadResponseV2, GetUploadStatusResponseV2, UploadMediaResponseV2 } from '@/types/twitter.js';
+import { getTwitterMediaCategory } from '#/providers/twitter/getTwitterMediaCategory.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { FinishUploadResponseV2, GetUploadStatusResponseV2, UploadMediaResponseV2 } from '#/types/twitter.js';
 
 async function waitForUpload(media_id: string, retry = 30) {
     const { data } = await twitterSessionHolder.fetch<{ data: GetUploadStatusResponseV2 }>(

@@ -1,9 +1,9 @@
-import { Advertisement } from '@/components/Advertisement/index.js';
-import { Calendar } from '@/components/Calendar/Calendar.js';
-import { Section } from '@/components/Semantic/Section.js';
-import { SuggestedChannels } from '@/components/SuggestedChannels/SuggestedChannels.js';
-import { SuggestedFollows } from '@/components/SuggestedFollows/SuggestedFollows.js';
-import { WithinDiscover } from '@/components/WithinDiscover.js';
+import { Advertisement } from '#/components/Advertisement/index.js';
+import { Calendar } from '#/components/Calendar/Calendar.js';
+import { Section } from '#/components/Semantic/Section.js';
+import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
+import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
+import { WithinDiscover } from '#/components/WithinDiscover.js';
 
 export function DefaultRightSidebarContent() {
     return (

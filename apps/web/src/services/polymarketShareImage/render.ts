@@ -6,10 +6,10 @@ import type {
     PolymarketSharePositionParams,
     PolymarketShareSportInfo,
     PolymarketShareWinningsParams,
-} from '@/helpers/polymarketShareImage.js';
-import { formatSignedPercent, formatSignedUsd, formatUsd, isFullLoss } from '@/services/polymarketShareImage/format.js';
-import { SHARE_IMAGE_FRAME } from '@/services/polymarketShareImage/frame.js';
-import { el, img, type SatoriChild, type SatoriNode } from '@/services/polymarketShareImage/satoriNode.js';
+} from '#/helpers/polymarketShareImage.js';
+import { formatSignedPercent, formatSignedUsd, formatUsd, isFullLoss } from '#/services/polymarketShareImage/format.js';
+import { SHARE_IMAGE_FRAME } from '#/services/polymarketShareImage/frame.js';
+import { el, img, type SatoriChild, type SatoriNode } from '#/services/polymarketShareImage/satoriNode.js';
 
 // 2x of the 375x530 design → crisp text and a 1:1 background frame.
 export const SHARE_IMAGE_WIDTH = 750;

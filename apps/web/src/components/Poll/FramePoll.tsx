@@ -2,14 +2,14 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { PollCard } from '@/components/Poll/PollCard.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { patchNotificationQueryDataOnPost } from '@/helpers/patchNotificationQueryData.js';
-import { patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { getPoll } from '@/providers/firefly/poll/getPoll.js';
-import type { Poll } from '@/providers/types/Poll.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { PollCard } from '#/components/Poll/PollCard.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { patchNotificationQueryDataOnPost } from '#/helpers/patchNotificationQueryData.js';
+import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { getPoll } from '#/providers/firefly/poll/getPoll.js';
+import type { Poll } from '#/providers/types/Poll.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface FramePollProps {
     pollId: string;

@@ -4,9 +4,9 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import type { FireflyAccountProfile } from '@/providers/types/Firefly.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import type { FireflyAccountProfile } from '#/providers/types/Firefly.js';
 
 export function createFireflyProfileMetadataFromAccount(
     account: FireflyAccountProfile,

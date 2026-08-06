@@ -5,9 +5,9 @@ import { NotFoundError, parseJson, UnauthorizedError } from '@dimensiondev/utils
 import type { NextRequest } from 'next/server.js';
 import { ZodError } from 'zod';
 
-import { AccountSuspendedError, MalformedRequestError } from '@/constants/error.js';
-import { createErrorResponseJson } from '@/helpers/createResponseJson.js';
-import { configureErrorCapture } from '@/providers/errorCapture/configure.js';
+import { AccountSuspendedError, MalformedRequestError } from '#/constants/error.js';
+import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
+import { configureErrorCapture } from '#/providers/errorCapture/configure.js';
 
 // Ensure exception tracker is configured for server-side reporting
 configureErrorCapture();

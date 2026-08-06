@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { createRootRoute, createRoute, lazyRouteComponent } from '@tanstack/react-router';
 
-import { RootView } from '@/modals/RedPacketModal/RootView.js';
+import { RootView } from '#/modals/RedPacketModal/RootView.js';
 
 const rootRoute = createRootRoute({
     component: RootView,

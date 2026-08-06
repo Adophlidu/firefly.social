@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { splitTextChildren } from '@/components/Markup/plugins/splitTextChildren.js';
+import { splitTextChildren } from '#/components/Markup/plugins/splitTextChildren.js';
 
 describe('splitTextChildren', () => {
     it('should return a single text node when no match is found', () => {

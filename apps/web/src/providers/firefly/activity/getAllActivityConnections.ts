@@ -1,8 +1,8 @@
 import { STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 
-import { formatWalletConnections } from '@/helpers/formatWalletConnection.js';
-import { getAllConnections } from '@/providers/firefly/endpoint/getAllConnections.js';
+import { formatWalletConnections } from '#/helpers/formatWalletConnection.js';
+import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
 
 export async function getAllActivityConnections() {
     const connections = await getAllConnections();

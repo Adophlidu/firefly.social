@@ -2,12 +2,12 @@ import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { NotImplementedError } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 
-import { SetQueryDataForVote } from '@/decorators/SetQueryDataForVote.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { getPollDurationSeconds } from '@/helpers/polls.js';
-import { commitPoll } from '@/providers/firefly/poll/commitPoll.js';
-import { voteV2 } from '@/providers/firefly/poll/voteV2.js';
-import type { CompositePoll, Poll, PollOption, Provider, VoteResponseData } from '@/providers/types/Poll.js';
+import { SetQueryDataForVote } from '#/decorators/SetQueryDataForVote.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { getPollDurationSeconds } from '#/helpers/polls.js';
+import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
+import { voteV2 } from '#/providers/firefly/poll/voteV2.js';
+import type { CompositePoll, Poll, PollOption, Provider, VoteResponseData } from '#/providers/types/Poll.js';
 
 @SetQueryDataForVote(Source.Farcaster)
 class FarcasterPoll implements Provider {

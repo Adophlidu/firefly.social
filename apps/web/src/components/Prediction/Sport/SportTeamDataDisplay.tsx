@@ -6,13 +6,13 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { PenaltyShootoutDots } from '@/components/Prediction/Sport/PenaltyShootoutDots.js';
-import { SportScoreWithPenalty } from '@/components/Prediction/Sport/SportScoreWithPenalty.js';
-import { SportTennisScoreValue } from '@/components/Prediction/Sport/SportTennisScoreValue.js';
-import { getDayjsLocaleName } from '@/helpers/dayjsLocale.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getPenaltyScore } from '@/helpers/prediction/penaltyShootout.js';
+import { Image } from '#/components/Image.js';
+import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShootoutDots.js';
+import { SportScoreWithPenalty } from '#/components/Prediction/Sport/SportScoreWithPenalty.js';
+import { SportTennisScoreValue } from '#/components/Prediction/Sport/SportTennisScoreValue.js';
+import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import {
     compareScorePair,
     getLoser,
@@ -22,17 +22,17 @@ import {
     getTennisSetKey,
     getTieBreakValue,
     isPenaltyPeriod,
-} from '@/helpers/prediction/sportScoreUtils.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
-import { useLocale } from '@/hooks/useLocale.js';
+} from '#/helpers/prediction/sportScoreUtils.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import { useLocale } from '#/hooks/useLocale.js';
 import type {
     BetsEventDataForUI,
     PenaltyKickOutcome,
     PenaltyShootout,
     SportEventData,
     SportTeam,
-} from '@/types/prediction.js';
-import { SportScoreType } from '@/types/prediction.js';
+} from '#/types/prediction.js';
+import { SportScoreType } from '#/types/prediction.js';
 
 interface SportTeamDataDisplayProps {
     sportData: SportEventData;

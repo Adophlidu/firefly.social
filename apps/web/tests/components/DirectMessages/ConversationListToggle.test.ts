@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { ConversationListToggle } from '@/components/DirectMessages/ConversationListToggle.js';
+import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
 
 vi.mock('@/components/Tooltip.js', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,

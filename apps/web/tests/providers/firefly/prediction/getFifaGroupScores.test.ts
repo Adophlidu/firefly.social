@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getFifaGroupScores } from '@/providers/firefly/prediction/getFifaGroupScores.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getFifaGroupScores } from '#/providers/firefly/prediction/getFifaGroupScores.js';
 
 vi.mock('@/helpers/fetchJson.js', () => ({
     fetchJson: vi.fn(),

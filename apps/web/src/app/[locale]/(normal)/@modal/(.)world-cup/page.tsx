@@ -1,4 +1,4 @@
-import { WorldCupModal } from '@/components/WorldCup/WorldCupModal.js';
+import { WorldCupModal } from '#/components/WorldCup/WorldCupModal.js';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;

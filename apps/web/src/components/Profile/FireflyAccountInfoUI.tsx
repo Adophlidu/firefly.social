@@ -3,10 +3,10 @@ import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import type { HTMLProps } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Image } from '@/components/Image.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import type { FireflyAccountProfile } from '@/providers/types/Firefly.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Image } from '#/components/Image.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import type { FireflyAccountProfile } from '#/providers/types/Firefly.js';
 
 function FireflyAccountAvatarBanner({ src }: { src: string }) {
     return (

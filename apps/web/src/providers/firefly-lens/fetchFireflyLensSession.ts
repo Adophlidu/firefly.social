@@ -1,7 +1,7 @@
-import { logger } from '@/libs/Logger.js';
-import { getLensAccount } from '@/providers/firefly/lens-account/getLensAccount.js';
-import { buildFireflyLensSessionFromResponse } from '@/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
+import { logger } from '#/libs/Logger.js';
+import { getLensAccount } from '#/providers/firefly/lens-account/getLensAccount.js';
+import { buildFireflyLensSessionFromResponse } from '#/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 
 /**
  * Fetch the Firefly Social Account's live session from `GET /v2/lens_account/account`.

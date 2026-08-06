@@ -1,6 +1,6 @@
-import { CRYPTO_PRIMARY_SLUG } from '@/helpers/prediction/category/constants.js';
-import { buildCryptoSlugTree } from '@/helpers/prediction/category/cryptoCategoryConfig.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { CRYPTO_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
+import { buildCryptoSlugTree } from '#/helpers/prediction/category/cryptoCategoryConfig.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 /**
  * Graft the frontend-defined Crypto tab tree onto the backend `crypto` node (whose `sub_slug` is

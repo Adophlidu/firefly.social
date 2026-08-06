@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { ALLOWED_EVERYTHING, isGeoBlocked } from '@/constants/geoblock.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { getGeoblock } from '@/providers/firefly/endpoint/getGeoblock.js';
+import { ALLOWED_EVERYTHING, isGeoBlocked } from '#/constants/geoblock.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getGeoblock } from '#/providers/firefly/endpoint/getGeoblock.js';
 
 export function useGeoblock() {
     const { isLoading, data } = useQuery({

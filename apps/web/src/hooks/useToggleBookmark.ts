@@ -2,13 +2,13 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { BookmarkType } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { resolveFireflyPlatformFromSocialSource } from '@/helpers/resolveFireflyPlatform.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useToggleBookmarkMutation } from '@/hooks/useToggleBookmarkMutation.js';
-import { capturePostActionEvent } from '@/providers/telemetry/capturePostActionEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { resolveFireflyPlatformFromSocialSource } from '#/helpers/resolveFireflyPlatform.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useToggleBookmarkMutation } from '#/hooks/useToggleBookmarkMutation.js';
+import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function useToggleBookmark(source: SocialSource) {
     const isLogin = useIsLogin(source);

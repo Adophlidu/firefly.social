@@ -1,11 +1,11 @@
 import { NODE_ENV } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { logger } from '@/libs/Logger.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { SearchTokenInfosResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { logger } from '#/libs/Logger.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { SearchTokenInfosResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function searchTokenInfos(keyword: string, fuzzy = false) {
     if (process.env.NODE_ENV === NODE_ENV.Development) logger.assert(keyword, 'keyword is required');

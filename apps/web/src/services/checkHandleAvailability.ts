@@ -3,9 +3,9 @@ import { Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import type { Account } from '@lens-protocol/client';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { trimify } from '@/helpers/trimify.js';
-import { LENS_ACCOUNT_FRAGMENTS } from '@/providers/lens/queries/lensAccountFragments.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { trimify } from '#/helpers/trimify.js';
+import { LENS_ACCOUNT_FRAGMENTS } from '#/providers/lens/queries/lensAccountFragments.js';
 
 const LENS_ACCOUNT_QUERY = `
     query Account($request: AccountRequest!) {

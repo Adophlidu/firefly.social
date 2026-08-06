@@ -1,6 +1,6 @@
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { LEADING_PRIMARY_SLUGS, LEADING_SECONDARY_SLUGS } from '@/helpers/prediction/category/constants.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { LEADING_PRIMARY_SLUGS, LEADING_SECONDARY_SLUGS } from '#/helpers/prediction/category/constants.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 export interface PartitionedCategorySlugs {
     leading: PolymarketEventSlugListData[];

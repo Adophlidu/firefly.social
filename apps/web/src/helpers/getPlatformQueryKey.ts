@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import type { BlockFields } from '@/providers/types/Firefly.js';
+import type { BlockFields } from '#/providers/types/Firefly.js';
 
 export const getPlatformQueryKey = createLookupTableResolver<Source, BlockFields>(
     {

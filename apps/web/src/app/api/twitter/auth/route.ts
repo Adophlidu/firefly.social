@@ -1,11 +1,11 @@
 import { envs } from '@dimensiondev/envs/web';
 import { compose, UnauthorizedError } from '@dimensiondev/utils';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { createTwitterSessionBeforeLogin } from '@/providers/twitter/createTwitterSessionPayload.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
-import { encryptAes256 } from '@/services/crypto.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { createTwitterSessionBeforeLogin } from '#/providers/twitter/createTwitterSessionPayload.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
+import { encryptAes256 } from '#/services/crypto.js';
 
 export const POST = compose(
     withTwitterRequestErrorHandler,

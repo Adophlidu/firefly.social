@@ -10,22 +10,22 @@ import { motion } from 'framer-motion';
 import type { HTMLProps } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { openTipsModal } from '@/controllers/openTipsModal.js';
-import { enqueueErrorMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { formatFireflyProfilesFromWalletProfiles } from '@/helpers/formatFireflyProfilesFromWalletProfiles.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { useCurrentFireflyProfilesAll } from '@/hooks/useCurrentFireflyProfiles.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import type { TipsSuccessResult } from '@/modals/TipsModal/refs.js';
-import { getAllPlatformProfileFromFirefly } from '@/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
-import type { FireflyIdentity } from '@/providers/types/Firefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { openTipsModal } from '#/controllers/openTipsModal.js';
+import { enqueueErrorMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
+import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
+import type { FireflyIdentity } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface TipsProps extends HTMLProps<HTMLButtonElement> {
     identity: FireflyIdentity;

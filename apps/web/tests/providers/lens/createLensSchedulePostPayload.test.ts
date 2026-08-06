@@ -1,8 +1,8 @@
 import { RestrictionType, Source } from '@dimensiondev/enums';
 import { describe, expect, it, vi } from 'vitest';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import type { CompositePost } from '@/types/compose.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import type { CompositePost } from '#/types/compose.js';
 
 const mocks = vi.hoisted(() => ({
     createLensPostMetadata: vi.fn(() => ({ lens: { id: 'metadata-id' } })),
@@ -32,7 +32,7 @@ vi.mock('@/providers/lens/postToLens.js', () => ({
     createPayloadAttachments: mocks.createPayloadAttachments,
 }));
 
-const { createLensSchedulePostPayload } = await import('@/providers/lens/createLensSchedulePostPayload.js');
+const { createLensSchedulePostPayload } = await import('#/providers/lens/createLensSchedulePostPayload.js');
 
 const GROUP_ADDRESS = '0x2222222222222222222222222222222222222222';
 const FEED_ADDRESS = '0x3333333333333333333333333333333333333333';

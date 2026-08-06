@@ -1,10 +1,10 @@
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { ScheduleTasksResponse, ScheduleTaskStatus } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { ScheduleTasksResponse, ScheduleTaskStatus } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getScheduledPosts(indicator?: PageIndicator, status?: ScheduleTaskStatus[]) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v3/post/schedule/history');

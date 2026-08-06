@@ -2,7 +2,7 @@ import type { NextRequestContext } from '@dimensiondev/types';
 import type { NextRequest } from 'next/server.js';
 import { NextResponse } from 'next/server.js';
 
-import { getShortLink } from '@/helpers/shortLink.js';
+import { getShortLink } from '#/helpers/shortLink.js';
 
 export const runtime = 'edge';
 

@@ -1,11 +1,11 @@
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { formatTrendingToken } from '@/helpers/formatTrendingToken.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { TrendingTokensResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatTrendingToken } from '#/helpers/formatTrendingToken.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { TrendingTokensResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getNewestTokens({ network, indicator }: { network?: string; indicator?: PageIndicator }) {
     const page = !indicator?.id || indicator.id === '0' ? 1 : Number(indicator.id);

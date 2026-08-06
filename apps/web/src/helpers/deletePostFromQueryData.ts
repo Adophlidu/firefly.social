@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 
-import { updateQueryForPosts } from '@/helpers/updateQueryForPosts.js';
+import { updateQueryForPosts } from '#/helpers/updateQueryForPosts.js';
 
 export function deletePostFromQueryData(source: SocialSource, postId: string) {
     updateQueryForPosts(source, (posts) => {

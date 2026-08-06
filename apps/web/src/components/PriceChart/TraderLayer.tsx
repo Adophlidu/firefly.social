@@ -3,9 +3,9 @@ import { classNames } from '@dimensiondev/utils';
 import { sortBy } from 'lodash-es';
 import { createContext, type CSSProperties, useContext, useLayoutEffect, useMemo, useRef } from 'react';
 
-import { AvatarRadius, SafePadding } from '@/components/PriceChart/config.js';
-import { TraderAvatar } from '@/components/PriceChart/TraderAvatar.js';
-import type { PriceRecord, TradeRecord } from '@/types/token.js';
+import { AvatarRadius, SafePadding } from '#/components/PriceChart/config.js';
+import { TraderAvatar } from '#/components/PriceChart/TraderAvatar.js';
+import type { PriceRecord, TradeRecord } from '#/types/token.js';
 
 export interface TooltipState {
     x: number;

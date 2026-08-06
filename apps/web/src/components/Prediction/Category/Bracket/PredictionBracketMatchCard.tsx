@@ -5,16 +5,16 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type ReactNode, useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Link } from '@/components/Link.js';
-import { getReadableTextColor } from '@/helpers/getReadableTextColor.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
-import type { FifaBracketMatch, FifaBracketTeam } from '@/helpers/prediction/category/bracket/types.js';
-import { formatPercent } from '@/helpers/prediction/category/fifaGroups.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { capturePolymarketOrderClick } from '@/providers/telemetry/capturePolymarketEvent.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Link } from '#/components/Link.js';
+import { getReadableTextColor } from '#/helpers/getReadableTextColor.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import type { FifaBracketMatch, FifaBracketTeam } from '#/helpers/prediction/category/bracket/types.js';
+import { formatPercent } from '#/helpers/prediction/category/fifaGroups.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { capturePolymarketOrderClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 interface Props {
     match: FifaBracketMatch;

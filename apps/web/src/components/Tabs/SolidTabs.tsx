@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils';
 import type { ReactNode } from 'react';
 
-import { Link } from '@/components/Link.js';
+import { Link } from '#/components/Link.js';
 
 interface SolidTabsProps<T> {
     data: T[];

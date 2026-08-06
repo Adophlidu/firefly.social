@@ -3,12 +3,12 @@ import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionActivityItem } from '@/components/Prediction/PredictionActivityItem.js';
-import { useCurrentProfileIds } from '@/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { getBetBookmarks } from '@/providers/firefly/endpoint/getBetBookmarks.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
+import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { getBetBookmarks } from '#/providers/firefly/endpoint/getBetBookmarks.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 function getPredictionActivityItem(index: number, activity: BetsActivity, onClick?: () => void) {
     return <PredictionActivityItem activity={activity} key={`${activity.slug}-${index}`} onLinkClick={onClick} />;

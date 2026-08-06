@@ -2,7 +2,7 @@
 
 import type { PropsWithChildren, ReactNode } from 'react';
 
-import { useSelectedLayoutSegments } from '@/esm/navigation.js';
+import { useSelectedLayoutSegments } from '#/esm/navigation.js';
 
 interface Props extends PropsWithChildren {
     otherwise?: ReactNode;

@@ -11,24 +11,24 @@ import { useQuery } from '@tanstack/react-query';
 import { isNumber, uniq } from 'lodash-es';
 import { type HTMLProps, memo, useMemo, useState } from 'react';
 
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { SecurityBadge } from '@/components/EmbedCards/TokenSecurityBadge.js';
-import { Link } from '@/components/Link.js';
-import { SimplePriceChart } from '@/components/PriceChart/SimplePriceChart.js';
-import { TokenSwitcher } from '@/components/Token/TokenSwitcher.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { SwapButton } from '@/components/TokenProfile/SwapButton.js';
-import { useTradeInfo } from '@/components/TokenProfile/useTradeInfo.js';
-import { formatMarketCap } from '@/helpers/formatMarketCap.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import { useCoinPrice24hStats } from '@/hooks/useCoinPriceStats.js';
-import { useCoinTrending } from '@/hooks/useCoinTrending.js';
-import { useTokenCoin } from '@/hooks/useTokenCoin.js';
-import { useTokenInfo } from '@/hooks/useTokenInfo.js';
-import { useTokenSecurity } from '@/hooks/useTokenSecurity.js';
-import { searchTokenInfos } from '@/providers/firefly/endpoint/searchTokenInfos.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
+import { Link } from '#/components/Link.js';
+import { SimplePriceChart } from '#/components/PriceChart/SimplePriceChart.js';
+import { TokenSwitcher } from '#/components/Token/TokenSwitcher.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
+import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
+import { formatMarketCap } from '#/helpers/formatMarketCap.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import { useCoinPrice24hStats } from '#/hooks/useCoinPriceStats.js';
+import { useCoinTrending } from '#/hooks/useCoinTrending.js';
+import { useTokenCoin } from '#/hooks/useTokenCoin.js';
+import { useTokenInfo } from '#/hooks/useTokenInfo.js';
+import { useTokenSecurity } from '#/hooks/useTokenSecurity.js';
+import { searchTokenInfos } from '#/providers/firefly/endpoint/searchTokenInfos.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 export function TokenProfileCardSkeleton(props: HTMLProps<HTMLDivElement>) {
     return (

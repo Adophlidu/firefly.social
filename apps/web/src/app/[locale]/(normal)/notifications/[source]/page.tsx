@@ -5,11 +5,11 @@ import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { use } from 'react';
 
-import { FireflyNotifications } from '@/app/[locale]/(normal)/notifications/[source]/pages/FireflyNotifications.js';
-import { SocialNotifications } from '@/app/[locale]/(normal)/notifications/[source]/pages/SocialNotifications.js';
-import { Loading } from '@/components/Loading.js';
-import { resolveSource } from '@/helpers/resolveSource.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
+import { FireflyNotifications } from '#/app/[locale]/(normal)/notifications/[source]/pages/FireflyNotifications.js';
+import { SocialNotifications } from '#/app/[locale]/(normal)/notifications/[source]/pages/SocialNotifications.js';
+import { Loading } from '#/components/Loading.js';
+import { resolveSource } from '#/helpers/resolveSource.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 
 interface Props extends LayoutProps<{ source: SourceInURL }> {}
 

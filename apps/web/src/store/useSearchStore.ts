@@ -4,15 +4,15 @@ import { useCallback } from 'react';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { usePathname, useRouter, useSearchParams } from '@/esm/navigation.js';
-import { createSelectors } from '@/helpers/createSelector.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { resolveSourceFromUrl } from '@/helpers/resolveSource.js';
+import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 import {
     isSearchPredictionEventStatus,
     SEARCH_PREDICTION_EVENT_STATUS_PARAM,
-} from '@/store/useSearchPredictionFilterStore.js';
+} from '#/store/useSearchPredictionFilterStore.js';
 
 interface SearchTypeState {
     source: Source | undefined;

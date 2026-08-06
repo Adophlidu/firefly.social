@@ -1,4 +1,4 @@
-import type { PenaltyKickOutcome } from '@/types/prediction.js';
+import type { PenaltyKickOutcome } from '#/types/prediction.js';
 
 export type PenaltyDotVariant = 'scored' | 'missed' | 'pending';
 

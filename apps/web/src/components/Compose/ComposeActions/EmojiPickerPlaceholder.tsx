@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
 
 export const EmojiPickerPlaceholder = memo(function EmojiPickerPlaceholder() {
     return (

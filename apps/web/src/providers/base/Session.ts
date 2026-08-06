@@ -1,6 +1,6 @@
 import type { SessionType } from '@dimensiondev/enums';
 
-import type { Session } from '@/providers/types/Session.js';
+import type { Session } from '#/providers/types/Session.js';
 
 export abstract class BaseSession implements Session {
     constructor(

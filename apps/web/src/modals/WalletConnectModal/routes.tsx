@@ -9,10 +9,10 @@ import {
     lazyRouteComponent,
 } from '@tanstack/react-router';
 
-import { WalletConnectContext } from '@/hooks/useWalletConnectContext.js';
-import { DownloadView } from '@/modals/WalletConnectModal/DownloadView.js';
-import { RootView } from '@/modals/WalletConnectModal/RootView.js';
-import { WalletListView } from '@/modals/WalletConnectModal/WalletListView.js';
+import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
+import { DownloadView } from '#/modals/WalletConnectModal/DownloadView.js';
+import { RootView } from '#/modals/WalletConnectModal/RootView.js';
+import { WalletListView } from '#/modals/WalletConnectModal/WalletListView.js';
 
 const rootRoute = createRootRoute({
     component: RootView,

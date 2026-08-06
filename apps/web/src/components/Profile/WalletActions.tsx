@@ -7,17 +7,17 @@ import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { HackedButton } from '@/components/Profile/HackedButton.js';
-import { WalletMoreAction } from '@/components/Profile/WalletMoreAction.js';
-import { WatchButton } from '@/components/Profile/WatchButton.js';
-import { isMPCWallet } from '@/helpers/isMPCWallet.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { useIsMyRelatedProfile } from '@/hooks/useIsMyRelatedProfile.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { HackedButton } from '#/components/Profile/HackedButton.js';
+import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';
+import { WatchButton } from '#/components/Profile/WatchButton.js';
+import { isMPCWallet } from '#/helpers/isMPCWallet.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export function WalletActions({ profile }: { profile: WalletProfile }) {
     const isMyWallets = useIsMyRelatedProfile(Source.Wallet, profile.address);

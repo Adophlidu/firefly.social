@@ -1,9 +1,9 @@
 import { Source } from '@dimensiondev/enums';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { parseFarcasterBioContext } from '@/providers/farcaster/formatFarcasterProfileFromFirefly.js';
-import type { FarcasterSuggestedFollowUser } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { parseFarcasterBioContext } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
+import type { FarcasterSuggestedFollowUser } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function formatFarcasterProfileFromSuggestedFollow(user: FarcasterSuggestedFollowUser): Profile {
     return {

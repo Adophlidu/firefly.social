@@ -11,27 +11,27 @@ import { useContext } from 'react';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { formatSenderName } from '@/components/RedPacket/helpers.js';
+import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import {
     DEFAULT_THEME_ID,
     RED_PACKET_CONTRACT_VERSION,
     RED_PACKET_DURATION,
     RED_PACKET_MIN_SHARES,
-} from '@/constants/rp.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { getRpMaxShares } from '@/helpers/getRpLimitations.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import RedPacketIDL from '@/idls/redpacket.json' with { type: 'json' };
-import { RedPacketContext } from '@/modals/RedPacketModal/RedPacketContext.js';
-import { createCover } from '@/providers/firefly/red-packet/createCover.js';
-import { getTokenAccountByMint } from '@/providers/solana/getTokenAccountByMint.js';
-import { createWithNativeToken } from '@/providers/solana/red-packet/createWithNativeToken.js';
-import { createWithSplToken } from '@/providers/solana/red-packet/createWithSplToken.js';
-import type { CreateWithNativeTokenContext } from '@/providers/solana/red-packet/types.js';
-import { captureLuckyDropEvent } from '@/providers/telemetry/captureLuckyDropEvent.js';
-import type { ClaimStrategy, RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { RedPacketMetadata } from '@/types/rp.js';
+} from '#/constants/rp.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getRpMaxShares } from '#/helpers/getRpLimitations.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import RedPacketIDL from '#/idls/redpacket.json' with { type: 'json' };
+import { RedPacketContext } from '#/modals/RedPacketModal/RedPacketContext.js';
+import { createCover } from '#/providers/firefly/red-packet/createCover.js';
+import { getTokenAccountByMint } from '#/providers/solana/getTokenAccountByMint.js';
+import { createWithNativeToken } from '#/providers/solana/red-packet/createWithNativeToken.js';
+import { createWithSplToken } from '#/providers/solana/red-packet/createWithSplToken.js';
+import type { CreateWithNativeTokenContext } from '#/providers/solana/red-packet/types.js';
+import { captureLuckyDropEvent } from '#/providers/telemetry/captureLuckyDropEvent.js';
+import type { ClaimStrategy, RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { RedPacketMetadata } from '#/types/rp.js';
 
 function treeShakePayloadInfo(payload: RedPacketJSONPayload): RedPacketMetadata {
     const token = pick(payload.token, ['decimals', 'symbol', 'address', 'chainId']) as FungibleToken<number, number>;

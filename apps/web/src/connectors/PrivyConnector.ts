@@ -10,14 +10,14 @@ import { type Address, type Hex, numberToHex, type RpcError, SwitchChainError, U
 import { mainnet } from 'viem/chains';
 import { ChainNotConfiguredError, ConnectorChainMismatchError, createConnector, type CreateConnectorFn } from 'wagmi';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { queryMyAllConnections } from '@/helpers/queryMyAllConnections.js';
-import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
-import { logger } from '@/libs/Logger.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { logger } from '#/libs/Logger.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 const INTERACTIVE_METHODS = new Set([
     'eth_sendTransaction',

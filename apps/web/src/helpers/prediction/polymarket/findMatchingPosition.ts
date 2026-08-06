@@ -1,4 +1,4 @@
-import type { PredictionPositionDataForUI } from '@/types/prediction.js';
+import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 /**
  * Finds the position that corresponds to a timeline bet activity. A Polymarket market outcome is

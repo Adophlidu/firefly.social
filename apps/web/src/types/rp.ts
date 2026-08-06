@@ -1,4 +1,4 @@
-import type { ClaimStrategy } from '@/providers/types/FireflyRedPacket.js';
+import type { ClaimStrategy } from '#/providers/types/FireflyRedPacket.js';
 
 export enum UsageType {
     Cover = 'cover',

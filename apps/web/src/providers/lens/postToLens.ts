@@ -4,37 +4,37 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
-import { HOME_CLUB } from '@/constants/channel.js';
-import { readChars } from '@/helpers/chars.js';
-import { createDummyPost } from '@/helpers/createDummyPost.js';
-import { detectMentionsForLens } from '@/helpers/detectMentions.js';
-import { getUserLocale } from '@/helpers/getUserLocale.js';
-import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { uploadVideoCover } from '@/helpers/uploadVideoCover.js';
+import { HOME_CLUB } from '#/constants/channel.js';
+import { readChars } from '#/helpers/chars.js';
+import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { detectMentionsForLens } from '#/helpers/detectMentions.js';
+import { getUserLocale } from '#/helpers/getUserLocale.js';
+import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { uploadVideoCover } from '#/helpers/uploadVideoCover.js';
 import {
     ensureLensGroupMembership,
     resolveLensGroupAddressForSilentJoin,
-} from '@/providers/lens/ensureLensGroupMembership.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import { GroveStorageProvider } from '@/providers/lens/Grove.js';
-import type { MetadataAttribute } from '@/providers/lens/metadata/Base.js';
-import type { MediaImage, MediaImageMimeType, MediaVideoMimeType } from '@/providers/lens/metadata/post/Base.js';
-import { image } from '@/providers/lens/metadata/post/Image.js';
-import { link } from '@/providers/lens/metadata/post/Link.js';
-import { textOnly } from '@/providers/lens/metadata/post/TextOnly.js';
-import { video } from '@/providers/lens/metadata/post/Video.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import { lensSessionHolder } from '@/providers/lens/SessionHolder.js';
-import { lensSocialMediaProvider } from '@/providers/lens/SocialMedia.js';
-import { createPollPost } from '@/providers/orb/createPollPost.js';
-import type { CompositePoll } from '@/providers/types/Poll.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { createPostTo } from '@/services/createPostTo.js';
-import { uploadAndConvertToM3u8 } from '@/services/uploadAndConvertToM3u8.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
-import type { MediaObject, PostFunctionParams } from '@/types/compose.js';
+} from '#/providers/lens/ensureLensGroupMembership.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import { GroveStorageProvider } from '#/providers/lens/Grove.js';
+import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
+import type { MediaImage, MediaImageMimeType, MediaVideoMimeType } from '#/providers/lens/metadata/post/Base.js';
+import { image } from '#/providers/lens/metadata/post/Image.js';
+import { link } from '#/providers/lens/metadata/post/Link.js';
+import { textOnly } from '#/providers/lens/metadata/post/TextOnly.js';
+import { video } from '#/providers/lens/metadata/post/Video.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
+import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
+import { createPollPost } from '#/providers/orb/createPollPost.js';
+import type { CompositePoll } from '#/providers/types/Poll.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { createPostTo } from '#/services/createPostTo.js';
+import { uploadAndConvertToM3u8 } from '#/services/uploadAndConvertToM3u8.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import type { MediaObject, PostFunctionParams } from '#/types/compose.js';
 
 interface BaseMetadata {
     title: string;

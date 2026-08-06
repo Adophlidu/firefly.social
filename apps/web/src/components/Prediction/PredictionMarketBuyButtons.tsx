@@ -7,15 +7,15 @@ import { useQuery } from '@tanstack/react-query';
 import { isUndefined, last } from 'lodash-es';
 import { memo, use, useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { AnimatedText } from '@/components/Prediction/AnimatedText.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
-import { formatBuyButtonAsk } from '@/helpers/polymarket.js';
-import { getPolymarketOrderBooks } from '@/providers/firefly/prediction/getPolymarketOrderBook.js';
-import { capturePolymarketOrderClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { AnimatedText } from '#/components/Prediction/AnimatedText.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { formatBuyButtonAsk } from '#/helpers/polymarket.js';
+import { getPolymarketOrderBooks } from '#/providers/firefly/prediction/getPolymarketOrderBook.js';
+import { capturePolymarketOrderClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 interface PredictionMarketBuyButtonsProps {
     market: BetsMarketDataForUI;

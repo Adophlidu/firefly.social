@@ -6,11 +6,11 @@ import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { DatePickerTab } from '@/components/Calendar/DatePickerTab.js';
-import { EventList } from '@/components/Calendar/EventList.js';
-import { useAvailableDates } from '@/components/Calendar/hooks/useAvailableDates.js';
-import { NewsList } from '@/components/Calendar/NewsList.js';
-import { EventProvider } from '@/types/calendar.js';
+import { DatePickerTab } from '#/components/Calendar/DatePickerTab.js';
+import { EventList } from '#/components/Calendar/EventList.js';
+import { useAvailableDates } from '#/components/Calendar/hooks/useAvailableDates.js';
+import { NewsList } from '#/components/Calendar/NewsList.js';
+import { EventProvider } from '#/types/calendar.js';
 
 export function CalendarCard() {
     const tabs = [

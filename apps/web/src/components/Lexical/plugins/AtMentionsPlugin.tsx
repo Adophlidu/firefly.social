@@ -16,19 +16,19 @@ import { type JSX, memo, useCallback, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useDebounceValue, useOnClickOutside } from 'usehooks-ts';
 
-import { Avatar } from '@/components/Avatar.js';
-import { $createMentionNode, MentionNode } from '@/components/Lexical/nodes/MentionsNode.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { getSafeMentionQueryText } from '@/helpers/getMentionOriginalText.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { resolveSocialSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useCurrentProfileIds } from '@/hooks/useCurrentProfile.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import type { Profile } from '@/providers/types/Firefly.js';
-import { searchProfilesByKeyword } from '@/services/searchProfilesByKeyword.js';
+import { Avatar } from '#/components/Avatar.js';
+import { $createMentionNode, MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { getSafeMentionQueryText } from '#/helpers/getMentionOriginalText.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import type { Profile } from '#/providers/types/Firefly.js';
+import { searchProfilesByKeyword } from '#/services/searchProfilesByKeyword.js';
 
 const TRIGGERS = ['@'].join('');
 

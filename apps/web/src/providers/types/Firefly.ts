@@ -27,12 +27,12 @@ import type { MediaToken } from '@dimensiondev/workers-s3';
 import type { ReactNode } from 'react';
 import type { Address, Hex } from 'viem';
 
-import type { SnapshotActivity, SnapshotChoice, SnapshotProposal } from '@/providers/snapshot/type.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
-import type { Article as FormattedArticle } from '@/providers/types/Article.js';
-import type { CoinGeckoAsset } from '@/providers/types/CoinGecko.js';
-import type { PenaltyShootout } from '@/types/prediction.js';
-import type { LiteralOrString, PartialWith } from '@/types/utility.js';
+import type { SnapshotActivity, SnapshotChoice, SnapshotProposal } from '#/providers/snapshot/type.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
+import type { Article as FormattedArticle } from '#/providers/types/Article.js';
+import type { CoinGeckoAsset } from '#/providers/types/CoinGecko.js';
+import type { PenaltyShootout } from '#/types/prediction.js';
+import type { LiteralOrString, PartialWith } from '#/types/utility.js';
 
 export enum EmbedMediaType {
     IMAGE = 'image',

@@ -3,14 +3,14 @@ import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/rea
 import { type Ref, useRef, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { Modal } from '@/components/Modal.js';
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import { MainView } from '@/modals/LoginModal/MainView.js';
-import type { LoginModalOpenProps, LoginModalRefType } from '@/modals/LoginModal/refs.js';
-import { routeTree } from '@/modals/LoginModal/routes.js';
+import { Modal } from '#/components/Modal.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import { MainView } from '#/modals/LoginModal/MainView.js';
+import type { LoginModalOpenProps, LoginModalRefType } from '#/modals/LoginModal/refs.js';
+import { routeTree } from '#/modals/LoginModal/routes.js';
 
 interface LoginRouterOptions {
     initialEntries?: string[];

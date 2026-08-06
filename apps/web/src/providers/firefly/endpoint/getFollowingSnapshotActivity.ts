@@ -2,12 +2,12 @@ import { createIndicator, createNextIndicator, createPageable, type PageIndicato
 import { isZero } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 
-import { formatSnapshotActivityFromFirefly } from '@/helpers/formatSnapshotFromFirefly.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { getProposals } from '@/providers/snapshot/getProposals.js';
-import type { DiscoverSnapshotsResponse, FollowingSnapshotActivity } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatSnapshotActivityFromFirefly } from '#/helpers/formatSnapshotFromFirefly.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { getProposals } from '#/providers/snapshot/getProposals.js';
+import type { DiscoverSnapshotsResponse, FollowingSnapshotActivity } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getFollowingSnapshotActivity({
     indicator,

@@ -4,10 +4,10 @@ import { classNames } from '@dimensiondev/utils';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { memo } from 'react';
 
-import { Link } from '@/esm/Link.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { resolvePlatformProfileUrl } from '@/helpers/resolvePlatformProfile.js';
-import type { PlatformType } from '@/providers/types/FireflyRedPacket.js';
+import { Link } from '#/esm/Link.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { resolvePlatformProfileUrl } from '#/helpers/resolvePlatformProfile.js';
+import type { PlatformType } from '#/providers/types/FireflyRedPacket.js';
 
 interface Props {
     address?: string;

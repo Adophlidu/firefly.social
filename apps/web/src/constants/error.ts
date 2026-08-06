@@ -1,8 +1,8 @@
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { parseJson } from '@dimensiondev/utils';
 
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { logger } from '@/libs/Logger.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { logger } from '#/libs/Logger.js';
 
 export class DecryptionError extends Error {
     override name = 'DecryptionFailed';

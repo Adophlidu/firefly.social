@@ -7,10 +7,10 @@ import { Source } from '@dimensiondev/enums';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { type HTMLProps, useState } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { useProfileVerifyBadge } from '@/hooks/useProfileVerifyBadge.js';
-import { type Profile, type ProfileBadge, ProfileBadgePresetColors } from '@/providers/types/SocialMedia.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { useProfileVerifyBadge } from '#/hooks/useProfileVerifyBadge.js';
+import { type Profile, type ProfileBadge, ProfileBadgePresetColors } from '#/providers/types/SocialMedia.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     profile: Profile;

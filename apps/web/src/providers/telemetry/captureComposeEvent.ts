@@ -1,11 +1,11 @@
 import { runInSafeAsync, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 import dayjs from 'dayjs';
 
-import { getComposeEventParameters, type Options } from '@/providers/telemetry/getComposeEventParameters.js';
-import { getPostEventId, getPostEventParameters } from '@/providers/telemetry/getPostEventParameters.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+import { getComposeEventParameters, type Options } from '#/providers/telemetry/getComposeEventParameters.js';
+import { getPostEventId, getPostEventParameters } from '#/providers/telemetry/getPostEventParameters.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 function getTimeParameters(date = new Date()) {
     const offset = new Date().getTimezoneOffset();

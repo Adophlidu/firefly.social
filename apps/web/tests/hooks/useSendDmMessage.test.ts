@@ -5,10 +5,10 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { dmKeys, flattenMessages, useSendDmMessage, useSendDmTip } from '@/hooks/useDirectMessages.js';
-import type * as OrbChatApi from '@/providers/orb/chat/api.js';
-import { ChatApiError } from '@/providers/orb/chat/api.js';
-import type { ChatMessage, UserMetadata } from '@/providers/orb/chat/types.js';
+import { dmKeys, flattenMessages, useSendDmMessage, useSendDmTip } from '#/hooks/useDirectMessages.js';
+import type * as OrbChatApi from '#/providers/orb/chat/api.js';
+import { ChatApiError } from '#/providers/orb/chat/api.js';
+import type { ChatMessage, UserMetadata } from '#/providers/orb/chat/types.js';
 
 const {
     completeInteractiveActionMock,

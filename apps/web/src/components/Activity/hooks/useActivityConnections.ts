@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { useCurrentProfileFirstAvailable } from '@/hooks/useCurrentProfile.js';
-import { useFireflyBridgeAuthorization } from '@/hooks/useFireflyBridgeAuthorization.js';
-import { useFireflyBridgeSupported } from '@/hooks/useFireflyBridgeSupported.js';
-import { getAllActivityConnections } from '@/providers/firefly/activity/getAllActivityConnections.js';
+import { useCurrentProfileFirstAvailable } from '#/hooks/useCurrentProfile.js';
+import { useFireflyBridgeAuthorization } from '#/hooks/useFireflyBridgeAuthorization.js';
+import { useFireflyBridgeSupported } from '#/hooks/useFireflyBridgeSupported.js';
+import { getAllActivityConnections } from '#/providers/firefly/activity/getAllActivityConnections.js';
 
 export function useActivityConnections() {
     const currentProfileFirstAvailable = useCurrentProfileFirstAvailable();

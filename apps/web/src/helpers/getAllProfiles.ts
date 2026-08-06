@@ -1,7 +1,7 @@
-import { useBskyProfileStore } from '@/store/useProfileStore/useBskyProfileStore.js';
-import { useFarcasterProfileStore } from '@/store/useProfileStore/useFarcasterProfileStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
-import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
+import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
+import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
 export function getAllProfiles() {
     const allAccounts = getAllAccounts();

@@ -1,10 +1,10 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
 
-import { useEthereumAvailability } from '@/components/RedPacket/hooks/useEthereumAvailability.js';
-import { useSolanaAvailability } from '@/components/RedPacket/hooks/useSolanaAvailability.js';
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import { useEthereumAvailability } from '#/components/RedPacket/hooks/useEthereumAvailability.js';
+import { useSolanaAvailability } from '#/components/RedPacket/hooks/useSolanaAvailability.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 export function useAvailability(payload: RedPacketJSONPayload) {
     const networkType = getNetworkTypeFromRpPayload(payload);

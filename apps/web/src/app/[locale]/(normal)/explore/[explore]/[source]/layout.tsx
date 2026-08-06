@@ -2,10 +2,10 @@ import { ExploreType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { msg } from '@lingui/core/macro';
 
-import { getExploreChannelsPageData } from '@/app/[locale]/(normal)/explore/[explore]/[source]/getExploreChannelsPageData.js';
-import { ExploreChannelsProvider } from '@/components/Explores/ExploreChannelsContext.js';
-import { createPageTitleSSR } from '@/helpers/createPageTitle.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
+import { getExploreChannelsPageData } from '#/app/[locale]/(normal)/explore/[explore]/[source]/getExploreChannelsPageData.js';
+import { ExploreChannelsProvider } from '#/components/Explores/ExploreChannelsContext.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 interface Props extends LayoutProps<{ source: string; explore: string }> {}
 

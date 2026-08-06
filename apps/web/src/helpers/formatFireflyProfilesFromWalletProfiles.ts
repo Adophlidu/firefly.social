@@ -2,8 +2,8 @@ import { RelatedWalletSource, Source, WalletProfileDataSource } from '@dimension
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils';
 import { compact } from 'lodash-es';
 
-import { getEnsNameFromWalletProfile } from '@/helpers/getEnsNameFromWalletProfile.js';
-import type { WalletProfile, WalletProfiles } from '@/providers/types/Firefly.js';
+import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
+import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
 function patchWalletProfile(profile: WalletProfile) {
     profile.verifiedSources.forEach((source) => {

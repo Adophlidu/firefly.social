@@ -1,7 +1,7 @@
 import LinkIcon from '@dimensiondev/assets/link.svg';
 import type { FunctionComponent, ReactNode, SVGAttributes } from 'react';
 
-import { Link } from '@/components/Link.js';
+import { Link } from '#/components/Link.js';
 
 interface LinkCardProps {
     title: ReactNode;

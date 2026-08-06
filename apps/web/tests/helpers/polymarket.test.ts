@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatBuyButtonAsk } from '@/helpers/polymarket.js';
+import { formatBuyButtonAsk } from '#/helpers/polymarket.js';
 
 describe('formatBuyButtonAsk', () => {
     it('formats a genuine ask (0 < ask < 1) as cents', () => {

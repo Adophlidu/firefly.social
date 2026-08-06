@@ -7,15 +7,15 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Loading } from '@/components/Loading.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { Link } from '@/esm/Link.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { getBetsMarketTopHolders } from '@/providers/prediction/getBetsMarketTopHolders.js';
-import type { BetsMarketDataForUI, BetsTopHolderForUI, SportEventData } from '@/types/prediction.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Loading } from '#/components/Loading.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { Link } from '#/esm/Link.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { getBetsMarketTopHolders } from '#/providers/prediction/getBetsMarketTopHolders.js';
+import type { BetsMarketDataForUI, BetsTopHolderForUI, SportEventData } from '#/types/prediction.js';
 
 interface SportTopHoldersProps {
     platform: PredictionPlatform;

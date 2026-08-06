@@ -11,12 +11,12 @@ import { createIndicator } from '@dimensiondev/utils';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionLeaderboardItem } from '@/components/Prediction/PredictionLeaderboardItem.js';
-import { getPolymarketAccount } from '@/providers/firefly/prediction/getPolymarketAccount.js';
-import { getPolymarketRank, type PolymarketRankItem } from '@/providers/firefly/prediction/getPolymarketRank.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionLeaderboardItem } from '#/components/Prediction/PredictionLeaderboardItem.js';
+import { getPolymarketAccount } from '#/providers/firefly/prediction/getPolymarketAccount.js';
+import { getPolymarketRank, type PolymarketRankItem } from '#/providers/firefly/prediction/getPolymarketRank.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 function getPredictionLeaderboardItem(index: number, tab: BetsLeaderboardTab, item: PolymarketRankItem) {
     const itemRank = item.rank ?? index + 1;

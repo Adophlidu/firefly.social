@@ -3,15 +3,15 @@ import { SessionType, Source } from '@dimensiondev/enums';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { compact } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { ensureCreatedFireflyWallet } from '@/helpers/ensureCreatedFireflyWallet.js';
-import { getProfilesFromStorage } from '@/helpers/getProfilesFromStorage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { queryMyAllConnections } from '@/helpers/queryMyAllConnections.js';
-import { logger } from '@/libs/Logger.js';
-import { autoLoginProfileWithPrivy } from '@/providers/lens/autoLoginWithPrivy.js';
-import { getProfilesByAddress } from '@/providers/lens/getProfilesByAddress.js';
-import { updateLensAccounts } from '@/providers/lens/updateLensAccounts.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
+import { getProfilesFromStorage } from '#/helpers/getProfilesFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { logger } from '#/libs/Logger.js';
+import { autoLoginProfileWithPrivy } from '#/providers/lens/autoLoginWithPrivy.js';
+import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
+import { updateLensAccounts } from '#/providers/lens/updateLensAccounts.js';
 
 interface Options {
     updateStore?: boolean;

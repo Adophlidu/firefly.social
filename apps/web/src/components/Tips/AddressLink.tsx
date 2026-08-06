@@ -5,9 +5,9 @@ import type { NetworkType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { resolveNetworkProvider } from '@/helpers/resolveNetworkProvider.js';
+import { Link } from '#/components/Link.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { resolveNetworkProvider } from '#/helpers/resolveNetworkProvider.js';
 
 interface AddressLinkProps {
     address: string;

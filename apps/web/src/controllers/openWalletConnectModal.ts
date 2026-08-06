@@ -1,5 +1,5 @@
-import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '@/controllers/dispatchModalEvent.js';
-import type { WalletConnectModalCloseProps, WalletConnectModalOpenProps } from '@/modals/WalletConnectModal/refs.js';
+import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
+import type { WalletConnectModalCloseProps, WalletConnectModalOpenProps } from '#/modals/WalletConnectModal/refs.js';
 
 export function openWalletConnectModal(props?: WalletConnectModalOpenProps) {
     dispatchModalEvent('wallet-connect-modal', 'open', props);

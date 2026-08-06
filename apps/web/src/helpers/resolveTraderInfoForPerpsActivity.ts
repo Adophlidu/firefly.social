@@ -3,9 +3,9 @@ import { runInSafe } from '@dimensiondev/utils';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { resolveWatchTypeToSource } from '@/helpers/resolveWatchTypeToSource.js';
-import type { PerpsActivity } from '@/providers/types/Firefly.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { resolveWatchTypeToSource } from '#/helpers/resolveWatchTypeToSource.js';
+import type { PerpsActivity } from '#/providers/types/Firefly.js';
 
 function shortAddress(address: string) {
     if (isValidAddressEthereum(address) || isValidAddressSolana(address)) {

@@ -16,18 +16,18 @@ import { Trans } from '@lingui/react/macro';
 import { type ChangeEvent, Fragment, memo, useMemo, useRef } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { useUpdateImages } from '@/components/Compose/useUpdateImages.js';
-import { useUpdateVideos } from '@/components/Compose/useUpdateVideos.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
+import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
 import {
     getCurrentPostGifLimits,
     getCurrentPostImageLimits,
     getCurrentPostVideoLimits,
-} from '@/helpers/getCurrentPostImageLimits.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { captureImageAddClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+} from '#/helpers/getCurrentPostImageLimits.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { captureImageAddClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface MediaProps {
     close: () => void;

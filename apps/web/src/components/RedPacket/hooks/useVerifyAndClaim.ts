@@ -4,18 +4,18 @@ import { runInSafeAsync, unreachable } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { useEthereumVerifyAndClaim } from '@/components/RedPacket/hooks/useEthereumVerifyAndClaim.js';
-import { useParseRedPacket } from '@/components/RedPacket/hooks/useParseRedPacket.js';
-import { useSolanaVerifyAndClaim } from '@/components/RedPacket/hooks/useSolanaVerifyAndClaim.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import { sharePostAfterClaimed } from '@/helpers/sharePostAfterClaimed.js';
-import { withSkipWalletAuth } from '@/helpers/withSkipWalletAuth.js';
-import { usePrivyAppkitAccountByNetwork } from '@/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
-import { getCurrentClaimProfile } from '@/providers/ethereum/getCurrentClaimProfile.js';
-import { finishClaiming } from '@/providers/firefly/red-packet/finishClaiming.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { useEthereumVerifyAndClaim } from '#/components/RedPacket/hooks/useEthereumVerifyAndClaim.js';
+import { useParseRedPacket } from '#/components/RedPacket/hooks/useParseRedPacket.js';
+import { useSolanaVerifyAndClaim } from '#/components/RedPacket/hooks/useSolanaVerifyAndClaim.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import { sharePostAfterClaimed } from '#/helpers/sharePostAfterClaimed.js';
+import { withSkipWalletAuth } from '#/helpers/withSkipWalletAuth.js';
+import { usePrivyAppkitAccountByNetwork } from '#/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
+import { getCurrentClaimProfile } from '#/providers/ethereum/getCurrentClaimProfile.js';
+import { finishClaiming } from '#/providers/firefly/red-packet/finishClaiming.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function useVerifyAndClaim(payload: RedPacketJSONPayload, source: SocialSource, post: Post) {
     const networkType = getNetworkTypeFromRpPayload(payload);

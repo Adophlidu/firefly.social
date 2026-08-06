@@ -4,11 +4,11 @@ import { getTokenAbiForWagmi, isNativeTokenDebank } from '@dimensiondev/web3/uti
 import { type Address, type Hash, parseUnits } from 'viem';
 import { getAccount, getBalance, sendTransaction, writeContract } from 'wagmi/actions';
 
-import { getWagmiConfig } from '@/configs/wagmiConfigHolder.js';
-import { getDefaultGas } from '@/providers/ethereum/getDefaultGas.js';
-import { EthereumNetwork } from '@/providers/ethereum/Network.js';
-import { checkFreeGasEligibility } from '@/providers/firefly/freeGas/checkFreeGasEligibility.js';
-import type { Token, TransactionOptions, TransferProvider } from '@/providers/types/Transfer.js';
+import { getWagmiConfig } from '#/configs/wagmiConfigHolder.js';
+import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
+import { EthereumNetwork } from '#/providers/ethereum/Network.js';
+import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGasEligibility.js';
+import type { Token, TransactionOptions, TransferProvider } from '#/providers/types/Transfer.js';
 
 class Provider implements TransferProvider<number, Address, Hash> {
     async transfer(options: TransactionOptions<number, Address>): Promise<Address> {

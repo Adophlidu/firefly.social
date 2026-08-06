@@ -5,17 +5,17 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { Link } from '@/esm/Link.js';
+import { Image } from '#/components/Image.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { Link } from '#/esm/Link.js';
 import {
     formatPolymarketSportsEventForUI,
     type PredictionSportsCellViewModel,
     type PredictionSportsTeamForUI,
-} from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
-import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
 
 interface SportRecommendationsSidebarProps {
     categorySlug: string;

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { NonEmptyStringSchema } from '@/providers/lens/metadata/Base.js';
-import { evaluate } from '@/providers/lens/metadata/evaluate.js';
+import { NonEmptyStringSchema } from '#/providers/lens/metadata/Base.js';
+import { evaluate } from '#/providers/lens/metadata/evaluate.js';
 import {
     type AnyMedia,
     AnyMediaSchema,
@@ -13,11 +13,11 @@ import {
     PostMainFocus,
     type PostMetadataCommon,
     PostMetadataSchemaId,
-} from '@/providers/lens/metadata/post/Base.js';
-import { mainContentFocus } from '@/providers/lens/metadata/post/mainContentFocus.js';
-import { metadataDetailsWith } from '@/providers/lens/metadata/post/metadataDetailsWith.js';
-import { postWith } from '@/providers/lens/metadata/post/postWith.js';
-import type { PartialWith } from '@/types/utility.js';
+} from '#/providers/lens/metadata/post/Base.js';
+import { mainContentFocus } from '#/providers/lens/metadata/post/mainContentFocus.js';
+import { metadataDetailsWith } from '#/providers/lens/metadata/post/metadataDetailsWith.js';
+import { postWith } from '#/providers/lens/metadata/post/postWith.js';
+import type { PartialWith } from '#/types/utility.js';
 
 type VideoMetadataDetails = PostMetadataCommon & {
     mainContentFocus: PostMainFocus.VIDEO | PostMainFocus.SHORT_VIDEO;

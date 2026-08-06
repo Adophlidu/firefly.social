@@ -1,12 +1,12 @@
 import { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 
-import { patchPredictionActivityData } from '@/helpers/patchPredictionActivityData.js';
-import { useToggleBookmarkMutation } from '@/hooks/useToggleBookmarkMutation.js';
-import { bookmark } from '@/providers/firefly/endpoint/bookmark.js';
-import { unbookmark } from '@/providers/firefly/endpoint/unbookmark.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { patchPredictionActivityData } from '#/helpers/patchPredictionActivityData.js';
+import { useToggleBookmarkMutation } from '#/hooks/useToggleBookmarkMutation.js';
+import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
+import { unbookmark } from '#/providers/firefly/endpoint/unbookmark.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 export function useTogglePredictionBookmark() {
     return useToggleBookmarkMutation<BetsActivity>({

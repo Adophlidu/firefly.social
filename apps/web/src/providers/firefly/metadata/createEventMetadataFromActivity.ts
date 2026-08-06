@@ -2,8 +2,8 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import type { ActivityInfoResponse } from '@/providers/types/Firefly.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import type { ActivityInfoResponse } from '#/providers/types/Firefly.js';
 
 type ActivityInfo = NonNullable<ActivityInfoResponse['data']>;
 

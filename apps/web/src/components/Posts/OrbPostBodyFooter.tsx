@@ -5,17 +5,17 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PositionBadge } from '@/components/Posts/PositionBadge.js';
-import { PredictionEventCard } from '@/components/Posts/PredictionEventCard.js';
-import { SportTimelineActivityCard } from '@/components/Prediction/Sport/SportTimelineActivityCard.js';
-import { parseLpt1Tags } from '@/helpers/lpt1.js';
-import { betsEventDataToSportTimelineActivity } from '@/helpers/prediction/betsEventDataToSportTimelineActivity.js';
-import { resolvePositionDisplayContext } from '@/helpers/prediction/lpt1PositionDisplay.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useBetsEventBySlug } from '@/hooks/prediction/useBetsEventBySlug.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { SportTeam } from '@/types/prediction.js';
+import { Link } from '#/components/Link.js';
+import { PositionBadge } from '#/components/Posts/PositionBadge.js';
+import { PredictionEventCard } from '#/components/Posts/PredictionEventCard.js';
+import { SportTimelineActivityCard } from '#/components/Prediction/Sport/SportTimelineActivityCard.js';
+import { parseLpt1Tags } from '#/helpers/lpt1.js';
+import { betsEventDataToSportTimelineActivity } from '#/helpers/prediction/betsEventDataToSportTimelineActivity.js';
+import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useBetsEventBySlug } from '#/hooks/prediction/useBetsEventBySlug.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 export interface OrbPostBodyFooterProps {
     post: Post;

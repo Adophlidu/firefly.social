@@ -1,4 +1,4 @@
-import type { PolymarketSportsEvent, PolymarketSportsListResponse } from '@/providers/types/Firefly.js';
+import type { PolymarketSportsEvent, PolymarketSportsListResponse } from '#/providers/types/Firefly.js';
 
 /** Latest `[home, away]` from an event's score timeline; `undefined` when none is recorded (e.g. not started). */
 function getLatestScore(event: PolymarketSportsEvent): [number, number] | undefined {

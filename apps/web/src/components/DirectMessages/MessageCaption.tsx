@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { MessageText } from '@/components/DirectMessages/MessageText.js';
+import { MessageText } from '#/components/DirectMessages/MessageText.js';
 
 interface MessageCaptionProps {
     content: string;

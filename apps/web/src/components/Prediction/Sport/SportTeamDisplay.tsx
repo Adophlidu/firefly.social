@@ -3,8 +3,8 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Image } from '@/esm/Image.js';
-import type { SportTeam } from '@/types/prediction.js';
+import { Image } from '#/esm/Image.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 interface SportTeamDisplayProps {
     homeTeam: SportTeam;

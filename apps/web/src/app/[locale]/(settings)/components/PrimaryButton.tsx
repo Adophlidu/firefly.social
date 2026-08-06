@@ -15,12 +15,12 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function PrimaryButton({
     platform,

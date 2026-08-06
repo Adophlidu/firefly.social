@@ -1,8 +1,8 @@
 import { compose } from '@dimensiondev/utils';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
 
 export const runtime = 'edge';
 

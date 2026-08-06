@@ -1,15 +1,15 @@
 import { Source } from '@dimensiondev/enums';
 import { requestGroupMembership } from '@lens-protocol/client/actions';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { handleOperationWithLensChain } from '@/providers/lens/handleOperationWithLensChain.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { resolveLensClubJoinAction } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Channel, ChannelMembershipStatus } from '@/providers/types/SocialMedia.js';
-import { useJoinedChannelStore } from '@/store/useJoinedChannelStore.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { resolveLensClubJoinAction } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Channel, ChannelMembershipStatus } from '#/providers/types/SocialMedia.js';
+import { useJoinedChannelStore } from '#/store/useJoinedChannelStore.js';
 
 export type LensClubJoinOutcome = 'joined' | 'pending';
 

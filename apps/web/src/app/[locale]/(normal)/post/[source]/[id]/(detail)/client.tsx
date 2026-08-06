@@ -13,29 +13,29 @@ import {
     getPostDetailQuery,
     getPostThreadQuery,
     type PostThreadQueryData,
-} from '@/app/[locale]/(normal)/post/[source]/[id]/(detail)/query.js';
-import { PostActionsWithGrid } from '@/components/Actions/PostActionsWithGrid.js';
-import { PostStatistics } from '@/components/Actions/PostStatistics.js';
-import { QuickReply } from '@/components/Actions/QuickReply.js';
-import { ChannelInfo } from '@/components/Channel/ChannelInfo.js';
-import { CommentList } from '@/components/Comments/index.js';
-import { ErrorBoundary } from '@/components/ErrorBoundary/index.js';
-import { Loading } from '@/components/Loading.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { NotFound } from '@/components/NotFound.js';
-import { PostDetailEffect } from '@/components/PostDetailEffect.js';
-import { OrbPostBodyFooter } from '@/components/Posts/OrbPostBodyFooter.js';
-import { SinglePost } from '@/components/Posts/SinglePost.js';
-import { ThreadBody } from '@/components/Posts/ThreadBody.js';
-import { Section } from '@/components/Semantic/Section.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { TweetUnavailableError } from '@/constants/error.js';
-import { notFound, useSearchParams } from '@/esm/navigation.js';
-import { enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { resolvePostDetailAllPosts } from '@/helpers/resolvePostDetailAllPosts.js';
-import { useFixedScrollInToViewBeforeUserInteraction } from '@/hooks/useFixedScrollInToViewBeforeUserInteraction.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { getPostById } from '@/services/getPostById.js';
+} from '#/app/[locale]/(normal)/post/[source]/[id]/(detail)/query.js';
+import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';
+import { PostStatistics } from '#/components/Actions/PostStatistics.js';
+import { QuickReply } from '#/components/Actions/QuickReply.js';
+import { ChannelInfo } from '#/components/Channel/ChannelInfo.js';
+import { CommentList } from '#/components/Comments/index.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { Loading } from '#/components/Loading.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { NotFound } from '#/components/NotFound.js';
+import { PostDetailEffect } from '#/components/PostDetailEffect.js';
+import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
+import { SinglePost } from '#/components/Posts/SinglePost.js';
+import { ThreadBody } from '#/components/Posts/ThreadBody.js';
+import { Section } from '#/components/Semantic/Section.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { TweetUnavailableError } from '#/constants/error.js';
+import { notFound, useSearchParams } from '#/esm/navigation.js';
+import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';
+import { useFixedScrollInToViewBeforeUserInteraction } from '#/hooks/useFixedScrollInToViewBeforeUserInteraction.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { getPostById } from '#/services/getPostById.js';
 
 interface Props {
     id: string;

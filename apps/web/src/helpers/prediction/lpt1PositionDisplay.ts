@@ -1,5 +1,5 @@
-import { type Lpt1PositionOutput, readLpt1Position, readLpt1PositionFromTags } from '@/helpers/lpt1.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { type Lpt1PositionOutput, readLpt1Position, readLpt1PositionFromTags } from '#/helpers/lpt1.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Resolved display context for an Orb comment's position pill: the market title

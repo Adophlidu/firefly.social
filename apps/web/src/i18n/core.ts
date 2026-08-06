@@ -3,15 +3,15 @@
  * Do NOT statically import compiled catalogs (`@/locales/...`) here: this module
  * is part of every client bundle via LinguiClientProvider, and importing catalogs
  * would ship all locales to every visitor. Server code that needs every catalog
- * statically should import '@/i18n/server.js' instead.
+ * statically should import '#/i18n/server.js' instead.
  */
 import { Locale } from '@dimensiondev/enums';
 import { type I18n, i18n as i18nCore, type Messages, setupI18n } from '@lingui/core';
 import { setI18n } from '@lingui/react/server';
 import dayjs from 'dayjs';
 
-import { getDayjsLocaleName } from '@/helpers/dayjsLocale.js';
-import { logger } from '@/libs/Logger.js';
+import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
+import { logger } from '#/libs/Logger.js';
 
 export const supportedLocales: Record<Locale, string> = {
     [Locale.en]: 'English',

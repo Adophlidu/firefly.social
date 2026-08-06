@@ -4,11 +4,11 @@ import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionActivityItem } from '@/components/Prediction/PredictionActivityItem.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getDiscoverPredictionList } from '@/providers/firefly/prediction/getDiscoverPredictionList.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getDiscoverPredictionList } from '#/providers/firefly/prediction/getDiscoverPredictionList.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 

@@ -2,7 +2,7 @@ import { classNames } from '@dimensiondev/utils';
 import type { HTMLProps } from 'react';
 import { type FieldPath, type FieldValues, useFormContext, useWatch } from 'react-hook-form';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
 
 interface FormInputContainerProps<
     TFieldValues extends FieldValues = FieldValues,

@@ -3,12 +3,12 @@ import { PostType, Source } from '@dimensiondev/enums';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { compact } from 'lodash-es';
 
-import { readChars } from '@/helpers/chars.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { resolveMediaObjectUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { CompositePost } from '@/types/compose.js';
+import { readChars } from '#/helpers/chars.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { resolveMediaObjectUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { CompositePost } from '#/types/compose.js';
 
 export function createDummyPost(source: SocialSource, content: string, url?: string, urls?: string[]) {
     return {

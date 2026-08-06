@@ -2,14 +2,14 @@ import type { NetworkType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useContext } from 'react';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { useRefundCallback } from '@/components/RedPacket/hooks/useRefundCallback.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { useRefundCallback } from '#/components/RedPacket/hooks/useRefundCallback.js';
 import {
     type ResendRedPacketInfo,
     useResendRedPacketCallback,
-} from '@/components/RedPacket/hooks/useResendRedPacketCallback.js';
-import { HistoryActionContext } from '@/modals/RedPacketModal/HistoryList.js';
-import { FireflyRedPacketStatus } from '@/providers/types/FireflyRedPacket.js';
+} from '#/components/RedPacket/hooks/useResendRedPacketCallback.js';
+import { HistoryActionContext } from '#/modals/RedPacketModal/HistoryList.js';
+import { FireflyRedPacketStatus } from '#/providers/types/FireflyRedPacket.js';
 
 interface Props {
     rpid: string;

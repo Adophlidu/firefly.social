@@ -6,13 +6,13 @@ import dayjs from 'dayjs';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { logger } from '@/libs/Logger.js';
-import { reportPostCreation } from '@/providers/firefly/report/reportPostCreation.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { ReportCrossPostResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
-import type { CompositePost } from '@/types/compose.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { logger } from '#/libs/Logger.js';
+import { reportPostCreation } from '#/providers/firefly/report/reportPostCreation.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { ReportCrossPostResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
+import type { CompositePost } from '#/types/compose.js';
 
 interface Report {
     source: SocialSource;

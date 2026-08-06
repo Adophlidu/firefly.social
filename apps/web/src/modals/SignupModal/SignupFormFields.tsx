@@ -5,22 +5,22 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 import type { RegisterOptions } from 'react-hook-form';
 
-import { ErrorMessage, ValidationErrorCode } from '@/components/Form/ErrorMessage.js';
-import { FormInput } from '@/components/Form/FormInput.js';
-import { FormTextarea } from '@/components/Form/FormTextarea.js';
-import { queryClient } from '@/configs/queryClient.js';
+import { ErrorMessage, ValidationErrorCode } from '#/components/Form/ErrorMessage.js';
+import { FormInput } from '#/components/Form/FormInput.js';
+import { FormTextarea } from '#/components/Form/FormTextarea.js';
+import { queryClient } from '#/configs/queryClient.js';
 import {
     MAX_PROFILE_BIO_SIZE,
     MAX_PROFILE_DISPLAY_NAME_SIZE,
     MAX_PROFILE_HANDLE_SIZE,
     MIN_PROFILE_BIO_SIZE,
     MIN_PROFILE_HANDLE_SIZE,
-} from '@/constants/limitation.js';
-import { FARCASTER_USERNAME_REGEXP, LENS_USERNAME_REGEXP } from '@/constants/regexp.js';
-import { autoWithSignal } from '@/helpers/autoWithSignal.js';
-import { ProfileAvatarSelector } from '@/modals/SignupModal/ProfileAvatarSelector.js';
-import { checkHandleAvailability } from '@/services/checkHandleAvailability.js';
-import { resolveLengthCalculator } from '@/services/resolveLengthCalculator.js';
+} from '#/constants/limitation.js';
+import { FARCASTER_USERNAME_REGEXP, LENS_USERNAME_REGEXP } from '#/constants/regexp.js';
+import { autoWithSignal } from '#/helpers/autoWithSignal.js';
+import { ProfileAvatarSelector } from '#/modals/SignupModal/ProfileAvatarSelector.js';
+import { checkHandleAvailability } from '#/services/checkHandleAvailability.js';
+import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
 
 interface SignupFormFieldsProps {
     source: SocialSource;

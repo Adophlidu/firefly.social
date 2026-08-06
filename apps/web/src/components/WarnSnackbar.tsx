@@ -6,10 +6,10 @@ import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon } from '@heroicons/re
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import type { ErrorReportSnackbarProps } from '@/components/ErrorReportSnackbar.js';
-import { useSnackbar } from '@/components/Snackbar.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import type { ErrorReportSnackbarProps } from '#/components/ErrorReportSnackbar.js';
+import { useSnackbar } from '#/components/Snackbar.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
 
 export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarProps) {
     const { closeSnackbar } = useSnackbar();

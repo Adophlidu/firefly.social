@@ -4,17 +4,17 @@ import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
 
-import { Comeback } from '@/components/Comeback.js';
-import { ArticleMarkup } from '@/components/Markup/ArticleMarkup.js';
-import { notFound, redirect } from '@/esm/navigation/server.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { isSocialSourceInUrl } from '@/helpers/isSource.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import { setupLocaleFromParams } from '@/i18n/static.js';
-import { getArticleById } from '@/providers/firefly/article/getArticleById.js';
-import { getFireflyArticlePageMetadata } from '@/providers/firefly/metadata/getFireflyArticlePageMetadata.js';
-import { getPostPageMetadata } from '@/providers/firefly/metadata/getPostPageMetadata.js';
+import { Comeback } from '#/components/Comeback.js';
+import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
+import { notFound, redirect } from '#/esm/navigation/server.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isSocialSourceInUrl } from '#/helpers/isSource.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
+import { getArticleById } from '#/providers/firefly/article/getArticleById.js';
+import { getFireflyArticlePageMetadata } from '#/providers/firefly/metadata/getFireflyArticlePageMetadata.js';
+import { getPostPageMetadata } from '#/providers/firefly/metadata/getPostPageMetadata.js';
 
 // Reads ?s= / ?source= searchParams, so this route is fully dynamic. Do NOT add
 // `revalidate`: it makes Next attempt ISR prerenders that bail out with

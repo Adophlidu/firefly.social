@@ -7,7 +7,7 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 import { useHover } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 
 interface ToggleJoinButtonProps extends ClickableButtonProps {
     joined: boolean;

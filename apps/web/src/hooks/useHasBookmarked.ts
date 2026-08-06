@@ -1,9 +1,9 @@
 import type { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { getFireflyBookmarksByIds } from '@/providers/firefly/endpoint/getFireflyBookmarkIds.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { getFireflyBookmarksByIds } from '#/providers/firefly/endpoint/getFireflyBookmarkIds.js';
 
 export function useHasBookmarked(platform: FireflyPlatform, id: string, postType?: BookmarkType, disabled?: boolean) {
     const isLogin = useIsLogin();

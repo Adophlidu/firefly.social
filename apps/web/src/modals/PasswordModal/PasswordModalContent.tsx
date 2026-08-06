@@ -5,21 +5,21 @@ import { t } from '@lingui/core/macro';
 import { memo, useCallback, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { FetchError } from '@/constants/error.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { isValidPassword } from '@/modals/PasswordModal/isValidPassword.js';
-import { ModalActions } from '@/modals/PasswordModal/ModalActions.js';
-import { ModalTitle } from '@/modals/PasswordModal/ModalTitle.js';
-import { PasswordInputPanel } from '@/modals/PasswordModal/PasswordInputPanel.js';
-import type { PasswordModalOpenProps } from '@/modals/PasswordModal/refs.js';
-import { runPasswordWorkflow } from '@/modals/PasswordModal/runPasswordWorkflow.js';
-import { StepFooterDescription, StepHeaderDescription } from '@/modals/PasswordModal/StepDescription.js';
+import { FetchError } from '#/constants/error.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { isValidPassword } from '#/modals/PasswordModal/isValidPassword.js';
+import { ModalActions } from '#/modals/PasswordModal/ModalActions.js';
+import { ModalTitle } from '#/modals/PasswordModal/ModalTitle.js';
+import { PasswordInputPanel } from '#/modals/PasswordModal/PasswordInputPanel.js';
+import type { PasswordModalOpenProps } from '#/modals/PasswordModal/refs.js';
+import { runPasswordWorkflow } from '#/modals/PasswordModal/runPasswordWorkflow.js';
+import { StepFooterDescription, StepHeaderDescription } from '#/modals/PasswordModal/StepDescription.js';
 import {
     captureChangePasscodeEvent,
     captureResetPasscodeEvent,
     captureSetPasscodeEvent,
-} from '@/providers/telemetry/capturePasscodeEvent.js';
-import { useTokenPasswordStore } from '@/store/useTokenPasswordStore.js';
+} from '#/providers/telemetry/capturePasscodeEvent.js';
+import { useTokenPasswordStore } from '#/store/useTokenPasswordStore.js';
 
 function createEmptyPasswords(): Record<PasswordStep, string> {
     return {

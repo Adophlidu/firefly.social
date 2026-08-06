@@ -1,8 +1,8 @@
 import { first } from 'lodash-es';
 
-import { getLoser, getSingleScore, matchesTeamLabel } from '@/helpers/prediction/sportScoreUtils.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI, SportScore, SportTeam } from '@/types/prediction.js';
-import { SportScoreType } from '@/types/prediction.js';
+import { getLoser, getSingleScore, matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, SportScore, SportTeam } from '#/types/prediction.js';
+import { SportScoreType } from '#/types/prediction.js';
 
 /**
  * Which center block the game OG image renders, mirroring SportTeamDataDisplay:

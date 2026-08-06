@@ -2,7 +2,7 @@ import { compact } from 'lodash-es';
 import type { PhrasingContent, Root, RootContent, Text } from 'mdast';
 import linkifyRegex from 'remark-linkify-regex';
 
-import { URL_REGEX } from '@/constants/regexp.js';
+import { URL_REGEX } from '#/constants/regexp.js';
 
 function removeMentionFromLink<T extends PhrasingContent | RootContent>(nodes: T[]): Array<T | Text> {
     return compact(

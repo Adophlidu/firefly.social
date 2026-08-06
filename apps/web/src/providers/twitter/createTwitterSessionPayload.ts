@@ -4,9 +4,9 @@ import { cookies, headers } from 'next/headers.js';
 import type { NextRequest } from 'next/server.js';
 import { getToken, type JWT } from 'next-auth/jwt';
 
-import { logger } from '@/libs/Logger.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import { type SessionPayload, TwitterSessionPayload } from '@/providers/twitter/SessionPayload.js';
+import { logger } from '#/libs/Logger.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import { type SessionPayload, TwitterSessionPayload } from '#/providers/twitter/SessionPayload.js';
 
 interface TwitterAuthPayload {
     oauthToken?: string;

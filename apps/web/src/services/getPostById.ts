@@ -3,14 +3,14 @@ import { Source } from '@dimensiondev/enums';
 import { NotFoundError } from '@dimensiondev/utils';
 import { last } from 'lodash-es';
 
-import { extractArticleIdFromUrl } from '@/helpers/fireflyPostUrl.js';
-import { matchUrls } from '@/helpers/matchUrls.js';
-import { isValidPostId } from '@/helpers/postId.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { getArticleById } from '@/providers/firefly/article/getArticleById.js';
-import { getLensPostById } from '@/providers/lens/getLensPostById.js';
-import { isLensV2PostId } from '@/providers/lens/isLensV2PostId.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { extractArticleIdFromUrl } from '#/helpers/fireflyPostUrl.js';
+import { matchUrls } from '#/helpers/matchUrls.js';
+import { isValidPostId } from '#/helpers/postId.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { getArticleById } from '#/providers/firefly/article/getArticleById.js';
+import { getLensPostById } from '#/providers/lens/getLensPostById.js';
+import { isLensV2PostId } from '#/providers/lens/isLensV2PostId.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function getPostById(source: SocialSource, postId: string) {
     if (!isValidPostId(source, postId)) {

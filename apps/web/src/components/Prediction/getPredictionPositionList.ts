@@ -3,16 +3,16 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import { unreachable } from '@dimensiondev/utils';
 
-import { getClosedPositions } from '@/providers/firefly/prediction/getClosedPositions.js';
-import { getCurrentPositions } from '@/providers/firefly/prediction/getCurrentPositions.js';
-import { getPredictionHistoryList } from '@/providers/firefly/prediction/getPredictionHistoryList.js';
-import { getRedeemablePositions } from '@/providers/firefly/prediction/getRedeemablePositions.js';
+import { getClosedPositions } from '#/providers/firefly/prediction/getClosedPositions.js';
+import { getCurrentPositions } from '#/providers/firefly/prediction/getCurrentPositions.js';
+import { getPredictionHistoryList } from '#/providers/firefly/prediction/getPredictionHistoryList.js';
+import { getRedeemablePositions } from '#/providers/firefly/prediction/getRedeemablePositions.js';
 import type {
     PolymarketPositionV2Data,
     PolymarketV2PositionSortBy,
     PolymarketV2PositionSortDirection,
-} from '@/providers/types/Firefly.js';
-import type { PredictionPositionDataForUI } from '@/types/prediction.js';
+} from '#/providers/types/Firefly.js';
+import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 interface Options {
     address: string;

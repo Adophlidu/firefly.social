@@ -5,11 +5,11 @@ import { SessionType } from '@dimensiondev/enums';
 import { delay, parseUrl } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { resolveExtFromMimeType } from '@/helpers/resolveExtFromMimeType.js';
-import { getPdsServiceUrlFromSession } from '@/providers/bsky/getPdsServiceUrlFromSession.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { resolveExtFromMimeType } from '#/helpers/resolveExtFromMimeType.js';
+import { getPdsServiceUrlFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
 interface UploadLimits {
     canUpload: boolean;

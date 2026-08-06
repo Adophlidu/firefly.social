@@ -4,10 +4,10 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useCustomFungibleTokens } from '@/hooks/useCustomFungibleTokens.js';
-import { useEvmTokens } from '@/hooks/useEvmTokens.js';
-import { getMultiChainTokenList } from '@/providers/firefly/endpoint/getMultiChainTokenList.js';
-import type { TokenAsset } from '@/providers/types/Firefly.js';
+import { useCustomFungibleTokens } from '#/hooks/useCustomFungibleTokens.js';
+import { useEvmTokens } from '#/hooks/useEvmTokens.js';
+import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
+import type { TokenAsset } from '#/providers/types/Firefly.js';
 
 vi.mock('@/providers/firefly/endpoint/getMultiChainTokenList.js', () => ({
     getMultiChainTokenList: vi.fn(),

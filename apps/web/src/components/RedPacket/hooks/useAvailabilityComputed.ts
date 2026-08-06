@@ -7,16 +7,16 @@ import { compact } from 'lodash-es';
 import { useCallback } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { useAvailability } from '@/components/RedPacket/hooks/useAvailability.js';
-import { useCheckSponsorableGasFee } from '@/components/RedPacket/hooks/useCheckSponsorableGasFee.js';
-import { useClaimStrategyStatus } from '@/components/RedPacket/hooks/useClaimStrategyStatus.js';
-import { useParseRedPacket } from '@/components/RedPacket/hooks/useParseRedPacket.js';
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import { usePrivyAppkitAccountByNetwork } from '@/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { signClaimMessage } from '@/providers/ethereum/signClaimMessage.js';
-import { type RedPacketJSONPayload, RedPacketStatus } from '@/providers/types/FireflyRedPacket.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { useAvailability } from '#/components/RedPacket/hooks/useAvailability.js';
+import { useCheckSponsorableGasFee } from '#/components/RedPacket/hooks/useCheckSponsorableGasFee.js';
+import { useClaimStrategyStatus } from '#/components/RedPacket/hooks/useClaimStrategyStatus.js';
+import { useParseRedPacket } from '#/components/RedPacket/hooks/useParseRedPacket.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import { usePrivyAppkitAccountByNetwork } from '#/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { signClaimMessage } from '#/providers/ethereum/signClaimMessage.js';
+import { type RedPacketJSONPayload, RedPacketStatus } from '#/providers/types/FireflyRedPacket.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Fetch the red packet info from the chain

@@ -1,7 +1,7 @@
 import DOMPurifyFactory, { type DOMPurify, type WindowLike } from 'dompurify';
 import { noSSR } from 'foxact/no-ssr';
 
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 // Beyond DOMPurify's default profile: <style> enables CSS-based tricks (e.g.
 // exfiltration via background-image, UI redress); <form> and its controls enable

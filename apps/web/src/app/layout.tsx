@@ -1,4 +1,4 @@
-import '@/app/globals.css';
+import '#/app/globals.css';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { STATUS } from '@dimensiondev/enums';
@@ -8,10 +8,10 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { ReactNode } from 'react';
 
-import { ErrorBoundary } from '@/components/ErrorBoundary/index.js';
-import { Script } from '@/esm/Script.js';
-import { inter } from '@/fonts/inter.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { Script } from '#/esm/Script.js';
+import { inter } from '#/fonts/inter.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export const metadata = createSiteMetadata('/');
 

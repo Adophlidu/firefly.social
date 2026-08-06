@@ -4,7 +4,7 @@ import type {
     FifaBracketRound,
     FifaBracketRoundId,
     FifaBracketTeam,
-} from '@/helpers/prediction/category/bracket/types.js';
+} from '#/helpers/prediction/category/bracket/types.js';
 
 const ROUND_IDS: readonly FifaBracketRoundId[] = ['r32', 'r16', 'qf', 'sf', 'final', 'third'];
 

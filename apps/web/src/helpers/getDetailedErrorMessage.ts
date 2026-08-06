@@ -1,4 +1,4 @@
-import { isNetworkError } from '@/helpers/isNetworkError.js';
+import { isNetworkError } from '#/helpers/isNetworkError.js';
 
 export function getDetailedErrorMessage(error: unknown) {
     if (!(error instanceof Error)) return `${error}`;

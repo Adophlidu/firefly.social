@@ -1,4 +1,4 @@
-import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '@/controllers/dispatchModalEvent.js';
+import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
 
 export function openMyWalletsModal() {
     dispatchModalEvent('my-wallets-modal', 'open', undefined);

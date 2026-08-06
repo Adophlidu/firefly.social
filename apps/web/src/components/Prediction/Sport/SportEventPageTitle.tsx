@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
 
 interface SportEventPageTitleProps {
     homeName?: string;

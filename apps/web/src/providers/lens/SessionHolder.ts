@@ -1,12 +1,12 @@
-import { SessionHolder } from '@/providers/base/SessionHolder.js';
-import { createLensPublicClient } from '@/providers/lens/createLensPublicClient.js';
-import { createLensSessionClient } from '@/providers/lens/createLensSessionClient.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { lensClientHolder } from '@/providers/lens/LensClientHolder.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { refreshLensSession } from '@/providers/lens/refreshLensSession.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+import { SessionHolder } from '#/providers/base/SessionHolder.js';
+import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
+import { createLensSessionClient } from '#/providers/lens/createLensSessionClient.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { refreshLensSession } from '#/providers/lens/refreshLensSession.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 class LensSessionHolder extends SessionHolder<LensSession> {
     override assertSession(_?: string): LensSession {

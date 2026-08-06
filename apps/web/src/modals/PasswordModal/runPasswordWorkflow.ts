@@ -2,16 +2,16 @@ import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
 import { runInSafeAsync, safeUnreachable, unreachable } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { FireflyResponseCode } from '@/constants/responseCode.js';
-import { closePasswordModal } from '@/controllers/openPasswordModal.js';
-import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { isStrongDigitPassword, isValidPassword } from '@/modals/PasswordModal/isValidPassword.js';
-import { checkPasscode } from '@/providers/firefly/metrics/checkPasscode.js';
-import { resetPasscode } from '@/providers/firefly/metrics/resetPasscode.js';
-import { setPasscode } from '@/providers/firefly/metrics/setPasscode.js';
-import { updatePasscode } from '@/providers/firefly/metrics/updatePasscode.js';
-import { mergeMetrics, uploadLocalMetrics } from '@/services/metrics.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { FireflyResponseCode } from '#/constants/responseCode.js';
+import { closePasswordModal } from '#/controllers/openPasswordModal.js';
+import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { isStrongDigitPassword, isValidPassword } from '#/modals/PasswordModal/isValidPassword.js';
+import { checkPasscode } from '#/providers/firefly/metrics/checkPasscode.js';
+import { resetPasscode } from '#/providers/firefly/metrics/resetPasscode.js';
+import { setPasscode } from '#/providers/firefly/metrics/setPasscode.js';
+import { updatePasscode } from '#/providers/firefly/metrics/updatePasscode.js';
+import { mergeMetrics, uploadLocalMetrics } from '#/services/metrics.js';
 
 type NextStepConfig =
     | {

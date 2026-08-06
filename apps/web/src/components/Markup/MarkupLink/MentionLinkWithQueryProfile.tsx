@@ -5,12 +5,12 @@ import { compact, first } from 'lodash-es';
 import type { LinkProps } from 'next/link.js';
 import { memo, type ReactNode } from 'react';
 
-import { MentionLink } from '@/components/Markup/MarkupLink/MentionLink.js';
-import { ProfileTippy } from '@/components/Profile/ProfileTippy.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { convertBskyHandleToDid } from '@/providers/bsky/convertBskyHandleToDid.js';
+import { MentionLink } from '#/components/Markup/MarkupLink/MentionLink.js';
+import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
 
 interface Props extends Omit<LinkProps, 'href'> {
     handle: string;

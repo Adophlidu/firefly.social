@@ -3,11 +3,11 @@ import { SessionType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { getToken } from 'firebase/messaging';
 
-import { firebaseClient } from '@/configs/firebaseClient.js';
-import { enqueuePermissionMessage } from '@/helpers/enqueuePermissionMessage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { logger } from '@/libs/Logger.js';
-import { uploadNotificationSubscription } from '@/providers/firefly/endpoint/uploadNotificationSubscription.js';
+import { firebaseClient } from '#/configs/firebaseClient.js';
+import { enqueuePermissionMessage } from '#/helpers/enqueuePermissionMessage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { logger } from '#/libs/Logger.js';
+import { uploadNotificationSubscription } from '#/providers/firefly/endpoint/uploadNotificationSubscription.js';
 
 interface Options {
     showUi?: boolean;

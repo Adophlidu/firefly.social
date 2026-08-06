@@ -1,7 +1,7 @@
 import type { TippyProps } from '@tippyjs/react';
 import { memo } from 'react';
 
-import { Tippy } from '@/esm/Tippy.js';
+import { Tippy } from '#/esm/Tippy.js';
 
 export const InteractiveTippy = memo<TippyProps>(function InteractiveTippy({ children, ...rest }) {
     return (

@@ -1,4 +1,4 @@
-import { useAppKitSolanaStore } from '@/store/useAppKitSolanaStore.js';
+import { useAppKitSolanaStore } from '#/store/useAppKitSolanaStore.js';
 
 /**
  * The AppKit Solana wallet provider, read from the bridge store (see

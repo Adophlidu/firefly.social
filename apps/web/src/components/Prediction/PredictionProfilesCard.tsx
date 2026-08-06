@@ -4,9 +4,9 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { PredictionProfileCardUI } from '@/components/Prediction/PredictionProfileCardUI.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { getPredictionPortfolio } from '@/providers/firefly/prediction/getPredictionPortfolio.js';
+import { PredictionProfileCardUI } from '#/components/Prediction/PredictionProfileCardUI.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getPredictionPortfolio } from '#/providers/firefly/prediction/getPredictionPortfolio.js';
 
 interface PredictionProfilesCardProps {
     address: string;

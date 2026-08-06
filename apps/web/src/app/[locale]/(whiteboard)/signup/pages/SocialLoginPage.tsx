@@ -11,29 +11,29 @@ import { first } from 'lodash-es';
 import { type ReactNode, useEffect } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { Card } from '@/app/[locale]/(whiteboard)/components/Signup/Card.js';
+import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
 import {
     LoggedInProfiles,
     LoggedInProfilesThirdParty,
-} from '@/app/[locale]/(whiteboard)/components/Signup/LoggedInProfiles.js';
-import { LoginButton } from '@/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
-import { ShadowInAndOut } from '@/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
-import { SquareButton } from '@/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
-import { activateWalletStack } from '@/controllers/activateWalletStack.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { openSignInWithFireflyAppModal } from '@/controllers/openSignInWithFireflyAppModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { formatFireflyAccountProfileFromFireflyConnections } from '@/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
-import { getAllAccounts } from '@/helpers/getAllProfiles.js';
-import { getSignupRedirectPath } from '@/helpers/getSignupRedirectPath.js';
-import { useCheckFireflyAccount } from '@/hooks/useCheckFireflyAccount.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { autoLoginLensAccountsInSignup } from '@/providers/lens/autoLoginLensAccountsInSignup.js';
-import { resumeFireflySession } from '@/services/account.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
+} from '#/app/[locale]/(whiteboard)/components/Signup/LoggedInProfiles.js';
+import { LoginButton } from '#/app/[locale]/(whiteboard)/components/Signup/LoginButton.js';
+import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/ShadowInAndOut.js';
+import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
+import { activateWalletStack } from '#/controllers/activateWalletStack.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
+import { getAllAccounts } from '#/helpers/getAllProfiles.js';
+import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
+import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { autoLoginLensAccountsInSignup } from '#/providers/lens/autoLoginLensAccountsInSignup.js';
+import { resumeFireflySession } from '#/services/account.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 interface SocialLoginPageProps {
     changeStep: (step: SignupStep) => void;

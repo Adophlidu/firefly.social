@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { decrypt, encrypt } from '@/helpers/encodec.js';
+import { decrypt, encrypt } from '#/helpers/encodec.js';
 
 describe('encodec', () => {
     const testKey = 'test-crypto-key-12345';

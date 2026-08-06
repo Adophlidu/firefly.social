@@ -6,7 +6,7 @@ import {
     MESSAGE_MAX_LENGTH_SOLANA,
     RED_PACKET_MAX_SHARES,
     RED_PACKET_MAX_SHARES_SOLANA,
-} from '@/constants/rp.js';
+} from '#/constants/rp.js';
 
 export function getRpMaxShares(networkType: NetworkType) {
     switch (networkType) {

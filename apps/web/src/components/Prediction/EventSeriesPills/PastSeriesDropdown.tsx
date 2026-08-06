@@ -8,16 +8,16 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
 
-import { Link } from '@/esm/Link.js';
+import { Link } from '#/esm/Link.js';
 import {
     formatPastDropdownTime,
     splitAmPmTime,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/formatSeriesPillTime.js';
-import { resolvePastEventOutcome } from '@/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
-import type { PastOutcome, SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import { resolvePredictionEventUrl } from '@/helpers/resolvePredictionEventUrl.js';
-import { capturePolymarketEventCryptoRecurrenceClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/formatSeriesPillTime.js';
+import { resolvePastEventOutcome } from '#/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
+import type { PastOutcome, SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
+import { capturePolymarketEventCryptoRecurrenceClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface PastSeriesDropdownProps {
     eventSlug: string;

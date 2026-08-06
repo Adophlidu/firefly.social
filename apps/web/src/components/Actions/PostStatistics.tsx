@@ -7,18 +7,18 @@ import dayjs from 'dayjs';
 import { compact, sumBy } from 'lodash-es';
 import { Fragment, type HTMLProps, memo, type ReactNode, useMemo } from 'react';
 
-import { PostPublishPlatform } from '@/components/Actions/PostPublishPlatform.js';
-import { Link } from '@/components/Link.js';
-import { ChannelAnchor } from '@/components/Posts/ChannelAnchor.js';
-import { Time } from '@/components/Semantic/Time.js';
-import { usePathname } from '@/esm/navigation.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { formatLocalizedDate, formatLocalizedTime, getTimeLeft } from '@/helpers/formatTimestamp.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolvePostEngagementUrl } from '@/helpers/resolveEngagementUrl.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import type { Poll } from '@/providers/types/Poll.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { PostPublishPlatform } from '#/components/Actions/PostPublishPlatform.js';
+import { Link } from '#/components/Link.js';
+import { ChannelAnchor } from '#/components/Posts/ChannelAnchor.js';
+import { Time } from '#/components/Semantic/Time.js';
+import { usePathname } from '#/esm/navigation.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { formatLocalizedDate, formatLocalizedTime, getTimeLeft } from '#/helpers/formatTimestamp.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import type { Poll } from '#/providers/types/Poll.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     post: Post;

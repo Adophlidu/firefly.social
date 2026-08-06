@@ -12,30 +12,30 @@ import { encodePacked, type Hex, type SignTypedDataParameters } from 'viem';
 import { getAccount } from 'wagmi/actions';
 import { z } from 'zod';
 
-import { Card } from '@/components/Frame/V1/Card.js';
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { openAndWaitForCloseConfirmLeavingModal } from '@/controllers/openConfirmLeavingModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueErrorMessage, enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { getSessionFromStorage, getSessionFromStorageBySource } from '@/helpers/getSessionFromStorage.js';
-import { getWalletClientRequired } from '@/helpers/getWalletClientRequired.js';
-import { interceptExternalUrl } from '@/helpers/interceptExternalUrl.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { untilImageUrlLoaded } from '@/helpers/untilImageLoaded.js';
-import { LensFrameProvider } from '@/providers/lens/Frame.js';
-import { NeynarFrameProvider } from '@/providers/neynar/Frame.js';
-import { captureFrameActionEvent } from '@/providers/telemetry/captureFrameActionEvent.js';
-import type { Additional } from '@/providers/types/Frame.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { getFrameMintTransaction } from '@/services/getFrameMintTransaction.js';
+import { Card } from '#/components/Frame/V1/Card.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueErrorMessage, enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { getSessionFromStorage, getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { untilImageUrlLoaded } from '#/helpers/untilImageLoaded.js';
+import { LensFrameProvider } from '#/providers/lens/Frame.js';
+import { NeynarFrameProvider } from '#/providers/neynar/Frame.js';
+import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';
+import type { Additional } from '#/providers/types/Frame.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { getFrameMintTransaction } from '#/services/getFrameMintTransaction.js';
 import {
     type FrameButton,
     type FrameV1,
     type LinkDigestedResponse,
     MethodType,
     type RedirectUrlResponse,
-} from '@/types/frame.js';
-import type { ResponseJson } from '@/types/utility.js';
+} from '#/types/frame.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 const TransactionSchema = z.object({
     // a CAIP-2 chain ID to identify the tx network

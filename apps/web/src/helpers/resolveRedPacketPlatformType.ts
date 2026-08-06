@@ -2,7 +2,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import { PlatformType } from '@/providers/types/FireflyRedPacket.js';
+import { PlatformType } from '#/providers/types/FireflyRedPacket.js';
 
 export const resolveRedPacketPlatformType = createLookupTableResolver<SocialSource, PlatformType>(
     {

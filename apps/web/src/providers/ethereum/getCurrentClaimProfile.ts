@@ -1,13 +1,13 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { resolveRedPacketPlatformType } from '@/helpers/resolveRedPacketPlatformType.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { ensureLensResultSync } from '@/providers/lens/ensureLensResultSync.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import type { CheckClaimStrategyStatusOptions } from '@/providers/types/FireflyRedPacket.js';
-import { generateSignaturePacket } from '@/services/generateSignaturePacket.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import type { CheckClaimStrategyStatusOptions } from '#/providers/types/FireflyRedPacket.js';
+import { generateSignaturePacket } from '#/services/generateSignaturePacket.js';
 
 export async function getCurrentClaimProfile(source: SocialSource) {
     const platform = resolveRedPacketPlatformType(source);

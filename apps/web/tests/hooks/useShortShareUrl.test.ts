@@ -6,9 +6,9 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FetchError } from '@/constants/error.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import { createShortlink } from '@/providers/firefly/endpoint/createShortlink.js';
+import { FetchError } from '#/constants/error.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import { createShortlink } from '#/providers/firefly/endpoint/createShortlink.js';
 
 vi.mock('@/providers/firefly/endpoint/createShortlink.js', () => ({
     createShortlink: vi.fn(),

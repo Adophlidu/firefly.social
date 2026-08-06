@@ -15,25 +15,25 @@ import { useMemo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ProfileSourceIcon } from '@/components/ProfileSourceIcon.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import { openSignInWithFireflyAppModal } from '@/controllers/openSignInWithFireflyAppModal.js';
-import { formatAccountFromConnections } from '@/helpers/formatAccountFromConnections.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { resolveSource } from '@/helpers/resolveSource.js';
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useAllConnectionsFormattedWithProfiles } from '@/hooks/useAllConnectionsFormattedWithProfiles.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useProfileStoreAll } from '@/hooks/useProfileStore.js';
-import { CurrentProfilesCard } from '@/modals/LoginModal/CurrentProfilesCard.js';
-import { FireflyAccount } from '@/modals/LoginModal/FireflyAccount.js';
-import { LensCurrentProfilesCard } from '@/modals/LoginModal/LensCurrentProfilesCard.js';
-import type { LoginModalOpenProps } from '@/modals/LoginModal/refs.js';
-import { getTelegramLoginUrl } from '@/providers/firefly/auth/getTelegramLoginUrl.js';
-import { formatThirdPartyProfileName } from '@/providers/lens/formatThirdPartyProfileName.js';
-import { captureMobileQrLoginClickEvent } from '@/providers/telemetry/captureSyncTokenEvent.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
+import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { resolveSource } from '#/helpers/resolveSource.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
+import { CurrentProfilesCard } from '#/modals/LoginModal/CurrentProfilesCard.js';
+import { FireflyAccount } from '#/modals/LoginModal/FireflyAccount.js';
+import { LensCurrentProfilesCard } from '#/modals/LoginModal/LensCurrentProfilesCard.js';
+import type { LoginModalOpenProps } from '#/modals/LoginModal/refs.js';
+import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
+import { formatThirdPartyProfileName } from '#/providers/lens/formatThirdPartyProfileName.js';
+import { captureMobileQrLoginClickEvent } from '#/providers/telemetry/captureSyncTokenEvent.js';
 
 function FireflyAccountLoadingSkeleton() {
     return (

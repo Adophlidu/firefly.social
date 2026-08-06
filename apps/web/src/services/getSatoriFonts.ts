@@ -2,7 +2,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Font, FontStyle, FontWeight } from 'satori';
 import urlcat from 'urlcat';
 
-import { fetchArrayBuffer } from '@/helpers/fetchArrayBuffer.js';
+import { fetchArrayBuffer } from '#/helpers/fetchArrayBuffer.js';
 
 interface FontConfig {
     name: string;

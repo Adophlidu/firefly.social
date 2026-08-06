@@ -5,14 +5,14 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { decryptAes256Edge } from '@/helpers/edgeCrypto.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getHeadersWithZodSchema } from '@/helpers/getHeadersWithZodSchema.js';
-import { getJsonBodyWithZodSchema } from '@/helpers/getJsonBodyWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import type { GetMnemonicPhraseByFidResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { decryptAes256Edge } from '#/helpers/edgeCrypto.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import type { GetMnemonicPhraseByFidResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export const runtime = 'edge';
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { toDirectMessageItem } from '@/components/DirectMessages/toDirectMessageItem.js';
-import type { ChatMessage } from '@/providers/orb/chat/types.js';
+import { toDirectMessageItem } from '#/components/DirectMessages/toDirectMessageItem.js';
+import type { ChatMessage } from '#/providers/orb/chat/types.js';
 
 function createMessage(sticker: ChatMessage['sticker'], stickerId = 'sticker-1'): ChatMessage {
     return {

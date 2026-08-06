@@ -7,7 +7,7 @@ import { Source } from '@dimensiondev/enums';
 import { classNames, resolveValue } from '@dimensiondev/utils';
 import type { HTMLProps } from 'react';
 
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 
 export function SourceIcon({
     source,

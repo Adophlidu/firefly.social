@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react';
 
-import { activateWalletStack } from '@/controllers/activateWalletStack.js';
-import { hasPersistedWalletSession } from '@/helpers/hasPersistedWalletSession.js';
-import { useWalletStackStore } from '@/store/useWalletStackStore.js';
+import { activateWalletStack } from '#/controllers/activateWalletStack.js';
+import { hasPersistedWalletSession } from '#/helpers/hasPersistedWalletSession.js';
+import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 /**
  * Boot-time activation of the deferred wallet stack: if a wallet / Firefly

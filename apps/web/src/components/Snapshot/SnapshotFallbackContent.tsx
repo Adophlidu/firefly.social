@@ -6,8 +6,8 @@ import { Tab } from '@headlessui/react';
 import { IS_APPLE, IS_SAFARI } from '@lexical/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { SnapshotMarkup } from '@/components/Markup/SnapshotMarkup.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 
 export function SnapshotFallbackContent({ title, body }: { title: string; body: string }) {
     const tabs = [

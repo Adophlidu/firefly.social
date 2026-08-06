@@ -2,13 +2,13 @@
 
 import { forwardRef, useCallback } from 'react';
 
-import { openAndWaitForCloseConfirmLeavingModal } from '@/controllers/openConfirmLeavingModal.js';
-import { Link as OriginalLink } from '@/esm/Link.js';
-import { interceptExternalUrl } from '@/helpers/interceptExternalUrl.js';
-import { isSelfReference } from '@/helpers/isLinkMatchingHost.js';
-import { isTrustedUrl } from '@/helpers/isTrustedUrl.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { useInternalLink } from '@/hooks/useInternalLink.js';
+import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
+import { Link as OriginalLink } from '#/esm/Link.js';
+import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
+import { isSelfReference } from '#/helpers/isLinkMatchingHost.js';
+import { isTrustedUrl } from '#/helpers/isTrustedUrl.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { useInternalLink } from '#/hooks/useInternalLink.js';
 
 type LinkProps = React.ComponentProps<typeof OriginalLink>;
 

@@ -6,17 +6,17 @@ import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { type CSSProperties, memo, type ReactNode } from 'react';
 
-import { PredictionActivityRate } from '@/components/Prediction/PredictionActivityRate.js';
-import { PredictionActivityResult } from '@/components/Prediction/PredictionActivityResult.js';
-import { PredictionActivityTxType } from '@/components/Prediction/PredictionActivityTxType.js';
-import { PredictionEventImage } from '@/components/Prediction/PredictionEventImage.js';
-import { SportBetInfoPills } from '@/components/Prediction/Sport/SportBetInfoPills.js';
-import { SportTimelineActivityCard } from '@/components/Prediction/Sport/SportTimelineActivityCard.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { inferRenderAs } from '@/helpers/prediction/sportMarketTabs.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import type { BetsActivity, PolymarketSportsMarketData } from '@/providers/types/Firefly.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+import { PredictionActivityRate } from '#/components/Prediction/PredictionActivityRate.js';
+import { PredictionActivityResult } from '#/components/Prediction/PredictionActivityResult.js';
+import { PredictionActivityTxType } from '#/components/Prediction/PredictionActivityTxType.js';
+import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
+import { SportBetInfoPills } from '#/components/Prediction/Sport/SportBetInfoPills.js';
+import { SportTimelineActivityCard } from '#/components/Prediction/Sport/SportTimelineActivityCard.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { inferRenderAs } from '#/helpers/prediction/sportMarketTabs.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import type { BetsActivity, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 function floor(num: number | string) {
     return Number.isNaN(+num) ? 0 : Math.floor(+num);

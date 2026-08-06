@@ -1,6 +1,6 @@
 import type { Config } from 'wagmi';
 
-import { fallbackWagmiConfig } from '@/configs/wagmiFallbackClient.js';
+import { fallbackWagmiConfig } from '#/configs/wagmiFallbackClient.js';
 
 let loadedConfig: Config | null = null;
 

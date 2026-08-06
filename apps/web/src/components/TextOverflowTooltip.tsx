@@ -5,7 +5,7 @@ import { classNames } from '@dimensiondev/utils';
 import type { TippyProps } from '@tippyjs/react';
 import { cloneElement, memo, type ReactElement, type ReactNode } from 'react';
 
-import { Tippy } from '@/esm/Tippy.js';
+import { Tippy } from '#/esm/Tippy.js';
 
 type ChildrenRenderProps = (ref: (node: HTMLDivElement | null) => void) => ReactElement;
 

@@ -1,7 +1,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 export function resolvePredictionEventUrl(event: BetsEventDataForUI) {
     return RouteResolver.betsEventDetail(

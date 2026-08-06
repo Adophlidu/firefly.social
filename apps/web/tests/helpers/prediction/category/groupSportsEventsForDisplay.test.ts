@@ -5,12 +5,12 @@ import {
     groupLiveSportsListForDisplay,
     groupSportsEventsForDisplay,
     liveSportsListHasDisplayContent,
-} from '@/helpers/prediction/category/groupSportsEventsForDisplay.js';
+} from '#/helpers/prediction/category/groupSportsEventsForDisplay.js';
 import type {
     PolymarketSportsEvent,
     PolymarketSportsListResponse,
     PolymarketSportsMarketData,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 function displayableEvent(
     id: string,

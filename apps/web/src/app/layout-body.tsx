@@ -5,37 +5,37 @@ import { Agent, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { type ReactNode, Suspense } from 'react';
 
-import { useAgent } from '@/components/AgentProvider.js';
-import { DirectMessagePanelHost } from '@/components/DirectMessages/DirectMessagePanelHost.js';
-import { IfPathname } from '@/components/IfPathname.js';
-import { IfWalletStackActive } from '@/components/IfWalletStackActive.js';
-import { Providers } from '@/components/Providers.js';
-import { RouteProgressBar } from '@/components/RouteProgressBar.js';
-import { SessionUnauthorizedBoundaryTrigger } from '@/components/SessionUnauthorizedBoundaryTrigger.js';
-import { SideBar } from '@/components/SideBar/index.js';
-import { dynamic } from '@/esm/dynamic.js';
+import { useAgent } from '#/components/AgentProvider.js';
+import { DirectMessagePanelHost } from '#/components/DirectMessages/DirectMessagePanelHost.js';
+import { IfPathname } from '#/components/IfPathname.js';
+import { IfWalletStackActive } from '#/components/IfWalletStackActive.js';
+import { Providers } from '#/components/Providers.js';
+import { RouteProgressBar } from '#/components/RouteProgressBar.js';
+import { SessionUnauthorizedBoundaryTrigger } from '#/components/SessionUnauthorizedBoundaryTrigger.js';
+import { SideBar } from '#/components/SideBar/index.js';
+import { dynamic } from '#/esm/dynamic.js';
 
-const Modals = dynamic(() => import('@/modals/index.js').then((m) => m.Modals), { ssr: false });
+const Modals = dynamic(() => import('#/modals/index.js').then((m) => m.Modals), { ssr: false });
 
-const BeforeUnload = dynamic(() => import('@/components/Compose/BeforeUnload.js').then((m) => m.BeforeUnload), {
+const BeforeUnload = dynamic(() => import('#/components/Compose/BeforeUnload.js').then((m) => m.BeforeUnload), {
     ssr: false,
 });
 
-const IframeBridge = dynamic(() => import('@/components/IframeBridge.js').then((m) => m.IframeBridge), { ssr: false });
+const IframeBridge = dynamic(() => import('#/components/IframeBridge.js').then((m) => m.IframeBridge), { ssr: false });
 
-const FireflyWallet = dynamic(() => import('@/components/FireflyWallet.js').then((m) => m.FireflyWallet), {
+const FireflyWallet = dynamic(() => import('#/components/FireflyWallet.js').then((m) => m.FireflyWallet), {
     ssr: false,
 });
 
 const FireflyAccountChecker = dynamic(
-    () => import('@/components/FireflyAccountChecker.js').then((m) => m.FireflyAccountChecker),
+    () => import('#/components/FireflyAccountChecker.js').then((m) => m.FireflyAccountChecker),
     {
         ssr: false,
     },
 );
 
 const NotificationListener = dynamic(
-    () => import('@/components/NotificationListener.js').then((m) => m.NotificationListener),
+    () => import('#/components/NotificationListener.js').then((m) => m.NotificationListener),
     { ssr: false },
 );
 

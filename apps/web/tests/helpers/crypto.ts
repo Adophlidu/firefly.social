@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 
-import { decryptAes256, decryptPassword, encryptAes256, encryptPassword } from '@/services/crypto.js';
+import { decryptAes256, decryptPassword, encryptAes256, encryptPassword } from '#/services/crypto.js';
 
 vi.mock('@/constants/env.js', () => ({
     env: {

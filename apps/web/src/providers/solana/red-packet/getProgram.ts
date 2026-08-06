@@ -2,7 +2,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { solana, solanaDevnet } from '@dimensiondev/web3/chains';
 
-import { createRedPacketProgram } from '@/providers/solana/createRedPacketProgram.js';
+import { createRedPacketProgram } from '#/providers/solana/createRedPacketProgram.js';
 
 /**
  * @param forcePrivy - Force using privy wallet to claim

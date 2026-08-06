@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { HOME_CLUB } from '@/constants/channel.js';
-import { isSameChannel } from '@/helpers/isSameChannel.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveChannelMembershipStatus } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { HOME_CLUB } from '#/constants/channel.js';
+import { isSameChannel } from '#/helpers/isSameChannel.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveChannelMembershipStatus } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface LensChannelSelection {
     channel: Channel | null;

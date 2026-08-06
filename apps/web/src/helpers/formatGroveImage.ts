@@ -1,4 +1,4 @@
-import { GroveStorageProvider } from '@/providers/lens/Grove.js';
+import { GroveStorageProvider } from '#/providers/lens/Grove.js';
 
 export function formatGroveImage(url: string) {
     if (!url?.trim()) return url;

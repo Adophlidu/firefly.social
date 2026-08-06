@@ -12,10 +12,10 @@ import {
 import { isZero } from '@dimensiondev/web3/numbers';
 import { compact, uniq } from 'lodash-es';
 
-import { formatBskyFeedPost, formatBskyPost } from '@/providers/bsky/formatBskyFeedPost.js';
-import { formatBskyProfile } from '@/providers/bsky/formatBskyProfile.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
+import { formatBskyFeedPost, formatBskyPost } from '#/providers/bsky/formatBskyFeedPost.js';
+import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 import type {
     CommentNotification,
     FollowNotification,
@@ -24,7 +24,7 @@ import type {
     Notification,
     QuoteNotification,
     ReactionNotification,
-} from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/SocialMedia.js';
 
 export async function getBskyNotifications(
     indicator?: PageIndicator,

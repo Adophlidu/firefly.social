@@ -5,13 +5,13 @@ import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { createContext, useContext } from 'react';
 
-import { Modal } from '@/components/Modal.js';
-import { Popover } from '@/components/Popover.js';
-import { TipsRoutePath } from '@/components/Tips/TipsModalRouter.js';
-import { closeTipsModal } from '@/controllers/openTipsModal.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { TipsSuccessResult } from '@/modals/TipsModal/refs.js';
-import { useTipsStore } from '@/store/useTipsStore.js';
+import { Modal } from '#/components/Modal.js';
+import { Popover } from '#/components/Popover.js';
+import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
+import { closeTipsModal } from '#/controllers/openTipsModal.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
+import { useTipsStore } from '#/store/useTipsStore.js';
 
 export const OpenTipsModalContext = createContext<boolean>(false);
 export const CloseTipsOnSuccessContext = createContext(false);

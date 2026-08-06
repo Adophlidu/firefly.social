@@ -9,20 +9,20 @@ import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
 
-import { ProtectedPostsMessage } from '@/components/fallbacks/ProtectedPostsMessage.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { pinnedPostQueryOptions } from '@/components/Posts/queries/pinnedPostQueryOptions.js';
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import { getPostsSelector } from '@/helpers/getPostsSelector.js';
-import { isSamePost } from '@/helpers/isSamePost.js';
-import { resolveProviderOptions, resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useAsyncStatus } from '@/hooks/useAsyncStatus.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useIsProfileProtected } from '@/hooks/useIsProfileProtected.js';
-import { useRefetchWhenReady } from '@/hooks/useRefetchWhenReady.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ProtectedPostsMessage } from '#/components/fallbacks/ProtectedPostsMessage.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { pinnedPostQueryOptions } from '#/components/Posts/queries/pinnedPostQueryOptions.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import { getPostsSelector } from '#/helpers/getPostsSelector.js';
+import { isSamePost } from '#/helpers/isSamePost.js';
+import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsProfileProtected } from '#/hooks/useIsProfileProtected.js';
+import { useRefetchWhenReady } from '#/hooks/useRefetchWhenReady.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface FeedListProps {
     profileId: string;

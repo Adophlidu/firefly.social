@@ -3,11 +3,11 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
 
-import { Comeback } from '@/components/Comeback.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { isSocialSourceInUrl } from '@/helpers/isSource.js';
-import { setupLocaleFromParams } from '@/i18n/static.js';
-import { getPostPageMetadata } from '@/providers/firefly/metadata/getPostPageMetadata.js';
+import { Comeback } from '#/components/Comeback.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isSocialSourceInUrl } from '#/helpers/isSource.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
+import { getPostPageMetadata } from '#/providers/firefly/metadata/getPostPageMetadata.js';
 
 interface Props extends LayoutProps<{ id: string; source: string; locale: string }> {}
 

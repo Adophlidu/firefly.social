@@ -3,7 +3,7 @@
 import { noSSR } from 'foxact/no-ssr';
 import { type ReactNode, Suspense } from 'react';
 
-import { useMounted } from '@/hooks/useMounted.js';
+import { useMounted } from '#/hooks/useMounted.js';
 
 interface NoSSRProps {
     children: ReactNode;

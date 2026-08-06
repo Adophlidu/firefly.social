@@ -3,7 +3,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 
-import { BioMarkup } from '@/components/Markup/BioMarkup.js';
+import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 
 export function ChannelInfoBio({
     description,

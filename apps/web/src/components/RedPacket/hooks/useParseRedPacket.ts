@@ -2,13 +2,13 @@ import { AttachmentType } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 import { compact, first } from 'lodash-es';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { RedPacketMetaKey, SolanaRedPacketMetaKey } from '@/constants/rp.js';
-import { resolveRedPacketPlatformType } from '@/helpers/resolveRedPacketPlatformType.js';
-import { useProfileStore } from '@/hooks/useProfileStore.js';
-import { logger } from '@/libs/Logger.js';
-import { parse } from '@/providers/firefly/red-packet/parse.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { RedPacketMetaKey, SolanaRedPacketMetaKey } from '#/constants/rp.js';
+import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
+import { useProfileStore } from '#/hooks/useProfileStore.js';
+import { logger } from '#/libs/Logger.js';
+import { parse } from '#/providers/firefly/red-packet/parse.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Parse RedPacket with post info.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeFifaBracketDto } from '@/helpers/prediction/category/bracket/normalizeFifaBracketDto.js';
+import { normalizeFifaBracketDto } from '#/helpers/prediction/category/bracket/normalizeFifaBracketDto.js';
 
 const RAW = {
     rounds: [

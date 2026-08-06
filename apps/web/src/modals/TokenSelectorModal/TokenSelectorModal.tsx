@@ -6,17 +6,17 @@ import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 import { useChainId } from 'wagmi';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { BackButton } from '@/components/IconButton.js';
-import { Modal } from '@/components/Modal.js';
-import { SearchTokenPanel } from '@/components/Search/SearchTokenPanel.js';
-import { openAddCustomERC20Modal } from '@/controllers/openAddCustomERC20Modal.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { formatDebankTokenToFungibleToken } from '@/helpers/formatToken.js';
-import { useAccountByNetwork } from '@/hooks/useAccountByNetwork.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { TokenSelectorModalOpenProps, TokenSelectorModalRefType } from '@/modals/TokenSelectorModal/refs.js';
-import type { Token } from '@/providers/types/Transfer.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { BackButton } from '#/components/IconButton.js';
+import { Modal } from '#/components/Modal.js';
+import { SearchTokenPanel } from '#/components/Search/SearchTokenPanel.js';
+import { openAddCustomERC20Modal } from '#/controllers/openAddCustomERC20Modal.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { formatDebankTokenToFungibleToken } from '#/helpers/formatToken.js';
+import { useAccountByNetwork } from '#/hooks/useAccountByNetwork.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { TokenSelectorModalOpenProps, TokenSelectorModalRefType } from '#/modals/TokenSelectorModal/refs.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 interface Props {
     ref: React.Ref<TokenSelectorModalRefType>;

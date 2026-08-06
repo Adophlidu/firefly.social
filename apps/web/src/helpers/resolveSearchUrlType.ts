@@ -9,8 +9,8 @@ import {
     ORB_PROFILE_REGEX,
     POLYMARKET_EVENT_REGEX,
     X_PROFILE_REGEX,
-} from '@/constants/regexp.js';
-import { matchDomainSuffix } from '@/helpers/matchDomainSuffix.js';
+} from '#/constants/regexp.js';
+import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';
 
 export enum SearchUrlKind {
     Post = 'post',

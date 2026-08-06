@@ -9,12 +9,12 @@ import {
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { getSingleCoin } from '@/providers/firefly/endpoint/getSingleCoin.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Bookmarkable, BookmarkResponse, TokenWithMarketData } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { getSingleCoin } from '#/providers/firefly/endpoint/getSingleCoin.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Bookmarkable, BookmarkResponse, TokenWithMarketData } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTokenBookmarks(
     indicator?: PageIndicator,

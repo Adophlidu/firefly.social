@@ -4,12 +4,12 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { getDefaultOgImageUrl } from '@/helpers/getDefaultOgImageUrl.js';
-import { isSocialSourceInUrl } from '@/helpers/isSource.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import type { Article } from '@/providers/types/Article.js';
-import { getPostById } from '@/services/getPostById.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
+import { isSocialSourceInUrl } from '#/helpers/isSource.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import type { Article } from '#/providers/types/Article.js';
+import { getPostById } from '#/services/getPostById.js';
 
 export async function createFireflyArticleMetadataFromArticle(
     article: Article,

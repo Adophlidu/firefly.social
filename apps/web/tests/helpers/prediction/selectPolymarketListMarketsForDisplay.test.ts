@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { selectPolymarketListMarketsForDisplay } from '@/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import { selectPolymarketListMarketsForDisplay } from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 function market(
     overrides: Partial<BetsMarketDataForUI> & { id: string; prices?: [string, string] },

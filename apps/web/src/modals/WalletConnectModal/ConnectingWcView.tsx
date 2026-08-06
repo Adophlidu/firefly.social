@@ -8,12 +8,12 @@ import { last } from 'lodash-es';
 import { memo, useCallback, useEffect, useRef } from 'react';
 import urlcat from 'urlcat';
 
-import { closeWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { isPrivyAddress } from '@/helpers/isPrivyAddress.js';
-import { WalletConnectContext } from '@/hooks/useWalletConnectContext.js';
-import { walletRouter } from '@/modals/WalletConnectModal/routes.js';
-import { captureConnectWalletEvent } from '@/providers/telemetry/captureConnectWalletEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { closeWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { isPrivyAddress } from '#/helpers/isPrivyAddress.js';
+import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
+import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
+import { captureConnectWalletEvent } from '#/providers/telemetry/captureConnectWalletEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 function rewriteAppKitRouter() {
     const original = CoreRouterController.push;

@@ -1,6 +1,6 @@
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import { PredictionCrypto } from '@/constants/bets.js';
+import { PredictionCrypto } from '#/constants/bets.js';
 
 export const resolveChainLinkCrypto = createLookupTableResolver<PredictionCrypto, string>(
     {

@@ -9,14 +9,14 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { CircleCheckboxIcon } from '@/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { useAnonymousPostAvailability } from '@/hooks/useAnonymousPostAvailability.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useComposeScheduleStateStore } from '@/store/useComposeScheduleStore.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface PostByAnonymousProps {
     disabled?: boolean;

@@ -3,11 +3,11 @@ import { delay } from '@dimensiondev/utils';
 import { InvariantError } from '@lens-protocol/client';
 import { refresh } from '@lens-protocol/client/actions';
 
-import { FAKE_REFRESH_TOKEN } from '@/constants/lens.js';
-import { fetchFireflyLensSession } from '@/providers/firefly-lens/fetchFireflyLensSession.js';
-import { fireflyLensClientHolder } from '@/providers/firefly-lens/LensClientHolder.js';
-import { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
+import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
+import { fetchFireflyLensSession } from '#/providers/firefly-lens/fetchFireflyLensSession.js';
+import { fireflyLensClientHolder } from '#/providers/firefly-lens/LensClientHolder.js';
+import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 
 const MAX_RETRIES = 5;
 

@@ -3,19 +3,19 @@ import { CharTag, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { compact, entries, first, isUndefined, values } from 'lodash-es';
 
-import { readChars } from '@/helpers/chars.js';
-import { getPollDurationSeconds } from '@/helpers/polls.js';
-import { resolveSocialSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { logger } from '@/libs/Logger.js';
-import { createCloudDraft } from '@/providers/firefly/cloud-draft/createCloudDraft.js';
+import { readChars } from '#/helpers/chars.js';
+import { getPollDurationSeconds } from '#/helpers/polls.js';
+import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { logger } from '#/libs/Logger.js';
+import { createCloudDraft } from '#/providers/firefly/cloud-draft/createCloudDraft.js';
 import {
     type CloudDraftChannel,
     type CloudDraftContent,
     CloudDraftType,
     type CreateCloudDraftRequest,
-} from '@/providers/types/CloudDraft.js';
-import type { Draft } from '@/store/useComposeDraftStore.js';
+} from '#/providers/types/CloudDraft.js';
+import type { Draft } from '#/store/useComposeDraftStore.js';
 
 function getSourceAndParentPost({ posts }: Draft) {
     const post = first(posts);

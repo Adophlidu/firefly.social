@@ -5,15 +5,15 @@ import { t } from '@lingui/core/macro';
 import type { Theme } from 'emoji-picker-react';
 import { memo, useState } from 'react';
 
-import { EmojiPickerPlaceholder } from '@/components/Compose/ComposeActions/EmojiPickerPlaceholder.js';
-import { Popover as PopoverModal } from '@/components/Popover.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { Tippy } from '@/esm/Tippy.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useStateStable } from '@/hooks/useStateStable.js';
+import { EmojiPickerPlaceholder } from '#/components/Compose/ComposeActions/EmojiPickerPlaceholder.js';
+import { Popover as PopoverModal } from '#/components/Popover.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { Tippy } from '#/esm/Tippy.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useStateStable } from '#/hooks/useStateStable.js';
 
-const DynamicEmojiPicker = dynamic(() => import('@/esm/EmojiPicker.js').then((module) => module.EmojiPicker), {
+const DynamicEmojiPicker = dynamic(() => import('#/esm/EmojiPicker.js').then((module) => module.EmojiPicker), {
     ssr: false,
     loading: () => <EmojiPickerPlaceholder />,
 });

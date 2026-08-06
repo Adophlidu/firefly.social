@@ -2,9 +2,9 @@
 
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { openAppSchemes } from '@/helpers/openAppSchemes.js';
-import { DeviceType, type Schemes } from '@/types/device.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { openAppSchemes } from '#/helpers/openAppSchemes.js';
+import { DeviceType, type Schemes } from '#/types/device.js';
 
 interface OpenAppButtonProps extends ClickableButtonProps {
     schemes?: Schemes;

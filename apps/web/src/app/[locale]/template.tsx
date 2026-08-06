@@ -1,7 +1,7 @@
 import { Locale } from '@dimensiondev/enums';
 import type { ReactNode } from 'react';
 
-import { setupLocaleFromParams } from '@/i18n/static.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
 
 /**
  * Template re-renders on every navigation (unlike layout which persists).

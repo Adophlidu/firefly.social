@@ -1,9 +1,9 @@
 import { solana } from '@dimensiondev/web3/chains';
 import { useQuery } from '@tanstack/react-query';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { getMultiChainTokenList } from '@/providers/firefly/endpoint/getMultiChainTokenList.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
 
 export function useSolanaTokens(address?: string) {
     return useQuery({

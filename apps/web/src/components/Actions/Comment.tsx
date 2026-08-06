@@ -6,13 +6,13 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { CommentOnXMenu } from '@/components/CommentOnXMenu.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { humanize, nFormatter } from '@/helpers/formatCommentCounts.js';
-import { type CommentComposeOptions, useCommentPost } from '@/hooks/useCommentPost.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { CommentOnXMenu } from '#/components/CommentOnXMenu.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { humanize, nFormatter } from '#/helpers/formatCommentCounts.js';
+import { type CommentComposeOptions, useCommentPost } from '#/hooks/useCommentPost.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
 
 interface CommentProps {
     post: Post;

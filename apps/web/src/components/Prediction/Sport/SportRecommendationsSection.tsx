@@ -3,11 +3,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
-import { SportRecommendationsSidebar } from '@/components/Prediction/Sport/SportRecommendationsSidebar.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
-import { getSportRecommendations } from '@/providers/firefly/prediction/getSportRecommendations.js';
+import { SportRecommendationsSidebar } from '#/components/Prediction/Sport/SportRecommendationsSidebar.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { getSportRecommendations } from '#/providers/firefly/prediction/getSportRecommendations.js';
 
 interface SportRecommendationsSectionProps {
     leagueSlug?: string;

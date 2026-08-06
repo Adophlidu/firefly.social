@@ -4,31 +4,31 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { use, useMemo } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { PredictionMarketResolution } from '@/components/Prediction/PredictionMarketResolution.js';
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { BetsEventInfoTab, useBetsEventInfoTab } from '@/hooks/prediction/useBetsEventInfoTab.js';
+import { Loading } from '#/components/Loading.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { PredictionMarketResolution } from '#/components/Prediction/PredictionMarketResolution.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
 
 const PredictionMarketTopHolders = dynamic(
     () =>
-        import('@/components/Prediction/PredictionMarketTopHolders/index.js').then((m) => m.PredictionMarketTopHolders),
+        import('#/components/Prediction/PredictionMarketTopHolders/index.js').then((m) => m.PredictionMarketTopHolders),
     { ssr: false, loading: () => <Loading /> },
 );
 const PredictionTradeTimeline = dynamic(
-    () => import('@/components/Prediction/PredictionTradeTimeline.js').then((m) => m.PredictionTradeTimeline),
+    () => import('#/components/Prediction/PredictionTradeTimeline.js').then((m) => m.PredictionTradeTimeline),
     { ssr: false, loading: () => <Loading /> },
 );
 const PredictionEventInfo = dynamic(
-    () => import('@/components/Prediction/PredictionEventInfo.js').then((m) => m.PredictionEventInfo),
+    () => import('#/components/Prediction/PredictionEventInfo.js').then((m) => m.PredictionEventInfo),
     {
         ssr: false,
         loading: () => <Loading />,
     },
 );
 const PredictionEventComments = dynamic(
-    () => import('@/components/Prediction/PredictionEventComments.js').then((m) => m.PredictionEventComments),
+    () => import('#/components/Prediction/PredictionEventComments.js').then((m) => m.PredictionEventComments),
     {
         ssr: false,
         loading: () => <Loading />,

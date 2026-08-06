@@ -5,8 +5,8 @@ import type { ImageProps } from 'next/image.js';
 import { memo, useState } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Image } from '@/esm/Image.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Image } from '#/esm/Image.js';
 
 interface ImageWithLoadingProps extends ImageProps {
     wrapperClassName?: string;

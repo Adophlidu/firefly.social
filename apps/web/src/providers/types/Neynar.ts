@@ -1,7 +1,7 @@
 import type { FarcasterNetwork } from '@dimensiondev/enums';
 import type { Hex } from 'viem';
 
-import type { ProfileStatus } from '@/providers/types/SocialMedia.js';
+import type { ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 export type NeynarResponse<T> =
     | {

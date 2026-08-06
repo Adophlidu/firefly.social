@@ -1,8 +1,8 @@
 import { memo } from 'react';
 
-import { dynamic } from '@/esm/dynamic.js';
+import { dynamic } from '#/esm/dynamic.js';
 
-const HlsPlayer = dynamic(() => import('@/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
+const HlsPlayer = dynamic(() => import('#/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
 
 interface VideoPosterProps {
     src: string;

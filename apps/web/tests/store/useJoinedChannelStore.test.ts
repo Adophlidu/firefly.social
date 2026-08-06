@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { useHasJoinedChannel, useJoinedChannelStore } from '@/store/useJoinedChannelStore.js';
+import { useHasJoinedChannel, useJoinedChannelStore } from '#/store/useJoinedChannelStore.js';
 
 const PROFILE = '0xprofile';
 const CLUB = '0xAbCd0000000000000000000000000000000000EF';

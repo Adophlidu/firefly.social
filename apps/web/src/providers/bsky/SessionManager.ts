@@ -2,15 +2,15 @@ import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { isServer } from '@tanstack/react-query';
 
-import { PUBLIC_SERVICE_URL } from '@/constants/bsky.js';
-import { SessionExpiredError } from '@/constants/error.js';
-import { EVENT_FIREFLY_SESSION_EXPIRED } from '@/constants/event.js';
-import { dispatchCustomEvent } from '@/helpers/dispatchCustomEvents.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { updateCurrentSessionToStorage } from '@/helpers/updateCurrentSessionToStorage.js';
-import { getPdsServiceUrlFromSession } from '@/providers/bsky/getPdsServiceUrlFromSession.js';
-import { isErrorResponse } from '@/providers/bsky/isErrorResponse.js';
-import { refreshBskySession } from '@/providers/bsky/refreshBskySession.js';
+import { PUBLIC_SERVICE_URL } from '#/constants/bsky.js';
+import { SessionExpiredError } from '#/constants/error.js';
+import { EVENT_FIREFLY_SESSION_EXPIRED } from '#/constants/event.js';
+import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
+import { getPdsServiceUrlFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
+import { isErrorResponse } from '#/providers/bsky/isErrorResponse.js';
+import { refreshBskySession } from '#/providers/bsky/refreshBskySession.js';
 
 export class SessionManager {
     private refreshSessionPromise: Promise<void> | undefined;

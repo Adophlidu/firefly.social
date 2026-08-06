@@ -4,9 +4,9 @@ import { Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type ReactNode } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import type { FrameV2 } from '@/types/frame.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 interface PopoverProps {
     open: boolean;

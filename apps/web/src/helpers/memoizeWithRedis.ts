@@ -2,8 +2,8 @@ import type { KeyType } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { sha256, stringToHex } from 'viem';
 
-import { logger } from '@/libs/Logger.js';
-import { redisReader, redisWriter } from '@/libs/Redis.js';
+import { logger } from '#/libs/Logger.js';
+import { redisReader, redisWriter } from '#/libs/Redis.js';
 
 interface MemoizedFunction {
     cache: {

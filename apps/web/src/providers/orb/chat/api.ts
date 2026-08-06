@@ -1,18 +1,18 @@
 import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 
-import { FetchError } from '@/constants/error.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { updateCurrentSessionToStorage } from '@/helpers/updateCurrentSessionToStorage.js';
-import { refreshLensSession } from '@/providers/lens/refreshLensSession.js';
-import type { LensSession } from '@/providers/lens/Session.js';
+import { FetchError } from '#/constants/error.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
+import { refreshLensSession } from '#/providers/lens/refreshLensSession.js';
+import type { LensSession } from '#/providers/lens/Session.js';
 import {
     CHAT_CHANNEL_PAGE_LIMIT,
     CHAT_MESSAGE_PAGE_LIMIT,
     CHAT_PROFILE_SEARCH_PAGE_LIMIT,
-} from '@/providers/orb/chat/constants.js';
-import { isSameDmAccount } from '@/providers/orb/chat/isSameDmAccount.js';
+} from '#/providers/orb/chat/constants.js';
+import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 import type {
     ChannelCounters,
     ChannelMembership,
@@ -28,7 +28,7 @@ import type {
     MentionResult,
     SendMessageInput,
     UserMetadata,
-} from '@/providers/orb/chat/types.js';
+} from '#/providers/orb/chat/types.js';
 
 export class DmAuthenticationError extends Error {
     override name = 'DmAuthenticationError';

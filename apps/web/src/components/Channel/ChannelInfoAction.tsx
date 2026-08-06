@@ -3,12 +3,12 @@
 import { classNames } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 
-import { ChannelMoreAction } from '@/components/Channel/ChannelMoreAction.js';
-import { ToggleFollowChannelButton } from '@/components/Channel/ToggleFollowChannelButton.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { ChannelMoreAction } from '#/components/Channel/ChannelMoreAction.js';
+import { ToggleFollowChannelButton } from '#/components/Channel/ToggleFollowChannelButton.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface ChannelInfoActionProps extends React.HTMLAttributes<HTMLDivElement> {
     channel: Channel;

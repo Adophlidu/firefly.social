@@ -2,21 +2,21 @@
 
 import { memo, useMemo, useState } from 'react';
 
-import { InteractiveTippy } from '@/components/InteractiveTippy.js';
-import { Link } from '@/components/Link.js';
-import type { MarkupLinkProps } from '@/components/Markup/MarkupLink/type.js';
-import { useTippyContext } from '@/components/TippyContext/index.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { resolveCoinGeckoChainId } from '@/helpers/resolveCoinGeckoChainId.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useTokenCoin } from '@/hooks/useTokenCoin.js';
+import { InteractiveTippy } from '#/components/InteractiveTippy.js';
+import { Link } from '#/components/Link.js';
+import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
+import { useTippyContext } from '#/components/TippyContext/index.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { resolveCoinGeckoChainId } from '#/helpers/resolveCoinGeckoChainId.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useTokenCoin } from '#/hooks/useTokenCoin.js';
 
 // The token hover card pulls in the recharts-backed SimplePriceChart. It only renders on
 // hover (inside InteractiveTippy), so lazy-load it to keep recharts out of the feed's
 // initial JS.
 const TokenProfileCard = dynamic(
-    () => import('@/components/Token/TokenProfileCard.js').then((m) => m.TokenProfileCard),
+    () => import('#/components/Token/TokenProfileCard.js').then((m) => m.TokenProfileCard),
     { ssr: false },
 );
 

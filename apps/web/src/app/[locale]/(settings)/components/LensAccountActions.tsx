@@ -12,19 +12,19 @@ import { memo, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { IconButton } from '@/components/IconButton.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { openAndWaitForCloseAddLensManagerModal } from '@/controllers/openAddLensManagerModal.js';
-import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { usePrivyAddresses } from '@/hooks/usePrivyAddresses.js';
-import { logger } from '@/libs/Logger.js';
-import { createMemorySessionClient } from '@/providers/lens/createMemorySessionClient.js';
-import { ensureLensResultSync } from '@/providers/lens/ensureLensResultSync.js';
-import { getProfilesByAddress } from '@/providers/lens/getProfilesByAddress.js';
-import { LensSession } from '@/providers/lens/Session.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+import { IconButton } from '#/components/IconButton.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openAndWaitForCloseAddLensManagerModal } from '#/controllers/openAddLensManagerModal.js';
+import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
+import { logger } from '#/libs/Logger.js';
+import { createMemorySessionClient } from '#/providers/lens/createMemorySessionClient.js';
+import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
+import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
+import { LensSession } from '#/providers/lens/Session.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 interface Props {
     profile: Profile;

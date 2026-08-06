@@ -3,7 +3,7 @@ import { Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveProfileUrl } from '@/helpers/resolveProfileUrl.js';
+import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';
 
 /**
  * Get the profile URL based on the source and handle/profileId.

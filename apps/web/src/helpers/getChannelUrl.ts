@@ -2,9 +2,9 @@ import { Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveChannelUrl } from '@/helpers/resolveChannelUrl.js';
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export function getChannelUrl(channel: Channel) {
     switch (channel.source) {

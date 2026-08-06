@@ -7,7 +7,7 @@ import {
     formatSharePnlHeadline,
     resolvePolymarketShareIdentity,
     resolvePredictedSide,
-} from '@/helpers/polymarketShareImage.js';
+} from '#/helpers/polymarketShareImage.js';
 
 /**
  * FW-7696 — unit tests for the share-image pure helpers (spec AC-14, AC-18).

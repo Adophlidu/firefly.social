@@ -1,6 +1,6 @@
 import type { web3 } from '@coral-xyz/anchor';
 
-import { getReadonlyProgram } from '@/providers/solana/red-packet/getReadonlyProgram.js';
+import { getReadonlyProgram } from '#/providers/solana/red-packet/getReadonlyProgram.js';
 
 export async function getRedPacket(accountId: web3.PublicKey) {
     const program = getReadonlyProgram();

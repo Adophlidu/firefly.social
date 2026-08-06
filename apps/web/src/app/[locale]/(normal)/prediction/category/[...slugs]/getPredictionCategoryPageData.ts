@@ -1,21 +1,21 @@
 import { createIndicator, runInSafeAsync } from '@dimensiondev/utils';
 import { cache } from 'react';
 
-import { FIFA_SLUG } from '@/constants/bets.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
 import {
     buildPredictionCategoryPropsInitialData,
     type PredictionCategoryPropsInitialData,
-} from '@/helpers/buildPredictionCategoryPropsInitialData.js';
-import { CRYPTO_PRIMARY_SLUG } from '@/helpers/prediction/category/constants.js';
-import { enrichSlugListWithCryptoTree } from '@/helpers/prediction/category/enrichSlugListWithCryptoTree.js';
-import { getDefaultSecondaryCategoryItem } from '@/helpers/prediction/category/getDefaultSecondaryCategoryItem.js';
-import { getPropsListSlugParams } from '@/helpers/prediction/category/parseCategoryRouteParams.js';
-import { resolveCategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { shouldShowGamesTab } from '@/helpers/prediction/category/shouldShowGamesTab.js';
-import { resolveLocale } from '@/helpers/resolveLocale.js';
-import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
-import { getEventSlugList } from '@/providers/firefly/prediction/getEventSlugList.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+} from '#/helpers/buildPredictionCategoryPropsInitialData.js';
+import { CRYPTO_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
+import { enrichSlugListWithCryptoTree } from '#/helpers/prediction/category/enrichSlugListWithCryptoTree.js';
+import { getDefaultSecondaryCategoryItem } from '#/helpers/prediction/category/getDefaultSecondaryCategoryItem.js';
+import { getPropsListSlugParams } from '#/helpers/prediction/category/parseCategoryRouteParams.js';
+import { resolveCategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { shouldShowGamesTab } from '#/helpers/prediction/category/shouldShowGamesTab.js';
+import { resolveLocale } from '#/helpers/resolveLocale.js';
+import { getEventList } from '#/providers/firefly/prediction/getEventList.js';
+import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 export interface PredictionCategoryPageData {
     slugList: PolymarketEventSlugListData[];

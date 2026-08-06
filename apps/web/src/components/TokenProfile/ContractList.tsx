@@ -9,12 +9,12 @@ import { MenuItem, MenuItems, type MenuItemsProps } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, type HTMLProps, memo, type PropsWithChildren } from 'react';
 
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { Image } from '@/components/Image.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { stopEvent } from '@/helpers/stopEvent.js';
-import type { Contract } from '@/providers/types/Trending.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { Image } from '#/components/Image.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
+import type { Contract } from '#/providers/types/Trending.js';
 
 interface Props extends PropsWithChildren {
     contracts: Contract[];

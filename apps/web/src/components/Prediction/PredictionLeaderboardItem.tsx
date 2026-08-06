@@ -9,12 +9,12 @@ import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { isNil } from 'lodash-es';
 import { memo } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/esm/Link.js';
-import { humanize } from '@/helpers/formatCommentCounts.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { PolymarketRankItem } from '@/providers/firefly/prediction/getPolymarketRank.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/esm/Link.js';
+import { humanize } from '#/helpers/formatCommentCounts.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { PolymarketRankItem } from '#/providers/firefly/prediction/getPolymarketRank.js';
 
 interface PredictionLeaderboardItemProps {
     item: PolymarketRankItem;

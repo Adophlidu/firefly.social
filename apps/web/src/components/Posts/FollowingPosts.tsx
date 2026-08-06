@@ -9,17 +9,17 @@ import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { Loading } from '@/components/Loading.js';
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { mergeThreadPostsWithoutSource } from '@/helpers/mergeThreadPosts.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useDiscoverSources } from '@/hooks/useDiscoverSources.js';
-import { useIsLoginDiscoverSource } from '@/hooks/useIsLogin.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Loading } from '#/components/Loading.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { mergeThreadPostsWithoutSource } from '#/helpers/mergeThreadPosts.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useDiscoverSources } from '#/hooks/useDiscoverSources.js';
+import { useIsLoginDiscoverSource } from '#/hooks/useIsLogin.js';
 
 const FollowingPostsTimeline = memo(function FollowingPostsTimeline() {
     const { sources } = useDiscoverSources(HomeTab.Following);

@@ -7,11 +7,11 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { redirect } from 'next/navigation.js';
 import { useState } from 'react';
 
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { Empty } from '@/components/Search/Empty.js';
-import { SearchableTokenItem } from '@/components/Search/SearchableTokenItem.js';
-import { searchTokensBulk } from '@/providers/firefly/worker/searchTokensBulk.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { Empty } from '#/components/Search/Empty.js';
+import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
+import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 export function SearchTokenContent() {
     const { searchKeyword } = useSearchStateStore();

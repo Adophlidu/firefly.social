@@ -7,10 +7,10 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
 
 interface BookmarkProps {
     count?: number;

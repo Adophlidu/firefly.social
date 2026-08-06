@@ -5,10 +5,10 @@ import { envs } from '@dimensiondev/envs/web';
 import { configureExceptionTracker } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { getTraceContext } from '@/providers/errorCapture/getTraceContext.js';
-import { settings } from '@/settings/index.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { getTraceContext } from '#/providers/errorCapture/getTraceContext.js';
+import { settings } from '#/settings/index.js';
 
 /**
  * Configures the exception tracker with app-specific settings.

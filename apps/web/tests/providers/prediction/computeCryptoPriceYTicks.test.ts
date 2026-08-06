@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     computeCryptoPriceYTicks,
     CRYPTO_PRICE_Y_TICK_COUNT,
-} from '@/providers/prediction/computeCryptoPriceYTicks.js';
+} from '#/providers/prediction/computeCryptoPriceYTicks.js';
 
 describe('computeCryptoPriceYTicks', () => {
     it('returns exactly six ticks by default', () => {

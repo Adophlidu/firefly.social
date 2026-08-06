@@ -6,11 +6,11 @@ import { isZero } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { bedStead } from '@/fonts/bedStead/index.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
-import { computeVolume, toFixedTrimmed } from '@/helpers/polymarket.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { bedStead } from '#/fonts/bedStead/index.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { computeVolume, toFixedTrimmed } from '#/helpers/polymarket.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 export const BUTTON_COLORS = {
     success: {

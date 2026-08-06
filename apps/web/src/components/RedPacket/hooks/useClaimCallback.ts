@@ -3,11 +3,11 @@ import { EthChainResolver } from '@dimensiondev/web3/resolvers';
 import { useAsyncFn } from 'react-use';
 import { mainnet } from 'viem/chains';
 
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { claimRedPacket } from '@/providers/ethereum/red-packet/claimRedPacket.js';
-import { captureLuckyDropEvent } from '@/providers/telemetry/captureLuckyDropEvent.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { claimRedPacket } from '#/providers/ethereum/red-packet/claimRedPacket.js';
+import { captureLuckyDropEvent } from '#/providers/telemetry/captureLuckyDropEvent.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 /**
  * Claim fungible token red packet.

@@ -2,12 +2,12 @@ import type { ProfilePageSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 
-import { notFound, redirect, RedirectType } from '@/esm/navigation/server.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isProfilePageSource } from '@/helpers/isSource.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
-import { getProfilePageMetadata } from '@/providers/firefly/metadata/getProfilePageMetadata.js';
+import { notFound, redirect, RedirectType } from '#/esm/navigation/server.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isProfilePageSource } from '#/helpers/isSource.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
+import { getProfilePageMetadata } from '#/providers/firefly/metadata/getProfilePageMetadata.js';
 
 type Props = LayoutProps<{ source: ProfilePageSourceInURL; id: string }>;
 

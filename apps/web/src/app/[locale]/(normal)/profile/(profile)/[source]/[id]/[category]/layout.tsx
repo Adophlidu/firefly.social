@@ -2,14 +2,14 @@ import { SocialProfileCategory, type SocialSource, WalletProfileCategory } from 
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 
-import { ProfileCategoryTabs } from '@/app/[locale]/(normal)/profile/pages/ProfileCategoryTabs.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { isFollowCategory } from '@/helpers/isFollowCategory.js';
-import { isProfilePageSource, isSocialSource } from '@/helpers/isSource.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
-import { resolveSpecialProfileIdentity } from '@/helpers/resolveSpecialProfileIdentity.js';
-import { getProfilePageMetadata } from '@/providers/firefly/metadata/getProfilePageMetadata.js';
+import { ProfileCategoryTabs } from '#/app/[locale]/(normal)/profile/pages/ProfileCategoryTabs.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isFollowCategory } from '#/helpers/isFollowCategory.js';
+import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
+import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';
+import { getProfilePageMetadata } from '#/providers/firefly/metadata/getProfilePageMetadata.js';
 
 interface Props extends LayoutProps<{ id: string; category: string; source: string }> {}
 

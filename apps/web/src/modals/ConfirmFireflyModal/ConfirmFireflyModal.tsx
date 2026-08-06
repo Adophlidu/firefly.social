@@ -3,22 +3,22 @@ import { Locale } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ProfileInList } from '@/components/Login/ProfileInList.js';
-import { closeConfirmFireflyModal } from '@/controllers/openConfirmFireflyModal.js';
-import { closeConfirmModal, openConfirmModal } from '@/controllers/openConfirmModal.js';
-import { Link } from '@/esm/Link.js';
-import { createDummyProfileFromFireflySession } from '@/helpers/createDummyProfile.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useFireflyAccountAvatar } from '@/hooks/useFireflyAccountAvatar.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { ConfirmFireflyModalRefType } from '@/modals/ConfirmFireflyModal/refs.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ProfileInList } from '#/components/Login/ProfileInList.js';
+import { closeConfirmFireflyModal } from '#/controllers/openConfirmFireflyModal.js';
+import { closeConfirmModal, openConfirmModal } from '#/controllers/openConfirmModal.js';
+import { Link } from '#/esm/Link.js';
+import { createDummyProfileFromFireflySession } from '#/helpers/createDummyProfile.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { ConfirmFireflyModalRefType } from '#/modals/ConfirmFireflyModal/refs.js';
 import {
     captureAccountConflictNoEvent,
     captureAccountConflictYesEvent,
-} from '@/providers/telemetry/captureSyncTokenEvent.js';
+} from '#/providers/telemetry/captureSyncTokenEvent.js';
 
 interface Props {
     ref: React.Ref<ConfirmFireflyModalRefType>;

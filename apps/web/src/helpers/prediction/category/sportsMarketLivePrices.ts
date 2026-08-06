@@ -2,9 +2,9 @@ import {
     formatPriceCents,
     parsePolymarketStringArray,
     type PredictionSportsCellViewModel,
-} from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import type { MarketPriceChangeData } from '@/providers/prediction/polymarket/MarketsWebSocketProvider.js';
-import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import type { MarketPriceChangeData } from '#/providers/prediction/polymarket/MarketsWebSocketProvider.js';
+import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
 
 function isLiveSportsGameStatus(gameStatus: PolymarketSportsEvent['game_status']): boolean {
     return gameStatus === 0 || gameStatus === '0' || gameStatus === 'live';

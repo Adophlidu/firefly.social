@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
-import { addSharerParam } from '@/helpers/sharerUrl.js';
-import { useCurrentFireflyAccountUID } from '@/hooks/useCurrentFireflyAccountUID.js';
+import { addSharerParam } from '#/helpers/sharerUrl.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 
 /**
  * Automatically add current user's sharer parameter to a URL

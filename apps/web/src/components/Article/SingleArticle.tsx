@@ -7,22 +7,22 @@ import { memo, useCallback, useRef } from 'react';
 import { useMount } from 'react-use';
 import { useHover } from 'usehooks-ts';
 
-import { ActivityCellArticleAction } from '@/components/ActivityCell/Article/ActivityCellArticleAction.js';
-import { ArticleBody } from '@/components/Article/ArticleBody.js';
-import { SingleArticleHeader } from '@/components/Article/SingleArticleHeader.js';
-import { FeedFollowSource } from '@/components/FeedFollowSource.js';
-import { CollapsedContent } from '@/components/Posts/CollapsedContent.js';
-import { ShareButtonWithAnimationContext } from '@/components/Posts/ShareButton.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { useRouter } from '@/esm/navigation.js';
-import { extractFirstImageFromHtml } from '@/helpers/extractFirstImageFromHtml.js';
-import { getArticleUrl } from '@/helpers/getArticleUrl.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { captureArticleClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import type { Article } from '@/providers/types/Article.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { type LinkDigested, PayloadType } from '@/types/og.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { ActivityCellArticleAction } from '#/components/ActivityCell/Article/ActivityCellArticleAction.js';
+import { ArticleBody } from '#/components/Article/ArticleBody.js';
+import { SingleArticleHeader } from '#/components/Article/SingleArticleHeader.js';
+import { FeedFollowSource } from '#/components/FeedFollowSource.js';
+import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
+import { ShareButtonWithAnimationContext } from '#/components/Posts/ShareButton.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { useRouter } from '#/esm/navigation.js';
+import { extractFirstImageFromHtml } from '#/helpers/extractFirstImageFromHtml.js';
+import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { captureArticleClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import type { Article } from '#/providers/types/Article.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { type LinkDigested, PayloadType } from '#/types/og.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 export interface SingleArticleProps {
     article: Article;

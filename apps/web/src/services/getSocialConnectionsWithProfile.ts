@@ -3,11 +3,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
 
-import { flatLenConnections } from '@/helpers/formatWalletConnection.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { getFarcasterProfilesByIds } from '@/providers/farcaster/getFarcasterProfilesByIds.js';
-import { getLensProfilesByIds } from '@/providers/lens/getLensProfilesById.js';
-import type { AllConnections } from '@/providers/types/Firefly.js';
+import { flatLenConnections } from '#/helpers/formatWalletConnection.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { getFarcasterProfilesByIds } from '#/providers/farcaster/getFarcasterProfilesByIds.js';
+import { getLensProfilesByIds } from '#/providers/lens/getLensProfilesById.js';
+import type { AllConnections } from '#/providers/types/Firefly.js';
 
 interface SocialConnections {
     [Source.Twitter]: AllConnections['twitter'];

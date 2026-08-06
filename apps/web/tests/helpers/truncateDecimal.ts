@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { truncateDecimal } from '@/helpers/truncateDecimal.js';
+import { truncateDecimal } from '#/helpers/truncateDecimal.js';
 
 describe('truncateDecimal', () => {
     const testCases = [

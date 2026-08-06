@@ -6,11 +6,11 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils';
 
-import { PostAtUri } from '@/providers/bsky/AtUri.js';
-import { formatBskyPost } from '@/providers/bsky/formatBskyFeedPost.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { formatBskyPost } from '#/providers/bsky/formatBskyFeedPost.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function getBskyPostsQuoteOn(
     postId: string,

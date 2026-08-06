@@ -3,8 +3,8 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { solana } from '@dimensiondev/web3/chains';
 
-import { requestRPC } from '@/providers/solana/requestRPC.js';
-import type { GetTransactionResponse } from '@/providers/types/Solana.js';
+import { requestRPC } from '#/providers/solana/requestRPC.js';
+import type { GetTransactionResponse } from '#/providers/types/Solana.js';
 
 interface MethodsBuilder {
     rpc: (options?: web3.ConfirmOptions) => Promise<string>;

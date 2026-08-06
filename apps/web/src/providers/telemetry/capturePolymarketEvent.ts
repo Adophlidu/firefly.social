@@ -1,7 +1,7 @@
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export function capturePolymarketEventAddToFavoritesSuccess(eventSlug: string, fireflyAccountId: string) {
     return TelemetryProvider.captureEventInSafe(EventId.POLYMARKET_EVENT_ADD_TO_FAVORITES_SUCCESS, {

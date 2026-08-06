@@ -1,7 +1,7 @@
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
-import type { FireflyIdentity, Profile as FireflyProfile } from '@/providers/types/Firefly.js';
-import type { Profile, ProfileLike } from '@/providers/types/SocialMedia.js';
+import type { FireflyIdentity, Profile as FireflyProfile } from '#/providers/types/Firefly.js';
+import type { Profile, ProfileLike } from '#/providers/types/SocialMedia.js';
 
 export function isSameProfile(profile: ProfileLike | null | undefined, otherProfile: ProfileLike | null | undefined) {
     if (!profile || !otherProfile) return false;

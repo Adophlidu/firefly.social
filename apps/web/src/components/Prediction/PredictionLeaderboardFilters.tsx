@@ -6,7 +6,7 @@ import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 
 interface PredictionLeaderboardFiltersProps {
     period: PolymarketRankPeriod;

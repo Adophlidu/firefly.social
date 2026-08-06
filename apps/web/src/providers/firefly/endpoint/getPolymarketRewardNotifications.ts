@@ -3,14 +3,14 @@ import { NotificationType, Source } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type {
     PolymarketRewardNotification,
     PolymarketRewardNotificationData,
     PolymarketRewardNotificationsResponse,
-} from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+} from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /**
  * Polymarket reward records, fetched as a dedicated notification source and merged

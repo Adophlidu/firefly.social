@@ -2,8 +2,8 @@
 
 import { memo, type ReactNode } from 'react';
 
-import { ExternalLink } from '@/components/Markup/MarkupLink/ExternalLink.js';
-import { URL_REGEX } from '@/constants/regexp.js';
+import { ExternalLink } from '#/components/Markup/MarkupLink/ExternalLink.js';
+import { URL_REGEX } from '#/constants/regexp.js';
 
 interface MessageTextProps {
     content: string;

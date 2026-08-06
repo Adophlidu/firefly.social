@@ -1,4 +1,4 @@
-import type { PolymarketSportsEvent, PolymarketSportsListResponse } from '@/providers/types/Firefly.js';
+import type { PolymarketSportsEvent, PolymarketSportsListResponse } from '#/providers/types/Firefly.js';
 
 /**
  * Esports events are reliably identified by a tag whose slug is `esports`. Regular sports

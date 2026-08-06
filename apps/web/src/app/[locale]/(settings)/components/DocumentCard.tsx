@@ -1,7 +1,7 @@
 import LinkIcon from '@dimensiondev/assets/link.svg';
 import type { ReactNode } from 'react';
 
-import { Link } from '@/components/Link.js';
+import { Link } from '#/components/Link.js';
 
 interface DocumentCardProps {
     href: string;

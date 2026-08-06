@@ -6,12 +6,12 @@ import type {
     UnexpectedError,
 } from '@lens-protocol/client';
 
-import { LensClubGatedError } from '@/constants/error.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { getPostByTxHashWithPolling } from '@/providers/lens/getPostByTxHashWithPolling.js';
-import { handleOperationWithLensChain } from '@/providers/lens/handleOperationWithLensChain.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { resolveClubGateAddress } from '@/providers/lens/resolveClubGateAddress.js';
+import { LensClubGatedError } from '#/constants/error.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { getPostByTxHashWithPolling } from '#/providers/lens/getPostByTxHashWithPolling.js';
+import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { resolveClubGateAddress } from '#/providers/lens/resolveClubGateAddress.js';
 
 export async function ensurePostToLensResult(
     asyncResult: ResultAsync<PostResult, UnauthenticatedError | UnexpectedError>,

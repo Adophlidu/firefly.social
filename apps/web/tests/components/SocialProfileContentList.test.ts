@@ -6,9 +6,9 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { SocialProfileContentList } from '@/components/Profile/SocialProfileContentList.js';
-import type { ProfileFeedInitialData } from '@/providers/firefly/metadata/getProfilePageData.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { SocialProfileContentList } from '#/components/Profile/SocialProfileContentList.js';
+import type { ProfileFeedInitialData } from '#/providers/firefly/metadata/getProfilePageData.js';
 
 // FeedList drives a useSuspenseInfiniteQuery + provider chain. Stub it to a marker so the
 // test observes routing without booting react-query.

@@ -1,11 +1,11 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getPostPublishInfoFromFirefly(source: SocialSource, postIds: string[]) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/ff_post/from_firefly');

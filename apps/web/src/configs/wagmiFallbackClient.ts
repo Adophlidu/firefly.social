@@ -2,7 +2,7 @@
 
 import { createConfig, http, type Transport } from 'wagmi';
 
-import { wagmiChains, wagmiTransportUrls } from '@/configs/wagmiChains.js';
+import { wagmiChains, wagmiTransportUrls } from '#/configs/wagmiChains.js';
 
 const transports: Record<number, Transport> = Object.fromEntries(
     wagmiChains.map((chain) => [chain.id, http(wagmiTransportUrls[chain.id])]),

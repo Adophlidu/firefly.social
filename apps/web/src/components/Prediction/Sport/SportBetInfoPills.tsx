@@ -5,9 +5,9 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { abbreviateOutcomeLabel } from '@/helpers/prediction/sportScoreUtils.js';
-import type { BetsActivity, SportActivityTeam } from '@/providers/types/Firefly.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { abbreviateOutcomeLabel } from '#/helpers/prediction/sportScoreUtils.js';
+import type { BetsActivity, SportActivityTeam } from '#/providers/types/Firefly.js';
 
 const HOME_FALLBACK_COLOR = '#3DC233';
 const AWAY_FALLBACK_COLOR = '#FF3545';

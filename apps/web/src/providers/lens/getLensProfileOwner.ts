@@ -2,11 +2,11 @@ import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { fetchAccount } from '@lens-protocol/client/actions';
 import type { Address } from 'viem';
 
-import { memoizePromise } from '@/helpers/memoizePromise.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { lensClientHolder } from '@/providers/lens/LensClientHolder.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { memoizePromise } from '#/helpers/memoizePromise.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const fetchAccountOwner = memoizePromise(
     async (address: string) => {

@@ -1,4 +1,4 @@
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 /**
  * Resolves once the Firefly (Privy) wallet is authorized. Lives in helpers (not

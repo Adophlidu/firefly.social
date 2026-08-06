@@ -5,8 +5,8 @@ import {
     type PolymarketEventListData,
     type PolymarketMarketData,
     PolymarketUmaResolutionStatus,
-} from '@/providers/types/Firefly.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI } from '@/types/prediction.js';
+} from '#/providers/types/Firefly.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
 
 export function formatPolymarketMarketToBetsMarket(market: PolymarketMarketData): BetsMarketDataForUI {
     const outcomeLabels = parseJson<string[]>(market.outcomes) ?? [];

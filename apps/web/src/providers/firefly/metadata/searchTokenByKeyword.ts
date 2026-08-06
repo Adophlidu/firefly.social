@@ -1,7 +1,7 @@
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import type { CoinGeckoToken } from '@dimensiondev/workers-token';
 
-import { searchToken } from '@/providers/firefly/worker/searchToken.js';
+import { searchToken } from '#/providers/firefly/worker/searchToken.js';
 
 export async function searchTokenByKeyword(
     keyword: string,

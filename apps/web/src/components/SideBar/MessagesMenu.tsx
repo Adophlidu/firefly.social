@@ -7,10 +7,10 @@ import { plural } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { formatDmUnreadCount } from '@/components/SideBar/formatDmUnreadCount.js';
-import { useAuthenticatedDmAccount, useDmCounters } from '@/hooks/useDmSession.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { formatDmUnreadCount } from '#/components/SideBar/formatDmUnreadCount.js';
+import { useAuthenticatedDmAccount, useDmCounters } from '#/hooks/useDmSession.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface MessagesMenuProps {
     isSelected: boolean;

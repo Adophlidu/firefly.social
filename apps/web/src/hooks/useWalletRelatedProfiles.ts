@@ -2,7 +2,7 @@ import { Source } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 
-import { getAllPlatformProfileByIdentity } from '@/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
+import { getAllPlatformProfileByIdentity } from '#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
 
 /**
  * get wallet related Firefly profiles

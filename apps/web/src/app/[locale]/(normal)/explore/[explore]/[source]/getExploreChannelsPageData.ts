@@ -5,9 +5,9 @@ import { cache } from 'react';
 import {
     buildExploreChannelsInitialData,
     type ExploreChannelsInitialData,
-} from '@/helpers/buildExploreChannelsInitialData.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceFromUrl } from '@/helpers/resolveSource.js';
+} from '#/helpers/buildExploreChannelsInitialData.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 
 export const getExploreChannelsPageData = cache(
     async (source: string): Promise<ExploreChannelsInitialData | undefined> => {

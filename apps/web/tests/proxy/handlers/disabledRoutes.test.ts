@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server.js';
 import { describe, expect, test } from 'vitest';
 
-import { handleDisabledRoutes } from '@/proxy/handlers/disabledRoutes.js';
+import { handleDisabledRoutes } from '#/proxy/handlers/disabledRoutes.js';
 
 describe('disabled routes handler', () => {
     test.each([

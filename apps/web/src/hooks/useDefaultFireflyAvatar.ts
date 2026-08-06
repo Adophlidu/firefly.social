@@ -1,4 +1,4 @@
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 
 export function useDefaultFireflyAvatar() {
     const isDarkMode = useIsDarkMode();

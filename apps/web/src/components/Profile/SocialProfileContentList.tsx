@@ -5,17 +5,17 @@ import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { memo, type ReactNode, useContext } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { ChannelList } from '@/components/Profile/ChannelList.js';
-import { CollectedList } from '@/components/Profile/CollectedList.js';
-import { FeedList } from '@/components/Profile/FeedList.js';
-import { LikedFeedList } from '@/components/Profile/LikedFeedList.js';
-import { MediaList } from '@/components/Profile/MediaList.js';
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { RepliesList } from '@/components/Profile/RepliesList.js';
-import { TrumpTruthSocialPosts } from '@/components/TrumpTruthSocial/TrumpTruthSocialPosts.js';
-import { useAsyncStatus } from '@/hooks/useAsyncStatus.js';
+import { Loading } from '#/components/Loading.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { ChannelList } from '#/components/Profile/ChannelList.js';
+import { CollectedList } from '#/components/Profile/CollectedList.js';
+import { FeedList } from '#/components/Profile/FeedList.js';
+import { LikedFeedList } from '#/components/Profile/LikedFeedList.js';
+import { MediaList } from '#/components/Profile/MediaList.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { RepliesList } from '#/components/Profile/RepliesList.js';
+import { TrumpTruthSocialPosts } from '#/components/TrumpTruthSocial/TrumpTruthSocialPosts.js';
+import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 
 export const SocialProfileContentList = memo(function SocialProfileContentList({
     type,

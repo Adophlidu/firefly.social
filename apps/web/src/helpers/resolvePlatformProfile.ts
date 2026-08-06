@@ -1,6 +1,6 @@
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { PlatformType } from '@/providers/types/FireflyRedPacket.js';
+import { PlatformType } from '#/providers/types/FireflyRedPacket.js';
 
 export function resolvePlatformProfileUrl(platform: PlatformType, handle: string) {
     switch (platform) {

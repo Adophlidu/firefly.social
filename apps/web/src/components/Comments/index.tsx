@@ -9,14 +9,14 @@ import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
-import { CommentsFooter, type CommentsFooterProps } from '@/components/Comments/CommentsFooter.js';
-import { HideComments } from '@/components/HideComments.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { OrbPostBodyFooter } from '@/components/Posts/OrbPostBodyFooter.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { resolveProviderOptions, resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { enrichPostWithFireflyArticle } from '@/services/getPostById.js';
+import { CommentsFooter, type CommentsFooterProps } from '#/components/Comments/CommentsFooter.js';
+import { HideComments } from '#/components/HideComments.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { enrichPostWithFireflyArticle } from '#/services/getPostById.js';
 
 interface CommentListProps {
     postId: string;

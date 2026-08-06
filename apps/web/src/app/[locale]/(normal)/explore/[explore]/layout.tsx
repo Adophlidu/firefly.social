@@ -2,8 +2,8 @@ import { ExploreType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { msg } from '@lingui/core/macro';
 
-import { createPageTitleSSR } from '@/helpers/createPageTitle.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export function generateStaticParams() {
     return Object.values(ExploreType).map((explore) => ({ explore }));

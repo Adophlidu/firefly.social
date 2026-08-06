@@ -3,11 +3,11 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 import { polygon } from 'viem/chains';
 
-import { getFollowingSwapTimeline } from '@/providers/firefly/endpoint/getFollowingSwapTimeline.js';
-import { getSwapTimelineByAddress } from '@/providers/firefly/endpoint/getSwapTimelineByAddress.js';
-import { getFollowingPerpsTimeline } from '@/providers/firefly/perps/getFollowingPerpsTimeline.js';
-import { getPerpsTimelineByAddress } from '@/providers/firefly/perps/getPerpsTimelineByAddress.js';
-import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '@/providers/types/Firefly.js';
+import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';
+import { getSwapTimelineByAddress } from '#/providers/firefly/endpoint/getSwapTimelineByAddress.js';
+import { getFollowingPerpsTimeline } from '#/providers/firefly/perps/getFollowingPerpsTimeline.js';
+import { getPerpsTimelineByAddress } from '#/providers/firefly/perps/getPerpsTimelineByAddress.js';
+import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '#/providers/types/Firefly.js';
 
 function createTransactionsFetcher(
     fetchSwaps: (indicator: PageIndicator, chainId?: number) => Promise<Pageable<SwapActivity, PageIndicator>>,

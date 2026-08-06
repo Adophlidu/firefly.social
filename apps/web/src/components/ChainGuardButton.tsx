@@ -7,10 +7,10 @@ import { memo, type MouseEvent } from 'react';
 import { useAsyncFn } from 'react-use';
 import { switchChain } from 'wagmi/actions';
 
-import { ActionButton, type ActionButtonProps } from '@/components/ActionButton.js';
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { useAccountByNetwork } from '@/hooks/useAccountByNetwork.js';
+import { ActionButton, type ActionButtonProps } from '#/components/ActionButton.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { useAccountByNetwork } from '#/hooks/useAccountByNetwork.js';
 
 interface ChainGuardButtonProps extends ActionButtonProps {
     targetChainId?: number;

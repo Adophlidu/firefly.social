@@ -8,14 +8,14 @@ import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 import stripMarkdown from 'strip-markdown';
 
-import { Code } from '@/components/Code.js';
-import { MarkupLink } from '@/components/Markup/MarkupLink/index.js';
-import type { MarkupLinkProps } from '@/components/Markup/MarkupLink/type.js';
-import { ImageAsset, type ImageAssetProps } from '@/components/Posts/ImageAsset.js';
-import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, URL_REGEX } from '@/constants/regexp.js';
-import { openPreviewMediaModal } from '@/controllers/openPreviewMediaModal.js';
-import { trimify } from '@/helpers/trimify.js';
-import type { Pluggable } from '@/types/utility.js';
+import { Code } from '#/components/Code.js';
+import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
+import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
+import { ImageAsset, type ImageAssetProps } from '#/components/Posts/ImageAsset.js';
+import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, URL_REGEX } from '#/constants/regexp.js';
+import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
+import { trimify } from '#/helpers/trimify.js';
+import type { Pluggable } from '#/types/utility.js';
 
 const PLUGINS: Pluggable[] = [
     [stripMarkdown, { keep: ['strong', 'emphasis', 'inlineCode', 'image'] }],

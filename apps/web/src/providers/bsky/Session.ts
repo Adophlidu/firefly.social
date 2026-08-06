@@ -2,9 +2,9 @@ import type { AtpSessionData } from '@atproto/api';
 import { SessionType } from '@dimensiondev/enums';
 import { NotAllowedError } from '@dimensiondev/utils';
 
-import { encodeAsciiPayload } from '@/helpers/encodeSessionPayload.js';
-import { BaseSession } from '@/providers/base/Session.js';
-import type { Session } from '@/providers/types/Session.js';
+import { encodeAsciiPayload } from '#/helpers/encodeSessionPayload.js';
+import { BaseSession } from '#/providers/base/Session.js';
+import type { Session } from '#/providers/types/Session.js';
 
 const BSKY_SESSION_PLACEHOLDER = '[BSKY_SESSION_PLACEHOLDER]';
 

@@ -1,10 +1,10 @@
 import { post } from '@lens-protocol/client/actions';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { fireflyLensSessionClientHolder } from '@/providers/firefly-lens/LensSessionClientHolder.js';
-import { ensurePostToLensResult } from '@/providers/lens/ensurePostToLensResult.js';
-import { formatLensPostRules } from '@/providers/lens/formatLensPostRules.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { fireflyLensSessionClientHolder } from '#/providers/firefly-lens/LensSessionClientHolder.js';
+import { ensurePostToLensResult } from '#/providers/lens/ensurePostToLensResult.js';
+import { formatLensPostRules } from '#/providers/lens/formatLensPostRules.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /** Mirrors `publishLensPost.ts` — publishes via the Firefly Social Account's own session client. */
 export async function publishFireflyLensPost(draftPost: Post): Promise<{ postId: string }> {

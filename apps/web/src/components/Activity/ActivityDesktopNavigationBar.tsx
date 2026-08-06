@@ -4,8 +4,8 @@ import ComeBack from '@dimensiondev/assets/comeback.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import type { PropsWithChildren } from 'react';
 
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { useComeBack } from '@/hooks/useComeback.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { useComeBack } from '#/hooks/useComeback.js';
 
 export function ActivityDesktopNavigationBar({ children }: PropsWithChildren) {
     const comeback = useComeBack(PageRoute.Events);

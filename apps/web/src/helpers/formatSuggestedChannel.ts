@@ -1,7 +1,7 @@
 import type { SuggestedChannel } from '@dimensiondev/workers-ui';
 
-import { resolveChannelUrl } from '@/helpers/resolveChannelUrl.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export function formatSuggestedChannel(channel: SuggestedChannel): Channel {
     return {

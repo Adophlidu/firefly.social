@@ -8,17 +8,17 @@ import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo } from 'react';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { Link } from '@/components/Link.js';
-import { ThreadBody } from '@/components/Posts/ThreadBody.js';
-import { ThreadBodyWithQuery } from '@/components/Posts/ThreadBodyWithQuery.js';
-import { usePathname } from '@/esm/navigation.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { isSamePost } from '@/helpers/isSamePost.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { Link } from '#/components/Link.js';
+import { ThreadBody } from '#/components/Posts/ThreadBody.js';
+import { ThreadBodyWithQuery } from '#/components/Posts/ThreadBodyWithQuery.js';
+import { usePathname } from '#/esm/navigation.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { isSamePost } from '#/helpers/isSamePost.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface FeedActionType {
     post: Post;

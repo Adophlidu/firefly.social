@@ -1,5 +1,5 @@
-import { EventsList } from '@/app/[locale]/(event)/events/EventsList.js';
-import { getEventsListPageData } from '@/app/[locale]/(event)/events/getEventsListPageData.js';
+import { EventsList } from '#/app/[locale]/(event)/events/EventsList.js';
+import { getEventsListPageData } from '#/app/[locale]/(event)/events/getEventsListPageData.js';
 
 export const revalidate = 60;
 

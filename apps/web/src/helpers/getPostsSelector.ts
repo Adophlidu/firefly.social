@@ -3,8 +3,8 @@ import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 
-import { mergeThreadPosts } from '@/helpers/mergeThreadPosts.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { mergeThreadPosts } from '#/helpers/mergeThreadPosts.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function getPostsSelector(source: SocialSource) {
     return (data: InfiniteData<Pageable<Post, PageIndicator | undefined> | undefined, string>) => {

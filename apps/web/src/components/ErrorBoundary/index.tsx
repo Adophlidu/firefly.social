@@ -3,8 +3,8 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { Component, type ErrorInfo } from 'react';
 
-import { type CrashProps, CrashUI, type ErrorBoundaryError } from '@/components/ErrorBoundary/Crash.js';
-import { FireflyUnauthorizedError } from '@/constants/error.js';
+import { type CrashProps, CrashUI, type ErrorBoundaryError } from '#/components/ErrorBoundary/Crash.js';
+import { FireflyUnauthorizedError } from '#/constants/error.js';
 
 interface ErrorBoundaryProps extends Partial<CrashProps> {
     /** Disable automatic error reporting */

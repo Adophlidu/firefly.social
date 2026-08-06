@@ -1,8 +1,8 @@
 import { FOLLOWING_SOURCES } from '@dimensiondev/constants/computed';
 import { type FollowingSource, PageRoute } from '@dimensiondev/enums';
 
-import { matchPath } from '@/helpers/matchPath.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
+import { matchPath } from '#/helpers/matchPath.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 
 export function parseFollowingPageUrl(pathname: string) {
     const matched = matchPath(PageRoute.Following, pathname, true);

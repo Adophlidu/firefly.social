@@ -4,7 +4,7 @@ import { useId, useMemo } from 'react';
 import { useWindowSize } from 'react-use';
 import { Virtuoso, type VirtuosoHandle, type VirtuosoProps } from 'react-virtuoso';
 
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 export interface VirtualListProps<ItemData = unknown, Context = unknown> extends VirtuosoProps<ItemData, Context> {
     listKey?: string;

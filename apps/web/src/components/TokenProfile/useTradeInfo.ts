@@ -6,9 +6,9 @@ import { useMemo } from 'react';
 import { zeroAddress } from 'viem';
 import { arbitrum, avalanche, bsc, fantom, mainnet, polygon, scroll } from 'viem/chains';
 
-import { useOkxSupportedChains } from '@/components/TokenProfile/useOkxSupportedChains.js';
-import { useCoinTrending } from '@/hooks/useCoinTrending.js';
-import type { CoinGeckoToken } from '@/providers/types/CoinGecko.js';
+import { useOkxSupportedChains } from '#/components/TokenProfile/useOkxSupportedChains.js';
+import { useCoinTrending } from '#/hooks/useCoinTrending.js';
+import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 function getChainIdByCoinId(coinId: string) {
     const CoinIdToChainId: Record<string, number> = {

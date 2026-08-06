@@ -6,13 +6,13 @@ import { getConnection } from '@wagmi/core';
 import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { walletConnectIcon, walletConnectId, WalletId } from '@/constants/reown.js';
-import { fetchEnsName } from '@/hooks/useEnsName.js';
-import { logger } from '@/libs/Logger.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { walletConnectIcon, walletConnectId, WalletId } from '#/constants/reown.js';
+import { fetchEnsName } from '#/hooks/useEnsName.js';
+import { logger } from '#/libs/Logger.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export const frameSwapToken = async function frameSwapToken(options) {
     const buyToken = options.buyToken ? parseCAIP19(options.buyToken) : undefined;
@@ -35,7 +35,7 @@ export const frameSwapToken = async function frameSwapToken(options) {
     // the feed chunks that render frames and snaps.
     const [{ wagmiConfig }, { SolanaNetwork }] = await Promise.all([
         loadWagmiClient(),
-        import('@/providers/solana/Network.js'),
+        import('#/providers/solana/Network.js'),
     ]);
     const evmAccount = getConnection(wagmiConfig);
     const evmEnsName = evmAccount.address

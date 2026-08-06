@@ -10,20 +10,20 @@ import { useMutation } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { ClickableArea, type ClickableAreaProps } from '@/components/ClickableArea.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { Link } from '@/esm/Link.js';
-import { enqueueErrorMessage, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveTokenBookmarkId } from '@/helpers/resolveTokenBookmarkId.js';
-import { useHasBookmarked } from '@/hooks/useHasBookmarked.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { fireflyBookmarkProvider } from '@/providers/firefly/Bookmark.js';
+import { ClickableArea, type ClickableAreaProps } from '#/components/ClickableArea.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { Link } from '#/esm/Link.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveTokenBookmarkId } from '#/helpers/resolveTokenBookmarkId.js';
+import { useHasBookmarked } from '#/hooks/useHasBookmarked.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { fireflyBookmarkProvider } from '#/providers/firefly/Bookmark.js';
 import {
     captureBookmarkTokenViewEvent,
     captureTokenBookmarkClickEvent,
-} from '@/providers/telemetry/captureTokenEvent.js';
-import type { BookmarkTokenOptions } from '@/providers/types/Bookmark.js';
+} from '#/providers/telemetry/captureTokenEvent.js';
+import type { BookmarkTokenOptions } from '#/providers/types/Bookmark.js';
 
 interface Props extends ClickableAreaProps, BookmarkTokenOptions {
     bookmarked?: boolean;

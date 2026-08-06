@@ -6,20 +6,20 @@ import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
 import { forwardRef, memo } from 'react';
 
-import { PostActions } from '@/components/Actions/PostActions.js';
-import { PostActionsWithGrid } from '@/components/Actions/PostActionsWithGrid.js';
-import { PostStatistics } from '@/components/Actions/PostStatistics.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { FeedActionType } from '@/components/Posts/ActionType.js';
-import { PostBody } from '@/components/Posts/PostBody.js';
-import { PostHeader } from '@/components/Posts/PostHeader.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { usePathname, useRouter } from '@/esm/navigation.js';
-import { getPostUrl } from '@/helpers/getPostUrl.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { useIsProfileMuted } from '@/hooks/useIsProfileMuted.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { PostActions } from '#/components/Actions/PostActions.js';
+import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';
+import { PostStatistics } from '#/components/Actions/PostStatistics.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { FeedActionType } from '#/components/Posts/ActionType.js';
+import { PostBody } from '#/components/Posts/PostBody.js';
+import { PostHeader } from '#/components/Posts/PostHeader.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { usePathname, useRouter } from '#/esm/navigation.js';
+import { getPostUrl } from '#/helpers/getPostUrl.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface ThreadBodyProps {
     post: Post;

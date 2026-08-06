@@ -6,11 +6,11 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils';
 
-import { DISCOVER_AT_URI } from '@/constants/bsky.js';
-import { formatBskyFeedPost } from '@/providers/bsky/formatBskyFeedPost.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { DISCOVER_AT_URI } from '#/constants/bsky.js';
+import { formatBskyFeedPost } from '#/providers/bsky/formatBskyFeedPost.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function discoverBskyPosts(
     indicator?: PageIndicator,

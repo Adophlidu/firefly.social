@@ -6,8 +6,8 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { useDmInteractiveAction } from '@/hooks/useDirectMessages.js';
-import type { PendingDmTip } from '@/providers/orb/chat/types.js';
+import { useDmInteractiveAction } from '#/hooks/useDirectMessages.js';
+import type { PendingDmTip } from '#/providers/orb/chat/types.js';
 
 interface TipMessageProps {
     account: string;

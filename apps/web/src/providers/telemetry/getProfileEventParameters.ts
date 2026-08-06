@@ -2,15 +2,15 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 import type {
     BskyEventParameters,
     FarcasterEventParameters,
     LensEventParameters,
     TwitterEventParameters,
-} from '@/providers/types/Telemetry.js';
+} from '#/providers/types/Telemetry.js';
 
 export function getSelfProfileEventParameters(source: SocialSource) {
     const selfProfile = getCurrentProfileFromStorage(source);

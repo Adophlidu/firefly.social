@@ -5,12 +5,12 @@ import { delay, runInSafeAsync } from '@dimensiondev/utils';
 import { InvariantError } from '@lens-protocol/client';
 import { refresh } from '@lens-protocol/client/actions';
 
-import { SessionExpiredError } from '@/constants/error.js';
-import { FAKE_REFRESH_TOKEN } from '@/constants/lens.js';
-import { autoLoginWithPrivy } from '@/providers/lens/autoLoginWithPrivy.js';
-import { createLensPublicClient } from '@/providers/lens/createLensPublicClient.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { LensSession } from '@/providers/lens/Session.js';
+import { SessionExpiredError } from '#/constants/error.js';
+import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
+import { autoLoginWithPrivy } from '#/providers/lens/autoLoginWithPrivy.js';
+import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { LensSession } from '#/providers/lens/Session.js';
 
 const MAX_RETRIES = 5;
 

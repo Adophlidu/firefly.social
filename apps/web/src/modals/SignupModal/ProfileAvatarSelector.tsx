@@ -4,8 +4,8 @@ import { first } from 'lodash-es';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { EditProfileAvatar } from '@/components/EditProfile/EditProfileAvatar.js';
-import { openAndWaitForCloseImageEditorModal } from '@/controllers/openImageEditorModal.js';
+import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
+import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
 
 interface Props {
     disabled?: boolean;

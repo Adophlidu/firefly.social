@@ -3,15 +3,15 @@
 import type { Locale } from '@dimensiondev/enums';
 import { memo, useMemo } from 'react';
 
-import { PredictionBaseInfoTabContent } from '@/components/Prediction/PredictionBaseInfoTabContent.js';
-import { PredictionBaseInfoTabs } from '@/components/Prediction/PredictionBaseInfoTabs.js';
-import { PredictionContextProvider } from '@/components/Prediction/PredictionContext.js';
-import { PredictionMarketsAccountTab } from '@/components/Prediction/PredictionMarketsAccountTab/index.js';
-import { SportMarketsSection } from '@/components/Prediction/Sport/SportMarketsSection.js';
-import { SportPriceChart } from '@/components/Prediction/Sport/SportPriceChart.js';
-import { SportTeamDataDisplay } from '@/components/Prediction/Sport/SportTeamDataDisplay.js';
-import { useLiveSportEventDetail } from '@/hooks/prediction/useLiveSportEventDetail.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { PredictionBaseInfoTabContent } from '#/components/Prediction/PredictionBaseInfoTabContent.js';
+import { PredictionBaseInfoTabs } from '#/components/Prediction/PredictionBaseInfoTabs.js';
+import { PredictionContextProvider } from '#/components/Prediction/PredictionContext.js';
+import { PredictionMarketsAccountTab } from '#/components/Prediction/PredictionMarketsAccountTab/index.js';
+import { SportMarketsSection } from '#/components/Prediction/Sport/SportMarketsSection.js';
+import { SportPriceChart } from '#/components/Prediction/Sport/SportPriceChart.js';
+import { SportTeamDataDisplay } from '#/components/Prediction/Sport/SportTeamDataDisplay.js';
+import { useLiveSportEventDetail } from '#/hooks/prediction/useLiveSportEventDetail.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface SportEventDetailContentProps {
     event: BetsEventDataForUI;

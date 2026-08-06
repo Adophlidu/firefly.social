@@ -1,7 +1,7 @@
 import { type Group, GroupRuleUnsatisfiedReason, type LoggedInGroupOperations } from '@lens-protocol/client';
 
-import type { OrbClubConfig, OrbClubOperations } from '@/providers/orb/type.js';
-import type { Channel, ChannelMembershipStatus } from '@/providers/types/SocialMedia.js';
+import type { OrbClubConfig, OrbClubOperations } from '#/providers/orb/type.js';
+import type { Channel, ChannelMembershipStatus } from '#/providers/types/SocialMedia.js';
 
 export function resolveOrbClubMembershipStatus(
     operations?: OrbClubOperations,

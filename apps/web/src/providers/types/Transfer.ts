@@ -1,7 +1,7 @@
 import type { NetworkType } from '@dimensiondev/enums';
 import type { BigNumber } from 'bignumber.js';
 
-import type { Token as DebankToken } from '@/providers/types/Debank.js';
+import type { Token as DebankToken } from '#/providers/types/Debank.js';
 
 export type Token<ChainIdLike = number, AddressLike = string> = DebankToken<AddressLike> & {
     chainId: ChainIdLike;

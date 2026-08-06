@@ -1,8 +1,8 @@
 import { snapshotWorker } from '@dimensiondev/workers-client';
 
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import type { SnapshotProposal } from '@/providers/snapshot/type.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import type { SnapshotProposal } from '#/providers/snapshot/type.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 export async function getProposals(ids: string[]) {
     if (!ids.length) return [];

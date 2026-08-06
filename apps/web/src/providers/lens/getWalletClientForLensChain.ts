@@ -1,8 +1,8 @@
 import type { Account, Chain, Transport, WalletClient } from 'viem';
 import { lens } from 'viem/chains';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { getWalletClientRequired, type OpenProps } from '@/helpers/getWalletClientRequired.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { getWalletClientRequired, type OpenProps } from '#/helpers/getWalletClientRequired.js';
 
 export async function getWalletClientForLensChain(openProps?: OpenProps) {
     // Lazy so wagmiClient (new WagmiAdapter → wagmi + AppKit adapter) stays out of

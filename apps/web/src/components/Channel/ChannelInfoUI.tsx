@@ -6,15 +6,15 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ChannelFollowerCount } from '@/components/Channel/ChannelFollowerCount.js';
-import { ChannelInfoAction } from '@/components/Channel/ChannelInfoAction.js';
-import { ChannelInfoBio } from '@/components/Channel/ChannelInfoBio.js';
-import { Link } from '@/components/Link.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { getChannelUrl } from '@/helpers/getChannelUrl.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ChannelFollowerCount } from '#/components/Channel/ChannelFollowerCount.js';
+import { ChannelInfoAction } from '#/components/Channel/ChannelInfoAction.js';
+import { ChannelInfoBio } from '#/components/Channel/ChannelInfoBio.js';
+import { Link } from '#/components/Link.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { getChannelUrl } from '#/helpers/getChannelUrl.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     channel: Channel;

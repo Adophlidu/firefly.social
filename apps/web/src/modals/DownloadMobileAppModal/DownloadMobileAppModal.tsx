@@ -1,10 +1,10 @@
 import { Trans } from '@lingui/react/macro';
 
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import { DownloadMobileAppContent } from '@/modals/DownloadMobileAppModal/DownloadMobileAppContent.js';
-import type { DownloadMobileAppModalRefType } from '@/modals/DownloadMobileAppModal/refs.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import { DownloadMobileAppContent } from '#/modals/DownloadMobileAppModal/DownloadMobileAppContent.js';
+import type { DownloadMobileAppModalRefType } from '#/modals/DownloadMobileAppModal/refs.js';
 
 interface Props {
     ref: React.Ref<DownloadMobileAppModalRefType>;

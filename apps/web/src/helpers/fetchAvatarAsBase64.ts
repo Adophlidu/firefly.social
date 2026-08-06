@@ -1,8 +1,8 @@
 import { Transformer } from '@napi-rs/image';
 import { compact } from 'lodash-es';
 
-import { fetch } from '@/helpers/fetch.js';
-import { logger } from '@/libs/Logger.js';
+import { fetch } from '#/helpers/fetch.js';
+import { logger } from '#/libs/Logger.js';
 
 function isActuallyPng(buffer: Buffer): boolean {
     // PNG magic bytes: 89 50 4E 47 0D 0A 1A 0A

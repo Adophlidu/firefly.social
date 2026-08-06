@@ -1,5 +1,5 @@
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 /**
  * Frontend-defined 2nd/3rd-level tab tree for the Crypto primary category.

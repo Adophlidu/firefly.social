@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getProfilePageData } from '@/providers/firefly/metadata/getProfilePageData.js';
+import { getProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
 
 const {
     getAllRelatedProfilesWithDefault,
@@ -77,7 +77,7 @@ describe('getProfilePageData', () => {
 
     it('flags accountSuspended and skips the feed when the handle lookup suspends', async () => {
         getAllRelatedProfilesWithDefault.mockResolvedValue(EMPTY_RELATED);
-        const { AccountSuspendedError } = await import('@/constants/error.js');
+        const { AccountSuspendedError } = await import('#/constants/error.js');
         getSocialProfileByHandlePageData.mockRejectedValue(new AccountSuspendedError('banned-fc', Source.Farcaster));
 
         const result = await getProfilePageData(Source.Farcaster, 'banned-fc');

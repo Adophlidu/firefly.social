@@ -5,12 +5,12 @@ import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
 import { Fragment, memo, type PropsWithChildren } from 'react';
 
-import { EventResult } from '@/components/Prediction/PredictionSeries/EventResult.js';
-import { EventTime } from '@/components/Prediction/PredictionSeries/EventTime.js';
-import { Link } from '@/esm/Link.js';
-import { resolvePredictionEventUrl } from '@/helpers/resolvePredictionEventUrl.js';
-import { capturePolymarketEventCryptoRecurrenceClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { EventResult } from '#/components/Prediction/PredictionSeries/EventResult.js';
+import { EventTime } from '#/components/Prediction/PredictionSeries/EventTime.js';
+import { Link } from '#/esm/Link.js';
+import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
+import { capturePolymarketEventCryptoRecurrenceClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);

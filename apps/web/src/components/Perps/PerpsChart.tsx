@@ -22,14 +22,14 @@ import { t } from '@lingui/core/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
-import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
-import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '@/components/Perps/perpsKlineTheme.js';
-import styles from '@/components/Perps/PerpsResponsive.module.css';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useMounted } from '@/hooks/useMounted.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
+import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
+import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useMounted } from '#/hooks/useMounted.js';
 
 interface Props {
     coin: string;

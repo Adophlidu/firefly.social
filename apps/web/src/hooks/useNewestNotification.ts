@@ -3,10 +3,10 @@ import type { NotificationSourceType } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { getIsActivated } from '@/services/listenNotifications.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { getIsActivated } from '#/services/listenNotifications.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export function useNewestNotification() {
     const currentProfiles = useCurrentProfilesAll();

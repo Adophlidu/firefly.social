@@ -2,15 +2,15 @@ import { ExtraLikeType, Source, TxReactionType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { PageData } from '@/decorators/types.js';
-import { patchPredictionActivityData } from '@/helpers/patchPredictionActivityData.js';
-import { patchTransactionsQuery } from '@/helpers/patchTransactionsQuery.js';
-import { updateTipsReactionStatus } from '@/helpers/updateTipsReactionStatus.js';
-import type { LikeTarget } from '@/hooks/useToggleLike.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { BetsActivity, PerpsActivity, SwapActivity } from '@/providers/types/Firefly.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { PageData } from '#/decorators/types.js';
+import { patchPredictionActivityData } from '#/helpers/patchPredictionActivityData.js';
+import { patchTransactionsQuery } from '#/helpers/patchTransactionsQuery.js';
+import { updateTipsReactionStatus } from '#/helpers/updateTipsReactionStatus.js';
+import type { LikeTarget } from '#/hooks/useToggleLike.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { BetsActivity, PerpsActivity, SwapActivity } from '#/providers/types/Firefly.js';
 
 function updateQueryForArticle(article: Article, isLiked: boolean) {
     queryClient.setQueryData<Article>(['article', article.id], (old) => {

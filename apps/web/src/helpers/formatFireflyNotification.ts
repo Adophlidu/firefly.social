@@ -2,13 +2,13 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NotificationType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { formatFarcasterPostFromFirefly } from '@/providers/farcaster/formatFarcasterPostFromFirefly.js';
-import { formatFarcasterProfileFromFirefly } from '@/providers/farcaster/formatFarcasterProfileFromFirefly.js';
+import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
+import { formatFarcasterProfileFromFirefly } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
 import {
     type Notification as FireflyNotification,
     NotificationType as FireflyNotificationType,
-} from '@/providers/types/Firefly.js';
-import type { Notification } from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/Firefly.js';
+import type { Notification } from '#/providers/types/SocialMedia.js';
 
 export function formatFireflyNotification(profileId: string, notification: FireflyNotification): Notification | null {
     const notificationId = `${profileId}_${notification.timestamp}_${notification.notificationType}`;

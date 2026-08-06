@@ -1,12 +1,12 @@
-import { formatPolymarketEventListData } from '@/helpers/formatPolymarketEventListData.js';
-import { resolveCryptoCoinLabelFromEventListData } from '@/helpers/prediction/category/cryptoCoinPatterns.js';
+import { formatPolymarketEventListData } from '#/helpers/formatPolymarketEventListData.js';
+import { resolveCryptoCoinLabelFromEventListData } from '#/helpers/prediction/category/cryptoCoinPatterns.js';
 import {
     isMarketDecided,
     selectPolymarketListMarketsForDisplay,
-} from '@/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
-import { resolveCryptoUpDownFromEvent } from '@/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
+import { resolveCryptoUpDownFromEvent } from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 export interface PredictionCryptoCellOutcome {
     label: string;

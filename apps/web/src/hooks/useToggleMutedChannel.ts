@@ -1,11 +1,11 @@
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { captureMuteEvent } from '@/providers/telemetry/captureMuteEvent.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { captureMuteEvent } from '#/providers/telemetry/captureMuteEvent.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 /**
  * Mute and unmute a channel

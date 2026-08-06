@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server.js';
 
-import { FEATURE_FLAGS } from '@/constants/featureFlags.js';
-import { stripLocalePathname } from '@/helpers/stripLocalePathname.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+import { stripLocalePathname } from '#/helpers/stripLocalePathname.js';
 
 export function handleDisabledRoutes(request: NextRequest) {
     const pathname = stripLocalePathname(request.nextUrl.pathname);

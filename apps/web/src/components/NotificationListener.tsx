@@ -3,12 +3,12 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { useEffect } from 'react';
 
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useNewestNotification } from '@/hooks/useNewestNotification.js';
-import { listenNotifications, stopListenNotifications } from '@/services/listenNotifications.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useNewestNotification } from '#/hooks/useNewestNotification.js';
+import { listenNotifications, stopListenNotifications } from '#/services/listenNotifications.js';
 
 export function NotificationListener() {
     const isSyncing = useAsyncStatusAll();

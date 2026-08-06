@@ -5,13 +5,13 @@
 // `useWalletStackStore.active` flips at boot for returning wallet users or on
 // the first wallet interaction). Kept out of the eager modal barrel so it never
 // loads on read-only first paint.
-import '@/configs/appkit.js';
+import '#/configs/appkit.js';
 
-import { AppKitSolanaStateBridge } from '@/components/AppKitSolanaStateBridge.js';
-import { MyWalletsModal } from '@/modals/MyWalletsModal/MyWalletsModal.js';
-import { MyWalletsModalRef } from '@/modals/MyWalletsModal/refs.js';
-import { WalletConnectModalRef } from '@/modals/WalletConnectModal/refs.js';
-import { WalletConnectModal } from '@/modals/WalletConnectModal/WalletConnectModal.js';
+import { AppKitSolanaStateBridge } from '#/components/AppKitSolanaStateBridge.js';
+import { MyWalletsModal } from '#/modals/MyWalletsModal/MyWalletsModal.js';
+import { MyWalletsModalRef } from '#/modals/MyWalletsModal/refs.js';
+import { WalletConnectModalRef } from '#/modals/WalletConnectModal/refs.js';
+import { WalletConnectModal } from '#/modals/WalletConnectModal/WalletConnectModal.js';
 
 /**
  * The always-available wallet modals that require the wagmi/AppKit context.

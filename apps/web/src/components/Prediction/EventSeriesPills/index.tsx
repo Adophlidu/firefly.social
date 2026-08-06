@@ -6,36 +6,36 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, use, useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { CurrentSeriesPills } from '@/components/Prediction/EventSeriesPills/CurrentSeriesPills.js';
-import { PastSeriesDropdown } from '@/components/Prediction/EventSeriesPills/PastSeriesDropdown.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { PredictionMarketBuyButtons } from '@/components/Prediction/PredictionMarketBuyButtons.js';
-import { EventsPopover } from '@/components/Prediction/PredictionSeries/EventsPopover.js';
-import { EventTime } from '@/components/Prediction/PredictionSeries/EventTime.js';
-import { ToggleChartTypeButtons } from '@/components/Prediction/PredictionSeries/ToggleChartTypeButtons.js';
-import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '@/constants/bets.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { CurrentSeriesPills } from '#/components/Prediction/EventSeriesPills/CurrentSeriesPills.js';
+import { PastSeriesDropdown } from '#/components/Prediction/EventSeriesPills/PastSeriesDropdown.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
+import { EventsPopover } from '#/components/Prediction/PredictionSeries/EventsPopover.js';
+import { EventTime } from '#/components/Prediction/PredictionSeries/EventTime.js';
+import { ToggleChartTypeButtons } from '#/components/Prediction/PredictionSeries/ToggleChartTypeButtons.js';
+import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
 import {
     filterAndSortOpenEvents,
     filterAndSortPastEvents,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/filterAndSortSeriesEvents.js';
-import { formatSeriesEventTime } from '@/helpers/prediction/polymarket/eventSeriesPills/formatSeriesPillTime.js';
-import { isPolymarketUpDownSlug } from '@/helpers/prediction/polymarket/eventSeriesPills/resolvePastMarketVariant.js';
-import { selectCurrentPills } from '@/helpers/prediction/polymarket/eventSeriesPills/selectCurrentPills.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/filterAndSortSeriesEvents.js';
+import { formatSeriesEventTime } from '#/helpers/prediction/polymarket/eventSeriesPills/formatSeriesPillTime.js';
+import { isPolymarketUpDownSlug } from '#/helpers/prediction/polymarket/eventSeriesPills/resolvePastMarketVariant.js';
+import { selectCurrentPills } from '#/helpers/prediction/polymarket/eventSeriesPills/selectCurrentPills.js';
 import {
     selectLiveSlugSet,
     shouldShowLiveOnPill,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/selectLiveSlugs.js';
-import { selectMoreEvents } from '@/helpers/prediction/polymarket/eventSeriesPills/selectMoreEvents.js';
-import { toSeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
-import type { PastOutcome } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import { usePolymarketPastResults } from '@/hooks/prediction/usePolymarketPastResults.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/selectLiveSlugs.js';
+import { selectMoreEvents } from '#/helpers/prediction/polymarket/eventSeriesPills/selectMoreEvents.js';
+import { toSeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
+import type { PastOutcome } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { usePolymarketPastResults } from '#/hooks/prediction/usePolymarketPastResults.js';
 import {
     usePolymarketSeriesEventsOpen,
     usePolymarketSeriesEventsPast,
-} from '@/hooks/prediction/usePolymarketSeriesEvents.js';
-import { useServerNow } from '@/hooks/prediction/useServerNow.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/hooks/prediction/usePolymarketSeriesEvents.js';
+import { useServerNow } from '#/hooks/prediction/useServerNow.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 export interface EventSeriesPillsProps {
     currentEvent: BetsEventDataForUI;

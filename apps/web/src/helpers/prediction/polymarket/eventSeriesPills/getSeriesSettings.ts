@@ -2,8 +2,8 @@ import {
     ALLOWED_PREFIXES,
     DAILY_UP_OR_DOWN_EXTRA_PREFIXES,
     HOURLY_UP_OR_DOWN_PREFIXES,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/allowedPrefixes.js';
-import type { SeriesSettings } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/allowedPrefixes.js';
+import type { SeriesSettings } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 /** Polymarket `getSeriesSettings` / `ev()` (module 162923). */
 export function getSeriesSettings(slug = ''): SeriesSettings {

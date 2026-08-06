@@ -15,13 +15,13 @@ import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markd
 import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 
-import { Code } from '@/components/Code.js';
-import { MarkupLink } from '@/components/Markup/MarkupLink/index.js';
-import { DisableItalicPlugin } from '@/components/Markup/plugins/DisableItalicPlugin.js';
-import { HashTagLink } from '@/components/Markup/plugins/HashTagLink.js';
-import { MergeAdjacentTextPlugin } from '@/components/Markup/plugins/MergeAdjacentTextPlugin.js';
-import { preserveListNumbers } from '@/components/Markup/plugins/preserveListNumber.js';
-import { UrlPlugin } from '@/components/Markup/plugins/UrlPlugin.js';
+import { Code } from '#/components/Code.js';
+import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
+import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
+import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
+import { MergeAdjacentTextPlugin } from '#/components/Markup/plugins/MergeAdjacentTextPlugin.js';
+import { preserveListNumbers } from '#/components/Markup/plugins/preserveListNumber.js';
+import { UrlPlugin } from '#/components/Markup/plugins/UrlPlugin.js';
 import {
     CHANNEL_REGEX,
     EMAIL_REGEX,
@@ -32,11 +32,11 @@ import {
     SPECIAL_TOKEN_SYMBOLS_REGEX,
     SYMBOL_REGEX,
     TCO_URL_REGEX,
-} from '@/constants/regexp.js';
-import { isChannelSupported } from '@/helpers/isChannelSupported.js';
-import { trimifyPost } from '@/helpers/trimify.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { Pluggable } from '@/types/utility.js';
+} from '#/constants/regexp.js';
+import { isChannelSupported } from '#/helpers/isChannelSupported.js';
+import { trimifyPost } from '#/helpers/trimify.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Pluggable } from '#/types/utility.js';
 
 export interface MarkupProps extends Omit<ReactMarkdownOptions, 'children'> {
     children?: ReactMarkdownOptions['children'] | null;

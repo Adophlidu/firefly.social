@@ -7,24 +7,24 @@ import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useMemo, useRef } from 'react';
 
-import { ActivitiesFilter } from '@/components/HomeTab/ActivitiesFilter.js';
-import { DiscoverFilter } from '@/components/HomeTab/DiscoverFilter.js';
-import { Link } from '@/components/Link.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { ChainFilter } from '@/components/Swap/ChainFilter.js';
-import { SolidTabs } from '@/components/Tabs/SolidTabs.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { parseDiscoverPageUrl } from '@/helpers/parseDiscoverPageUrl.js';
-import { parseFollowingPageUrl } from '@/helpers/parseFollowingPageUrl.js';
-import { resolveHomeUrl } from '@/helpers/resolveHomeUrl.js';
-import { resolveSourceUIName } from '@/helpers/resolveSourceName.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { ActivitiesFilterNamespace } from '@/store/useActivitiesFilterStore.js';
-import { useTransactionsStateStore } from '@/store/useTransactionsStore.js';
+import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
+import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
+import { Link } from '#/components/Link.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { ChainFilter } from '#/components/Swap/ChainFilter.js';
+import { SolidTabs } from '#/components/Tabs/SolidTabs.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
+import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
+import { resolveHomeUrl } from '#/helpers/resolveHomeUrl.js';
+import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
+import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 const types = {
     [HomeTab.Discover]: [Source.Posts, Source.Prediction, Source.Activities],

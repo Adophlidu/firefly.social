@@ -1,11 +1,11 @@
 import { uniq, uniqBy } from 'lodash-es';
 
-import { getClubLink } from '@/helpers/getCommunityLink.js';
-import { resolveCoinGeckoChainId } from '@/helpers/resolveCoinGeckoChainId.js';
-import { getCoinInfo } from '@/providers/coingecko/getCoinInfo.js';
-import { getSupportedPlatforms } from '@/providers/coingecko/getSupportedPlatforms.js';
-import { trendingModifiers } from '@/providers/coingecko/trendingModifiers.js';
-import { type Contract, type Runtime, type Trending, TrendingProvider } from '@/providers/types/Trending.js';
+import { getClubLink } from '#/helpers/getCommunityLink.js';
+import { resolveCoinGeckoChainId } from '#/helpers/resolveCoinGeckoChainId.js';
+import { getCoinInfo } from '#/providers/coingecko/getCoinInfo.js';
+import { getSupportedPlatforms } from '#/providers/coingecko/getSupportedPlatforms.js';
+import { trendingModifiers } from '#/providers/coingecko/trendingModifiers.js';
+import { type Contract, type Runtime, type Trending, TrendingProvider } from '#/providers/types/Trending.js';
 
 export async function getCoinTrending(coinId: string): Promise<Trending> {
     const info = await getCoinInfo(coinId);

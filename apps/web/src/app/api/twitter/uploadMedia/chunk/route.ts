@@ -2,13 +2,13 @@ import { TWITTER_UPLOAD_MEDIA_URL } from '@dimensiondev/constants/static';
 import { compose } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { createTwitterClientV2 } from '@/providers/twitter/createTwitterClientV2.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
-import { FinishUploadSchema } from '@/schemas/Media.js';
-import type { GetUploadStatusResponse } from '@/types/twitter.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
+import { FinishUploadSchema } from '#/schemas/Media.js';
+import type { GetUploadStatusResponse } from '#/types/twitter.js';
 
 // Finish upload
 export const POST = compose(

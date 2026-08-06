@@ -1,6 +1,6 @@
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
 
 interface Props {
     description?: React.ReactNode;

@@ -8,13 +8,13 @@ import { Trans } from '@lingui/react/macro';
 import { orderBy, uniq } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { SearchContentPanel } from '@/components/Search/SearchContentPanel.js';
-import { TokenItem } from '@/components/Tips/TokenItem.js';
-import type { Token } from '@/hooks/useCustomFungibleTokens.js';
-import { useEvmTokens } from '@/hooks/useEvmTokens.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { SearchContentPanel } from '#/components/Search/SearchContentPanel.js';
+import { TokenItem } from '#/components/Tips/TokenItem.js';
+import type { Token } from '#/hooks/useCustomFungibleTokens.js';
+import { useEvmTokens } from '#/hooks/useEvmTokens.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface SearchTokenPanelProps {
     address: string;

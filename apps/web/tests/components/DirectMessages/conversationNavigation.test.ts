@@ -6,8 +6,8 @@ import {
     resolveAdjacentConversationIndex,
     resolveConversationState,
     retainConversationForTab,
-} from '@/components/DirectMessages/conversationNavigation.js';
-import type { DirectMessageConversation } from '@/components/DirectMessages/types.js';
+} from '#/components/DirectMessages/conversationNavigation.js';
+import type { DirectMessageConversation } from '#/components/DirectMessages/types.js';
 
 function createConversation(
     id: string,

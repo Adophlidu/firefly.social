@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import { SnapshotChoice } from '@/components/Snapshot/SnapshotChoice.js';
+import { SnapshotChoice } from '#/components/Snapshot/SnapshotChoice.js';
 
 interface SnapshotSingleChoicesProps {
     choices: string[];

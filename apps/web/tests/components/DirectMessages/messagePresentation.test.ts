@@ -7,8 +7,8 @@ import {
     findLatestServerMessage,
     resolveMessageDateKind,
     shouldShowMessageDateDivider,
-} from '@/components/DirectMessages/messagePresentation.js';
-import type { DirectMessageItem } from '@/components/DirectMessages/types.js';
+} from '#/components/DirectMessages/messagePresentation.js';
+import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
 
 function message(id: string, createdAt: string, isSelf = false): DirectMessageItem {
     return { id, createdAt, isSelf, kind: 'text', content: id, timestamp: '10:00' };

@@ -3,8 +3,8 @@ import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { compact } from 'lodash-es';
 import { memo } from 'react';
 
-import { TokenSecurityTippy } from '@/components/TokenProfile/TokenSecurityTippy.js';
-import { type AddressSecurity, SecurityMessageLevel, type TokenContractSecurity } from '@/providers/types/Security.js';
+import { TokenSecurityTippy } from '#/components/TokenProfile/TokenSecurityTippy.js';
+import { type AddressSecurity, SecurityMessageLevel, type TokenContractSecurity } from '#/providers/types/Security.js';
 
 interface SecurityBadgeProps {
     security?: TokenContractSecurity | AddressSecurity;

@@ -2,7 +2,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 
-import { getPredictionProfilePageMetadata } from '@/providers/firefly/metadata/getPredictionProfilePageMetadata.js';
+import { getPredictionProfilePageMetadata } from '#/providers/firefly/metadata/getPredictionProfilePageMetadata.js';
 
 interface Props extends LayoutProps<{
     address: string;

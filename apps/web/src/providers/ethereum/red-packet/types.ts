@@ -2,7 +2,7 @@ import type { NetworkType, SocialSource } from '@dimensiondev/enums';
 import type { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import type { FungibleToken } from '@dimensiondev/web3/types';
 
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 export interface CreateRedPacketContext {
     networkType: NetworkType;

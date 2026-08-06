@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, memo } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
 
 interface LoadingProps extends HTMLProps<HTMLDivElement> {
     minHeight?: number | string;

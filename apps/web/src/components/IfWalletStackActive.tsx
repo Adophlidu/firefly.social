@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { useWalletStackStore } from '@/store/useWalletStackStore.js';
+import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 interface Props {
     children: ReactNode;

@@ -6,10 +6,10 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useMount } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { MAX_MARKETS_COUNT_SELECTABLE } from '@/constants/bets.js';
-import { capturePolymarketEventChartChange } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsMarketWithSettings } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { MAX_MARKETS_COUNT_SELECTABLE } from '#/constants/bets.js';
+import { capturePolymarketEventChartChange } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsMarketWithSettings } from '#/types/prediction.js';
 
 interface MarketsSelectionPanelProps {
     markets: BetsMarketWithSettings[];

@@ -1,7 +1,7 @@
 import { deflateSync, strToU8 } from 'fflate';
 import { describe, expect, it } from 'vitest';
 
-import { FastL2Book, type FastL2Frame } from '@/components/Perps/fastL2Book.js';
+import { FastL2Book, type FastL2Frame } from '#/components/Perps/fastL2Book.js';
 
 const snapshot: FastL2Frame = {
     s: {

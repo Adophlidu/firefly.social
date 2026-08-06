@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { queryOptions } from '@tanstack/react-query';
 
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 
 export const pinnedPostQueryKey = (source: SocialSource, profileId: string) =>
     ['pinned-post', source, profileId] as const;

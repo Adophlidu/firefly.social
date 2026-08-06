@@ -1,8 +1,8 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { buildPenaltyDots, type PenaltyDotVariant } from '@/helpers/prediction/penaltyShootout.js';
-import type { PenaltyKickOutcome } from '@/types/prediction.js';
+import { buildPenaltyDots, type PenaltyDotVariant } from '#/helpers/prediction/penaltyShootout.js';
+import type { PenaltyKickOutcome } from '#/types/prediction.js';
 
 const DOT_VARIANT_CLASS: Record<PenaltyDotVariant, string> = {
     scored: 'bg-[#48ad3c]',

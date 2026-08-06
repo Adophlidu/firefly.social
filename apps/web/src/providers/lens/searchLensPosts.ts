@@ -8,11 +8,11 @@ import {
 import { PageSize } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 
-import { ensureCursor } from '@/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { formatLensPostV3 } from '@/providers/lens/formatLensPost.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ensureCursor } from '#/providers/lens/ensureCursor.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function resolveLensPageSize(size?: number) {
     return size && size <= 10 ? PageSize.Ten : PageSize.Fifty;

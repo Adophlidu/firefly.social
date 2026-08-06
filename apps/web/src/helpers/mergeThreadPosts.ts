@@ -4,9 +4,9 @@ import { PostType, Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { compact, first, last, uniqBy } from 'lodash-es';
 
-import { isSamePost } from '@/helpers/isSamePost.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { isSamePost } from '#/helpers/isSamePost.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function mergeThreadPostsForFarcaster(posts: Post[]) {
     const threads = compact(

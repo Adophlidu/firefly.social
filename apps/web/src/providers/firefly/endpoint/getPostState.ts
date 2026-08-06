@@ -2,10 +2,10 @@ import { KeyType } from '@dimensiondev/enums';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { memoizeWithRedis } from '@/helpers/memoizeWithRedis.js';
-import type { PostListState, PostState } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { memoizeWithRedis } from '#/helpers/memoizeWithRedis.js';
+import type { PostListState, PostState } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 async function _getPostState(post_id: string) {
     const res = await fetchJson<PostState>(

@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     getSportRecommendations,
     getSportRecommendationsResult,
-} from '@/providers/firefly/prediction/getSportRecommendations.js';
-import { getSportsEventList } from '@/providers/firefly/prediction/getSportsEventList.js';
+} from '#/providers/firefly/prediction/getSportRecommendations.js';
+import { getSportsEventList } from '#/providers/firefly/prediction/getSportsEventList.js';
 import type {
     PolymarketSportsEvent,
     PolymarketSportsListResponse,
     PolymarketSportsMarketData,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 vi.mock('@/providers/firefly/prediction/getSportsEventList.js', () => ({
     getSportsEventList: vi.fn(),

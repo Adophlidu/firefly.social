@@ -1,7 +1,7 @@
 import { parseJson } from '@dimensiondev/utils';
 
-import { logger } from '@/libs/Logger.js';
-import { POLYMARKET_RTDS_WS_URL } from '@/providers/prediction/polymarket/constants.js';
+import { logger } from '#/libs/Logger.js';
+import { POLYMARKET_RTDS_WS_URL } from '#/providers/prediction/polymarket/constants.js';
 
 const MAX_RETRY_ATTEMPTS = 5;
 const PING_INTERVAL_MS = 5000;

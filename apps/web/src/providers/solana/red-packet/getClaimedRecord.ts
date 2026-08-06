@@ -1,6 +1,6 @@
 import { web3 } from '@coral-xyz/anchor';
 
-import { getProgram } from '@/providers/solana/red-packet/getProgram.js';
+import { getProgram } from '#/providers/solana/red-packet/getProgram.js';
 
 export async function getClaimedRecord(accountId: web3.PublicKey, receiver: web3.PublicKey) {
     try {

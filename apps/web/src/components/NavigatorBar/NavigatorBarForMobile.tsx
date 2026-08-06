@@ -8,22 +8,22 @@ import { classNames } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { HomeTabs } from '@/components/HomeTab/index.js';
-import { BackButton } from '@/components/IconButton.js';
-import { ProfileAvatar } from '@/components/ProfileAvatar.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
-import { SearchRecommendation } from '@/components/Search/SearchRecommendation.js';
-import { IS_FIREFOX } from '@/constants/browser.js';
-import { usePathname, useRouter } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { parseDiscoverPageUrl } from '@/helpers/parseDiscoverPageUrl.js';
-import { parseFollowingPageUrl } from '@/helpers/parseFollowingPageUrl.js';
-import { useCurrentProfiles } from '@/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useNavigatorState } from '@/store/useNavigatorStore.js';
-import { useSearchHistoryStateStore } from '@/store/useSearchHistoryStore.js';
-import { type SearchState, useSearchStateStore } from '@/store/useSearchStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { HomeTabs } from '#/components/HomeTab/index.js';
+import { BackButton } from '#/components/IconButton.js';
+import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
+import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
+import { IS_FIREFOX } from '#/constants/browser.js';
+import { usePathname, useRouter } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
+import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
+import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
+import { useSearchHistoryStateStore } from '#/store/useSearchHistoryStore.js';
+import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js';
 
 interface NavigatorBarForMobileProps {
     /** Fix the left button as back button */

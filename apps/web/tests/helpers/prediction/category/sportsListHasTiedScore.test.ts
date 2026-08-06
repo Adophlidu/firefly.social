@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
     isSportsEventScoreTied,
     sportsListHasTiedScore,
-} from '@/helpers/prediction/category/sportsListHasTiedScore.js';
-import type { PolymarketSportsEvent, PolymarketSportsListResponse } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/sportsListHasTiedScore.js';
+import type { PolymarketSportsEvent, PolymarketSportsListResponse } from '#/providers/types/Firefly.js';
 
 function eventWithScore(home: number, away: number): PolymarketSportsEvent {
     return { score_show: [{ score: [home, away] }] } as PolymarketSportsEvent;

@@ -7,8 +7,8 @@ import {
     captureOpinionEventOpenSuccess,
     capturePolymarketCategoryView,
     capturePolymarketEventOpenSuccess,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsEventTagForUI } from '@/types/prediction.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsEventTagForUI } from '#/types/prediction.js';
 
 interface PolymarketEventTrackerProps {
     platform: PredictionPlatform;

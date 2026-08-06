@@ -1,7 +1,7 @@
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId, type Events } from '@/providers/types/Telemetry.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId, type Events } from '#/providers/types/Telemetry.js';
 
 export function captureTokenBookmarkClickEvent() {
     return runInSafeAsync(() => {

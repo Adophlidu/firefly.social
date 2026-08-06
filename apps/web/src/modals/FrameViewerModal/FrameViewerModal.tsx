@@ -1,18 +1,18 @@
 import { useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { FrameViewerModalOpenProps } from '@/modals/FrameViewerModal/FrameViewerModalContent.js';
-import { FrameViewerModalHeader } from '@/modals/FrameViewerModal/FrameViewerModalHeader.js';
-import type { FrameViewerModalRefType } from '@/modals/FrameViewerModal/refs.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { FrameViewerModalOpenProps } from '#/modals/FrameViewerModal/FrameViewerModalContent.js';
+import { FrameViewerModalHeader } from '#/modals/FrameViewerModal/FrameViewerModalHeader.js';
+import type { FrameViewerModalRefType } from '#/modals/FrameViewerModal/refs.js';
 
 interface Props {
     ref: React.Ref<FrameViewerModalRefType>;
 }
 
-const FrameViewerModalContent = dynamic(() => import('@/modals/FrameViewerModal/FrameViewerModalContent.js'), {
+const FrameViewerModalContent = dynamic(() => import('#/modals/FrameViewerModal/FrameViewerModalContent.js'), {
     ssr: false,
     loading: () => <Loading className="flex-1 bg-primaryBottom" />,
 });

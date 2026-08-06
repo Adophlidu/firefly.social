@@ -6,14 +6,14 @@ import { memo, useEffect } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useCountdown } from 'usehooks-ts';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { closeConfirmModal, openAndWaitForCloseConfirmModal } from '@/controllers/openConfirmModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { deleteAccount } from '@/providers/firefly/auth/deleteAccount.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { captureAccountDeleteEvent } from '@/providers/telemetry/captureAccountEvent.js';
-import { removeAllAccounts } from '@/services/account.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { closeConfirmModal, openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { deleteAccount } from '#/providers/firefly/auth/deleteAccount.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { captureAccountDeleteEvent } from '#/providers/telemetry/captureAccountEvent.js';
+import { removeAllAccounts } from '#/services/account.js';
 
 const CountdownButton = memo(function CountdownButton() {
     const [count, { startCountdown }] = useCountdown({

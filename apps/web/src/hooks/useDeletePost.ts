@@ -2,14 +2,14 @@ import { PostType, type SocialSource } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { usePathname } from '@/esm/navigation.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useComeBack } from '@/hooks/useComeback.js';
-import { checkFarcasterInvalidSignerKey } from '@/providers/farcaster/checkFarcasterInvalidSignerKey.js';
-import { capturePostActionEvent } from '@/providers/telemetry/capturePostActionEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { usePathname } from '#/esm/navigation.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useComeBack } from '#/hooks/useComeback.js';
+import { checkFarcasterInvalidSignerKey } from '#/providers/farcaster/checkFarcasterInvalidSignerKey.js';
+import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function useDeletePost(source: SocialSource) {
     const pathname = usePathname();

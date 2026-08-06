@@ -5,8 +5,8 @@ import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { capturePolymarketEventChartChange } from '@/providers/telemetry/capturePolymarketEvent.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { capturePolymarketEventChartChange } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 interface TimeRangeSettingsProps {
     platform: PredictionPlatform;

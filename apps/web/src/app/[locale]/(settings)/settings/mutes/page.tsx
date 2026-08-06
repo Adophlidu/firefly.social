@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-import { useRouter } from '@/esm/navigation.js';
+import { useRouter } from '#/esm/navigation.js';
 
 export default function Page() {
     const router = useRouter();

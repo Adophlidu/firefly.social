@@ -3,9 +3,9 @@
 import { WHITEBOARD_ROUTES } from '@dimensiondev/constants/static';
 import { memo, type ReactNode } from 'react';
 
-import { IfPathname } from '@/components/IfPathname.js';
-import { WalletStackBootstrap } from '@/components/WalletStackBootstrap.js';
-import { dynamic } from '@/esm/dynamic.js';
+import { IfPathname } from '#/components/IfPathname.js';
+import { WalletStackBootstrap } from '#/components/WalletStackBootstrap.js';
+import { dynamic } from '#/esm/dynamic.js';
 
 // Deferred so the wagmi react-core chunk is not part of the eager provider
 // graph on whiteboard routes (e.g. /signup). The heavy wallet stack itself
@@ -13,7 +13,7 @@ import { dynamic } from '@/esm/dynamic.js';
 // WagmiProvider, which serves a lightweight connector-less fallback config
 // until the wallet stack activates. ssr:true keeps non-whiteboard pages
 // server-rendered under the wagmi context.
-const WagmiProvider = dynamic(() => import('@/components/WagmiProvider.js').then((m) => m.WagmiProvider), {
+const WagmiProvider = dynamic(() => import('#/components/WagmiProvider.js').then((m) => m.WagmiProvider), {
     ssr: true,
 });
 

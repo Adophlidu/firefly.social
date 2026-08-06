@@ -3,10 +3,10 @@ import { envs } from '@dimensiondev/envs/web';
 import type { AuthOptions } from 'next-auth';
 import type { Provider } from 'next-auth/providers/index';
 
-import { AppleProvider } from '@/esm/AppleProvider.js';
-import { GoogleProvider } from '@/esm/GoogleProvider.js';
-import { TwitterProvider } from '@/esm/TwitterProvider.js';
-import { resolveSourceFromUrl } from '@/helpers/resolveSource.js';
+import { AppleProvider } from '#/esm/AppleProvider.js';
+import { GoogleProvider } from '#/esm/GoogleProvider.js';
+import { TwitterProvider } from '#/esm/TwitterProvider.js';
+import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 
 const providers: Provider[] = [
     TwitterProvider({

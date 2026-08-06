@@ -1,7 +1,7 @@
 import { LENS_MEDIA_SNAPSHOT_URL } from '@dimensiondev/constants/static';
 
-import { formatGroveImage } from '@/helpers/formatGroveImage.js';
-import { sanitizeDStorageUrl } from '@/helpers/sanitizeDStorageUrl.js';
+import { formatGroveImage } from '#/helpers/formatGroveImage.js';
+import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
 
 export function formatImageUrl(url: string, name?: string) {
     if (!url) return '';

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from 'react';
 
-import { useBodyLock } from '@/hooks/useBodyLock.js';
+import { useBodyLock } from '#/hooks/useBodyLock.js';
 
 export default function LoadingPage() {
     useLayoutEffect(() => {

@@ -2,9 +2,9 @@ import { CALENDAR_BASE_URL } from '@dimensiondev/constants/static';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { formatEventDate } from '@/providers/calendar/formatEventDate.js';
-import type { EventResponse } from '@/types/calendar.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { formatEventDate } from '#/providers/calendar/formatEventDate.js';
+import type { EventResponse } from '#/types/calendar.js';
 
 export async function getNewsList(startDate: number, endDate?: number, indicator?: PageIndicator) {
     const response = await fetchJson<EventResponse>(

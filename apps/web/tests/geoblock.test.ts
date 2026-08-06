@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ALLOWED_EVERYTHING, isGeoBlocked } from '@/constants/geoblock.js';
-import type { GeoblockResponse } from '@/providers/types/Firefly.js';
+import { ALLOWED_EVERYTHING, isGeoBlocked } from '#/constants/geoblock.js';
+import type { GeoblockResponse } from '#/providers/types/Firefly.js';
 
 describe('geoblock fail-open (FW-7842)', () => {
     describe('fallback', () => {

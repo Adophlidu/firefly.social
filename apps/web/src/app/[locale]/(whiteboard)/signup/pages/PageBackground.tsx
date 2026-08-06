@@ -14,7 +14,7 @@ import { classNames } from '@dimensiondev/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { PropsWithChildren } from 'react';
 
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 
 type PageBackgroundProps = PropsWithChildren<{
     step: SignupStep;

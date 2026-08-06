@@ -7,16 +7,16 @@ import {
     CRYPTO_PRICE_CHART_LABEL_INSET,
     CRYPTO_PRICE_CHART_MARGIN,
     getCryptoPricePlotHeight,
-} from '@/components/Prediction/AssetPriceChart/chartLayout.js';
-import { CryptoPriceTargetOverlay } from '@/components/Prediction/AssetPriceChart/CryptoPriceTargetOverlay.js';
-import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '@/constants/bets.js';
-import { useCryptoLivePrices } from '@/hooks/prediction/useCryptoLivePrices.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { computeChartYRange, priceToChartY } from '@/providers/prediction/computeChartYRange.js';
-import { computeCryptoPriceYTicks } from '@/providers/prediction/computeCryptoPriceYTicks.js';
-import { formatCryptoPrice } from '@/providers/prediction/formatCryptoPrice.js';
-import { resolveCryptoColor } from '@/providers/prediction/resolveCryptoColor.js';
-import { PredictionRecurrence } from '@/types/prediction.js';
+} from '#/components/Prediction/AssetPriceChart/chartLayout.js';
+import { CryptoPriceTargetOverlay } from '#/components/Prediction/AssetPriceChart/CryptoPriceTargetOverlay.js';
+import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
+import { useCryptoLivePrices } from '#/hooks/prediction/useCryptoLivePrices.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { computeChartYRange, priceToChartY } from '#/providers/prediction/computeChartYRange.js';
+import { computeCryptoPriceYTicks } from '#/providers/prediction/computeCryptoPriceYTicks.js';
+import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';
+import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
+import { PredictionRecurrence } from '#/types/prediction.js';
 
 interface LivePriceChartProps {
     crypto: PredictionCrypto;

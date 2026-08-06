@@ -1,8 +1,8 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { useIsPriceUp } from '@/hooks/useIsPriceUp.js';
-import { getTokenPriceStats } from '@/providers/firefly/endpoint/getTokenPriceStats.js';
+import { useIsPriceUp } from '#/hooks/useIsPriceUp.js';
+import { getTokenPriceStats } from '#/providers/firefly/endpoint/getTokenPriceStats.js';
 
 export function useCoinPriceStats(
     coinId: string | null | undefined,

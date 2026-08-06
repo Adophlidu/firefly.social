@@ -11,17 +11,17 @@ import { t } from '@lingui/core/macro';
 import { uniq } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { PostByAnonymous } from '@/components/Compose/PostByAnonymous.js';
-import { PostByItem } from '@/components/Compose/PostByItem.js';
-import { ensureGifSource } from '@/helpers/checkPostGif.js';
-import { getCurrentPostGifLimits, getCurrentPostImageLimits } from '@/helpers/getCurrentPostImageLimits.js';
-import { resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { validateVideoDuration } from '@/helpers/validateVideo.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { postFeatures } from '@/settings/post.js';
-import { useComposeScheduleStateStore } from '@/store/useComposeScheduleStore.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { PostByAnonymous } from '#/components/Compose/PostByAnonymous.js';
+import { PostByItem } from '#/components/Compose/PostByItem.js';
+import { ensureGifSource } from '#/helpers/checkPostGif.js';
+import { getCurrentPostGifLimits, getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
+import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { validateVideoDuration } from '#/helpers/validateVideo.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { postFeatures } from '#/settings/post.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function PostBy() {
     const { poll, availableSources, images, rpPayload, videos } = useCompositePost();

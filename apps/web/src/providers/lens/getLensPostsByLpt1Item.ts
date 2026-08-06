@@ -9,12 +9,12 @@ import { PageSize } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';
 
-import { lpt1EventQueryTags } from '@/helpers/lpt1.js';
-import { ensureCursor } from '@/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { filterFeedsV3, formatLensPostV3 } from '@/providers/lens/formatLensPost.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { lpt1EventQueryTags } from '#/helpers/lpt1.js';
+import { ensureCursor } from '#/providers/lens/ensureCursor.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Fetch Firefly LPT-1 Orb comments scoped to a single Polymarket event, in

@@ -1,12 +1,12 @@
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 
-import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import type {
     PolymarketSportsEvent,
     PolymarketSportsListResponse,
     PolymarketSportsMarketData,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 function isDisplayableSportsEvent(event: PolymarketSportsEvent): boolean {
     return formatPolymarketSportsEventForUI(event) !== null;

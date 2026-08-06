@@ -6,17 +6,17 @@ import { parseJson, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils'
 import { ensureHexPrefix } from '@dimensiondev/web3/utils';
 import { compact } from 'lodash-es';
 
-import { DEFAULT_SERVICE_URL } from '@/constants/bsky.js';
-import { decrypt } from '@/helpers/encodec.js';
-import { formatFireflyAccountProfileFromFireflyConnections } from '@/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
-import { BskySession } from '@/providers/bsky/Session.js';
-import { FAKE_SIGNER_REQUEST_TOKEN, FarcasterSession } from '@/providers/farcaster/Session.js';
-import { getAllConnectionsFromAuthToken } from '@/providers/firefly/endpoint/getAllConnectionsFromAuthToken.js';
-import { FireflySession } from '@/providers/firefly/Session.js';
-import { LensSession } from '@/providers/lens/Session.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import { TwitterSessionPayload } from '@/providers/twitter/SessionPayload.js';
-import type { AuthDataFromApp } from '@/types/sync.js';
+import { DEFAULT_SERVICE_URL } from '#/constants/bsky.js';
+import { decrypt } from '#/helpers/encodec.js';
+import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
+import { BskySession } from '#/providers/bsky/Session.js';
+import { FAKE_SIGNER_REQUEST_TOKEN, FarcasterSession } from '#/providers/farcaster/Session.js';
+import { getAllConnectionsFromAuthToken } from '#/providers/firefly/endpoint/getAllConnectionsFromAuthToken.js';
+import { FireflySession } from '#/providers/firefly/Session.js';
+import { LensSession } from '#/providers/lens/Session.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import { TwitterSessionPayload } from '#/providers/twitter/SessionPayload.js';
+import type { AuthDataFromApp } from '#/types/sync.js';
 
 export async function decryptAppScanLoginEncryptedData(
     data: string,

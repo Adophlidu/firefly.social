@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 
-import { WORLDCUP_2026_GROUP } from '@/constants/channel.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { buildOrbComposePayload, type Lpt1PositionInput } from '@/helpers/lpt1.js';
+import { WORLDCUP_2026_GROUP } from '#/constants/channel.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
 
 export interface OpenOrbCommentComposeOptions {
     /** Event slug = the detail-page route param `[id]` (a valid LPT-1 direct item key). */

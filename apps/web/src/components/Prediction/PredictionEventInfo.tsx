@@ -6,11 +6,11 @@ import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { PredictionDescription } from '@/components/Prediction/PredictionDescription.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getPolymarketOpenInterest } from '@/providers/firefly/prediction/getPolymarketOpenInterest.js';
-import type { BetsEventTagForUI } from '@/types/prediction.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { PredictionDescription } from '#/components/Prediction/PredictionDescription.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getPolymarketOpenInterest } from '#/providers/firefly/prediction/getPolymarketOpenInterest.js';
+import type { BetsEventTagForUI } from '#/types/prediction.js';
 
 interface PredictionEventInfoProps {
     platform: PredictionPlatform;

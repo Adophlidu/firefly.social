@@ -9,10 +9,10 @@ import {
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 
-import { getWalletProfileByAddressOrEns } from '@/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { BlockedUsersResponse, WalletProfile } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { getWalletProfileByAddressOrEns } from '#/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { BlockedUsersResponse, WalletProfile } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getBlockedWallets(indicator?: PageIndicator): Promise<Pageable<WalletProfile, PageIndicator>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/user/mutelist', {

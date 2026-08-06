@@ -1,7 +1,7 @@
 import { uniqBy } from 'lodash-es';
 
-import { URL_REGEX } from '@/constants/regexp.js';
-import { fixUrlProtocol } from '@/helpers/fixUrlProtocol.js';
+import { URL_REGEX } from '#/constants/regexp.js';
+import { fixUrlProtocol } from '#/helpers/fixUrlProtocol.js';
 
 export function matchUrls(content: string): string[] {
     if (!content) return [];

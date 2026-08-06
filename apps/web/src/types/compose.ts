@@ -1,13 +1,13 @@
 import type { BlobRef } from '@atproto/api';
 import type { MediaSource, RestrictionType, SocialSource } from '@dimensiondev/enums';
 
-import type { MetadataAttribute } from '@/providers/lens/metadata/Base.js';
-import type { CompositePoll } from '@/providers/types/Poll.js';
-import type { Channel, Post } from '@/providers/types/SocialMedia.js';
-import type { Chars } from '@/types/chars.js';
-import type { Frame } from '@/types/frame.js';
-import type { OpenGraph } from '@/types/og.js';
-import type { RedPacketPayload } from '@/types/rp.js';
+import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
+import type { CompositePoll } from '#/providers/types/Poll.js';
+import type { Channel, Post } from '#/providers/types/SocialMedia.js';
+import type { Chars } from '#/types/chars.js';
+import type { Frame } from '#/types/frame.js';
+import type { OpenGraph } from '#/types/og.js';
+import type { RedPacketPayload } from '#/types/rp.js';
 
 export interface MediaObject {
     id: string;

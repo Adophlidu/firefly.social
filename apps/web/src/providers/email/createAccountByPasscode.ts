@@ -1,9 +1,9 @@
 import { NOT_DEPEND_SECRET } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 
-import { createDummyProfileFromThirdPartySession } from '@/helpers/createDummyProfile.js';
-import { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
+import { createDummyProfileFromThirdPartySession } from '#/helpers/createDummyProfile.js';
+import { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
 
 export async function createAccountByPasscode(email: string, passcode: string) {
     const now = Date.now();

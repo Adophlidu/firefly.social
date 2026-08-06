@@ -5,7 +5,7 @@ import { EthChainResolver } from '@dimensiondev/web3/resolvers';
 import { mainnet } from 'viem/chains';
 import { useChainId, useConnection } from 'wagmi';
 
-import { useSolanaWalletProvider } from '@/hooks/useSolanaWalletProvider.js';
+import { useSolanaWalletProvider } from '#/hooks/useSolanaWalletProvider.js';
 
 export interface ChainContextOverrides {
     chainId?: number;

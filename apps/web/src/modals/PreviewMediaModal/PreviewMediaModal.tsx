@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { PreviewMediaModalContentProps } from '@/modals/PreviewMediaModal/PreviewMediaModalContent.js';
-import type { PreviewMediaModalRefType } from '@/modals/PreviewMediaModal/refs.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { PreviewMediaModalContentProps } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
+import type { PreviewMediaModalRefType } from '#/modals/PreviewMediaModal/refs.js';
 
 interface PreviewMediaModalOpenProps extends Omit<PreviewMediaModalContentProps, 'open' | 'onClose'> {}
 
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const PreviewMediaModalContent = dynamic(
-    () => import('@/modals/PreviewMediaModal/PreviewMediaModalContent.js').then((m) => m.PreviewMediaModalContent),
+    () => import('#/modals/PreviewMediaModal/PreviewMediaModalContent.js').then((m) => m.PreviewMediaModalContent),
     {
         ssr: false,
         loading: () => <Loading className="flex-1 !text-white" />,

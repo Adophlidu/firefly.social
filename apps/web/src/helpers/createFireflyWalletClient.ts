@@ -8,7 +8,7 @@ import { createInstance } from 'localforage';
 import { toHex } from 'viem';
 import { mainnet } from 'viem/chains';
 
-import type { RequestArguments } from '@/types/ethereum.js';
+import type { RequestArguments } from '#/types/ethereum.js';
 
 const storage = createInstance({
     name: 'wagmi-limited-client',

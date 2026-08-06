@@ -7,12 +7,12 @@ import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { openAndWaitForCloseLoginModal } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { getTelegramLoginUrl } from '@/providers/firefly/auth/getTelegramLoginUrl.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { getTelegramLoginUrl } from '#/providers/firefly/auth/getTelegramLoginUrl.js';
 
 interface Props {
     source: ThirdPartySource | Source.Email;

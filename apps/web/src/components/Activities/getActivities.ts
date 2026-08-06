@@ -4,14 +4,14 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 
-import { resolveArticlePlatform } from '@/components/Activities/resolveArticlePlatform.js';
-import { discoverArticles } from '@/providers/firefly/article/discoverArticles.js';
-import { discoverArticlesByAddress } from '@/providers/firefly/article/discoverArticlesByAddress.js';
-import { getFollowingArticles } from '@/providers/firefly/article/getFollowingArticles.js';
-import { discoverSnapshotActivity } from '@/providers/firefly/endpoint/discoverSnapshotActivity.js';
-import { getFollowingSnapshotActivity } from '@/providers/firefly/endpoint/getFollowingSnapshotActivity.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { ActivitiesItem, FollowingSnapshotActivity } from '@/providers/types/Firefly.js';
+import { resolveArticlePlatform } from '#/components/Activities/resolveArticlePlatform.js';
+import { discoverArticles } from '#/providers/firefly/article/discoverArticles.js';
+import { discoverArticlesByAddress } from '#/providers/firefly/article/discoverArticlesByAddress.js';
+import { getFollowingArticles } from '#/providers/firefly/article/getFollowingArticles.js';
+import { discoverSnapshotActivity } from '#/providers/firefly/endpoint/discoverSnapshotActivity.js';
+import { getFollowingSnapshotActivity } from '#/providers/firefly/endpoint/getFollowingSnapshotActivity.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { ActivitiesItem, FollowingSnapshotActivity } from '#/providers/types/Firefly.js';
 
 function createActivitiesFetcher(
     fetchArticles: (

@@ -6,26 +6,26 @@ import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 import { getSession, signOut } from 'next-auth/react';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { FireflyAlreadyBoundError } from '@/constants/error.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { createSelectors } from '@/helpers/createSelector.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { FireflyAlreadyBoundError } from '#/constants/error.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { createSelectors } from '#/helpers/createSelector.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { isSameSession } from '@/helpers/isSameSession.js';
-import { queryMyAllConnections } from '@/helpers/queryMyAllConnections.js';
-import { resolveSourceFromSessionType } from '@/helpers/resolveSource.js';
-import { logger } from '@/libs/Logger.js';
-import { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { thirdPartySessionHolder } from '@/providers/third-party/SessionHolder.js';
-import type { ThirdPartySessionType } from '@/providers/types/ThirdParty.js';
-import { addAccount } from '@/services/account.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
-import { createProfileState, customSelectors } from '@/store/useProfileStore/createProfileState.js';
+} from '#/helpers/enqueueMessage.js';
+import { isSameSession } from '#/helpers/isSameSession.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { resolveSourceFromSessionType } from '#/helpers/resolveSource.js';
+import { logger } from '#/libs/Logger.js';
+import { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { thirdPartySessionHolder } from '#/providers/third-party/SessionHolder.js';
+import type { ThirdPartySessionType } from '#/providers/types/ThirdParty.js';
+import { addAccount } from '#/services/account.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
 
 const state = createProfileState(
     {},

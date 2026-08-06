@@ -1,8 +1,8 @@
 import { createPageable } from '@dimensiondev/utils';
 import { describe, expect, it } from 'vitest';
 
-import { resolvePostDetailAllPosts } from '@/helpers/resolvePostDetailAllPosts.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function createPost(id: string, timestamp: number): Post {
     return {

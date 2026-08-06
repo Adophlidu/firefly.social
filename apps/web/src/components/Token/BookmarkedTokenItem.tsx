@@ -3,14 +3,14 @@ import { classNames } from '@dimensiondev/utils';
 import { isValidAddress } from '@dimensiondev/web3/utils';
 import { type HTMLProps, memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { TokenBookmarkButton } from '@/components/Token/TokenBookmarkButton.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import type { Bookmarkable, TokenWithMarketData } from '@/providers/types/Firefly.js';
+import { Link } from '#/components/Link.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { TokenBookmarkButton } from '#/components/Token/TokenBookmarkButton.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import type { Bookmarkable, TokenWithMarketData } from '#/providers/types/Firefly.js';
 
 interface BookmarkedTokenItemProps extends HTMLProps<HTMLAnchorElement> {
     token: Bookmarkable<TokenWithMarketData>;

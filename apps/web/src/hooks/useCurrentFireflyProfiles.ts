@@ -5,11 +5,11 @@ import { Source } from '@dimensiondev/enums';
 import { compact, first, uniqBy } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { toFireflyIdentityId } from '@/helpers/isSameProfile.js';
-import { resolveFireflyIdentity } from '@/helpers/resolveFireflyProfileId.js';
-import { useAllProfiles } from '@/hooks/useAllProfiles.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import type { FireflyProfile } from '@/providers/types/Firefly.js';
+import { toFireflyIdentityId } from '#/helpers/isSameProfile.js';
+import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
+import { useAllProfiles } from '#/hooks/useAllProfiles.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import type { FireflyProfile } from '#/providers/types/Firefly.js';
 
 function useCurrentFireflyProfiles() {
     const profilesAll = useCurrentProfilesAll();

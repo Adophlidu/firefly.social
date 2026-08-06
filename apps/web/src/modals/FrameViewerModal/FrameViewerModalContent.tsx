@@ -10,22 +10,22 @@ import { useAsync } from 'react-use';
 import type { Address, Hex } from 'viem';
 import { useChainId, useConnection } from 'wagmi';
 
-import { frameSwapToken } from '@/components/Frame/V2/frameSwapToken.js';
-import { Image } from '@/components/Image.js';
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { createEIP1193Provider } from '@/helpers/createEIP1193Provider.js';
-import { eip5792Polyfill } from '@/helpers/eip5792Polyfill.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { getWalletClientRequired } from '@/helpers/getWalletClientRequired.js';
-import { useStateMachine } from '@/hooks/useStateMachine.js';
+import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
+import { Image } from '#/components/Image.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { createEIP1193Provider } from '#/helpers/createEIP1193Provider.js';
+import { eip5792Polyfill } from '#/helpers/eip5792Polyfill.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { useStateMachine } from '#/hooks/useStateMachine.js';
 import {
     RelayConfirmationPopover,
     RelayConfirmationPopoverRef,
-} from '@/modals/FrameViewerModal/RelayConfirmationPopover.js';
-import { checkMiniAppBlocking } from '@/providers/firefly/worker/checkMiniAppBlocking.js';
-import { FarcasterFrameHost } from '@/providers/frame/Host.js';
-import { captureFrameActionEvent } from '@/providers/telemetry/captureFrameActionEvent.js';
-import type { Frame, FrameV2 } from '@/types/frame.js';
+} from '#/modals/FrameViewerModal/RelayConfirmationPopover.js';
+import { checkMiniAppBlocking } from '#/providers/firefly/worker/checkMiniAppBlocking.js';
+import { FarcasterFrameHost } from '#/providers/frame/Host.js';
+import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';
+import type { Frame, FrameV2 } from '#/types/frame.js';
 
 function createEthProvider(frame: Frame) {
     return createEIP1193Provider(

@@ -6,18 +6,18 @@ import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PredictionCategoryHorizontalScroll } from '@/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
-import { PredictionCategoryVerticalDivider } from '@/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
-import { buildPredictionCategoryHrefForPrimary } from '@/helpers/prediction/category/buildPredictionCategoryHref.js';
-import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '@/helpers/prediction/category/getCategoryScrollKey.js';
-import { partitionPrimaryCategorySlugs } from '@/helpers/prediction/category/partitionCategorySlugs.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { capturePolymarketHomeCategoryClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { Link } from '#/components/Link.js';
+import { PredictionCategoryHorizontalScroll } from '#/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
+import { PredictionCategoryVerticalDivider } from '#/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
+import { buildPredictionCategoryHrefForPrimary } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
+import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '#/helpers/prediction/category/getCategoryScrollKey.js';
+import { partitionPrimaryCategorySlugs } from '#/helpers/prediction/category/partitionCategorySlugs.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { capturePolymarketHomeCategoryClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 const BOOKMARK_SLUG = 'bookmark';
 

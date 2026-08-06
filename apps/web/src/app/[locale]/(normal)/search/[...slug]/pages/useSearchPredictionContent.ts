@@ -3,14 +3,14 @@ import { PredictionPlatform, SearchType } from '@dimensiondev/enums';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils';
 import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { resolveSearchUrlType, SearchUrlKind } from '@/helpers/resolveSearchUrlType.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { logger } from '@/libs/Logger.js';
-import { getEventDetail } from '@/providers/firefly/prediction/getEventDetail.js';
-import { type PredictionSearchTag, searchPrediction } from '@/providers/firefly/prediction/searchPrediction.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
-import type { SearchPredictionEventStatus } from '@/store/useSearchPredictionFilterStore.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { logger } from '#/libs/Logger.js';
+import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js';
+import { type PredictionSearchTag, searchPrediction } from '#/providers/firefly/prediction/searchPrediction.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
+import type { SearchPredictionEventStatus } from '#/store/useSearchPredictionFilterStore.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 export type PredictionSearchItem = PolymarketEventListData | BetsEventDataForUI;
 

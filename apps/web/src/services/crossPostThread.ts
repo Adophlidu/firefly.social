@@ -5,24 +5,24 @@ import { delay, safeUnreachable } from '@dimensiondev/utils';
 import { plural, t } from '@lingui/core/macro';
 import { compact, difference, first } from 'lodash-es';
 
-import { LensClubGatedError } from '@/constants/error.js';
-import { closeSnackbar } from '@/controllers/openSnackbar.js';
+import { LensClubGatedError } from '#/constants/error.js';
+import { closeSnackbar } from '#/controllers/openSnackbar.js';
 import {
     enqueueErrorsMessage,
     enqueueSuccessMessage,
     enqueueWarningMessage,
     MessageKey,
-} from '@/helpers/enqueueMessage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { getThreadFailedAt } from '@/helpers/getThreadFailedAt.js';
-import { resolveClubGatedMessage } from '@/helpers/resolveClubGatedMessage.js';
-import { resolveSourceName, resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { captureComposeEvent } from '@/providers/telemetry/captureComposeEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { crossPost } from '@/services/crossPost.js';
-import { reportCrossedPost } from '@/services/reportCrossedPost.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { CompositePost } from '@/types/compose.js';
+} from '#/helpers/enqueueMessage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { getThreadFailedAt } from '#/helpers/getThreadFailedAt.js';
+import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
+import { resolveSourceName, resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { captureComposeEvent } from '#/providers/telemetry/captureComposeEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { crossPost } from '#/services/crossPost.js';
+import { reportCrossedPost } from '#/services/reportCrossedPost.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { CompositePost } from '#/types/compose.js';
 
 interface CrossPostThreadOptions {
     progressCallback?: (progress: number) => void;

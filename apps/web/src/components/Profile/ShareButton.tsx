@@ -4,12 +4,12 @@ import ShareIcon from '@dimensiondev/assets/share.svg';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function ShareButton({ profile }: { profile: Profile }) {
     const baseUrl = urlcat(SITE_URL, getProfileUrl(profile));

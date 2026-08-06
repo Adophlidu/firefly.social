@@ -3,9 +3,9 @@ import type { ProfileSource } from '@dimensiondev/enums';
 import { bom, parseJson } from '@dimensiondev/utils';
 import type { z } from 'zod';
 
-import { resolveProfileStorageKey } from '@/helpers/resolveProfileStorageKey.js';
-import { logger } from '@/libs/Logger.js';
-import { type ProfileSchema, ProfileStoreSchema } from '@/schemas/ProfileStore.js';
+import { resolveProfileStorageKey } from '#/helpers/resolveProfileStorageKey.js';
+import { logger } from '#/libs/Logger.js';
+import { type ProfileSchema, ProfileStoreSchema } from '#/schemas/ProfileStore.js';
 
 type StateProfile = z.infer<typeof ProfileSchema>;
 

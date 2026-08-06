@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import type { Lpt1PositionOutput } from '@/helpers/lpt1.js';
-import { resolvePositionMarketContext } from '@/helpers/prediction/lpt1PositionDisplay.js';
+import type { Lpt1PositionOutput } from '#/helpers/lpt1.js';
+import { resolvePositionMarketContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
 
 function makePosition(overrides: Partial<Lpt1PositionOutput> = {}): Lpt1PositionOutput {
     return {

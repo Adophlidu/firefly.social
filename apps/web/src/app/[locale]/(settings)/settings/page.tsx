@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react';
 
-import { SettingsList } from '@/app/[locale]/(settings)/components/SettingsList.js';
-import { useRouter } from '@/esm/navigation.js';
-import { useIsLarge } from '@/hooks/useMediaQuery.js';
+import { SettingsList } from '#/app/[locale]/(settings)/components/SettingsList.js';
+import { useRouter } from '#/esm/navigation.js';
+import { useIsLarge } from '#/hooks/useMediaQuery.js';
 
 export default function Settings() {
     const router = useRouter();

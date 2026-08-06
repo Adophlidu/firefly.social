@@ -2,12 +2,12 @@
 
 import { classNames } from '@dimensiondev/utils';
 
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { TokenIcon } from '@/components/Tips/TokenIcon.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { TokenIcon } from '#/components/Tips/TokenIcon.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 
 export interface TokenTrendingData {
     symbol: string;

@@ -1,7 +1,7 @@
 import type { ChannelTabType, SocialSource } from '@dimensiondev/enums';
 
-import { isSocialSource } from '@/helpers/isSource.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 
 export function parseOldCommunityUrl(url: URL): { source: SocialSource; type: ChannelTabType; id: string } | null {
     if (!url.pathname.startsWith('/community')) return null;

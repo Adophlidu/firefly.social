@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
 import type { Account } from '@lens-protocol/client';
 
-import { SessionExpiredError } from '@/constants/error.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { LENS_ACCOUNT_FRAGMENTS } from '@/providers/lens/queries/lensAccountFragments.js';
-import { refreshLensSession } from '@/providers/lens/refreshLensSession.js';
-import type { LensSession } from '@/providers/lens/Session.js';
+import { SessionExpiredError } from '#/constants/error.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { LENS_ACCOUNT_FRAGMENTS } from '#/providers/lens/queries/lensAccountFragments.js';
+import { refreshLensSession } from '#/providers/lens/refreshLensSession.js';
+import type { LensSession } from '#/providers/lens/Session.js';
 
 const LENS_ME_QUERY = `
     query Me {

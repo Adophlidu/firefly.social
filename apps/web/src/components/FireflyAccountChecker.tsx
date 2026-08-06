@@ -4,13 +4,13 @@ import { PageRoute } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils';
 import { useEffect } from 'react';
 
-import { openCreateFireflyAccountGuideModal } from '@/controllers/openCreateFireflyAccountGuideModal.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isPathnameForceRedirect } from '@/helpers/isPathnameForceRedirect.js';
-import { useCheckFireflyAccount } from '@/hooks/useCheckFireflyAccount.js';
-import { useCurrentProfiles } from '@/hooks/useCurrentProfile.js';
-import { useWatchAccountChange } from '@/hooks/useWatchAccountChange.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
+import { openCreateFireflyAccountGuideModal } from '#/controllers/openCreateFireflyAccountGuideModal.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isPathnameForceRedirect } from '#/helpers/isPathnameForceRedirect.js';
+import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
+import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
+import { useWatchAccountChange } from '#/hooks/useWatchAccountChange.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 export function FireflyAccountChecker() {
     const { hasFireflyAccount, isLoading } = useCheckFireflyAccount();

@@ -6,7 +6,7 @@ import {
     type DirectMessagePanelTarget,
     OPEN_DIRECT_MESSAGE_PANEL_EVENT,
     openDirectMessagePanel,
-} from '@/controllers/openDirectMessagePanel.js';
+} from '#/controllers/openDirectMessagePanel.js';
 
 const target: DirectMessagePanelTarget = {
     targetUserId: '0x1234',

@@ -2,13 +2,13 @@ import { NOT_DEPEND_SECRET } from '@dimensiondev/constants/static';
 import { getPublicKey, utils } from '@noble/ed25519';
 import { type Hex, toHex } from 'viem';
 
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { getFarcasterProfileById } from '@/providers/firefly/farcaster-hub/getFarcasterProfileById.js';
-import type { Account } from '@/providers/types/Account.js';
-import { createSignedKey } from '@/providers/warpcast/createSignedKey.js';
-import { createSignedKeyPayloadWithPublicKey } from '@/providers/warpcast/createSignedKeyPayload.js';
-import { pollingSignerRequestToken } from '@/providers/warpcast/pollingSignerRequestToken.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { getFarcasterProfileById } from '#/providers/firefly/farcaster-hub/getFarcasterProfileById.js';
+import type { Account } from '#/providers/types/Account.js';
+import { createSignedKey } from '#/providers/warpcast/createSignedKey.js';
+import { createSignedKeyPayloadWithPublicKey } from '#/providers/warpcast/createSignedKeyPayload.js';
+import { pollingSignerRequestToken } from '#/providers/warpcast/pollingSignerRequestToken.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
 
 async function createSession(signal?: AbortSignal) {
     // create key pair in client side

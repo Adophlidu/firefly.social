@@ -8,9 +8,9 @@ import {
     MAX_IMAGE_SIZE_PRO_PER_POST,
     MAX_VIDEO_SIZE_PER_POST,
     MAX_VIDEO_SIZE_PRO_PER_POST,
-} from '@/constants/limitation.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import type { ComposeType } from '@/types/compose.js';
+} from '#/constants/limitation.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import type { ComposeType } from '#/types/compose.js';
 
 export function getCurrentPostImageLimits(type: ComposeType, availableSources: SocialSource[]) {
     if (availableSources.length === 0) {

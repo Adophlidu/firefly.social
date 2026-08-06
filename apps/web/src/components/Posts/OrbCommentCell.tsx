@@ -2,14 +2,14 @@
 
 import { memo, type ReactNode, useContext, useMemo } from 'react';
 
-import type { PostActionsMask } from '@/components/Actions/PostActions.js';
-import { PositionBadge } from '@/components/Posts/PositionBadge.js';
-import { SinglePost } from '@/components/Posts/SinglePost.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { buildOrbComposePayload, type Lpt1PositionInput } from '@/helpers/lpt1.js';
-import { resolvePositionDisplayContext } from '@/helpers/prediction/lpt1PositionDisplay.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { SportTeam } from '@/types/prediction.js';
+import type { PostActionsMask } from '#/components/Actions/PostActions.js';
+import { PositionBadge } from '#/components/Posts/PositionBadge.js';
+import { SinglePost } from '#/components/Posts/SinglePost.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { buildOrbComposePayload, type Lpt1PositionInput } from '#/helpers/lpt1.js';
+import { resolvePositionDisplayContext } from '#/helpers/prediction/lpt1PositionDisplay.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 export interface OrbCommentCellProps {
     post: Post;

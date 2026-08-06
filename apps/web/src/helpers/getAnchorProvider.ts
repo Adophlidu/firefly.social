@@ -4,7 +4,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
 
-import { getWalletAdaptorConnected } from '@/providers/solana/getWalletAdapter.js';
+import { getWalletAdaptorConnected } from '#/providers/solana/getWalletAdapter.js';
 
 export function getAnchorProvider(customAdaptor?: ReturnType<typeof getWalletAdaptorConnected>): AnchorProvider {
     const adaptor = customAdaptor ?? getWalletAdaptorConnected();

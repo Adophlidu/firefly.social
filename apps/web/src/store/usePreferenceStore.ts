@@ -4,8 +4,8 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
-import type { SearchTokenInfo } from '@/providers/types/Firefly.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import type { SearchTokenInfo } from '#/providers/types/Firefly.js';
 
 /** critical data to identify a coin */
 type StoredCoinInfo = Pick<SearchTokenInfo, 'id' | 'chain' | 'contract_address'>;

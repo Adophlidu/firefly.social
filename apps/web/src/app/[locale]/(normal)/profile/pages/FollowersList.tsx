@@ -6,10 +6,10 @@ import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { getFollowInList } from '@/components/FollowInList.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { getFollowInList } from '#/components/FollowInList.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function FollowersList({ profileId, source }: { profileId: string; source: SocialSource }) {
     const queryResult = useSuspenseInfiniteQuery({

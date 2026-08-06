@@ -3,10 +3,10 @@ import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ChannelInList } from '@/components/ChannelInList.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { ChannelInList } from '#/components/ChannelInList.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface MutedChannelsProps {
     source: SocialSource;

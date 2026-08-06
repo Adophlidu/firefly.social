@@ -5,8 +5,8 @@ import { classNames } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { ThreadBody, type ThreadBodyProps } from '@/components/Posts/ThreadBody.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
+import { ThreadBody, type ThreadBodyProps } from '#/components/Posts/ThreadBody.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 
 export interface ThreadBodyWithQuery extends Omit<ThreadBodyProps, 'post'> {
     postId: string;

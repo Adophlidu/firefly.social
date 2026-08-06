@@ -1,7 +1,7 @@
 import { UnauthorizedError } from '@dimensiondev/utils';
 
-import { createTwitterClientV2 } from '@/providers/twitter/createTwitterClientV2.js';
-import { createTwitterSessionAfterLogin } from '@/providers/twitter/createTwitterSessionPayload.js';
+import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';
+import { createTwitterSessionAfterLogin } from '#/providers/twitter/createTwitterSessionPayload.js';
 
 export async function createTwitterRetweetStatusClient() {
     const payload = await createTwitterSessionAfterLogin();

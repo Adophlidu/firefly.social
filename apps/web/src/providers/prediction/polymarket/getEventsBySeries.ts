@@ -1,9 +1,9 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { POLYMARKET_GAMMA_API_DOMAIN } from '@/providers/prediction/polymarket/constants.js';
-import { resolvePolymarketResponse } from '@/providers/prediction/polymarket/resolvePolymarketResponse.js';
-import type { PolymarketEvent, PolymarketResponse } from '@/providers/prediction/polymarket/type.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { POLYMARKET_GAMMA_API_DOMAIN } from '#/providers/prediction/polymarket/constants.js';
+import { resolvePolymarketResponse } from '#/providers/prediction/polymarket/resolvePolymarketResponse.js';
+import type { PolymarketEvent, PolymarketResponse } from '#/providers/prediction/polymarket/type.js';
 
 interface Options {
     limit?: number; // default 20 max 500

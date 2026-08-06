@@ -1,4 +1,4 @@
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
 
 const FIFA_CATEGORY_SLUG = 'fifwc';
 

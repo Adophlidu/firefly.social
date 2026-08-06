@@ -1,4 +1,4 @@
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 /** Polymarket `eG` — open events only. */
 export function isOpenSeriesEvent(event: SeriesEventForPills): boolean {

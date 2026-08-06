@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 
-import type { BetsMarketDataForUI, SportTeam } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+import type { BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 export interface SportMarketResolvedSection {
     /** The sportsMarketType value this section groups. */

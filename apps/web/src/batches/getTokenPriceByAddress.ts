@@ -1,6 +1,6 @@
 import { createBatcher } from '@dimensiondev/utils';
 
-import { getTokenPrices } from '@/providers/coingecko/getTokenPrices.js';
+import { getTokenPrices } from '#/providers/coingecko/getTokenPrices.js';
 
 interface TokenPricePayload {
     platform_id: string;

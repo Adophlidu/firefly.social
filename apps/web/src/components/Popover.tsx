@@ -2,7 +2,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, type ReactNode } from 'react';
 
-import { useDisableScrollPassive } from '@/hooks/useDisableScrollPassive.js';
+import { useDisableScrollPassive } from '#/hooks/useDisableScrollPassive.js';
 
 interface PopoverProps {
     open: boolean;

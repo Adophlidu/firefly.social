@@ -2,9 +2,9 @@
 
 import { memo, useEffect, useState } from 'react';
 
-import { FireflyUnauthorizedError } from '@/constants/error.js';
-import { EVENT_FIREFLY_SESSION_UNAUTHORIZED } from '@/constants/event.js';
-import { listenCustomEvent } from '@/helpers/dispatchCustomEvents.js';
+import { FireflyUnauthorizedError } from '#/constants/error.js';
+import { EVENT_FIREFLY_SESSION_UNAUTHORIZED } from '#/constants/event.js';
+import { listenCustomEvent } from '#/helpers/dispatchCustomEvents.js';
 
 /**
  * Bridges the (non-React) unauthorized event to the React tree so it reaches the

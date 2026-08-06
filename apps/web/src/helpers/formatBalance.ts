@@ -3,7 +3,7 @@ import { isLessThan, leftShift, scale10 } from '@dimensiondev/web3/numbers';
 import { formatTokenAmount } from '@dimensiondev/web3/utils';
 import { BigNumber } from 'bignumber.js';
 
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 function addThousandSeparators(num: string | number) {
     return num.toString().replaceAll(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ',');

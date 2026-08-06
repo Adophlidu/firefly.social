@@ -4,9 +4,9 @@ import { Source } from '@dimensiondev/enums';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface SocialAvatarSelectorProps {
     profiles: Profile[];

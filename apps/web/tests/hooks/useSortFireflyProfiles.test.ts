@@ -5,10 +5,10 @@ import { renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useSortFireflyProfiles } from '@/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import type { FireflyIdentity, FireflyProfile } from '@/providers/types/Firefly.js';
+import { useSortFireflyProfiles } from '#/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 
 vi.mock('@/hooks/useCurrentProfile.js', () => ({
     useCurrentProfilesAll: vi.fn(),

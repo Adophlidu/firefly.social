@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatFifaAdvancePercent } from '@/helpers/prediction/category/fifaGroups.js';
+import { formatFifaAdvancePercent } from '#/helpers/prediction/category/fifaGroups.js';
 
 describe('formatFifaAdvancePercent', () => {
     it('formats percent values from percent or ratio inputs', () => {

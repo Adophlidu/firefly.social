@@ -1,5 +1,5 @@
-import { getBskyPostById } from '@/providers/bsky/getBskyPostById.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
+import { getBskyPostById } from '#/providers/bsky/getBskyPostById.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
 export async function upvoteBskyPost(postId: string): Promise<void> {
     const post = await getBskyPostById(postId);

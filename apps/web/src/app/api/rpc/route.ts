@@ -3,11 +3,11 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getJsonBodyWithZodSchema } from '@/helpers/getJsonBodyWithZodSchema.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSocialSourceFromUrl } from '@/helpers/resolveSource.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSocialSourceFromUrl } from '#/helpers/resolveSource.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
 // Base schema for all RPC requests
 const BodySchema = z.object({

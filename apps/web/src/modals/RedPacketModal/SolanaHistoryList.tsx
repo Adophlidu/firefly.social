@@ -1,8 +1,8 @@
 import { memo, useCallback } from 'react';
 
-import { useRedPacketHistory } from '@/components/RedPacket/hooks/useRedPacketHistory.js';
-import { HistoryList } from '@/modals/RedPacketModal/HistoryList.js';
-import type { ActionType, SourceType } from '@/providers/types/FireflyRedPacket.js';
+import { useRedPacketHistory } from '#/components/RedPacket/hooks/useRedPacketHistory.js';
+import { HistoryList } from '#/modals/RedPacketModal/HistoryList.js';
+import type { ActionType, SourceType } from '#/providers/types/FireflyRedPacket.js';
 
 interface SolanaHistoryListProps {
     address: string;

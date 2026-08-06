@@ -9,26 +9,26 @@ import { Trans } from '@lingui/react/macro';
 import { useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ClearButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SendPasscodeButton } from '@/components/Login/SendPasscodeButton.js';
-import { FireflyAlreadyBoundError } from '@/constants/error.js';
-import { EMAIL_REGEX } from '@/constants/regexp.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ClearButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SendPasscodeButton } from '#/components/Login/SendPasscodeButton.js';
+import { FireflyAlreadyBoundError } from '#/constants/error.js';
+import { EMAIL_REGEX } from '#/constants/regexp.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { useAbortController } from '@/hooks/useAbortController.js';
-import { createAccountByPasscode } from '@/providers/email/createAccountByPasscode.js';
-import type { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { thirdPartySessionHolder } from '@/providers/third-party/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
-import { type AccountOptions, addAccount } from '@/services/account.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+} from '#/helpers/enqueueMessage.js';
+import { useAbortController } from '#/hooks/useAbortController.js';
+import { createAccountByPasscode } from '#/providers/email/createAccountByPasscode.js';
+import type { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { thirdPartySessionHolder } from '#/providers/third-party/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
+import { type AccountOptions, addAccount } from '#/services/account.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 async function loginEmail(
     createAccount: () => Promise<Account>,

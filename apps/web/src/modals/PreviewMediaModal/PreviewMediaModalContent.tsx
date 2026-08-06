@@ -11,15 +11,15 @@ import type { Swiper as SwiperClass } from 'swiper';
 import { Keyboard, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { PostMediaSidebar } from '@/components/PostMediaSidebar.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { GALLERY_MEDIA_TYPES } from '@/helpers/getPostPreviewAttachments.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { PreviewContent } from '@/modals/PreviewMediaModal/PreviewContent.js';
-import type { Attachment, Post } from '@/providers/types/SocialMedia.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { PostMediaSidebar } from '#/components/PostMediaSidebar.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { GALLERY_MEDIA_TYPES } from '#/helpers/getPostPreviewAttachments.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { PreviewContent } from '#/modals/PreviewMediaModal/PreviewContent.js';
+import type { Attachment, Post } from '#/providers/types/SocialMedia.js';
 
 export interface PreviewMediaModalContentProps {
     index: number;

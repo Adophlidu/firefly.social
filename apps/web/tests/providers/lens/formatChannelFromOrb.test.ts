@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatChannelFromOrb } from '@/providers/lens/formatChannelFromOrb.js';
-import type { OrbClub } from '@/providers/orb/type.js';
+import { formatChannelFromOrb } from '#/providers/lens/formatChannelFromOrb.js';
+import type { OrbClub } from '#/providers/orb/type.js';
 
 function club(operations: OrbClub['operations']): OrbClub {
     return {

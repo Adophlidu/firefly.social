@@ -1,4 +1,4 @@
-import { SingletonModal, type SingletonModalRefCreator } from '@/libs/SingletonModal.js';
+import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 
 export interface ShareImageModalOpenProps {
     imageUrl: string;

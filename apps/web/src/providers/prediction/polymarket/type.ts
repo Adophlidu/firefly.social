@@ -1,4 +1,4 @@
-import type { PenaltyShootout, PredictionRecurrence } from '@/types/prediction.js';
+import type { PenaltyShootout, PredictionRecurrence } from '#/types/prediction.js';
 
 export type PolymarketResponse<T extends object> =
     | T

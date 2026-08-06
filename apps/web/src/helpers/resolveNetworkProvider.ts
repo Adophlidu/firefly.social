@@ -1,9 +1,9 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import { EthereumNetwork } from '@/providers/ethereum/Network.js';
-import { SolanaNetwork } from '@/providers/solana/Network.js';
-import type { NetworkProvider } from '@/providers/types/Network.js';
+import { EthereumNetwork } from '#/providers/ethereum/Network.js';
+import { SolanaNetwork } from '#/providers/solana/Network.js';
+import type { NetworkProvider } from '#/providers/types/Network.js';
 
 /**
  * Split from `helpers/resolveTokenTransfer.ts` so read-only consumers (e.g.

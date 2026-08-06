@@ -5,24 +5,24 @@ import { NotAllowedError, safeUnreachable, TimeoutError, UnreachableError } from
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { LoginEmailError } from '@/constants/error.js';
-import { fetch } from '@/helpers/fetch.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { getPdsServiceHostFromSession } from '@/providers/bsky/getPdsServiceUrlFromSession.js';
-import type { BskySession } from '@/providers/bsky/Session.js';
-import { patchFarcasterSessionRequired } from '@/providers/farcaster/patchFarcasterSessionRequired.js';
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { loginTelegram } from '@/providers/firefly/auth/loginTelegram.js';
-import { FireflySession } from '@/providers/firefly/Session.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { resolveTwitterResponseData } from '@/providers/twitter/resolveTwitterResponseData.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import type { LoginResponse } from '@/providers/types/Firefly.js';
-import type { Session } from '@/providers/types/Session.js';
-import { settings } from '@/settings/index.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { LoginEmailError } from '#/constants/error.js';
+import { fetch } from '#/helpers/fetch.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { getPdsServiceHostFromSession } from '#/providers/bsky/getPdsServiceUrlFromSession.js';
+import type { BskySession } from '#/providers/bsky/Session.js';
+import { patchFarcasterSessionRequired } from '#/providers/farcaster/patchFarcasterSessionRequired.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { loginTelegram } from '#/providers/firefly/auth/loginTelegram.js';
+import { FireflySession } from '#/providers/firefly/Session.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { resolveTwitterResponseData } from '#/providers/twitter/resolveTwitterResponseData.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import type { LoginResponse } from '#/providers/types/Firefly.js';
+import type { Session } from '#/providers/types/Session.js';
+import { settings } from '#/settings/index.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 type LoginData = NonNullable<LoginResponse['data']>;
 

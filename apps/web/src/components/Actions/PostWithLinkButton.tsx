@@ -4,8 +4,8 @@ import SendIcon from '@dimensiondev/assets/send.svg';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
 
 interface PostWithLinkButtonProps {
     /** The original (long) link — composing keeps the canonical URL rather than a shortlink. */

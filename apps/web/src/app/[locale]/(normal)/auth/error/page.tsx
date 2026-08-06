@@ -3,10 +3,10 @@
 import { Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 
-import { NavigatorBar } from '@/components/NavigatorBar/index.js';
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { TimelineTitle } from '@/components/TimelineTitle.js';
-import { useSearchParams } from '@/esm/navigation.js';
+import { NavigatorBar } from '#/components/NavigatorBar/index.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { TimelineTitle } from '#/components/TimelineTitle.js';
+import { useSearchParams } from '#/esm/navigation.js';
 
 export default function Page() {
     const searchParams = useSearchParams();

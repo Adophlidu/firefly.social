@@ -8,9 +8,9 @@ import XrpIcon from '@dimensiondev/assets/tokens/xrp.svg';
 import { classNames, unreachable } from '@dimensiondev/utils';
 import type { HTMLProps } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { PredictionCrypto } from '@/constants/bets.js';
-import { resolveCryptoColor } from '@/providers/prediction/resolveCryptoColor.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { PredictionCrypto } from '#/constants/bets.js';
+import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
 
 interface CryptoIconButtonProps {
     crypto: PredictionCrypto;

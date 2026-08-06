@@ -8,14 +8,14 @@ import { format } from 'date-fns';
 import { useRef } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { EventSkeleton } from '@/components/Calendar/CalendarCardSkeleton.js';
-import { EmptyStatus } from '@/components/Calendar/EmptyStatus.js';
-import { useLumaEvents } from '@/components/Calendar/hooks/useLumaEvents.js';
-import { ImageLoader } from '@/components/Calendar/ImageLoader.js';
-import { ElementAnchor } from '@/components/ElementAnchor.js';
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { Loading } from '@/components/Loading.js';
+import { EventSkeleton } from '#/components/Calendar/CalendarCardSkeleton.js';
+import { EmptyStatus } from '#/components/Calendar/EmptyStatus.js';
+import { useLumaEvents } from '#/components/Calendar/hooks/useLumaEvents.js';
+import { ImageLoader } from '#/components/Calendar/ImageLoader.js';
+import { ElementAnchor } from '#/components/ElementAnchor.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { Loading } from '#/components/Loading.js';
 
 interface EventListProps {
     date: Date;

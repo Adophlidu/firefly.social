@@ -3,10 +3,10 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createRedirectResponse } from '@/helpers/createRedirectResponse.js';
-import { getParamsWithZodSchema } from '@/helpers/getParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { getBskyProfileById } from '@/providers/bsky/getBskyProfileById.js';
+import { createRedirectResponse } from '#/helpers/createRedirectResponse.js';
+import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { getBskyProfileById } from '#/providers/bsky/getBskyProfileById.js';
 
 export const runtime = 'edge';
 

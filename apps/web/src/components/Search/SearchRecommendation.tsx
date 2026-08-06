@@ -8,22 +8,22 @@ import { isValidAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useDebounceValue } from 'usehooks-ts';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ClearButton } from '@/components/IconButton.js';
-import { Link } from '@/components/Link.js';
-import { SuggestProfileList } from '@/components/Search/SuggestProfileList.js';
-import { SuggestTokenList } from '@/components/Search/SuggestTokenList.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolveSearchTypeFromQuery } from '@/helpers/resolveSearchTypeFromQuery.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { resolveSearchUrlType, SearchUrlKind } from '@/helpers/resolveSearchUrlType.js';
-import { useSearchHistoryStateStore } from '@/store/useSearchHistoryStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ClearButton } from '#/components/IconButton.js';
+import { Link } from '#/components/Link.js';
+import { SuggestProfileList } from '#/components/Search/SuggestProfileList.js';
+import { SuggestTokenList } from '#/components/Search/SuggestTokenList.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
+import { useSearchHistoryStateStore } from '#/store/useSearchHistoryStore.js';
 import {
     type SearchPredictionEventStatus,
     useSearchPredictionEventStatus,
-} from '@/store/useSearchPredictionFilterStore.js';
-import { type SearchState, useSearchStateStore } from '@/store/useSearchStore.js';
+} from '#/store/useSearchPredictionFilterStore.js';
+import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js';
 
 interface SearchRecommendationProps {
     keyword: string;

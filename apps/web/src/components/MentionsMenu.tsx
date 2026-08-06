@@ -8,15 +8,15 @@ import { compact, first } from 'lodash-es';
 import { useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { openAndWaitForCloseEditCrossAtModal } from '@/controllers/openEditCrossAtModal.js';
-import { resolveSocialSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { EditCrossAtModal } from '@/modals/EditCrossAtModal/EditCrossAtModal.js';
-import { EditCrossAtModalRef } from '@/modals/EditCrossAtModal/refs.js';
-import type { Profile } from '@/providers/types/Firefly.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { openAndWaitForCloseEditCrossAtModal } from '#/controllers/openEditCrossAtModal.js';
+import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { EditCrossAtModal } from '#/modals/EditCrossAtModal/EditCrossAtModal.js';
+import { EditCrossAtModalRef } from '#/modals/EditCrossAtModal/refs.js';
+import type { Profile } from '#/providers/types/Firefly.js';
 
 interface MentionsMenuProps {
     profiles: Profile[];

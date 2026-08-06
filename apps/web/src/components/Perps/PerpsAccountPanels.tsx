@@ -30,33 +30,33 @@ import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
-import { toDisplayPerpsMarketName, toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
+import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
+import { toDisplayPerpsMarketName, toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import {
     canonicalizeOpenOrderEditValue,
     isOpenOrderEditChanged,
     isValidOpenOrderEdit,
     normalizeOpenOrderEditInput,
-} from '@/components/Perps/openOrderEdit.js';
+} from '#/components/Perps/openOrderEdit.js';
 import {
     getOpenOrderPresentation,
     getOpenOrderTpslChildren,
     type OpenOrderDirection,
-} from '@/components/Perps/openOrderPresentation.js';
-import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/components/Perps/perpsAccountOrdering.js';
-import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
-import type { PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
+} from '#/components/Perps/openOrderPresentation.js';
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '#/components/Perps/perpsAccountOrdering.js';
+import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
+import type { PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
     formatPerpsPnlUsd,
-} from '@/components/Perps/perpsNumberPresentation.js';
-import styles from '@/components/Perps/PerpsResponsive.module.css';
-import { PerpsTpslDetailsModal } from '@/components/Perps/PerpsTpslDetailsModal.js';
-import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
-import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistoryPresentation.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
+} from '#/components/Perps/perpsNumberPresentation.js';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { PerpsTpslDetailsModal } from '#/components/Perps/PerpsTpslDetailsModal.js';
+import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
+import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 
 interface Props {
     address?: PerpsAddress;

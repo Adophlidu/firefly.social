@@ -3,7 +3,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export function createPredictionProfileMetadataFromProfile({
     displayName,

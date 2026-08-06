@@ -2,7 +2,7 @@ import { Source, WatchType } from '@dimensiondev/enums';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { PerpsActivity } from '@/providers/types/Firefly.js';
+import type { PerpsActivity } from '#/providers/types/Firefly.js';
 
 const mocks = vi.hoisted(() => ({
     getStampAvatarByProfileId: vi.fn(),
@@ -12,7 +12,7 @@ vi.mock('@/helpers/getStampAvatarByProfileId.js', () => ({
     getStampAvatarByProfileId: mocks.getStampAvatarByProfileId,
 }));
 
-const { resolvePerpsActivityTraderInfo } = await import('@/helpers/resolveTraderInfoForPerpsActivity.js');
+const { resolvePerpsActivityTraderInfo } = await import('#/helpers/resolveTraderInfoForPerpsActivity.js');
 
 const OWNER = '0xe1e2a52a21226ba37f28ba6cdf59f20156798f94';
 

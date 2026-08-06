@@ -8,14 +8,14 @@ import {
 } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { omitEmptyParams } from '@/helpers/omitEmptyParams.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { ensureFollowersIsNotEmpty } from '@/providers/firefly/farcaster-hub/ensureFollowersIsNotEmpty.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { MutualFollowersResponse } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { omitEmptyParams } from '#/helpers/omitEmptyParams.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { ensureFollowersIsNotEmpty } from '#/providers/firefly/farcaster-hub/ensureFollowersIsNotEmpty.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { MutualFollowersResponse } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function getMutualFollowers(
     profileId: string,

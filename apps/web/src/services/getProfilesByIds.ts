@@ -2,10 +2,10 @@ import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { SourceInURL } from '@dimensiondev/enums';
 import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 
-import { getBskyProfilesByIds } from '@/providers/bsky/getBskyProfilesByIds.js';
-import { getFarcasterProfilesByIds } from '@/providers/farcaster/getFarcasterProfilesByIds.js';
-import { getLensProfilesByIds } from '@/providers/lens/getLensProfilesById.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
+import { getBskyProfilesByIds } from '#/providers/bsky/getBskyProfilesByIds.js';
+import { getFarcasterProfilesByIds } from '#/providers/farcaster/getFarcasterProfilesByIds.js';
+import { getLensProfilesByIds } from '#/providers/lens/getLensProfilesById.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 
 export async function getProfilesByIds(source: SocialSourceInURL, ids: string[]) {
     switch (source) {

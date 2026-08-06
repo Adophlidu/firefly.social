@@ -6,12 +6,12 @@ import { memo, useMemo } from 'react';
 import {
     SportMarketGroupCard,
     type SportMarketSectionConfig,
-} from '@/components/Prediction/Sport/SportMarketGroupCard.js';
-import type { SportChartConfig } from '@/components/Prediction/Sport/SportPriceLineChart.js';
-import { Tab, Tabs } from '@/components/Tabs/index.js';
-import { getSportMarketTabs, type SportMarketResolvedTab } from '@/helpers/prediction/sportMarketTabs.js';
-import type { BetsEventDataForUI, SportEventData } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+} from '#/components/Prediction/Sport/SportMarketGroupCard.js';
+import type { SportChartConfig } from '#/components/Prediction/Sport/SportPriceLineChart.js';
+import { Tab, Tabs } from '#/components/Tabs/index.js';
+import { getSportMarketTabs, type SportMarketResolvedTab } from '#/helpers/prediction/sportMarketTabs.js';
+import type { BetsEventDataForUI, SportEventData } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 function getMainLineForSection(
     type: SportMarketGroupType,

@@ -6,9 +6,9 @@ import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { memo, type PropsWithChildren, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '@/helpers/prediction/category/getCategoryScrollKey.js';
-import { getNextHorizontalScrollLeft } from '@/helpers/prediction/category/getNextHorizontalScrollLeft.js';
-import { useThrottledCallback } from '@/hooks/useThrottledCallback.js';
+import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '#/helpers/prediction/category/getCategoryScrollKey.js';
+import { getNextHorizontalScrollLeft } from '#/helpers/prediction/category/getNextHorizontalScrollLeft.js';
+import { useThrottledCallback } from '#/hooks/useThrottledCallback.js';
 
 enum ScrollDirection {
     Left = 'left',

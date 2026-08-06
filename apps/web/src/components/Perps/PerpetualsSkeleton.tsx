@@ -1,6 +1,6 @@
 import { classNames } from '@dimensiondev/utils';
 
-import styles from '@/components/Perps/PerpsResponsive.module.css';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
 
 /**
  * Static placeholder for the Perpetuals route, rendered on the server. Used as the

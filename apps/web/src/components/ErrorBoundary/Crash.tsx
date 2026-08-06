@@ -2,8 +2,8 @@
 
 import { envs } from '@dimensiondev/envs/web';
 
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { useDeveloperSettingsState } from '@/store/useDeveloperSettingsStore.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { useDeveloperSettingsState } from '#/store/useDeveloperSettingsStore.js';
 
 export interface ErrorBoundaryError {
     /** Type of the Error */

@@ -19,24 +19,24 @@ import { getAddressType, isSameEthereumAddress } from '@dimensiondev/web3/utils'
 import { Trans } from '@lingui/react/macro';
 import { type ReactNode, useContext, useMemo } from 'react';
 
-import { ActivitiesFilter } from '@/components/HomeTab/ActivitiesFilter.js';
-import { Link } from '@/components/Link.js';
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { ChainFilter } from '@/components/Swap/ChainFilter.js';
-import { ToggleEnableButton } from '@/components/TrumpTruthSocial/ToggleEnableButton.js';
-import { TRUMP_TWITTER_PROFILE } from '@/constants/mentions.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { useCurrentFireflyProfilesAll } from '@/hooks/useCurrentFireflyProfiles.js';
-import { useExploreDataSwitchConfig } from '@/hooks/useExploreDataSwitchConfig.js';
+import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
+import { Link } from '#/components/Link.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ChainFilter } from '#/components/Swap/ChainFilter.js';
+import { ToggleEnableButton } from '#/components/TrumpTruthSocial/ToggleEnableButton.js';
+import { TRUMP_TWITTER_PROFILE } from '#/constants/mentions.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
+import { useExploreDataSwitchConfig } from '#/hooks/useExploreDataSwitchConfig.js';
 import {
     captureProfileTabClick,
     captureProfileTabClickSimple,
     type ProfileTabType,
-} from '@/providers/telemetry/captureProfileTabEvent.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { ActivitiesFilterNamespace } from '@/store/useActivitiesFilterStore.js';
+} from '#/providers/telemetry/captureProfileTabEvent.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
 
 const mapCategoryToTabType = (
     cat: SocialProfileCategory | WalletProfileCategory,

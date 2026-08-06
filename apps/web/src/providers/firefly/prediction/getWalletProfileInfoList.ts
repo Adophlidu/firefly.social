@@ -1,9 +1,9 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { WalletProfileInfoListResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { WalletProfileInfoListResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getWalletProfileInfoList(address: string, platform: PredictionPlatform, isProxyAddress = false) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/wallet/profileinfo/list');

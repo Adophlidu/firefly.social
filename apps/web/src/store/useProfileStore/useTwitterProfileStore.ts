@@ -8,14 +8,14 @@ import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 import { getSession, signOut } from 'next-auth/react';
 
-import { FetchError, FireflyAlreadyBoundError } from '@/constants/error.js';
-import { createSelectors } from '@/helpers/createSelector.js';
-import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { addTwitterAccount } from '@/providers/twitter/addTwitterAccount.js';
-import { TwitterAuthProvider } from '@/providers/twitter/Auth.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import { createProfileState, customSelectors } from '@/store/useProfileStore/createProfileState.js';
+import { FetchError, FireflyAlreadyBoundError } from '#/constants/error.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { addTwitterAccount } from '#/providers/twitter/addTwitterAccount.js';
+import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
 
 interface TwitterNextSession {
     expires: string;

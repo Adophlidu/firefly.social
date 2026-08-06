@@ -5,13 +5,13 @@ import { FollowCategory } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
-import { AvatarGroup } from '@/components/AvatarGroup.js';
-import { Link } from '@/components/Link.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { AvatarGroup } from '#/components/AvatarGroup.js';
+import { Link } from '#/components/Link.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function Mutuals({ profile }: { profile: Profile }) {
     const myProfile = useCurrentProfile(profile.source);

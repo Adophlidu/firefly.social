@@ -1,9 +1,9 @@
 import { safeUnreachable } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 
-import { getCSSPropertiesFromThemeSettings } from '@/helpers/getCSSPropertiesFromThemeSettings.js';
-import type { ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
-import { UsageType } from '@/types/rp.js';
+import { getCSSPropertiesFromThemeSettings } from '#/helpers/getCSSPropertiesFromThemeSettings.js';
+import type { ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
+import { UsageType } from '#/types/rp.js';
 
 interface AuthorTextProps {
     theme: ThemeGroupSettings;

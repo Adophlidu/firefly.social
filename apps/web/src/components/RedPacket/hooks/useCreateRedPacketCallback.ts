@@ -2,10 +2,10 @@ import { NetworkType } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
 import { useContext } from 'react';
 
-import { useEthereumCreateRedPacketCallback } from '@/components/RedPacket/hooks/useEthereumCreateRedPacketCallback.js';
-import { useSolanaCreateRedPacketCallback } from '@/components/RedPacket/hooks/useSolanaCreateRedPacketCallback.js';
-import { RedPacketContext } from '@/modals/RedPacketModal/RedPacketContext.js';
-import type { ClaimStrategy } from '@/providers/types/FireflyRedPacket.js';
+import { useEthereumCreateRedPacketCallback } from '#/components/RedPacket/hooks/useEthereumCreateRedPacketCallback.js';
+import { useSolanaCreateRedPacketCallback } from '#/components/RedPacket/hooks/useSolanaCreateRedPacketCallback.js';
+import { RedPacketContext } from '#/modals/RedPacketModal/RedPacketContext.js';
+import type { ClaimStrategy } from '#/providers/types/FireflyRedPacket.js';
 
 export function useCreateRedPacketCallback(
     shareFromName: string,

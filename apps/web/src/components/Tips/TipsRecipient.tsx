@@ -9,10 +9,10 @@ import { useRouter } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
 import { memo, useCallback } from 'react';
 
-import { RecipientAvatar } from '@/components/Tips/RecipientAvatar.js';
-import { TipsRoutePath } from '@/components/Tips/TipsModalRouter.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
-import { useTipsStore } from '@/store/useTipsStore.js';
+import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
+import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
+import { useTipsStore } from '#/store/useTipsStore.js';
 
 export const TipsRecipient = memo(function TipsRecipient() {
     const router = useRouter();

@@ -7,9 +7,9 @@ import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { OrbTimelineCell } from '@/components/Posts/OrbTimelineCell.js';
-import { getLensWorldCupPosts } from '@/providers/lens/getLensWorldCupPosts.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { OrbTimelineCell } from '#/components/Posts/OrbTimelineCell.js';
+import { getLensWorldCupPosts } from '#/providers/lens/getLensWorldCupPosts.js';
 
 export const WorldCupTimeline = memo(function WorldCupTimeline() {
     const listKey = `${ScrollListKey.Discover}:world-cup`;

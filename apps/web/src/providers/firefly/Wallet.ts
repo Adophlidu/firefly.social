@@ -4,14 +4,14 @@ import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 
-import { SetQueryDataForBlockWallet } from '@/decorators/SetQueryDataForBlockWallet.js';
-import { SetQueryDataForReportAndDeleteWallet } from '@/decorators/SetQueryDataForReportAndDeleteWallet.js';
-import { SetQueryDataForWatchWallet } from '@/decorators/SetQueryDataForWatchWallet.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { block } from '@/providers/firefly/endpoint/block.js';
-import { unblock } from '@/providers/firefly/endpoint/unblock.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { SetQueryDataForBlockWallet } from '#/decorators/SetQueryDataForBlockWallet.js';
+import { SetQueryDataForReportAndDeleteWallet } from '#/decorators/SetQueryDataForReportAndDeleteWallet.js';
+import { SetQueryDataForWatchWallet } from '#/decorators/SetQueryDataForWatchWallet.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { block } from '#/providers/firefly/endpoint/block.js';
+import { unblock } from '#/providers/firefly/endpoint/unblock.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type {
     BindWalletResponse,
     BindWalletV3Response,
@@ -22,8 +22,8 @@ import type {
     Response,
     WalletRelation,
     WalletRelationResponse,
-} from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+} from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 @SetQueryDataForBlockWallet()
 @SetQueryDataForReportAndDeleteWallet()

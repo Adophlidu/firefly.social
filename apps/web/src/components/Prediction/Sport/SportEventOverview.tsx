@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import type { SportEventData } from '@/types/prediction.js';
+import type { SportEventData } from '#/types/prediction.js';
 
 interface SportEventOverviewProps {
     sportData: SportEventData;

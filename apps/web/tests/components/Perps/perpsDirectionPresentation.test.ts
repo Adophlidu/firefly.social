@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isPerpsActivityLong } from '@/components/Perps/perpsDirectionPresentation.js';
+import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 
 describe('isPerpsActivityLong', () => {
     it('derives direction from dir for Open actions', () => {

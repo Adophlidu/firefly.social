@@ -1,8 +1,8 @@
 import type { FireflyPlatform } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { settings } from '#/settings/index.js';
 
 export async function reportPostCreation(
     platform: FireflyPlatform,

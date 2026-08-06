@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { filterAndSortCryptoQuickBuyEvents } from '@/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { filterAndSortCryptoQuickBuyEvents } from '#/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 function baseEvent(overrides: Partial<PolymarketEventListData>): PolymarketEventListData {
     return {

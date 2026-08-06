@@ -1,13 +1,13 @@
 'use client';
 
-import { AsideTokensSkeleton as SideTokensSkeleton } from '@/components/Token/AsideTokensSkeleton.js';
-import { dynamic } from '@/esm/dynamic.js';
+import { AsideTokensSkeleton as SideTokensSkeleton } from '#/components/Token/AsideTokensSkeleton.js';
+import { dynamic } from '#/esm/dynamic.js';
 
-const BookmarkedTokens = dynamic(() => import('@/components/Token/BookmarkedTokens.js'), {
+const BookmarkedTokens = dynamic(() => import('#/components/Token/BookmarkedTokens.js'), {
     ssr: false,
     loading: () => <SideTokensSkeleton loginRequired />,
 });
-const AsideTrendingTokens = dynamic(() => import('@/components/Token/AsideTrendingTokens.js'), {
+const AsideTrendingTokens = dynamic(() => import('#/components/Token/AsideTrendingTokens.js'), {
     ssr: false,
     loading: () => <SideTokensSkeleton />,
 });

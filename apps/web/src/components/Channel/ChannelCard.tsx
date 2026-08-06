@@ -6,14 +6,14 @@ import { Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MouseEvent, useCallback } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ToggleFollowChannelButton } from '@/components/Channel/ToggleFollowChannelButton.js';
-import { BioMarkup } from '@/components/Markup/BioMarkup.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { useRouter } from '@/esm/navigation.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getChannelUrl } from '@/helpers/getChannelUrl.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ToggleFollowChannelButton } from '#/components/Channel/ToggleFollowChannelButton.js';
+import { BioMarkup } from '#/components/Markup/BioMarkup.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { useRouter } from '#/esm/navigation.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getChannelUrl } from '#/helpers/getChannelUrl.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface ChannelCardProps {
     channel?: Channel | null;

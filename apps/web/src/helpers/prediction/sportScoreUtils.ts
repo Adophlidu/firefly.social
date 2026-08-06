@@ -1,6 +1,6 @@
-import { getPenaltyScore } from '@/helpers/prediction/penaltyShootout.js';
-import type { BetsMarketDataForUI, PenaltyShootout, SportScore, SportTeam } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
+import type { BetsMarketDataForUI, PenaltyShootout, SportScore, SportTeam } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 export function getScoreValue(score: number[] | undefined, index: number) {
     const value = score?.[index];

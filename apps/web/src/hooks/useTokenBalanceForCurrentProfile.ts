@@ -3,10 +3,10 @@ import { fetchAccountBalances } from '@lens-protocol/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
 
 export function useTokenBalanceForLoggedInLensProfile(tokenAddress?: string, enabled = true) {
     const profile = useCurrentProfile(Source.Lens);

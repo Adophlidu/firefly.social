@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { inferBracketWinners } from '@/helpers/prediction/category/bracket/inferBracketWinners.js';
+import { inferBracketWinners } from '#/helpers/prediction/category/bracket/inferBracketWinners.js';
 import type {
     FifaBracketData,
     FifaBracketMatch,
     FifaBracketTeam,
-} from '@/helpers/prediction/category/bracket/types.js';
+} from '#/helpers/prediction/category/bracket/types.js';
 
 function team(countryCode: string, name: string): FifaBracketTeam {
     return { countryCode, name, flagUrl: `https://example.com/${countryCode}.png`, teamColor: '#000000' };

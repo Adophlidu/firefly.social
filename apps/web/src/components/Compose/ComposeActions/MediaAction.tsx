@@ -7,18 +7,18 @@ import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Media } from '@/components/Compose/Media.js';
-import { Popover as PopoverModal } from '@/components/Popover.js';
-import { Tooltip } from '@/components/Tooltip.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Media } from '#/components/Compose/Media.js';
+import { Popover as PopoverModal } from '#/components/Popover.js';
+import { Tooltip } from '#/components/Tooltip.js';
 import {
     getCurrentPostGifLimits,
     getCurrentPostImageLimits,
     getCurrentPostVideoLimits,
-} from '@/helpers/getCurrentPostImageLimits.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+} from '#/helpers/getCurrentPostImageLimits.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export const MediaAction = memo(function MediaAction() {
     const isMedium = useIsMedium();

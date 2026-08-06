@@ -6,13 +6,13 @@ import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { BookmarkedTokenItem } from '@/components/Token/BookmarkedTokenItem.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { useCurrentProfileIds } from '@/hooks/useCurrentProfile.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { getTokenBookmarks } from '@/providers/firefly/endpoint/getTokenBookmarks.js';
-import type { Bookmarkable, TokenWithMarketData } from '@/providers/types/Firefly.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { BookmarkedTokenItem } from '#/components/Token/BookmarkedTokenItem.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { getTokenBookmarks } from '#/providers/firefly/endpoint/getTokenBookmarks.js';
+import type { Bookmarkable, TokenWithMarketData } from '#/providers/types/Firefly.js';
 
 function getTokenItemContent(token: Bookmarkable<TokenWithMarketData>) {
     return <BookmarkedTokenItem className="border-b border-line !p-4" token={token} showMarketInfo />;

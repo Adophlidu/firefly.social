@@ -1,7 +1,7 @@
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { settings } from '#/settings/index.js';
 
 export async function unbookmark(postId: string): Promise<boolean> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/bookmark/remove');

@@ -5,18 +5,18 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, Suspense } from 'react';
 
-import { FollowPageLayout } from '@/app/[locale]/(normal)/profile/pages/FollowPageLayout.js';
-import { ProfileRelationContextProvider } from '@/app/[locale]/(normal)/profile/pages/ProfileRelationContextProvider.js';
-import { Loading } from '@/components/Loading.js';
-import { LoginRequiredGuard } from '@/components/LoginRequiredGuard.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { Title } from '@/components/Profile/Title.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { isFollowCategory } from '@/helpers/isFollowCategory.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
-import { setupLocaleFromParams } from '@/i18n/static.js';
+import { FollowPageLayout } from '#/app/[locale]/(normal)/profile/pages/FollowPageLayout.js';
+import { ProfileRelationContextProvider } from '#/app/[locale]/(normal)/profile/pages/ProfileRelationContextProvider.js';
+import { Loading } from '#/components/Loading.js';
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { Title } from '#/components/Profile/Title.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { isFollowCategory } from '#/helpers/isFollowCategory.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
 
 interface Props extends LayoutProps<{ id: string; category: string; source: string; locale: string }> {}
 

@@ -9,12 +9,12 @@ import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import type { Address } from 'viem';
 
-import RED_PACKET_ABI from '@/abis/RedPacket.json' with { type: 'json' };
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { getEvmNativeTokenAddress } from '@/providers/ethereum/getNativeTokenAddress.js';
-import { getRedPacketContractAddress } from '@/providers/ethereum/getRedPacketContract.js';
-import { createRedPacketParams } from '@/providers/ethereum/red-packet/createRedPacketParams.js';
-import type { CreateRedPacketContext } from '@/providers/ethereum/red-packet/types.js';
+import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { getEvmNativeTokenAddress } from '#/providers/ethereum/getNativeTokenAddress.js';
+import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketContract.js';
+import { createRedPacketParams } from '#/providers/ethereum/red-packet/createRedPacketParams.js';
+import type { CreateRedPacketContext } from '#/providers/ethereum/red-packet/types.js';
 
 export function useEthereumDefaultGas(context: CreateRedPacketContext, enabled = true) {
     const { account, chainId } = useChainContext({

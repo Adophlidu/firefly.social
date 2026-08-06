@@ -3,9 +3,9 @@ import type { ConnectorChainMismatchError } from '@wagmi/core';
 import type { Config } from 'wagmi';
 import type { GetWalletClientParameters, GetWalletClientReturnType } from 'wagmi/actions';
 
-import { SwitchChainError } from '@/constants/error.js';
-import { openAndWaitForCloseWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import type { WalletConnectModalOpenProps } from '@/modals/WalletConnectModal/refs.js';
+import { SwitchChainError } from '#/constants/error.js';
+import { openAndWaitForCloseWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import type { WalletConnectModalOpenProps } from '#/modals/WalletConnectModal/refs.js';
 
 function resolveExpectChainId(error: ConnectorChainMismatchError) {
     const chainId = error.message.match(/Expected Chain ID: (\d+)/);

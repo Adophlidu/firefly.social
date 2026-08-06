@@ -2,7 +2,7 @@ import { web3 } from '@coral-xyz/anchor';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { getAssociatedTokenAddressSync, TOKEN_2022_PROGRAM_ID, TOKEN_PROGRAM_ID } from '@solana/spl-token';
 
-import { requestRPC } from '@/providers/solana/requestRPC.js';
+import { requestRPC } from '#/providers/solana/requestRPC.js';
 
 interface GetAccountInfoResponse {
     result?: {

@@ -5,15 +5,15 @@ import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, type ReactNode } from 'react';
 
-import { NoSSR } from '@/components/NoSSR.js';
-import { SourceTabs } from '@/components/SourceTabs/index.js';
-import { SourceTab } from '@/components/SourceTabs/SourceTab.js';
-import { ToggleEnableButton } from '@/components/TrumpTruthSocial/ToggleEnableButton.js';
-import { useSelectedLayoutSegments } from '@/esm/navigation.js';
-import { resolveExploreUrl } from '@/helpers/resolveExploreUrl.js';
-import { useExploreTabs } from '@/hooks/useExploreTabs.js';
-import { POLYMARKET_FIREFLY_SLUG } from '@/providers/prediction/polymarket/constants.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { SourceTabs } from '#/components/SourceTabs/index.js';
+import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
+import { ToggleEnableButton } from '#/components/TrumpTruthSocial/ToggleEnableButton.js';
+import { useSelectedLayoutSegments } from '#/esm/navigation.js';
+import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
+import { useExploreTabs } from '#/hooks/useExploreTabs.js';
+import { POLYMARKET_FIREFLY_SLUG } from '#/providers/prediction/polymarket/constants.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 interface ExploreSourceTabsProps {
     explore: ExploreType;

@@ -5,10 +5,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { jwtDecode } from 'jwt-decode';
 import { useEffect, useRef, useState } from 'react';
 
-import { dmKeys } from '@/hooks/useDmSession.js';
-import { logger } from '@/libs/Logger.js';
-import { createChatRealtimeSession } from '@/providers/orb/chat/api.js';
-import { getChatRealtimeClient } from '@/providers/orb/chat/supabase.js';
+import { dmKeys } from '#/hooks/useDmSession.js';
+import { logger } from '#/libs/Logger.js';
+import { createChatRealtimeSession } from '#/providers/orb/chat/api.js';
+import { getChatRealtimeClient } from '#/providers/orb/chat/supabase.js';
 
 const REALTIME_REFETCH_DEBOUNCE_MS = 500;
 const TOKEN_REFRESH_SKEW_MS = 60_000;

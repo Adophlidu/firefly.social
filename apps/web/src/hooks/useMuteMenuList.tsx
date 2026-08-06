@@ -2,8 +2,8 @@ import { MuteType, Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 
 export function useMuteMenuList() {
     const profilesAll = useCurrentProfilesAll();

@@ -5,16 +5,16 @@ import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils
 import {
     createFarcasterSchedulePostPayload,
     type FarcasterSchedulePostPayload,
-} from '@/providers/farcaster/createFarcasterSchedulePostPayload.js';
+} from '#/providers/farcaster/createFarcasterSchedulePostPayload.js';
 import {
     createLensSchedulePostPayload,
     type LensSchedulePayload,
-} from '@/providers/lens/createLensSchedulePostPayload.js';
+} from '#/providers/lens/createLensSchedulePostPayload.js';
 import {
     createTwitterSchedulePostPayload,
     type TwitterSchedulePostPayload,
-} from '@/providers/twitter/createTwitterSchedulePostPayload.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+} from '#/providers/twitter/createTwitterSchedulePostPayload.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 export type SchedulePayload = LensSchedulePayload | FarcasterSchedulePostPayload | TwitterSchedulePostPayload;
 

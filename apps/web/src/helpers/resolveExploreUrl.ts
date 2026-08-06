@@ -3,8 +3,8 @@ import type { ExploreSource } from '@dimensiondev/enums';
 import { ExploreType } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { resolveExploreSourceInURL } from '@/helpers/resolveSourceInUrl.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
+import { resolveExploreSourceInURL } from '#/helpers/resolveSourceInUrl.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 export function resolveExploreUrl(explore: ExploreType, source?: ExploreSource) {
     if (source) {

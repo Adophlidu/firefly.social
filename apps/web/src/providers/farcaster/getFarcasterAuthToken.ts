@@ -1,5 +1,5 @@
-import { getPublicKeyInHexFromPrivateKey, signMessageWithPrivateKey } from '@/providers/farcaster/ed25519.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
+import { getPublicKeyInHexFromPrivateKey, signMessageWithPrivateKey } from '#/providers/farcaster/ed25519.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
 
 function bufferToBase64Url(buffer: Buffer) {
     const base64 = buffer.toString('base64');

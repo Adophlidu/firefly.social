@@ -4,18 +4,18 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { cache } from 'react';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import {
     formatOpinionEvent,
     formatPolymarketEvent,
     mergeSportGroupedMarkets,
-} from '@/providers/firefly/prediction/formatEvents.js';
-import { getSportEventDetail } from '@/providers/firefly/prediction/getSportEventDetail.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { getPolymarketEvent } from '@/providers/prediction/polymarket/getEvent.js';
-import type { OpinionMarketDetail, Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/providers/firefly/prediction/formatEvents.js';
+import { getSportEventDetail } from '#/providers/firefly/prediction/getSportEventDetail.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { getPolymarketEvent } from '#/providers/prediction/polymarket/getEvent.js';
+import type { OpinionMarketDetail, Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 export async function getOpinionMarketDetail(topicId: string, isMutil: boolean) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/opinion/market/detail', {

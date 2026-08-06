@@ -5,13 +5,13 @@ import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
 
-import { PostBody } from '@/components/Posts/PostBody.js';
-import { PostHeader } from '@/components/Posts/PostHeader.js';
-import { useRouter } from '@/esm/navigation.js';
-import { getPostUrl } from '@/helpers/getPostUrl.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { PostBody } from '#/components/Posts/PostBody.js';
+import { PostHeader } from '#/components/Posts/PostHeader.js';
+import { useRouter } from '#/esm/navigation.js';
+import { getPostUrl } from '#/helpers/getPostUrl.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface QuoteProps {
     post: Post;

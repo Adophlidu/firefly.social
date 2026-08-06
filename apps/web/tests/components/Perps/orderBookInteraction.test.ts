@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { PerpsOrderBook } from '@/components/Perps/PerpsOrderBook.js';
+import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 
 vi.mock('@dimensiondev/assets/arrow-down.svg', () => ({ default: () => null }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));

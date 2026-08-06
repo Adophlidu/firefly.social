@@ -1,10 +1,10 @@
 import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { openAndWaitForCloseDisconnectFireflyAccountModal } from '@/controllers/openDisconnectFireflyAccountModal.js';
-import type { Account } from '@/providers/types/Account.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { openAndWaitForCloseDisconnectFireflyAccountModal } from '#/controllers/openDisconnectFireflyAccountModal.js';
+import type { Account } from '#/providers/types/Account.js';
 
 interface Props {
     account: Account;

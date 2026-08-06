@@ -6,16 +6,16 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type JSX, memo, useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { captureSearchPredictionsClick } from '@/providers/telemetry/capturePolymarketEvent.js';
+import { Link } from '#/components/Link.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { captureSearchPredictionsClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import {
     type SearchPredictionEventStatus,
     useSearchPredictionEventStatus,
-} from '@/store/useSearchPredictionFilterStore.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+} from '#/store/useSearchPredictionFilterStore.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 function fixSearchUrl(
     query: string,

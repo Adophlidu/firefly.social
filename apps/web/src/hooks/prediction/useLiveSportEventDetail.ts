@@ -3,11 +3,11 @@
 import type { Locale } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 
-import { overlaySportEventDataWithFifa } from '@/helpers/prediction/fifaMatchResults.js';
-import { resolveSportData } from '@/helpers/prediction/polymarket/resolveSportData.js';
-import { FIFA_LIVE_REFETCH_INTERVAL_MS, useFifaMatchResults } from '@/hooks/prediction/useFifaMatchResults.js';
-import { getPolymarketEvent } from '@/providers/prediction/polymarket/getEvent.js';
-import type { SportEventData } from '@/types/prediction.js';
+import { overlaySportEventDataWithFifa } from '#/helpers/prediction/fifaMatchResults.js';
+import { resolveSportData } from '#/helpers/prediction/polymarket/resolveSportData.js';
+import { FIFA_LIVE_REFETCH_INTERVAL_MS, useFifaMatchResults } from '#/hooks/prediction/useFifaMatchResults.js';
+import { getPolymarketEvent } from '#/providers/prediction/polymarket/getEvent.js';
+import type { SportEventData } from '#/types/prediction.js';
 
 /** Polymarket detail poll cadence for live sport events. */
 const LIVE_DETAIL_POLL_INTERVAL_MS = 10_000;

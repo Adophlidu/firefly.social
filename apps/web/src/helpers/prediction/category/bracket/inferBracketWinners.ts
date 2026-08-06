@@ -2,7 +2,7 @@ import type {
     FifaBracketData,
     FifaBracketMatch,
     FifaBracketTeam,
-} from '@/helpers/prediction/category/bracket/types.js';
+} from '#/helpers/prediction/category/bracket/types.js';
 
 /**
  * TEMPORARY — infer the advancing side for knockout matches the API reports as a draw.

@@ -8,8 +8,8 @@ import {
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, type PropsWithChildren, type ReactNode } from 'react';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
 
 function formatAccountName(account?: string) {
     if (!account) return account;

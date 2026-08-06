@@ -1,7 +1,7 @@
 import type { SnapItemProps } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 
-import { Image } from '@/components/Image.js';
+import { Image } from '#/components/Image.js';
 
 interface Props {
     props: SnapItemProps;

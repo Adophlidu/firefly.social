@@ -5,12 +5,12 @@ import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { type PropsWithChildren, useMemo } from 'react';
 
-import { SecondTabs } from '@/components/Tabs/SecondTabs.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { SecondTabs } from '#/components/Tabs/SecondTabs.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function FollowPageLayout({
     children,

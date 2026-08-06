@@ -4,8 +4,8 @@ import { envs } from '@dimensiondev/envs/web';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import crypto from 'crypto';
 
-import { logger } from '@/libs/Logger.js';
-import { settings } from '@/settings/index.js';
+import { logger } from '#/libs/Logger.js';
+import { settings } from '#/settings/index.js';
 
 export function decryptAes256(cipherText: string, key: string, iv: string) {
     const decipher = crypto.createDecipheriv('aes-256-cbc', Buffer.from(key, 'hex'), Buffer.from(iv, 'hex'));

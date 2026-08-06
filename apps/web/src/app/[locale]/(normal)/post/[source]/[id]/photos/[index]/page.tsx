@@ -9,14 +9,14 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, use, useCallback } from 'react';
 import urlcat from 'urlcat';
 
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { notFound, useRouter } from '@/esm/navigation.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { PreviewMediaModalContent } from '@/modals/PreviewMediaModal/PreviewMediaModalContent.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { notFound, useRouter } from '#/esm/navigation.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { PreviewMediaModalContent } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
 
 interface Props extends LayoutProps<{
     id: string;

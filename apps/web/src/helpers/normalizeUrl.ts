@@ -1,4 +1,4 @@
-import { fixUrlProtocol } from '@/helpers/fixUrlProtocol.js';
+import { fixUrlProtocol } from '#/helpers/fixUrlProtocol.js';
 
 /**
  * normalizeUrl('example.com') => 'https://example.com/'

@@ -10,17 +10,17 @@ import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { type FunctionComponent, memo, type ReactNode, type SVGAttributes } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { Link } from '@/components/Link.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { LoginRequiredGuard } from '@/components/LoginRequiredGuard.js';
-import { ProfileVerifyBadge } from '@/components/ProfileVerifyBadge/index.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { isToday } from '@/helpers/isToday.js';
-import { isTomorrow } from '@/helpers/isTomorrow.js';
-import { formatTwitterProfile } from '@/providers/twitter/formatTwitterProfile.js';
-import { getSpace } from '@/providers/twitter/getSpace.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { Link } from '#/components/Link.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
+import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { isToday } from '#/helpers/isToday.js';
+import { isTomorrow } from '#/helpers/isTomorrow.js';
+import { formatTwitterProfile } from '#/providers/twitter/formatTwitterProfile.js';
+import { getSpace } from '#/providers/twitter/getSpace.js';
 
 interface Tag {
     icon?: FunctionComponent<SVGAttributes<SVGElement>>;

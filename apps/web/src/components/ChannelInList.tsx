@@ -6,19 +6,19 @@ import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';
 
-import { ToggleMutedChannelButton } from '@/components/Actions/ToggleMutedChannelButton.js';
-import { Avatar } from '@/components/Avatar.js';
-import { ChannelTippy } from '@/components/Channel/ChannelTippy.js';
-import { FollowButton } from '@/components/Channel/FollowButton.js';
-import { Link } from '@/components/Link.js';
-import { BioMarkup } from '@/components/Markup/BioMarkup.js';
-import { PlainParagraph, VoidLineBreak } from '@/components/Markup/overrides.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getChannelUrl } from '@/helpers/getChannelUrl.js';
-import { useIsSmall } from '@/hooks/useMediaQuery.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { ToggleMutedChannelButton } from '#/components/Actions/ToggleMutedChannelButton.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
+import { FollowButton } from '#/components/Channel/FollowButton.js';
+import { Link } from '#/components/Link.js';
+import { BioMarkup } from '#/components/Markup/BioMarkup.js';
+import { PlainParagraph, VoidLineBreak } from '#/components/Markup/overrides.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getChannelUrl } from '#/helpers/getChannelUrl.js';
+import { useIsSmall } from '#/hooks/useMediaQuery.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface ChannelInListProps extends HTMLProps<HTMLDivElement> {
     channel: Channel;

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatDmGif } from '@/services/fetchDmGifs.js';
+import { formatDmGif } from '#/services/fetchDmGifs.js';
 
 describe('formatDmGif', () => {
     test('uses the downsized URL and fixed-width preview', () => {

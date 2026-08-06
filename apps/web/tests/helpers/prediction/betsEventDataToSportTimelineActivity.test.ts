@@ -1,9 +1,9 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { betsEventDataToSportTimelineActivity } from '@/helpers/prediction/betsEventDataToSportTimelineActivity.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI, SportEventData } from '@/types/prediction.js';
-import { SportScoreType } from '@/types/prediction.js';
+import { betsEventDataToSportTimelineActivity } from '#/helpers/prediction/betsEventDataToSportTimelineActivity.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, SportEventData } from '#/types/prediction.js';
+import { SportScoreType } from '#/types/prediction.js';
 
 function buildMarket(over: Partial<BetsMarketDataForUI>): BetsMarketDataForUI {
     return {

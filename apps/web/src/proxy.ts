@@ -1,20 +1,20 @@
 import { compose } from '@dimensiondev/utils';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
-import { hasLocalePrefix } from '@/helpers/stripLocalePathname.js';
-import { handleClubRoutes } from '@/proxy/handlers/clubRoutes.js';
-import { handleCSP } from '@/proxy/handlers/cspHandler.js';
-import { handleDisabledRoutes } from '@/proxy/handlers/disabledRoutes.js';
-import { handleLegacyRedirects } from '@/proxy/handlers/legacyRedirects.js';
+import { hasLocalePrefix } from '#/helpers/stripLocalePathname.js';
+import { handleClubRoutes } from '#/proxy/handlers/clubRoutes.js';
+import { handleCSP } from '#/proxy/handlers/cspHandler.js';
+import { handleDisabledRoutes } from '#/proxy/handlers/disabledRoutes.js';
+import { handleLegacyRedirects } from '#/proxy/handlers/legacyRedirects.js';
 import {
     addPrefixToRewriteResponse,
     buildPrefixedRewriteUrl,
     resolveLocaleFromRequest,
-} from '@/proxy/handlers/localeRewrite.js';
-import { handlePostRequests } from '@/proxy/handlers/postRequests.js';
-import { handleProfileRoutes } from '@/proxy/handlers/profileRoutes.js';
-import { handleReferralTracking } from '@/proxy/handlers/referralTracking.js';
-import { handleTokenRequests } from '@/proxy/handlers/tokenRequests.js';
+} from '#/proxy/handlers/localeRewrite.js';
+import { handlePostRequests } from '#/proxy/handlers/postRequests.js';
+import { handleProfileRoutes } from '#/proxy/handlers/profileRoutes.js';
+import { handleReferralTracking } from '#/proxy/handlers/referralTracking.js';
+import { handleTokenRequests } from '#/proxy/handlers/tokenRequests.js';
 
 import proxyRewriteRoutes from '../.next-config/rewrite.config.json' with { type: 'json' };
 

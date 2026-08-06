@@ -1,8 +1,8 @@
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { PlatformType, Response } from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { PlatformType, Response } from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function claimForGasFree(
     rpid: string,

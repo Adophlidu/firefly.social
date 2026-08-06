@@ -2,12 +2,12 @@ import { S3ConvertStatus } from '@dimensiondev/enums';
 import { delay, parseUrl, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { getVideoMetadata } from '@/helpers/getVideoMetadata.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { ConvertM3u8Response, ConvertM3u8StatusResponse } from '@/providers/types/Firefly.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
-import { settings } from '@/settings/index.js';
+import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { ConvertM3u8Response, ConvertM3u8StatusResponse } from '#/providers/types/Firefly.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
+import { settings } from '#/settings/index.js';
 
 async function convertVideoToM3u8(s3Url: string, width: number, height: number, signal?: AbortSignal) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/post/convert');

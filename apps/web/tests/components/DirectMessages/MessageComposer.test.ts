@@ -6,8 +6,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { MessageComposer } from '@/components/DirectMessages/MessageComposer.js';
-import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '@/providers/orb/chat/constants.js';
+import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js';
+import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '#/providers/orb/chat/constants.js';
 
 const { tipsMock } = vi.hoisted(() => ({ tipsMock: vi.fn((_props: unknown) => null) }));
 

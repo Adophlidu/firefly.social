@@ -1,6 +1,6 @@
 import type { LayoutProps } from '@dimensiondev/types';
 
-import { ActivityProvider } from '@/components/Activity/ActivityContext.js';
+import { ActivityProvider } from '#/components/Activity/ActivityContext.js';
 
 interface Props extends LayoutProps<{ name: string }> {}
 

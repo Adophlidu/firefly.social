@@ -9,13 +9,13 @@ import { PageSize } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 import { uniqWith } from 'lodash-es';
 
-import { isSamePost } from '@/helpers/isSamePost.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureCursor } from '@/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { formatLensPostV3 } from '@/providers/lens/formatLensPost.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { isSamePost } from '#/helpers/isSamePost.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureCursor } from '#/providers/lens/ensureCursor.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function getLensCollectedPostsByProfileId(
     profileId: string,

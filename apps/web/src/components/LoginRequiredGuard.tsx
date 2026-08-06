@@ -3,9 +3,9 @@
 import type { LoginFallbackSource } from '@dimensiondev/enums';
 import type { HTMLProps, PropsWithChildren, ReactNode } from 'react';
 
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     source: LoginFallbackSource;

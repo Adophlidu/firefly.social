@@ -9,16 +9,16 @@ import { Trans } from '@lingui/react/macro';
 import { useQueryClient, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { getPredictionPositionList } from '@/components/Prediction/getPredictionPositionList.js';
-import { PredictionPositionItem } from '@/components/Prediction/PredictionPositionItem.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import type { PolymarketShareIdentity } from '@/helpers/polymarketShareImage.js';
-import { useAllProxyWallets } from '@/hooks/prediction/useAllProxyWallets.js';
-import { usePredictionProfileData } from '@/hooks/prediction/usePredictionProfileData.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import type { PredictionPositionDataForUI, PredictionProfileDataForUI } from '@/types/prediction.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
+import { PredictionPositionItem } from '#/components/Prediction/PredictionPositionItem.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import type { PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js';
+import { useAllProxyWallets } from '#/hooks/prediction/useAllProxyWallets.js';
+import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import type { PredictionPositionDataForUI, PredictionProfileDataForUI } from '#/types/prediction.js';
 
 interface Props {
     predictionProfile: PredictionProfileDataForUI;

@@ -3,9 +3,9 @@ import { SourceInURL } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import type { Metadata } from 'next';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { createFireflyArticleMetadataFromArticle } from '@/providers/firefly/metadata/createFireflyArticleMetadataFromArticle.js';
-import { getArticleDetailPageData } from '@/providers/firefly/metadata/getArticleDetailPageData.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { createFireflyArticleMetadataFromArticle } from '#/providers/firefly/metadata/createFireflyArticleMetadataFromArticle.js';
+import { getArticleDetailPageData } from '#/providers/firefly/metadata/getArticleDetailPageData.js';
 
 export async function getFireflyArticlePageMetadata(
     articleId: string,

@@ -10,18 +10,18 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { usePrivyAppkitAccountByNetwork } from '@/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
-import { useProfileStore } from '@/hooks/useProfileStore.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { usePrivyAppkitAccountByNetwork } from '#/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { useProfileStore } from '#/hooks/useProfileStore.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     post: Post;

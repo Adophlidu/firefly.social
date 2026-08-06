@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { isCrossChainSwap } from '@/helpers/isCrossChainSwap.js';
+import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
 
 describe('isCrossChainSwap', () => {
     test('returns false when not flagged cross-chain', () => {

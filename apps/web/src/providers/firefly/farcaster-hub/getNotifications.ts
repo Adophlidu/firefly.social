@@ -9,13 +9,13 @@ import { isZero } from '@dimensiondev/web3/numbers';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { formatFireflyNotification } from '@/helpers/formatFireflyNotification.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { NotificationResponse } from '@/providers/types/Firefly.js';
-import type { Notification } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { formatFireflyNotification } from '#/helpers/formatFireflyNotification.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { NotificationResponse } from '#/providers/types/Firefly.js';
+import type { Notification } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function getNotifications(indicator?: PageIndicator): Promise<Pageable<Notification, PageIndicator>> {
     const profileId = farcasterSessionHolder.sessionRequired.profileId;

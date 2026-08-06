@@ -3,18 +3,18 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { updateQueryForLikeReaction } from '@/helpers/updateQueryForLikeReaction.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { createTxReaction } from '@/providers/firefly/endpoint/createTxReaction.js';
-import { removeTxReaction } from '@/providers/firefly/endpoint/removeTxReaction.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
-import { captureArticleLikeSuccessEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { captureSwapEvent } from '@/providers/telemetry/captureSwapEvent.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { BetsActivity, PerpsActivity, SwapActivity, TipsLikeStatusData } from '@/providers/types/Firefly.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { updateQueryForLikeReaction } from '#/helpers/updateQueryForLikeReaction.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { createTxReaction } from '#/providers/firefly/endpoint/createTxReaction.js';
+import { removeTxReaction } from '#/providers/firefly/endpoint/removeTxReaction.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
+import { captureArticleLikeSuccessEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { captureSwapEvent } from '#/providers/telemetry/captureSwapEvent.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { BetsActivity, PerpsActivity, SwapActivity, TipsLikeStatusData } from '#/providers/types/Firefly.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export type LikeTarget =
     | {

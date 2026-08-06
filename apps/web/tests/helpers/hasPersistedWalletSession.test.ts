@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasPersistedWalletSession } from '@/helpers/hasPersistedWalletSession.js';
+import { hasPersistedWalletSession } from '#/helpers/hasPersistedWalletSession.js';
 
 function createStorage(entries: Record<string, string>): Pick<Storage, 'getItem'> {
     return {

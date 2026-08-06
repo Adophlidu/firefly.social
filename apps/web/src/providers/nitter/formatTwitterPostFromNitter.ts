@@ -5,19 +5,19 @@ import { compact, first, last } from 'lodash-es';
 import type { ApiV2Includes, TweetV2 } from 'twitter-api-v2';
 import urlcat from 'urlcat';
 
-import { POLL_CHOICE_TYPE, POLL_STRATEGIES } from '@/constants/poll.js';
-import { URL_REGEX } from '@/constants/regexp.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { parsePostUrl } from '@/helpers/parsePostUrl.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { parseHtml } from '@/libs/parseHtml.js';
-import { formatTwitterProfileFromNitter } from '@/providers/nitter/formatTwitterProfileFromNitter.js';
-import { getTwitterNitterPicOrigUrl, getTwitterNitterPicUrl } from '@/providers/nitter/getTwitterNitterPicUrl.js';
-import { resolveTweetReplySettings } from '@/providers/twitter/formatTwitterPost.js';
-import { formatTwitterProfile, formatTwitterProfileStatus } from '@/providers/twitter/formatTwitterProfile.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { Tweet } from '@/providers/types/Nitter.js';
-import type { Attachment, Post } from '@/providers/types/SocialMedia.js';
+import { POLL_CHOICE_TYPE, POLL_STRATEGIES } from '#/constants/poll.js';
+import { URL_REGEX } from '#/constants/regexp.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { parsePostUrl } from '#/helpers/parsePostUrl.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { parseHtml } from '#/libs/parseHtml.js';
+import { formatTwitterProfileFromNitter } from '#/providers/nitter/formatTwitterProfileFromNitter.js';
+import { getTwitterNitterPicOrigUrl, getTwitterNitterPicUrl } from '#/providers/nitter/getTwitterNitterPicUrl.js';
+import { resolveTweetReplySettings } from '#/providers/twitter/formatTwitterPost.js';
+import { formatTwitterProfile, formatTwitterProfileStatus } from '#/providers/twitter/formatTwitterProfile.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { Tweet } from '#/providers/types/Nitter.js';
+import type { Attachment, Post } from '#/providers/types/SocialMedia.js';
 
 function parseTweetText(text: string) {
     const document = parseHtml(`<div>${text}</div>`);

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { useRouter } from '@/esm/navigation.js';
+import { useRouter } from '#/esm/navigation.js';
 
 export function useUpdateParams() {
     const router = useRouter();

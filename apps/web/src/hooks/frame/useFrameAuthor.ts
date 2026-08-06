@@ -3,8 +3,8 @@ import { parseJson } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { FrameV2 } from '@/types/frame.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 export function useFrameAuthor(frame: FrameV2 | undefined) {
     const authorFid = useMemo(() => {

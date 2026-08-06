@@ -11,7 +11,7 @@ import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import BigNumber from 'bignumber.js';
 import { useEffect, useMemo, useState } from 'react';
 
-import { toDisplayPerpsMarketName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
+import { toDisplayPerpsMarketName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
 
 export function usePerpsMarketData(selectedCoin: string) {
     const client = usePerpsClient();

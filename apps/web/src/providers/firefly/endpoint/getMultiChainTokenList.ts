@@ -1,9 +1,9 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { GetMultiChainTokenListResponse, TokenAsset } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { GetMultiChainTokenListResponse, TokenAsset } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getMultiChainTokenList(addresses: string[], chains: number[]) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/swap/wallet/asset/muti-chain', {

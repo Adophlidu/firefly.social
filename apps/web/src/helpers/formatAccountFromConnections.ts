@@ -1,11 +1,11 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { ThirdPartySession } from '@/providers/third-party/Session.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { AllConnections } from '@/providers/types/Firefly.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { ThirdPartySession } from '#/providers/third-party/Session.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { AllConnections } from '#/providers/types/Firefly.js';
 
 export function formatAccountFromConnections(
     platform: SourceInURL.Google | SourceInURL.Telegram | SourceInURL.Apple | SourceInURL.Email,

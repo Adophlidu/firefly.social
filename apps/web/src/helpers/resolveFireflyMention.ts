@@ -7,8 +7,8 @@ import {
     FIREFLY_FARCASTER_PROFILE,
     FIREFLY_LENS_PROFILE,
     FIREFLY_TWITTER_PROFILE,
-} from '@/constants/mentions.js';
-import type { Profile } from '@/providers/types/Firefly.js';
+} from '#/constants/mentions.js';
+import type { Profile } from '#/providers/types/Firefly.js';
 
 export const resolveFireflyMention = createLookupTableResolver<SocialSource, Profile>(
     {

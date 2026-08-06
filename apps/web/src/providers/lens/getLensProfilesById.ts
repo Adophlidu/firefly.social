@@ -1,10 +1,10 @@
 import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { formatLensProfileV3 } from '@/providers/lens/formatLensProfile.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 // Maximum number of profiles to fetch in each request
 const MAX_COUNT_PER_REQUEST = 50;

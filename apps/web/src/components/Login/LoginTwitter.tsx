@@ -8,9 +8,9 @@ import type { HTMLProps } from 'react';
 import { useEffectOnce } from 'react-use';
 import urlcat from 'urlcat';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {}
 

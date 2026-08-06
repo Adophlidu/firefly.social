@@ -1,5 +1,5 @@
-import type { BetsEventTagForUI } from '@/types/prediction.js';
-import { SportCategory } from '@/types/prediction.js';
+import type { BetsEventTagForUI } from '#/types/prediction.js';
+import { SportCategory } from '#/types/prediction.js';
 
 const ESPORT_LEAGUE_MAP: Record<string, SportCategory> = {
     dota: SportCategory.EsportDota2,

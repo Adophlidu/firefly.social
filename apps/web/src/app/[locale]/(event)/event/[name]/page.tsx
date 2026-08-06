@@ -2,11 +2,11 @@ import { ActivityStatus } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 
-import { ActivityHeader } from '@/components/Activity/ActivityHeader.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { getEventPageData } from '@/providers/firefly/metadata/getEventPageData.js';
-import { getEventPageMetadata } from '@/providers/firefly/metadata/getEventPageMetadata.js';
+import { ActivityHeader } from '#/components/Activity/ActivityHeader.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { getEventPageData } from '#/providers/firefly/metadata/getEventPageData.js';
+import { getEventPageMetadata } from '#/providers/firefly/metadata/getEventPageMetadata.js';
 
 export const revalidate = 300;
 
@@ -17,15 +17,15 @@ export function generateStaticParams() {
 }
 
 const ActivityNavigationBar = dynamic(
-    () => import('@/components/Activity/ActivityNavigationBar.js').then((m) => m.ActivityNavigationBar),
+    () => import('#/components/Activity/ActivityNavigationBar.js').then((m) => m.ActivityNavigationBar),
     { ssr: false },
 );
 const ActivityTasks = dynamic(
-    () => import('@/components/Activity/ActivityTasks/index.js').then((m) => m.ActivityTasks),
+    () => import('#/components/Activity/ActivityTasks/index.js').then((m) => m.ActivityTasks),
     { ssr: false },
 );
 const ActivityEndedDialog = dynamic(
-    () => import('@/components/Activity/ActivityEndedDialog.js').then((m) => m.ActivityEndedDialog),
+    () => import('#/components/Activity/ActivityEndedDialog.js').then((m) => m.ActivityEndedDialog),
     { ssr: false },
 );
 

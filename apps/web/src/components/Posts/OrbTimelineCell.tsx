@@ -2,9 +2,9 @@
 
 import { memo } from 'react';
 
-import { OrbCommentCell } from '@/components/Posts/OrbCommentCell.js';
-import { OrbPostBodyFooter } from '@/components/Posts/OrbPostBodyFooter.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
+import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface OrbTimelineCellProps {
     post: Post;

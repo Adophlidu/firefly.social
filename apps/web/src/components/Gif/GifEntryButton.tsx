@@ -5,9 +5,9 @@ import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { captureGifClickEvent } from '@/providers/telemetry/captureClickEvent.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { captureGifClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 
 interface GifEntryButtonProps {
     disabled?: boolean;

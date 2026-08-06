@@ -2,14 +2,14 @@ import { classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import type { HTMLProps } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ConditionalLink } from '@/components/ConditionalLink.js';
-import { Time } from '@/components/Semantic/Time.js';
-import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
-import { getArticleAuthorTarget, getArticleAuthorUrl } from '@/helpers/getArticleAuthorUrl.js';
-import { resolveArticlePlatformIcon } from '@/helpers/resolveArticlePlatformIcon.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import type { Article } from '@/providers/types/Article.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ConditionalLink } from '#/components/ConditionalLink.js';
+import { Time } from '#/components/Semantic/Time.js';
+import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
+import { getArticleAuthorTarget, getArticleAuthorUrl } from '#/helpers/getArticleAuthorUrl.js';
+import { resolveArticlePlatformIcon } from '#/helpers/resolveArticlePlatformIcon.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import type { Article } from '#/providers/types/Article.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     article: Article;

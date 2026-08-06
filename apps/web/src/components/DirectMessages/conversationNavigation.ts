@@ -1,4 +1,4 @@
-import type { DirectMessageConversation, InboxTab } from '@/components/DirectMessages/types.js';
+import type { DirectMessageConversation, InboxTab } from '#/components/DirectMessages/types.js';
 
 export interface RetainedConversation {
     conversation: DirectMessageConversation;

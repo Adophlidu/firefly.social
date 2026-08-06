@@ -5,18 +5,18 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { useEffect, useMemo } from 'react';
 
-import { getPredictionPositionList } from '@/components/Prediction/getPredictionPositionList.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import type { Lpt1PositionInput } from '@/helpers/lpt1.js';
+import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import type { Lpt1PositionInput } from '#/helpers/lpt1.js';
 import {
     mapPositionToLpt1Input,
     pickLargestPosition,
     resolveMarketIdByConditionId,
-} from '@/helpers/prediction/predictPositionToLpt1.js';
-import { getAccountMarketPositions } from '@/providers/firefly/prediction/getAccountMarketPositions.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/predictPositionToLpt1.js';
+import { getAccountMarketPositions } from '#/providers/firefly/prediction/getAccountMarketPositions.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 export interface UseOrbReplyPositionOptions {
     eventSlug?: string;

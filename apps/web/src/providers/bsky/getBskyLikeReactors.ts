@@ -8,12 +8,12 @@ import {
     type PageIndicator,
 } from '@dimensiondev/utils';
 
-import { PostAtUri } from '@/providers/bsky/AtUri.js';
-import { formatBskyProfile } from '@/providers/bsky/formatBskyProfile.js';
-import { getBskyProfilesByIds } from '@/providers/bsky/getBskyProfilesByIds.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
+import { getBskyProfilesByIds } from '#/providers/bsky/getBskyProfilesByIds.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export async function getBskyLikeReactors(
     postId: string,

@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { NotFoundError } from '@dimensiondev/utils';
 
-import { AccountSuspendedError } from '@/constants/error.js';
+import { AccountSuspendedError } from '#/constants/error.js';
 
 interface Response<T> {
     success: boolean;

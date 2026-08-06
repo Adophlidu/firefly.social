@@ -2,10 +2,10 @@ import { FIREFLY_ROOT_URL_DEV } from '@dimensiondev/constants/static';
 import { SessionType } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { PlatformType, Response } from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { PlatformType, Response } from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function finishClaiming(
     rpid: string,

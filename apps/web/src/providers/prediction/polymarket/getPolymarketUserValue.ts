@@ -3,8 +3,8 @@ import { isSameAddress } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { logger } from '@/libs/Logger.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { logger } from '#/libs/Logger.js';
 
 interface PolymarketUserValueResponse {
     user: string;

@@ -3,14 +3,14 @@ import { Source } from '@dimensiondev/enums';
 import { compact, first } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { useAllConnections } from '@/hooks/useAllConnections.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
 import type {
     BskyConnection,
     FarcasterConnection,
     LensConnection,
     TwitterConnection,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 export function useFireflyAccountAvatar() {
     const { data } = useAllConnections();

@@ -9,23 +9,23 @@ import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
 import { useAsync } from 'react-use';
 
-import { Loading } from '@/components/Loading.js';
-import { OpenFireflyAppButton } from '@/components/OpenFireflyAppButton.js';
-import { FireflyAlreadyBoundError } from '@/constants/error.js';
-import { useRouter } from '@/esm/navigation.js';
-import { createDummyProfileFromThirdPartySession } from '@/helpers/createDummyProfile.js';
+import { Loading } from '#/components/Loading.js';
+import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
+import { FireflyAlreadyBoundError } from '#/constants/error.js';
+import { useRouter } from '#/esm/navigation.js';
+import { createDummyProfileFromThirdPartySession } from '#/helpers/createDummyProfile.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { isSameSession } from '@/helpers/isSameSession.js';
-import { ThirdPartySession } from '@/providers/third-party/Session.js';
-import { addAccount } from '@/services/account.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
-import { DeviceType } from '@/types/device.js';
+} from '#/helpers/enqueueMessage.js';
+import { isSameSession } from '#/helpers/isSameSession.js';
+import { ThirdPartySession } from '#/providers/third-party/Session.js';
+import { addAccount } from '#/services/account.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
+import { DeviceType } from '#/types/device.js';
 
 export default function Page() {
     const searchParams = useSearchParams();

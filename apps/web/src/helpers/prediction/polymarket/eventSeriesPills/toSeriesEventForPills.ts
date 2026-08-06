@@ -1,5 +1,5 @@
-import type { PastOutcome, SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import type { PastOutcome, SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 /** Map UI event to logic-layer series pill shape. */
 export function toSeriesEventForPills(event: BetsEventDataForUI): SeriesEventForPills {

@@ -1,9 +1,9 @@
 import { Source } from '@dimensiondev/enums';
 import { describe, expect, it, vi } from 'vitest';
 
-import { createDummyPost } from '@/helpers/createDummyPost.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import type { Channel, Post } from '@/providers/types/SocialMedia.js';
+import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import type { Channel, Post } from '#/providers/types/SocialMedia.js';
 
 const mocks = vi.hoisted(() => ({
     getChannelById: vi.fn(),
@@ -15,7 +15,7 @@ vi.mock('@/helpers/resolveSocialMediaProvider.js', () => ({
     }),
 }));
 
-const { canReplyToPost } = await import('@/helpers/canReplyToPost.js');
+const { canReplyToPost } = await import('#/helpers/canReplyToPost.js');
 
 const PROFILE_ADDRESS = '0x1111111111111111111111111111111111111111';
 const GROUP_ADDRESS = '0x2222222222222222222222222222222222222222';

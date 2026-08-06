@@ -1,13 +1,13 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { mergeSportGroupedMarkets } from '@/providers/firefly/prediction/formatEvents.js';
+import { mergeSportGroupedMarkets } from '#/providers/firefly/prediction/formatEvents.js';
 import type {
     PolymarketSportDetail,
     PolymarketSportGroupedMarket,
     PolymarketSportGroupedMarketItem,
-} from '@/providers/prediction/polymarket/type.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '@/types/prediction.js';
+} from '#/providers/prediction/polymarket/type.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 
 const homeTeam: SportTeam = { name: 'Qatar', abbreviation: 'qat', color: '#96173D' };
 const awayTeam: SportTeam = { name: 'Switzerland', abbreviation: 'che', color: '#DA291C' };

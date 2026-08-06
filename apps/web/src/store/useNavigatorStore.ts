@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { createSelectors } from '@/helpers/createSelector.js';
+import { createSelectors } from '#/helpers/createSelector.js';
 
 interface NavigatorState {
     title: string;

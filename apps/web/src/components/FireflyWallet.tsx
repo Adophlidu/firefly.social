@@ -23,18 +23,18 @@ import { useUpdateEffect } from 'react-use';
 import { useMediaQuery } from 'usehooks-ts';
 import type { Address } from 'viem';
 
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { usePathname } from '@/esm/navigation.js';
-import { reconnectPrivyWallet } from '@/helpers/reconnectPrivyWallet.js';
-import { useAllConnections } from '@/hooks/useAllConnections.js';
-import { useAppKitAccounts } from '@/hooks/useAppKitAccounts.js';
-import { useIsCreatedPrivyWallet } from '@/hooks/useIsCreatedPrivyWallet.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { captureFireflyWalletEvent } from '@/providers/telemetry/captureFireflyWalletEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { usePathname } from '#/esm/navigation.js';
+import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
+import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
+import { useIsCreatedPrivyWallet } from '#/hooks/useIsCreatedPrivyWallet.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { captureFireflyWalletEvent } from '#/providers/telemetry/captureFireflyWalletEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 // Auto-reload the crashed wallet iframe at most once per this window, so an iframe that keeps
 // crashing on load can't trigger an infinite reload loop.

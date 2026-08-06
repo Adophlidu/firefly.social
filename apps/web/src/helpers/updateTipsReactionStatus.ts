@@ -1,9 +1,9 @@
 import { NotificationType, Source, TxReactionType } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { patchNotificationQueryData } from '@/helpers/patchNotificationQueryData.js';
-import type { TipsDetail } from '@/providers/types/Firefly.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { patchNotificationQueryData } from '#/helpers/patchNotificationQueryData.js';
+import type { TipsDetail } from '#/providers/types/Firefly.js';
 
 export function updateTipsReactionStatus(
     txHash: string,

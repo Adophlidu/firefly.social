@@ -2,11 +2,11 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { STALE_TIMES } from '@/constants/query.js';
+import { STALE_TIMES } from '#/constants/query.js';
 import {
     getPolymarketSeriesEventsOpen,
     getPolymarketSeriesEventsPast,
-} from '@/providers/prediction/polymarket/getSeriesEventsForPills.js';
+} from '#/providers/prediction/polymarket/getSeriesEventsForPills.js';
 
 export function usePolymarketSeriesEventsOpen(seriesId: string | undefined, seriesSlug?: string) {
     return useQuery({

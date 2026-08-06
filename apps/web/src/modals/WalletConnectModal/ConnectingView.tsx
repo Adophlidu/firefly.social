@@ -6,12 +6,12 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useConnection } from 'wagmi';
 import { reconnect } from 'wagmi/actions';
 
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { closeWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { isPrivyAddress } from '@/helpers/isPrivyAddress.js';
-import { WalletConnectContext } from '@/hooks/useWalletConnectContext.js';
-import { captureConnectWalletEvent } from '@/providers/telemetry/captureConnectWalletEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { closeWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { isPrivyAddress } from '#/helpers/isPrivyAddress.js';
+import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
+import { captureConnectWalletEvent } from '#/providers/telemetry/captureConnectWalletEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export default memo(function ConnectingView() {
     const [now] = useState(Date.now());

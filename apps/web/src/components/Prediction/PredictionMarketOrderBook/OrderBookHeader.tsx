@@ -8,11 +8,11 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { IconButton } from '@/components/IconButton.js';
-import { SPREAD_SETTING_OPTIONS } from '@/constants/bets.js';
-import { abbreviateOutcomeLabel } from '@/helpers/prediction/sportScoreUtils.js';
-import type { BetsMarketDataForUI, MarketOrderBookSpread } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { IconButton } from '#/components/IconButton.js';
+import { SPREAD_SETTING_OPTIONS } from '#/constants/bets.js';
+import { abbreviateOutcomeLabel } from '#/helpers/prediction/sportScoreUtils.js';
+import type { BetsMarketDataForUI, MarketOrderBookSpread } from '#/types/prediction.js';
 
 interface OrderBookHeaderProps {
     outcomeId: string;

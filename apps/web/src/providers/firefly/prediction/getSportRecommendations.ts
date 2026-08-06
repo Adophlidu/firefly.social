@@ -1,6 +1,6 @@
-import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { getSportsEventList } from '@/providers/firefly/prediction/getSportsEventList.js';
-import type { PolymarketSportsEvent, PolymarketSportsListRequest } from '@/providers/types/Firefly.js';
+import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { getSportsEventList } from '#/providers/firefly/prediction/getSportsEventList.js';
+import type { PolymarketSportsEvent, PolymarketSportsListRequest } from '#/providers/types/Firefly.js';
 
 const MAX_RECOMMENDATIONS = 5;
 const LIVE_CATEGORY_SLUG = 'live';

@@ -19,32 +19,32 @@ import BigNumber from 'bignumber.js';
 import { useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '@/components/Perps/marketSelection.js';
-import { createPerpsOrderBookIntent } from '@/components/Perps/orderBookIntent.js';
-import { PerpsAccountHeader } from '@/components/Perps/PerpsAccountHeader.js';
-import { PerpsAccountPanels } from '@/components/Perps/PerpsAccountPanels.js';
+import { toPerpsMarketDisplayName, toRawPerpsMarketName } from '#/components/Perps/marketSelection.js';
+import { createPerpsOrderBookIntent } from '#/components/Perps/orderBookIntent.js';
+import { PerpsAccountHeader } from '#/components/Perps/PerpsAccountHeader.js';
+import { PerpsAccountPanels } from '#/components/Perps/PerpsAccountPanels.js';
 import {
     type PerpsAccountTab,
     perpsAccountTabParser,
     resolvePerpsMarketPath,
-} from '@/components/Perps/perpsAccountTab.js';
-import { PerpsChart } from '@/components/Perps/PerpsChart.js';
-import { PerpsMarketSelector } from '@/components/Perps/PerpsMarketSelector.js';
-import { PerpsMetric } from '@/components/Perps/PerpsMetric.js';
-import { formatPerpsMarketUsd } from '@/components/Perps/perpsNumberPresentation.js';
-import { PerpsOrderBook } from '@/components/Perps/PerpsOrderBook.js';
-import styles from '@/components/Perps/PerpsResponsive.module.css';
-import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
-import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
-import { usePerpsMutationSubscriber } from '@/components/Perps/usePerpsMutationSubscriber.js';
-import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { useRouter, useSearchParams } from '@/esm/navigation.js';
-import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
-import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
-import { usePrivyAddresses } from '@/hooks/usePrivyAddresses.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+} from '#/components/Perps/perpsAccountTab.js';
+import { PerpsChart } from '#/components/Perps/PerpsChart.js';
+import { PerpsMarketSelector } from '#/components/Perps/PerpsMarketSelector.js';
+import { PerpsMetric } from '#/components/Perps/PerpsMetric.js';
+import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
+import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
+import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
+import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { useRouter, useSearchParams } from '#/esm/navigation.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 type WorkspaceTab = 'chart' | 'order-book' | 'details';
 

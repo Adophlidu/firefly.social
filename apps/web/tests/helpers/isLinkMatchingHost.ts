@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { isLinkMatchingHost } from '@/helpers/isLinkMatchingHost.js';
+import { isLinkMatchingHost } from '#/helpers/isLinkMatchingHost.js';
 
 describe('isLinkMatchingHost', () => {
     test('should return true for a matching host', () => {

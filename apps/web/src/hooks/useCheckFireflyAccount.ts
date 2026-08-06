@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { FetchError } from '@/constants/error.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { formatFireflyAccountProfileFromFireflyConnections } from '@/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { getAllConnections } from '@/providers/firefly/endpoint/getAllConnections.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { FetchError } from '#/constants/error.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export function useCheckFireflyAccount(withSyncing = true, forceQuery = false) {
     const isSyncing = useAsyncStatusAll();

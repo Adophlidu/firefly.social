@@ -2,14 +2,14 @@ import { FileMimeType } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import type {
     PolymarketShareImageParams,
     PolymarketSharePositionParams,
     PolymarketShareSportInfo,
-} from '@/helpers/polymarketShareImage.js';
-import { createLocalMediaObject } from '@/helpers/resolveMediaObjectUrl.js';
+} from '#/helpers/polymarketShareImage.js';
+import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
 
 export interface PolymarketShareImagePayload {
     params: PolymarketShareImageParams;
@@ -63,7 +63,7 @@ export const SHARE_IMAGE_ASPECT_RATIO = '750 / 1060';
 export function usePolymarketShareImageActions(payload: PolymarketShareImagePayload) {
     const [{ loading: isPosting }, postWithImage] = useAsyncFn(async () => {
         try {
-            const { createPolymarketShareImage } = await import('@/services/polymarketShareImage/index.js');
+            const { createPolymarketShareImage } = await import('#/services/polymarketShareImage/index.js');
             const params = await resolvePolymarketShareParams(payload);
             const blob = await createPolymarketShareImage(params);
             const file = new File([blob], SHARE_IMAGE_FILE_NAME, { type: blob.type || FileMimeType.PNG });

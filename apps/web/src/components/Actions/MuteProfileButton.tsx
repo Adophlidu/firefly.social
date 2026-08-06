@@ -4,11 +4,11 @@ import MuteIcon from '@dimensiondev/assets/mute.svg';
 import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
 import { Trans } from '@lingui/react/macro';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import type { ClickableButtonProps } from '@/components/ClickableButton.js';
-import { openAndWaitForCloseConfirmModal } from '@/controllers/openConfirmModal.js';
-import { useIsProfileMuted } from '@/hooks/useIsProfileMuted.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import type { ClickableButtonProps } from '#/components/ClickableButton.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface MuteProfileButtonProps extends Omit<ClickableButtonProps, 'children' | 'onToggle'> {
     profile: Profile;

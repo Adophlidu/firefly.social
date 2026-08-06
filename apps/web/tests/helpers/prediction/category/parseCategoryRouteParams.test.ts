@@ -5,9 +5,9 @@ import {
     getPropsListSlugParams,
     parseLiveSportsListRequest,
     parseSportsListRequest,
-} from '@/helpers/prediction/category/parseCategoryRouteParams.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/parseCategoryRouteParams.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(
     slug: string,

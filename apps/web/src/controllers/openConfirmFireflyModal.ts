@@ -1,5 +1,5 @@
-import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '@/controllers/dispatchModalEvent.js';
-import type { ConfirmFireflyModalCloseProps, ConfirmFireflyModalOpenProps } from '@/modals/ConfirmFireflyModal/refs.js';
+import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
+import type { ConfirmFireflyModalCloseProps, ConfirmFireflyModalOpenProps } from '#/modals/ConfirmFireflyModal/refs.js';
 
 export function closeConfirmFireflyModal(result: ConfirmFireflyModalCloseProps) {
     dispatchModalEvent('confirm-firefly-modal', 'close', result);

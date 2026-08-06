@@ -1,7 +1,7 @@
-import { NotificationPlatform, NotificationPushType, type NotificationSettings } from '@/providers/types/Firefly.js';
+import { NotificationPlatform, NotificationPushType, type NotificationSettings } from '#/providers/types/Firefly.js';
 
 export async function setLensNotificationSettings(settings: NotificationSettings) {
-    const { setNotificationPushSwitch } = await import('@/providers/firefly/endpoint/setNotificationPushSwitch.js');
+    const { setNotificationPushSwitch } = await import('#/providers/firefly/endpoint/setNotificationPushSwitch.js');
     await setNotificationPushSwitch({
         list: [
             {

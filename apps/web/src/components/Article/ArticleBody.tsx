@@ -1,23 +1,23 @@
 'use client';
 
-import '@/styles/limo.css';
-import '@/styles/paragraph.css';
+import '#/styles/limo.css';
+import '#/styles/paragraph.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 
-import { ArticleActions } from '@/components/Article/ArticleActions.js';
-import { ArticleAuthor } from '@/components/Article/ArticleAuthor.js';
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { SanitizerDiv } from '@/components/DomPurify.js';
-import { ArticleMarkup } from '@/components/Markup/ArticleMarkup.js';
-import { ImageAsset } from '@/components/Posts/ImageAsset.js';
-import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
-import { openPreviewMediaModal } from '@/controllers/openPreviewMediaModal.js';
-import { getArticleHtmlContent } from '@/helpers/getArticleHtmlContent.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { Article } from '@/providers/types/Article.js';
+import { ArticleActions } from '#/components/Article/ArticleActions.js';
+import { ArticleAuthor } from '#/components/Article/ArticleAuthor.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { SanitizerDiv } from '#/components/DomPurify.js';
+import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
+import { ImageAsset } from '#/components/Posts/ImageAsset.js';
+import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
+import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
+import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { Article } from '#/providers/types/Article.js';
 
 interface Props {
     cover?: string;

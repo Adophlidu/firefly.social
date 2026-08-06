@@ -1,12 +1,12 @@
 import { SearchType } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import { AddressTag } from '@/components/Markup/MarkupLink/AddressTag.js';
-import type { MarkupLinkProps } from '@/components/Markup/MarkupLink/type.js';
-import { Link } from '@/esm/Link.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import { useEnsAddress } from '@/hooks/useEnsAddress.js';
+import { AddressTag } from '#/components/Markup/MarkupLink/AddressTag.js';
+import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
+import { Link } from '#/esm/Link.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useEnsAddress } from '#/hooks/useEnsAddress.js';
 
 interface DomainTagProps extends Omit<MarkupLinkProps, 'post'> {
     title: string;

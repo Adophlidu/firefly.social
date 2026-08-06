@@ -3,10 +3,10 @@ import { classNames } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { computeSize } from '@/helpers/computeSize.js';
-import { optimizeCDNImageSize } from '@/helpers/optimizeCDNImageSize.js';
-import { useResourceFallback } from '@/hooks/useResourceFallback.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { computeSize } from '#/helpers/computeSize.js';
+import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
+import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 interface SingleImageProps extends HTMLProps<HTMLImageElement> {
     minWidth?: number;

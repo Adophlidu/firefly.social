@@ -10,22 +10,22 @@ import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { humanize } from '@/helpers/formatCommentCounts.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { stopEvent } from '@/helpers/stopEvent.js';
-import { useAnonymousPostAvailability } from '@/hooks/useAnonymousPostAvailability.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useMirror } from '@/hooks/useMirror.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { useHasJoinedChannel } from '@/store/useJoinedChannelStore.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { humanize } from '#/helpers/formatCommentCounts.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
+import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useMirror } from '#/hooks/useMirror.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
 
 function getTooltipContent(source: SocialSource, shares: number) {
     if (shares === 0) {

@@ -9,26 +9,26 @@ import type { NextRequest } from 'next/server.js';
 import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
-import { createProxyImageResponse } from '@/helpers/createProxyImageResponse.js';
-import { fetchImageAsBase64 } from '@/helpers/fetchAvatarAsBase64.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getDefaultOgImageUrl } from '@/helpers/getDefaultOgImageUrl.js';
-import { getParamsWithZodSchema } from '@/helpers/getParamsWithZodSchema.js';
-import { getPublicUrl } from '@/helpers/getPublicUrl.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { getSharerHandle } from '@/helpers/getSharerHandle.js';
-import { type GameMarketOgData, resolveGameMarketOgData } from '@/helpers/prediction/resolveGameMarketOgData.js';
+import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
+import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
+import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
+import { getPublicUrl } from '#/helpers/getPublicUrl.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { getSharerHandle } from '#/helpers/getSharerHandle.js';
+import { type GameMarketOgData, resolveGameMarketOgData } from '#/helpers/prediction/resolveGameMarketOgData.js';
 import {
     compareScorePair,
     getScoreValue,
     getTennisSetKey,
     getTieBreakValue,
-} from '@/helpers/prediction/sportScoreUtils.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { getEventDetail } from '@/providers/firefly/prediction/getEventDetail.js';
-import { getBetsMarketPriceHistory } from '@/providers/prediction/getBetsMarketPriceHistory.js';
-import { getSatoriFonts } from '@/services/getSatoriFonts.js';
-import type { BetsEventDataForUI, SportScore, SportTeam } from '@/types/prediction.js';
+} from '#/helpers/prediction/sportScoreUtils.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js';
+import { getBetsMarketPriceHistory } from '#/providers/prediction/getBetsMarketPriceHistory.js';
+import { getSatoriFonts } from '#/services/getSatoriFonts.js';
+import type { BetsEventDataForUI, SportScore, SportTeam } from '#/types/prediction.js';
 
 const OG_FONT_FAMILY = '"Inter", "NotoSansSC"';
 const OG_FALLBACK_IMAGE = getPublicUrl('/image/firefly-light-avatar.png');

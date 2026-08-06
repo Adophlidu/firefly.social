@@ -5,19 +5,19 @@ import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { formatPolymarketNumber } from '@/components/Polymarket/formatPolymarketNumber.js';
-import { PredictionPlatformIcon } from '@/components/Prediction/PredictionPlatformIcon.js';
-import { PredictionPlatformName } from '@/components/Prediction/PredictionPlatformName.js';
-import { Link } from '@/esm/Link.js';
-import { formatPrice } from '@/helpers/formatPrice.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useProxyWalletInfo } from '@/hooks/prediction/useProxyWalletInfo.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
+import { PredictionPlatformIcon } from '#/components/Prediction/PredictionPlatformIcon.js';
+import { PredictionPlatformName } from '#/components/Prediction/PredictionPlatformName.js';
+import { Link } from '#/esm/Link.js';
+import { formatPrice } from '#/helpers/formatPrice.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useProxyWalletInfo } from '#/hooks/prediction/useProxyWalletInfo.js';
 import {
     captureOpinionProfileDetailClick,
     capturePolymarketProfileDetailClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetPortfolioItem } from '@/providers/types/Firefly.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetPortfolioItem } from '#/providers/types/Firefly.js';
 
 interface PredictionProfileCardUIProps {
     profile: BetPortfolioItem;

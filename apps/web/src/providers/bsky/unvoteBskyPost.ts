@@ -1,8 +1,8 @@
-import { logger } from '@/libs/Logger.js';
-import { PostAtUri } from '@/providers/bsky/AtUri.js';
-import { AppBskyFeed } from '@/providers/bsky/contentChecker.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
+import { logger } from '#/libs/Logger.js';
+import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { AppBskyFeed } from '#/providers/bsky/contentChecker.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
 export async function unvoteBskyPost(postId: string, signal?: AbortSignal): Promise<void> {
     const response = await bskySessionHolder.agent.getPostThread(

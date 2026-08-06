@@ -1,12 +1,12 @@
 import type { Account } from '@lens-protocol/client';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 import {
     FireflyLensSessionUnavailableError,
     refreshFireflyLensSession,
-} from '@/providers/firefly-lens/refreshSession.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { LENS_ACCOUNT_FRAGMENTS } from '@/providers/lens/queries/lensAccountFragments.js';
+} from '#/providers/firefly-lens/refreshSession.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { LENS_ACCOUNT_FRAGMENTS } from '#/providers/lens/queries/lensAccountFragments.js';
 
 const LENS_ME_QUERY = `
     query Me {

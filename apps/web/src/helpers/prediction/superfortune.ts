@@ -3,7 +3,7 @@ import { Locale } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 /** FW-7814 — SuperFortune ("玄学预测") integration on FIFA World Cup game detail pages. */
 

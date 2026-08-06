@@ -3,12 +3,12 @@ import { classNames } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 import { type HTMLProps, useEffect, useRef, useState } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { getCurrentPostImageLimits, getCurrentPostVideoLimits } from '@/helpers/getCurrentPostImageLimits.js';
-import { isImageFileType, isMediaFileType, isVideoFileType } from '@/helpers/isMediaFileType.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useForkRef } from '@/hooks/useForkRef.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { getCurrentPostImageLimits, getCurrentPostVideoLimits } from '#/helpers/getCurrentPostImageLimits.js';
+import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isMediaFileType.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useForkRef } from '#/hooks/useForkRef.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface UploadDropAreaProps extends HTMLProps<HTMLDivElement> {
     loading?: boolean;

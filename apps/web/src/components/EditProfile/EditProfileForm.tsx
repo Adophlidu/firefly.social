@@ -9,27 +9,27 @@ import { first } from 'lodash-es';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { EditProfileAvatar } from '@/components/EditProfile/EditProfileAvatar.js';
-import { ErrorMessage } from '@/components/Form/ErrorMessage.js';
-import { FormInput } from '@/components/Form/FormInput.js';
-import { FormInputContainer } from '@/components/Form/FormInputContainer.js';
-import { FormTextarea } from '@/components/Form/FormTextarea.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
+import { ErrorMessage } from '#/components/Form/ErrorMessage.js';
+import { FormInput } from '#/components/Form/FormInput.js';
+import { FormInputContainer } from '#/components/Form/FormInputContainer.js';
+import { FormTextarea } from '#/components/Form/FormTextarea.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
 import {
     MAX_PROFILE_BIO_SIZE,
     MAX_PROFILE_DISPLAY_NAME_SIZE,
     MAX_PROFILE_LOCATION_SIZE,
     MAX_PROFILE_WEBSITE_SIZE,
     MIN_PROFILE_BIO_SIZE,
-} from '@/constants/limitation.js';
-import { URL_INPUT_REGEX } from '@/constants/regexp.js';
-import { openAndWaitForCloseImageEditorModal } from '@/controllers/openImageEditorModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import type { Profile, ProfileEditable } from '@/providers/types/SocialMedia.js';
-import { resolveLengthCalculator } from '@/services/resolveLengthCalculator.js';
-import { updateProfile } from '@/services/updateProfile.js';
-import { uploadProfileAvatar } from '@/services/uploadProfileAvatar.js';
+} from '#/constants/limitation.js';
+import { URL_INPUT_REGEX } from '#/constants/regexp.js';
+import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import type { Profile, ProfileEditable } from '#/providers/types/SocialMedia.js';
+import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
+import { updateProfile } from '#/services/updateProfile.js';
+import { uploadProfileAvatar } from '#/services/uploadProfileAvatar.js';
 
 function FormField({ field, profile }: { field: ProfileEditableField; profile: Profile }) {
     const resolveLengthCalculatorFn = resolveLengthCalculator(profile.source);

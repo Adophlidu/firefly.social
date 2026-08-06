@@ -4,8 +4,8 @@ import { getMultiInfiniteQueryPageableFetchOptions } from '@dimensiondev/hooks/g
 import { createIndicator, runInSafeAsync } from '@dimensiondev/utils';
 import { cache } from 'react';
 
-import { buildDiscoverFeedInitialData, type DiscoverFeedInitialData } from '@/helpers/buildDiscoverFeedInitialData.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
+import { buildDiscoverFeedInitialData, type DiscoverFeedInitialData } from '#/helpers/buildDiscoverFeedInitialData.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 
 export const getDiscoverPostsPageData = cache(async (): Promise<DiscoverFeedInitialData | undefined> => {
     const fetchOptions = getMultiInfiniteQueryPageableFetchOptions(

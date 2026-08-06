@@ -3,20 +3,20 @@ import { envs } from '@dimensiondev/envs/web';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { sha256, toHex } from 'viem';
 
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { getPublicKeyInHexFromPrivateKey } from '@/providers/farcaster/ed25519.js';
-import type { FarcasterSession } from '@/providers/farcaster/Session.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
-import type { Account } from '@/providers/types/Account.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { getPublicKeyInHexFromPrivateKey } from '#/providers/farcaster/ed25519.js';
+import type { FarcasterSession } from '#/providers/farcaster/Session.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
+import type { Account } from '#/providers/types/Account.js';
 import type {
     CommonMetricsData,
     FarcasterMetricsData,
     LensMetricsData,
     MetricsItemToUpload,
     MetricsMetaInfo,
-} from '@/providers/types/Firefly.js';
-import { encryptAes256 } from '@/services/crypto.js';
+} from '#/providers/types/Firefly.js';
+import { encryptAes256 } from '#/services/crypto.js';
 
 function encryptCipherText(passcode: string, text: string) {
     const key = sha256(toHex(passcode)).replace(/^0x/, '');

@@ -11,7 +11,7 @@ import {
     MIN_DURATION_PER_VIDEO,
     MIN_HEIGHT_PER_VIDEO,
     MIN_WIDTH_PER_VIDEO,
-} from '@/constants/limitation.js';
+} from '#/constants/limitation.js';
 
 function createPostFileSizeLimitGetter(limits: Record<SocialSource, number>) {
     return function (availableSources: SocialSource[]) {

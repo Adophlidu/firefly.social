@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
+import type { ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
 
 interface PayloadContainerProps {
     theme: ThemeGroupSettings;

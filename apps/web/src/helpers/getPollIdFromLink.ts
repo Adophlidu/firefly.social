@@ -2,8 +2,8 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { parseUrl } from '@dimensiondev/utils';
 
-import { isValidPollFrameUrl } from '@/helpers/resolveEmbedMediaType.js';
-import { settings } from '@/settings/index.js';
+import { isValidPollFrameUrl } from '#/helpers/resolveEmbedMediaType.js';
+import { settings } from '#/settings/index.js';
 
 function resolvePollIdFromMiniAppUrl(url: string) {
     if (!url.startsWith(settings.POLL_MINI_APP_URL)) return;

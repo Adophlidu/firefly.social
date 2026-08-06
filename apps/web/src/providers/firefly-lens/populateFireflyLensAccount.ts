@@ -1,10 +1,10 @@
 import { Source } from '@dimensiondev/enums';
 
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { fireflyLensSessionHolder } from '@/providers/firefly-lens/SessionHolder.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import type { Account } from '@/providers/types/Account.js';
-import { useFireflyLensProfileStore } from '@/store/useProfileStore/useFireflyLensProfileStore.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { fireflyLensSessionHolder } from '#/providers/firefly-lens/SessionHolder.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import type { Account } from '#/providers/types/Account.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 
 /** Hydrate + store + resume a freshly-obtained Firefly Social Account session. */
 export async function populateFireflyLensAccount(session: FireflyLensSession): Promise<Account> {

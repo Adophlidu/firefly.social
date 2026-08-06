@@ -3,9 +3,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { buildPastResultsRequest } from '@/helpers/prediction/polymarket/eventSeriesPills/buildPastResultsParams.js';
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import { getPolymarketPastResults } from '@/providers/prediction/polymarket/getPolymarketPastResults.js';
+import { buildPastResultsRequest } from '#/helpers/prediction/polymarket/eventSeriesPills/buildPastResultsParams.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { getPolymarketPastResults } from '#/providers/prediction/polymarket/getPolymarketPastResults.js';
 
 export interface UsePolymarketPastResultsOptions {
     enabled?: boolean;

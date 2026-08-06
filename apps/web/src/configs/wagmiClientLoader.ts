@@ -1,6 +1,6 @@
 'use client';
 
-import type * as WagmiClientModule from '@/configs/wagmiClient.js';
+import type * as WagmiClientModule from '#/configs/wagmiClient.js';
 
 /**
  * The single async edge into the heavy wallet stack
@@ -8,7 +8,7 @@ import type * as WagmiClientModule from '@/configs/wagmiClient.js';
  * connector).
  *
  * Every on-demand consumer MUST go through `loadWagmiClient()` instead of
- * calling `import('@/configs/wagmiClient.js')` directly. The `'use client'`
+ * calling `import('#/configs/wagmiClient.js')` directly. The `'use client'`
  * directive here is load-bearing for the bundle: several consumers (e.g. the
  * lens providers behind `resolveSocialMediaProvider`) are also reachable from
  * server components, and a dynamic import of a `'use client'` module from an
@@ -19,5 +19,5 @@ import type * as WagmiClientModule from '@/configs/wagmiClient.js';
  * client-layer module keeps that edge (and the stack) lazy everywhere.
  */
 export function loadWagmiClient(): Promise<typeof WagmiClientModule> {
-    return import('@/configs/wagmiClient.js');
+    return import('#/configs/wagmiClient.js');
 }

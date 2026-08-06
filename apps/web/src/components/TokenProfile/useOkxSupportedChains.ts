@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { getSupportedChains } from '@/providers/okx/getSupportedChains.js';
+import { getSupportedChains } from '#/providers/okx/getSupportedChains.js';
 
 export function useOkxSupportedChains() {
     return useQuery({

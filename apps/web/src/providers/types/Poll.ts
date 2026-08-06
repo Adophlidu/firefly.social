@@ -1,8 +1,8 @@
 import type { SocialSource, SourceInURL } from '@dimensiondev/enums';
 import type { Pageable } from '@dimensiondev/utils';
 
-import type { POLL_CHOICE_TYPE, POLL_STRATEGIES } from '@/constants/poll.js';
-import type { Response as FireflyResponse } from '@/providers/types/Firefly.js';
+import type { POLL_CHOICE_TYPE, POLL_STRATEGIES } from '#/constants/poll.js';
+import type { Response as FireflyResponse } from '#/providers/types/Firefly.js';
 
 export interface PollOption {
     id: string;

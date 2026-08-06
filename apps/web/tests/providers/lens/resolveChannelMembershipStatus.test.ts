@@ -2,15 +2,15 @@ import { Source } from '@dimensiondev/enums';
 import { GroupRuleUnsatisfiedReason } from '@lens-protocol/client';
 import { describe, expect, it } from 'vitest';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import {
     mergeOrbChannelMembership,
     resolveChannelMembershipStatus,
     resolveLensClubJoinAction,
     resolveLensGroupMembershipStatus,
     resolveOrbClubMembershipStatus,
-} from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Channel, ChannelMembershipStatus } from '@/providers/types/SocialMedia.js';
+} from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Channel, ChannelMembershipStatus } from '#/providers/types/SocialMedia.js';
 
 type GroupInput = Parameters<typeof resolveLensGroupMembershipStatus>[0];
 type Operations = NonNullable<GroupInput['operations']>;

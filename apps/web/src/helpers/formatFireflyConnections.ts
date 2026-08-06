@@ -1,6 +1,6 @@
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { resolveInternalLensHandle } from '@/helpers/resolveInternalLensHandle.js';
-import type { AllConnections, GetAllConnectionsResponse, LensConnection } from '@/providers/types/Firefly.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveInternalLensHandle } from '#/helpers/resolveInternalLensHandle.js';
+import type { AllConnections, GetAllConnectionsResponse, LensConnection } from '#/providers/types/Firefly.js';
 
 export function formatFireflyConnections(response: GetAllConnectionsResponse): AllConnections {
     const data = resolveFireflyResponseData(response);

@@ -1,17 +1,17 @@
 import { classNames } from '@dimensiondev/utils';
 import { type Ref, useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { Popover } from '@/components/Popover.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { ShareImageModalOpenProps, ShareImageModalRefType } from '@/modals/ShareImageModal/refs.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { Popover } from '#/components/Popover.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { ShareImageModalOpenProps, ShareImageModalRefType } from '#/modals/ShareImageModal/refs.js';
 
 let aspectRatio = '1 / 1';
 const ShareImageModalContent = dynamic(
-    () => import('@/modals/ShareImageModal/ShareImageModalContent.js').then((m) => m.ShareImageModalContent),
+    () => import('#/modals/ShareImageModal/ShareImageModalContent.js').then((m) => m.ShareImageModalContent),
     {
         ssr: false,
         loading: () => (

@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { StickerMessage } from '@/components/DirectMessages/StickerMessage.js';
+import { StickerMessage } from '#/components/DirectMessages/StickerMessage.js';
 
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
 

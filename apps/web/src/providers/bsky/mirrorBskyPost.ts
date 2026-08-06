@@ -1,5 +1,5 @@
-import { getBskyPostById } from '@/providers/bsky/getBskyPostById.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
+import { getBskyPostById } from '#/providers/bsky/getBskyPostById.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
 export async function mirrorBskyPost(postId: string, authorId?: number): Promise<string> {
     const post = await getBskyPostById(postId);

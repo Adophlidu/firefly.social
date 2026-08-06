@@ -5,13 +5,13 @@ import type { ProfileCategory, WalletProfileCategory } from '@dimensiondev/enums
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { Suspense } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { LoginRequiredGuard } from '@/components/LoginRequiredGuard.js';
-import { PinnedPost } from '@/components/Posts/PinnedPost.js';
-import { SocialProfileContentList } from '@/components/Profile/SocialProfileContentList.js';
-import { WalletProfileContentList } from '@/components/Profile/WalletProfileContentList.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import type { FireflyIdentity } from '@/providers/types/Firefly.js';
+import { Loading } from '#/components/Loading.js';
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
+import { PinnedPost } from '#/components/Posts/PinnedPost.js';
+import { SocialProfileContentList } from '#/components/Profile/SocialProfileContentList.js';
+import { WalletProfileContentList } from '#/components/Profile/WalletProfileContentList.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 export function ProfilePageTimeline({
     identity = null,

@@ -1,8 +1,8 @@
 import type { Source } from '@dimensiondev/enums';
 
-import { patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import type { Provider } from '@/providers/types/SocialMedia.js';
-import type { ClassType } from '@/types/utility.js';
+import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import type { Provider } from '#/providers/types/SocialMedia.js';
+import type { ClassType } from '#/types/utility.js';
 
 function toggleAct(source: Source, postId: string, status: boolean) {
     patchPostQueryData(source, postId, (draft) => {

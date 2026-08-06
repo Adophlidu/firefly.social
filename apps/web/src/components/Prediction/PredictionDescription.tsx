@@ -6,15 +6,15 @@ import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 import stripMarkdown from 'strip-markdown';
 
-import { Code } from '@/components/Code.js';
-import { ExternalLink } from '@/components/Markup/MarkupLink/ExternalLink.js';
-import { DisableItalicPlugin } from '@/components/Markup/plugins/DisableItalicPlugin.js';
-import { HashTagLink } from '@/components/Markup/plugins/HashTagLink.js';
-import { MentionPlugin } from '@/components/Markup/plugins/MentionPlugin.js';
-import { MergeAdjacentTextPlugin } from '@/components/Markup/plugins/MergeAdjacentTextPlugin.js';
-import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, SYMBOL_REGEX, TCO_URL_REGEX, URL_REGEX } from '@/constants/regexp.js';
-import { trimify } from '@/helpers/trimify.js';
-import type { Pluggable } from '@/types/utility.js';
+import { Code } from '#/components/Code.js';
+import { ExternalLink } from '#/components/Markup/MarkupLink/ExternalLink.js';
+import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
+import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
+import { MentionPlugin } from '#/components/Markup/plugins/MentionPlugin.js';
+import { MergeAdjacentTextPlugin } from '#/components/Markup/plugins/MergeAdjacentTextPlugin.js';
+import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, SYMBOL_REGEX, TCO_URL_REGEX, URL_REGEX } from '#/constants/regexp.js';
+import { trimify } from '#/helpers/trimify.js';
+import type { Pluggable } from '#/types/utility.js';
 
 interface PredictionDescriptionProps extends Omit<ReactMarkdownOptions, 'children'> {
     children?: ReactMarkdownOptions['children'] | null;

@@ -20,7 +20,7 @@ import type {
 } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 
-import { resolveSourceInUrl, resolveSourceInUrlForApi } from '@/helpers/resolveSourceInUrl.js';
+import { resolveSourceInUrl, resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
 
 export function isDiscoverSource(source: string): source is DiscoverSource {
     return (DISCOVER_SOURCES as string[]).includes(source);

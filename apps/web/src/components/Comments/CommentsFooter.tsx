@@ -1,10 +1,10 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import { HideComments } from '@/components/HideComments.js';
-import { VirtualListFooter, type VirtualListFooterProps } from '@/components/VirtualList/VirtualListFooter.js';
-import { VirtualListFooterBottomText } from '@/components/VirtualList/VirtualListFooterBottomText.js';
-import type { NonUndefined } from '@/types/utility.js';
+import { HideComments } from '#/components/HideComments.js';
+import { VirtualListFooter, type VirtualListFooterProps } from '#/components/VirtualList/VirtualListFooter.js';
+import { VirtualListFooterBottomText } from '#/components/VirtualList/VirtualListFooterBottomText.js';
+import type { NonUndefined } from '#/types/utility.js';
 
 interface Context extends NonUndefined<VirtualListFooterProps['context']> {
     source: SocialSource;

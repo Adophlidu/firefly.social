@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { excludeEsportEvents, isEsportSportsEvent } from '@/helpers/prediction/category/isEsportSportsEvent.js';
+import { excludeEsportEvents, isEsportSportsEvent } from '#/helpers/prediction/category/isEsportSportsEvent.js';
 import type {
     PolymarketSportsEvent,
     PolymarketSportsListResponse,
     PolymarketTagData,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 function event(id: string, tagSlugs: string[] = []): PolymarketSportsEvent {
     return {

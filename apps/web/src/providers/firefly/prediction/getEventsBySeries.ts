@@ -2,11 +2,11 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { NotImplementedError, unreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { formatPolymarketEvent } from '@/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent } from '@/providers/prediction/polymarket/type.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
+import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 async function getPolymarketEventsBySeries(seriesId: string, limit = 20, cursor?: string) {
     const url = urlcat('/api/polymarket/events', {

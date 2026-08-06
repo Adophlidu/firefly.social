@@ -1,19 +1,19 @@
 import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import { NotificationType } from '@dimensiondev/enums';
 
-import { NotificationItem } from '@/components/Notification/NotificationItem.js';
-import { PolymarketRewardNotificationItem } from '@/components/Notification/PolymarketRewardNotificationItem.js';
-import { ScheduleNotificationItem } from '@/components/Notification/ScheduleNotificationItem.js';
-import { TipsNotificationItem } from '@/components/Notification/TipsNotificationItem.js';
-import { UnifiedNotificationItem } from '@/components/Notification/UnifiedNotificationItem.js';
+import { NotificationItem } from '#/components/Notification/NotificationItem.js';
+import { PolymarketRewardNotificationItem } from '#/components/Notification/PolymarketRewardNotificationItem.js';
+import { ScheduleNotificationItem } from '#/components/Notification/ScheduleNotificationItem.js';
+import { TipsNotificationItem } from '#/components/Notification/TipsNotificationItem.js';
+import { UnifiedNotificationItem } from '#/components/Notification/UnifiedNotificationItem.js';
 import type {
     PolymarketRewardNotification,
     ScheduleNotification,
     TipsNotification,
     TipsNotificationData,
     UnifiedNotification,
-} from '@/providers/types/Firefly.js';
-import type { Notification as NotificationObject } from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/Firefly.js';
+import type { Notification as NotificationObject } from '#/providers/types/SocialMedia.js';
 
 export function getNotificationItemContent(index: number, notification: NotificationObject) {
     if (notification.type === NotificationType.Tips) {

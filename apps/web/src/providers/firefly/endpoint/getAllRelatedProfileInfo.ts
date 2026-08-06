@@ -1,17 +1,17 @@
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { convertBskyHandleToDid } from '@/providers/bsky/convertBskyHandleToDid.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type {
     PlatformIdentityKey,
     WalletProfile,
     WalletProfileResponse,
     WalletProfiles,
     WalletsStatusResponse,
-} from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+} from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 const WALLET_PROFILES_FALLBACK: WalletProfiles = {
     walletProfiles: [],

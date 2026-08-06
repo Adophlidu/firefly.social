@@ -5,11 +5,11 @@ import LightLogo from '@dimensiondev/assets/logo.light.svg';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, memo } from 'react';
 
-import { CloseButton } from '@/components/IconButton.js';
-import { Menu } from '@/components/SideBar/Menu.js';
-import { useDisableScrollPassive } from '@/hooks/useDisableScrollPassive.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useNavigatorState } from '@/store/useNavigatorStore.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { Menu } from '#/components/SideBar/Menu.js';
+import { useDisableScrollPassive } from '#/hooks/useDisableScrollPassive.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 export const SideBarForMobile = memo(function SideBarForMobile() {
     const { setRef } = useDisableScrollPassive();

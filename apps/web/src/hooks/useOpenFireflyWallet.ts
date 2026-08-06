@@ -5,8 +5,8 @@ import {
 } from '@dimensiondev/iframe-bridge';
 import { useCallback } from 'react';
 
-import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export function useOpenFireflyWallet() {
     const { updateFireflyWalletIsOpen } = useGlobalState();

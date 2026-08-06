@@ -4,8 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { MESSAGE_RENDERERS } from '@/components/DirectMessages/messageRenderers.js';
-import type { DirectMessageItem } from '@/components/DirectMessages/types.js';
+import { MESSAGE_RENDERERS } from '#/components/DirectMessages/messageRenderers.js';
+import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
 
 // Stub the heavy content components; this suite only exercises the registry dispatch and the two
 // self-contained renderers (text, unknown).

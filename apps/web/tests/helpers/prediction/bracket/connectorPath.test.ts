@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildConnectorPath } from '@/helpers/prediction/category/bracket/connectorPath.js';
+import { buildConnectorPath } from '#/helpers/prediction/category/bracket/connectorPath.js';
 
 describe('buildConnectorPath', () => {
     it('draws a straight line when source and target share the vertical center', () => {

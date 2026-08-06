@@ -5,10 +5,10 @@ import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { memo, useEffect, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { CloseButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
-import { useComeBack } from '@/hooks/useComeback.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { useComeBack } from '#/hooks/useComeback.js';
 
 export const WorldCupModal = memo(function WorldCupModal() {
     const onClose = useComeBack();

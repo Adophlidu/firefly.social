@@ -1,7 +1,7 @@
 import { NODE_ENV } from '@dimensiondev/enums';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { logger } from '@/libs/Logger.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { logger } from '#/libs/Logger.js';
 
 /** request okx official API, and normalize the code */
 export async function fetchFromOKX<T extends { code: number }>(input: RequestInfo | URL, init?: RequestInit) {

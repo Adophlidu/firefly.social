@@ -8,24 +8,24 @@ import { Trans } from '@lingui/react/macro';
 import { compact, first, isUndefined } from 'lodash-es';
 import { useState } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { formatPolymarketNumber } from '@/components/Polymarket/formatPolymarketNumber.js';
-import { getPositionShareImagePayload } from '@/components/Prediction/getPolymarketSharePayload.js';
-import { PredictionPositionAction } from '@/components/Prediction/PredictionPositionAction.js';
+import { Link } from '#/components/Link.js';
+import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
+import { getPositionShareImagePayload } from '#/components/Prediction/getPolymarketSharePayload.js';
+import { PredictionPositionAction } from '#/components/Prediction/PredictionPositionAction.js';
 import {
     PredictionPositionShareButton,
     PredictionPositionShareSheet,
-} from '@/components/Prediction/PredictionPositionShare.js';
-import { Image } from '@/esm/Image.js';
-import type { PolymarketShareIdentity } from '@/helpers/polymarketShareImage.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useCurrentFireflyAccountUID } from '@/hooks/useCurrentFireflyAccountUID.js';
-import { useLongPress } from '@/hooks/useLongPress.js';
+} from '#/components/Prediction/PredictionPositionShare.js';
+import { Image } from '#/esm/Image.js';
+import type { PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
+import { useLongPress } from '#/hooks/useLongPress.js';
 import {
     captureOpinionProfilePositionsEventClick,
     capturePolymarketProfilePositionsEventClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PredictionPositionDataForUI } from '@/types/prediction.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 interface PredictionPositionItemProps {
     platform: PredictionPlatform;

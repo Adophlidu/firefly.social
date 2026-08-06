@@ -3,20 +3,20 @@ import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { canReplyToPost } from '@/helpers/canReplyToPost.js';
-import { enqueueErrorMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { openUrl } from '@/helpers/openUrl.js';
-import { resolveMessageForCommentDisabled } from '@/helpers/resolveMessageForCommentDisabled.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { resolveXReplyUrl } from '@/helpers/resolveXReplyUrl.js';
-import { useAnonymousPostAvailability } from '@/hooks/useAnonymousPostAvailability.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import type { MetadataAttribute } from '@/providers/lens/metadata/Base.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { useHasJoinedChannel } from '@/store/useJoinedChannelStore.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { canReplyToPost } from '#/helpers/canReplyToPost.js';
+import { enqueueErrorMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { openUrl } from '#/helpers/openUrl.js';
+import { resolveMessageForCommentDisabled } from '#/helpers/resolveMessageForCommentDisabled.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { resolveXReplyUrl } from '#/helpers/resolveXReplyUrl.js';
+import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
 
 /**
  * Reply-compose overrides merged into the reply's `openComposeModal` call.

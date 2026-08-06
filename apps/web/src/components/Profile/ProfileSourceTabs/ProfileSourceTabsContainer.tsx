@@ -3,8 +3,8 @@ import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
 import { classNames } from '@dimensiondev/utils';
 import { type PropsWithChildren, useCallback, useEffect, useRef, useState } from 'react';
 
-import { PROFILE_SOURCE_TABS_CONTAINER_ID, ScrollDirection } from '@/components/Profile/ProfileSourceTabs/constants.js';
-import { useThrottledCallback } from '@/hooks/useThrottledCallback.js';
+import { PROFILE_SOURCE_TABS_CONTAINER_ID, ScrollDirection } from '#/components/Profile/ProfileSourceTabs/constants.js';
+import { useThrottledCallback } from '#/hooks/useThrottledCallback.js';
 
 export function ProfileSourceTabsContainer({ children }: PropsWithChildren) {
     const [hiddenLeft, setHiddenLeft] = useState(true);

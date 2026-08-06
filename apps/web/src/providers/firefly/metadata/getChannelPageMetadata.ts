@@ -2,9 +2,9 @@ import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import type { Metadata } from 'next';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { createChannelMetadataFromChannel } from '@/providers/firefly/metadata/createChannelMetadataFromChannel.js';
-import { getChannelPageData } from '@/providers/firefly/metadata/getChannelPageData.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { createChannelMetadataFromChannel } from '#/providers/firefly/metadata/createChannelMetadataFromChannel.js';
+import { getChannelPageData } from '#/providers/firefly/metadata/getChannelPageData.js';
 
 export async function getChannelPageMetadata(
     source: SocialSourceInURL,

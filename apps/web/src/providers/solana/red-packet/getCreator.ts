@@ -1,4 +1,4 @@
-import { getProgram } from '@/providers/solana/red-packet/getProgram.js';
+import { getProgram } from '#/providers/solana/red-packet/getProgram.js';
 
 /**
  * @param forcePrivy - Force using privy wallet to claim

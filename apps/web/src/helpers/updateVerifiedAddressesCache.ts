@@ -2,7 +2,7 @@ import { isSameAddress } from '@dimensiondev/web3/utils';
 import type { QueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 
-import type { GetVerifiedAddressesResponse } from '@/providers/types/Firefly.js';
+import type { GetVerifiedAddressesResponse } from '#/providers/types/Firefly.js';
 
 export function updateCacheAfterDelete(queryClient: QueryClient, deletedAddress: string) {
     queryClient.setQueryData(['verifiedAddresses'], (oldData: GetVerifiedAddressesResponse | undefined) => {

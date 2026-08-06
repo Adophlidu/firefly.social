@@ -1,13 +1,13 @@
 import { Source } from '@dimensiondev/enums';
 
-import { FireflyAccountAbsentError, FireflyAlreadyBoundError } from '@/constants/error.js';
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { getFarcasterProfileById } from '@/providers/firefly/farcaster-hub/getFarcasterProfileById.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { FarcasterAccountInfo } from '@/providers/types/Firefly.js';
-import { createSignedKey } from '@/providers/warpcast/createSignedKey.js';
-import { createSignedKeyPayloadWithPublicKey } from '@/providers/warpcast/createSignedKeyPayload.js';
+import { FireflyAccountAbsentError, FireflyAlreadyBoundError } from '#/constants/error.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { getFarcasterProfileById } from '#/providers/firefly/farcaster-hub/getFarcasterProfileById.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { FarcasterAccountInfo } from '#/providers/types/Firefly.js';
+import { createSignedKey } from '#/providers/warpcast/createSignedKey.js';
+import { createSignedKeyPayloadWithPublicKey } from '#/providers/warpcast/createSignedKeyPayload.js';
 
 async function createAccount(accountInfo: FarcasterAccountInfo, signal?: AbortSignal) {
     const payload = await createSignedKeyPayloadWithPublicKey(accountInfo.signer_publickey, signal);

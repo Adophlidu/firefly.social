@@ -6,9 +6,9 @@ import { EngagementType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, useMemo } from 'react';
 
-import { Comeback } from '@/components/Comeback.js';
-import { SecondTabs } from '@/components/Tabs/SecondTabs.js';
-import { resolveEngagementUrl } from '@/helpers/resolveEngagementUrl.js';
+import { Comeback } from '#/components/Comeback.js';
+import { SecondTabs } from '#/components/Tabs/SecondTabs.js';
+import { resolveEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 
 export function EngagementLayout({
     id,

@@ -5,10 +5,10 @@ import { Trans } from '@lingui/react/macro';
 import Hls from 'hls.js';
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { dispatchCustomEvent, listenCustomEvent } from '@/helpers/dispatchCustomEvents.js';
-import { isStaleStreamEndSegmentUrl } from '@/helpers/prediction/isStaleStreamEndPlaylist.js';
-import { logger } from '@/libs/Logger.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { dispatchCustomEvent, listenCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import { isStaleStreamEndSegmentUrl } from '#/helpers/prediction/isStaleStreamEndPlaylist.js';
+import { logger } from '#/libs/Logger.js';
 
 interface HlsPlayerProps {
     src: string;

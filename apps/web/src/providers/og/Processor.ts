@@ -1,10 +1,10 @@
 import { parseUrl } from '@dimensiondev/utils';
 import { oembedWorker } from '@dimensiondev/workers-client';
 
-import { MIRROR_HOSTNAME_REGEXP } from '@/constants/regexp.js';
-import { getMirrorPayload } from '@/providers/og/readers/payload.js';
-import type { LinkDigested, OpenGraph } from '@/types/og.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { MIRROR_HOSTNAME_REGEXP } from '#/constants/regexp.js';
+import { getMirrorPayload } from '#/providers/og/readers/payload.js';
+import type { LinkDigested, OpenGraph } from '#/types/og.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 class Processor {
     digestDocumentUrl = async (documentUrl: string, signal?: AbortSignal): Promise<LinkDigested | null> => {

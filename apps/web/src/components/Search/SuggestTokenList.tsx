@@ -7,12 +7,12 @@ import { useQuery } from '@tanstack/react-query';
 import { sortBy, uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SearchableTokenItem } from '@/components/Search/SearchableTokenItem.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { searchTokensBulk } from '@/providers/firefly/worker/searchTokensBulk.js';
+import { Link } from '#/components/Link.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
 
 interface SuggestTokenListProps {
     query: string;

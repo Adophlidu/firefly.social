@@ -5,13 +5,13 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
-import { abbreviateOutcomeLabel, formatLine } from '@/helpers/prediction/sportScoreUtils.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { abbreviateOutcomeLabel, formatLine } from '#/helpers/prediction/sportScoreUtils.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 function extractSpreadValue(label: string): string | undefined {
     const match = label.match(/([+-]?\d+\.?\d*)\s*$/);

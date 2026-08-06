@@ -5,11 +5,11 @@ import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import type { LinkProps } from 'next/link.js';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { formatUrl } from '@/helpers/formatUrl.js';
-import { isSelfReference } from '@/helpers/isLinkMatchingHost.js';
-import { isTopLevelDomain } from '@/helpers/isTopLevelDomain.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
+import { Link } from '#/components/Link.js';
+import { formatUrl } from '#/helpers/formatUrl.js';
+import { isSelfReference } from '#/helpers/isLinkMatchingHost.js';
+import { isTopLevelDomain } from '#/helpers/isTopLevelDomain.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 
 interface ExternalLinkProps extends Omit<LinkProps, 'href'> {
     title: string;

@@ -8,9 +8,9 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { resolveBookmarkUrl } from '@/helpers/resolveBookmarkUrl.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 
 interface BookmarkMenuProps {
     isSelected: boolean;

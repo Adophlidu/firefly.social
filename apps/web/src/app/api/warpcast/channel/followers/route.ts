@@ -4,12 +4,12 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { getFarcasterProfilesByIds } from '@/providers/farcaster/getFarcasterProfilesByIds.js';
-import type { ChannelFollowersResponse } from '@/providers/types/Warpcast.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { getFarcasterProfilesByIds } from '#/providers/farcaster/getFarcasterProfilesByIds.js';
+import type { ChannelFollowersResponse } from '#/providers/types/Warpcast.js';
 
 export const runtime = 'edge';
 

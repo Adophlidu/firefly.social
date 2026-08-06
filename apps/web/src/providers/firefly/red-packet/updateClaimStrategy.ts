@@ -1,8 +1,8 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { ClaimPlatform, PostOn, PostReaction } from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { ClaimPlatform, PostOn, PostReaction } from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function updateClaimStrategy(
     rpid: string,

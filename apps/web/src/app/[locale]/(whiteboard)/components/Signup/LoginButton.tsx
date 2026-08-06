@@ -6,9 +6,9 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 
 interface LoginButtonProps {
     source: SocialSource | 'other';

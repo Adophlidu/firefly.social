@@ -7,22 +7,22 @@ import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import type { ClickableButtonProps } from '@/components/ClickableButton.js';
-import { ToggleJoinButton } from '@/components/ToggleJoinButton.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueErrorMessage, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
+import type { ClickableButtonProps } from '#/components/ClickableButton.js';
+import { ToggleJoinButton } from '#/components/ToggleJoinButton.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import {
     joinOrRequestLensChannel,
     leaveLensChannelMembership,
     type LensClubJoinOutcome,
-} from '@/providers/lens/requestLensChannelMembership.js';
-import { resolveChannelMembershipStatus } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import { captureFollowChannelEvent, captureUnfollowChannelEvent } from '@/providers/telemetry/captureChannelEvent.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+} from '#/providers/lens/requestLensChannelMembership.js';
+import { resolveChannelMembershipStatus } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import { captureFollowChannelEvent, captureUnfollowChannelEvent } from '#/providers/telemetry/captureChannelEvent.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface ToggleFollowChannelButtonProps extends ClickableButtonProps {
     channel: Channel;

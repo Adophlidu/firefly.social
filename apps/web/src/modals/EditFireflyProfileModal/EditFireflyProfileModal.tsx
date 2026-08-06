@@ -2,12 +2,12 @@ import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { EditFireflyProfileModalRefType } from '@/modals/EditFireflyProfileModal/refs.js';
-import type { AllConnections, FireflyAccountProfile } from '@/providers/types/Firefly.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { EditFireflyProfileModalRefType } from '#/modals/EditFireflyProfileModal/refs.js';
+import type { AllConnections, FireflyAccountProfile } from '#/providers/types/Firefly.js';
 
 interface Props {
     ref: React.Ref<EditFireflyProfileModalRefType>;
@@ -15,7 +15,7 @@ interface Props {
 
 const EditFireflyProfileModalContent = dynamic(
     () =>
-        import('@/modals/EditFireflyProfileModal/EditFireflyProfileModalContent.js').then(
+        import('#/modals/EditFireflyProfileModal/EditFireflyProfileModalContent.js').then(
             (m) => m.EditFireflyProfileModalContent,
         ),
     {

@@ -1,5 +1,5 @@
-import { ChatApiError, createChat, getChatChannel, getChatChannelByUser } from '@/providers/orb/chat/api.js';
-import type { ChatChannel } from '@/providers/orb/chat/types.js';
+import { ChatApiError, createChat, getChatChannel, getChatChannelByUser } from '#/providers/orb/chat/api.js';
+import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
 function normalizeAccount(value: string) {
     return value.trim().toLowerCase();

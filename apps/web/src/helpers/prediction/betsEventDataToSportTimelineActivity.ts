@@ -1,6 +1,6 @@
-import type { SportTimelineActivityCardData } from '@/components/Prediction/Sport/SportTimelineActivityCard.js';
-import { getPrimaryMarket, matchesTeamLabel } from '@/helpers/prediction/sportScoreUtils.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '@/types/prediction.js';
+import type { SportTimelineActivityCardData } from '#/components/Prediction/Sport/SportTimelineActivityCard.js';
+import { getPrimaryMarket, matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 
 // Slug suffixes that mark the middle outcome of a 3-way market (Draw / Neither / No Score).
 // Mirrors the private MIDDLE_SLUG_SUFFIXES in providers/firefly/prediction/formatEvents.ts.

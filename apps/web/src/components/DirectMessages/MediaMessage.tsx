@@ -6,10 +6,10 @@ import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';
 
-import { resolveDmMediaLayout } from '@/components/DirectMessages/mediaLayout.js';
-import { MessageCaption } from '@/components/DirectMessages/MessageCaption.js';
-import type { DirectMessageItem } from '@/components/DirectMessages/types.js';
-import { openPreviewMediaModal } from '@/controllers/openPreviewMediaModal.js';
+import { resolveDmMediaLayout } from '#/components/DirectMessages/mediaLayout.js';
+import { MessageCaption } from '#/components/DirectMessages/MessageCaption.js';
+import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
+import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
 
 type MediaMessageItem = Extract<DirectMessageItem, { kind: 'media' }>;
 

@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'vitest';
 
-import { buildLpt1PositionAttributes, readLpt1Position } from '@/helpers/lpt1.js';
+import { buildLpt1PositionAttributes, readLpt1Position } from '#/helpers/lpt1.js';
 import {
     mapPositionToLpt1Input,
     pickLargestPosition,
     resolveMarketIdByConditionId,
-} from '@/helpers/prediction/predictPositionToLpt1.js';
-import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/predictPositionToLpt1.js';
+import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 
 function makePosition(overrides: Partial<PredictionPositionDataForUI> = {}): PredictionPositionDataForUI {
     return {

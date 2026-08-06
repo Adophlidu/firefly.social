@@ -9,17 +9,17 @@ import {
     type PredictionSearchItem,
     type SearchPredictionContentPagedData,
     useSearchPredictionContent,
-} from '@/app/[locale]/(normal)/search/[...slug]/pages/useSearchPredictionContent.js';
-import { BetItem } from '@/components/BetItem.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionPolymarketListItem } from '@/components/Prediction/PredictionPolymarketListItem.js';
-import { SearchPredictionEventStatusTabs } from '@/components/Search/SearchPredictionEventStatusTabs.js';
-import { usePolymarketListSportsPrices } from '@/hooks/prediction/usePolymarketListSportsPrices.js';
-import { capturePolymarketSearchEventClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
-import { useSearchPredictionEventStatus } from '@/store/useSearchPredictionFilterStore.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/app/[locale]/(normal)/search/[...slug]/pages/useSearchPredictionContent.js';
+import { BetItem } from '#/components/BetItem.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
+import { SearchPredictionEventStatusTabs } from '#/components/Search/SearchPredictionEventStatusTabs.js';
+import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
+import { capturePolymarketSearchEventClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
+import { useSearchPredictionEventStatus } from '#/store/useSearchPredictionFilterStore.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 // Raw PolymarketEventListData has no `platform`; formatted BetsEventDataForUI does.
 const isBetsEventDataForUI = (x: PredictionSearchItem): x is BetsEventDataForUI => 'platform' in x;

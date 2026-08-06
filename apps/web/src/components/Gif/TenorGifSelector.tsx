@@ -3,11 +3,11 @@ import { classNames } from '@dimensiondev/utils';
 import { memo, Suspense, useState } from 'react';
 import { useDebounceValue } from 'usehooks-ts';
 
-import { TenorGifList } from '@/components/Gif/TenorGifList.js';
-import { Loading } from '@/components/Loading.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { IGif } from '@/types/giphy.js';
+import { TenorGifList } from '#/components/Gif/TenorGifList.js';
+import { Loading } from '#/components/Loading.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { IGif } from '#/types/giphy.js';
 
 interface TenorGifSelectorProps {
     onSelected: (gif: IGif) => void;

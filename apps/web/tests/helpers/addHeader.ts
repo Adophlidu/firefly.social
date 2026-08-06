@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 
-import { addHeader, addHeaders } from '@/helpers/addHeader.js';
-import { logger } from '@/libs/Logger.js';
+import { addHeader, addHeaders } from '#/helpers/addHeader.js';
+import { logger } from '#/libs/Logger.js';
 
 describe('addHeader', () => {
     describe('when headers is a Headers instance', () => {

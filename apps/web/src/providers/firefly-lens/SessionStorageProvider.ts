@@ -4,10 +4,10 @@ import { bom, parseJson } from '@dimensiondev/utils';
 import type { EnvironmentConfig, IStorageProvider } from '@lens-protocol/client';
 import z from 'zod';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { updateCurrentSessionToStorage } from '@/helpers/updateCurrentSessionToStorage.js';
-import { resolveFireflyLensSessionKey } from '@/providers/firefly-lens/resolveFireflyLensSessionKey.js';
-import { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
+import { resolveFireflyLensSessionKey } from '#/providers/firefly-lens/resolveFireflyLensSessionKey.js';
+import { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 
 const FireflyLensSessionScheme = z.object({
     data: z.object({

@@ -6,11 +6,11 @@ import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/esm/Link.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { BetsTopHolderForUI } from '@/types/prediction.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/esm/Link.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { BetsTopHolderForUI } from '#/types/prediction.js';
 
 interface PredictionTopHoldersUIProps extends HTMLProps<HTMLDivElement> {
     holders: BetsTopHolderForUI[];

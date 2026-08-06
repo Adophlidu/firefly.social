@@ -1,6 +1,6 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 export function useDetectToken(address: string | undefined, enabled = true) {
     return useQuery({

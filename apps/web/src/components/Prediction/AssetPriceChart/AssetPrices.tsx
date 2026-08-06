@@ -9,18 +9,18 @@ import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
-import { CountdownTimer } from '@/components/Prediction/AssetPriceChart/CountdownTimer.js';
-import { GoLiveButton } from '@/components/Prediction/AssetPriceChart/GoLiveButton.js';
-import type { PredictionCrypto } from '@/constants/bets.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { resolveBinanceCrypto } from '@/providers/firefly/prediction/resolveCrypto.js';
-import { resolveCryptoPriceVariant } from '@/providers/firefly/prediction/resolveCryptoPriceVariant.js';
-import { formatCryptoPrice } from '@/providers/prediction/formatCryptoPrice.js';
-import type { CryptoPrice } from '@/providers/prediction/polymarket/type.js';
-import type { PredictionRecurrence } from '@/types/prediction.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { CountdownTimer } from '#/components/Prediction/AssetPriceChart/CountdownTimer.js';
+import { GoLiveButton } from '#/components/Prediction/AssetPriceChart/GoLiveButton.js';
+import type { PredictionCrypto } from '#/constants/bets.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { resolveBinanceCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
+import { resolveCryptoPriceVariant } from '#/providers/firefly/prediction/resolveCryptoPriceVariant.js';
+import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';
+import type { CryptoPrice } from '#/providers/prediction/polymarket/type.js';
+import type { PredictionRecurrence } from '#/types/prediction.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 interface AssetPricesProps {
     endDate: string;

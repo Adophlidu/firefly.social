@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils';
 import type { HTMLProps, PropsWithChildren } from 'react';
 
-import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
+import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 
 export function SourceTabs({ className, children }: PropsWithChildren<HTMLProps<HTMLDivElement>>) {
     return (

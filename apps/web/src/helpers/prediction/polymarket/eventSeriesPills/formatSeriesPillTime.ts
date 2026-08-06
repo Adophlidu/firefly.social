@@ -2,9 +2,9 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
 
-import { getSeriesSettings } from '@/helpers/prediction/polymarket/eventSeriesPills/getSeriesSettings.js';
-import { getServerNow } from '@/helpers/prediction/polymarket/eventSeriesPills/serverNow.js';
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { getSeriesSettings } from '#/helpers/prediction/polymarket/eventSeriesPills/getSeriesSettings.js';
+import { getServerNow } from '#/helpers/prediction/polymarket/eventSeriesPills/serverNow.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);

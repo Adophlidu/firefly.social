@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import { SettingsHeader } from '@/app/[locale]/(settings)/components/SettingsHeader.js';
-import { SettingsList } from '@/app/[locale]/(settings)/components/SettingsList.js';
+import { SettingsHeader } from '#/app/[locale]/(settings)/components/SettingsHeader.js';
+import { SettingsList } from '#/app/[locale]/(settings)/components/SettingsList.js';
 
 export default async function Layout({ children }: { children: ReactNode }) {
     return (

@@ -2,13 +2,13 @@ import { SessionType, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { bom } from '@dimensiondev/utils';
 
-import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '@/controllers/dispatchModalEvent.js';
-import { openCreateFireflyAccountGuideModal } from '@/controllers/openCreateFireflyAccountGuideModal.js';
-import { getCurrentAvailableSources } from '@/helpers/getCurrentAvailableSources.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { isPathnameForceRedirect } from '@/helpers/isPathnameForceRedirect.js';
-import type { LoginModalCloseProps, LoginModalOpenProps } from '@/modals/LoginModal/refs.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
+import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
+import { openCreateFireflyAccountGuideModal } from '#/controllers/openCreateFireflyAccountGuideModal.js';
+import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { isPathnameForceRedirect } from '#/helpers/isPathnameForceRedirect.js';
+import type { LoginModalCloseProps, LoginModalOpenProps } from '#/modals/LoginModal/refs.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
 
 export function openLoginModal(props: LoginModalOpenProps | void) {
     dispatchModalEvent('login-modal', 'open', props);

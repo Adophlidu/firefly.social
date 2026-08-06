@@ -3,26 +3,26 @@ import { envs } from '@dimensiondev/envs/web';
 import { compact, values } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { AddThread } from '@/components/Compose/ComposeActions/AddThread.js';
-import { ChooseChannelAction } from '@/components/Compose/ComposeActions/ChannelAction.js';
-import { EmojiAction } from '@/components/Compose/ComposeActions/EmojiAction.js';
-import { MediaAction } from '@/components/Compose/ComposeActions/MediaAction.js';
-import { PlatformAction } from '@/components/Compose/ComposeActions/PlatformAction.js';
-import { RedPacketAction } from '@/components/Compose/ComposeActions/RedPacketAction.js';
-import { ReplyRestrictionAction } from '@/components/Compose/ComposeActions/ReplyRestrictionAction.js';
-import { ComposeSend } from '@/components/Compose/ComposeSend.js';
-import { SchedulePostEntryButton } from '@/components/Compose/SchedulePostEntryButton.js';
-import { GifEntryButton } from '@/components/Gif/GifEntryButton.js';
-import { PollButton } from '@/components/Poll/PollButton.js';
+import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
+import { ChooseChannelAction } from '#/components/Compose/ComposeActions/ChannelAction.js';
+import { EmojiAction } from '#/components/Compose/ComposeActions/EmojiAction.js';
+import { MediaAction } from '#/components/Compose/ComposeActions/MediaAction.js';
+import { PlatformAction } from '#/components/Compose/ComposeActions/PlatformAction.js';
+import { RedPacketAction } from '#/components/Compose/ComposeActions/RedPacketAction.js';
+import { ReplyRestrictionAction } from '#/components/Compose/ComposeActions/ReplyRestrictionAction.js';
+import { ComposeSend } from '#/components/Compose/ComposeSend.js';
+import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryButton.js';
+import { GifEntryButton } from '#/components/Gif/GifEntryButton.js';
+import { PollButton } from '#/components/Poll/PollButton.js';
 import {
     getCurrentPostGifLimits,
     getCurrentPostImageLimits,
     getCurrentPostVideoLimits,
-} from '@/helpers/getCurrentPostImageLimits.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useComposeScheduleStateStore } from '@/store/useComposeScheduleStore.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+} from '#/helpers/getCurrentPostImageLimits.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function ComposeActions() {
     const isMedium = useIsMedium();

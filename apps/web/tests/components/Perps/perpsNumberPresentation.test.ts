@@ -5,7 +5,7 @@ import {
     formatPerpsMarginUsd,
     formatPerpsMarketUsd,
     formatPerpsPnlUsd,
-} from '@/components/Perps/perpsNumberPresentation.js';
+} from '#/components/Perps/perpsNumberPresentation.js';
 
 describe('formatPerpsMarketUsd', () => {
     it('compacts million and billion values while preserving the exact value', () => {

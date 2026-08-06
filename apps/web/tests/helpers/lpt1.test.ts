@@ -33,7 +33,7 @@ import {
     readLpt1PositionFromTags,
     truncatedDecimalString,
     WORLD_CUP_TAG,
-} from '@/helpers/lpt1.js';
+} from '#/helpers/lpt1.js';
 
 describe('isValidDirectItemKey', () => {
     test('accepts a real event slug', () => {

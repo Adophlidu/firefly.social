@@ -1,6 +1,6 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
 
-import type { FireflyDisplayInfo, FireflyDisplayInfoV2 } from '@/providers/types/Firefly.js';
+import type { FireflyDisplayInfo, FireflyDisplayInfoV2 } from '#/providers/types/Firefly.js';
 
 function isLowerEqual(a?: string | null, b?: string | null) {
     if (!a || !b) return false;

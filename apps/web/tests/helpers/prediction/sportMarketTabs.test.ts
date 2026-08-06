@@ -8,9 +8,9 @@ import {
     parseGameNumberFromQuestion,
     playerGroupKey,
     teamTotalsPeriod,
-} from '@/helpers/prediction/sportMarketTabs.js';
-import type { BetsMarketDataForUI, SportTeam } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+} from '#/helpers/prediction/sportMarketTabs.js';
+import type { BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 const homeTeam: SportTeam = { name: 'Qatar', abbreviation: 'qat', color: '#96173D' };
 const awayTeam: SportTeam = { name: 'Switzerland', abbreviation: 'che', color: '#DA291C' };

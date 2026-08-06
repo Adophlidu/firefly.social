@@ -4,14 +4,14 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { MalformedRequestError } from '@/constants/error.js';
-import { createRedirectResponse } from '@/helpers/createRedirectResponse.js';
-import { getParamsWithZodSchema } from '@/helpers/getParamsWithZodSchema.js';
-import { memoizeWithRedis } from '@/helpers/memoizeWithRedis.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { getTwitterHandleById } from '@/providers/firefly/worker/getTwitterHandleById.js';
-import { nitterSocialMediaProvider } from '@/providers/nitter/NitterSocialMedia.js';
-import { getTwitterProfileByOG } from '@/providers/twitter/getTwitterProfileByOG.js';
+import { MalformedRequestError } from '#/constants/error.js';
+import { createRedirectResponse } from '#/helpers/createRedirectResponse.js';
+import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
+import { memoizeWithRedis } from '#/helpers/memoizeWithRedis.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { getTwitterHandleById } from '#/providers/firefly/worker/getTwitterHandleById.js';
+import { nitterSocialMediaProvider } from '#/providers/nitter/NitterSocialMedia.js';
+import { getTwitterProfileByOG } from '#/providers/twitter/getTwitterProfileByOG.js';
 
 const getTwitterAvatarById = memoizeWithRedis(
     async (twitterId: string) => {

@@ -5,13 +5,13 @@ import bs58 from 'bs58';
 import { toBytes } from 'viem';
 import { mainnet } from 'viem/chains';
 
-import { MessageType, Protocol } from '@/constants/farcaster.js';
-import { convertFarcasterAddressToBytes } from '@/providers/farcaster/convertFarcasterAddressToBytes.js';
-import { determineFarcasterProtocol } from '@/providers/farcaster/determineFarcasterProtocol.js';
-import type { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { publishMessage } from '@/providers/firefly/farcaster-hub/publishMessage.js';
-import { encodeMessageData } from '@/providers/neynar/encodeMessageData.js';
-import type { FarcasterHubMessage } from '@/providers/types/Firefly.js';
+import { MessageType, Protocol } from '#/constants/farcaster.js';
+import { convertFarcasterAddressToBytes } from '#/providers/farcaster/convertFarcasterAddressToBytes.js';
+import { determineFarcasterProtocol } from '#/providers/farcaster/determineFarcasterProtocol.js';
+import type { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { publishMessage } from '#/providers/firefly/farcaster-hub/publishMessage.js';
+import { encodeMessageData } from '#/providers/neynar/encodeMessageData.js';
+import type { FarcasterHubMessage } from '#/providers/types/Firefly.js';
 
 function convertHexStringToBytes(hexString: string): Uint8Array {
     try {

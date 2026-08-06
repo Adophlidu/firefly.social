@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 
-import { SessionExpiredError } from '@/constants/error.js';
-import { createBskyPublicAgent } from '@/providers/bsky/createBskyAgent.js';
-import { BskySession } from '@/providers/bsky/Session.js';
+import { SessionExpiredError } from '#/constants/error.js';
+import { createBskyPublicAgent } from '#/providers/bsky/createBskyAgent.js';
+import { BskySession } from '#/providers/bsky/Session.js';
 
 export async function refreshBskySession(oldSession: BskySession, signal?: AbortSignal): Promise<BskySession> {
     const agent = createBskyPublicAgent(oldSession.serviceUrl);

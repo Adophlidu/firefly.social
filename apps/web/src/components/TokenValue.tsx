@@ -5,11 +5,11 @@ import type { FungibleToken } from '@dimensiondev/web3/types';
 import { BigNumber } from 'bignumber.js';
 import { type HTMLProps, useMemo } from 'react';
 
-import { TokenIcon } from '@/components/Tips/TokenIcon.js';
-import { formatCurrency } from '@/helpers/formatCurrency.js';
-import { formatFungibleTokenToDebankToken } from '@/helpers/formatToken.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { useFungibleTokenPrice } from '@/hooks/useFungibleTokenPrice.js';
+import { TokenIcon } from '#/components/Tips/TokenIcon.js';
+import { formatCurrency } from '#/helpers/formatCurrency.js';
+import { formatFungibleTokenToDebankToken } from '#/helpers/formatToken.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { useFungibleTokenPrice } from '#/hooks/useFungibleTokenPrice.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     amount?: string;

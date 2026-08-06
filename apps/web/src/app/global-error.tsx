@@ -5,7 +5,7 @@ import { ExceptionId, isChunkLoadError, reloadOnceForChunkError } from '@dimensi
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
 import { useEffect } from 'react';
 
-import { FireflyUnauthorizedError } from '@/constants/error.js';
+import { FireflyUnauthorizedError } from '#/constants/error.js';
 
 const buttonStyle = {
     padding: '0.5rem 1rem',

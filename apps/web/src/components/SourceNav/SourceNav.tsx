@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils';
 import type { HTMLProps, JSX } from 'react';
 
-import { Link } from '@/components/Link.js';
+import { Link } from '#/components/Link.js';
 
 type SourceNavProps<T> = {
     sources: T[];

@@ -3,14 +3,14 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import { BetItem } from '@/components/BetItem.js';
-import { PredictionCryptoCell } from '@/components/Prediction/Category/PredictionCryptoCell.js';
-import { PredictionSportsCell } from '@/components/Prediction/Category/PredictionSportsCell.js';
-import { formatPolymarketEventListData } from '@/helpers/formatPolymarketEventListData.js';
-import { formatPolymarketCryptoCellForUI } from '@/helpers/prediction/category/formatPolymarketCryptoCellForUI.js';
-import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { applySportsMarketPriceOverrides } from '@/helpers/prediction/category/sportsMarketLivePrices.js';
-import type { PolymarketEventListData, PolymarketSportsEvent } from '@/providers/types/Firefly.js';
+import { BetItem } from '#/components/BetItem.js';
+import { PredictionCryptoCell } from '#/components/Prediction/Category/PredictionCryptoCell.js';
+import { PredictionSportsCell } from '#/components/Prediction/Category/PredictionSportsCell.js';
+import { formatPolymarketEventListData } from '#/helpers/formatPolymarketEventListData.js';
+import { formatPolymarketCryptoCellForUI } from '#/helpers/prediction/category/formatPolymarketCryptoCellForUI.js';
+import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { applySportsMarketPriceOverrides } from '#/helpers/prediction/category/sportsMarketLivePrices.js';
+import type { PolymarketEventListData, PolymarketSportsEvent } from '#/providers/types/Firefly.js';
 
 interface Props {
     data: PolymarketEventListData;

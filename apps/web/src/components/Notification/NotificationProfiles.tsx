@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 
-import { ExtraProfiles } from '@/components/Notification/ExtraProfiles.js';
-import { ProfileLink } from '@/components/Notification/ProfileLink.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ExtraProfiles } from '#/components/Notification/ExtraProfiles.js';
+import { ProfileLink } from '#/components/Notification/ProfileLink.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface NotificationProfilesProps {
     profiles: Profile[];

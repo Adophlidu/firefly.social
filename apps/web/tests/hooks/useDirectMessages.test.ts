@@ -10,8 +10,8 @@ import {
     mergeDmChannels,
     mergeDmLastMessages,
     resolveSentDmMessage,
-} from '@/hooks/useDirectMessages.js';
-import type { ChannelCounters, ChatChannel, ChatMessage, MediaAttachment } from '@/providers/orb/chat/types.js';
+} from '#/hooks/useDirectMessages.js';
+import type { ChannelCounters, ChatChannel, ChatMessage, MediaAttachment } from '#/providers/orb/chat/types.js';
 
 function createChannel(id: string, lastMessageAt: string | null, unreadCount = 0): ChatChannel {
     return {

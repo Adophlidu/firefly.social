@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSportLineOptions } from '@/components/Prediction/Sport/SportMarketGroupCard.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
-import { SportMarketGroupType } from '@/types/prediction.js';
+import { createSportLineOptions } from '#/components/Prediction/Sport/SportMarketGroupCard.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
+import { SportMarketGroupType } from '#/types/prediction.js';
 
 /** Build a BetsMarketDataForUI with required fields pre-filled; override what matters. */
 function mk(overrides: Partial<BetsMarketDataForUI>): BetsMarketDataForUI {

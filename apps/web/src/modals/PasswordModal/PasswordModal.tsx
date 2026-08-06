@@ -1,12 +1,12 @@
 import { type Ref, useCallback, useState } from 'react';
 
-import { Modal } from '@/components/Modal.js';
-import { Popover } from '@/components/Popover.js';
-import { IS_IOS } from '@/constants/browser.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import { PasswordModalContent } from '@/modals/PasswordModal/PasswordModalContent.js';
-import type { PasswordModalOpenProps, PasswordModalRefType } from '@/modals/PasswordModal/refs.js';
+import { Modal } from '#/components/Modal.js';
+import { Popover } from '#/components/Popover.js';
+import { IS_IOS } from '#/constants/browser.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import { PasswordModalContent } from '#/modals/PasswordModal/PasswordModalContent.js';
+import type { PasswordModalOpenProps, PasswordModalRefType } from '#/modals/PasswordModal/refs.js';
 
 interface Props {
     ref: Ref<PasswordModalRefType>;

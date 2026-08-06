@@ -5,14 +5,14 @@ import { classNames } from '@dimensiondev/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useEffect, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { NakedMarkup } from '@/components/Markup/NakedMarkup.js';
-import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
-import { formatUrl } from '@/helpers/formatUrl.js';
-import { isValidUrl } from '@/helpers/isValidUrl.js';
-import { useMounted } from '@/hooks/useMounted.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';
+import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
+import { formatUrl } from '#/helpers/formatUrl.js';
+import { isValidUrl } from '#/helpers/isValidUrl.js';
+import { useMounted } from '#/hooks/useMounted.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface PostBodyReplyContentProps {
     post: Post;

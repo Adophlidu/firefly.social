@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo, useMemo } from 'react';
 
-import { parseEmbedPlayerIframe } from '@/helpers/parseEmbedPlayerIframe.js';
+import { parseEmbedPlayerIframe } from '#/helpers/parseEmbedPlayerIframe.js';
 
 interface PlayerProps {
     html: string;

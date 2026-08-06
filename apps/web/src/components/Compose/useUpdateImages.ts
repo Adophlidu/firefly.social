@@ -1,12 +1,12 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { useCallback } from 'react';
 
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { getCurrentPostImageLimits } from '@/helpers/getCurrentPostImageLimits.js';
-import { createLocalMediaObject } from '@/helpers/resolveMediaObjectUrl.js';
-import { isValidPostImage } from '@/helpers/validatePostFile.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { ComposeType } from '@/types/compose.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
+import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
+import { isValidPostImage } from '#/helpers/validatePostFile.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { ComposeType } from '#/types/compose.js';
 
 export function useUpdateImages() {
     const { updateImages } = useComposeStateStore();

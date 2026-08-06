@@ -1,7 +1,7 @@
 import { SUPPORTED_PREVIEW_MEDIA_TYPES } from '@dimensiondev/constants/computed';
 import { AttachmentType } from '@dimensiondev/enums';
 
-import type { Attachment, Post } from '@/providers/types/SocialMedia.js';
+import type { Attachment, Post } from '#/providers/types/SocialMedia.js';
 
 export const GALLERY_MEDIA_TYPES: AttachmentType[] = [...SUPPORTED_PREVIEW_MEDIA_TYPES, AttachmentType.Video];
 

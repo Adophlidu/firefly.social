@@ -1,10 +1,10 @@
 import { Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getFireflyBookmarksByIds } from '@/providers/firefly/endpoint/getFireflyBookmarkIds.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { fillBookmarkStatusForPosts } from '@/services/fillBookmarkStatusForPosts.js';
+import { getFireflyBookmarksByIds } from '#/providers/firefly/endpoint/getFireflyBookmarkIds.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { fillBookmarkStatusForPosts } from '#/services/fillBookmarkStatusForPosts.js';
 
 vi.mock('@/providers/firefly/SessionHolder.js', () => ({
     fireflySessionHolder: {

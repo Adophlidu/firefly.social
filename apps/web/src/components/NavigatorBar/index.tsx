@@ -1,8 +1,8 @@
 'use client';
 
-import { NavigatorBarForMobile } from '@/components/NavigatorBar/NavigatorBarForMobile.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useMounted } from '@/hooks/useMounted.js';
+import { NavigatorBarForMobile } from '#/components/NavigatorBar/NavigatorBarForMobile.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useMounted } from '#/hooks/useMounted.js';
 
 interface NavigatorBarProps {
     enableSearch?: boolean;

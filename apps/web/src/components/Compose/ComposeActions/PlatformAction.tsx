@@ -6,15 +6,15 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { PostBy } from '@/components/Compose/PostBy.js';
-import { Popover as PopoverModal } from '@/components/Popover.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { postFeatures } from '@/settings/post.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { PostBy } from '#/components/Compose/PostBy.js';
+import { Popover as PopoverModal } from '#/components/Popover.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { postFeatures } from '#/settings/post.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface ActionProps {
     hasError: boolean;

@@ -8,7 +8,7 @@ vi.mock('canvas-confetti', () => ({
 }));
 
 // Imported after the mock so the module-level `confetti.create(...)` call is captured.
-const { confettiWithRealistic } = await import('@/helpers/confetti.js');
+const { confettiWithRealistic } = await import('#/helpers/confetti.js');
 
 describe('confettiWithRealistic', () => {
     beforeEach(() => {

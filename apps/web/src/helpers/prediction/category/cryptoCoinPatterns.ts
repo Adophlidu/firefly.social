@@ -1,7 +1,7 @@
 import { compact } from 'lodash-es';
 
-import { PredictionCrypto } from '@/constants/bets.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { PredictionCrypto } from '#/constants/bets.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 /**
  * Slug → coin regex map for all 7 supported crypto coins.

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getOrCreateSharerSessionDeviceId, getSharerSessionId } from '@/helpers/sharerSession.js';
-import { trackReferralConversion } from '@/providers/firefly/referral/trackReferral.js';
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { getOrCreateSharerSessionDeviceId, getSharerSessionId } from '#/helpers/sharerSession.js';
+import { trackReferralConversion } from '#/providers/firefly/referral/trackReferral.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 
 vi.mock('@/providers/firefly/SessionHolder.js', () => ({
     fireflySessionHolder: {

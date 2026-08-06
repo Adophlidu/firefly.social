@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveInitials } from '@/helpers/resolveInitials.js';
+import { resolveInitials } from '#/helpers/resolveInitials.js';
 
 describe('resolveInitials', () => {
     it('takes the first initial of the first two words in upper case', () => {

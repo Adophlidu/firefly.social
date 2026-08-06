@@ -4,14 +4,14 @@ import type { ClassifiedLinkResult } from '@dimensiondev/workers-og';
 import type { Snap } from '@dimensiondev/workers-snap';
 import { uniqWith } from 'lodash-es';
 
-import { addSharerParam, getSharerParam, removeSharerParam } from '@/helpers/sharerUrl.js';
-import type { SnapshotProposal } from '@/providers/snapshot/type.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { BetPortfolioItem } from '@/providers/types/Firefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { Frame } from '@/types/frame.js';
-import type { LinkDigested } from '@/types/og.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { addSharerParam, getSharerParam, removeSharerParam } from '#/helpers/sharerUrl.js';
+import type { SnapshotProposal } from '#/providers/snapshot/type.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { BetPortfolioItem } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Frame } from '#/types/frame.js';
+import type { LinkDigested } from '#/types/og.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 /** NFT collection detected from a contract address in a post (OG link classification). */
 interface PostLinkCollection {

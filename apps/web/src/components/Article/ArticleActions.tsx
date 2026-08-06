@@ -7,20 +7,20 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, useCallback } from 'react';
 import urlcat from 'urlcat';
 
-import { Bookmark } from '@/components/Actions/Bookmark.js';
-import { LikeButton } from '@/components/Actions/LikeButton.js';
-import { ShareAction } from '@/components/Actions/ShareAction.js';
-import { Tips } from '@/components/Tips/index.js';
-import { getArticleUrl } from '@/helpers/getArticleUrl.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import { useToggleArticleBookmark } from '@/hooks/useToggleArticleBookmark.js';
-import { getArticleById } from '@/providers/firefly/article/getArticleById.js';
-import { captureArticleShareClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import type { Article } from '@/providers/types/Article.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { Bookmark } from '#/components/Actions/Bookmark.js';
+import { LikeButton } from '#/components/Actions/LikeButton.js';
+import { ShareAction } from '#/components/Actions/ShareAction.js';
+import { Tips } from '#/components/Tips/index.js';
+import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import { useToggleArticleBookmark } from '#/hooks/useToggleArticleBookmark.js';
+import { getArticleById } from '#/providers/firefly/article/getArticleById.js';
+import { captureArticleShareClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import type { Article } from '#/providers/types/Article.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface ArticleActionsProps {
     article: Article;

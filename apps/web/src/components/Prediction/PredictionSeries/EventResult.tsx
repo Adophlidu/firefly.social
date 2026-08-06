@@ -2,7 +2,7 @@ import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { classNames } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface EventResultProps {
     event: BetsEventDataForUI;

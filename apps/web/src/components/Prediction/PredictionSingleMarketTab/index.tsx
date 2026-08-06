@@ -6,28 +6,28 @@ import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Tab, Tabs } from '@/components/Tabs/index.js';
-import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
-import { dynamic } from '@/esm/dynamic.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import { Loading } from '#/components/Loading.js';
+import { Tab, Tabs } from '#/components/Tabs/index.js';
+import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
+import { dynamic } from '#/esm/dynamic.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 const PredictionMarketOrderBook = dynamic(
     () =>
-        import('@/components/Prediction/PredictionMarketOrderBook/index.js').then(
+        import('#/components/Prediction/PredictionMarketOrderBook/index.js').then(
             (mod) => mod.PredictionMarketOrderBook,
         ),
     { ssr: false, loading: () => <Loading minHeight={282} /> },
 );
 const PredictionMarketsPriceLineChart = dynamic(
     () =>
-        import('@/components/Prediction/PredictionMarketsPriceLineChart/index.js').then(
+        import('#/components/Prediction/PredictionMarketsPriceLineChart/index.js').then(
             (mod) => mod.PredictionMarketsPriceLineChart,
         ),
     { ssr: false, loading: () => <Loading minHeight={282} /> },
 );
 const PredictionMarketResolution = dynamic(
-    () => import('@/components/Prediction/PredictionMarketResolution.js').then((mod) => mod.PredictionMarketResolution),
+    () => import('#/components/Prediction/PredictionMarketResolution.js').then((mod) => mod.PredictionMarketResolution),
     { ssr: false, loading: () => <Loading minHeight={282} /> },
 );
 

@@ -1,9 +1,9 @@
 import { anySignal, requestIdleCallbackAsync } from '@dimensiondev/utils';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { BaseLoader } from '@/providers/base/Loader.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { BaseLoader } from '#/providers/base/Loader.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 export function createWorkerLoader<TData, TResponse>(
     buildUrl: (link: string) => string,

@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import type { SportScore } from '@/types/prediction.js';
+import type { SportScore } from '#/types/prediction.js';
 
 interface SportLiveScoreProps {
     scores: SportScore[];

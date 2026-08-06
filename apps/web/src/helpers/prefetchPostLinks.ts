@@ -2,7 +2,7 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { ogWorker } from '@dimensiondev/workers-client';
 import { uniq } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
+import { queryClient } from '#/configs/queryClient.js';
 
 export async function prefetchPostLinks(urlGroups: string[][]) {
     return runInSafeAsync(async () => {

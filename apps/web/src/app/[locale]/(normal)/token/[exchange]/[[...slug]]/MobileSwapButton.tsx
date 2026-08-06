@@ -2,11 +2,11 @@
 
 import { memo } from 'react';
 
-import { SwapButton, type SwapButtonProps } from '@/components/TokenProfile/SwapButton.js';
-import { useTradeInfo } from '@/components/TokenProfile/useTradeInfo.js';
-import { useGeoblock } from '@/hooks/useGeoblock.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import type { CoinGeckoToken } from '@/providers/types/CoinGecko.js';
+import { SwapButton, type SwapButtonProps } from '#/components/TokenProfile/SwapButton.js';
+import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
+import { useGeoblock } from '#/hooks/useGeoblock.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 interface Props extends Omit<SwapButtonProps, 'swapProps'> {
     token: CoinGeckoToken;

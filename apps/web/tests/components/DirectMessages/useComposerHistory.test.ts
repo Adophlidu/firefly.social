@@ -4,7 +4,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { useComposerHistory } from '@/components/DirectMessages/useComposerHistory.js';
+import { useComposerHistory } from '#/components/DirectMessages/useComposerHistory.js';
 
 describe('useComposerHistory', () => {
     it('commits discrete changes as separate undo steps', () => {

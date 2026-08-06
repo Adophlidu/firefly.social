@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
-import { MetadataAttributeSchema } from '@/providers/lens/metadata/Base.js';
+import { MetadataAttributeSchema } from '#/providers/lens/metadata/Base.js';
 import {
     ContentWarningSchema,
     LocaleSchema,
     MetadataIdSchema,
     type PostMainFocus,
     TagSchema,
-} from '@/providers/lens/metadata/post/Base.js';
+} from '#/providers/lens/metadata/post/Base.js';
 
 export function metadataDetailsWith<
     Augmentation extends {

@@ -8,12 +8,12 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { openRecoveryPhraseModal } from '@/controllers/openRecoveryPhraseModal.js';
-import { openVerifiedAddressModal } from '@/controllers/openVerifiedAddressModal.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { openRecoveryPhraseModal } from '#/controllers/openRecoveryPhraseModal.js';
+import { openVerifiedAddressModal } from '#/controllers/openVerifiedAddressModal.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     profile: Profile;

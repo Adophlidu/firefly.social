@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CryptoPriceVariant } from '@/providers/prediction/polymarket/constants.js';
+import { CryptoPriceVariant } from '#/providers/prediction/polymarket/constants.js';
 import {
     classifyPolymarketCryptoSlug,
     getCryptoPriceVariantFromEvent,
@@ -10,9 +10,9 @@ import {
     type PolymarketEventLike,
     resolveCryptoUpDownFromEvent,
     shouldHidePolymarketSeriesPills,
-} from '@/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
-import type { PolymarketEvent } from '@/providers/prediction/polymarket/type.js';
-import { PredictionRecurrence } from '@/types/prediction.js';
+} from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
+import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
+import { PredictionRecurrence } from '#/types/prediction.js';
 
 describe('resolveCryptoUpDownFromEvent', () => {
     it('detects 5m from event slug', () => {

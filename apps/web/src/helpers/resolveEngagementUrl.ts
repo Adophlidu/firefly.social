@@ -4,8 +4,8 @@ import { EngagementType, Source } from '@dimensiondev/enums';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function resolveEngagementUrl(id: string, source: SocialSource, type: EngagementType) {
     return urlcat(`/post/:source/:id/:type`, {

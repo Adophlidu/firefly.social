@@ -11,9 +11,9 @@ import {
 } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { generateVideoCover } from '@/helpers/generateVideoCover.js';
-import { dmKeys } from '@/hooks/useDmSession.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { generateVideoCover } from '#/helpers/generateVideoCover.js';
+import { dmKeys } from '#/hooks/useDmSession.js';
 import {
     ChatApiError,
     completeInteractiveAction,
@@ -24,10 +24,10 @@ import {
     markMessageAsRead,
     searchProfiles,
     sendMessage,
-} from '@/providers/orb/chat/api.js';
-import { CHAT_CHANNEL_PAGE_LIMIT, CHAT_MESSAGE_PAGE_LIMIT } from '@/providers/orb/chat/constants.js';
-import { createDmAttachment, toDmVideoCompatibilityAttachment } from '@/providers/orb/chat/media.js';
-import { resolveDmChannel } from '@/providers/orb/chat/resolveDmChannel.js';
+} from '#/providers/orb/chat/api.js';
+import { CHAT_CHANNEL_PAGE_LIMIT, CHAT_MESSAGE_PAGE_LIMIT } from '#/providers/orb/chat/constants.js';
+import { createDmAttachment, toDmVideoCompatibilityAttachment } from '#/providers/orb/chat/media.js';
+import { resolveDmChannel } from '#/providers/orb/chat/resolveDmChannel.js';
 import type {
     ChannelCounters,
     ChatChannel,
@@ -39,13 +39,13 @@ import type {
     MentionResult,
     PendingDmTip,
     UserMetadata,
-} from '@/providers/orb/chat/types.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
+} from '#/providers/orb/chat/types.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
 
 // The identity/auth/counter hooks and dmKeys moved to useDmSession.ts so the sidebar unread badge
 // (rendered on every page) can import them without dragging this heavy conversation/media/upload
 // module into the shared bundle. Re-exported here so existing consumers keep their import paths.
-export { dmKeys, useAuthenticatedDmAccount, useDmCounters } from '@/hooks/useDmSession.js';
+export { dmKeys, useAuthenticatedDmAccount, useDmCounters } from '#/hooks/useDmSession.js';
 
 const REQUEST_TYPES: Array<Exclude<ChatRequestType, null>> = ['friends', 'personIFollow', 'followers', 'other'];
 const VIDEO_COVER_TIMEOUT_MS = 5_000;

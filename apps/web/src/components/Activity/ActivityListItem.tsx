@@ -6,12 +6,12 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { ActivityEndedDialog } from '@/components/Activity/ActivityEndedDialog.js';
-import { ActivityStatusTag } from '@/components/Activity/ActivityStatus.js';
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { formatEventTimestamp } from '@/helpers/formatTimestamp.js';
-import type { ActivityListItem as TypeActivityListItem } from '@/providers/types/Firefly.js';
+import { ActivityEndedDialog } from '#/components/Activity/ActivityEndedDialog.js';
+import { ActivityStatusTag } from '#/components/Activity/ActivityStatus.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
+import type { ActivityListItem as TypeActivityListItem } from '#/providers/types/Firefly.js';
 
 // The FIFA Prediction Festival has ended, but its detail page (`/event/fifa`)
 // is intentionally kept accessible, so we skip the "Event Ended" gate for it.

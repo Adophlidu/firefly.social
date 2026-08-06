@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { shouldShowGamesPropsTabs, shouldShowGamesTab } from '@/helpers/prediction/category/shouldShowGamesTab.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { shouldShowGamesPropsTabs, shouldShowGamesTab } from '#/helpers/prediction/category/shouldShowGamesTab.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(slug: string, type?: string): PolymarketEventSlugListData {
     return { slug, label: slug, type, sub_slug: [] };

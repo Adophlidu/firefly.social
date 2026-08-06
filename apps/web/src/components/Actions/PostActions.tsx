@@ -5,21 +5,21 @@ import { PostType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, memo } from 'react';
 
-import { Collect } from '@/components/Actions/Collect.js';
-import { Comment } from '@/components/Actions/Comment.js';
-import { Like } from '@/components/Actions/Like.js';
-import { Mirror } from '@/components/Actions/Mirror.js';
-import { PostBookmark } from '@/components/Actions/PostBookmark.js';
-import { PostStatistics } from '@/components/Actions/PostStatistics.js';
-import { Share } from '@/components/Actions/Share.js';
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { Tips } from '@/components/Tips/index.js';
-import { resolveFireflyProfileId } from '@/helpers/resolveFireflyProfileId.js';
-import { useIsPostDetailPage } from '@/hooks/post/useIsPostDetailPage.js';
-import type { CommentComposeOptions } from '@/hooks/useCommentPost.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { Collect } from '#/components/Actions/Collect.js';
+import { Comment } from '#/components/Actions/Comment.js';
+import { Like } from '#/components/Actions/Like.js';
+import { Mirror } from '#/components/Actions/Mirror.js';
+import { PostBookmark } from '#/components/Actions/PostBookmark.js';
+import { PostStatistics } from '#/components/Actions/PostStatistics.js';
+import { Share } from '#/components/Actions/Share.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { Tips } from '#/components/Tips/index.js';
+import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
+import { useIsPostDetailPage } from '#/hooks/post/useIsPostDetailPage.js';
+import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /** Drop selected actions from the PostActions row (used by the Orb comment cell). */
 export interface PostActionsMask {

@@ -1,9 +1,9 @@
 import { NetworkType, WalletSource } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { queryMyAllConnections } from '@/helpers/queryMyAllConnections.js';
-import { createPrivyWallet } from '@/providers/firefly/endpoint/createPrivyWallet.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { createPrivyWallet } from '#/providers/firefly/endpoint/createPrivyWallet.js';
 
 async function ensureCreatedFireflyWallets(): Promise<
     Array<{

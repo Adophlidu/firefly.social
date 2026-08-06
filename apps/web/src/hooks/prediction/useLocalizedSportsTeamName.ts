@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
-import { GAME_COUNTRIES } from '@/constants/gameCountries.js';
-import { useLocale } from '@/hooks/useLocale.js';
+import { GAME_COUNTRIES } from '#/constants/gameCountries.js';
+import { useLocale } from '#/hooks/useLocale.js';
 
 const normalize = (value: string) => value.trim().toLowerCase();
 

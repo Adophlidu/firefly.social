@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { computePositionShareMetrics } from '@/helpers/prediction/polymarket/computePositionShareMetrics.js';
-import type { PredictionPositionDataForUI } from '@/types/prediction.js';
+import { computePositionShareMetrics } from '#/helpers/prediction/polymarket/computePositionShareMetrics.js';
+import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 function position(overrides: Partial<PredictionPositionDataForUI>): PredictionPositionDataForUI {
     return {

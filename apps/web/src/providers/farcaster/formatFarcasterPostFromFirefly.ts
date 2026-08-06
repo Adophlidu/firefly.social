@@ -3,16 +3,16 @@ import { PostType, Source } from '@dimensiondev/enums';
 import { isSameUrl, parseUrl } from '@dimensiondev/utils';
 import { compact, last, uniqWith } from 'lodash-es';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { getEmbedUrls } from '@/helpers/getEmbedUrls.js';
-import { isIpfsCID } from '@/helpers/isIpfsCID.js';
-import { isTopLevelDomain } from '@/helpers/isTopLevelDomain.js';
-import { resolveEmbedMediaType } from '@/helpers/resolveEmbedMediaType.js';
-import { resolveSizeFromS3Url } from '@/helpers/resolveSizeFromS3Url.js';
-import { formatChannelFromFirefly } from '@/providers/farcaster/formatFarcasterChannelFromFirefly.js';
-import { formatFarcasterProfileFromFirefly } from '@/providers/farcaster/formatFarcasterProfileFromFirefly.js';
-import { type Cast, EmbedMediaType } from '@/providers/types/Firefly.js';
-import type { Attachment, Post, Profile } from '@/providers/types/SocialMedia.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
+import { isIpfsCID } from '#/helpers/isIpfsCID.js';
+import { isTopLevelDomain } from '#/helpers/isTopLevelDomain.js';
+import { resolveEmbedMediaType } from '#/helpers/resolveEmbedMediaType.js';
+import { resolveSizeFromS3Url } from '#/helpers/resolveSizeFromS3Url.js';
+import { formatChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
+import { formatFarcasterProfileFromFirefly } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
+import { type Cast, EmbedMediaType } from '#/providers/types/Firefly.js';
+import type { Attachment, Post, Profile } from '#/providers/types/SocialMedia.js';
 
 function getCoverUriFromUrl(url: string) {
     const parsed = parseUrl(url);

@@ -2,8 +2,8 @@ import type { NotificationSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, runInSafeAsync, UnreachableError } from '@dimensiondev/utils';
 
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 const resolveNotificationTabEventId = createLookupTableResolver<NotificationSource, EventId>(
     {

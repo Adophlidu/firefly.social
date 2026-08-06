@@ -2,8 +2,8 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { describe, expect, it, vi } from 'vitest';
 
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import type { ProfileLike } from '@/providers/types/SocialMedia.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import type { ProfileLike } from '#/providers/types/SocialMedia.js';
 
 // Mock to avoid circular dependency (Account -> FireflySession -> BaseSession -> SocialMedia -> Account)
 vi.mock('@/providers/firefly/Session.js', () => ({

@@ -1,13 +1,13 @@
 import { Source } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 
-import { readChars } from '@/helpers/chars.js';
-import { downloadMediaObjects } from '@/helpers/downloadMediaObjects.js';
-import { createTwitterMediaObject, resolveUploadId } from '@/helpers/resolveMediaObjectUrl.js';
-import { TwitterPollProvider } from '@/providers/twitter/Poll.js';
-import { resolveTwitterReplyRestriction } from '@/providers/twitter/resolveTwitterReplyRestriction.js';
-import { uploadToTwitter, uploadVideoToTwitter } from '@/providers/twitter/uploadToTwitter.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+import { readChars } from '#/helpers/chars.js';
+import { downloadMediaObjects } from '#/helpers/downloadMediaObjects.js';
+import { createTwitterMediaObject, resolveUploadId } from '#/helpers/resolveMediaObjectUrl.js';
+import { TwitterPollProvider } from '#/providers/twitter/Poll.js';
+import { resolveTwitterReplyRestriction } from '#/providers/twitter/resolveTwitterReplyRestriction.js';
+import { uploadToTwitter, uploadVideoToTwitter } from '#/providers/twitter/uploadToTwitter.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 export interface TwitterSchedulePostPayload {
     quote_tweet_id?: string;

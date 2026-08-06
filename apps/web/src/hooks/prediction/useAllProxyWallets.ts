@@ -3,8 +3,8 @@ import { WalletSource } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { useAllConnections } from '@/hooks/useAllConnections.js';
-import { getPredictionPortfolio } from '@/providers/firefly/prediction/getPredictionPortfolio.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
+import { getPredictionPortfolio } from '#/providers/firefly/prediction/getPredictionPortfolio.js';
 
 export function useAllProxyWallets() {
     const { data: { evmConnections = EMPTY_LIST } = {} } = useAllConnections();

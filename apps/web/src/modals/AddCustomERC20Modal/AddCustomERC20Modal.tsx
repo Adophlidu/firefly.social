@@ -13,20 +13,20 @@ import { mainnet } from 'viem/chains';
 import { useConnection } from 'wagmi';
 import { readContracts } from 'wagmi/actions';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { Modal } from '@/components/Modal.js';
-import { FilterPopover } from '@/components/Search/SearchContentPanel.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { enqueueSuccessMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { useEvmTokens } from '@/hooks/useEvmTokens.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { AddCustomERC20ModalOpenProps, AddCustomERC20ModalRefType } from '@/modals/AddCustomERC20Modal/refs.js';
-import { searchTokenLogoURI } from '@/providers/firefly/endpoint/searchTokenLogoURI.js';
-import { useCustomTokenStore } from '@/store/useCustomTokenStore.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { Modal } from '#/components/Modal.js';
+import { FilterPopover } from '#/components/Search/SearchContentPanel.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { useEvmTokens } from '#/hooks/useEvmTokens.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { AddCustomERC20ModalOpenProps, AddCustomERC20ModalRefType } from '#/modals/AddCustomERC20Modal/refs.js';
+import { searchTokenLogoURI } from '#/providers/firefly/endpoint/searchTokenLogoURI.js';
+import { useCustomTokenStore } from '#/store/useCustomTokenStore.js';
 
 interface AddCustomERC20ModalContentProps {
     onClose: () => void;

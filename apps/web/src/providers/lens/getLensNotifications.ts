@@ -9,13 +9,13 @@ import {
 import { fetchNotifications } from '@lens-protocol/client/actions';
 import { compact, first, flatMap } from 'lodash-es';
 
-import { uniqProfiles } from '@/helpers/uniqProfiles.js';
-import { ensureCursor } from '@/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { filterNotifications } from '@/providers/lens/filterNotifications.js';
-import { formatLensPostV3, formatLensQuoteOrCommentV3 } from '@/providers/lens/formatLensPost.js';
-import { formatLensProfileV3 } from '@/providers/lens/formatLensProfile.js';
-import { isMutedLensAccount } from '@/providers/lens/isMutedLensAccount.js';
+import { uniqProfiles } from '#/helpers/uniqProfiles.js';
+import { ensureCursor } from '#/providers/lens/ensureCursor.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { filterNotifications } from '#/providers/lens/filterNotifications.js';
+import { formatLensPostV3, formatLensQuoteOrCommentV3 } from '#/providers/lens/formatLensPost.js';
+import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
+import { isMutedLensAccount } from '#/providers/lens/isMutedLensAccount.js';
 import {
     isAccountActionExecutedNotification,
     isCommentNotification,
@@ -27,9 +27,9 @@ import {
     isQuoteNotification,
     isReactionNotification,
     isRepostNotification,
-} from '@/providers/lens/isNotification.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { type Notification, ReactionType } from '@/providers/types/SocialMedia.js';
+} from '#/providers/lens/isNotification.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { type Notification, ReactionType } from '#/providers/types/SocialMedia.js';
 
 export async function getLensNotifications(
     highSignalFilter?: boolean,

@@ -7,14 +7,14 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { useCallback } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionPolymarketListItem } from '@/components/Prediction/PredictionPolymarketListItem.js';
-import { useSearchParams } from '@/esm/navigation.js';
-import { usePolymarketListSportsPrices } from '@/hooks/prediction/usePolymarketListSportsPrices.js';
-import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
+import { useSearchParams } from '#/esm/navigation.js';
+import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getEventList } from '#/providers/firefly/prediction/getEventList.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     source: string;

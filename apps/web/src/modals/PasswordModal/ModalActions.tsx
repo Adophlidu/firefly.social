@@ -2,7 +2,7 @@ import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 
 interface ModalActionsProps {
     workflow: PasswordWorkflow;

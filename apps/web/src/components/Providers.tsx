@@ -1,9 +1,9 @@
 import { memo, type PropsWithChildren } from 'react';
 
-import { InitialProviders } from '@/components/InitialProviders.js';
-import { LinguiClientProvider } from '@/components/LinguiClientProvider.js';
-import { QueryClientProviders } from '@/components/QueryClientProviders.js';
-import { WalletStackBoundary } from '@/components/WalletStackBoundary.js';
+import { InitialProviders } from '#/components/InitialProviders.js';
+import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
+import { QueryClientProviders } from '#/components/QueryClientProviders.js';
+import { WalletStackBoundary } from '#/components/WalletStackBoundary.js';
 
 type ProviderProps = PropsWithChildren<{ locale?: string }>;
 

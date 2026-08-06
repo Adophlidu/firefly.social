@@ -8,9 +8,9 @@ import { Trans } from '@lingui/react/macro';
 import { isNumber } from 'lodash-es';
 import { type HTMLProps, memo, useState } from 'react';
 
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import type { SearchTokenInfo } from '@/providers/types/Firefly.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import type { SearchTokenInfo } from '#/providers/types/Firefly.js';
 
 interface Props extends Omit<HTMLProps<HTMLDivElement>, 'onSelect'> {
     tokenInfos: SearchTokenInfo[];

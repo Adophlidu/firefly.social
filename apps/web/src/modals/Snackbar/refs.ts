@@ -1,5 +1,5 @@
-import type { OptionsObject, SnackbarKey, SnackbarMessage } from '@/components/Snackbar.js';
-import { SingletonModal, type SingletonModalRefCreator } from '@/libs/SingletonModal.js';
+import type { OptionsObject, SnackbarKey, SnackbarMessage } from '#/components/Snackbar.js';
+import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 
 export type SnackbarOpenProps =
     | {

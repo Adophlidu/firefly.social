@@ -9,16 +9,16 @@ import { Trans } from '@lingui/react/macro';
 import { compact, isFunction, uniqBy } from 'lodash-es';
 import { memo, type ReactNode } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { Empty } from '@/components/Search/Empty.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveSearchUrlType, SearchUrlKind } from '@/helpers/resolveSearchUrlType.js';
-import { resolveProviderOptions, resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { logger } from '@/libs/Logger.js';
-import { getPostByShortId } from '@/providers/firefly/farcaster-hub/getPostByShortId.js';
-import { getPostById } from '@/services/getPostById.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Empty } from '#/components/Search/Empty.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
+import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { logger } from '#/libs/Logger.js';
+import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
+import { getPostById } from '#/services/getPostById.js';
 
 interface Props {
     keyword: string | string[];

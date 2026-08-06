@@ -1,7 +1,7 @@
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import urlcat from 'urlcat';
 
-import { openWindow } from '@/helpers/openWindow.js';
+import { openWindow } from '#/helpers/openWindow.js';
 
 export async function openUrl(urlOrPathname: string) {
     if (!nativeBridgeProvider.supported) {

@@ -6,10 +6,10 @@ import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { AttachmentType } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import { WithPreviewLink } from '@/components/Posts/WithPreviewLink.js';
-import { formatImageUrl } from '@/helpers/formatImageUrl.js';
-import { getPostPreviewAttachments } from '@/helpers/getPostPreviewAttachments.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { WithPreviewLink } from '#/components/Posts/WithPreviewLink.js';
+import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import { getPostPreviewAttachments } from '#/helpers/getPostPreviewAttachments.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface TwitterMediaGalleryItemProps {
     post: Post;

@@ -3,12 +3,12 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils';
 
-import { FetchError } from '@/constants/error.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { createSelectors } from '@/helpers/createSelector.js';
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { createProfileState, customSelectors } from '@/store/useProfileStore/createProfileState.js';
+import { FetchError } from '#/constants/error.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
 
 const state = createProfileState(
     {},

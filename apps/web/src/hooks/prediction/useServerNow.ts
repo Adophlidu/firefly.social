@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-import { isFutureOpenEvent } from '@/helpers/prediction/polymarket/eventSeriesPills/filterAndSortSeriesEvents.js';
-import { getServerNow } from '@/helpers/prediction/polymarket/eventSeriesPills/serverNow.js';
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import { isFutureOpenEvent } from '#/helpers/prediction/polymarket/eventSeriesPills/filterAndSortSeriesEvents.js';
+import { getServerNow } from '#/helpers/prediction/polymarket/eventSeriesPills/serverNow.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 /**
  * Polymarket server clock for series pills — refreshes when the next open event ends.

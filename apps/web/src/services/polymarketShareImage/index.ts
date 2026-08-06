@@ -7,12 +7,12 @@ import type {
     PolymarketSharePositionParams,
     PolymarketShareSportInfo,
     PolymarketShareSportTeam,
-} from '@/helpers/polymarketShareImage.js';
-import { removeVS16s } from '@/helpers/removeVS16s.js';
-import { svgToPngBlob } from '@/helpers/svgToPngBlob.js';
-import { untilImageUrlLoaded } from '@/helpers/untilImageLoaded.js';
-import { getSatoriFonts } from '@/services/getSatoriFonts.js';
-import { fetchImageAsDataUri } from '@/services/polymarketShareImage/assets.js';
+} from '#/helpers/polymarketShareImage.js';
+import { removeVS16s } from '#/helpers/removeVS16s.js';
+import { svgToPngBlob } from '#/helpers/svgToPngBlob.js';
+import { untilImageUrlLoaded } from '#/helpers/untilImageLoaded.js';
+import { getSatoriFonts } from '#/services/getSatoriFonts.js';
+import { fetchImageAsDataUri } from '#/services/polymarketShareImage/assets.js';
 import {
     buildPositionTree,
     buildWinningsTree,
@@ -20,7 +20,7 @@ import {
     SHARE_IMAGE_HEIGHT,
     SHARE_IMAGE_WIDTH,
     type ShareImageAssets,
-} from '@/services/polymarketShareImage/render.js';
+} from '#/services/polymarketShareImage/render.js';
 
 // Hiragana/Katakana/CJK/Hangul — load the heavy NotoSansSC face only when the text needs it.
 const CJK_PATTERN = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/;

@@ -2,22 +2,22 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { compact } from 'lodash-es';
 
-import { openAndWaitForCloseConfirmSyncSessionModal } from '@/controllers/openConfirmSyncSessionModal.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { getAccountMetricsData } from '@/helpers/getAccountMetricsData.js';
-import { getAllProfiles } from '@/helpers/getAllProfiles.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import { logger } from '@/libs/Logger.js';
-import { getAllConnections } from '@/providers/firefly/endpoint/getAllConnections.js';
-import { getMetricsStatus } from '@/providers/firefly/metrics/getMetricsStatus.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { downloadAccounts, mergeMetrics, uploadLocalMetrics } from '@/services/metrics.js';
-import { uploadMetricsToFirefly } from '@/services/uploadMetrics.js';
-import { verifyAndGetPassword } from '@/services/verifyAndGetPassword.js';
+import { openAndWaitForCloseConfirmSyncSessionModal } from '#/controllers/openConfirmSyncSessionModal.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { getAccountMetricsData } from '#/helpers/getAccountMetricsData.js';
+import { getAllProfiles } from '#/helpers/getAllProfiles.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import { logger } from '#/libs/Logger.js';
+import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
+import { getMetricsStatus } from '#/providers/firefly/metrics/getMetricsStatus.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { downloadAccounts, mergeMetrics, uploadLocalMetrics } from '#/services/metrics.js';
+import { uploadMetricsToFirefly } from '#/services/uploadMetrics.js';
+import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
 
 interface Options {
     forceUploadMetrics?: boolean;

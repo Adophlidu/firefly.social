@@ -4,11 +4,11 @@ import { classNames } from '@dimensiondev/utils';
 import { createMemoryHistory, createRouter, RouterProvider, useRouterState } from '@tanstack/react-router';
 import { type Ref, useRef } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Modal } from '@/components/Modal.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { RedPacketModalRefType } from '@/modals/RedPacketModal/refs.js';
-import { routeTree } from '@/modals/RedPacketModal/routes.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Modal } from '#/components/Modal.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { RedPacketModalRefType } from '#/modals/RedPacketModal/refs.js';
+import { routeTree } from '#/modals/RedPacketModal/routes.js';
 
 function PendingComponent() {
     const { location } = useRouterState();

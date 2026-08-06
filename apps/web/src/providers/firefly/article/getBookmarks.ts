@@ -9,11 +9,11 @@ import {
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { formatArticleFromFirefly } from '@/helpers/formatArticleFromFirefly.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { Article as FFArticle, BookmarkResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatArticleFromFirefly } from '#/helpers/formatArticleFromFirefly.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { Article as FFArticle, BookmarkResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getBookmarks(indicator?: PageIndicator): Promise<Pageable<Article, PageIndicator>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/bookmark/find', {

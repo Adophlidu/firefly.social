@@ -1,16 +1,16 @@
 import { parseJson, removeTrailingZeros } from '@dimensiondev/utils';
 import dayjs from 'dayjs';
 
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { sanitizePenaltyKicks } from '@/helpers/prediction/penaltyShootout.js';
-import { getPenaltyShootoutLoser, isPenaltyPeriod } from '@/helpers/prediction/sportScoreUtils.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { sanitizePenaltyKicks } from '#/helpers/prediction/penaltyShootout.js';
+import { getPenaltyShootoutLoser, isPenaltyPeriod } from '#/helpers/prediction/sportScoreUtils.js';
 import type {
     PolymarketSportsEvent,
     PolymarketSportsLivestreamInfo,
     PolymarketSportsMarketData,
     PolymarketSportsMarketTeam,
-} from '@/providers/types/Firefly.js';
-import type { PenaltyShootout } from '@/types/prediction.js';
+} from '#/providers/types/Firefly.js';
+import type { PenaltyShootout } from '#/types/prediction.js';
 
 export type PredictionSportsGamePhase = 'live' | 'scheduled' | 'finished';
 export type PredictionSportsLayout = 'binary' | 'threeWay';

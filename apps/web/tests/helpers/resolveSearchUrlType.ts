@@ -1,7 +1,7 @@
 import { PredictionPlatform, SearchType, Source } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
-import { resolveSearchUrlType, SearchUrlKind } from '@/helpers/resolveSearchUrlType.js';
+import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';
 
 describe('resolveSearchUrlType', () => {
     test('should resolve twitter profile with trailing slash', () => {

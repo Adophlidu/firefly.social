@@ -5,13 +5,13 @@ import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { getPostsSelector } from '@/helpers/getPostsSelector.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { getPostsSelector } from '#/helpers/getPostsSelector.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 
 interface Props {
     source: SocialSource;

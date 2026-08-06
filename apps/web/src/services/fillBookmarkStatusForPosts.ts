@@ -2,11 +2,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { compact, uniq } from 'lodash-es';
 
-import { resolveFireflyPlatformFromSocialSource } from '@/helpers/resolveFireflyPlatform.js';
-import { getFireflyBookmarksByIds } from '@/providers/firefly/endpoint/getFireflyBookmarkIds.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { GetBookmarksResponse } from '@/providers/types/Firefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { resolveFireflyPlatformFromSocialSource } from '#/helpers/resolveFireflyPlatform.js';
+import { getFireflyBookmarksByIds } from '#/providers/firefly/endpoint/getFireflyBookmarkIds.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { GetBookmarksResponse } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function fillBookmarkStatus(post: Post, bookmarkData: Required<GetBookmarksResponse>['data']['list']): Post {
     return {

@@ -1,11 +1,11 @@
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 
-import { patchPostsClientToFirefly } from '@/helpers/patchPostClientToFirefly.js';
-import { formatTwitterPostFromNitter } from '@/providers/nitter/formatTwitterPostFromNitter.js';
-import { withFullStatusTimeline } from '@/providers/nitter/withFullStatusTimeline.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { Pagination, Tweet } from '@/providers/types/Nitter.js';
+import { patchPostsClientToFirefly } from '#/helpers/patchPostClientToFirefly.js';
+import { formatTwitterPostFromNitter } from '#/providers/nitter/formatTwitterPostFromNitter.js';
+import { withFullStatusTimeline } from '#/providers/nitter/withFullStatusTimeline.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { Pagination, Tweet } from '#/providers/types/Nitter.js';
 
 export async function withFullStatusTweetWithPagination(
     timeline: Tweet[],

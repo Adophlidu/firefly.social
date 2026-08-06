@@ -1,4 +1,4 @@
-import { IPFS_REGEXP } from '@/constants/regexp.js';
+import { IPFS_REGEXP } from '#/constants/regexp.js';
 
 export function isIpfsCID(ipfs: string | undefined) {
     if (!ipfs) return false;

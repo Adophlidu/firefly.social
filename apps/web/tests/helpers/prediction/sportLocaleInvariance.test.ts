@@ -12,16 +12,16 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { extractPlayerName, extractTeamName, playerGroupKey } from '@/helpers/prediction/sportMarketTabs.js';
-import { formatPolymarketEvent, mergeSportGroupedMarkets } from '@/providers/firefly/prediction/formatEvents.js';
+import { extractPlayerName, extractTeamName, playerGroupKey } from '#/helpers/prediction/sportMarketTabs.js';
+import { formatPolymarketEvent, mergeSportGroupedMarkets } from '#/providers/firefly/prediction/formatEvents.js';
 import type {
     PolymarketEvent,
     PolymarketMarket,
     PolymarketSportDetail,
     PolymarketSportGroupedMarket,
     PolymarketSportGroupedMarketItem,
-} from '@/providers/prediction/polymarket/type.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '@/types/prediction.js';
+} from '#/providers/prediction/polymarket/type.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI, SportTeam } from '#/types/prediction.js';
 
 const LOCALES = ['en', 'zh', 'zh-hant', 'es', 'ja'] as const;
 type Locale = (typeof LOCALES)[number];

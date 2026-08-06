@@ -1,4 +1,4 @@
-import type { Channel, Profile } from '@/providers/types/SocialMedia.js';
+import type { Channel, Profile } from '#/providers/types/SocialMedia.js';
 
 function compactProfileForChannel(profile: Profile): Profile {
     return {

@@ -1,5 +1,5 @@
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
 export async function unfollowBskyProfile(profileId: string, signal?: AbortSignal): Promise<boolean> {
     const response = await bskySessionHolder.agent.getProfile(

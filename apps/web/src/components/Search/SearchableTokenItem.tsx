@@ -8,13 +8,13 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { bedStead } from '@/fonts/bedStead/index.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import { getSingleCoin } from '@/providers/firefly/endpoint/getSingleCoin.js';
+import { Link } from '#/components/Link.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { bedStead } from '#/fonts/bedStead/index.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import { getSingleCoin } from '#/providers/firefly/endpoint/getSingleCoin.js';
 
 interface SearchableTokenItemProps extends HTMLProps<HTMLAnchorElement> {
     token: TokenWithMarket;

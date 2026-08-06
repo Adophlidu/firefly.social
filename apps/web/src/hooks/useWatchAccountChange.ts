@@ -8,15 +8,15 @@ import {
     EVENT_FIREFLY_SESSION_FORBIDDEN,
     EVENT_FIREFLY_SESSION_REFRESHED,
     EVENT_FIREFLY_SESSION_UNAUTHORIZED,
-} from '@/constants/event.js';
-import { listenCustomEvent } from '@/helpers/dispatchCustomEvents.js';
-import { enqueueForbiddenMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { SessionFactory } from '@/providers/base/SessionFactory.js';
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { removeAccountByProfileId, removeAllAccounts, removeCurrentAccount } from '@/services/account.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+} from '#/constants/event.js';
+import { listenCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import { enqueueForbiddenMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { SessionFactory } from '#/providers/base/SessionFactory.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { removeAccountByProfileId, removeAllAccounts, removeCurrentAccount } from '#/services/account.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export function useWatchAccountChange() {
     const isForbiddenErrorRef = useRef(false);

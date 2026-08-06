@@ -7,11 +7,11 @@ import {
 } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { formatPostsFromTruthSocial } from '@/helpers/formatPostsFromTruthSocial.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { TrumpTruthSocialPostsResponse } from '@/providers/types/Firefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { formatPostsFromTruthSocial } from '#/helpers/formatPostsFromTruthSocial.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { TrumpTruthSocialPostsResponse } from '#/providers/types/Firefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTrumpTruthSocialPosts(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/discover/truthsocial_trump_timeline', {

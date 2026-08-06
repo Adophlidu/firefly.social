@@ -3,8 +3,8 @@ import { Grid, SearchContext, SuggestionBar } from '@giphy/react-components';
 import { memo, useContext } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { IGif } from '@/types/giphy.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { IGif } from '#/types/giphy.js';
 
 interface GiphyGifListProps {
     width: number;

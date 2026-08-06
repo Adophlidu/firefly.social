@@ -4,10 +4,10 @@ import { ExploreSwitchType, ScrollListKey, SocialProfileCategory, Source } from 
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { useExploreDataSwitchConfig } from '@/hooks/useExploreDataSwitchConfig.js';
-import { getTrumpTruthSocialPosts } from '@/providers/firefly/endpoint/getTrumpTruthSocialPosts.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { useExploreDataSwitchConfig } from '#/hooks/useExploreDataSwitchConfig.js';
+import { getTrumpTruthSocialPosts } from '#/providers/firefly/endpoint/getTrumpTruthSocialPosts.js';
 
 export function TrumpTruthSocialPosts() {
     const { status } = useExploreDataSwitchConfig(ExploreSwitchType.TruthSocial);

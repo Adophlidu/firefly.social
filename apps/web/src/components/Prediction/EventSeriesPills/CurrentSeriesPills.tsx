@@ -3,16 +3,16 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { ActiveTag } from '@/components/Prediction/PredictionSeries/ActiveTag.js';
-import { Link } from '@/esm/Link.js';
+import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
+import { Link } from '#/esm/Link.js';
 import {
     formatCurrentPillTime,
     splitAmPmTime,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/formatSeriesPillTime.js';
-import { toSeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
-import { resolvePredictionEventUrl } from '@/helpers/resolvePredictionEventUrl.js';
-import { capturePolymarketEventCryptoRecurrenceClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/formatSeriesPillTime.js';
+import { toSeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
+import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
+import { capturePolymarketEventCryptoRecurrenceClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface CurrentSeriesPillsProps {
     events: BetsEventDataForUI[];

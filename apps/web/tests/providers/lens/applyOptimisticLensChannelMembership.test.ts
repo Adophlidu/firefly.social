@@ -1,7 +1,7 @@
 import { type SocialSource, Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 const mocks = vi.hoisted(() => ({ hasJoined: vi.fn() }));
 
@@ -10,7 +10,7 @@ vi.mock('@/store/useJoinedChannelStore.js', () => ({
 }));
 
 const { applyOptimisticLensChannelMembership, applyOptimisticLensChannelMemberships } =
-    await import('@/providers/lens/applyOptimisticLensChannelMembership.js');
+    await import('#/providers/lens/applyOptimisticLensChannelMembership.js');
 
 function channel(source: SocialSource = Source.Lens): Channel {
     return {

@@ -3,17 +3,17 @@ import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom, createLookupTableResolver, parseJson } from '@dimensiondev/utils';
 
-import { resolveProfileStorageKeyBySessionType } from '@/helpers/resolveProfileStorageKey.js';
-import { logger } from '@/libs/Logger.js';
-import { SessionFactory } from '@/providers/base/SessionFactory.js';
-import type { BskySession } from '@/providers/bsky/Session.js';
-import type { FarcasterSession } from '@/providers/farcaster/Session.js';
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { ThirdPartySession } from '@/providers/third-party/Session.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
-import { ProfileStoreSchema } from '@/schemas/ProfileStore.js';
+import { resolveProfileStorageKeyBySessionType } from '#/helpers/resolveProfileStorageKey.js';
+import { logger } from '#/libs/Logger.js';
+import { SessionFactory } from '#/providers/base/SessionFactory.js';
+import type { BskySession } from '#/providers/bsky/Session.js';
+import type { FarcasterSession } from '#/providers/farcaster/Session.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { ThirdPartySession } from '#/providers/third-party/Session.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
+import { ProfileStoreSchema } from '#/schemas/ProfileStore.js';
 
 interface SessionTypes {
     [SessionType.Bsky]: BskySession;

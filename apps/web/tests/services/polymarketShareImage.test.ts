@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatSignedPercent, formatSignedUsd, formatUsd } from '@/services/polymarketShareImage/format.js';
+import { formatSignedPercent, formatSignedUsd, formatUsd } from '#/services/polymarketShareImage/format.js';
 
 describe('formatUsd', () => {
     it('formats a positive amount', () => {

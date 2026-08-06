@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { svgToPngBlob } from '@/helpers/svgToPngBlob.js';
+import { svgToPngBlob } from '#/helpers/svgToPngBlob.js';
 
 interface SetupOptions {
     toBlobResult?: Blob | null;

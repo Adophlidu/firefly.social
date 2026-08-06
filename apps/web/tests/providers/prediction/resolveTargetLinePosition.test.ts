@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTargetLinePosition } from '@/providers/prediction/resolveTargetLinePosition.js';
+import { resolveTargetLinePosition } from '#/providers/prediction/resolveTargetLinePosition.js';
 
 describe('resolveTargetLinePosition', () => {
     const ticks = [630, 632, 634, 636, 638, 640];

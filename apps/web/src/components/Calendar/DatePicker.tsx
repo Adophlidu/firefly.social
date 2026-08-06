@@ -4,7 +4,7 @@ import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
 import { range } from 'lodash-es';
 import { useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 
 export interface DatePickerProps {
     open: boolean;

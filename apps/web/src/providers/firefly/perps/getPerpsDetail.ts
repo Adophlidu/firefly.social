@@ -1,9 +1,9 @@
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { PerpsActivityDetail } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { PerpsActivityDetail } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /**
  * Fetch a single perps trade by its tx_key. Used by the perps OG image route

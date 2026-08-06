@@ -4,14 +4,14 @@ import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ReplyRestriction } from '@/components/Compose/ReplyRestriction.js';
-import { ReplyRestrictionText } from '@/components/Compose/ReplyRestrictionText.js';
-import { Popover as PopoverModal } from '@/components/Popover.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useValidRestrictionTypes } from '@/hooks/useValidRestrictionTypes.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
+import { ReplyRestrictionText } from '#/components/Compose/ReplyRestrictionText.js';
+import { Popover as PopoverModal } from '#/components/Popover.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useValidRestrictionTypes } from '#/hooks/useValidRestrictionTypes.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface ActionProps {
     hasError: boolean;

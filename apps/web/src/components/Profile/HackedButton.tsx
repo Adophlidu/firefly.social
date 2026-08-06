@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 
 interface HackedButtonProps extends Omit<ClickableButtonProps, 'children'> {}
 

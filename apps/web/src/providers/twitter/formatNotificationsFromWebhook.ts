@@ -1,9 +1,9 @@
 import { AttachmentType, NotificationType, PostType, Source } from '@dimensiondev/enums';
 import { compact, first, isUndefined } from 'lodash-es';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { getBestVideoUrl } from '@/providers/twitter/formatTwitterMedia.js';
-import { convertTwitterAvatar } from '@/providers/twitter/formatTwitterProfile.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { getBestVideoUrl } from '#/providers/twitter/formatTwitterMedia.js';
+import { convertTwitterAvatar } from '#/providers/twitter/formatTwitterProfile.js';
 import type {
     Attachment,
     CommentNotification,
@@ -15,7 +15,7 @@ import type {
     Profile,
     QuoteNotification,
     ReactionNotification,
-} from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/SocialMedia.js';
 import type {
     FavoriteEvent,
     FollowEvent,
@@ -25,7 +25,7 @@ import type {
     NotificationUser,
     NotificationUserMention,
     TweetCreateEvent,
-} from '@/providers/types/WebhookReceiver.js';
+} from '#/providers/types/WebhookReceiver.js';
 
 function formatNotificationUser(user: NotificationUser): Profile {
     return {

@@ -10,14 +10,14 @@ import { useEffect, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Image } from '@/components/Image.js';
-import { walletConnectId } from '@/constants/reown.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { resolveAppKitNetworkName } from '@/helpers/resolveAppKitNetworkName.js';
-import { WalletConnectContext } from '@/hooks/useWalletConnectContext.js';
-import { walletRouter } from '@/modals/WalletConnectModal/routes.js';
-import { captureConnectWalletSubmit } from '@/providers/telemetry/captureConnectWalletSubmit.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Image } from '#/components/Image.js';
+import { walletConnectId } from '#/constants/reown.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { resolveAppKitNetworkName } from '#/helpers/resolveAppKitNetworkName.js';
+import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
+import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
+import { captureConnectWalletSubmit } from '#/providers/telemetry/captureConnectWalletSubmit.js';
 
 export default function MultipleChainView() {
     const { origin } = WalletConnectContext.useContainer();

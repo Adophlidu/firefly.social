@@ -1,7 +1,7 @@
 import { sum, values } from 'lodash-es';
 import { memo } from 'react';
 
-import { SnapshotQuadraticChoice } from '@/components/Snapshot/SnapshotQuadraticChoice.js';
+import { SnapshotQuadraticChoice } from '#/components/Snapshot/SnapshotQuadraticChoice.js';
 
 interface SnapshotQuadraticChoicesProps {
     value?: { [key: string]: number };

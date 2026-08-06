@@ -4,10 +4,10 @@ import { NetworkType, RedpacketTxType } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
 import type { Address } from 'viem';
 
-import { SOLANA_REDPACKET_CLAIM_GAS, SOLANA_REDPACKET_CREATE_GAS } from '@/constants/rp.js';
-import type { ChainContextOverrides } from '@/hooks/useChainContext.js';
-import { useEVMAvailableBalance } from '@/hooks/useEVMAvailableBalance.js';
-import { useSolanaAvailableBalance } from '@/hooks/useSolanaAvailableBalance.js';
+import { SOLANA_REDPACKET_CLAIM_GAS, SOLANA_REDPACKET_CREATE_GAS } from '#/constants/rp.js';
+import type { ChainContextOverrides } from '#/hooks/useChainContext.js';
+import { useEVMAvailableBalance } from '#/hooks/useEVMAvailableBalance.js';
+import { useSolanaAvailableBalance } from '#/hooks/useSolanaAvailableBalance.js';
 
 export function useAvailableBalance(
     address: string,

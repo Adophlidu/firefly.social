@@ -4,16 +4,16 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { safeUnreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { FARCASTER_DETAIL_REGEX, TWEET_REGEX } from '@/constants/regexp.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getSiteTypeFromUrl } from '@/helpers/getSiteTypeFromUrl.js';
-import { resolveChannelUrl } from '@/helpers/resolveChannelUrl.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { trimify } from '@/helpers/trimify.js';
-import { getBskyProfileByHandle } from '@/providers/bsky/getBskyProfileByHandle.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { getPostById } from '@/providers/firefly/farcaster-hub/getPostById.js';
-import { getPostByShortId } from '@/providers/firefly/farcaster-hub/getPostByShortId.js';
+import { FARCASTER_DETAIL_REGEX, TWEET_REGEX } from '#/constants/regexp.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getSiteTypeFromUrl } from '#/helpers/getSiteTypeFromUrl.js';
+import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { trimify } from '#/helpers/trimify.js';
+import { getBskyProfileByHandle } from '#/providers/bsky/getBskyProfileByHandle.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { getPostById } from '#/providers/firefly/farcaster-hub/getPostById.js';
+import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
 
 async function captureProfileUrl(url: URL, regex: RegExp, source: SocialSource) {
     const matched = regex.exec(url.pathname);

@@ -3,10 +3,10 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Image } from '@/esm/Image.js';
-import { resolveCategorySlugIcon } from '@/helpers/prediction/category/resolveCategorySlugIcon.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { Image } from '#/esm/Image.js';
+import { resolveCategorySlugIcon } from '#/helpers/prediction/category/resolveCategorySlugIcon.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     item: PolymarketEventSlugListData;

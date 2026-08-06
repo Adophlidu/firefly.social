@@ -7,15 +7,15 @@ import { PageRoute } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { usePathname } from '@/esm/navigation.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { matchPath } from '@/helpers/matchPath.js';
-import { parseProfileUrl } from '@/helpers/parseProfileUrl.js';
-import { useAllConnectionsFormattedWithProfiles } from '@/hooks/useAllConnectionsFormattedWithProfiles.js';
-import { useCurrentFireflyProfilesAll } from '@/hooks/useCurrentFireflyProfiles.js';
-import { useCurrentProfileFirstAvailable } from '@/hooks/useCurrentProfile.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { usePathname } from '#/esm/navigation.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { matchPath } from '#/helpers/matchPath.js';
+import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
+import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
+import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
+import { useCurrentProfileFirstAvailable } from '#/hooks/useCurrentProfile.js';
 
 interface ProfileProps {
     collapsed?: boolean;

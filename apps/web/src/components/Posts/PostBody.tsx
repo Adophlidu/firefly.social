@@ -2,9 +2,9 @@
 
 import { memo } from 'react';
 
-import { PostBodyContent, type PostBodyContentProps } from '@/components/Posts/PostBodyContent.js';
-import { PostBodyDecryption } from '@/components/Posts/PostBodyDecryption.js';
-import { PostBodyModeration } from '@/components/Posts/PostBodyModeration.js';
+import { PostBodyContent, type PostBodyContentProps } from '#/components/Posts/PostBodyContent.js';
+import { PostBodyDecryption } from '#/components/Posts/PostBodyDecryption.js';
+import { PostBodyModeration } from '#/components/Posts/PostBodyModeration.js';
 
 export interface PostBodyProps extends PostBodyContentProps {
     listKey?: string;

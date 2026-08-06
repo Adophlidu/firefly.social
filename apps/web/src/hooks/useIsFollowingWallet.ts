@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { isFollowingWallet } from '@/providers/firefly/endpoint/isFollowingWallet.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { isFollowingWallet } from '#/providers/firefly/endpoint/isFollowingWallet.js';
 
 export function useIsFollowingWallet(address: string, enabled = true) {
     return useQuery({

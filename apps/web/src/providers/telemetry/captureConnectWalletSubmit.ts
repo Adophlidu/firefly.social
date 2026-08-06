@@ -1,8 +1,8 @@
 import { ClickOrigin } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export function captureConnectWalletSubmit(options: {
     origin: ClickOrigin | undefined;

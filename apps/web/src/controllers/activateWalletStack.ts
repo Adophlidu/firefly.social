@@ -1,7 +1,7 @@
 'use client';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { useWalletStackStore } from '@/store/useWalletStackStore.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 /**
  * Mount the deferred wallet stack (real wagmi config + AppKit + wallet modals).
@@ -29,9 +29,9 @@ export async function activateWalletStack(): Promise<void> {
 
     try {
         await Promise.all([
-            import('@/components/WagmiProvider.js'),
+            import('#/components/WagmiProvider.js'),
             loadWagmiClient(),
-            import('@/modals/WalletModals.js'),
+            import('#/modals/WalletModals.js'),
         ]);
     } catch {
         // Ignore preload failures; the dynamic boundaries will retry the load on render.

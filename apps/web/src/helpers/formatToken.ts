@@ -5,7 +5,7 @@ import { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import type { FungibleToken } from '@dimensiondev/web3/types';
 import { isNativeTokenDebank, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 
-import type { Token } from '@/providers/types/Transfer.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 export function formatDebankTokenToFungibleToken(token: Token): FungibleToken<number, number> {
     // it is not a valid address if its native token

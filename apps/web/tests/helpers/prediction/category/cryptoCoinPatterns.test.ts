@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { PredictionCrypto } from '@/constants/bets.js';
+import { PredictionCrypto } from '#/constants/bets.js';
 import {
     CRYPTO_DISPLAY_NAME,
     extractCoinFromHitPriceSlug,
     hasCryptoEventTag,
     resolveCryptoCoinFromEventListData,
     resolveCryptoCoinLabelFromEventListData,
-} from '@/helpers/prediction/category/cryptoCoinPatterns.js';
-import type { PolymarketSeriesData, PolymarketTagData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/cryptoCoinPatterns.js';
+import type { PolymarketSeriesData, PolymarketTagData } from '#/providers/types/Firefly.js';
 
 function tag(slug: string, label: string): PolymarketTagData {
     return { id: slug, slug, label, forceShow: false, createdAt: '', updatedAt: '', requiresTranslation: false };

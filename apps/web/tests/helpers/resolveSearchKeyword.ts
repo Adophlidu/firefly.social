@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveSearchKeyword } from '@/helpers/resolveSearchKeyword.js';
+import { resolveSearchKeyword } from '#/helpers/resolveSearchKeyword.js';
 
 describe('resolveSearchKeyword', () => {
     it('should parse basic from: pattern with space', () => {

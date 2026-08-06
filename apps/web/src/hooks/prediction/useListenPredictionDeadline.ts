@@ -2,7 +2,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useEffect, useRef } from 'react';
 
-import { queryClient } from '@/configs/queryClient.js';
+import { queryClient } from '#/configs/queryClient.js';
 
 interface Options {
     platform: PredictionPlatform;

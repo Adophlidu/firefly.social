@@ -7,15 +7,15 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
-import { AsideTitle } from '@/components/AsideTitle.js';
-import { AsideTokensSkeleton } from '@/components/Token/AsideTokensSkeleton.js';
-import { BookmarkedTokenItem } from '@/components/Token/BookmarkedTokenItem.js';
-import { Link } from '@/esm/Link.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { useCurrentProfileIds } from '@/hooks/useCurrentProfile.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { getTokenBookmarks } from '@/providers/firefly/endpoint/getTokenBookmarks.js';
-import { captureBookmarkTokenViewEvent } from '@/providers/telemetry/captureTokenEvent.js';
+import { AsideTitle } from '#/components/AsideTitle.js';
+import { AsideTokensSkeleton } from '#/components/Token/AsideTokensSkeleton.js';
+import { BookmarkedTokenItem } from '#/components/Token/BookmarkedTokenItem.js';
+import { Link } from '#/esm/Link.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { getTokenBookmarks } from '#/providers/firefly/endpoint/getTokenBookmarks.js';
+import { captureBookmarkTokenViewEvent } from '#/providers/telemetry/captureTokenEvent.js';
 
 export default memo(function BookmarkedTokens(props: HTMLProps<HTMLDivElement>) {
     const isLogin = useIsLogin();

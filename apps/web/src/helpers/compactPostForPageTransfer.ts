@@ -1,4 +1,4 @@
-import type { Post } from '@/providers/types/SocialMedia.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function compactAuthor(author: Post['author'], sharedAuthors?: Map<string, Post['author']>): Post['author'] {
     const key = `${author.profileSource}:${author.profileId}`;

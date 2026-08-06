@@ -1,15 +1,15 @@
 import { classNames } from '@dimensiondev/utils';
 import type { ReactNode } from 'react';
 
-import { ComposeWatcher } from '@/components/Compose/ComposeWatcher.js';
-import { ComposeButton } from '@/components/ComposeButton/index.js';
-import { DefaultRightSidebarContent } from '@/components/DefaultRightSidebarContent.js';
-import { IfPathname } from '@/components/IfPathname.js';
-import { LinkCloud } from '@/components/LinkCloud.js';
-import { NavigatorBar } from '@/components/NavigatorBar/index.js';
-import { AsideSearchBar, HeaderSearchBar } from '@/components/Search/SearchBar.js';
-import { SearchPredictionFilterSidebar } from '@/components/Search/SearchPredictionFilterSidebar.js';
-import { TwitterDeveloperAccountBanner } from '@/components/TwitterDeveloperAccountBanner.js';
+import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
+import { ComposeButton } from '#/components/ComposeButton/index.js';
+import { DefaultRightSidebarContent } from '#/components/DefaultRightSidebarContent.js';
+import { IfPathname } from '#/components/IfPathname.js';
+import { LinkCloud } from '#/components/LinkCloud.js';
+import { NavigatorBar } from '#/components/NavigatorBar/index.js';
+import { AsideSearchBar, HeaderSearchBar } from '#/components/Search/SearchBar.js';
+import { SearchPredictionFilterSidebar } from '#/components/Search/SearchPredictionFilterSidebar.js';
+import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
 
 // Left offset that clears the fixed navigation sidebar; shared by every main content column.
 const SIDEBAR_OFFSET = 'md:pl-[235px] lg:pl-[289px]';

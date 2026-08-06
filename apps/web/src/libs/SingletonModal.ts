@@ -1,4 +1,4 @@
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 export type SingletonModalRefCreator<OpenProps = void, CloseProps = void> = (
     onOpen: (props: OpenProps) => void,

@@ -1,7 +1,7 @@
 import type { SnapshotChoice, SnapshotProposal } from '@dimensiondev/workers-snapshot';
 import type { Address } from 'viem';
 
-import type { FireflyDisplayInfo } from '@/providers/types/Firefly.js';
+import type { FireflyDisplayInfo } from '#/providers/types/Firefly.js';
 
 // Snapshot API shapes are owned by the snapshot worker; re-export them so app-side
 // consumers keep importing from this module.

@@ -6,15 +6,15 @@ import { type PerpsAddress, perpsQueryKeys } from '@dimensiondev/perps-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
-import { getPerpsMutationSuccessMessage } from '@/components/Perps/getPerpsMutationSuccessMessage.js';
+import { getPerpsMutationSuccessMessage } from '#/components/Perps/getPerpsMutationSuccessMessage.js';
 import {
     perpsAccountQueryKeyPrefix,
     perpsAggregatedFillsQueryKey,
     perpsOpenOrdersQueryKeyPrefix,
-} from '@/components/Perps/perpsAccountSubscriptions.js';
-import { resolvePerpsMutationReconciliation } from '@/components/Perps/resolvePerpsMutationReconciliation.js';
-import { enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+} from '#/components/Perps/perpsAccountSubscriptions.js';
+import { resolvePerpsMutationReconciliation } from '#/components/Perps/resolvePerpsMutationReconciliation.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export function usePerpsMutationSubscriber(
     address?: PerpsAddress,

@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo, useCallback, useEffect, useState } from 'react';
 
-import { Image } from '@/esm/Image.js';
+import { Image } from '#/esm/Image.js';
 
 interface SportTeamAvatarProps {
     logo?: string;

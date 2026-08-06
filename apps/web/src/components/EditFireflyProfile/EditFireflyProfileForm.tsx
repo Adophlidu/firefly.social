@@ -9,20 +9,20 @@ import { rootRouteId, useRouteContext, useRouter } from '@tanstack/react-router'
 import { compact, first } from 'lodash-es';
 import { useFormContext } from 'react-hook-form';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Path } from '@/components/EditFireflyProfile/EditFireflyProfileRouter.js';
-import type { EditFireflyProfileFromValues } from '@/components/EditFireflyProfile/EditFireflyProfileRouteRoot.js';
-import { EditProfileAvatar } from '@/components/EditProfile/EditProfileAvatar.js';
-import { ErrorMessage } from '@/components/Form/ErrorMessage.js';
-import { FormInput } from '@/components/Form/FormInput.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { FIREFLY_DISPLAY_NAME_REGEXP } from '@/constants/regexp.js';
-import { openAndWaitForCloseImageEditorModal } from '@/controllers/openImageEditorModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { updateProfile } from '@/providers/firefly/endpoint/updateProfile.js';
-import { captureEditProfileSuccessEvent } from '@/providers/telemetry/captureProfileActionEvent.js';
-import type { FireflyProfileUpdateParams } from '@/providers/types/Firefly.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Path } from '#/components/EditFireflyProfile/EditFireflyProfileRouter.js';
+import type { EditFireflyProfileFromValues } from '#/components/EditFireflyProfile/EditFireflyProfileRouteRoot.js';
+import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
+import { ErrorMessage } from '#/components/Form/ErrorMessage.js';
+import { FormInput } from '#/components/Form/FormInput.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { FIREFLY_DISPLAY_NAME_REGEXP } from '#/constants/regexp.js';
+import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { updateProfile } from '#/providers/firefly/endpoint/updateProfile.js';
+import { captureEditProfileSuccessEvent } from '#/providers/telemetry/captureProfileActionEvent.js';
+import type { FireflyProfileUpdateParams } from '#/providers/types/Firefly.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
 
 export function EditFireflyProfileForm() {
     const { history } = useRouter();

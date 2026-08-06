@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 
-import { createServerQueryClient, getQueryClient, queryClient } from '@/configs/queryClient.js';
+import { createServerQueryClient, getQueryClient, queryClient } from '#/configs/queryClient.js';
 
 /**
  * Regression coverage for the React hydration #418 on SSR'd feeds (/posts, profile

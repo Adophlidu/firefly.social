@@ -8,14 +8,14 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 import type { Address } from 'viem';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { ToggleMuteWalletButton } from '@/components/Profile/MuteWalletButton.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { useEverSeen } from '@/hooks/useEverSeen.js';
-import { useIsFollowingWallet } from '@/hooks/useIsFollowingWallet.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useIsWalletMuted } from '@/hooks/useIsWalletMuted.js';
-import { useToggleWatchWallet } from '@/hooks/useToggleWatchWallet.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { ToggleMuteWalletButton } from '#/components/Profile/MuteWalletButton.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { useEverSeen } from '#/hooks/useEverSeen.js';
+import { useIsFollowingWallet } from '#/hooks/useIsFollowingWallet.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsWalletMuted } from '#/hooks/useIsWalletMuted.js';
+import { useToggleWatchWallet } from '#/hooks/useToggleWatchWallet.js';
 
 enum State {
     Watch = 'Watch',

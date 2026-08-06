@@ -5,14 +5,14 @@ import { MAX_POST_SIZE_PER_THREAD } from '@dimensiondev/envs/web';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { CountdownCircle } from '@/components/Compose/CountdownCircle.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { measureChars } from '@/helpers/chars.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useSetEditorContent } from '@/hooks/useSetEditorContent.js';
-import { captureThreadClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { CountdownCircle } from '#/components/Compose/CountdownCircle.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { measureChars } from '#/helpers/chars.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
+import { captureThreadClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export const AddThread = memo(function AddThread() {
     const post = useCompositePost();

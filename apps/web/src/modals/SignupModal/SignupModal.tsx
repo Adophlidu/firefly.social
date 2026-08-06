@@ -1,16 +1,16 @@
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useCallback, useState } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { SignupModalCloseProps, SignupModalOpenProps, SignupModalRefType } from '@/modals/SignupModal/refs.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { SignupModalCloseProps, SignupModalOpenProps, SignupModalRefType } from '#/modals/SignupModal/refs.js';
 
 const SignupModalContent = dynamic(
-    () => import('@/modals/SignupModal/SignupModalContent.js').then((m) => m.SignupModalContent),
+    () => import('#/modals/SignupModal/SignupModalContent.js').then((m) => m.SignupModalContent),
     {
         ssr: false,
         loading: () => (

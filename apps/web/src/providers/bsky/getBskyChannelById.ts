@@ -2,12 +2,12 @@ import { SessionType } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { isServer } from '@tanstack/react-query';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { ChannelAtUri } from '@/providers/bsky/AtUri.js';
-import { formatBskyChannel } from '@/providers/bsky/formatBskyChannel.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { ChannelAtUri } from '#/providers/bsky/AtUri.js';
+import { formatBskyChannel } from '#/providers/bsky/formatBskyChannel.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export async function getBskyChannelById(
     channelId: string,

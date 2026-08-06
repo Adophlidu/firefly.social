@@ -4,15 +4,15 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
 
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { Tab, Tabs } from '@/components/Tabs/index.js';
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { IS_APPLE, IS_SAFARI } from '@/constants/browser.js';
-import { BetsEventInfoTab, useBetsEventInfoTab } from '@/hooks/prediction/useBetsEventInfoTab.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { Tab, Tabs } from '#/components/Tabs/index.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
+import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
 import {
     captureOpinionEventTabClick,
     capturePolymarketEventTabClick,
-} from '@/providers/telemetry/capturePolymarketEvent.js';
+} from '#/providers/telemetry/capturePolymarketEvent.js';
 
 const tabs = [
     { value: BetsEventInfoTab.Comments, label: <Trans>Comments</Trans> },

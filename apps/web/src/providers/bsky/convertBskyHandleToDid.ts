@@ -1,7 +1,7 @@
 import { bskyWorker } from '@dimensiondev/workers-client';
 
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 async function convertBskyHandleToDidViaFireflyWorker(handle: string, signal?: AbortSignal) {
     const res = await bskyWorker.bsky.identity['resolve-handle'].$get({ query: { handle } }, { init: { signal } });

@@ -5,12 +5,12 @@ import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 import { readContract } from 'wagmi/actions';
 
-import RED_PACKET_ABI from '@/abis/RedPacket.json' with { type: 'json' };
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { getNetworkTypeFromRpPayload } from '@/helpers/getNetworkTypeFromRpPayload.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { getRedPacketContractAddress } from '@/providers/ethereum/getRedPacketContract.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { getNetworkTypeFromRpPayload } from '#/helpers/getNetworkTypeFromRpPayload.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketContract.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 export function useEthereumAvailability(payload: RedPacketJSONPayload, options?: { enabled?: boolean }) {
     const networkType = getNetworkTypeFromRpPayload(payload);

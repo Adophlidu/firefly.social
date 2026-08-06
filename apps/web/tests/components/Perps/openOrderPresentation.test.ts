@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '@/components/Perps/openOrderPresentation.js';
+import { getOpenOrderPresentation, getOpenOrderTpslChildren } from '#/components/Perps/openOrderPresentation.js';
 
 describe('open order presentation', () => {
     it('presents a stop-market order as a market close-long trigger', () => {

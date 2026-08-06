@@ -1,8 +1,8 @@
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { ExploreType } from '@dimensiondev/enums';
 
-import { isDiscoverSource, isSocialDiscoverSource } from '@/helpers/isSource.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
+import { isDiscoverSource, isSocialDiscoverSource } from '#/helpers/isSource.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 
 export function parseOldDiscoverUrl(url: URL) {
     if (url.pathname !== '/') return null;

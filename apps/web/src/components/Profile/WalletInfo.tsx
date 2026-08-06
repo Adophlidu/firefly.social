@@ -8,22 +8,22 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { mainnet } from 'viem/chains';
 
-import { Avatar } from '@/components/Avatar.js';
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { Link } from '@/components/Link.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { PredictionProfilesCard } from '@/components/Prediction/PredictionProfilesCard.js';
-import { EnsName } from '@/components/Profile/EnsName.js';
-import { WalletActions } from '@/components/Profile/WalletActions.js';
-import { WalletProfileTags } from '@/components/Profile/WalletProfileTags.js';
-import { formatPrice } from '@/helpers/formatPrice.js';
-import { getEnsNameFromWalletProfile } from '@/helpers/getEnsNameFromWalletProfile.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { isMPCWallet } from '@/helpers/isMPCWallet.js';
-import { getUserTotalBalance } from '@/providers/debank/getUserTotalBalance.js';
-import { BlockScanExplorerResolver } from '@/providers/ethereum/ExplorerResolver.js';
-import { getUserSolanaTotalValue } from '@/providers/okx/getUserSolanaTotalValue.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
+import { Avatar } from '#/components/Avatar.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { Link } from '#/components/Link.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { PredictionProfilesCard } from '#/components/Prediction/PredictionProfilesCard.js';
+import { EnsName } from '#/components/Profile/EnsName.js';
+import { WalletActions } from '#/components/Profile/WalletActions.js';
+import { WalletProfileTags } from '#/components/Profile/WalletProfileTags.js';
+import { formatPrice } from '#/helpers/formatPrice.js';
+import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { isMPCWallet } from '#/helpers/isMPCWallet.js';
+import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
+import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
+import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 interface WalletInfoProps {
     profile: WalletProfile;

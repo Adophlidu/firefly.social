@@ -2,8 +2,8 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { $getSelection, $isRangeSelection } from 'lexical';
 import { useEffect } from 'react';
 
-import { addSharerParamToFireflyUrls } from '@/helpers/sharerUrl.js';
-import { useCurrentFireflyAccountUID } from '@/hooks/useCurrentFireflyAccountUID.js';
+import { addSharerParamToFireflyUrls } from '#/helpers/sharerUrl.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 
 export function SharerLinkPastePlugin() {
     const [editor] = useLexicalComposerContext();

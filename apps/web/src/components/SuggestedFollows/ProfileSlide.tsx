@@ -2,15 +2,15 @@ import { Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { BioMarkup } from '@/components/Markup/BioMarkup.js';
-import { FollowersLink } from '@/components/Profile/FollowersLink.js';
-import { ProfileTippy } from '@/components/Profile/ProfileTippy.js';
-import { ProfileAvatar } from '@/components/ProfileAvatar.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { resolveFireflyIdentity } from '@/helpers/resolveFireflyProfileId.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { Link } from '#/components/Link.js';
+import { BioMarkup } from '#/components/Markup/BioMarkup.js';
+import { FollowersLink } from '#/components/Profile/FollowersLink.js';
+import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
+import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileSlideProps {
     profile: Profile;

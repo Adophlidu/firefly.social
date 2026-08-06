@@ -1,7 +1,7 @@
 import { FileMimeType } from '@dimensiondev/enums';
 
-import { createLocalMediaObject } from '@/helpers/resolveMediaObjectUrl.js';
-import type { MediaObject } from '@/types/compose.js';
+import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
+import type { MediaObject } from '#/types/compose.js';
 
 /**
  * Fetches a remote image (e.g. the FW-7696 position share image) into a local MediaObject so it

@@ -19,22 +19,22 @@ import {
     useState,
 } from 'react';
 
-import { ComposerToolButton } from '@/components/DirectMessages/ComposerToolButton.js';
-import { DmEmojiPicker } from '@/components/DirectMessages/DmEmojiPicker.js';
-import { DmGifPicker } from '@/components/DirectMessages/DmGifPicker.js';
-import type { MessageDraft } from '@/components/DirectMessages/types.js';
-import { useComposerHistory } from '@/components/DirectMessages/useComposerHistory.js';
-import { Tips } from '@/components/Tips/index.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { getVideoMetadata } from '@/helpers/getVideoMetadata.js';
-import type { TipsSuccessResult } from '@/modals/TipsModal/refs.js';
+import { ComposerToolButton } from '#/components/DirectMessages/ComposerToolButton.js';
+import { DmEmojiPicker } from '#/components/DirectMessages/DmEmojiPicker.js';
+import { DmGifPicker } from '#/components/DirectMessages/DmGifPicker.js';
+import type { MessageDraft } from '#/components/DirectMessages/types.js';
+import { useComposerHistory } from '#/components/DirectMessages/useComposerHistory.js';
+import { Tips } from '#/components/Tips/index.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
+import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import {
     MAX_CHAT_ATTACHMENT_BYTES,
     MAX_CHAT_ATTACHMENTS,
     MAX_CHAT_MESSAGE_LENGTH,
-} from '@/providers/orb/chat/constants.js';
-import type { DmAttachmentDraft } from '@/providers/orb/chat/types.js';
-import type { FireflyIdentity } from '@/providers/types/Firefly.js';
+} from '#/providers/orb/chat/constants.js';
+import type { DmAttachmentDraft } from '#/providers/orb/chat/types.js';
+import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 // Show the character counter as the message approaches the limit.
 const MESSAGE_LENGTH_COUNTER_THRESHOLD = MAX_CHAT_MESSAGE_LENGTH - 80;

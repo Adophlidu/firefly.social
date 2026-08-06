@@ -1,21 +1,21 @@
 import { SessionType, Source, SourceInURL, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 
-import { encrypt } from '@/helpers/encodec.js';
-import { getAccountsFromStorage } from '@/helpers/getAccountsFromStorage.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import type { BskySession } from '@/providers/bsky/Session.js';
-import type { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
+import { encrypt } from '#/helpers/encodec.js';
+import { getAccountsFromStorage } from '#/helpers/getAccountsFromStorage.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import type { BskySession } from '#/providers/bsky/Session.js';
+import type { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
 import type {
     DesktopSyncPayload,
     SocialAccountBsky,
     SocialAccountFarcaster,
     SocialAccountLens,
     SocialAccountTwitter,
-} from '@/types/sync.js';
+} from '#/types/sync.js';
 
 export async function syncDesktopAccounts(session: string, cryptoKey: string) {
     const fireflySession = getSessionFromStorage(SessionType.Firefly);

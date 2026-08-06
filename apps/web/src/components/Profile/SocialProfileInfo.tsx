@@ -5,22 +5,22 @@ import { FollowCategory, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { Plural, Trans } from '@lingui/react/macro';
 
-import { Avatar } from '@/components/Avatar.js';
-import { DefiUnitedBadge } from '@/components/DefiUnitedBadge/index.js';
-import { Link } from '@/components/Link.js';
-import { BioMarkup } from '@/components/Markup/BioMarkup.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { Mutuals } from '@/components/Profile/Mutuals.js';
-import { ProfileAction } from '@/components/Profile/ProfileAction.js';
-import { ProfileVerifyBadge } from '@/components/ProfileVerifyBadge/index.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { useDefiUnitedBadgeByProfile } from '@/hooks/useDefiUnitedBadge.js';
-import { useRefreshedProfileInProfilePage } from '@/hooks/useRefreshedProfile.js';
-import { getLargeTwitterAvatar } from '@/providers/twitter/getLargeTwitterAvatar.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { Avatar } from '#/components/Avatar.js';
+import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
+import { Link } from '#/components/Link.js';
+import { BioMarkup } from '#/components/Markup/BioMarkup.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { Mutuals } from '#/components/Profile/Mutuals.js';
+import { ProfileAction } from '#/components/Profile/ProfileAction.js';
+import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';
+import { useRefreshedProfileInProfilePage } from '#/hooks/useRefreshedProfile.js';
+import { getLargeTwitterAvatar } from '#/providers/twitter/getLargeTwitterAvatar.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface InfoProps {
     profile: Profile;

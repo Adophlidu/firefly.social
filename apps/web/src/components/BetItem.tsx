@@ -10,23 +10,23 @@ import { capitalize, first } from 'lodash-es';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Link } from '@/components/Link.js';
-import { BUTTON_COLORS } from '@/components/Prediction/PredictionActivityRate.js';
-import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
-import { PredictionEventImage } from '@/components/Prediction/PredictionEventImage.js';
-import { SportBetItem } from '@/components/Prediction/Sport/SportBetItem.js';
-import { Timer } from '@/components/RedPacket/Timer.js';
-import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '@/constants/ssr.js';
-import { bedStead } from '@/fonts/bedStead/index.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Link } from '#/components/Link.js';
+import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';
+import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
+import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
+import { SportBetItem } from '#/components/Prediction/Sport/SportBetItem.js';
+import { Timer } from '#/components/RedPacket/Timer.js';
+import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';
+import { bedStead } from '#/fonts/bedStead/index.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import {
     selectPolymarketListMarketsForDisplay,
     sortMarkets,
-} from '@/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { BetsEventDataForUI, BetsMarketDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { BetsEventDataForUI, BetsMarketDataForUI } from '#/types/prediction.js';
 
 const formatPriceCents = (price: string | null): string => {
     if (!price) return '50¢';

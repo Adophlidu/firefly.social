@@ -7,8 +7,8 @@ import {
     getPostVideoHeightMin,
     getPostVideoWidthMax,
     getPostVideoWidthMin,
-} from '@/helpers/getPostLimitation.js';
-import type { VideoMetadata } from '@/types/compose.js';
+} from '#/helpers/getPostLimitation.js';
+import type { VideoMetadata } from '#/types/compose.js';
 
 export function validateVideoDuration(availableSources: SocialSource[], { duration }: VideoMetadata) {
     const minDuration = getPostVideoDurationMin(availableSources);

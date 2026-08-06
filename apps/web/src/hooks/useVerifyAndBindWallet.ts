@@ -5,13 +5,13 @@ import { t } from '@lingui/core/macro';
 import { first } from 'lodash-es';
 import { useAsyncFn } from 'react-use';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { FetchError } from '@/constants/error.js';
-import { openAndWaitForCloseMyWalletsModal } from '@/controllers/openMyWalletsModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { queryMyAllConnections } from '@/helpers/queryMyAllConnections.js';
-import type { BindWalletResponse, FireflyWalletConnection } from '@/providers/types/Firefly.js';
-import { verifyAndBindWallet } from '@/services/verifyAndBindWallet.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { FetchError } from '#/constants/error.js';
+import { openAndWaitForCloseMyWalletsModal } from '#/controllers/openMyWalletsModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import type { BindWalletResponse, FireflyWalletConnection } from '#/providers/types/Firefly.js';
+import { verifyAndBindWallet } from '#/services/verifyAndBindWallet.js';
 
 export function useVerifyAndBindWallet(
     connections: FireflyWalletConnection[],

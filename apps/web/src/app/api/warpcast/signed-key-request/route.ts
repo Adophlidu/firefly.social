@@ -5,10 +5,10 @@ import type { NextRequest } from 'next/server.js';
 import { mnemonicToAccount } from 'viem/accounts';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getJsonBodyWithZodSchema } from '@/helpers/getJsonBodyWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { HexString } from '@/schemas/HexString.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { HexString } from '#/schemas/HexString.js';
 
 export const runtime = 'edge';
 

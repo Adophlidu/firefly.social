@@ -2,7 +2,7 @@ import { $createAutoLinkNode, AutoLinkNode, LinkNode } from '@lexical/link';
 import { $createParagraphNode, $createTextNode, $getRoot, createEditor, type LexicalEditor } from 'lexical';
 import { describe, expect, it } from 'vitest';
 
-import { getSafeMentionQueryText } from '@/helpers/getMentionOriginalText.js';
+import { getSafeMentionQueryText } from '#/helpers/getMentionOriginalText.js';
 
 /** Headless editor with `build` committed synchronously so state is readable. */
 function buildEditor(build: () => void): LexicalEditor {

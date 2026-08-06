@@ -9,15 +9,15 @@ import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { FireflyFidNotRegisteredError } from '@/constants/error.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { RecoveryPhraseModalOpenProps, RecoveryPhraseModalRefType } from '@/modals/RecoveryPhraseModal/refs.js';
-import { getFarMnemonicByFid } from '@/providers/firefly/endpoint/getFarMnemonicByFid.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { FireflyFidNotRegisteredError } from '#/constants/error.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { RecoveryPhraseModalOpenProps, RecoveryPhraseModalRefType } from '#/modals/RecoveryPhraseModal/refs.js';
+import { getFarMnemonicByFid } from '#/providers/firefly/endpoint/getFarMnemonicByFid.js';
 
 interface Props {
     ref: Ref<RecoveryPhraseModalRefType>;

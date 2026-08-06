@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isFifaCategoryContext } from '@/helpers/prediction/category/isFifaCategoryContext.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { isFifaCategoryContext } from '#/helpers/prediction/category/isFifaCategoryContext.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(slug: string): PolymarketEventSlugListData {
     return { slug, label: slug, sub_slug: [] };

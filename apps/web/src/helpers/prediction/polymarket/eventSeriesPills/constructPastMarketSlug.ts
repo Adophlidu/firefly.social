@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
 
-import type { PastMarketVariant } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import type { PastMarketVariant } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);

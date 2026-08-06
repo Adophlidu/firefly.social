@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 
 describe('isRoutePathname', () => {
     test('should correctly check pathname matching based on criteria', () => {

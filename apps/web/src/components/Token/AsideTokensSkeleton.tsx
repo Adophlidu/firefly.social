@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import { useIsLogin } from '@/hooks/useIsLogin.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 interface Props {
     loginRequired?: boolean;

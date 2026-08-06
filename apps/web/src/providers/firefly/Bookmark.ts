@@ -1,10 +1,10 @@
 import { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
 
-import { SetQueryDataForBookmarkToken } from '@/decorators/SetQueryDataForBookmarkToken.js';
-import { resolveTokenBookmarkId } from '@/helpers/resolveTokenBookmarkId.js';
-import { bookmark } from '@/providers/firefly/endpoint/bookmark.js';
-import { unbookmark } from '@/providers/firefly/endpoint/unbookmark.js';
-import type { BookmarkTokenOptions } from '@/providers/types/Bookmark.js';
+import { SetQueryDataForBookmarkToken } from '#/decorators/SetQueryDataForBookmarkToken.js';
+import { resolveTokenBookmarkId } from '#/helpers/resolveTokenBookmarkId.js';
+import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
+import { unbookmark } from '#/providers/firefly/endpoint/unbookmark.js';
+import type { BookmarkTokenOptions } from '#/providers/types/Bookmark.js';
 
 @SetQueryDataForBookmarkToken()
 class FireflyBookmark {

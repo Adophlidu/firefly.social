@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '@/components/Perps/perpsKlineTheme.js';
+import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
 
 describe('Perpetuals Kline theme', () => {
     it('matches the Firefly light palette', () => {

@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest';
 import {
     formatPolymarketSportsEventForUI,
     formatPriceCents,
-} from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+} from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import {
     applySportsMarketPriceOverrides,
     collectLiveSportsMarketAssetIds,
     collectSportsEventMarketAssetIds,
     resolveWsOutcomeDisplayPrice,
-} from '@/helpers/prediction/category/sportsMarketLivePrices.js';
-import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/sportsMarketLivePrices.js';
+import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
 
 function baseEvent(overrides: Partial<PolymarketSportsEvent> = {}): PolymarketSportsEvent {
     return {

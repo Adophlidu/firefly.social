@@ -1,9 +1,9 @@
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getAccountMarketPositions(conditionIds: string[] = [], eventIds?: string[]) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/polymarket/account/position');

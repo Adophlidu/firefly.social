@@ -1,7 +1,7 @@
 import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import type { InfiniteData } from '@tanstack/react-query';
 
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 export type EventBookmarkQueryData = InfiniteData<Pageable<PolymarketEventListData, PageIndicator>, string>;
 

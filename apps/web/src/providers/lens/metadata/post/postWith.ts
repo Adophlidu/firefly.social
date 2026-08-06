@@ -1,8 +1,8 @@
 import type { z } from 'zod';
 
-import { SignatureSchema } from '@/providers/lens/metadata/Base.js';
-import type { metadataDetailsWith } from '@/providers/lens/metadata/post/metadataDetailsWith.js';
-import { nftMetadataSchemaWith } from '@/providers/lens/metadata/post/nftMetadataSchemaWith.js';
+import { SignatureSchema } from '#/providers/lens/metadata/Base.js';
+import type { metadataDetailsWith } from '#/providers/lens/metadata/post/metadataDetailsWith.js';
+import { nftMetadataSchemaWith } from '#/providers/lens/metadata/post/nftMetadataSchemaWith.js';
 
 export function postWith<
     Augmentation extends {

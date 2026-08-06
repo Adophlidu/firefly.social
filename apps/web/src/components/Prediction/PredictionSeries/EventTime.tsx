@@ -6,7 +6,7 @@ import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
 import type { ReactNode } from 'react';
 
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);

@@ -1,7 +1,7 @@
 import type { SiteCookies } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils';
 
-import { getClientCookies } from '@/helpers/getCookies.js';
+import { getClientCookies } from '#/helpers/getCookies.js';
 
 export function useCookie(key: SiteCookies) {
     if (bom.document) return getClientCookies(key);

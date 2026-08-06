@@ -1,10 +1,10 @@
 import type { ExploreSwitchType } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function setExploreSwitchConfig(switchType: ExploreSwitchType, status: boolean) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/explore/switch/set');

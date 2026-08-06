@@ -3,8 +3,8 @@ import type { PageIndicator } from '@dimensiondev/utils';
 import { plus } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { TreasuryHoldings } from '@/providers/types/CoinGecko.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { TreasuryHoldings } from '#/providers/types/CoinGecko.js';
 
 interface Options {
     entity: 'companies' | 'governments';

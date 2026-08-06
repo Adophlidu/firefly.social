@@ -1,7 +1,7 @@
 import { Locale } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getSportEventDetail } from '@/providers/firefly/prediction/getSportEventDetail.js';
+import { getSportEventDetail } from '#/providers/firefly/prediction/getSportEventDetail.js';
 
 // vi.hoisted makes fetchJsonMock available inside the hoisted vi.mock factories below.
 const { fetchJsonMock } = vi.hoisted(() => ({ fetchJsonMock: vi.fn() }));

@@ -3,28 +3,28 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { memo, useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PredictionCategoryHorizontalScroll } from '@/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
-import { secondaryChipClassName } from '@/components/Prediction/Category/PredictionCategorySecondaryChip.js';
-import { PredictionCategorySlugIcon } from '@/components/Prediction/Category/PredictionCategorySlugIcon.js';
-import { PredictionCategoryTertiaryDropdown } from '@/components/Prediction/Category/PredictionCategoryTertiaryDropdown.js';
-import { PredictionCategoryVerticalDivider } from '@/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
+import { Link } from '#/components/Link.js';
+import { PredictionCategoryHorizontalScroll } from '#/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
+import { secondaryChipClassName } from '#/components/Prediction/Category/PredictionCategorySecondaryChip.js';
+import { PredictionCategorySlugIcon } from '#/components/Prediction/Category/PredictionCategorySlugIcon.js';
+import { PredictionCategoryTertiaryDropdown } from '#/components/Prediction/Category/PredictionCategoryTertiaryDropdown.js';
+import { PredictionCategoryVerticalDivider } from '#/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
 import {
     buildPredictionCategoryHref,
     buildPredictionCategoryHrefForPrimary,
-} from '@/helpers/prediction/category/buildPredictionCategoryHref.js';
-import { ESPORTS_PRIMARY_SLUG, SPORTS_PRIMARY_SLUG } from '@/helpers/prediction/category/constants.js';
+} from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
+import { ESPORTS_PRIMARY_SLUG, SPORTS_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
 import {
     getSecondaryCategoryScrollKey,
     PREDICTION_CATEGORY_SCROLL_KEY_ATTR,
-} from '@/helpers/prediction/category/getCategoryScrollKey.js';
-import { partitionSecondaryCategorySlugs } from '@/helpers/prediction/category/partitionCategorySlugs.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { hasTertiaryCategories } from '@/helpers/prediction/category/resolveCategorySlugIcon.js';
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { capturePolymarketHomeCategoryClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/getCategoryScrollKey.js';
+import { partitionSecondaryCategorySlugs } from '#/helpers/prediction/category/partitionCategorySlugs.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { hasTertiaryCategories } from '#/helpers/prediction/category/resolveCategorySlugIcon.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { capturePolymarketHomeCategoryClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     context: CategorySlugContext;

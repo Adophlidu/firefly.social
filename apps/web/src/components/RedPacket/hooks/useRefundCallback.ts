@@ -4,14 +4,14 @@ import { t } from '@lingui/core/macro';
 import { produce } from 'immer';
 import { useAsyncFn } from 'react-use';
 
-import { useEthereumRefundCallback } from '@/components/RedPacket/hooks/useEthereumRefundCallback.js';
-import { useRefundSolanaCallback } from '@/components/RedPacket/hooks/useRefundSolanaCallback.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { type ChainContextOverrides, useChainContext } from '@/hooks/useChainContext.js';
-import { captureLuckyDropEvent } from '@/providers/telemetry/captureLuckyDropEvent.js';
-import type { RedPacketClaimedInfo, RedPacketSentInfo } from '@/providers/types/FireflyRedPacket.js';
-import { ActionType, FireflyRedPacketStatus } from '@/providers/types/FireflyRedPacket.js';
+import { useEthereumRefundCallback } from '#/components/RedPacket/hooks/useEthereumRefundCallback.js';
+import { useRefundSolanaCallback } from '#/components/RedPacket/hooks/useRefundSolanaCallback.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';
+import { captureLuckyDropEvent } from '#/providers/telemetry/captureLuckyDropEvent.js';
+import type { RedPacketClaimedInfo, RedPacketSentInfo } from '#/providers/types/FireflyRedPacket.js';
+import { ActionType, FireflyRedPacketStatus } from '#/providers/types/FireflyRedPacket.js';
 
 export function useRefundCallback(rpid?: string, overrides?: ChainContextOverrides) {
     const [, refundEVM] = useEthereumRefundCallback(rpid, overrides);

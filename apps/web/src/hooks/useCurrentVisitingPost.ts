@@ -3,11 +3,11 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { useEffect } from 'react';
 
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { useValueRef } from '@/hooks/useValueRef.js';
-import { ValueRef } from '@/libs/ValueRef.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { useValueRef } from '#/hooks/useValueRef.js';
+import { ValueRef } from '#/libs/ValueRef.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 const currentVisitingPost = new ValueRef<Post | null>(null);
 

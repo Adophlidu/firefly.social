@@ -4,10 +4,10 @@ import EditProfileIcon from '@dimensiondev/assets/edit-profile.svg';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { openEditProfileModal } from '@/controllers/openEditProfileModal.js';
-import { captureEditProfileClickEvent } from '@/providers/telemetry/captureProfileActionEvent.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { openEditProfileModal } from '#/controllers/openEditProfileModal.js';
+import { captureEditProfileClickEvent } from '#/providers/telemetry/captureProfileActionEvent.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface EditProfileButtonProps extends Omit<ClickableButtonProps, 'children'> {
     variant?: 'text' | 'icon';

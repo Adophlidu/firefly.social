@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileNameProps {
     profile: Profile;

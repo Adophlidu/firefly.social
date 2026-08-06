@@ -1,5 +1,5 @@
-import type { Lpt1PositionInput } from '@/helpers/lpt1.js';
-import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '@/types/prediction.js';
+import type { Lpt1PositionInput } from '#/helpers/lpt1.js';
+import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 
 /**
  * Size signal for picking the largest holding. `current_value` is the

@@ -1,7 +1,7 @@
 import { parseUrl } from '@dimensiondev/utils';
 
-import { FARCASTER_TOKEN_PATH_RE } from '@/constants/regexp.js';
-import { matchDomainSuffix } from '@/helpers/matchDomainSuffix.js';
+import { FARCASTER_TOKEN_PATH_RE } from '#/constants/regexp.js';
+import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';
 
 /**
  * Parse a farcaster.xyz token URL like:

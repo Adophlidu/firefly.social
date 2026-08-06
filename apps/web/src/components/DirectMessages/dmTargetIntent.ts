@@ -1,5 +1,5 @@
-import type { RetainedConversation } from '@/components/DirectMessages/conversationNavigation.js';
-import type { InboxTab } from '@/components/DirectMessages/types.js';
+import type { RetainedConversation } from '#/components/DirectMessages/conversationNavigation.js';
+import type { InboxTab } from '#/components/DirectMessages/types.js';
 
 const DM_SELECTION_HISTORY_KEY = 'fireflyDmSelection';
 

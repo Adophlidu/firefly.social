@@ -3,14 +3,14 @@ import { AttachmentType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { VideoPoster } from '@/components/Posts/VideoPoster.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { computeSize } from '@/helpers/computeSize.js';
-import { optimizeCDNImageSize } from '@/helpers/optimizeCDNImageSize.js';
-import type { Attachment } from '@/providers/types/SocialMedia.js';
+import { Image } from '#/components/Image.js';
+import { VideoPoster } from '#/components/Posts/VideoPoster.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { computeSize } from '#/helpers/computeSize.js';
+import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
+import type { Attachment } from '#/providers/types/SocialMedia.js';
 
-const HlsPlayer = dynamic(() => import('@/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
+const HlsPlayer = dynamic(() => import('#/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
 
 interface VideoAssetProps {
     asset: Attachment;

@@ -1,4 +1,4 @@
-import { getTwitterFormat } from '@/helpers/formatTimestamp.js';
+import { getTwitterFormat } from '#/helpers/formatTimestamp.js';
 
 const SECOND = 1_000;
 const MINUTE = 60 * SECOND;

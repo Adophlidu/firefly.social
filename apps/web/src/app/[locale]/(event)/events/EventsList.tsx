@@ -6,13 +6,13 @@ import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
-import { getActivityListItem } from '@/components/Activity/ActivityListItem.js';
-import { ActivityMobileNavigationBar } from '@/components/Activity/ActivityMobileNavigationBar.js';
-import { useAgent } from '@/components/AgentProvider.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import type { ActivityListInitialData } from '@/helpers/buildActivityListInitialData.js';
-import { getFireflyActivityList } from '@/providers/firefly/activity/getFireflyActivityList.js';
+import { getActivityListItem } from '#/components/Activity/ActivityListItem.js';
+import { ActivityMobileNavigationBar } from '#/components/Activity/ActivityMobileNavigationBar.js';
+import { useAgent } from '#/components/AgentProvider.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import type { ActivityListInitialData } from '#/helpers/buildActivityListInitialData.js';
+import { getFireflyActivityList } from '#/providers/firefly/activity/getFireflyActivityList.js';
 
 interface EventsListProps {
     initialActivityListPage?: ActivityListInitialData;

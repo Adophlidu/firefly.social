@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolvePerpsMutationReconciliation } from '@/components/Perps/resolvePerpsMutationReconciliation.js';
+import { resolvePerpsMutationReconciliation } from '#/components/Perps/resolvePerpsMutationReconciliation.js';
 
 describe('Perpetuals mutation query reconciliation contract', () => {
     it.each(['modify-order', 'cancel-order', 'cancel-all'] as const)(

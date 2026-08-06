@@ -5,10 +5,10 @@ import {
     ConnectorController as CoreConnectorController,
 } from '@reown/appkit-controllers';
 
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { PRIVY_CONNECTOR_ID } from '@/constants/privy.js';
-import { logger } from '@/libs/Logger.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
+import { logger } from '#/libs/Logger.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 let reconnectPrivyWalletTask: Promise<void> | null = null;
 

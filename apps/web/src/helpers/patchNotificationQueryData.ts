@@ -5,9 +5,9 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { type Draft, produce } from 'immer';
 import { first } from 'lodash-es';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { ScheduleNotification, TipsNotification, UnifiedNotification } from '@/providers/types/Firefly.js';
-import type { Notification, Post, Profile } from '@/providers/types/SocialMedia.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { ScheduleNotification, TipsNotification, UnifiedNotification } from '#/providers/types/Firefly.js';
+import type { Notification, Post, Profile } from '#/providers/types/SocialMedia.js';
 
 type Patcher = (old: Draft<Notification>) => void;
 type SocialNotification = Exclude<Notification, UnifiedNotification | TipsNotification | ScheduleNotification>;

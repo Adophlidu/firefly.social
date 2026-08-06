@@ -2,9 +2,9 @@ import { TipsNotificationType } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { cache } from 'react';
 
-import { getSwapActivityByHash } from '@/providers/firefly/endpoint/getSwapActivityByHash.js';
-import { getTipsTransactionDetail } from '@/providers/firefly/endpoint/getTipsTransactionDetail.js';
-import type { SwapActivity, TipsDetail } from '@/providers/types/Firefly.js';
+import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
+import { getTipsTransactionDetail } from '#/providers/firefly/endpoint/getTipsTransactionDetail.js';
+import type { SwapActivity, TipsDetail } from '#/providers/types/Firefly.js';
 
 export type TransactionPageData = { kind: 'tips'; data: TipsDetail } | { kind: 'swap'; data: SwapActivity };
 

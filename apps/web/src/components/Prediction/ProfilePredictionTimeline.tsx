@@ -5,14 +5,14 @@ import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionActivityItem } from '@/components/Prediction/PredictionActivityItem.js';
-import { enrichActivityWithFifa } from '@/helpers/prediction/fifaMatchResults.js';
-import { useFifaMatchResults } from '@/hooks/prediction/useFifaMatchResults.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getPredictionTimelineByAddress } from '@/providers/firefly/prediction/getPredictionTimelineByAddress.js';
-import { captureProfilePolymarketLinkClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
+import { enrichActivityWithFifa } from '#/helpers/prediction/fifaMatchResults.js';
+import { useFifaMatchResults } from '#/hooks/prediction/useFifaMatchResults.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getPredictionTimelineByAddress } from '#/providers/firefly/prediction/getPredictionTimelineByAddress.js';
+import { captureProfilePolymarketLinkClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 

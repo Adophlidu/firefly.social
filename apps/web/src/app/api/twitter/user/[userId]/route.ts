@@ -1,15 +1,15 @@
 import { compose } from '@dimensiondev/utils';
 import { z } from 'zod';
 
-import { TWITTER_USER_OPTIONS } from '@/constants/twitter.js';
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getParamsWithZodSchema } from '@/helpers/getParamsWithZodSchema.js';
-import { isNumericalProfileId } from '@/helpers/isNumericalProfileId.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { logger } from '@/libs/Logger.js';
-import { createTwitterClientV2 } from '@/providers/twitter/createTwitterClientV2.js';
-import { createTwitterErrorResponseJSON } from '@/providers/twitter/createTwitterErrorResponse.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
+import { TWITTER_USER_OPTIONS } from '#/constants/twitter.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
+import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { logger } from '#/libs/Logger.js';
+import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';
+import { createTwitterErrorResponseJSON } from '#/providers/twitter/createTwitterErrorResponse.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
 
 const ParamsSchema = z.object({ userId: z.string() });
 

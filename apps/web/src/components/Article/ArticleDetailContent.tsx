@@ -1,8 +1,8 @@
 'use client';
 
-import '@/styles/limo.css';
-import '@/styles/paragraph.css';
-import '@/styles/matters.css';
+import '#/styles/limo.css';
+import '#/styles/paragraph.css';
+import '#/styles/matters.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
@@ -10,25 +10,25 @@ import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { useCallback } from 'react';
 
-import { ArticleHeader } from '@/components/Article/ArticleHeader.js';
-import { Comeback } from '@/components/Comeback.js';
-import { SanitizerDiv } from '@/components/DomPurify.js';
-import { Link } from '@/components/Link.js';
-import { ArticleMarkup } from '@/components/Markup/ArticleMarkup.js';
-import { CollapsedContent } from '@/components/Posts/CollapsedContent.js';
-import { ImageAsset } from '@/components/Posts/ImageAsset.js';
-import { openAndWaitForCloseConfirmLeavingModal } from '@/controllers/openConfirmLeavingModal.js';
-import { openPreviewMediaModal } from '@/controllers/openPreviewMediaModal.js';
-import { getArticleHtmlContent } from '@/helpers/getArticleHtmlContent.js';
-import { interceptExternalUrl } from '@/helpers/interceptExternalUrl.js';
-import { isTrustedUrl } from '@/helpers/isTrustedUrl.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useIsProfileMuted } from '@/hooks/useIsProfileMuted.js';
-import { captureArticleViewSourceClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { Attachment } from '@/providers/types/SocialMedia.js';
+import { ArticleHeader } from '#/components/Article/ArticleHeader.js';
+import { Comeback } from '#/components/Comeback.js';
+import { SanitizerDiv } from '#/components/DomPurify.js';
+import { Link } from '#/components/Link.js';
+import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
+import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
+import { ImageAsset } from '#/components/Posts/ImageAsset.js';
+import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
+import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
+import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
+import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
+import { isTrustedUrl } from '#/helpers/isTrustedUrl.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
+import { captureArticleViewSourceClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { Attachment } from '#/providers/types/SocialMedia.js';
 
 interface ArticleDetailContentProps {
     article: Article;

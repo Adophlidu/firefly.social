@@ -5,7 +5,7 @@ import { readContract } from 'wagmi/actions';
 // The fallback config shares the optimism transport with the real config and
 // needs no connectors for this read-only contract call, so callers (e.g. frame
 // hosts on feed pages) never pull the heavy wallet stack into their chunk.
-import { fallbackWagmiConfig } from '@/configs/wagmiFallbackClient.js';
+import { fallbackWagmiConfig } from '#/configs/wagmiFallbackClient.js';
 
 const ABI = [
     {

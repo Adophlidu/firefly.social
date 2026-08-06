@@ -6,10 +6,10 @@ import {
 } from '@reown/appkit-controllers';
 import urlcat from 'urlcat';
 
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
-import { walletConnectId, WalletId } from '@/constants/reown.js';
-import { findConnectorByWallet } from '@/modals/WalletConnectModal/findConnectorByWallet.js';
-import { walletRouter } from '@/modals/WalletConnectModal/routes.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { walletConnectId, WalletId } from '#/constants/reown.js';
+import { findConnectorByWallet } from '#/modals/WalletConnectModal/findConnectorByWallet.js';
+import { walletRouter } from '#/modals/WalletConnectModal/routes.js';
 
 const CUSTOM_DEEPLINK_WALLETS = {
     PHANTOM: {

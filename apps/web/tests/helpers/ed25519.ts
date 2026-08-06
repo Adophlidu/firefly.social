@@ -1,7 +1,7 @@
 import { bytesToHex } from 'viem';
 import { describe, expect, it } from 'vitest';
 
-import { getPublicKeyInHexFromPrivateKey, signMessageWithPrivateKey } from '@/providers/farcaster/ed25519.js';
+import { getPublicKeyInHexFromPrivateKey, signMessageWithPrivateKey } from '#/providers/farcaster/ed25519.js';
 
 describe('ed25519 helpers', () => {
     describe('getPublicKeyInHexFromSigner', () => {

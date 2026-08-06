@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export function useProfileVerifyBadge(profile?: Profile) {
     return useQuery({

@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 
-import { JoinClubLink } from '@/components/JoinClubLink.js';
+import { JoinClubLink } from '#/components/JoinClubLink.js';
 
 /**
  * Shared copy for a Lens club (group) gate — used both when a reply/repost is

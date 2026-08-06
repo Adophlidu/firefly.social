@@ -6,13 +6,13 @@ import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 import type { GridComponents } from 'react-virtuoso';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '@/components/NoResultsFallback.js';
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { VirtualGridList, type VirtualGridListProps } from '@/components/VirtualList/VirtualGridList.js';
-import { VirtualListFooter } from '@/components/VirtualList/VirtualListFooter.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { VirtualGridList, type VirtualGridListProps } from '#/components/VirtualList/VirtualGridList.js';
+import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 export interface GridListInPageProps<T = unknown, C = unknown> {
     queryResult: UseSuspenseInfiniteQueryResult<T[]>;

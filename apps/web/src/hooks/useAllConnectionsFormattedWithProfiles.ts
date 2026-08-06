@@ -5,15 +5,15 @@ import { isSameAddress } from '@dimensiondev/web3/utils';
 import { useQueries } from '@tanstack/react-query';
 import { compact, first } from 'lodash-es';
 
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { useAllConnections } from '@/hooks/useAllConnections.js';
-import type { LensConnection } from '@/providers/types/Firefly.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
+import type { LensConnection } from '#/providers/types/Firefly.js';
 import {
     getConnections,
     getProfileFromSocialConnections,
     getProfileIdsFromSocialConnections,
-} from '@/services/getSocialConnectionsWithProfile.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
+} from '#/services/getSocialConnectionsWithProfile.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 export function useAllConnectionsFormattedWithProfiles(options?: { enabled?: boolean }) {
     const { accounts } = useThirdPartyProfileStore();

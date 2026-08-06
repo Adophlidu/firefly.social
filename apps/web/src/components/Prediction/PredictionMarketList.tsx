@@ -8,30 +8,30 @@ import { Trans } from '@lingui/react/macro';
 import { first, sumBy } from 'lodash-es';
 import { memo, use, useCallback } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Loading } from '@/components/Loading.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { PredictionEventImage } from '@/components/Prediction/PredictionEventImage.js';
-import { PredictionMarketBuyButtons } from '@/components/Prediction/PredictionMarketBuyButtons.js';
-import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '@/constants/bets.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { bedStead } from '@/fonts/bedStead/index.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { useToggleMarkets } from '@/hooks/prediction/useToggleMarkets.js';
-import { capturePolymarketEventMarketClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Loading } from '#/components/Loading.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
+import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
+import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { bedStead } from '#/fonts/bedStead/index.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { useToggleMarkets } from '#/hooks/prediction/useToggleMarkets.js';
+import { capturePolymarketEventMarketClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 const PredictionMarketOrderBook = dynamic(
     () =>
-        import('@/components/Prediction/PredictionMarketOrderBook/index.js').then(
+        import('#/components/Prediction/PredictionMarketOrderBook/index.js').then(
             (mod) => mod.PredictionMarketOrderBook,
         ),
     { ssr: false, loading: () => <Loading minHeight={148} /> },
 );
 const PredictionSingleMarketTab = dynamic(
     () =>
-        import('@/components/Prediction/PredictionSingleMarketTab/index.js').then(
+        import('#/components/Prediction/PredictionSingleMarketTab/index.js').then(
             (mod) => mod.PredictionSingleMarketTab,
         ),
     { ssr: false, loading: () => <Loading minHeight={148} /> },

@@ -4,18 +4,18 @@ import {
     categoryHasGamesDisplayContent,
     categoryHasPropsDisplayContent,
     resolveCategoryGamesPropsTabs,
-} from '@/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
+} from '#/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
 import {
     PREDICTION_CATEGORY_GAMES_TAB,
     PREDICTION_CATEGORY_GROUPS_TAB,
     PREDICTION_CATEGORY_PROPS_TAB,
-} from '@/helpers/prediction/category/constants.js';
+} from '#/helpers/prediction/category/constants.js';
 import type {
     PolymarketEventListData,
     PolymarketSportsEvent,
     PolymarketSportsListResponse,
     PolymarketSportsMarketData,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 function sportsEvent(id: string): PolymarketSportsEvent {
     return {

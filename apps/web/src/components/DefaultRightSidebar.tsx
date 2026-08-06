@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 
-import { DefaultRightSidebarContent } from '@/components/DefaultRightSidebarContent.js';
-import { LinkCloud } from '@/components/LinkCloud.js';
-import { AsideSearchBar } from '@/components/Search/SearchBar.js';
+import { DefaultRightSidebarContent } from '#/components/DefaultRightSidebarContent.js';
+import { LinkCloud } from '#/components/LinkCloud.js';
+import { AsideSearchBar } from '#/components/Search/SearchBar.js';
 
 export function DefaultRightSidebar() {
     return (

@@ -2,9 +2,9 @@ import { NetworkType } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
 import { memo, useCallback, useContext } from 'react';
 
-import { Tab, Tabs } from '@/components/Tabs/index.js';
-import { useWalletAccountAll } from '@/hooks/useAccountByNetwork.js';
-import { RedPacketContext, redPacketTypeTabs } from '@/modals/RedPacketModal/RedPacketContext.js';
+import { Tab, Tabs } from '#/components/Tabs/index.js';
+import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
+import { RedPacketContext, redPacketTypeTabs } from '#/modals/RedPacketModal/RedPacketContext.js';
 
 interface TypeTabsProps {
     onChange?: (newType: NetworkType) => void;

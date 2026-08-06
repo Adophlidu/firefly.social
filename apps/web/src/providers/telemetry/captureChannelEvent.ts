@@ -2,10 +2,10 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 function getEventId(source: SocialSource, type: 'follow' | 'unfollow') {
     const isFollow = type === 'follow';

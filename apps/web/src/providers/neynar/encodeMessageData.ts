@@ -1,10 +1,10 @@
 import { farcasterWorker } from '@dimensiondev/workers-client';
 import type { MessageData } from '@farcaster/core'; /* type only on runtime code */
 
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import type { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import type { PartialWith, ResponseJson } from '@/types/utility.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import type { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import type { PartialWith, ResponseJson } from '#/types/utility.js';
 
 type PartialMessageData = PartialWith<MessageData, 'type' | 'fid' | 'timestamp' | 'network'>;
 

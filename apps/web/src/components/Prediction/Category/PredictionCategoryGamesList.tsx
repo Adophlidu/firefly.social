@@ -6,39 +6,39 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo, useState } from 'react';
 
-import { FootballLoading } from '@/components/FootballLoading.js';
-import { Loading } from '@/components/Loading.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { PredictionSportsCell } from '@/components/Prediction/Category/PredictionSportsCell.js';
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { categoryHasGamesDisplayContent } from '@/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
-import { ESPORTS_PRIMARY_SLUG, SPORTS_PRIMARY_SLUG } from '@/helpers/prediction/category/constants.js';
-import { formatPolymarketSportsEventForUI } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { FootballLoading } from '#/components/FootballLoading.js';
+import { Loading } from '#/components/Loading.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { PredictionSportsCell } from '#/components/Prediction/Category/PredictionSportsCell.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { categoryHasGamesDisplayContent } from '#/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
+import { ESPORTS_PRIMARY_SLUG, SPORTS_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
+import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import {
     groupLiveSportsListForDisplay,
     groupSportsEventsForDisplay,
     liveSportsListHasDisplayContent,
-} from '@/helpers/prediction/category/groupSportsEventsForDisplay.js';
-import { excludeEsportEvents } from '@/helpers/prediction/category/isEsportSportsEvent.js';
-import { isSportsLiveCategoryContext } from '@/helpers/prediction/category/isSportsLiveCategoryContext.js';
+} from '#/helpers/prediction/category/groupSportsEventsForDisplay.js';
+import { excludeEsportEvents } from '#/helpers/prediction/category/isEsportSportsEvent.js';
+import { isSportsLiveCategoryContext } from '#/helpers/prediction/category/isSportsLiveCategoryContext.js';
 import {
     parseLiveSportsListRequest,
     parseSportsListRequest,
-} from '@/helpers/prediction/category/parseCategoryRouteParams.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { sportsListHasTiedScore } from '@/helpers/prediction/category/sportsListHasTiedScore.js';
-import { applySportsMarketPriceOverrides } from '@/helpers/prediction/category/sportsMarketLivePrices.js';
-import { enrichSportsEventWithFifa } from '@/helpers/prediction/fifaMatchResults.js';
-import { FIFA_LIVE_REFETCH_INTERVAL_MS, useFifaMatchResults } from '@/hooks/prediction/useFifaMatchResults.js';
-import { useLiveSportsMarketPrices } from '@/hooks/prediction/useLiveSportsMarketPrices.js';
-import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getSportsEventList } from '@/providers/firefly/prediction/getSportsEventList.js';
+} from '#/helpers/prediction/category/parseCategoryRouteParams.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { sportsListHasTiedScore } from '#/helpers/prediction/category/sportsListHasTiedScore.js';
+import { applySportsMarketPriceOverrides } from '#/helpers/prediction/category/sportsMarketLivePrices.js';
+import { enrichSportsEventWithFifa } from '#/helpers/prediction/fifaMatchResults.js';
+import { FIFA_LIVE_REFETCH_INTERVAL_MS, useFifaMatchResults } from '#/hooks/prediction/useFifaMatchResults.js';
+import { useLiveSportsMarketPrices } from '#/hooks/prediction/useLiveSportsMarketPrices.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getSportsEventList } from '#/providers/firefly/prediction/getSportsEventList.js';
 import type {
     FifaMatchResultData,
     PolymarketSportsEvent,
     PolymarketSportsListResponse,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 interface Props {
     context: CategorySlugContext;

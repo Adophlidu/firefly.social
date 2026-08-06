@@ -1,7 +1,7 @@
 import type { Source } from '@dimensiondev/enums';
 import { useMemo } from 'react';
 
-import type { FireflyIdentity } from '@/providers/types/Firefly.js';
+import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 export function useFireflyIdentity(source: Source, id: string) {
     return useMemo<FireflyIdentity>(

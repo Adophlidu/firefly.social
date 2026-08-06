@@ -8,36 +8,36 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { ComeBackButton } from '@/components/Profile/ComeBackButton.js';
-import { EnsName } from '@/components/Profile/EnsName.js';
-import { FireflyAccountInfoUI } from '@/components/Profile/FireflyAccountInfoUI.js';
-import { FireflyAccountMoreButton } from '@/components/Profile/FireflyAccountMoreButton.js';
-import { ProfileAction } from '@/components/Profile/ProfileAction.js';
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { ShareButton } from '@/components/Profile/ShareButton.js';
-import { TipsButton } from '@/components/Profile/TipsButton.js';
-import { Title } from '@/components/Profile/Title.js';
-import { WalletActions } from '@/components/Profile/WalletActions.js';
-import { WALLET_PROFILE_ACTION_ID } from '@/components/Profile/WalletInfo.js';
-import { formatFireflyProfilesFromWalletProfiles } from '@/helpers/formatFireflyProfilesFromWalletProfiles.js';
-import { getEnsNameFromWalletProfile } from '@/helpers/getEnsNameFromWalletProfile.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { isRequestedLoginSource } from '@/helpers/isRequestedLoginSource.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useFireflyAccountAvatar } from '@/hooks/useFireflyAccountAvatar.js';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { getAllPlatformProfileFromFirefly } from '@/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
+import { Link } from '#/components/Link.js';
+import { ComeBackButton } from '#/components/Profile/ComeBackButton.js';
+import { EnsName } from '#/components/Profile/EnsName.js';
+import { FireflyAccountInfoUI } from '#/components/Profile/FireflyAccountInfoUI.js';
+import { FireflyAccountMoreButton } from '#/components/Profile/FireflyAccountMoreButton.js';
+import { ProfileAction } from '#/components/Profile/ProfileAction.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ShareButton } from '#/components/Profile/ShareButton.js';
+import { TipsButton } from '#/components/Profile/TipsButton.js';
+import { Title } from '#/components/Profile/Title.js';
+import { WalletActions } from '#/components/Profile/WalletActions.js';
+import { WALLET_PROFILE_ACTION_ID } from '#/components/Profile/WalletInfo.js';
+import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
+import { useIntersectionObserver } from '#/hooks/useIntersectionObserver.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
 import type {
     FireflyAccountProfile,
     FireflyIdentity,
     FireflyProfile,
     WalletProfile,
     WalletProfiles,
-} from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const PROFILE_ACTION_ID = 'profile-action';
 

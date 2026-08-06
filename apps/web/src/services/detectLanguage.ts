@@ -1,7 +1,7 @@
 import { MIN_CHAR_LENGTH_TO_TRANSLATE } from '@dimensiondev/constants/static';
 import { franc } from 'franc-min';
 
-import { Language } from '@/types/language.js';
+import { Language } from '#/types/language.js';
 
 function getLanguageFromCode(code: string): Language | null {
     switch (code) {

@@ -1,8 +1,8 @@
 import { COINGECKO_ROOT_URL } from '@dimensiondev/constants/static';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { CoinGeckoCoinInfo } from '@/providers/types/CoinGecko.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { CoinGeckoCoinInfo } from '#/providers/types/CoinGecko.js';
 
 export function getCoinInfo(coinId: string) {
     if (coinId.trim().includes(' ')) {

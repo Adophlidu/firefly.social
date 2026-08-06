@@ -3,12 +3,12 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useAllConnections } from '@/hooks/useAllConnections.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { resolveFarcasterDefaultSignType } from '@/providers/farcaster/resolveFarcasterDefaultSignType.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useAllConnections } from '#/hooks/useAllConnections.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { resolveFarcasterDefaultSignType } from '#/providers/farcaster/resolveFarcasterDefaultSignType.js';
 
 function FarcasterViewLoading() {
     return (
@@ -24,7 +24,7 @@ function FarcasterViewLoading() {
 // first paint; loads when the Farcaster login view actually renders. The loading
 // placeholder keeps the modal height stable while the chunk loads (otherwise the
 // content collapses to zero height and then pops in).
-const LoginFarcaster = dynamic(() => import('@/components/Login/LoginFarcaster.js').then((m) => m.LoginFarcaster), {
+const LoginFarcaster = dynamic(() => import('#/components/Login/LoginFarcaster.js').then((m) => m.LoginFarcaster), {
     ssr: false,
     loading: () => <FarcasterViewLoading />,
 });

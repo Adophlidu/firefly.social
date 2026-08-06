@@ -1,7 +1,7 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import { matchesTeamLabel, normalizeLabel } from '@/helpers/prediction/sportScoreUtils.js';
+import { matchesTeamLabel, normalizeLabel } from '#/helpers/prediction/sportScoreUtils.js';
 
 export interface PolymarketShareIdentity {
     displayName: string;

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatDmUnreadCount } from '@/components/SideBar/formatDmUnreadCount.js';
+import { formatDmUnreadCount } from '#/components/SideBar/formatDmUnreadCount.js';
 
 describe('formatDmUnreadCount', () => {
     test('shows the exact count up to 99', () => {

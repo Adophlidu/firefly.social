@@ -5,8 +5,8 @@ import {
     getRealtimeTokenRefreshDelay,
     shouldRefreshDmCounters,
     shouldRefreshRealtimeToken,
-} from '@/hooks/useDmRealtime.js';
-import { getChatRealtimeClient, shouldReconnectChatRealtime } from '@/providers/orb/chat/supabase.js';
+} from '#/hooks/useDmRealtime.js';
+import { getChatRealtimeClient, shouldReconnectChatRealtime } from '#/providers/orb/chat/supabase.js';
 
 function createUnsignedToken(payload: Record<string, unknown>) {
     const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');

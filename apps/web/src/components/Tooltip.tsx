@@ -1,11 +1,11 @@
-import '@/styles/tippy.css';
+import '#/styles/tippy.css';
 
 import { classNames } from '@dimensiondev/utils';
 import type { TippyProps } from '@tippyjs/react';
 import { memo, type ReactElement, type ReactNode } from 'react';
 
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
-import { Tippy } from '@/esm/Tippy.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { Tippy } from '#/esm/Tippy.js';
 
 interface TooltipProps extends Omit<TippyProps, 'children'> {
     content: ReactNode;

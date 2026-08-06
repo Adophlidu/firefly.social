@@ -1,7 +1,7 @@
 import { isValidAddressEthereum, isValidDomainEthereum } from '@dimensiondev/web3/utils';
 import { ensWorker } from '@dimensiondev/workers-client';
 
-import type { ResponseJson } from '@/types/utility.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 type LookupResponse = ResponseJson<{
     address: string | null;

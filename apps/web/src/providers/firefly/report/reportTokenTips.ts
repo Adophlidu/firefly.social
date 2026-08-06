@@ -1,7 +1,7 @@
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { settings } from '#/settings/index.js';
 
 export enum UploadTokenTipsToken {
     NativeToken = 'native_token',

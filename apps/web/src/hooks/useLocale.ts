@@ -2,8 +2,8 @@ import { Locale, SiteCookies } from '@dimensiondev/enums';
 import { bom, isValidEnumValue } from '@dimensiondev/utils';
 import { useLingui } from '@lingui/react';
 
-import { resolveLanguageLocale, resolveLocale } from '@/helpers/resolveLocale.js';
-import { useCookie } from '@/hooks/useCookie.js';
+import { resolveLanguageLocale, resolveLocale } from '#/helpers/resolveLocale.js';
+import { useCookie } from '#/hooks/useCookie.js';
 
 export function useLocale(): Locale {
     // Use Lingui's active locale for SSR/client consistency (avoids hydration mismatch).

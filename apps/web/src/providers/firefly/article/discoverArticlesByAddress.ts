@@ -6,11 +6,11 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { formatArticleFromFirefly } from '@/helpers/formatArticleFromFirefly.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { DiscoverArticlesResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatArticleFromFirefly } from '#/helpers/formatArticleFromFirefly.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { DiscoverArticlesResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function discoverArticlesByAddress(
     address: string | string[],

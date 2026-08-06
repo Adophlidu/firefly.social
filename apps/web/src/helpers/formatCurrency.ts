@@ -2,7 +2,7 @@ import { CurrencyType } from '@dimensiondev/enums';
 import { scale10 } from '@dimensiondev/web3/numbers';
 import { BigNumber } from 'bignumber.js';
 
-import type { LiteralUnion } from '@/types/utility.js';
+import type { LiteralUnion } from '#/types/utility.js';
 
 interface FormatterCurrencyOptions {
     onlyRemainTwoOrZeroDecimal?: boolean;

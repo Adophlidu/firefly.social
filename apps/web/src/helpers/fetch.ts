@@ -4,12 +4,12 @@ import { bom, ForbiddenError, NetworkError, parseUrl } from '@dimensiondev/utils
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import { FetchError } from '@/constants/error.js';
-import { EVENT_FIREFLY_SESSION_FORBIDDEN } from '@/constants/event.js';
-import { addHeaders } from '@/helpers/addHeader.js';
-import { dispatchCustomEvent } from '@/helpers/dispatchCustomEvents.js';
-import { getResponseText } from '@/helpers/getResponseText.js';
-import { logger } from '@/libs/Logger.js';
+import { FetchError } from '#/constants/error.js';
+import { EVENT_FIREFLY_SESSION_FORBIDDEN } from '#/constants/event.js';
+import { addHeaders } from '#/helpers/addHeader.js';
+import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import { getResponseText } from '#/helpers/getResponseText.js';
+import { logger } from '#/libs/Logger.js';
 
 const { fetch: originalFetch } = globalThis;
 

@@ -1,8 +1,8 @@
 import { isValidElement } from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { JoinClubLink } from '@/components/JoinClubLink.js';
-import { resolveClubGatedMessage } from '@/helpers/resolveClubGatedMessage.js';
+import { JoinClubLink } from '#/components/JoinClubLink.js';
+import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
 
 const CLUB_ADDRESS = '0x1234567890123456789012345678901234567890';
 

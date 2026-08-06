@@ -3,10 +3,10 @@ import { createBatcher } from '@dimensiondev/utils';
 import { isEmpty } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { createSecurityResult } from '@/providers/goplus/createSecurityResult.js';
-import { TokenSecurityMessages } from '@/providers/goplus/rules.js';
-import type { GoPlusResponse, TokenContractSecurity } from '@/providers/types/Security.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { createSecurityResult } from '#/providers/goplus/createSecurityResult.js';
+import { TokenSecurityMessages } from '#/providers/goplus/rules.js';
+import type { GoPlusResponse, TokenContractSecurity } from '#/providers/types/Security.js';
 
 interface TokenSecurityPayload {
     chainId: number;

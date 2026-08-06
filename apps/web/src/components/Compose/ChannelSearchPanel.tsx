@@ -10,28 +10,28 @@ import { PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type HTMLProps, useState } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { CircleCheckboxIcon } from '@/components/CircleCheckboxIcon.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SearchInput } from '@/components/Search/SearchInput.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { openPostRestrictionModal } from '@/controllers/openPostRestrictionModal.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { isSameChannel } from '@/helpers/isSameChannel.js';
-import { resolveChannelName } from '@/helpers/resolveChannelName.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSearchChannels } from '@/hooks/useSearchChannel.js';
+import { Avatar } from '#/components/Avatar.js';
+import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SearchInput } from '#/components/Search/SearchInput.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { isSameChannel } from '#/helpers/isSameChannel.js';
+import { resolveChannelName } from '#/helpers/resolveChannelName.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSearchChannels } from '#/hooks/useSearchChannel.js';
 import {
     canRequestLensClubMembership,
     resolveChannelMembershipStatus,
-} from '@/providers/lens/resolveChannelMembershipStatus.js';
+} from '#/providers/lens/resolveChannelMembershipStatus.js';
 import {
     captureFarcasterChannelChangeClickEvent,
     captureLensClubChangeClickEvent,
-} from '@/providers/telemetry/captureClickEvent.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+} from '#/providers/telemetry/captureClickEvent.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface ChannelSearchPanelProps extends HTMLProps<HTMLDivElement> {
     onSelected?: () => void;

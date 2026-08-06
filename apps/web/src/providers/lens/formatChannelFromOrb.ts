@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 
-import { resolveOrbClubMembershipStatus } from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { ExploreClubsResponse } from '@/providers/orb/type.js';
-import type { Channel, Profile } from '@/providers/types/SocialMedia.js';
+import { resolveOrbClubMembershipStatus } from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { ExploreClubsResponse } from '#/providers/orb/type.js';
+import type { Channel, Profile } from '#/providers/types/SocialMedia.js';
 
 type OrbClub = ExploreClubsResponse['data']['clubs'][number];
 

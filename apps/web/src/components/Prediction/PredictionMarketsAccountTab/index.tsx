@@ -6,14 +6,14 @@ import { skipToken, useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { memo, use, useMemo, useState } from 'react';
 
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { MarketsAccountDataTab } from '@/components/Prediction/PredictionMarketsAccountTab/MarketsAccountDataTab.js';
-import { MarketsAccountDataTabContent } from '@/components/Prediction/PredictionMarketsAccountTab/MarketsAccountDataTabContent.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { getAccountMarketPositions } from '@/providers/firefly/prediction/getAccountMarketPositions.js';
-import { getPredictionOpenOrders } from '@/providers/prediction/getPredictionOpenOrders.js';
-import { MarketsAccountTabType } from '@/providers/prediction/polymarket/constants.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { MarketsAccountDataTab } from '#/components/Prediction/PredictionMarketsAccountTab/MarketsAccountDataTab.js';
+import { MarketsAccountDataTabContent } from '#/components/Prediction/PredictionMarketsAccountTab/MarketsAccountDataTabContent.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getAccountMarketPositions } from '#/providers/firefly/prediction/getAccountMarketPositions.js';
+import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';
+import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface PredictionMarketsAccountTabProps {
     platform: PredictionPlatform;

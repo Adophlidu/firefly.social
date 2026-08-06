@@ -3,11 +3,11 @@ import { BskyEmbedType, PostType, RestrictionType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { compact, first } from 'lodash-es';
 
-import { resolveBskyEmbed } from '@/providers/bsky/resolveBskyEmbed.js';
-import { retryOnBskyWhenNetworkError } from '@/providers/bsky/retryOnBskyWhenNetworkError.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import { TID } from '@/providers/bsky/TID.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { resolveBskyEmbed } from '#/providers/bsky/resolveBskyEmbed.js';
+import { retryOnBskyWhenNetworkError } from '#/providers/bsky/retryOnBskyWhenNetworkError.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import { TID } from '#/providers/bsky/TID.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function resolveRestriction(
     restrictions: RestrictionType[],

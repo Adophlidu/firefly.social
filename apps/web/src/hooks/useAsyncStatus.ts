@@ -2,9 +2,9 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 
-import { useProfileStoreAll } from '@/hooks/useProfileStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 export function useAsyncStatusAll(status = AsyncStatus.Pending) {
     const store = useProfileStoreAll();

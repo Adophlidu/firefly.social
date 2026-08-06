@@ -7,7 +7,7 @@ import { DefiUnitedTier } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import type { SVGAttributes } from 'react';
 
-import { Tooltip } from '@/components/Tooltip.js';
+import { Tooltip } from '#/components/Tooltip.js';
 
 interface DefiUnitedBadgeProps {
     tier: DefiUnitedTier;

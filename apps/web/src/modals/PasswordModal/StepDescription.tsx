@@ -2,7 +2,7 @@ import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 
 export type StepDescriptions = Partial<Record<`${PasswordWorkflow}-${PasswordStep}`, ReactNode>>;
 

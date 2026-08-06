@@ -5,7 +5,7 @@ import {
     MetadataAttributeSchema,
     NonEmptyStringSchema,
     URISchema,
-} from '@/providers/lens/metadata/Base.js';
+} from '#/providers/lens/metadata/Base.js';
 
 // #region constant
 export const DEFAULT_LOCALE = 'en';

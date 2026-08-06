@@ -13,7 +13,7 @@ import {
     useState,
 } from 'react';
 
-import { CloseButton } from '@/components/IconButton.js';
+import { CloseButton } from '#/components/IconButton.js';
 
 type SnackbarVariant = 'default' | 'success' | 'error' | 'warning' | 'info';
 

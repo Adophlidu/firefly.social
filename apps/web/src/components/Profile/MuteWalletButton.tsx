@@ -5,9 +5,9 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 enum State {
     Mute = 'Mute',

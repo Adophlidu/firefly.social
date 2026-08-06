@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { stopEvent } from '@/helpers/stopEvent.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
 
 export function useDisableScrollPassive() {
     const [ref, setRef] = useState<HTMLDivElement | null>(null);

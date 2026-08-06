@@ -6,13 +6,13 @@ import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { openPolymarketSharePreview } from '@/components/Prediction/openPolymarketSharePreview.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { openPolymarketSharePreview } from '#/components/Prediction/openPolymarketSharePreview.js';
 import {
     type PolymarketShareImagePayload,
     usePolymarketShareImageActions,
-} from '@/hooks/prediction/usePolymarketShareImageActions.js';
+} from '#/hooks/prediction/usePolymarketShareImageActions.js';
 
 interface PolymarketShareMenuItemsProps {
     payload: PolymarketShareImagePayload;
@@ -36,7 +36,7 @@ export const PolymarketShareMenuItems = memo(function PolymarketShareMenuItems({
     // The menu only mounts when the share popover opens; prefetch the satori chunk + fonts now so the
     // click pays render time only, not the one-time download.
     useEffect(() => {
-        import('@/services/polymarketShareImage/index.js')
+        import('#/services/polymarketShareImage/index.js')
             .then((module) => module.warmupPolymarketShareImage(payload.params))
             .catch(() => {});
     }, [payload.params]);

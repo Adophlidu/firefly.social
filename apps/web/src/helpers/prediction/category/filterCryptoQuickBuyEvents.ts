@@ -1,6 +1,6 @@
-import { PredictionCrypto } from '@/constants/bets.js';
-import { resolveCryptoCoinFromEventListData } from '@/helpers/prediction/category/cryptoCoinPatterns.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { PredictionCrypto } from '#/constants/bets.js';
+import { resolveCryptoCoinFromEventListData } from '#/helpers/prediction/category/cryptoCoinPatterns.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 /**
  * Quick Buy keeps only BTC / ETH / SOL, displayed in that coin-priority order (requirement §1.1.4).

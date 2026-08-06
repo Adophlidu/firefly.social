@@ -1,8 +1,8 @@
 import type { Source } from '@dimensiondev/enums';
 import { useMemo } from 'react';
 
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { useCurrentFireflyProfilesAll } from '@/hooks/useCurrentFireflyProfiles.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
 
 export function useIsMyRelatedProfile(source: Source, id: string) {
     const profiles = useCurrentFireflyProfilesAll();

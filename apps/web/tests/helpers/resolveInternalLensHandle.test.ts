@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { resolveInternalLensHandle } from '@/helpers/resolveInternalLensHandle.js';
+import { resolveInternalLensHandle } from '#/helpers/resolveInternalLensHandle.js';
 
 describe('resolveInternalLensHandle', () => {
     test('derives the lower-cased ff-<uid> handle for a uid', () => {

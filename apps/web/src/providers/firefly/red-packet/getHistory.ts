@@ -9,15 +9,15 @@ import {
 import urlcat from 'urlcat';
 import type { Hex } from 'viem';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 import type {
     ActionType,
     HistoryResponse,
     RedPacketClaimedInfo,
     RedPacketSentInfo,
     SourceType,
-} from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+} from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function getHistory<
     T extends ActionType,

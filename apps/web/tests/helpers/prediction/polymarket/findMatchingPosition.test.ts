@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { findMatchingPosition } from '@/helpers/prediction/polymarket/findMatchingPosition.js';
-import type { PredictionPositionDataForUI } from '@/types/prediction.js';
+import { findMatchingPosition } from '#/helpers/prediction/polymarket/findMatchingPosition.js';
+import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 
 function position(overrides: Partial<PredictionPositionDataForUI>): PredictionPositionDataForUI {
     return {

@@ -1,4 +1,4 @@
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 export function addHeader(headers: HeadersInit, key: string, value: string, force = false): HeadersInit {
     if (!headers) return { [key]: value };

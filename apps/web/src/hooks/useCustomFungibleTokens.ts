@@ -9,12 +9,12 @@ import { useConnection } from 'wagmi';
 import { multicall } from 'wagmi/actions';
 import { useShallow } from 'zustand/shallow';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { formatCustomTokenToTipsToken } from '@/helpers/formatCustomTokenToTipsToken.js';
-import { getFungibleTokenPrice } from '@/providers/coingecko/getFungibleTokenPrice.js';
-import type { Token as TipsToken } from '@/providers/types/Transfer.js';
-import { useCustomTokenStore } from '@/store/useCustomTokenStore.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { formatCustomTokenToTipsToken } from '#/helpers/formatCustomTokenToTipsToken.js';
+import { getFungibleTokenPrice } from '#/providers/coingecko/getFungibleTokenPrice.js';
+import type { Token as TipsToken } from '#/providers/types/Transfer.js';
+import { useCustomTokenStore } from '#/store/useCustomTokenStore.js';
 
 export interface Token extends TipsToken {
     custom?: boolean;

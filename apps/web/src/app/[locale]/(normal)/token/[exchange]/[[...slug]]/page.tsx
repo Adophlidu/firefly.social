@@ -2,12 +2,12 @@
 
 import { TokenCategory } from '@dimensiondev/enums';
 
-import { Feeds } from '@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Feeds.js';
-import { Transactions } from '@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Transactions.js';
-import TokenPageLoading from '@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
-import type { TokenPageProps } from '@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/types.js';
-import { TokenOverview } from '@/components/TokenProfile/TokenOverview/index.js';
-import { useTokenPageParams } from '@/hooks/useTokenPageParams.js';
+import { Feeds } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Feeds.js';
+import { Transactions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Transactions.js';
+import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
+import type { TokenPageProps } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/types.js';
+import { TokenOverview } from '#/components/TokenProfile/TokenOverview/index.js';
+import { useTokenPageParams } from '#/hooks/useTokenPageParams.js';
 
 export default function TokenCategoryPage(props: TokenPageProps) {
     const {

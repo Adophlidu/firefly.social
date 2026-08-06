@@ -1,7 +1,7 @@
 import { SessionType } from '@dimensiondev/enums';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { resolveInternalLensHandle } from '@/helpers/resolveInternalLensHandle.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { resolveInternalLensHandle } from '#/helpers/resolveInternalLensHandle.js';
 
 /**
  * True when `handle` is the signed-in Firefly user's auto-registered `ff-<uid>`

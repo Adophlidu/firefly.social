@@ -14,9 +14,9 @@ import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import { fantom, lens, mainnet, optimism, polygon } from 'viem/chains';
 import { http } from 'wagmi';
 
-import { wagmiChains } from '@/configs/wagmiChains.js';
-import { registerWagmiConfig } from '@/configs/wagmiConfigHolder.js';
-import { createPrivyConnector } from '@/connectors/PrivyConnector.js';
+import { wagmiChains } from '#/configs/wagmiChains.js';
+import { registerWagmiConfig } from '#/configs/wagmiConfigHolder.js';
+import { createPrivyConnector } from '#/connectors/PrivyConnector.js';
 
 export const wagmiNetworks = [...wagmiChains] as AppKitNetwork[];
 

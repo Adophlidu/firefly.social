@@ -5,15 +5,15 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { CopyLinkButton } from '@/components/Actions/CopyLinkButton.js';
-import { PostWithLinkButton } from '@/components/Actions/PostWithLinkButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { ShareButtonWithAnimation } from '@/components/Posts/ShareButton.js';
-import { PolymarketShareMenuItems } from '@/components/Prediction/PolymarketShareMenuItems.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import type { PolymarketShareImagePayload } from '@/hooks/prediction/usePolymarketShareImageActions.js';
-import { captureShareIconClickEvent, type ShareIconCellType } from '@/providers/telemetry/captureClickEvent.js';
+import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
+import { PostWithLinkButton } from '#/components/Actions/PostWithLinkButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { ShareButtonWithAnimation } from '#/components/Posts/ShareButton.js';
+import { PolymarketShareMenuItems } from '#/components/Prediction/PolymarketShareMenuItems.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import type { PolymarketShareImagePayload } from '#/hooks/prediction/usePolymarketShareImageActions.js';
+import { captureShareIconClickEvent, type ShareIconCellType } from '#/providers/telemetry/captureClickEvent.js';
 
 interface ShareActionProps {
     /** The original (long) link — "Post with link" composes with this, never a shortlink. */

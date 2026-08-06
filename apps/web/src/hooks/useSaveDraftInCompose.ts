@@ -4,14 +4,14 @@ import { DraftPostType } from '@dimensiondev/enums';
 import { compact, values } from 'lodash-es';
 import { useAsyncFn } from 'react-use';
 
-import { getCompositePost } from '@/helpers/getCompositePost.js';
-import { isEmptyPost } from '@/helpers/isEmptyPost.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { logger } from '@/libs/Logger.js';
-import { saveLocalDraftToCloud } from '@/services/saveLocalDraftToCloud.js';
-import { type Draft, useComposeDraftState } from '@/store/useComposeDraftStore.js';
-import { useComposeScheduleStateStore } from '@/store/useComposeScheduleStore.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { getCompositePost } from '#/helpers/getCompositePost.js';
+import { isEmptyPost } from '#/helpers/isEmptyPost.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { logger } from '#/libs/Logger.js';
+import { saveLocalDraftToCloud } from '#/services/saveLocalDraftToCloud.js';
+import { type Draft, useComposeDraftState } from '#/store/useComposeDraftStore.js';
+import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function useSaveDraftInCompose(draftType: DraftPostType.LocalNormal | DraftPostType.LocalTemp) {
     const { scheduleTime } = useComposeScheduleStateStore();

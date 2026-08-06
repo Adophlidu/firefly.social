@@ -4,10 +4,10 @@ import { SessionType } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import type { LensSession } from '@/providers/lens/Session.js';
-import { getChannelCounters } from '@/providers/orb/chat/api.js';
-import type { GetChannelsParams } from '@/providers/orb/chat/types.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import { getChannelCounters } from '#/providers/orb/chat/api.js';
+import type { GetChannelsParams } from '#/providers/orb/chat/types.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 // The sidebar unread badge renders on every page, so these lightweight identity/counter hooks live
 // here — away from the conversation, media, and upload code in useDirectMessages.ts — to keep that

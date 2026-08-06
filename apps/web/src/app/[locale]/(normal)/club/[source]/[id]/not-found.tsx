@@ -4,10 +4,10 @@ import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 
-import { NotFound } from '@/components/NotFound.js';
-import { useParams } from '@/esm/navigation.js';
-import { isSocialSourceInUrl } from '@/helpers/isSource.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
+import { NotFound } from '#/components/NotFound.js';
+import { useParams } from '#/esm/navigation.js';
+import { isSocialSourceInUrl } from '#/helpers/isSource.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
 
 export default function ChannelNotFound() {
     const params = useParams<{ id: string; source: SocialSourceInURL }>();

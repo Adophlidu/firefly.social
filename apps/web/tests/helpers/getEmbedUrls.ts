@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { getEmbedUrls } from '@/helpers/getEmbedUrls.js';
+import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
 
 describe('getEmbedUrls', () => {
     test('should correctly parse a embed url', () => {

@@ -1,6 +1,6 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 
 export interface DmGif {
     id: string;

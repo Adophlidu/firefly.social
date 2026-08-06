@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { MessagesMenu } from '@/components/SideBar/MessagesMenu.js';
+import { MessagesMenu } from '#/components/SideBar/MessagesMenu.js';
 
 const { dmPanelState, useActiveDmIdentityMock, useDmCountersMock } = vi.hoisted(() => ({
     dmPanelState: { isOpen: false },

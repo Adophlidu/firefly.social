@@ -5,13 +5,13 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType } from 'react';
 
-import { MediaMessage } from '@/components/DirectMessages/MediaMessage.js';
-import { MessageCaption } from '@/components/DirectMessages/MessageCaption.js';
-import { MessageText } from '@/components/DirectMessages/MessageText.js';
-import { StickerMessage } from '@/components/DirectMessages/StickerMessage.js';
-import { TipMessage } from '@/components/DirectMessages/TipMessage.js';
-import type { DirectMessageItem } from '@/components/DirectMessages/types.js';
-import { openPreviewMediaModal } from '@/controllers/openPreviewMediaModal.js';
+import { MediaMessage } from '#/components/DirectMessages/MediaMessage.js';
+import { MessageCaption } from '#/components/DirectMessages/MessageCaption.js';
+import { MessageText } from '#/components/DirectMessages/MessageText.js';
+import { StickerMessage } from '#/components/DirectMessages/StickerMessage.js';
+import { TipMessage } from '#/components/DirectMessages/TipMessage.js';
+import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
+import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
 
 // Props a message content renderer receives. `item` is narrowed to the matching kind so each
 // renderer works with a concrete shape; `account` is the shared context the tip renderer needs.

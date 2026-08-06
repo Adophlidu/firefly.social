@@ -5,9 +5,9 @@ import { WalletSource } from '@dimensiondev/enums';
 import { AnimatePresence } from 'framer-motion';
 import { memo, type ReactNode } from 'react';
 
-import { WalletItem } from '@/app/[locale]/(settings)/components/WalletItem.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import type { FireflyWalletConnection } from '@/providers/types/Firefly.js';
+import { WalletItem } from '#/app/[locale]/(settings)/components/WalletItem.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import type { FireflyWalletConnection } from '#/providers/types/Firefly.js';
 
 interface WalletGroupProps {
     title: ReactNode;

@@ -2,9 +2,9 @@ import { FRAME_DEV_SERVER_URL, FRAME_SERVER_URL } from '@dimensiondev/constants/
 import { AttachmentType } from '@dimensiondev/enums';
 import { parseUrl, safeUnreachable } from '@dimensiondev/utils';
 
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { isSameOriginUrl } from '@/helpers/isSameOriginUrl.js';
-import { EmbedMediaType } from '@/providers/types/Firefly.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { isSameOriginUrl } from '#/helpers/isSameOriginUrl.js';
+import { EmbedMediaType } from '#/providers/types/Firefly.js';
 
 const frameDomains = [
     FRAME_SERVER_URL,

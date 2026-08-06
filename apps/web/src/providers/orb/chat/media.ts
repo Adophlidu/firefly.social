@@ -1,4 +1,4 @@
-import type { DmAttachmentDraft, MediaAttachment } from '@/providers/orb/chat/types.js';
+import type { DmAttachmentDraft, MediaAttachment } from '#/providers/orb/chat/types.js';
 
 export function createDmGifDraft(url: string, width?: number, height?: number): DmAttachmentDraft {
     return {

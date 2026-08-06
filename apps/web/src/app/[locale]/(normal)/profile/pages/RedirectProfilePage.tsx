@@ -4,12 +4,12 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute } from '@dimensiondev/enums';
 import { type ReactNode, useEffect } from 'react';
 
-import { redirect, RedirectType } from '@/esm/navigation.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { resolveFireflyIdentity } from '@/helpers/resolveFireflyProfileId.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useFireflyIdentityState } from '@/store/useFireflyIdentityStore.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
+import { redirect, RedirectType } from '#/esm/navigation.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useFireflyIdentityState } from '#/store/useFireflyIdentityStore.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
 
 export function RedirectProfilePage({ source }: { source: SocialSource }): ReactNode | never {
     const currentProfile = useCurrentProfile(source);

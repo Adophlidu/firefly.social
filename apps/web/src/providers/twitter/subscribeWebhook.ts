@@ -4,9 +4,9 @@ import { envs } from '@dimensiondev/envs/web';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { logger } from '@/libs/Logger.js';
-import { type SessionPayload, TwitterSessionPayload } from '@/providers/twitter/SessionPayload.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { logger } from '#/libs/Logger.js';
+import { type SessionPayload, TwitterSessionPayload } from '#/providers/twitter/SessionPayload.js';
 
 const WEBHOOK_ID = envs.internal.X_WEBHOOK_ID;
 const WEBHOOK_API_KEY = envs.internal.X_WEBHOOK_RECEIVER_API_KEY;

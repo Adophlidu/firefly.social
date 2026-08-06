@@ -1,7 +1,7 @@
 import { $isAutoLinkNode, type AutoLinkNode } from '@lexical/link';
 import { $getSelection, $isRangeSelection, type LexicalEditor, type RangeSelection } from 'lexical';
 
-import { MENTION_REGEX } from '@/constants/regexp.js';
+import { MENTION_REGEX } from '#/constants/regexp.js';
 
 interface QueryText {
     text: string;

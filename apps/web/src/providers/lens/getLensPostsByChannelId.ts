@@ -9,12 +9,12 @@ import { PageSize } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureCursor } from '@/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { filterFeedsV3, formatLensPostV3 } from '@/providers/lens/formatLensPost.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureCursor } from '#/providers/lens/ensureCursor.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function getLensPostsByChannelId(
     channelId: string,

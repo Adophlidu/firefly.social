@@ -2,12 +2,12 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NEYNAR_URL } from '@dimensiondev/constants/static';
 import urlcat from 'urlcat';
 
-import { fetchNeynarJson } from '@/helpers/fetchNeynarJson.js';
-import { resolveNeynarResponseData } from '@/helpers/resolveNeynarResponseData.js';
-import { formatChannelFromFirefly } from '@/providers/farcaster/formatFarcasterChannelFromFirefly.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import type { Channel as FireflyChannel } from '@/providers/types/Firefly.js';
-import type { Channel, Notification } from '@/providers/types/SocialMedia.js';
+import { fetchNeynarJson } from '#/helpers/fetchNeynarJson.js';
+import { resolveNeynarResponseData } from '#/helpers/resolveNeynarResponseData.js';
+import { formatChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import type { Channel as FireflyChannel } from '#/providers/types/Firefly.js';
+import type { Channel, Notification } from '#/providers/types/SocialMedia.js';
 
 export async function getChannelsByIds(ids: string[]): Promise<Channel[]> {
     if (!ids.length) return EMPTY_LIST;

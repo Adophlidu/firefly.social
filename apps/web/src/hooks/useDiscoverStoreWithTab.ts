@@ -2,8 +2,8 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
 import { useMemo } from 'react';
 
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useDiscoverStore } from '@/store/useDiscoverStore.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useDiscoverStore } from '#/store/useDiscoverStore.js';
 
 export function useDiscoverStoreWithTab(tab: HomeTab) {
     const { postTimelinePlatforms, setFilteredPlatform, resetFilteredPlatform } = useDiscoverStore();

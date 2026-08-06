@@ -8,24 +8,24 @@ import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { ProfileInList } from '@/components/Login/ProfileInList.js';
-import { Modal } from '@/components/Modal.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveConnectionPlatform } from '@/helpers/resolveConnectionPlatform.js';
-import { stopEvent } from '@/helpers/stopEvent.js';
-import { useFireflyAccountAvatar } from '@/hooks/useFireflyAccountAvatar.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { ProfileInList } from '#/components/Login/ProfileInList.js';
+import { Modal } from '#/components/Modal.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveConnectionPlatform } from '#/helpers/resolveConnectionPlatform.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
+import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type {
     DisconnectFireflyAccountModalProps,
     DisconnectFireflyAccountModalRefType,
-} from '@/modals/DisconnectFireflyAccountModal/refs.js';
-import { disconnectAccount } from '@/providers/firefly/endpoint/disconnectAccount.js';
-import { captureAccountDisconnectEvent } from '@/providers/telemetry/captureAccountEvent.js';
-import { removeAccountByProfileId } from '@/services/account.js';
+} from '#/modals/DisconnectFireflyAccountModal/refs.js';
+import { disconnectAccount } from '#/providers/firefly/endpoint/disconnectAccount.js';
+import { captureAccountDisconnectEvent } from '#/providers/telemetry/captureAccountEvent.js';
+import { removeAccountByProfileId } from '#/services/account.js';
 
 interface Props {
     ref: React.Ref<DisconnectFireflyAccountModalRefType>;

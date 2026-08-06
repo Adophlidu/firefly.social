@@ -10,17 +10,17 @@ import { compact, sum } from 'lodash-es';
 import { memo } from 'react';
 import type { Address } from 'viem';
 
-import { MuteAllByWallet } from '@/components/Actions/MuteAllProfile.js';
-import { MuteWalletButton } from '@/components/Actions/MuteWalletButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Tips } from '@/components/Tips/index.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useFireflyProfileByIdentity } from '@/hooks/useFireflyProfileByIdentity.js';
-import { useIsMyRelatedProfile } from '@/hooks/useIsMyRelatedProfile.js';
-import { useIsWalletMuted } from '@/hooks/useIsWalletMuted.js';
-import type { FireflyIdentity, WalletProfile } from '@/providers/types/Firefly.js';
+import { MuteAllByWallet } from '#/components/Actions/MuteAllProfile.js';
+import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Tips } from '#/components/Tips/index.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useFireflyProfileByIdentity } from '#/hooks/useFireflyProfileByIdentity.js';
+import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
+import { useIsWalletMuted } from '#/hooks/useIsWalletMuted.js';
+import type { FireflyIdentity, WalletProfile } from '#/providers/types/Firefly.js';
 
 interface MoreProps extends Omit<MenuProps<'div'>, 'className'> {
     profile: WalletProfile;

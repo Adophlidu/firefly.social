@@ -2,11 +2,11 @@ import { Source } from '@dimensiondev/enums';
 import { NotFoundError } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { mergePostDetailCache } from '@/helpers/mergePostDetailCache.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useAsyncStatus } from '@/hooks/useAsyncStatus.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 /**
  * Re-fetch the post with the user's session on the detail page so action

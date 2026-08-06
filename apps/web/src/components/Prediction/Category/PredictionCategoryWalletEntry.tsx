@@ -6,15 +6,15 @@ import { BigNumber } from 'bignumber.js';
 import { memo, type ReactNode, useCallback } from 'react';
 import type { Address } from 'viem';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { waitForAuthorization } from '@/helpers/waitForPrivyAuthorization.js';
-import { useOpenFireflyWallet } from '@/hooks/useOpenFireflyWallet.js';
-import { getPolymarketAccount } from '@/providers/firefly/prediction/getPolymarketAccount.js';
-import { getPolymarketWalletCash } from '@/providers/firefly/prediction/getPolymarketWalletCash.js';
-import { getPolymarketUserValue } from '@/providers/prediction/polymarket/getPolymarketUserValue.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
+import { getPolymarketAccount } from '#/providers/firefly/prediction/getPolymarketAccount.js';
+import { getPolymarketWalletCash } from '#/providers/firefly/prediction/getPolymarketWalletCash.js';
+import { getPolymarketUserValue } from '#/providers/prediction/polymarket/getPolymarketUserValue.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 const PREDICT_WALLET_PATH = '/bet';
 const PREDICT_DEPOSIT_PATH = '/bet/deposit';

@@ -16,8 +16,8 @@ import {
     useState,
 } from 'react';
 
-import { getNextHorizontalScrollLeft } from '@/helpers/prediction/category/getNextHorizontalScrollLeft.js';
-import { useThrottledCallback } from '@/hooks/useThrottledCallback.js';
+import { getNextHorizontalScrollLeft } from '#/helpers/prediction/category/getNextHorizontalScrollLeft.js';
+import { useThrottledCallback } from '#/hooks/useThrottledCallback.js';
 
 type Variant = 'default' | 'second' | 'solid' | 'subtle' | 'main';
 

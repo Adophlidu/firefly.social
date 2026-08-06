@@ -11,7 +11,7 @@ import {
     type Unsubscribe,
 } from 'firebase/messaging';
 
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 function createFirebaseApp() {
     const firebaseConfig: FirebaseOptions = {

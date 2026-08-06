@@ -1,8 +1,8 @@
 import { PostRuleUnsatisfiedReason } from '@lens-protocol/client';
 import { describe, expect, it } from 'vitest';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { resolvePostInteractionRestriction } from '@/providers/lens/formatLensPostStatsAndOperations.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { resolvePostInteractionRestriction } from '#/providers/lens/formatLensPostStatsAndOperations.js';
 
 type Outcome = Parameters<typeof resolvePostInteractionRestriction>[0];
 type FailedOutcome = Extract<Outcome, { __typename: 'PostOperationValidationFailed' }>;

@@ -7,16 +7,16 @@ import { compact, find, first, last } from 'lodash-es';
 import type { ApiV2Includes, TweetV2, TweetV2PaginableTimelineResult } from 'twitter-api-v2';
 import urlcat from 'urlcat';
 
-import { POLL_CHOICE_TYPE, POLL_STRATEGIES } from '@/constants/poll.js';
-import { TWEET_REGEX } from '@/constants/regexp.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { getEmbedUrls } from '@/helpers/getEmbedUrls.js';
-import { isSamePost } from '@/helpers/isSamePost.js';
-import { formatTwitterMedia } from '@/providers/twitter/formatTwitterMedia.js';
-import { convertTwitterAvatar, formatTwitterProfileStatus } from '@/providers/twitter/formatTwitterProfile.js';
-import { resolveTwitterRetweetStatus } from '@/providers/twitter/resolveTwitterRetweetStatus.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { POLL_CHOICE_TYPE, POLL_STRATEGIES } from '#/constants/poll.js';
+import { TWEET_REGEX } from '#/constants/regexp.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
+import { isSamePost } from '#/helpers/isSamePost.js';
+import { formatTwitterMedia } from '#/providers/twitter/formatTwitterMedia.js';
+import { convertTwitterAvatar, formatTwitterProfileStatus } from '#/providers/twitter/formatTwitterProfile.js';
+import { resolveTwitterRetweetStatus } from '#/providers/twitter/resolveTwitterRetweetStatus.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export function resolveTweetReplySettings(replySettings?: TweetV2['reply_settings']): RestrictionType[] {
     if (!replySettings) return [RestrictionType.Everyone];

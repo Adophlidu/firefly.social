@@ -13,16 +13,16 @@ import { useQueries } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { useState } from 'react';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/components/Link.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { formatPrice } from '@/helpers/formatPrice.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByFireflyProfile } from '@/helpers/getStampAvatarByProfileId.js';
-import { isMPCWallet, isPrivyMPCWallet } from '@/helpers/isMPCWallet.js';
-import { getUserTotalBalance } from '@/providers/debank/getUserTotalBalance.js';
-import { getUserSolanaTotalValue } from '@/providers/okx/getUserSolanaTotalValue.js';
-import type { FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/components/Link.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { formatPrice } from '#/helpers/formatPrice.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
+import { isMPCWallet, isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
+import { getUserTotalBalance } from '#/providers/debank/getUserTotalBalance.js';
+import { getUserSolanaTotalValue } from '#/providers/okx/getUserSolanaTotalValue.js';
+import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 interface Props {
     profiles?: FireflyProfile[];

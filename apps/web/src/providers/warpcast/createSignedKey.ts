@@ -2,8 +2,8 @@ import { WARPCAST_ROOT_URL_V2 } from '@dimensiondev/constants/static';
 import urlcat from 'urlcat';
 import type { Hex } from 'viem';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { SignedKeyRequestResponse } from '@/providers/types/Warpcast.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { SignedKeyRequestResponse } from '#/providers/types/Warpcast.js';
 
 export interface SignedKeyRequestBody {
     key: Hex;

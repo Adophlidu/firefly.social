@@ -1,20 +1,20 @@
 import { parseJson } from '@dimensiondev/utils';
 
-import { normalizeRecord } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { classifySport } from '@/helpers/prediction/sportClassify.js';
+import { normalizeRecord } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { classifySport } from '#/helpers/prediction/sportClassify.js';
 import {
     type PolymarketEvent,
     type PolymarketScore,
     PolymarketScoreType,
     type PolymarketTeam,
-} from '@/providers/prediction/polymarket/type.js';
+} from '#/providers/prediction/polymarket/type.js';
 import {
     type SportEventData,
     type SportLiveStreamInfo,
     type SportScore,
     SportScoreType,
     type SportTeam,
-} from '@/types/prediction.js';
+} from '#/types/prediction.js';
 
 const DEFAULT_HOME_COLOR = '#BB761B';
 const DEFAULT_AWAY_COLOR = '#87BFFF';

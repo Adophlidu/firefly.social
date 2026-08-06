@@ -2,11 +2,11 @@ import { ScrollListKey } from '@dimensiondev/enums';
 import { noop } from 'lodash-es';
 import { createContext, type Dispatch, type SetStateAction, useMemo, useState } from 'react';
 
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { VirtualList } from '@/components/VirtualList/VirtualList.js';
-import { VirtualListFooter } from '@/components/VirtualList/VirtualListFooter.js';
-import { RedPacketDetailItem } from '@/modals/RedPacketModal/RedPacketDetailItem.js';
-import type { RedPacketClaimedInfo, RedPacketSentInfo } from '@/providers/types/FireflyRedPacket.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { VirtualList } from '#/components/VirtualList/VirtualList.js';
+import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
+import { RedPacketDetailItem } from '#/modals/RedPacketModal/RedPacketDetailItem.js';
+import type { RedPacketClaimedInfo, RedPacketSentInfo } from '#/providers/types/FireflyRedPacket.js';
 
 export const HistoryActionContext = createContext<{
     actionLoading: boolean;

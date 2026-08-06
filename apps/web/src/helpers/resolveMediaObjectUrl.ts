@@ -3,9 +3,9 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { FileMimeType, MediaSource, Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import type { MediaObject, VideoMetadata } from '@/types/compose.js';
-import type { IGif } from '@/types/giphy.js';
-import type { TwitterMediaResponse } from '@/types/twitter.js';
+import type { MediaObject, VideoMetadata } from '#/types/compose.js';
+import type { IGif } from '#/types/giphy.js';
+import type { TwitterMediaResponse } from '#/types/twitter.js';
 
 export function createLocalMediaObject(file: File, isRpPayloadImage = false): MediaObject {
     return {

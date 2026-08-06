@@ -1,8 +1,8 @@
 import { MetadataAttributeType } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
-import type { MetadataAttribute } from '@/providers/lens/metadata/Base.js';
-import { createLensPostMetadata } from '@/providers/lens/postToLens.js';
+import type { MetadataAttribute } from '#/providers/lens/metadata/Base.js';
+import { createLensPostMetadata } from '#/providers/lens/postToLens.js';
 
 describe('createLensPostMetadata', () => {
     test('omits attributes/tags when none provided (no min(1) validation failure)', () => {

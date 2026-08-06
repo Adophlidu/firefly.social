@@ -6,14 +6,14 @@ import { useQueries } from '@tanstack/react-query';
 import { first, sortBy } from 'lodash-es';
 import { type HTMLProps, memo, useCallback, useMemo, useState } from 'react';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { AddressCard, AddressCardIndicator } from '@/components/EmbedCards/AddressCard.js';
-import { DomainCard, DomainCardIndicator } from '@/components/EmbedCards/DomainCard.js';
-import { extractEmbedResources, isAvailableAddress } from '@/components/EmbedCards/helpers.js';
-import { resolveOembedUrl } from '@/helpers/resolveOembedUrl.js';
-import { useEnsAddresses } from '@/hooks/useEnsAddress.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { AddressCard, AddressCardIndicator } from '#/components/EmbedCards/AddressCard.js';
+import { DomainCard, DomainCardIndicator } from '#/components/EmbedCards/DomainCard.js';
+import { extractEmbedResources, isAvailableAddress } from '#/components/EmbedCards/helpers.js';
+import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
+import { useEnsAddresses } from '#/hooks/useEnsAddress.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface EmbedEntry {
     type: 'address' | 'domain';

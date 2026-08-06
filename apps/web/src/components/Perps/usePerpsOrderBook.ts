@@ -9,7 +9,7 @@ import {
 import { usePerpsClient } from '@dimensiondev/perps-react';
 import { useEffect, useMemo, useState } from 'react';
 
-import { FastL2Book, type FastL2Frame } from '@/components/Perps/fastL2Book.js';
+import { FastL2Book, type FastL2Frame } from '#/components/Perps/fastL2Book.js';
 
 const FAST_L2_SNAPSHOT_TIMEOUT_MS = 3000;
 const FAST_L2_RETRY_DELAYS_MS = [0, 1000, 3000] as const;

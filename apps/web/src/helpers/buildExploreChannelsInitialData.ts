@@ -1,9 +1,9 @@
 import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import type { InfiniteData } from '@tanstack/react-query';
 
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import { compactChannelForPageTransfer } from '@/helpers/compactChannelForPageTransfer.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import { compactChannelForPageTransfer } from '#/helpers/compactChannelForPageTransfer.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export type ExploreChannelsInitialData = InfiniteData<Pageable<Channel, PageIndicator>, string>;
 

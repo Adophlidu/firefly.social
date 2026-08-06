@@ -6,19 +6,19 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Link } from '@/components/Link.js';
-import { BUTTON_COLORS } from '@/components/Prediction/PredictionActivityRate.js';
-import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
-import { PredictionEventImage } from '@/components/Prediction/PredictionEventImage.js';
-import { ActiveTag } from '@/components/Prediction/PredictionSeries/ActiveTag.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Link } from '#/components/Link.js';
+import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';
+import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
+import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
+import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import type {
     PredictionCryptoCellMultiBody,
     PredictionCryptoCellSingleBody,
     PredictionCryptoCellViewModel,
-} from '@/helpers/prediction/category/formatPolymarketCryptoCellForUI.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
+} from '#/helpers/prediction/category/formatPolymarketCryptoCellForUI.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
 
 interface Props {
     model: PredictionCryptoCellViewModel;

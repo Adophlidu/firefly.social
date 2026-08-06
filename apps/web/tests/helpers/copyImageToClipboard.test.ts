@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { copyImageToClipboard, supportsImageClipboard } from '@/helpers/copyImageToClipboard.js';
+import { copyImageToClipboard, supportsImageClipboard } from '#/helpers/copyImageToClipboard.js';
 
 describe('supportsImageClipboard', () => {
     afterEach(() => {

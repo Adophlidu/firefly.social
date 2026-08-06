@@ -8,19 +8,19 @@ import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 
-import { Editor } from '@/components/Compose/Editor.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { ExcludeReplyUserListModal } from '@/components/Posts/ExcludeReplyUserList.js';
-import { PostBody } from '@/components/Posts/PostBody.js';
-import { ProfileAvatar } from '@/components/ProfileAvatar.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useCurrentAvailableProfile } from '@/hooks/useCurrentProfile.js';
-import { useIsLarge } from '@/hooks/useMediaQuery.js';
-import type { Post, Profile } from '@/providers/types/SocialMedia.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { CompositePost } from '@/types/compose.js';
+import { Editor } from '#/components/Compose/Editor.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { ExcludeReplyUserListModal } from '#/components/Posts/ExcludeReplyUserList.js';
+import { PostBody } from '#/components/Posts/PostBody.js';
+import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useCurrentAvailableProfile } from '#/hooks/useCurrentProfile.js';
+import { useIsLarge } from '#/hooks/useMediaQuery.js';
+import type { Post, Profile } from '#/providers/types/SocialMedia.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { CompositePost } from '#/types/compose.js';
 
 interface ReplyProps {
     post: Post;

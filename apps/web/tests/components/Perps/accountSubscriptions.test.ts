@@ -10,8 +10,8 @@ import {
     perpsAccountQueryKeyPrefix,
     perpsAggregatedFillsQueryKey,
     perpsOpenOrdersQueryKeyPrefix,
-} from '@/components/Perps/perpsAccountSubscriptions.js';
-import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
+} from '#/components/Perps/perpsAccountSubscriptions.js';
+import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 
 const { allDexsClearinghouseState, openOrders, spotState, unsubscribe, usePerpsClient, usePerpsMarkets, userFills } =
     vi.hoisted(() => ({

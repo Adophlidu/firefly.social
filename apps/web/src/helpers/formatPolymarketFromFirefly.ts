@@ -1,4 +1,4 @@
-import type { BetsActivity, SportActivityData, SportActivityGameData } from '@/providers/types/Firefly.js';
+import type { BetsActivity, SportActivityData, SportActivityGameData } from '#/providers/types/Firefly.js';
 
 export interface FireflyPolymarketActivity extends Partial<
     Omit<BetsActivity, 'hasBookmarked' | 'isLiked' | 'likeCount'>

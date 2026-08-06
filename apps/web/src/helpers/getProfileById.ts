@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 
-import { memoizePromise } from '@/helpers/memoizePromise.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
+import { memoizePromise } from '#/helpers/memoizePromise.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 
 export const getProfileById = memoizePromise(
     async (source: SocialSource, id: string) => {

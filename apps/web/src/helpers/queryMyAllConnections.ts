@@ -1,4 +1,4 @@
-import { getAllConnectionsFormatted } from '@/providers/firefly/endpoint/getAllConnectionsFormatted.js';
+import { getAllConnectionsFormatted } from '#/providers/firefly/endpoint/getAllConnectionsFormatted.js';
 
 export const queryMyAllConnections = {
     queryKey: ['allConnections'],

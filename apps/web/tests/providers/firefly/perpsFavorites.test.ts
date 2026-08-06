@@ -4,7 +4,7 @@ import {
     createPerpsFavorite,
     getPerpsFavorites,
     removePerpsFavorite,
-} from '@/providers/firefly/perps/perpsFavorites.js';
+} from '#/providers/firefly/perps/perpsFavorites.js';
 
 const { fetchWithSession } = vi.hoisted(() => ({ fetchWithSession: vi.fn() }));
 

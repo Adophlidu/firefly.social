@@ -9,18 +9,18 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { Address } from 'viem';
 
-import { MuteWalletButton } from '@/components/Actions/MuteWalletButton.js';
-import { WatchWalletButton } from '@/components/Actions/WatchWalletButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Tips } from '@/components/Tips/index.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { useCurrentFireflyProfilesAll } from '@/hooks/useCurrentFireflyProfiles.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useIsMyRelatedProfile } from '@/hooks/useIsMyRelatedProfile.js';
-import { useIsWalletMuted } from '@/hooks/useIsWalletMuted.js';
+import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
+import { WatchWalletButton } from '#/components/Actions/WatchWalletButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Tips } from '#/components/Tips/index.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
+import { useIsWalletMuted } from '#/hooks/useIsWalletMuted.js';
 
 interface Props {
     address: Address;

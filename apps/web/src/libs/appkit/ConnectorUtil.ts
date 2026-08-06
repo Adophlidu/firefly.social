@@ -7,7 +7,7 @@ import {
     StorageUtil as CoreStorageUtil,
 } from '@reown/appkit-controllers';
 
-import { WalletUtil } from '@/libs/appkit/WalletUtil.js';
+import { WalletUtil } from '#/libs/appkit/WalletUtil.js';
 
 function isLowerCaseMatch(str1?: string, str2?: string) {
     return str1?.toLowerCase() === str2?.toLowerCase();

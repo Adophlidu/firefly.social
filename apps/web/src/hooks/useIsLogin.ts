@@ -2,8 +2,8 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
 
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useSocialDiscoverSourcesWithWhitelist } from '@/hooks/useSocialDiscoverSourcesWithWhitelist.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useSocialDiscoverSourcesWithWhitelist } from '#/hooks/useSocialDiscoverSourcesWithWhitelist.js';
 
 export function useIsLogin(source?: SocialSource) {
     const profilesAll = useCurrentProfilesAll();

@@ -2,10 +2,10 @@ import { SessionType } from '@dimensiondev/enums';
 import { fetchFollowStatus } from '@lens-protocol/client/actions';
 import { first } from 'lodash-es';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
 
 export async function isLensFollowedByMe(profileId: string): Promise<boolean> {
     const session = getSessionFromStorage(SessionType.Lens);

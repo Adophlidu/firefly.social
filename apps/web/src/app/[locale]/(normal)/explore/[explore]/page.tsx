@@ -3,11 +3,11 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { ProjectTrendingList } from '@/components/ProjectTrendingList.js';
-import { TrumpTruthSocialPosts } from '@/components/TrumpTruthSocial/TrumpTruthSocialPosts.js';
-import { notFound, redirect, RedirectType } from '@/esm/navigation/server.js';
-import { resolveExploreUrl } from '@/helpers/resolveExploreUrl.js';
-import { getEventSlugList } from '@/providers/firefly/prediction/getEventSlugList.js';
+import { ProjectTrendingList } from '#/components/ProjectTrendingList.js';
+import { TrumpTruthSocialPosts } from '#/components/TrumpTruthSocial/TrumpTruthSocialPosts.js';
+import { notFound, redirect, RedirectType } from '#/esm/navigation/server.js';
+import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
+import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
 
 export const revalidate = 60;
 

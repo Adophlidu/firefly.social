@@ -1,8 +1,8 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
 
-import { TokenContext } from '@/components/Token/TokenContext.js';
-import { getCoinTrending } from '@/providers/coingecko/getCoinTrending.js';
+import { TokenContext } from '#/components/Token/TokenContext.js';
+import { getCoinTrending } from '#/providers/coingecko/getCoinTrending.js';
 
 export function useCoinTrending(coinId: string | null | undefined) {
     const { initialTrending } = useContext(TokenContext);

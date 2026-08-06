@@ -6,9 +6,9 @@ import { BigNumber } from 'bignumber.js';
 import { type Address, parseUnits } from 'viem';
 import { estimateFeesPerGas } from 'wagmi/actions';
 
-import { getWagmiConfig } from '@/configs/wagmiConfigHolder.js';
-import { EthereumNetwork } from '@/providers/ethereum/Network.js';
-import type { GetDefaultGasOptions } from '@/providers/types/Transfer.js';
+import { getWagmiConfig } from '#/configs/wagmiConfigHolder.js';
+import { EthereumNetwork } from '#/providers/ethereum/Network.js';
+import type { GetDefaultGasOptions } from '#/providers/types/Transfer.js';
 
 async function estimateGasForErc20Token(
     to: string,

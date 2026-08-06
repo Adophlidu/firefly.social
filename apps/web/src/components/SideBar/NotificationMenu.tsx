@@ -1,6 +1,6 @@
 'use client';
 
-import '@/styles/notification.css';
+import '#/styles/notification.css';
 
 import NotificationSelectedIcon from '@dimensiondev/assets/notification.selected.svg';
 import NotificationIcon from '@dimensiondev/assets/notification.svg';
@@ -11,12 +11,12 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { resolveNotificationUrl } from '@/helpers/resolveNotificationUrl.js';
-import { useNewestNotification } from '@/hooks/useNewestNotification.js';
-import { captureNotificationMenuClick } from '@/providers/telemetry/captureNotificationEvent.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
+import { useNewestNotification } from '#/hooks/useNewestNotification.js';
+import { captureNotificationMenuClick } from '#/providers/telemetry/captureNotificationEvent.js';
 
 interface NotificationMenuProps {
     isSelected: boolean;

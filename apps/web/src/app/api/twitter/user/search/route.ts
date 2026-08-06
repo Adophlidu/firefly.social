@@ -3,14 +3,14 @@ import type { NextRequest } from 'next/server.js';
 import type { UserV2TimelineResult } from 'twitter-api-v2';
 import urlcat from 'urlcat';
 
-import { TWITTER_USER_OPTIONS } from '@/constants/twitter.js';
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { createTwitterClientV2 } from '@/providers/twitter/createTwitterClientV2.js';
-import { resolveTwitterPaginationToken } from '@/providers/twitter/resolveTwitterPaginationToken.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
-import { SearchPageable } from '@/schemas/Pageable.js';
+import { TWITTER_USER_OPTIONS } from '#/constants/twitter.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';
+import { resolveTwitterPaginationToken } from '#/providers/twitter/resolveTwitterPaginationToken.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
+import { SearchPageable } from '#/schemas/Pageable.js';
 
 export const GET = compose(
     withTwitterRequestErrorHandler,

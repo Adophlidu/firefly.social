@@ -7,26 +7,26 @@ import { memo, useCallback, useMemo } from 'react';
 import { Customized, Line, LineChart, ResponsiveContainer, Tooltip, type TooltipProps, XAxis, YAxis } from 'recharts';
 import urlcat from 'urlcat';
 
-import { Loading } from '@/components/Loading.js';
+import { Loading } from '#/components/Loading.js';
 import {
     CRYPTO_PRICE_CHART_LABEL_INSET,
     CRYPTO_PRICE_CHART_MARGIN,
     getCryptoPricePlotHeight,
-} from '@/components/Prediction/AssetPriceChart/chartLayout.js';
-import { CryptoPriceTargetOverlay } from '@/components/Prediction/AssetPriceChart/CryptoPriceTargetOverlay.js';
-import { CryptoIcon } from '@/components/Prediction/PredictionSeries/CryptoIconButton.js';
-import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '@/constants/bets.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { resolveBinanceCrypto } from '@/providers/firefly/prediction/resolveCrypto.js';
-import { resolveCryptoPriceVariant } from '@/providers/firefly/prediction/resolveCryptoPriceVariant.js';
-import { computeCryptoPriceYTicks } from '@/providers/prediction/computeCryptoPriceYTicks.js';
-import { formatCryptoPrice } from '@/providers/prediction/formatCryptoPrice.js';
-import type { CryptoPriceHistory } from '@/providers/prediction/polymarket/type.js';
-import { resolveCryptoColor } from '@/providers/prediction/resolveCryptoColor.js';
-import type { PredictionRecurrence } from '@/types/prediction.js';
-import type { ResponseJson } from '@/types/utility.js';
+} from '#/components/Prediction/AssetPriceChart/chartLayout.js';
+import { CryptoPriceTargetOverlay } from '#/components/Prediction/AssetPriceChart/CryptoPriceTargetOverlay.js';
+import { CryptoIcon } from '#/components/Prediction/PredictionSeries/CryptoIconButton.js';
+import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { resolveBinanceCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
+import { resolveCryptoPriceVariant } from '#/providers/firefly/prediction/resolveCryptoPriceVariant.js';
+import { computeCryptoPriceYTicks } from '#/providers/prediction/computeCryptoPriceYTicks.js';
+import { formatCryptoPrice } from '#/providers/prediction/formatCryptoPrice.js';
+import type { CryptoPriceHistory } from '#/providers/prediction/polymarket/type.js';
+import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
+import type { PredictionRecurrence } from '#/types/prediction.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 interface HistoryPriceChartProps {
     crypto: PredictionCrypto;

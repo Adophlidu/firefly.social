@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isStaleStreamEndPlaylist, isStaleStreamEndSegmentUrl } from '@/helpers/prediction/isStaleStreamEndPlaylist.js';
+import { isStaleStreamEndPlaylist, isStaleStreamEndSegmentUrl } from '#/helpers/prediction/isStaleStreamEndPlaylist.js';
 
 const STALE_PLAYLIST = `#EXTM3U
 #EXT-X-VERSION:6

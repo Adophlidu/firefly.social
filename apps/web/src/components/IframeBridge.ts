@@ -13,32 +13,32 @@ import { memo, useEffect } from 'react';
 import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
-import { FIREFLY_WALLET_IFRAME_ID } from '@/constants/fireflyWallet.js';
-import { FIREFLY_MENTION } from '@/constants/mentions.js';
-import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.js';
-import { openDownloadMobileAppModal } from '@/controllers/openDownloadMobileAppModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { confettiWithRealistic } from '@/helpers/confetti.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
+import { FIREFLY_MENTION } from '#/constants/mentions.js';
+import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
+import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { confettiWithRealistic } from '#/helpers/confetti.js';
 import {
     enqueueErrorMessage,
     enqueueInfoMessage,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { fetchImageAsMediaObject } from '@/helpers/fetchImageAsMediaObject.js';
-import { getProfileState } from '@/helpers/getProfileState.js';
-import type { PolymarketShareImageParams } from '@/helpers/polymarketShareImage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useWalletTelemetrySubscriber } from '@/hooks/useWalletTelemetrySubscriber.js';
-import { logger } from '@/libs/Logger.js';
-import { mergeMetrics } from '@/services/metrics.js';
-import { verifyAndGetPassword } from '@/services/verifyAndGetPassword.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import type { Chars } from '@/types/chars.js';
+} from '#/helpers/enqueueMessage.js';
+import { fetchImageAsMediaObject } from '#/helpers/fetchImageAsMediaObject.js';
+import { getProfileState } from '#/helpers/getProfileState.js';
+import type { PolymarketShareImageParams } from '#/helpers/polymarketShareImage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useWalletTelemetrySubscriber } from '#/hooks/useWalletTelemetrySubscriber.js';
+import { logger } from '#/libs/Logger.js';
+import { mergeMetrics } from '#/services/metrics.js';
+import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import type { Chars } from '#/types/chars.js';
 
 interface FollowAccountsData {
     accounts: Array<{ source: SocialSource; handle: string; profileId: string }>;
@@ -268,7 +268,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             useFireflyWalletStore.getState().setIsAuthorized(true);
             // This notification is retried by the iframe, so the bridge response should not wait
             // on connector recovery work that can be slower than the message round trip.
-            void import('@/helpers/reconnectPrivyWallet.js')
+            void import('#/helpers/reconnectPrivyWallet.js')
                 .then(({ reconnectPrivyWallet }) => reconnectPrivyWallet())
                 .catch((error) => logger.error('[iframe bridge] failed to reconnect the privy wallet:', error));
         },
@@ -338,7 +338,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
             if (bridgeParams.type === 'position' && bridgeParams.eventSlug && !bridgeParams.sport) {
                 try {
                     const { resolveShareSportInfo } =
-                        await import('@/components/Prediction/getPolymarketSharePayload.js');
+                        await import('#/components/Prediction/getPolymarketSharePayload.js');
                     const sport = await resolveShareSportInfo({
                         eventSlug: bridgeParams.eventSlug,
                         outcomeIndex: undefined,
@@ -351,7 +351,7 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                 }
             }
 
-            const { createPolymarketShareImage } = await import('@/services/polymarketShareImage/index.js');
+            const { createPolymarketShareImage } = await import('#/services/polymarketShareImage/index.js');
             const blob = await createPolymarketShareImage(shareParams);
             return { dataUrl: await blobToDataUrl(blob) };
         },

@@ -7,15 +7,15 @@ import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { OrbCommentCell } from '@/components/Posts/OrbCommentCell.js';
-import { OrbReplies } from '@/components/Posts/OrbReplies.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { openOrbCommentCompose } from '@/controllers/openOrbCommentCompose.js';
-import { useOrbReplyPosition } from '@/hooks/prediction/useOrbReplyPosition.js';
-import { getLensPostsByLpt1Item } from '@/providers/lens/getLensPostsByLpt1Item.js';
-import type { SportTeam } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
+import { OrbReplies } from '#/components/Posts/OrbReplies.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { openOrbCommentCompose } from '#/controllers/openOrbCommentCompose.js';
+import { useOrbReplyPosition } from '#/hooks/prediction/useOrbReplyPosition.js';
+import { getLensPostsByLpt1Item } from '#/providers/lens/getLensPostsByLpt1Item.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 interface PredictionEventCommentsProps {
     eventSlug: string;

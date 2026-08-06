@@ -6,7 +6,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { captureTypeFilterClickEvent } from '@/providers/telemetry/captureFilterTabEvent.js';
+import { captureTypeFilterClickEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
 
 export interface TypeFilterOption<T extends string> {
     value: T;

@@ -1,10 +1,10 @@
-import '@/styles/limo.css';
-import '@/styles/paragraph.css';
+import '#/styles/limo.css';
+import '#/styles/paragraph.css';
 
-import { ArticleDetailContent } from '@/components/Article/ArticleDetailContent.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { getArticleCoverUrl } from '@/providers/firefly/metadata/getArticleCoverUrl.js';
-import { getArticleDetailPageData } from '@/providers/firefly/metadata/getArticleDetailPageData.js';
+import { ArticleDetailContent } from '#/components/Article/ArticleDetailContent.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { getArticleCoverUrl } from '#/providers/firefly/metadata/getArticleCoverUrl.js';
+import { getArticleDetailPageData } from '#/providers/firefly/metadata/getArticleDetailPageData.js';
 
 interface Props {
     id: string;

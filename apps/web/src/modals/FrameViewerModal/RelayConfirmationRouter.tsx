@@ -7,12 +7,12 @@ import {
 } from '@tanstack/react-router';
 import { memo, useMemo } from 'react';
 
-import { AuthWalletSignIn } from '@/modals/FrameViewerModal/AuthWalletSignIn.js';
+import { AuthWalletSignIn } from '#/modals/FrameViewerModal/AuthWalletSignIn.js';
 import type {
     RelayConfirmationPopoverCloseProps,
     RelayConfirmationPopoverOpenProps,
-} from '@/modals/FrameViewerModal/RelayConfirmationPopover.js';
-import { RelayServiceSignIn } from '@/modals/FrameViewerModal/RelayServiceSignIn.js';
+} from '#/modals/FrameViewerModal/RelayConfirmationPopover.js';
+import { RelayServiceSignIn } from '#/modals/FrameViewerModal/RelayServiceSignIn.js';
 
 const rootRoute = createRootRoute();
 

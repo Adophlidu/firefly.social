@@ -9,14 +9,14 @@ import {
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { formatSnapshotActivityFromFirefly } from '@/helpers/formatSnapshotFromFirefly.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { getProposals } from '@/providers/snapshot/getProposals.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
-import type { BookmarkResponse, FireflySnapshotActivity } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatSnapshotActivityFromFirefly } from '#/helpers/formatSnapshotFromFirefly.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { getProposals } from '#/providers/snapshot/getProposals.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
+import type { BookmarkResponse, FireflySnapshotActivity } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getSnapshotBookmarks(
     indicator?: PageIndicator,

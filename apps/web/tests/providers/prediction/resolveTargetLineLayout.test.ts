@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTargetLineLayout, TARGET_BADGE_HALF_HEIGHT } from '@/providers/prediction/resolveTargetLineLayout.js';
+import { resolveTargetLineLayout, TARGET_BADGE_HALF_HEIGHT } from '#/providers/prediction/resolveTargetLineLayout.js';
 
 const plotTop = 8;
 const plotHeight = 200;

@@ -2,8 +2,8 @@ import { ArticlePlatform, SourceInURL } from '@dimensiondev/enums';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import urlcat from 'urlcat';
 
-import { MATTERS_SITE_URL } from '@/constants/matters.js';
-import type { Article } from '@/providers/types/Article.js';
+import { MATTERS_SITE_URL } from '#/constants/matters.js';
+import type { Article } from '#/providers/types/Article.js';
 
 export function getArticleAuthorUrl(article: Article): string {
     const isMattersArticle = article.platform === ArticlePlatform.Matters;

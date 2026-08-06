@@ -8,14 +8,14 @@ import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Link } from '@/components/Link.js';
-import { PenaltyShootoutDots } from '@/components/Prediction/Sport/PenaltyShootoutDots.js';
-import { SportTennisScoreValue } from '@/components/Prediction/Sport/SportTennisScoreValue.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
-import { formatPriceCents } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Link } from '#/components/Link.js';
+import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShootoutDots.js';
+import { SportTennisScoreValue } from '#/components/Prediction/Sport/SportTennisScoreValue.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { formatPriceCents } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import {
     abbreviateOutcomeLabel,
     compareScorePair,
@@ -24,17 +24,17 @@ import {
     getTennisSetKey,
     getTieBreakValue,
     matchesTeamLabel,
-} from '@/helpers/prediction/sportScoreUtils.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+} from '#/helpers/prediction/sportScoreUtils.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type {
     BetsActivity,
     PolymarketMarketData,
     SportActivityGameData,
     SportActivityScore,
     SportActivityTeam,
-} from '@/providers/types/Firefly.js';
-import type { PenaltyKickOutcome } from '@/types/prediction.js';
+} from '#/providers/types/Firefly.js';
+import type { PenaltyKickOutcome } from '#/types/prediction.js';
 
 const HOME_FALLBACK_COLOR = '#3DC233';
 const AWAY_FALLBACK_COLOR = '#FF3545';

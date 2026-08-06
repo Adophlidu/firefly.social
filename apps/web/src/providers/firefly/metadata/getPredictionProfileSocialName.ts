@@ -3,8 +3,8 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
-import { extractFallbackInfo } from '@/components/Prediction/extractFallbackInfo.js';
-import { getWalletProfileInfoList } from '@/providers/firefly/prediction/getWalletProfileInfoList.js';
+import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
+import { getWalletProfileInfoList } from '#/providers/firefly/prediction/getWalletProfileInfoList.js';
 
 export async function getPredictionProfileSocialName(address: string, platform: PredictionPlatform) {
     return runInSafeAsync(async () => {

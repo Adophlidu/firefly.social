@@ -4,9 +4,9 @@ import type { SignInOptions } from '@farcaster/miniapp-host';
 import { type Address, checksumAddress, toHex } from 'viem';
 import { optimism } from 'viem/chains';
 
-import { signMessageWithCustodyWallet } from '@/providers/firefly/farcaster-account/signMessageWithCustodyWallet.js';
-import { custodyOf } from '@/providers/warpcast/custodyOf.js';
-import type { FrameV2 } from '@/types/frame.js';
+import { signMessageWithCustodyWallet } from '#/providers/firefly/farcaster-account/signMessageWithCustodyWallet.js';
+import { custodyOf } from '#/providers/warpcast/custodyOf.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 export async function createSiwfMessage(url: string, address: string, fid: string, nonce: string) {
     const u = parseUrl(url);

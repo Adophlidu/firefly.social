@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
     resolveOutcomeFromUiEvent,
     resolvePastEventOutcome,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
-import type { PastOutcome } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/toSeriesEventForPills.js';
+import type { PastOutcome } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 function makeEvent(overrides: {
     slug: string;

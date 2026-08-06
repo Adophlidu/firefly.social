@@ -1,7 +1,7 @@
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import type { ConnectorController } from '@reown/appkit-controllers';
 
-import type { WalletEventParameters } from '@/providers/types/Telemetry.js';
+import type { WalletEventParameters } from '#/providers/types/Telemetry.js';
 
 // @reown/appkit-controllers is loaded lazily so it stays out of the static import
 // graph of the ubiquitous profile/telemetry UI that reaches this helper — keeping

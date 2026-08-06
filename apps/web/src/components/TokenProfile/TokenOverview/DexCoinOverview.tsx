@@ -8,20 +8,20 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { Loading } from '@/components/Loading.js';
-import { ClubLink } from '@/components/TokenProfile/CommunityLink.js';
-import { InfoCard } from '@/components/TokenProfile/TokenOverview/InfoCard.js';
-import { InfoRow } from '@/components/TokenProfile/TokenOverview/InfoRow.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { Link as OriginalLink } from '@/esm/Link.js';
-import { formatAge } from '@/helpers/formatAge.js';
-import { formatMarketCap } from '@/helpers/formatMarketCap.js';
-import { formatDate } from '@/helpers/formatTimestamp.js';
-import { resolveAddressLink } from '@/helpers/resolveExplorer.js';
-import { getDexCoinDetail } from '@/providers/firefly/endpoint/getDexCoinDetail.js';
-import type { ClubUrl } from '@/providers/types/Trending.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { Loading } from '#/components/Loading.js';
+import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
+import { InfoCard } from '#/components/TokenProfile/TokenOverview/InfoCard.js';
+import { InfoRow } from '#/components/TokenProfile/TokenOverview/InfoRow.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { Link as OriginalLink } from '#/esm/Link.js';
+import { formatAge } from '#/helpers/formatAge.js';
+import { formatMarketCap } from '#/helpers/formatMarketCap.js';
+import { formatDate } from '#/helpers/formatTimestamp.js';
+import { resolveAddressLink } from '#/helpers/resolveExplorer.js';
+import { getDexCoinDetail } from '#/providers/firefly/endpoint/getDexCoinDetail.js';
+import type { ClubUrl } from '#/providers/types/Trending.js';
 
 interface DexCoinOverviewProps extends HTMLProps<HTMLDivElement> {
     chainId: number;

@@ -1,9 +1,9 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Article } from '@/providers/types/Article.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Article } from '#/providers/types/Article.js';
+import { settings } from '#/settings/index.js';
 
 export async function reportArticle(article: Article) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/report/post/create');

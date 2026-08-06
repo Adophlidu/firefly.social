@@ -3,12 +3,12 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { isSocialSourceInUrl } from '@/helpers/isSource.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import { createProfileMetadataFromProfile } from '@/providers/firefly/metadata/createProfileMetadataFromProfile.js';
-import { getSocialProfileByHandlePageData } from '@/providers/firefly/metadata/getSocialProfilePageData.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isSocialSourceInUrl } from '#/helpers/isSource.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import { createProfileMetadataFromProfile } from '#/providers/firefly/metadata/createProfileMetadataFromProfile.js';
+import { getSocialProfileByHandlePageData } from '#/providers/firefly/metadata/getSocialProfilePageData.js';
 
 export async function getSocialProfilePageMetadata(
     source: ProfilePageSourceInURL,

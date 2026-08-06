@@ -1,7 +1,7 @@
 import { NOT_DEPEND_SECRET } from '@dimensiondev/constants/static';
 
-import { FarcasterPatchSignerError } from '@/constants/error.js';
-import { FAKE_SIGNER_REQUEST_TOKEN, type FarcasterSession } from '@/providers/farcaster/Session.js';
+import { FarcasterPatchSignerError } from '#/constants/error.js';
+import { FAKE_SIGNER_REQUEST_TOKEN, type FarcasterSession } from '#/providers/farcaster/Session.js';
 
 export function patchFarcasterSessionRequired(session: FarcasterSession, fid: number, token: string | undefined) {
     if (session.profileId === NOT_DEPEND_SECRET) {

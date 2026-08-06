@@ -2,8 +2,8 @@ import { SessionType } from '@dimensiondev/enums';
 import { NotAllowedError } from '@dimensiondev/utils';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 
-import { BaseSession } from '@/providers/base/Session.js';
-import type { Session } from '@/providers/types/Session.js';
+import { BaseSession } from '#/providers/base/Session.js';
+import type { Session } from '#/providers/types/Session.js';
 
 /** Session for the Firefly Social Account (backend-managed Lens account) — see CONTEXT.md. */
 export class FireflyLensSession extends BaseSession implements Session {

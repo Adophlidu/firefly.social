@@ -4,7 +4,7 @@ import ComeBackIcon from '@dimensiondev/assets/comeback.svg';
 import { classNames } from '@dimensiondev/utils';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { useComeBack } from '@/hooks/useComeback.js';
+import { useComeBack } from '#/hooks/useComeback.js';
 
 export function Title({ title, className, children }: Omit<HTMLProps<'div'>, 'title'> & { title?: ReactNode | null }) {
     const comeback = useComeBack();

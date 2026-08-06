@@ -1,8 +1,8 @@
 import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import type { InfiniteData } from '@tanstack/react-query';
 
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import type { ActivityListItem } from '@/providers/types/Firefly.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import type { ActivityListItem } from '#/providers/types/Firefly.js';
 
 export type ActivityListInitialData = InfiniteData<Pageable<ActivityListItem, PageIndicator>, string>;
 

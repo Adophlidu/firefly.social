@@ -12,10 +12,10 @@ import {
 import { compact } from 'lodash-es';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { walletConnectIcon, walletConnectId } from '@/constants/reown.js';
-import { networkTypeToChainNamespace } from '@/helpers/networkTypeToChainNamespace.js';
-import { usePrivyAddresses } from '@/hooks/usePrivyAddresses.js';
-import type { ChainNamespace } from '@/types/utility.js';
+import { walletConnectIcon, walletConnectId } from '#/constants/reown.js';
+import { networkTypeToChainNamespace } from '#/helpers/networkTypeToChainNamespace.js';
+import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 export interface AppKitAccount {
     address: string;

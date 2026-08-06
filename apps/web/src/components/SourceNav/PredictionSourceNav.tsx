@@ -8,14 +8,14 @@ import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useLayoutEffect, useMemo, useRef } from 'react';
 
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { Link } from '@/esm/Link.js';
-import { useParams } from '@/esm/navigation.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { getEventSlugListForWeb } from '@/providers/firefly/prediction/getEventSlugList.js';
-import { captureExplorePredictionsCategoryClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { Link } from '#/esm/Link.js';
+import { useParams } from '#/esm/navigation.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { getEventSlugListForWeb } from '#/providers/firefly/prediction/getEventSlugList.js';
+import { captureExplorePredictionsCategoryClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     className?: string;

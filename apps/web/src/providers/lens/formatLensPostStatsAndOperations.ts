@@ -3,9 +3,9 @@ import { Source } from '@dimensiondev/enums';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import type { LoggedInPostOperations, PostAction, PostStats } from '@lens-protocol/client';
 
-import { ORB_POLL_CONTRACT } from '@/constants/poll.js';
-import { resolveClubGateAddress } from '@/providers/lens/resolveClubGateAddress.js';
-import type { Post, PostInteractionRestriction } from '@/providers/types/SocialMedia.js';
+import { ORB_POLL_CONTRACT } from '#/constants/poll.js';
+import { resolveClubGateAddress } from '#/providers/lens/resolveClubGateAddress.js';
+import type { Post, PostInteractionRestriction } from '#/providers/types/SocialMedia.js';
 
 type PostOperationOutcome = LoggedInPostOperations['canComment'];
 

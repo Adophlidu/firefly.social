@@ -10,8 +10,8 @@ import { rightShift } from '@dimensiondev/web3/numbers';
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import { toHex } from 'viem';
 
-import type { TokenAsset } from '@/providers/types/Firefly.js';
-import type { Token } from '@/providers/types/Transfer.js';
+import type { TokenAsset } from '#/providers/types/Firefly.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 export function formatTokenFromFireflyTokenAsset(token: TokenAsset): Token {
     const chainId = Number(token.chainIndex);

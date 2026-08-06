@@ -1,4 +1,4 @@
-import { EMAIL_REGEX } from '@/constants/regexp.js';
+import { EMAIL_REGEX } from '#/constants/regexp.js';
 
 export function formatEmail(email: string): string {
     if (!EMAIL_REGEX.test(email)) return email;

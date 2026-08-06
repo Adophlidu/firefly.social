@@ -14,23 +14,23 @@ import urlcat from 'urlcat';
 import { lens, polygon } from 'viem/chains';
 import { useChainId, useSwitchChain } from 'wagmi';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { openAndWaitForCloseRedPacketModal } from '@/controllers/openRedPacketModal.js';
-import { fetchImageAsPNG } from '@/helpers/fetchImageAsPNG.js';
-import { getCompositePost } from '@/helpers/getCompositePost.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { createLocalMediaObject } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { addSharerParam } from '@/helpers/sharerUrl.js';
-import { useWalletAccountAll } from '@/hooks/useAccountByNetwork.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useCurrentFireflyAccountUID } from '@/hooks/useCurrentFireflyAccountUID.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useSetEditorContent } from '@/hooks/useSetEditorContent.js';
-import { captureRedPacketClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { Chars } from '@/types/chars.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { openAndWaitForCloseRedPacketModal } from '#/controllers/openRedPacketModal.js';
+import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
+import { getCompositePost } from '#/helpers/getCompositePost.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { addSharerParam } from '#/helpers/sharerUrl.js';
+import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
+import { captureRedPacketClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { Chars } from '#/types/chars.js';
 
 interface RedPacketActionProps extends ClickableButtonProps {}
 

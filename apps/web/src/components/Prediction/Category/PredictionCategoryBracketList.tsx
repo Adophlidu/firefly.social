@@ -6,20 +6,20 @@ import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { FootballLoading } from '@/components/FootballLoading.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { PredictionBracketChampionCard } from '@/components/Prediction/Category/Bracket/PredictionBracketChampionCard.js';
-import { PredictionBracketMatchCard } from '@/components/Prediction/Category/Bracket/PredictionBracketMatchCard.js';
-import { PredictionBracketRoundTabs } from '@/components/Prediction/Category/Bracket/PredictionBracketRoundTabs.js';
-import { resolveRoundWindow, ROUND_SEQUENCE } from '@/helpers/prediction/category/bracket/bracketView.js';
-import { buildConnectorPath } from '@/helpers/prediction/category/bracket/connectorPath.js';
-import { inferBracketWinners } from '@/helpers/prediction/category/bracket/inferBracketWinners.js';
+import { FootballLoading } from '#/components/FootballLoading.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { PredictionBracketChampionCard } from '#/components/Prediction/Category/Bracket/PredictionBracketChampionCard.js';
+import { PredictionBracketMatchCard } from '#/components/Prediction/Category/Bracket/PredictionBracketMatchCard.js';
+import { PredictionBracketRoundTabs } from '#/components/Prediction/Category/Bracket/PredictionBracketRoundTabs.js';
+import { resolveRoundWindow, ROUND_SEQUENCE } from '#/helpers/prediction/category/bracket/bracketView.js';
+import { buildConnectorPath } from '#/helpers/prediction/category/bracket/connectorPath.js';
+import { inferBracketWinners } from '#/helpers/prediction/category/bracket/inferBracketWinners.js';
 import type {
     BracketColumnId,
     FifaBracketMatch,
     FifaBracketRoundId,
-} from '@/helpers/prediction/category/bracket/types.js';
-import { getWorldCupBracket } from '@/providers/firefly/prediction/getWorldCupBracket.js';
+} from '#/helpers/prediction/category/bracket/types.js';
+import { getWorldCupBracket } from '#/providers/firefly/prediction/getWorldCupBracket.js';
 
 const COLUMN_GAP = 24; // matches gap-6 between columns
 const CONNECTOR_RADIUS = 8; // soft bracket roundover; auto-clamped per connector

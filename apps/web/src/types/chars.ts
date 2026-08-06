@@ -1,7 +1,7 @@
 import type { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import type { CharTag, SocialSource } from '@dimensiondev/enums';
 
-import type { Profile } from '@/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/Firefly.js';
 
 interface Segment {
     // tag is used to identify the type of content

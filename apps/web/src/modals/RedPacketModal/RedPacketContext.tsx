@@ -20,18 +20,18 @@ import {
 import { mainnet } from 'viem/chains';
 import { switchChain } from 'wagmi/actions';
 
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { ChainConfigMismatchError } from '@/constants/error.js';
-import { RED_PACKET_DEFAULT_SHARES } from '@/constants/rp.js';
-import { getNativeToken } from '@/helpers/getNativeToken.js';
-import { useWalletAccountAll } from '@/hooks/useAccountByNetwork.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useProfileStoreAll } from '@/hooks/useProfileStore.js';
-import { useRedPacketThemes } from '@/hooks/useRedPacketThemes.js';
-import type { RequirementType, ThemeGroupSettings } from '@/providers/types/FireflyRedPacket.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { ChainConfigMismatchError } from '#/constants/error.js';
+import { RED_PACKET_DEFAULT_SHARES } from '#/constants/rp.js';
+import { getNativeToken } from '#/helpers/getNativeToken.js';
+import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
+import { useRedPacketThemes } from '#/hooks/useRedPacketThemes.js';
+import type { RequirementType, ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export const redPacketRandomTabs = [
     {

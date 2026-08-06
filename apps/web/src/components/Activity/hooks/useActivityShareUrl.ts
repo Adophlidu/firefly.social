@@ -3,8 +3,8 @@ import { PageRoute, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import urlcat from 'urlcat';
 
-import { useActivityCurrentAccountHandle } from '@/components/Activity/hooks/useActivityCurrentAccountHandle.js';
-import { resolveActivityShareUrl } from '@/helpers/resolveActivityUrl.js';
+import { useActivityCurrentAccountHandle } from '#/components/Activity/hooks/useActivityCurrentAccountHandle.js';
+import { resolveActivityShareUrl } from '#/helpers/resolveActivityUrl.js';
 
 const ACTIVITY_SHARE_URL_MAP: Record<string, SocialSource> = {
     hlbl: Source.Twitter,

@@ -3,7 +3,7 @@ import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import z from 'zod';
 
-import { type Profile, ProfileStatus } from '@/providers/types/SocialMedia.js';
+import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 export const ProfileSchema = z.custom<Profile>(
     (data) => {

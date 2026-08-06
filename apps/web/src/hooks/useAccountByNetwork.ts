@@ -8,9 +8,9 @@ import { first } from 'lodash-es';
 import { useMemo } from 'react';
 import { useConnection } from 'wagmi';
 
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { useAppKitSolanaStore } from '@/store/useAppKitSolanaStore.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { useAppKitSolanaStore } from '#/store/useAppKitSolanaStore.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 enum SolanaNetworkType {
     Appkit = 'appkit',

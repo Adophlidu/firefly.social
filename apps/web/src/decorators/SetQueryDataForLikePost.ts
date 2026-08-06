@@ -1,9 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 
-import { patchNotificationQueryDataOnPost } from '@/helpers/patchNotificationQueryData.js';
-import { patchPostQueryData } from '@/helpers/patchPostQueryData.js';
-import type { Post, Provider } from '@/providers/types/SocialMedia.js';
-import type { ClassType } from '@/types/utility.js';
+import { patchNotificationQueryDataOnPost } from '#/helpers/patchNotificationQueryData.js';
+import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
+import type { Post, Provider } from '#/providers/types/SocialMedia.js';
+import type { ClassType } from '#/types/utility.js';
 
 function patchPostStats(stats: Post['stats'], status: boolean) {
     return {

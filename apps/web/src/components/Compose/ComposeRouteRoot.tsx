@@ -6,16 +6,16 @@ import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { isEqual } from 'lodash-es';
 import { useEffect } from 'react';
 
-import { ComposeSend } from '@/components/Compose/ComposeSend.js';
-import { DraftButton } from '@/components/IconButton.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { isEmptyPost } from '@/helpers/isEmptyPost.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { useSaveDraftInCompose } from '@/hooks/useSaveDraftInCompose.js';
-import { useComposeModalContext } from '@/modals/ComposeModal/context.js';
-import { captureDraftClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { useComposeDraftState } from '@/store/useComposeDraftStore.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ComposeSend } from '#/components/Compose/ComposeSend.js';
+import { DraftButton } from '#/components/IconButton.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { isEmptyPost } from '#/helpers/isEmptyPost.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
+import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
+import { captureDraftClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { useComposeDraftState } from '#/store/useComposeDraftStore.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function ComposeRouteRoot() {
     const isMedium = useIsMedium();

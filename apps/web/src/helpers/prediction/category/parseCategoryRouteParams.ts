@@ -1,6 +1,6 @@
-import { ESPORTS_PRIMARY_SLUG } from '@/helpers/prediction/category/constants.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import type { PolymarketSportsListRequest } from '@/providers/types/Firefly.js';
+import { ESPORTS_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { PolymarketSportsListRequest } from '#/providers/types/Firefly.js';
 
 export function parseLiveSportsListRequest(context: CategorySlugContext): PolymarketSportsListRequest {
     const { activeItem, primaryItem } = context;

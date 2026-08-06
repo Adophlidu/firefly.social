@@ -1,7 +1,7 @@
 import { UnauthorizedError } from '@dimensiondev/utils';
 import { TwitterApi } from 'twitter-api-v2';
 
-import { createTwitterSessionAfterLogin } from '@/providers/twitter/createTwitterSessionPayload.js';
+import { createTwitterSessionAfterLogin } from '#/providers/twitter/createTwitterSessionPayload.js';
 
 export interface TwitterUserContextClient extends TwitterApi {
     viewerId: string;

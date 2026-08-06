@@ -12,27 +12,27 @@ import { Trans } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'react';
 import { useAsyncRetry } from 'react-use';
 
-import { FramePage, FramePageBody, FramePageTitle } from '@/app/[locale]/(whiteboard)/components/FramePage.js';
-import { GhostError } from '@/app/[locale]/(whiteboard)/components/GhostError.js';
-import { frameSwapToken } from '@/components/Frame/V2/frameSwapToken.js';
-import { Image } from '@/components/Image.js';
-import { ProfileVerifyBadge } from '@/components/ProfileVerifyBadge/index.js';
-import { IS_IOS } from '@/constants/browser.js';
-import { createEIP1193Provider } from '@/helpers/createEIP1193Provider.js';
-import { createFireflyWalletClient } from '@/helpers/createFireflyWalletClient.js';
-import { eip5792Polyfill } from '@/helpers/eip5792Polyfill.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { waitForWebviewDidLoadEvent } from '@/helpers/waitForWebviewDidLoadEvent.js';
-import { useFrameAuthor } from '@/hooks/frame/useFrameAuthor.js';
-import { useFireflyBridgeSupported } from '@/hooks/useFireflyBridgeSupported.js';
-import { logger } from '@/libs/Logger.js';
+import { FramePage, FramePageBody, FramePageTitle } from '#/app/[locale]/(whiteboard)/components/FramePage.js';
+import { GhostError } from '#/app/[locale]/(whiteboard)/components/GhostError.js';
+import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
+import { Image } from '#/components/Image.js';
+import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
+import { IS_IOS } from '#/constants/browser.js';
+import { createEIP1193Provider } from '#/helpers/createEIP1193Provider.js';
+import { createFireflyWalletClient } from '#/helpers/createFireflyWalletClient.js';
+import { eip5792Polyfill } from '#/helpers/eip5792Polyfill.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { waitForWebviewDidLoadEvent } from '#/helpers/waitForWebviewDidLoadEvent.js';
+import { useFrameAuthor } from '#/hooks/frame/useFrameAuthor.js';
+import { useFireflyBridgeSupported } from '#/hooks/useFireflyBridgeSupported.js';
+import { logger } from '#/libs/Logger.js';
 import {
     RelayConfirmationPopover,
     RelayConfirmationPopoverRef,
-} from '@/modals/FrameViewerModal/RelayConfirmationPopover.js';
-import { FarcasterFrameHost } from '@/providers/frame/Host.js';
-import type { RequestArguments } from '@/types/ethereum.js';
-import type { FrameV2 } from '@/types/frame.js';
+} from '#/modals/FrameViewerModal/RelayConfirmationPopover.js';
+import { FarcasterFrameHost } from '#/providers/frame/Host.js';
+import type { RequestArguments } from '#/types/ethereum.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 const ethProvider = createEIP1193Provider(
     eip5792Polyfill(async (requestArguments: RequestArguments) => {

@@ -3,9 +3,9 @@ import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import type { InfiniteData } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import { compactPostsForPageTransfer } from '@/helpers/compactPostForPageTransfer.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import { compactPostsForPageTransfer } from '#/helpers/compactPostForPageTransfer.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export type DiscoverFeedInitialData = InfiniteData<Pageable<Post, PageIndicator>, string>;
 

@@ -1,7 +1,7 @@
-import { PINNED_PRIMARY_SLUGS, SPORTS_CATEGORY_TYPES } from '@/helpers/prediction/category/constants.js';
-import { isSportsLiveCategoryContext } from '@/helpers/prediction/category/isSportsLiveCategoryContext.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { PINNED_PRIMARY_SLUGS, SPORTS_CATEGORY_TYPES } from '#/helpers/prediction/category/constants.js';
+import { isSportsLiveCategoryContext } from '#/helpers/prediction/category/isSportsLiveCategoryContext.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 export function shouldShowGamesTab(item: PolymarketEventSlugListData | null | undefined): boolean {
     if (!item) return false;

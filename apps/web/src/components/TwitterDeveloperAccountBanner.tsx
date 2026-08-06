@@ -7,12 +7,12 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
-import { removeAccountsByProfiles } from '@/services/account.js';
-import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
+import { removeAccountsByProfiles } from '#/services/account.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
 // The X (Twitter) developer-account app key that was rotated out; sessions still carrying it need to reconnect.
 const LEGACY_TWITTER_CONSUMER_KEY = 'cG1iCHvWUr8nwiqN43kY1QFXw'; // new: SQHSTmHDUZ3TkOiEAIzEbJsJC

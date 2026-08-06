@@ -1,9 +1,9 @@
 import { first } from 'lodash-es';
 import { createClient, custom, getAddress, walletActions } from 'viem';
 
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { privyEvmProviderSilent } from '@/connectors/PrivyConnector.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { privyEvmProviderSilent } from '#/connectors/PrivyConnector.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 interface Options {
     chainId: number;

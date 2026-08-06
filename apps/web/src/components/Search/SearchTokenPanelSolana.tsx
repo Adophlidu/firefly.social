@@ -6,11 +6,11 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { SearchContentPanel } from '@/components/Search/SearchContentPanel.js';
-import { TokenItem } from '@/components/Tips/TokenItem.js';
-import { useSolanaTokens } from '@/hooks/useSolanaTokens.js';
-import type { Token } from '@/providers/types/Transfer.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { SearchContentPanel } from '#/components/Search/SearchContentPanel.js';
+import { TokenItem } from '#/components/Tips/TokenItem.js';
+import { useSolanaTokens } from '#/hooks/useSolanaTokens.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 interface SearchSolanaTokenPanelProps {
     address: string;

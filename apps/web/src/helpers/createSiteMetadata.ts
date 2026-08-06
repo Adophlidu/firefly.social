@@ -4,7 +4,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { getDefaultOgImageUrl } from '@/helpers/getDefaultOgImageUrl.js';
+import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 
 export function createSiteMetadata(pathname: string, metadata?: Partial<Metadata>) {
     const title = metadata?.title ?? SITE_NAME;

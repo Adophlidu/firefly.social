@@ -9,12 +9,12 @@ import { compact } from 'lodash-es';
 import { memo, useCallback } from 'react';
 import { useLocalStorage } from 'usehooks-ts';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionPolymarketListItem } from '@/components/Prediction/PredictionPolymarketListItem.js';
-import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getEventBookmarks } from '@/providers/firefly/endpoint/getEventBookmarks.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getEventBookmarks } from '#/providers/firefly/endpoint/getEventBookmarks.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 const SHOW_RESOLVED_STORAGE_KEY = 'polymarket_bookmark_show_resolved';
 

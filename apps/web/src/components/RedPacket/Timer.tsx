@@ -7,7 +7,7 @@ import dayjs from 'dayjs';
 import { type HTMLProps, useState } from 'react';
 import { useInterval } from 'usehooks-ts';
 
-import { getTimeLeft } from '@/helpers/formatTimestamp.js';
+import { getTimeLeft } from '#/helpers/formatTimestamp.js';
 
 interface TimerProps extends HTMLProps<HTMLDivElement> {
     endTime: number;

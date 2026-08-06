@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 const mocks = vi.hoisted(() => ({
     requestGroupMembership: vi.fn(),
@@ -43,7 +43,7 @@ vi.mock('@/store/useJoinedChannelStore.js', () => ({
 }));
 
 const { joinOrRequestLensChannel, leaveLensChannelMembership } =
-    await import('@/providers/lens/requestLensChannelMembership.js');
+    await import('#/providers/lens/requestLensChannelMembership.js');
 
 const PROFILE_ID = '0xprofile';
 

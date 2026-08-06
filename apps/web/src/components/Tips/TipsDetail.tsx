@@ -11,21 +11,21 @@ import { BigNumber } from 'bignumber.js';
 import { memo } from 'react';
 import type { Address } from 'viem';
 
-import { ChainInfo } from '@/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/ChainInfo.js';
-import { TransactionDate } from '@/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TransactionDate.js';
-import { TxLink } from '@/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js';
-import { Comeback } from '@/components/Comeback.js';
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { TipsTransactionActions } from '@/components/Tips/TipsTransactionActions.js';
-import { WalletEnsName } from '@/components/Tips/WalletEnsName.js';
-import { WalletBaseMoreAction } from '@/components/WalletBaseMoreAction.js';
-import { notFound } from '@/esm/navigation.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { getMaintainAccountInfo } from '@/helpers/getMaintainAccountInfo.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import type { TipsDetail as TipsDetailType } from '@/providers/types/Firefly.js';
+import { ChainInfo } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/ChainInfo.js';
+import { TransactionDate } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TransactionDate.js';
+import { TxLink } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js';
+import { Comeback } from '#/components/Comeback.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { TipsTransactionActions } from '#/components/Tips/TipsTransactionActions.js';
+import { WalletEnsName } from '#/components/Tips/WalletEnsName.js';
+import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
+import { notFound } from '#/esm/navigation.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import type { TipsDetail as TipsDetailType } from '#/providers/types/Firefly.js';
 
 interface TipsDetailProps {
     tipsData: TipsDetailType;

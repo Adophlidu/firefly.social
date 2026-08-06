@@ -5,8 +5,8 @@ import type { CoinGeckoToken, GetTokenOptions } from '@dimensiondev/workers-toke
 import { noop } from 'lodash-es';
 import { createContext, type Dispatch, type PropsWithChildren, type SetStateAction, useMemo, useState } from 'react';
 
-import type { Trending } from '@/providers/types/Trending.js';
-import type { TradeRecord } from '@/types/token.js';
+import type { Trending } from '#/providers/types/Trending.js';
+import type { TradeRecord } from '#/types/token.js';
 
 interface TokenContextProps {
     tradeRecords: TradeRecord[];

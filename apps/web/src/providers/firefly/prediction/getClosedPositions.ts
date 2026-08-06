@@ -8,16 +8,16 @@ import {
 } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolvePolymarketLocale } from '@/helpers/prediction/resolvePolymarketLocale.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type {
     PolymarketPositionV2Data,
     PolymarketV2PositionSortBy,
     PolymarketV2PositionSortDirection,
     Response,
-} from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+} from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 // Polymarket API does not support these sortBy values; they are handled by client-side sorting.
 const CLIENT_SIDE_ONLY_SORT_BY: readonly string[] = ['TIMESTAMP', 'REALIZEDPNL'];

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { isValidTxId } from '@/helpers/isValidTxId.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isValidTxId } from '#/helpers/isValidTxId.js';
 import {
     createSwapTransactionMetadata,
     createTipsTransactionMetadata,
-} from '@/providers/firefly/metadata/createTransactionMetadataFromData.js';
-import { getTransactionPageData } from '@/providers/firefly/metadata/getTransactionPageData.js';
+} from '#/providers/firefly/metadata/createTransactionMetadataFromData.js';
+import { getTransactionPageData } from '#/providers/firefly/metadata/getTransactionPageData.js';
 
 export async function getTransactionPageMetadata(chainId: number, hash: string, pathname: string): Promise<Metadata> {
     if (!isValidTxId(hash)) {

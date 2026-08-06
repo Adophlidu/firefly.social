@@ -1,8 +1,8 @@
 import { parseUrl } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
+import { Link } from '#/components/Link.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 
 interface FootnoteLinkProps {
     href: string;

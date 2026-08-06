@@ -4,12 +4,12 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 
-import { PostAtUri } from '@/providers/bsky/AtUri.js';
-import { AppBskyFeed } from '@/providers/bsky/contentChecker.js';
-import { formatBskyFeedPost } from '@/providers/bsky/formatBskyFeedPost.js';
-import { resolveBskyResponseData } from '@/providers/bsky/resolveBskyResponseData.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { AppBskyFeed } from '#/providers/bsky/contentChecker.js';
+import { formatBskyFeedPost } from '#/providers/bsky/formatBskyFeedPost.js';
+import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function getBskyHiddenComments(
     postId: string,

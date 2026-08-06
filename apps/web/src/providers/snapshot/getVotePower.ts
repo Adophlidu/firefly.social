@@ -1,8 +1,8 @@
 import { snapshotWorker } from '@dimensiondev/workers-client';
 
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import type { SnapshotStrategy } from '@/providers/snapshot/type.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import type { SnapshotStrategy } from '#/providers/snapshot/type.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 interface VotePowerResult {
     vp: number;

@@ -5,9 +5,9 @@ import { type ExploreSource, type ExploreSourceInURL, ExploreType, type Trending
 import type { LayoutProps } from '@dimensiondev/types';
 import { use } from 'react';
 
-import { ExplorePage } from '@/app/[locale]/(normal)/explore/pages/Explore.js';
-import { notFound } from '@/esm/navigation.js';
-import { resolveSourceFromUrl } from '@/helpers/resolveSource.js';
+import { ExplorePage } from '#/app/[locale]/(normal)/explore/pages/Explore.js';
+import { notFound } from '#/esm/navigation.js';
+import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 
 interface Props extends LayoutProps<{ source: string; explore: ExploreType }> {}
 

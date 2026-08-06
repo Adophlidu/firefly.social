@@ -9,22 +9,22 @@ import { rootRouteId, useMatch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Image } from '@/components/Image.js';
-import { RecipientAvatar } from '@/components/Tips/RecipientAvatar.js';
-import { FIREFLY_MENTION } from '@/constants/mentions.js';
-import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { getMentionCharsByIdentity } from '@/helpers/getMentionCharsByIdentity.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { resolveFireflyMention } from '@/helpers/resolveFireflyMention.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import { useCurrentVisitingChannel } from '@/hooks/useCurrentVisitingChannel.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { captureTipsSharePostEvent } from '@/providers/telemetry/captureTipsEvent.js';
-import { useTipsStore } from '@/store/useTipsStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Image } from '#/components/Image.js';
+import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
+import { FIREFLY_MENTION } from '#/constants/mentions.js';
+import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { getMentionCharsByIdentity } from '#/helpers/getMentionCharsByIdentity.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { resolveFireflyMention } from '#/helpers/resolveFireflyMention.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { captureTipsSharePostEvent } from '#/providers/telemetry/captureTipsEvent.js';
+import { useTipsStore } from '#/store/useTipsStore.js';
 
 export function SuccessView() {
     const isLogin = useIsLoginFirefly();

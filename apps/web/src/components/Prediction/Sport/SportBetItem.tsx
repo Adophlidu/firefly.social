@@ -4,11 +4,11 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PredictionBookmarkButton } from '@/components/Prediction/PredictionBookmarkButton.js';
-import { SportActivityCell } from '@/components/Prediction/Sport/SportActivityCell.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { Link } from '#/components/Link.js';
+import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
+import { SportActivityCell } from '#/components/Prediction/Sport/SportActivityCell.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface SportBetItemProps {
     event: BetsEventDataForUI;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { MATCHERS } from '@/components/Lexical/plugins/AutoLinkPlugin.js';
-import { LINK_MARK_RE } from '@/constants/linkRegExp.js';
+import { MATCHERS } from '#/components/Lexical/plugins/AutoLinkPlugin.js';
+import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
 
 /** First non-null matcher wins (mirrors Lexical's findFirstMatch). LINK_MARK_RE is /g, so reset lastIndex. */
 function findFirstMatch(text: string) {

@@ -1,15 +1,15 @@
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { CollectPostModalOpenProps, CollectPostModalRefType } from '@/modals/CollectPostModal/refs.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { CollectPostModalOpenProps, CollectPostModalRefType } from '#/modals/CollectPostModal/refs.js';
 
-const PostCollect = dynamic(() => import('@/components/Posts/PostCollect.js').then((m) => m.PostCollect), {
+const PostCollect = dynamic(() => import('#/components/Posts/PostCollect.js').then((m) => m.PostCollect), {
     ssr: false,
     loading: () => <Loading minHeight={236} />,
 });

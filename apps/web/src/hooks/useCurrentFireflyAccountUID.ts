@@ -1,8 +1,8 @@
 import { SessionType } from '@dimensiondev/enums';
 import { useMemo } from 'react';
 
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 function getSessionUid(session: unknown): string | undefined {
     if (!session || typeof session !== 'object') return undefined;

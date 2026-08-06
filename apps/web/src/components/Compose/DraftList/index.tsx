@@ -3,15 +3,15 @@ import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 
-import { DraftListItem } from '@/components/Compose/DraftList/DraftListItem.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { VirtualList } from '@/components/VirtualList/VirtualList.js';
-import { VirtualListFooter } from '@/components/VirtualList/VirtualListFooter.js';
-import { logger } from '@/libs/Logger.js';
-import { getCloudDraftList } from '@/providers/firefly/cloud-draft/getCloudDraftList.js';
-import { mergeDrafts } from '@/services/mergeDrafts.js';
-import { type Draft, useComposeDraftState } from '@/store/useComposeDraftStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { DraftListItem } from '#/components/Compose/DraftList/DraftListItem.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { VirtualList } from '#/components/VirtualList/VirtualList.js';
+import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
+import { logger } from '#/libs/Logger.js';
+import { getCloudDraftList } from '#/providers/firefly/cloud-draft/getCloudDraftList.js';
+import { mergeDrafts } from '#/services/mergeDrafts.js';
+import { type Draft, useComposeDraftState } from '#/store/useComposeDraftStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 function getDraftListItemContent(draft: Draft) {
     return <DraftListItem draft={draft} key={`${draft.draftType}-${draft.draftId}`} />;

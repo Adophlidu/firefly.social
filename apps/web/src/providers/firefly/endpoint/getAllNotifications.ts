@@ -5,10 +5,10 @@ import { Source } from '@dimensiondev/enums';
 import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { AllNotificationsResponse, UnifiedNotification } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { AllNotificationsResponse, UnifiedNotification } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getAllNotifications(types?: string[], indicator?: PageIndicator) {
     const allTypes = types && types.length > 0 ? types : UNIFIED_NOTIFICATION_TYPES;

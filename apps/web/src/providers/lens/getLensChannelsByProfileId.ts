@@ -9,13 +9,13 @@ import { PageSize } from '@lens-protocol/client';
 import { fetchGroups } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';
 
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { applyOptimisticLensChannelMemberships } from '@/providers/lens/applyOptimisticLensChannelMembership.js';
-import { ensureCursor } from '@/providers/lens/ensureCursor.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { formatLensChannelFromGroup } from '@/providers/lens/formatLensChannel.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
+import { ensureCursor } from '#/providers/lens/ensureCursor.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { formatLensChannelFromGroup } from '#/providers/lens/formatLensChannel.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export async function getLensChannelsByProfileId(
     profileId: string,

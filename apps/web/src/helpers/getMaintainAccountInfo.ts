@@ -2,9 +2,9 @@ import { Source, TipsDetailViewType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
 
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { RouteResolver } from '@/helpers/RouteResolver.js';
-import type { TipsAccountInfo, TipsDetail as TipsDetailType } from '@/providers/types/Firefly.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { RouteResolver } from '#/helpers/RouteResolver.js';
+import type { TipsAccountInfo, TipsDetail as TipsDetailType } from '#/providers/types/Firefly.js';
 
 function formatTipsAccount(address: string, accountInfo?: TipsAccountInfo) {
     const avatar =

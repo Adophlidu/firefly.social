@@ -2,11 +2,11 @@ import ChartIcon from '@dimensiondev/assets/chart.svg';
 import { classNames } from '@dimensiondev/utils';
 import { memo, use } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { PredictionContext } from '@/components/Prediction/PredictionContext.js';
-import { CryptoIconButton } from '@/components/Prediction/PredictionSeries/CryptoIconButton.js';
-import { PredictionChartType } from '@/constants/bets.js';
-import { capturePolymarketEventChartChange } from '@/providers/telemetry/capturePolymarketEvent.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
+import { CryptoIconButton } from '#/components/Prediction/PredictionSeries/CryptoIconButton.js';
+import { PredictionChartType } from '#/constants/bets.js';
+import { capturePolymarketEventChartChange } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 export const ToggleChartTypeButtons = memo(function ToggleChartTypeButtons() {
     const { chartType, event, setChartType } = use(PredictionContext);

@@ -1,12 +1,12 @@
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { formatChannelFromFirefly } from '@/providers/farcaster/formatFarcasterChannelFromFirefly.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { DiscoverChannelsResponse } from '@/providers/types/Firefly.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { formatChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { DiscoverChannelsResponse } from '#/providers/types/Firefly.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { settings } from '#/settings/index.js';
 
 export async function discoverChannels(indicator?: PageIndicator): Promise<Pageable<Channel, PageIndicator>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/farcaster-hub/trending_channels', {

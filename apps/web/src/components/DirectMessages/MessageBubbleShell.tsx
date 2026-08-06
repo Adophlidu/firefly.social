@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import type { DirectMessageItem } from '@/components/DirectMessages/types.js';
+import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
 
 interface MessageBubbleShellProps {
     item: DirectMessageItem;

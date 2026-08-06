@@ -5,9 +5,9 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { OpenGraphProcessor } from '@/providers/og/Processor.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { OpenGraphProcessor } from '#/providers/og/Processor.js';
 
 function extractTwitterProfileByOpengraphTitle(title: string) {
     const [displayName, handle] = title.split(' ') as [string, string | undefined];

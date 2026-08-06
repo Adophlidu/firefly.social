@@ -11,17 +11,17 @@ import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, type SyntheticEvent, useCallback, useMemo } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { Link } from '@/components/Link.js';
-import { SingleImage } from '@/components/Posts/SingleImage.js';
-import { VideoAsset } from '@/components/Posts/VideoAsset.js';
-import { VideoSwiper } from '@/components/Posts/VideoSwiper.js';
-import { WithPreviewLink } from '@/components/Posts/WithPreviewLink.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { formatImageUrl } from '@/helpers/formatImageUrl.js';
-import type { Attachment, Post } from '@/providers/types/SocialMedia.js';
+import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
+import { SingleImage } from '#/components/Posts/SingleImage.js';
+import { VideoAsset } from '#/components/Posts/VideoAsset.js';
+import { VideoSwiper } from '#/components/Posts/VideoSwiper.js';
+import { WithPreviewLink } from '#/components/Posts/WithPreviewLink.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import type { Attachment, Post } from '#/providers/types/SocialMedia.js';
 
-const Audio = dynamic(() => import('@/components/Posts/Audio.js').then((module) => module.Audio), { ssr: false });
+const Audio = dynamic(() => import('#/components/Posts/Audio.js').then((module) => module.Audio), { ssr: false });
 
 const getClass = (size: number) => {
     if (size === 1) {

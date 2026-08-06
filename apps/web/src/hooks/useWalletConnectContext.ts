@@ -4,8 +4,8 @@ import { ApiController as CoreApiController } from '@reown/appkit-controllers';
 import { useEffect, useState } from 'react';
 import { createContainer } from 'unstated-next';
 
-import { networkTypeToChainNamespace } from '@/helpers/networkTypeToChainNamespace.js';
-import type { ChainNamespace } from '@/types/utility.js';
+import { networkTypeToChainNamespace } from '#/helpers/networkTypeToChainNamespace.js';
+import type { ChainNamespace } from '#/types/utility.js';
 
 interface WalletConnectContext {
     loading: boolean;

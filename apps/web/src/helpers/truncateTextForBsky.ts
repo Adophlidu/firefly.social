@@ -1,5 +1,5 @@
-import { BSKY_SHORT_POST_LIMIT } from '@/constants/limitation.js';
-import { BSKY_MENTION_REGEX, URL_REGEX } from '@/constants/regexp.js';
+import { BSKY_SHORT_POST_LIMIT } from '#/constants/limitation.js';
+import { BSKY_MENTION_REGEX, URL_REGEX } from '#/constants/regexp.js';
 
 // Reserved characters for newlines and spacing
 const RESERVED_CHARS = 5;

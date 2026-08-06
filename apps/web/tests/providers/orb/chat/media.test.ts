@@ -5,7 +5,7 @@ import {
     createDmGifDraft,
     createDmImageAttachment,
     toDmVideoCompatibilityAttachment,
-} from '@/providers/orb/chat/media.js';
+} from '#/providers/orb/chat/media.js';
 
 describe('createDmImageAttachment', () => {
     test('creates an Orb MediaImage from a hosted GIF', () => {

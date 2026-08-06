@@ -1,6 +1,6 @@
-import { joinFireflyLensChannel } from '@/providers/firefly-lens/joinFireflyLensChannel.js';
-import { getLensChannelById } from '@/providers/lens/getLensChannelById.js';
-import { useJoinedChannelStore } from '@/store/useJoinedChannelStore.js';
+import { joinFireflyLensChannel } from '#/providers/firefly-lens/joinFireflyLensChannel.js';
+import { getLensChannelById } from '#/providers/lens/getLensChannelById.js';
+import { useJoinedChannelStore } from '#/store/useJoinedChannelStore.js';
 
 /**
  * Mirrors `ensureLensGroupMembership.ts` — silently ensures the Firefly Social

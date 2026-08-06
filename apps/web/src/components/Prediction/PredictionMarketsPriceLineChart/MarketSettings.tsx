@@ -3,8 +3,8 @@ import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo, useCallback } from 'react';
 
-import { MarketsSelectionPanel } from '@/components/Prediction/PredictionMarketsPriceLineChart/MarketsSelectionPanel.js';
-import type { BetsMarketWithSettings } from '@/types/prediction.js';
+import { MarketsSelectionPanel } from '#/components/Prediction/PredictionMarketsPriceLineChart/MarketsSelectionPanel.js';
+import type { BetsMarketWithSettings } from '#/types/prediction.js';
 
 interface MarketSettingsProps {
     markets: BetsMarketWithSettings[];

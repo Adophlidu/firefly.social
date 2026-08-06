@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatFireflyConnections } from '@/helpers/formatFireflyConnections.js';
-import type { FireflyConnection, GetAllConnectionsResponse, LensConnection } from '@/providers/types/Firefly.js';
+import { formatFireflyConnections } from '#/helpers/formatFireflyConnections.js';
+import type { FireflyConnection, GetAllConnectionsResponse, LensConnection } from '#/providers/types/Firefly.js';
 
 function createLensConnection(localName: string): LensConnection {
     return {

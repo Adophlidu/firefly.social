@@ -19,39 +19,39 @@ import { useAsyncFn, useMount, useUnmount } from 'react-use';
 import { useCountdown } from 'usehooks-ts';
 import { UserRejectedRequestError } from 'viem';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SignupEntry } from '@/components/Profile/SignupEntry.js';
-import { ScannableQRCode } from '@/components/ScannableQRCode.js';
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SignupEntry } from '#/components/Profile/SignupEntry.js';
+import { ScannableQRCode } from '#/components/ScannableQRCode.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import {
     FarcasterPatchSignerError,
     FireflyAccountAbsentError,
     FireflyAlreadyBoundError,
     FireflyBindTimeoutError,
-} from '@/constants/error.js';
-import { closeDraggablePopover, openDraggablePopover } from '@/controllers/openDraggablePopover.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
+} from '#/constants/error.js';
+import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import {
     enqueueForbiddenMessage,
     enqueueInfoMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useAbortController } from '@/hooks/useAbortController.js';
-import { useCanBindMoreAccount } from '@/hooks/useCanBindMoreAccount.js';
+} from '#/helpers/enqueueMessage.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useAbortController } from '#/hooks/useAbortController.js';
+import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
 import {
     captureFirstTimeClickInLogin,
     captureReconnectClickInLogin,
-} from '@/providers/telemetry/captureFarcasterEvent.js';
-import type { Account } from '@/providers/types/Account.js';
-import { createAccountByFireflySponsorship } from '@/providers/warpcast/createAccountByFireflySponsorship.js';
-import { createAccountByGrantPermission } from '@/providers/warpcast/createAccountByGrantPermission.js';
-import { createAccountByRelayService } from '@/providers/warpcast/createAccountByRelayService.js';
-import { type AccountOptions, addAccount } from '@/services/account.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+} from '#/providers/telemetry/captureFarcasterEvent.js';
+import type { Account } from '#/providers/types/Account.js';
+import { createAccountByFireflySponsorship } from '#/providers/warpcast/createAccountByFireflySponsorship.js';
+import { createAccountByGrantPermission } from '#/providers/warpcast/createAccountByGrantPermission.js';
+import { createAccountByRelayService } from '#/providers/warpcast/createAccountByRelayService.js';
+import { type AccountOptions, addAccount } from '#/services/account.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 async function loginFarcaster(
     createAccount: () => Promise<Account>,

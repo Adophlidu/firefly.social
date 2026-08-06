@@ -1,4 +1,4 @@
-import type { SportLiveStreamInfo } from '@/types/prediction.js';
+import type { SportLiveStreamInfo } from '#/types/prediction.js';
 
 export type SportLivestreamPlayback =
     | {

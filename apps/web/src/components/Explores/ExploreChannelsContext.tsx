@@ -2,7 +2,7 @@
 
 import { createContext, type PropsWithChildren, useContext } from 'react';
 
-import type { ExploreChannelsInitialData } from '@/helpers/buildExploreChannelsInitialData.js';
+import type { ExploreChannelsInitialData } from '#/helpers/buildExploreChannelsInitialData.js';
 
 interface ExploreChannelsContextValue {
     initialChannelsPage?: ExploreChannelsInitialData;

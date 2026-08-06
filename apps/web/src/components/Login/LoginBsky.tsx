@@ -15,31 +15,31 @@ import { useForm } from 'react-hook-form';
 import { useAsyncFn } from 'react-use';
 import type { z } from 'zod';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ClearButton } from '@/components/IconButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { createLoginBskyFormResolver, type loginBskySchema } from '@/components/Login/createFormResolver.js';
-import { formatBskyLoginIdentifier } from '@/components/Login/formatBskyLoginIdentifier.js';
-import { DEFAULT_SERVICE_URL } from '@/constants/bsky.js';
-import { FireflyAlreadyBoundError } from '@/constants/error.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ClearButton } from '#/components/IconButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { createLoginBskyFormResolver, type loginBskySchema } from '#/components/Login/createFormResolver.js';
+import { formatBskyLoginIdentifier } from '#/components/Login/formatBskyLoginIdentifier.js';
+import { DEFAULT_SERVICE_URL } from '#/constants/bsky.js';
+import { FireflyAlreadyBoundError } from '#/constants/error.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import {
     enqueueForbiddenMessage,
     enqueueMessageFromError,
     enqueueSuccessMessage,
     enqueueWarningMessage,
-} from '@/helpers/enqueueMessage.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useAbortController } from '@/hooks/useAbortController.js';
-import { createBskyPublicAgent } from '@/providers/bsky/createBskyAgent.js';
-import { formatBskyProfile } from '@/providers/bsky/formatBskyProfile.js';
-import { retryOnBskyWhenNetworkError } from '@/providers/bsky/retryOnBskyWhenNetworkError.js';
-import { BskySession } from '@/providers/bsky/Session.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
-import { type AccountOptions, addAccount } from '@/services/account.js';
-import { bindOrRestoreFireflySession } from '@/services/bindOrRestoreFireflySession.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+} from '#/helpers/enqueueMessage.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useAbortController } from '#/hooks/useAbortController.js';
+import { createBskyPublicAgent } from '#/providers/bsky/createBskyAgent.js';
+import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
+import { retryOnBskyWhenNetworkError } from '#/providers/bsky/retryOnBskyWhenNetworkError.js';
+import { BskySession } from '#/providers/bsky/Session.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
+import { type AccountOptions, addAccount } from '#/services/account.js';
+import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 async function loginBsky(createAccount: () => Promise<Account>, options?: Omit<AccountOptions, 'source'>) {
     try {

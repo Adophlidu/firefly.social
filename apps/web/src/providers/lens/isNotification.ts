@@ -11,8 +11,8 @@ import type {
     RepostNotification,
 } from '@lens-protocol/client';
 
-import type { CommentNotificationFragment } from '@/providers/lens/fragments/notification/CommentNotification.js';
-import type { QuoteNotificationFragment } from '@/providers/lens/fragments/notification/QuoteNotification.js';
+import type { CommentNotificationFragment } from '#/providers/lens/fragments/notification/CommentNotification.js';
+import type { QuoteNotificationFragment } from '#/providers/lens/fragments/notification/QuoteNotification.js';
 
 function isNotification<
     T extends {

@@ -7,11 +7,11 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { Link } from '@/components/Activity/Link.js';
-import { IS_ANDROID } from '@/constants/browser.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { resolveProfileUrl } from '@/helpers/resolveProfileUrl.js';
-import { useLocale } from '@/hooks/useLocale.js';
+import { Link } from '#/components/Activity/Link.js';
+import { IS_ANDROID } from '#/constants/browser.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';
+import { useLocale } from '#/hooks/useLocale.js';
 
 const VIEW_EXAMPLE_URL_EN = 'https://x.com/thefireflyapp/article/1929723999019548966';
 const SUBMIT_FORM_URL_ZH =

@@ -5,7 +5,7 @@ import {
     addSharerParamToFireflyUrls,
     isFireflyOwnedUrl,
     removeSharerParam,
-} from '@/helpers/sharerUrl.js';
+} from '#/helpers/sharerUrl.js';
 
 describe('sharerUrl', () => {
     it('adds sid to absolute URLs', () => {

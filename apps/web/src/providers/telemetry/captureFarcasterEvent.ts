@@ -1,5 +1,5 @@
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export async function captureFirstTimeClickInLogin() {
     return TelemetryProvider.captureEventInSafe(EventId.FARCASTER_LOGIN_FIRST_TIME, {});

@@ -1,8 +1,8 @@
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { CreateLensAccountV2Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { CreateLensAccountV2Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 interface CreateLensAccountOptions {
     /** Display name for the Lens account metadata (required by the backend). */

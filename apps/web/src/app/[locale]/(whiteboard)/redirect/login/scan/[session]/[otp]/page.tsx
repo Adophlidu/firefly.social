@@ -5,7 +5,7 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { useRouter } from 'next/navigation.js';
 import { use } from 'react';
 
-import { usePollingAppScanLogin } from '@/hooks/usePollingAppScanLogin.js';
+import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
 
 export default function Page({
     params,

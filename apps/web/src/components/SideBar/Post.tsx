@@ -3,13 +3,13 @@
 import { PlusIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { useCurrentVisitingChannel } from '@/hooks/useCurrentVisitingChannel.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { useMounted } from '@/hooks/useMounted.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useMounted } from '#/hooks/useMounted.js';
 
 interface PostProps {
     collapsed?: boolean;

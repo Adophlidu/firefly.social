@@ -9,7 +9,7 @@ import {
     toPerpsCoinDisplayName,
     toPerpsMarketDisplayName,
     toPerpsMarketUrl,
-} from '@/components/Perps/marketSelection.js';
+} from '#/components/Perps/marketSelection.js';
 
 interface MarketFixture {
     coin: string;

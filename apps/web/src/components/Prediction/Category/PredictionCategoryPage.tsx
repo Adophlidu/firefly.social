@@ -5,27 +5,27 @@ import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { Suspense, useCallback, useEffect, useMemo } from 'react';
 
-import { ErrorBoundary } from '@/components/ErrorBoundary/index.js';
-import { FootballLoading } from '@/components/FootballLoading.js';
-import { Loading } from '@/components/Loading.js';
-import { NotFound } from '@/components/NotFound.js';
-import { PredictionBookmarkContent } from '@/components/Prediction/Category/PredictionBookmarkContent.js';
-import { PredictionCategoryBracketList } from '@/components/Prediction/Category/PredictionCategoryBracketList.js';
-import { PredictionCategoryCryptoPeriodSwitcher } from '@/components/Prediction/Category/PredictionCategoryCryptoPeriodSwitcher.js';
-import { PredictionCategoryCryptoPropsList } from '@/components/Prediction/Category/PredictionCategoryCryptoPropsList.js';
-import { PredictionCategoryCryptoSecondaryNav } from '@/components/Prediction/Category/PredictionCategoryCryptoSecondaryNav.js';
-import { PredictionCategoryGamesList } from '@/components/Prediction/Category/PredictionCategoryGamesList.js';
-import { PredictionCategoryGroupsList } from '@/components/Prediction/Category/PredictionCategoryGroupsList.js';
-import { PredictionCategoryHeader } from '@/components/Prediction/Category/PredictionCategoryHeader.js';
-import { PredictionCategoryPrimaryTabs } from '@/components/Prediction/Category/PredictionCategoryPrimaryTabs.js';
-import { PredictionCategoryPropsList } from '@/components/Prediction/Category/PredictionCategoryPropsList.js';
-import { PredictionCategorySecondaryNav } from '@/components/Prediction/Category/PredictionCategorySecondaryNav.js';
-import { PredictionCategoryToolbar } from '@/components/Prediction/Category/PredictionCategoryToolbar.js';
-import { FIFA_SLUG } from '@/constants/bets.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { useRouter } from '@/esm/navigation.js';
-import type { PredictionCategoryPropsInitialData } from '@/helpers/buildPredictionCategoryPropsInitialData.js';
-import { buildPredictionCategoryHref } from '@/helpers/prediction/category/buildPredictionCategoryHref.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { FootballLoading } from '#/components/FootballLoading.js';
+import { Loading } from '#/components/Loading.js';
+import { NotFound } from '#/components/NotFound.js';
+import { PredictionBookmarkContent } from '#/components/Prediction/Category/PredictionBookmarkContent.js';
+import { PredictionCategoryBracketList } from '#/components/Prediction/Category/PredictionCategoryBracketList.js';
+import { PredictionCategoryCryptoPeriodSwitcher } from '#/components/Prediction/Category/PredictionCategoryCryptoPeriodSwitcher.js';
+import { PredictionCategoryCryptoPropsList } from '#/components/Prediction/Category/PredictionCategoryCryptoPropsList.js';
+import { PredictionCategoryCryptoSecondaryNav } from '#/components/Prediction/Category/PredictionCategoryCryptoSecondaryNav.js';
+import { PredictionCategoryGamesList } from '#/components/Prediction/Category/PredictionCategoryGamesList.js';
+import { PredictionCategoryGroupsList } from '#/components/Prediction/Category/PredictionCategoryGroupsList.js';
+import { PredictionCategoryHeader } from '#/components/Prediction/Category/PredictionCategoryHeader.js';
+import { PredictionCategoryPrimaryTabs } from '#/components/Prediction/Category/PredictionCategoryPrimaryTabs.js';
+import { PredictionCategoryPropsList } from '#/components/Prediction/Category/PredictionCategoryPropsList.js';
+import { PredictionCategorySecondaryNav } from '#/components/Prediction/Category/PredictionCategorySecondaryNav.js';
+import { PredictionCategoryToolbar } from '#/components/Prediction/Category/PredictionCategoryToolbar.js';
+import { FIFA_SLUG } from '#/constants/bets.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useRouter } from '#/esm/navigation.js';
+import type { PredictionCategoryPropsInitialData } from '#/helpers/buildPredictionCategoryPropsInitialData.js';
+import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
 import {
     CRYPTO_PRIMARY_SLUG,
     PREDICTION_CATEGORY_BRACKET_TAB,
@@ -33,26 +33,26 @@ import {
     PREDICTION_CATEGORY_GROUPS_TAB,
     PREDICTION_CATEGORY_PROPS_TAB,
     type PredictionCategoryTab,
-} from '@/helpers/prediction/category/constants.js';
+} from '#/helpers/prediction/category/constants.js';
 import {
     CRYPTO_QUICK_BUY_SLUG,
     getCryptoDefaultPeriodItem,
     resolveCryptoCategoryTitle,
-} from '@/helpers/prediction/category/cryptoCategoryConfig.js';
-import { enrichSlugListWithCryptoTree } from '@/helpers/prediction/category/enrichSlugListWithCryptoTree.js';
-import { getCategoryHeaderLabel } from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import { getDefaultSecondaryCategoryItem } from '@/helpers/prediction/category/getDefaultSecondaryCategoryItem.js';
-import { isSportsLiveCategoryContext } from '@/helpers/prediction/category/isSportsLiveCategoryContext.js';
+} from '#/helpers/prediction/category/cryptoCategoryConfig.js';
+import { enrichSlugListWithCryptoTree } from '#/helpers/prediction/category/enrichSlugListWithCryptoTree.js';
+import { getCategoryHeaderLabel } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import { getDefaultSecondaryCategoryItem } from '#/helpers/prediction/category/getDefaultSecondaryCategoryItem.js';
+import { isSportsLiveCategoryContext } from '#/helpers/prediction/category/isSportsLiveCategoryContext.js';
 import {
     type CategorySlugContext,
     resolveCategorySlugContext,
-} from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import { shouldShowGamesPropsTabs, shouldShowGamesTab } from '@/helpers/prediction/category/shouldShowGamesTab.js';
-import { useCategoryGamesPropsAvailability } from '@/hooks/prediction/useCategoryGamesPropsAvailability.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getEventSlugList } from '@/providers/firefly/prediction/getEventSlugList.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import { shouldShowGamesPropsTabs, shouldShowGamesTab } from '#/helpers/prediction/category/shouldShowGamesTab.js';
+import { useCategoryGamesPropsAvailability } from '#/hooks/prediction/useCategoryGamesPropsAvailability.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     slugs: string[];

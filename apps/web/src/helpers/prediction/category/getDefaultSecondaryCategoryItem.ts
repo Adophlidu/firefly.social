@@ -1,5 +1,5 @@
-import { partitionSecondaryCategorySlugs } from '@/helpers/prediction/category/partitionCategorySlugs.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { partitionSecondaryCategorySlugs } from '#/helpers/prediction/category/partitionCategorySlugs.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 /** First secondary tab in nav order (leading chips, then main). */
 export function getDefaultSecondaryCategoryItem(

@@ -4,7 +4,7 @@ import { ArticlePlatform } from '@dimensiondev/enums';
 import { createLookupTableResolver } from '@dimensiondev/utils';
 import type { FunctionComponent, SVGAttributes } from 'react';
 
-import { LimoIcon } from '@/components/LimoIcon.js';
+import { LimoIcon } from '#/components/LimoIcon.js';
 
 export const resolveArticlePlatformIcon = createLookupTableResolver<
     ArticlePlatform,

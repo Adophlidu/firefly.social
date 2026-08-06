@@ -9,13 +9,13 @@ import { motion } from 'framer-motion';
 import { compact, first, last } from 'lodash-es';
 import { useCallback } from 'react';
 
-import { TimestampFormatter } from '@/components/TimeStampFormatter.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { PostMediaType, type ScheduleNotification, ScheduleTaskStatus } from '@/providers/types/Firefly.js';
+import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { PostMediaType, type ScheduleNotification, ScheduleTaskStatus } from '#/providers/types/Firefly.js';
 
 interface ScheduleNotificationItemProps {
     data: ScheduleNotification;

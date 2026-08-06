@@ -1,9 +1,9 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { extractIpfsCID } from '@/helpers/isIpfsCID.js';
-import type { TakoExternalHostedData } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { extractIpfsCID } from '#/helpers/isIpfsCID.js';
+import type { TakoExternalHostedData } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTakoExternalHostedData(ipfs: string) {
     const cid = extractIpfsCID(ipfs);

@@ -5,8 +5,8 @@ import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { Plural } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { TokenSecurityTippy } from '@/components/TokenProfile/TokenSecurityTippy.js';
-import { SecurityMessageLevel, type TokenContractSecurity } from '@/providers/types/Security.js';
+import { TokenSecurityTippy } from '#/components/TokenProfile/TokenSecurityTippy.js';
+import { SecurityMessageLevel, type TokenContractSecurity } from '#/providers/types/Security.js';
 
 interface TokenCardProps {
     security?: TokenContractSecurity;

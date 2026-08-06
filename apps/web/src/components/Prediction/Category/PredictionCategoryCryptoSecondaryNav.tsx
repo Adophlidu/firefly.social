@@ -3,22 +3,22 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { memo, useMemo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { PredictionCategoryHorizontalScroll } from '@/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
-import { secondaryChipClassName } from '@/components/Prediction/Category/PredictionCategorySecondaryChip.js';
-import { PredictionCategorySlugIcon } from '@/components/Prediction/Category/PredictionCategorySlugIcon.js';
-import { PredictionCategoryVerticalDivider } from '@/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
-import { buildPredictionCategoryHref } from '@/helpers/prediction/category/buildPredictionCategoryHref.js';
-import { CRYPTO_QUICK_BUY_SLUG } from '@/helpers/prediction/category/cryptoCategoryConfig.js';
+import { Link } from '#/components/Link.js';
+import { PredictionCategoryHorizontalScroll } from '#/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
+import { secondaryChipClassName } from '#/components/Prediction/Category/PredictionCategorySecondaryChip.js';
+import { PredictionCategorySlugIcon } from '#/components/Prediction/Category/PredictionCategorySlugIcon.js';
+import { PredictionCategoryVerticalDivider } from '#/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
+import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
+import { CRYPTO_QUICK_BUY_SLUG } from '#/helpers/prediction/category/cryptoCategoryConfig.js';
 import {
     getSecondaryCategoryScrollKey,
     PREDICTION_CATEGORY_SCROLL_KEY_ATTR,
-} from '@/helpers/prediction/category/getCategoryScrollKey.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { capturePolymarketHomeCategoryClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/getCategoryScrollKey.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { capturePolymarketHomeCategoryClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     context: CategorySlugContext;

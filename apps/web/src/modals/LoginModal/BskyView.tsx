@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 
-import { LoginBsky } from '@/components/Login/LoginBsky.js';
+import { LoginBsky } from '#/components/Login/LoginBsky.js';
 
 export const BskyViewBeforeLoad = () => {
     return {

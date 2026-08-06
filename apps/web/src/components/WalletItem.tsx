@@ -8,18 +8,18 @@ import { useMutation } from '@tanstack/react-query';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ToggleMutedButton } from '@/components/Actions/ToggleMutedButton.js';
-import { Avatar } from '@/components/Avatar.js';
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { Link } from '@/components/Link.js';
-import { openAndWaitForCloseConfirmModal } from '@/controllers/openConfirmModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
+import { ToggleMutedButton } from '#/components/Actions/ToggleMutedButton.js';
+import { Avatar } from '#/components/Avatar.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { Link } from '#/components/Link.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
 
 interface WalletItemProps {
     profile: WalletProfile;

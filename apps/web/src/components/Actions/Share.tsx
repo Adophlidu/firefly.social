@@ -8,18 +8,18 @@ import { motion } from 'framer-motion';
 import { type HTMLProps, memo } from 'react';
 import urlcat from 'urlcat';
 
-import { CopyLinkButton } from '@/components/Actions/CopyLinkButton.js';
-import { PostWithLinkButton } from '@/components/Actions/PostWithLinkButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { ShareButtonWithAnimation } from '@/components/Posts/ShareButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { getPostUrl } from '@/helpers/getPostUrl.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import { captureShareIconClickEvent } from '@/providers/telemetry/captureClickEvent.js';
-import { capturePostActionEvent } from '@/providers/telemetry/capturePostActionEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
+import { PostWithLinkButton } from '#/components/Actions/PostWithLinkButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { ShareButtonWithAnimation } from '#/components/Posts/ShareButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { getPostUrl } from '#/helpers/getPostUrl.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import { captureShareIconClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface ShareProps extends HTMLProps<HTMLDivElement> {
     post: Post;

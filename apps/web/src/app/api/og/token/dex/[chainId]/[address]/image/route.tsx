@@ -3,12 +3,12 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createProxyImageResponse } from '@/helpers/createProxyImageResponse.js';
-import { getDefaultOgImageUrl } from '@/helpers/getDefaultOgImageUrl.js';
-import { getParamsWithZodSchema } from '@/helpers/getParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { searchToken } from '@/providers/firefly/worker/searchToken.js';
-import { createTokenOpenGraphImageResponse } from '@/services/createTokenOpenGraphImageResponse.js';
+import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
+import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
+import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { searchToken } from '#/providers/firefly/worker/searchToken.js';
+import { createTokenOpenGraphImageResponse } from '#/services/createTokenOpenGraphImageResponse.js';
 
 const ParamsSchema = z.object({
     chainId: z.coerce.number().optional(),

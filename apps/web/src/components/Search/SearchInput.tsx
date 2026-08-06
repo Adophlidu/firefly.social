@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useRef } from 'react';
 
-import { ClearButton } from '@/components/IconButton.js';
+import { ClearButton } from '#/components/IconButton.js';
 
 interface SearchInputProps extends HTMLProps<HTMLInputElement> {
     onClear?: () => void;

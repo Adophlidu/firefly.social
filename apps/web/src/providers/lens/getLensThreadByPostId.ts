@@ -2,11 +2,11 @@ import { KeyType } from '@dimensiondev/enums';
 import { MAX_POST_SIZE_PER_THREAD } from '@dimensiondev/envs/web';
 import { first } from 'lodash-es';
 
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { memoizeWithRedis } from '@/helpers/memoizeWithRedis.js';
-import { getCommentsByPostId } from '@/providers/lens/getCommentsByPostId.js';
-import { getLensPostById } from '@/providers/lens/getLensPostById.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { memoizeWithRedis } from '#/helpers/memoizeWithRedis.js';
+import { getCommentsByPostId } from '#/providers/lens/getCommentsByPostId.js';
+import { getLensPostById } from '#/providers/lens/getLensPostById.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 async function fetchThreadComments(postId: string, author: Post['author'], maxDepth: number): Promise<Post[]> {
     if (maxDepth === 0) return [];

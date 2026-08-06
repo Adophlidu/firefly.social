@@ -2,14 +2,14 @@ import { NetworkType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { memo, Suspense, useContext, useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { Tab, Tabs } from '@/components/Tabs/index.js';
-import { useChainContext } from '@/hooks/useChainContext.js';
-import { EvmHistoryList } from '@/modals/RedPacketModal/EvmHistoryList.js';
-import { RedPacketContext } from '@/modals/RedPacketModal/RedPacketContext.js';
-import { SolanaHistoryList } from '@/modals/RedPacketModal/SolanaHistoryList.js';
-import { TypeTabs } from '@/modals/RedPacketModal/TypeTabs.js';
-import { ActionType } from '@/providers/types/FireflyRedPacket.js';
+import { Loading } from '#/components/Loading.js';
+import { Tab, Tabs } from '#/components/Tabs/index.js';
+import { useChainContext } from '#/hooks/useChainContext.js';
+import { EvmHistoryList } from '#/modals/RedPacketModal/EvmHistoryList.js';
+import { RedPacketContext } from '#/modals/RedPacketModal/RedPacketContext.js';
+import { SolanaHistoryList } from '#/modals/RedPacketModal/SolanaHistoryList.js';
+import { TypeTabs } from '#/modals/RedPacketModal/TypeTabs.js';
+import { ActionType } from '#/providers/types/FireflyRedPacket.js';
 
 export default memo(function HistoryView() {
     const { networkType } = useContext(RedPacketContext);

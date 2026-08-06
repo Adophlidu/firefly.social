@@ -5,8 +5,8 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { useStartDmChat } from '@/hooks/useDirectMessages.js';
-import type { ChatChannel } from '@/providers/orb/chat/types.js';
+import { useStartDmChat } from '#/hooks/useDirectMessages.js';
+import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
 const { resolveDmChannelMock } = vi.hoisted(() => ({ resolveDmChannelMock: vi.fn() }));
 

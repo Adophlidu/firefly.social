@@ -6,9 +6,9 @@ import type { SignInOptions } from '@farcaster/miniapp-host';
 import { toHex } from 'viem';
 import { optimism } from 'viem/chains';
 
-import { logger } from '@/libs/Logger.js';
-import { createSiwfMessage } from '@/providers/warpcast/signInWithFarcaster.js';
-import type { FrameV2 } from '@/types/frame.js';
+import { logger } from '#/libs/Logger.js';
+import { createSiwfMessage } from '#/providers/warpcast/signInWithFarcaster.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 /**
  * Sign in with the auth wallet.

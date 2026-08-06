@@ -6,8 +6,8 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { formatPerpsAccountBalance } from '@/components/Perps/formatPerpsAccountBalance.js';
-import styles from '@/components/Perps/PerpsResponsive.module.css';
+import { formatPerpsAccountBalance } from '#/components/Perps/formatPerpsAccountBalance.js';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
 
 interface Props {
     address?: PerpsAddress;

@@ -1,12 +1,12 @@
 import { SessionType } from '@dimensiondev/enums';
 import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 
-import type { BskySession } from '@/providers/bsky/Session.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
-import type { SessionPayload } from '@/providers/twitter/SessionPayload.js';
-import type { Session } from '@/providers/types/Session.js';
+import type { BskySession } from '#/providers/bsky/Session.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
+import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';
+import type { Session } from '#/providers/types/Session.js';
 
 export function isSameSession(session: Session | null, otherSession: Session | null, strict = false) {
     if (!session || !otherSession) return false;

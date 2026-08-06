@@ -1,5 +1,5 @@
-import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '@/controllers/dispatchModalEvent.js';
-import type { PasswordModalCloseProps, PasswordModalOpenProps } from '@/modals/PasswordModal/refs.js';
+import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
+import type { PasswordModalCloseProps, PasswordModalOpenProps } from '#/modals/PasswordModal/refs.js';
 
 export function openPasswordModal(props: PasswordModalOpenProps) {
     dispatchModalEvent('password-modal', 'open', props);

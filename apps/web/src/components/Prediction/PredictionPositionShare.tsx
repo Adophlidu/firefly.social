@@ -6,17 +6,17 @@ import ShareIcon from '@dimensiondev/assets/share-solid.svg';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { Popover } from '@/components/Popover.js';
-import { openPolymarketSharePreview } from '@/components/Prediction/openPolymarketSharePreview.js';
-import { PolymarketShareMenuItems } from '@/components/Prediction/PolymarketShareMenuItems.js';
-import { Tooltip } from '@/components/Tooltip.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { Popover } from '#/components/Popover.js';
+import { openPolymarketSharePreview } from '#/components/Prediction/openPolymarketSharePreview.js';
+import { PolymarketShareMenuItems } from '#/components/Prediction/PolymarketShareMenuItems.js';
+import { Tooltip } from '#/components/Tooltip.js';
 import {
     type PolymarketShareImagePayload,
     usePolymarketShareImageActions,
-} from '@/hooks/prediction/usePolymarketShareImageActions.js';
+} from '#/hooks/prediction/usePolymarketShareImageActions.js';
 
 interface PredictionPositionShareButtonProps {
     payload: PolymarketShareImagePayload;

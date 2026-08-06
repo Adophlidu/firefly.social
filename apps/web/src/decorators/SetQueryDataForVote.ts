@@ -2,10 +2,10 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { getSessionFromStorageBySource } from '@/helpers/getSessionFromStorage.js';
-import type { Poll, PollOption, Provider, VoteResponseData } from '@/providers/types/Poll.js';
-import type { ClassType } from '@/types/utility.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
+import type { Poll, PollOption, Provider, VoteResponseData } from '#/providers/types/Poll.js';
+import type { ClassType } from '#/types/utility.js';
 
 const METHODS_BE_OVERRIDDEN = ['vote'] as const;
 

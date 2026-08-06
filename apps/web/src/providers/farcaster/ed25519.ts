@@ -3,7 +3,7 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { getPublicKey, sign } from '@noble/ed25519';
 import { bytesToHex, hexToBytes } from 'viem';
 
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 export async function getPublicKeyInHexFromPrivateKey(privateKey: string | Uint8Array) {
     try {

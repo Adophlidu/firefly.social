@@ -6,15 +6,15 @@ import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ProfileAvatar } from '@/components/ProfileAvatar.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { handleOperationWithLensChain } from '@/providers/lens/handleOperationWithLensChain.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { captureLensBindManagerEvent } from '@/providers/telemetry/captureLensEvent.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ProfileAvatar } from '#/components/ProfileAvatar.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { handleOperationWithLensChain } from '#/providers/lens/handleOperationWithLensChain.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { captureLensBindManagerEvent } from '#/providers/telemetry/captureLensEvent.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     manager: string;

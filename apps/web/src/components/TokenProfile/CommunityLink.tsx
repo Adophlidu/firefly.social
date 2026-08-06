@@ -11,13 +11,13 @@ import { parseUrl } from '@dimensiondev/utils';
 import { LinkIcon } from '@heroicons/react/24/outline';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { Link } from '@/components/Link.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { XIcon } from '@/components/XIcon.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
-import type { ClubUrl } from '@/providers/types/Trending.js';
+import { Link } from '#/components/Link.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { XIcon } from '#/components/XIcon.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import type { ClubUrl } from '#/providers/types/Trending.js';
 
 interface Props {
     link: ClubUrl;

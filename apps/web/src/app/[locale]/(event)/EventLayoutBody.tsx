@@ -3,14 +3,14 @@
 import { Agent, PageRoute } from '@dimensiondev/enums';
 import type { ReactNode } from 'react';
 
-import { useAgent } from '@/components/AgentProvider.js';
-import { IfPathname } from '@/components/IfPathname.js';
-import { LinkCloud } from '@/components/LinkCloud.js';
-import { NavigatorBar } from '@/components/NavigatorBar/index.js';
-import { AsideSearchBar, HeaderSearchBar } from '@/components/Search/SearchBar.js';
-import { SideBar } from '@/components/SideBar/index.js';
-import { SuggestedChannels } from '@/components/SuggestedChannels/SuggestedChannels.js';
-import { SuggestedFollows } from '@/components/SuggestedFollows/SuggestedFollows.js';
+import { useAgent } from '#/components/AgentProvider.js';
+import { IfPathname } from '#/components/IfPathname.js';
+import { LinkCloud } from '#/components/LinkCloud.js';
+import { NavigatorBar } from '#/components/NavigatorBar/index.js';
+import { AsideSearchBar, HeaderSearchBar } from '#/components/Search/SearchBar.js';
+import { SideBar } from '#/components/SideBar/index.js';
+import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
+import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
 
 export function EventLayoutBody({ children }: { children: ReactNode }) {
     const agent = useAgent();

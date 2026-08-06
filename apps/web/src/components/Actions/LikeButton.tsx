@@ -2,9 +2,9 @@ import { ExtraLikeType, Source } from '@dimensiondev/enums';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { LikeButtonUI } from '@/components/Actions/LikeButtonUI.js';
-import { ClickableArea } from '@/components/ClickableArea.js';
-import { type LikeTarget, useToggleLike } from '@/hooks/useToggleLike.js';
+import { LikeButtonUI } from '#/components/Actions/LikeButtonUI.js';
+import { ClickableArea } from '#/components/ClickableArea.js';
+import { type LikeTarget, useToggleLike } from '#/hooks/useToggleLike.js';
 
 type LikeButtonProps = LikeTarget & {
     disabled?: boolean;

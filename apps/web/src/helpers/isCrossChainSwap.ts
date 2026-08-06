@@ -1,4 +1,4 @@
-import type { SwapActivity } from '@/providers/types/Firefly.js';
+import type { SwapActivity } from '#/providers/types/Firefly.js';
 
 /**
  * A swap is cross-chain only if the backend flagged it AND the destination

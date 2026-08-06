@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPolymarketCryptoCellForUI } from '@/helpers/prediction/category/formatPolymarketCryptoCellForUI.js';
+import { formatPolymarketCryptoCellForUI } from '#/helpers/prediction/category/formatPolymarketCryptoCellForUI.js';
 import {
     type PolymarketEventListData,
     type PolymarketMarketData,
     type PolymarketTagData,
     PolymarketUmaResolutionStatus,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 function baseMarket(overrides: Partial<PolymarketMarketData>): PolymarketMarketData {
     return {

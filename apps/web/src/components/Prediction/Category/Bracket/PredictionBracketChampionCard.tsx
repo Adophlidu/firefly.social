@@ -4,8 +4,8 @@ import TrophyIcon from '@dimensiondev/assets/trophy-gold.svg';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import type { FifaBracketTeam } from '@/helpers/prediction/category/bracket/types.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
+import type { FifaBracketTeam } from '#/helpers/prediction/category/bracket/types.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
 
 interface Props {
     team: FifaBracketTeam | null;

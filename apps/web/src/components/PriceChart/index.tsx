@@ -4,17 +4,17 @@ import { type CSSProperties, type HTMLProps, memo, useMemo, useState } from 'rea
 import { Area, AreaChart, Customized, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 import type { AxisDomain } from 'recharts/types/util/types.js';
 
-import { PriceChartHeight, SafePadding } from '@/components/PriceChart/config.js';
+import { PriceChartHeight, SafePadding } from '#/components/PriceChart/config.js';
 import {
     type TooltipState,
     TraderLayer,
     TraderLayerContext,
     type TraderLayerOptions,
-} from '@/components/PriceChart/TraderLayer.js';
-import { formatBalance } from '@/helpers/formatBalance.js';
-import { useIsPriceUp } from '@/hooks/useIsPriceUp.js';
-import { useThrottledCallback } from '@/hooks/useThrottledCallback.js';
-import type { PriceRecord, TradeRecord } from '@/types/token.js';
+} from '#/components/PriceChart/TraderLayer.js';
+import { formatBalance } from '#/helpers/formatBalance.js';
+import { useIsPriceUp } from '#/hooks/useIsPriceUp.js';
+import { useThrottledCallback } from '#/hooks/useThrottledCallback.js';
+import type { PriceRecord, TradeRecord } from '#/types/token.js';
 
 interface TradeTooltipProps extends HTMLProps<HTMLDivElement> {
     x: number;

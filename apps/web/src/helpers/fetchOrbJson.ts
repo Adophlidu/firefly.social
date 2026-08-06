@@ -1,7 +1,7 @@
 import { envs, SITE_URL } from '@dimensiondev/envs/web';
 
-import type { NextFetchersOptions } from '@/helpers/fetch.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
+import type { NextFetchersOptions } from '#/helpers/fetch.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 
 export function fetchOrbJson<T>(url: string, init?: RequestInit, options?: NextFetchersOptions) {
     return fetchJson<T>(

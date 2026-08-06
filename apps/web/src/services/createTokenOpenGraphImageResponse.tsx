@@ -6,11 +6,11 @@ import type { CoinGeckoToken } from '@dimensiondev/workers-token';
 import { ImageResponse } from 'next/og.js';
 import type { HTMLProps } from 'react';
 
-import { fetchImageAsBase64FromUrls } from '@/helpers/fetchAvatarAsBase64.js';
-import { formatPrice } from '@/helpers/formatPrice.js';
-import { getPublicUrl } from '@/helpers/getPublicUrl.js';
-import { resolveTokenLogoURL } from '@/helpers/resolveTokenLogoURL.js';
-import { getSatoriFonts } from '@/services/getSatoriFonts.js';
+import { fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';
+import { formatPrice } from '#/helpers/formatPrice.js';
+import { getPublicUrl } from '#/helpers/getPublicUrl.js';
+import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
+import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
 const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 const OG_BACKGROUND = getPublicUrl('/image/profile-og-background.png');

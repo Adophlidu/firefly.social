@@ -8,17 +8,17 @@ import { MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
-import { CopyLinkButton } from '@/components/Actions/CopyLinkButton.js';
-import { MuteAllByProfile, MuteAllByWallet } from '@/components/Actions/MuteAllProfile.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import { useFireflyIdentity } from '@/hooks/useFireflyIdentity.js';
-import { useIsMyRelatedProfile } from '@/hooks/useIsMyRelatedProfile.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import type { FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
+import { MuteAllByProfile, MuteAllByWallet } from '#/components/Actions/MuteAllProfile.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
+import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     walletProfile?: WalletProfile;

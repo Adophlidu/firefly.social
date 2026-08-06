@@ -1,8 +1,8 @@
 import urlcat from 'urlcat';
 
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { LensAccountV2StatusResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { LensAccountV2StatusResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 /**
  * Fetch the current Firefly account's Lens account creation record.

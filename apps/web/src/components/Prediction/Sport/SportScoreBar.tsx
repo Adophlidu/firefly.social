@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import type { SportTeam } from '@/types/prediction.js';
+import type { SportTeam } from '#/types/prediction.js';
 
 interface SportScoreBarProps {
     homeTeam: SportTeam;

@@ -6,13 +6,13 @@ import { DialogTitle } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { CloseButton } from '@/components/IconButton.js';
-import { Modal } from '@/components/Modal.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { Modal } from '#/components/Modal.js';
 import {
     getOpenOrderTpslChildren,
     type OpenOrderPresentationInput,
     type OpenOrderTpslChild,
-} from '@/components/Perps/openOrderPresentation.js';
+} from '#/components/Perps/openOrderPresentation.js';
 
 interface TpslParentOrder extends OpenOrderPresentationInput {
     triggerCondition?: string;

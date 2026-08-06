@@ -7,9 +7,9 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo, useEffect } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { PredictionPolymarketListItem } from '@/components/Prediction/PredictionPolymarketListItem.js';
-import { CRYPTO_PRIMARY_SLUG } from '@/helpers/prediction/category/constants.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
+import { CRYPTO_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
 import {
     CRYPTO_ALL_SLUG,
     CRYPTO_DEFAULT_PERIOD_SLUG,
@@ -17,17 +17,17 @@ import {
     CRYPTO_QUICK_BUY_SLUG,
     getCryptoPeriod,
     getCryptoSecondaryCategory,
-} from '@/helpers/prediction/category/cryptoCategoryConfig.js';
-import { filterAndSortCryptoQuickBuyEvents } from '@/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { useFireflyAccountId } from '@/hooks/useFireflyAccountId.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getEventList } from '@/providers/firefly/prediction/getEventList.js';
+} from '#/helpers/prediction/category/cryptoCategoryConfig.js';
+import { filterAndSortCryptoQuickBuyEvents } from '#/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getEventList } from '#/providers/firefly/prediction/getEventList.js';
 import {
     GAMMA_EVENTS_PAGE_SIZE,
     getGammaEventsWithBookmarkStatus,
-} from '@/providers/firefly/prediction/getGammaEvents.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+} from '#/providers/firefly/prediction/getGammaEvents.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 interface Props {
     context: CategorySlugContext;

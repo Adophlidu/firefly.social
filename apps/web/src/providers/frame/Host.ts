@@ -9,18 +9,18 @@ import { first } from 'lodash-es';
 import type { UnwrapPromise } from 'next/dist/lib/coalesced-function.js';
 import urlcat from 'urlcat';
 
-import { enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { getProfileById } from '@/helpers/getProfileById.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { logger } from '@/libs/Logger.js';
-import { BlockScanExplorerResolver } from '@/providers/ethereum/ExplorerResolver.js';
-import { checkCustodyWallet } from '@/providers/firefly/farcaster-account/checkCustodyWallet.js';
-import { FrameLoader } from '@/providers/frame/Loader.js';
-import { captureFrameSignInEvent } from '@/providers/telemetry/captureFrameSignInEvent.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { signInWithFarcaster } from '@/providers/warpcast/signInWithFarcaster.js';
-import type { FrameV2 } from '@/types/frame.js';
+import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { getProfileById } from '#/helpers/getProfileById.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { logger } from '#/libs/Logger.js';
+import { BlockScanExplorerResolver } from '#/providers/ethereum/ExplorerResolver.js';
+import { checkCustodyWallet } from '#/providers/firefly/farcaster-account/checkCustodyWallet.js';
+import { FrameLoader } from '#/providers/frame/Loader.js';
+import { captureFrameSignInEvent } from '#/providers/telemetry/captureFrameSignInEvent.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { signInWithFarcaster } from '#/providers/warpcast/signInWithFarcaster.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 export class FarcasterFrameHost implements MiniAppHost {
     constructor(

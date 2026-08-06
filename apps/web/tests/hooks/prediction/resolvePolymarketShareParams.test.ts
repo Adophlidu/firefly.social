@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PolymarketShareImagePayload } from '@/hooks/prediction/usePolymarketShareImageActions.js';
-import { resolvePolymarketShareParams } from '@/hooks/prediction/usePolymarketShareImageActions.js';
+import type { PolymarketShareImagePayload } from '#/hooks/prediction/usePolymarketShareImageActions.js';
+import { resolvePolymarketShareParams } from '#/hooks/prediction/usePolymarketShareImageActions.js';
 
 function timelinePayload(overrides: Partial<PolymarketShareImagePayload> = {}): PolymarketShareImagePayload {
     return {

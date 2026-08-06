@@ -4,8 +4,8 @@ import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3
 import { isObject } from 'lodash-es';
 import type { Address } from 'viem';
 
-import { getAllPlatformProfileFromFirefly } from '@/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
-import type { WalletProfile, WalletProfiles } from '@/providers/types/Firefly.js';
+import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
+import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
 function isEmpty(profiles: WalletProfiles) {
     if (!profiles || !isObject(profiles)) return true;

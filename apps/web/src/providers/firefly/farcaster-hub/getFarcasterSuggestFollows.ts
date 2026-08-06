@@ -2,11 +2,11 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { createIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { formatFarcasterProfileFromSuggestedFollow } from '@/providers/farcaster/formatFarcasterProfileFromSuggestedFollow.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { GetFarcasterSuggestedFollowUserResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { formatFarcasterProfileFromSuggestedFollow } from '#/providers/farcaster/formatFarcasterProfileFromSuggestedFollow.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { GetFarcasterSuggestedFollowUserResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getFarcasterSuggestFollows(indicator?: PageIndicator) {
     return farcasterSessionHolder.withSession(async (session) => {

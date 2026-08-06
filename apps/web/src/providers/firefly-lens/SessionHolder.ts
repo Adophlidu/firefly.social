@@ -1,12 +1,12 @@
-import { SessionHolder } from '@/providers/base/SessionHolder.js';
-import { createFireflyLensSessionClient } from '@/providers/firefly-lens/createSessionClient.js';
-import { fireflyLensClientHolder } from '@/providers/firefly-lens/LensClientHolder.js';
-import { fireflyLensSessionClientHolder } from '@/providers/firefly-lens/LensSessionClientHolder.js';
-import { refreshFireflyLensSession } from '@/providers/firefly-lens/refreshSession.js';
-import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
-import { createLensPublicClient } from '@/providers/lens/createLensPublicClient.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { useFireflyLensProfileStore } from '@/store/useProfileStore/useFireflyLensProfileStore.js';
+import { SessionHolder } from '#/providers/base/SessionHolder.js';
+import { createFireflyLensSessionClient } from '#/providers/firefly-lens/createSessionClient.js';
+import { fireflyLensClientHolder } from '#/providers/firefly-lens/LensClientHolder.js';
+import { fireflyLensSessionClientHolder } from '#/providers/firefly-lens/LensSessionClientHolder.js';
+import { refreshFireflyLensSession } from '#/providers/firefly-lens/refreshSession.js';
+import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
+import { createLensPublicClient } from '#/providers/lens/createLensPublicClient.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { useFireflyLensProfileStore } from '#/store/useProfileStore/useFireflyLensProfileStore.js';
 
 /**
  * Session holder for the Firefly Social Account — deliberately independent from

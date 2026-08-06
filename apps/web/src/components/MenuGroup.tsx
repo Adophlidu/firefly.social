@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { MenuItems, type MenuItemsProps } from '@headlessui/react';
 
-import { stopEvent } from '@/helpers/stopEvent.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
 
 interface MenuGroupProps extends MenuItemsProps {
     ref?: React.ForwardedRef<HTMLElement>;

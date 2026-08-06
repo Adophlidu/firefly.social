@@ -1,9 +1,9 @@
 import type { LivelinePoint } from 'liveline';
 import { useEffect, useRef, useState } from 'react';
 
-import type { PredictionCrypto } from '@/constants/bets.js';
-import { resolveChainLinkCrypto } from '@/providers/firefly/prediction/resolveCrypto.js';
-import { RtdsWebSocketProvider } from '@/providers/prediction/polymarket/RtdsWebSocketProvider.js';
+import type { PredictionCrypto } from '#/constants/bets.js';
+import { resolveChainLinkCrypto } from '#/providers/firefly/prediction/resolveCrypto.js';
+import { RtdsWebSocketProvider } from '#/providers/prediction/polymarket/RtdsWebSocketProvider.js';
 
 const MAX_POINTS = 1000;
 

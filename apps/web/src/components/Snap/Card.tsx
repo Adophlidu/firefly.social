@@ -13,26 +13,26 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { FootnoteLink } from '@/components/FootnoteLink.js';
-import { frameSwapToken } from '@/components/Frame/V2/frameSwapToken.js';
-import { SnapContextProvider } from '@/components/Snap/SnapContext.js';
-import { SnapElementRenderer } from '@/components/Snap/SnapElementRenderer.js';
-import { snapOpenSendToken } from '@/components/Snap/snapSendToken.js';
-import { getSnapViewTokenPath } from '@/components/Snap/snapViewToken.js';
-import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.js';
-import { openAndWaitForCloseConfirmLeavingModal } from '@/controllers/openConfirmLeavingModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { useRouter } from '@/esm/navigation.js';
-import { createDummyChannel } from '@/helpers/createDummyChannel.js';
-import { enqueueErrorMessage, enqueueMessageFromError, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { interceptExternalUrl } from '@/helpers/interceptExternalUrl.js';
-import { openWindow } from '@/helpers/openWindow.js';
-import { validateSnapStructure } from '@/helpers/snap.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { FootnoteLink } from '#/components/FootnoteLink.js';
+import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
+import { SnapContextProvider } from '#/components/Snap/SnapContext.js';
+import { SnapElementRenderer } from '#/components/Snap/SnapElementRenderer.js';
+import { snapOpenSendToken } from '#/components/Snap/snapSendToken.js';
+import { getSnapViewTokenPath } from '#/components/Snap/snapViewToken.js';
+import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
+import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { useRouter } from '#/esm/navigation.js';
+import { createDummyChannel } from '#/helpers/createDummyChannel.js';
+import { enqueueErrorMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
+import { openWindow } from '#/helpers/openWindow.js';
+import { validateSnapStructure } from '#/helpers/snap.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 function buildInputs(fields: SnapFieldValues): SnapJFSPayload['inputs'] {
     return {

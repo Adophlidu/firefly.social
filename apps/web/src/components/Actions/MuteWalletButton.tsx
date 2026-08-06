@@ -6,17 +6,17 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import type { ClickableButtonProps } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { openAndWaitForCloseConfirmModal } from '@/controllers/openConfirmModal.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { useIsLogin } from '@/hooks/useIsLogin.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import { captureMuteEvent } from '@/providers/telemetry/captureMuteEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import type { ClickableButtonProps } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import { captureMuteEvent } from '#/providers/telemetry/captureMuteEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 interface Props extends Omit<ClickableButtonProps, 'children'> {
     handleOrEnsOrAddress: string;

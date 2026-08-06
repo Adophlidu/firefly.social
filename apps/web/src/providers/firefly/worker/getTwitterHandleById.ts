@@ -1,9 +1,9 @@
 import { Source } from '@dimensiondev/enums';
 import { xWorker } from '@dimensiondev/workers-client';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { isNumericalProfileId } from '@/helpers/isNumericalProfileId.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export async function getTwitterHandleById(id: string) {
     if (!isNumericalProfileId(id)) return id;

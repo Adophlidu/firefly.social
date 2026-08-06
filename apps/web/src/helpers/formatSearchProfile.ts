@@ -3,14 +3,14 @@ import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { isValidAddress, isZeroAddress } from '@dimensiondev/web3/utils';
 import { compact, first } from 'lodash-es';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { resolveAddressFromProfile } from '@/helpers/resolveAddressFromProfile.js';
-import { resolveFireflyPlatform } from '@/helpers/resolveFireflyPlatform.js';
-import { resolveSocialSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import type { Profile as FireflyProfile, SearchProfileResponse } from '@/providers/types/Firefly.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { resolveAddressFromProfile } from '#/helpers/resolveAddressFromProfile.js';
+import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
+import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import type { Profile as FireflyProfile, SearchProfileResponse } from '#/providers/types/Firefly.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const validPlatforms = [
     FireflyPlatform.Farcaster,

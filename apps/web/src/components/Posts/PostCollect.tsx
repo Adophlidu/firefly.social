@@ -12,21 +12,21 @@ import { useAsyncFn } from 'react-use';
 import { lens, polygon } from 'viem/chains';
 import { useConnection } from 'wagmi';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ChainGuardButton } from '@/components/ChainGuardButton.js';
-import { Link } from '@/components/Link.js';
-import { FetchError } from '@/constants/error.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { getTimeLeft } from '@/helpers/formatTimestamp.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useToggleFollow } from '@/hooks/useToggleFollow.js';
-import { useTokenBalanceInPostCollect } from '@/hooks/useTokenBalanceInPostCollect.js';
-import { getWalletClientForLensChain } from '@/providers/lens/getWalletClientForLensChain.js';
-import { lensSocialMediaProvider } from '@/providers/lens/SocialMedia.js';
-import { capturePostActionEvent } from '@/providers/telemetry/capturePostActionEvent.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ChainGuardButton } from '#/components/ChainGuardButton.js';
+import { Link } from '#/components/Link.js';
+import { FetchError } from '#/constants/error.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { getTimeLeft } from '#/helpers/formatTimestamp.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useToggleFollow } from '#/hooks/useToggleFollow.js';
+import { useTokenBalanceInPostCollect } from '#/hooks/useTokenBalanceInPostCollect.js';
+import { getWalletClientForLensChain } from '#/providers/lens/getWalletClientForLensChain.js';
+import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
+import { capturePostActionEvent } from '#/providers/telemetry/capturePostActionEvent.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function formatTimeLeft(endTime: string) {
     const timeLeft = getTimeLeft(endTime);

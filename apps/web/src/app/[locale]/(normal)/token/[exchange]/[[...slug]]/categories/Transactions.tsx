@@ -11,21 +11,21 @@ import { compact } from 'lodash-es';
 import type { ReadonlyURLSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useState, useTransition } from 'react';
 
-import TokenPageLoading from '@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
-import { Avatar } from '@/components/Avatar.js';
-import { DisableScrollRestoreContext } from '@/components/DisableScrollRestore/index.js';
-import { NoSSR } from '@/components/NoSSR.js';
-import { NotLoginFallback } from '@/components/NotLoginFallback.js';
-import { SwapTimeline, type SwapTimelineProps } from '@/components/Swap/SwapTimeline.js';
-import { TokenContext } from '@/components/Token/TokenContext.js';
-import { Link } from '@/esm/Link.js';
-import { usePathname, useRouter, useSearchParams } from '@/esm/navigation.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { getWalletProfileAvatar } from '@/helpers/getWalletProfileAvatar.js';
-import { swapActivityToTradeRecord } from '@/helpers/swapActivityToTradeRecord.js';
-import { useWalletAccountAll } from '@/hooks/useAccountByNetwork.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import type { SwapActivity } from '@/providers/types/Firefly.js';
+import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
+import { Avatar } from '#/components/Avatar.js';
+import { DisableScrollRestoreContext } from '#/components/DisableScrollRestore/index.js';
+import { NoSSR } from '#/components/NoSSR.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
+import { SwapTimeline, type SwapTimelineProps } from '#/components/Swap/SwapTimeline.js';
+import { TokenContext } from '#/components/Token/TokenContext.js';
+import { Link } from '#/esm/Link.js';
+import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
+import { swapActivityToTradeRecord } from '#/helpers/swapActivityToTradeRecord.js';
+import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import type { SwapActivity } from '#/providers/types/Firefly.js';
 
 function resolveTab(pathname: string, params: ReadonlyURLSearchParams, category: string) {
     const newParams = new URLSearchParams(params);

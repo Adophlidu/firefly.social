@@ -6,7 +6,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 
-import { Link } from '@/components/Link.js';
+import { Link } from '#/components/Link.js';
 
 export function LinkCloud() {
     const links = [

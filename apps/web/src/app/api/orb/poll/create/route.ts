@@ -3,13 +3,13 @@ import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { ORB_POLL_ENDPOINT } from '@/constants/poll.js';
-import { createResponseJsonFromOrb } from '@/helpers/createResponseJsonFromOrb.js';
-import { fetchOrbJson } from '@/helpers/fetchOrbJson.js';
-import { getHeadersWithZodSchema } from '@/helpers/getHeadersWithZodSchema.js';
-import { getJsonBodyWithZodSchema } from '@/helpers/getJsonBodyWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import type { CreatePollResponse } from '@/providers/orb/type.js';
+import { ORB_POLL_ENDPOINT } from '#/constants/poll.js';
+import { createResponseJsonFromOrb } from '#/helpers/createResponseJsonFromOrb.js';
+import { fetchOrbJson } from '#/helpers/fetchOrbJson.js';
+import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
+import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import type { CreatePollResponse } from '#/providers/orb/type.js';
 
 export const runtime = 'edge';
 

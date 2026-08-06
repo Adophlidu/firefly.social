@@ -7,22 +7,22 @@ import { getAddress } from 'viem';
 import { lens } from 'viem/chains';
 import { getAccount } from 'wagmi/actions';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { WalletAddressMismatchError } from '@/constants/error.js';
-import { SetQueryDataForVote } from '@/decorators/SetQueryDataForVote.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getWalletClientRequired } from '@/helpers/getWalletClientRequired.js';
-import { memoizePromiseWithTime } from '@/helpers/memoizePromise.js';
-import { getPollDurationSeconds } from '@/helpers/polls.js';
-import { withSkipWalletAuth } from '@/helpers/withSkipWalletAuth.js';
-import { commitPoll } from '@/providers/firefly/poll/commitPoll.js';
-import { ensureLensResultSync } from '@/providers/lens/ensureLensResultSync.js';
-import { isLensOwnerOrManager } from '@/providers/lens/isLensOwnerOrManager.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { vote } from '@/providers/orb/vote.js';
-import type { CompositePoll, Poll, PollOption, Provider, VoteResponseData } from '@/providers/types/Poll.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { WalletAddressMismatchError } from '#/constants/error.js';
+import { SetQueryDataForVote } from '#/decorators/SetQueryDataForVote.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { memoizePromiseWithTime } from '#/helpers/memoizePromise.js';
+import { getPollDurationSeconds } from '#/helpers/polls.js';
+import { withSkipWalletAuth } from '#/helpers/withSkipWalletAuth.js';
+import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
+import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
+import { isLensOwnerOrManager } from '#/providers/lens/isLensOwnerOrManager.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { vote } from '#/providers/orb/vote.js';
+import type { CompositePoll, Poll, PollOption, Provider, VoteResponseData } from '#/providers/types/Poll.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 const getWalletTypeToVote = memoizePromiseWithTime(
     async (profile: Profile, address: string, privyAddress: string | null) => {
@@ -73,7 +73,7 @@ class LensPoll implements Provider {
             // the feed chunks that render poll cards.
             const [{ wagmiConfig }, { createPrivyWalletClient }] = await Promise.all([
                 loadWagmiClient(),
-                import('@/helpers/createPrivyWalletClient.js'),
+                import('#/helpers/createPrivyWalletClient.js'),
             ]);
 
             const privyEvm = first(useFireflyWalletStore.getState().wallets.ethereum)?.address ?? null;

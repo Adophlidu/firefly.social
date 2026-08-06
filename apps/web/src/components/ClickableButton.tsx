@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { type ButtonHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
 
 export interface ClickableButtonProps extends DetailedHTMLProps<
     ButtonHTMLAttributes<HTMLButtonElement>,

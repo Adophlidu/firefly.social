@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { shouldIndexProfile } from '@/helpers/shouldIndexProfile.js';
+import { shouldIndexProfile } from '#/helpers/shouldIndexProfile.js';
 
 function createProfile(overrides?: Partial<Parameters<typeof shouldIndexProfile>[0]>) {
     return {

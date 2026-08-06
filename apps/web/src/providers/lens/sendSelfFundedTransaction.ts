@@ -1,7 +1,7 @@
 import type { Eip1559TransactionRequest, TxHash } from '@lens-protocol/client';
 import { sendTransaction } from 'viem/zksync';
 
-import { getWalletClientForLensChain } from '@/providers/lens/getWalletClientForLensChain.js';
+import { getWalletClientForLensChain } from '#/providers/lens/getWalletClientForLensChain.js';
 
 export async function sendSelfFundedTransaction(raw: Eip1559TransactionRequest): Promise<TxHash> {
     const walletClient = await getWalletClientForLensChain();

@@ -3,14 +3,14 @@ import { compose } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { getFormDataWithZodSchema } from '@/helpers/getFormDataWithZodSchema.js';
-import { getSearchParamsWithZodSchema } from '@/helpers/getSearchParamsWithZodSchema.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { createTwitterClientV2 } from '@/providers/twitter/createTwitterClientV2.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
-import { FileSchema } from '@/schemas/File.js';
-import { AppendMediaSchema } from '@/schemas/Media.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { getFormDataWithZodSchema } from '#/helpers/getFormDataWithZodSchema.js';
+import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
+import { FileSchema } from '#/schemas/File.js';
+import { AppendMediaSchema } from '#/schemas/Media.js';
 
 const FormDataSchema = z.object({
     media: FileSchema,

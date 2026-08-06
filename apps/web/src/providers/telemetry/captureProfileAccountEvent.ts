@@ -2,10 +2,10 @@ import type { ProfilePageSource, SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createLookupTableResolver, runInSafeAsync, UnreachableError } from '@dimensiondev/utils';
 
-import { getProfileEventParameters } from '@/providers/telemetry/getProfileEventParameters.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { getProfileEventParameters } from '#/providers/telemetry/getProfileEventParameters.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 const resolveProfileAccountEventId = createLookupTableResolver<SocialSource, EventId>(
     {

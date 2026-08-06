@@ -2,8 +2,8 @@
 
 import { MuteType, Source } from '@dimensiondev/enums';
 
-import { MutedListPage } from '@/app/[locale]/(settings)/settings/mutes/[source]/[type]/pages/MutedListPage.js';
-import { useMuteMenuList } from '@/hooks/useMuteMenuList.js';
+import { MutedListPage } from '#/app/[locale]/(settings)/settings/mutes/[source]/[type]/pages/MutedListPage.js';
+import { useMuteMenuList } from '#/hooks/useMuteMenuList.js';
 
 export default function Page() {
     const muteMenuList = useMuteMenuList();

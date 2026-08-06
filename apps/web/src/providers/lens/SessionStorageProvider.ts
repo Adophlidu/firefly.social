@@ -4,10 +4,10 @@ import { bom, parseJson } from '@dimensiondev/utils';
 import type { EnvironmentConfig, IStorageProvider } from '@lens-protocol/client';
 import z from 'zod';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { updateCurrentSessionToStorage } from '@/helpers/updateCurrentSessionToStorage.js';
-import { resolveLensSessionKey } from '@/providers/lens/resolveLensSessionKey.js';
-import { LensSession } from '@/providers/lens/Session.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
+import { resolveLensSessionKey } from '#/providers/lens/resolveLensSessionKey.js';
+import { LensSession } from '#/providers/lens/Session.js';
 
 const LensSessionScheme = z.object({
     data: z.object({

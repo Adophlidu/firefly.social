@@ -4,9 +4,9 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { computeVolume } from '@/helpers/polymarket.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { computeVolume } from '#/helpers/polymarket.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface ActivityResultProps {
     activity: BetsActivity;

@@ -2,15 +2,15 @@ import { ArticlePlatform, Source } from '@dimensiondev/enums';
 import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { type Draft, produce } from 'immer';
 
-import { queryClient } from '@/configs/queryClient.js';
-import type { PageData } from '@/decorators/types.js';
-import { patchActivitiesQuery } from '@/helpers/patchActivitiesQuery.js';
-import { patchTransactionsQuery } from '@/helpers/patchTransactionsQuery.js';
-import type { FireflyWallet } from '@/providers/firefly/Wallet.js';
-import type { SnapshotActivity } from '@/providers/snapshot/type.js';
-import type { Article } from '@/providers/types/Article.js';
-import type { WalletProfile } from '@/providers/types/Firefly.js';
-import type { ClassType } from '@/types/utility.js';
+import { queryClient } from '#/configs/queryClient.js';
+import type { PageData } from '#/decorators/types.js';
+import { patchActivitiesQuery } from '#/helpers/patchActivitiesQuery.js';
+import { patchTransactionsQuery } from '#/helpers/patchTransactionsQuery.js';
+import type { FireflyWallet } from '#/providers/firefly/Wallet.js';
+import type { SnapshotActivity } from '#/providers/snapshot/type.js';
+import type { Article } from '#/providers/types/Article.js';
+import type { WalletProfile } from '#/providers/types/Firefly.js';
+import type { ClassType } from '#/types/utility.js';
 
 interface WalletProfilePagesData {
     pages: Array<{ data: WalletProfile[] }>;

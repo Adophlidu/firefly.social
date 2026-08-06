@@ -2,7 +2,7 @@ import type { ProfileSource, SocialSource, SocialSourceInURL } from '@dimensiond
 import { FireflyPlatform, SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
 
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 
 export const resolveSource = createLookupTableResolver<SourceInURL, Source>(
     {

@@ -1,7 +1,7 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
 
-import { getBskyProfileById } from '@/providers/bsky/getBskyProfileById.js';
-import { getBlockRelation } from '@/providers/firefly/endpoint/getBlockRelation.js';
+import { getBskyProfileById } from '#/providers/bsky/getBskyProfileById.js';
+import { getBlockRelation } from '#/providers/firefly/endpoint/getBlockRelation.js';
 
 export async function isProfileMuted(platform: FireflyPlatform, profileId: string): Promise<boolean> {
     // TODO firefly doesn't support bsky

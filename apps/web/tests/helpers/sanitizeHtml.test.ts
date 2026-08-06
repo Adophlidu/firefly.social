@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { sanitizeHtml } from '@/components/DomPurify.js';
+import { sanitizeHtml } from '#/components/DomPurify.js';
 
 describe('sanitizeHtml', () => {
     it('strips script tags from third-party article HTML', () => {

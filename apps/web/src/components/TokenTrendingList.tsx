@@ -6,14 +6,14 @@ import { createIndicator, createPageable, safeUnreachable } from '@dimensiondev/
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { type TokenTrendingData, TokenTrendingListItem } from '@/components/TokenTrendingListItem.js';
-import { resolveCoinGeckoNetwork } from '@/helpers/resolveCoinGeckoNetwork.js';
-import { getNewestTokens } from '@/providers/firefly/endpoint/getNewestTokens.js';
-import { getStockTokens } from '@/providers/firefly/endpoint/getStockTokens.js';
-import { getTopSearchTokens } from '@/providers/firefly/endpoint/getTopSearchTokens.js';
-import { getTrendingTokens } from '@/providers/firefly/endpoint/getTrendingTokens.js';
-import { useExploreTrendingFilterStore } from '@/store/useExploreTrendingFilterStore.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { type TokenTrendingData, TokenTrendingListItem } from '#/components/TokenTrendingListItem.js';
+import { resolveCoinGeckoNetwork } from '#/helpers/resolveCoinGeckoNetwork.js';
+import { getNewestTokens } from '#/providers/firefly/endpoint/getNewestTokens.js';
+import { getStockTokens } from '#/providers/firefly/endpoint/getStockTokens.js';
+import { getTopSearchTokens } from '#/providers/firefly/endpoint/getTopSearchTokens.js';
+import { getTrendingTokens } from '#/providers/firefly/endpoint/getTrendingTokens.js';
+import { useExploreTrendingFilterStore } from '#/store/useExploreTrendingFilterStore.js';
 
 interface Props {
     type: TrendingType;

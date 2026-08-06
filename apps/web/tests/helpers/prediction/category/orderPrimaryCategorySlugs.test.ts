@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { orderPrimaryCategorySlugs } from '@/helpers/prediction/category/orderPrimaryCategorySlugs.js';
+import { orderPrimaryCategorySlugs } from '#/helpers/prediction/category/orderPrimaryCategorySlugs.js';
 import {
     partitionPrimaryCategorySlugs,
     partitionSecondaryCategorySlugs,
-} from '@/helpers/prediction/category/partitionCategorySlugs.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/partitionCategorySlugs.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(slug: string, label = slug): PolymarketEventSlugListData {
     return { slug, label, sub_slug: [] };

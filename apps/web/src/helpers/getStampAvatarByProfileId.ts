@@ -4,7 +4,7 @@ import { envs, SITE_URL } from '@dimensiondev/envs/web';
 import { bom, safeUnreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import type { FireflyProfile, LensV3Profile, WalletProfile } from '@/providers/types/Firefly.js';
+import type { FireflyProfile, LensV3Profile, WalletProfile } from '#/providers/types/Firefly.js';
 
 const STAMP_URL =
     envs.external.NEXT_PUBLIC_FIREFLY_DEV_API === STATUS.Enabled ? FIREFLY_STAMP_DEV_URL : FIREFLY_STAMP_URL;

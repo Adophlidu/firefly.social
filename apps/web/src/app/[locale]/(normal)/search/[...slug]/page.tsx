@@ -3,13 +3,13 @@
 import { SearchType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { SearchChannelContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchChannelContent.js';
-import { SearchCommunityContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchCommunityContent.js';
-import { SearchPostContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchPostContent.js';
-import { SearchPredictionContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchPredictionContent.js';
-import { SearchProfileContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchProfileContent.js';
-import { SearchTokenContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchTokenContent.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+import { SearchChannelContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchChannelContent.js';
+import { SearchCommunityContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchCommunityContent.js';
+import { SearchPostContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchPostContent.js';
+import { SearchPredictionContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchPredictionContent.js';
+import { SearchProfileContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchProfileContent.js';
+import { SearchTokenContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchTokenContent.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 export default function Page() {
     const { searchType } = useSearchStateStore();

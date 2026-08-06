@@ -1,18 +1,18 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { FireflyResponseCode } from '@/constants/responseCode.js';
-import { getAccountMetricsData } from '@/helpers/getAccountMetricsData.js';
-import { isSameAccount } from '@/helpers/isSameAccount.js';
-import { logger } from '@/libs/Logger.js';
-import { checkPasscode } from '@/providers/firefly/metrics/checkPasscode.js';
-import { autoLoginWithPrivy } from '@/providers/lens/autoLoginWithPrivy.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import { lensSessionHolder } from '@/providers/lens/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
-import { uploadMetricsToFirefly } from '@/services/uploadMetrics.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
-import { useTokenPasswordStore } from '@/store/useTokenPasswordStore.js';
+import { FireflyResponseCode } from '#/constants/responseCode.js';
+import { getAccountMetricsData } from '#/helpers/getAccountMetricsData.js';
+import { isSameAccount } from '#/helpers/isSameAccount.js';
+import { logger } from '#/libs/Logger.js';
+import { checkPasscode } from '#/providers/firefly/metrics/checkPasscode.js';
+import { autoLoginWithPrivy } from '#/providers/lens/autoLoginWithPrivy.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
+import { uploadMetricsToFirefly } from '#/services/uploadMetrics.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import { useTokenPasswordStore } from '#/store/useTokenPasswordStore.js';
 
 export async function reLoginLensCurrentAccountWithPrivy(account: Account) {
     try {

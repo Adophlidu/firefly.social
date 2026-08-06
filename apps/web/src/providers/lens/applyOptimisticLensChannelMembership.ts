@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { useJoinedChannelStore } from '@/store/useJoinedChannelStore.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { useJoinedChannelStore } from '#/store/useJoinedChannelStore.js';
 
 /**
  * Keep a confirmed Lens join visible while the Lens and Orb indexers still

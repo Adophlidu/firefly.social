@@ -3,11 +3,11 @@ import { Source } from '@dimensiondev/enums';
 import { bom, NotFoundError } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { AccountSuspendedError, NitterError } from '@/constants/error.js';
-import { DedupPromise } from '@/decorators/DedupPromise.js';
-import { LimitConcurrency } from '@/decorators/LimitConcurrency.js';
-import { MemoizePromise } from '@/decorators/MemoizePromise.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
+import { AccountSuspendedError, NitterError } from '#/constants/error.js';
+import { DedupPromise } from '#/decorators/DedupPromise.js';
+import { LimitConcurrency } from '#/decorators/LimitConcurrency.js';
+import { MemoizePromise } from '#/decorators/MemoizePromise.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 import type {
     GetProfileResponse,
     GetTweetStatusResponse,
@@ -15,7 +15,7 @@ import type {
     Response,
     SearchResponse,
     UserTimelineTab,
-} from '@/providers/types/Nitter.js';
+} from '#/providers/types/Nitter.js';
 
 function resolveNitterJsonResponse<T>(url: string, { data, error }: Response<T>): T {
     if (error) throw new NitterError(url, error);

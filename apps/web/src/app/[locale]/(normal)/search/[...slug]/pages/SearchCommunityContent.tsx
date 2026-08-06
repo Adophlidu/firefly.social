@@ -3,8 +3,8 @@
 import { ClubType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { SearchChannelContent } from '@/app/[locale]/(normal)/search/[...slug]/pages/SearchChannelContent.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+import { SearchChannelContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchChannelContent.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 export function SearchCommunityContent() {
     const { clubType } = useSearchStateStore();

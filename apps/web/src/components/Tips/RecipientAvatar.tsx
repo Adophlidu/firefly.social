@@ -5,8 +5,8 @@ import { classNames } from '@dimensiondev/utils';
 import { getChainIcon, solana } from '@dimensiondev/web3/chains';
 import { memo } from 'react';
 
-import { Image } from '@/components/Image.js';
-import type { FireflyTipsProfile } from '@/providers/types/Firefly.js';
+import { Image } from '#/components/Image.js';
+import type { FireflyTipsProfile } from '#/providers/types/Firefly.js';
 
 const icon = getChainIcon(solana.id);
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { getConversationTimeRefreshInterval } from '@/components/DirectMessages/conversationTime.js';
+import { getConversationTimeRefreshInterval } from '#/components/DirectMessages/conversationTime.js';
 
 const SECOND = 1_000;
 const MINUTE = 60 * SECOND;

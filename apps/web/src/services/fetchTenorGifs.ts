@@ -3,8 +3,8 @@ import { envs } from '@dimensiondev/envs/web';
 import { compact, first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { IGif } from '@/types/giphy.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { IGif } from '#/types/giphy.js';
 
 interface FetchTenorGifsOptions {
     cursor?: string;

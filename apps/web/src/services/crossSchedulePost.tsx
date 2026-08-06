@@ -6,26 +6,26 @@ import { ConnectorNotConnectedError } from '@wagmi/core';
 import dayjs from 'dayjs';
 import urlcat from 'urlcat';
 
-import { DraftPageTab } from '@/components/Compose/DraftPage.js';
-import { CreateScheduleError } from '@/constants/error.js';
-import { openComposeModal } from '@/controllers/openComposeModal.js';
-import { readChars } from '@/helpers/chars.js';
-import { checkScheduleTime } from '@/helpers/checkScheduleTime.js';
-import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { getCompositePost } from '@/helpers/getCompositePost.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getPostMediaTypes } from '@/helpers/getPostMediaTypes.js';
-import { resolveCreateSchedulePostPayload } from '@/helpers/resolveCreateSchedulePostPayload.js';
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { commitPoll } from '@/providers/firefly/poll/commitPoll.js';
-import { schedulePost } from '@/providers/firefly/post/schedulePost.js';
-import { captureComposeSchedulePostEvent } from '@/providers/telemetry/captureComposeEvent.js';
-import { captureCreateFarPollEvent } from '@/providers/telemetry/capturePollEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { ensureSchedulePostPassword } from '@/services/ensureSchedulePostPassword.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+import { DraftPageTab } from '#/components/Compose/DraftPage.js';
+import { CreateScheduleError } from '#/constants/error.js';
+import { openComposeModal } from '#/controllers/openComposeModal.js';
+import { readChars } from '#/helpers/chars.js';
+import { checkScheduleTime } from '#/helpers/checkScheduleTime.js';
+import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { getCompositePost } from '#/helpers/getCompositePost.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getPostMediaTypes } from '#/helpers/getPostMediaTypes.js';
+import { resolveCreateSchedulePostPayload } from '#/helpers/resolveCreateSchedulePostPayload.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
+import { schedulePost } from '#/providers/firefly/post/schedulePost.js';
+import { captureComposeSchedulePostEvent } from '#/providers/telemetry/captureComposeEvent.js';
+import { captureCreateFarPollEvent } from '#/providers/telemetry/capturePollEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { ensureSchedulePostPassword } from '#/services/ensureSchedulePostPassword.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 export async function createSchedulePostsPayload(
     type: ComposeType,

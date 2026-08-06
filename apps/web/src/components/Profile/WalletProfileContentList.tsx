@@ -2,9 +2,9 @@ import { WalletProfileCategory } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { ProfileActivities } from '@/components/Activities/ProfileActivities.js';
-import { ProfilePredictionTimeline } from '@/components/Prediction/ProfilePredictionTimeline.js';
-import { ProfileTransactions } from '@/components/Transactions/ProfileTransactions.js';
+import { ProfileActivities } from '#/components/Activities/ProfileActivities.js';
+import { ProfilePredictionTimeline } from '#/components/Prediction/ProfilePredictionTimeline.js';
+import { ProfileTransactions } from '#/components/Transactions/ProfileTransactions.js';
 
 export const WalletProfileContentList = memo(function WalletProfileContentList({
     type,

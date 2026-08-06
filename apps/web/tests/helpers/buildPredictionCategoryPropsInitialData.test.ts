@@ -1,9 +1,9 @@
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { describe, expect, it } from 'vitest';
 
-import { SSR_LIST_LIMIT, SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '@/constants/ssr.js';
-import { buildPredictionCategoryPropsInitialData } from '@/helpers/buildPredictionCategoryPropsInitialData.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { SSR_LIST_LIMIT, SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';
+import { buildPredictionCategoryPropsInitialData } from '#/helpers/buildPredictionCategoryPropsInitialData.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 function event(id: string, marketCount = 1): PolymarketEventListData {
     return {
@@ -166,7 +166,7 @@ describe('buildPredictionCategoryPropsInitialData', () => {
 describe('compactPolymarketEventListDataForPageTransfer', () => {
     it('strips heavy event and market fields', async () => {
         const { compactPolymarketEventListDataForPageTransfer } =
-            await import('@/helpers/compactPolymarketEventListDataForPageTransfer.js');
+            await import('#/helpers/compactPolymarketEventListDataForPageTransfer.js');
         const compacted = compactPolymarketEventListDataForPageTransfer(event('e1', 20));
 
         expect(compacted.description).toBe('');

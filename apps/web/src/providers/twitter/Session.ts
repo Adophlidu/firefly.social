@@ -3,10 +3,10 @@ import { SessionType } from '@dimensiondev/enums';
 import { NotAllowedError } from '@dimensiondev/utils';
 import { signOut } from 'next-auth/react';
 
-import { encodeAsciiPayload } from '@/helpers/encodeSessionPayload.js';
-import { BaseSession } from '@/providers/base/Session.js';
-import type { SessionPayload } from '@/providers/twitter/SessionPayload.js';
-import type { Session } from '@/providers/types/Session.js';
+import { encodeAsciiPayload } from '#/helpers/encodeSessionPayload.js';
+import { BaseSession } from '#/providers/base/Session.js';
+import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';
+import type { Session } from '#/providers/types/Session.js';
 
 export class TwitterSession extends BaseSession implements Session {
     constructor(

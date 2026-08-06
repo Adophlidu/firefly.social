@@ -2,7 +2,7 @@
 
 import { bom } from '@dimensiondev/utils';
 
-import { getMobileDevice } from '@/helpers/getMobileDevice.js';
+import { getMobileDevice } from '#/helpers/getMobileDevice.js';
 
 const ua = bom.navigator?.userAgent;
 

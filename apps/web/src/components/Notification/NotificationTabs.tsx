@@ -2,12 +2,12 @@
 
 import type { NotificationSource } from '@dimensiondev/enums';
 
-import { SolidTabs } from '@/components/Tabs/SolidTabs.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { resolveNotificationUrl } from '@/helpers/resolveNotificationUrl.js';
-import { resolveNotificationSourceName } from '@/helpers/resolveSourceName.js';
-import { useNotificationSources } from '@/hooks/useNotificationSources.js';
-import { captureNotificationTabClick } from '@/providers/telemetry/captureNotificationTabEvent.js';
+import { SolidTabs } from '#/components/Tabs/SolidTabs.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
+import { resolveNotificationSourceName } from '#/helpers/resolveSourceName.js';
+import { useNotificationSources } from '#/hooks/useNotificationSources.js';
+import { captureNotificationTabClick } from '#/providers/telemetry/captureNotificationTabEvent.js';
 
 interface NotificationTabsProps {
     source: NotificationSource;

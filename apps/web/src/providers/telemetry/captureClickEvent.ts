@@ -1,8 +1,8 @@
 import { ArticlePlatform } from '@dimensiondev/enums';
 import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import { EventId } from '@/providers/types/Telemetry.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 export type ShareIconCellType = 'Post' | 'Prediction' | 'Swap' | 'article' | 'Snapshot' | 'Token' | 'Club' | 'Perps';
 

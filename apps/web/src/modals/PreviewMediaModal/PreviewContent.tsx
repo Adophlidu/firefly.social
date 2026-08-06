@@ -1,12 +1,12 @@
 import { AttachmentType, type Source } from '@dimensiondev/enums';
 import { memo } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { VideoAsset } from '@/components/Posts/VideoAsset.js';
-import { dynamic } from '@/esm/dynamic.js';
-import type { Attachment } from '@/providers/types/SocialMedia.js';
+import { Image } from '#/components/Image.js';
+import { VideoAsset } from '#/components/Posts/VideoAsset.js';
+import { dynamic } from '#/esm/dynamic.js';
+import type { Attachment } from '#/providers/types/SocialMedia.js';
 
-const HlsPlayer = dynamic(() => import('@/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
+const HlsPlayer = dynamic(() => import('#/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
 
 interface PreviewContentProps {
     source: Source;

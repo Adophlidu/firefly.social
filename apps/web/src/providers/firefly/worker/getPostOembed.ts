@@ -5,8 +5,8 @@ import { isValidDomainEthereum } from '@dimensiondev/web3/utils';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import type { LinkDigested } from '@dimensiondev/workers-oembed';
 
-import { removeSharerParam } from '@/helpers/sharerUrl.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { removeSharerParam } from '#/helpers/sharerUrl.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 const IGNORE_HOSTS = [/^.+\.mask\.social$/, 'localhost:3000', 'x.com'];
 

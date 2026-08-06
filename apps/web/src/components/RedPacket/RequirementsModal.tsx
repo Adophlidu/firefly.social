@@ -18,20 +18,20 @@ import { Trans } from '@lingui/react/macro';
 import { sortBy } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { Link } from '@/components/Link.js';
-import { Modal } from '@/components/Modal.js';
-import { MentionLink } from '@/components/RedPacket/MentionLink.js';
-import { TextOverflowTooltip } from '@/components/TextOverflowTooltip.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { formatBalance } from '@/helpers/formatBalance.js';
-import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
-import { resolveRedPacketPlatformType } from '@/helpers/resolveRedPacketPlatformType.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import type { ClaimStrategyStatus, PostReactionKind } from '@/providers/types/FireflyRedPacket.js';
-import { StrategyType } from '@/providers/types/FireflyRedPacket.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { Link } from '#/components/Link.js';
+import { Modal } from '#/components/Modal.js';
+import { MentionLink } from '#/components/RedPacket/MentionLink.js';
+import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatBalance } from '#/helpers/formatBalance.js';
+import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
+import { resolveRedPacketPlatformType } from '#/helpers/resolveRedPacketPlatformType.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import type { ClaimStrategyStatus, PostReactionKind } from '#/providers/types/FireflyRedPacket.js';
+import { StrategyType } from '#/providers/types/FireflyRedPacket.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 function ResultIcon({ result }: { result: boolean }) {
     return result ? (

@@ -6,20 +6,20 @@ import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import { NotImplementedError } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { MessageType, ReactionType } from '@/constants/farcaster.js';
-import { fetchNeynarJson } from '@/helpers/fetchNeynarJson.js';
-import { resolveNeynarResponseData } from '@/helpers/resolveNeynarResponseData.js';
-import { farcasterPostIdToHash } from '@/providers/farcaster/farcasterPostIdToHash.js';
-import { formatChannelFromFirefly } from '@/providers/farcaster/formatFarcasterChannelFromFirefly.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import { publishMessage } from '@/providers/firefly/farcaster-hub/publishMessage.js';
-import { encodeMessageData } from '@/providers/neynar/encodeMessageData.js';
-import { publishPost } from '@/providers/neynar/publishPost.js';
-import { quotePost } from '@/providers/neynar/quotePost.js';
-import { searchProfiles } from '@/providers/neynar/searchProfiles.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Channel as FireflyChannel, NotificationSettings, WalletProfile } from '@/providers/types/Firefly.js';
-import type { Session } from '@/providers/types/Session.js';
+import { MessageType, ReactionType } from '#/constants/farcaster.js';
+import { fetchNeynarJson } from '#/helpers/fetchNeynarJson.js';
+import { resolveNeynarResponseData } from '#/helpers/resolveNeynarResponseData.js';
+import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
+import { formatChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { publishMessage } from '#/providers/firefly/farcaster-hub/publishMessage.js';
+import { encodeMessageData } from '#/providers/neynar/encodeMessageData.js';
+import { publishPost } from '#/providers/neynar/publishPost.js';
+import { quotePost } from '#/providers/neynar/quotePost.js';
+import { searchProfiles } from '#/providers/neynar/searchProfiles.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Channel as FireflyChannel, NotificationSettings, WalletProfile } from '#/providers/types/Firefly.js';
+import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     Friendship,
@@ -30,7 +30,7 @@ import type {
     ProfileEditable,
     ProfileForSignup,
     Provider,
-} from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/SocialMedia.js';
 
 class NeynarSocialMedia implements Provider {
     getChannelTrendingPosts(channel: Channel, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {

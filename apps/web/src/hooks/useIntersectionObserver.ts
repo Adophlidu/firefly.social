@@ -2,7 +2,7 @@
 
 import { type RefCallback, useCallback, useRef, useState } from 'react';
 
-import { Node } from '@/constants/browser.js';
+import { Node } from '#/constants/browser.js';
 
 export function useIntersectionObserver<T extends Element>(
     options: IntersectionObserverInit = {},

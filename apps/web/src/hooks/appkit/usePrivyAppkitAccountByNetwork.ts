@@ -1,6 +1,6 @@
 import type { NetworkType } from '@dimensiondev/enums';
 
-import { usePrivyAppKitAccounts } from '@/hooks/useAppKitAccounts.js';
+import { usePrivyAppKitAccounts } from '#/hooks/useAppKitAccounts.js';
 
 export function usePrivyAppkitAccountByNetwork(networkType: NetworkType) {
     const { accounts, isLoading } = usePrivyAppKitAccounts();

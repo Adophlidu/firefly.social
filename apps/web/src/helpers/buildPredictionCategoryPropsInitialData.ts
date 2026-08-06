@@ -1,9 +1,9 @@
 import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import type { InfiniteData } from '@tanstack/react-query';
 
-import { SSR_LIST_LIMIT } from '@/constants/ssr.js';
-import { compactPolymarketEventListForPageTransfer } from '@/helpers/compactPolymarketEventListDataForPageTransfer.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
+import { compactPolymarketEventListForPageTransfer } from '#/helpers/compactPolymarketEventListDataForPageTransfer.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 export type PredictionCategoryPropsInitialData = InfiniteData<
     Pageable<PolymarketEventListData, PageIndicator> | undefined,

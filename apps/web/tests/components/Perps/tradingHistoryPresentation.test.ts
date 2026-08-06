@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildTradingHistoryFinancials } from '@/components/Perps/tradingHistoryPresentation.js';
+import { buildTradingHistoryFinancials } from '#/components/Perps/tradingHistoryPresentation.js';
 
 describe('trading history financial presentation', () => {
     it('uses the reported realized pnl for a closing fill', () => {

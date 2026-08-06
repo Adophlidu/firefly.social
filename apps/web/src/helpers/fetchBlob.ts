@@ -1,4 +1,4 @@
-import { fetch, type NextFetchersOptions } from '@/helpers/fetch.js';
+import { fetch, type NextFetchersOptions } from '#/helpers/fetch.js';
 
 export async function fetchBlob(
     input: RequestInfo | URL,

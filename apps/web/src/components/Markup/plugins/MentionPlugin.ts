@@ -9,7 +9,7 @@ import {
     FARCASTER_MENTION_REGEX,
     LENS_MENTION_REGEX,
     TWITTER_MENTION_REGEX,
-} from '@/constants/regexp.js';
+} from '#/constants/regexp.js';
 
 type Node = Link | Text;
 

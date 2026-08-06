@@ -2,13 +2,13 @@
 
 import { memo } from 'react';
 
-import { SportBuyButtons } from '@/components/Prediction/Sport/SportBuyButtons.js';
-import { SportCellFooter } from '@/components/Prediction/Sport/SportCellFooter.js';
-import { SportFinalScore } from '@/components/Prediction/Sport/SportFinalScore.js';
-import { SportLiveScore } from '@/components/Prediction/Sport/SportLiveScore.js';
-import { SportScoreBar } from '@/components/Prediction/Sport/SportScoreBar.js';
-import { SportTeamDisplay } from '@/components/Prediction/Sport/SportTeamDisplay.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { SportBuyButtons } from '#/components/Prediction/Sport/SportBuyButtons.js';
+import { SportCellFooter } from '#/components/Prediction/Sport/SportCellFooter.js';
+import { SportFinalScore } from '#/components/Prediction/Sport/SportFinalScore.js';
+import { SportLiveScore } from '#/components/Prediction/Sport/SportLiveScore.js';
+import { SportScoreBar } from '#/components/Prediction/Sport/SportScoreBar.js';
+import { SportTeamDisplay } from '#/components/Prediction/Sport/SportTeamDisplay.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface SportActivityCellProps {
     event: BetsEventDataForUI;

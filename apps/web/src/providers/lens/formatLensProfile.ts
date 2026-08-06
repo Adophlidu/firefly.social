@@ -2,12 +2,12 @@ import { IMAGE_KIT_AVATAR } from '@dimensiondev/constants/static';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import type { Account, AccountMention } from '@lens-protocol/client';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { formatGroveImage } from '@/helpers/formatGroveImage.js';
-import { formatImageUrl } from '@/helpers/formatImageUrl.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { sanitizeDStorageUrl } from '@/helpers/sanitizeDStorageUrl.js';
-import { type Profile, ProfileStatus } from '@/providers/types/SocialMedia.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { formatGroveImage } from '#/helpers/formatGroveImage.js';
+import { formatImageUrl } from '#/helpers/formatImageUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
+import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 function getAvatar(profile: Account, namedTransform = IMAGE_KIT_AVATAR) {
     return formatImageUrl(

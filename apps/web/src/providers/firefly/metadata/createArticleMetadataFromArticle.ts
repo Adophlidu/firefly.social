@@ -2,8 +2,8 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import type { Article } from '@/providers/types/Article.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import type { Article } from '#/providers/types/Article.js';
 
 function getArticleDescription(article: Article) {
     const description = article.content?.trim();

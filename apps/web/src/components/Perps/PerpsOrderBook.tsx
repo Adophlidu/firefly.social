@@ -8,7 +8,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { toPerpsCoinDisplayName } from '@/components/Perps/marketSelection.js';
+import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import {
     buildOrderBookPresentation,
     formatOrderBookExactValue,
@@ -17,9 +17,9 @@ import {
     getOrderBookStepOptions,
     type OrderBookRow,
     type OrderBookUnit,
-} from '@/components/Perps/orderBookPresentation.js';
-import styles from '@/components/Perps/PerpsResponsive.module.css';
-import { usePerpsOrderBook } from '@/components/Perps/usePerpsOrderBook.js';
+} from '#/components/Perps/orderBookPresentation.js';
+import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { usePerpsOrderBook } from '#/components/Perps/usePerpsOrderBook.js';
 
 interface Props {
     coin: string;

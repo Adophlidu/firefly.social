@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 import { describe, expect, it } from 'vitest';
 
-import { getChannelUrl, getClubShareUrl } from '@/helpers/getChannelUrl.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { getChannelUrl, getClubShareUrl } from '#/helpers/getChannelUrl.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 function makeChannel(source: Source, id: string): Channel {
     return { source, id } as unknown as Channel;

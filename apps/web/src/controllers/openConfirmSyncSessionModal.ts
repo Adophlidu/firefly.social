@@ -1,8 +1,8 @@
-import { openAndWaitForCloseModalEvent } from '@/controllers/dispatchModalEvent.js';
+import { openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
 import type {
     ConfirmSyncSessionModalCloseProps,
     ConfirmSyncSessionModalOpenProps,
-} from '@/modals/ConfirmSyncSessionModal/refs.js';
+} from '#/modals/ConfirmSyncSessionModal/refs.js';
 
 export function openAndWaitForCloseConfirmSyncSessionModal(props: ConfirmSyncSessionModalOpenProps) {
     return openAndWaitForCloseModalEvent(

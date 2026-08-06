@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import type { Channel as WarpcastChannel } from '@/providers/types/Warpcast.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import type { Channel as WarpcastChannel } from '#/providers/types/Warpcast.js';
 
 export function formatFarcasterChannelFromWarpcast(channel: WarpcastChannel): Channel {
     return {

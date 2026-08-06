@@ -8,18 +8,18 @@ import {
     categoryHasPropsDisplayContent,
     resolveCategoryGamesPropsTabs,
     type ResolveCategoryGamesPropsTabsResult,
-} from '@/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
-import type { PredictionCategoryTab } from '@/helpers/prediction/category/constants.js';
-import { FIFA_EXCLUDE_TAG_ID, isFifaCategoryContext } from '@/helpers/prediction/category/isFifaCategoryContext.js';
+} from '#/helpers/prediction/category/categoryGamesPropsTabAvailability.js';
+import type { PredictionCategoryTab } from '#/helpers/prediction/category/constants.js';
+import { FIFA_EXCLUDE_TAG_ID, isFifaCategoryContext } from '#/helpers/prediction/category/isFifaCategoryContext.js';
 import {
     getCategoryPropsTagSlug,
     parseSportsListRequest,
-} from '@/helpers/prediction/category/parseCategoryRouteParams.js';
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
-import { shouldShowGamesPropsTabs } from '@/helpers/prediction/category/shouldShowGamesTab.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getGammaEvents } from '@/providers/firefly/prediction/getGammaEvents.js';
-import { getSportsEventList } from '@/providers/firefly/prediction/getSportsEventList.js';
+} from '#/helpers/prediction/category/parseCategoryRouteParams.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import { shouldShowGamesPropsTabs } from '#/helpers/prediction/category/shouldShowGamesTab.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getGammaEvents } from '#/providers/firefly/prediction/getGammaEvents.js';
+import { getSportsEventList } from '#/providers/firefly/prediction/getSportsEventList.js';
 
 interface Options {
     context: CategorySlugContext | null;

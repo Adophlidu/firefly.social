@@ -1,10 +1,10 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { BetPortfolioItem, Response } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { BetPortfolioItem, Response } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getPredictionPortfolio(
     addresses: string[],

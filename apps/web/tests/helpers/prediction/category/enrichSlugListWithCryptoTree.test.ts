@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { CRYPTO_QUICK_BUY_SLUG } from '@/helpers/prediction/category/cryptoCategoryConfig.js';
-import { enrichSlugListWithCryptoTree } from '@/helpers/prediction/category/enrichSlugListWithCryptoTree.js';
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import { CRYPTO_QUICK_BUY_SLUG } from '#/helpers/prediction/category/cryptoCategoryConfig.js';
+import { enrichSlugListWithCryptoTree } from '#/helpers/prediction/category/enrichSlugListWithCryptoTree.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(slug: string, sub_slug: PolymarketEventSlugListData[] = []): PolymarketEventSlugListData {
     return { slug, label: slug, sub_slug };

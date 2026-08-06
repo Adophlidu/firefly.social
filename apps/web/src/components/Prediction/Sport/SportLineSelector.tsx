@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { formatLine } from '@/helpers/prediction/sportScoreUtils.js';
+import { formatLine } from '#/helpers/prediction/sportScoreUtils.js';
 
 interface SportLineSelectorProps {
     lines: number[];

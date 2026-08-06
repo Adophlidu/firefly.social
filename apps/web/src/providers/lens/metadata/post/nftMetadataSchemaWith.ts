@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { NonEmptyStringSchema, URISchema } from '@/providers/lens/metadata/Base.js';
-import { Nft721MetadataAttributeSchema } from '@/providers/lens/metadata/post/Base.js';
+import { NonEmptyStringSchema, URISchema } from '#/providers/lens/metadata/Base.js';
+import { Nft721MetadataAttributeSchema } from '#/providers/lens/metadata/post/Base.js';
 
 export function nftMetadataSchemaWith<Augmentation extends z.ZodRawShape>(augmentation: Augmentation) {
     return z

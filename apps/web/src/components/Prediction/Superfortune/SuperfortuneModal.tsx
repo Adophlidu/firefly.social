@@ -7,12 +7,12 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Modal } from '@/components/Modal.js';
-import { ModalTitle } from '@/components/ModalTitle.js';
-import { Popover } from '@/components/Popover.js';
-import { SuperfortuneSpinningIcon } from '@/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Modal } from '#/components/Modal.js';
+import { ModalTitle } from '#/components/ModalTitle.js';
+import { Popover } from '#/components/Popover.js';
+import { SuperfortuneSpinningIcon } from '#/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface SuperfortuneActionProps {
     icon: ReactNode;

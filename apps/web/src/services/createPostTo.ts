@@ -2,12 +2,12 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { runInSafeAsync, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 
-import { mergeMediaObjects } from '@/helpers/mergeMediaObjects.js';
-import { PostAtUri } from '@/providers/bsky/AtUri.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
-import type { Poll } from '@/providers/types/Poll.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { ComposeType, CompositePost, MediaObject } from '@/types/compose.js';
+import { mergeMediaObjects } from '#/helpers/mergeMediaObjects.js';
+import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import type { Poll } from '#/providers/types/Poll.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { ComposeType, CompositePost, MediaObject } from '#/types/compose.js';
 
 type Options = Record<
     ComposeType,

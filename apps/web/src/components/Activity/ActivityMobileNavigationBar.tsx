@@ -7,14 +7,14 @@ import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-brid
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, useContext } from 'react';
 
-import { ActivityContext } from '@/components/Activity/ActivityContext.js';
-import { useActivityShareUrl } from '@/components/Activity/hooks/useActivityShareUrl.js';
-import { IS_ANDROID } from '@/constants/browser.js';
-import { usePathname } from '@/esm/navigation.js';
-import { useComeBack } from '@/hooks/useComeback.js';
-import { captureActivityEvent } from '@/providers/telemetry/captureActivityEvent.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { ActivityContext } from '#/components/Activity/ActivityContext.js';
+import { useActivityShareUrl } from '#/components/Activity/hooks/useActivityShareUrl.js';
+import { IS_ANDROID } from '#/constants/browser.js';
+import { usePathname } from '#/esm/navigation.js';
+import { useComeBack } from '#/hooks/useComeback.js';
+import { captureActivityEvent } from '#/providers/telemetry/captureActivityEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface Props extends HTMLProps<'div'> {}
 

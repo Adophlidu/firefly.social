@@ -12,22 +12,22 @@ import { memo, useCallback, useContext } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { EstimatedCost } from '@/components/Tips/EstimatedCost.js';
-import { TipsRoutePath } from '@/components/Tips/TipsModalRouter.js';
-import { CloseTipsOnSuccessContext, TipsSuccessContext } from '@/components/Tips/views/RootView.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { openWalletConnectModal } from '@/controllers/openWalletConnectModal.js';
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveCurrentFireflyAccountId, resolveFireflyAccountId } from '@/helpers/resolveFireflyProfileId.js';
-import { resolveNetworkProvider } from '@/helpers/resolveNetworkProvider.js';
-import { resolveTransferProvider } from '@/helpers/resolveTokenTransfer.js';
-import { trimify } from '@/helpers/trimify.js';
-import { useSolanaWalletProvider } from '@/hooks/useSolanaWalletProvider.js';
-import { checkFreeGasEligibility } from '@/providers/firefly/freeGas/checkFreeGasEligibility.js';
-import { EventId } from '@/providers/types/Telemetry.js';
-import { reportAndCaptureTipEvent } from '@/services/reportAndCaptureTipEvent.js';
-import { useTipsStore } from '@/store/useTipsStore.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { EstimatedCost } from '#/components/Tips/EstimatedCost.js';
+import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
+import { CloseTipsOnSuccessContext, TipsSuccessContext } from '#/components/Tips/views/RootView.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveCurrentFireflyAccountId, resolveFireflyAccountId } from '#/helpers/resolveFireflyProfileId.js';
+import { resolveNetworkProvider } from '#/helpers/resolveNetworkProvider.js';
+import { resolveTransferProvider } from '#/helpers/resolveTokenTransfer.js';
+import { trimify } from '#/helpers/trimify.js';
+import { useSolanaWalletProvider } from '#/hooks/useSolanaWalletProvider.js';
+import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGasEligibility.js';
+import { EventId } from '#/providers/types/Telemetry.js';
+import { reportAndCaptureTipEvent } from '#/services/reportAndCaptureTipEvent.js';
+import { useTipsStore } from '#/store/useTipsStore.js';
 
 interface SendTipsButtonProps {
     connected: boolean;

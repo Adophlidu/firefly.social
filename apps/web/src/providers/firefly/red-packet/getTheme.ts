@@ -1,8 +1,8 @@
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
-import type { ThemeByIdOptions, ThemeByIdResponse } from '@/providers/types/FireflyRedPacket.js';
-import { settings } from '@/settings/index.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import type { ThemeByIdOptions, ThemeByIdResponse } from '#/providers/types/FireflyRedPacket.js';
+import { settings } from '#/settings/index.js';
 
 export async function getTheme(options: ThemeByIdOptions) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, 'v1/redpacket/themeById', options);

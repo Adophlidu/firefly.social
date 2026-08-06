@@ -13,8 +13,8 @@ import { useSizeStyle } from '@dimensiondev/hooks';
 import { safeUnreachable } from '@dimensiondev/utils';
 import type { SVGProps } from 'react';
 
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 
 interface ProfileSourceIcon extends SVGProps<SVGSVGElement> {
     size?: number;

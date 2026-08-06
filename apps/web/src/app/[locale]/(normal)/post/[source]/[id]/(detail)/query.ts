@@ -3,12 +3,12 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createPageable, NotFoundError, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 
-import { TweetUnavailableError } from '@/constants/error.js';
-import { createDummyPost } from '@/helpers/createDummyPost.js';
-import { isSamePost } from '@/helpers/isSamePost.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { getPostById } from '@/services/getPostById.js';
-import { getThreads } from '@/services/getThreads.js';
+import { TweetUnavailableError } from '#/constants/error.js';
+import { createDummyPost } from '#/helpers/createDummyPost.js';
+import { isSamePost } from '#/helpers/isSamePost.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { getPostById } from '#/services/getPostById.js';
+import { getThreads } from '#/services/getThreads.js';
 
 export type PostThreadQueryData = Pageable<Post, PageIndicator | undefined>;
 

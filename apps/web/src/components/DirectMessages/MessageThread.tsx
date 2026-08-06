@@ -7,11 +7,11 @@ import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { ContactAvatar } from '@/components/DirectMessages/ContactAvatar.js';
-import { ConversationListToggle } from '@/components/DirectMessages/ConversationListToggle.js';
-import { replaceDmConversationInUrl } from '@/components/DirectMessages/dmTargetIntent.js';
-import { MessageBubbleShell } from '@/components/DirectMessages/MessageBubbleShell.js';
-import { MessageComposer } from '@/components/DirectMessages/MessageComposer.js';
+import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
+import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
+import { replaceDmConversationInUrl } from '#/components/DirectMessages/dmTargetIntent.js';
+import { MessageBubbleShell } from '#/components/DirectMessages/MessageBubbleShell.js';
+import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js';
 import {
     areMessagesGrouped,
     countNewReceivedMessages,
@@ -19,19 +19,19 @@ import {
     findLatestServerMessage,
     resolveMessageDateKind,
     shouldShowMessageDateDivider,
-} from '@/components/DirectMessages/messagePresentation.js';
-import { MESSAGE_RENDERERS } from '@/components/DirectMessages/messageRenderers.js';
+} from '#/components/DirectMessages/messagePresentation.js';
+import { MESSAGE_RENDERERS } from '#/components/DirectMessages/messageRenderers.js';
 import {
     isNearLatestMessage,
     observeMessageMediaReady,
     shouldElevateMessageThreadHeader,
-} from '@/components/DirectMessages/messageScroll.js';
-import { toDirectMessageItem } from '@/components/DirectMessages/toDirectMessageItem.js';
-import type { DirectMessageConversation, DirectMessageItem } from '@/components/DirectMessages/types.js';
-import { BackButton } from '@/components/IconButton.js';
-import { Link } from '@/components/Link.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
+} from '#/components/DirectMessages/messageScroll.js';
+import { toDirectMessageItem } from '#/components/DirectMessages/toDirectMessageItem.js';
+import type { DirectMessageConversation, DirectMessageItem } from '#/components/DirectMessages/types.js';
+import { BackButton } from '#/components/IconButton.js';
+import { Link } from '#/components/Link.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import {
     flattenMessages,
     useDmLatestMessages,
@@ -39,10 +39,10 @@ import {
     useMarkDmRead,
     useSendDmMessage,
     useSendDmTip,
-} from '@/hooks/useDirectMessages.js';
-import type { TipsSuccessResult } from '@/modals/TipsModal/refs.js';
-import type { UserMetadata } from '@/providers/orb/chat/types.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+} from '#/hooks/useDirectMessages.js';
+import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
+import type { UserMetadata } from '#/providers/orb/chat/types.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface MessageThreadProps {
     account: string;

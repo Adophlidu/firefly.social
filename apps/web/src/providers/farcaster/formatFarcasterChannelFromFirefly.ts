@@ -1,16 +1,16 @@
 import { Source } from '@dimensiondev/enums';
 import { uniqBy } from 'lodash-es';
 
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { parseFarcasterBioContext } from '@/providers/farcaster/formatFarcasterProfileFromFirefly.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { parseFarcasterBioContext } from '#/providers/farcaster/formatFarcasterProfileFromFirefly.js';
 import type {
     Channel as FireflyChannel,
     ChannelBrief,
     ChannelProfile,
     ChannelProfileBrief,
     FireflyFarcasterProfile,
-} from '@/providers/types/Firefly.js';
-import { type Channel, type Profile, ProfileStatus } from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/Firefly.js';
+import { type Channel, type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 function formatChannelProfileFromFirefly(channelProfile: ChannelProfile): Profile {
     return {

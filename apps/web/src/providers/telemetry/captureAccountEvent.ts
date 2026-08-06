@@ -7,12 +7,12 @@ import {
     UnreachableError,
 } from '@dimensiondev/utils';
 
-import { getProfilesFromStorage } from '@/helpers/getProfilesFromStorage.js';
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { TelemetryProvider } from '@/providers/telemetry/index.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Session } from '@/providers/types/Session.js';
-import { type AccountPairs, EventId, FarcasterLoginType } from '@/providers/types/Telemetry.js';
+import { getProfilesFromStorage } from '#/helpers/getProfilesFromStorage.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { TelemetryProvider } from '#/providers/telemetry/index.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Session } from '#/providers/types/Session.js';
+import { type AccountPairs, EventId, FarcasterLoginType } from '#/providers/types/Telemetry.js';
 
 const resolveLoginEventId = createLookupTableResolver<LoginSource, EventId>(
     {

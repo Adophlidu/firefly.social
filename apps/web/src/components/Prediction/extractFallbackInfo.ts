@@ -3,8 +3,8 @@ import { Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import type { WalletProfileInfo } from '@/providers/types/Firefly.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import type { WalletProfileInfo } from '#/providers/types/Firefly.js';
 
 type FallbackInfoSource = Source.Firefly | Source.Wallet | SocialSource;
 interface FallbackInfo {

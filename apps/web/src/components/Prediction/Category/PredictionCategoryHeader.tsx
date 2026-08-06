@@ -2,10 +2,10 @@
 
 import { memo } from 'react';
 
-import { PredictionCategoryTabs } from '@/components/Prediction/Category/PredictionCategoryTabs.js';
-import type { PredictionCategoryTab } from '@/helpers/prediction/category/constants.js';
-import { resolvePredictionCategoryLabel } from '@/helpers/prediction/category/resolvePredictionCategoryLabel.js';
-import { useLocale } from '@/hooks/useLocale.js';
+import { PredictionCategoryTabs } from '#/components/Prediction/Category/PredictionCategoryTabs.js';
+import type { PredictionCategoryTab } from '#/helpers/prediction/category/constants.js';
+import { resolvePredictionCategoryLabel } from '#/helpers/prediction/category/resolvePredictionCategoryLabel.js';
+import { useLocale } from '#/hooks/useLocale.js';
 
 interface Props {
     title: string;

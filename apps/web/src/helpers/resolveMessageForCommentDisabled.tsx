@@ -3,9 +3,9 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { resolveClubGatedMessage } from '@/helpers/resolveClubGatedMessage.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { Link } from '#/components/Link.js';
+import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface CommentDisabledMessage {
     /** Message shown in the detail composer box and the hover tooltip. */

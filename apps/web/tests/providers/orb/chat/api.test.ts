@@ -13,7 +13,7 @@ import {
     getInteractiveAction,
     searchProfiles,
     sendMessage,
-} from '@/providers/orb/chat/api.js';
+} from '#/providers/orb/chat/api.js';
 
 const { fetchJsonMock, getSessionMock, refreshLensSessionMock, updateSessionMock } = vi.hoisted(() => ({
     fetchJsonMock: vi.fn(),

@@ -4,11 +4,11 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 import {
     type SearchPredictionEventStatus,
     useSearchPredictionEventStatus,
-} from '@/store/useSearchPredictionFilterStore.js';
+} from '#/store/useSearchPredictionFilterStore.js';
 
 export const SEARCH_PREDICTION_EVENT_STATUS_OPTIONS: Array<{
     value: SearchPredictionEventStatus;

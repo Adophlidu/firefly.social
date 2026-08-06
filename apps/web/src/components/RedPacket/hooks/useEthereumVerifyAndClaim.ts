@@ -8,16 +8,16 @@ import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 import { readContract } from 'wagmi/actions';
 
-import RED_PACKET_ABI from '@/abis/RedPacket.json' with { type: 'json' };
-import { useClaimCallback } from '@/components/RedPacket/hooks/useClaimCallback.js';
-import { useClaimStrategyStatus } from '@/components/RedPacket/hooks/useClaimStrategyStatus.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { formatBalance } from '@/helpers/formatBalance.js';
-import { usePrivyAppkitAccountByNetwork } from '@/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
-import { getRedPacketContractAddress } from '@/providers/ethereum/getRedPacketContract.js';
-import type { RedPacketJSONPayload } from '@/providers/types/FireflyRedPacket.js';
+import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
+import { useClaimCallback } from '#/components/RedPacket/hooks/useClaimCallback.js';
+import { useClaimStrategyStatus } from '#/components/RedPacket/hooks/useClaimStrategyStatus.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { formatBalance } from '#/helpers/formatBalance.js';
+import { usePrivyAppkitAccountByNetwork } from '#/hooks/appkit/usePrivyAppkitAccountByNetwork.js';
+import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketContract.js';
+import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 
 export function useEthereumVerifyAndClaim(payload: RedPacketJSONPayload, source: SocialSource, enabled = true) {
     const appkitAccount = usePrivyAppkitAccountByNetwork(NetworkType.Ethereum);

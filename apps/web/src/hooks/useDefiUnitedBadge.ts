@@ -6,8 +6,8 @@ import {
     type BadgeLevelPlatform,
     type DefiUnitedBadgeInfo,
     fetchDefiUnitedBadgeLevel,
-} from '@/batches/fetchDefiUnitedBadgeLevel.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+} from '#/batches/fetchDefiUnitedBadgeLevel.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 const SOURCE_TO_PLATFORM: Partial<Record<Source, BadgeLevelPlatform>> = {
     [Source.Farcaster]: 'farcaster',

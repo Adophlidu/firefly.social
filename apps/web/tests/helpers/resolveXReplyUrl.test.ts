@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { resolveXReplyUrl } from '@/helpers/resolveXReplyUrl.js';
+import { resolveXReplyUrl } from '#/helpers/resolveXReplyUrl.js';
 
 describe('resolveXReplyUrl', () => {
     test('builds the X intent reply url for a tweet id', () => {

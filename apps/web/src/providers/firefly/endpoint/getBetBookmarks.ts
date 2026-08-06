@@ -4,11 +4,11 @@ import { createIndicator, createNextIndicator, createPageable } from '@dimension
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { type FireflyPolymarketActivity, formatPolymarketFromFirefly } from '@/helpers/formatPolymarketFromFirefly.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { BetsActivity, BookmarkResponse } from '@/providers/types/Firefly.js';
-import { settings } from '@/settings/index.js';
+import { type FireflyPolymarketActivity, formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { BetsActivity, BookmarkResponse } from '#/providers/types/Firefly.js';
+import { settings } from '#/settings/index.js';
 
 export async function getBetBookmarks(indicator?: PageIndicator): Promise<Pageable<BetsActivity, PageIndicator>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/bookmark/find', {

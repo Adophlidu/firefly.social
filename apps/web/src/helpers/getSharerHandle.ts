@@ -1,4 +1,4 @@
-import { getAllRelatedProfileInfo } from '@/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
+import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 
 /**
  * Resolve display name for OG "Shared by @…" from the Firefly UID in `?s=`.

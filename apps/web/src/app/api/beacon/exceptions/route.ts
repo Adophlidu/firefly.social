@@ -5,8 +5,8 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 
-import { createSuccessResponseJson } from '@/helpers/createResponseJson.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
+import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
 export const runtime = 'edge';
 

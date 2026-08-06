@@ -2,12 +2,12 @@ import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { ArticleCollect } from '@/components/Article/ArticleCollect.js';
-import { CloseButton } from '@/components/IconButton.js';
-import { Modal } from '@/components/Modal.js';
-import { stopEvent } from '@/helpers/stopEvent.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { CollectArticleModalOpenProps, CollectArticleModalRefType } from '@/modals/CollectArticleModal/refs.js';
+import { ArticleCollect } from '#/components/Article/ArticleCollect.js';
+import { CloseButton } from '#/components/IconButton.js';
+import { Modal } from '#/components/Modal.js';
+import { stopEvent } from '#/helpers/stopEvent.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { CollectArticleModalOpenProps, CollectArticleModalRefType } from '#/modals/CollectArticleModal/refs.js';
 
 interface Props {
     ref: React.Ref<CollectArticleModalRefType>;

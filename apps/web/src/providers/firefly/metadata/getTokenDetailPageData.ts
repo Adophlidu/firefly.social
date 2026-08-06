@@ -2,9 +2,9 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import type { GetTokenOptions } from '@dimensiondev/workers-token';
 import { cache } from 'react';
 
-import { getCoinTrending } from '@/providers/coingecko/getCoinTrending.js';
-import { searchToken } from '@/providers/firefly/worker/searchToken.js';
-import type { Trending } from '@/providers/types/Trending.js';
+import { getCoinTrending } from '#/providers/coingecko/getCoinTrending.js';
+import { searchToken } from '#/providers/firefly/worker/searchToken.js';
+import type { Trending } from '#/providers/types/Trending.js';
 
 export interface TokenDetailPageData {
     token: NonNullable<Awaited<ReturnType<typeof searchToken>>>;

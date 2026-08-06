@@ -1,10 +1,10 @@
 import { PageRoute, Source, WalletProfileCategory } from '@dimensiondev/enums';
 
-import { isFollowCategory } from '@/helpers/isFollowCategory.js';
-import { isSocialProfileCategory } from '@/helpers/isSocialProfileCategory.js';
-import { isProfilePageSource, isSocialSource } from '@/helpers/isSource.js';
-import { isWalletProfileCategory } from '@/helpers/isWalletProfileCategory.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
+import { isFollowCategory } from '#/helpers/isFollowCategory.js';
+import { isSocialProfileCategory } from '#/helpers/isSocialProfileCategory.js';
+import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
+import { isWalletProfileCategory } from '#/helpers/isWalletProfileCategory.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 
 export function parseProfileUrl(pathname: string) {
     if (!pathname.startsWith(PageRoute.Profile)) return null;

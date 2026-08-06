@@ -2,7 +2,7 @@ import { FARCASTER_REPLY_URL } from '@dimensiondev/constants/static';
 import { InvalidResultError, retry } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchJson } from '@/helpers/fetchJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 
 interface ChannelStatusResponse {
     nonce: string;

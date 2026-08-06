@@ -7,13 +7,13 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { CurrentProfilesCard } from '@/modals/LoginModal/CurrentProfilesCard.js';
-import { autoLoginLensAccounts } from '@/providers/lens/autoLoginLensAccounts.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { CurrentProfilesCard } from '#/modals/LoginModal/CurrentProfilesCard.js';
+import { autoLoginLensAccounts } from '#/providers/lens/autoLoginLensAccounts.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 interface Props {
     source: SocialSource;

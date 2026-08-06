@@ -3,14 +3,14 @@ import { FileMimeType, Source } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 import { useCallback } from 'react';
 
-import { MAX_FILE_SIZE_PER_VIDEO } from '@/constants/limitation.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { formatFileSize } from '@/helpers/formatFileSize.js';
-import { getCurrentPostImageLimits } from '@/helpers/getCurrentPostImageLimits.js';
-import { getPostVideoSizeLimit } from '@/helpers/getPostLimitation.js';
-import { resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { MAX_FILE_SIZE_PER_VIDEO } from '#/constants/limitation.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { formatFileSize } from '#/helpers/formatFileSize.js';
+import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
+import { getPostVideoSizeLimit } from '#/helpers/getPostLimitation.js';
+import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export function useCheckPostMedias() {
     const { availableSources, images, videos } = useCompositePost();

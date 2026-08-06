@@ -4,12 +4,12 @@ import { classNames, parseUrl } from '@dimensiondev/utils';
 import type { ImageProps as NextImageProps } from 'next/image.js';
 import { memo, useMemo } from 'react';
 
-import { Image as NextImage } from '@/esm/Image.js';
-import { matchDomainSuffix } from '@/helpers/matchDomainSuffix.js';
-import { optimizeCDNImageSize } from '@/helpers/optimizeCDNImageSize.js';
-import { useDefaultFireflyAvatar } from '@/hooks/useDefaultFireflyAvatar.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { useResourceFallback } from '@/hooks/useResourceFallback.js';
+import { Image as NextImage } from '#/esm/Image.js';
+import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';
+import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
+import { useDefaultFireflyAvatar } from '#/hooks/useDefaultFireflyAvatar.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 function resolveImgurUrl(url: string) {
     const u = parseUrl(url);

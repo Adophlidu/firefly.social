@@ -6,13 +6,13 @@ import { compact } from 'lodash-es';
 import type { ReadonlyURLSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
 
-import TokenPageLoading from '@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
-import { DisableScrollRestoreContext } from '@/components/DisableScrollRestore/index.js';
-import { Empty } from '@/components/Search/Empty.js';
-import { SearchPostList } from '@/components/Search/SearchPostList.js';
-import { Link } from '@/esm/Link.js';
-import { usePathname, useRouter, useSearchParams } from '@/esm/navigation.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
+import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
+import { DisableScrollRestoreContext } from '#/components/DisableScrollRestore/index.js';
+import { Empty } from '#/components/Search/Empty.js';
+import { SearchPostList } from '#/components/Search/SearchPostList.js';
+import { Link } from '#/esm/Link.js';
+import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     chainId: number | undefined;

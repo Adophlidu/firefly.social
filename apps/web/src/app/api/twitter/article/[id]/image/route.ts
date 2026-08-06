@@ -3,13 +3,13 @@ import { compose } from '@dimensiondev/utils';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createProxyImageResponse } from '@/helpers/createProxyImageResponse.js';
-import { createErrorResponseJson } from '@/helpers/createResponseJson.js';
-import { getParamsWithZodSchema } from '@/helpers/getParamsWithZodSchema.js';
-import { qAny } from '@/helpers/q.js';
-import { withRequestErrorHandler } from '@/helpers/withRequestErrorHandler.js';
-import { parseHtml } from '@/libs/parseHtml.js';
-import { withTwitterRequestErrorHandler } from '@/providers/twitter/withTwitterRequestErrorHandler.js';
+import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
+import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
+import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
+import { qAny } from '#/helpers/q.js';
+import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
+import { parseHtml } from '#/libs/parseHtml.js';
+import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
 
 export const runtime = 'edge';
 

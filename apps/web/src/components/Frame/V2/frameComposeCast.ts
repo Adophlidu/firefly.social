@@ -1,10 +1,10 @@
 import { Source } from '@dimensiondev/enums';
 import type { MiniAppHost } from '@farcaster/miniapp-host';
 
-import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.js';
-import { closeFrameViewerModal } from '@/controllers/openFrameViewerModal.js';
-import { createDummyChannel } from '@/helpers/createDummyChannel.js';
-import { getPostById } from '@/providers/firefly/farcaster-hub/getPostById.js';
+import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
+import { closeFrameViewerModal } from '#/controllers/openFrameViewerModal.js';
+import { createDummyChannel } from '#/helpers/createDummyChannel.js';
+import { getPostById } from '#/providers/firefly/farcaster-hub/getPostById.js';
 
 export const frameComposeCast = async function (options) {
     const result = await openAndWaitForCloseComposeModal({

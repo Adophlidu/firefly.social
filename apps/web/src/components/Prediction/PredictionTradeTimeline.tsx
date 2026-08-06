@@ -7,17 +7,17 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { parseAsBoolean, useQueryState } from 'nuqs';
 import { memo, Suspense } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { ErrorBoundary } from '@/components/ErrorBoundary/index.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { Loading } from '@/components/Loading.js';
-import { PredictionTradeTimelineItem } from '@/components/Prediction/PredictionTradeTimelineItem.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getBetsTradeList } from '@/providers/firefly/prediction/getBetsTradeList.js';
-import { capturePolymarketEventTradesTabClick } from '@/providers/telemetry/capturePolymarketEvent.js';
-import type { BetsActivity } from '@/providers/types/Firefly.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Loading } from '#/components/Loading.js';
+import { PredictionTradeTimelineItem } from '#/components/Prediction/PredictionTradeTimelineItem.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getBetsTradeList } from '#/providers/firefly/prediction/getBetsTradeList.js';
+import { capturePolymarketEventTradesTabClick } from '#/providers/telemetry/capturePolymarketEvent.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 interface Props {
     platform: PredictionPlatform;

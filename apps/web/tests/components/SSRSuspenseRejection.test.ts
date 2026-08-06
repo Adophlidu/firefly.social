@@ -18,7 +18,7 @@ import { createElement, type ReactNode, Suspense } from 'react';
 import { renderToReadableStream } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 
-import { NoSSR } from '@/components/NoSSR.js';
+import { NoSSR } from '#/components/NoSSR.js';
 
 // Mirrors FeedList's behaviour when the prefetched page is missing and the feed endpoint
 // rejects: a suspending query that rejects on the server.

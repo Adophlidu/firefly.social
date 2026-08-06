@@ -6,7 +6,7 @@ import {
     SecurityMessageLevel,
     SecurityType,
     type TokenContractSecurity,
-} from '@/providers/types/Security.js';
+} from '#/providers/types/Security.js';
 
 function isUnset<T>(name: keyof T) {
     return (info: T) => info[name] === undefined;

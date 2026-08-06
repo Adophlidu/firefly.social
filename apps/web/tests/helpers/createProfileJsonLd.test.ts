@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
-import { createProfileJsonLd, serializeJsonLd } from '@/helpers/createProfileJsonLd.js';
+import { createProfileJsonLd, serializeJsonLd } from '#/helpers/createProfileJsonLd.js';
 
 function createProfile(overrides?: Partial<Parameters<typeof createProfileJsonLd>[0]>) {
     return {

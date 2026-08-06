@@ -5,14 +5,14 @@ import { ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enum
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ProtectedPostsMessage } from '@/components/fallbacks/ProtectedPostsMessage.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { TwitterMediaGalleryList } from '@/components/Profile/TwitterMediaGalleryList.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { getPostsSelector } from '@/helpers/getPostsSelector.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useIsProfileProtected } from '@/hooks/useIsProfileProtected.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ProtectedPostsMessage } from '#/components/fallbacks/ProtectedPostsMessage.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { TwitterMediaGalleryList } from '#/components/Profile/TwitterMediaGalleryList.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { getPostsSelector } from '#/helpers/getPostsSelector.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useIsProfileProtected } from '#/hooks/useIsProfileProtected.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface MediaListProps {
     profileId: string;

@@ -5,15 +5,15 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type CSSProperties, memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { FootballLoading } from '@/components/FootballLoading.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { getReadableTextColor } from '@/helpers/getReadableTextColor.js';
-import { openPredictionPage } from '@/helpers/openPredictionPage.js';
-import { formatFifaAdvancePercent } from '@/helpers/prediction/category/fifaGroups.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getFifaGroupScores } from '@/providers/firefly/prediction/getFifaGroupScores.js';
-import type { FifaGroupScoreGroup, FifaGroupScoreTeam } from '@/providers/types/Firefly.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { FootballLoading } from '#/components/FootballLoading.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { getReadableTextColor } from '#/helpers/getReadableTextColor.js';
+import { openPredictionPage } from '#/helpers/openPredictionPage.js';
+import { formatFifaAdvancePercent } from '#/helpers/prediction/category/fifaGroups.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getFifaGroupScores } from '#/providers/firefly/prediction/getFifaGroupScores.js';
+import type { FifaGroupScoreGroup, FifaGroupScoreTeam } from '#/providers/types/Firefly.js';
 
 const DESKTOP_STAT_COLUMNS = [
     { key: 'played', label: <Trans>Played</Trans> },

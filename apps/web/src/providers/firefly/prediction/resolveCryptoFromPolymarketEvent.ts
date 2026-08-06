@@ -1,7 +1,7 @@
 import { compact } from 'lodash-es';
 
-import { PredictionCrypto } from '@/constants/bets.js';
-import type { PolymarketEvent } from '@/providers/prediction/polymarket/type.js';
+import { PredictionCrypto } from '#/constants/bets.js';
+import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
 
 const cryptoPatterns: Record<PredictionCrypto, RegExp[]> = {
     [PredictionCrypto.Bitcoin]: [/^bitcoin-/, /-bitcoin-/, /^btc-/, /-btc-/],

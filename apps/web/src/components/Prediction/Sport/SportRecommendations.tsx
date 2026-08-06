@@ -3,10 +3,10 @@
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { SportActivityCell } from '@/components/Prediction/Sport/SportActivityCell.js';
-import { formatPolymarketEvent } from '@/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent } from '@/providers/prediction/polymarket/type.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { SportActivityCell } from '#/components/Prediction/Sport/SportActivityCell.js';
+import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
+import type { PolymarketEvent } from '#/providers/prediction/polymarket/type.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 interface SportRecommendationsProps {
     events: PolymarketEvent[];

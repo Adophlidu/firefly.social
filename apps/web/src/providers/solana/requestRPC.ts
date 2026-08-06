@@ -3,8 +3,8 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
 
-import { RPC_Error } from '@/constants/error.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
+import { RPC_Error } from '#/constants/error.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 
 interface RpcOptions {
     method: string;

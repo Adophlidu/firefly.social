@@ -8,7 +8,7 @@ import {
     isNearLatestMessage,
     observeMessageMediaReady,
     shouldElevateMessageThreadHeader,
-} from '@/components/DirectMessages/messageScroll.js';
+} from '#/components/DirectMessages/messageScroll.js';
 
 describe('isNearLatestMessage', () => {
     test('treats the latest message threshold as attached to the bottom', () => {

@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 
-import { createDummyChannel } from '@/helpers/createDummyChannel.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { createDummyChannel } from '#/helpers/createDummyChannel.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export const HOME_CHANNEL: Channel = createDummyChannel(Source.Farcaster, 'home' /* fake id */, 'Home');
 

@@ -4,8 +4,8 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { WalletSource } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { getAllConnectionsFormatted } from '@/providers/firefly/endpoint/getAllConnectionsFormatted.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { getAllConnectionsFormatted } from '#/providers/firefly/endpoint/getAllConnectionsFormatted.js';
 
 export function getPrivyWalletConnectionsQuery() {
     return {

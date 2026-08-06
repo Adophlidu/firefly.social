@@ -7,9 +7,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
 
 interface LikeButtonUIProps {
     isLiked: boolean;

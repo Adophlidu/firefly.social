@@ -1,6 +1,6 @@
 import type { ApiV2Includes, TweetV2 } from 'twitter-api-v2';
 
-import { logger } from '@/libs/Logger.js';
+import { logger } from '#/libs/Logger.js';
 
 const RETWEET_STATUS_PAGE_SIZE = 100;
 const RETWEET_STATUS_MAX_PAGES = 5;

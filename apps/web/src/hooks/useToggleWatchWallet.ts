@@ -2,13 +2,13 @@ import { t } from '@lingui/core/macro';
 import { useMutation } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { enqueueMessageFromError, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
+import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 import {
     captureWalletFollowEvent,
     captureWalletUnfollowEvent,
-} from '@/providers/telemetry/captureWalletFollowEvent.js';
-import { setupFirebaseFcmConnection } from '@/services/setupFirebaseFcmConnection.js';
+} from '#/providers/telemetry/captureWalletFollowEvent.js';
+import { setupFirebaseFcmConnection } from '#/services/setupFirebaseFcmConnection.js';
 
 interface Options {
     handleOrEnsOrAddress: string;

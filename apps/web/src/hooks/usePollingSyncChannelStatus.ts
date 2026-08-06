@@ -3,10 +3,10 @@ import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 
-import { enqueueWarningMessage } from '@/helpers/enqueueMessage.js';
-import { useCallbackRef } from '@/hooks/useCallbackRef.js';
-import { getSyncChannelStatus } from '@/providers/firefly/endpoint/getSyncChannelStatus.js';
-import { DesktopSyncChannelStatus } from '@/providers/types/Firefly.js';
+import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { useCallbackRef } from '#/hooks/useCallbackRef.js';
+import { getSyncChannelStatus } from '#/providers/firefly/endpoint/getSyncChannelStatus.js';
+import { DesktopSyncChannelStatus } from '#/providers/types/Firefly.js';
 
 interface SyncChannelStatusData {
     status: DesktopSyncChannelStatus;

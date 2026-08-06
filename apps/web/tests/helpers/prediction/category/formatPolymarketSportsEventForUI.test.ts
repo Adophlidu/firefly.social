@@ -8,8 +8,8 @@ import {
     normalizeSportsOutcomeDisplayPrice,
     parseSportsPriceCentsLabel,
     resolveSportsLivestreamUrl,
-} from '@/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
-import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
+import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
 
 function baseEvent(overrides: Partial<PolymarketSportsEvent> = {}): PolymarketSportsEvent {
     return {

@@ -7,19 +7,19 @@ import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
 import type { Components } from 'react-markdown';
 
-import { Avatar } from '@/components/Avatar.js';
-import { BioMarkup } from '@/components/Markup/BioMarkup.js';
-import { PlainParagraph, VoidLineBreak } from '@/components/Markup/overrides.js';
-import { FollowButton } from '@/components/Profile/FollowButton.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { Link } from '@/esm/Link.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { isBadProfile } from '@/helpers/isBadProfile.js';
-import { isCurrentProfile } from '@/helpers/isCurrentProfile.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
+import { Avatar } from '#/components/Avatar.js';
+import { BioMarkup } from '#/components/Markup/BioMarkup.js';
+import { PlainParagraph, VoidLineBreak } from '#/components/Markup/overrides.js';
+import { FollowButton } from '#/components/Profile/FollowButton.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { Link } from '#/esm/Link.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { isBadProfile } from '#/helpers/isBadProfile.js';
+import { isCurrentProfile } from '#/helpers/isCurrentProfile.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
 
 interface ProfileInListProps {
     profile: Profile;

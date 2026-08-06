@@ -4,9 +4,9 @@ import { NotImplementedError, runInSafeAsync } from '@dimensiondev/utils';
 import { sendGAEvent } from '@next/third-parties/google';
 import { isHex } from 'viem';
 
-import { logger } from '@/libs/Logger.js';
-import { getPublicParameters } from '@/providers/telemetry/getPublicParameters.js';
-import { type Events, Provider, ProviderFilter, VersionFilter } from '@/providers/types/Telemetry.js';
+import { logger } from '#/libs/Logger.js';
+import { getPublicParameters } from '#/providers/telemetry/getPublicParameters.js';
+import { type Events, Provider, ProviderFilter, VersionFilter } from '#/providers/types/Telemetry.js';
 
 function formatParameter(key: string, value: unknown): [string, unknown] {
     if (typeof value === 'boolean') {

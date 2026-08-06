@@ -3,7 +3,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { addDays, startOfDay } from 'date-fns';
 import { uniqBy } from 'lodash-es';
 
-import { getNewsList } from '@/providers/calendar/getNewsList.js';
+import { getNewsList } from '#/providers/calendar/getNewsList.js';
 
 export function useNewsList(date: Date) {
     const startTime = startOfDay(date).getTime();

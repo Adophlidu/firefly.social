@@ -4,20 +4,20 @@ import { createIndicator, type Pageable, type PageIndicator, runInSafeAsync } fr
 import type { InfiniteData } from '@tanstack/react-query';
 import { cache } from 'react';
 
-import { AccountSuspendedError } from '@/constants/error.js';
-import { buildProfileFeedInitialData } from '@/helpers/buildProfileFeedInitialData.js';
-import { formatFireflyProfilesFromWalletProfiles } from '@/helpers/formatFireflyProfilesFromWalletProfiles.js';
-import { isRequestedLoginSource } from '@/helpers/isRequestedLoginSource.js';
-import { isSocialSource } from '@/helpers/isSource.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveFireflyProfiles } from '@/helpers/resolveFireflyProfiles.js';
-import { resolveSessionHolder } from '@/helpers/resolveSessionHolder.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { resolveSpecialProfileIdentity } from '@/helpers/resolveSpecialProfileIdentity.js';
-import { getSocialProfileByHandlePageData } from '@/providers/firefly/metadata/getSocialProfilePageData.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
-import type { Post, Profile } from '@/providers/types/SocialMedia.js';
-import { getAllRelatedProfilesWithDefault } from '@/services/getAllRelatedProfilesWithDefault.js';
+import { AccountSuspendedError } from '#/constants/error.js';
+import { buildProfileFeedInitialData } from '#/helpers/buildProfileFeedInitialData.js';
+import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
+import { isSocialSource } from '#/helpers/isSource.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveFireflyProfiles } from '#/helpers/resolveFireflyProfiles.js';
+import { resolveSessionHolder } from '#/helpers/resolveSessionHolder.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';
+import { getSocialProfileByHandlePageData } from '#/providers/firefly/metadata/getSocialProfilePageData.js';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
+import type { Post, Profile } from '#/providers/types/SocialMedia.js';
+import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
 export type ProfileFeedInitialData = InfiniteData<Pageable<Post, PageIndicator>, string>;
 

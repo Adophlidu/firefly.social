@@ -7,28 +7,28 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { CopyTextButton } from '@/components/CopyTextButton.js';
-import { SecurityBadge } from '@/components/EmbedCards/TokenSecurityBadge.js';
-import type { AddressCardProps } from '@/components/EmbedCards/types.js';
-import { Link } from '@/components/Link.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { SwapButton } from '@/components/TokenProfile/SwapButton.js';
-import { useTradeInfo } from '@/components/TokenProfile/useTradeInfo.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { formatMarketCap } from '@/helpers/formatMarketCap.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { resolveTokenPageUrl } from '@/helpers/resolveTokenPageUrl.js';
-import { useCoinPrice24hStats } from '@/hooks/useCoinPriceStats.js';
-import { useCoinTrending } from '@/hooks/useCoinTrending.js';
-import { useDetectToken } from '@/hooks/useDetectToken.js';
-import { useSingleCoin } from '@/hooks/useSingleCoin.js';
-import { useTokenInfo } from '@/hooks/useTokenInfo.js';
-import { useTokenSecurity } from '@/hooks/useTokenSecurity.js';
+import { CopyTextButton } from '#/components/CopyTextButton.js';
+import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
+import type { AddressCardProps } from '#/components/EmbedCards/types.js';
+import { Link } from '#/components/Link.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
+import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { formatMarketCap } from '#/helpers/formatMarketCap.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
+import { useCoinPrice24hStats } from '#/hooks/useCoinPriceStats.js';
+import { useCoinTrending } from '#/hooks/useCoinTrending.js';
+import { useDetectToken } from '#/hooks/useDetectToken.js';
+import { useSingleCoin } from '#/hooks/useSingleCoin.js';
+import { useTokenInfo } from '#/hooks/useTokenInfo.js';
+import { useTokenSecurity } from '#/hooks/useTokenSecurity.js';
 
 // Lazy-load the recharts-backed chart so the (large) recharts bundle is split out of the
 // feed's initial JS and only fetched when a token embed actually mounts.
 const SimplePriceChart = dynamic(
-    () => import('@/components/PriceChart/SimplePriceChart.js').then((m) => m.SimplePriceChart),
+    () => import('#/components/PriceChart/SimplePriceChart.js').then((m) => m.SimplePriceChart),
     { ssr: false },
 );
 

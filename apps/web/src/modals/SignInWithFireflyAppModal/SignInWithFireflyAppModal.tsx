@@ -12,17 +12,17 @@ import QRCode from 'react-qr-code';
 import { useMount } from 'react-use';
 import urlcat from 'urlcat';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Modal } from '@/components/Modal.js';
-import { IS_MOBILE_DEVICE } from '@/constants/browser.js';
-import { Link } from '@/esm/Link.js';
-import { enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { openAppSchemes } from '@/helpers/openAppSchemes.js';
-import { usePollingAppScanLogin } from '@/hooks/usePollingAppScanLogin.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { SignInWithFireflyAppModalRefType } from '@/modals/SignInWithFireflyAppModal/refs.js';
-import { getDesktopLinkInfo } from '@/providers/firefly/endpoint/getDesktopLinkInfo.js';
-import { DeviceType } from '@/types/device.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Modal } from '#/components/Modal.js';
+import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
+import { Link } from '#/esm/Link.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { openAppSchemes } from '#/helpers/openAppSchemes.js';
+import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { SignInWithFireflyAppModalRefType } from '#/modals/SignInWithFireflyAppModal/refs.js';
+import { getDesktopLinkInfo } from '#/providers/firefly/endpoint/getDesktopLinkInfo.js';
+import { DeviceType } from '#/types/device.js';
 
 interface Props {
     ref: React.Ref<SignInWithFireflyAppModalRefType>;

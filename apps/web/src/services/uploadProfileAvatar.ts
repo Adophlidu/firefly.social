@@ -2,8 +2,8 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { unreachable } from '@dimensiondev/utils';
 
-import { uploadProfileAvatar as uploadTwitterProfileAvatar } from '@/providers/twitter/uploadProfileAvatar.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
+import { uploadProfileAvatar as uploadTwitterProfileAvatar } from '#/providers/twitter/uploadProfileAvatar.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
 
 export async function uploadProfileAvatar(source: SocialSource, file: File) {
     switch (source) {

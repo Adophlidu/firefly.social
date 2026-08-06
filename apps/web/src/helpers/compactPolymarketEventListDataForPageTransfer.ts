@@ -1,7 +1,7 @@
-import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '@/constants/ssr.js';
-import { formatPolymarketMarketToBetsMarket } from '@/helpers/formatPolymarketEventListData.js';
-import { selectPolymarketListMarketsForDisplay } from '@/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';
+import { formatPolymarketMarketToBetsMarket } from '#/helpers/formatPolymarketEventListData.js';
+import { selectPolymarketListMarketsForDisplay } from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 function compactMarketForListTransfer(market: PolymarketEventListData['markets'][number]) {
     return {

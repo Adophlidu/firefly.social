@@ -2,7 +2,7 @@ import { classNames } from '@dimensiondev/utils';
 import { DialogTitle } from '@headlessui/react';
 import { memo } from 'react';
 
-import { BackButton, CloseButton } from '@/components/IconButton.js';
+import { BackButton, CloseButton } from '#/components/IconButton.js';
 
 interface ModalTitleProps {
     className?: string;

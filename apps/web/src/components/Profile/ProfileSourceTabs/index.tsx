@@ -11,19 +11,19 @@ import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { useContext, useState } from 'react';
 
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { ProfileContext } from '@/components/Profile/ProfileContext.js';
-import { ProfileMenuItem, TopProfileMenuItem } from '@/components/Profile/ProfileSourceTabs/ProfileMenuItems.js';
-import { ProfileSourceTabsContainer } from '@/components/Profile/ProfileSourceTabs/ProfileSourceTabsContainer.js';
-import { TriggerButton } from '@/components/Profile/ProfileSourceTabs/TriggerButton.js';
-import { useSortFireflyProfiles } from '@/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
-import { formatFireflyProfilesFromWalletProfiles } from '@/helpers/formatFireflyProfilesFromWalletProfiles.js';
-import { isPrivyMPCWallet } from '@/helpers/isMPCWallet.js';
-import { isSameFireflyIdentity } from '@/helpers/isSameFireflyIdentity.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import { useIsMyRelatedProfile } from '@/hooks/useIsMyRelatedProfile.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
-import { getAllRelatedProfilesWithDefault } from '@/services/getAllRelatedProfilesWithDefault.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { ProfileContext } from '#/components/Profile/ProfileContext.js';
+import { ProfileMenuItem, TopProfileMenuItem } from '#/components/Profile/ProfileSourceTabs/ProfileMenuItems.js';
+import { ProfileSourceTabsContainer } from '#/components/Profile/ProfileSourceTabs/ProfileSourceTabsContainer.js';
+import { TriggerButton } from '#/components/Profile/ProfileSourceTabs/TriggerButton.js';
+import { useSortFireflyProfiles } from '#/components/Profile/ProfileSourceTabs/useSortFireflyProfiles.js';
+import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { isPrivyMPCWallet } from '#/helpers/isMPCWallet.js';
+import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useIsMyRelatedProfile } from '#/hooks/useIsMyRelatedProfile.js';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
+import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
 export function ProfileSourceTabs({
     identity,

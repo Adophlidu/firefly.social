@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { Link } from '@/components/Link.js';
-import { LoadingBase } from '@/components/RedPacket/LoadingBase.js';
-import { resolvePlatformProfileUrl } from '@/helpers/resolvePlatformProfile.js';
-import { getUserInfoById } from '@/providers/firefly/endpoint/getUserInfoById.js';
-import { getLensProfileById } from '@/providers/lens/getLensProfileById.js';
-import { PlatformType } from '@/providers/types/FireflyRedPacket.js';
+import { Link } from '#/components/Link.js';
+import { LoadingBase } from '#/components/RedPacket/LoadingBase.js';
+import { resolvePlatformProfileUrl } from '#/helpers/resolvePlatformProfile.js';
+import { getUserInfoById } from '#/providers/firefly/endpoint/getUserInfoById.js';
+import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
+import { PlatformType } from '#/providers/types/FireflyRedPacket.js';
 
 interface MentionLinkProps {
     platform: PlatformType;

@@ -8,30 +8,30 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocalStorage } from 'usehooks-ts';
 
-import { ConversationList } from '@/components/DirectMessages/ConversationList.js';
-import { ConversationListToggle } from '@/components/DirectMessages/ConversationListToggle.js';
+import { ConversationList } from '#/components/DirectMessages/ConversationList.js';
+import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
 import {
     clearViewedConversationUnread,
     resolveAdjacentConversationIndex,
     resolveConversationState,
     type RetainedConversation,
-} from '@/components/DirectMessages/conversationNavigation.js';
-import { formatConversationTime } from '@/components/DirectMessages/conversationTime.js';
+} from '#/components/DirectMessages/conversationNavigation.js';
+import { formatConversationTime } from '#/components/DirectMessages/conversationTime.js';
 import {
     clearDmTargetIntent,
     getDmRetainedConversation,
     replaceDmConversationInUrl,
     replaceDmInboxTabInUrl,
-} from '@/components/DirectMessages/dmTargetIntent.js';
-import { isDmThreadActive, isDmThreadVisible } from '@/components/DirectMessages/messageScroll.js';
-import { MessageThread } from '@/components/DirectMessages/MessageThread.js';
-import { NewMessageModal } from '@/components/DirectMessages/NewMessageModal.js';
-import type { DirectMessageContact, DirectMessageConversation, InboxTab } from '@/components/DirectMessages/types.js';
-import { useDebouncedDmSearch } from '@/components/DirectMessages/useDebouncedDmSearch.js';
-import { openLoginModal } from '@/controllers/openLoginModal.js';
-import { useSearchParams } from '@/esm/navigation.js';
-import { enqueueMessageFromError } from '@/helpers/enqueueMessage.js';
-import { resolveInitials } from '@/helpers/resolveInitials.js';
+} from '#/components/DirectMessages/dmTargetIntent.js';
+import { isDmThreadActive, isDmThreadVisible } from '#/components/DirectMessages/messageScroll.js';
+import { MessageThread } from '#/components/DirectMessages/MessageThread.js';
+import { NewMessageModal } from '#/components/DirectMessages/NewMessageModal.js';
+import type { DirectMessageContact, DirectMessageConversation, InboxTab } from '#/components/DirectMessages/types.js';
+import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
+import { openLoginModal } from '#/controllers/openLoginModal.js';
+import { useSearchParams } from '#/esm/navigation.js';
+import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
+import { resolveInitials } from '#/helpers/resolveInitials.js';
 import {
     mergeDmChannels,
     mergeDmLastMessages,
@@ -40,11 +40,11 @@ import {
     useDmCounters,
     useDmLastMessages,
     useStartDmChat,
-} from '@/hooks/useDirectMessages.js';
-import { useDmRealtime } from '@/hooks/useDmRealtime.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { isSameDmAccount } from '@/providers/orb/chat/isSameDmAccount.js';
-import type { ChatChannel, ChatMessage, UserMetadata } from '@/providers/orb/chat/types.js';
+} from '#/hooks/useDirectMessages.js';
+import { useDmRealtime } from '#/hooks/useDmRealtime.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
+import type { ChatChannel, ChatMessage, UserMetadata } from '#/providers/orb/chat/types.js';
 
 const CONVERSATION_LIST_COLLAPSED_STORAGE_KEY = 'dm-conversation-list-collapsed';
 

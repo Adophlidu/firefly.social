@@ -4,9 +4,9 @@ import {
     PREDICTION_CATEGORY_GROUPS_TAB,
     PREDICTION_CATEGORY_PROPS_TAB,
     type PredictionCategoryTab,
-} from '@/helpers/prediction/category/constants.js';
-import { groupSportsEventsForDisplay } from '@/helpers/prediction/category/groupSportsEventsForDisplay.js';
-import type { PolymarketEventListData, PolymarketSportsListResponse } from '@/providers/types/Firefly.js';
+} from '#/helpers/prediction/category/constants.js';
+import { groupSportsEventsForDisplay } from '#/helpers/prediction/category/groupSportsEventsForDisplay.js';
+import type { PolymarketEventListData, PolymarketSportsListResponse } from '#/providers/types/Firefly.js';
 
 export function categoryHasGamesDisplayContent(response: PolymarketSportsListResponse | undefined): boolean {
     if (!response) return false;

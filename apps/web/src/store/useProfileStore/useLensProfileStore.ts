@@ -3,15 +3,15 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils';
 
-import type { CustomSelectors } from '@/helpers/createSelector.js';
-import { createSelectors } from '@/helpers/createSelector.js';
-import { isInternalLensHandle } from '@/helpers/isInternalLensHandle.js';
-import { getLensProfileByHandle } from '@/providers/lens/getLensProfileByHandle.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import { lensSessionHolder } from '@/providers/lens/SessionHolder.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { ensureProfileSessionInStore } from '@/services/ensureProfileSessionInStore.js';
-import { createProfileState, customSelectors, type ProfileState } from '@/store/useProfileStore/createProfileState.js';
+import type { CustomSelectors } from '#/helpers/createSelector.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
+import { getLensProfileByHandle } from '#/providers/lens/getLensProfileByHandle.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { ensureProfileSessionInStore } from '#/services/ensureProfileSessionInStore.js';
+import { createProfileState, customSelectors, type ProfileState } from '#/store/useProfileStore/createProfileState.js';
 
 // One-time purge, per FW-8032: `lens-state` may still carry the auto-registered
 // `ff-<uid>` account from before it got its own store (see

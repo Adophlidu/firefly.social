@@ -7,22 +7,22 @@ import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { Avatar } from '@/components/Avatar.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Modal } from '@/components/Modal.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { nFormatter } from '@/helpers/formatCommentCounts.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { PostRestrictionModalRefType } from '@/modals/PostRestrictionModal/refs.js';
-import { joinOrRequestLensChannel } from '@/providers/lens/requestLensChannelMembership.js';
+import { Avatar } from '#/components/Avatar.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Modal } from '#/components/Modal.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { nFormatter } from '#/helpers/formatCommentCounts.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { PostRestrictionModalRefType } from '#/modals/PostRestrictionModal/refs.js';
+import { joinOrRequestLensChannel } from '#/providers/lens/requestLensChannelMembership.js';
 import {
     canRequestLensClubMembership,
     resolveChannelMembershipStatus,
-} from '@/providers/lens/resolveChannelMembershipStatus.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+} from '#/providers/lens/resolveChannelMembershipStatus.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface Props {
     ref: React.Ref<PostRestrictionModalRefType>;

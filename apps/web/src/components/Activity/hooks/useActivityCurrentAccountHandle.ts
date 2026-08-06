@@ -2,7 +2,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { useActivityConnections } from '@/components/Activity/hooks/useActivityConnections.js';
+import { useActivityConnections } from '#/components/Activity/hooks/useActivityConnections.js';
 
 export function useActivityCurrentAccountHandle(source: SocialSource) {
     const { data } = useActivityConnections();

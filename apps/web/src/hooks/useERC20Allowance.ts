@@ -2,8 +2,8 @@ import { getTokenAbiForWagmi, isNativeTokenAddress } from '@dimensiondev/web3/ut
 import { useQuery } from '@tanstack/react-query';
 import { readContract } from 'wagmi/actions';
 
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { type ChainContextOverrides, useChainContext } from '@/hooks/useChainContext.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';
 
 export function useERC20TokenAllowance(
     address?: `0x${string}`,

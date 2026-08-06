@@ -1,8 +1,8 @@
 import { web3 } from '@coral-xyz/anchor';
 
-import { getCreator } from '@/providers/solana/red-packet/getCreator.js';
-import { getProgram } from '@/providers/solana/red-packet/getProgram.js';
-import { runRPC } from '@/providers/solana/red-packet/runRPC.js';
+import { getCreator } from '#/providers/solana/red-packet/getCreator.js';
+import { getProgram } from '#/providers/solana/red-packet/getProgram.js';
+import { runRPC } from '#/providers/solana/red-packet/runRPC.js';
 
 export async function refundNativeToken(accountId: web3.PublicKey) {
     const program = getProgram();

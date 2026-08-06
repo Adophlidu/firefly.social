@@ -2,17 +2,17 @@ import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { fetchAccountsBulk } from '@lens-protocol/client/actions';
 
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { resolveSourceInUrlForApi } from '@/helpers/resolveSourceInUrl.js';
-import { bskySocialMediaProvider } from '@/providers/bsky/SocialMedia.js';
-import { farcasterSocialMediaProvider } from '@/providers/farcaster/SocialMedia.js';
-import { getAllPlatformProfileByIdentity } from '@/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { lensSocialMediaProvider } from '@/providers/lens/SocialMedia.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
-import type { FireflyIdentity } from '@/providers/types/Firefly.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
+import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
+import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
+import { getAllPlatformProfileByIdentity } from '#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
+import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 export async function muteAllSocialProfiles(identity: FireflyIdentity) {
     const twitterSession = getSessionFromStorage(SessionType.Twitter);

@@ -5,8 +5,8 @@ import { classNames } from '@dimensiondev/utils';
 import { getChainIcon, resolveDebankChain } from '@dimensiondev/web3/chains';
 import type { HTMLProps } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { resolveCoinGeckoChainIcon } from '@/helpers/resolveCoinGeckoChainIcon.js';
+import { Image } from '#/components/Image.js';
+import { resolveCoinGeckoChainIcon } from '#/helpers/resolveCoinGeckoChainIcon.js';
 
 interface ChainIconProps extends HTMLProps<HTMLImageElement> {
     networkType?: NetworkType;

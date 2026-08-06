@@ -6,12 +6,12 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Loading } from '@/components/Loading.js';
-import { PredictionTopHoldersUI } from '@/components/Prediction/PredictionMarketTopHolders/PredictionTopHoldersUI.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { getBetsMarketTopHolders } from '@/providers/prediction/getBetsMarketTopHolders.js';
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Loading } from '#/components/Loading.js';
+import { PredictionTopHoldersUI } from '#/components/Prediction/PredictionMarketTopHolders/PredictionTopHoldersUI.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { getBetsMarketTopHolders } from '#/providers/prediction/getBetsMarketTopHolders.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 interface TopHoldersContentProps {
     platform: PredictionPlatform;

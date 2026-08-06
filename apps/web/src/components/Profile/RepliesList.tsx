@@ -5,13 +5,13 @@ import { ScrollListKey, SocialProfileCategory } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ProtectedPostsMessage } from '@/components/fallbacks/ProtectedPostsMessage.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { getPostsSelector } from '@/helpers/getPostsSelector.js';
-import { resolveProviderOptions, resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useIsProfileProtected } from '@/hooks/useIsProfileProtected.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ProtectedPostsMessage } from '#/components/fallbacks/ProtectedPostsMessage.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { getPostsSelector } from '#/helpers/getPostsSelector.js';
+import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useIsProfileProtected } from '#/hooks/useIsProfileProtected.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface RepliesListProps {
     profileId: string;

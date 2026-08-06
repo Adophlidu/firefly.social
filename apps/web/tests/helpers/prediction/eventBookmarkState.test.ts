@@ -2,14 +2,14 @@ import { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { isEventBookmarkAwareQueryKey } from '@/helpers/prediction/isEventBookmarkAwareQueryKey.js';
-import { removeEventFromBookmarkQueryData } from '@/helpers/prediction/removeEventFromBookmarkQueryData.js';
-import { updateEventBookmarkStatusInQueryData } from '@/helpers/prediction/updateEventBookmarkStatusInQueryData.js';
-import type { PolymarketEventListData } from '@/providers/types/Firefly.js';
+import { isEventBookmarkAwareQueryKey } from '#/helpers/prediction/isEventBookmarkAwareQueryKey.js';
+import { removeEventFromBookmarkQueryData } from '#/helpers/prediction/removeEventFromBookmarkQueryData.js';
+import { updateEventBookmarkStatusInQueryData } from '#/helpers/prediction/updateEventBookmarkStatusInQueryData.js';
+import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 import {
     applyEventBookmarkStatus,
     fillEventBookmarkStatusForEvents,
-} from '@/services/fillEventBookmarkStatusForEvents.js';
+} from '#/services/fillEventBookmarkStatusForEvents.js';
 
 const { getFireflyBookmarksByIds } = vi.hoisted(() => ({
     getFireflyBookmarksByIds: vi.fn(),

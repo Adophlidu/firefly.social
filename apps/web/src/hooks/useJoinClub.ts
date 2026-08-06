@@ -2,11 +2,11 @@ import { Source } from '@dimensiondev/enums';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { enqueueErrorMessage, enqueueSuccessMessage } from '@/helpers/enqueueMessage.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfile } from '@/hooks/useCurrentProfile.js';
-import { useJoinedChannelStore } from '@/store/useJoinedChannelStore.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import { useJoinedChannelStore } from '#/store/useJoinedChannelStore.js';
 
 /**
  * Join the Lens club (group) that gates replies/reposts on a post. Used by

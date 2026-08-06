@@ -6,8 +6,8 @@ import type { UserFillsResponse } from '@nktkas/hyperliquid/api/info';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
-import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
-import { mergePerpsFills, perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
+import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
+import { mergePerpsFills, perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
 
 const SUBSCRIPTION_RETRY_DELAY = 3000;
 

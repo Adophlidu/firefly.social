@@ -4,8 +4,8 @@ import { classNames } from '@dimensiondev/utils';
 import type { LinkProps } from 'next/link.js';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
+import { Link } from '#/components/Link.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
 
 interface Props extends LinkProps {
     handle: string;

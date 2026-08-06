@@ -10,13 +10,13 @@ import { lensWorker } from '@dimensiondev/workers-client';
 import type { TrendingClubsResponse } from '@dimensiondev/workers-lens';
 import { compact } from 'lodash-es';
 
-import { resolveResponseData } from '@/helpers/resolveResponseData.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { applyOptimisticLensChannelMemberships } from '@/providers/lens/applyOptimisticLensChannelMembership.js';
-import { formatChannelFromOrb } from '@/providers/lens/formatChannelFromOrb.js';
-import { getLensProfilesByIds } from '@/providers/lens/getLensProfilesById.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import type { ResponseJson } from '@/types/utility.js';
+import { resolveResponseData } from '#/helpers/resolveResponseData.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
+import { formatChannelFromOrb } from '#/providers/lens/formatChannelFromOrb.js';
+import { getLensProfilesByIds } from '#/providers/lens/getLensProfilesById.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import type { ResponseJson } from '#/types/utility.js';
 
 export async function discoverLensChannels(
     indicator?: PageIndicator,

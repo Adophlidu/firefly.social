@@ -5,11 +5,11 @@ import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { getArticleItemContent } from '@/components/VirtualList/getArticleItemContent.js';
-import { useCurrentProfileIds } from '@/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { getBookmarks } from '@/providers/firefly/article/getBookmarks.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { getArticleItemContent } from '#/components/VirtualList/getArticleItemContent.js';
+import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { getBookmarks } from '#/providers/firefly/article/getBookmarks.js';
 
 export function ArticleBookmarkList() {
     const isLogin = useIsLoginFirefly();

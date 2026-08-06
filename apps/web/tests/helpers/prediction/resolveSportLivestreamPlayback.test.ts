@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     isTwitchLivestreamUrl,
     resolveSportLivestreamPlayback,
-} from '@/helpers/prediction/resolveSportLivestreamPlayback.js';
+} from '#/helpers/prediction/resolveSportLivestreamPlayback.js';
 
 describe('resolveSportLivestreamPlayback', () => {
     it('embeds Twitch livestream URLs', () => {

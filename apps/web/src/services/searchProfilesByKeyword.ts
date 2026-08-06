@@ -3,11 +3,11 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 
-import { composeSearchProfiles, formatSearchProfile, sortSearchProfiles } from '@/helpers/formatSearchProfile.js';
-import { searchBskyProfiles } from '@/providers/bsky/searchBskyProfiles.js';
-import { searchIdentity } from '@/providers/firefly/endpoint/searchIdentity.js';
-import { searchLensProfiles } from '@/providers/lens/searchLensProfiles.js';
-import { twitterSocialMediaProxy } from '@/providers/twitter/SocialMedia.js';
+import { composeSearchProfiles, formatSearchProfile, sortSearchProfiles } from '#/helpers/formatSearchProfile.js';
+import { searchBskyProfiles } from '#/providers/bsky/searchBskyProfiles.js';
+import { searchIdentity } from '#/providers/firefly/endpoint/searchIdentity.js';
+import { searchLensProfiles } from '#/providers/lens/searchLensProfiles.js';
+import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 
 export function formatTwitterSearchKeyword(input: string) {
     if (!input?.trim()) return;

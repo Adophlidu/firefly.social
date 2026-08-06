@@ -4,18 +4,18 @@ import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { ActiveTag } from '@/components/Prediction/PredictionSeries/ActiveTag.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { useRouter } from '@/esm/navigation.js';
-import { enqueueErrorMessage } from '@/helpers/enqueueMessage.js';
-import { resolvePredictionEventUrl } from '@/helpers/resolvePredictionEventUrl.js';
-import { useIsMedium } from '@/hooks/useMediaQuery.js';
-import { logger } from '@/libs/Logger.js';
-import { getEventsBySeries } from '@/providers/firefly/prediction/getEventsBySeries.js';
-import { PredictionRecurrence } from '@/types/prediction.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useRouter } from '#/esm/navigation.js';
+import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
+import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
+import { useIsMedium } from '#/hooks/useMediaQuery.js';
+import { logger } from '#/libs/Logger.js';
+import { getEventsBySeries } from '#/providers/firefly/prediction/getEventsBySeries.js';
+import { PredictionRecurrence } from '#/types/prediction.js';
 
 interface GoLiveButtonProps {
     platform: PredictionPlatform;

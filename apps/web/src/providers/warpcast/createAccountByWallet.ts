@@ -1,6 +1,6 @@
-import { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { createSignedKey } from '@/providers/warpcast/createSignedKey.js';
-import { createSignedKeyPayloadWithPublicKey } from '@/providers/warpcast/createSignedKeyPayload.js';
+import { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { createSignedKey } from '#/providers/warpcast/createSignedKey.js';
+import { createSignedKeyPayloadWithPublicKey } from '#/providers/warpcast/createSignedKeyPayload.js';
 
 interface Options {
     publickey: string;

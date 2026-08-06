@@ -5,10 +5,10 @@ import { createIndicator, type PageIndicator } from '@dimensiondev/utils';
 import {
     getOpinionBetsTopHolders,
     getPolymarketBetsTopHolders,
-} from '@/providers/firefly/prediction/getBetsTopHolders.js';
-import type { PolymarketHolder } from '@/providers/prediction/polymarket/type.js';
-import type { OpinionHolder } from '@/providers/types/Firefly.js';
-import type { BetsMarketDataForUI, BetsMarketOutcome, BetsTopHolderForUI } from '@/types/prediction.js';
+} from '#/providers/firefly/prediction/getBetsTopHolders.js';
+import type { PolymarketHolder } from '#/providers/prediction/polymarket/type.js';
+import type { OpinionHolder } from '#/providers/types/Firefly.js';
+import type { BetsMarketDataForUI, BetsMarketOutcome, BetsTopHolderForUI } from '#/types/prediction.js';
 
 interface Options {
     market: BetsMarketDataForUI;

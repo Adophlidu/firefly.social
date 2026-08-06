@@ -11,23 +11,23 @@ import {
 import { isServer } from '@tanstack/react-query';
 import { compact, last } from 'lodash-es';
 
-import { TweetUnavailableError } from '@/constants/error.js';
-import { SetQueryDataForPosts } from '@/decorators/SetQueryDataForPosts.js';
-import { Throw } from '@/decorators/Throw.js';
-import { isNumericalProfileId } from '@/helpers/isNumericalProfileId.js';
-import { patchPostClientToFirefly, patchPostsClientToFirefly } from '@/helpers/patchPostClientToFirefly.js';
-import { getTwitterHandleById } from '@/providers/firefly/worker/getTwitterHandleById.js';
-import { formatTwitterPostFromNitter } from '@/providers/nitter/formatTwitterPostFromNitter.js';
-import { formatTwitterProfileFromNitter } from '@/providers/nitter/formatTwitterProfileFromNitter.js';
-import { NitterAPIProvider } from '@/providers/nitter/Nitter.js';
-import { withFullStatusTweetWithPagination } from '@/providers/nitter/withFullStatusTweetWithPagination.js';
-import { withReplyPostsToTimelineWithPagination } from '@/providers/nitter/withReplyPostsToTimelineWithPagination.js';
-import type { TwitterSession } from '@/providers/twitter/Session.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { NotificationSettings } from '@/providers/types/Firefly.js';
-import { UserTimelineTab } from '@/providers/types/Nitter.js';
-import type { Session } from '@/providers/types/Session.js';
+import { TweetUnavailableError } from '#/constants/error.js';
+import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
+import { Throw } from '#/decorators/Throw.js';
+import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
+import { patchPostClientToFirefly, patchPostsClientToFirefly } from '#/helpers/patchPostClientToFirefly.js';
+import { getTwitterHandleById } from '#/providers/firefly/worker/getTwitterHandleById.js';
+import { formatTwitterPostFromNitter } from '#/providers/nitter/formatTwitterPostFromNitter.js';
+import { formatTwitterProfileFromNitter } from '#/providers/nitter/formatTwitterProfileFromNitter.js';
+import { NitterAPIProvider } from '#/providers/nitter/Nitter.js';
+import { withFullStatusTweetWithPagination } from '#/providers/nitter/withFullStatusTweetWithPagination.js';
+import { withReplyPostsToTimelineWithPagination } from '#/providers/nitter/withReplyPostsToTimelineWithPagination.js';
+import type { TwitterSession } from '#/providers/twitter/Session.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { NotificationSettings } from '#/providers/types/Firefly.js';
+import { UserTimelineTab } from '#/providers/types/Nitter.js';
+import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
     Friendship,
@@ -38,7 +38,7 @@ import type {
     ProfileEditable,
     ProfileForSignup,
     Provider,
-} from '@/providers/types/SocialMedia.js';
+} from '#/providers/types/SocialMedia.js';
 
 function notImplementedWhenClientHasTwitterSession(): boolean {
     return !isServer && Boolean(twitterSessionHolder.session);

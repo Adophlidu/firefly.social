@@ -10,19 +10,19 @@ import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { useDebounceValue } from 'usehooks-ts';
 
-import { FF_GARDEN_CHANNEL, HOME_CHANNEL, HOME_CLUB } from '@/constants/channel.js';
-import { FAKE_REFRESH_TOKEN } from '@/constants/lens.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { safeEvmAddress } from '@/helpers/safeEvmAddress.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { applyOptimisticLensChannelMemberships } from '@/providers/lens/applyOptimisticLensChannelMembership.js';
-import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
-import { formatLensChannelFromGroup } from '@/providers/lens/formatLensChannel.js';
-import { getLensClient } from '@/providers/lens/getLensClient.js';
-import { fetchOrbLensClubs, searchOrbLensClubs } from '@/providers/lens/getOrbLensClubs.js';
-import type { LensSession } from '@/providers/lens/Session.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
-import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
+import { FF_GARDEN_CHANNEL, HOME_CHANNEL, HOME_CLUB } from '#/constants/channel.js';
+import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { applyOptimisticLensChannelMemberships } from '#/providers/lens/applyOptimisticLensChannelMembership.js';
+import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
+import { formatLensChannelFromGroup } from '#/providers/lens/formatLensChannel.js';
+import { getLensClient } from '#/providers/lens/getLensClient.js';
+import { fetchOrbLensClubs, searchOrbLensClubs } from '#/providers/lens/getOrbLensClubs.js';
+import type { LensSession } from '#/providers/lens/Session.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 interface SearchExtraOptions {
     hasRedPacket: boolean;

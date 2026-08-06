@@ -7,13 +7,13 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { Link } from '@/components/Link.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { SearchableProfileItem } from '@/components/Search/SearchableProfileItem.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { toFireflyPlatformId } from '@/helpers/isSameProfile.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { searchProfilesByKeyword } from '@/services/searchProfilesByKeyword.js';
+import { Link } from '#/components/Link.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { SearchableProfileItem } from '#/components/Search/SearchableProfileItem.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { toFireflyPlatformId } from '#/helpers/isSameProfile.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { searchProfilesByKeyword } from '#/services/searchProfilesByKeyword.js';
 
 interface SuggestProfileListProps {
     query: string;

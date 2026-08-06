@@ -2,10 +2,10 @@ import { SNAPSHOT_RELAY_URL, SNAPSHOT_SEQ_URL } from '@dimensiondev/constants/st
 import { omit } from 'lodash-es';
 import { mainnet } from 'viem/chains';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { fetchJson } from '@/helpers/fetchJson.js';
-import { getWalletClientRequired } from '@/helpers/getWalletClientRequired.js';
-import { SNAPSHOT_NAME, SNAPSHOT_VERSION } from '@/providers/snapshot/constants.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { SNAPSHOT_NAME, SNAPSHOT_VERSION } from '#/providers/snapshot/constants.js';
 import {
     type SnapshotChoice,
     vote2Types,
@@ -14,7 +14,7 @@ import {
     voteString2Types,
     voteStringTypes,
     voteTypes,
-} from '@/providers/snapshot/type.js';
+} from '#/providers/snapshot/type.js';
 
 export async function vote(payload: {
     from: string;

@@ -11,14 +11,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { CSSProperties } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { Loading } from '@/components/Loading.js';
-import { STALE_TIMES } from '@/constants/query.js';
-import { toFixedTrimmed } from '@/helpers/polymarket.js';
-import { matchesTeamLabel } from '@/helpers/prediction/sportScoreUtils.js';
-import { useLocalizedSportsTeamName } from '@/hooks/prediction/useLocalizedSportsTeamName.js';
-import { formatPolymarketTimeRange } from '@/providers/prediction/getBetsMarketPriceHistory.js';
-import { getPriceHistory } from '@/providers/prediction/polymarket/getPriceHistory.js';
-import type { BetsMarketDataForUI, BetsMarketOutcome, SportTeam } from '@/types/prediction.js';
+import { Loading } from '#/components/Loading.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { toFixedTrimmed } from '#/helpers/polymarket.js';
+import { matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';
+import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import { formatPolymarketTimeRange } from '#/providers/prediction/getBetsMarketPriceHistory.js';
+import { getPriceHistory } from '#/providers/prediction/polymarket/getPriceHistory.js';
+import type { BetsMarketDataForUI, BetsMarketOutcome, SportTeam } from '#/types/prediction.js';
 
 export interface SportChartConfig {
     moneylineMarkets?: BetsMarketDataForUI[];

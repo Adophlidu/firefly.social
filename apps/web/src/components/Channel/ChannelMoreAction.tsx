@@ -7,17 +7,17 @@ import { MenuItem, type MenuProps } from '@headlessui/react';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
-import { CopyLinkButton } from '@/components/Actions/CopyLinkButton.js';
-import { MuteChannelButton } from '@/components/Actions/MuteChannelButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { getClubShareUrl } from '@/helpers/getChannelUrl.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useShareUrl } from '@/hooks/useShareUrl.js';
-import { useShortShareUrl } from '@/hooks/useShortShareUrl.js';
-import { useToggleMutedChannel } from '@/hooks/useToggleMutedChannel.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
+import { MuteChannelButton } from '#/components/Actions/MuteChannelButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { getClubShareUrl } from '#/helpers/getChannelUrl.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useShareUrl } from '#/hooks/useShareUrl.js';
+import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
+import { useToggleMutedChannel } from '#/hooks/useToggleMutedChannel.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 interface MoreProps extends Omit<MenuProps<'div'>, 'className'> {
     channel: Channel;

@@ -3,9 +3,9 @@
 import { memo, type ReactNode, useEffect, useState } from 'react';
 import { type Config, WagmiProvider as WagmiProviderSDK } from 'wagmi';
 
-import { loadWagmiClient } from '@/configs/wagmiClientLoader.js';
-import { fallbackWagmiConfig } from '@/configs/wagmiFallbackClient.js';
-import { useWalletStackStore } from '@/store/useWalletStackStore.js';
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { fallbackWagmiConfig } from '#/configs/wagmiFallbackClient.js';
+import { useWalletStackStore } from '#/store/useWalletStackStore.js';
 
 interface WagmiProviderProps {
     children: ReactNode;

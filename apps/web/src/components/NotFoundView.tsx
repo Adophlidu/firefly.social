@@ -1,9 +1,9 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 
-import { DefaultRightSidebar } from '@/components/DefaultRightSidebar.js';
-import { Link } from '@/components/Link.js';
-import { Image } from '@/esm/Image.js';
+import { DefaultRightSidebar } from '#/components/DefaultRightSidebar.js';
+import { Link } from '#/components/Link.js';
+import { Image } from '#/esm/Image.js';
 
 export function NotFoundView() {
     return (

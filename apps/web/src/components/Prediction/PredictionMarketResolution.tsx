@@ -5,7 +5,7 @@ import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { Fragment } from 'react';
 
-import type { BetsMarketDataForUI } from '@/types/prediction.js';
+import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
 interface PredictionMarketResolutionProps {
     market: BetsMarketDataForUI;

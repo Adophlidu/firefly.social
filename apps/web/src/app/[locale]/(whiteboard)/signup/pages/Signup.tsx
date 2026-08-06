@@ -1,6 +1,6 @@
 'use client';
 
-import '@/styles/signup.css';
+import '#/styles/signup.css';
 
 import { SIGNUP_AUDIO_ID } from '@dimensiondev/constants/static';
 import { PageRoute, SignupStep } from '@dimensiondev/enums';
@@ -9,22 +9,22 @@ import { AnimatePresence } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { AccountForm } from '@/app/[locale]/(whiteboard)/signup/pages/AccountForm.js';
-import { playSignupAudio, preloadSignupAudio } from '@/app/[locale]/(whiteboard)/signup/pages/audio.js';
-import { GuidePage } from '@/app/[locale]/(whiteboard)/signup/pages/GuidePage.js';
-import { PageBackground } from '@/app/[locale]/(whiteboard)/signup/pages/PageBackground.js';
-import { SocialLoginPage } from '@/app/[locale]/(whiteboard)/signup/pages/SocialLoginPage.js';
-import { SuccessPage } from '@/app/[locale]/(whiteboard)/signup/pages/SuccessPage.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import { closeSignInWithFireflyAppModal } from '@/controllers/openSignInWithFireflyAppModal.js';
-import { useRouter, useSearchParams } from '@/esm/navigation.js';
-import { getSignupRedirectPath } from '@/helpers/getSignupRedirectPath.js';
-import { useAsyncStatusAll } from '@/hooks/useAsyncStatus.js';
-import { useCheckFireflyAccount } from '@/hooks/useCheckFireflyAccount.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
+import { AccountForm } from '#/app/[locale]/(whiteboard)/signup/pages/AccountForm.js';
+import { playSignupAudio, preloadSignupAudio } from '#/app/[locale]/(whiteboard)/signup/pages/audio.js';
+import { GuidePage } from '#/app/[locale]/(whiteboard)/signup/pages/GuidePage.js';
+import { PageBackground } from '#/app/[locale]/(whiteboard)/signup/pages/PageBackground.js';
+import { SocialLoginPage } from '#/app/[locale]/(whiteboard)/signup/pages/SocialLoginPage.js';
+import { SuccessPage } from '#/app/[locale]/(whiteboard)/signup/pages/SuccessPage.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { closeSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
+import { useRouter, useSearchParams } from '#/esm/navigation.js';
+import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
+import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
+import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 interface SignupContentProps {
     step: SignupStep;

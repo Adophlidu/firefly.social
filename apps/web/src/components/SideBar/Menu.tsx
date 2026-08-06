@@ -10,27 +10,27 @@ import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo } from 'react';
 
-import { OpenFireflyAppButton } from '@/components/OpenFireflyAppButton.js';
-import { DEFAULT_PERPS_MARKET } from '@/components/Perps/marketSelection.js';
-import { BaseMenuItem } from '@/components/SideBar/BaseMenuItem.js';
-import { BookmarkMenu } from '@/components/SideBar/BookmarkMenu.js';
-import { ExclusiveEvents } from '@/components/SideBar/ExclusiveEvents.js';
-import { ExploreEntranceMenu } from '@/components/SideBar/ExploreEntranceMenu.js';
-import { HomeEntry } from '@/components/SideBar/HomeEntry.js';
-import { MessagesMenu } from '@/components/SideBar/MessagesMenu.js';
-import { NotificationMenu } from '@/components/SideBar/NotificationMenu.js';
-import { Post } from '@/components/SideBar/Post.js';
-import { PredictionMenu } from '@/components/SideBar/PredictionMenu.js';
-import { Profile } from '@/components/SideBar/Profile.js';
-import { FEATURE_FLAGS } from '@/constants/featureFlags.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { usePathname } from '@/esm/navigation.js';
-import { isRoutePathname } from '@/helpers/isRoutePathname.js';
-import { useIsLarge } from '@/hooks/useMediaQuery.js';
-import { useMounted } from '@/hooks/useMounted.js';
-import { useNavigatorState } from '@/store/useNavigatorStore.js';
+import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
+import { DEFAULT_PERPS_MARKET } from '#/components/Perps/marketSelection.js';
+import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { BookmarkMenu } from '#/components/SideBar/BookmarkMenu.js';
+import { ExclusiveEvents } from '#/components/SideBar/ExclusiveEvents.js';
+import { ExploreEntranceMenu } from '#/components/SideBar/ExploreEntranceMenu.js';
+import { HomeEntry } from '#/components/SideBar/HomeEntry.js';
+import { MessagesMenu } from '#/components/SideBar/MessagesMenu.js';
+import { NotificationMenu } from '#/components/SideBar/NotificationMenu.js';
+import { Post } from '#/components/SideBar/Post.js';
+import { PredictionMenu } from '#/components/SideBar/PredictionMenu.js';
+import { Profile } from '#/components/SideBar/Profile.js';
+import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { usePathname } from '#/esm/navigation.js';
+import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { useIsLarge } from '#/hooks/useMediaQuery.js';
+import { useMounted } from '#/hooks/useMounted.js';
+import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
-const Footer = dynamic(() => import('@/components/SideBar/Footer.js').then((x) => x.Footer), {
+const Footer = dynamic(() => import('#/components/SideBar/Footer.js').then((x) => x.Footer), {
     ssr: false,
 });
 

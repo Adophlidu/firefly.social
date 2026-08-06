@@ -6,11 +6,11 @@ import { omit } from 'lodash-es';
 import { type Address, type Hex, keccak256 } from 'viem';
 import { estimateContractGas } from 'viem/actions';
 
-import RED_PACKET_ABI from '@/abis/RedPacket.json' with { type: 'json' };
-import { logger } from '@/libs/Logger.js';
-import { getEvmNativeTokenAddress } from '@/providers/ethereum/getNativeTokenAddress.js';
-import { getRedPacketContractAddress } from '@/providers/ethereum/getRedPacketContract.js';
-import type { CreateRedPacketContext, CreateRedPacketParams } from '@/providers/ethereum/red-packet/types.js';
+import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
+import { logger } from '#/libs/Logger.js';
+import { getEvmNativeTokenAddress } from '#/providers/ethereum/getNativeTokenAddress.js';
+import { getRedPacketContractAddress } from '#/providers/ethereum/getRedPacketContract.js';
+import type { CreateRedPacketContext, CreateRedPacketParams } from '#/providers/ethereum/red-packet/types.js';
 
 export async function createRedPacketParams(context: CreateRedPacketContext) {
     const { creator, duration, isRandom, message, name, shares, total, token, chainId, publicKey } = context;

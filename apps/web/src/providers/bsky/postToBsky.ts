@@ -1,27 +1,27 @@
 import { AttachmentType, FileMimeType, FireflyPlatform, PostType, Source } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
 
-import { BSKY_IMAGE_LIMITATION, BSKY_SHORT_POST_LIMIT, MAX_IMAGE_SIZE_PER_POST } from '@/constants/limitation.js';
-import { readChars } from '@/helpers/chars.js';
-import { compressImage } from '@/helpers/compressImage.js';
-import { downloadMediaObjects } from '@/helpers/downloadMediaObjects.js';
-import { formatFireflyPostUrl } from '@/helpers/formatFireflyPostUrl.js';
-import { getCompositePost } from '@/helpers/getCompositePost.js';
-import { getVideoMetadata } from '@/helpers/getVideoMetadata.js';
-import { resolveImageUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { truncateTextForBsky } from '@/helpers/truncateTextForBsky.js';
-import { PostAtUri } from '@/providers/bsky/AtUri.js';
-import { createBskyMediaObject } from '@/providers/bsky/createBskyMediaObject.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import { bskySocialMediaProvider } from '@/providers/bsky/SocialMedia.js';
-import { uploadVideoToBsky } from '@/providers/bsky/uploadVideoToBsky.js';
-import { postArticle } from '@/providers/firefly/article/postArticle.js';
-import { updateArticle } from '@/providers/firefly/article/updateArticle.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { createPostTo } from '@/services/createPostTo.js';
-import { useBskyProfileStore } from '@/store/useProfileStore/useBskyProfileStore.js';
-import type { MediaObject, PostFunctionParams } from '@/types/compose.js';
+import { BSKY_IMAGE_LIMITATION, BSKY_SHORT_POST_LIMIT, MAX_IMAGE_SIZE_PER_POST } from '#/constants/limitation.js';
+import { readChars } from '#/helpers/chars.js';
+import { compressImage } from '#/helpers/compressImage.js';
+import { downloadMediaObjects } from '#/helpers/downloadMediaObjects.js';
+import { formatFireflyPostUrl } from '#/helpers/formatFireflyPostUrl.js';
+import { getCompositePost } from '#/helpers/getCompositePost.js';
+import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
+import { resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { truncateTextForBsky } from '#/helpers/truncateTextForBsky.js';
+import { PostAtUri } from '#/providers/bsky/AtUri.js';
+import { createBskyMediaObject } from '#/providers/bsky/createBskyMediaObject.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
+import { uploadVideoToBsky } from '#/providers/bsky/uploadVideoToBsky.js';
+import { postArticle } from '#/providers/firefly/article/postArticle.js';
+import { updateArticle } from '#/providers/firefly/article/updateArticle.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { createPostTo } from '#/services/createPostTo.js';
+import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
+import type { MediaObject, PostFunctionParams } from '#/types/compose.js';
 
 type PostMediaObject = NonNullable<Post['mediaObjects']>[number];
 

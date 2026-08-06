@@ -2,11 +2,11 @@ import { NEYNAR_URL } from '@dimensiondev/constants/static';
 import { createIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 
-import { fetchNeynarJson } from '@/helpers/fetchNeynarJson.js';
-import { resolveNeynarResponseData } from '@/helpers/resolveNeynarResponseData.js';
-import { formatFarcasterProfileFromNeynar } from '@/providers/farcaster/formatFarcasterProfileFromNeynar.js';
-import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
-import type { Profile as NeynarProfile } from '@/providers/types/Neynar.js';
+import { fetchNeynarJson } from '#/helpers/fetchNeynarJson.js';
+import { resolveNeynarResponseData } from '#/helpers/resolveNeynarResponseData.js';
+import { formatFarcasterProfileFromNeynar } from '#/providers/farcaster/formatFarcasterProfileFromNeynar.js';
+import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import type { Profile as NeynarProfile } from '#/providers/types/Neynar.js';
 
 export async function searchProfiles(q: string, indicator?: PageIndicator) {
     return farcasterSessionHolder.withSession(async (session) => {

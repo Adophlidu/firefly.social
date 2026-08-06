@@ -4,14 +4,14 @@ import { classNames } from '@dimensiondev/utils';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
-import { BookmarkSourceTabs } from '@/app/[locale]/(normal)/bookmarks/[source]/BookmarkSourceTabs.js';
-import { TimelineTitle } from '@/components/TimelineTitle.js';
-import { notFound } from '@/esm/navigation/server.js';
-import { createPageTitleSSR } from '@/helpers/createPageTitle.js';
-import { createSiteMetadata } from '@/helpers/createSiteMetadata.js';
-import { isBookmarkSource } from '@/helpers/isSource.js';
-import { resolveSourceFromUrlNoFallback } from '@/helpers/resolveSource.js';
-import { setupLocaleFromParams } from '@/i18n/static.js';
+import { BookmarkSourceTabs } from '#/app/[locale]/(normal)/bookmarks/[source]/BookmarkSourceTabs.js';
+import { TimelineTitle } from '#/components/TimelineTitle.js';
+import { notFound } from '#/esm/navigation/server.js';
+import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isBookmarkSource } from '#/helpers/isSource.js';
+import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
+import { setupLocaleFromParams } from '#/i18n/static.js';
 
 const BOOKMARK_SOURCE_PARAMS: SourceInURL[] = [
     SourceInURL.Lens,

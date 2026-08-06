@@ -1,7 +1,7 @@
 import { SessionType } from '@dimensiondev/enums';
 import { bom, parseJson } from '@dimensiondev/utils';
 
-import { resolveProfileStorageKeyBySessionType } from '@/helpers/resolveProfileStorageKey.js';
+import { resolveProfileStorageKeyBySessionType } from '#/helpers/resolveProfileStorageKey.js';
 
 interface PersistedWagmiStore {
     state?: {

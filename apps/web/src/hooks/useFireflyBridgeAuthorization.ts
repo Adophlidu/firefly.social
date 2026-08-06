@@ -2,7 +2,7 @@ import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-brid
 import { timeout } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 
-import { useFireflyBridgeSupported } from '@/hooks/useFireflyBridgeSupported.js';
+import { useFireflyBridgeSupported } from '#/hooks/useFireflyBridgeSupported.js';
 
 export function useFireflyBridgeAuthorization() {
     const { data: supported = false } = useFireflyBridgeSupported();

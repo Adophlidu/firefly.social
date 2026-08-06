@@ -4,9 +4,9 @@ import { BigNumber } from 'bignumber.js';
 import type { Address } from 'viem';
 import { polygon } from 'viem/chains';
 
-import { P_USDC_POLYGON_ADDRESS } from '@/constants/bets.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { getMultiChainTokenList } from '@/providers/firefly/endpoint/getMultiChainTokenList.js';
+import { P_USDC_POLYGON_ADDRESS } from '#/constants/bets.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
 
 export async function getPolymarketWalletCash(proxyAddress: Address) {
     const tokenAssets = await getMultiChainTokenList([proxyAddress], [polygon.id]);

@@ -8,14 +8,14 @@ import { Fragment, useEffect } from 'react';
 import {
     NotificationChildConfigItem,
     NotificationConfigItem,
-} from '@/app/[locale]/(settings)/components/NotificationConfigItem.js';
-import { SettingsSection } from '@/app/[locale]/(settings)/components/Section.js';
-import { formatNotificationConfigs } from '@/app/[locale]/(settings)/settings/notification-settings/formatNotificationConfigs.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { getWebNotificationPushSwitch } from '@/providers/firefly/endpoint/getWebNotificationPushSwitch.js';
-import { type NotificationConfig, NotificationPlatform } from '@/providers/types/Firefly.js';
-import { setupFirebaseFcmConnection } from '@/services/setupFirebaseFcmConnection.js';
+} from '#/app/[locale]/(settings)/components/NotificationConfigItem.js';
+import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
+import { formatNotificationConfigs } from '#/app/[locale]/(settings)/settings/notification-settings/formatNotificationConfigs.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { getWebNotificationPushSwitch } from '#/providers/firefly/endpoint/getWebNotificationPushSwitch.js';
+import { type NotificationConfig, NotificationPlatform } from '#/providers/types/Firefly.js';
+import { setupFirebaseFcmConnection } from '#/services/setupFirebaseFcmConnection.js';
 
 interface NotificationGroup {
     groupName: string;

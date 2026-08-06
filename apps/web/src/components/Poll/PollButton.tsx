@@ -6,11 +6,11 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { resolveSourcesName } from '@/helpers/resolveSourceName.js';
-import { useCompositePost } from '@/hooks/useCompositePost.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
+import { useCompositePost } from '#/hooks/useCompositePost.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export const PollButton = memo(function PollButton() {
     const { videos, images, poll, availableSources, rpPayload } = useCompositePost();

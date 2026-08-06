@@ -3,10 +3,10 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { STALE_TIMES } from '@/constants/query.js';
-import { useLocale } from '@/hooks/useLocale.js';
-import { getEventDetail } from '@/providers/firefly/prediction/getEventDetail.js';
-import type { BetsEventDataForUI } from '@/types/prediction.js';
+import { STALE_TIMES } from '#/constants/query.js';
+import { useLocale } from '#/hooks/useLocale.js';
+import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js';
+import type { BetsEventDataForUI } from '#/types/prediction.js';
 
 /**
  * Fetch a Polymarket prediction event by its slug. Uses the same query key as

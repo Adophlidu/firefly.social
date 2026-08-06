@@ -3,9 +3,9 @@ import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 import { cache } from 'react';
 
-import { getPredictionPortfolio } from '@/providers/firefly/prediction/getPredictionPortfolio.js';
-import { getProfile } from '@/providers/firefly/prediction/getProfile.js';
-import type { BetPortfolioItem } from '@/providers/types/Firefly.js';
+import { getPredictionPortfolio } from '#/providers/firefly/prediction/getPredictionPortfolio.js';
+import { getProfile } from '#/providers/firefly/prediction/getProfile.js';
+import type { BetPortfolioItem } from '#/providers/types/Firefly.js';
 
 type PredictionProfileMetadataSource = Pick<BetPortfolioItem, 'wallet' | 'proxy' | 'platform_name'>;
 

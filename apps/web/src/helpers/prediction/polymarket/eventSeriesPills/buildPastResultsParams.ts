@@ -1,8 +1,8 @@
 import {
     isPolymarketUpDownSlug,
     resolvePastMarketVariant,
-} from '@/helpers/prediction/polymarket/eventSeriesPills/resolvePastMarketVariant.js';
-import type { SeriesEventForPills } from '@/helpers/prediction/polymarket/eventSeriesPills/types.js';
+} from '#/helpers/prediction/polymarket/eventSeriesPills/resolvePastMarketVariant.js';
+import type { SeriesEventForPills } from '#/helpers/prediction/polymarket/eventSeriesPills/types.js';
 
 const ASSET_ABBREVIATIONS: Record<string, string> = {
     bitcoin: 'btc',

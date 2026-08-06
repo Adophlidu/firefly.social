@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { createChat, getChatChannel, getChatChannelByUser } from '@/providers/orb/chat/api.js';
-import { resolveDmChannel } from '@/providers/orb/chat/resolveDmChannel.js';
-import type { ChatChannel } from '@/providers/orb/chat/types.js';
+import { createChat, getChatChannel, getChatChannelByUser } from '#/providers/orb/chat/api.js';
+import { resolveDmChannel } from '#/providers/orb/chat/resolveDmChannel.js';
+import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
 vi.mock('@/providers/orb/chat/api.js', () => ({
     ChatApiError: class ChatApiError extends Error {},

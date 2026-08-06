@@ -3,7 +3,7 @@
 import type { LayoutProps } from '@dimensiondev/types';
 import { Trans } from '@lingui/react/macro';
 
-import { Comeback } from '@/components/Comeback.js';
+import { Comeback } from '#/components/Comeback.js';
 
 export default function BetsLeaderboardLayout(props: LayoutProps<{ locale: string }>) {
     return (

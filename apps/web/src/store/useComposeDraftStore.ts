@@ -7,12 +7,12 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
-import { createPersistStorage } from '@/helpers/createPersistStorage.js';
-import { createSelectors } from '@/helpers/createSelector.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
-import type { ComposeType, CompositePost } from '@/types/compose.js';
+import { createPersistStorage } from '#/helpers/createPersistStorage.js';
+import { createSelectors } from '#/helpers/createSelector.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import type { ComposeType, CompositePost } from '#/types/compose.js';
 
 export interface Draft {
     draftId: string;

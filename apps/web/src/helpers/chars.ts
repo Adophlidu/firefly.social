@@ -7,15 +7,15 @@ import {
     MAX_CHAR_SIZE_PER_POST,
     MAX_CHAR_SIZE_PRO_PER_POST,
     MAX_CHAR_SIZE_VERIFY_PER_POST,
-} from '@/constants/limitation.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { resolveSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { addSharerParam } from '@/helpers/sharerUrl.js';
-import { resolveLengthCalculator } from '@/services/resolveLengthCalculator.js';
-import type { Chars, PromoteLinkChars } from '@/types/chars.js';
-import type { CompositePost } from '@/types/compose.js';
+} from '#/constants/limitation.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { addSharerParam } from '#/helpers/sharerUrl.js';
+import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';
+import type { Chars, PromoteLinkChars } from '#/types/chars.js';
+import type { CompositePost } from '#/types/compose.js';
 
 interface Options {
     chars: Chars;

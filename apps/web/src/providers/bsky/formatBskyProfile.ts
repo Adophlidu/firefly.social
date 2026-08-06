@@ -2,10 +2,10 @@ import { AppBskyActorDefs } from '@atproto/api';
 import { Source } from '@dimensiondev/enums';
 import { first } from 'lodash-es';
 
-import { BSKY_MENTION_REGEX } from '@/constants/regexp.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { AppBskyProfile } from '@/providers/bsky/contentChecker.js';
-import { type Profile, ProfileStatus } from '@/providers/types/SocialMedia.js';
+import { BSKY_MENTION_REGEX } from '#/constants/regexp.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { AppBskyProfile } from '#/providers/bsky/contentChecker.js';
+import { type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 function getDisplayNameFromHandle(handle: string) {
     // requirements:

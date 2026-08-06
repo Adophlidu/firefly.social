@@ -5,16 +5,16 @@ import { classNames } from '@dimensiondev/utils';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { memo, useCallback } from 'react';
 
-import { ArticleMoreAction } from '@/components/Actions/ArticleMore.js';
-import { ActivityCellHeader } from '@/components/ActivityCell/ActivityCellHeader.js';
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/components/Link.js';
-import { getArticleAuthorTarget, getArticleAuthorUrl } from '@/helpers/getArticleAuthorUrl.js';
-import { getWalletProfileAvatar } from '@/helpers/getWalletProfileAvatar.js';
-import { resolveArticlePlatformIcon } from '@/helpers/resolveArticlePlatformIcon.js';
-import { stopPropagation } from '@/helpers/stopEvent.js';
-import { useEnsName } from '@/hooks/useEnsName.js';
-import type { Article } from '@/providers/types/Article.js';
+import { ArticleMoreAction } from '#/components/Actions/ArticleMore.js';
+import { ActivityCellHeader } from '#/components/ActivityCell/ActivityCellHeader.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/components/Link.js';
+import { getArticleAuthorTarget, getArticleAuthorUrl } from '#/helpers/getArticleAuthorUrl.js';
+import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
+import { resolveArticlePlatformIcon } from '#/helpers/resolveArticlePlatformIcon.js';
+import { stopPropagation } from '#/helpers/stopEvent.js';
+import { useEnsName } from '#/hooks/useEnsName.js';
+import type { Article } from '#/providers/types/Article.js';
 
 interface SingleArticleHeaderProps {
     article: Article;

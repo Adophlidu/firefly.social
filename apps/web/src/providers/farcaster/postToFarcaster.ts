@@ -1,21 +1,21 @@
 import { PostType, Source, SourceInURL } from '@dimensiondev/enums';
 import { toInteger } from 'lodash-es';
 
-import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '@/constants/limitation.js';
-import { readChars } from '@/helpers/chars.js';
-import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
-import { isHomeChannel } from '@/helpers/isSameChannel.js';
-import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '@/helpers/resolveMediaObjectUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { getFarcasterMediaObjects } from '@/providers/farcaster/getFarcasterMediaObjects.js';
-import { FarcasterPollProvider } from '@/providers/farcaster/Poll.js';
-import { farcasterSocialMediaProvider } from '@/providers/farcaster/SocialMedia.js';
-import type { Poll } from '@/providers/types/Poll.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
-import { createPostTo } from '@/services/createPostTo.js';
-import { uploadAndConvertToM3u8 } from '@/services/uploadAndConvertToM3u8.js';
-import { uploadToS3 } from '@/services/uploadToS3.js';
-import type { MediaObject, PostFunctionParams } from '@/types/compose.js';
+import { MAX_IMAGE_SIZE_PER_POST, MAX_IMAGE_SIZE_PRO_PER_POST } from '#/constants/limitation.js';
+import { readChars } from '#/helpers/chars.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { isHomeChannel } from '#/helpers/isSameChannel.js';
+import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '#/helpers/resolveMediaObjectUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { getFarcasterMediaObjects } from '#/providers/farcaster/getFarcasterMediaObjects.js';
+import { FarcasterPollProvider } from '#/providers/farcaster/Poll.js';
+import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
+import type { Poll } from '#/providers/types/Poll.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
+import { createPostTo } from '#/services/createPostTo.js';
+import { uploadAndConvertToM3u8 } from '#/services/uploadAndConvertToM3u8.js';
+import { uploadToS3 } from '#/services/uploadToS3.js';
+import type { MediaObject, PostFunctionParams } from '#/types/compose.js';
 
 export async function postToFarcaster({ type, compositePost, keepPostLinks, signal }: PostFunctionParams) {
     const { chars, parentPost, images, videos, postId, channel, poll } = compositePost;

@@ -4,7 +4,7 @@ import { t } from '@lingui/core/macro';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCopyToClipboard } from 'usehooks-ts';
 
-import { enqueueSuccessMessage, type MessageOptions } from '@/helpers/enqueueMessage.js';
+import { enqueueSuccessMessage, type MessageOptions } from '#/helpers/enqueueMessage.js';
 
 export interface ImmediateOptions {
     enqueueSuccessMessage?: boolean;

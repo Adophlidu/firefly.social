@@ -1,4 +1,4 @@
-import type { DirectMessageMedia } from '@/components/DirectMessages/types.js';
+import type { DirectMessageMedia } from '#/components/DirectMessages/types.js';
 
 const MAX_MEDIA_SIZE = 420;
 const DEFAULT_MEDIA_WIDTH = 280;

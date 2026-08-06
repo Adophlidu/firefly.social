@@ -6,8 +6,8 @@ import type {
     EVENT_FIREFLY_SESSION_FORBIDDEN,
     EVENT_FIREFLY_SESSION_REFRESHED,
     EVENT_FIREFLY_SESSION_UNAUTHORIZED,
-} from '@/constants/event.js';
-import type { Account } from '@/providers/types/Account.js';
+} from '#/constants/event.js';
+import type { Account } from '#/providers/types/Account.js';
 
 interface CustomEvents {
     [EVENT_FIREFLY_SESSION_FORBIDDEN]: void;

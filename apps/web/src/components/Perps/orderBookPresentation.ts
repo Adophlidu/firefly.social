@@ -2,7 +2,7 @@ import { getOrderBookTickSteps } from '@dimensiondev/perps-core';
 import { formatPerpsDecimal, formatPerpsSize, formatPerpsUsd } from '@dimensiondev/perps-core/utils';
 import BigNumber from 'bignumber.js';
 
-import { formatPerpsCompactNumber } from '@/components/Perps/perpsNumberPresentation.js';
+import { formatPerpsCompactNumber } from '#/components/Perps/perpsNumberPresentation.js';
 
 export type OrderBookUnit = 'USDC' | 'coin';
 

@@ -1,4 +1,4 @@
-import type { PolymarketEventSlugListData } from '@/providers/types/Firefly.js';
+import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 export type CategorySlugDepth = 1 | 2 | 3;
 

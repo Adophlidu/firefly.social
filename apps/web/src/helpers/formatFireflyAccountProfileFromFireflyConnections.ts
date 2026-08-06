@@ -1,7 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import type { FireflyAccountProfile, FireflyConnection } from '@/providers/types/Firefly.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import type { FireflyAccountProfile, FireflyConnection } from '#/providers/types/Firefly.js';
 
 export function formatFireflyAccountProfileFromFireflyConnections(
     fireflyConnections: FireflyConnection[],

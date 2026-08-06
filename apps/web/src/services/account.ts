@@ -7,64 +7,64 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { compact, first } from 'lodash-es';
 import { signOut } from 'next-auth/react';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { SessionExpiredError } from '@/constants/error.js';
-import { EVENT_FIREFLY_SESSION_EXPIRED } from '@/constants/event.js';
-import { openAndWaitForCloseConfirmFireflyModal } from '@/controllers/openConfirmFireflyModal.js';
-import { closeLoginModal } from '@/controllers/openLoginModal.js';
-import { createDummyProfile } from '@/helpers/createDummyProfile.js';
-import { dispatchCustomEvent } from '@/helpers/dispatchCustomEvents.js';
-import { getAllProfiles } from '@/helpers/getAllProfiles.js';
-import { getProfileState } from '@/helpers/getProfileState.js';
-import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
-import { isSameAccount } from '@/helpers/isSameAccount.js';
-import { isSameProfile } from '@/helpers/isSameProfile.js';
-import { isSameSession } from '@/helpers/isSameSession.js';
-import { queryMyAllConnections } from '@/helpers/queryMyAllConnections.js';
-import { resolveSessionHolder, resolveSessionHolderFromProfileSource } from '@/helpers/resolveSessionHolder.js';
-import { resolveSocialSource } from '@/helpers/resolveSource.js';
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import { logger } from '@/libs/Logger.js';
-import { getAllConnections } from '@/providers/firefly/endpoint/getAllConnections.js';
-import { reportFarcasterSigner } from '@/providers/firefly/farcaster-account/reportFarcasterSigner.js';
-import { createLensAccount } from '@/providers/firefly/lens-account/createLensAccount.js';
-import { checkAndSyncMetrics } from '@/providers/firefly/metrics/checkAndSyncMetrics.js';
-import { deleteMetrics } from '@/providers/firefly/metrics/deleteMetrics.js';
-import { trackReferralConversion } from '@/providers/firefly/referral/trackReferral.js';
-import type { FireflySession } from '@/providers/firefly/Session.js';
-import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
-import { buildFireflyLensSessionFromResponse } from '@/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
-import { populateFireflyLensAccount } from '@/providers/firefly-lens/populateFireflyLensAccount.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { SessionExpiredError } from '#/constants/error.js';
+import { EVENT_FIREFLY_SESSION_EXPIRED } from '#/constants/event.js';
+import { openAndWaitForCloseConfirmFireflyModal } from '#/controllers/openConfirmFireflyModal.js';
+import { closeLoginModal } from '#/controllers/openLoginModal.js';
+import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import { getAllProfiles } from '#/helpers/getAllProfiles.js';
+import { getProfileState } from '#/helpers/getProfileState.js';
+import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { isSameAccount } from '#/helpers/isSameAccount.js';
+import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { isSameSession } from '#/helpers/isSameSession.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+import { resolveSessionHolder, resolveSessionHolderFromProfileSource } from '#/helpers/resolveSessionHolder.js';
+import { resolveSocialSource } from '#/helpers/resolveSource.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import { logger } from '#/libs/Logger.js';
+import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
+import { reportFarcasterSigner } from '#/providers/firefly/farcaster-account/reportFarcasterSigner.js';
+import { createLensAccount } from '#/providers/firefly/lens-account/createLensAccount.js';
+import { checkAndSyncMetrics } from '#/providers/firefly/metrics/checkAndSyncMetrics.js';
+import { deleteMetrics } from '#/providers/firefly/metrics/deleteMetrics.js';
+import { trackReferralConversion } from '#/providers/firefly/referral/trackReferral.js';
+import type { FireflySession } from '#/providers/firefly/Session.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { buildFireflyLensSessionFromResponse } from '#/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
+import { populateFireflyLensAccount } from '#/providers/firefly-lens/populateFireflyLensAccount.js';
 import {
     autoLoginLensAccountsInSignup,
     clearAutoLoginLensCache,
-} from '@/providers/lens/autoLoginLensAccountsInSignup.js';
-import { ensureLensResultSync } from '@/providers/lens/ensureLensResultSync.js';
-import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
-import { reLoginLensCurrentAccountWithPrivy } from '@/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
-import { setPrivyAsLensManager } from '@/providers/lens/setPrivyAsLensManager.js';
-import { updateLensAccounts } from '@/providers/lens/updateLensAccounts.js';
+} from '#/providers/lens/autoLoginLensAccountsInSignup.js';
+import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
+import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { reLoginLensCurrentAccountWithPrivy } from '#/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
+import { setPrivyAsLensManager } from '#/providers/lens/setPrivyAsLensManager.js';
+import { updateLensAccounts } from '#/providers/lens/updateLensAccounts.js';
 import {
     captureAccountConflictEvent,
     captureAccountCreateSuccessEvent,
     captureAccountLoginEvent,
     captureAccountLogoutAllEvent,
     captureAccountLogoutEvent,
-} from '@/providers/telemetry/captureAccountEvent.js';
-import { TwitterAuthProvider } from '@/providers/twitter/Auth.js';
-import { TwitterSession } from '@/providers/twitter/Session.js';
-import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
-import type { Account } from '@/providers/types/Account.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
-import { ensureSessionIsValid } from '@/services/ensureSessionIsValid.js';
-import { downloadAccounts } from '@/services/metrics.js';
-import { restoreFireflySession } from '@/services/restoreFireflySession.js';
-import { verifyAndGetPassword } from '@/services/verifyAndGetPassword.js';
-import { useFireflyWalletStore } from '@/store/useFireflyWalletStore.js';
-import { useGlobalState } from '@/store/useGlobalStore.js';
-import { usePreferencesState } from '@/store/usePreferenceStore.js';
-import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
-import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
+} from '#/providers/telemetry/captureAccountEvent.js';
+import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
+import { TwitterSession } from '#/providers/twitter/Session.js';
+import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
+import type { Account } from '#/providers/types/Account.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { ensureSessionIsValid } from '#/services/ensureSessionIsValid.js';
+import { downloadAccounts } from '#/services/metrics.js';
+import { restoreFireflySession } from '#/services/restoreFireflySession.js';
+import { verifyAndGetPassword } from '#/services/verifyAndGetPassword.js';
+import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
+import { useGlobalState } from '#/store/useGlobalStore.js';
+import { usePreferencesState } from '#/store/usePreferenceStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
 function getContext(source: ProfileSource) {
     return {

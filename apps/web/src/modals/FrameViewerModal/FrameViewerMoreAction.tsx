@@ -6,11 +6,11 @@ import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '@/components/Actions/MenuButton.js';
-import { MenuGroup } from '@/components/MenuGroup.js';
-import { MoreActionMenu } from '@/components/MoreActionMenu.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import type { FrameV2 } from '@/types/frame.js';
+import { MenuButton } from '#/components/Actions/MenuButton.js';
+import { MenuGroup } from '#/components/MenuGroup.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import type { FrameV2 } from '#/types/frame.js';
 
 interface MoreActionProps {
     frame?: FrameV2;

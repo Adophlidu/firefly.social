@@ -1,4 +1,4 @@
-import type { CategorySlugContext } from '@/helpers/prediction/category/resolveCategorySlugContext.js';
+import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
 
 export const PREDICTION_CATEGORY_SCROLL_KEY_ATTR = 'data-prediction-category-scroll-key';
 

@@ -5,13 +5,13 @@ import { Source } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
-import { openTipsModal } from '@/controllers/openTipsModal.js';
-import { enqueueInfoMessage } from '@/helpers/enqueueMessage.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import type { FireflyIdentity, FireflyProfile } from '@/providers/types/Firefly.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
+import { openTipsModal } from '#/controllers/openTipsModal.js';
+import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 
 interface Props {
     identity: FireflyIdentity;

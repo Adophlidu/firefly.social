@@ -9,8 +9,8 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { Tooltip } from '@/components/Tooltip.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { Tooltip } from '#/components/Tooltip.js';
 
 interface IconButtonProps extends ClickableButtonProps {
     tooltip?: ReactNode;

@@ -2,11 +2,11 @@ import { web3 } from '@coral-xyz/anchor';
 import { bs58 } from '@coral-xyz/anchor/dist/cjs/utils/bytes/index.js';
 import { ASSOCIATED_TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from '@solana/spl-token';
 
-import { getCreator } from '@/providers/solana/red-packet/getCreator.js';
-import { getProgram } from '@/providers/solana/red-packet/getProgram.js';
-import { getTokenProgramFromVault } from '@/providers/solana/red-packet/getTokenProgramFromVault.js';
-import { runRPC } from '@/providers/solana/red-packet/runRPC.js';
-import type { ClaimSplTokenContext } from '@/providers/solana/red-packet/types.js';
+import { getCreator } from '#/providers/solana/red-packet/getCreator.js';
+import { getProgram } from '#/providers/solana/red-packet/getProgram.js';
+import { getTokenProgramFromVault } from '#/providers/solana/red-packet/getTokenProgramFromVault.js';
+import { runRPC } from '#/providers/solana/red-packet/runRPC.js';
+import type { ClaimSplTokenContext } from '#/providers/solana/red-packet/types.js';
 
 export async function claimWithSplToken(context: ClaimSplTokenContext) {
     const {

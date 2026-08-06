@@ -13,13 +13,13 @@ import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
-import { DefiUnitedBadge } from '@/components/DefiUnitedBadge/index.js';
-import { InteractiveTippy } from '@/components/InteractiveTippy.js';
-import { RelatedSourceIcon } from '@/components/RelatedSourceIcon.js';
-import { Tooltip } from '@/components/Tooltip.js';
-import { useDefiUnitedBadge } from '@/hooks/useDefiUnitedBadge.js';
-import { fireflyWalletProvider } from '@/providers/firefly/Wallet.js';
-import type { VerifiedSource, WalletProfile } from '@/providers/types/Firefly.js';
+import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
+import { InteractiveTippy } from '#/components/InteractiveTippy.js';
+import { RelatedSourceIcon } from '#/components/RelatedSourceIcon.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
+import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
+import type { VerifiedSource, WalletProfile } from '#/providers/types/Firefly.js';
 
 interface WalletProfileTagsProps {
     profile: WalletProfile;

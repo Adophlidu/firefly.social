@@ -6,21 +6,21 @@ import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { memo, useEffect, useMemo } from 'react';
 
-import { getNotificationItemContent } from '@/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
-import { updateNotificationReadStatus } from '@/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { Loading } from '@/components/Loading.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import { useCurrentProfilesAll } from '@/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLoginFirefly.js';
-import { useNotificationSources } from '@/hooks/useNotificationSources.js';
-import { getAllNotifications } from '@/providers/firefly/endpoint/getAllNotifications.js';
-import { getPolymarketRewardNotifications } from '@/providers/firefly/endpoint/getPolymarketRewardNotifications.js';
-import { getScheduleNotifications } from '@/providers/firefly/endpoint/getScheduleNotifications.js';
-import { getTipsNotifications } from '@/providers/firefly/endpoint/getTipsNotifications.js';
-import type { Notification } from '@/providers/types/SocialMedia.js';
-import { listenNotifications } from '@/services/listenNotifications.js';
-import { useNotificationStateStore } from '@/store/useNotificationStore.js';
+import { getNotificationItemContent } from '#/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
+import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Loading } from '#/components/Loading.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useNotificationSources } from '#/hooks/useNotificationSources.js';
+import { getAllNotifications } from '#/providers/firefly/endpoint/getAllNotifications.js';
+import { getPolymarketRewardNotifications } from '#/providers/firefly/endpoint/getPolymarketRewardNotifications.js';
+import { getScheduleNotifications } from '#/providers/firefly/endpoint/getScheduleNotifications.js';
+import { getTipsNotifications } from '#/providers/firefly/endpoint/getTipsNotifications.js';
+import type { Notification } from '#/providers/types/SocialMedia.js';
+import { listenNotifications } from '#/services/listenNotifications.js';
+import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
 export const FireflyNotifications = memo(function FireflyNotifications() {
     const allProfiles = useCurrentProfilesAll();

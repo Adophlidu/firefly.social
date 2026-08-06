@@ -7,8 +7,8 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
-import { ActivityCellAction } from '@/components/ActivityCell/ActivityCellAction.js';
-import { ActivityCellActionTag } from '@/components/ActivityCell/ActivityCellActionTag.js';
+import { ActivityCellAction } from '#/components/ActivityCell/ActivityCellAction.js';
+import { ActivityCellActionTag } from '#/components/ActivityCell/ActivityCellActionTag.js';
 
 interface Props {
     type: ArticleType;

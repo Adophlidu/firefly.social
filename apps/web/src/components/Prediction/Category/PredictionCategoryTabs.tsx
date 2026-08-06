@@ -4,15 +4,15 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
 import {
     PREDICTION_CATEGORY_BRACKET_TAB,
     PREDICTION_CATEGORY_GAMES_TAB,
     PREDICTION_CATEGORY_GROUPS_TAB,
     PREDICTION_CATEGORY_PROPS_TAB,
     type PredictionCategoryTab,
-} from '@/helpers/prediction/category/constants.js';
-import { capturePolymarketHomeSportTypeClick } from '@/providers/telemetry/capturePolymarketEvent.js';
+} from '#/helpers/prediction/category/constants.js';
+import { capturePolymarketHomeSportTypeClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 interface Props {
     tab: PredictionCategoryTab;

@@ -1,18 +1,18 @@
 import { ClickOrigin, Source } from '@dimensiondev/enums';
 import { mainnet } from 'viem/chains';
 
-import { wagmiConfig } from '@/configs/wagmiClient.js';
-import { Protocol } from '@/constants/farcaster.js';
-import { getSessionsFromStorageBySource } from '@/helpers/getSessionFromStorage.js';
-import { getWalletClientRequired } from '@/helpers/getWalletClientRequired.js';
-import { addVerifiedAddress } from '@/providers/farcaster/addVerifiedAddress.js';
+import { wagmiConfig } from '#/configs/wagmiClient.js';
+import { Protocol } from '#/constants/farcaster.js';
+import { getSessionsFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
+import { addVerifiedAddress } from '#/providers/farcaster/addVerifiedAddress.js';
 import {
     createEthereumVerificationMessage,
     createSolanaVerificationMessage,
-} from '@/providers/farcaster/createVerificationMessage.js';
-import { getEthereumBlockHash, getSolanaBlockHash } from '@/providers/farcaster/getBlockHash.js';
-import type { FarcasterSession } from '@/providers/farcaster/Session.js';
-import { getWalletAdaptorRequired } from '@/providers/solana/getWalletAdapter.js';
+} from '#/providers/farcaster/createVerificationMessage.js';
+import { getEthereumBlockHash, getSolanaBlockHash } from '#/providers/farcaster/getBlockHash.js';
+import type { FarcasterSession } from '#/providers/farcaster/Session.js';
+import { getWalletAdaptorRequired } from '#/providers/solana/getWalletAdapter.js';
 
 /**
  * Verify an Ethereum address for Farcaster

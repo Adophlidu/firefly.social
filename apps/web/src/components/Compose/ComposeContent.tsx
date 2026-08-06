@@ -3,20 +3,20 @@ import { AttachmentType, type SocialSource } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { last } from 'lodash-es';
 
-import { ComposeImages } from '@/components/Compose/ComposeImages.js';
-import { ComposeVideos } from '@/components/Compose/ComposeVideos.js';
-import { Editor } from '@/components/Compose/Editor.js';
-import { Placeholder } from '@/components/Compose/Placeholder.js';
-import { PollCreatorCard } from '@/components/Poll/PollCreatorCard.js';
-import { ImageAsset } from '@/components/Posts/ImageAsset.js';
-import { PostLinksInCompose } from '@/components/Posts/PostLinks.js';
-import { Quote } from '@/components/Posts/Quote.js';
-import { Reply } from '@/components/Posts/Reply.js';
-import { RemoveButton } from '@/components/RemoveButton.js';
-import { resolveEmbedMediaType } from '@/helpers/resolveEmbedMediaType.js';
-import { sanitizeDStorageUrl } from '@/helpers/sanitizeDStorageUrl.js';
-import { useComposeStateStore } from '@/store/useComposeStore.js';
-import type { CompositePost } from '@/types/compose.js';
+import { ComposeImages } from '#/components/Compose/ComposeImages.js';
+import { ComposeVideos } from '#/components/Compose/ComposeVideos.js';
+import { Editor } from '#/components/Compose/Editor.js';
+import { Placeholder } from '#/components/Compose/Placeholder.js';
+import { PollCreatorCard } from '#/components/Poll/PollCreatorCard.js';
+import { ImageAsset } from '#/components/Posts/ImageAsset.js';
+import { PostLinksInCompose } from '#/components/Posts/PostLinks.js';
+import { Quote } from '#/components/Posts/Quote.js';
+import { Reply } from '#/components/Posts/Reply.js';
+import { RemoveButton } from '#/components/RemoveButton.js';
+import { resolveEmbedMediaType } from '#/helpers/resolveEmbedMediaType.js';
+import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
+import { useComposeStateStore } from '#/store/useComposeStore.js';
+import type { CompositePost } from '#/types/compose.js';
 
 interface ComposeContentProps {
     post: CompositePost;

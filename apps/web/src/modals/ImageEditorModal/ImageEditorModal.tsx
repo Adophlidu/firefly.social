@@ -2,19 +2,19 @@ import { DialogTitle } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { BackButton } from '@/components/IconButton.js';
-import { Loading } from '@/components/Loading.js';
-import { Modal } from '@/components/Modal.js';
-import { dynamic } from '@/esm/dynamic.js';
-import { useSingletonModal } from '@/hooks/useSingletonModal.js';
-import type { ImageEditorModalOpenProps, ImageEditorModalRefType } from '@/modals/ImageEditorModal/refs.js';
+import { BackButton } from '#/components/IconButton.js';
+import { Loading } from '#/components/Loading.js';
+import { Modal } from '#/components/Modal.js';
+import { dynamic } from '#/esm/dynamic.js';
+import { useSingletonModal } from '#/hooks/useSingletonModal.js';
+import type { ImageEditorModalOpenProps, ImageEditorModalRefType } from '#/modals/ImageEditorModal/refs.js';
 
 interface Props {
     ref: React.Ref<ImageEditorModalRefType>;
 }
 
 const ImageEditorContent = dynamic(
-    () => import('@/components/ImageEditorContent.js').then((m) => m.ImageEditorContent),
+    () => import('#/components/ImageEditorContent.js').then((m) => m.ImageEditorContent),
     {
         ssr: false,
         loading: () => <Loading />,

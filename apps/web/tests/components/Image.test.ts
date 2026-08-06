@@ -13,7 +13,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { Image } from '@/components/Image.js';
+import { Image } from '#/components/Image.js';
 
 const FALLBACK_URL = '/image/fallback-light.png';
 

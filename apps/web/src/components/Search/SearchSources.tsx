@@ -9,12 +9,12 @@ import { SearchType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
 import { memo, useMemo } from 'react';
 
-import { SourceNav } from '@/components/SourceNav/SourceNav.js';
-import { narrowToSocialSource } from '@/helpers/narrowToSocialSource.js';
-import { resolveSearchKeyword } from '@/helpers/resolveSearchKeyword.js';
-import { resolveSearchUrl } from '@/helpers/resolveSearchUrl.js';
-import { resolveSourceName } from '@/helpers/resolveSourceName.js';
-import { useSearchStateStore } from '@/store/useSearchStore.js';
+import { SourceNav } from '#/components/SourceNav/SourceNav.js';
+import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
+import { resolveSearchKeyword } from '#/helpers/resolveSearchKeyword.js';
+import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 export const SearchSources = memo(function SearchSources({ className }: { className?: string }) {
     const { searchKeyword, searchType, source: selectedSource } = useSearchStateStore();

@@ -9,17 +9,17 @@ import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 import { useMount } from 'react-use';
 
-import { Avatar } from '@/components/Avatar.js';
-import { Link } from '@/components/Link.js';
-import { SourceIcon } from '@/components/Profile/ProfileSourceTabs/SourceIcon.js';
-import { usePathname } from '@/esm/navigation.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByFireflyProfile } from '@/helpers/getStampAvatarByProfileId.js';
-import { isMPCWallet } from '@/helpers/isMPCWallet.js';
-import { isProfilePageSource } from '@/helpers/isSource.js';
-import { captureProfileAccountClickSimple } from '@/providers/telemetry/captureProfileAccountEvent.js';
-import { captureProfileChangeAccountClick } from '@/providers/telemetry/captureProfileActionEvent.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
+import { Avatar } from '#/components/Avatar.js';
+import { Link } from '#/components/Link.js';
+import { SourceIcon } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
+import { usePathname } from '#/esm/navigation.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
+import { isMPCWallet } from '#/helpers/isMPCWallet.js';
+import { isProfilePageSource } from '#/helpers/isSource.js';
+import { captureProfileAccountClickSimple } from '#/providers/telemetry/captureProfileAccountEvent.js';
+import { captureProfileChangeAccountClick } from '#/providers/telemetry/captureProfileActionEvent.js';
+import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProfile; identity: FireflyIdentity }) {
     const pathname = usePathname();

@@ -7,11 +7,11 @@ import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { type PropsWithChildren, useState } from 'react';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { ShowMoreComments } from '@/components/ShowMoreComments.js';
-import { getPostItemContent } from '@/components/VirtualList/getPostItemContent.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { ShowMoreComments } from '#/components/ShowMoreComments.js';
+import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface ShowMoreCommentsProps {
     postId: string;

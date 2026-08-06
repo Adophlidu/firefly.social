@@ -5,8 +5,8 @@ import {
     MIRROR_ARTICLE_REGEXP,
     MIRROR_SUBDOMAIN_ARTICLE_REGEXP,
     PARAGRAPH_ARTICLE_REGEXP,
-} from '@/constants/regexp.js';
-import { getParagraphArticleIdWithLink } from '@/providers/firefly/article/getParagraphArticleIdWithLink.js';
+} from '#/constants/regexp.js';
+import { getParagraphArticleIdWithLink } from '#/providers/firefly/article/getParagraphArticleIdWithLink.js';
 
 export async function getArticleIdFromUrl(url: string) {
     if (LIMO_REGEXP.test(url)) {

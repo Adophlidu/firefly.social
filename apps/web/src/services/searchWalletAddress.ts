@@ -8,9 +8,9 @@ import { getEnsAvatar, getEnsName } from 'wagmi/actions';
 // The fallback config shares the mainnet transport with the real config and
 // needs no connectors for these read-only ENS lookups, so anonymous searches
 // never load the heavy wallet stack.
-import { fallbackWagmiConfig } from '@/configs/wagmiFallbackClient.js';
-import { trimify } from '@/helpers/trimify.js';
-import type { Profile as FireflyProfile } from '@/providers/types/Firefly.js';
+import { fallbackWagmiConfig } from '#/configs/wagmiFallbackClient.js';
+import { trimify } from '#/helpers/trimify.js';
+import type { Profile as FireflyProfile } from '#/providers/types/Firefly.js';
 
 export async function searchWalletAddress(address: string): Promise<FireflyProfile | undefined> {
     const trimmed = trimify(address);

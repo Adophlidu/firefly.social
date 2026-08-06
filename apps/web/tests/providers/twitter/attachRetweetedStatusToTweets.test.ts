@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
     attachRetweetedStatusToTweets,
     type TweetLookupClient,
-} from '@/providers/twitter/attachRetweetedStatusToTweets.js';
+} from '#/providers/twitter/attachRetweetedStatusToTweets.js';
 
 function createTweet(id: string): TweetV2 {
     return {

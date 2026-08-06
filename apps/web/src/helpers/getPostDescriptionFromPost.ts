@@ -1,6 +1,6 @@
 import { SITE_DESCRIPTION } from '@dimensiondev/constants/static';
 
-import type { Post } from '@/providers/types/SocialMedia.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 const MAX_DESCRIPTION_LENGTH = 300;
 

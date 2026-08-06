@@ -4,15 +4,15 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
-import { BSKY_IMAGE_LIMITATION } from '@/constants/limitation.js';
-import { base64ToFile } from '@/helpers/base64ToFile.js';
-import { blobToBase64 } from '@/helpers/blobToBase64.js';
-import { compressImage } from '@/helpers/compressImage.js';
-import { fetchBlob } from '@/helpers/fetchBlob.js';
-import { AppBskyEmbed } from '@/providers/bsky/contentChecker.js';
-import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
-import { getPostOembed } from '@/providers/firefly/worker/getPostOembed.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { BSKY_IMAGE_LIMITATION } from '#/constants/limitation.js';
+import { base64ToFile } from '#/helpers/base64ToFile.js';
+import { blobToBase64 } from '#/helpers/blobToBase64.js';
+import { compressImage } from '#/helpers/compressImage.js';
+import { fetchBlob } from '#/helpers/fetchBlob.js';
+import { AppBskyEmbed } from '#/providers/bsky/contentChecker.js';
+import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import { getPostOembed } from '#/providers/firefly/worker/getPostOembed.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 export async function resolveBskyEmbed(post: Post, richText?: RichText, signal?: AbortSignal) {
     const images = post.mediaObjects?.filter((media) => media.type === AttachmentType.Image && !!media.blobRef);

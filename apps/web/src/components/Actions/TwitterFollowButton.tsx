@@ -6,7 +6,7 @@ import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useRef } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 
 interface TwitterBlockButtonProps extends Omit<ClickableButtonProps, 'children'> {
     isBlocked?: boolean;

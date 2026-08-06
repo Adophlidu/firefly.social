@@ -4,10 +4,10 @@ import { ScrollListKey } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
-import { ListInPage } from '@/components/ListInPage.js';
-import { ProfileInList } from '@/components/ProfileInList.js';
-import { resolveSocialMediaProvider } from '@/helpers/resolveSocialMediaProvider.js';
-import type { Profile } from '@/providers/types/SocialMedia.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { ProfileInList } from '#/components/ProfileInList.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ChannelMemberListProps {
     channelId: string;

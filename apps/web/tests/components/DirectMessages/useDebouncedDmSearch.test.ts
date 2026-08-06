@@ -3,7 +3,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { useDebouncedDmSearch } from '@/components/DirectMessages/useDebouncedDmSearch.js';
+import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 
 afterEach(() => {
     vi.useRealTimers();

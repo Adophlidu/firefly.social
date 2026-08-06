@@ -2,8 +2,8 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { createBatcher } from '@dimensiondev/utils';
 
-import { getPostPublishInfoFromFirefly } from '@/providers/firefly/endpoint/getPostPublishInfoFromFirefly.js';
-import type { Post } from '@/providers/types/SocialMedia.js';
+import { getPostPublishInfoFromFirefly } from '#/providers/firefly/endpoint/getPostPublishInfoFromFirefly.js';
+import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface PostPayload {
     source: SocialSource;

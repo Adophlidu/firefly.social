@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTwitterPaginationToken } from '@/providers/twitter/resolveTwitterPaginationToken.js';
+import { resolveTwitterPaginationToken } from '#/providers/twitter/resolveTwitterPaginationToken.js';
 
 describe('resolveTwitterPaginationToken', () => {
     it('returns undefined for empty or zero-like first-page cursors', () => {

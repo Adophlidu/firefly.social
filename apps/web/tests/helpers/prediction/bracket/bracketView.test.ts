@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveRoundWindow, ROUND_SEQUENCE } from '@/helpers/prediction/category/bracket/bracketView.js';
+import { resolveRoundWindow, ROUND_SEQUENCE } from '#/helpers/prediction/category/bracket/bracketView.js';
 
 describe('resolveRoundWindow', () => {
     it('pairs each column with the column it feeds into', () => {

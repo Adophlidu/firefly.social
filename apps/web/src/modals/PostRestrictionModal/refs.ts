@@ -1,6 +1,6 @@
-import { SingletonModal, type SingletonModalRefCreator } from '@/libs/SingletonModal.js';
-import type { LensClubJoinOutcome } from '@/providers/lens/requestLensChannelMembership.js';
-import type { Channel } from '@/providers/types/SocialMedia.js';
+import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
+import type { LensClubJoinOutcome } from '#/providers/lens/requestLensChannelMembership.js';
+import type { Channel } from '#/providers/types/SocialMedia.js';
 
 export interface PostRestrictionModalOpenProps {
     channel: Channel;

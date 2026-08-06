@@ -1,6 +1,6 @@
 import { Agent } from '@atproto/api';
 
-import { SessionManager } from '@/providers/bsky/SessionManager.js';
+import { SessionManager } from '#/providers/bsky/SessionManager.js';
 
 export function createBskyPublicAgent(serviceUrl: string | URL) {
     return new Agent(serviceUrl);
