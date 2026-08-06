@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
     enqueueSuccessMessage: vi.fn(),
 }));
 
-vi.mock('@/helpers/enqueueMessage.js', () => ({
+vi.mock('#/helpers/enqueueMessage.js', () => ({
     enqueueSuccessMessage: mocks.enqueueSuccessMessage,
 }));
 

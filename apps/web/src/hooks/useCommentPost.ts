@@ -21,7 +21,7 @@ import { useHasJoinedChannel } from '#/store/useJoinedChannelStore.js';
 /**
  * Reply-compose overrides merged into the reply's `openComposeModal` call.
  * Structurally the LPT-1 subset of `ComposeModalOpenProps` (defined inline here
- * because hooks must not import from `@/modals` — layer rule). Used by the Orb
+ * because hooks must not import from `#/modals` — layer rule). Used by the Orb
  * comment cell to carry the replier's own LPT-1 position onto a reply.
  */
 export interface CommentComposeOptions {

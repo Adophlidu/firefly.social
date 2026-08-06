@@ -10,24 +10,24 @@ const mocks = vi.hoisted(() => ({
     uploadJson: vi.fn(async () => ({ uri: 'lens://metadata' })),
 }));
 
-vi.mock('@/helpers/chars.js', () => ({
+vi.mock('#/helpers/chars.js', () => ({
     readChars: () => 'scheduled club post',
 }));
 
-vi.mock('@/helpers/getCurrentProfileFromStorage.js', () => ({
+vi.mock('#/helpers/getCurrentProfileFromStorage.js', () => ({
     getCurrentProfileFromStorage: () => ({
         profileId: '0x1111111111111111111111111111111111111111',
         handle: 'jack',
     }),
 }));
 
-vi.mock('@/providers/lens/Grove.js', () => ({
+vi.mock('#/providers/lens/Grove.js', () => ({
     GroveStorageProvider: {
         uploadJson: mocks.uploadJson,
     },
 }));
 
-vi.mock('@/providers/lens/postToLens.js', () => ({
+vi.mock('#/providers/lens/postToLens.js', () => ({
     createLensPostMetadata: mocks.createLensPostMetadata,
     createPayloadAttachments: mocks.createPayloadAttachments,
 }));

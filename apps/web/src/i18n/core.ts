@@ -1,6 +1,6 @@
 /**
  * Client-safe i18n primitives — deliberately catalog-free.
- * Do NOT statically import compiled catalogs (`@/locales/...`) here: this module
+ * Do NOT statically import compiled catalogs (`#/locales/...`) here: this module
  * is part of every client bundle via LinguiClientProvider, and importing catalogs
  * would ship all locales to every visitor. Server code that needs every catalog
  * statically should import '#/i18n/server.js' instead.

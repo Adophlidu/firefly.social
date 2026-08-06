@@ -9,10 +9,10 @@ import { useEvmTokens } from '#/hooks/useEvmTokens.js';
 import { getMultiChainTokenList } from '#/providers/firefly/endpoint/getMultiChainTokenList.js';
 import type { TokenAsset } from '#/providers/types/Firefly.js';
 
-vi.mock('@/providers/firefly/endpoint/getMultiChainTokenList.js', () => ({
+vi.mock('#/providers/firefly/endpoint/getMultiChainTokenList.js', () => ({
     getMultiChainTokenList: vi.fn(),
 }));
-vi.mock('@/hooks/useCustomFungibleTokens.js', () => ({
+vi.mock('#/hooks/useCustomFungibleTokens.js', () => ({
     useCustomFungibleTokens: vi.fn(),
 }));
 

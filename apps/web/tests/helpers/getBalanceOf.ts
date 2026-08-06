@@ -14,7 +14,7 @@ vi.mock('wagmi/actions', () => ({
 }));
 
 // Mock wagmiConfig
-vi.mock('@/configs/wagmiClient.js', () => ({
+vi.mock('#/configs/wagmiClient.js', () => ({
     wagmiConfig: {},
 }));
 

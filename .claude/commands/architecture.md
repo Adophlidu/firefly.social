@@ -112,7 +112,7 @@ FooModalRef.open({ id: 'xyz' });
 
 ## Import Rules (apps/web)
 
-- ✅ Use `#/` (or legacy `@/`) alias with `.js` extension: `import { x } from '#/helpers/foo.js'`
+- ✅ Use `#/` alias with `.js` extension: `import { x } from '#/helpers/foo.js'`
 - ❌ No relative paths: `import { x } from '../../helpers/foo'`
 - ❌ No `next/image`, `next/link`, `next/navigation` — use ESM shims in `#/esm/`
 

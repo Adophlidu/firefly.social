@@ -4,7 +4,7 @@ import { createChat, getChatChannel, getChatChannelByUser } from '#/providers/or
 import { resolveDmChannel } from '#/providers/orb/chat/resolveDmChannel.js';
 import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
-vi.mock('@/providers/orb/chat/api.js', () => ({
+vi.mock('#/providers/orb/chat/api.js', () => ({
     ChatApiError: class ChatApiError extends Error {},
     createChat: vi.fn(),
     getChatChannel: vi.fn(),

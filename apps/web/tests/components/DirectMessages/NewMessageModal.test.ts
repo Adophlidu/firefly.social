@@ -12,17 +12,17 @@ const { profileSearchMock } = vi.hoisted(() => ({ profileSearchMock: vi.fn() }))
 vi.mock('@dimensiondev/assets/search.svg', () => ({ default: () => null }));
 vi.mock('@lingui/core/macro', () => ({ t: (strings: TemplateStringsArray) => strings[0] }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: ReactNode }) => children }));
-vi.mock('@/components/DirectMessages/ContactAvatar.js', () => ({ ContactAvatar: () => null }));
-vi.mock('@/components/DirectMessages/useDebouncedDmSearch.js', () => ({
+vi.mock('#/components/DirectMessages/ContactAvatar.js', () => ({ ContactAvatar: () => null }));
+vi.mock('#/components/DirectMessages/useDebouncedDmSearch.js', () => ({
     useDebouncedDmSearch: (value: string) => value,
 }));
-vi.mock('@/components/Modal.js', () => ({
+vi.mock('#/components/Modal.js', () => ({
     Modal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
 }));
-vi.mock('@/components/LoadingIcon.js', () => ({ LoadingIcon: () => null }));
-vi.mock('@/components/ModalTitle.js', () => ({ ModalTitle: () => null }));
-vi.mock('@/components/Popover.js', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
-vi.mock('@/components/VirtualList/VirtualList.js', () => ({
+vi.mock('#/components/LoadingIcon.js', () => ({ LoadingIcon: () => null }));
+vi.mock('#/components/ModalTitle.js', () => ({ ModalTitle: () => null }));
+vi.mock('#/components/Popover.js', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
+vi.mock('#/components/VirtualList/VirtualList.js', () => ({
     VirtualList: ({
         atBottomStateChange,
         data,
@@ -39,10 +39,10 @@ vi.mock('@/components/VirtualList/VirtualList.js', () => ({
             createElement('button', { type: 'button', onClick: () => atBottomStateChange?.(true) }, 'End reached'),
         ),
 }));
-vi.mock('@/hooks/useDirectMessages.js', () => ({
+vi.mock('#/hooks/useDirectMessages.js', () => ({
     useDmProfileSearch: (...args: unknown[]) => profileSearchMock(...args),
 }));
-vi.mock('@/hooks/useMediaQuery.js', () => ({ useIsMedium: () => true }));
+vi.mock('#/hooks/useMediaQuery.js', () => ({ useIsMedium: () => true }));
 
 const account = '0xCurrent';
 const contacts: DirectMessageContact[] = [

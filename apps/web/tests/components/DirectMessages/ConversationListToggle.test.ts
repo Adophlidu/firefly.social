@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
 
-vi.mock('@/components/Tooltip.js', () => ({
+vi.mock('#/components/Tooltip.js', () => ({
     Tooltip: ({ children }: { children: ReactNode }) => children,
 }));
 

@@ -19,26 +19,26 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@lens-protocol/client/actions', () => ({
     requestGroupMembership: mocks.requestGroupMembership,
 }));
-vi.mock('@/configs/queryClient.js', () => ({
+vi.mock('#/configs/queryClient.js', () => ({
     queryClient: {
         setQueriesData: mocks.setQueriesData,
         setQueryData: mocks.setQueryData,
         invalidateQueries: mocks.invalidateQueries,
     },
 }));
-vi.mock('@/helpers/resolveSocialMediaProvider.js', () => ({
+vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: () => ({ joinChannel: mocks.joinChannel, leaveChannel: mocks.leaveChannel }),
 }));
-vi.mock('@/providers/lens/ensureLensResult.js', () => ({
+vi.mock('#/providers/lens/ensureLensResult.js', () => ({
     ensureLensResult: mocks.ensureLensResult,
 }));
-vi.mock('@/providers/lens/handleOperationWithLensChain.js', () => ({
+vi.mock('#/providers/lens/handleOperationWithLensChain.js', () => ({
     handleOperationWithLensChain: mocks.handleOperationWithLensChain,
 }));
-vi.mock('@/providers/lens/LensSessionClientHolder.js', () => ({
+vi.mock('#/providers/lens/LensSessionClientHolder.js', () => ({
     lensSessionClientHolder: { sessionClient: 'session-client' },
 }));
-vi.mock('@/store/useJoinedChannelStore.js', () => ({
+vi.mock('#/store/useJoinedChannelStore.js', () => ({
     useJoinedChannelStore: { getState: () => ({ markJoined: mocks.markJoined, markLeft: mocks.markLeft }) },
 }));
 

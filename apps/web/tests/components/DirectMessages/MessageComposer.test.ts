@@ -11,7 +11,7 @@ import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '#/providers/orb
 
 const { tipsMock } = vi.hoisted(() => ({ tipsMock: vi.fn((_props: unknown) => null) }));
 
-vi.mock('@/helpers/enqueueMessage.js', () => ({ enqueueErrorMessage: vi.fn() }));
+vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueErrorMessage: vi.fn() }));
 vi.mock('@dimensiondev/assets/emoji.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/gallery.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/gif.svg', () => ({ default: () => null }));
@@ -22,16 +22,16 @@ vi.mock('@lingui/core/macro', () => ({
     t: (strings: TemplateStringsArray, ...values: unknown[]) =>
         strings.reduce((acc, part, index) => acc + part + (index < values.length ? String(values[index]) : ''), ''),
 }));
-vi.mock('@/components/DirectMessages/DmEmojiPicker.js', async () => {
+vi.mock('#/components/DirectMessages/DmEmojiPicker.js', async () => {
     const { createElement } = await import('react');
     return {
         DmEmojiPicker: ({ onSelect }: { onSelect: (emoji: string) => void }) =>
             createElement('button', { type: 'button', onClick: () => onSelect('🙂') }, 'Add emoji'),
     };
 });
-vi.mock('@/components/DirectMessages/DmGifPicker.js', () => ({ DmGifPicker: () => null }));
-vi.mock('@/components/Tips/index.js', () => ({ Tips: (props: unknown) => tipsMock(props) }));
-vi.mock('@/helpers/getVideoMetadata.js', () => ({
+vi.mock('#/components/DirectMessages/DmGifPicker.js', () => ({ DmGifPicker: () => null }));
+vi.mock('#/components/Tips/index.js', () => ({ Tips: (props: unknown) => tipsMock(props) }));
+vi.mock('#/helpers/getVideoMetadata.js', () => ({
     getVideoMetadata: () => Promise.resolve({ duration: 12, width: 1920, height: 1080 }),
 }));
 

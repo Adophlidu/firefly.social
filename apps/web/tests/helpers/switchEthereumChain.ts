@@ -9,7 +9,7 @@ vi.mock('wagmi/actions', () => ({
     switchChain: (...args: unknown[]) => mockSwitchChain(...args),
 }));
 
-vi.mock('@/configs/wagmiClient.js', () => ({
+vi.mock('#/configs/wagmiClient.js', () => ({
     wagmiConfig: {},
 }));
 

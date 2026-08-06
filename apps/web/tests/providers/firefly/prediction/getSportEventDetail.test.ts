@@ -6,9 +6,9 @@ import { getSportEventDetail } from '#/providers/firefly/prediction/getSportEven
 // vi.hoisted makes fetchJsonMock available inside the hoisted vi.mock factories below.
 const { fetchJsonMock } = vi.hoisted(() => ({ fetchJsonMock: vi.fn() }));
 
-vi.mock('@/helpers/fetchJson.js', () => ({ fetchJson: (...args: unknown[]) => fetchJsonMock(...args) }));
-vi.mock('@/helpers/resolveFireflyResponseData.js', () => ({ resolveFireflyResponseData: (r: unknown) => r }));
-vi.mock('@/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://test.local' } }));
+vi.mock('#/helpers/fetchJson.js', () => ({ fetchJson: (...args: unknown[]) => fetchJsonMock(...args) }));
+vi.mock('#/helpers/resolveFireflyResponseData.js', () => ({ resolveFireflyResponseData: (r: unknown) => r }));
+vi.mock('#/settings/index.js', () => ({ settings: { FIREFLY_ROOT_URL: 'https://test.local' } }));
 
 /** The locale query param actually sent on the most recent fetchJson call. */
 function lastLocaleParam(): string | null {

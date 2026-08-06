@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
     getStampAvatarByProfileId: vi.fn(),
 }));
 
-vi.mock('@/helpers/getStampAvatarByProfileId.js', () => ({
+vi.mock('#/helpers/getStampAvatarByProfileId.js', () => ({
     getStampAvatarByProfileId: mocks.getStampAvatarByProfileId,
 }));
 

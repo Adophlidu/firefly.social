@@ -25,7 +25,7 @@ const { isLoginMock, searchParamsMock } = vi.hoisted(() => ({
 // SwapTimeline is the rejecting suspense boundary under test. Stub it to a marker that surfaces
 // which branch rendered (isFollowing vs an address), so we can assert routing without booting
 // react-query.
-vi.mock('@/components/Swap/SwapTimeline.js', () => ({
+vi.mock('#/components/Swap/SwapTimeline.js', () => ({
     SwapTimeline: ({ isFollowing, address }: { isFollowing?: boolean; address?: string }) =>
         createElement('div', {
             'data-testid': 'swap-timeline',
@@ -37,50 +37,50 @@ vi.mock('@/components/Swap/SwapTimeline.js', () => ({
 // foxact's noSSR() only bails when `window` is undefined, so in jsdom the wrapped and unwrapped
 // paths would render identically. Wrap children in a marker so we can assert the SwapTimeline
 // branches routed through NoSSR (client-only) — i.e. the server never executes them.
-vi.mock('@/components/NoSSR.js', () => ({
+vi.mock('#/components/NoSSR.js', () => ({
     NoSSR: ({ children }: { children: ReactNode }) => createElement('div', { 'data-testid': 'no-ssr' }, children),
 }));
 
-vi.mock('@/components/NotLoginFallback.js', () => ({
+vi.mock('#/components/NotLoginFallback.js', () => ({
     NotLoginFallback: () => createElement('div', { 'data-testid': 'not-login-fallback' }),
 }));
 
-vi.mock('@/components/Avatar.js', () => ({
+vi.mock('#/components/Avatar.js', () => ({
     Avatar: () => createElement('div', { 'data-testid': 'avatar' }),
 }));
 
-vi.mock('@/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js', () => ({
+vi.mock('#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js', () => ({
     default: () => createElement('div', { 'data-testid': 'token-loading' }),
 }));
 
-vi.mock('@/esm/Link.js', () => ({
+vi.mock('#/esm/Link.js', () => ({
     Link: ({ children }: { children?: ReactNode }) => createElement('a', null, children),
 }));
 
-vi.mock('@/esm/navigation.js', () => ({
+vi.mock('#/esm/navigation.js', () => ({
     usePathname: () => '/token/cex/gho',
     useRouter: () => ({ replace: vi.fn() }),
     useSearchParams: () => searchParamsMock(),
 }));
 
-vi.mock('@/hooks/useIsLoginFirefly.js', () => ({
+vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
     useIsLoginFirefly: () => isLoginMock(),
 }));
 
-vi.mock('@/hooks/useAccountByNetwork.js', () => ({
+vi.mock('#/hooks/useAccountByNetwork.js', () => ({
     useWalletAccountAll: () => ({
         ethereum: { address: '0xeth0000', chainId: 1, isConnected: true },
         solana: { address: '0xsol0000', chainId: 101, isConnected: false },
     }),
 }));
 
-vi.mock('@/helpers/getStampAvatarByProfileId.js', () => ({
+vi.mock('#/helpers/getStampAvatarByProfileId.js', () => ({
     getStampAvatarByProfileId: () => 'stamp-url',
 }));
-vi.mock('@/helpers/getWalletProfileAvatar.js', () => ({
+vi.mock('#/helpers/getWalletProfileAvatar.js', () => ({
     getWalletProfileAvatar: () => 'wallet-avatar-url',
 }));
-vi.mock('@/helpers/swapActivityToTradeRecord.js', () => ({
+vi.mock('#/helpers/swapActivityToTradeRecord.js', () => ({
     swapActivityToTradeRecord: () => null,
 }));
 

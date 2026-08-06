@@ -11,7 +11,7 @@ const { useDmInteractiveActionMock } = vi.hoisted(() => ({ useDmInteractiveActio
 vi.mock('@dimensiondev/assets/dollar.svg', () => ({ default: () => null }));
 vi.mock('@lingui/core/macro', () => ({ t: (strings: TemplateStringsArray) => strings[0] }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
-vi.mock('@/hooks/useDirectMessages.js', () => ({
+vi.mock('#/hooks/useDirectMessages.js', () => ({
     useDmInteractiveAction: (...args: unknown[]) => useDmInteractiveActionMock(...args),
 }));
 

@@ -12,7 +12,7 @@ import type { ProfileFeedInitialData } from '#/providers/firefly/metadata/getPro
 
 // FeedList drives a useSuspenseInfiniteQuery + provider chain. Stub it to a marker so the
 // test observes routing without booting react-query.
-vi.mock('@/components/Profile/FeedList.js', () => ({
+vi.mock('#/components/Profile/FeedList.js', () => ({
     FeedList: ({ source, profileId }: { source: SocialSource; profileId: string }) =>
         createElement('div', { 'data-testid': `feedlist-${source}-${profileId}` }),
 }));
@@ -20,21 +20,21 @@ vi.mock('@/components/Profile/FeedList.js', () => ({
 // foxact's noSSR() bails only when `window` is undefined, so in jsdom both branches would
 // otherwise render identically. Wrap children in a marker so we can assert whether the Feed
 // branch routed through NoSSR (client-only) vs rendered FeedList directly (SSR path).
-vi.mock('@/components/NoSSR.js', () => ({
+vi.mock('#/components/NoSSR.js', () => ({
     NoSSR: ({ children }: { children: ReactNode }) => createElement('div', { 'data-testid': 'no-ssr' }, children),
 }));
 
 // The non-Feed tabs import .svg assets and react-query providers; they are never reached by
 // the Feed branch, so stub them to keep the test isolated and free of asset-loader churn.
-vi.mock('@/components/Loading.js', () => ({ Loading: () => createElement('div', { 'data-testid': 'loading' }) }));
-vi.mock('@/components/Profile/ChannelList.js', () => ({ ChannelList: () => null }));
-vi.mock('@/components/Profile/CollectedList.js', () => ({ CollectedList: () => null }));
-vi.mock('@/components/Profile/RepliesList.js', () => ({ RepliesList: () => null }));
-vi.mock('@/components/Profile/LikedFeedList.js', () => ({ LikedFeedList: () => null }));
-vi.mock('@/components/Profile/MediaList.js', () => ({ MediaList: () => null }));
-vi.mock('@/components/TrumpTruthSocial/TrumpTruthSocialPosts.js', () => ({ TrumpTruthSocialPosts: () => null }));
+vi.mock('#/components/Loading.js', () => ({ Loading: () => createElement('div', { 'data-testid': 'loading' }) }));
+vi.mock('#/components/Profile/ChannelList.js', () => ({ ChannelList: () => null }));
+vi.mock('#/components/Profile/CollectedList.js', () => ({ CollectedList: () => null }));
+vi.mock('#/components/Profile/RepliesList.js', () => ({ RepliesList: () => null }));
+vi.mock('#/components/Profile/LikedFeedList.js', () => ({ LikedFeedList: () => null }));
+vi.mock('#/components/Profile/MediaList.js', () => ({ MediaList: () => null }));
+vi.mock('#/components/TrumpTruthSocial/TrumpTruthSocialPosts.js', () => ({ TrumpTruthSocialPosts: () => null }));
 
-vi.mock('@/hooks/useAsyncStatus.js', () => ({
+vi.mock('#/hooks/useAsyncStatus.js', () => ({
     // isSyncing=false so behaviour is deterministic (the Feed branch returns before the
     // isSyncing gate anyway).
     useAsyncStatus: () => false,
@@ -44,7 +44,7 @@ vi.mock('@/hooks/useAsyncStatus.js', () => ({
 // auth/fetcher chain (which fires background fetches under jsdom). The component reads
 // `initialFeedPage` via useContext at runtime; tsgo still resolves the real module's types
 // for this import, so the Provider value below is checked against the full context type.
-vi.mock('@/components/Profile/ProfileContext.js', async () => {
+vi.mock('#/components/Profile/ProfileContext.js', async () => {
     const { createContext } = await import('react');
     return { ProfileContext: createContext(null) };
 });

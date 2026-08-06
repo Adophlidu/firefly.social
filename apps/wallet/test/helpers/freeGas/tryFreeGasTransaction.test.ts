@@ -9,12 +9,12 @@ const { submitFreeGasTransaction } = vi.hoisted(() => ({
     submitFreeGasTransaction: vi.fn(),
 }));
 
-vi.mock('@/store/fireflyEndpoint.js', () => ({
+vi.mock('#/store/fireflyEndpoint.js', () => ({
     getFireflyEndpoint: () => ({ submitFreeGasTransaction }),
 }));
 
 // Bypass the pin-code workflow entirely; pass a fake code hash straight through.
-vi.mock('@/helpers/withPinCodeCheck.js', () => ({
+vi.mock('#/helpers/withPinCodeCheck.js', () => ({
     withPinCodeCheck: <T>(callback: (pinCodeHash?: string) => Promise<T>) => callback('mock-pin'),
 }));
 

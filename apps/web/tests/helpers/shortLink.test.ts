@@ -4,7 +4,7 @@ import { FetchError } from '#/constants/error.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getShortLink } from '#/helpers/shortLink.js';
 
-vi.mock('@/helpers/fetchJson.js', () => ({
+vi.mock('#/helpers/fetchJson.js', () => ({
     fetchJson: vi.fn(),
 }));
 

@@ -40,7 +40,7 @@ Many rules (`simple-import-sort/imports`, `tailwindcss/classnames-order`, `unuse
 | ------------------------- | --------------------------------------------------- | ---------- | --------------------------------------------- |
 | Unused imports            | `unused-imports/no-unused-imports`                  | ✅         | Remove the import                             |
 | Unused vars               | `unused-imports/no-unused-vars`                     | ❌         | Prefix with `_` or remove                     |
-| Relative imports          | `no-relative-import-paths/no-relative-import-paths` | ❌         | Replace with `@/` alias + `.js`               |
+| Relative imports          | `no-relative-import-paths/no-relative-import-paths` | ❌         | Replace with `#/` alias + `.js`               |
 | Floating promises         | `@typescript-eslint/no-floating-promises`           | ❌         | `void` or `await`                             |
 | Import sort               | `simple-import-sort/imports`                        | ✅         | `--fix`                                       |
 | Tailwind class order      | `tailwindcss/classnames-order`                      | ✅         | `--fix`                                       |
@@ -93,7 +93,7 @@ Don't fake-use a variable with `void _x` — that's noise. If you don't need it,
 
 ### `no-relative-import-paths/no-relative-import-paths`
 
-Replace `../` with `@/` and add the `.js` extension:
+Replace `../` with `#/` and add the `.js` extension:
 
 ```typescript
 // ❌
@@ -103,7 +103,7 @@ import { foo } from '../../helpers/foo';
 import { foo } from '#/helpers/foo.js';
 ```
 
-This applies to **all** `@/` imports in apps/web and apps/wallet — see `/architecture` for the alias setup. The `.js` extension is mandatory under firefly's ESM TS config; ESLint will reject without it.
+This applies to **all** `#/` imports in apps/web and apps/wallet — see `/architecture` for the alias setup. The `.js` extension is mandatory under firefly's ESM TS config; ESLint will reject without it.
 
 ### `@typescript-eslint/no-floating-promises`
 
@@ -127,7 +127,7 @@ Use `void` deliberately — it documents the intent ("I know this is async, I do
 
 ### `simple-import-sort/imports`
 
-Auto-fixable. Sort order is: side-effect imports → external packages → `@/`-aliased internal imports → relative imports (which should not exist; see above). Use `npx eslint <file> --fix` and it does the right thing.
+Auto-fixable. Sort order is: side-effect imports → external packages → `#/`-aliased internal imports → relative imports (which should not exist; see above). Use `npx eslint <file> --fix` and it does the right thing.
 
 ### `tailwindcss/classnames-order`
 
@@ -192,11 +192,11 @@ If you genuinely need closure over parent state, wrap with `useCallback` returni
 
 ### Layer-zone violations (custom rule: `eslint-import-architecture-zones`)
 
-Errors look like: "Import from `@/hooks/useFoo.js` not allowed in `@/store/bar.ts` — store cannot depend on hooks." See `/architecture` for the full layer diagram.
+Errors look like: "Import from `#/hooks/useFoo.js` not allowed in `#/store/bar.ts` — store cannot depend on hooks." See `/architecture` for the full layer diagram.
 
 Fix strategies:
 
-- **Store importing a hook** → move the logic into a helper (`@/helpers/*`) or call it from the hook layer.
+- **Store importing a hook** → move the logic into a helper (`#/helpers/*`) or call it from the hook layer.
 - **Hook importing a component or modal** → use the `SingletonModal` ref pattern (see `/architecture`).
 - **Service or provider importing a hook** → read from the store directly (`useFooStore.getState()`), or accept the data as a parameter.
 

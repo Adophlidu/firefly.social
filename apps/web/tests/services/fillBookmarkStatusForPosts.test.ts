@@ -6,13 +6,13 @@ import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { fillBookmarkStatusForPosts } from '#/services/fillBookmarkStatusForPosts.js';
 
-vi.mock('@/providers/firefly/SessionHolder.js', () => ({
+vi.mock('#/providers/firefly/SessionHolder.js', () => ({
     fireflySessionHolder: {
         session: null,
     },
 }));
 
-vi.mock('@/providers/firefly/endpoint/getFireflyBookmarkIds.js', () => ({
+vi.mock('#/providers/firefly/endpoint/getFireflyBookmarkIds.js', () => ({
     getFireflyBookmarksByIds: vi.fn(),
 }));
 

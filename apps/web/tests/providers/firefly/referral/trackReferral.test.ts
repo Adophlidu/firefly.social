@@ -5,24 +5,24 @@ import { trackReferralConversion } from '#/providers/firefly/referral/trackRefer
 import type { FireflySession } from '#/providers/firefly/Session.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 
-vi.mock('@/providers/firefly/SessionHolder.js', () => ({
+vi.mock('#/providers/firefly/SessionHolder.js', () => ({
     fireflySessionHolder: {
         fetchWithSession: vi.fn(),
     },
 }));
 
-vi.mock('@/helpers/fetchJson.js', () => ({
+vi.mock('#/helpers/fetchJson.js', () => ({
     fetchJson: vi.fn(),
 }));
 
-vi.mock('@/helpers/sharerSession.js', () => ({
+vi.mock('#/helpers/sharerSession.js', () => ({
     getSharerSessionId: vi.fn(),
     getOrCreateSharerSessionDeviceId: vi.fn(),
 }));
 
 // Used only by trackReferralEvent — mock it so its heavy transitive imports
 // (SessionFactory → JSX) don't load for the conversion tests.
-vi.mock('@/helpers/getSessionFromStorage.js', () => ({
+vi.mock('#/helpers/getSessionFromStorage.js', () => ({
     getSessionFromStorage: vi.fn(),
 }));
 

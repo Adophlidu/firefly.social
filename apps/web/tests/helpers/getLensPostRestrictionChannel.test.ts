@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
     getChannelById: vi.fn(),
 }));
 
-vi.mock('@/helpers/resolveSocialMediaProvider.js', () => ({
+vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
     resolveSocialMediaProvider: () => ({
         getChannelById: mocks.getChannelById,
     }),

@@ -10,7 +10,7 @@ import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
 const { resolveDmChannelMock } = vi.hoisted(() => ({ resolveDmChannelMock: vi.fn() }));
 
-vi.mock('@/providers/orb/chat/resolveDmChannel.js', () => ({
+vi.mock('#/providers/orb/chat/resolveDmChannel.js', () => ({
     resolveDmChannel: (...args: unknown[]) => resolveDmChannelMock(...args),
 }));
 

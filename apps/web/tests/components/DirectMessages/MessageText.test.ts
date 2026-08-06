@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { MessageText } from '#/components/DirectMessages/MessageText.js';
 
-vi.mock('@/components/Markup/MarkupLink/ExternalLink.js', async () => {
+vi.mock('#/components/Markup/MarkupLink/ExternalLink.js', async () => {
     const { createElement } = await import('react');
 
     return {

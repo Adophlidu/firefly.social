@@ -10,7 +10,7 @@ import { FetchError } from '#/constants/error.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { createShortlink } from '#/providers/firefly/endpoint/createShortlink.js';
 
-vi.mock('@/providers/firefly/endpoint/createShortlink.js', () => ({
+vi.mock('#/providers/firefly/endpoint/createShortlink.js', () => ({
     createShortlink: vi.fn(),
 }));
 

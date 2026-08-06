@@ -11,7 +11,7 @@ function fromHex(hex: string): Uint8Array<ArrayBuffer> {
 
 /**
  * AES-256-CBC decryption using the Web Crypto API (Edge-compatible).
- * Drop-in async replacement for decryptAes256 from @/services/crypto.
+ * Drop-in async replacement for decryptAes256 from #/services/crypto.
  *
  * @param cipherText - Hex-encoded ciphertext
  * @param key        - Hex-encoded 32-byte key

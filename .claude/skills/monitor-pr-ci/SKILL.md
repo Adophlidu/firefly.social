@@ -183,7 +183,7 @@ For each failed check:
 4. Analyze the failure and determine the cause.
 
 5. **Fixable** — apply the routing table above:
-    - **`typecheck` failures**: Re-run `pnpm typecheck` locally to see errors faster than parsing the log. Fix type errors at their source. Common causes: missing `.js` extension on `#/` and `@/` imports, layer-rule violations surfaced by type-only imports.
+    - **`typecheck` failures**: Re-run `pnpm typecheck` locally to see errors faster than parsing the log. Fix type errors at their source. Common causes: missing `.js` extension on `#/` imports, layer-rule violations surfaced by type-only imports.
     - **`eslint` failures**: Auto-fix **only the files this PR changed** — never repo-wide, or unrelated files get swept into the PR's commits:
 
         ```bash

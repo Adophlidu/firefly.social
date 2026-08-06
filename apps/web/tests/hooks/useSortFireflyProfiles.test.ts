@@ -10,7 +10,7 @@ import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
 
-vi.mock('@/hooks/useCurrentProfile.js', () => ({
+vi.mock('#/hooks/useCurrentProfile.js', () => ({
     useCurrentProfilesAll: vi.fn(),
 }));
 

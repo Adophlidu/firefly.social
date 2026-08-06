@@ -107,7 +107,7 @@ FooModalRef.open({ id: 'xyz' });
 | Rule                                           | Bad                                           | Good                                              |
 | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------- |
 | Use `#/` alias, never relative `../`           | `import { x } from '../../helpers/foo'`       | `import { x } from '#/helpers/foo.js'`            |
-| Always include `.js` extension on `#/` (or legacy `@/`) imports | `import { x } from '#/helpers/foo'`           | `import { x } from '#/helpers/foo.js'`            |
+| Always include `.js` extension on `#/` imports | `import { x } from '#/helpers/foo'`           | `import { x } from '#/helpers/foo.js'`            |
 | Never import `next/image` directly             | `import Image from 'next/image'`              | `import Image from '#/esm/Image.js'`              |
 | Never import `next/link` directly              | `import Link from 'next/link'`                | `import Link from '#/esm/Link.js'`                |
 | Never import `next/navigation` directly        | `import { useRouter } from 'next/navigation'` | `import { useRouter } from '#/esm/navigation.js'` |
@@ -249,7 +249,7 @@ If a PR changes `.github/workflows/*.yml`, review the change carefully for:
 
 - Direct `next/image` / `next/link` / `next/navigation` import → use ESM shim.
 - `clsx` / `cx` / template-literal `className` → use `classNames`.
-- Relative `../` imports → use `#/` (or legacy `@/`) alias with `.js`.
+- Relative `../` imports → use `#/` alias with `.js`.
 - Missing `'use client'` directive in a file that uses hooks under `app/`.
 - `'use client'` not on the first line.
 - Non-trivial component not wrapped in `memo()`.

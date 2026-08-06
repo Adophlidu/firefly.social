@@ -18,14 +18,14 @@ const mocks = vi.hoisted(() => ({
     joinChannel: vi.fn(),
 }));
 
-vi.mock('@/providers/lens/SocialMedia.js', () => ({
+vi.mock('#/providers/lens/SocialMedia.js', () => ({
     lensSocialMediaProvider: {
         getChannelById: mocks.getChannelById,
         joinChannel: mocks.joinChannel,
     },
 }));
 
-vi.mock('@/store/useJoinedChannelStore.js', () => ({
+vi.mock('#/store/useJoinedChannelStore.js', () => ({
     useJoinedChannelStore: {
         getState: () => ({ hasJoined: mocks.hasJoined, markJoined: mocks.markJoined }),
     },

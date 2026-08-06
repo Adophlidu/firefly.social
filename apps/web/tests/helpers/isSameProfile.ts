@@ -6,7 +6,7 @@ import { isSameProfile } from '#/helpers/isSameProfile.js';
 import type { ProfileLike } from '#/providers/types/SocialMedia.js';
 
 // Mock to avoid circular dependency (Account -> FireflySession -> BaseSession -> SocialMedia -> Account)
-vi.mock('@/providers/firefly/Session.js', () => ({
+vi.mock('#/providers/firefly/Session.js', () => ({
     FireflySession: class {},
     FireflySessionPayload: {},
     FireflySessionSignature: {},

@@ -11,7 +11,7 @@ import type {
     PolymarketSportsMarketData,
 } from '#/providers/types/Firefly.js';
 
-vi.mock('@/providers/firefly/prediction/getSportsEventList.js', () => ({
+vi.mock('#/providers/firefly/prediction/getSportsEventList.js', () => ({
     getSportsEventList: vi.fn(),
 }));
 

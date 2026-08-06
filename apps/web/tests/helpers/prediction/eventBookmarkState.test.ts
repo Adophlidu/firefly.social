@@ -15,8 +15,8 @@ const { getFireflyBookmarksByIds } = vi.hoisted(() => ({
     getFireflyBookmarksByIds: vi.fn(),
 }));
 
-vi.mock('@/providers/firefly/endpoint/getFireflyBookmarkIds.js', () => ({ getFireflyBookmarksByIds }));
-vi.mock('@/providers/firefly/SessionHolder.js', () => ({
+vi.mock('#/providers/firefly/endpoint/getFireflyBookmarkIds.js', () => ({ getFireflyBookmarksByIds }));
+vi.mock('#/providers/firefly/SessionHolder.js', () => ({
     fireflySessionHolder: { session: { profileId: 'account-1' } },
 }));
 

@@ -12,7 +12,7 @@ vi.mock('@dimensiondev/iframe-bridge', () => ({
     iframeBridgeProvider: { request: mocks.request },
 }));
 
-vi.mock('@/helpers/isRunningInIframe.js', () => ({
+vi.mock('#/helpers/isRunningInIframe.js', () => ({
     isRunningInIframe: mocks.isRunningInIframe,
 }));
 

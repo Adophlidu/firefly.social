@@ -248,7 +248,7 @@ Cross-validated findings (primary + cross-review agree, or primary + PR comment 
 - Missing optional chaining on nullable refs
 - Layer hierarchy violations
 - Missing cleanup in `useEffect`
-- Missing `.js` extension on `#/` (or legacy `@/`) imports
+- Missing `.js` extension on `#/` imports
 - Direct `next/image` / `next/link` / `next/navigation` imports → ESM shims
 - `clsx` / `cx` / template-literal class names → `classNames` from `@dimensiondev/utils`
 - Hardcoded user-visible strings without Lingui wrapping

@@ -21,10 +21,7 @@
                 "name": "next"
             }
         ],
-        "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
-        "paths": {
-            "#/*": ["./src/*"]
-        }
+        "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"]
     },
     "include": ["globals.d.ts", "next-env.d.ts", ".next/types/**/*.ts", "src/**/*.ts", "src/**/*.tsx"],
     "exclude": ["node_modules"]

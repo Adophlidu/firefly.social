@@ -8,10 +8,10 @@ import {
 
 const { fetchWithSession } = vi.hoisted(() => ({ fetchWithSession: vi.fn() }));
 
-vi.mock('@/providers/firefly/SessionHolder.js', () => ({
+vi.mock('#/providers/firefly/SessionHolder.js', () => ({
     fireflySessionHolder: { fetchWithSession },
 }));
-vi.mock('@/settings/index.js', () => ({
+vi.mock('#/settings/index.js', () => ({
     settings: { FIREFLY_ROOT_URL: 'https://firefly.example' },
 }));
 

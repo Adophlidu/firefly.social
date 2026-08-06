@@ -127,7 +127,7 @@ Agent({
 Any proposed fix MUST respect:
 - Layer hierarchy (apps/web/src: components → hooks → services → store → helpers)
 - @dimensiondev/* workspace layers (Layer 1 packages may not import sibling Layer 1)
-- Restricted patterns: no clsx, no relative imports, ESM shims for next/*, classNames util, .js extensions on `#/` (or legacy `@/`) imports
+- Restricted patterns: no clsx, no relative imports, ESM shims for next/*, classNames util, .js extensions on `#/` imports
 - i18n via Lingui macros (@lingui/react/macro for JSX, @lingui/core/macro for JS)
 - 'use client' as the first line of client components in app/
 - memo() wrap on non-trivial components

@@ -12,7 +12,7 @@ import {
 /**
  * FW-7696 — unit tests for the share-image pure helpers (spec AC-14, AC-18).
  *
- * RED until `@/helpers/polymarketShareImage.js` is implemented — expected.
+ * RED until `#/helpers/polymarketShareImage.js` is implemented — expected.
  *
  * Frozen vs negotiable:
  * - Lines marked `// ASSERTION (frozen)` are the contract from `.ff-task/FW-7696/spec.md`

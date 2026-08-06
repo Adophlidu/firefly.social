@@ -17,10 +17,10 @@ const {
     buildProfileFeedInitialData: vi.fn(),
 }));
 
-vi.mock('@/services/getAllRelatedProfilesWithDefault.js', () => ({ getAllRelatedProfilesWithDefault }));
-vi.mock('@/providers/firefly/metadata/getSocialProfilePageData.js', () => ({ getSocialProfileByHandlePageData }));
-vi.mock('@/helpers/resolveSocialMediaProvider.js', () => ({ resolveSocialMediaProvider }));
-vi.mock('@/helpers/buildProfileFeedInitialData.js', () => ({ buildProfileFeedInitialData }));
+vi.mock('#/services/getAllRelatedProfilesWithDefault.js', () => ({ getAllRelatedProfilesWithDefault }));
+vi.mock('#/providers/firefly/metadata/getSocialProfilePageData.js', () => ({ getSocialProfileByHandlePageData }));
+vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({ resolveSocialMediaProvider }));
+vi.mock('#/helpers/buildProfileFeedInitialData.js', () => ({ buildProfileFeedInitialData }));
 
 const EMPTY_RELATED = {
     account: null,

@@ -8,7 +8,7 @@ import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 
 vi.mock('@dimensiondev/assets/arrow-down.svg', () => ({ default: () => null }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
-vi.mock('@/components/Perps/usePerpsOrderBook.js', () => ({
+vi.mock('#/components/Perps/usePerpsOrderBook.js', () => ({
     usePerpsOrderBook: () => ({
         book: { coin: 'BTC' },
         levels: {

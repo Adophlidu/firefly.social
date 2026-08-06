@@ -22,14 +22,14 @@ const { fetchJsonMock, getSessionMock, refreshLensSessionMock, updateSessionMock
     updateSessionMock: vi.fn(),
 }));
 
-vi.mock('@/helpers/fetchJson.js', () => ({ fetchJson: (...args: unknown[]) => fetchJsonMock(...args) }));
-vi.mock('@/helpers/getSessionFromStorage.js', () => ({
+vi.mock('#/helpers/fetchJson.js', () => ({ fetchJson: (...args: unknown[]) => fetchJsonMock(...args) }));
+vi.mock('#/helpers/getSessionFromStorage.js', () => ({
     getSessionFromStorage: (...args: unknown[]) => getSessionMock(...args),
 }));
-vi.mock('@/helpers/updateCurrentSessionToStorage.js', () => ({
+vi.mock('#/helpers/updateCurrentSessionToStorage.js', () => ({
     updateCurrentSessionToStorage: (...args: unknown[]) => updateSessionMock(...args),
 }));
-vi.mock('@/providers/lens/refreshLensSession.js', () => ({
+vi.mock('#/providers/lens/refreshLensSession.js', () => ({
     refreshLensSession: (...args: unknown[]) => refreshLensSessionMock(...args),
 }));
 

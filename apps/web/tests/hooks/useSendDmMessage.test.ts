@@ -26,19 +26,19 @@ const {
     uploadToS3Mock: vi.fn(),
 }));
 
-vi.mock('@/helpers/enqueueMessage.js', () => ({
+vi.mock('#/helpers/enqueueMessage.js', () => ({
     enqueueErrorMessage: (...args: unknown[]) => enqueueErrorMessageMock(...args),
 }));
-vi.mock('@/helpers/generateVideoCover.js', () => ({
+vi.mock('#/helpers/generateVideoCover.js', () => ({
     generateVideoCover: (...args: unknown[]) => generateVideoCoverMock(...args),
 }));
-vi.mock('@/providers/orb/chat/api.js', async (importOriginal) => ({
+vi.mock('#/providers/orb/chat/api.js', async (importOriginal) => ({
     ...(await importOriginal<typeof OrbChatApi>()),
     completeInteractiveAction: (...args: unknown[]) => completeInteractiveActionMock(...args),
     createDirectTipInteractiveAction: (...args: unknown[]) => createDirectTipInteractiveActionMock(...args),
     sendMessage: (...args: unknown[]) => sendMessageMock(...args),
 }));
-vi.mock('@/services/uploadToS3.js', () => ({
+vi.mock('#/services/uploadToS3.js', () => ({
     uploadToS3: (...args: unknown[]) => uploadToS3Mock(...args),
 }));
 

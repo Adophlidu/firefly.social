@@ -5,7 +5,7 @@ import type { Channel } from '#/providers/types/SocialMedia.js';
 
 const mocks = vi.hoisted(() => ({ hasJoined: vi.fn() }));
 
-vi.mock('@/store/useJoinedChannelStore.js', () => ({
+vi.mock('#/store/useJoinedChannelStore.js', () => ({
     useJoinedChannelStore: { getState: () => ({ hasJoined: mocks.hasJoined }) },
 }));
 

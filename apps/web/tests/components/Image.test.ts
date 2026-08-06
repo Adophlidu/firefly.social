@@ -18,13 +18,13 @@ import { Image } from '#/components/Image.js';
 const FALLBACK_URL = '/image/fallback-light.png';
 
 // Light mode → resolveFallbackImageUrl('rectangle') returns the light fallback.
-vi.mock('@/hooks/useIsDarkMode.js', () => ({
+vi.mock('#/hooks/useIsDarkMode.js', () => ({
     useIsDarkMode: () => false,
 }));
 
 // Render the real Image.tsx chain logic against a plain <img>, stripping the
 // next/image-only props that have no DOM meaning.
-vi.mock('@/esm/Image.js', () => ({
+vi.mock('#/esm/Image.js', () => ({
     Image: ({ priority: _priority, unoptimized: _unoptimized, loading: _loading, ...rest }: Record<string, unknown>) =>
         createElement('img', rest),
 }));

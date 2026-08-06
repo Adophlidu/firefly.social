@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { MessageCaption } from '#/components/DirectMessages/MessageCaption.js';
 
-vi.mock('@/components/DirectMessages/MessageText.js', () => ({
+vi.mock('#/components/DirectMessages/MessageText.js', () => ({
     MessageText: ({ content }: { content: string }) => content,
 }));
 

@@ -80,7 +80,6 @@ ls apps/web/src/components/ | grep -i <NAME>
 ls apps/web/src/modals/ | grep -i <NAME>
 
 # Find usages of a component to learn its API
-grep -rln "from '@/components/<Component>" apps/web/src/
 grep -rln "from '#/components/<Component>" apps/web/src/
 ```
 
@@ -233,7 +232,7 @@ export const NewScreen = memo(function NewScreen(
 });
 ```
 
-- Imports use the `#/` (or legacy `@/`) alias with `.js` extension. Never relative `../`.
+- Imports use the `#/` alias with `.js` extension. Never relative `../`.
 - Never import `next/image`, `next/link`, `next/navigation`, `next/dynamic` directly — use the ESM shims:
     - `#/esm/Image.js`
     - `#/esm/Link.js`
@@ -302,7 +301,7 @@ A hook cannot import a component or a modal. A service cannot import a hook. See
 - **Mounting a sheet per call site (rn-ui perps).** For shared/triggered-from-many-places sheets, mount **one global instance** in the perps `Provider.tsx` subtree and trigger via a jotai atom in `store/tradeForm.ts`. Don't mount per-callsite.
 - **Wrong `<Trans>` import path.** Must be `@lingui/react/macro` (or `@lingui/core/macro` for JS). Importing from `@lingui/macro` will silently break extraction.
 - **Hardcoded class strings via template literals.** ESLint will reject. Use `classNames(...)` in apps/web or `cn(...)` in apps/wallet.
-- **Forgetting `.js` extension** on `#/` (or legacy `@/`) imports — ESLint will reject.
+- **Forgetting `.js` extension** on `#/` imports — ESLint will reject.
 - **Adding `'use client'`** to a page component that doesn't need it. Pages should stay server components unless they use hooks/event handlers. Note: apps/wallet is SPA-style under Vite SSR — `'use client'` is a Next.js (apps/web) concept and doesn't apply to apps/wallet.
 - **`'use client'` not on the first line** of the file (apps/web only).
 - **Reaching into `@dimensiondev/rn-ui` internals** directly. Always import from the published export paths (`@dimensiondev/rn-ui`, `/perps`, `/provider`).

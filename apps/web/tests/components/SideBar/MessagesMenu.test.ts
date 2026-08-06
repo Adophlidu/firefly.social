@@ -19,11 +19,11 @@ vi.mock('@lingui/core/macro', () => ({
         (count === 1 ? forms.one : forms.other).split('#').join(String(count)),
 }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
-vi.mock('@/components/SideBar/BaseMenuItem.js', () => ({
+vi.mock('#/components/SideBar/BaseMenuItem.js', () => ({
     BaseMenuItem: ({ icon, menuName }: { icon: ReactNode; menuName: ReactNode }) =>
         createElement('div', null, icon, menuName),
 }));
-vi.mock('@/hooks/useDmSession.js', () => ({
+vi.mock('#/hooks/useDmSession.js', () => ({
     // A logged-in Lens account is authenticated for DM, so authenticatedAccount is just the active
     // account. Replicate that here so the sidebar's counter gating is exercised.
     useAuthenticatedDmAccount: () => {
@@ -33,7 +33,7 @@ vi.mock('@/hooks/useDmSession.js', () => ({
     },
     useDmCounters: (...args: unknown[]) => useDmCountersMock(...args),
 }));
-vi.mock('@/store/useGlobalStore.js', () => ({
+vi.mock('#/store/useGlobalStore.js', () => ({
     useGlobalState: { use: { directMessagePanelIsOpen: () => dmPanelState.isOpen } },
 }));
 
