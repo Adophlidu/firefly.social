@@ -1,11 +1,11 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import type { Context } from 'hono';
 
-import { FIREFLY_SOCIAL_ROOT_URL } from '@/shared/src/constants/metadata.js';
-import { fetchJson } from '@/shared/src/helpers/fetchJson.js';
-import { resolveResponseDataRpc } from '@/shared/src/helpers/resolveResponseData.js';
-import { urlcat } from '@/shared/src/helpers/urlcat.js';
-import type { ResponseJsonRpc } from '@/shared/src/types/firefly.js';
+import { FIREFLY_SOCIAL_ROOT_URL } from '#/constants/metadata.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
+import { resolveResponseDataRpc } from '#/helpers/resolveResponseData.js';
+import { urlcat } from '#/helpers/urlcat.js';
+import type { ResponseJsonRpc } from '#/types/firefly.js';
 
 export async function fetchFireflyRpc<T>(
     source: SocialSourceInURL,

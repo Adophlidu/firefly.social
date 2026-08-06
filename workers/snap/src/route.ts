@@ -10,9 +10,9 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { digestSnapUrl } from '@/snap/src/digestSnapUrl.js';
-import { handleSnapV1 } from '@/snap/src/handlers/handleSnapV1.js';
-import { handleSnapV2 } from '@/snap/src/handlers/handleSnapV2.js';
+import { digestSnapUrl } from '#/digestSnapUrl.js';
+import { handleSnapV1 } from '#/handlers/handleSnapV1.js';
+import { handleSnapV2 } from '#/handlers/handleSnapV2.js';
 
 const VERSION = 1;
 

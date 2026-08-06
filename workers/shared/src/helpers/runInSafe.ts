@@ -1,4 +1,4 @@
-import { AbortError } from '@/shared/src/constants/error.js';
+import { AbortError } from '#/constants/error.js';
 
 export function runInSafe<T>(fn: () => T, noThrow = true, defaultValue?: T) {
     try {

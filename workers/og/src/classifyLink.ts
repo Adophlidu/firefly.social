@@ -15,17 +15,17 @@ import { getSnapshotFromUrl } from '@dimensiondev/workers-snapshot/getSnapshotFr
 import type { SnapshotProposal } from '@dimensiondev/workers-snapshot/types.js';
 import type { Context } from 'hono';
 
-import { getArticleById } from '@/og/src/getArticleById.js';
-import { getArticleIdFromUrl } from '@/og/src/getArticleIdFromUrl.js';
-import { getEmbedUrl } from '@/og/src/getEmbedUrl.js';
-import { getPostFromUrl } from '@/og/src/getPostFromUrl.js';
-import { getPostIframeContent } from '@/og/src/getPostIframeContent.js';
-import { getPredictionFromUrl } from '@/og/src/getPredictionFromUrl.js';
-import { detectCollection } from '@/og/src/nft/detectCollection.js';
-import { getNftDetail } from '@/og/src/nft/getNftDetail.js';
-import type { NFTDetail } from '@/og/src/nft/types.js';
-import type { BetPortfolioItem, BetsEventDataForUI } from '@/og/src/prediction/types.js';
-import { EVM_ADDRESS, TWEET_SPACE_REGEX } from '@/og/src/regexp.js';
+import { getArticleById } from '#/getArticleById.js';
+import { getArticleIdFromUrl } from '#/getArticleIdFromUrl.js';
+import { getEmbedUrl } from '#/getEmbedUrl.js';
+import { getPostFromUrl } from '#/getPostFromUrl.js';
+import { getPostIframeContent } from '#/getPostIframeContent.js';
+import { getPredictionFromUrl } from '#/getPredictionFromUrl.js';
+import { detectCollection } from '#/nft/detectCollection.js';
+import { getNftDetail } from '#/nft/getNftDetail.js';
+import type { NFTDetail } from '#/nft/types.js';
+import type { BetPortfolioItem, BetsEventDataForUI } from '#/prediction/types.js';
+import { EVM_ADDRESS, TWEET_SPACE_REGEX } from '#/regexp.js';
 
 export interface ClassifiedLinkResult {
     oembed?: LinkDigested;

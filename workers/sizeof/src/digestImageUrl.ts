@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
 
-import { getImageSizeFromBase64, getImageSizeFromUrl } from '@/sizeof/src/getImageSize.js';
-import type { ImageDigested } from '@/sizeof/src/types.js';
+import { getImageSizeFromBase64, getImageSizeFromUrl } from '#/getImageSize.js';
+import type { ImageDigested } from '#/types.js';
 
 export async function digestImageUrl(url: string, c: Context): Promise<ImageDigested | null> {
     try {

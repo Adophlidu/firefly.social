@@ -2,7 +2,7 @@ import { fetchWithContext } from '@dimensiondev/workers-shared/helpers/fetchWith
 import type { Context } from 'hono';
 import { imageSize } from 'image-size';
 
-import type { ImageDigested } from '@/sizeof/src/types.js';
+import type { ImageDigested } from '#/types.js';
 
 /**
  * Get the size of an image from a base64 string

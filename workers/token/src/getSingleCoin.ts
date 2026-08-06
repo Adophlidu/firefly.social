@@ -4,7 +4,7 @@ import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/reso
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 
-import type { GetTokenOptions, TokenWithMarketDataResponse } from '@/token/src/types.js';
+import type { GetTokenOptions, TokenWithMarketDataResponse } from '#/types.js';
 
 export async function getSingleCoin(options: GetTokenOptions, c: Context) {
     const url = urlcat(resolveFireflyRootUrl(c), '/v2/token/single_token', options as Record<string, string>);

@@ -1,5 +1,5 @@
-import { delay } from '@/delay.js';
-import { AbortError, InvalidResultError } from '@/error.js';
+import { delay } from '#/delay.js';
+import { AbortError, InvalidResultError } from '#/error.js';
 
 interface Options {
     times?: number;

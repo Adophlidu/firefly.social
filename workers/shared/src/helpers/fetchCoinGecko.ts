@@ -1,6 +1,6 @@
 import type { Context } from 'hono';
 
-import { fetchJson } from '@/shared/src/helpers/fetchJson.js';
+import { fetchJson } from '#/helpers/fetchJson.js';
 
 export async function fetchCoinGecko<T>(
     input: RequestInfo | URL,

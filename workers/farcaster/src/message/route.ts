@@ -7,8 +7,8 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import type { MessageDataPatch } from '@/farcaster/src/message/encodeMessageData.js';
-import { encodeMessageData } from '@/farcaster/src/message/encodeMessageData.js';
+import type { MessageDataPatch } from '#/message/encodeMessageData.js';
+import { encodeMessageData } from '#/message/encodeMessageData.js';
 
 const EncodeSchema = z.object({
     token: z.string(),

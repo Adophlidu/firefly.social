@@ -2,7 +2,7 @@ import { compact } from '@dimensiondev/workers-shared/helpers/compact.js';
 import { SolanaChainId } from '@dimensiondev/workers-shared/types/solana.js';
 import type { Context } from 'hono';
 
-import { detectAddress } from '@/token/src/detectAddress.js';
+import { detectAddress } from '#/detectAddress.js';
 
 export async function searchTokensByAddress(address: string, c: Context) {
     const detected = await detectAddress(address, undefined, c);

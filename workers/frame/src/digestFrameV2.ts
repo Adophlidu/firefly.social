@@ -5,8 +5,8 @@ import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 import z from 'zod';
 
-import { fetchFarcasterJson } from '@/frame/src/fetchFarcasterJson.js';
-import type { FrameV2 } from '@/frame/src/types.js';
+import { fetchFarcasterJson } from '#/fetchFarcasterJson.js';
+import type { FrameV2 } from '#/types.js';
 
 const FrameV2Schema = z.object({
     version: z.string(),

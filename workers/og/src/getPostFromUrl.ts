@@ -18,7 +18,7 @@ import {
     TWEET_WEB_REGEX,
     WARPCAST_CONVERSATIONS_REGEX,
     WARPCAST_THREAD_REGEX,
-} from '@/og/src/regexp.js';
+} from '#/regexp.js';
 
 function getPostById(source: SocialSource, postId: string, context: Context): Promise<FireflyPost | null> {
     return fetchFireflyRpc<FireflyPost | null>(

@@ -7,8 +7,8 @@ import {
     SourceInURL,
 } from '@dimensiondev/enums';
 
-import { UnreachableError } from '@/shared/src/constants/error.js';
-import { createLookupTableResolver } from '@/shared/src/helpers/createLookupTableResolver.js';
+import { UnreachableError } from '#/constants/error.js';
+import { createLookupTableResolver } from '#/helpers/createLookupTableResolver.js';
 
 export const resolveSourceInUrlForApi = createLookupTableResolver<Source, SourceInURL>(
     {

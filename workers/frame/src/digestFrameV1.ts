@@ -2,7 +2,7 @@ import { ActionType, FrameProtocol } from '@dimensiondev/enums';
 import { digestImageUrl } from '@dimensiondev/workers-sizeof/digestImageUrl.js';
 import type { Context } from 'hono';
 
-import type { FrameInput, FrameV1 } from '@/frame/src/types.js';
+import type { FrameInput, FrameV1 } from '#/types.js';
 
 interface FrameMetadata {
     title?: string;

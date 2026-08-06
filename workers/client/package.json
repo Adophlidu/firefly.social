@@ -7,7 +7,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc6 --noEmit"
     },
     "exports": {
         "./*": "./src/*",

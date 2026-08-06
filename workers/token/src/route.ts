@@ -4,8 +4,8 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { searchToken } from '@/token/src/searchToken.js';
-import { searchTokens } from '@/token/src/searchTokens.js';
+import { searchToken } from '#/searchToken.js';
+import { searchTokens } from '#/searchTokens.js';
 
 // cache version
 const SINGLE_VERSION = 2;

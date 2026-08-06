@@ -12,12 +12,12 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { getProposals } from '@/snapshot/src/getProposals.js';
-import { getSnapshotFromUrl } from '@/snapshot/src/getSnapshotFromUrl.js';
-import { getVotePower } from '@/snapshot/src/getVotePower.js';
-import { getVotesById } from '@/snapshot/src/getVotesById.js';
-import { pathQueryVoteResultsByVoter } from '@/snapshot/src/pathQueryVoteResultsByVoter.js';
-import type { SnapshotStrategy } from '@/snapshot/src/types.js';
+import { getProposals } from '#/getProposals.js';
+import { getSnapshotFromUrl } from '#/getSnapshotFromUrl.js';
+import { getVotePower } from '#/getVotePower.js';
+import { getVotesById } from '#/getVotesById.js';
+import { pathQueryVoteResultsByVoter } from '#/pathQueryVoteResultsByVoter.js';
+import type { SnapshotStrategy } from '#/types.js';
 
 const VERSION = 1;
 

@@ -22,7 +22,9 @@ pnpm --filter @dimensiondev/short-link build
 pnpm --filter "@dimensiondev/workers-*" build
 
 # Generate worker type declarations (required for TypeScript resolution in apps/web)
-pnpm --filter "@dimensiondev/workers-*" types
+# workers-shared is compiled before other packages. this is a hack before we introduce proper TypeScript composite options.
+pnpm --filter @dimensiondev/workers-shared types
+pnpm --filter "@dimensiondev/workers-*" --filter "!@dimensiondev/workers-shared" types
 
 pnpm --filter @dimensiondev/firefly-web lingui:compile
 pnpm --filter @dimensiondev/firefly-wallet lingui:compile

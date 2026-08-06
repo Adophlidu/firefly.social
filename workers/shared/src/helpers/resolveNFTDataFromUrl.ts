@@ -1,7 +1,7 @@
-import { isValidAddressEthereum } from '@/shared/src/helpers/isAddress.js';
-import { parseUrl } from '@/shared/src/helpers/parseUrl.js';
-import { EthereumChainId } from '@/shared/src/types/ethereum.js';
-import { SolanaChainId } from '@/shared/src/types/solana.js';
+import { isValidAddressEthereum } from '#/helpers/isAddress.js';
+import { parseUrl } from '#/helpers/parseUrl.js';
+import { EthereumChainId } from '#/types/ethereum.js';
+import { SolanaChainId } from '#/types/solana.js';
 
 const NFTSCAN_CHAIN_IDS = [
     EthereumChainId.Mainnet,

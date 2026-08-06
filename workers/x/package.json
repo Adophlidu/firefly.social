@@ -15,10 +15,10 @@
     },
     "scripts": {
         "build": "wrangler build --config wrangler.jsonc",
-        "types": "tsc -p tsconfig.types.json",
+        "types": "tsc6 -p tsconfig.types.json",
         "deploy": "wrangler deploy --config wrangler.jsonc",
         "dev": "wrangler dev --config wrangler.jsonc",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc6 --noEmit"
     },
     "dependencies": {
         "@dimensiondev/workers-shared": "workspace:*",

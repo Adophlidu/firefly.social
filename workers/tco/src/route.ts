@@ -9,7 +9,7 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { resolveLink } from '@/tco/src/resolveLink.js';
+import { resolveLink } from '#/resolveLink.js';
 
 const VERSION = 1;
 

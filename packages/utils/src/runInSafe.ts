@@ -1,4 +1,4 @@
-import { AbortError, InvalidAddressError, XRPCNotSupportedError } from '@/error.js';
+import { AbortError, InvalidAddressError, XRPCNotSupportedError } from '#/error.js';
 
 export interface RunInSafeOptions<T> {
     /** If false, rethrow any error. Default: true */

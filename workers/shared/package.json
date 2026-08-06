@@ -1,16 +1,23 @@
 {
     "name": "@dimensiondev/workers-shared",
     "imports": {
-        "#/*": "./src/*"
+        "#/*": {
+            "types": "./src/*",
+            "default": "./src/*"
+        }
     },
     "version": "0.0.1",
     "private": true,
     "type": "module",
     "exports": {
-        "./*": "./src/*"
+        "./*": {
+            "types": "./types/*",
+            "import": "./src/*"
+        }
     },
     "scripts": {
-        "typecheck": "tsc --noEmit"
+        "types": "tsc6 -p tsconfig.types.json",
+        "typecheck": "tsc6 --noEmit"
     },
     "dependencies": {
         "@dimensiondev/enums": "workspace:^",

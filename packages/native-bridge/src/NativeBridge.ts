@@ -7,7 +7,7 @@ import {
     type ResponseResult,
     type SupportedEvent,
     SupportedMethod,
-} from '@/types';
+} from '#/types.js';
 
 const REQUEST_ONLY_METHODS = [
     SupportedMethod.SHARE,

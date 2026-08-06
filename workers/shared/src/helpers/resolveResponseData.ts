@@ -1,4 +1,4 @@
-import type { ResponseJson, ResponseJsonRpc } from '@/shared/src/types/firefly.js';
+import type { ResponseJson, ResponseJsonRpc } from '#/types/firefly.js';
 
 export function resolveResponseData<T>(response: ResponseJson<T>, message?: string): T {
     if (!response.success) {

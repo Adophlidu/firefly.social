@@ -1,14 +1,14 @@
 import { bom, timeout } from '@dimensiondev/utils';
 import { uniqueId } from 'lodash-es';
 
-import { getTargetWindow } from '@/getTargetWindow.js';
+import { getTargetWindow } from '#/getTargetWindow.js';
 import {
     type IframeBridgeMessage,
     IframeBridgeMethod,
     type IframeBridgeRequestArguments,
     type IframeBridgeRequestOptions,
     type IframeBridgeResponseResult,
-} from '@/types.js';
+} from '#/types.js';
 
 const REQUEST_ONLY_METHODS = [
     IframeBridgeMethod.LOGIN,

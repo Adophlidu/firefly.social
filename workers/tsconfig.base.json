@@ -7,9 +7,6 @@
         "skipLibCheck": true,
         "lib": ["ESNext", "dom"],
         "noEmit": true,
-        "paths": {
-            "@/*": ["./*"]
-        },
         "types": ["@cloudflare/workers-types"]
     }
 }
