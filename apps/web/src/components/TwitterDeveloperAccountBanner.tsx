@@ -15,7 +15,7 @@ import { removeAccountsByProfiles } from '@/services/account.js';
 import { useTwitterProfileStore } from '@/store/useProfileStore/useTwitterProfileStore.js';
 
 // The X (Twitter) developer-account app key that was rotated out; sessions still carrying it need to reconnect.
-const LEGACY_TWITTER_CONSUMER_KEY = 'SQHSTmHDUZ3TkOiEAIzEbJsJC'; // cG1iCHvWUr8nwiqN43kY1QFXw
+const LEGACY_TWITTER_CONSUMER_KEY = 'cG1iCHvWUr8nwiqN43kY1QFXw'; // new: SQHSTmHDUZ3TkOiEAIzEbJsJC
 
 function hasStaleTwitterConsumerKey(consumerKey: string | undefined) {
     return consumerKey === LEGACY_TWITTER_CONSUMER_KEY;
