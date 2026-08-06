@@ -1,8 +1,8 @@
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import type { Context } from 'hono';
 
-import { SNAPSHOT_SCORES_URL } from '#/constants.js';
-import type { SnapshotStrategy } from '#/types.js';
+import { SNAPSHOT_SCORES_URL } from '@/snapshot/src/constants.js';
+import type { SnapshotStrategy } from '@/snapshot/src/types.js';
 
 export interface VotePowerResult {
     vp: number;

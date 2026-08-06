@@ -2,9 +2,9 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { base64ToFile } from '#/base64ToFile.js';
-import { MediaTokenSchema } from '#/schema.js';
-import { uploadToS3 } from '#/uploadToS3ByBase64.js';
+import { base64ToFile } from '@/s3/src/base64ToFile.js';
+import { MediaTokenSchema } from '@/s3/src/schema.js';
+import { uploadToS3 } from '@/s3/src/uploadToS3ByBase64.js';
 
 const UploadSchema = z.object({
     file: z.string(), // base64 encoded file data

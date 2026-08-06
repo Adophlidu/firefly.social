@@ -1,7 +1,7 @@
 import {
     applyFrameVersionModifiers,
     type FrameVersionModifierOptions as ExtractFrameVersionsOptions,
-} from '#/modifiers.js';
+} from '@/frame/src/modifiers.js';
 
 function decodeHtmlEntities(raw: string) {
     return raw

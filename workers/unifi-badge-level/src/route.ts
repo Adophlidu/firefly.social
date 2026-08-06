@@ -7,7 +7,7 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { fetchBadgeLevels } from '#/fetchBadgeLevels.js';
+import { fetchBadgeLevels } from '@/unifi-badge-level/src/fetchBadgeLevels.js';
 
 const MAX_BATCH_SIZE = 100;
 

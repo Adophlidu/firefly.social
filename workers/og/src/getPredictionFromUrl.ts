@@ -2,17 +2,22 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { parseJson } from '@dimensiondev/workers-shared/helpers/parseJson.js';
 import type { Context } from 'hono';
 
-import { getEventDetail } from '#/prediction/getEventDetail.js';
-import { getPredictionProfile } from '#/prediction/getPredictionProfile.js';
-import type { BetPortfolioItem, BetsEventDataForUI, OpinionMarketDetail, PolymarketEvent } from '#/prediction/types.js';
+import { getEventDetail } from '@/og/src/prediction/getEventDetail.js';
+import { getPredictionProfile } from '@/og/src/prediction/getPredictionProfile.js';
+import type {
+    BetPortfolioItem,
+    BetsEventDataForUI,
+    OpinionMarketDetail,
+    PolymarketEvent,
+} from '@/og/src/prediction/types.js';
 import {
     OPINION_EVENT_REGEX,
     OPINION_PROFILE_REGEX,
     POLYMARKET_EVENT_REGEX,
     POLYMARKET_PROFILE_USERNAME_REGEX,
     POLYMARKET_PROFILE_WALLET_REGEX,
-} from '#/regexp.js';
-import { searchPolymarketProfile } from '#/searchPolymarketProfile.js';
+} from '@/og/src/regexp.js';
+import { searchPolymarketProfile } from '@/og/src/searchPolymarketProfile.js';
 
 interface PredictionResult {
     prediction_profile?: BetPortfolioItem;

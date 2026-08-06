@@ -1,7 +1,7 @@
 import { fetchWithContext } from '@dimensiondev/workers-shared/helpers/fetchWithContext.js';
 import type { Context } from 'hono';
 
-import type { IframeBlockCheckResult } from '#/types.js';
+import type { IframeBlockCheckResult } from '@/iframe-blocker/src/types.js';
 
 const FIREFLY_DOMAIN = 'firefly.social';
 

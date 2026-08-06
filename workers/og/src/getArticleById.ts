@@ -5,8 +5,8 @@ import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/reso
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 
-import { formatArticleFromFirefly } from '#/article/formatArticleFromFirefly.js';
-import type { GetArticleDetailResponse } from '#/article/types.js';
+import { formatArticleFromFirefly } from '@/og/src/article/formatArticleFromFirefly.js';
+import type { GetArticleDetailResponse } from '@/og/src/article/types.js';
 
 export async function getArticleById(articleId: string, c: Context) {
     const url = urlcat(resolveFireflyRootUrl(c), '/v1/article/contents_by_ids');

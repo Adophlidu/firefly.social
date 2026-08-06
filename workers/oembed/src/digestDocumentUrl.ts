@@ -4,7 +4,7 @@ import { unescapeHtmlEntities } from '@dimensiondev/workers-shared/helpers/unesc
 import { digestImageUrl } from '@dimensiondev/workers-sizeof/digestImageUrl.js';
 import type { Context } from 'hono';
 
-import type { LinkDigested, OpenGraph } from '#/types.js';
+import type { LinkDigested, OpenGraph } from '@/oembed/src/types.js';
 
 /**
  * URL patterns to ignore when digesting documents

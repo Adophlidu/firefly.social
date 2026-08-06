@@ -3,7 +3,7 @@ import { withCors } from '@dimensiondev/workers-shared/middlewares/withCors.js';
 import { Hono } from 'hono';
 import { prettyJSON } from 'hono/pretty-json';
 
-import { OgRoute } from '#/route.js';
+import { OgRoute } from '@/og/src/route.js';
 
 const app = new Hono().use(prettyJSON()).use(withCors()).route('/og', OgRoute).onError(onError);
 

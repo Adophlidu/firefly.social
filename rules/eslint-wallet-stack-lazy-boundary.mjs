@@ -17,7 +17,7 @@
  */
 
 const WAGMI_CLIENT_MESSAGE =
-    "Import the wallet stack via loadWagmiClient() from '#/configs/wagmiClientLoader.js' instead of a raw " +
+    "Import the wallet stack via loadWagmiClient() from '@/configs/wagmiClientLoader.js' instead of a raw " +
     "import('@/configs/wagmiClient.js'). A raw dynamic import from a module that is reachable from server " +
     "components registers the whole wallet stack as a client reference in every page's manifest, and Turbopack " +
     'merges it into the shared eager chunk group (see rules/eslint-wallet-stack-lazy-boundary.mjs).';

@@ -1,6 +1,6 @@
 import type { Context } from 'hono';
 
-import { parseUrl } from '#/helpers/parseUrl.js';
+import { parseUrl } from '@/shared/src/helpers/parseUrl.js';
 
 interface Options<T> {
     context: Context;

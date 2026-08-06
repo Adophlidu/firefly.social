@@ -1,4 +1,4 @@
-import { getEnumAsArray } from '#/helpers/getEnumAsArray.js';
+import { getEnumAsArray } from '@/shared/src/helpers/getEnumAsArray.js';
 
 /**
  * Validate if a value is a valid enum value

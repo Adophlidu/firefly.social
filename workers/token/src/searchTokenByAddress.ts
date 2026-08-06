@@ -1,7 +1,7 @@
 import { SolanaChainId } from '@dimensiondev/workers-shared/types/solana.js';
 import type { Context } from 'hono';
 
-import { detectAddress } from '#/detectAddress.js';
+import { detectAddress } from '@/token/src/detectAddress.js';
 
 export async function searchTokenByAddress(address: string, context: Context) {
     const detected = await detectAddress(address, undefined, context);

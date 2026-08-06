@@ -10,7 +10,7 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { digestImageUrl } from '#/digestImageUrl.js';
+import { digestImageUrl } from '@/sizeof/src/digestImageUrl.js';
 
 const VERSION = 1;
 

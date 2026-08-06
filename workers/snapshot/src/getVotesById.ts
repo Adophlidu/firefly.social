@@ -2,9 +2,9 @@ import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import { isSameAddress } from '@dimensiondev/workers-shared/helpers/isSameAddress.js';
 import type { Context } from 'hono';
 
-import { SNAPSHOT_GRAPHQL_URL } from '#/constants.js';
-import { UsersQuery, VotesQuery } from '#/queries.js';
-import type { SnapshotUsers, SnapshotVote, SnapshotVotes } from '#/types.js';
+import { SNAPSHOT_GRAPHQL_URL } from '@/snapshot/src/constants.js';
+import { UsersQuery, VotesQuery } from '@/snapshot/src/queries.js';
+import type { SnapshotUsers, SnapshotVote, SnapshotVotes } from '@/snapshot/src/types.js';
 
 export interface GetVotesByIdResult {
     votes: SnapshotVote[];

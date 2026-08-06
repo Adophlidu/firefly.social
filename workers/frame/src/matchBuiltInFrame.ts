@@ -1,4 +1,4 @@
-import type { FrameV2, LinkDigestedResponse } from '#/types.js';
+import type { FrameV2, LinkDigestedResponse } from '@/frame/src/types.js';
 
 const PONDER = {
     version: 'v2',

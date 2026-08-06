@@ -100,7 +100,7 @@ Replace `../` with `@/` and add the `.js` extension:
 import { foo } from '../../helpers/foo';
 
 // ✅
-import { foo } from '#/helpers/foo.js';
+import { foo } from '@/helpers/foo.js';
 ```
 
 This applies to **all** `@/` imports in apps/web and apps/wallet — see `/architecture` for the alias setup. The `.js` extension is mandatory under firefly's ESM TS config; ESLint will reject without it.

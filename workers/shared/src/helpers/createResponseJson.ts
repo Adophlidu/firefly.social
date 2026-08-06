@@ -1,8 +1,8 @@
 import type { core } from 'zod';
 import { ZodError } from 'zod';
 
-import { RecognizableError } from '#/constants/error.js';
-import { parseJson } from '#/helpers/parseJson.js';
+import { RecognizableError } from '@/shared/src/constants/error.js';
+import { parseJson } from '@/shared/src/helpers/parseJson.js';
 
 function createResponseJson(data: unknown, init?: ResponseInit) {
     const status = init?.status ?? 200;

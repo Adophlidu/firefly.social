@@ -6,9 +6,9 @@ import { fetchWithContext } from '@dimensiondev/workers-shared/helpers/fetchWith
 import { parseJson } from '@dimensiondev/workers-shared/helpers/parseJson.js';
 import type { Context } from 'hono';
 
-import { SNAP_CONTENT_TYPE } from '#/digestSnapUrl.js';
-import { generateJFS } from '#/generateJFS.js';
-import type { Snap, SnapDigestedResponse } from '#/types.js';
+import { SNAP_CONTENT_TYPE } from '@/snap/src/digestSnapUrl.js';
+import { generateJFS } from '@/snap/src/generateJFS.js';
+import type { Snap, SnapDigestedResponse } from '@/snap/src/types.js';
 
 interface SnapBindings {
     Bindings: { SNAP_CACHE: KVNamespace; TCO_CACHE: KVNamespace };

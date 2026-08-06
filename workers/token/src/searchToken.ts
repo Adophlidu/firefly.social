@@ -3,13 +3,13 @@ import { isValidAddressSolana } from '@dimensiondev/workers-shared/helpers/isAdd
 import { SolanaChainId } from '@dimensiondev/workers-shared/types/solana.js';
 import type { Context } from 'hono';
 
-import { getCoinInfo } from '#/getCoinInfo.js';
-import { getSingleCoin } from '#/getSingleCoin.js';
-import { getTokens } from '#/getTokens.js';
-import { isTokenMatched } from '#/isTokenMatched.js';
-import { searchTokenByAddress } from '#/searchTokenByAddress.js';
-import { searchTokenInfos } from '#/searchTokenInfos.js';
-import type { CoinGeckoAsset, CoinGeckoToken, GetTokenOptions, SearchTokenInfo } from '#/types.js';
+import { getCoinInfo } from '@/token/src/getCoinInfo.js';
+import { getSingleCoin } from '@/token/src/getSingleCoin.js';
+import { getTokens } from '@/token/src/getTokens.js';
+import { isTokenMatched } from '@/token/src/isTokenMatched.js';
+import { searchTokenByAddress } from '@/token/src/searchTokenByAddress.js';
+import { searchTokenInfos } from '@/token/src/searchTokenInfos.js';
+import type { CoinGeckoAsset, CoinGeckoToken, GetTokenOptions, SearchTokenInfo } from '@/token/src/types.js';
 
 export async function searchToken(options: GetTokenOptions, c: Context): Promise<CoinGeckoToken | null> {
     let tokenAsset: CoinGeckoAsset | null = null;

@@ -4,7 +4,7 @@ import { fetchCoinGecko } from '@dimensiondev/workers-shared/helpers/fetchCoinGe
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 
-import type { CoinGeckoCoinMarketInfosResponse } from '#/types.js';
+import type { CoinGeckoCoinMarketInfosResponse } from '@/token/src/types.js';
 
 async function getCoinMarketInfosByIdChunk(idChunk: string[], c: Context) {
     const url = urlcat(COINGECKO_API_URL, '/coins/markets', {

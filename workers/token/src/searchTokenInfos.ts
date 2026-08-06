@@ -4,7 +4,7 @@ import { resolveFireflyRootUrl } from '@dimensiondev/workers-shared/helpers/reso
 import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { Context } from 'hono';
 
-import type { SearchTokenInfosResponse } from '#/types.js';
+import type { SearchTokenInfosResponse } from '@/token/src/types.js';
 
 export async function searchTokenInfos(keyword: string, fuzzy: boolean, c: Context) {
     const url = urlcat(resolveFireflyRootUrl(c), '/v2/token/search', {

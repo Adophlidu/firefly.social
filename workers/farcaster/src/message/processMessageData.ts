@@ -1,4 +1,4 @@
-import type { MessageDataPatch } from '#/message/encodeMessageData.js';
+import type { MessageDataPatch } from '@/farcaster/src/message/encodeMessageData.js';
 
 /**
  * Type for hash objects with numeric string keys representing byte values

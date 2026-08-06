@@ -3,10 +3,10 @@ import { isValidAddress } from '@dimensiondev/workers-shared/helpers/isAddress.j
 import { trimify } from '@dimensiondev/workers-shared/helpers/trimify.js';
 import type { Context } from 'hono';
 
-import { getCoinMarketInfosByIds } from '#/getCoinsByIds.js';
-import { searchTokenInfos } from '#/searchTokenInfos.js';
-import { searchTokensByAddress } from '#/searchTokensByAddress.js';
-import type { SearchableToken, TokenWithMarket } from '#/types.js';
+import { getCoinMarketInfosByIds } from '@/token/src/getCoinsByIds.js';
+import { searchTokenInfos } from '@/token/src/searchTokenInfos.js';
+import { searchTokensByAddress } from '@/token/src/searchTokensByAddress.js';
+import type { SearchableToken, TokenWithMarket } from '@/token/src/types.js';
 
 async function searchByAddress(address: string, context: Context): Promise<SearchableToken[]> {
     try {

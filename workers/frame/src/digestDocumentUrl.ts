@@ -4,12 +4,12 @@ import { parseJson } from '@dimensiondev/workers-shared/helpers/parseJson.js';
 import { parseUrl } from '@dimensiondev/workers-shared/helpers/parseUrl.js';
 import type { Context } from 'hono';
 
-import { digestFrameV1 } from '#/digestFrameV1.js';
-import { digestFrameV2 } from '#/digestFrameV2.js';
-import { extractFrameVersions } from '#/extractFrameVersions.js';
-import { matchBuiltInFrame } from '#/matchBuiltInFrame.js';
-import { resolveFarcasterMiniappHomeUrl } from '#/resolveFarcasterMiniappHomeUrl.js';
-import type { LinkDigestedResponse } from '#/types.js';
+import { digestFrameV1 } from '@/frame/src/digestFrameV1.js';
+import { digestFrameV2 } from '@/frame/src/digestFrameV2.js';
+import { extractFrameVersions } from '@/frame/src/extractFrameVersions.js';
+import { matchBuiltInFrame } from '@/frame/src/matchBuiltInFrame.js';
+import { resolveFarcasterMiniappHomeUrl } from '@/frame/src/resolveFarcasterMiniappHomeUrl.js';
+import type { LinkDigestedResponse } from '@/frame/src/types.js';
 
 const BLACKLISTED_HOSTS = [
     't.me',

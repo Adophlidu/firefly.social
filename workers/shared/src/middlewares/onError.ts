@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
 import { ZodError } from 'zod';
 
-import { RecognizableError } from '#/constants/error.js';
+import { RecognizableError } from '@/shared/src/constants/error.js';
 
 export function onError(err: Error, c: Context) {
     if (err instanceof ZodError) {

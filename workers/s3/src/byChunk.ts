@@ -3,13 +3,13 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { MediaTokenSchema } from '#/schema.js';
+import { MediaTokenSchema } from '@/s3/src/schema.js';
 import {
     abortMultipartUpload,
     completeMultipartUpload,
     initiateMultipartUpload,
     uploadChunk,
-} from '#/uploadToS3ByChunk.js';
+} from '@/s3/src/uploadToS3ByChunk.js';
 
 const InitiateUploadSchema = z.object({
     fileKey: z.string(),

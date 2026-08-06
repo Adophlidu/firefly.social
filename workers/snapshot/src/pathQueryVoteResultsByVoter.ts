@@ -1,9 +1,9 @@
 import { fetchJson } from '@dimensiondev/workers-shared/helpers/fetchJson.js';
 import type { Context } from 'hono';
 
-import { SNAPSHOT_GRAPHQL_URL } from '#/constants.js';
-import { VotesQuery } from '#/queries.js';
-import type { SnapshotVotes } from '#/types.js';
+import { SNAPSHOT_GRAPHQL_URL } from '@/snapshot/src/constants.js';
+import { VotesQuery } from '@/snapshot/src/queries.js';
+import type { SnapshotVotes } from '@/snapshot/src/types.js';
 
 export interface VoteResultsByVoterResult {
     votes: SnapshotVotes['data']['votes'];

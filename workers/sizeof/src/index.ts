@@ -2,7 +2,7 @@ import { withCors } from '@dimensiondev/workers-shared/middlewares/withCors.js';
 import { Hono } from 'hono';
 import { prettyJSON } from 'hono/pretty-json';
 
-import { SizeofRoute } from '#/route.js';
+import { SizeofRoute } from '@/sizeof/src/route.js';
 
 const app = new Hono().use(prettyJSON()).use(withCors()).route('/sizeof', SizeofRoute);
 

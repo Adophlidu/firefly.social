@@ -5,7 +5,7 @@ import { urlcat } from '@dimensiondev/workers-shared/helpers/urlcat.js';
 import type { FireflyResponse } from '@dimensiondev/workers-shared/types/firefly.js';
 import type { Context } from 'hono';
 
-import type { BadgeLevelQuery, BadgeLevelResult } from '#/types.js';
+import type { BadgeLevelQuery, BadgeLevelResult } from '@/unifi-badge-level/src/types.js';
 
 interface BackendRecord {
     address: string;

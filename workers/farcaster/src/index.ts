@@ -2,7 +2,7 @@ import { withCors } from '@dimensiondev/workers-shared/middlewares/withCors.js';
 import { Hono } from 'hono';
 import { prettyJSON } from 'hono/pretty-json';
 
-import { FarcasterMessageRoute } from '#/message/route.js';
+import { FarcasterMessageRoute } from '@/farcaster/src/message/route.js';
 
 const farcaster = new Hono().route('/message', FarcasterMessageRoute);
 

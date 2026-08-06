@@ -4,7 +4,7 @@ import {
 } from '@dimensiondev/workers-farcaster/message/ed25519.js';
 import { bytesToBase64url, stringToBytes } from '@dimensiondev/workers-shared/helpers/base64url.js';
 
-import type { SnapJFSPayload } from '#/types.js';
+import type { SnapJFSPayload } from '@/snap/src/types.js';
 
 /**
  * Generate a JSON Farcaster Signature (JFS) request body for a snap action.

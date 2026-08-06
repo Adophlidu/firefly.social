@@ -3,7 +3,7 @@ import { withCors } from '@dimensiondev/workers-shared/middlewares/withCors.js';
 import { Hono } from 'hono';
 import { prettyJSON } from 'hono/pretty-json';
 
-import { SuggestedChannelsRoute } from '#/suggested-channels/route.js';
+import { SuggestedChannelsRoute } from '@/ui/src/suggested-channels/route.js';
 
 const ui = new Hono().route('/', SuggestedChannelsRoute);
 

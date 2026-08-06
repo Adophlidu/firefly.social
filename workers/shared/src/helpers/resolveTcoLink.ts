@@ -1,8 +1,8 @@
 import type { Context } from 'hono';
 
-import { ONE_YEAR } from '#/constants/duration.js';
-import { fetchWithContext } from '#/helpers/fetchWithContext.js';
-import { parseJson } from '#/helpers/parseJson.js';
+import { ONE_YEAR } from '@/shared/src/constants/duration.js';
+import { fetchWithContext } from '@/shared/src/helpers/fetchWithContext.js';
+import { parseJson } from '@/shared/src/helpers/parseJson.js';
 
 const VERSION = 1;
 

@@ -4,7 +4,7 @@ import { parseJson } from '@dimensiondev/workers-shared/helpers/parseJson.js';
 import { parseUrl } from '@dimensiondev/workers-shared/helpers/parseUrl.js';
 import type { Context } from 'hono';
 
-import type { Snap, SnapDigestedResponse } from '#/types.js';
+import type { Snap, SnapDigestedResponse } from '@/snap/src/types.js';
 
 export const SNAP_CONTENT_TYPE = 'application/vnd.farcaster.snap+json';
 

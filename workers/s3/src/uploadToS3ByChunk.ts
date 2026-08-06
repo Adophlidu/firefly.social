@@ -7,7 +7,7 @@ import {
 } from '@aws-sdk/client-s3';
 import type z from 'zod';
 
-import type { MediaTokenSchema } from '#/schema.js';
+import type { MediaTokenSchema } from '@/s3/src/schema.js';
 
 function createS3Client(mediaToken: z.infer<typeof MediaTokenSchema>) {
     return new S3({
