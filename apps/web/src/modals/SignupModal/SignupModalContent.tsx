@@ -9,7 +9,7 @@ import { compact } from 'lodash-es';
 import { memo, useCallback } from 'react';
 import { FormProvider, useForm, useFormContext } from 'react-hook-form';
 
-import { refreshPagesCache } from '@/actions/refreshPageCache.js';
+import { refreshPagesCache } from '@/actions/refreshPageCaches.js';
 import { ClickableButton } from '@/components/ClickableButton.js';
 import { queryClient } from '@/configs/queryClient.js';
 import { FetchError } from '@/constants/error.js';

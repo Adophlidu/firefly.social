@@ -768,9 +768,6 @@ msgstr "Trying auto login..."
 msgid "Failed to like the comment."
 msgstr "Failed to like the comment."
 
-msgid "Reply restricted"
-msgstr "Reply restricted"
-
 msgid "Sign in"
 msgstr "Sign in"
 

@@ -764,9 +764,6 @@ msgstr "正在尝试自动登录..."
 msgid "Failed to like the comment."
 msgstr "点赞失败。"
 
-msgid "Reply restricted"
-msgstr "回复受限"
-
 msgid "Sign in"
 msgstr "登录"
 

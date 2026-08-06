@@ -764,9 +764,6 @@ msgstr "自動ログインを試みています..."
 msgid "Failed to like the comment."
 msgstr "コメントへのいいねに失敗しました。"
 
-msgid "Reply restricted"
-msgstr "返信が制限されています"
-
 msgid "Sign in"
 msgstr "ログイン"
 

@@ -192,9 +192,3 @@ export interface MentionResult {
     name: string | null;
     avatar: string | null;
 }
-
-export interface DmIdentity {
-    accessToken: string;
-    account: string;
-    profileId: string;
-}

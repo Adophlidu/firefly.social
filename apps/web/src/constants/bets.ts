@@ -21,14 +21,3 @@ export enum PredictionChartType {
     PriceLine = 'price_line',
     RatioLine = 'ratio_line',
 }
-
-/**
- * @deprecated
- * Use Locale instead, the backend is compatible with it
- */
-export enum PolymarketLocale {
-    es = 'es',
-    ja = 'ja',
-    zhHans = 'zh',
-    zhHant = 'zh-hant',
-}

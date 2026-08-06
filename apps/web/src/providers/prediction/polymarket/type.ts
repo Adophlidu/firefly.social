@@ -256,8 +256,6 @@ export interface UserStatsResponse {
 
 export type PriceHistoryInterval = '1m' | '1w' | '1d' | '6h' | '1h' | 'max' | 'all';
 
-export type PolymarketEventLocale = 'zh' | 'zh-Hant' | 'ja' | 'ko';
-
 export interface CryptoPrice {
     cached: boolean;
     closePrice: number | null;

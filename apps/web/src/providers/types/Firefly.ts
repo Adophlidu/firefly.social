@@ -27,12 +27,10 @@ import type { MediaToken } from '@dimensiondev/workers-s3';
 import type { ReactNode } from 'react';
 import type { Address, Hex } from 'viem';
 
-import type { PolymarketEventLocale } from '@/providers/prediction/polymarket/type.js';
 import type { SnapshotActivity, SnapshotChoice, SnapshotProposal } from '@/providers/snapshot/type.js';
 import type { TwitterSession } from '@/providers/twitter/Session.js';
 import type { Article as FormattedArticle } from '@/providers/types/Article.js';
 import type { CoinGeckoAsset } from '@/providers/types/CoinGecko.js';
-import type { Token as DebankToken } from '@/providers/types/Debank.js';
 import type { PenaltyShootout } from '@/types/prediction.js';
 import type { LiteralOrString, PartialWith } from '@/types/utility.js';
 
@@ -761,10 +759,6 @@ export type WalletsFollowStatusResponse = Response<
 export type EmptyResponse = Response<void>;
 
 export type HexResponse = Response<Hex>;
-
-export type DebankTokensResponse = Response<{
-    list: DebankToken[];
-}>;
 
 export enum PostMediaType {
     Text = 'text',
@@ -1904,11 +1898,6 @@ export interface PerpsActivity {
     followingSources?: FollowingSource[];
 }
 
-export type PerpsResponseData = Response<{
-    result: PerpsActivity[];
-    cursor: string | null;
-}>;
-
 export type PerpsActivityDetail = Response<PerpsActivity | null>;
 
 export type PerpsActivityTimeline = Response<{
@@ -2409,26 +2398,6 @@ export type AllNotificationsResponse = Response<{
         hasPrev: boolean;
     };
 }>;
-
-export interface FifaCampAccountInfo {
-    platform: SourceInURL;
-    platform_id: string;
-    handle?: string;
-    account_id?: string;
-    address?: string;
-    joined: boolean;
-    country_code?: string;
-    country_name?: string;
-    country_logo?: string;
-    status: number;
-    is_eliminate?: number;
-    join_time?: number;
-    can_change: boolean;
-}
-
-export type FifaCampAccountsResponse = Response<{
-    infoList: FifaCampAccountInfo[];
-} | null>;
 
 export interface FifaGroupScoreTeam {
     country: string;
@@ -3184,15 +3153,6 @@ export enum DesktopSyncChannelStatus {
 export type SyncChannelStatusResponse = Response<{
     status: DesktopSyncChannelStatus;
 }>;
-
-export interface PolymarketTranslationData {
-    event_id: string;
-    language: PolymarketEventLocale;
-    original_title: string;
-    original_description: string;
-    title?: string;
-    description?: string;
-}
 
 export interface PolymarketOpenOrderDetail {
     id: string;

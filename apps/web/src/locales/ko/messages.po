@@ -764,9 +764,6 @@ msgstr "자동 로그인 시도 중..."
 msgid "Failed to like the comment."
 msgstr "댓글 좋아요에 실패했습니다."
 
-msgid "Reply restricted"
-msgstr "답글 제한됨"
-
 msgid "Sign in"
 msgstr "로그인"
 

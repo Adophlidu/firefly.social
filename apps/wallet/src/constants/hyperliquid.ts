@@ -9,8 +9,6 @@ import type { SwapToken } from '@/providers/swap/types.js';
 // @see https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint
 // -----------------------------------------------------------------------------
 
-export const HYPERLIQUID_INFO_URL = 'https://api.hyperliquid.xyz/info';
-
 export const HYPERLIQUID_QUERY_KEY_ROOT = 'hyperliquid' as const;
 
 // -----------------------------------------------------------------------------
@@ -63,7 +61,3 @@ export const hyperliquidUsdcTokenFallback: SwapToken = {
 export function isArbitrumUsdcToken(chainId: number, address: string | undefined): boolean {
     return chainId === ARBITRUM_CHAIN_ID && address?.toLowerCase() === ARBITRUM_USDC_ADDRESS.toLowerCase();
 }
-
-export const TERMS_URL = 'https://app.hyperliquid.xyz/terms';
-export const PRIVACY_URL = 'https://app.hyperliquid.xyz/privacyPolicy';
-export const ABOUT_URL = 'https://hyperliquid.gitbook.io/hyperliquid-docs';

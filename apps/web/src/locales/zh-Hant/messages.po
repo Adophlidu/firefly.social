@@ -764,9 +764,6 @@ msgstr "正在嘗試自動登入..."
 msgid "Failed to like the comment."
 msgstr "按讚失敗。"
 
-msgid "Reply restricted"
-msgstr "回覆受限"
-
 msgid "Sign in"
 msgstr "登入"
 

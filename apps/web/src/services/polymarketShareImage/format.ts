@@ -13,13 +13,6 @@ export function formatSignedUsd(value: number): string {
     return value >= 0 ? `+${formatUsd(value)}` : formatUsd(value);
 }
 
-/** Average price rendered in cents, e.g. 0.919 -> "91.9¢". */
-export function formatCents(price: number): string {
-    const cents = price * 100;
-    const rounded = Math.round(cents * 10) / 10;
-    return `${rounded}¢`;
-}
-
 /**
  * Percent with an explicit plus sign and up to 2 decimals, e.g. 19.34 -> "+19.34%". Once the
  * magnitude reaches 1000% the decimals are dropped (e.g. 1234.56 -> "+1235%") so an extreme PnL

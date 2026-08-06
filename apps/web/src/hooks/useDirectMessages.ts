@@ -45,7 +45,7 @@ import { uploadToS3 } from '@/services/uploadToS3.js';
 // The identity/auth/counter hooks and dmKeys moved to useDmSession.ts so the sidebar unread badge
 // (rendered on every page) can import them without dragging this heavy conversation/media/upload
 // module into the shared bundle. Re-exported here so existing consumers keep their import paths.
-export { dmKeys, useActiveDmIdentity, useAuthenticatedDmAccount, useDmCounters } from '@/hooks/useDmSession.js';
+export { dmKeys, useAuthenticatedDmAccount, useDmCounters } from '@/hooks/useDmSession.js';
 
 const REQUEST_TYPES: Array<Exclude<ChatRequestType, null>> = ['friends', 'personIFollow', 'followers', 'other'];
 const VIDEO_COVER_TIMEOUT_MS = 5_000;

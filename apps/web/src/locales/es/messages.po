@@ -768,9 +768,6 @@ msgstr "Intentando inicio de sesión automático..."
 msgid "Failed to like the comment."
 msgstr "No se pudo dar Me gusta al comentario."
 
-msgid "Reply restricted"
-msgstr "Respuesta restringida"
-
 msgid "Sign in"
 msgstr "Iniciar sesión"
 

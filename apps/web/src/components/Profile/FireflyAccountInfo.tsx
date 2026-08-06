@@ -16,7 +16,6 @@ import { FireflyAccountMoreButton } from '@/components/Profile/FireflyAccountMor
 import { ProfileAction } from '@/components/Profile/ProfileAction.js';
 import { ProfileContext } from '@/components/Profile/ProfileContext.js';
 import { ShareButton } from '@/components/Profile/ShareButton.js';
-import { PROFILE_ACTION_ID } from '@/components/Profile/SocialProfileInfo.js';
 import { TipsButton } from '@/components/Profile/TipsButton.js';
 import { Title } from '@/components/Profile/Title.js';
 import { WalletActions } from '@/components/Profile/WalletActions.js';
@@ -39,6 +38,8 @@ import type {
     WalletProfiles,
 } from '@/providers/types/Firefly.js';
 import type { Profile } from '@/providers/types/SocialMedia.js';
+
+const PROFILE_ACTION_ID = 'profile-action';
 
 interface Props {
     walletProfile?: WalletProfile | null;
