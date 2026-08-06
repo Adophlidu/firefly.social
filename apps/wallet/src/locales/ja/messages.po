@@ -551,6 +551,9 @@ msgstr "ポジションから削除"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>解放予定</1>"
 
+msgid "Execution fee:"
+msgstr "実行手数料:"
+
 msgid "Your funds are now in your predict wallet."
 msgstr "資金が予測ウォレットに入金されました。"
 
@@ -670,6 +673,9 @@ msgstr "注文をキャンセルしました"
 
 msgid "Sent"
 msgstr "送信済み"
+
+msgid "Minimum ${MIN_HYPERLIQUID_DEPOSIT_USDC} required"
+msgstr "最低 ${MIN_HYPERLIQUID_DEPOSIT_USDC} が必要です"
 
 msgid "Copy"
 msgstr "コピー"
@@ -1186,6 +1192,9 @@ msgstr "金額が利用可能な証拠金を超えています"
 msgid "Market price is unavailable."
 msgstr "市場価格を利用できません。"
 
+msgid "Execution fee"
+msgstr "実行手数料"
+
 msgid "Auto"
 msgstr "自動"
 
@@ -1416,9 +1425,6 @@ msgstr "ブリッジ済み"
 msgid "Verify Email"
 msgstr "メールを確認"
 
-msgid "Minimum {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC"
-msgstr "最低 {MIN_HYPERLIQUID_DEPOSIT_USDC} USDC"
-
 msgid "Enter the PIN code to verify identity"
 msgstr "本人確認のために PIN コードを入力"
 
@@ -1435,6 +1441,9 @@ msgstr "{0} 口"
 
 msgid "Will receive"
 msgstr "受取予定"
+
+msgid "Charged by Bridge service & Hyperliquid. Zero extra fees from Firefly."
+msgstr "BridgeサービスとHyperliquidによって請求されます。Fireflyによる追加手数料はありません。"
 
 msgid "Quick Buy"
 msgstr "クイック購入"

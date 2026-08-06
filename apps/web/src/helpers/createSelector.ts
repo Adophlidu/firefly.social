@@ -1,4 +1,5 @@
 import type { StoreApi, UseBoundStore } from 'zustand';
+import { useShallow } from 'zustand/shallow';
 
 type WithSelectors<S> = S extends { getState: () => infer T } ? S & { use: { [K in keyof T]: () => T[K] } } : never;
 
@@ -20,7 +21,9 @@ export function createSelectors<S extends UseBoundStore<StoreApi<object>>>(
     for (const k of Object.keys(state)) {
         const key = k as keyof State;
         if (customSelectors?.[key]) {
-            useSelectors[key] = () => store((s) => customSelectors[key]!(s as State));
+            useSelectors[key] = function useCustomSelector() {
+                return store(useShallow((s) => customSelectors[key]!(s as State)));
+            };
         } else {
             useSelectors[key] = () => store((s) => (s as State)[key]);
         }
