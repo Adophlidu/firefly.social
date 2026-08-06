@@ -1,7 +1,6 @@
 'use client';
 
-import { SORTED_BETS_PLATFORM } from '@dimensiondev/constants/computed';
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { createIndicator } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
@@ -14,7 +13,8 @@ import { useLocale } from '@/hooks/useLocale.js';
 import { getPredictionTimelineByAddress } from '@/providers/firefly/prediction/getPredictionTimelineByAddress.js';
 import { captureProfilePolymarketLinkClick } from '@/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsActivity } from '@/providers/types/Firefly.js';
-import { PredictionFilterNamespace, usePredictionSourceFilterStore } from '@/store/usePredictionSourceFilterStore.js';
+
+const PLATFORMS: PredictionPlatform[] = [PredictionPlatform.Polymarket];
 
 interface ProfilePredictionTimelineProps {
     address: string;
@@ -28,18 +28,15 @@ export const ProfilePredictionTimeline = memo<ProfilePredictionTimelineProps>(fu
     address,
 }) {
     const locale = useLocale();
-    const { platforms } = usePredictionSourceFilterStore(PredictionFilterNamespace.Profile);
-    // If all platforms are selected, we don't need to filter by platform, so we pass an empty array to the query function.
-    const validPlatforms = platforms.length === SORTED_BETS_PLATFORM.length ? [] : platforms;
 
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'list', 'profile', address.toLowerCase(), validPlatforms.join(','), locale],
+        queryKey: ['bets', 'list', 'profile', address.toLowerCase(), locale],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             return getPredictionTimelineByAddress({
                 walletAddresses: [address],
                 indicator,
-                platforms: validPlatforms,
+                platforms: PLATFORMS,
                 locale,
             });
         },

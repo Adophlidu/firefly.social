@@ -21,7 +21,6 @@ import { type ReactNode, useContext, useMemo } from 'react';
 
 import { ActivitiesFilter } from '@/components/HomeTab/ActivitiesFilter.js';
 import { Link } from '@/components/Link.js';
-import { PredictionPlatformFilter } from '@/components/Prediction/PredictionPlatformFilter.js';
 import { ProfileContext } from '@/components/Profile/ProfileContext.js';
 import { ChainFilter } from '@/components/Swap/ChainFilter.js';
 import { ToggleEnableButton } from '@/components/TrumpTruthSocial/ToggleEnableButton.js';
@@ -38,7 +37,6 @@ import {
 import { TelemetryProvider } from '@/providers/telemetry/index.js';
 import { EventId } from '@/providers/types/Telemetry.js';
 import { ActivitiesFilterNamespace } from '@/store/useActivitiesFilterStore.js';
-import { PredictionFilterNamespace } from '@/store/usePredictionSourceFilterStore.js';
 
 const mapCategoryToTabType = (
     cat: SocialProfileCategory | WalletProfileCategory,
@@ -206,9 +204,6 @@ export function ProfileCategoryTabs({
             ) : null}
             {category === WalletProfileCategory.Transactions && addressType === NetworkType.Ethereum ? (
                 <ChainFilter networkType={addressType || undefined} />
-            ) : null}
-            {category === WalletProfileCategory.Prediction ? (
-                <PredictionPlatformFilter namespace={PredictionFilterNamespace.Profile} />
             ) : null}
         </div>
     );

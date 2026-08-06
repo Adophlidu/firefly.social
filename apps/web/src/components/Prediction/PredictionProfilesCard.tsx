@@ -1,5 +1,6 @@
 'use client';
 
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
 
@@ -16,7 +17,9 @@ export function PredictionProfilesCard({ address }: PredictionProfilesCardProps)
     const { data, isLoading } = useQuery({
         queryKey: ['bets', 'profiles', address.toLowerCase()],
         staleTime: STALE_TIMES.MINUTE_5,
-        queryFn: isEvmAddress ? () => getPredictionPortfolio([address]) : skipToken,
+        queryFn: isEvmAddress
+            ? () => getPredictionPortfolio([address], { platform: PredictionPlatform.Polymarket })
+            : skipToken,
     });
 
     if (!isEvmAddress) return null;
