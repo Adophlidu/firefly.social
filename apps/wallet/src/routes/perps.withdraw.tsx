@@ -10,23 +10,23 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useConnectors, useWalletClient } from 'wagmi';
 
-import BackIcon from '@/assets/perps-profile/back.svg';
-import InfoIcon from '@/assets/perps-withdraw/info.svg';
-import ServiceInfoIcon from '@/assets/perps-withdraw/service-info.svg';
-import UsdcIcon from '@/assets/perps-withdraw/usdc.svg';
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { Button } from '@/components/ui/button.js';
-import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '@/components/ui/drawer.js';
-import { ARBITRUM_CHAIN_ID } from '@/constants/hyperliquid.js';
-import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
-import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
-import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
-import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useEmbeddedEvmWalletContext } from '@/hooks/useCachedWalletAddresses.js';
-import { useIsPerpsBlocked } from '@/hooks/useGeoblock.js';
-import { cn } from '@/lib/utils.js';
+import BackIcon from '#/assets/perps-profile/back.svg';
+import InfoIcon from '#/assets/perps-withdraw/info.svg';
+import ServiceInfoIcon from '#/assets/perps-withdraw/service-info.svg';
+import UsdcIcon from '#/assets/perps-withdraw/usdc.svg';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { Button } from '#/components/ui/button.js';
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '#/components/ui/drawer.js';
+import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
+import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
+import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
+import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
+import { cn } from '#/lib/utils.js';
 
 export const Route = createFileRoute('/perps/withdraw')({
     component: PerpsWithdrawPage,

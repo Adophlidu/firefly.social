@@ -1,6 +1,6 @@
 import { parseJson } from '@dimensiondev/utils';
 
-import { logger } from '@/lib/Logger.js';
+import { logger } from '#/lib/Logger.js';
 
 const POLYMARKET_WS_URL = 'wss://ws-subscriptions-clob.polymarket.com';
 const MARKET_CHANNEL = 'market';

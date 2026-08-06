@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function useWalletDomainNames(evmAddress?: string | null, solanaAddress?: string | null) {
     const { data: evmProfiles } = useQuery({

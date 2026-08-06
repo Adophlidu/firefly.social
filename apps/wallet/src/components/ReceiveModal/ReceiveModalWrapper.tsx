@@ -1,11 +1,11 @@
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { useMemo } from 'react';
 
-import { ReceiveModal } from '@/components/ReceiveModal/index.js';
-import type { ReceiveChainItemProps } from '@/components/ReceiveModal/ReceiveChainItem.js';
-import type { RouteModalProps } from '@/configs/modalRoutes.js';
-import { useSwapSupportedChains } from '@/hooks/swap/useSwapSupportedChains.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
+import { ReceiveModal } from '#/components/ReceiveModal/index.js';
+import type { ReceiveChainItemProps } from '#/components/ReceiveModal/ReceiveChainItem.js';
+import type { RouteModalProps } from '#/configs/modalRoutes.js';
+import { useSwapSupportedChains } from '#/hooks/swap/useSwapSupportedChains.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 
 export function ReceiveModalWrapper({ modalType: typeId, open, onClose }: RouteModalProps) {
     const { evmAddress, solanaAddress, isLoading } = useEmbeddedWalletAddresses();

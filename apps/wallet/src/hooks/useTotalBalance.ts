@@ -5,10 +5,10 @@ import { useQuery } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import { compact } from 'lodash-es';
 
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useCustomTokensWithBalance } from '@/hooks/useCustomTokensWithBalance.js';
-import { getMultiChainTokensQuery } from '@/queries/firefly/multiChainTokens.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useCustomTokensWithBalance } from '#/hooks/useCustomTokensWithBalance.js';
+import { getMultiChainTokensQuery } from '#/queries/firefly/multiChainTokens.js';
 
 export function useTotalBalance() {
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();

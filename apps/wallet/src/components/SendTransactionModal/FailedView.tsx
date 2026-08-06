@@ -6,9 +6,9 @@ import { useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { RoutePath, useSendToken } from '@/components/SendTransactionModal/types.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
 
 export function FailedView() {
     const [reported, setReported] = useState(false);

@@ -1,8 +1,8 @@
 import { envs } from '@dimensiondev/envs/wallet';
 import { createMemoryHistory, createRouter } from '@tanstack/react-router';
 
-import { DefaultPendingComponent } from '@/components/DefaultPendingComponent.js';
-import { routeTree } from '@/routeTree.gen.js';
+import { DefaultPendingComponent } from '#/components/DefaultPendingComponent.js';
+import { routeTree } from '#/routeTree.gen.js';
 
 // All static routes to preload (excluding dynamic routes with params)
 const staticRoutes = [

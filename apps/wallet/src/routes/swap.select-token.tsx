@@ -13,22 +13,22 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { NavigationBar, NavigationBarRight } from '@/components/NavigationBar.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { ModalType } from '@/configs/modalRoutes.js';
-import { POLYMARKET_DEPOSIT_EVM_CHAIN_IDS } from '@/constants/ethereum.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { formatTokenAmount } from '@/helpers/swap/formatSwapAmount.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useTrendingTokensForWithdraw } from '@/hooks/bet/useTrendingTokensForWithdraw.js';
-import { useEffectiveSwapWalletAddress } from '@/hooks/swap/useEffectiveSwapWalletAddress.js';
-import { useGoBackAfterSelectToken } from '@/hooks/swap/useGoBackAfterSelectToken.js';
-import { useSwapSupportedChains } from '@/hooks/swap/useSwapSupportedChains.js';
-import { useSearchTokens, useSwapTokens } from '@/hooks/swap/useSwapTokens.js';
-import type { SelectTokenSearch, SwapToken } from '@/providers/swap/types.js';
-import { getPolymarketWithdrawSupportedTokensQueryOptions } from '@/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { ModalType } from '#/configs/modalRoutes.js';
+import { POLYMARKET_DEPOSIT_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useTrendingTokensForWithdraw } from '#/hooks/bet/useTrendingTokensForWithdraw.js';
+import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
+import { useGoBackAfterSelectToken } from '#/hooks/swap/useGoBackAfterSelectToken.js';
+import { useSwapSupportedChains } from '#/hooks/swap/useSwapSupportedChains.js';
+import { useSearchTokens, useSwapTokens } from '#/hooks/swap/useSwapTokens.js';
+import type { SelectTokenSearch, SwapToken } from '#/providers/swap/types.js';
+import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
 import {
     fromAddressAtom,
     fromAmountAtom,
@@ -38,7 +38,7 @@ import {
     setFromTokenAtom,
     setToTokenAtom,
     toChainIdAtom,
-} from '@/store/swap/swapState.js';
+} from '#/store/swap/swapState.js';
 
 export const Route = createFileRoute('/swap/select-token')({
     component: SelectTokenPage,

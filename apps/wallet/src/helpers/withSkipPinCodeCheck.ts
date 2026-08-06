@@ -1,5 +1,5 @@
-import { skipPinCodeAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
+import { skipPinCodeAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
 
 export async function withSkipPinCodeCheck<T>(callback: () => Promise<T>): Promise<T> {
     try {

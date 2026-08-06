@@ -1,10 +1,10 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { memo, useCallback } from 'react';
 
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { NavigationBarTitle } from '@/components/PinCodeModal/NavigationBarTitle.js';
-import { PinCodeWorkflowSteps } from '@/constants/pinCode.js';
-import { isBusyAtom, stepAtom, workflowAtom } from '@/store/pinCode.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { NavigationBarTitle } from '#/components/PinCodeModal/NavigationBarTitle.js';
+import { PinCodeWorkflowSteps } from '#/constants/pinCode.js';
+import { isBusyAtom, stepAtom, workflowAtom } from '#/store/pinCode.js';
 
 interface PinCodeModalHeaderProps {
     onClose: (data: null) => void;

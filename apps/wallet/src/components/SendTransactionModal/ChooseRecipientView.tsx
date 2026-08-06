@@ -8,23 +8,23 @@ import * as React from 'react';
 import { useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
-import { BaseNotFound } from '@/components/BaseNotFound.js';
-import { Loading } from '@/components/Loading.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { FireflyTag } from '@/components/SendTransactionModal/FireflyTag.js';
+import { BaseNotFound } from '#/components/BaseNotFound.js';
+import { Loading } from '#/components/Loading.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { FireflyTag } from '#/components/SendTransactionModal/FireflyTag.js';
 import {
     isSocialRecipient,
     RecipientItem,
     type RecipientItemProps,
-} from '@/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath } from '@/components/SendTransactionModal/types.js';
-import { formatFireflyProfilesFromWalletProfiles } from '@/helpers/formatFireflyProfilesFromWalletProfiles.js';
-import { getEnsNameFromWalletProfile } from '@/helpers/getEnsNameFromWalletProfile.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { filterAndSortWalletProfiles, isFireflyVerified } from '@/helpers/sortWalletProfiles.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { getAllPlatformProfileFromFirefly } from '@/providers/firefly/getAllPlatformProfileFromFirefly.js';
-import type { FireflyProfile, WalletProfile } from '@/providers/types/Firefly.js';
+} from '#/components/SendTransactionModal/RecipientItem.js';
+import { type FormValues, RoutePath } from '#/components/SendTransactionModal/types.js';
+import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
+import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { filterAndSortWalletProfiles, isFireflyVerified } from '#/helpers/sortWalletProfiles.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/getAllPlatformProfileFromFirefly.js';
+import type { FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
 
 export function ChooseRecipientView() {
     const { setValue, control } = useFormContext<FormValues>();

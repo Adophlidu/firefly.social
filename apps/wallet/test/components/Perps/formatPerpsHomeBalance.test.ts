@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPerpsHomeBalance } from '@/components/Perps/formatPerpsHomeBalance.js';
+import { formatPerpsHomeBalance } from '#/components/Perps/formatPerpsHomeBalance.js';
 
 describe('formatPerpsHomeBalance', () => {
     it('shows exactly $0 for an unopened Perps account', () => {

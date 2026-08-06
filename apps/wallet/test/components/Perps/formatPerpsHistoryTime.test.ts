@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatRelativeTime, formatTradingDate } from '@/components/Perps/formatPerpsHistoryTime.js';
+import { formatRelativeTime, formatTradingDate } from '#/components/Perps/formatPerpsHistoryTime.js';
 
 describe('Perps history time formatting', () => {
     it('formats dates with the selected locale', () => {

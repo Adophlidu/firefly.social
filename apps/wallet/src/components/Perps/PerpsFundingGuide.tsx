@@ -1,9 +1,9 @@
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import FundingGuideIcon from '@/assets/perps/funding-guide.svg';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { Button } from '@/components/ui/button.js';
+import FundingGuideIcon from '#/assets/perps/funding-guide.svg';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { Button } from '#/components/ui/button.js';
 
 interface Props {
     onBack: () => void;

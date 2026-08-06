@@ -15,13 +15,13 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { Button } from '@/components/ui/button.js';
-import type { RouteModalProps } from '@/configs/modalRoutes.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+} from '#/components/DialogOrDrawer.js';
+import { Button } from '#/components/ui/button.js';
+import type { RouteModalProps } from '#/configs/modalRoutes.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 function ExportPrivateKeyResult({
     privateKey,

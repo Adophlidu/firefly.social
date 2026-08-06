@@ -1,6 +1,6 @@
 import { has } from 'lodash-es';
 
-import type { PrivyResponse } from '@/providers/types/PrivyAuth.js';
+import type { PrivyResponse } from '#/providers/types/PrivyAuth.js';
 
 export function resolvePrivyResponse<T>(response: PrivyResponse<T>): T {
     if (has(response, 'error')) {

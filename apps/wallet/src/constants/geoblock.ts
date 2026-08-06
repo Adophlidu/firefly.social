@@ -1,4 +1,4 @@
-import type { GeoblockResponse } from '@/providers/types/Firefly.js';
+import type { GeoblockResponse } from '#/providers/types/Firefly.js';
 
 /** Fallback used when the geoblock API hasn't responded yet or has errored. Defaults to all allowed (fail-open). */
 export const ALLOWED_EVERYTHING: GeoblockResponse = {

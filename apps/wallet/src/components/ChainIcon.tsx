@@ -46,8 +46,8 @@ import {
     zora,
 } from 'viem/chains';
 
-import { Image } from '@/components/Image.js';
-import { cn } from '@/lib/utils.js';
+import { Image } from '#/components/Image.js';
+import { cn } from '#/lib/utils.js';
 
 const ICONS = [
     { icon: ethereumImage, chainId: mainnet.id },

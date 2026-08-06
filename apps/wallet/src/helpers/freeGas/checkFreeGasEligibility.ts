@@ -1,7 +1,7 @@
 import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains';
 
-import type { FreeGasTxType } from '@/providers/types/FreeGas.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import type { FreeGasTxType } from '#/providers/types/FreeGas.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export interface CheckFreeGasEligibilityParams {
     chainId: number;

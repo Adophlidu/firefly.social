@@ -4,10 +4,10 @@ import { getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { toast } from 'sonner';
 
-import type { SwapAnalyticsParams } from '@/helpers/swap/buildSwapAnalyticsParams.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { uploadSwapTx } from '@/helpers/swap/uploadSwapTx.js';
-import type { SwapEndpoint } from '@/providers/swap/swapEndpoint.js';
+import type { SwapAnalyticsParams } from '#/helpers/swap/buildSwapAnalyticsParams.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
+import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
 
 export interface HandleSwapSuccessParams {
     hash: string;

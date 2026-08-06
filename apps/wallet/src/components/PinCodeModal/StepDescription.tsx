@@ -3,9 +3,9 @@ import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 
-import { PinCodeAction, PinCodeWorkflow } from '@/constants/pinCode.js';
-import { desensitizeEmail } from '@/helpers/desensitizeEmail.js';
-import { emailAtom, stepAtom, workflowAtom } from '@/store/pinCode.js';
+import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { desensitizeEmail } from '#/helpers/desensitizeEmail.js';
+import { emailAtom, stepAtom, workflowAtom } from '#/store/pinCode.js';
 
 export const StepDescription = memo(function StepDescription() {
     const workflow = useAtomValue(workflowAtom);

@@ -1,8 +1,8 @@
 import { memo, type ReactNode, useEffect, useRef } from 'react';
 import { useInView } from 'react-cool-inview';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { VirtualListFooterBottomText } from '@/components/VirtualList/VirtualListFooterBottomText.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { VirtualListFooterBottomText } from '#/components/VirtualList/VirtualListFooterBottomText.js';
 
 export interface VirtualListFooterProps {
     context?: {

@@ -5,7 +5,7 @@ import { lazy, type PropsWithChildren, Suspense } from 'react';
 // chunk. `children` renders immediately via the Suspense fallback either way; the
 // banner is a non-blocking overlay that mounts once its chunk is ready.
 const PrivyReadyBanner = lazy(() =>
-    import('@/components/PrivyReadyBanner.js').then((m) => ({ default: m.PrivyReadyBanner })),
+    import('#/components/PrivyReadyBanner.js').then((m) => ({ default: m.PrivyReadyBanner })),
 );
 
 export function PrivyReadyRequired({ children }: PropsWithChildren) {

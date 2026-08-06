@@ -2,12 +2,12 @@ import { t } from '@lingui/core/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { memo, useCallback } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { CodeInputPanel } from '@/components/PinCodeModal/CodeInputPanel.js';
-import { EmailCodeCountdown } from '@/components/PinCodeModal/EmailCodeCountdown.js';
-import { PIN_CODE_LENGTH, PinCodeAction, PinCodeWorkflow } from '@/constants/pinCode.js';
-import { useRunPinCodeWorkflow } from '@/hooks/useRunPinCodeWorkflow.js';
-import { isBusyAtom, stepAtom, stepErrorRecordAtom, stepValueRecordAtom, workflowAtom } from '@/store/pinCode.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { CodeInputPanel } from '#/components/PinCodeModal/CodeInputPanel.js';
+import { EmailCodeCountdown } from '#/components/PinCodeModal/EmailCodeCountdown.js';
+import { PIN_CODE_LENGTH, PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { useRunPinCodeWorkflow } from '#/hooks/useRunPinCodeWorkflow.js';
+import { isBusyAtom, stepAtom, stepErrorRecordAtom, stepValueRecordAtom, workflowAtom } from '#/store/pinCode.js';
 
 interface StepFormProps {
     onSuccess?: (code: string | null) => void;

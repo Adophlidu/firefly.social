@@ -4,11 +4,11 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import type { Address } from 'viem';
 
-import { formatPortfolioUSDCe } from '@/helpers/formatPortfolioUSDCe.js';
-import { usePolymarketBalance } from '@/hooks/usePolymarketBalance.js';
-import { cn } from '@/lib/utils.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketUpgradeTaskQueryOptions } from '@/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
+import { formatPortfolioUSDCe } from '#/helpers/formatPortfolioUSDCe.js';
+import { usePolymarketBalance } from '#/hooks/usePolymarketBalance.js';
+import { cn } from '#/lib/utils.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketUpgradeTaskQueryOptions } from '#/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
 
 export function BetEntry({ className }: { className?: string }) {
     const { data: proxyAddress, isLoading: isLoadingProxyAddress } = useQuery({

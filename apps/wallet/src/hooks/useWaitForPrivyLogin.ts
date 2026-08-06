@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

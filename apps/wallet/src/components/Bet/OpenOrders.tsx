@@ -17,8 +17,8 @@ import { BigNumber } from 'bignumber.js';
 import { type ReactNode, useState } from 'react';
 import { toast } from 'sonner';
 
-import { BetEmptyState } from '@/components/Bet/BetEmptyState.js';
-import { OpenOrdersSkeleton } from '@/components/Bet/OpenOrdersSkeleton.js';
+import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
+import { OpenOrdersSkeleton } from '#/components/Bet/OpenOrdersSkeleton.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerClose,
@@ -26,18 +26,18 @@ import {
     DialogOrDrawerFooter,
     DialogOrDrawerTitle,
     DialogOrDrawerTrigger,
-} from '@/components/DialogOrDrawer.js';
-import { Image } from '@/components/Image.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { Button } from '@/components/ui/button.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { useLocale } from '@/helpers/getCookies.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { cn } from '@/lib/utils.js';
-import { polymarketGammaEndpoint } from '@/providers/polymarket/gamma.js';
-import type { PolymarketOpenOrderDetail } from '@/providers/types/Firefly.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+} from '#/components/DialogOrDrawer.js';
+import { Image } from '#/components/Image.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Button } from '#/components/ui/button.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { useLocale } from '#/helpers/getCookies.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { cn } from '#/lib/utils.js';
+import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
+import type { PolymarketOpenOrderDetail } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function OpenOrders() {
     const locale = useLocale();

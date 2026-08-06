@@ -5,16 +5,16 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { Md5, runInSafeAsync, UserRejectionError } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { FIREFLY_API_ERROR_CODES, FireflyApiError } from '@/constants/error.js';
-import { PinCodeWorkflow } from '@/constants/pinCode.js';
-import { isRunningInIframe } from '@/helpers/isRunningInIframe.js';
-import { runPinCodeWorkflow } from '@/helpers/runPinCodeWorkflow.js';
-import { getSecuritySettingsQuery } from '@/queries/firefly/getSecuritySettingsQuery.js';
-import { skipPinCodeAtom } from '@/store/embeddedWallets.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
-import { store } from '@/store/index.js';
-import { pinCodeAtom } from '@/store/pinCode.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { FIREFLY_API_ERROR_CODES, FireflyApiError } from '#/constants/error.js';
+import { PinCodeWorkflow } from '#/constants/pinCode.js';
+import { isRunningInIframe } from '#/helpers/isRunningInIframe.js';
+import { runPinCodeWorkflow } from '#/helpers/runPinCodeWorkflow.js';
+import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';
+import { skipPinCodeAtom } from '#/store/embeddedWallets.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
+import { store } from '#/store/index.js';
+import { pinCodeAtom } from '#/store/pinCode.js';
 
 async function ensurePinCode(forceRequired = false) {
     // Frontend kill switch: when disabled, never require a PIN code.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MIN_FIREFLY_WALLET_BALANCE_USD, shouldRouteToCryptoDeposit } from '@/hooks/bet/useOpenBetDeposit.js';
+import { MIN_FIREFLY_WALLET_BALANCE_USD, shouldRouteToCryptoDeposit } from '#/hooks/bet/useOpenBetDeposit.js';
 
 describe('shouldRouteToCryptoDeposit', () => {
     it('routes to crypto deposit when the balance is below the threshold', () => {

@@ -3,7 +3,7 @@ import { t } from '@lingui/core/macro';
 import type { ReactNode } from 'react';
 import { type ExternalToast, toast } from 'sonner';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 export function toastLoading(message: ReactNode, options?: ExternalToast) {
     if (!options?.id) return toast.loading(message, options);

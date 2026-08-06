@@ -1,9 +1,9 @@
 import { envs } from '@dimensiondev/envs/wallet';
 import urlcat from 'urlcat';
 
-import { resolvePrivyResponse } from '@/helpers/resolvePrivyResponse.js';
-import { Fetch } from '@/lib/Fetch.js';
-import type { CoinbaseAsset, CoinbaseBuyerToken, CoinbaseNetwork, PrivyResponse } from '@/providers/types/PrivyAuth.js';
+import { resolvePrivyResponse } from '#/helpers/resolvePrivyResponse.js';
+import { Fetch } from '#/lib/Fetch.js';
+import type { CoinbaseAsset, CoinbaseBuyerToken, CoinbaseNetwork, PrivyResponse } from '#/providers/types/PrivyAuth.js';
 
 class PrivyAuthApi extends Fetch {
     async getCoinbaseBuyerToken(buyerAddress: string, blockchain: CoinbaseNetwork, asset: CoinbaseAsset) {

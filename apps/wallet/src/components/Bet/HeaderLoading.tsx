@@ -1,6 +1,6 @@
 import type { HTMLProps } from 'react';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 export function HeaderLoading({ className }: HTMLProps<'div'>) {
     return (

@@ -1,7 +1,7 @@
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { useMemo, useState } from 'react';
 
-import type { Token } from '@/providers/types/Transfer.js';
+import type { Token } from '#/providers/types/Transfer.js';
 
 export function useExpandableTokens(
     tokens: Token[],

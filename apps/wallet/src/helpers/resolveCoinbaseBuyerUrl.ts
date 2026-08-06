@@ -1,7 +1,7 @@
 import { envs } from '@dimensiondev/envs/wallet';
 import urlcat from 'urlcat';
 
-import type { CoinbaseAsset, CoinbaseBuyerToken, CoinbaseNetwork } from '@/providers/types/PrivyAuth.js';
+import type { CoinbaseAsset, CoinbaseBuyerToken, CoinbaseNetwork } from '#/providers/types/PrivyAuth.js';
 
 const COINBASE_ASSET_ID: Record<CoinbaseAsset, string> = {
     USDC: '2b92315d-eab7-5bef-84fa-089a131333f5',

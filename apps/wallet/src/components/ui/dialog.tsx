@@ -3,8 +3,8 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { HTMLAttributes } from 'react';
 import * as React from 'react';
 
-import { preventModalDismissOnSonner } from '@/helpers/preventModalDismissOnSonner.js';
-import { cn } from '@/lib/utils.js';
+import { preventModalDismissOnSonner } from '#/helpers/preventModalDismissOnSonner.js';
+import { cn } from '#/lib/utils.js';
 
 const Dialog = DialogPrimitive.Root;
 

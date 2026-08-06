@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
-import { PIN_CODE_INPUT_ID, PIN_CODE_LENGTH } from '@/constants/pinCode.js';
+import { PIN_CODE_INPUT_ID, PIN_CODE_LENGTH } from '#/constants/pinCode.js';
 
 interface CodeInputPanelProps {
     code: string;

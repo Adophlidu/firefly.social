@@ -7,8 +7,8 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { Button, type ButtonProps } from '@/components/ui/button.js';
+} from '#/components/DialogOrDrawer.js';
+import { Button, type ButtonProps } from '#/components/ui/button.js';
 
 interface Props {
     // exit with animation

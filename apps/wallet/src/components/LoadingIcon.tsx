@@ -1,7 +1,7 @@
 import Loading from '@dimensiondev/assets/loading.svg';
 import { type HTMLProps, memo } from 'react';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 interface LoadingIconProps extends HTMLProps<SVGElement> {
     size?: number;

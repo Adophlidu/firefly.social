@@ -4,15 +4,15 @@ import { i18n as i18nCore, type Messages, setupI18n } from '@lingui/core';
 import { setI18n } from '@lingui/react/server';
 import dayjs from 'dayjs';
 
-import { getDayjsLocaleName } from '@/helpers/dayjsLocale.js';
-import { getLocalFromClientCookies, resolveLanguageLocale } from '@/helpers/getCookies.js';
-import { logger } from '@/lib/Logger.js';
-import { messages as en } from '@/locales/en/messages.js';
-import { messages as es } from '@/locales/es/messages.js';
-import { messages as ja } from '@/locales/ja/messages.js';
-import { messages as ko } from '@/locales/ko/messages.js';
-import { messages as zhHans } from '@/locales/zh-Hans/messages.js';
-import { messages as zhHant } from '@/locales/zh-Hant/messages.js';
+import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
+import { getLocalFromClientCookies, resolveLanguageLocale } from '#/helpers/getCookies.js';
+import { logger } from '#/lib/Logger.js';
+import { messages as en } from '#/locales/en/messages.js';
+import { messages as es } from '#/locales/es/messages.js';
+import { messages as ja } from '#/locales/ja/messages.js';
+import { messages as ko } from '#/locales/ko/messages.js';
+import { messages as zhHans } from '#/locales/zh-Hans/messages.js';
+import { messages as zhHant } from '#/locales/zh-Hant/messages.js';
 
 export const supportedLocales: Record<Locale, string> = {
     [Locale.en]: 'English',

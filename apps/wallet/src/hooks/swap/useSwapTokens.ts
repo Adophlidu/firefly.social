@@ -3,11 +3,11 @@ import { useQuery } from '@tanstack/react-query';
 import { orderBy } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '@/constants/ethereum.js';
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { normalizeSwapToken } from '@/providers/swap/normalizeSwapToken.js';
-import type { RecentToken, SupportedChain, SwapToken } from '@/providers/swap/types.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
+import type { RecentToken, SupportedChain, SwapToken } from '#/providers/swap/types.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 const SUPPORTED_SWAP_TRENDING_CHAIN_IDS = [...SUPPORTED_SWAP_EVM_CHAIN_IDS, 101] as const;
 

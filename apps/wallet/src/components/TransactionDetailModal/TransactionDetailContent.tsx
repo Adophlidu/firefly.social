@@ -9,14 +9,14 @@ import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 import { useEnsName } from 'wagmi';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Image } from '@/components/Image.js';
-import { AddressLink } from '@/components/TransactionDetailModal/AddressLink.js';
-import { InlineTarget } from '@/components/TransactionDetailModal/InlineTarget.js';
-import { TokenInfoRow } from '@/components/TransactionDetailModal/TokenInfoRow.js';
-import { TransactionDate } from '@/components/TransactionDetailModal/TransactionDate.js';
-import { TxLink } from '@/components/TransactionDetailModal/TxLink.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Image } from '#/components/Image.js';
+import { AddressLink } from '#/components/TransactionDetailModal/AddressLink.js';
+import { InlineTarget } from '#/components/TransactionDetailModal/InlineTarget.js';
+import { TokenInfoRow } from '#/components/TransactionDetailModal/TokenInfoRow.js';
+import { TransactionDate } from '#/components/TransactionDetailModal/TransactionDate.js';
+import { TxLink } from '#/components/TransactionDetailModal/TxLink.js';
 import {
     buildTransactionPresentation,
     TransactionAssetRowLabel,
@@ -26,15 +26,15 @@ import {
     TransactionDetailPreposition,
     type TransactionPresentation,
     TransactionProjectLogo,
-} from '@/components/TransactionPresentation.js';
-import { getProfileUrl } from '@/helpers/getProfileUrl.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { cn } from '@/lib/utils.js';
+} from '#/components/TransactionPresentation.js';
+import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { cn } from '#/lib/utils.js';
 import {
     TransactionHistoryCategory,
     type TransactionHistoryItem,
     TransactionState,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 export interface TransactionDetailContentProps {
     transaction: TransactionHistoryItem;

@@ -1,6 +1,6 @@
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 
-import type { SwapEndpoint } from '@/providers/swap/swapEndpoint.js';
+import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
 
 export interface QuoteTxResult {
     tx: {

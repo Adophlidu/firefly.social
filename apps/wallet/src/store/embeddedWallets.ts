@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
 import { mainnet } from 'viem/chains';
 
-import { fireflySessionTokenAtom } from '@/store/fireflySession.js';
+import { fireflySessionTokenAtom } from '#/store/fireflySession.js';
 
 export const showEmbeddedWalletUIAtom = atom(true);
 

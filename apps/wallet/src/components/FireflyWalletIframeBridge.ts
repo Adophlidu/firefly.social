@@ -23,25 +23,25 @@ import { memo, useEffect, useRef } from 'react';
 import { type Address, isAddress, isHex, toHex } from 'viem';
 import { useConnectors, useSignMessage } from 'wagmi';
 
-import { executePerpsModifyOrder } from '@/components/Perps/executePerpsModifyOrder.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { config } from '@/configs/wagmiClient.js';
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { decodeFreeGasTxType } from '@/helpers/freeGas/decodeFreeGasTxType.js';
-import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
-import { isRunningInIframe } from '@/helpers/isRunningInIframe.js';
-import { publishPerpsFavoriteState } from '@/helpers/perpsFavoriteSync.js';
-import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
-import { resolveEvmConnector } from '@/helpers/resolveEvmConnector.js';
+import { executePerpsModifyOrder } from '#/components/Perps/executePerpsModifyOrder.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { config } from '#/configs/wagmiClient.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { decodeFreeGasTxType } from '#/helpers/freeGas/decodeFreeGasTxType.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { isRunningInIframe } from '#/helpers/isRunningInIframe.js';
+import { publishPerpsFavoriteState } from '#/helpers/perpsFavoriteSync.js';
+import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { resolveEvmConnector } from '#/helpers/resolveEvmConnector.js';
 import {
     signAndBroadcastSolanaTransaction,
     signAndBroadcastSolanaTransactions,
-} from '@/helpers/signAndBroadcastSolanaTransaction.js';
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
-import { useWaitForPrivyLogin } from '@/hooks/useWaitForPrivyLogin.js';
-import { logger } from '@/lib/Logger.js';
-import { evmRpcRequestContextAtom, showEmbeddedWalletUIAtom, skipPinCodeAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
+} from '#/helpers/signAndBroadcastSolanaTransaction.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
+import { useWaitForPrivyLogin } from '#/hooks/useWaitForPrivyLogin.js';
+import { logger } from '#/lib/Logger.js';
+import { evmRpcRequestContextAtom, showEmbeddedWalletUIAtom, skipPinCodeAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
 
 type FireflyWalletEvmRpcRequest = IframeBridgeRequestArguments[IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC];
 

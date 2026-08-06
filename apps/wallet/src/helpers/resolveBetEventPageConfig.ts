@@ -1,6 +1,6 @@
 import { parseJson } from '@dimensiondev/utils';
 
-import type { PolymarketEvent, PolymarketMarket } from '@/providers/types/Firefly.js';
+import type { PolymarketEvent, PolymarketMarket } from '#/providers/types/Firefly.js';
 
 export interface BetEventPageConfig {
     pageTitle?: string;

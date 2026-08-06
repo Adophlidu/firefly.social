@@ -1,7 +1,7 @@
 import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { describe, expect, it } from 'vitest';
 
-import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
+import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
 
 type OpenOrder = FrontendOpenOrdersResponse[number];
 

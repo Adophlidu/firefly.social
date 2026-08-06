@@ -1,7 +1,7 @@
 import type { OrderSuccessResponse } from '@nktkas/hyperliquid/api/exchange';
 import { describe, expect, it } from 'vitest';
 
-import { resolvePerpsOrderOutcome } from '@/components/Perps/resolvePerpsOrderOutcome.js';
+import { resolvePerpsOrderOutcome } from '#/components/Perps/resolvePerpsOrderOutcome.js';
 
 function response(statuses: OrderSuccessResponse['response']['data']['statuses']): OrderSuccessResponse {
     return { status: 'ok', response: { type: 'order', data: { statuses } } };

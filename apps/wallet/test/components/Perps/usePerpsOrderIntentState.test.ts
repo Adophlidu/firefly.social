@@ -4,7 +4,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { usePerpsOrderIntentState } from '@/components/Perps/usePerpsOrderIntentState.js';
+import { usePerpsOrderIntentState } from '#/components/Perps/usePerpsOrderIntentState.js';
 
 interface HarnessProps {
     direction: 'buy' | 'sell';

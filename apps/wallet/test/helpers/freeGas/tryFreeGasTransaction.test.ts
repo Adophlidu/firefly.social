@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 // The mock factory for the endpoint needs the same fn reference the tests drive,
 // so create it in a hoisted scope that runs before vi.mock factories execute.

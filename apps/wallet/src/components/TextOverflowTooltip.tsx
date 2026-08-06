@@ -2,7 +2,7 @@ import { useDetectOverflow } from '@dimensiondev/hooks';
 import { TooltipContent } from '@radix-ui/react-tooltip';
 import { cloneElement, memo, type ReactElement, type ReactNode } from 'react';
 
-import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip.js';
+import { Tooltip, TooltipTrigger } from '#/components/ui/tooltip.js';
 
 interface TextOverflowTooltipProps {
     content: ReactNode;

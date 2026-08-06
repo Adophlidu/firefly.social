@@ -6,12 +6,12 @@ import { isNativeTokenAddress, resolvePublicRpcUrl } from '@dimensiondev/web3/ut
 import { useQuery } from '@tanstack/react-query';
 import type { Address, Hex } from 'viem';
 
-import { config } from '@/configs/wagmiClient.js';
-import { checkFreeGasEligibility } from '@/helpers/freeGas/checkFreeGasEligibility.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useTokenBalance } from '@/hooks/useTokenBalance.js';
-import type { CrossChainQuote, SwapQuote, SwapToken } from '@/providers/swap/types.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
+import { config } from '#/configs/wagmiClient.js';
+import { checkFreeGasEligibility } from '#/helpers/freeGas/checkFreeGasEligibility.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useTokenBalance } from '#/hooks/useTokenBalance.js';
+import type { CrossChainQuote, SwapQuote, SwapToken } from '#/providers/swap/types.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 interface Options {
     depositToken: SwapToken | null;

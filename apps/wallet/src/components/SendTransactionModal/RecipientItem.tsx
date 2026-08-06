@@ -6,9 +6,9 @@ import { omitBy } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { Image } from '@/components/Image.js';
-import { SocialSourceIcon } from '@/components/SocialSourceIcon.js';
-import { cn } from '@/lib/utils.js';
+import { Image } from '#/components/Image.js';
+import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
+import { cn } from '#/lib/utils.js';
 
 export interface RecipientItemProps extends Pick<HTMLProps<'div'>, 'className'> {
     address: string;

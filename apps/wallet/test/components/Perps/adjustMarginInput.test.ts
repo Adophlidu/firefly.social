@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getAdjustMarginInputState, getMaxRemovableMargin } from '@/components/Perps/adjustMarginInput.js';
+import { getAdjustMarginInputState, getMaxRemovableMargin } from '#/components/Perps/adjustMarginInput.js';
 
 const base = {
     withdrawable: '20',

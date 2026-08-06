@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 
-import { formatDate } from '@/helpers/formatDate.js';
-import { useLocale } from '@/helpers/getCookies.js';
+import { formatDate } from '#/helpers/formatDate.js';
+import { useLocale } from '#/helpers/getCookies.js';
 
 interface TransactionDateProps {
     time: string | number | Date;

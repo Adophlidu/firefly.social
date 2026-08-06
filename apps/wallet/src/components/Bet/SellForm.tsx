@@ -7,20 +7,20 @@ import { BigNumber } from 'bignumber.js';
 import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
-import { BetAmountStepper } from '@/components/Bet/BetAmountStepper.js';
-import { BetLimitPriceCentsInput } from '@/components/Bet/BetLimitPriceCentsInput.js';
-import { useSyncLimitPriceCents } from '@/components/Bet/useSyncLimitPriceCents.js';
-import { RestrictedRegionButton } from '@/components/Geoblock/RestrictedRegionButton.js';
-import { Skeleton } from '@/components/Skeleton.js';
-import { Button } from '@/components/ui/button.js';
-import { formatPnlUSD } from '@/helpers/formatPnlUSD.js';
-import { getLimitPriceCentsInputConfig } from '@/helpers/getLimitPriceCentsInputConfig.js';
-import { normalizeBetInput } from '@/helpers/normalizeBetInput.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { cn } from '@/lib/utils.js';
-import { getAvailableSharesByConditionIdQueryOptions } from '@/queries/firefly/getAvailableSharesByConditionIdQueryOptions.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketToWinAmountQueryOptions } from '@/queries/firefly/getPolymarketToWinAmountQueryOptions.js';
+import { BetAmountStepper } from '#/components/Bet/BetAmountStepper.js';
+import { BetLimitPriceCentsInput } from '#/components/Bet/BetLimitPriceCentsInput.js';
+import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
+import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionButton.js';
+import { Skeleton } from '#/components/Skeleton.js';
+import { Button } from '#/components/ui/button.js';
+import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
+import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
+import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { cn } from '#/lib/utils.js';
+import { getAvailableSharesByConditionIdQueryOptions } from '#/queries/firefly/getAvailableSharesByConditionIdQueryOptions.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketToWinAmountQueryOptions } from '#/queries/firefly/getPolymarketToWinAmountQueryOptions.js';
 
 interface SubmitMarketArgs {
     shares: number;

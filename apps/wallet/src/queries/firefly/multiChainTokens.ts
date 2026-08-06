@@ -1,6 +1,6 @@
 import { compact } from 'lodash-es';
 
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function getMultiChainTokensQuery(addresses: string[], chains: number[]) {
     return {

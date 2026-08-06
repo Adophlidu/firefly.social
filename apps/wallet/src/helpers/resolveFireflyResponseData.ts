@@ -1,7 +1,7 @@
 import { first } from 'lodash-es';
 
-import { FireflyApiError } from '@/constants/error.js';
-import type { Response } from '@/providers/types/Firefly.js';
+import { FireflyApiError } from '#/constants/error.js';
+import type { Response } from '#/providers/types/Firefly.js';
 
 export function resolveFireflyResponseData<T>({ data, error, code }: Response<T>): T {
     if (error) {

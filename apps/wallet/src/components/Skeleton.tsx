@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 export function Skeleton({
     className,

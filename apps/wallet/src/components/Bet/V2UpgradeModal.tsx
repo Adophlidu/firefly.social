@@ -3,9 +3,9 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { BetNavigationBar } from '@/components/Bet/BetNavigationBar.js';
-import { Button } from '@/components/ui/button.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { BetNavigationBar } from '#/components/Bet/BetNavigationBar.js';
+import { Button } from '#/components/ui/button.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 interface V2UpgradeModalProps {
     proxyAddress: Address;

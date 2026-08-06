@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPerpsLeveragePositionLimit } from '@/components/Perps/getPerpsLeveragePositionLimit.js';
+import { getPerpsLeveragePositionLimit } from '#/components/Perps/getPerpsLeveragePositionLimit.js';
 
 describe('getPerpsLeveragePositionLimit', () => {
     const ethMarginTiers = [

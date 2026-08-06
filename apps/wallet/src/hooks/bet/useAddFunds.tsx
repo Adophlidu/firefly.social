@@ -10,21 +10,21 @@ import { toast } from 'sonner';
 import type { Address } from 'viem';
 import { polygon } from 'viem/chains';
 
-import { getUserFacingErrorMessage } from '@/helpers/getErrorMessage.js';
-import { optimisticAddBalance } from '@/helpers/polymarketBalanceCache.js';
-import { uploadSwapTx } from '@/helpers/swap/uploadSwapTx.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useAddFundsWithPolUsdc } from '@/hooks/bet/useAddFundsWithPolUsdc.js';
-import { pusdTokenFallback } from '@/hooks/bet/useTokenDetail.js';
-import { useSwapExecuteCore } from '@/hooks/swap/useSwapExecuteCore.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketProfileListQueryOptions } from '@/queries/firefly/getPolymarketProfileListQueryOptions.js';
-import { getPolymarketUserValueQueryOptions } from '@/queries/polymarket/getPolymarketUserValueQueryOptions.js';
-import { showEmbeddedWalletUIAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
+import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
+import { optimisticAddBalance } from '#/helpers/polymarketBalanceCache.js';
+import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useAddFundsWithPolUsdc } from '#/hooks/bet/useAddFundsWithPolUsdc.js';
+import { pusdTokenFallback } from '#/hooks/bet/useTokenDetail.js';
+import { useSwapExecuteCore } from '#/hooks/swap/useSwapExecuteCore.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';
+import { getPolymarketUserValueQueryOptions } from '#/queries/polymarket/getPolymarketUserValueQueryOptions.js';
+import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
 
 interface Options {
     depositToken?: SwapToken;

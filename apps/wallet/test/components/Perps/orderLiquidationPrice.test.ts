@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
+import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
 
 describe('calculateOrderLiquidationPrice', () => {
     it('uses full account equity instead of available-to-trade for cross margin', () => {

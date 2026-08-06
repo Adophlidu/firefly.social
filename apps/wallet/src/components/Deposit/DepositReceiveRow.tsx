@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { cn } from '@/lib/utils.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { cn } from '#/lib/utils.js';
 
 interface DepositReceiveRowProps {
     chainId: number;

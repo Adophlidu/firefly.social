@@ -3,8 +3,8 @@ import { resolveValue, safeUnreachable } from '@dimensiondev/utils';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import { isHex } from 'viem';
 
-import type { FireflyIdentity } from '@/providers/types/Firefly.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import type { FireflyIdentity } from '#/providers/types/Firefly.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export async function getAllPlatformProfileFromFirefly(identity: FireflyIdentity, forceHandle = false) {
     const queryKey = resolveValue(() => {

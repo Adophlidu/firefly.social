@@ -7,11 +7,11 @@ import { useAtom, useAtomValue } from 'jotai';
 import { memo, useEffect } from 'react';
 import { useConnect, useConnection, useConnectors, useDisconnect } from 'wagmi';
 
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { logger } from '@/lib/Logger.js';
-import { evmWalletAddressAtom, solanaWalletAddressAtom } from '@/store/embeddedWallets.js';
-import { fireflySessionTokenAtom } from '@/store/fireflySession.js';
-import { getPrivyWalletApi } from '@/store/privyWalletApiAtom.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { logger } from '#/lib/Logger.js';
+import { evmWalletAddressAtom, solanaWalletAddressAtom } from '#/store/embeddedWallets.js';
+import { fireflySessionTokenAtom } from '#/store/fireflySession.js';
+import { getPrivyWalletApi } from '#/store/privyWalletApiAtom.js';
 
 const PrivyWalletAutomatorBase = memo(function PrivyWalletAutomator() {
     const token = useAtomValue(fireflySessionTokenAtom);

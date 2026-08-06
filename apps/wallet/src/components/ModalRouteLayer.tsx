@@ -1,22 +1,22 @@
 import { useLocation, useRouter } from '@tanstack/react-router';
 import { lazy, Suspense, useState } from 'react';
 
-import { ModalType } from '@/configs/modalRoutes.js';
+import { ModalType } from '#/configs/modalRoutes.js';
 
 const ReceiveModalWrapper = lazy(() =>
-    import('@/components/ReceiveModal/ReceiveModalWrapper.js').then((m) => ({
+    import('#/components/ReceiveModal/ReceiveModalWrapper.js').then((m) => ({
         default: m.ReceiveModalWrapper,
     })),
 );
 
 const ExportKeyModalWrapper = lazy(() =>
-    import('@/components/Bet/ExportKeyModalWrapper.js').then((m) => ({
+    import('#/components/Bet/ExportKeyModalWrapper.js').then((m) => ({
         default: m.ExportKeyModalWrapper,
     })),
 );
 
 const DepositViaCryptoModalWrapper = lazy(() =>
-    import('@/components/DepositViaCryptoModal/DepositViaCryptoModalWrapper.js').then((m) => ({
+    import('#/components/DepositViaCryptoModal/DepositViaCryptoModalWrapper.js').then((m) => ({
         default: m.DepositViaCryptoModalWrapper,
     })),
 );

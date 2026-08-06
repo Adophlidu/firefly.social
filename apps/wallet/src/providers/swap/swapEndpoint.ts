@@ -1,9 +1,9 @@
 import { leftShift, rightShift } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { Fetch } from '@/lib/Fetch.js';
-import { normalizeSwapToken } from '@/providers/swap/normalizeSwapToken.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { Fetch } from '#/lib/Fetch.js';
+import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
 import type {
     ApproveTransaction,
     CrossChainBuildTxResponse,
@@ -20,7 +20,7 @@ import type {
     SwapApiResponse,
     SwapQuote,
     SwapToken,
-} from '@/providers/swap/types.js';
+} from '#/providers/swap/types.js';
 
 // Raw OKX token shape from the backend (via OKX API)
 interface RawOkxToken {

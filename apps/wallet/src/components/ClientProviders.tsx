@@ -1,9 +1,9 @@
 import { initGlobalErrorHandlers } from '@dimensiondev/exception-tracker';
 import { type ComponentType, type ReactNode, useEffect, useState } from 'react';
 
-import { DefaultPendingComponent } from '@/components/DefaultPendingComponent.js';
-import { initExceptionTracker } from '@/configs/exceptionTracker.js';
-import { isRunningInIframe } from '@/helpers/isRunningInIframe.js';
+import { DefaultPendingComponent } from '#/components/DefaultPendingComponent.js';
+import { initExceptionTracker } from '#/configs/exceptionTracker.js';
+import { isRunningInIframe } from '#/helpers/isRunningInIframe.js';
 
 interface PrivyClientModules {
     Providers: ComponentType<{ children: ReactNode }>;

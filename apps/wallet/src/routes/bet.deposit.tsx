@@ -13,27 +13,27 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { formatUnits } from 'viem';
 
-import { BetError } from '@/components/Bet/BetError.js';
-import { DepositAmountField } from '@/components/Deposit/DepositAmountField.js';
-import { DepositFormFooter } from '@/components/Deposit/DepositFormFooter.js';
-import { DepositPayTokenRow } from '@/components/Deposit/DepositPayTokenRow.js';
-import { DepositReceiveRow } from '@/components/Deposit/DepositReceiveRow.js';
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import { NavigationBar, NavigationBarRight } from '@/components/NavigationBar.js';
-import { ModalType } from '@/configs/modalRoutes.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useAddFunds } from '@/hooks/bet/useAddFunds.js';
-import { useCheckGasForDeposit } from '@/hooks/bet/useCheckGasForDeposit.js';
-import { pusdTokenFallback, useDepositToken } from '@/hooks/bet/useTokenDetail.js';
-import { DepositAmountInputType } from '@/hooks/deposit/depositAmountInputType.js';
-import { useDepositAmountConversion } from '@/hooks/deposit/useDepositAmountConversion.js';
-import { useGoToSelectToken } from '@/hooks/swap/useGoToSelectToken.js';
-import { useSwapQuoteCore } from '@/hooks/swap/useSwapQuoteCore.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useDecimalInput } from '@/hooks/useDecimalInput.js';
-import { getPolymarketWithdrawSupportedTokensQueryOptions } from '@/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { BetError } from '#/components/Bet/BetError.js';
+import { DepositAmountField } from '#/components/Deposit/DepositAmountField.js';
+import { DepositFormFooter } from '#/components/Deposit/DepositFormFooter.js';
+import { DepositPayTokenRow } from '#/components/Deposit/DepositPayTokenRow.js';
+import { DepositReceiveRow } from '#/components/Deposit/DepositReceiveRow.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
+import { ModalType } from '#/configs/modalRoutes.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useAddFunds } from '#/hooks/bet/useAddFunds.js';
+import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
+import { pusdTokenFallback, useDepositToken } from '#/hooks/bet/useTokenDetail.js';
+import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
+import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConversion.js';
+import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
+import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useDecimalInput } from '#/hooks/useDecimalInput.js';
+import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export const Route = createFileRoute('/bet/deposit')({
     component: DepositPage,

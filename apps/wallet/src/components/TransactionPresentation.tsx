@@ -11,15 +11,15 @@ import { formatAddress, getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
-import { Image } from '@/components/Image.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { isUnlimitedApproval } from '@/helpers/isUnlimitedApproval.js';
+import { Image } from '#/components/Image.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { isUnlimitedApproval } from '#/helpers/isUnlimitedApproval.js';
 import {
     TransactionHistoryCategory,
     type TransactionHistoryItem,
     type TransactionHistoryTokenAction,
     TransactionState,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 export type TransactionAssetLabel = 'received' | 'sent' | 'approved' | 'revoked';
 

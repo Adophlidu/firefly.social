@@ -1,6 +1,6 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function usePolymarketBalance(proxyAddress?: string, refetchInterval?: number, isV2?: boolean) {
     const { data, isLoading: isLoadingBalance } = useQuery({

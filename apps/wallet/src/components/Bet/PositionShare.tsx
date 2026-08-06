@@ -18,9 +18,9 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import type { PolymarketShareImagePayload } from '@/helpers/polymarketShareImage.js';
-import { cn } from '@/lib/utils.js';
+} from '#/components/DialogOrDrawer.js';
+import type { PolymarketShareImagePayload } from '#/helpers/polymarketShareImage.js';
+import { cn } from '#/lib/utils.js';
 
 const SHARE_IMAGE_ASPECT_RATIO = '750 / 1060';
 const SHARE_IMAGE_FILE_NAME = 'firefly_position_share.png';

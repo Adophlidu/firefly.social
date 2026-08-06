@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveIsDarkMode } from '@/helpers/resolveIsDarkMode.js';
+import { resolveIsDarkMode } from '#/helpers/resolveIsDarkMode.js';
 
 describe('resolveIsDarkMode', () => {
     it('uses the persisted theme mode when available', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatTokenAmount } from '@/helpers/swap/formatSwapAmount';
+import { formatTokenAmount } from '#/helpers/swap/formatSwapAmount';
 
 describe('formatTokenAmount', () => {
     it('returns "0" for nullish / empty input', () => {

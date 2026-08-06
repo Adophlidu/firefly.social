@@ -1,7 +1,7 @@
 import ShareIcon from '@dimensiondev/assets/share-solid.svg';
 import type { HTMLProps } from 'react';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 interface PositionShareEntranceProps extends HTMLProps<HTMLButtonElement> {
     onClick?: () => void;

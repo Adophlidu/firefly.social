@@ -1,5 +1,5 @@
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { Fetch } from '@/lib/Fetch.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { Fetch } from '#/lib/Fetch.js';
 import type {
     GetPrivyUserResponse,
     PersonalSignRequest,
@@ -14,7 +14,7 @@ import type {
     SignEvmTransactionResponse,
     SignSolanaMessageRequest,
     SignSolanaMessageResponse,
-} from '@/providers/types/Privy.js';
+} from '#/providers/types/Privy.js';
 
 export class PrivyWalletApi extends Fetch {
     async getPrivyUser() {

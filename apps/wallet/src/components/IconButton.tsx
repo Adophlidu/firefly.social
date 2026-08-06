@@ -5,9 +5,9 @@ import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.js';
-import { cn } from '@/lib/utils.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
+import { cn } from '#/lib/utils.js';
 
 interface IconButtonProps extends ClickableButtonProps {
     tooltip?: ReactNode;

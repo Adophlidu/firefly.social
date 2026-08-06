@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { Button, type ButtonProps } from '@/components/ui/button.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.js';
+import { Button, type ButtonProps } from '#/components/ui/button.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
 
 interface RestrictedRegionButtonProps {
     className?: string;

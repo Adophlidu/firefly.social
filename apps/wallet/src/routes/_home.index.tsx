@@ -6,16 +6,16 @@ import { createFileRoute } from '@tanstack/react-router';
 import { type ReactNode, useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { AddCustomERC20Modal } from '@/components/AddCustomERC20Modal.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { TokenItem } from '@/components/TokenItem.js';
-import { Button } from '@/components/ui/button.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { useExpandableTokens } from '@/hooks/useExpandableTokens.js';
-import { useMultiChainTokens } from '@/hooks/useMultiChainTokens.js';
-import { cn } from '@/lib/utils.js';
+import { AddCustomERC20Modal } from '#/components/AddCustomERC20Modal.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { TokenItem } from '#/components/TokenItem.js';
+import { Button } from '#/components/ui/button.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
+import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
+import { cn } from '#/lib/utils.js';
 
 export const Route = createFileRoute('/_home/')({
     component: HomePage,

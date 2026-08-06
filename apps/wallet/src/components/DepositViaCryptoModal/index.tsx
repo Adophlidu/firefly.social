@@ -9,17 +9,17 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import QRCode from 'react-qr-code';
 import { toast } from 'sonner';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '@/components/DialogOrDrawer.js';
-import { Image } from '@/components/Image.js';
-import { Spinner } from '@/components/ui/spinner.js';
-import { splitAddressForHighlight } from '@/helpers/deposit/splitAddressForHighlight.js';
-import { toastLoading } from '@/helpers/toastLoading.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { useTronDepositStatusPolling } from '@/hooks/useTronDepositStatusPolling.js';
-import { cn } from '@/lib/utils.js';
-import type { DepositAllSupportedTokenItem } from '@/providers/types/Firefly.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
+import { Image } from '#/components/Image.js';
+import { Spinner } from '#/components/ui/spinner.js';
+import { splitAddressForHighlight } from '#/helpers/deposit/splitAddressForHighlight.js';
+import { toastLoading } from '#/helpers/toastLoading.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { useTronDepositStatusPolling } from '#/hooks/useTronDepositStatusPolling.js';
+import { cn } from '#/lib/utils.js';
+import type { DepositAllSupportedTokenItem } from '#/providers/types/Firefly.js';
 
 export interface DepositChainOption {
     chainId: number;

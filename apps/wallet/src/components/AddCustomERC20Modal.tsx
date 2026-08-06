@@ -13,20 +13,20 @@ import { mainnet } from 'viem/chains';
 import { useAccount } from 'wagmi';
 import { readContracts } from 'wagmi/actions';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { ChainIcon } from '@/components/ChainIcon.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { Input } from '@/components/ui/input.js';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select.js';
-import { config } from '@/configs/wagmiClient.js';
-import { useMultiChainTokens } from '@/hooks/useMultiChainTokens.js';
-import { searchTokenLogoURI } from '@/queries/firefly/searchTokenLogoURI.js';
-import { addCustomTokenAtom } from '@/store/customToken.js';
+} from '#/components/DialogOrDrawer.js';
+import { Input } from '#/components/ui/input.js';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '#/components/ui/select.js';
+import { config } from '#/configs/wagmiClient.js';
+import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
+import { searchTokenLogoURI } from '#/queries/firefly/searchTokenLogoURI.js';
+import { addCustomTokenAtom } from '#/store/customToken.js';
 
 export interface AddCustomERC20ModalProps {
     open: boolean;

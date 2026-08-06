@@ -2,7 +2,7 @@ import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { describe, expect, it } from 'vitest';
 
-import { formatTokenUSD } from '@/helpers/formatTokenUSD';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD';
 
 /**
  * FW-7840: the transfer "Transaction completed!" screen (SuccessView) previously

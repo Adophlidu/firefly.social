@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeSwapToken } from '@/providers/swap/normalizeSwapToken.js';
+import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
 
 describe('normalizeSwapToken', () => {
     it('normalizes polygon native token metadata to POL', () => {

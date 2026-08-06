@@ -2,8 +2,8 @@ import { runInSafe } from '@dimensiondev/utils';
 import { formatAddress, getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { useMemo } from 'react';
 
-import { bedStead } from '@/fonts/bedStead/index.js';
-import { cn } from '@/lib/utils.js';
+import { bedStead } from '#/fonts/bedStead/index.js';
+import { cn } from '#/lib/utils.js';
 
 export function AddressLink({ chainId, address }: { chainId: number; address: string }) {
     const addressLink = useMemo(

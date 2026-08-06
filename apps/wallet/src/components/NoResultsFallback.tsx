@@ -2,7 +2,7 @@ import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 export interface NoResultsFallbackProps extends HTMLProps<HTMLDivElement> {
     message?: ReactNode;

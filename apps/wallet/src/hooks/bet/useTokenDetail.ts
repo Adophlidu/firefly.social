@@ -12,12 +12,12 @@ import { polygon } from 'viem/chains';
 import {
     P_USDC_POLYGON_ADDRESS as P_USD_POLYGON_ADDRESS,
     POLYMARKET_DEPOSIT_EVM_CHAIN_IDS,
-} from '@/constants/ethereum.js';
-import { useSwapTokenDetail } from '@/hooks/swap/useSwapTokenDetail.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useTokenBalance } from '@/hooks/useTokenBalance.js';
-import type { WithdrawSupportedToken } from '@/providers/types/Firefly.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+} from '#/constants/ethereum.js';
+import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useTokenBalance } from '#/hooks/useTokenBalance.js';
+import type { WithdrawSupportedToken } from '#/providers/types/Firefly.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 interface SelectedToken {
     address?: string;

@@ -5,12 +5,12 @@ import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 import { type Address, erc20Abi, type Hex, toHex } from 'viem';
 import { readContract, sendTransaction } from 'wagmi/actions';
 
-import { config } from '@/configs/wagmiClient.js';
-import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
-import { logger } from '@/lib/Logger.js';
-import type { SwapEndpoint } from '@/providers/swap/swapEndpoint.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
+import { config } from '#/configs/wagmiClient.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { logger } from '#/lib/Logger.js';
+import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 interface ExecuteEvmApprovalParams {
     endpoint: SwapEndpoint;

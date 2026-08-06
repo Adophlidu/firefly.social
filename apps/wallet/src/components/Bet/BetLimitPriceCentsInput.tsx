@@ -2,8 +2,8 @@ import { BigNumber } from 'bignumber.js';
 import { Minus, Plus } from 'lucide-react';
 import type React from 'react';
 
-import { normalizeBetInput } from '@/helpers/normalizeBetInput.js';
-import { cn } from '@/lib/utils.js';
+import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
+import { cn } from '#/lib/utils.js';
 
 const normalize = (raw: string, maxDecimals: number, max: number) =>
     normalizeBetInput(raw, 'limitPriceCents', { maxDecimals, max });

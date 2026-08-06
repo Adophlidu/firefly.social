@@ -4,9 +4,9 @@ import { useIsMutating } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 
-import { Button, type ButtonProps } from '@/components/ui/button.js';
-import { cn } from '@/lib/utils.js';
-import { evmWalletAddressAtom } from '@/store/embeddedWallets.js';
+import { Button, type ButtonProps } from '#/components/ui/button.js';
+import { cn } from '#/lib/utils.js';
+import { evmWalletAddressAtom } from '#/store/embeddedWallets.js';
 
 export const QrCodeEntrance = memo<ButtonProps>(function QrCodeEntrance({ className, ...props }) {
     const evmAddress = useAtomValue(evmWalletAddressAtom);

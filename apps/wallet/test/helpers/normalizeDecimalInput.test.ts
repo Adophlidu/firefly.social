@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput';
+import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput';
 
 describe('normalizeDecimalInput', () => {
     it('returns empty string for empty input', () => {

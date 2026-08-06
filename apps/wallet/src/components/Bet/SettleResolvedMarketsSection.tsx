@@ -4,15 +4,15 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useState } from 'react';
 import type { Address } from 'viem';
 
-import { DialogOrDrawer, DialogOrDrawerTrigger } from '@/components/DialogOrDrawer.js';
-import { Image } from '@/components/Image.js';
-import { formatPnlUSD } from '@/helpers/formatPnlUSD.js';
-import { useLocale } from '@/helpers/getCookies.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { getPolymarketClaimableProceedsQueryOptions } from '@/queries/firefly/getPolymarketClaimableProceedsQueryOptions.js';
+import { DialogOrDrawer, DialogOrDrawerTrigger } from '#/components/DialogOrDrawer.js';
+import { Image } from '#/components/Image.js';
+import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
+import { useLocale } from '#/helpers/getCookies.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { getPolymarketClaimableProceedsQueryOptions } from '#/queries/firefly/getPolymarketClaimableProceedsQueryOptions.js';
 
 const SettleResolvedMarketsModal = lazy(() =>
-    import('@/components/Bet/SettleResolvedMarketsModal.js').then((m) => ({ default: m.SettleResolvedMarketsModal })),
+    import('#/components/Bet/SettleResolvedMarketsModal.js').then((m) => ({ default: m.SettleResolvedMarketsModal })),
 );
 
 export function SettleResolvedMarketsSection({ proxyAddress }: { proxyAddress: Address }) {

@@ -1,6 +1,6 @@
 import { chains } from '@dimensiondev/web3/chains';
 
-import { config } from '@/configs/wagmiClient.js';
+import { config } from '#/configs/wagmiClient.js';
 
 type EvmConnector = (typeof config.connectors)[number];
 

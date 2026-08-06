@@ -3,10 +3,10 @@ import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router'
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { z } from 'zod';
 
-import { BetError } from '@/components/Bet/BetError.js';
-import { PositionClaimModal } from '@/components/Bet/PositionClaimModal.js';
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import type { PolymarketPosition } from '@/providers/types/Firefly.js';
+import { BetError } from '#/components/Bet/BetError.js';
+import { PositionClaimModal } from '#/components/Bet/PositionClaimModal.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import type { PolymarketPosition } from '#/providers/types/Firefly.js';
 
 const PositionAction = {
     CLAIM_PROCEEDS: 'claim-proceeds',

@@ -2,8 +2,8 @@ import { envs } from '@dimensiondev/envs/wallet';
 import { Trans } from '@lingui/react/macro';
 import type { PropsWithChildren } from 'react';
 
-import { Button } from '@/components/ui/button.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLogin.js';
+import { Button } from '#/components/ui/button.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLogin.js';
 
 export function LoginRequired({ children }: PropsWithChildren) {
     const isLogin = useIsLoginFirefly();

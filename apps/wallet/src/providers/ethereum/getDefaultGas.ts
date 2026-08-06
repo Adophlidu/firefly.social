@@ -7,7 +7,7 @@ import { type Address, parseUnits } from 'viem';
 import type { Config } from 'wagmi';
 import { estimateFeesPerGas, getAccount } from 'wagmi/actions';
 
-import type { GetDefaultGasOptions } from '@/providers/types/Transfer.js';
+import type { GetDefaultGasOptions } from '#/providers/types/Transfer.js';
 
 async function estimateGasForErc20Token(
     config: Config,

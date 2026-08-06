@@ -6,15 +6,15 @@ import { useSetAtom } from 'jotai';
 import { compact } from 'lodash-es';
 import { type PropsWithChildren, useCallback, useState } from 'react';
 
-import { BetEntry } from '@/components/Bet/BetEntry.js';
-import { DepositModal } from '@/components/DepositModal/index.js';
-import { FireflyWalletHomePageUI } from '@/components/FireflyWallet/FireflyWalletHomePageUI.js';
-import { PerpsEntry } from '@/components/Perps/PerpsEntry.js';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs.js';
-import { ModalType } from '@/configs/modalRoutes.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useTotalBalance } from '@/hooks/useTotalBalance.js';
-import { resetSwapWalletContext } from '@/store/swap/swapState.js';
+import { BetEntry } from '#/components/Bet/BetEntry.js';
+import { DepositModal } from '#/components/DepositModal/index.js';
+import { FireflyWalletHomePageUI } from '#/components/FireflyWallet/FireflyWalletHomePageUI.js';
+import { PerpsEntry } from '#/components/Perps/PerpsEntry.js';
+import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.js';
+import { ModalType } from '#/configs/modalRoutes.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useTotalBalance } from '#/hooks/useTotalBalance.js';
+import { resetSwapWalletContext } from '#/store/swap/swapState.js';
 
 export function FireflyWalletHomePage({ children }: PropsWithChildren) {
     const { data: balance = '0', isFetching: isLoadingBalance } = useTotalBalance();

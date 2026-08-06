@@ -4,12 +4,12 @@ import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
-import { Button } from '@/components/ui/button.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { PinCodeAction, PinCodeWorkflow } from '@/constants/pinCode.js';
-import { logger } from '@/lib/Logger.js';
-import { getSecuritySettingsQuery } from '@/queries/firefly/getSecuritySettingsQuery.js';
-import { emailAtom, errMessageAtom, stepAtom, stepErrorRecordAtom, workflowAtom } from '@/store/pinCode.js';
+import { Button } from '#/components/ui/button.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { logger } from '#/lib/Logger.js';
+import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';
+import { emailAtom, errMessageAtom, stepAtom, stepErrorRecordAtom, workflowAtom } from '#/store/pinCode.js';
 
 export const ErrorMessage = memo(function ErrorMessage() {
     const errorMsg = useAtomValue(errMessageAtom);

@@ -2,7 +2,7 @@ import { NetworkType } from '@dimensiondev/enums';
 import type { Address } from 'viem';
 import { arbitrum } from 'viem/chains';
 
-import type { SwapToken } from '@/providers/swap/types.js';
+import type { SwapToken } from '#/providers/swap/types.js';
 
 // -----------------------------------------------------------------------------
 // L1 Info API (no SDK)

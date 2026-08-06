@@ -5,11 +5,11 @@ import { useAsyncFn, useMount } from 'react-use';
 import { toast } from 'sonner';
 import { useCountdown } from 'usehooks-ts';
 
-import { Button } from '@/components/ui/button.js';
-import { PinCodeAction, PinCodeWorkflow } from '@/constants/pinCode.js';
-import { logger } from '@/lib/Logger.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
-import { emailAtom, isBusyAtom, stepValueRecordAtom, workflowAtom } from '@/store/pinCode.js';
+import { Button } from '#/components/ui/button.js';
+import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { logger } from '#/lib/Logger.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
+import { emailAtom, isBusyAtom, stepValueRecordAtom, workflowAtom } from '#/store/pinCode.js';
 
 const COUNTDOWN_SECONDS = 60;
 

@@ -1,9 +1,9 @@
-import { PinCodeModal } from '@/components/PinCodeModal/index.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { PinCodeWorkflow } from '@/constants/pinCode.js';
-import { getSecuritySettingsQuery } from '@/queries/firefly/getSecuritySettingsQuery.js';
-import { store } from '@/store/index.js';
-import { emailAtom, workflowAtom } from '@/store/pinCode.js';
+import { PinCodeModal } from '#/components/PinCodeModal/index.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { PinCodeWorkflow } from '#/constants/pinCode.js';
+import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';
+import { store } from '#/store/index.js';
+import { emailAtom, workflowAtom } from '#/store/pinCode.js';
 
 export async function runPinCodeWorkflow(workflow: PinCodeWorkflow, email?: string) {
     // reset workflow state

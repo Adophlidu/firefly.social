@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildPerpsPositionTpsl } from '@/components/Perps/buildPerpsPositionTpsl.js';
+import { buildPerpsPositionTpsl } from '#/components/Perps/buildPerpsPositionTpsl.js';
 
 describe('buildPerpsPositionTpsl', () => {
     it('builds position-level take-profit and stop-loss orders for a long position', () => {

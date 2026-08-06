@@ -17,34 +17,34 @@ import { type ReactNode, useEffect, useMemo, useState, useTransition } from 'rea
 import { toast } from 'sonner';
 import { polygon } from 'viem/chains';
 
-import { BuyLimitForm, BuyMarketForm } from '@/components/Bet/BuyForm.js';
-import { SellLimitForm, SellMarketForm } from '@/components/Bet/SellForm.js';
-import { Image } from '@/components/Image.js';
-import { Button } from '@/components/ui/button.js';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs.js';
-import { MarketNotFoundError } from '@/constants/error.js';
-import { meetsPolymarketMarketBuyMinimum } from '@/constants/polymarket.js';
-import { getErrorMessage } from '@/helpers/getErrorMessage.js';
-import { optimisticAddBalance, optimisticSubtractBalance } from '@/helpers/polymarketBalanceCache.js';
-import { computePolymarketAvgFillPrice } from '@/helpers/polymarketFillPrice.js';
+import { BuyLimitForm, BuyMarketForm } from '#/components/Bet/BuyForm.js';
+import { SellLimitForm, SellMarketForm } from '#/components/Bet/SellForm.js';
+import { Image } from '#/components/Image.js';
+import { Button } from '#/components/ui/button.js';
+import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.js';
+import { MarketNotFoundError } from '#/constants/error.js';
+import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
+import { getErrorMessage } from '#/helpers/getErrorMessage.js';
+import { optimisticAddBalance, optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
+import { computePolymarketAvgFillPrice } from '#/helpers/polymarketFillPrice.js';
 import {
     markSoldPosition,
     optimisticAddPosition,
     optimisticSubtractPositionShares,
     optimisticUpdatePositionShares,
-} from '@/helpers/polymarketPositionsCache.js';
-import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '@/helpers/polymarketTakerFee.js';
-import { resolveBetEventPageConfig } from '@/helpers/resolveBetEventPageConfig.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useIsBetsBlocked } from '@/hooks/useGeoblock.js';
-import { cn } from '@/lib/utils.js';
-import { polymarketGammaEndpoint } from '@/providers/polymarket/gamma.js';
+} from '#/helpers/polymarketPositionsCache.js';
+import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#/helpers/polymarketTakerFee.js';
+import { resolveBetEventPageConfig } from '#/helpers/resolveBetEventPageConfig.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useIsBetsBlocked } from '#/hooks/useGeoblock.js';
+import { cn } from '#/lib/utils.js';
+import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
 import {
     type MarketPriceChangeData,
     MarketsWebSocketProvider,
-} from '@/providers/polymarket/MarketsWebSocketProvider.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+} from '#/providers/polymarket/MarketsWebSocketProvider.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 enum OrderType {
     Market = 'Market',

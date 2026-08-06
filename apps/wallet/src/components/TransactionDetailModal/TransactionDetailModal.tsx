@@ -6,9 +6,9 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import type { TransactionHistoryItem } from '@/providers/types/Firefly.js';
+} from '#/components/DialogOrDrawer.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import type { TransactionHistoryItem } from '#/providers/types/Firefly.js';
 
 interface Props {
     open: boolean;

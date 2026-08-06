@@ -5,9 +5,9 @@ import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 import QRCode from 'react-qr-code';
 
-import { Button } from '@/components/ui/button.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { evmWalletAddressAtom } from '@/store/embeddedWallets.js';
+import { Button } from '#/components/ui/button.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { evmWalletAddressAtom } from '#/store/embeddedWallets.js';
 
 export const WalletQrCode = memo(function WalletQrCode() {
     const evmAddress = useAtomValue(evmWalletAddressAtom);

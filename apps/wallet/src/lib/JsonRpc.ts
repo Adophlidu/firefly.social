@@ -1,4 +1,4 @@
-import { Fetch } from '@/lib/Fetch.js';
+import { Fetch } from '#/lib/Fetch.js';
 
 export interface Payload {
     method: string;

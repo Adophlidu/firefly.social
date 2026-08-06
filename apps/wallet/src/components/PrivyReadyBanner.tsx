@@ -1,9 +1,9 @@
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, useEffect, useState } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Button } from '@/components/ui/button.js';
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Button } from '#/components/ui/button.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 
 const TIMEOUT_MS = 10000;
 

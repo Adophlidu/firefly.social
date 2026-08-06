@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { publishPerpsFavoriteState, subscribeToPerpsFavoriteChanges } from '@/helpers/perpsFavoriteSync.js';
+import { publishPerpsFavoriteState, subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
 
 describe('Perpetuals favorite synchronization', () => {
     it('delivers favorite changes to active wallet subscribers', () => {

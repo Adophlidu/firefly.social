@@ -8,16 +8,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { z } from 'zod';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { NoResultsFallback } from '@/components/NoResultsFallback.js';
-import { type FormValues, RoutePath, useSendToken } from '@/components/SendTransactionModal/types.js';
-import { TokenItem } from '@/components/TokenItem.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { useExpandableTokens } from '@/hooks/useExpandableTokens.js';
-import { useMultiChainTokens } from '@/hooks/useMultiChainTokens.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { NoResultsFallback } from '#/components/NoResultsFallback.js';
+import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import { TokenItem } from '#/components/TokenItem.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { useExpandableTokens } from '#/hooks/useExpandableTokens.js';
+import { useMultiChainTokens } from '#/hooks/useMultiChainTokens.js';
 
 const sendTokensSearchSchema = z.object({
     chain: z.coerce.number().optional(),

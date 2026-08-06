@@ -1,8 +1,8 @@
 import { decodePerpsIntent } from '@dimensiondev/iframe-bridge';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 
-import { PerpsAccountPage } from '@/components/Perps/PerpsAccountPage.js';
-import { PerpsOrderIntentPage } from '@/components/Perps/PerpsOrderIntentPage.js';
+import { PerpsAccountPage } from '#/components/Perps/PerpsAccountPage.js';
+import { PerpsOrderIntentPage } from '#/components/Perps/PerpsOrderIntentPage.js';
 
 export const Route = createFileRoute('/perps/')({
     component: PerpsTradePage,

@@ -4,10 +4,10 @@ import { isFreeGasSupportedChain } from '@dimensiondev/web3/chains';
 import { isSupportedStablecoin, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
 import type { Address } from 'viem';
 
-import { withPinCodeCheck } from '@/helpers/withPinCodeCheck.js';
-import { logger } from '@/lib/Logger.js';
-import { type FreeGasResponse, type FreeGasTx, FreeGasTxType } from '@/providers/types/FreeGas.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
+import { logger } from '#/lib/Logger.js';
+import { type FreeGasResponse, type FreeGasTx, FreeGasTxType } from '#/providers/types/FreeGas.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export interface TryFreeGasParams {
     chainId: number;

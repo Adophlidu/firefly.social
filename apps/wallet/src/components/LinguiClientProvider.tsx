@@ -2,8 +2,8 @@ import { I18nProvider } from '@lingui/react';
 import { isServer } from '@tanstack/react-query';
 import { type PropsWithChildren, useMemo } from 'react';
 
-import { getLocaleFromCookies } from '@/helpers/getCookies.js';
-import { setupAndActiveI18n, setupLocalForClient } from '@/i18n/index.js';
+import { getLocaleFromCookies } from '#/helpers/getCookies.js';
+import { setupAndActiveI18n, setupLocalForClient } from '#/i18n/index.js';
 
 type LinguiClientProviderProps = PropsWithChildren<{}>;
 

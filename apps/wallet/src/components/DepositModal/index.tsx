@@ -2,15 +2,15 @@ import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ExchangeEntrance } from '@/components/DepositModal/ExchangeEntrance.js';
-import { WalletQrCode } from '@/components/DepositModal/WalletQrCode.js';
+import { ExchangeEntrance } from '#/components/DepositModal/ExchangeEntrance.js';
+import { WalletQrCode } from '#/components/DepositModal/WalletQrCode.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
     DialogOrDrawerTopButton,
-} from '@/components/DialogOrDrawer.js';
+} from '#/components/DialogOrDrawer.js';
 
 interface DepositModalProps {
     open: boolean;

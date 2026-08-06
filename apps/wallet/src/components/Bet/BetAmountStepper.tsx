@@ -1,8 +1,8 @@
 import { Minus, Plus } from 'lucide-react';
 import type React from 'react';
 
-import { Button } from '@/components/ui/button.js';
-import { cn } from '@/lib/utils.js';
+import { Button } from '#/components/ui/button.js';
+import { cn } from '#/lib/utils.js';
 
 export function BetAmountStepper({
     className,

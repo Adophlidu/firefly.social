@@ -2,8 +2,8 @@ import CloseIcon from '@dimensiondev/assets/close.svg';
 import * as React from 'react';
 import { Drawer as DrawerPrimitive } from 'vaul';
 
-import { preventModalDismissOnSonner } from '@/helpers/preventModalDismissOnSonner.js';
-import { cn } from '@/lib/utils.js';
+import { preventModalDismissOnSonner } from '#/helpers/preventModalDismissOnSonner.js';
+import { cn } from '#/lib/utils.js';
 
 type DrawerProps = React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Root> & {
     /**

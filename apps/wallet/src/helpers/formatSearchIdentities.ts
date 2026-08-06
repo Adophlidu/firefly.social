@@ -7,11 +7,11 @@ import { isValidAddress, isValidAddressEthereum, isValidAddressSolana, isZeroAdd
 import { compact, first, uniq } from 'lodash-es';
 import type { Address } from 'viem';
 
-import type { RecipientItemProps } from '@/components/SendTransactionModal/RecipientItem.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { resolveSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
-import { resolveSocialSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
-import type { Profile as FireflyProfile, SearchProfileListItem } from '@/providers/types/Firefly.js';
+import type { RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
+import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
+import type { Profile as FireflyProfile, SearchProfileListItem } from '#/providers/types/Firefly.js';
 
 function isAddressContained(item: SearchProfileListItem, networkType: NetworkType) {
     switch (networkType) {

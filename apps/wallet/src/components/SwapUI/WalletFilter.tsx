@@ -7,9 +7,9 @@ import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useConnections } from 'wagmi';
 
-import { walletConnectIcon } from '@/constants/reown.js';
-import { useAppKitSolanaWallets } from '@/hooks/useAppKitSolanaWallets.js';
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
+import { walletConnectIcon } from '#/constants/reown.js';
+import { useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
 
 export interface WalletItem {
     address: string;

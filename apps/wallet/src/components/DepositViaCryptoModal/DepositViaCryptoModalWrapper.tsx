@@ -5,15 +5,15 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import { type DepositChainOption, DepositViaCryptoModal } from '@/components/DepositViaCryptoModal/index.js';
-import type { RouteModalProps } from '@/configs/modalRoutes.js';
-import { InvalidPolymarketAccountError } from '@/constants/error.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import type { DepositAllSupportedTokenItem } from '@/providers/types/Firefly.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketDepositAddressQueryOptions } from '@/queries/firefly/getPolymarketDepositAddressQueryOptions.js';
-import { getPolymarketDepositAllSupportedTokensQueryOptions } from '@/queries/firefly/getPolymarketDepositAllSupportedTokensQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { type DepositChainOption, DepositViaCryptoModal } from '#/components/DepositViaCryptoModal/index.js';
+import type { RouteModalProps } from '#/configs/modalRoutes.js';
+import { InvalidPolymarketAccountError } from '#/constants/error.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import type { DepositAllSupportedTokenItem } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketDepositAddressQueryOptions } from '#/queries/firefly/getPolymarketDepositAddressQueryOptions.js';
+import { getPolymarketDepositAllSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketDepositAllSupportedTokensQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 const ETH_CHAIN_ID = 1;
 const TRON_CHAIN_INFO = getChainInfo('tron', undefined);

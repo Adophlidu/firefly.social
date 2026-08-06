@@ -10,7 +10,7 @@ import {
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
+import { toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 
 interface ActiveAssetData {
     availableToTrade?: [string, string];

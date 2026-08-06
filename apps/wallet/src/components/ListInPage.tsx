@@ -3,10 +3,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWindowSize } from 'react-use';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '@/components/NoResultsFallback.js';
-import { VirtualList, type VirtualListProps } from '@/components/VirtualList/VirtualList.js';
-import { VirtualListFooter } from '@/components/VirtualList/VirtualListFooter.js';
-import { cn } from '@/lib/utils.js';
+import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
+import { VirtualList, type VirtualListProps } from '#/components/VirtualList/VirtualList.js';
+import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
+import { cn } from '#/lib/utils.js';
 
 export interface ListInPageProps<T = unknown, C = unknown> {
     queryResult: UseSuspenseInfiniteQueryResult<T[]>;

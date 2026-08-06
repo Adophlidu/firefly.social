@@ -16,19 +16,19 @@ import {
     DialogOrDrawerClose,
     DialogOrDrawerContent,
     DialogOrDrawerTrigger,
-} from '@/components/DialogOrDrawer.js';
-import { Button } from '@/components/ui/button.js';
-import { formatPnlUSD } from '@/helpers/formatPnlUSD.js';
-import { computeClaimAmount } from '@/helpers/polymarketClaim.js';
-import { getPositionsQueryKeys, optimisticRemovePosition } from '@/helpers/polymarketPositionsCache.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useSignMessageWithPrivy } from '@/hooks/useSignMessageWithPrivy.js';
-import { cn } from '@/lib/utils.js';
-import type { PolymarketPosition } from '@/providers/types/Firefly.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { showEmbeddedWalletUIAtom } from '@/store/embeddedWallets.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
-import { store } from '@/store/index.js';
+} from '#/components/DialogOrDrawer.js';
+import { Button } from '#/components/ui/button.js';
+import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
+import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
+import { getPositionsQueryKeys, optimisticRemovePosition } from '#/helpers/polymarketPositionsCache.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useSignMessageWithPrivy } from '#/hooks/useSignMessageWithPrivy.js';
+import { cn } from '#/lib/utils.js';
+import type { PolymarketPosition } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
+import { store } from '#/store/index.js';
 
 const POLYMARKET_CLAIM_ORIGINAL_MESSAGE = 'polymarket claim proceed';
 

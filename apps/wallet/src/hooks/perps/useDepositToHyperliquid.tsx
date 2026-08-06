@@ -5,26 +5,26 @@ import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { useComeback } from '@/components/useComeback.js';
+import { useComeback } from '#/components/useComeback.js';
 import {
     ARBITRUM_CHAIN_ID,
     ARBITRUM_USDC_ADDRESS,
     HYPERLIQUID_CHAIN_ID,
     hyperliquidUsdcTokenFallback,
-} from '@/constants/hyperliquid.js';
-import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
-import { getUserFacingErrorMessage } from '@/helpers/getErrorMessage.js';
-import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
-import { publishPerpsMutation } from '@/helpers/perpsMutation.js';
-import { uploadSwapTx } from '@/helpers/swap/uploadSwapTx.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useDepositArbitrumUsdcToHyperliquid } from '@/hooks/perps/useDepositArbitrumUsdcToHyperliquid.js';
-import { useSwapExecuteCore } from '@/hooks/swap/useSwapExecuteCore.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
-import { showEmbeddedWalletUIAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
+} from '#/constants/hyperliquid.js';
+import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
+import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { uploadSwapTx } from '#/helpers/swap/uploadSwapTx.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useDepositArbitrumUsdcToHyperliquid } from '#/hooks/perps/useDepositArbitrumUsdcToHyperliquid.js';
+import { useSwapExecuteCore } from '#/hooks/swap/useSwapExecuteCore.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
+import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
 
 interface Options {
     depositToken?: SwapToken;

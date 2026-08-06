@@ -1,7 +1,7 @@
 import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { describe, expect, it } from 'vitest';
 
-import { buildPerpsModifyOrder } from '@/components/Perps/buildPerpsModifyOrder.js';
+import { buildPerpsModifyOrder } from '#/components/Perps/buildPerpsModifyOrder.js';
 
 const limitOrder = {
     coin: 'ETH',

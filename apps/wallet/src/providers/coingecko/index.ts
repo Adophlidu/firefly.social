@@ -26,8 +26,8 @@ import {
     zkSync,
 } from 'viem/chains';
 
-import { Fetch } from '@/lib/Fetch.js';
-import type { Price } from '@/providers/coingecko/types.js';
+import { Fetch } from '#/lib/Fetch.js';
+import type { Price } from '#/providers/coingecko/types.js';
 
 function getCoinGeckoConstantsSolana(chainId: number) {
     if (chainId !== solana.id) {

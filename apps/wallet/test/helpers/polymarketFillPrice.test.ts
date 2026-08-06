@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computePolymarketAvgFillPrice } from '@/helpers/polymarketFillPrice';
+import { computePolymarketAvgFillPrice } from '#/helpers/polymarketFillPrice';
 
 describe('computePolymarketAvgFillPrice', () => {
     it('returns the real fill price from the executed amounts', () => {

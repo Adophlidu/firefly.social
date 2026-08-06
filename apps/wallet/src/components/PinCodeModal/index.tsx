@@ -8,14 +8,14 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { ConfirmButton } from '@/components/PinCodeModal/ConfirmButton.js';
-import { ErrorMessage } from '@/components/PinCodeModal/ErrorMessage.js';
-import { PinCodeModalHeader } from '@/components/PinCodeModal/PinCodeModalHeader.js';
-import { StepDescription } from '@/components/PinCodeModal/StepDescription.js';
-import { StepForm } from '@/components/PinCodeModal/StepForm.js';
-import { getMobileDevice } from '@/helpers/getMobileDevice.js';
-import { cn } from '@/lib/utils.js';
+} from '#/components/DialogOrDrawer.js';
+import { ConfirmButton } from '#/components/PinCodeModal/ConfirmButton.js';
+import { ErrorMessage } from '#/components/PinCodeModal/ErrorMessage.js';
+import { PinCodeModalHeader } from '#/components/PinCodeModal/PinCodeModalHeader.js';
+import { StepDescription } from '#/components/PinCodeModal/StepDescription.js';
+import { StepForm } from '#/components/PinCodeModal/StepForm.js';
+import { getMobileDevice } from '#/helpers/getMobileDevice.js';
+import { cn } from '#/lib/utils.js';
 
 interface Props {
     hide?: boolean;

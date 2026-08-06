@@ -3,8 +3,8 @@ import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 
-import { PinCodeAction, PinCodeWorkflow } from '@/constants/pinCode.js';
-import { stepAtom, workflowAtom } from '@/store/pinCode.js';
+import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';
+import { stepAtom, workflowAtom } from '#/store/pinCode.js';
 
 export const NavigationBarTitle = memo(function NavigationBarTitle() {
     const workflow = useAtomValue(workflowAtom);

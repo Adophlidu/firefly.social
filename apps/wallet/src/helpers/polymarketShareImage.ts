@@ -9,8 +9,8 @@ import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { BigNumber } from 'bignumber.js';
 import { first } from 'lodash-es';
 
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import type { PolymarketPosition, WalletProfileInfoListResponse, WalletProfiles } from '@/providers/types/Firefly.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import type { PolymarketPosition, WalletProfileInfoListResponse, WalletProfiles } from '#/providers/types/Firefly.js';
 
 /**
  * FW-7810 — wallet-side builders for the Polymarket share image. The image is rendered by the host

@@ -4,9 +4,9 @@ import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router'
 import { useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 
-import { SwapNavigationBar } from '@/components/SwapUI/SwapNavigationBar.js';
-import { SwapPanel } from '@/components/SwapUI/SwapPanel.js';
-import { getDefaultSwapToken } from '@/providers/swap/defaultTokens.js';
+import { SwapNavigationBar } from '#/components/SwapUI/SwapNavigationBar.js';
+import { SwapPanel } from '#/components/SwapUI/SwapPanel.js';
+import { getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
 import {
     accessPathAtom,
     externalEvmAddressAtom,
@@ -17,7 +17,7 @@ import {
     setFromTokenAtom,
     setToTokenAtom,
     toChainIdAtom,
-} from '@/store/swap/swapState.js';
+} from '#/store/swap/swapState.js';
 
 interface SwapSearch {
     chain?: string;

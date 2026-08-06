@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { openPerpsMarketOnWeb, toPerpsMarketPath } from '@/components/Perps/openPerpsMarketOnWeb.js';
+import { openPerpsMarketOnWeb, toPerpsMarketPath } from '#/components/Perps/openPerpsMarketOnWeb.js';
 
 const { bridgeRequest } = vi.hoisted(() => ({ bridgeRequest: vi.fn() }));
 

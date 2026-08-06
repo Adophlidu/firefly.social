@@ -1,6 +1,6 @@
 import { InvalidResultError, retry } from '@dimensiondev/utils';
 
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export async function waitForPolymarketWithdraw(hash: string, isBridge: boolean, isDepositAddress: boolean) {
     return retry(

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { DepositQuickAmountBar } from '@/components/Deposit/DepositQuickAmountBar.js';
-import { Button } from '@/components/ui/button.js';
-import { cn } from '@/lib/utils.js';
+import { DepositQuickAmountBar } from '#/components/Deposit/DepositQuickAmountBar.js';
+import { Button } from '#/components/ui/button.js';
+import { cn } from '#/lib/utils.js';
 
 interface DepositFormFooterProps {
     receiveRow: ReactNode;

@@ -1,8 +1,8 @@
 import { i18n } from '@lingui/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
-import { messages as zhHansMessages } from '@/locales/zh-Hans/messages.js';
+import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
+import { messages as zhHansMessages } from '#/locales/zh-Hans/messages.js';
 
 describe('resolvePerpsOrderErrorMessage', () => {
     beforeEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }));

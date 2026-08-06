@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseInputAmount } from '@/helpers/swap/formatSwapAmount';
+import { parseInputAmount } from '#/helpers/swap/formatSwapAmount';
 
 describe('parseInputAmount', () => {
     it('returns empty string for empty input', () => {

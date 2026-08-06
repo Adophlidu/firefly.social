@@ -1,7 +1,7 @@
 import { type HTMLProps, memo } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { cn } from '@/lib/utils.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { cn } from '#/lib/utils.js';
 
 interface LoadingProps extends HTMLProps<HTMLDivElement> {
     minHeight?: number | string;

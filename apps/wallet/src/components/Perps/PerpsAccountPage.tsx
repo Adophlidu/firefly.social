@@ -29,36 +29,36 @@ import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { memo, useEffect, useMemo, useState } from 'react';
 
-import BackIcon from '@/assets/perps-profile/back.svg';
-import BatchActionIcon from '@/assets/perps-profile/batch-action.svg';
-import CoinArrowIcon from '@/assets/perps-profile/coin-arrow.svg';
-import DepositIcon from '@/assets/perps-profile/deposit.svg';
-import EditIcon from '@/assets/perps-profile/edit.svg';
-import HistoryIcon from '@/assets/perps-profile/history-clock.svg';
-import SwapIcon from '@/assets/perps-profile/swap.svg';
-import TrashIcon from '@/assets/perps-profile/trash.svg';
-import WithdrawIcon from '@/assets/perps-profile/withdraw.svg';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { computeUnifiedAccountRisk } from '@/components/Perps/computeUnifiedAccountRisk.js';
+import BackIcon from '#/assets/perps-profile/back.svg';
+import BatchActionIcon from '#/assets/perps-profile/batch-action.svg';
+import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
+import DepositIcon from '#/assets/perps-profile/deposit.svg';
+import EditIcon from '#/assets/perps-profile/edit.svg';
+import HistoryIcon from '#/assets/perps-profile/history-clock.svg';
+import SwapIcon from '#/assets/perps-profile/swap.svg';
+import TrashIcon from '#/assets/perps-profile/trash.svg';
+import WithdrawIcon from '#/assets/perps-profile/withdraw.svg';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
 import {
     formatPerpsFundingPaymentUsd,
     formatPerpsMarginUsd,
     formatPerpsPnlUsd,
     getPerpsFundingPaymentPresentation,
-} from '@/components/Perps/formatPerpsPresentation.js';
-import { getPerpsDexes } from '@/components/Perps/getPerpsDexes.js';
-import { isClosePositionOpenOrder } from '@/components/Perps/openOrderPresentation.js';
-import { openPerpsMarketOnWeb } from '@/components/Perps/openPerpsMarketOnWeb.js';
-import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '@/components/Perps/perpsAccountOrdering.js';
-import { perpsAggregatedFillsQueryKey } from '@/components/Perps/perpsAccountSubscriptions.js';
-import { getPerpsAccountTab, type PerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
-import { PerpsActionSheet } from '@/components/Perps/PerpsActionSheet.js';
-import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
-import { selectPerpsPositionTpslOrders } from '@/components/Perps/selectPerpsPositionTpslOrders.js';
-import { usePerpsAccountSubscriptions } from '@/components/Perps/usePerpsAccountSubscriptions.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
-import { cn } from '@/lib/utils.js';
+} from '#/components/Perps/formatPerpsPresentation.js';
+import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
+import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
+import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
+import { sortPerpsOrdersNewestFirst, sortPerpsPositionsNewestFirst } from '#/components/Perps/perpsAccountOrdering.js';
+import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
+import { getPerpsAccountTab, type PerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
+import { PerpsActionSheet } from '#/components/Perps/PerpsActionSheet.js';
+import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
+import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
+import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
+import { cn } from '#/lib/utils.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
 type Position = ClearinghouseStateResponse['assetPositions'][number]['position'];

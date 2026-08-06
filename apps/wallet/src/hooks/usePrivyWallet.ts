@@ -2,7 +2,7 @@ import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/u
 import { useAppKitAccount } from '@reown/appkit/react';
 import { useAtomValue } from 'jotai';
 
-import { evmWalletAddressAtom, solanaWalletAddressAtom } from '@/store/embeddedWallets.js';
+import { evmWalletAddressAtom, solanaWalletAddressAtom } from '#/store/embeddedWallets.js';
 
 export function usePrivyWallet() {
     const evmAddress = useAtomValue(evmWalletAddressAtom);

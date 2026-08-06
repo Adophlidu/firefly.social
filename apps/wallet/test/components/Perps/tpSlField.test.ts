@@ -5,7 +5,7 @@ import {
     resolveTpSlDisplays,
     resolveTpSlMethodToggle,
     type TpSlFieldContext,
-} from '@/components/Perps/useTpSlField.js';
+} from '#/components/Perps/useTpSlField.js';
 
 const context: TpSlFieldContext = {
     isTp: true,

@@ -29,34 +29,34 @@ import { useAsyncFn } from 'react-use';
 import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
 import {
     isOnlyAddress,
     isSocialRecipient,
     RecipientItem,
     type RecipientItemProps,
-} from '@/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath, useSendToken } from '@/components/SendTransactionModal/types.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { config } from '@/configs/wagmiClient.js';
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { formatPrice, renderShrankPrice } from '@/helpers/formatPrice.js';
-import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
-import { resolveEvmConnector, switchEvmConnectorChain } from '@/helpers/resolveEvmConnector.js';
-import { resolveSwapEvmSigningWallet } from '@/helpers/swap/resolveSwapSigningWallet.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useAutoHeightTextarea } from '@/hooks/useAutoHeightTextarea.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { cn } from '@/lib/utils.js';
-import { coinGeckoEndpoint } from '@/providers/coingecko/index.js';
-import { getDefaultGas } from '@/providers/ethereum/getDefaultGas.js';
-import { EthereumTransfer } from '@/providers/ethereum/Transfer.js';
-import { SolanaTransfer } from '@/providers/solana/Transfer.js';
-import type { Token, TransferProvider } from '@/providers/types/Transfer.js';
+} from '#/components/SendTransactionModal/RecipientItem.js';
+import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { config } from '#/configs/wagmiClient.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
+import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
+import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import { resolveSwapEvmSigningWallet } from '#/helpers/swap/resolveSwapSigningWallet.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useAutoHeightTextarea } from '#/hooks/useAutoHeightTextarea.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { cn } from '#/lib/utils.js';
+import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
+import { getDefaultGas } from '#/providers/ethereum/getDefaultGas.js';
+import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
+import { SolanaTransfer } from '#/providers/solana/Transfer.js';
+import type { Token, TransferProvider } from '#/providers/types/Transfer.js';
 
 export function FormView() {
     const { token } = useSendToken();

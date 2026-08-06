@@ -21,12 +21,12 @@ import {
 import bs58 from 'bs58';
 import { compact, first } from 'lodash-es';
 
-import { ProviderEventEmitter } from '@/connectors/ProviderEventEmitter.js';
-import { withPinCodeCheck } from '@/helpers/withPinCodeCheck.js';
-import { logger } from '@/lib/Logger.js';
-import { solanaWalletAddressAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
-import { getPrivyWalletApi } from '@/store/privyWalletApiAtom.js';
+import { ProviderEventEmitter } from '#/connectors/ProviderEventEmitter.js';
+import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
+import { logger } from '#/lib/Logger.js';
+import { solanaWalletAddressAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
+import { getPrivyWalletApi } from '#/store/privyWalletApiAtom.js';
 
 const PrivySolanaWalletName = 'Firefly Wallet' as WalletName<'Firefly Wallet'>;
 

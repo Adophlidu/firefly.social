@@ -2,8 +2,8 @@ import { BigNumber } from 'bignumber.js';
 import { useEffect, useRef } from 'react';
 import type { FieldValues, Path, PathValue, UseFormReturn } from 'react-hook-form';
 
-import { getLimitPriceCentsInputConfig } from '@/helpers/getLimitPriceCentsInputConfig.js';
-import { normalizeBetInput } from '@/helpers/normalizeBetInput.js';
+import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
+import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
 
 /**
  * react-hook-form defaultValues only apply on first mount.

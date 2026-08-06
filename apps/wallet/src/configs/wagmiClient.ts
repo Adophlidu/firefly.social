@@ -33,7 +33,7 @@ import {
     zora,
 } from 'viem/chains';
 
-import { createPrivyWalletConnector } from '@/connectors/createPrivyWalletConnector.js';
+import { createPrivyWalletConnector } from '#/connectors/createPrivyWalletConnector.js';
 
 const storage = createStorage({
     key: 'firefly-wallet',

@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
 
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { SecuritySettings } from '@/components/Security/index.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { SecuritySettings } from '#/components/Security/index.js';
 
 export const Route = createFileRoute('/security/')({
     component: SecuritySettingsPage,

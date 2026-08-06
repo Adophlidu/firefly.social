@@ -10,16 +10,16 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { SwapSettings } from '@/components/SwapUI/SwapSettings.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { formatGasEstimate, formatRate, formatTokenAmount } from '@/helpers/swap/formatSwapAmount.js';
-import { useEffectiveSwapWalletAddress } from '@/hooks/swap/useEffectiveSwapWalletAddress.js';
-import { useResolvedSwapTokens } from '@/hooks/swap/useResolvedSwapTokens.js';
-import { useSwapQuote } from '@/hooks/swap/useSwapQuote.js';
-import { getSlippagePercent, slippageAtom } from '@/store/swap/swapSettings.js';
-import { fromAmountAtom } from '@/store/swap/swapState.js';
+} from '#/components/DialogOrDrawer.js';
+import { SwapSettings } from '#/components/SwapUI/SwapSettings.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { formatGasEstimate, formatRate, formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
+import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
+import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
+import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
+import { getSlippagePercent, slippageAtom } from '#/store/swap/swapSettings.js';
+import { fromAmountAtom } from '#/store/swap/swapState.js';
 
 export interface SwapReviewProps {
     open: boolean;

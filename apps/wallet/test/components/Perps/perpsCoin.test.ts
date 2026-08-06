@@ -1,7 +1,7 @@
 import { resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { describe, expect, it } from 'vitest';
 
-import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
+import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 
 describe('perps coin presentation', () => {
     it('keeps the DEX prefix in raw names and hides it in display names', () => {

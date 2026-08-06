@@ -1,7 +1,7 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { MutationCache, QueryCache, QueryClient, type QueryClientConfig } from '@tanstack/react-query';
 
-import { InsufficientGasError, InvalidPolymarketAccountError } from '@/constants/error.js';
+import { InsufficientGasError, InvalidPolymarketAccountError } from '#/constants/error.js';
 
 function shouldReportError(error: unknown): boolean {
     if (error instanceof DOMException && error.name === 'AbortError') return false;

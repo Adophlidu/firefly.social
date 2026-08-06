@@ -2,9 +2,9 @@ import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { useQuery } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { fireflySessionTokenAtom } from '@/store/fireflySession.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { fireflySessionTokenAtom } from '#/store/fireflySession.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 interface Options {
     walletAddress?: string | null;

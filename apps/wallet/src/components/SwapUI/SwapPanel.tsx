@@ -9,19 +9,19 @@ import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { compact, uniq } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 
-import { SwapActionButton } from '@/components/SwapUI/SwapActionButton.js';
-import { SwapReview } from '@/components/SwapUI/SwapReview.js';
-import { TokenInput } from '@/components/SwapUI/TokenInput.js';
-import { formatRate } from '@/helpers/swap/formatSwapAmount.js';
-import { useEffectiveSwapWalletAddress } from '@/hooks/swap/useEffectiveSwapWalletAddress.js';
-import { useNativeTokenGasReserve } from '@/hooks/swap/useNativeTokenGasReserve.js';
-import { useResolvedSwapTokens } from '@/hooks/swap/useResolvedSwapTokens.js';
-import { useSwapExecute } from '@/hooks/swap/useSwapExecute.js';
-import { useSwapQuote } from '@/hooks/swap/useSwapQuote.js';
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { skipReviewAtom } from '@/store/swap/swapSettings.js';
-import { fromAmountAtom, swapTokensAtom } from '@/store/swap/swapState.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+import { SwapActionButton } from '#/components/SwapUI/SwapActionButton.js';
+import { SwapReview } from '#/components/SwapUI/SwapReview.js';
+import { TokenInput } from '#/components/SwapUI/TokenInput.js';
+import { formatRate } from '#/helpers/swap/formatSwapAmount.js';
+import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
+import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
+import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
+import { useSwapExecute } from '#/hooks/swap/useSwapExecute.js';
+import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { skipReviewAtom } from '#/store/swap/swapSettings.js';
+import { fromAmountAtom, swapTokensAtom } from '#/store/swap/swapState.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 export interface SwapPanelProps {
     className?: string;

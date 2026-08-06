@@ -1,8 +1,8 @@
 import { atom } from 'jotai';
 import { atomWithStorage, createJSONStorage } from 'jotai/utils';
 
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { accessPathAtom } from '@/store/swap/swapState.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { accessPathAtom } from '#/store/swap/swapState.js';
 
 // Slippage type: 'auto' or a specific percentage number
 export type SlippageValue = 'auto' | number;

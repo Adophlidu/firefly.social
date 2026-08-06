@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolvePerpsPriceInput } from '@/components/Perps/resolvePerpsPriceInput.js';
+import { resolvePerpsPriceInput } from '#/components/Perps/resolvePerpsPriceInput.js';
 
 describe('Perpetuals price input', () => {
     it('enforces the ETH five-significant-figure tick size', () => {

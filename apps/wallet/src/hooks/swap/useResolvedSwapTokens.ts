@@ -2,10 +2,10 @@ import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { useAtomValue } from 'jotai';
 import { useMemo } from 'react';
 
-import { useSwapTokenDetail } from '@/hooks/swap/useSwapTokenDetail.js';
-import { type DefaultSwapTokenPair, getDefaultSwapToken } from '@/providers/swap/defaultTokens.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import { fromAddressAtom, fromChainIdAtom, toAddressAtom, toChainIdAtom } from '@/store/swap/swapState.js';
+import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
+import { type DefaultSwapTokenPair, getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { fromAddressAtom, fromChainIdAtom, toAddressAtom, toChainIdAtom } from '#/store/swap/swapState.js';
 
 // Create a minimal SwapToken from default config when API tokens aren't available yet
 function createFallbackToken(defaults: DefaultSwapTokenPair, side: 'first' | 'second'): SwapToken {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { TronDepositTransaction, TronDepositTransactionStatus } from '@/providers/types/Firefly.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import type { TronDepositTransaction, TronDepositTransactionStatus } from '#/providers/types/Firefly.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export interface TronDepositStatusState {
     isPolling: boolean;

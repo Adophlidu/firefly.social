@@ -2,7 +2,7 @@ import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import React, { type ReactNode } from 'react';
 
-import { InvalidPolymarketAccountError } from '@/constants/error.js';
+import { InvalidPolymarketAccountError } from '#/constants/error.js';
 
 interface ErrorBoundaryProps {
     children: ReactNode;

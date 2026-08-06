@@ -23,32 +23,32 @@ import { type Address, formatUnits, type Hash, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConfig } from 'wagmi';
 
-import { BetEmptyState } from '@/components/Bet/BetEmptyState.js';
-import { PositionShareSheet } from '@/components/Bet/PositionShare.js';
-import { PositionShareEntrance } from '@/components/Bet/PositionShareEntrance.js';
+import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
+import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
+import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerClose,
     DialogOrDrawerContent,
     DialogOrDrawerTitle,
     DialogOrDrawerTrigger,
-} from '@/components/DialogOrDrawer.js';
-import { Image } from '@/components/Image.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { Button } from '@/components/ui/button.js';
-import { formatDate } from '@/helpers/formatDate.js';
-import { formatPercentRate } from '@/helpers/formatPercentRate.js';
-import { formatPnlUSD } from '@/helpers/formatPnlUSD.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { useLocale } from '@/helpers/getCookies.js';
-import { computeClaimAmount } from '@/helpers/polymarketClaim.js';
-import { getPositionsQueryKeys } from '@/helpers/polymarketPositionsCache.js';
-import { getPositionShareImagePayload } from '@/helpers/polymarketShareImage.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { useLongPress } from '@/hooks/useLongPress.js';
-import { usePolymarketShareIdentity } from '@/hooks/usePolymarketShareIdentity.js';
-import { useSignMessageWithPrivy } from '@/hooks/useSignMessageWithPrivy.js';
-import { cn } from '@/lib/utils.js';
+} from '#/components/DialogOrDrawer.js';
+import { Image } from '#/components/Image.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { Button } from '#/components/ui/button.js';
+import { formatDate } from '#/helpers/formatDate.js';
+import { formatPercentRate } from '#/helpers/formatPercentRate.js';
+import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { useLocale } from '#/helpers/getCookies.js';
+import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
+import { getPositionsQueryKeys } from '#/helpers/polymarketPositionsCache.js';
+import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { useLongPress } from '#/hooks/useLongPress.js';
+import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
+import { useSignMessageWithPrivy } from '#/hooks/useSignMessageWithPrivy.js';
+import { cn } from '#/lib/utils.js';
 import {
     mapPolymarketV2ToLegacy,
     type PolymarketActivityItem,
@@ -57,11 +57,11 @@ import {
     type PolymarketPosition,
     type PolymarketRewardType,
     type PolymarketV2PositionSortBy,
-} from '@/providers/types/Firefly.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { showEmbeddedWalletUIAtom } from '@/store/embeddedWallets.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
-import { store } from '@/store/index.js';
+} from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { showEmbeddedWalletUIAtom } from '#/store/embeddedWallets.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
+import { store } from '#/store/index.js';
 
 const PAGE_SIZE = 20;
 

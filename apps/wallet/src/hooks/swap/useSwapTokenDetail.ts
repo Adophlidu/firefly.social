@@ -2,7 +2,7 @@ import { isSameSolanaChainId } from '@dimensiondev/web3/chains';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { useQuery } from '@tanstack/react-query';
 
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 interface Options {
     address?: string;

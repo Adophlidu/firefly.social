@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseValue } from '@/components/Bet/CurrencyAmount.js';
+import { parseValue } from '#/components/Bet/CurrencyAmount.js';
 
 describe('parseValue', () => {
     it('parses "<$0.01"', () => {

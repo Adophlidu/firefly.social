@@ -2,9 +2,9 @@ import type { PerpsModifyOrderIntent } from '@dimensiondev/iframe-bridge';
 import { createPerpsClient, type PerpsWalletClient, resolveCoinStatic } from '@dimensiondev/perps-core';
 import type { Address } from 'viem';
 
-import { buildPerpsModifyOrder } from '@/components/Perps/buildPerpsModifyOrder.js';
-import { toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
+import { buildPerpsModifyOrder } from '#/components/Perps/buildPerpsModifyOrder.js';
+import { toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 
 interface ExecutePerpsModifyOrderOptions {
     intent: PerpsModifyOrderIntent;

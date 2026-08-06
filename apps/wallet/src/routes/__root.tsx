@@ -1,4 +1,4 @@
-import '@/globals.css';
+import '#/globals.css';
 
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
 import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts, useLocation } from '@tanstack/react-router';
@@ -8,21 +8,21 @@ import { NuqsAdapter } from 'nuqs/adapters/react';
 import type { ReactNode } from 'react';
 import { z } from 'zod';
 
-import { ClientProviders } from '@/components/ClientProviders.js';
-import { ErrorBoundary } from '@/components/ErrorBoundary.js';
-import { GlobalError } from '@/components/GlobalError.js';
-import { LinguiClientProvider } from '@/components/LinguiClientProvider.js';
-import { LoginRequired } from '@/components/LoginRequired.js';
-import { ModalRouteLayer } from '@/components/ModalRouteLayer.js';
-import { PerpsProvider } from '@/components/Perps/PerpsProvider.js';
-import { PrivyReadyRequired } from '@/components/PrivyReadyRequired.js';
-import { RouteChangedHandler } from '@/components/RouteChangedHandler.js';
-import { Toaster } from '@/components/ui/sonner.js';
-import { TooltipProvider } from '@/components/ui/tooltip.js';
-import { ModalType } from '@/configs/modalRoutes.js';
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
-import { cn } from '@/lib/utils.js';
-import { Modals } from '@/modals/index.js';
+import { ClientProviders } from '#/components/ClientProviders.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary.js';
+import { GlobalError } from '#/components/GlobalError.js';
+import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
+import { LoginRequired } from '#/components/LoginRequired.js';
+import { ModalRouteLayer } from '#/components/ModalRouteLayer.js';
+import { PerpsProvider } from '#/components/Perps/PerpsProvider.js';
+import { PrivyReadyRequired } from '#/components/PrivyReadyRequired.js';
+import { RouteChangedHandler } from '#/components/RouteChangedHandler.js';
+import { Toaster } from '#/components/ui/sonner.js';
+import { TooltipProvider } from '#/components/ui/tooltip.js';
+import { ModalType } from '#/configs/modalRoutes.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { cn } from '#/lib/utils.js';
+import { Modals } from '#/modals/index.js';
 
 const rootSearchSchema = z.object({
     modal: z.nativeEnum(ModalType).optional(),

@@ -18,14 +18,14 @@ import { useNavigate } from '@tanstack/react-router';
 import { memo, type PropsWithChildren, useCallback, useEffect, useRef } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
 
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { getPerpsAccountModeRequirement } from '@/components/Perps/perpsAccountMode.js';
-import { PerpsFundingGuide } from '@/components/Perps/PerpsFundingGuide.js';
-import { Button } from '@/components/ui/button.js';
-import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useEmbeddedEvmWalletContext } from '@/hooks/useCachedWalletAddresses.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { getPerpsAccountModeRequirement } from '#/components/Perps/perpsAccountMode.js';
+import { PerpsFundingGuide } from '#/components/Perps/PerpsFundingGuide.js';
+import { Button } from '#/components/ui/button.js';
+import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 
 const USDC_TOKEN_INDEX = 0;
 const DEFAULT_ACCOUNT_REFETCH_INTERVAL = 3000;

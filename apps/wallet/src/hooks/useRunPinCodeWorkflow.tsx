@@ -4,10 +4,10 @@ import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
-import { FireflyApiError } from '@/constants/error.js';
-import { PinCodeAction, PinCodeWorkflow, PinCodeWorkflowSteps } from '@/constants/pinCode.js';
-import { logger } from '@/lib/Logger.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { FireflyApiError } from '#/constants/error.js';
+import { PinCodeAction, PinCodeWorkflow, PinCodeWorkflowSteps } from '#/constants/pinCode.js';
+import { logger } from '#/lib/Logger.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 import {
     emailAtom,
     isBusyAtom,
@@ -16,7 +16,7 @@ import {
     stepErrorRecordAtom,
     stepValueRecordAtom,
     workflowAtom,
-} from '@/store/pinCode.js';
+} from '#/store/pinCode.js';
 
 function getErrorMessage(workflow: PinCodeWorkflow, error: unknown) {
     if (error instanceof FireflyApiError && error.message) return error.message;

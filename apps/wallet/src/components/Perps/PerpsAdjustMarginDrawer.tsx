@@ -11,12 +11,12 @@ import {
     type AdjustMarginMode,
     getAdjustMarginInputState,
     MIN_ISOLATED_MARGIN_ADJUST_USD,
-} from '@/components/Perps/adjustMarginInput.js';
-import { formatPerpsPriceUsd } from '@/components/Perps/formatPerpsPresentation.js';
-import { toPerpsCoinDisplayName } from '@/components/Perps/perpsCoin.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer.js';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.js';
+} from '#/components/Perps/adjustMarginInput.js';
+import { formatPerpsPriceUsd } from '#/components/Perps/formatPerpsPresentation.js';
+import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { Drawer, DrawerContent, DrawerTitle } from '#/components/ui/drawer.js';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select.js';
 
 interface Props {
     coin: string;

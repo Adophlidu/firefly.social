@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import {
     FireflyWalletChainSelector,
     type FireflyWalletChainSelectorProps,
-} from '@/components/FireflyWallet/FireflyWalletChainSelector.js';
+} from '#/components/FireflyWallet/FireflyWalletChainSelector.js';
 
 export function FireflyWalletChainSelectorWithNetworkType({
     ...props

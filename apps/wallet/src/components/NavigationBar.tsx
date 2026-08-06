@@ -1,9 +1,9 @@
 import ComebackIcon from '@dimensiondev/assets/comeback2.svg';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { Button } from '@/components/ui/button.js';
-import { useComeback } from '@/components/useComeback.js';
-import { cn } from '@/lib/utils.js';
+import { Button } from '#/components/ui/button.js';
+import { useComeback } from '#/components/useComeback.js';
+import { cn } from '#/lib/utils.js';
 
 export function NavigationBar({
     children,

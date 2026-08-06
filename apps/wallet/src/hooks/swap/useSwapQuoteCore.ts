@@ -2,10 +2,10 @@ import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { useDebouncedValue } from '@/hooks/useDebouncedValue.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import { getSlippagePercent, type SlippageValue } from '@/store/swap/swapSettings.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+import { useDebouncedValue } from '#/hooks/useDebouncedValue.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { getSlippagePercent, type SlippageValue } from '#/store/swap/swapSettings.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 interface UseSwapExecuteCoreParams {
     enabled?: boolean;

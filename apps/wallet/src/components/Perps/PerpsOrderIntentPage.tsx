@@ -30,26 +30,26 @@ import { useConnectors, useWalletClient } from 'wagmi';
 import {
     getPerpsLeveragePositionLimit,
     type PerpsMarginTier,
-} from '@/components/Perps/getPerpsLeveragePositionLimit.js';
-import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '@/components/Perps/orderLiquidationPrice.js';
-import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
-import { resolvePerpsOrderErrorMessage } from '@/components/Perps/resolvePerpsOrderErrorMessage.js';
-import { resolvePerpsOrderOutcome } from '@/components/Perps/resolvePerpsOrderOutcome.js';
-import { resolvePerpsPriceInput } from '@/components/Perps/resolvePerpsPriceInput.js';
-import { usePerpsAccountValueStream } from '@/components/Perps/usePerpsAccountValueStream.js';
-import { usePerpsMarketData } from '@/components/Perps/usePerpsMarketData.js';
-import { usePerpsOrderIntentState } from '@/components/Perps/usePerpsOrderIntentState.js';
-import { useTpSlField } from '@/components/Perps/useTpSlField.js';
-import { Drawer, DrawerContent } from '@/components/ui/drawer.js';
-import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
-import { normalizeDecimalInput } from '@/helpers/normalizeDecimalInput.js';
-import { subscribeToPerpsFavoriteChanges } from '@/helpers/perpsFavoriteSync.js';
-import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '@/helpers/perpsMutation.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
-import { useIsPerpsBlocked } from '@/hooks/useGeoblock.js';
-import { cn } from '@/lib/utils.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+} from '#/components/Perps/getPerpsLeveragePositionLimit.js';
+import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
+import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
+import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
+import { resolvePerpsOrderOutcome } from '#/components/Perps/resolvePerpsOrderOutcome.js';
+import { resolvePerpsPriceInput } from '#/components/Perps/resolvePerpsPriceInput.js';
+import { usePerpsAccountValueStream } from '#/components/Perps/usePerpsAccountValueStream.js';
+import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
+import { usePerpsOrderIntentState } from '#/components/Perps/usePerpsOrderIntentState.js';
+import { useTpSlField } from '#/components/Perps/useTpSlField.js';
+import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
+import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
+import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
+import { subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
+import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '#/helpers/perpsMutation.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
+import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
+import { cn } from '#/lib/utils.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 interface Props {
     coin: string;

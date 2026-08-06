@@ -3,11 +3,11 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
 import type { Address, Hex } from 'viem';
 
-import { EmailCodeLimitExceededError, InvalidPolymarketAccountError } from '@/constants/error.js';
-import { resolveFireflyResponseData } from '@/helpers/resolveFireflyResponseData.js';
-import { resolveSourceInUrlForApi } from '@/helpers/resolveSourceInUrl.js';
-import { Fetch } from '@/lib/Fetch.js';
-import { resolveRelatedProfileParams } from '@/providers/firefly/resolveRelatedProfileParams.js';
+import { EmailCodeLimitExceededError, InvalidPolymarketAccountError } from '#/constants/error.js';
+import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
+import { Fetch } from '#/lib/Fetch.js';
+import { resolveRelatedProfileParams } from '#/providers/firefly/resolveRelatedProfileParams.js';
 import {
     type CancelPolymarketOrderResponse,
     type CreatePolymarketLimitOrderBody,
@@ -50,8 +50,8 @@ import {
     type WalletProfileResponse,
     type WalletProfiles,
     type WithdrawSupportedTokensResponse,
-} from '@/providers/types/Firefly.js';
-import type { FreeGasRequestBody, FreeGasResponse } from '@/providers/types/FreeGas.js';
+} from '#/providers/types/Firefly.js';
+import type { FreeGasRequestBody, FreeGasResponse } from '#/providers/types/FreeGas.js';
 
 function resolvePolymarketLocale(locale?: Locale, rewrites?: Partial<Record<Locale, string>>) {
     if (!locale) return;

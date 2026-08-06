@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '@/components/ClickableButton.js';
-import { cn } from '@/lib/utils.js';
+import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
+import { cn } from '#/lib/utils.js';
 
 export interface ActionButtonProps extends ClickableButtonProps {
     variant?: 'primary' | 'secondary' | 'danger';

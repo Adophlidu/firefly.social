@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computePerpsDepositExecutionFee } from '@/helpers/perpsDepositExecutionFee.js';
+import { computePerpsDepositExecutionFee } from '#/helpers/perpsDepositExecutionFee.js';
 
 describe(computePerpsDepositExecutionFee, () => {
     it('returns the difference between the input and estimated received amounts', () => {

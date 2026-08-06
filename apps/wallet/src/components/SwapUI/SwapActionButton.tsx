@@ -4,14 +4,14 @@ import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo, type ReactNode, useMemo } from 'react';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip.js';
-import { useNativeTokenGasReserve } from '@/hooks/swap/useNativeTokenGasReserve.js';
-import { useResolvedSwapTokens } from '@/hooks/swap/useResolvedSwapTokens.js';
-import { useSwapQuote } from '@/hooks/swap/useSwapQuote.js';
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useIsSwapBlocked } from '@/hooks/useGeoblock.js';
-import { fromAmountAtom, isCrossChainAtom } from '@/store/swap/swapState.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
+import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
+import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
+import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useIsSwapBlocked } from '#/hooks/useGeoblock.js';
+import { fromAmountAtom, isCrossChainAtom } from '#/store/swap/swapState.js';
 
 export interface SwapActionButtonProps {
     onClick: () => void;

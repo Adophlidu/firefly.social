@@ -2,9 +2,9 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 
-import { BetError } from '@/components/Bet/BetError.js';
-import { SettleResolvedMarketsSection } from '@/components/Bet/SettleResolvedMarketsSection.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { BetError } from '#/components/Bet/BetError.js';
+import { SettleResolvedMarketsSection } from '#/components/Bet/SettleResolvedMarketsSection.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 
 function SkeletonLine({ className }: { className: string }) {
     return <div className={`animate-pulse rounded bg-lightBg ${className}`} />;
@@ -49,7 +49,7 @@ function PositionsSkeleton() {
     );
 }
 
-const Positions = lazy(() => import('@/components/Bet/Positions.js').then((m) => ({ default: m.Positions })));
+const Positions = lazy(() => import('#/components/Bet/Positions.js').then((m) => ({ default: m.Positions })));
 
 export const Route = createFileRoute('/bet/_home/')({
     component: BetHomePage,

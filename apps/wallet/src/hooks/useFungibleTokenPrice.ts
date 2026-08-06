@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { type ChainContextOverrides, useChainContext } from '@/hooks/useChainContext.js';
-import { coinGeckoEndpoint } from '@/providers/coingecko/index.js';
+import { type ChainContextOverrides, useChainContext } from '#/hooks/useChainContext.js';
+import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 
 export function useFungibleTokenPrice(address?: string, override?: ChainContextOverrides) {
     const { chainId } = useChainContext(override);

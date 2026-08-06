@@ -3,8 +3,8 @@ import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect } from 'react';
 import { z } from 'zod';
 
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 
 function SkeletonLine({ className }: { className: string }) {
     return <div className={`animate-pulse rounded bg-lightBg ${className}`} />;
@@ -41,7 +41,7 @@ function HistorySkeleton() {
     );
 }
 
-const History = lazy(() => import('@/components/Bet/History.js').then((m) => ({ default: m.History })));
+const History = lazy(() => import('#/components/Bet/History.js').then((m) => ({ default: m.History })));
 
 const historySearchSchema = z
     .object({

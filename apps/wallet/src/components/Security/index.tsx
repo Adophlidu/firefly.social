@@ -4,19 +4,19 @@ import { useQuery } from '@tanstack/react-query';
 import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { Confirm } from '@/components/ConfirmModal.js';
-import { Loading } from '@/components/Loading.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { Switch } from '@/components/ui/switch.js';
-import { queryClient } from '@/configs/queryClient.js';
-import { PinCodeWorkflow } from '@/constants/pinCode.js';
-import { desensitizeEmail } from '@/helpers/desensitizeEmail.js';
-import { runPinCodeWorkflow } from '@/helpers/runPinCodeWorkflow.js';
-import { useIsLoginFirefly } from '@/hooks/useIsLogin.js';
-import { logger } from '@/lib/Logger.js';
-import { getSecuritySettingsQuery } from '@/queries/firefly/getSecuritySettingsQuery.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { Confirm } from '#/components/ConfirmModal.js';
+import { Loading } from '#/components/Loading.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { Switch } from '#/components/ui/switch.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { PinCodeWorkflow } from '#/constants/pinCode.js';
+import { desensitizeEmail } from '#/helpers/desensitizeEmail.js';
+import { runPinCodeWorkflow } from '#/helpers/runPinCodeWorkflow.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLogin.js';
+import { logger } from '#/lib/Logger.js';
+import { getSecuritySettingsQuery } from '#/queries/firefly/getSecuritySettingsQuery.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function SecuritySettings() {
     const isLogin = useIsLoginFirefly();

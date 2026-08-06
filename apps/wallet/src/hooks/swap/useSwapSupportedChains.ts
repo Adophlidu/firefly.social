@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import type { SupportedChain } from '@/providers/swap/types.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+import type { SupportedChain } from '#/providers/swap/types.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 /**
  * Shared hook for fetching swap-supported chains from the backend API.

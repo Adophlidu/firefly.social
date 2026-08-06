@@ -3,8 +3,8 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 import { atom } from 'jotai';
 
-import { logger } from '@/lib/Logger.js';
-import { store } from '@/store/index.js';
+import { logger } from '#/lib/Logger.js';
+import { store } from '#/store/index.js';
 
 /**
  * Single client that maintains the freshest Firefly access token — JWT v3

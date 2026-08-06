@@ -6,10 +6,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
-import { NavigationBar, NavigationBarRight } from '@/components/NavigationBar.js';
-import { ModalType } from '@/configs/modalRoutes.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketSettingQueryOptions } from '@/queries/firefly/getPolymarketSettingQueryOptions.js';
+import { NavigationBar, NavigationBarRight } from '#/components/NavigationBar.js';
+import { ModalType } from '#/configs/modalRoutes.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketSettingQueryOptions } from '#/queries/firefly/getPolymarketSettingQueryOptions.js';
 
 interface Props {
     hideActions?: boolean;

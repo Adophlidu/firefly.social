@@ -8,16 +8,16 @@ import { type Address, encodeFunctionData, erc20Abi, type Hash, parseUnits } fro
 import { useConfig } from 'wagmi';
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions';
 
-import { queryClient } from '@/configs/queryClient.js';
-import { InsufficientGasError } from '@/constants/error.js';
-import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
-import { resolveEvmConnector, switchEvmConnectorChain } from '@/helpers/resolveEvmConnector.js';
-import { toastLoading } from '@/helpers/toastLoading.js';
-import { useEmbeddedEvmWalletContext } from '@/hooks/useCachedWalletAddresses.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { queryClient } from '#/configs/queryClient.js';
+import { InsufficientGasError } from '#/constants/error.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import { toastLoading } from '#/helpers/toastLoading.js';
+import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 interface Options {
     depositToken?: SwapToken;

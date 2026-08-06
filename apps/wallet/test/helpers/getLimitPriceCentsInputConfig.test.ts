@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getLimitPriceCentsInputConfig } from '@/helpers/getLimitPriceCentsInputConfig';
+import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig';
 
 describe('getLimitPriceCentsInputConfig', () => {
     it('defaults to tick 0.01 (no decimals in cents input)', () => {

@@ -18,9 +18,9 @@ import {
     getAssociatedTokenAddress,
 } from '@solana/spl-token';
 
-import { signAndBroadcastSolanaTransaction } from '@/helpers/signAndBroadcastSolanaTransaction.js';
-import { getNativeTokenBalance, getTokenBalance } from '@/providers/solana/getTokenBalance.js';
-import type { Token, TransactionOptions, TransferProvider } from '@/providers/types/Transfer.js';
+import { signAndBroadcastSolanaTransaction } from '#/helpers/signAndBroadcastSolanaTransaction.js';
+import { getNativeTokenBalance, getTokenBalance } from '#/providers/solana/getTokenBalance.js';
+import type { Token, TransactionOptions, TransferProvider } from '#/providers/types/Transfer.js';
 
 const defaultFee = 0.00001 * web3.LAMPORTS_PER_SOL * 1.3; // 0.000008 SOL with a buffer
 

@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, useLocation } from '@tanstack/react-router';
 
-import { PerpsAccountModeGuard } from '@/components/Perps/PerpsAccountModeGuard.js';
+import { PerpsAccountModeGuard } from '#/components/Perps/PerpsAccountModeGuard.js';
 
 export const Route = createFileRoute('/perps')({
     component: PerpsLayout,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computeUnifiedAccountRisk } from '@/components/Perps/computeUnifiedAccountRisk.js';
+import { computeUnifiedAccountRisk } from '#/components/Perps/computeUnifiedAccountRisk.js';
 
 describe('computeUnifiedAccountRisk', () => {
     it('aggregates maintenance margin across DEXes and takes the highest collateral ratio', () => {

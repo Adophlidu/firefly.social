@@ -5,20 +5,20 @@ import dayjs from 'dayjs';
 import { FileTextIcon } from 'lucide-react';
 import { Fragment, type KeyboardEvent } from 'react';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
 import {
     buildTransactionPresentation,
     TransactionCategoryLabel,
     type TransactionPresentation,
-} from '@/components/TransactionPresentation.js';
-import { formatDate } from '@/helpers/formatDate.js';
-import { useLocale } from '@/helpers/getCookies.js';
-import { groupAndSortByDate } from '@/helpers/sortAndGroupByDate.js';
-import { cn } from '@/lib/utils.js';
-import { type TransactionHistoryItem, TransactionState } from '@/providers/types/Firefly.js';
-import { getTransactionHistory } from '@/queries/firefly/getTransactionHistory.js';
+} from '#/components/TransactionPresentation.js';
+import { formatDate } from '#/helpers/formatDate.js';
+import { useLocale } from '#/helpers/getCookies.js';
+import { groupAndSortByDate } from '#/helpers/sortAndGroupByDate.js';
+import { cn } from '#/lib/utils.js';
+import { type TransactionHistoryItem, TransactionState } from '#/providers/types/Firefly.js';
+import { getTransactionHistory } from '#/queries/firefly/getTransactionHistory.js';
 
 interface Props {
     chains: number[];

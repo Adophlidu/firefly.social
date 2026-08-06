@@ -1,6 +1,6 @@
 import { SOLANA_RPC_URL } from '@dimensiondev/constants/static';
 
-import { JsonRPC } from '@/lib/JsonRpc.js';
+import { JsonRPC } from '#/lib/JsonRpc.js';
 
 export interface SolanaRPCInterface {
     getBalance: (address: string) => Promise<{ value: number }>;

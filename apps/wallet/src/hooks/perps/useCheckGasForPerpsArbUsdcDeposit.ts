@@ -10,9 +10,9 @@ import {
     ARBITRUM_USDC_ADDRESS,
     ARBITRUM_USDC_DECIMALS,
     HYPERLIQUID_DEPOSIT_ADDRESS,
-} from '@/constants/hyperliquid.js';
-import { checkFreeGasEligibility } from '@/helpers/freeGas/checkFreeGasEligibility.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
+} from '#/constants/hyperliquid.js';
+import { checkFreeGasEligibility } from '#/helpers/freeGas/checkFreeGasEligibility.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 interface Params {
     amount: string;

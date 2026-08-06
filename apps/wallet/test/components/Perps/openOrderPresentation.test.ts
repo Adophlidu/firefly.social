@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isClosePositionOpenOrder } from '@/components/Perps/openOrderPresentation.js';
+import { isClosePositionOpenOrder } from '#/components/Perps/openOrderPresentation.js';
 
 describe('isClosePositionOpenOrder', () => {
     it('recognizes the zero-size sentinel for a full-position TP/SL order', () => {

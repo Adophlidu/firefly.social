@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { fallbackShareIdentity, type PolymarketShareIdentity } from '@/helpers/polymarketShareImage.js';
-import { getPolymarketShareIdentityQueryOptions } from '@/queries/firefly/getPolymarketShareIdentityQueryOptions.js';
+import { fallbackShareIdentity, type PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js';
+import { getPolymarketShareIdentityQueryOptions } from '#/queries/firefly/getPolymarketShareIdentityQueryOptions.js';
 
 /**
  * Resolves the holder identity (Polymarket pseudonym + avatar) for a position/winnings share image.

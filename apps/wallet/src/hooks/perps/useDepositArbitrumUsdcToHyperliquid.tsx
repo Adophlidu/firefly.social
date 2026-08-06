@@ -8,20 +8,20 @@ import { type Address, encodeFunctionData, erc20Abi, parseUnits } from 'viem';
 import { useConfig } from 'wagmi';
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions';
 
-import { InsufficientGasError } from '@/constants/error.js';
+import { InsufficientGasError } from '#/constants/error.js';
 import {
     ARBITRUM_CHAIN_ID,
     ARBITRUM_USDC_ADDRESS,
     ARBITRUM_USDC_DECIMALS,
     HYPERLIQUID_DEPOSIT_ADDRESS,
-} from '@/constants/hyperliquid.js';
-import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
-import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
-import { resolveEvmConnector, switchEvmConnectorChain } from '@/helpers/resolveEvmConnector.js';
-import { toastLoading } from '@/helpers/toastLoading.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useEmbeddedEvmWalletContext } from '@/hooks/useCachedWalletAddresses.js';
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
+} from '#/constants/hyperliquid.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { resolveEvmConnector, switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import { toastLoading } from '#/helpers/toastLoading.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 interface Options {
     toastId: string;

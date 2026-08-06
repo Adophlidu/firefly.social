@@ -1,7 +1,7 @@
 import { type ButtonHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { cn } from '@/lib/utils.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { cn } from '#/lib/utils.js';
 
 export interface ClickableButtonProps extends DetailedHTMLProps<
     ButtonHTMLAttributes<HTMLButtonElement>,

@@ -1,8 +1,8 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { useQuery } from '@tanstack/react-query';
 
-import type { SwapToken } from '@/providers/swap/types.js';
-import { getPolymarketWithdrawSupportedTokensQueryOptions } from '@/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
 
 export interface WithdrawTrendingToken extends SwapToken {
     minCheckoutUsd: number;

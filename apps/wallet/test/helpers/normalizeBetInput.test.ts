@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeBetInput } from '@/helpers/normalizeBetInput';
+import { normalizeBetInput } from '#/helpers/normalizeBetInput';
 
 describe('normalizeBetInput', () => {
     describe('usd / shares', () => {

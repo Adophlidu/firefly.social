@@ -5,7 +5,7 @@ import { atom } from 'jotai';
 import { atomWithStorage, unwrap } from 'jotai/utils';
 import type { Address } from 'viem';
 
-import { createPersistStorage } from '@/helpers/createPersistStorage.js';
+import { createPersistStorage } from '#/helpers/createPersistStorage.js';
 
 export interface ERC20Token {
     type: CustomTokenType.ERC20;

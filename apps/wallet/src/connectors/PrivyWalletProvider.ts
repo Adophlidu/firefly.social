@@ -2,14 +2,14 @@ import { unreachable, UserRejectionError } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 import { type Address, type Hash, type Hex, isHex } from 'viem';
 
-import { TokenApproveFlowModal } from '@/components/TokenApproveFlow/TokenApproveFlowModal.js';
-import { tryParseErc20ApproveSession, tryParseTokenApprovalTypedData } from '@/helpers/evm/tokenApprovalSession.js';
-import { withPinCodeCheck } from '@/helpers/withPinCodeCheck.js';
-import { BrowserEventEmitter } from '@/lib/EventEmitter.js';
-import type { EvmTransaction } from '@/providers/types/Privy.js';
-import { chainIdAtom, evmRpcRequestContextAtom, evmWalletAddressAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
-import { getPrivyWalletApi } from '@/store/privyWalletApiAtom.js';
+import { TokenApproveFlowModal } from '#/components/TokenApproveFlow/TokenApproveFlowModal.js';
+import { tryParseErc20ApproveSession, tryParseTokenApprovalTypedData } from '#/helpers/evm/tokenApprovalSession.js';
+import { withPinCodeCheck } from '#/helpers/withPinCodeCheck.js';
+import { BrowserEventEmitter } from '#/lib/EventEmitter.js';
+import type { EvmTransaction } from '#/providers/types/Privy.js';
+import { chainIdAtom, evmRpcRequestContextAtom, evmWalletAddressAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
+import { getPrivyWalletApi } from '#/store/privyWalletApiAtom.js';
 
 type RpcMethod =
     | 'eth_requestAccounts'

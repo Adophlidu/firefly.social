@@ -13,19 +13,19 @@ import { toast } from 'sonner';
 import { type Address, erc20Abi, formatEther, formatUnits, type Hex, isAddress, parseUnits } from 'viem';
 import { getPublicClient, readContract } from 'wagmi/actions';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { Skeleton } from '@/components/Skeleton.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { Button } from '@/components/ui/button.js';
-import { Input } from '@/components/ui/input.js';
-import { Switch } from '@/components/ui/switch.js';
-import { config } from '@/configs/wagmiClient.js';
+} from '#/components/DialogOrDrawer.js';
+import { Skeleton } from '#/components/Skeleton.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { Button } from '#/components/ui/button.js';
+import { Input } from '#/components/ui/input.js';
+import { Switch } from '#/components/ui/switch.js';
+import { config } from '#/configs/wagmiClient.js';
 import {
     applyAmountToTypedDataSession,
     type Eip2612PermitSession,
@@ -34,10 +34,10 @@ import {
     type Permit2SingleSession,
     type TokenApprovalSession,
     unlimitedApprovalAmount,
-} from '@/helpers/evm/tokenApprovalSession.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { formatTokenAmount, parseInputAmount } from '@/helpers/swap/formatSwapAmount.js';
-import { coinGeckoEndpoint } from '@/providers/coingecko/index.js';
+} from '#/helpers/evm/tokenApprovalSession.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { formatTokenAmount, parseInputAmount } from '#/helpers/swap/formatSwapAmount.js';
+import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 
 export type TokenApproveFlowModalResult =
     | { accepted: false }

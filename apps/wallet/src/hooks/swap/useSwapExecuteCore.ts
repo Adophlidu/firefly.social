@@ -20,29 +20,29 @@ import { type Address, type Hex, toHex } from 'viem';
 import { type Connection, useConnections } from 'wagmi';
 import { sendTransaction } from 'wagmi/actions';
 
-import { config } from '@/configs/wagmiClient.js';
-import { privySolanaProvider } from '@/connectors/PrivySolanaWalletAdapter.js';
-import { tryFreeGasTransaction } from '@/helpers/freeGas/tryFreeGasTransaction.js';
-import { getUserFacingErrorMessage } from '@/helpers/getErrorMessage.js';
-import { switchEvmConnectorChain } from '@/helpers/resolveEvmConnector.js';
-import { signAndBroadcastSolanaTransaction } from '@/helpers/signAndBroadcastSolanaTransaction.js';
-import type { BuildSwapAnalyticsParamsInput } from '@/helpers/swap/buildSwapAnalyticsParams.js';
-import { executeEvmApproval } from '@/helpers/swap/executeEvmApproval.js';
-import { fetchSwapQuote } from '@/helpers/swap/fetchSwapQuote.js';
-import type { HandleSwapSuccessParams } from '@/helpers/swap/handleSwapSuccess.js';
+import { config } from '#/configs/wagmiClient.js';
+import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
+import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
+import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
+import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
+import { signAndBroadcastSolanaTransaction } from '#/helpers/signAndBroadcastSolanaTransaction.js';
+import type { BuildSwapAnalyticsParamsInput } from '#/helpers/swap/buildSwapAnalyticsParams.js';
+import { executeEvmApproval } from '#/helpers/swap/executeEvmApproval.js';
+import { fetchSwapQuote } from '#/helpers/swap/fetchSwapQuote.js';
+import type { HandleSwapSuccessParams } from '#/helpers/swap/handleSwapSuccess.js';
 import {
     resolveSwapEvmSigningWallet,
     resolveSwapSolanaSigningWallet,
-} from '@/helpers/swap/resolveSwapSigningWallet.js';
-import { toastLoading } from '@/helpers/toastLoading.js';
-import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '@/hooks/useAppKitSolanaWallets.js';
-import { logger } from '@/lib/Logger.js';
-import type { SwapEndpoint } from '@/providers/swap/swapEndpoint.js';
-import type { SwapToken } from '@/providers/swap/types.js';
-import type { FreeGasTxType } from '@/providers/types/FreeGas.js';
-import { getSlippagePercent, type SlippageValue } from '@/store/swap/swapSettings.js';
-import type { SwapStep } from '@/store/swap/swapState.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+} from '#/helpers/swap/resolveSwapSigningWallet.js';
+import { toastLoading } from '#/helpers/toastLoading.js';
+import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
+import { logger } from '#/lib/Logger.js';
+import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
+import type { SwapToken } from '#/providers/swap/types.js';
+import type { FreeGasTxType } from '#/providers/types/FreeGas.js';
+import { getSlippagePercent, type SlippageValue } from '#/store/swap/swapSettings.js';
+import type { SwapStep } from '#/store/swap/swapState.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 export type SwapSuccessParams = Omit<HandleSwapSuccessParams, 'refetchBalances' | 'analyticsParams'>;
 export type SwapAnalyticsParams = Omit<BuildSwapAnalyticsParamsInput, 'solanaWalletName' | 'evmWalletName'>;

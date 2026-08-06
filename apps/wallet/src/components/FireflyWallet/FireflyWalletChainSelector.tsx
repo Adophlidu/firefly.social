@@ -1,6 +1,6 @@
 import { cloneElement, type HTMLProps, type ReactElement, type ReactNode, useMemo } from 'react';
 
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select.js';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '#/components/ui/select.js';
 
 export interface FireflyWalletChainSelectorProps<C extends string = string> {
     chains: Array<{

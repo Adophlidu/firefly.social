@@ -9,14 +9,14 @@ import {
     formatTransactionAmount,
     getTransactionExplorerUrl,
     type TransactionPresentation,
-} from '@/components/TransactionPresentation.js';
+} from '#/components/TransactionPresentation.js';
 import {
     TransactionHistoryCategory,
     type TransactionHistoryItem,
     type TransactionHistoryToken,
     type TransactionHistoryTokenAction,
     TransactionState,
-} from '@/providers/types/Firefly.js';
+} from '#/providers/types/Firefly.js';
 
 import { walletHistoryTransactionFixtures } from '../fixtures/walletHistoryTransactions.js';
 

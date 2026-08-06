@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { closeFireflyWallet } from '@/helpers/closeFireflyWallet.js';
+import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 
 const mocks = vi.hoisted(() => ({
     isRunningInIframe: vi.fn(),

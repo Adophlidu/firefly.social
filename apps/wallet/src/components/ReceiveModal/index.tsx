@@ -4,16 +4,16 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import QRCode from 'react-qr-code';
 
-import { ActionButton } from '@/components/ActionButton.js';
+import { ActionButton } from '#/components/ActionButton.js';
 import {
     DialogOrDrawer,
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
     DialogOrDrawerTopButton,
-} from '@/components/DialogOrDrawer.js';
-import { ReceiveChainItem, type ReceiveChainItemProps } from '@/components/ReceiveModal/ReceiveChainItem.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
+} from '#/components/DialogOrDrawer.js';
+import { ReceiveChainItem, type ReceiveChainItemProps } from '#/components/ReceiveModal/ReceiveChainItem.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
 
 interface Props {
     items: Array<Omit<ReceiveChainItemProps, 'onClickQrCodeButton'>>;

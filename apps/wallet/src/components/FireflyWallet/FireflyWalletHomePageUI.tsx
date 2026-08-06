@@ -12,10 +12,10 @@ import type {
     SVGAttributes,
 } from 'react';
 
-import { CurrencyAmount } from '@/components/Bet/CurrencyAmount.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { cn } from '@/lib/utils.js';
+import { CurrencyAmount } from '#/components/Bet/CurrencyAmount.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { cn } from '#/lib/utils.js';
 
 interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     Icon: FunctionComponent<SVGAttributes<SVGElement>>;

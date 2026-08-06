@@ -5,8 +5,8 @@ import {
     buildPolymarketProfileShareUrl,
     getPositionShareImagePayload,
     getWinningsShareImagePayload,
-} from '@/helpers/polymarketShareImage.js';
-import type { PolymarketPosition } from '@/providers/types/Firefly.js';
+} from '#/helpers/polymarketShareImage.js';
+import type { PolymarketPosition } from '#/providers/types/Firefly.js';
 
 function createPosition(overrides: Partial<PolymarketPosition> = {}): PolymarketPosition {
     return {

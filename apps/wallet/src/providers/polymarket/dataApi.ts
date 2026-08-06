@@ -3,7 +3,7 @@ import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 
-import { Fetch } from '@/lib/Fetch.js';
+import { Fetch } from '#/lib/Fetch.js';
 
 export interface PolymarketUserValueResponse {
     user: string;

@@ -1,8 +1,8 @@
 import { isLessThan } from '@dimensiondev/web3/numbers';
 import { useNavigate } from '@tanstack/react-router';
 
-import { ModalType } from '@/configs/modalRoutes.js';
-import { useTotalBalance } from '@/hooks/useTotalBalance.js';
+import { ModalType } from '#/configs/modalRoutes.js';
+import { useTotalBalance } from '#/hooks/useTotalBalance.js';
 
 // Below this balance the swap-based "Fund via Firefly Wallet" flow has nothing to
 // swap from, so add-fund entries route straight to QR crypto deposit.

@@ -3,13 +3,13 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 import { z } from 'zod';
 
-import { BetError } from '@/components/Bet/BetError.js';
-import { BetEventLoading } from '@/components/Bet/BetEventLoading.js';
-import { Button } from '@/components/ui/button.js';
-import { MarketNotFoundError } from '@/constants/error.js';
+import { BetError } from '#/components/Bet/BetError.js';
+import { BetEventLoading } from '#/components/Bet/BetEventLoading.js';
+import { Button } from '#/components/ui/button.js';
+import { MarketNotFoundError } from '#/constants/error.js';
 
 // Lazy load the client component
-const BetEventClient = lazy(() => import('@/components/Bet/BetEventClient.js'));
+const BetEventClient = lazy(() => import('#/components/Bet/BetEventClient.js'));
 
 const betEventSearchSchema = z
     .object({

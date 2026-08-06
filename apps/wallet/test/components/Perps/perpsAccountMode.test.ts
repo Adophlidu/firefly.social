@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPerpsAccountModeRequirement } from '@/components/Perps/perpsAccountMode.js';
+import { getPerpsAccountModeRequirement } from '#/components/Perps/perpsAccountMode.js';
 
 describe('getPerpsAccountModeRequirement', () => {
     it('allows unified accounts', () => {

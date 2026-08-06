@@ -1,4 +1,4 @@
-import { FreeGasTxType } from '@/providers/types/FreeGas.js';
+import { FreeGasTxType } from '#/providers/types/FreeGas.js';
 
 const ERC20_TRANSFER_SELECTOR = '0xa9059cbb';
 const ERC20_APPROVE_SELECTOR = '0x095ea7b3';

@@ -8,7 +8,7 @@ import {
     formatPerpsPriceUsd,
     getPerpsClosedPnl,
     getPerpsFundingPaymentPresentation,
-} from '@/components/Perps/formatPerpsPresentation.js';
+} from '#/components/Perps/formatPerpsPresentation.js';
 
 describe('compact position amounts', () => {
     it('formats large PnL values and preserves the exact value', () => {

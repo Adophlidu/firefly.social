@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function getPolymarketProfileListQueryOptions(wallet?: Address, isPolymarketProxy = false) {
     return queryOptions({

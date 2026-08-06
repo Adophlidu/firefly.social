@@ -3,12 +3,12 @@ import { getBalanceOf } from '@dimensiondev/web3/actions';
 import { useQueries } from '@tanstack/react-query';
 import { useAtomValue } from 'jotai';
 
-import { config } from '@/configs/wagmiClient.js';
-import { formatCustomTokenToTokenAsset } from '@/helpers/formatCustomTokenToTokenAsset.js';
-import { useCachedEvmAddress } from '@/hooks/useCachedWalletAddresses.js';
-import { logger } from '@/lib/Logger.js';
-import type { TokenAsset } from '@/providers/types/Firefly.js';
-import { customTokensUnwrappedAtom, type ERC20Token } from '@/store/customToken.js';
+import { config } from '#/configs/wagmiClient.js';
+import { formatCustomTokenToTokenAsset } from '#/helpers/formatCustomTokenToTokenAsset.js';
+import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
+import { logger } from '#/lib/Logger.js';
+import type { TokenAsset } from '#/providers/types/Firefly.js';
+import { customTokensUnwrappedAtom, type ERC20Token } from '#/store/customToken.js';
 
 /**
  * Hook to fetch custom ERC20 tokens with their balances

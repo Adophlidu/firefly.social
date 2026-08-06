@@ -1,4 +1,4 @@
-import type { Response } from '@/providers/types/Firefly.js';
+import type { Response } from '#/providers/types/Firefly.js';
 
 export interface EvmTransaction {
     from: string;

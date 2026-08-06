@@ -1,6 +1,6 @@
 import { type CSSProperties, memo } from 'react';
 
-import { cn } from '@/lib/utils.js';
+import { cn } from '#/lib/utils.js';
 
 /** Keeps the wallet order route stable while its client-only data initializes. */
 function Block({ className = '', style }: { className?: string; style?: CSSProperties }) {

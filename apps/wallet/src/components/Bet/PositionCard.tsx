@@ -8,20 +8,20 @@ import { BigNumber } from 'bignumber.js';
 import { type PropsWithChildren, type ReactNode, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
-import { PositionClaimModal } from '@/components/Bet/PositionClaimModal.js';
-import { PositionShareSheet } from '@/components/Bet/PositionShare.js';
-import { PositionShareEntrance } from '@/components/Bet/PositionShareEntrance.js';
-import { Image } from '@/components/Image.js';
-import { Skeleton } from '@/components/Skeleton.js';
-import { Button } from '@/components/ui/button.js';
-import { formatPercentRate } from '@/helpers/formatPercentRate.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { getPositionShareImagePayload } from '@/helpers/polymarketShareImage.js';
-import { useLongPress } from '@/hooks/useLongPress.js';
-import { usePolymarketShareIdentity } from '@/hooks/usePolymarketShareIdentity.js';
-import { cn } from '@/lib/utils.js';
-import { polymarketGammaEndpoint } from '@/providers/polymarket/gamma.js';
-import type { PolymarketPosition } from '@/providers/types/Firefly.js';
+import { PositionClaimModal } from '#/components/Bet/PositionClaimModal.js';
+import { PositionShareSheet } from '#/components/Bet/PositionShare.js';
+import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js';
+import { Image } from '#/components/Image.js';
+import { Skeleton } from '#/components/Skeleton.js';
+import { Button } from '#/components/ui/button.js';
+import { formatPercentRate } from '#/helpers/formatPercentRate.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
+import { useLongPress } from '#/hooks/useLongPress.js';
+import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
+import { cn } from '#/lib/utils.js';
+import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
+import type { PolymarketPosition } from '#/providers/types/Firefly.js';
 
 export function PositionCard({ position, showAction = true }: { position: PolymarketPosition; showAction?: boolean }) {
     const navigate = useNavigate();

@@ -19,19 +19,19 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { useDebounceValue } from 'usehooks-ts';
 import type { Address } from 'viem';
 
-import { BaseNotFound } from '@/components/BaseNotFound.js';
-import { ErrorBoundary } from '@/components/ErrorBoundary.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { LoadingIcon } from '@/components/LoadingIcon.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { RecipientItem, type RecipientItemProps } from '@/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath } from '@/components/SendTransactionModal/types.js';
-import { formatSearchIdentities } from '@/helpers/formatSearchIdentities.js';
-import { getStampAvatarByProfileId } from '@/helpers/getStampAvatarByProfileId.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { logger } from '@/lib/Logger.js';
-import { fireflyWorkerEndpoint } from '@/providers/firefly/worker.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { BaseNotFound } from '#/components/BaseNotFound.js';
+import { ErrorBoundary } from '#/components/ErrorBoundary.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
+import { type FormValues, RoutePath } from '#/components/SendTransactionModal/types.js';
+import { formatSearchIdentities } from '#/helpers/formatSearchIdentities.js';
+import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { logger } from '#/lib/Logger.js';
+import { fireflyWorkerEndpoint } from '#/providers/firefly/worker.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 function SearchRecipientQueryErrorFallback({ reset }: ErrorPageProps) {
     return (

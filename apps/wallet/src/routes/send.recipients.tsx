@@ -2,10 +2,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 import { z } from 'zod';
 
-import { LoadingPanel } from '@/components/LoadingPanel.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
 
 const SearchRecipientView = lazy(() =>
-    import('@/components/SendTransactionModal/SearchRecipientView.js').then((m) => ({
+    import('#/components/SendTransactionModal/SearchRecipientView.js').then((m) => ({
         default: m.SearchRecipientView,
     })),
 );

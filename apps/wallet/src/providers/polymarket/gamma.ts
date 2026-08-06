@@ -2,8 +2,8 @@ import { POLYMARKET_GAMMA_API_ROOT_URL } from '@dimensiondev/constants/static';
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
 import urlcat from 'urlcat';
 
-import { Fetch } from '@/lib/Fetch.js';
-import type { PolymarketGammaEvent, PolymarketGammaMarket } from '@/providers/polymarket/types.js';
+import { Fetch } from '#/lib/Fetch.js';
+import type { PolymarketGammaEvent, PolymarketGammaMarket } from '#/providers/polymarket/types.js';
 
 export class PolymarketGammaEndpoint extends Fetch {
     async getMarketBySlug(slug: string, options?: { includeTag?: boolean }) {

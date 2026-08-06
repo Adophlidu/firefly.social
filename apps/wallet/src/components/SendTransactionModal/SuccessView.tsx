@@ -7,12 +7,12 @@ import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { omit } from 'lodash-es';
 import { useRef } from 'react';
 
-import { ActionButton } from '@/components/ActionButton.js';
-import { NavigationBar } from '@/components/NavigationBar.js';
-import { RecipientItem, type RecipientItemProps } from '@/components/SendTransactionModal/RecipientItem.js';
-import { type FormValues, RoutePath, useSendToken } from '@/components/SendTransactionModal/types.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
+import { ActionButton } from '#/components/ActionButton.js';
+import { NavigationBar } from '#/components/NavigationBar.js';
+import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
+import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 
 export function SuccessView() {
     const navigate = useNavigate();

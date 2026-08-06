@@ -4,21 +4,21 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { useCallback } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { buildSwapAnalyticsParams } from '@/helpers/swap/buildSwapAnalyticsParams.js';
-import { handleSwapSuccess } from '@/helpers/swap/handleSwapSuccess.js';
-import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '@/helpers/swap/swapAnalytics.js';
-import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
-import { useEffectiveSwapWalletAddress } from '@/hooks/swap/useEffectiveSwapWalletAddress.js';
-import { useResolvedSwapTokens } from '@/hooks/swap/useResolvedSwapTokens.js';
+import { buildSwapAnalyticsParams } from '#/helpers/swap/buildSwapAnalyticsParams.js';
+import { handleSwapSuccess } from '#/helpers/swap/handleSwapSuccess.js';
+import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
+import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
+import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import {
     type SwapAnalyticsParams,
     type SwapSuccessParams,
     useSwapExecuteCore,
-} from '@/hooks/swap/useSwapExecuteCore.js';
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
-import { slippageAtom } from '@/store/swap/swapSettings.js';
-import { accessPathAtom, fromAmountAtom, swapStepAtom } from '@/store/swap/swapState.js';
+} from '#/hooks/swap/useSwapExecuteCore.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
+import { slippageAtom } from '#/store/swap/swapSettings.js';
+import { accessPathAtom, fromAmountAtom, swapStepAtom } from '#/store/swap/swapState.js';
 
 export interface UseSwapExecuteResult {
     error: string | null;

@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { RoutePath } from '@/components/SendTransactionModal/types.js';
+import { RoutePath } from '#/components/SendTransactionModal/types.js';
 
 export const Route = createFileRoute('/send/')({
     beforeLoad: () => {

@@ -7,8 +7,8 @@ import {
     PinCodeAction,
     PinCodeWorkflow,
     PinCodeWorkflowSteps,
-} from '@/constants/pinCode.js';
-import { checkPinStrength } from '@/helpers/checkPinStrength.js';
+} from '#/constants/pinCode.js';
+import { checkPinStrength } from '#/helpers/checkPinStrength.js';
 
 const initialValueRecord: Record<PinCodeAction, string> = {
     [PinCodeAction.InputCode]: '',

@@ -3,9 +3,9 @@ import { type PerpsAddress, usePerpsComputedAccountValue } from '@dimensiondev/p
 import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 
-import { formatPerpsHomeBalance } from '@/components/Perps/formatPerpsHomeBalance.js';
-import { useCachedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { cn } from '@/lib/utils.js';
+import { formatPerpsHomeBalance } from '#/components/Perps/formatPerpsHomeBalance.js';
+import { useCachedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { cn } from '#/lib/utils.js';
 
 export function PerpsEntry({ className }: { className?: string }) {
     const { evmAddress, isLoading: isWalletAddressesLoading } = useCachedWalletAddresses();

@@ -5,9 +5,9 @@ import { BigNumber } from 'bignumber.js';
 import type { Address } from 'viem';
 import { polygon } from 'viem/chains';
 
-import { P_USDC_POLYGON_ADDRESS } from '@/constants/ethereum.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { P_USDC_POLYGON_ADDRESS } from '#/constants/ethereum.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function getBetsAvailableUSDQueryOptions(proxyAddress: Address) {
     return queryOptions({

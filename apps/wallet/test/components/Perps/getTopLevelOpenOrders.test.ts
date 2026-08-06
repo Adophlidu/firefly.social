@@ -1,7 +1,7 @@
 import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { describe, expect, it } from 'vitest';
 
-import { getTopLevelOpenOrders } from '@/components/Perps/getTopLevelOpenOrders.js';
+import { getTopLevelOpenOrders } from '#/components/Perps/getTopLevelOpenOrders.js';
 
 function createOrder(oid: number, children: unknown[] = []) {
     return {

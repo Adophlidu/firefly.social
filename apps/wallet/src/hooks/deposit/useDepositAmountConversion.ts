@@ -2,7 +2,7 @@ import { removeTrailingZeros } from '@dimensiondev/utils';
 import { dividedBy, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { useMemo } from 'react';
 
-import { DepositAmountInputType } from '@/hooks/deposit/depositAmountInputType.js';
+import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
 
 interface DepositTokenLike {
     decimals: number;

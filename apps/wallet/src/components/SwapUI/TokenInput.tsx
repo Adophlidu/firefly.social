@@ -13,22 +13,22 @@ import { compact, first } from 'lodash-es';
 import { type ChangeEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useConnections } from 'wagmi';
 
-import { WalletFilter } from '@/components/SwapUI/WalletFilter.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { Input } from '@/components/ui/input.js';
-import { walletConnectIcon } from '@/constants/reown.js';
-import { formatTokenUSD } from '@/helpers/formatTokenUSD.js';
-import { formatTokenAmount, parseInputAmount } from '@/helpers/swap/formatSwapAmount.js';
-import { useEffectiveSwapWalletAddress } from '@/hooks/swap/useEffectiveSwapWalletAddress.js';
-import { useGoToSelectToken } from '@/hooks/swap/useGoToSelectToken.js';
-import { useNativeTokenGasReserve } from '@/hooks/swap/useNativeTokenGasReserve.js';
-import { useSwapQuote } from '@/hooks/swap/useSwapQuote.js';
-import { useAppKitSolanaWallets } from '@/hooks/useAppKitSolanaWallets.js';
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useWalletDomainNames } from '@/hooks/useWalletDomainNames.js';
-import { cn } from '@/lib/utils.js';
-import { getDefaultSwapToken } from '@/providers/swap/defaultTokens.js';
-import type { SwapToken } from '@/providers/swap/types.js';
+import { WalletFilter } from '#/components/SwapUI/WalletFilter.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { Input } from '#/components/ui/input.js';
+import { walletConnectIcon } from '#/constants/reown.js';
+import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
+import { formatTokenAmount, parseInputAmount } from '#/helpers/swap/formatSwapAmount.js';
+import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
+import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
+import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
+import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
+import { useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useWalletDomainNames } from '#/hooks/useWalletDomainNames.js';
+import { cn } from '#/lib/utils.js';
+import { getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
+import type { SwapToken } from '#/providers/swap/types.js';
 import {
     accessPathAtom,
     externalEvmAddressAtom,
@@ -42,7 +42,7 @@ import {
     selectedReceiveWalletAtom,
     toAddressAtom,
     toChainIdAtom,
-} from '@/store/swap/swapState.js';
+} from '#/store/swap/swapState.js';
 
 export interface TokenInputProps {
     type: 'pay' | 'receive';

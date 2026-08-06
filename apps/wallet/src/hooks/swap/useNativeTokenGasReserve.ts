@@ -5,8 +5,8 @@ import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 import { useQuery } from '@tanstack/react-query';
 import { estimateFeesPerGas } from 'wagmi/actions';
 
-import { config } from '@/configs/wagmiClient.js';
-import type { SwapToken } from '@/providers/swap/types.js';
+import { config } from '#/configs/wagmiClient.js';
+import type { SwapToken } from '#/providers/swap/types.js';
 
 const EVM_GAS_LIMIT = 350_000n;
 const GAS_BUFFER = 1.3;

@@ -1,8 +1,8 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { z } from 'zod';
 
-import { FireflyWalletHomePage } from '@/components/FireflyWallet/FireflyWalletHomePage.js';
-import { ModalType } from '@/configs/modalRoutes.js';
+import { FireflyWalletHomePage } from '#/components/FireflyWallet/FireflyWalletHomePage.js';
+import { ModalType } from '#/configs/modalRoutes.js';
 
 const homeSearchSchema = z
     .object({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPerpsActionTargetStatus } from '@/components/Perps/getPerpsActionTargetStatus.js';
+import { getPerpsActionTargetStatus } from '#/components/Perps/getPerpsActionTargetStatus.js';
 
 const positionIntent = { kind: 'edit-tpsl', coin: 'ETH-USDC', positionId: 'ETH' } as const;
 const orderIntent = { kind: 'cancel-order', coin: 'ETH-USDC', orderId: '1' } as const;

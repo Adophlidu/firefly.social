@@ -4,10 +4,10 @@ import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { useCopyText } from '@/hooks/useCopyText.js';
-import { cn } from '@/lib/utils.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { useCopyText } from '#/hooks/useCopyText.js';
+import { cn } from '#/lib/utils.js';
 
 export interface ReceiveChainItemProps extends Pick<HTMLProps<'div'>, 'className'> {
     chainId: number;

@@ -2,10 +2,10 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { getAddress } from 'viem';
 import { createConnector } from 'wagmi';
 
-import { PrivyWalletProvider } from '@/connectors/PrivyWalletProvider.js';
-import { logger } from '@/lib/Logger.js';
-import { chainIdAtom } from '@/store/embeddedWallets.js';
-import { store } from '@/store/index.js';
+import { PrivyWalletProvider } from '#/connectors/PrivyWalletProvider.js';
+import { logger } from '#/lib/Logger.js';
+import { chainIdAtom } from '#/store/embeddedWallets.js';
+import { store } from '#/store/index.js';
 
 type EvmProvider = InstanceType<typeof PrivyWalletProvider>;
 const privyWalletProvider: EvmProvider = new PrivyWalletProvider();

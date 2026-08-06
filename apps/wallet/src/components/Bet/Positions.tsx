@@ -3,10 +3,10 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query';
 
-import { BetEmptyState } from '@/components/Bet/BetEmptyState.js';
-import { PositionCard } from '@/components/Bet/PositionCard.js';
-import { ListInPage } from '@/components/ListInPage.js';
-import { useLocale } from '@/helpers/getCookies.js';
+import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
+import { PositionCard } from '#/components/Bet/PositionCard.js';
+import { ListInPage } from '#/components/ListInPage.js';
+import { useLocale } from '#/helpers/getCookies.js';
 import {
     filterSoldPositions,
     getPositionsQueryKeys,
@@ -14,10 +14,10 @@ import {
     hasUnsettledPosition,
     POSITION_POLL_INTERVAL_MS,
     type SoldPositionMatcher,
-} from '@/helpers/polymarketPositionsCache.js';
-import { mapPolymarketV2ToLegacy, type PolymarketPosition } from '@/providers/types/Firefly.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+} from '#/helpers/polymarketPositionsCache.js';
+import { mapPolymarketV2ToLegacy, type PolymarketPosition } from '#/providers/types/Firefly.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 const PAGE_SIZE = 20;
 

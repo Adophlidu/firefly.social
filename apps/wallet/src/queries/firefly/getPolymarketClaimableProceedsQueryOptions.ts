@@ -2,8 +2,8 @@ import type { Locale } from '@dimensiondev/enums';
 import { queryOptions } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { mapPolymarketV2ToLegacy, type PolymarketPosition } from '@/providers/types/Firefly.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { mapPolymarketV2ToLegacy, type PolymarketPosition } from '#/providers/types/Firefly.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export interface ClaimableProceedsItem extends PolymarketPosition {
     won: number;

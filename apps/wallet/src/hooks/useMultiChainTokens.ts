@@ -2,10 +2,10 @@ import { solana, visibleChains } from '@dimensiondev/web3/chains';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useCustomTokensWithBalance } from '@/hooks/useCustomTokensWithBalance.js';
-import type { TokenAsset } from '@/providers/types/Firefly.js';
-import { getMultiChainTokensQuery } from '@/queries/firefly/multiChainTokens.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useCustomTokensWithBalance } from '#/hooks/useCustomTokensWithBalance.js';
+import type { TokenAsset } from '#/providers/types/Firefly.js';
+import { getMultiChainTokensQuery } from '#/queries/firefly/multiChainTokens.js';
 
 export function useMultiChainTokens() {
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();

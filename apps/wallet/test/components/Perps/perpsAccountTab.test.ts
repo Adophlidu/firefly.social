@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPerpsAccountTab } from '@/components/Perps/perpsAccountTab.js';
+import { getPerpsAccountTab } from '#/components/Perps/perpsAccountTab.js';
 
 describe('getPerpsAccountTab', () => {
     it('opens order cancellation intents on Open Orders', () => {

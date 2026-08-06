@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mergePerpsFills } from '@/components/Perps/perpsAccountSubscriptions.js';
+import { mergePerpsFills } from '#/components/Perps/perpsAccountSubscriptions.js';
 
 function createFill(tid: number, time: number) {
     return {

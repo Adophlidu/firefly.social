@@ -1,6 +1,6 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 
-import { toRawPerpsCoin } from '@/components/Perps/perpsCoin.js';
+import { toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 
 export function toPerpsMarketPath(coin: string) {
     const market = `${toRawPerpsCoin(coin)}-USDC`;

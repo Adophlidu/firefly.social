@@ -1,7 +1,7 @@
 import { removeTrailingZeros } from '@dimensiondev/utils';
 import { BigNumber } from 'bignumber.js';
 
-import { removeUSDTrailingZeros } from '@/helpers/removeUSDTrailingZeros.js';
+import { removeUSDTrailingZeros } from '#/helpers/removeUSDTrailingZeros.js';
 
 export function formatPrice(price: number | string | undefined, digits?: number) {
     if (price === undefined) return;

@@ -1,7 +1,7 @@
 import type { FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executePerpsModifyOrder } from '@/components/Perps/executePerpsModifyOrder.js';
+import { executePerpsModifyOrder } from '#/components/Perps/executePerpsModifyOrder.js';
 
 const mocks = vi.hoisted(() => ({
     close: vi.fn(),

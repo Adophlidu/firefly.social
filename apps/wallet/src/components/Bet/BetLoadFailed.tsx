@@ -1,7 +1,7 @@
 import LoadFailedIcon from '@dimensiondev/assets/bet-load-failed.svg';
 import { Trans } from '@lingui/react/macro';
 
-import { Button } from '@/components/ui/button.js';
+import { Button } from '#/components/ui/button.js';
 
 export function BetLoadFailed({ reset }: { reset?: () => void }) {
     return (

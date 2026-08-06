@@ -14,7 +14,7 @@ import { Source } from '@dimensiondev/enums';
 import { useSizeStyle } from '@dimensiondev/hooks';
 import { memo } from 'react';
 
-import { XIcon } from '@/components/XIcon.js';
+import { XIcon } from '#/components/XIcon.js';
 
 interface SocialSourceIconProps extends React.SVGAttributes<SVGElement> {
     size?: number;

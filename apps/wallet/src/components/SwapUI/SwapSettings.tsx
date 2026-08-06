@@ -7,10 +7,10 @@ import {
     DialogOrDrawerContent,
     DialogOrDrawerHeader,
     DialogOrDrawerTitle,
-} from '@/components/DialogOrDrawer.js';
-import { Input } from '@/components/ui/input.js';
-import { Switch } from '@/components/ui/switch.js';
-import { setSkipReviewAtom, setSlippageAtom, skipReviewAtom, slippageAtom } from '@/store/swap/swapSettings.js';
+} from '#/components/DialogOrDrawer.js';
+import { Input } from '#/components/ui/input.js';
+import { Switch } from '#/components/ui/switch.js';
+import { setSkipReviewAtom, setSlippageAtom, skipReviewAtom, slippageAtom } from '#/store/swap/swapSettings.js';
 
 export interface SwapSettingsProps {
     trigger: React.ReactNode;

@@ -2,8 +2,8 @@ import { isSameAddress } from '@dimensiondev/web3/utils';
 import { queryOptions } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { logger } from '@/lib/Logger.js';
-import { polymarketDataEndpoint } from '@/providers/polymarket/dataApi.js';
+import { logger } from '#/lib/Logger.js';
+import { polymarketDataEndpoint } from '#/providers/polymarket/dataApi.js';
 
 export function getPolymarketUserValueQueryOptions(user?: Address) {
     return queryOptions({

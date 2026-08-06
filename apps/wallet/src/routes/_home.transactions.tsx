@@ -4,14 +4,14 @@ import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { lazy, Suspense, useState } from 'react';
 import { z } from 'zod';
 
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import { TransactionDetailModal } from '@/components/TransactionDetailModal/TransactionDetailModal.js';
-import { TransactionHistory } from '@/components/Transactions.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import type { TransactionHistoryItem } from '@/providers/types/Firefly.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import { TransactionDetailModal } from '#/components/TransactionDetailModal/TransactionDetailModal.js';
+import { TransactionHistory } from '#/components/Transactions.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import type { TransactionHistoryItem } from '#/providers/types/Firefly.js';
 
 const FireflyWalletChainSelectorWithNetworkType = lazy(() =>
-    import('@/components/FireflyWallet/FireflyWalletChainSelectorWithNetworkType.js').then((module) => ({
+    import('#/components/FireflyWallet/FireflyWalletChainSelectorWithNetworkType.js').then((module) => ({
         default: module.FireflyWalletChainSelectorWithNetworkType,
     })),
 );

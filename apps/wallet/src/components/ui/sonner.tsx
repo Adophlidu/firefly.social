@@ -3,7 +3,7 @@ import ErrorIcon from '@dimensiondev/assets/failed.svg';
 import LoadingIcon from '@dimensiondev/assets/loading-dot.svg';
 import { Toaster as Sonner } from 'sonner';
 
-import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
+import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 

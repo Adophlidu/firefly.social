@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-import { V2UpgradeModal } from '@/components/Bet/V2UpgradeModal.js';
-import { LoadingPanel } from '@/components/LoadingPanel.js';
-import { InvalidPolymarketAccountError } from '@/constants/error.js';
-import { getPolymarketAccountQueryOptions } from '@/queries/firefly/getPolymarketAccountQueryOptions.js';
-import { getPolymarketUpgradeTaskQueryOptions } from '@/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
+import { V2UpgradeModal } from '#/components/Bet/V2UpgradeModal.js';
+import { LoadingPanel } from '#/components/LoadingPanel.js';
+import { InvalidPolymarketAccountError } from '#/constants/error.js';
+import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
+import { getPolymarketUpgradeTaskQueryOptions } from '#/queries/firefly/getPolymarketUpgradeTaskQueryOptions.js';
 
 interface V2UpgradeCheckProps {
     children: ReactNode;

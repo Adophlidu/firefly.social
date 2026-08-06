@@ -3,14 +3,14 @@ import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { useAtomValue } from 'jotai';
 import { useMemo } from 'react';
 
-import { useSwapContextWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
+import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import {
     accessPathAtom,
     externalEvmAddressAtom,
     externalSolanaAddressAtom,
     selectedPayWalletAtom,
     selectedReceiveWalletAtom,
-} from '@/store/swap/swapState.js';
+} from '#/store/swap/swapState.js';
 
 /**
  * Returns the effective wallet address for swap, considering:

@@ -2,8 +2,8 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { queryOptions } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
-import { resolveShareIdentityFromProfile } from '@/helpers/polymarketShareImage.js';
-import { getFireflyEndpoint } from '@/store/fireflyEndpoint.js';
+import { resolveShareIdentityFromProfile } from '#/helpers/polymarketShareImage.js';
+import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 /**
  * Resolves the connected wallet's Polymarket share-image identity (social handle + avatar) once, keyed

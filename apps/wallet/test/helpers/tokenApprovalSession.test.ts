@@ -7,7 +7,7 @@ import {
     tryParseErc20ApproveFromCalldata,
     tryParseErc20ApproveSession,
     tryParseTokenApprovalTypedData,
-} from '@/helpers/evm/tokenApprovalSession.js';
+} from '#/helpers/evm/tokenApprovalSession.js';
 
 const spender = '0x1111111111111111111111111111111111111111' as const;
 const token = '0x2222222222222222222222222222222222222222' as const;

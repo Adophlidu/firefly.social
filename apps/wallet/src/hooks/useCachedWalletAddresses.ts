@@ -3,13 +3,13 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Address } from 'viem';
 
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
-import { accessPathAtom } from '@/store/swap/swapState.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
+import { accessPathAtom } from '#/store/swap/swapState.js';
 import {
     clearExpiredCachesAtom,
     getLatestValidWalletCache,
     type WalletAddressCache,
-} from '@/store/walletAddressCache.js';
+} from '#/store/walletAddressCache.js';
 
 interface CachedWalletAddresses {
     evmAddress: string | null;

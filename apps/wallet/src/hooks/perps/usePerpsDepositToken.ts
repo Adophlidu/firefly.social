@@ -6,18 +6,18 @@ import { useSearch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { compact, first, orderBy } from 'lodash-es';
 
-import { POLYMARKET_DEPOSIT_EVM_CHAIN_IDS } from '@/constants/ethereum.js';
+import { POLYMARKET_DEPOSIT_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import {
     ARBITRUM_CHAIN_ID,
     ARBITRUM_USDC_ADDRESS,
     arbUsdcTokenFallback,
     hyperliquidUsdcTokenFallback,
     MIN_HYPERLIQUID_DEPOSIT_USDC,
-} from '@/constants/hyperliquid.js';
-import { useSwapTokenDetail } from '@/hooks/swap/useSwapTokenDetail.js';
-import { useEmbeddedWalletAddresses } from '@/hooks/useCachedWalletAddresses.js';
-import { useTokenBalance } from '@/hooks/useTokenBalance.js';
-import { getSwapEndpoint } from '@/store/swapEndpoint.js';
+} from '#/constants/hyperliquid.js';
+import { useSwapTokenDetail } from '#/hooks/swap/useSwapTokenDetail.js';
+import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useTokenBalance } from '#/hooks/useTokenBalance.js';
+import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 interface SelectedToken {
     address?: string;

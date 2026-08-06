@@ -8,13 +8,13 @@ import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { type Address, encodeFunctionData, parseUnits, toHex } from 'viem';
 
-import { ChainIcon } from '@/components/ChainIcon.js';
-import { Button } from '@/components/ui/button.js';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { usePrivyWallet } from '@/hooks/usePrivyWallet.js';
-import { logger } from '@/lib/Logger.js';
-import { getMultiChainTokensQuery } from '@/queries/firefly/multiChainTokens.js';
+import { ChainIcon } from '#/components/ChainIcon.js';
+import { Button } from '#/components/ui/button.js';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '#/components/ui/select.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
+import { logger } from '#/lib/Logger.js';
+import { getMultiChainTokensQuery } from '#/queries/firefly/multiChainTokens.js';
 
 export const Route = createFileRoute('/dev/ethereum')({
     component: EthereumDevPage,

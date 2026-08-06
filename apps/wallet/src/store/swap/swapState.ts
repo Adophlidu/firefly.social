@@ -3,7 +3,7 @@ import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { atom } from 'jotai';
 import { mainnet } from 'viem/chains';
 
-import { DEFAULT_SWAP_TOKENS, getDefaultSwapToken } from '@/providers/swap/defaultTokens.js';
+import { DEFAULT_SWAP_TOKENS, getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
 
 export const accessPathAtom = atom<SwapAccessPath>(SwapAccessPath.WalletGUI); // Default to Wallet GUI
 

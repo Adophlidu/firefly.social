@@ -1,10 +1,10 @@
 import BetSwitchIcon from '@dimensiondev/assets/bet-exchange.svg';
 import type { ChangeEvent, FocusEvent, RefObject } from 'react';
 
-import { ClickableButton } from '@/components/ClickableButton.js';
-import { TokenIcon } from '@/components/TokenIcon.js';
-import { DepositAmountInputType } from '@/hooks/deposit/depositAmountInputType.js';
-import { cn } from '@/lib/utils.js';
+import { ClickableButton } from '#/components/ClickableButton.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
+import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
+import { cn } from '#/lib/utils.js';
 
 interface DepositAmountToggleToken {
     logoUrl?: string;

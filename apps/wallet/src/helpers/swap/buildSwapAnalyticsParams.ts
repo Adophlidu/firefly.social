@@ -1,6 +1,6 @@
 import type { SwapAccessPath } from '@dimensiondev/enums';
 
-import type { SwapToken } from '@/providers/swap/types.js';
+import type { SwapToken } from '#/providers/swap/types.js';
 
 export interface SwapAnalyticsParams {
     wallet_address: string;

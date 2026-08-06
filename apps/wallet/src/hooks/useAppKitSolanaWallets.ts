@@ -8,7 +8,7 @@ import {
 } from '@reown/appkit-controllers';
 import { useEffect, useMemo, useState } from 'react';
 
-import { walletConnectIcon, walletConnectId } from '@/constants/reown.js';
+import { walletConnectIcon, walletConnectId } from '#/constants/reown.js';
 
 export interface AppKitSolanaWallet {
     address: string;

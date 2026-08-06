@@ -15,12 +15,12 @@ import bs58 from 'bs58';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { Button } from '@/components/ui/button.js';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select.js';
-import { formatTokenFromFireflyTokenAsset } from '@/helpers/formatTokenFromFireflyTokenAsset.js';
-import { logger } from '@/lib/Logger.js';
-import { SolanaTransfer } from '@/providers/solana/Transfer.js';
-import { getMultiChainTokensQuery } from '@/queries/firefly/multiChainTokens.js';
+import { Button } from '#/components/ui/button.js';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '#/components/ui/select.js';
+import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFireflyTokenAsset.js';
+import { logger } from '#/lib/Logger.js';
+import { SolanaTransfer } from '#/providers/solana/Transfer.js';
+import { getMultiChainTokensQuery } from '#/queries/firefly/multiChainTokens.js';
 
 export const Route = createFileRoute('/dev/solana')({
     component: SolanaDevPage,

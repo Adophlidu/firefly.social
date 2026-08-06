@@ -1,4 +1,4 @@
-import { TransactionHistoryCategory, type TransactionHistoryItem, TransactionState } from '@/providers/types/Firefly';
+import { TransactionHistoryCategory, type TransactionHistoryItem, TransactionState } from '#/providers/types/Firefly';
 
 export const walletHistoryTransactionFixtures = [
     {

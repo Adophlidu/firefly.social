@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
-import { formatPortfolioUSDCe } from '@/helpers/formatPortfolioUSDCe.js';
-import { cn } from '@/lib/utils.js';
+import { formatPortfolioUSDCe } from '#/helpers/formatPortfolioUSDCe.js';
+import { cn } from '#/lib/utils.js';
 
 export function parseValue(value: string) {
     if (value.startsWith('<$')) {

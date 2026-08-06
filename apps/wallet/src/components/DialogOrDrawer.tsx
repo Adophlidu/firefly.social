@@ -11,7 +11,7 @@ import {
     DialogOverlay,
     DialogTitle,
     DialogTrigger,
-} from '@/components/ui/dialog.js';
+} from '#/components/ui/dialog.js';
 import {
     Drawer,
     DrawerClose,
@@ -21,8 +21,8 @@ import {
     DrawerHeader,
     DrawerTitle,
     DrawerTrigger,
-} from '@/components/ui/drawer.js';
-import { cn } from '@/lib/utils.js';
+} from '#/components/ui/drawer.js';
+import { cn } from '#/lib/utils.js';
 
 type DialogRootProps = React.ComponentProps<typeof Dialog>;
 type DrawerRootProps = React.ComponentProps<typeof Drawer>;
