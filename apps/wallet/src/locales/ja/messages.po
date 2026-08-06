@@ -50,6 +50,9 @@ msgstr "未約定注文"
 msgid "Available: {availableText} {0}"
 msgstr "利用可能：{availableText} {0}"
 
+msgid "Simply fund your Firefly perps wallet to begin."
+msgstr ""
+
 msgid "Show assets < 1 USD"
 msgstr "1ドル未満の資産を表示"
 
@@ -1115,9 +1118,6 @@ msgstr "今回は逃しました"
 msgid "Authentication"
 msgstr "認証"
 
-msgid "Add funds to continue"
-msgstr "続行するには資金を追加してください"
-
 msgid "Sent Failed"
 msgstr "送信に失敗しました"
 
@@ -1321,9 +1321,6 @@ msgstr "取引金額"
 
 msgid "Cancel order"
 msgstr "注文をキャンセル"
-
-msgid "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
-msgstr "入金が利用可能になると、FireflyがこのHyperliquidアカウントを統合アカウントに切り替えます。"
 
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
@@ -1543,6 +1540,9 @@ msgstr "確認ステップをスキップしてスワップを高速化"
 
 msgid "Hide assets < 1 USD"
 msgstr "1ドル未満の資産を非表示"
+
+msgid "Perpetuals on Hyperliquid"
+msgstr ""
 
 msgid "You lost"
 msgstr "損失"

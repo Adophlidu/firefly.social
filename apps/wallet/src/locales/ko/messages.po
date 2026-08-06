@@ -50,6 +50,9 @@ msgstr "미체결 주문"
 msgid "Available: {availableText} {0}"
 msgstr "사용 가능: {availableText} {0}"
 
+msgid "Simply fund your Firefly perps wallet to begin."
+msgstr ""
+
 msgid "Show assets < 1 USD"
 msgstr "1 USD 미만 자산 표시"
 
@@ -1115,9 +1118,6 @@ msgstr "이번 라운드 놓침"
 msgid "Authentication"
 msgstr "인증"
 
-msgid "Add funds to continue"
-msgstr "계속하려면 자금을 추가하세요"
-
 msgid "Sent Failed"
 msgstr "전송 실패"
 
@@ -1321,9 +1321,6 @@ msgstr "거래 금액"
 
 msgid "Cancel order"
 msgstr "주문 취소"
-
-msgid "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
-msgstr "입금이 완료되면 Firefly가 이 Hyperliquid 계정을 통합 계정으로 전환합니다."
 
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
@@ -1543,6 +1540,9 @@ msgstr "검토 단계를 건너뛰어 더 빠르게 스왑"
 
 msgid "Hide assets < 1 USD"
 msgstr "1 USD 미만 자산 숨기기"
+
+msgid "Perpetuals on Hyperliquid"
+msgstr ""
 
 msgid "You lost"
 msgstr "손실"

@@ -50,6 +50,9 @@ msgstr "Open Orders"
 msgid "Available: {availableText} {0}"
 msgstr "Available: {availableText} {0}"
 
+msgid "Simply fund your Firefly perps wallet to begin."
+msgstr "Simply fund your Firefly perps wallet to begin."
+
 msgid "Show assets < 1 USD"
 msgstr "Show assets < 1 USD"
 
@@ -1115,9 +1118,6 @@ msgstr "Missed this round"
 msgid "Authentication"
 msgstr "Authentication"
 
-msgid "Add funds to continue"
-msgstr "Add funds to continue"
-
 msgid "Sent Failed"
 msgstr "Sent Failed"
 
@@ -1321,9 +1321,6 @@ msgstr "Trade Value"
 
 msgid "Cancel order"
 msgstr "Cancel order"
-
-msgid "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
-msgstr "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
 
 msgid "into your perps account"
 msgstr "into your perps account"
@@ -1543,6 +1540,9 @@ msgstr "Swap faster by skipping the review step"
 
 msgid "Hide assets < 1 USD"
 msgstr "Hide assets < 1 USD"
+
+msgid "Perpetuals on Hyperliquid"
+msgstr "Perpetuals on Hyperliquid"
 
 msgid "You lost"
 msgstr "You lost"

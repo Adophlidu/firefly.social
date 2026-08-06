@@ -50,6 +50,9 @@ msgstr "Órdenes abiertas"
 msgid "Available: {availableText} {0}"
 msgstr "Disponible: {availableText} {0}"
 
+msgid "Simply fund your Firefly perps wallet to begin."
+msgstr ""
+
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos menores a 1 USD"
 
@@ -1115,9 +1118,6 @@ msgstr "Se perdió esta ronda"
 msgid "Authentication"
 msgstr "Autenticación"
 
-msgid "Add funds to continue"
-msgstr "Añade fondos para continuar"
-
 msgid "Sent Failed"
 msgstr "Error al enviar"
 
@@ -1321,9 +1321,6 @@ msgstr "Valor de la operación"
 
 msgid "Cancel order"
 msgstr "Cancelar orden"
-
-msgid "Firefly will switch this Hyperliquid account to Unified Account after your deposit is available."
-msgstr "Firefly cambiará esta cuenta de Hyperliquid a Cuenta unificada cuando tu depósito esté disponible."
 
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
@@ -1543,6 +1540,9 @@ msgstr "Intercambie más rápido omitiendo el paso de revisión"
 
 msgid "Hide assets < 1 USD"
 msgstr "Ocultar activos menores a 1 USD"
+
+msgid "Perpetuals on Hyperliquid"
+msgstr ""
 
 msgid "You lost"
 msgstr "Perdió"

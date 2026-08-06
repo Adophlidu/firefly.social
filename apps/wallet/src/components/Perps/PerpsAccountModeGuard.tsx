@@ -15,12 +15,13 @@ import {
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { memo, type PropsWithChildren, useEffect, useRef } from 'react';
+import { memo, type PropsWithChildren, useCallback, useEffect, useRef } from 'react';
 import { useConnectors, useWalletClient } from 'wagmi';
 
 import { LoadingPanel } from '@/components/LoadingPanel.js';
 import { NavigationBar } from '@/components/NavigationBar.js';
 import { getPerpsAccountModeRequirement } from '@/components/Perps/perpsAccountMode.js';
+import { PerpsFundingGuide } from '@/components/Perps/PerpsFundingGuide.js';
 import { Button } from '@/components/ui/button.js';
 import { invalidatePerpsQueries } from '@/helpers/invalidatePerpsQueries.js';
 import { withSkipPinCodeCheck } from '@/helpers/withSkipPinCodeCheck.js';
@@ -90,6 +91,12 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
         },
     });
     const { isPending: isSwitching, mutate: switchToUnified } = switchMutation;
+    const handleBackToWallet = useCallback(() => {
+        navigate({ to: '/', replace: true });
+    }, [navigate]);
+    const handleFundPerps = useCallback(() => {
+        navigate({ to: '/perps/deposit' });
+    }, [navigate]);
 
     useEffect(() => {
         if (!perpsAddress || !walletClient) return;
@@ -150,18 +157,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     if (requirement === 'allowed') return children;
 
     if (requirement === 'needs-funding') {
-        return (
-            <AccountModeNotice
-                title={<Trans>Add funds to continue</Trans>}
-                description={
-                    <Trans>
-                        Firefly will switch this Hyperliquid account to Unified Account after your deposit is available.
-                    </Trans>
-                }
-                actionLabel={<Trans>Add Funds</Trans>}
-                onAction={() => navigate({ to: '/perps/deposit' })}
-            />
-        );
+        return <PerpsFundingGuide onBack={handleBackToWallet} onFund={handleFundPerps} />;
     }
 
     const hasSwitchError = switchMutation.isError;
