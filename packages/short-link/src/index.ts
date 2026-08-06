@@ -13,6 +13,7 @@ export type ShortLinkKind =
     | 'post'
     | 'profile'
     | 'article'
+    | 'perps'
     | 'swap'
     | 'prediction'
     | 'predictionProfile'
@@ -34,7 +35,7 @@ export type ShortLinkPredictionPlatform = (typeof SHORT_LINK_PREDICTION_PLATFORM
 
 export interface ShortLinkIdentity {
     kind: ShortLinkKind;
-    /** Empty string for kinds with no source segment in their route (article). */
+    /** Empty string for kinds with no source segment in their route (article, perps). */
     source: string;
     /** Verbatim path segment from the link — platform-specific, not validated beyond length. */
     id: string;
@@ -97,6 +98,8 @@ function isValidId(id: string): boolean {
  * - `/post/:source/:id`, `/profile/:source/:id`, `/club/:source/:id` — source
  *   is a social platform (club is narrower: no Twitter)
  * - `/article/:id` — no source segment
+ * - `/perpetuals/:coin` — kind `perps`, no source segment; coin is a single
+ *   opaque id segment (e.g. `BTC`, `BTC-USDC`)
  * - `/tx/:chainId/:hash` — kind `swap`, source is the numeric chain id
  * - `/:platform/event/:eventId` — kind `prediction`, source is the platform,
  *   no literal kind segment (the platform itself sits where a kind name
@@ -117,6 +120,7 @@ function matchPathname(pathname: string): Omit<ShortLinkIdentity, 'sid' | 'multi
     if (segments.length === 3) {
         const [, first, id] = segments;
         if (first === 'article' && isValidId(id)) return { kind: 'article', source: '', id };
+        if (first === 'perpetuals' && isValidId(id)) return { kind: 'perps', source: '', id };
         return null;
     }
 
@@ -170,7 +174,7 @@ function matchPathname(pathname: string): Omit<ShortLinkIdentity, 'sid' | 'multi
 }
 
 /**
- * Accepts post, profile, article, swap, prediction, predictionProfile, token,
+ * Accepts post, profile, article, perps, swap, prediction, predictionProfile, token,
  * and club links on an allowlisted host only — the apex domain or one of a
  * fixed set of deployment subdomains (see SHORT_LINK_ALLOWED_HOSTS), never an
  * open `*.firefly.social` wildcard. See {@link matchPathname} for the
@@ -221,6 +225,8 @@ function buildPathname(identity: ShortLinkIdentity): string {
             return `/${identity.kind}/${identity.source}/${identity.id}`;
         case 'article':
             return `/article/${identity.id}`;
+        case 'perps':
+            return `/perpetuals/${identity.id}`;
         case 'swap':
             return `/tx/${identity.source}/${identity.id}`;
         case 'prediction':
