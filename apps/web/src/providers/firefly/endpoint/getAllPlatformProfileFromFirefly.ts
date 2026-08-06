@@ -38,6 +38,9 @@ function getQueryKey(identity: FireflyIdentity, forceHandle: boolean) {
             return 'bskyHandle';
         case Source.Firefly:
             return 'uid';
+        case Source.FireflyLens:
+            if (isHex(identity.id) && !forceHandle) return 'fireflyLensProfileId';
+            return 'fireflyLensHandle';
         case Source.Article:
         case Source.Tokens:
         case Source.Telegram:

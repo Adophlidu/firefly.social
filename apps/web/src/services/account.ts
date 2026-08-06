@@ -2,7 +2,7 @@ import { NEXT_AUTH_SOURCES, SORTED_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES } 
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { runInSafe, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { NotAllowedError, runInSafe, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { compact, first } from 'lodash-es';
 import { signOut } from 'next-auth/react';
@@ -33,6 +33,8 @@ import { deleteMetrics } from '@/providers/firefly/metrics/deleteMetrics.js';
 import { trackReferralConversion } from '@/providers/firefly/referral/trackReferral.js';
 import type { FireflySession } from '@/providers/firefly/Session.js';
 import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { buildFireflyLensSessionFromResponse } from '@/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
+import { populateFireflyLensAccount } from '@/providers/firefly-lens/populateFireflyLensAccount.js';
 import {
     autoLoginLensAccountsInSignup,
     clearAutoLoginLensCache,
@@ -84,25 +86,38 @@ interface AutoCreateLensAccountOptions {
 }
 
 /**
- * Auto-create a Lens account for the freshly created Firefly account once its
- * profile (nickname + avatar) has been saved. The backend generates the Lens
- * username, deploys, and binds the account; the handle is the public Firefly id
- * (`ff-<uid>`). The backend is idempotent, so re-runs are no-ops.
+ * Auto-create the Firefly Social Account (a backend-managed Lens account, see
+ * CONTEXT.md) for the freshly created Firefly account once its profile (nickname +
+ * avatar) has been saved. The backend generates the Lens username, deploys, and
+ * binds the account; the handle is the public Firefly id (`ff-<uid>`). The backend
+ * is idempotent, so re-runs are no-ops. Runs for every new user regardless of
+ * whether they've separately connected their own real Lens account — the two are
+ * independent (Source.FireflyLens vs Source.Lens).
  *
  * Pass the avatar URL just uploaded in the "Create your Firefly profile" step —
  * the session payload may not carry one. Must run *after* that step completes so
  * the Lens account is created with the user's chosen avatar.
  */
 export async function autoCreateLensAccount(options: AutoCreateLensAccountOptions) {
-    // skip when a Lens account is already connected — it already has one.
-    if (getProfileState(Source.Lens).currentProfile) return;
-
     const payload = fireflySessionHolder.session?.payload;
     if (!payload?.isNew || !payload.uid) return;
 
-    await createLensAccount({
+    const response = await createLensAccount({
         name: options.displayName ?? `ff-${payload.uid}`,
         avatar: options.avatarUrl ?? payload.avatar ?? undefined,
+    });
+
+    // The create response already carries a live session when successful — populate
+    // the store immediately rather than waiting for the next boot's recovery fetch.
+    const session = buildFireflyLensSessionFromResponse(response);
+    if (!session) return;
+
+    await runInSafeAsync(() => populateFireflyLensAccount(session), {
+        onError: (error) =>
+            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                handler: 'autoCreateLensAccount',
+                op: 'populateFireflyLensAccount',
+            }),
     });
 }
 
@@ -512,6 +527,9 @@ export async function switchAccount(
     }
 
     switch (profileSource) {
+        case Source.FireflyLens:
+            // Backend-managed, independent session — never switched into via the generic flow.
+            throw new NotAllowedError();
         case Source.Lens:
         case Source.Bsky:
             break;

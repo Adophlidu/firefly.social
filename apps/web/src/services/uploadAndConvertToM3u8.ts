@@ -1,4 +1,3 @@
-import type { SourceInURL } from '@dimensiondev/enums';
 import { S3ConvertStatus } from '@dimensiondev/enums';
 import { delay, parseUrl, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 import urlcat from 'urlcat';
@@ -43,8 +42,8 @@ async function waitForConvertJob(jobId: string, signal?: AbortSignal) {
     }
 }
 
-export async function uploadAndConvertToM3u8(file: File, source: SourceInURL, signal?: AbortSignal) {
-    const s3Url = await uploadToS3(file, source);
+export async function uploadAndConvertToM3u8(file: File, directory: string, signal?: AbortSignal) {
+    const s3Url = await uploadToS3(file, directory);
 
     const parsedUrl = parseUrl(s3Url);
     if (!parsedUrl) throw new Error('Invalid s3 url');

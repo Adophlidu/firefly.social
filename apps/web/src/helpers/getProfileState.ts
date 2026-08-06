@@ -2,6 +2,7 @@ import { type ProfileSource, Source } from '@dimensiondev/enums';
 
 import { useBskyProfileStore } from '@/store/useProfileStore/useBskyProfileStore.js';
 import { useFarcasterProfileStore } from '@/store/useProfileStore/useFarcasterProfileStore.js';
+import { useFireflyLensProfileStore } from '@/store/useProfileStore/useFireflyLensProfileStore.js';
 import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
 import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
 import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
@@ -14,6 +15,7 @@ export function getProfileState(source: ProfileSource) {
         [Source.Twitter]: useTwitterProfileStore,
         [Source.Bsky]: useBskyProfileStore,
         [Source.Firefly]: useFireflyProfileStore,
+        [Source.FireflyLens]: useFireflyLensProfileStore,
         [Source.Google]: useThirdPartyProfileStore,
         [Source.Apple]: useThirdPartyProfileStore,
         [Source.Telegram]: useThirdPartyProfileStore,

@@ -19,7 +19,10 @@ export const ProfileSchema = z.custom<Profile>(
 const ProfileRequiredSchema = z.object({
     profileId: z.string(),
     profileSource: z.custom<ProfileSource>(
-        (data) => [Source.Firefly, ...SORTED_SOCIAL_SOURCES, ...SORTED_THIRD_PARTY_SOURCES].includes(data),
+        (data) =>
+            [Source.Firefly, Source.FireflyLens, ...SORTED_SOCIAL_SOURCES, ...SORTED_THIRD_PARTY_SOURCES].includes(
+                data,
+            ),
         {
             message: 'Invalid profile source',
         },

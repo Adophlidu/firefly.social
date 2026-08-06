@@ -15,6 +15,7 @@ export function getStampAvatarByProfileId(source: Source, profileId: string, siz
         case Source.Farcaster:
             return urlcat(STAMP_URL, '/farcaster/:id', { id: profileId, s });
         case Source.Lens:
+        case Source.FireflyLens:
             return urlcat(STAMP_URL, '/lens/:id', { id: profileId, s });
         case Source.Twitter:
             return bom.window

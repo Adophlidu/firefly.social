@@ -32,6 +32,7 @@ export function ProfileSourceIcon({ source, size = 20, ...props }: ProfileSource
         case Source.Bsky:
             return <SocialSourceIcon {...props} source={source} style={style} width={size} height={size} />;
         case Source.Firefly:
+        case Source.FireflyLens:
             return (
                 <FireflyIcon
                     {...props}

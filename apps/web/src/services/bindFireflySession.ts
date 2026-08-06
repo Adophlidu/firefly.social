@@ -275,6 +275,9 @@ export async function bindFireflySession(session: Session, signal?: AbortSignal)
             return bindBskySessionToFirefly(session as BskySession, signal);
         case SessionType.Firefly:
             throw new NotAllowedError();
+        case SessionType.FireflyLens:
+            // Backend-managed account — never bound as a user's own social login.
+            throw new NotAllowedError();
         case SessionType.Apple:
             return bindAppleSessionToFirefly(session as ThirdPartySession, signal);
         case SessionType.Google:

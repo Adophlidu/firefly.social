@@ -6,6 +6,7 @@ import type { SessionHolder } from '@/providers/base/SessionHolder.js';
 import { bskySessionHolder } from '@/providers/bsky/SessionHolder.js';
 import { farcasterSessionHolder } from '@/providers/farcaster/SessionHolder.js';
 import { fireflySessionHolder } from '@/providers/firefly/SessionHolder.js';
+import { fireflyLensSessionHolder } from '@/providers/firefly-lens/SessionHolder.js';
 import { lensSessionHolder } from '@/providers/lens/SessionHolder.js';
 import { thirdPartySessionHolder } from '@/providers/third-party/SessionHolder.js';
 import { twitterSessionHolder } from '@/providers/twitter/SessionHolder.js';
@@ -29,6 +30,7 @@ export const resolveSessionHolderFromProfileSource = createLookupTableResolver<P
         [Source.Lens]: lensSessionHolder,
         [Source.Twitter]: twitterSessionHolder,
         [Source.Firefly]: fireflySessionHolder,
+        [Source.FireflyLens]: fireflyLensSessionHolder,
         [Source.Bsky]: bskySessionHolder,
         [Source.Google]: thirdPartySessionHolder,
         [Source.Apple]: thirdPartySessionHolder,

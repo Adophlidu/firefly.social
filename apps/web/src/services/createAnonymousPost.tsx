@@ -1,6 +1,6 @@
 import { ANONYMOUS_HANDLE_BY_SOURCE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
-import { Source, SourceInURL } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { delay, NotImplementedError, safeUnreachable, TimeoutError, unreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { compact, first } from 'lodash-es';
@@ -132,12 +132,12 @@ async function createAnonymousPostByFirefly(
     const imageResults = await Promise.all(
         images.map(async (media) => {
             if (resolveImageUrl(Source.Farcaster, media)) return media;
-            return createS3MediaObject(await uploadToS3(media.file, SourceInURL.Firefly), media);
+            return createS3MediaObject(await uploadToS3(media.file, 'firefly'), media);
         }),
     );
     const videoResults = await Promise.all(
         videos.map(async (media) => {
-            return createS3MediaObject(await uploadAndConvertToM3u8(media.file, SourceInURL.Firefly, signal), media);
+            return createS3MediaObject(await uploadAndConvertToM3u8(media.file, 'firefly', signal), media);
         }),
     );
 

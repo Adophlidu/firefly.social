@@ -2,6 +2,7 @@ import { SessionType } from '@dimensiondev/enums';
 import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
 
 import type { BskySession } from '@/providers/bsky/Session.js';
+import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
 import type { LensSession } from '@/providers/lens/Session.js';
 import type { TwitterSession } from '@/providers/twitter/Session.js';
 import type { SessionPayload } from '@/providers/twitter/SessionPayload.js';
@@ -26,6 +27,13 @@ export function isSameSession(session: Session | null, otherSession: Session | n
             return (
                 lensSession.token === otherLensSession.token &&
                 lensSession.refreshToken === otherLensSession.refreshToken
+            );
+        case SessionType.FireflyLens:
+            const fireflyLensSession = session as FireflyLensSession;
+            const otherFireflyLensSession = otherSession as FireflyLensSession;
+            return (
+                fireflyLensSession.token === otherFireflyLensSession.token &&
+                fireflyLensSession.refreshToken === otherFireflyLensSession.refreshToken
             );
         case SessionType.Twitter:
             const twitterSession = session as TwitterSession;

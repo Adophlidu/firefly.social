@@ -29,6 +29,7 @@ import { resolveSourceName, resolveSourcesName } from '@/helpers/resolveSourceNa
 import { logger } from '@/libs/Logger.js';
 import { commitPoll } from '@/providers/firefly/poll/commitPoll.js';
 import { updateClaimStrategy } from '@/providers/firefly/red-packet/updateClaimStrategy.js';
+import { postToFireflyLens } from '@/providers/firefly-lens/postToFireflyLens.js';
 import { captureComposeEvent } from '@/providers/telemetry/captureComposeEvent.js';
 import { captureCreatePollEvent } from '@/providers/telemetry/capturePollEvent.js';
 import type { PostOn } from '@/providers/types/FireflyRedPacket.js';
@@ -270,7 +271,14 @@ export async function crossPost(
 
                 const shouldFixType =
                     type === 'quote' && !!parentPost && (parentPost.source !== source || !canQuotePost(parentPost));
-                const result = await resolvePostTo(source)({
+                // Orb/FIFA comments (carry LPT-1 tags) always publish as the Firefly Social
+                // Account via its own standalone provider — never the user's own connected
+                // Lens account — instead of the generic per-source dispatch.
+                const postFn =
+                    source === Source.Lens && compositePost.lpt1Tags?.length
+                        ? postToFireflyLens
+                        : resolvePostTo(source);
+                const result = await postFn({
                     type: shouldFixType ? 'compose' : type,
                     compositePost: {
                         ...compositePost,

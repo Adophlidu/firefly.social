@@ -1,6 +1,7 @@
 'use client';
 
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
+import { MuteType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -8,6 +9,12 @@ import { ContentCard } from '@/app/[locale]/(settings)/settings/privacy-and-secu
 import { Link } from '@/esm/Link.js';
 import { resolveSourceInUrl } from '@/helpers/resolveSourceInUrl.js';
 import { useMuteMenuList } from '@/hooks/useMuteMenuList.js';
+
+function resolveMutedContentHref(menu: { source: Parameters<typeof resolveSourceInUrl>[0]; type: MuteType }) {
+    // wallet mutes aren't scoped by source — their own static route, no [source] segment
+    if (menu.type === MuteType.Wallet) return '/settings/mutes/wallet';
+    return `/settings/mutes/${resolveSourceInUrl(menu.source)}/${menu.type}`;
+}
 
 export const MutedContents = memo(function MutedContents() {
     const menus = useMuteMenuList();
@@ -24,7 +31,7 @@ export const MutedContents = memo(function MutedContents() {
                     <Link
                         className="-mx-3 mt-2 flex items-center justify-between rounded-md px-3 py-1 text-base text-main transition-colors hover:bg-bg"
                         key={`${menu.source}-${menu.type}`}
-                        href={`/settings/mutes/${resolveSourceInUrl(menu.source)}/${menu.type}`}
+                        href={resolveMutedContentHref(menu)}
                     >
                         <span>{menu.name}</span>
                         <RightArrowIcon width={24} height={24} />

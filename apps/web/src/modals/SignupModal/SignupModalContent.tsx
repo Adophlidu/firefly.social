@@ -1,6 +1,5 @@
 'use client';
 
-import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils';
@@ -10,7 +9,7 @@ import { compact } from 'lodash-es';
 import { memo, useCallback } from 'react';
 import { FormProvider, useForm, useFormContext } from 'react-hook-form';
 
-import { refreshPageCache } from '@/actions/refreshPageCache.js';
+import { refreshPagesCache } from '@/actions/refreshPageCache.js';
 import { ClickableButton } from '@/components/ClickableButton.js';
 import { queryClient } from '@/configs/queryClient.js';
 import { FetchError } from '@/constants/error.js';
@@ -35,16 +34,8 @@ interface SignupFormValues extends Omit<ProfileForSignup, 'pfp'> {
 
 async function refreshProfilePageCache() {
     const currentProfileAll = getCurrentProfileAllFromStorage();
-    await Promise.allSettled(
-        compact(
-            SORTED_SOCIAL_SOURCES.map(async (x) => {
-                const profile = currentProfileAll[x];
-                if (!profile) return;
-
-                return refreshPageCache(RouteResolver.profile(profile), 'layout');
-            }),
-        ),
-    );
+    const paths = compact(Object.values(currentProfileAll).map((x) => (x ? RouteResolver.profile(x) : null)));
+    if (paths.length) await refreshPagesCache(paths, 'layout');
 }
 
 interface Props {

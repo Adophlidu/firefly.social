@@ -64,6 +64,7 @@ const useGlobalStateBase = create<GlobalState, [['zustand/persist', unknown], ['
                 [Source.Apple]: AsyncStatus.Idle,
                 [Source.Google]: AsyncStatus.Idle,
                 [Source.Firefly]: AsyncStatus.Idle,
+                [Source.FireflyLens]: AsyncStatus.Idle,
             },
             setAsyncStatus: (source: ProfileSource, status: AsyncStatus) =>
                 set((state) => {

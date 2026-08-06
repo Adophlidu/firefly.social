@@ -9,6 +9,7 @@ import { SessionFactory } from '@/providers/base/SessionFactory.js';
 import type { BskySession } from '@/providers/bsky/Session.js';
 import type { FarcasterSession } from '@/providers/farcaster/Session.js';
 import type { FireflySession } from '@/providers/firefly/Session.js';
+import type { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
 import type { LensSession } from '@/providers/lens/Session.js';
 import type { ThirdPartySession } from '@/providers/third-party/Session.js';
 import type { TwitterSession } from '@/providers/twitter/Session.js';
@@ -18,6 +19,7 @@ interface SessionTypes {
     [SessionType.Bsky]: BskySession;
     [SessionType.Twitter]: TwitterSession;
     [SessionType.Lens]: LensSession;
+    [SessionType.FireflyLens]: FireflyLensSession;
     [SessionType.Farcaster]: FarcasterSession;
     [SessionType.Firefly]: FireflySession;
     [SessionType.Apple]: ThirdPartySession;

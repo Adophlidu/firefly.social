@@ -18,6 +18,8 @@ export const resolveSourceInUrlForApi = createLookupTableResolver<Source, Source
         [Source.Twitter]: SourceInURL.Twitter,
         [Source.Bsky]: SourceInURL.Bsky,
         [Source.Firefly]: SourceInURL.Firefly,
+        // never routed to directly — no page renders based on this segment
+        [Source.FireflyLens]: SourceInURL.FireflyLens,
         [Source.Article]: SourceInURL.Article,
         [Source.Wallet]: SourceInURL.Wallet,
         [Source.WalletMix]: SourceInURL.WalletMix,

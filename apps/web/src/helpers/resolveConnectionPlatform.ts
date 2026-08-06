@@ -28,6 +28,7 @@ export const resolveConnectionPlatform = createLookupTableResolver<
         [Source.Bsky]: ConnectionPlatform.Bsky,
         [Source.Farcaster]: ConnectionPlatform.Farcaster,
         [Source.Lens]: ConnectionPlatform.Lens,
+        [Source.FireflyLens]: ConnectionPlatform.Lens,
         [Source.Apple]: ConnectionPlatform.Apple,
         [Source.Telegram]: ConnectionPlatform.Telegram,
         [Source.Firefly]: ConnectionPlatform.Firefly,

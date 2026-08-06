@@ -7,7 +7,7 @@ import {
     UnreachableError,
 } from '@dimensiondev/utils';
 
-import { getProfilesFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
+import { getProfilesFromStorage } from '@/helpers/getProfilesFromStorage.js';
 import { FarcasterSession } from '@/providers/farcaster/Session.js';
 import { TelemetryProvider } from '@/providers/telemetry/index.js';
 import type { Account } from '@/providers/types/Account.js';
@@ -138,6 +138,7 @@ function getAccountEventParameters(account: Pick<Account, 'profile' | 'origin'> 
                 email_id: account.profile.profileId,
             };
         case Source.Firefly:
+        case Source.FireflyLens:
             throw new NotAllowedError();
         default:
             safeUnreachable(source);

@@ -68,6 +68,8 @@ export enum Source {
     Twitter = 'Twitter',
     Bsky = 'Bsky',
     Firefly = 'Firefly',
+    /** The backend-auto-created Lens account ("Firefly Social Account") — see CONTEXT.md. Not a SocialSource. */
+    FireflyLens = 'FireflyLens',
     Article = 'Article',
     Wallet = 'Wallet',
     WalletMix = 'Wallets',
@@ -93,7 +95,10 @@ export enum SourceInURL {
     Lens = 'lens',
     Twitter = 'twitter',
     Bsky = 'bsky',
-    Firefly = 'firefly',
+    /** Never routed to a page directly, but still used as a path segment by the profile OG image API — see getFireflyProfilePageMetadata.ts. Must stay non-empty. */
+    Firefly = 'account',
+    /** The Firefly Social Account (Source.FireflyLens) — see CONTEXT.md. Never routed to directly. */
+    FireflyLens = 'firefly',
     Article = 'article',
     Wallet = 'wallet',
     WalletMix = 'wallets',
@@ -134,6 +139,7 @@ export type ProfileSource =
     | Source.Twitter
     | Source.Bsky
     | Source.Firefly
+    | Source.FireflyLens
     | Source.Telegram
     | Source.Apple
     | Source.Google
@@ -200,6 +206,7 @@ export enum SessionType {
     Farcaster = 'Farcaster',
     Firefly = 'Firefly',
     Bsky = 'Bsky',
+    FireflyLens = 'FireflyLens',
 }
 
 export enum ConnectionPlatform {

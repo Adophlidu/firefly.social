@@ -1,14 +1,22 @@
-import type { PostResult, ResultAsync, UnauthenticatedError, UnexpectedError } from '@lens-protocol/client';
+import type {
+    PostResult,
+    ResultAsync,
+    SessionClient,
+    UnauthenticatedError,
+    UnexpectedError,
+} from '@lens-protocol/client';
 
 import { LensClubGatedError } from '@/constants/error.js';
 import { ensureLensResult } from '@/providers/lens/ensureLensResult.js';
 import { getPostByTxHashWithPolling } from '@/providers/lens/getPostByTxHashWithPolling.js';
 import { handleOperationWithLensChain } from '@/providers/lens/handleOperationWithLensChain.js';
+import { lensSessionClientHolder } from '@/providers/lens/LensSessionClientHolder.js';
 import { resolveClubGateAddress } from '@/providers/lens/resolveClubGateAddress.js';
 
 export async function ensurePostToLensResult(
     asyncResult: ResultAsync<PostResult, UnauthenticatedError | UnexpectedError>,
     pollingPost = true,
+    sessionClient: SessionClient = lensSessionClientHolder.sessionClient,
 ) {
     const result = await ensureLensResult(asyncResult);
 
@@ -19,7 +27,7 @@ export async function ensurePostToLensResult(
         if (clubAddress) throw new LensClubGatedError(clubAddress, { cause: result.reason });
     }
 
-    const txHash = await handleOperationWithLensChain(result);
+    const txHash = await handleOperationWithLensChain(result, true, sessionClient);
 
     if (!pollingPost) return { postId: '' };
 

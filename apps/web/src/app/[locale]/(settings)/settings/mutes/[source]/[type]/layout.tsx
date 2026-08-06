@@ -15,7 +15,6 @@ export function generateStaticParams() {
         { source: SourceInURL.Farcaster, type: MuteType.Channel },
         { source: SourceInURL.Lens, type: MuteType.Profile },
         { source: SourceInURL.X, type: MuteType.Profile },
-        { source: SourceInURL.Firefly, type: MuteType.Wallet },
         { source: SourceInURL.Bsky, type: MuteType.Profile },
     ];
 }
@@ -26,7 +25,6 @@ const resolveMuteTitle = createLookupTableResolver<string, MessageDescriptor>(
         [`${SourceInURL.Farcaster}_${MuteType.Channel}`]: msg`${resolveSourceName(Source.Farcaster)} muted channels`,
         [`${SourceInURL.Lens}_${MuteType.Profile}`]: msg`${resolveSourceName(Source.Lens)} muted users`,
         [`${SourceInURL.X}_${MuteType.Profile}`]: msg`${resolveSourceName(Source.Twitter)} muted users`,
-        [`${SourceInURL.Firefly}_${MuteType.Wallet}`]: msg`Muted wallets`,
         [`${SourceInURL.Bsky}_${MuteType.Profile}`]: msg`${resolveSourceName(Source.Bsky)} muted users`,
     },
     msg`Unknown`,

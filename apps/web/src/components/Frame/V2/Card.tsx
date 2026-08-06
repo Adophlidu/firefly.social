@@ -3,6 +3,7 @@ import { SITE_NAME } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import type { Context, SetPrimaryButton } from '@farcaster/miniapp-host';
 import { memo, useMemo, useState } from 'react';
+import type { z } from 'zod';
 
 import { ClickableButton } from '@/components/ClickableButton.js';
 import { FootnoteLink } from '@/components/FootnoteLink.js';
@@ -12,7 +13,7 @@ import { Image } from '@/components/Image.js';
 import { closeFrameViewerModal, openFrameViewerModal } from '@/controllers/openFrameViewerModal.js';
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
 import { useRouter } from '@/esm/navigation.js';
-import { getCurrentProfileFromStorage, type StateProfile } from '@/helpers/getCurrentProfileFromStorage.js';
+import { getCurrentProfileFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '@/helpers/getSessionFromStorage.js';
 import { resolvePostUrl } from '@/helpers/resolvePostUrl.js';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode.js';
@@ -21,7 +22,10 @@ import { RelayConfirmationPopoverRef } from '@/modals/FrameViewerModal/RelayConf
 import { FarcasterFrameHost } from '@/providers/frame/Host.js';
 import { captureFrameActionEvent } from '@/providers/telemetry/captureFrameActionEvent.js';
 import type { Post, Profile } from '@/providers/types/SocialMedia.js';
+import type { ProfileSchema } from '@/schemas/ProfileStore.js';
 import type { FrameV2 } from '@/types/frame.js';
+
+type StateProfile = z.infer<typeof ProfileSchema>;
 
 function createFrameHost(
     frame: FrameV2,

@@ -12,6 +12,7 @@ import {
     FireflySessionPayload,
     type FireflySessionSignature,
 } from '@/providers/firefly/Session.js';
+import { FireflyLensSession } from '@/providers/firefly-lens/Session.js';
 import { LensSession } from '@/providers/lens/Session.js';
 import { ThirdPartySession } from '@/providers/third-party/Session.js';
 import { TwitterSession } from '@/providers/twitter/Session.js';
@@ -135,6 +136,16 @@ export class SessionFactory {
                     );
                 case SessionType.Lens:
                     return new LensSession(
+                        session.profileId,
+                        session.token,
+                        session.createdAt,
+                        session.expiresAt,
+                        secondPart, // refresh token
+                        thirdPart, // wallet address
+                        fourthPart, // identity token
+                    );
+                case SessionType.FireflyLens:
+                    return new FireflyLensSession(
                         session.profileId,
                         session.token,
                         session.createdAt,

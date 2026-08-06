@@ -15,7 +15,6 @@ import { PredictionContext } from '@/components/Prediction/PredictionContext.js'
 import { openOrbCommentCompose } from '@/controllers/openOrbCommentCompose.js';
 import { useOrbReplyPosition } from '@/hooks/prediction/useOrbReplyPosition.js';
 import { getLensPostsByLpt1Item } from '@/providers/lens/getLensPostsByLpt1Item.js';
-import { ensureInternalLensAccountCurrent } from '@/services/ensureInternalLensAccountCurrent.js';
 import type { SportTeam } from '@/types/prediction.js';
 
 interface PredictionEventCommentsProps {
@@ -52,10 +51,9 @@ export const PredictionEventComments = memo<PredictionEventCommentsProps>(functi
         <div className="px-4 pt-4">
             <ClickableButton
                 className="mb-3 flex h-10 w-full items-center rounded-2xl border border-line bg-primaryBottom px-4 text-left text-medium text-second"
-                onClick={async () => {
-                    // Default the author to the managed ff-<uid> Lens account (FW-7902) before
-                    // opening the compose so the picker shows it as the selected author.
-                    await ensureInternalLensAccountCurrent();
+                onClick={() => {
+                    // Always publishes as the Firefly Social Account (postToFireflyLens,
+                    // dispatched from crossPost.ts on lpt1Tags) — no account setup needed here.
                     openOrbCommentCompose({ eventSlug, position: lpt1Position ?? undefined });
                 }}
             >

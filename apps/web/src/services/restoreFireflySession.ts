@@ -232,6 +232,8 @@ export function restoreFireflySession(session: Session, signal?: AbortSignal) {
             return restoreFireflySessionFromTelegram(session as ThirdPartySession, signal);
         case SessionType.Firefly:
             throw new NotAllowedError('[restoreFireflySession] Firefly session is not allowed.');
+        case SessionType.FireflyLens:
+            throw new NotAllowedError('[restoreFireflySession] Firefly Lens session is not allowed.');
         case SessionType.Email:
             return restoreFireflySessionFromEmail(session as ThirdPartySession, signal);
         default:

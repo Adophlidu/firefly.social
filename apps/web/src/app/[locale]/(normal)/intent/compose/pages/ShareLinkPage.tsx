@@ -10,20 +10,14 @@ import { openAndWaitForCloseComposeModal } from '@/controllers/openComposeModal.
 import { openLoginModalWithGuard } from '@/controllers/openLoginModal.js';
 import { useRouter } from '@/esm/navigation.js';
 import { formatSearchProfile } from '@/helpers/formatSearchProfile.js';
-import { getCurrentProfileAllFromStorage } from '@/helpers/getCurrentProfileFromStorage.js';
+import { getCurrentAvailableSources } from '@/helpers/getCurrentAvailableSources.js';
 import { resolveSocialSourceFromFireflyPlatform } from '@/helpers/resolveSource.js';
 import { trimify } from '@/helpers/trimify.js';
 import { useIsLogin } from '@/hooks/useIsLogin.js';
 import { searchIdentity } from '@/providers/firefly/endpoint/searchIdentity.js';
-import type { Profile } from '@/providers/types/Firefly.js';
+import type { MentionChars } from '@/types/chars.js';
 
-export interface ShareLinkProps {
-    text: string;
-    url: string;
-    via: string;
-}
-
-const fireflyMention = {
+const FIREFLY_MENTION: MentionChars = {
     tag: CharTag.MENTION,
     visible: true,
     content: `@thefireflyapp`,
@@ -52,7 +46,7 @@ const fireflyMention = {
             hit: true,
             score: 0,
         },
-    ] satisfies Profile[],
+    ],
 };
 
 async function searchIdentities(query: string) {
@@ -62,15 +56,18 @@ async function searchIdentities(query: string) {
     return compact(data.data.map((x) => formatSearchProfile(x)));
 }
 
+interface ShareLinkProps {
+    text: string;
+    url: string;
+    via: string;
+}
+
 async function openCompose(props: ShareLinkProps, onFinished: () => void) {
     const query = trimify(props.via || '').replace(/^@/, '');
-    const identities = query ? await searchIdentities(query) : [];
+    const matchedIdentity = query ? (await searchIdentities(query)).find((x) => x.profile.handle === query) : undefined;
 
-    const currentProfiles = getCurrentProfileAllFromStorage();
-    const matchedIdentity = identities.find((x) => x.profile.handle === query);
-
-    const isLogin = Object.values(currentProfiles).some((x) => !!x?.profileId);
-    if (!isLogin) {
+    const availableSources = getCurrentAvailableSources();
+    if (!availableSources.length) {
         openLoginModalWithGuard(
             matchedIdentity
                 ? { source: resolveSocialSourceFromFireflyPlatform(matchedIdentity.profile.platform) }
@@ -79,13 +76,11 @@ async function openCompose(props: ShareLinkProps, onFinished: () => void) {
         return;
     }
 
-    const expectedSources = matchedIdentity?.related
-        ?.map((x) => resolveSocialSourceFromFireflyPlatform(x.platform))
-        ?.filter((x) => !!currentProfiles[x]?.profileId);
-
     await openAndWaitForCloseComposeModal({
         type: 'compose',
-        source: expectedSources,
+        source: matchedIdentity?.related
+            ?.map((x) => resolveSocialSourceFromFireflyPlatform(x.platform))
+            ?.filter((x) => availableSources.includes(x)),
         chars: [
             `${props.text}\n`,
             `${props.url || SITE_URL_OFFICIAL} via `,
@@ -96,10 +91,7 @@ async function openCompose(props: ShareLinkProps, onFinished: () => void) {
                       content: `@${query}`,
                       profiles: matchedIdentity?.related || EMPTY_LIST,
                   }
-                : {
-                      ...fireflyMention,
-                      tag: CharTag.MENTION,
-                  },
+                : FIREFLY_MENTION,
         ],
     });
 

@@ -439,14 +439,13 @@ export type TelegramLoginBotResponse = Response<{
     tgUrl: string;
 }>;
 
-export type LensAccountV2Status = 'pending' | 'existing' | 'creating' | 'success' | 'failed';
+export type LensAccountV2Status = 'pending' | 'creating' | 'created' | 'success' | 'failed';
 
 /**
- * Raw response of `POST /v2/lens_account/create`.
- * This endpoint is served by the NestJS backend and is NOT wrapped in the
- * standard Firefly `{ code, data }` envelope.
+ * Public shape shared by the `lens_account_v2` NestJS endpoints (create/account/updateName).
+ * NOT wrapped in the standard Firefly `{ code, data }` envelope.
  */
-export interface CreateLensAccountV2Response {
+export interface PublicLensAccountV2Response {
     id: string;
     account_id: string;
     wallet: string | null;
@@ -462,8 +461,25 @@ export interface CreateLensAccountV2Response {
     error_message: string | null;
     created_at: string;
     updated_at: string;
+}
+
+/** Raw response of `POST /v2/lens_account/create` — always carries a live Lens session. */
+export interface CreateLensAccountV2Response extends PublicLensAccountV2Response {
     lens_access_token: string;
+    lens_id_token: string;
     lens_refresh_token: string;
+}
+
+/**
+ * Raw response of `GET /v2/lens_account/account` (an array, at most one record — the
+ * caller's own). Tokens are only present when the backend's live credential refresh
+ * (re-login with the account's stored Privy wallet) succeeds — absent tokens or an
+ * empty array both mean "no usable session right now," not an error.
+ */
+export interface LensAccountV2StatusResponse extends PublicLensAccountV2Response {
+    lens_access_token?: string;
+    lens_id_token?: string;
+    lens_refresh_token?: string;
 }
 
 export type BindResponse = Response<{

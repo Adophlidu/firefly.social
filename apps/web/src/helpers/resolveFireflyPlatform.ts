@@ -10,6 +10,8 @@ export const resolveFireflyPlatform = createLookupTableResolver<Source, FireflyP
         // return null to disable mute detection for Bsky
         [Source.Bsky]: null,
         [Source.Firefly]: FireflyPlatform.Firefly,
+        // backend-managed account, not a user connection tracked by mute detection
+        [Source.FireflyLens]: null,
         [Source.Article]: FireflyPlatform.Article,
         [Source.Wallet]: FireflyPlatform.Wallet,
         [Source.WalletMix]: FireflyPlatform.Wallet,

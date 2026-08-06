@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 
 import { useBskyProfileStore } from '@/store/useProfileStore/useBskyProfileStore.js';
 import { useFarcasterProfileStore } from '@/store/useProfileStore/useFarcasterProfileStore.js';
+import { useFireflyLensProfileStore } from '@/store/useProfileStore/useFireflyLensProfileStore.js';
 import { useFireflyProfileStore } from '@/store/useProfileStore/useFireflyProfileStore.js';
 import { useLensProfileStore } from '@/store/useProfileStore/useLensProfileStore.js';
 import { useThirdPartyProfileStore } from '@/store/useProfileStore/useThirdPartyProfileStore.js';
@@ -14,6 +15,12 @@ export function useProfileStoreAll() {
     const currentFireflyProfile = useFireflyProfileStore.use.currentProfile();
     const currentFireflyProfileSession = useFireflyProfileStore.use.currentProfileSession();
     const clearFirefly = useFireflyProfileStore.use.clear();
+
+    const fireflyLensStatus = useFireflyLensProfileStore.use.status();
+    const fireflyLensAccounts = useFireflyLensProfileStore.use.accounts();
+    const currentFireflyLensProfile = useFireflyLensProfileStore.use.currentProfile();
+    const currentFireflyLensProfileSession = useFireflyLensProfileStore.use.currentProfileSession();
+    const clearFireflyLens = useFireflyLensProfileStore.use.clear();
 
     const lensStatus = useLensProfileStore.use.status();
     const lensAccounts = useLensProfileStore.use.accounts();
@@ -54,6 +61,14 @@ export function useProfileStoreAll() {
                 accounts: fireflyAccounts,
                 profiles: fireflyAccounts.map((x) => x.profile),
                 clear: clearFirefly,
+            },
+            [Source.FireflyLens]: {
+                status: fireflyLensStatus,
+                currentProfile: currentFireflyLensProfile,
+                currentProfileSession: currentFireflyLensProfileSession,
+                accounts: fireflyLensAccounts,
+                profiles: fireflyLensAccounts.map((x) => x.profile),
+                clear: clearFireflyLens,
             },
             [Source.Farcaster]: {
                 status: farcasterStatus,
@@ -128,6 +143,13 @@ export function useProfileStoreAll() {
         currentFireflyProfileSession,
         fireflyAccounts,
         clearFirefly,
+
+        // firefly lens
+        fireflyLensStatus,
+        currentFireflyLensProfile,
+        currentFireflyLensProfileSession,
+        fireflyLensAccounts,
+        clearFireflyLens,
 
         // farcaster
         farcasterStatus,

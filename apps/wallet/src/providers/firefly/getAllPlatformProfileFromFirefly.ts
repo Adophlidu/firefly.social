@@ -52,6 +52,7 @@ export async function getAllPlatformProfileFromFirefly(identity: FireflyIdentity
             case Source.Transactions:
             case Source.Activities:
             case Source.Perps:
+            case Source.FireflyLens:
                 // These sources don't have profile lookup support
                 return '';
             default:

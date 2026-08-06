@@ -13,7 +13,7 @@ export function parseOldSettingsUrl(url: URL) {
         case '4':
             return { pathname: `/settings/mutes/twitter/profile` };
         case '5':
-            return { pathname: `/settings/mutes/firefly/wallet` };
+            return { pathname: `/settings/mutes/wallet` };
         default:
             return null;
     }
