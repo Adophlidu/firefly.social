@@ -39,6 +39,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                         __html: `(function(){var c=document.cookie.match(/(?:^|;\\s*)firefly_root_class=([^;]*)/);var t=c?decodeURIComponent(c[1]):'light';if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.add('light')}})();`,
                     }}
                 />
+                {/* Pre-paint: when ?agent=firefly_app, hide the agent-gated sidebar before first
+                    paint so it never flashes before hydration switches it off. SSR can't read
+                    ?agent without forcing every ISR route to dynamic, so this stays client-side.
+                    The matching CSS lives in globals.css; AgentProvider confirms the value after
+                    hydration. Update cspHandler.ts script-src if you edit this. */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{var a=new URLSearchParams(location.search).get('agent');if(a==='firefly_app'){document.documentElement.dataset.agent=a}}catch(e){}})();`,
+                    }}
+                />
                 {/* eslint-enable react/no-danger */}
                 <Script src="/js/home-redirect.js" strategy="beforeInteractive" />
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />

@@ -30,7 +30,13 @@ export default async function LocaleLayout({
         <>
             <LangSetter locale={resolved} />
             <VercelRegion />
-            {/* Inside Suspense: AgentProvider reads useSearchParams(), which requires a boundary. */}
+            {/* This Suspense is NOT for AgentProvider (which now reads ?agent via
+                useSyncExternalStore and never suspends). It stays as the shared
+                SSG/CSR-bailout boundary for descendant pages that call
+                useSearchParams() without their own boundary (e.g. explore/[explore],
+                login/desktop) — removing it breaks their builds. With AgentProvider no
+                longer suspending, nothing in the layout segment suspends during client
+                navigation, so this boundary is dormant on nav and the shell persists. */}
             <Suspense>
                 <AgentProvider>
                     <LayoutBody locale={resolved}>

@@ -10,6 +10,7 @@ import { SideBarLogo } from '@/components/SideBar/SidebarLogo.js';
 const DesktopSidebar = memo(function DesktopSidebar({ compact = false }: { compact?: boolean }) {
     return (
         <aside
+            data-sidebar
             className={classNames('fixed inset-y-0 z-30 flex h-svh min-h-[626px] flex-col max-md:hidden', {
                 'w-[72px]': compact,
                 'md:w-[235px] lg:w-[289px]': !compact,

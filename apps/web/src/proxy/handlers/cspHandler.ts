@@ -91,6 +91,8 @@ function buildCSP(): string {
         // apps/web/src/app/layout.tsx
         // enable hash-based script in development will require all scripts to be trusted, which will break dev mode of React and Next.js
         IS_DEVELOPMENT ? null : "'sha256-L470bX2hxikL0zolJ8AuD4n339IGj2H/dlbuf1rdlpU='",
+        // Pre-paint ?agent=firefly_app sidebar anti-flash script (apps/web/src/app/layout.tsx)
+        IS_DEVELOPMENT ? null : "'sha256-t5bFkL7/RWzC+vwXoI+w1EjOGpT27rS2rHd734Sfc18='",
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,
         'www.googletagmanager.com',
         'static.cloudflareinsights.com',

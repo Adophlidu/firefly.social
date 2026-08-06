@@ -7,6 +7,13 @@ html {
     text-size-adjust: 100%;
 }
 
+/* Anti-flash: the inline head script sets <html data-agent="firefly_app"> before first paint
+   when ?agent=firefly_app is present. Hide the agent-gated desktop sidebar immediately so it
+   never flashes before AgentProvider confirms the value and unmounts it post-hydration. */
+html[data-agent='firefly_app'] [data-sidebar] {
+    display: none;
+}
+
 @layer utilities {
     /* Hide scrollbar for Chrome, Safari and Opera */
     .no-scrollbar::-webkit-scrollbar {

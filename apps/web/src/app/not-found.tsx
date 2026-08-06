@@ -1,6 +1,5 @@
 import { Locale } from '@dimensiondev/enums';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
-import { Suspense } from 'react';
 
 import { LayoutBody } from '@/app/layout-body.js';
 import { AgentProvider } from '@/components/AgentProvider.js';
@@ -11,20 +10,19 @@ import { setupLocaleFromParams } from '@/i18n/static.js';
 // dynamic API here forces every route in the app to render as ƒ Dynamic, silently disabling
 // ISR/CDN caching site-wide. Hardcode Locale.en instead of reading the locale cookie — this
 // mirrors [locale]/not-found.tsx, which also hardcodes Locale.en.
-// AgentProvider reads useSearchParams(); wrap in Suspense (required by that hook).
+// No <Suspense> needed: AgentProvider no longer reads useSearchParams() (it uses
+// useSyncExternalStore), and NuqsAdapter carries its own internal Suspense boundary.
 export default function NotFound() {
     const locale = Locale.en;
     setupLocaleFromParams(locale);
 
     return (
-        <Suspense>
-            <AgentProvider>
-                <LayoutBody locale={locale}>
-                    <NuqsAdapter>
-                        <NotFoundView />
-                    </NuqsAdapter>
-                </LayoutBody>
-            </AgentProvider>
-        </Suspense>
+        <AgentProvider>
+            <LayoutBody locale={locale}>
+                <NuqsAdapter>
+                    <NotFoundView />
+                </NuqsAdapter>
+            </LayoutBody>
+        </AgentProvider>
     );
 }
