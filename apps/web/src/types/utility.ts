@@ -5,12 +5,6 @@ import type { ServerErrorCodes } from '@dimensiondev/enums';
 import type { ConnectorControllerState } from '@reown/appkit';
 import type ReactMarkdown from 'react-markdown';
 
-// Non-nullable type
-type NonNullable<T> = T extends null | undefined ? never : T;
-
-// Function parameter types
-type Parameters<T extends (...args: any) => any> = T extends (...args: infer P) => any ? P : never;
-
 // https://github.com/microsoft/TypeScript/issues/29729#issuecomment-1483854699
 interface Nothing {}
 
