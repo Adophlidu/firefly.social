@@ -5,188 +5,51 @@ import { activateAppModals } from '#/controllers/activateAppModals.js';
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
 import { logger } from '#/libs/Logger.js';
 
-export interface ModalEvents {
-    'compose-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'login-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'preview-media-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'wallet-connect-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'confirm-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'confirm-leaving-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'post-restriction-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'password-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'image-editor-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'download-mobile-app-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'confirm-firefly-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'frame-viewer-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'edit-firefly-profile-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'sign-in-with-firefly-app-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'red-packet-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    snackbar: {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'tips-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'schedule-post-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'my-wallets-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'logout-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'edit-cross-at-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'disconnect-firefly-account-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'create-firefly-account-guide-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'add-lens-manager-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'draggable-popover': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'verified-address-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'token-selector-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'signup-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'sign-in-to-firefly-app-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'share-image-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'recovery-phrase-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'edit-profile-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'confirm-sync-session-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'collect-post-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'add-wallet-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
-    'add-custom-erc20-modal': {
-        open?: unknown;
-        close?: unknown;
-        abort?: Error;
-    };
+interface ModalEventPayload {
+    open?: unknown;
+    close?: unknown;
+    abort?: Error;
 }
+
+type ModalName =
+    | 'compose-modal'
+    | 'login-modal'
+    | 'preview-media-modal'
+    | 'wallet-connect-modal'
+    | 'confirm-modal'
+    | 'confirm-leaving-modal'
+    | 'post-restriction-modal'
+    | 'password-modal'
+    | 'image-editor-modal'
+    | 'download-mobile-app-modal'
+    | 'confirm-firefly-modal'
+    | 'frame-viewer-modal'
+    | 'edit-firefly-profile-modal'
+    | 'sign-in-with-firefly-app-modal'
+    | 'red-packet-modal'
+    | 'snackbar'
+    | 'tips-modal'
+    | 'schedule-post-modal'
+    | 'my-wallets-modal'
+    | 'logout-modal'
+    | 'edit-cross-at-modal'
+    | 'disconnect-firefly-account-modal'
+    | 'create-firefly-account-guide-modal'
+    | 'add-lens-manager-modal'
+    | 'draggable-popover'
+    | 'verified-address-modal'
+    | 'token-selector-modal'
+    | 'signup-modal'
+    | 'sign-in-to-firefly-app-modal'
+    | 'share-image-modal'
+    | 'recovery-phrase-modal'
+    | 'edit-profile-modal'
+    | 'confirm-sync-session-modal'
+    | 'collect-post-modal'
+    | 'add-wallet-modal'
+    | 'add-custom-erc20-modal';
+
+export type ModalEvents = Record<ModalName, ModalEventPayload>;
 
 /**
  * Modals living in the deferred `WalletModals` cluster (mounted once the wallet
