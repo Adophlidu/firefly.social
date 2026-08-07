@@ -8,9 +8,8 @@ interface UseLongPressOptions {
 }
 
 /**
- * Touch long-press detection (FW-7696 mobile share entry). Cancels on scroll/movement, and
- * suppresses the click that follows a fired long-press so tap actions underneath (e.g. the cell
- * title Link) don't trigger.
+ * Touch long-press detection. Cancels on scroll/movement, and suppresses the click that follows
+ * a fired long-press so tap actions underneath don't trigger.
  */
 export function useLongPress(onLongPress: () => void, { delay = 500, moveThreshold = 10 }: UseLongPressOptions = {}) {
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

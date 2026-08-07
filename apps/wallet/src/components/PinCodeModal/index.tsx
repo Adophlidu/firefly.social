@@ -1,4 +1,4 @@
-import { delay } from '@dimensiondev/utils';
+import { delay, getMobileDevice } from '@dimensiondev/utils';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useCallback, useState } from 'react';
 import { createCallable } from 'react-call';
@@ -14,7 +14,6 @@ import { ErrorMessage } from '#/components/PinCodeModal/ErrorMessage.js';
 import { PinCodeModalHeader } from '#/components/PinCodeModal/PinCodeModalHeader.js';
 import { StepDescription } from '#/components/PinCodeModal/StepDescription.js';
 import { StepForm } from '#/components/PinCodeModal/StepForm.js';
-import { getMobileDevice } from '#/helpers/getMobileDevice.js';
 import { cn } from '#/lib/utils.js';
 
 interface Props {

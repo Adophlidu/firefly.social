@@ -1,12 +1,18 @@
-import { bom } from '@dimensiondev/utils';
+interface LegacyMobileWindow extends Window {
+    opera: string;
+    MSStream: unknown;
+}
+
+const w = globalThis.window as unknown as LegacyMobileWindow;
+const n = globalThis.navigator;
 
 /**
  * Determine the mobile operating system.
  */
 export function getMobileDevice() {
-    if (!bom.window || !bom.navigator) return 'unknown';
+    if (!w || !n) return 'unknown';
 
-    const userAgent = bom.navigator.userAgent || bom.navigator.vendor || bom.window.opera;
+    const userAgent = n.userAgent || n.vendor || w.opera;
 
     // Windows Phone must come first because its UA also contains "Android"
     if (/windows phone/i.test(userAgent)) {
@@ -18,7 +24,7 @@ export function getMobileDevice() {
     }
 
     // iOS detection from: http://stackoverflow.com/a/9039885/177710
-    if (/iPad|iPhone|iPod/.test(userAgent) && !bom.window.MSStream) {
+    if (/iPad|iPhone|iPod/.test(userAgent) && !w.MSStream) {
         return 'iOS';
     }
 

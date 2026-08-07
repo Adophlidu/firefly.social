@@ -12,6 +12,7 @@ export * from '#/delay.js';
 export * from '#/error.js';
 export * from '#/formatPriceToCents.js';
 export * from '#/getEnumAsArray.js';
+export * from '#/getMobileDevice.js';
 export * from '#/hexToRGBA.js';
 export * from '#/isSameUrl.js';
 export * from '#/isValidEnumValue.js';

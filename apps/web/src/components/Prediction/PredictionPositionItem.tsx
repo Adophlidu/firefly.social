@@ -3,6 +3,7 @@
 import WonIcon from '@dimensiondev/assets/polymarket-claim.svg';
 import LostIcon from '@dimensiondev/assets/polymarket-lost.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { useLongPress } from '@dimensiondev/hooks';
 import { classNames, removeTrailingZeros, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { compact, first, isUndefined } from 'lodash-es';
@@ -20,7 +21,6 @@ import { Image } from '#/esm/Image.js';
 import type { PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
-import { useLongPress } from '#/hooks/useLongPress.js';
 import {
     captureOpinionProfilePositionsEventClick,
     capturePolymarketProfilePositionsEventClick,

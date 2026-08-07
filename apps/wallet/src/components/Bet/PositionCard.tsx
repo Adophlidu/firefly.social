@@ -1,4 +1,5 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
+import { useLongPress } from '@dimensiondev/hooks';
 import { formatPriceToCents, parseJson } from '@dimensiondev/utils';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -17,7 +18,6 @@ import { Button } from '#/components/ui/button.js';
 import { formatPercentRate } from '#/helpers/formatPercentRate.js';
 import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
-import { useLongPress } from '#/hooks/useLongPress.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
 import { cn } from '#/lib/utils.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
