@@ -447,7 +447,7 @@ msgid "Feeds"
 msgstr "피드"
 
 msgid "Market removed from your favorites"
-msgstr ""
+msgstr "마켓이 북마크에서 삭제되었습니다"
 
 msgid "An unknown error occurred."
 msgstr "알 수 없는 오류가 발생했습니다."
@@ -1304,7 +1304,7 @@ msgid "Payment requested"
 msgstr "결제 요청됨"
 
 msgid "Failed to remove from favorites"
-msgstr ""
+msgstr "북마크에서 삭제하지 못했습니다"
 
 msgid "Minutes"
 msgstr "분"
@@ -2041,7 +2041,7 @@ msgid "Market close"
 msgstr "시장가 청산"
 
 msgid "Failed to add to favorites"
-msgstr ""
+msgstr "북마크에 추가하지 못했습니다"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "포지션을 종료할 때 확정된 손익만 포함합니다. 거래 수수료는 포함되지 않습니다."
@@ -4405,7 +4405,7 @@ msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
 
 msgid "Market added to your favorites"
-msgstr ""
+msgstr "마켓이 북마크에 추가되었습니다"
 
 msgid "No tax changes found for personal addresses."
 msgstr "개인 주소에 대한 세금 변경이 발견되지 않았습니다."

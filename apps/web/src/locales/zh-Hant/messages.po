@@ -447,7 +447,7 @@ msgid "Feeds"
 msgstr "社交貼文"
 
 msgid "Market removed from your favorites"
-msgstr ""
+msgstr "已將市場從書籤移除"
 
 msgid "An unknown error occurred."
 msgstr "抱歉，系統出了點問題。"
@@ -1304,7 +1304,7 @@ msgid "Payment requested"
 msgstr "已請求付款"
 
 msgid "Failed to remove from favorites"
-msgstr ""
+msgstr "從書籤移除失敗"
 
 msgid "Minutes"
 msgstr "分鐘"
@@ -2041,7 +2041,7 @@ msgid "Market close"
 msgstr "市價平倉"
 
 msgid "Failed to add to favorites"
-msgstr ""
+msgstr "加入書籤失敗"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "僅計算平倉產生的盈虧，不包含交易手續費。"
@@ -4405,7 +4405,7 @@ msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
 
 msgid "Market added to your favorites"
-msgstr ""
+msgstr "已將市場加入書籤"
 
 msgid "No tax changes found for personal addresses."
 msgstr "未檢測到個人地址稅率變更。"

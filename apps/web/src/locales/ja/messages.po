@@ -447,7 +447,7 @@ msgid "Feeds"
 msgstr "フィード"
 
 msgid "Market removed from your favorites"
-msgstr ""
+msgstr "マーケットをブックマークから削除しました"
 
 msgid "An unknown error occurred."
 msgstr "不明なエラーが発生しました。"
@@ -1304,7 +1304,7 @@ msgid "Payment requested"
 msgstr "支払いをリクエスト済み"
 
 msgid "Failed to remove from favorites"
-msgstr ""
+msgstr "ブックマークから削除できませんでした"
 
 msgid "Minutes"
 msgstr "分"
@@ -2041,7 +2041,7 @@ msgid "Market close"
 msgstr "成行決済"
 
 msgid "Failed to add to favorites"
-msgstr ""
+msgstr "ブックマークに追加できませんでした"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "ポジションを決済した際に確定した損益のみを含みます。取引手数料は含まれません。"
@@ -4405,7 +4405,7 @@ msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
 
 msgid "Market added to your favorites"
-msgstr ""
+msgstr "マーケットをブックマークに追加しました"
 
 msgid "No tax changes found for personal addresses."
 msgstr "個人アドレスの税変更は見つかりませんでした。"

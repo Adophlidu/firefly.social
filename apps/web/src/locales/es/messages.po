@@ -450,7 +450,7 @@ msgid "Feeds"
 msgstr "Noticias"
 
 msgid "Market removed from your favorites"
-msgstr ""
+msgstr "Mercado eliminado de tus marcadores"
 
 msgid "An unknown error occurred."
 msgstr "Ocurrió un error desconocido."
@@ -1310,7 +1310,7 @@ msgid "Payment requested"
 msgstr "Pago solicitado"
 
 msgid "Failed to remove from favorites"
-msgstr ""
+msgstr "No se pudo eliminar de tus marcadores"
 
 msgid "Minutes"
 msgstr "Minutos"
@@ -2050,7 +2050,7 @@ msgid "Market close"
 msgstr "Cierre de mercado"
 
 msgid "Failed to add to favorites"
-msgstr ""
+msgstr "No se pudo añadir a tus marcadores"
 
 msgid "Only includes profit or loss realized when a position is closed. Trading fees are excluded."
 msgstr "Solo incluye las ganancias o pérdidas realizadas al cerrar una posición. No incluye las comisiones de trading."
@@ -4428,7 +4428,7 @@ msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
 
 msgid "Market added to your favorites"
-msgstr ""
+msgstr "Mercado añadido a tus marcadores"
 
 msgid "No tax changes found for personal addresses."
 msgstr "No se encontraron cambios de impuestos para direcciones personales."
