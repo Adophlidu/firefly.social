@@ -8,7 +8,6 @@ interface DepositFormFooterProps {
     receiveRow: ReactNode;
     onQuickAmountPick: (rate: number) => void;
     buttonLabel: ReactNode;
-    buttonSupplement?: ReactNode;
     disabled: boolean;
     loading: boolean;
     onSubmit: () => void;
@@ -19,7 +18,6 @@ export function DepositFormFooter({
     receiveRow,
     onQuickAmountPick,
     buttonLabel,
-    buttonSupplement,
     disabled,
     loading,
     onSubmit,
@@ -39,7 +37,6 @@ export function DepositFormFooter({
             >
                 {buttonLabel}
             </Button>
-            {buttonSupplement}
         </div>
     );
 }

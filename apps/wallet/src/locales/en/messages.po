@@ -554,9 +554,6 @@ msgstr "Remove from Position"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>to release</1>"
 
-msgid "Execution fee:"
-msgstr "Execution fee:"
-
 msgid "Your funds are now in your predict wallet."
 msgstr "Your funds are now in your predict wallet."
 
@@ -646,6 +643,9 @@ msgstr "Perpetuals account"
 
 msgid "The margin amount is outside the supported range."
 msgstr "The margin amount is outside the supported range."
+
+msgid "Your USDC will be deposited directly from Arbitrum into your Hyperliquid account."
+msgstr "Your USDC will be deposited directly from Arbitrum into your Hyperliquid account."
 
 msgid "Custom (0.5-100%)"
 msgstr "Custom (0.5-100%)"
@@ -1132,6 +1132,9 @@ msgstr "Cancel all orders"
 msgid "Minimum ${0}"
 msgstr "Minimum ${0}"
 
+msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
+msgstr "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "Unable to switch account mode. Please try again."
 
@@ -1191,9 +1194,6 @@ msgstr "Amount exceeds the available margin"
 
 msgid "Market price is unavailable."
 msgstr "Market price is unavailable."
-
-msgid "Execution fee"
-msgstr "Execution fee"
 
 msgid "Auto"
 msgstr "Auto"
@@ -1350,6 +1350,9 @@ msgstr "PIN is too weak. Avoid repeated digits."
 msgid "on {0}"
 msgstr "on {0}"
 
+msgid "Estimated received"
+msgstr "Estimated received"
+
 msgid "Signing In"
 msgstr "Signing In"
 
@@ -1438,9 +1441,6 @@ msgstr "{0} shares"
 
 msgid "Will receive"
 msgstr "Will receive"
-
-msgid "Charged by Bridge service & Hyperliquid. Zero extra fees from Firefly."
-msgstr "Charged by Bridge service & Hyperliquid. Zero extra fees from Firefly."
 
 msgid "Quick Buy"
 msgstr "Quick Buy"

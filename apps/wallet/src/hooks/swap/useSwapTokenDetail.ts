@@ -7,9 +7,11 @@ import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 interface Options {
     address?: string;
     chainId?: number;
+    staleTime?: number;
+    refetchInterval?: number;
 }
 
-export function useSwapTokenDetail({ address, chainId }: Options) {
+export function useSwapTokenDetail({ address, chainId, staleTime = 30 * 60 * 1000, refetchInterval }: Options) {
     return useQuery({
         queryKey: ['swap-token-detail', address, chainId],
         queryFn: async () => {
@@ -23,6 +25,7 @@ export function useSwapTokenDetail({ address, chainId }: Options) {
             );
         },
         enabled: !!address && !!chainId,
-        staleTime: 30 * 60 * 1000,
+        staleTime,
+        refetchInterval,
     });
 }

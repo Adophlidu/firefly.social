@@ -1,7 +1,15 @@
 import '#/globals.css';
 
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
-import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts, useLocation } from '@tanstack/react-router';
+import {
+    createRootRoute,
+    HeadContent,
+    Outlet,
+    ScriptOnce,
+    Scripts,
+    useLocation,
+    useRouterState,
+} from '@tanstack/react-router';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { NuqsAdapter } from 'nuqs/adapters/react';
@@ -54,7 +62,9 @@ function RootLayout() {
 function RootDocument({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
     const route = `${APP_BASE_PATH}${pathname}`;
-    const isPerpsRoute = pathname.startsWith('/perps');
+    const isPerpsRoute = useRouterState({
+        select: (state) => state.matches.some((match) => match.routeId === '/perps'),
+    });
     const isDarkMode = useIsDarkMode();
 
     return (

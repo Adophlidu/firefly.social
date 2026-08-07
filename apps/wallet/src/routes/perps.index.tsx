@@ -1,11 +1,12 @@
 import { decodePerpsIntent } from '@dimensiondev/iframe-bridge';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 
+import { PerpsAccountModeGuard } from '#/components/Perps/PerpsAccountModeGuard.js';
 import { PerpsAccountPage } from '#/components/Perps/PerpsAccountPage.js';
 import { PerpsOrderIntentPage } from '#/components/Perps/PerpsOrderIntentPage.js';
 
 export const Route = createFileRoute('/perps/')({
-    component: PerpsTradePage,
+    component: GuardedPerpsTradePage,
 });
 
 interface PerpsTradeSearch {
@@ -17,6 +18,14 @@ interface PerpsTradeSearch {
     requestId?: string;
     favorite?: string;
     token?: string;
+}
+
+function GuardedPerpsTradePage() {
+    return (
+        <PerpsAccountModeGuard>
+            <PerpsTradePage />
+        </PerpsAccountModeGuard>
+    );
 }
 
 function PerpsTradePage() {

@@ -9,6 +9,7 @@ interface DepositReceiveRowProps {
     icon?: string;
     symbol: string;
     name: string;
+    title?: ReactNode;
     subtitle: ReactNode;
     amountText: string;
     isAmountLoading?: boolean;
@@ -20,6 +21,7 @@ export function DepositReceiveRow({
     icon,
     symbol,
     name,
+    title,
     subtitle,
     amountText,
     isAmountLoading = false,
@@ -38,9 +40,7 @@ export function DepositReceiveRow({
                 name={name}
             />
             <div className="ml-4 flex w-full min-w-0 flex-col justify-start text-left">
-                <div className="h-5 w-full truncate text-sm font-semibold">
-                    <Trans>Receive</Trans>
-                </div>
+                <div className="h-5 w-full truncate text-sm font-semibold">{title ?? <Trans>Receive</Trans>}</div>
                 <div className="w-full text-xs font-medium leading-3 text-second">{subtitle}</div>
             </div>
             {isAmountLoading ? (

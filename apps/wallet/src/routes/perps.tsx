@@ -1,25 +1,13 @@
-import { createFileRoute, Outlet, useLocation } from '@tanstack/react-router';
-
-import { PerpsAccountModeGuard } from '#/components/Perps/PerpsAccountModeGuard.js';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/perps')({
     component: PerpsLayout,
 });
 
 function PerpsLayout() {
-    const { pathname } = useLocation();
-    const allowAccessWithoutUnified = ['/perps/deposit', '/perps/withdraw', '/perps/history', '/perps/token'].includes(
-        pathname,
-    );
-    const shouldCheckAccountMode = !allowAccessWithoutUnified || pathname === '/perps/deposit';
-
-    const content = shouldCheckAccountMode ? (
-        <PerpsAccountModeGuard allowAccessWithoutUnified={allowAccessWithoutUnified}>
+    return (
+        <div className="flex size-full min-h-0 flex-col overflow-hidden">
             <Outlet />
-        </PerpsAccountModeGuard>
-    ) : (
-        <Outlet />
+        </div>
     );
-
-    return <div className="flex size-full min-h-0 flex-col overflow-hidden">{content}</div>;
 }

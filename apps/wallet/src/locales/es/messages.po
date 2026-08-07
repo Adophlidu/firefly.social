@@ -554,9 +554,6 @@ msgstr "Quitar de la posición"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>para liberar</1>"
 
-msgid "Execution fee:"
-msgstr "Comisión de ejecución:"
-
 msgid "Your funds are now in your predict wallet."
 msgstr "Sus fondos ya están en su billetera de predicciones."
 
@@ -646,6 +643,9 @@ msgstr "Cuenta de perpetuos"
 
 msgid "The margin amount is outside the supported range."
 msgstr "La cantidad de margen está fuera del rango admitido."
+
+msgid "Your USDC will be deposited directly from Arbitrum into your Hyperliquid account."
+msgstr "Su USDC se depositará directamente desde Arbitrum en su cuenta de Hyperliquid."
 
 msgid "Custom (0.5-100%)"
 msgstr "Personalizado (0.5-100%)"
@@ -1132,6 +1132,9 @@ msgstr "Cancelar todas las órdenes"
 msgid "Minimum ${0}"
 msgstr "Mínimo ${0}"
 
+msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
+msgstr "Este depósito puede convertirse o transferirse entre cadenas a USDC antes de llegar a Hyperliquid. El importe final recibido puede actualizarse según la ruta y las comisiones más recientes."
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "No se pudo cambiar el modo de cuenta. Inténtalo de nuevo."
 
@@ -1191,9 +1194,6 @@ msgstr "El importe supera el margen disponible"
 
 msgid "Market price is unavailable."
 msgstr "El precio de mercado no está disponible."
-
-msgid "Execution fee"
-msgstr "Comisión de ejecución"
 
 msgid "Auto"
 msgstr "Automático"
@@ -1350,6 +1350,9 @@ msgstr "El PIN es demasiado débil. Evite dígitos repetidos."
 msgid "on {0}"
 msgstr "en {0}"
 
+msgid "Estimated received"
+msgstr "Importe estimado a recibir"
+
 msgid "Signing In"
 msgstr "Iniciando sesión"
 
@@ -1438,9 +1441,6 @@ msgstr "{0} acciones"
 
 msgid "Will receive"
 msgstr "Recibirá"
-
-msgid "Charged by Bridge service & Hyperliquid. Zero extra fees from Firefly."
-msgstr "Cobrada por el servicio Bridge y Hyperliquid. Firefly no cobra comisiones adicionales."
 
 msgid "Quick Buy"
 msgstr "Compra rápida"

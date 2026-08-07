@@ -554,9 +554,6 @@ msgstr "減倉"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>待釋放</1>"
 
-msgid "Execution fee:"
-msgstr "執行手續費："
-
 msgid "Your funds are now in your predict wallet."
 msgstr "資金已到達您的預測錢包。"
 
@@ -646,6 +643,9 @@ msgstr "永續合約帳戶"
 
 msgid "The margin amount is outside the supported range."
 msgstr "保證金金額超出支援範圍。"
+
+msgid "Your USDC will be deposited directly from Arbitrum into your Hyperliquid account."
+msgstr "您的 USDC 將從 Arbitrum 直接充值到 Hyperliquid 帳戶。"
 
 msgid "Custom (0.5-100%)"
 msgstr "自定義 (0.5-100%)"
@@ -1132,6 +1132,9 @@ msgstr "取消所有訂單"
 msgid "Minimum ${0}"
 msgstr "最低 ${0}"
 
+msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
+msgstr "這筆充值在到帳 Hyperliquid 之前，可能會先兌換或跨鏈為 USDC。最終到帳金額可能會隨最新路由和手續費而刷新。"
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "無法切換帳戶模式，請重試。"
 
@@ -1191,9 +1194,6 @@ msgstr "金額超出可用保證金"
 
 msgid "Market price is unavailable."
 msgstr "市場價格無法使用。"
-
-msgid "Execution fee"
-msgstr "執行手續費"
 
 msgid "Auto"
 msgstr "自動"
@@ -1350,6 +1350,9 @@ msgstr "PIN 碼太弱。請避免使用重複數字。"
 msgid "on {0}"
 msgstr "在 {0}"
 
+msgid "Estimated received"
+msgstr "預計收到"
+
 msgid "Signing In"
 msgstr "登入中"
 
@@ -1438,9 +1441,6 @@ msgstr "{0} 份"
 
 msgid "Will receive"
 msgstr "預計收到"
-
-msgid "Charged by Bridge service & Hyperliquid. Zero extra fees from Firefly."
-msgstr "由跨鏈橋服務和 Hyperliquid 收取。Firefly 不收取額外費用。"
 
 msgid "Quick Buy"
 msgstr "快捷買入"

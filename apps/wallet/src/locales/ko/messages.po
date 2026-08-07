@@ -554,9 +554,6 @@ msgstr "포지션에서 제거"
 msgid "<0>{releaseAmountText}</0><1>to release</1>"
 msgstr "<0>{releaseAmountText}</0><1>해제 예정</1>"
 
-msgid "Execution fee:"
-msgstr "실행 수수료:"
-
 msgid "Your funds are now in your predict wallet."
 msgstr "자금이 예측 지갑에 입금되었습니다."
 
@@ -646,6 +643,9 @@ msgstr "무기한 계약 계정"
 
 msgid "The margin amount is outside the supported range."
 msgstr "증거금 금액이 지원 범위를 벗어났습니다."
+
+msgid "Your USDC will be deposited directly from Arbitrum into your Hyperliquid account."
+msgstr "USDC가 Arbitrum에서 Hyperliquid 계정으로 직접 입금됩니다."
 
 msgid "Custom (0.5-100%)"
 msgstr "사용자 지정 (0.5-100%)"
@@ -1132,6 +1132,9 @@ msgstr "모든 주문 취소"
 msgid "Minimum ${0}"
 msgstr "최소 ${0}"
 
+msgid "This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The final amount received may update with the latest route and fees."
+msgstr "이 입금은 Hyperliquid에 도착하기 전에 USDC로 스왑되거나 브리지될 수 있습니다. 최종 수령 금액은 최신 경로와 수수료에 따라 업데이트될 수 있습니다."
+
 msgid "Unable to switch account mode. Please try again."
 msgstr "계정 모드를 전환할 수 없습니다. 다시 시도하세요."
 
@@ -1191,9 +1194,6 @@ msgstr "금액이 사용 가능한 마진을 초과합니다"
 
 msgid "Market price is unavailable."
 msgstr "시장 가격을 사용할 수 없습니다."
-
-msgid "Execution fee"
-msgstr "실행 수수료"
 
 msgid "Auto"
 msgstr "자동"
@@ -1350,6 +1350,9 @@ msgstr "PIN이 너무 약합니다. 반복된 숫자를 사용하지 마세요."
 msgid "on {0}"
 msgstr "{0}에서"
 
+msgid "Estimated received"
+msgstr "예상 수령액"
+
 msgid "Signing In"
 msgstr "로그인 중"
 
@@ -1438,9 +1441,6 @@ msgstr "{0}주"
 
 msgid "Will receive"
 msgstr "받을 금액"
-
-msgid "Charged by Bridge service & Hyperliquid. Zero extra fees from Firefly."
-msgstr "Bridge 서비스와 Hyperliquid에서 부과합니다. Firefly는 추가 수수료를 부과하지 않습니다."
 
 msgid "Quick Buy"
 msgstr "빠른 매수"

@@ -2,9 +2,9 @@ import { SwapFromPage } from '@dimensiondev/enums';
 import { removeTrailingZeros } from '@dimensiondev/utils';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isLessThan } from '@dimensiondev/web3/numbers';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
-import { BigNumber } from 'bignumber.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -17,6 +17,7 @@ import { DepositPayTokenRow } from '#/components/Deposit/DepositPayTokenRow.js';
 import { DepositReceiveRow } from '#/components/Deposit/DepositReceiveRow.js';
 import { LoadingPanel } from '#/components/LoadingPanel.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
+import { PerpsAccountModeGuard } from '#/components/Perps/PerpsAccountModeGuard.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '#/components/ui/drawer.js';
 import {
     ARBITRUM_CHAIN_ID,
@@ -26,7 +27,7 @@ import {
     MIN_HYPERLIQUID_DEPOSIT_USDC,
 } from '#/constants/hyperliquid.js';
 import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
-import { computePerpsDepositExecutionFee } from '#/helpers/perpsDepositExecutionFee.js';
+import { getPerpsDepositQuickAmount, getPerpsDepositQuickInputValue } from '#/helpers/getPerpsDepositQuickAmount.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
 import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConversion.js';
@@ -34,6 +35,7 @@ import { useCheckGasForPerpsArbUsdcDeposit } from '#/hooks/perps/useCheckGasForP
 import { useDepositToHyperliquid } from '#/hooks/perps/useDepositToHyperliquid.js';
 import { usePerpsDepositToken } from '#/hooks/perps/usePerpsDepositToken.js';
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
+import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useDecimalInput } from '#/hooks/useDecimalInput.js';
@@ -48,12 +50,14 @@ const TOAST_ID = 'perps-hyperliquid-deposit';
 
 function PerpsDepositPage() {
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col">
-            <NavigationBar>
-                <Trans>Add Funds</Trans>
-            </NavigationBar>
-            <PerpsDepositClient />
-        </div>
+        <PerpsAccountModeGuard allowAccessWithoutUnified>
+            <div className="flex min-h-0 w-full flex-1 flex-col">
+                <NavigationBar>
+                    <Trans>Fund via Firefly Wallet</Trans>
+                </NavigationBar>
+                <PerpsDepositClient />
+            </div>
+        </PerpsAccountModeGuard>
     );
 }
 
@@ -62,7 +66,7 @@ function PerpsDepositClient() {
     const inputRef = useRef<HTMLInputElement | null>(null);
     const [value, setValue] = useState('');
     const [inputType, setInputType] = useState(DepositAmountInputType.Usd);
-    const [showExecutionFee, setShowExecutionFee] = useState(false);
+    const [showDepositEstimate, setShowDepositEstimate] = useState(false);
 
     const {
         token: depositToken,
@@ -82,11 +86,17 @@ function PerpsDepositClient() {
     } = useEmbeddedWalletAddresses();
 
     const isSameToken = depositToken ? isArbitrumUsdcToken(depositToken.chainId, depositToken.address) : false;
+    const isDepositTokenNative = depositToken ? isNativeTokenAddress(depositToken.address) : false;
+    const { gasReserve, isLoading: isGasReserveLoading } = useNativeTokenGasReserve(
+        depositToken,
+        depositToken?.chainId ?? null,
+    );
     const { amount, usdValue } = useDepositAmountConversion({
         value,
         inputType,
         depositToken,
         isSameAsReceiveToken: isSameToken,
+        useMarketPriceForSameToken: true,
     });
 
     const embeddedAddress = !depositToken ? null : isSolanaChain(depositToken.chainId) ? solanaAddress : evmAddress;
@@ -172,9 +182,7 @@ function PerpsDepositClient() {
     const receivedUsdText = formatTokenUSD(receivedUsdc, { minDisplay: 0.01 });
     const amountToggleText = inputType === DepositAmountInputType.Amount ? formatTokenUSD(usdValue) : amount;
     const isReceiveAmountLoading = isSameToken ? false : isQuoteLoading;
-    const executionFee = computePerpsDepositExecutionFee(usdValue, receivedUsdc);
-    const executionFeeText =
-        !value || isReceiveAmountLoading || !executionFee ? '-' : formatTokenUSD(executionFee, { minDisplay: 0.01 });
+    const routeFromSymbol = isSameToken ? 'Arbitrum USDC' : depositToken?.symbol;
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center px-4">
@@ -221,6 +229,16 @@ function PerpsDepositClient() {
                         icon={arbUsdcTokenFallback.logoURI}
                         symbol={arbUsdcTokenFallback.symbol}
                         name={arbUsdcTokenFallback.name}
+                        title={
+                            <button
+                                type="button"
+                                className="inline-flex items-center gap-1 border-b border-dashed border-second text-sm font-semibold"
+                                onClick={() => setShowDepositEstimate(true)}
+                            >
+                                <Trans>Estimated received</Trans>
+                                <InfoIcon className="size-3.5" />
+                            </button>
+                        }
                         subtitle={<Trans>into your perps account</Trans>}
                         amountText={receivedUsdText}
                         isAmountLoading={isReceiveAmountLoading}
@@ -228,34 +246,22 @@ function PerpsDepositClient() {
                 }
                 onQuickAmountPick={(rate) => {
                     if (!depositToken?.balance) return;
-                    const maxBn = BigNumber(depositToken.balance);
-                    const cappedRate = rate === 1 ? Math.min(rate, 0.95) : rate;
-                    const portion = maxBn.times(cappedRate).decimalPlaces(depositToken.decimals, BigNumber.ROUND_DOWN);
-                    const newAmount = removeTrailingZeros(portion.toFixed());
+                    if (rate === 1 && isDepositTokenNative && isGasReserveLoading) return;
+                    const newAmount = getPerpsDepositQuickAmount(
+                        depositToken.balance,
+                        rate,
+                        depositToken.decimals,
+                        gasReserve,
+                    );
                     setValue(
-                        removeTrailingZeros(
-                            inputType === DepositAmountInputType.Amount
-                                ? newAmount
-                                : BigNumber(newAmount)
-                                      .times(depositToken.price ?? 1)
-                                      .decimalPlaces(maxDecimals, BigNumber.ROUND_DOWN)
-                                      .toFixed(),
+                        getPerpsDepositQuickInputValue(
+                            newAmount,
+                            inputType === DepositAmountInputType.Usd,
+                            depositToken.price,
                         ),
                     );
                 }}
                 buttonLabel={buttonLabel}
-                buttonSupplement={
-                    <button
-                        type="button"
-                        className="mx-auto flex items-center gap-1 text-xs font-medium leading-3 text-[#767676]"
-                        onClick={() => setShowExecutionFee(true)}
-                    >
-                        <span>
-                            <Trans>Execution fee:</Trans> {executionFeeText}
-                        </span>
-                        <InfoIcon className="size-3.5" />
-                    </button>
-                }
                 disabled={disabled}
                 loading={isPending}
                 onSubmit={() => {
@@ -264,22 +270,36 @@ function PerpsDepositClient() {
                     void mutateAsync();
                 }}
             />
-            <Drawer open={showExecutionFee} onOpenChange={setShowExecutionFee}>
+            <Drawer open={showDepositEstimate} onOpenChange={setShowDepositEstimate}>
                 <DrawerContent
                     className="mx-auto max-w-[800px] rounded-t-2xl"
                     bodyClassName="gap-6 overflow-visible px-6 pb-6 pt-6"
                 >
-                    <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 first:mr-0">
+                    <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 text-main first:mr-0">
                         <ServiceInfoIcon className="size-6" />
-                        <Trans>Execution fee</Trans>
+                        <Trans>Estimated received</Trans>
                     </DrawerTitle>
-                    <DrawerDescription className="text-base font-medium leading-5 text-[#181818] dark:text-neutral-50">
-                        <Trans>Charged by Bridge service &amp; Hyperliquid. Zero extra fees from Firefly.</Trans>
+                    <DrawerDescription className="space-y-3 text-base font-medium leading-5 text-lightTextMain dark:text-neutral-50">
+                        <span className="block text-main">
+                            {routeFromSymbol} → {isSameToken ? null : `${arbUsdcTokenFallback.symbol} → `}Hyperliquid
+                        </span>
+                        <span className="block">
+                            {isSameToken ? (
+                                <Trans>
+                                    Your USDC will be deposited directly from Arbitrum into your Hyperliquid account.
+                                </Trans>
+                            ) : (
+                                <Trans>
+                                    This deposit may be swapped or bridged to USDC before it reaches Hyperliquid. The
+                                    final amount received may update with the latest route and fees.
+                                </Trans>
+                            )}
+                        </span>
                     </DrawerDescription>
                     <button
                         type="button"
-                        className="h-12 w-full rounded-full bg-[#181818] text-base font-bold leading-6 text-white dark:bg-neutral-50 dark:text-neutral-950"
-                        onClick={() => setShowExecutionFee(false)}
+                        className="h-12 w-full rounded-full bg-lightTextMain text-base font-bold leading-6 text-white dark:bg-neutral-50 dark:text-neutral-950"
+                        onClick={() => setShowDepositEstimate(false)}
                     >
                         <Trans>Done</Trans>
                     </button>

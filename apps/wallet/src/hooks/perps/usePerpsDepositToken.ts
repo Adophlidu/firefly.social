@@ -24,6 +24,12 @@ interface SelectedToken {
     chainId?: string;
 }
 
+const PERPS_DEPOSIT_TOKEN_PRICE_REFRESH_INTERVAL = 40 * 1000;
+
+export function resolvePerpsDepositTokenPrice(tokenDetailPrice?: number, balancePrice?: number): number {
+    return tokenDetailPrice ?? balancePrice ?? 0;
+}
+
 export function usePerpsDepositToken() {
     const { address, chainId } = useSearch({ from: '/perps/deposit' }) as SelectedToken;
     const { evmAddress, solanaAddress } = useEmbeddedWalletAddresses();
@@ -86,6 +92,8 @@ export function usePerpsDepositToken() {
     const { data, isLoading, error } = useSwapTokenDetail({
         address: targetTokenAddress,
         chainId: targetTokenChainId,
+        staleTime: PERPS_DEPOSIT_TOKEN_PRICE_REFRESH_INTERVAL,
+        refetchInterval: PERPS_DEPOSIT_TOKEN_PRICE_REFRESH_INTERVAL,
     });
 
     const token =
@@ -128,7 +136,7 @@ export function usePerpsDepositToken() {
             ? {
                   ...token,
                   balance,
-                  price: balanceData?.price ?? token.price ?? 0,
+                  price: resolvePerpsDepositTokenPrice(token.price, balanceData?.price),
                   amount: new BigNumber(balance).toNumber(),
                   rawAmount: multipliedBy(balance, 10 ** token.decimals).toString(),
               }

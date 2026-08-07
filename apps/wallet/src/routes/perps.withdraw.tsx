@@ -253,7 +253,7 @@ function PerpsWithdrawPage() {
                     className="mx-auto max-w-[800px] rounded-t-2xl"
                     bodyClassName="gap-6 overflow-visible px-6 pb-6 pt-6"
                 >
-                    <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 first:mr-0">
+                    <DrawerTitle className="flex flex-none items-center gap-2 self-stretch text-left text-xl font-semibold leading-6 text-main first:mr-0">
                         <ServiceInfoIcon className="size-6" />
                         <Trans>Withdrawal fee</Trans>
                     </DrawerTitle>
