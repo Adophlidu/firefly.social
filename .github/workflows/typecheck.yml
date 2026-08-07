@@ -8,6 +8,10 @@ on:
             - '!released'
     workflow_dispatch:
 
+concurrency:
+    group: typecheck-${{ github.ref }}
+    cancel-in-progress: true
+
 jobs:
     typecheck:
         runs-on: ubuntu-latest
@@ -30,4 +34,4 @@ jobs:
               run: .github/scripts/setup.sh
 
             - name: Typecheck
-              run: NODE_OPTIONS="--max-old-space-size=8192" npm run typecheck
+              run: NODE_OPTIONS="--max-old-space-size=6144" pnpm run typecheck --concurrency=4
