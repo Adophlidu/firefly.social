@@ -1,21 +1,15 @@
-'use client';
-
 import type { SearchType } from '@dimensiondev/enums';
-import { useSearchParams } from 'next/navigation.js';
-import { useEffect } from 'react';
+import type { SearchProps } from '@dimensiondev/types';
 
-import { useRouter } from '#/esm/navigation.js';
+import { redirect, RedirectType } from '#/esm/navigation/server.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 
-export default function Page() {
-    const router = useRouter();
-    const searchParams = useSearchParams();
-    const q = searchParams.get('q') || '';
-    const type = searchParams.get('type') as SearchType | null;
+type Props = SearchProps<{ q?: string; type?: SearchType }>;
 
-    useEffect(() => {
-        router.replace(resolveSearchUrl(q, type ?? undefined));
-    }, [router, q, type]);
+export default async function Page(props: Props) {
+    const searchParams = await props.searchParams;
+    const q = searchParams.q || '';
+    const type = searchParams.type;
 
-    return null;
+    redirect(resolveSearchUrl(q, type ?? undefined), RedirectType.replace);
 }
