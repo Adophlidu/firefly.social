@@ -218,9 +218,6 @@ msgstr "No se encontró ningún marco."
 msgid "Sell Tax: {0}%"
 msgstr "Impuesto De Venta: {0}%"
 
-msgid "Failed to like."
-msgstr "No se pudo dar Me gusta."
-
 msgid "Coins"
 msgstr "Monedas"
 
@@ -638,9 +635,6 @@ msgstr "No se pudo dar Me gusta al intercambio."
 
 msgid "Minimize"
 msgstr "Minimizar"
-
-msgid "Liked."
-msgstr "Me gustó."
 
 msgid "Trending"
 msgstr "Tendencias"
@@ -3402,9 +3396,6 @@ msgid_plural "recasts"
 msgstr[0] "reenvío"
 msgstr[1] "reenvíos"
 
-msgid "Unliked."
-msgstr "Ya no me gusta."
-
 msgid "Failed to connect on {source}"
 msgstr "No se pudo conectar en {source}"
 
@@ -5555,9 +5546,6 @@ msgstr "Total de juegos del 1.er set"
 
 msgid "Reauthorize"
 msgstr "Reautorizar"
-
-msgid "Failed to unlike."
-msgstr "No se pudo quitar el Me gusta."
 
 msgid "About Oracle"
 msgstr "Acerca del oráculo"

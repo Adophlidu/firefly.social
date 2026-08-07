@@ -217,9 +217,7 @@ interface CrossPostOptions {
     skipRefreshFeeds?: boolean;
     // skip check published result and showing success or error messages
     skipCheckPublished?: boolean;
-    // skip report crossed post
     skipReportCrossedPost?: boolean;
-    // abort signal
     signal?: AbortSignal;
 }
 

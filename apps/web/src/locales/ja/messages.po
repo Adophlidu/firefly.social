@@ -216,9 +216,6 @@ msgstr "フレームが見つかりませんでした。"
 msgid "Sell Tax: {0}%"
 msgstr "売却税率: {0}%"
 
-msgid "Failed to like."
-msgstr "いいねに失敗しました。"
-
 msgid "Coins"
 msgstr "コイン"
 
@@ -634,9 +631,6 @@ msgstr "スワップへのいいねに失敗しました。"
 
 msgid "Minimize"
 msgstr "最小化"
-
-msgid "Liked."
-msgstr "いいねしました。"
 
 msgid "Trending"
 msgstr "トレンド"
@@ -3384,9 +3378,6 @@ msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "リキャスト"
 
-msgid "Unliked."
-msgstr "いいねを取り消しました。"
-
 msgid "Failed to connect on {source}"
 msgstr "{source} での接続に失敗しました。"
 
@@ -5528,9 +5519,6 @@ msgstr "第1セットの合計ゲーム"
 
 msgid "Reauthorize"
 msgstr "再認証"
-
-msgid "Failed to unlike."
-msgstr "いいね取り消しに失敗しました。"
 
 msgid "About Oracle"
 msgstr "オラクルについて"

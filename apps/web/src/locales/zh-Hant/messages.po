@@ -216,9 +216,6 @@ msgstr "未找到 frame。"
 msgid "Sell Tax: {0}%"
 msgstr "賣出稅率: {0}%"
 
-msgid "Failed to like."
-msgstr "按赞失敗。"
-
 msgid "Coins"
 msgstr "代幣"
 
@@ -634,9 +631,6 @@ msgstr "按赞失敗。"
 
 msgid "Minimize"
 msgstr "最小化"
-
-msgid "Liked."
-msgstr "已按讚。"
 
 msgid "Trending"
 msgstr "熱門"
@@ -3384,9 +3378,6 @@ msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "轉發"
 
-msgid "Unliked."
-msgstr "已取消按赞。"
-
 msgid "Failed to connect on {source}"
 msgstr "在 {source} 上連接失敗"
 
@@ -5528,9 +5519,6 @@ msgstr "第一盤總局數"
 
 msgid "Reauthorize"
 msgstr "重新授權"
-
-msgid "Failed to unlike."
-msgstr "取消按赞失敗。"
 
 msgid "About Oracle"
 msgstr "關於預言機"

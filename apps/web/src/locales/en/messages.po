@@ -218,9 +218,6 @@ msgstr "No frame found."
 msgid "Sell Tax: {0}%"
 msgstr "Sell Tax: {0}%"
 
-msgid "Failed to like."
-msgstr "Failed to like."
-
 msgid "Coins"
 msgstr "Coins"
 
@@ -638,9 +635,6 @@ msgstr "Failed to like swap."
 
 msgid "Minimize"
 msgstr "Minimize"
-
-msgid "Liked."
-msgstr "Liked."
 
 msgid "Trending"
 msgstr "Trending"
@@ -3402,9 +3396,6 @@ msgid_plural "recasts"
 msgstr[0] "recast"
 msgstr[1] "recasts"
 
-msgid "Unliked."
-msgstr "Unliked."
-
 msgid "Failed to connect on {source}"
 msgstr "Failed to connect on {source}"
 
@@ -5555,9 +5546,6 @@ msgstr "1st Set Total Games"
 
 msgid "Reauthorize"
 msgstr "Reauthorize"
-
-msgid "Failed to unlike."
-msgstr "Failed to unlike."
 
 msgid "About Oracle"
 msgstr "About Oracle"

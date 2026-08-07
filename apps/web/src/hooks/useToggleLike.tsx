@@ -2,6 +2,7 @@ import { ArticlePlatform, ArticlePlatformId, ExtraLikeType, Source, TxReactionTy
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -133,43 +134,48 @@ function resolveLikeParams({ type, data }: LikeTarget): LikeParams | undefined {
             return undefined;
     }
 }
+interface LikeToastMessages {
+    success: { liked: ReactNode; unliked: ReactNode };
+    error: { liked: ReactNode; unliked: ReactNode };
+}
+
+const LIKE_TOAST_MESSAGES: Record<LikeTarget['type'], LikeToastMessages> = {
+    [Source.Article]: {
+        success: { liked: <Trans>Article liked.</Trans>, unliked: <Trans>Article unliked.</Trans> },
+        error: { liked: <Trans>Failed to like article.</Trans>, unliked: <Trans>Failed to unlike article.</Trans> },
+    },
+    [Source.DAOs]: {
+        success: { liked: <Trans>Snapshot liked.</Trans>, unliked: <Trans>Snapshot unliked.</Trans> },
+        error: { liked: <Trans>Failed to like snapshot.</Trans>, unliked: <Trans>Failed to unlike snapshot.</Trans> },
+    },
+    [Source.Prediction]: {
+        success: { liked: <Trans>Prediction liked.</Trans>, unliked: <Trans>Prediction unliked.</Trans> },
+        error: {
+            liked: <Trans>Failed to like prediction.</Trans>,
+            unliked: <Trans>Failed to unlike prediction.</Trans>,
+        },
+    },
+    [Source.Swap]: {
+        success: { liked: <Trans>Swap liked.</Trans>, unliked: <Trans>Swap unliked.</Trans> },
+        error: { liked: <Trans>Failed to like swap.</Trans>, unliked: <Trans>Failed to unlike swap.</Trans> },
+    },
+    [Source.Perps]: {
+        success: { liked: <Trans>Trade liked.</Trans>, unliked: <Trans>Trade unliked.</Trans> },
+        error: { liked: <Trans>Failed to like trade.</Trans>, unliked: <Trans>Failed to unlike trade.</Trans> },
+    },
+    [ExtraLikeType.Tips]: {
+        success: { liked: <Trans>Tip liked.</Trans>, unliked: <Trans>Tip unliked.</Trans> },
+        error: { liked: <Trans>Failed to like tip.</Trans>, unliked: <Trans>Failed to unlike tip.</Trans> },
+    },
+};
+
 function getSuccessMessage(type: LikeTarget['type'], liked: boolean) {
-    switch (type) {
-        case Source.Article:
-            return liked ? <Trans>Article liked.</Trans> : <Trans>Article unliked.</Trans>;
-        case Source.DAOs:
-            return liked ? <Trans>Snapshot liked.</Trans> : <Trans>Snapshot unliked.</Trans>;
-        case Source.Prediction:
-            return liked ? <Trans>Prediction liked.</Trans> : <Trans>Prediction unliked.</Trans>;
-        case Source.Swap:
-            return liked ? <Trans>Swap liked.</Trans> : <Trans>Swap unliked.</Trans>;
-        case Source.Perps:
-            return liked ? <Trans>Trade liked.</Trans> : <Trans>Trade unliked.</Trans>;
-        case ExtraLikeType.Tips:
-            return liked ? <Trans>Tip liked.</Trans> : <Trans>Tip unliked.</Trans>;
-        default:
-            safeUnreachable(type);
-            return liked ? <Trans>Liked.</Trans> : <Trans>Unliked.</Trans>;
-    }
+    const messages = LIKE_TOAST_MESSAGES[type].success;
+    return liked ? messages.liked : messages.unliked;
 }
 function getErrorMessage(type: LikeTarget['type'], liked: boolean) {
-    switch (type) {
-        case Source.Article:
-            return liked ? <Trans>Failed to like article.</Trans> : <Trans>Failed to unlike article.</Trans>;
-        case Source.DAOs:
-            return liked ? <Trans>Failed to like snapshot.</Trans> : <Trans>Failed to unlike snapshot.</Trans>;
-        case Source.Prediction:
-            return liked ? <Trans>Failed to like prediction.</Trans> : <Trans>Failed to unlike prediction.</Trans>;
-        case Source.Swap:
-            return liked ? <Trans>Failed to like swap.</Trans> : <Trans>Failed to unlike swap.</Trans>;
-        case Source.Perps:
-            return liked ? <Trans>Failed to like trade.</Trans> : <Trans>Failed to unlike trade.</Trans>;
-        case ExtraLikeType.Tips:
-            return liked ? <Trans>Failed to like tip.</Trans> : <Trans>Failed to unlike tip.</Trans>;
-        default:
-            safeUnreachable(type);
-            return liked ? <Trans>Failed to like.</Trans> : <Trans>Failed to unlike.</Trans>;
-    }
+    const messages = LIKE_TOAST_MESSAGES[type].error;
+    return liked ? messages.liked : messages.unliked;
 }
 function captureLikeEvent({ type, data }: LikeTarget, liked: boolean) {
     switch (type) {
@@ -213,10 +219,7 @@ export function useToggleLike(target: LikeTarget) {
                     );
                 }
 
-                // update query
                 updateQueryForLikeReaction(target, isLiked);
-
-                // capture event
                 captureLikeEvent(target, !isLiked);
 
                 enqueueSuccessMessage(getSuccessMessage(target.type, !isLiked));

@@ -216,9 +216,6 @@ msgstr "frame을 찾을 수 없습니다."
 msgid "Sell Tax: {0}%"
 msgstr "매도세: {0}%"
 
-msgid "Failed to like."
-msgstr "좋아요에 실패했습니다."
-
 msgid "Coins"
 msgstr "코인"
 
@@ -634,9 +631,6 @@ msgstr "스왑 좋아요에 실패했습니다."
 
 msgid "Minimize"
 msgstr "최소화"
-
-msgid "Liked."
-msgstr "좋아요를 눌렀습니다."
 
 msgid "Trending"
 msgstr "트렌딩"
@@ -3384,9 +3378,6 @@ msgid "recast"
 msgid_plural "recasts"
 msgstr[0] "재게시"
 
-msgid "Unliked."
-msgstr "좋아요가 취소되었습니다."
-
 msgid "Failed to connect on {source}"
 msgstr "{source}에서 연결에 실패했습니다"
 
@@ -5528,9 +5519,6 @@ msgstr "1세트 총 게임"
 
 msgid "Reauthorize"
 msgstr "재인증"
-
-msgid "Failed to unlike."
-msgstr "좋아요 취소에 실패했습니다."
 
 msgid "About Oracle"
 msgstr "오라클 안내"
