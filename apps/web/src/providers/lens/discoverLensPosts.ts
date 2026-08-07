@@ -5,7 +5,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils';
-import { PageSize } from '@lens-protocol/client';
+import { PageSize, PostType } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';
 
@@ -20,6 +20,13 @@ export async function discoverLensPosts(indicator?: PageIndicator): Promise<Page
         fetchPosts(getLensClient(), {
             cursor: ensureCursor(indicator),
             pageSize: PageSize.Fifty,
+            // Align with iOS discover feed: only root posts + quotes from
+            // accounts with a Lens account score of at least 9000, which
+            // filters out low-quality/spam content from the discover stream.
+            filter: {
+                accountScore: { atLeast: 9000 },
+                postTypes: [PostType.Root, PostType.Quote],
+            },
         }),
     );
 
