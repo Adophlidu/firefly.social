@@ -12,6 +12,7 @@ import { getUserLocale } from '#/helpers/getUserLocale.js';
 import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { uploadVideoCover } from '#/helpers/uploadVideoCover.js';
+import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';
 import {
     ensureLensGroupMembership,
     resolveLensGroupAddressForSilentJoin,
@@ -310,14 +311,14 @@ export async function postToLens({ type, compositePost, keepPostLinks, signal }:
     // store (not localStorage) so a just-switched account is honored immediately.
     const lensProfileState = useLensProfileStore.getState();
     const currentSession = lensProfileState.currentProfileSession as LensSession | null;
-    if (!currentSession?.profileId) throw new Error(`Login required to post on ${sourceName}.`);
+    assertLoggedIn(currentSession, sourceName);
     const currentAccount = lensProfileState.accounts.find((account) =>
         isSameEthereumAddress(account.profile.profileId, currentSession.profileId),
     );
 
     // switchAccount updates the profile store synchronously but resumes the Lens
     // session client asynchronously; posting during that window would otherwise
-    // publish under the previous account (FW-7901). Re-sync the SDK session client
+    // publish under the previous account. Re-sync the SDK session client
     // to the account the compose UI shows as current. Steady state: already match → no-op.
     if (lensSessionHolder.session?.profileId !== currentSession.profileId) {
         await lensSessionHolder.resumeSession(currentSession);
@@ -351,7 +352,7 @@ export async function postToLens({ type, compositePost, keepPostLinks, signal }:
             const lensChannel = channel[Source.Lens];
             // Orb (LPT-1) comments publish as a root post into the WorldCup2026
             // group feed, which is group-gated. Silently join the group first so
-            // the post doesn't fail with FeedGroupGatedNotAMember (FW-7895).
+            // the post doesn't fail with FeedGroupGatedNotAMember.
             // Gated on the feed id so normal channel posts are untouched.
             const groupAddress = resolveLensGroupAddressForSilentJoin(currentAccount, lensChannel);
             if (groupAddress) await ensureLensGroupMembership(profileId, groupAddress);

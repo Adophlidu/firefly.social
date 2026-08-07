@@ -384,7 +384,7 @@ export enum EventId {
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'bets_deposit_via_crypto_change_chain',
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'bets_deposit_via_crypto_change_token',
 
-    // FW-7814 SuperFortune ("玄学预测") on FIFA World Cup game detail
+    // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     BETS_SUPERFORTUNE_CLICK = 'bets_superfortune_click',
     BETS_SUPERFORTUNE_JUMP = 'bets_superfortune_jump',
     BETS_SUPERFORTUNE_DOWNLOAD = 'bets_superfortune_download',

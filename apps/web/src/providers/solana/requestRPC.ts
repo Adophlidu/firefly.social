@@ -3,7 +3,7 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';
 
-import { RPC_Error } from '#/constants/error.js';
+import { RpcError } from '#/constants/error.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 
 interface RpcOptions {
@@ -28,6 +28,6 @@ export async function requestRPC<T = unknown>(chainId: number, options: RpcOptio
         },
     );
 
-    if (response.error) throw new RPC_Error(response.message || 'Fails in requesting RPC');
+    if (response.error) throw new RpcError(response.message || 'Fails in requesting RPC');
     return response as T;
 }

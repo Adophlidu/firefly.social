@@ -87,7 +87,6 @@ export const MAX_FILE_SIZE_PER_GIF: Limitation = {
     [Source.Bsky]: 15 * 1024 * 1024, // 15MB
 };
 
-// https://mask.atlassian.net/browse/FW-2212
 export const MAX_FILE_SIZE_PER_VIDEO: Limitation = {
     [Source.Lens]: 1024 * 1024 * 1024, // 1GB
     [Source.Farcaster]: 1024 * 1024 * 1024, // 1GB

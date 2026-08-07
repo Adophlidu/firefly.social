@@ -5,7 +5,7 @@ import urlcat from 'urlcat';
 
 import type { BetsEventDataForUI } from '#/types/prediction.js';
 
-/** FW-7814 — SuperFortune ("玄学预测") integration on FIFA World Cup game detail pages. */
+/** SuperFortune ("fortune-telling predictions") integration on FIFA World Cup game detail pages. */
 
 /** Host that serves the rendered share image (preview + Download / Post), non-prod. */
 const SUPERFORTUNE_IMAGE_HOST = 'https://api.app.superfortune.xyz';

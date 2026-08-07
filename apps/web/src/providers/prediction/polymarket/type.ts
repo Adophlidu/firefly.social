@@ -222,7 +222,7 @@ export interface PolymarketEvent {
     score_show?: PolymarketScore[];
     score_type?: PolymarketScoreType;
     period_show?: string;
-    /** Per-kick penalty-shootout results (home/away). Backend data contract for FW-7839. */
+    /** Per-kick penalty-shootout results (home/away). */
     penaltyShootout?: PenaltyShootout;
     /** Event-level teams (with logos). For some sports (e.g. UFC) the per-market `teams` are null and
      * `drawTeams` is empty, so this is the only source of the team logos/records. */

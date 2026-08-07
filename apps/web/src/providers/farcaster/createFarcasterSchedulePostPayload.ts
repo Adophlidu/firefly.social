@@ -9,6 +9,7 @@ import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
 import { createS3MediaObject, resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';
 import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
 import { getAllMentionsForFarcaster } from '#/providers/farcaster/getAllMentionsForFarcaster.js';
 import { getFarcasterMediaObjects } from '#/providers/farcaster/getFarcasterMediaObjects.js';
@@ -40,7 +41,7 @@ export async function createFarcasterSchedulePostPayload(
 
     // login required
     const session = getSessionFromStorage(SessionType.Farcaster);
-    if (!session?.profileId) throw new Error(`Login required to post on ${sourceName}.`);
+    assertLoggedIn(session, sourceName);
 
     const imageResults = await Promise.all(
         images.map(async (media) => {

@@ -8,6 +8,7 @@ import { createDummyPost } from '#/helpers/createDummyPost.js';
 import { detectMentionsForLens } from '#/helpers/detectMentions.js';
 import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';
 import { commentFireflyLensPost } from '#/providers/firefly-lens/commentFireflyLensPost.js';
 import { ensureFireflyLensGroupMembership } from '#/providers/firefly-lens/ensureFireflyLensGroupMembership.js';
 import { fetchFireflyLensSession } from '#/providers/firefly-lens/fetchFireflyLensSession.js';
@@ -50,7 +51,7 @@ export async function postToFireflyLens({ type, compositePost, keepPostLinks, si
     if (lensPostId) return;
 
     const session = await fetchFireflyLensSession();
-    if (!session) throw new Error(`Login required to post on ${sourceName}.`);
+    assertLoggedIn(session, sourceName);
     if (fireflyLensSessionHolder.session?.profileId !== session.profileId) {
         await fireflyLensSessionHolder.resumeSession(session);
     }

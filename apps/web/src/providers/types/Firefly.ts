@@ -2689,7 +2689,7 @@ export interface PolymarketSportsEvent extends PolymarketEventListData {
     score_show?: PolymarketSportsScoreShow[];
     score_type?: number;
     period_show?: string;
-    /** Per-kick penalty-shootout results. Backend data contract for FW-7839. */
+    /** Per-kick penalty-shootout results. */
     penaltyShootout?: PolymarketSportsPenaltyShootout;
     livestream_info?: PolymarketSportsLivestreamInfo | null;
     leagueName?: string;

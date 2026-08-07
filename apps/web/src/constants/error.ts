@@ -144,8 +144,8 @@ export class InvalidOrbPermissionError extends Error {
     }
 }
 
-export class RPC_Error extends Error {
-    override name = 'RPC_Error';
+export class RpcError extends Error {
+    override name = 'RpcError';
 
     constructor(message?: string) {
         super(message ?? 'RPC Error.');
@@ -232,7 +232,7 @@ export class SessionExpiredError extends Error {
 
 /**
  * Thrown when a Lens post/reply/quote fails to publish because the author
- * hasn't joined the club (Lens group) it's gated behind (FW-7874).
+ * hasn't joined the club (Lens group) it's gated behind.
  */
 export class LensClubGatedError extends Error {
     override name = 'LensClubGatedError';

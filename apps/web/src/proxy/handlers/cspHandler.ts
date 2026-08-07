@@ -76,7 +76,7 @@ function buildCSP(): string {
         // cover wss here, so the live price chart WS must be allow-listed explicitly.
         'wss://ws-live-data.polymarket.com',
 
-        // SuperFortune (FW-7814) share-card image download
+        // SuperFortune share-card image download
         '*.superfortune.xyz',
 
         '*.walletconnect.com',

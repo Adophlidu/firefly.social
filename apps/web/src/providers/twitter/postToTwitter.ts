@@ -6,6 +6,7 @@ import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { downloadMediaObjects } from '#/helpers/downloadMediaObjects.js';
 import { createTwitterMediaObject, resolveImageUrl, resolveUploadId } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';
 import { TwitterPollProvider } from '#/providers/twitter/Poll.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 import { uploadToTwitter, uploadVideoToTwitter } from '#/providers/twitter/uploadToTwitter.js';
@@ -27,7 +28,7 @@ export async function postToTwitter({ type, compositePost, keepPostLinks, signal
 
     // login required
     const { currentProfile } = useTwitterProfileStore.getState();
-    if (!currentProfile?.profileId) throw new Error(`Login required to post on ${sourceName}.`);
+    assertLoggedIn(currentProfile, sourceName);
 
     const composeDraft = (postType: PostType, images: MediaObject[], videos: MediaObject[], polls?: Poll[]) => {
         if (images.some((media) => !resolveUploadId(Source.Twitter, media))) {

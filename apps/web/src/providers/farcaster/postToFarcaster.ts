@@ -7,6 +7,7 @@ import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromSto
 import { isHomeChannel } from '#/helpers/isSameChannel.js';
 import { createS3MediaObject, resolveImageUrl, resolveVideoUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';
 import { getFarcasterMediaObjects } from '#/providers/farcaster/getFarcasterMediaObjects.js';
 import { FarcasterPollProvider } from '#/providers/farcaster/Poll.js';
 import { farcasterSocialMediaProvider } from '#/providers/farcaster/SocialMedia.js';
@@ -29,7 +30,7 @@ export async function postToFarcaster({ type, compositePost, keepPostLinks, sign
 
     // login required
     const farcasterProfile = getCurrentProfileFromStorage(Source.Farcaster);
-    if (!farcasterProfile?.profileId) throw new Error(`Login required to post on ${sourceName}.`);
+    assertLoggedIn(farcasterProfile, sourceName);
 
     const maxImageConfig = farcasterProfile.isProUser ? MAX_IMAGE_SIZE_PRO_PER_POST : MAX_IMAGE_SIZE_PER_POST;
     const composeDraft = (postType: PostType, images: MediaObject[], videos: MediaObject[], polls?: Poll[]) => {

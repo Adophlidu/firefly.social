@@ -11,6 +11,7 @@ import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
 import { resolveImageUrl } from '#/helpers/resolveMediaObjectUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { truncateTextForBsky } from '#/helpers/truncateTextForBsky.js';
+import { assertLoggedIn } from '#/providers/base/assertLoggedIn.js';
 import { PostAtUri } from '#/providers/bsky/AtUri.js';
 import { createBskyMediaObject } from '#/providers/bsky/createBskyMediaObject.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
@@ -52,7 +53,7 @@ export async function postToBsky({
     if (bskyPostId) return;
 
     const { currentProfile } = useBskyProfileStore.getState();
-    if (!currentProfile?.profileId) throw new Error(`Login required to post on ${sourceName}.`);
+    assertLoggedIn(currentProfile, sourceName);
 
     const composeDraft = async (postType: PostType, images: MediaObject[], videos: MediaObject[]) => {
         if (images.some((media) => !media.blobRef)) {

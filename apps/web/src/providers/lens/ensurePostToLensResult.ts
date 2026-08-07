@@ -21,7 +21,7 @@ export async function ensurePostToLensResult(
     const result = await ensureLensResult(asyncResult);
 
     // Surface a club-membership gate distinctly instead of falling into the
-    // generic rule-violation error (FW-7874).
+    // generic rule-violation error.
     if (result.__typename === 'PostOperationValidationFailed') {
         const clubAddress = resolveClubGateAddress(result.unsatisfiedRules);
         if (clubAddress) throw new LensClubGatedError(clubAddress, { cause: result.reason });

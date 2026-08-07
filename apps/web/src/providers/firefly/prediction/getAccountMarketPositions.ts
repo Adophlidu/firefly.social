@@ -10,7 +10,7 @@ export async function getAccountMarketPositions(conditionIds: string[] = [], eve
     // The backend's MarketPositionQuery accepts conditionIds and/or eventIds.
     // Omit empty arrays so the server reads a missing field as "no filter"
     // rather than "match zero" — iOS sends only eventIds for sport events,
-    // where conditionIds fails to match (FW-7899).
+    // where conditionIds fails to match.
     const body: { conditionIds?: string[]; eventIds?: string[] } = {};
     if (conditionIds.length) body.conditionIds = conditionIds;
     if (eventIds?.length) body.eventIds = eventIds;
