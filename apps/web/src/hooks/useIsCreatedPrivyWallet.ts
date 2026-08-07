@@ -22,7 +22,7 @@ export function useIsCreatedPrivyWallet() {
         queryKey: ['create-privy-wallet', currentProfileSession?.profileId, enabled],
         async queryFn() {
             const data = await createPrivyWallet();
-            if (!data) {
+            if (!data?.accountId) {
                 captureException(ExceptionId.CUSTOM_ERROR, new Error('Create privy wallet failed'), {
                     type: 'create_privy_wallet',
                     profileId: currentProfileSession?.profileId as string,

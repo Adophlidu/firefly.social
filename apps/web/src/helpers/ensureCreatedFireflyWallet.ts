@@ -20,6 +20,7 @@ async function ensureCreatedFireflyWallets(): Promise<
      * because there is a delay in data updates, so we use the result of createPrivyWallet directly
      */
     const privyUser = await createPrivyWallet();
+    if (!privyUser) return [];
     return compact(
         privyUser.wallets.map((x) => {
             const platform =

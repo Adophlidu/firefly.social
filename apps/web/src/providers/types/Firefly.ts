@@ -2224,7 +2224,7 @@ interface PrivyWallet {
     ];
 }
 
-export type PrivyWalletResponse = Response<PrivyWallet>;
+export type PrivyWalletResponse = Response<PrivyWallet | null>;
 
 export interface TokenAsset {
     chainIndex: string;
