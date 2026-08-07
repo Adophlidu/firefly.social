@@ -726,6 +726,9 @@ msgstr "Hackeo / Phishing"
 msgid "Back to list"
 msgstr "Volver a la lista"
 
+msgid "Unrealized PnL"
+msgstr "PNL no realizado"
+
 msgid "Users must follow your account."
 msgstr "Los usuarios deben seguir tu cuenta."
 
@@ -4266,6 +4269,10 @@ msgstr "Abierto"
 msgid "perps.feed.action.reduced"
 msgstr "Reducido"
 
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reversed"
+msgstr "Invertido"
+
 msgid "{awayLabel} holders"
 msgstr "tenedores de {awayLabel}"
 
@@ -4420,6 +4427,9 @@ msgstr "Volumen · MC"
 #. placeholder {0}: channel.name
 msgid "Failed to unmute /{0}."
 msgstr "No se pudo activar el sonido de /{0}."
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
@@ -5017,6 +5027,9 @@ msgstr "¿Confirmar la desconexión de este monedero y su cuenta asociada de Fir
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
 msgstr "<0>Vendió una posición</0><1>por valor de ${0} en <2/></1>"
+
+msgid "Token"
+msgstr "Token"
 
 msgid "No darkweb transactions found."
 msgstr "No se encontraron transacciones Darkweb."
@@ -5628,7 +5641,7 @@ msgid "Members"
 msgstr "Miembros"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 ¡Vimos una operación perp destacada en Firefly! Opera ${coinName} y más con un toque. #Perps"
 
 msgid "Value"
 msgstr "Valor"

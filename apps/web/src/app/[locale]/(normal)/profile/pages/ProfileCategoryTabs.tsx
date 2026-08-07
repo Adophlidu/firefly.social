@@ -22,7 +22,7 @@ import { type ReactNode, useContext, useMemo } from 'react';
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { Link } from '#/components/Link.js';
 import { ProfileContext } from '#/components/Profile/ProfileContext.js';
-import { ChainFilter } from '#/components/Swap/ChainFilter.js';
+import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
 import { ToggleEnableButton } from '#/components/TrumpTruthSocial/ToggleEnableButton.js';
 import { TRUMP_TWITTER_PROFILE } from '#/constants/mentions.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
@@ -37,6 +37,7 @@ import {
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
+import { TradesFilterNamespace } from '#/store/useTradesTypeFilterStore.js';
 
 const mapCategoryToTabType = (
     cat: SocialProfileCategory | WalletProfileCategory,
@@ -84,7 +85,7 @@ export function ProfileCategoryTabs({
     const tabTitles: Partial<Record<WalletProfileCategory, ReactNode>> = useMemo(
         () => ({
             [WalletProfileCategory.Activities]: <Trans>Activities</Trans>,
-            [WalletProfileCategory.Transactions]: <Trans>Transactions</Trans>,
+            [WalletProfileCategory.Transactions]: <Trans>Trades</Trans>,
             [WalletProfileCategory.Prediction]: <Trans>Predictions</Trans>,
         }),
         [],
@@ -203,7 +204,7 @@ export function ProfileCategoryTabs({
                 <ActivitiesFilter namespace={ActivitiesFilterNamespace.Profile} hasLimo={hasLimo} />
             ) : null}
             {category === WalletProfileCategory.Transactions && addressType === NetworkType.Ethereum ? (
-                <ChainFilter networkType={addressType || undefined} />
+                <TradesTypeFilter namespace={TradesFilterNamespace.Profile} networkType={addressType} />
             ) : null}
         </div>
     );

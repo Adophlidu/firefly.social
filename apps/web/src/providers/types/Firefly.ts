@@ -1871,7 +1871,7 @@ export interface PerpsActivity {
     side: string;
     /** raw Hyperliquid direction, e.g. 'Open Long' */
     dir: string;
-    /** 'Open' | 'Close' | 'Increased' | 'Reduced' */
+    /** 'Open' | 'Close' | 'Increased' | 'Reduced' | 'Flip' */
     action: string;
     pos_before: string;
     net_sz: string;

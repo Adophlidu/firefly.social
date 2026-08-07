@@ -722,6 +722,9 @@ msgstr "駭客攻擊 / 釣魚詐騙"
 msgid "Back to list"
 msgstr "返回列表"
 
+msgid "Unrealized PnL"
+msgstr "未實現盈虧"
+
 msgid "Users must follow your account."
 msgstr "用戶必須追蹤您的帳戶。"
 
@@ -4245,6 +4248,10 @@ msgstr "開倉"
 msgid "perps.feed.action.reduced"
 msgstr "減倉"
 
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reversed"
+msgstr "反轉"
+
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} 持有者"
 
@@ -4397,6 +4404,9 @@ msgstr "交易量 · 市值"
 #. placeholder {0}: channel.name
 msgid "Failed to unmute /{0}."
 msgstr "取消隱藏 /{0} 失敗。"
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} 交易量"
@@ -4991,6 +5001,9 @@ msgstr "確認要斷開該錢包及相關帳戶與 Firefly 社交圖譜的綁定
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
 msgstr "<0>賣出了</0><1>價值 ${0} 在 <2/></1>"
+
+msgid "Token"
+msgstr "代幣"
 
 msgid "No darkweb transactions found."
 msgstr "未發現暗網交易。"
@@ -5601,7 +5614,7 @@ msgid "Members"
 msgstr "成員"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 在 Firefly 發現一筆亮眼的永續交易！一鍵交易 ${coinName} 等更多。#Perps"
 
 msgid "Value"
 msgstr "价值"

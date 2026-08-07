@@ -726,6 +726,9 @@ msgstr "Hack / Phish"
 msgid "Back to list"
 msgstr "Back to list"
 
+msgid "Unrealized PnL"
+msgstr "Unrealized PnL"
+
 msgid "Users must follow your account."
 msgstr "Users must follow your account."
 
@@ -4266,6 +4269,10 @@ msgstr "Opened"
 msgid "perps.feed.action.reduced"
 msgstr "Reduced"
 
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reversed"
+msgstr "Reversed"
+
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} holders"
 
@@ -4420,6 +4427,9 @@ msgstr "Volume · MC"
 #. placeholder {0}: channel.name
 msgid "Failed to unmute /{0}."
 msgstr "Failed to unmute /{0}."
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
@@ -5017,6 +5027,9 @@ msgstr "Confirm to disconnect this wallet and its associated account from Firefl
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
 msgstr "<0>Sold a position</0><1>worth ${0} at <2/></1>"
+
+msgid "Token"
+msgstr "Token"
 
 msgid "No darkweb transactions found."
 msgstr "No darkweb transactions found."

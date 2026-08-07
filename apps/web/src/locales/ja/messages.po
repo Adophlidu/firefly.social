@@ -722,6 +722,9 @@ msgstr "不審なアドレス"
 msgid "Back to list"
 msgstr "一覧に戻る"
 
+msgid "Unrealized PnL"
+msgstr "未実現損益"
+
 msgid "Users must follow your account."
 msgstr "ユーザーはあなたのアカウントをフォローする必要があります。"
 
@@ -4245,6 +4248,10 @@ msgstr "開始"
 msgid "perps.feed.action.reduced"
 msgstr "減少"
 
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reversed"
+msgstr "反転"
+
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} 保有者"
 
@@ -4397,6 +4404,9 @@ msgstr "取引量 · 時価総額"
 #. placeholder {0}: channel.name
 msgid "Failed to unmute /{0}."
 msgstr "/{0} のミュート解除に失敗しました。"
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "出来高 {formattedVol}"
@@ -4991,6 +5001,9 @@ msgstr "このウォレットと関連アカウントを Firefly から切断し
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
 msgstr "<0>ポジションを売却</0><1><2/> で ${0} の価値</1>"
+
+msgid "Token"
+msgstr "トークン"
 
 msgid "No darkweb transactions found."
 msgstr "ダークウェブ取引は検出されませんでした。"
@@ -5601,7 +5614,7 @@ msgid "Members"
 msgstr "メンバー"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 Fireflyで注目のパープス取引を発見！${coinName}などをワンタップで取引できます。#Perps"
 
 msgid "Value"
 msgstr "価値"

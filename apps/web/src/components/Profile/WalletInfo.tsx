@@ -12,6 +12,7 @@ import { Avatar } from '#/components/Avatar.js';
 import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
+import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCard.js';
 import { PredictionProfilesCard } from '#/components/Prediction/PredictionProfilesCard.js';
 import { EnsName } from '#/components/Profile/EnsName.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
@@ -144,6 +145,7 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                     </div>
                 </div>
                 <PredictionProfilesCard address={profile.address} />
+                {networkType === NetworkType.Ethereum ? <HyperliquidProfileCard address={profile.address} /> : null}
             </div>
             {profile.hacked ? (
                 <div className="mt-3 w-full">

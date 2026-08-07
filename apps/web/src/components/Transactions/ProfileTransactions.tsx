@@ -4,12 +4,14 @@ import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils';
 import { getAddressType } from '@dimensiondev/web3/utils';
+import { useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { useWalletMixAddresses } from '#/components/Profile/useWalletMixAddresses.js';
 import { getProfileTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
+import { TradesFilterNamespace, useTradesTypeFilterStore } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 interface ProfileTransactionsProps {
@@ -18,11 +20,21 @@ interface ProfileTransactionsProps {
 
 export function ProfileTransactions({ address }: ProfileTransactionsProps) {
     const { selectedChainId } = useTransactionsStateStore(getAddressType(address));
+    const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Profile);
     const addresses = useWalletMixAddresses(address);
 
+    const sources = useMemo<Array<Source.Swap | Source.Perps>>(() => {
+        // Multi-select type filter: selecting neither or both means "all".
+        const noneSelected = selectedTypes.length === 0;
+        const result: Array<Source.Swap | Source.Perps> = [];
+        if (noneSelected || selectedTypes.includes('token')) result.push(Source.Swap);
+        if (noneSelected || selectedTypes.includes('hyperliquid')) result.push(Source.Perps);
+        return result;
+    }, [selectedTypes]);
+
     const queryResult = useMultiInfiniteQueryPageable<TransactionsItem, Pageable<TransactionsItem, PageIndicator>>(
-        ['profile', 'transactions', address.toLowerCase(), selectedChainId],
-        ([Source.Swap, Source.Prediction, Source.Perps] as const).map((source) => ({
+        ['profile', 'transactions', address.toLowerCase(), selectedChainId, selectedTypes],
+        sources.map((source) => ({
             key: source,
             async queryFn({ pageParam }) {
                 const result = await getProfileTransactions(

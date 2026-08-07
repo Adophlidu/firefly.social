@@ -51,8 +51,8 @@ function TypeFilter<T extends string = string>({
 
     return (
         <div className={classNames('flex flex-col gap-4', className)} {...props}>
-            <div className="text-sm font-bold text-main">{title ?? <Trans>Type filter</Trans>}</div>
-            <div className="flex flex-col gap-3">
+            <div className="text-sm font-normal text-second">{title ?? <Trans>Type filter</Trans>}</div>
+            <div className="flex flex-col gap-2">
                 {options.map((option) => {
                     const selected = multiple
                         ? selectedOptions.includes(option.value)
@@ -64,7 +64,7 @@ function TypeFilter<T extends string = string>({
                         <div
                             key={option.value}
                             className={classNames(
-                                'flex min-h-[22px] items-center gap-3',
+                                'flex min-h-[22px] items-center gap-2',
                                 option.signInAction ? 'cursor-default' : 'cursor-pointer',
                             )}
                             onClick={() => {
@@ -110,11 +110,11 @@ function TypeFilter<T extends string = string>({
                             ) : (
                                 <span className="flex size-5 shrink-0 items-center justify-center" aria-hidden>
                                     {selected ? (
-                                        <span className="flex size-5 items-center justify-center rounded-full bg-highlight">
+                                        <span className="flex size-4 items-center justify-center rounded-full bg-highlight">
                                             <CheckIcon className="size-2.5 text-white" width={10} height={10} />
                                         </span>
                                     ) : (
-                                        <span className="size-5 rounded-full border border-solid border-secondaryLine bg-transparent" />
+                                        <span className="size-4 rounded-full border border-solid border-secondaryLine bg-transparent" />
                                     )}
                                 </span>
                             )}

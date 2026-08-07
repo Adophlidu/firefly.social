@@ -1,5 +1,6 @@
 'use client';
 
+import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { Source } from '@dimensiondev/enums';
 import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
@@ -48,6 +49,8 @@ function resolveActionLabel(action: string): ReactNode {
             return <Trans id="perps.feed.action.increased">Increased</Trans>;
         case 'Reduced':
             return <Trans id="perps.feed.action.reduced">Reduced</Trans>;
+        case 'Flip':
+            return <Trans id="perps.feed.action.reversed">Reversed</Trans>;
         default:
             return action;
     }
@@ -68,6 +71,14 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const directionLabel = isLong ? t`Long` : t`Short`;
     const leverage = activity.leverage_setting ? removeTrailingZeros(activity.leverage_setting) : '';
     const coinName = toPerpsCoinDisplayName(activity.coin);
+
+    // A position reversal (backend action value 'Flip', labelled "Reversed")
+    // flips the position direction. The from/to directions are derived from the
+    // signed position sizes: pos_before (previous size) and pos_before + net_sz
+    // (resulting size). Positive = Long, negative = Short.
+    const isReversed = activity.action === 'Flip';
+    const fromIsLong = Number(activity.pos_before) > 0;
+    const toIsLong = Number(activity.pos_before) + Number(activity.net_sz) > 0;
     const logoUrl = activity.coin_info?.logo ?? resolvePerpsMarketIconUrl(activity.coin);
 
     const root = useRef(null!);
@@ -114,8 +125,9 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                                 {traderInfo.displayName}
                             </Link>
                             {activity.event_at ? (
-                                <span className="whitespace-nowrap pl-1">
-                                    · <TimestampFormatter time={Number(activity.event_at) * 1000} /> ·
+                                <span className="flex items-center whitespace-nowrap pl-1">
+                                    · <TimestampFormatter time={Number(activity.event_at) * 1000} /> ·{' '}
+                                    <HypeliquidIcon className="text-third" width={15} height={15} />
                                 </span>
                             ) : null}
                         </div>
@@ -132,10 +144,23 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                             <span className="flex h-[22px] items-center whitespace-nowrap rounded-lg border border-main px-2 font-normal leading-[22px] text-lightMain">
                                 {actionLabel}
                             </span>
-                            <span className={classNames(isLong ? 'text-success' : 'text-fail')}>
-                                {leverage ? `${leverage}x ` : ''}
-                                {directionLabel}
-                            </span>
+                            {isReversed ? (
+                                <span className="flex items-center gap-0.5 whitespace-nowrap">
+                                    <span className={fromIsLong ? 'text-success' : 'text-fail'}>
+                                        {fromIsLong ? t`Long` : t`Short`}
+                                    </span>
+                                    <span className="text-main">→</span>
+                                    <span className={toIsLong ? 'text-success' : 'text-fail'}>
+                                        {leverage ? `${leverage}x ` : ''}
+                                        {toIsLong ? t`Long` : t`Short`}
+                                    </span>
+                                </span>
+                            ) : (
+                                <span className={classNames(isLong ? 'text-success' : 'text-fail')}>
+                                    {leverage ? `${leverage}x ` : ''}
+                                    {directionLabel}
+                                </span>
+                            )}
                             <span className="flex items-center gap-1 rounded-lg bg-bg px-2 py-1">
                                 <Image
                                     src={logoUrl}

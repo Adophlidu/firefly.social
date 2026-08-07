@@ -722,6 +722,9 @@ msgstr "해킹/피싱 의심 주소"
 msgid "Back to list"
 msgstr "목록으로 돌아가기"
 
+msgid "Unrealized PnL"
+msgstr "미실현 손익"
+
 msgid "Users must follow your account."
 msgstr "사용자가 회원님의 계정을 팔로우해야 합니다."
 
@@ -4245,6 +4248,10 @@ msgstr "개설됨"
 msgid "perps.feed.action.reduced"
 msgstr "감소됨"
 
+#. js-lingui-explicit-id
+msgid "perps.feed.action.reversed"
+msgstr "반전됨"
+
 msgid "{awayLabel} holders"
 msgstr "{awayLabel} 보유자"
 
@@ -4397,6 +4404,9 @@ msgstr "거래량 · 시가총액"
 #. placeholder {0}: channel.name
 msgid "Failed to unmute /{0}."
 msgstr "/{0} 숨김 해제에 실패했습니다."
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
 msgstr "거래량 {formattedVol}"
@@ -4991,6 +5001,9 @@ msgstr "이 지갑 및 연결된 계정을 Firefly에서 연결 해제하시겠�
 #. placeholder {0}: toFixedTrimmed(+usdcSize, 2)
 msgid "<0>Sold a position</0><1>worth ${0} at <2/></1>"
 msgstr "<2/>에서 <1>${0} 상당의</1> <0>포지션을 매도함</0>"
+
+msgid "Token"
+msgstr "토큰"
 
 msgid "No darkweb transactions found."
 msgstr "다크웹 거래가 발견되지 않았습니다."
@@ -5601,7 +5614,7 @@ msgid "Members"
 msgstr "멤버"
 
 msgid "🔥 Spotted a sharp perps trade on Firefly! Trade ${coinName} and more with one tap. #Perps"
-msgstr ""
+msgstr "🔥 Firefly에서 주목할 만한 퍼프 거래를 발견했어요! ${coinName} 등을 원탭으로 거래하세요. #Perps"
 
 msgid "Value"
 msgstr "가치"
