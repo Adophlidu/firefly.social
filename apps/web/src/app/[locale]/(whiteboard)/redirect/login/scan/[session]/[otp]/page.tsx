@@ -2,9 +2,9 @@
 
 import FireflyIcon from '@dimensiondev/assets/logo.svg';
 import type { LayoutProps } from '@dimensiondev/types';
-import { useRouter } from 'next/navigation.js';
 import { use } from 'react';
 
+import { useRouter } from '#/esm/navigation.js';
 import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
 
 export default function Page({
