@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
@@ -9,7 +7,6 @@ import { formatAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { ShrankPrice } from '#/components/ShrankPrice.js';
@@ -23,21 +20,17 @@ import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
 const OG_FONT_FAMILY = '"Inter", "NotoSans"';
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 
 const BRIDGE_OG_BACKGROUND_SVG = getPublicUrl('/svg/bridge-og-background.svg');
 const COPY_TRADE_BUTTON_SVG = getPublicUrl('/svg/copy-trade-button.svg');
 const SWAP_OG_BACKGROUND_SVG = getPublicUrl('/svg/swap-og-background.svg');
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
-}
 
 async function SwapOpenGraphImage({ swap, sharerHandle }: { swap: SwapActivity; sharerHandle?: string | null }) {
     const fromToken = await fetchImageAsBase64(swap.from_token?.logo, OG_FALLBACK_AVATAR);

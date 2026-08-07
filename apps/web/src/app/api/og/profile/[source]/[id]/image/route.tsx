@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { SORTED_SOCIAL_ACCOUNT_AVATAR_SOURCE } from '@dimensiondev/constants/computed';
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import type { ProfilePageSource, SocialSource } from '@dimensiondev/enums';
@@ -10,7 +8,6 @@ import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { compact, first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
@@ -21,6 +18,7 @@ import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSocialSource, isWalletSource } from '#/helpers/isSource.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
@@ -29,7 +27,6 @@ import { SourceSchema } from '#/schemas/Source.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 const OG_BACKGROUND = getPublicUrl('/image/profile-og-background.png');
 const OG_AVATAR_SIZE = 284;
 const BASE_FONT_FAMILY = ['Bedstead'];
@@ -58,10 +55,6 @@ function resolveSourceIcon(source: ProfilePageSource) {
         [Source.Wallet]: WalletSVG,
         [Source.WalletMix]: WalletSVG,
     }[source];
-}
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
 }
 
 type ColoredSource = NetworkType | SocialSource | Source.Firefly;

@@ -1,12 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { type SocialSource, Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
 import { compose, safeUnreachable } from '@dimensiondev/utils';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
@@ -15,6 +12,7 @@ import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { resolveChannelName } from '#/helpers/resolveChannelName.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
@@ -22,7 +20,6 @@ import type { Channel } from '#/providers/types/SocialMedia.js';
 import { SocialSourceSchema } from '#/schemas/Source.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 const OG_BACKGROUND = getPublicUrl('/image/profile-og-background.png');
 const OG_AVATAR_SIZE = 284;
 const BASE_FONT_FAMILY = ['Bedstead'];
@@ -41,10 +38,6 @@ function resolveColoredSourceIcon(source: SocialSource) {
         [Source.Twitter]: ColoredTwitterSVG,
         [Source.Bsky]: ColoredBskySVG,
     }[source];
-}
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
 }
 
 function getFontPreferences(text: string): string[] {

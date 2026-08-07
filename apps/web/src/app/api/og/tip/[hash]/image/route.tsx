@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
@@ -7,7 +5,6 @@ import { compose } from '@dimensiondev/utils';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { ShrankPrice } from '#/components/ShrankPrice.js';
@@ -19,12 +16,12 @@ import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getTipsTransactionDetail } from '#/providers/firefly/endpoint/getTipsTransactionDetail.js';
 import type { TipsDetail } from '#/providers/types/Firefly.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 const ArrowRightTickerbitSVG = getPublicUrl('/svg/arrow-right-tickerbit.svg');
 const LeftBottomTickerbitSVG = getPublicUrl('/svg/left-bottom-tickerbit.svg');
 const LeftTopTickerbitSVG = getPublicUrl('/svg/left-top-tickerbit.svg');
@@ -47,10 +44,6 @@ function breakLines(str: string, maxCharsPerLine = 15, maxLines = 2) {
         result = result.slice(0, -1) + '…';
     }
     return result;
-}
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
 }
 
 async function fetchAvatarImageAsBase64(info: { avatar?: string; fireflyUid?: string } | undefined) {

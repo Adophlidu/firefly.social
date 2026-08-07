@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
@@ -8,7 +6,6 @@ import { compose, removeTrailingZeros } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
@@ -22,21 +19,17 @@ import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getPerpsDetail } from '#/providers/firefly/perps/getPerpsDetail.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
 const OG_FONT_FAMILY = '"Inter", "NotoSans"';
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 
 // TODO(perps-og): drop in a perps-specific background asset at /svg/perps-og-background.svg.
 // Reusing the swap background keeps production OG fidelity until a dedicated asset is designed.
 const PERPS_OG_BACKGROUND_SVG = getPublicUrl('/svg/swap-og-background.svg');
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
-}
 
 function resolveActionLabel(action: string) {
     switch (action) {

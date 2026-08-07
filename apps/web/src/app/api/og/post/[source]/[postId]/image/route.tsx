@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { AttachmentType, type SocialSource, Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
@@ -7,7 +5,6 @@ import { compose, safeUnreachable } from '@dimensiondev/utils';
 import dayjs from 'dayjs';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
@@ -17,6 +14,7 @@ import { getImageMetaFromUrl } from '#/helpers/getImageMetaFromUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { removeCombiningCharacters } from '#/helpers/removeCombiningCharacters.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
@@ -25,7 +23,6 @@ import { SocialSourceSchema } from '#/schemas/Source.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
 const OG_FONT_FAMILY = ['Inter', 'Noto Sans Symbols 2'];
-const OG_FALLBACK_AVATAR = getPublicUrl('/image/firefly-light-avatar.png');
 
 const BskySVG = getPublicUrl('/svg/bsky-circle.svg');
 const FarcasterSVG = getPublicUrl('/svg/farcaster.svg');
@@ -97,10 +94,6 @@ function getCompactImageSize(width: number, height: number) {
         maxWidth: maxSize,
         maxHeight: maxSize,
     };
-}
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
 }
 
 async function AttachmentImage({ src }: { src: string }) {

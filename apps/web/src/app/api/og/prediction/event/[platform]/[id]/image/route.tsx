@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
@@ -6,7 +5,6 @@ import { compose } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
-import type { HTMLProps } from 'react';
 import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
@@ -17,6 +15,7 @@ import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { getSharerHandle } from '#/helpers/getSharerHandle.js';
+import { OG_FALLBACK_AVATAR, OgImage as Image } from '#/helpers/og/OgImage.js';
 import { type GameMarketOgData, resolveGameMarketOgData } from '#/helpers/prediction/resolveGameMarketOgData.js';
 import {
     compareScorePair,
@@ -31,12 +30,7 @@ import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 import type { BetsEventDataForUI, SportScore, SportTeam } from '#/types/prediction.js';
 
 const OG_FONT_FAMILY = '"Inter", "NotoSansSC"';
-const OG_FALLBACK_IMAGE = getPublicUrl('/image/firefly-light-avatar.png');
 const FIREFLY_LOGO_SVG = getPublicUrl('/image/simple-firefly-logo.png');
-
-function Image({ src, ...props }: Pick<HTMLProps<'img'>, 'src' | 'alt' | 'width' | 'height' | 'style'>) {
-    return <img alt="img" {...props} src={src} />;
-}
 
 interface SimplePriceChartProps {
     data: Array<Record<string, string | number>>;
@@ -466,7 +460,7 @@ async function PredictionEventOgImage({
     const gameData = resolveGameMarketOgData(event);
     if (gameData) return GameMarketOgImage({ gameData });
 
-    const eventImage = await fetchImageAsBase64(event.image, OG_FALLBACK_IMAGE);
+    const eventImage = await fetchImageAsBase64(event.image, OG_FALLBACK_AVATAR);
     const isSingleMarket = event.markets.length === 1;
 
     let priceHistory: Array<Record<string, string | number>> | null = null;
