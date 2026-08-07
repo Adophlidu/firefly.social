@@ -1,3 +1,5 @@
+'use client';
+
 import XIconDark from '@dimensiondev/assets/x-circle-dark.svg';
 import XIconLight from '@dimensiondev/assets/x-circle-light.svg';
 import XSquareDarkIcon from '@dimensiondev/assets/x-square-dark.svg';

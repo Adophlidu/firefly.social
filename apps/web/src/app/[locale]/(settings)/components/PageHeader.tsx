@@ -7,6 +7,7 @@ import type { PropsWithChildren } from 'react';
 
 import { Headline } from '#/app/[locale]/(settings)/components/Headline.js';
 import { useComeBack } from '#/hooks/useComeback.js';
+import { useIsLarge } from '#/hooks/useMediaQuery.js';
 
 type PageHeaderProps = PropsWithChildren<{
     enableBack?: boolean;
@@ -15,15 +16,17 @@ type PageHeaderProps = PropsWithChildren<{
 
 export function PageHeader({ enableBack, hideHeadInMobile, children }: PageHeaderProps) {
     const comeback = useComeBack(PageRoute.Settings);
+    const isLarge = useIsLarge('max');
+    const showBack = enableBack || isLarge;
 
     return (
         <header
             className={classNames(
                 'sticky top-0 z-10 w-full bg-primaryBottom pb-3 pt-6',
-                enableBack ? 'flex items-center gap-6' : '',
+                showBack ? 'flex items-center gap-6' : '',
             )}
         >
-            {enableBack ? <ComebackIcon onClick={comeback} className="cursor-pointer" width={24} height={24} /> : null}
+            {showBack ? <ComebackIcon onClick={comeback} className="cursor-pointer" width={24} height={24} /> : null}
             <Headline hideInMobile={hideHeadInMobile}>{children}</Headline>
         </header>
     );
