@@ -11,6 +11,7 @@ import { sha256, toHex } from 'viem';
 
 import { SessionExpiredError } from '#/constants/error.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { deduplicateMetrics, isSameMetricsAccount } from '#/helpers/deduplicateMetrics.js';
 import { enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getAccountMetricsData } from '#/helpers/getAccountMetricsData.js';
@@ -61,7 +62,7 @@ export async function uploadLocalMetrics(passcode: string) {
 
 export async function downloadAccounts() {
     const response = await downloadMetaInfo();
-    return response.metrics;
+    return deduplicateMetrics(response.metrics);
 }
 
 /**
@@ -74,7 +75,9 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
     const validLocalMetrics = compact(localMetrics);
 
     const remoteMetricsResponse = await downloadMetrics(passcode);
-    const remoteMetrics = remoteMetricsResponse.metrics.map(({ identity, ...metric }) => metric);
+    const remoteMetrics = deduplicateMetrics(remoteMetricsResponse.metrics).map(
+        ({ identity: _identity, ...metric }) => metric,
+    );
 
     // merge local metrics with remote metrics, if local metrics is not in remote metrics, add it to remote metrics
     const mergedMetrics: MetricsItemToUpload[] = remoteMetrics.map((item) => {
@@ -86,8 +89,8 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
     });
     for (const localMetric of validLocalMetrics) {
         const { platform, profileId } = localMetric.metrics.metaInfo;
-        const index = remoteMetrics.findIndex(
-            (metric) => metric.metaInfo.platform === platform && metric.metaInfo.profileId === profileId,
+        const index = remoteMetrics.findIndex((metric) =>
+            isSameMetricsAccount(metric.metaInfo, { platform, profileId }),
         );
 
         if (index !== -1) {
@@ -104,11 +107,7 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
     for (const info of remoteMetrics) {
         if (
             info.metaInfo.platform === 'bluesky' ||
-            validLocalMetrics.some(
-                (x) =>
-                    x.metrics.metaInfo.profileId === info.metaInfo.profileId &&
-                    x.metrics.metaInfo.platform === info.metaInfo.platform,
-            )
+            validLocalMetrics.some((x) => isSameMetricsAccount(x.metrics.metaInfo, info.metaInfo))
         ) {
             continue;
         }
