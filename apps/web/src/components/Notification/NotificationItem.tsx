@@ -35,54 +35,49 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
     const router = useRouter();
     const Icon = resolveNotificationIcon(notification.type);
 
-    const profiles = useMemo(() => {
+    const notificationView = useMemo(() => {
         const type = notification.type;
         switch (type) {
-            case NotificationType.Reaction:
-                return notification.reactors;
-            case NotificationType.Quote:
-                return notification.quote ? [notification.quote.author] : undefined;
-            case NotificationType.Follow:
-                return notification.followers;
-            case NotificationType.Comment:
-                return notification.comment ? [notification.comment.author] : undefined;
-            case NotificationType.Mention:
-                return notification.post ? [notification.post.author] : undefined;
-            case NotificationType.Mirror:
-                return uniqBy(notification.mirrors, toProfileId);
-            case NotificationType.Act:
-                return notification.actions;
-            default:
-                safeUnreachable(type);
-                return;
-        }
-    }, [notification]);
+            case NotificationType.Reaction: {
+                const profiles = notification.reactors;
 
-    const title = useMemo(() => {
-        const type = notification.type;
-        switch (type) {
-            case NotificationType.Reaction:
                 const firstReactor = first(notification.reactors);
-                if (!firstReactor || !notification.post?.type) return;
+                const title =
+                    firstReactor && notification.post?.type ? (
+                        <Trans>
+                            <NotificationProfiles profiles={notification.reactors} /> <span>liked your </span>
+                            <strong>
+                                <Select
+                                    value={notification.post.type}
+                                    _Post="post"
+                                    _Comment="comment"
+                                    _Quote="quote"
+                                    _Mirror="repost"
+                                    other="post"
+                                />
+                            </strong>
+                        </Trans>
+                    ) : undefined;
 
-                return (
-                    <Trans>
-                        <NotificationProfiles profiles={notification.reactors} /> <span>liked your </span>
-                        <strong>
-                            <Select
-                                value={notification.post.type}
-                                _Post="post"
-                                _Comment="comment"
-                                _Quote="quote"
-                                _Mirror="repost"
-                                other="post"
-                            />
-                        </strong>
-                    </Trans>
+                const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
+                    <CollapsedContent authorMuted isQuote={false} />
+                ) : (
+                    <Quote className="bg-bg" post={notification.post} />
                 );
-            case NotificationType.Quote:
-                if (!notification.quote?.quoteOn?.type) return;
-                return (
+
+                const actions = null;
+
+                const reactor = notification.reactors.length > 1 ? undefined : first(notification.reactors);
+                const moreAction = reactor ? <MoreAction source={notification.source} author={reactor} /> : null;
+
+                const clickUrl = notification.post ? getPostUrl(notification.post) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
+            case NotificationType.Quote: {
+                const profiles = notification.quote ? [notification.quote.author] : undefined;
+
+                const title = notification.quote?.quoteOn?.type ? (
                     <Trans>
                         <ProfileLink profile={notification.quote.author} /> quoted your{' '}
                         <strong>
@@ -96,23 +91,69 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                             />
                         </strong>
                     </Trans>
-                );
-            case NotificationType.Follow:
-                const followers = notification.followers;
-                if (!followers.length) return;
+                ) : undefined;
 
-                return (
+                const content =
+                    !notification.quote || !notification.post ? null : isProfileMuted(notification.post.author) ? (
+                        <CollapsedContent authorMuted isQuote={false} />
+                    ) : (
+                        <div
+                            className="mt-1 cursor-pointer"
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                const selection = window.getSelection();
+                                if (selection && selection.toString().length !== 0) return;
+                                router.push(getPostUrl(notification.quote));
+                            }}
+                        >
+                            <NotificationPostBody post={notification.quote} />
+                            <Quote className="bg-bg" post={notification.post} />
+                        </div>
+                    );
+
+                const actions =
+                    !notification.quote || isProfileMuted(notification.quote.author) ? null : (
+                        <PostActions post={notification.quote} disablePadding />
+                    );
+
+                const moreActionPost = [Source.Bsky, Source.Farcaster, Source.Lens].includes(notification.source)
+                    ? notification.quote
+                    : notification.post;
+                const moreAction = !moreActionPost ? null : (
+                    <MoreAction source={moreActionPost.source} author={moreActionPost.author} post={moreActionPost} />
+                );
+
+                const clickUrl = notification.quote ? getPostUrl(notification.quote) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
+            case NotificationType.Follow: {
+                const profiles = notification.followers;
+
+                const title = notification.followers.length ? (
                     <Trans>
-                        <NotificationProfiles profiles={followers} />
+                        <NotificationProfiles profiles={notification.followers} />
                         <span> followed you</span>
                     </Trans>
-                );
-            case NotificationType.Comment:
-                if (!notification.comment?.commentOn?.type) return;
-                const author = notification.comment.author;
-                return (
+                ) : undefined;
+
+                const content = null;
+                const actions = null;
+
+                const follower = notification.followers.length > 1 ? undefined : first(notification.followers);
+                const moreAction = follower ? <MoreAction source={notification.source} author={follower} /> : null;
+
+                const singleFollower = notification.followers.length === 1 ? first(notification.followers) : undefined;
+                const clickUrl = singleFollower ? getProfileUrl(singleFollower) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
+            case NotificationType.Comment: {
+                const profiles = notification.comment ? [notification.comment.author] : undefined;
+
+                const title = notification.comment?.commentOn?.type ? (
                     <Trans>
-                        <ProfileLink profile={author} /> commented on your{' '}
+                        <ProfileLink profile={notification.comment.author} /> commented on your{' '}
                         <strong>
                             <Select
                                 value={notification.comment.commentOn.type}
@@ -124,154 +165,22 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                             />
                         </strong>
                     </Trans>
-                );
-            case NotificationType.Mention:
-                if (!notification.post?.type) return;
-                const mentionAuthor = notification.post.author;
-                return (
-                    <Trans>
-                        <ProfileLink profile={mentionAuthor} /> mentioned you in a{' '}
-                        <strong>
-                            <Select
-                                value={notification.post.type}
-                                _Post="post"
-                                _Comment="comment"
-                                _Quote="quote"
-                                _Mirror="repost"
-                                other="post"
-                            />
-                        </strong>
-                    </Trans>
-                );
-            case NotificationType.Mirror:
-                // It's allow to mirror multiple times.
-                const mirrors = uniqBy(notification.mirrors, toProfileId);
-                if (!mirrors.length || !notification.post?.type) return;
-                return (
-                    <Trans>
-                        <NotificationProfiles profiles={mirrors} />{' '}
-                        <Select
-                            value={notification.source}
-                            _Lens="reposted your"
-                            _Farcaster="recasted your"
-                            _Bsky="reposted your"
-                            other="reposted your"
-                        />{' '}
-                        <strong>
-                            <Select
-                                value={notification.post.type}
-                                _Post="post"
-                                _Comment="comment"
-                                _Quote="quote"
-                                _Mirror="repost"
-                                other="post"
-                            />
-                        </strong>
-                    </Trans>
-                );
-            case NotificationType.Act:
-                const firstActed = first(notification.actions);
-                if (!firstActed || !notification.post.type) return;
-                return (
-                    <Trans>
-                        <NotificationProfiles profiles={notification.actions} /> <span>collected your </span>
-                        <strong>
-                            <Select
-                                value={notification.post.type}
-                                _Post="post"
-                                _Comment="comment"
-                                _Quote="quote"
-                                _Mirror="repost"
-                                other="post"
-                            />
-                        </strong>
-                    </Trans>
-                );
-            default:
-                safeUnreachable(type);
-                return null;
-        }
-    }, [notification]);
+                ) : undefined;
 
-    const content = useMemo(() => {
-        const type = notification.type;
-        switch (type) {
-            case NotificationType.Reaction:
-            case NotificationType.Mirror:
-            case NotificationType.Act:
-                if (!notification.post) return;
-                if (isProfileMuted(notification.post.author)) return <CollapsedContent authorMuted isQuote={false} />;
-                return <Quote className="bg-bg" post={notification.post} />;
-            case NotificationType.Comment:
-            case NotificationType.Mention:
-                const post = notification.type === NotificationType.Comment ? notification.comment : notification.post;
-                if (!post) return;
-                const postLink = getPostUrl(post);
-                if (isProfileMuted(post.author)) return <CollapsedContent authorMuted isQuote={false} />;
-                return (
-                    <Link className="mt-1" href={postLink}>
-                        <NotificationPostBody post={post} />
+                const content = !notification.comment ? undefined : isProfileMuted(notification.comment.author) ? (
+                    <CollapsedContent authorMuted isQuote={false} />
+                ) : (
+                    <Link className="mt-1" href={getPostUrl(notification.comment)}>
+                        <NotificationPostBody post={notification.comment} />
                     </Link>
                 );
-            case NotificationType.Quote:
-                if (!notification.quote || !notification.post) return null;
-                if (isProfileMuted(notification.post.author)) {
-                    return <CollapsedContent authorMuted isQuote={false} />;
-                }
-                return (
-                    <div
-                        className="mt-1 cursor-pointer"
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            const selection = window.getSelection();
-                            if (selection && selection.toString().length !== 0) return;
-                            router.push(getPostUrl(notification.quote));
-                        }}
-                    >
-                        <NotificationPostBody post={notification.quote} />
-                        <Quote className="bg-bg" post={notification.post} />
-                    </div>
-                );
-            case NotificationType.Follow:
-                return null;
-            default:
-                safeUnreachable(type);
-                return null;
-        }
-    }, [notification, router]);
 
-    const actions = useMemo(() => {
-        const type = notification.type;
-        switch (type) {
-            case NotificationType.Comment:
-                if (!notification.comment || isProfileMuted(notification.comment.author)) return null;
-                return <PostActions post={notification.comment} disablePadding />;
-            case NotificationType.Mention:
-                if (!notification.post || isProfileMuted(notification.post.author)) return null;
-                return <PostActions post={notification.post} disablePadding />;
-            case NotificationType.Quote:
-                if (!notification.quote || isProfileMuted(notification.quote.author)) return null;
-                return <PostActions post={notification.quote} disablePadding />;
-            case NotificationType.Act:
-                return null;
-            case NotificationType.Follow:
-                return null;
-            case NotificationType.Mirror:
-                return null;
-            case NotificationType.Reaction:
-                return null;
-            default:
-                safeUnreachable(type);
-                return null;
-        }
-    }, [notification]);
+                const actions =
+                    !notification.comment || isProfileMuted(notification.comment.author) ? null : (
+                        <PostActions post={notification.comment} disablePadding />
+                    );
 
-    const moreAction = useMemo(() => {
-        const type = notification.type;
-        switch (type) {
-            case NotificationType.Comment:
-                if (!notification.comment) return null;
-                return (
+                const moreAction = !notification.comment ? null : (
                     <MoreAction
                         source={notification.source}
                         author={notification.comment.author}
@@ -279,42 +188,153 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                     />
                 );
 
-            case NotificationType.Quote:
-                const post = [Source.Bsky, Source.Farcaster, Source.Lens].includes(notification.source)
-                    ? notification.quote
-                    : notification.post;
-                return !post ? null : <MoreAction source={post.source} author={post.author} post={post} />;
-            case NotificationType.Mention:
-            case NotificationType.Act:
-                if (!notification.post) return null;
-                return (
+                const clickUrl = notification.comment ? getPostUrl(notification.comment) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
+            case NotificationType.Mention: {
+                const profiles = notification.post ? [notification.post.author] : undefined;
+
+                const title = notification.post?.type ? (
+                    <Trans>
+                        <ProfileLink profile={notification.post.author} /> mentioned you in a{' '}
+                        <strong>
+                            <Select
+                                value={notification.post.type}
+                                _Post="post"
+                                _Comment="comment"
+                                _Quote="quote"
+                                _Mirror="repost"
+                                other="post"
+                            />
+                        </strong>
+                    </Trans>
+                ) : undefined;
+
+                const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
+                    <CollapsedContent authorMuted isQuote={false} />
+                ) : (
+                    <Link className="mt-1" href={getPostUrl(notification.post)}>
+                        <NotificationPostBody post={notification.post} />
+                    </Link>
+                );
+
+                const actions =
+                    !notification.post || isProfileMuted(notification.post.author) ? null : (
+                        <PostActions post={notification.post} disablePadding />
+                    );
+
+                const moreAction = !notification.post ? null : (
                     <MoreAction
                         source={notification.post.source}
                         author={notification.post.author}
                         post={notification.post}
                     />
                 );
-            case NotificationType.Follow:
-                if (notification.followers.length > 1) return null;
-                const follower = first(notification.followers);
-                if (!follower) return null;
-                return <MoreAction source={notification.source} author={follower} />;
-            case NotificationType.Mirror:
+
+                const clickUrl = notification.post ? getPostUrl(notification.post) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
+            case NotificationType.Mirror: {
+                // It's allow to mirror multiple times.
                 const mirrors = uniqBy(notification.mirrors, toProfileId);
-                if (mirrors.length > 1) return null;
-                const reporter = first(mirrors);
-                if (!reporter) return null;
-                return <MoreAction source={notification.source} author={reporter} />;
-            case NotificationType.Reaction:
-                if (notification.reactors.length > 1) return null;
-                const reactor = first(notification.reactors);
-                if (!reactor) return null;
-                return <MoreAction source={notification.source} author={reactor} />;
+                const profiles = mirrors;
+
+                const title =
+                    mirrors.length && notification.post?.type ? (
+                        <Trans>
+                            <NotificationProfiles profiles={mirrors} />{' '}
+                            <Select
+                                value={notification.source}
+                                _Lens="reposted your"
+                                _Farcaster="recasted your"
+                                _Bsky="reposted your"
+                                other="reposted your"
+                            />{' '}
+                            <strong>
+                                <Select
+                                    value={notification.post.type}
+                                    _Post="post"
+                                    _Comment="comment"
+                                    _Quote="quote"
+                                    _Mirror="repost"
+                                    other="post"
+                                />
+                            </strong>
+                        </Trans>
+                    ) : undefined;
+
+                const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
+                    <CollapsedContent authorMuted isQuote={false} />
+                ) : (
+                    <Quote className="bg-bg" post={notification.post} />
+                );
+
+                const actions = null;
+
+                const reporter = mirrors.length > 1 ? undefined : first(mirrors);
+                const moreAction = reporter ? <MoreAction source={notification.source} author={reporter} /> : null;
+
+                const clickUrl = notification.post ? getPostUrl(notification.post) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
+            case NotificationType.Act: {
+                const profiles = notification.actions;
+
+                const firstActed = first(notification.actions);
+                const title =
+                    firstActed && notification.post.type ? (
+                        <Trans>
+                            <NotificationProfiles profiles={notification.actions} /> <span>collected your </span>
+                            <strong>
+                                <Select
+                                    value={notification.post.type}
+                                    _Post="post"
+                                    _Comment="comment"
+                                    _Quote="quote"
+                                    _Mirror="repost"
+                                    other="post"
+                                />
+                            </strong>
+                        </Trans>
+                    ) : undefined;
+
+                const content = !notification.post ? undefined : isProfileMuted(notification.post.author) ? (
+                    <CollapsedContent authorMuted isQuote={false} />
+                ) : (
+                    <Quote className="bg-bg" post={notification.post} />
+                );
+
+                const actions = null;
+
+                const moreAction = !notification.post ? null : (
+                    <MoreAction
+                        source={notification.post.source}
+                        author={notification.post.author}
+                        post={notification.post}
+                    />
+                );
+
+                const clickUrl = notification.post ? getPostUrl(notification.post) : undefined;
+
+                return { profiles, title, content, actions, moreAction, clickUrl };
+            }
             default:
                 safeUnreachable(type);
-                return null;
+                return {
+                    profiles: undefined,
+                    title: null,
+                    content: null,
+                    actions: null,
+                    moreAction: null,
+                    clickUrl: undefined,
+                };
         }
-    }, [notification]);
+    }, [notification, router]);
+
+    const { profiles, title, content, actions, moreAction, clickUrl } = notificationView;
 
     const handleNotificationClick = useCallback(
         (event: React.MouseEvent) => {
@@ -328,41 +348,9 @@ export const NotificationItem = memo<NotificationItemProps>(function Notificatio
                 return;
             }
 
-            const type = notification.type;
-            switch (type) {
-                case NotificationType.Follow:
-                    if (notification.followers.length !== 1) return;
-                    const firstFollower = first(notification.followers);
-                    if (!firstFollower) return;
-                    router.push(getProfileUrl(firstFollower));
-                    break;
-                case NotificationType.Comment:
-                    if (!notification.comment) return;
-                    router.push(getPostUrl(notification.comment));
-                    break;
-                case NotificationType.Reaction:
-                    if (!notification.post) return;
-                    router.push(getPostUrl(notification.post));
-                    break;
-                case NotificationType.Quote:
-                    if (!notification.quote) return;
-                    router.push(getPostUrl(notification.quote));
-                    break;
-                case NotificationType.Mirror:
-                    if (!notification.post) return;
-                    router.push(getPostUrl(notification.post));
-                    break;
-                case NotificationType.Mention:
-                case NotificationType.Act:
-                    if (!notification.post) return;
-                    router.push(getPostUrl(notification.post));
-                    break;
-                default:
-                    safeUnreachable(type);
-                    break;
-            }
+            if (clickUrl) router.push(clickUrl);
         },
-        [notification, router],
+        [clickUrl, router],
     );
 
     if (!profiles) return;
