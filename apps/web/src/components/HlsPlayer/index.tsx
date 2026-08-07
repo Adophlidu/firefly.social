@@ -14,7 +14,6 @@ interface HlsPlayerProps {
     src: string;
     autoPlay?: boolean;
     enableViewportAutoPlay?: boolean;
-    onStateChange?: (state: any) => void;
     /** Called when the stream fails terminally (after automatic retries are exhausted). */
     onFatalError?: () => void;
     /** Reload the master playlist when the stream relay serves a stale `endN.ts` VOD fallback. */
@@ -33,12 +32,6 @@ const LIVE_RECOVERY_WINDOW_MS = 120_000;
 const LIVE_RETRY_BASE_MS = 2000;
 const LIVE_RETRY_MAX_MS = 15_000;
 const MAX_STALE_END_RELOADS = 5;
-
-interface QualityLevel {
-    id: number;
-    height: number;
-    bitrate: number;
-}
 
 function formatTime(seconds: number) {
     if (isNaN(seconds)) return '00:00';
@@ -84,12 +77,8 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [isBuffering, setIsBuffering] = useState(false);
-    const [levels, setLevels] = useState<QualityLevel[]>([]);
-    const [currentLevel, setCurrentLevel] = useState<number>(-1); // -1 is Auto
-    const [showSettings, setShowSettings] = useState(false);
     const [showControls, setShowControls] = useState(false);
     const [hasInteracted, setHasInteracted] = useState(false);
-    const [isHls, setIsHls] = useState(false);
     const controlsTimeoutRef = useRef<number | null>(null);
 
     const initPlayer = useCallback(() => {
@@ -103,7 +92,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
         setLoading(true);
         setError(null);
-        setLevels([]);
         setProgress(0);
         setDuration(0);
         networkRetriesRef.current = 0;
@@ -113,7 +101,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         wasLiveRef.current = false;
 
         const isM3U8 = src.toLowerCase().includes('.m3u8');
-        setIsHls(isM3U8);
 
         if (isM3U8 && Hls.isSupported()) {
             const hls = new Hls({
@@ -161,12 +148,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 setLoading(false);
                 networkRetriesRef.current = 0;
                 wasLiveRef.current = data.levels.some((level: any) => level.details?.live);
-                const availableLevels = data.levels.map((l: any, index: number) => ({
-                    id: index,
-                    height: l.height,
-                    bitrate: l.bitrate,
-                }));
-                setLevels(availableLevels);
 
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
@@ -182,12 +163,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
             hls.on(Hls.Events.LEVEL_SWITCHING, () => {
                 setIsBuffering(true);
-            });
-
-            hls.on(Hls.Events.LEVEL_SWITCHED, (_event: any, data: any) => {
-                setCurrentLevel(hls.autoLevelEnabled ? -1 : data.level);
-                // We don't necessarily set isBuffering(false) here because
-                // the new level fragments might still be loading/buffering
             });
 
             hls.on(Hls.Events.LEVEL_LOADED, (_event: any, data: any) => {
@@ -413,15 +388,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
         }
     };
 
-    const changeQuality = (id: number) => {
-        if (hlsRef.current) {
-            setIsBuffering(true);
-            hlsRef.current.currentLevel = id;
-            setCurrentLevel(id);
-            setShowSettings(false);
-        }
-    };
-
     const handleMouseMove = () => {
         setShowControls(true);
         if (controlsTimeoutRef.current) window.clearTimeout(controlsTimeoutRef.current);
@@ -607,59 +573,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             </div>
 
                             <div className="flex items-center gap-2">
-                                {/* {isHls ? (
-                                    <div className="relative">
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setShowSettings(!showSettings);
-                                            }}
-                                            className={`p-1 text-white transition-all hover:text-blue-400 ${showSettings ? 'rotate-90 text-blue-400' : ''}`}
-                                        >
-                                            <svg className="size-6" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
-                                            </svg>
-                                        </button>
-
-                                        {showSettings ? (
-                                            <div className="animate-in fade-in slide-in-from-bottom-2 absolute bottom-12 right-0 min-w-[160px] rounded-xl border border-white/10 bg-slate-900/95 py-2 shadow-2xl backdrop-blur-xl">
-                                                <div className="mb-1 border-b border-white/5 px-4 py-2">
-                                                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                                                        <Trans>Quality</Trans>
-                                                    </p>
-                                                </div>
-                                                <button
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        changeQuality(-1);
-                                                    }}
-                                                    className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm transition-colors hover:bg-white/10 ${currentLevel === -1 ? 'font-bold text-blue-400' : 'text-white'}`}
-                                                >
-                                                    <Trans>Auto</Trans>
-                                                    {currentLevel === -1 && (
-                                                        <div className="size-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
-                                                    )}
-                                                </button>
-                                                {levels.map((level) => (
-                                                    <button
-                                                        key={level.id}
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            changeQuality(level.id);
-                                                        }}
-                                                        className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm transition-colors hover:bg-white/10 ${currentLevel === level.id ? 'font-bold text-blue-400' : 'text-white'}`}
-                                                    >
-                                                        {level.height}p
-                                                        {currentLevel === level.id && (
-                                                            <div className="size-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)]" />
-                                                        )}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        ) : null}
-                                    </div>
-                                ) : null} */}
-
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation();
