@@ -3,6 +3,7 @@ import { SearchType } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
 import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import type { Channel, Provider } from '#/providers/types/SocialMedia.js';
@@ -37,22 +38,15 @@ const METHODS_BE_OVERRIDDEN = ['blockChannel', 'unblockChannel'] as const;
 
 export function SetQueryDataForBlockChannel(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => async (channelId: string) => {
+                const result = await method?.call(target.prototype, channelId);
+                if (!result) return false;
 
-            Object.defineProperty(target.prototype, key, {
-                value: async (channelId: string) => {
-                    const m = method as (channelId: string) => Promise<boolean>;
-                    const result = await m?.call(target.prototype, channelId);
-                    if (!result) return false;
-
-                    setBlockStatus(source, channelId, key === 'blockChannel');
-                    return result;
-                },
+                setBlockStatus(source, channelId, key === 'blockChannel');
+                return result;
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
         return target;
     };
 }

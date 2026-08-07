@@ -2,6 +2,7 @@ import { Source } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { patchActivitiesQuery } from '#/helpers/patchActivitiesQuery.js';
 import { patchNotificationQueryDataOnPost } from '#/helpers/patchNotificationQueryData.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
@@ -103,14 +104,12 @@ const METHODS_BE_OVERRIDDEN = ['bookmark', 'unbookmark'] as const;
 
 export function SetQueryDataForBookmarkPost(source: Source) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (postId: string, ...args: unknown[]) => {
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[typeof key]>;
+                return async (postId: string, ...args: unknown[]) => {
                     const status = key === 'bookmark';
                     toggleBookmark(source, postId, status);
-                    const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[K]>;
                     try {
                         const result = await m.call(target.prototype, postId, ...args);
                         queryClient.invalidateQueries({ queryKey: ['posts', source, 'bookmark'] });
@@ -121,11 +120,9 @@ export function SetQueryDataForBookmarkPost(source: Source) {
                         toggleBookmark(source, postId, !status);
                         throw error;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

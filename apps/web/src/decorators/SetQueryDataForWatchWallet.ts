@@ -4,6 +4,7 @@ import { type Draft, produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
 import type { PageData } from '#/decorators/types.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { patchActivitiesQuery } from '#/helpers/patchActivitiesQuery.js';
 import { patchTransactionsQuery } from '#/helpers/patchTransactionsQuery.js';
 import type { FireflyWallet } from '#/providers/firefly/Wallet.js';
@@ -54,12 +55,10 @@ const METHODS_BE_OVERRIDDEN = ['watchWallet', 'unwatchWallet'] as const;
 
 export function SetQueryDataForWatchWallet() {
     return function decorator<T extends ClassType<FireflyWallet>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as FireflyWallet[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (address: string) => {
-                    const m = method as (address: string) => ReturnType<FireflyWallet[K]>;
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (address: string) => ReturnType<FireflyWallet[typeof key]>;
+                return async (address: string) => {
                     const status = key === 'watchWallet';
                     try {
                         toggleWatch(address, status);
@@ -69,11 +68,9 @@ export function SetQueryDataForWatchWallet() {
                         toggleWatch(address, !status);
                         throw error;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

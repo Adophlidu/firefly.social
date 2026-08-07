@@ -1,5 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { patchNotificationQueryDataOnPost } from '#/helpers/patchNotificationQueryData.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import type { Post, Provider } from '#/providers/types/SocialMedia.js';
@@ -32,26 +33,22 @@ const METHODS_BE_OVERRIDDEN = ['upvotePost', 'unvotePost'] as const;
 
 export function SetQueryDataForLikePost(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (postId: string, ...args: unknown[]) => {
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[typeof key]>;
+                return async (postId: string, ...args: unknown[]) => {
                     const status = key === 'upvotePost';
                     try {
                         toggleLike(source, postId, status);
-                        const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[K]>;
                         return await m.call(target.prototype, postId, ...args);
                     } catch (error) {
                         // rolling back
                         toggleLike(source, postId, !status);
                         throw error;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

@@ -2,6 +2,7 @@ import { runInSafeAsync } from '@dimensiondev/utils';
 import { isServer } from '@tanstack/react-query';
 
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
@@ -22,12 +23,14 @@ export function WithMutedProfilesQuery() {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
         if (isServer) return target;
 
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-            if (!method) return;
-            Object.defineProperty(target.prototype, key, {
-                value: async (...args: Parameters<Provider[K]>) => {
-                    const m = method as unknown as (...args: Parameters<Provider[K]>) => ReturnType<Provider[K]>;
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            if (!target.prototype[key]) continue;
+
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as unknown as (
+                    ...args: Parameters<Provider[typeof key]>
+                ) => ReturnType<Provider[typeof key]>;
+                return async (...args: Parameters<Provider[typeof key]>) => {
                     const pageable = await m.apply(target, args);
                     const identifiers: FireflyIdentity[] = pageable.data.map((x) => ({
                         source: x.source,
@@ -38,11 +41,9 @@ export function WithMutedProfilesQuery() {
                         runInSafeAsync(() => queryMutedProfiles(identifiers));
                     }
                     return pageable;
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

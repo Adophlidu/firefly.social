@@ -1,5 +1,6 @@
 import type { Source } from '@dimensiondev/enums';
 
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import type { Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
@@ -17,13 +18,11 @@ const METHODS_BE_OVERRIDDEN = ['actPost'] as const;
 
 export function SetQueryDataForActPost(source: Source) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (postId: string, ...args: unknown[]) => {
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[typeof key]>;
+                return async (postId: string, ...args: unknown[]) => {
                     toggleAct(source, postId, true);
-                    const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[K]>;
                     try {
                         const result = await m.call(target.prototype, postId, ...args);
 
@@ -33,11 +32,9 @@ export function SetQueryDataForActPost(source: Source) {
                         toggleAct(source, postId, false);
                         throw error;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

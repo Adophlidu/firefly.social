@@ -1,3 +1,4 @@
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import type { Post, Provider } from '#/providers/types/SocialMedia.js';
 import { useTwitterRetweetStore } from '#/store/useTwitterRetweetStore.js';
@@ -12,11 +13,12 @@ const METHODS_BE_OVERRIDDEN = [
 
 export function UndoRepostStatusToTwitterPosts() {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-            Object.defineProperty(target.prototype, key, {
-                value: async (...args: Parameters<Provider[K]>) => {
-                    const m = method as unknown as (...args: Parameters<Provider[K]>) => ReturnType<Provider[K]>;
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as unknown as (
+                    ...args: Parameters<Provider[typeof key]>
+                ) => ReturnType<Provider[typeof key]>;
+                return async (...args: Parameters<Provider[typeof key]>) => {
                     const result = await m.call(target.prototype, ...args);
 
                     const session = twitterSessionHolder.session;
@@ -40,11 +42,9 @@ export function UndoRepostStatusToTwitterPosts() {
                     }
 
                     return result;
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

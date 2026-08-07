@@ -6,6 +6,7 @@ import { type Draft, produce } from 'immer';
 import { first, uniqBy } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { toProfileId } from '#/helpers/isSameProfile.js';
 import { patchNotificationQueryDataOnAuthor } from '#/helpers/patchNotificationQueryData.js';
 import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
@@ -162,12 +163,10 @@ const METHODS_BE_OVERRIDDEN = ['blockProfile', 'unblockProfile'] as const;
 
 export function SetQueryDataForBlockProfile(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (profileId: string) => {
-                    const m = method as (profileId: string) => Promise<boolean>;
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (profileId: string) => Promise<boolean>;
+                return async (profileId: string) => {
                     const status = key === 'blockProfile';
                     try {
                         const result = await m?.call(target.prototype, profileId);
@@ -183,11 +182,9 @@ export function SetQueryDataForBlockProfile(source: SocialSource) {
                         setBlockStatus(source, profileId, !status);
                         throw err;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
         return target;
     };
 }

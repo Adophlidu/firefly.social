@@ -4,6 +4,7 @@ import { type Draft, produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
 import type { PageData } from '#/decorators/types.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { patchNotificationQueryDataOnAuthor } from '#/helpers/patchNotificationQueryData.js';
 import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
@@ -129,27 +130,23 @@ const METHODS_BE_OVERRIDDEN = ['follow', 'unfollow'] as const;
 
 export function SetQueryDataForFollowProfile(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (profileId: string) => {
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (profileId: string) => Promise<boolean>;
+                return async (profileId: string) => {
                     const status = key === 'follow';
                     setFollowStatus(source, profileId, status);
 
                     try {
-                        const m = method as (profileId: string) => Promise<boolean>;
                         return await m?.call(target.prototype, profileId);
                     } catch (error) {
                         // rolling back
                         setFollowStatus(source, profileId, !status);
                         throw error;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
         return target;
     };
 }

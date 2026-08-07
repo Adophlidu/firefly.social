@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import type { Post, Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
@@ -20,19 +21,17 @@ function commentPost(source: SocialSource, postId: string) {
 
 export function SetQueryDataForCommentPost(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        const method = target.prototype.commentPost as Provider['commentPost'];
-
-        Object.defineProperty(target.prototype, 'commentPost', {
-            value: async (postId: string, post: Post, ...args: unknown[]) => {
+        overrideProviderMethod(target, 'commentPost', (method) => {
+            const m = method as (postId: string, post: Post, ...args: unknown[]) => Promise<{ postId: string }>;
+            return async (postId: string, post: Post, ...args: unknown[]) => {
                 const computedPostId = postId || post.commentOn?.postId || '';
 
-                const m = method as (postId: string, post: Post, ...args: unknown[]) => Promise<{ postId: string }>;
                 const result = await m?.call(target.prototype, computedPostId, post, ...args);
 
                 if (computedPostId) commentPost(source, computedPostId);
 
                 return result;
-            },
+            };
         });
 
         return target;

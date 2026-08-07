@@ -4,6 +4,7 @@ import { safeUnreachable } from '@dimensiondev/utils';
 import { produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import type { Channel, Provider } from '#/providers/types/SocialMedia.js';
 import type { ClassType } from '#/types/utility.js';
 
@@ -50,22 +51,18 @@ function setJoinStatus(source: SocialSource, channel: Channel, status: boolean) 
 
 export function SetQueryDataForJoinChannel(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (channel: Channel) => {
-                    const m = method as (channel: Channel) => Promise<boolean>;
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (channel: Channel) => Promise<boolean>;
+                return async (channel: Channel) => {
                     const result = await m?.call(target.prototype, channel);
                     if (!result) return false;
 
                     setJoinStatus(source, channel, key === 'joinChannel');
                     return result;
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
         return target;
     };
 }

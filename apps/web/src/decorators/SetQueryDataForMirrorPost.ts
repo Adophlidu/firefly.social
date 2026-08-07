@@ -1,5 +1,6 @@
 import { PostType, type SocialSource, Source } from '@dimensiondev/enums';
 
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { patchNotificationQueryDataOnPost } from '#/helpers/patchNotificationQueryData.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
 import { updateQueryForPosts } from '#/helpers/updateQueryForPosts.js';
@@ -56,18 +57,16 @@ function toggleMirror(source: SocialSource, postId: string, status: boolean, key
 
 export function SetQueryDataForMirrorPost(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as Provider[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (postId: string, ...args: unknown[]) => {
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (
+                    postId: string,
+                    ...args: unknown[]
+                ) => ReturnType<Exclude<Provider[typeof key], undefined>>;
+                return async (postId: string, ...args: unknown[]) => {
                     const status = key === 'mirrorPost';
                     const id = crypto.randomUUID();
                     try {
-                        const m = method as (
-                            postId: string,
-                            ...args: unknown[]
-                        ) => ReturnType<Exclude<Provider[K], undefined>>;
                         toggleMirror(source, postId, status, id);
                         const result = await m.call(target.prototype, postId, ...args);
 
@@ -78,11 +77,9 @@ export function SetQueryDataForMirrorPost(source: SocialSource) {
                         toggleMirror(source, postId, !status, id);
                         throw error;
                     }
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };

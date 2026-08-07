@@ -5,6 +5,7 @@ import { compact } from 'lodash-es';
 
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
 import { queryClient } from '#/configs/queryClient.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { prefetchPostLinks } from '#/helpers/prefetchPostLinks.js';
 import type { Post, Provider } from '#/providers/types/SocialMedia.js';
@@ -22,12 +23,10 @@ const METHODS_BE_OVERRIDDEN = [
 ] as const;
 
 export function SetQueryDataForPosts<T extends ClassType<Provider>>(target: T): T {
-    function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-        const method = target.prototype[key] as Provider[K];
-
-        Object.defineProperty(target.prototype, key, {
-            value: async (...args: Parameters<Provider[K]>) => {
-                const m = method as (...args: Parameters<Provider[K]>) => Promise<Pageable<Post, PageIndicator>>;
+    for (const key of METHODS_BE_OVERRIDDEN) {
+        overrideProviderMethod(target, key, (method) => {
+            const m = method as (...args: Parameters<Provider[typeof key]>) => Promise<Pageable<Post, PageIndicator>>;
+            return async (...args: Parameters<Provider[typeof key]>) => {
                 const result = await m.apply(target.prototype, args);
 
                 // Warm the client cache only. On the server the global QueryCache is a module
@@ -74,11 +73,9 @@ export function SetQueryDataForPosts<T extends ClassType<Provider>>(target: T): 
                 }
 
                 return result;
-            },
+            };
         });
     }
-
-    METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
     return target;
 }

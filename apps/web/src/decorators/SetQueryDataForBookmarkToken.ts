@@ -3,6 +3,7 @@ import { produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
 import type { PageData } from '#/decorators/types.js';
+import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
 import { resolveTokenBookmarkId } from '#/helpers/resolveTokenBookmarkId.js';
 import type { FireflyBookmark } from '#/providers/firefly/Bookmark.js';
 import type { BookmarkTokenOptions } from '#/providers/types/Bookmark.js';
@@ -62,12 +63,10 @@ function toggleBookmark(id: string, status: boolean) {
 
 export function SetQueryDataForBookmarkToken() {
     return function decorator<T extends ClassType<FireflyBookmark>>(target: T): T {
-        function overrideMethod<K extends (typeof METHODS_BE_OVERRIDDEN)[number]>(key: K) {
-            const method = target.prototype[key] as FireflyBookmark[K];
-
-            Object.defineProperty(target.prototype, key, {
-                value: async (options: BookmarkTokenOptions) => {
-                    const m = method as (options: BookmarkTokenOptions) => ReturnType<FireflyBookmark[K]>;
+        for (const key of METHODS_BE_OVERRIDDEN) {
+            overrideProviderMethod(target, key, (method) => {
+                const m = method as (options: BookmarkTokenOptions) => ReturnType<FireflyBookmark[typeof key]>;
+                return async (options: BookmarkTokenOptions) => {
                     const status = key === 'bookmarkToken';
 
                     const result = await m.call(target.prototype, options);
@@ -77,11 +76,9 @@ export function SetQueryDataForBookmarkToken() {
                     }
 
                     return result;
-                },
+                };
             });
         }
-
-        METHODS_BE_OVERRIDDEN.forEach(overrideMethod);
 
         return target;
     };
