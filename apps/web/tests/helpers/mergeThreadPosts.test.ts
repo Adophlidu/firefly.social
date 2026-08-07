@@ -1,9 +1,8 @@
-import type { SocialSource } from '@dimensiondev/enums';
-import { PostType, Source } from '@dimensiondev/enums';
+import { PostType, type SocialSource, Source } from '@dimensiondev/enums';
 import { describe, expect, test } from 'vitest';
 
 import { mergeThreadPosts } from '#/helpers/mergeThreadPosts.js';
-import { ProfileStatus, type Post, type Profile } from '#/providers/types/SocialMedia.js';
+import { type Post, type Profile, ProfileStatus } from '#/providers/types/SocialMedia.js';
 
 function author(id: string, source: SocialSource): Profile {
     return {

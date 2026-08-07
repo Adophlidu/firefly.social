@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { HTMLProps } from 'react';
 
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
