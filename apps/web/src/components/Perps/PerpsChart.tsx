@@ -28,6 +28,7 @@ import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSub
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
+import { useLocale } from '#/hooks/useLocale.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useMounted } from '#/hooks/useMounted.js';
 
@@ -98,6 +99,7 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
     const mounted = useMounted();
     const isDarkMode = useIsDarkMode();
     const isMobile = useIsMedium('max');
+    const locale = useLocale();
     const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createHyperliquidDataFeed(client), [client]);
     const theme = isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;
@@ -220,6 +222,7 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
                     datafeed={datafeed}
                     symbol={coin}
                     interval="15m"
+                    locale={locale}
                     theme={theme}
                     toolbar={isMobile ? MobileToolbarConfig : DesktopToolbarConfig}
                     drawingsToolbar={isMobile ? false : DrawingsToolbarConfig}

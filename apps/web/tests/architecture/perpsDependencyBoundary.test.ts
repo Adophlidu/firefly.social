@@ -20,8 +20,8 @@ describe('Perpetuals dependency boundary', () => {
             dependencies: Record<string, string>;
         };
 
-        expect(packageJson.dependencies['@dimensiondev/kline-core']).toMatch(/^\^?1\.1\./); // ASSERTION (frozen)
-        expect(packageJson.dependencies['@dimensiondev/kline-hyperliquid']).toMatch(/^\^?1\.1\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/kline-core']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
+        expect(packageJson.dependencies['@dimensiondev/kline-hyperliquid']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
         expect(packageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
         expect(packageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
         expect(packageJson.dependencies['@dimensiondev/rn-ui']).toBeUndefined(); // ASSERTION (frozen)
