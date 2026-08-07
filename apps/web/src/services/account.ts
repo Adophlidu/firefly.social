@@ -14,6 +14,7 @@ import { openAndWaitForCloseConfirmFireflyModal } from '#/controllers/openConfir
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
+import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
 import { getAllProfiles } from '#/helpers/getAllProfiles.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
@@ -101,6 +102,13 @@ interface AutoCreateLensAccountOptions {
 export async function autoCreateLensAccount(options: AutoCreateLensAccountOptions) {
     const payload = fireflySessionHolder.session?.payload;
     if (!payload?.isNew || !payload.uid) return;
+
+    // The backend selects the user's Privy EVM wallet to deploy the Lens account.
+    // On the signup route FireflyWallet (the only other place that creates it) is
+    // unmounted, so nothing has created that wallet yet — ensure it here first, or
+    // lens_account/create fails with "No evm wallet" (FW-8052).
+    const privyEvmAddress = (await ensureCreatedFireflyWallet('eth'))?.address;
+    if (!privyEvmAddress) throw new Error('Failed to ensure Firefly wallet');
 
     const response = await createLensAccount({
         name: options.displayName ?? `ff-${payload.uid}`,
