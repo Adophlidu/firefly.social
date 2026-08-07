@@ -20,11 +20,7 @@ export class LoggerNative {
     }
 
     error(message: string, error?: Error | unknown, ...args: unknown[]): void {
-        if (error instanceof Error) {
-            console.error(`[ERROR] ${message}`, error, ...args);
-        } else {
-            console.error(`[ERROR] ${message}`, error, ...args);
-        }
+        console.error(`[ERROR] ${message}`, error, ...args);
     }
 }
 
