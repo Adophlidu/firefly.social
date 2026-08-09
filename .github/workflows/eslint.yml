@@ -9,8 +9,8 @@ on:
     workflow_dispatch:
 
 concurrency:
-    group: eslint
-    cancel-in-progress: false
+    group: eslint-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
     eslint:
@@ -32,6 +32,15 @@ jobs:
 
             - name: Setup Github Actions
               run: .github/scripts/setup.sh
+
+            - name: Cache ESLint
+              uses: actions/cache@v4
+              with:
+                  path: .eslintcache
+                  key: eslint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs', 'eslint.shared.mjs', 'rules/**') }}-${{ github.ref }}
+                  restore-keys: |
+                      eslint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs', 'eslint.shared.mjs', 'rules/**') }}-
+                      eslint-${{ runner.os }}-
 
             - name: Run ESLint
               run: NODE_OPTIONS=--max_old_space_size=8192 npx eslint . --quiet --cache --cache-location .eslintcache
