@@ -610,6 +610,9 @@ importers:
       '@dimensiondev/types':
         specifier: workspace:^
         version: link:../../packages/types
+      '@dimensiondev/ui':
+        specifier: workspace:^
+        version: link:../../packages/ui
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
@@ -1271,6 +1274,25 @@ importers:
       tsdown:
         specifier: ^0.21.10
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.20.0)
+
+  packages/ui:
+    dependencies:
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../utils
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: npm:@typescript/typescript6@^6.0.0
+        version: '@typescript/typescript6@6.0.2'
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: ^19.2.4
+        version: 19.2.4(@types/react@19.2.18)
 
   packages/utils:
     dependencies:

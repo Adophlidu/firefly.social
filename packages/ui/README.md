@@ -1,0 +1,11 @@
+# @dimensiondev/ui
+
+Live, importable UI components shared between `apps/web` and `apps/ui`. Internal workspace package only — `private: true`, never published to the GitHub Packages registry.
+
+- Each component is its own file in `src/`, imported as `@dimensiondev/ui/ComponentName` (no barrel export).
+- Presentational only — no hooks into auth state, backend calls, routing, or Firefly-specific data models. Any component that needs that kind of coupling stays in `apps/web` instead.
+- Sits in its own layer tier between Layer 1 and Layer 2 of the workspace package hierarchy (may import Layer 0 + Layer 1 packages such as `@dimensiondev/hooks` and `@dimensiondev/assets`; only `apps/web` and `apps/ui` may import it back). See `docs/adr/0005-ui-package-layer-tier.md`.
+- No owned translated copy — text is always taken via props/children, since this package has no Lingui setup of its own.
+- `apps/wallet` never depends on this package — its UI comes exclusively through the Tamagui-based `@dimensiondev/rn-ui`.
+
+Background: `docs/adr/0004-shared-ui-component-package.md`.

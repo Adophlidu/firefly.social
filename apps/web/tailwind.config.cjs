@@ -7,7 +7,7 @@ module.exports = {
         './src/hooks/**/*.{js,ts,jsx,tsx,mdx}',
         './src/app/**/*.{js,ts,jsx,tsx,mdx}',
         './src/modals/**/*.{js,ts,jsx,tsx,mdx}',
-        './node_modules/tailwind-datepicker-react/dist/**/*.js',
+        '../../packages/ui/src/**/*.{js,ts,jsx,tsx}',
     ],
     safelist: ['!bg-warn', 'link-overlay'],
     theme: {

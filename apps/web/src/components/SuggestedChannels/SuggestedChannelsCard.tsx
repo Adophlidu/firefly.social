@@ -1,10 +1,10 @@
 'use client';
 
 import { ExploreType } from '@dimensiondev/enums';
+import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 
-import { AsideTitle } from '#/components/AsideTitle.js';
 import { Avatar } from '#/components/Avatar.js';
 import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
 import { Link } from '#/components/Link.js';

@@ -1,0 +1,37 @@
+{
+    "name": "@dimensiondev/ui",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "version": "0.0.1",
+    "description": "Shared, live UI components for Firefly's Next.js apps (apps/web, apps/ui) — internal only, never published. See docs/adr/0004-shared-ui-component-package.md and docs/adr/0005-ui-package-layer-tier.md.",
+    "type": "module",
+    "private": true,
+    "exports": {
+        "./*": {
+            "types": "./src/*.tsx",
+            "import": "./src/*.tsx"
+        }
+    },
+    "files": [
+        "src"
+    ],
+    "scripts": {
+        "lint": "eslint .",
+        "lint:fix": "eslint --fix .",
+        "typecheck": "tsc --noEmit"
+    },
+    "author": "Firefly Team",
+    "license": "MIT",
+    "dependencies": {
+        "@dimensiondev/utils": "workspace:^"
+    },
+    "devDependencies": {
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.4"
+    },
+    "peerDependencies": {
+        "react": ">=19.0.0",
+        "typescript": "*"
+    }
+}

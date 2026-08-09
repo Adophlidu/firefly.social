@@ -46,6 +46,7 @@
         "@dimensiondev/perps-react": "^1.2.2",
         "@dimensiondev/short-link": "workspace:^",
         "@dimensiondev/types": "workspace:^",
+        "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@dimensiondev/web3": "workspace:^",
         "@dimensiondev/workers-client": "workspace:*",

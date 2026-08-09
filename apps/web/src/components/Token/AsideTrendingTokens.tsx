@@ -1,10 +1,10 @@
 'use client';
 
+import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { AsideTitle } from '#/components/AsideTitle.js';
 import { AsideTokensSkeleton } from '#/components/Token/AsideTokensSkeleton.js';
 import { TokenTrendingListItem } from '#/components/TokenTrendingListItem.js';
 import { Link } from '#/esm/Link.js';

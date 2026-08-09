@@ -21,12 +21,16 @@ Layer 1 (Layer 0 only):
   @dimensiondev/native-bridge
   @dimensiondev/iframe-bridge
 
-Layer 2 (Layer 0 + 1):
-  apps/web
-  apps/wallet
+Layer 1.5 (Layer 0 + 1 only; only apps/* may depend on it):
+  @dimensiondev/ui — see docs/adr/0005-ui-package-layer-tier.md
+
+Layer 2 (Layer 0 + 1 [+ 1.5 for web/ui]):
+  apps/web    — may import @dimensiondev/ui
+  apps/ui     — may import @dimensiondev/ui
+  apps/wallet — never imports @dimensiondev/ui (Tamagui/@dimensiondev/rn-ui only, see CLAUDE.md)
 ```
 
-**Rule**: Layer 1 packages must NOT import sibling Layer 1 packages.
+**Rule**: Layer 1 packages must NOT import sibling Layer 1 packages. `@dimensiondev/ui` is the one exception to "must not import sibling/lower packages outside its own layer" — it may import both Layer 0 and Layer 1 packages, but nothing in Layer 0 or Layer 1 may import it back.
 
 ```ts
 // ❌ VIOLATION: @dimensiondev/hooks importing @dimensiondev/web3
