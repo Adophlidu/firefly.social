@@ -1,5 +1,6 @@
 'use client';
 
+import { Code } from '@dimensiondev/ui/Code';
 import { compact } from 'lodash-es';
 import {
     Children,
@@ -15,7 +16,6 @@ import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markd
 import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 
-import { Code } from '#/components/Code.js';
 import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
 import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
 import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';

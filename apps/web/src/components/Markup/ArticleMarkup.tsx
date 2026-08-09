@@ -1,6 +1,7 @@
 'use client';
 
 import { AttachmentType, Source } from '@dimensiondev/enums';
+import { Code } from '@dimensiondev/ui/Code';
 import { classNames } from '@dimensiondev/utils';
 import { memo, useRef } from 'react';
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
@@ -8,7 +9,6 @@ import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 import stripMarkdown from 'strip-markdown';
 
-import { Code } from '#/components/Code.js';
 import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { ImageAsset, type ImageAssetProps } from '#/components/Posts/ImageAsset.js';

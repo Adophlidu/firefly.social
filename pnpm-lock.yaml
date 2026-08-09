@@ -146,6 +146,9 @@ importers:
 
   apps/ui:
     dependencies:
+      '@dimensiondev/ui':
+        specifier: workspace:^
+        version: link:../../packages/ui
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils

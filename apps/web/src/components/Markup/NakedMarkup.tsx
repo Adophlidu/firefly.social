@@ -1,5 +1,6 @@
 'use client';
 
+import { Code } from '@dimensiondev/ui/Code';
 import { compact } from 'lodash-es';
 import { type DetailedHTMLProps, memo, type OlHTMLAttributes, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -7,7 +8,6 @@ import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 import stripMarkdown from 'strip-markdown';
 
-import { Code } from '#/components/Code.js';
 import type { MarkupProps } from '#/components/Markup/Markup.js';
 import { MarkupLink } from '#/components/Markup/MarkupLink/index.js';
 import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';

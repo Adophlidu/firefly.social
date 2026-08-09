@@ -1,12 +1,12 @@
 'use client';
 
+import { Code } from '@dimensiondev/ui/Code';
 import { memo } from 'react';
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 import stripMarkdown from 'strip-markdown';
 
-import { Code } from '#/components/Code.js';
 import { ExternalLink } from '#/components/Markup/MarkupLink/ExternalLink.js';
 import { DisableItalicPlugin } from '#/components/Markup/plugins/DisableItalicPlugin.js';
 import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';

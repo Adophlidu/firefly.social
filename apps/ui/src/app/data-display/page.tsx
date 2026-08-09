@@ -1,3 +1,5 @@
+import { Code } from '@dimensiondev/ui/Code';
+
 import { PageHeading } from '#/components/catalog/PageHeading.js';
 import { VerifyIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
@@ -8,7 +10,7 @@ export default function DataDisplayPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Data Display"
-                description="Static style reference only — no live pricing or formatting logic wired up. Classes and icons are copied from TokenValue.tsx, Code.tsx, ProfileVerifyBadge/index.tsx, and DefiUnitedBadge/index.tsx."
+                description="Code renders the real @dimensiondev/ui component. The rest is a static style reference only — no live pricing or formatting logic wired up. Classes and icons are copied from TokenValue.tsx, ProfileVerifyBadge/index.tsx, and DefiUnitedBadge/index.tsx."
             />
 
             <Section
@@ -24,8 +26,8 @@ export default function DataDisplayPage() {
                 </div>
             </Section>
 
-            <Section title="Code" description="rounded-lg bg-gray-300 dark:bg-gray-700 px-[5px] py-[2px] text-sm.">
-                <code className="rounded-lg bg-gray-300 px-[5px] py-[2px] text-sm dark:bg-gray-700">0x1a2b...9f3d</code>
+            <Section title="Code" description="Live @dimensiondev/ui/Code component.">
+                <Code>0x1a2b...9f3d</Code>
             </Section>
 
             <Section

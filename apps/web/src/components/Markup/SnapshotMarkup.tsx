@@ -1,11 +1,11 @@
 import { SNAPSHOT_IPFS_GATEWAY_URL } from '@dimensiondev/constants/static';
+import { Code } from '@dimensiondev/ui/Code';
 import { classNames } from '@dimensiondev/utils';
 import { type ComponentType, memo } from 'react';
 import ReactMarkdown, { type Options } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import linkifyRegex from 'remark-linkify-regex';
 
-import { Code } from '#/components/Code.js';
 import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
 import { ImageAsset } from '#/components/Posts/ImageAsset.js';
 import { BIO_TWITTER_PROFILE_REGEX, MENTION_REGEX, SYMBOL_REGEX, URL_REGEX } from '#/constants/regexp.js';
