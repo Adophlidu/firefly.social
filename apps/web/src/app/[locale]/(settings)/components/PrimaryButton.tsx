@@ -3,6 +3,7 @@
 import StarFilledIcon from '@dimensiondev/assets/star-filled.svg';
 import StarOutlineIcon from '@dimensiondev/assets/star-outline.svg';
 import type { ConnectionPlatform } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import {
     formatAddressEthereum,
@@ -16,7 +17,6 @@ import type { ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';

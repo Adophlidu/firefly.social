@@ -1,7 +1,7 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useCallback, useState } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Modal } from '#/components/Modal.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { dynamic } from '#/esm/dynamic.js';

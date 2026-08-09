@@ -2,11 +2,11 @@
 
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { memo, useEffect, useState } from 'react';
 import urlcat from 'urlcat';
 
 import { CloseButton } from '#/components/IconButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 

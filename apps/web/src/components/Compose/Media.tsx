@@ -9,6 +9,7 @@ import {
     SUPPORTED_VIDEO_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { FileMimeType, MediaSource } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -18,7 +19,6 @@ import { useAsyncFn } from 'react-use';
 
 import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
 import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import {
     getCurrentPostGifLimits,
     getCurrentPostImageLimits,

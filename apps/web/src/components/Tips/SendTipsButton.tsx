@@ -1,6 +1,7 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { isZero, ZERO } from '@dimensiondev/web3/numbers';
 import { isSameAddress, isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
@@ -12,7 +13,6 @@ import { memo, useCallback, useContext } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { EstimatedCost } from '#/components/Tips/EstimatedCost.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { CloseTipsOnSuccessContext, TipsSuccessContext } from '#/components/Tips/views/RootView.js';

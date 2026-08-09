@@ -5,13 +5,13 @@ import MirrorLargeIcon from '@dimensiondev/assets/mirror-large.svg';
 import QuoteDownIcon from '@dimensiondev/assets/quote-down.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { MenuButton } from '#/components/Actions/MenuButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { Tooltip } from '#/components/Tooltip.js';

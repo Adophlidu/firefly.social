@@ -5,6 +5,7 @@ import InfoIcon from '@dimensiondev/assets/info.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { ALLOWED_COVER_MIMES } from '@dimensiondev/constants/computed';
 import { NetworkType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { multipliedBy, rightShift } from '@dimensiondev/web3/numbers';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
@@ -15,7 +16,6 @@ import { memo, useCallback, useContext, useMemo, useRef } from 'react';
 import { useAsync, useAsyncFn } from 'react-use';
 
 import { ActionButton } from '#/components/ActionButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { useCreateRedPacketCallback } from '#/components/RedPacket/hooks/useCreateRedPacketCallback.js';
 import { RedPacketEnvelope } from '#/components/RedPacket/RedPacketEnvelope.js';
 import { Tab, Tabs } from '#/components/Tabs/index.js';

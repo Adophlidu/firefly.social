@@ -3,6 +3,7 @@
 import SendIcon from '@dimensiondev/assets/send.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { ConnectorNotConnectedError } from '@wagmi/core';
@@ -13,7 +14,6 @@ import { useAsyncFn } from 'react-use';
 import { ClickableButton } from '#/components/ClickableButton.js';
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { InteractiveTippy } from '#/components/InteractiveTippy.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';

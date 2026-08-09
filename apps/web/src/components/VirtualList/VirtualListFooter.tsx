@@ -1,7 +1,7 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { memo, type ReactNode, useEffect } from 'react';
 import { useInView } from 'react-cool-inview';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { VirtualListFooterBottomText } from '#/components/VirtualList/VirtualListFooterBottomText.js';
 import { useVirtualListScrollable } from '#/hooks/useVirtualListScrollable.js';
 

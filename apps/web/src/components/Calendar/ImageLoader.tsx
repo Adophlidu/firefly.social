@@ -1,7 +1,7 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { useState } from 'react';
 
 import { Image } from '#/components/Image.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 
 interface ImageLoaderProps {

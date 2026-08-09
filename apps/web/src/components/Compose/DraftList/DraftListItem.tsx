@@ -3,6 +3,7 @@
 import CloudIcon from '@dimensiondev/assets/cloud.svg';
 import Trash from '@dimensiondev/assets/trash2.svg';
 import { DraftPostType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, runInSafeAsync } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -15,7 +16,6 @@ import { useAsyncFn } from 'react-use';
 import { ClickableArea } from '#/components/ClickableArea.js';
 import { IconButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { queryClient } from '#/configs/queryClient.js';

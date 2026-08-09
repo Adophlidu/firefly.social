@@ -17,12 +17,12 @@ import {
     usePerpsClient,
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
 import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';

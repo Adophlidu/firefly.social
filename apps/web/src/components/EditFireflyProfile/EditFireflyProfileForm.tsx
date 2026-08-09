@@ -2,6 +2,7 @@
 
 import EditIcon from '@dimensiondev/assets/edit.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
@@ -15,7 +16,6 @@ import type { EditFireflyProfileFromValues } from '#/components/EditFireflyProfi
 import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
 import { ErrorMessage } from '#/components/Form/ErrorMessage.js';
 import { FormInput } from '#/components/Form/FormInput.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { FIREFLY_DISPLAY_NAME_REGEXP } from '#/constants/regexp.js';
 import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

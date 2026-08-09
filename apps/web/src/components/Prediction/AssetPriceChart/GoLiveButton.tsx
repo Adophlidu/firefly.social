@@ -1,11 +1,11 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';

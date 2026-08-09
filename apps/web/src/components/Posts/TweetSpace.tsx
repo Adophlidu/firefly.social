@@ -4,6 +4,7 @@ import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import EmptyStatusIcon from '@dimensiondev/assets/empty-status.svg';
 import MicrophoneIcon from '@dimensiondev/assets/microphone.svg';
 import { Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { resolveValue, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -13,7 +14,6 @@ import { type FunctionComponent, memo, type ReactNode, type SVGAttributes } from
 import { Avatar } from '#/components/Avatar.js';
 import { ClickableArea } from '#/components/ClickableArea.js';
 import { Link } from '#/components/Link.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

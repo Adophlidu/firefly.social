@@ -1280,6 +1280,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@dimensiondev/assets':
+        specifier: workspace:^
+        version: link:../assets
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils

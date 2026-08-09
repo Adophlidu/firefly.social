@@ -1,9 +1,9 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useLocation, useRouter, useRouterState } from '@tanstack/react-router';
 
 import { BackButton, CloseButton } from '#/components/IconButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { closeWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';
 

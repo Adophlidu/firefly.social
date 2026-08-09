@@ -3,12 +3,12 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { MAX_RECOMMEND_PROFILE_SIZE } from '@dimensiondev/constants/static';
 import { SearchType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { SearchableProfileItem } from '#/components/Search/SearchableProfileItem.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { toFireflyPlatformId } from '#/helpers/isSameProfile.js';

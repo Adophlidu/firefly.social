@@ -1,4 +1,4 @@
-import { LoadingIcon } from '#/components/LoadingIcon.js';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 
 interface Props {
     description?: React.ReactNode;

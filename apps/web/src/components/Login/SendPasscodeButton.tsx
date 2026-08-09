@@ -1,12 +1,12 @@
 'use client';
 
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useInterval } from 'usehooks-ts';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { OTPExceededMaximumLimit } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';
 import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';

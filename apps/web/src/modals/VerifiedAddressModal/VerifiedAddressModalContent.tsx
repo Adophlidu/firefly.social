@@ -3,6 +3,7 @@
 import EvmIcon from '@dimensiondev/assets/evm.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { ClickOrigin, NetworkType, Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { isSameAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -12,7 +13,6 @@ import { forwardRef } from 'react';
 import { getAccount, getConnections } from 'wagmi/actions';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { WalletNotConnectedError } from '#/constants/error.js';

@@ -2,7 +2,7 @@ import Loading from '@dimensiondev/assets/loading.svg';
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, memo } from 'react';
 
-interface LoadingIconProps extends HTMLProps<SVGElement> {
+export interface LoadingIconProps extends HTMLProps<SVGElement> {
     size?: number;
     animate?: boolean;
 }

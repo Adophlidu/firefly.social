@@ -1,9 +1,9 @@
 import { SUPPORTED_VIDEO_SOURCES } from '@dimensiondev/constants/computed';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 import { type HTMLProps, useEffect, useRef, useState } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { getCurrentPostImageLimits, getCurrentPostVideoLimits } from '#/helpers/getCurrentPostImageLimits.js';
 import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isMediaFileType.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';

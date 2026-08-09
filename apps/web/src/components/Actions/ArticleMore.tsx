@@ -2,6 +2,7 @@
 
 import MoreIcon from '@dimensiondev/assets/more.svg';
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -11,7 +12,6 @@ import { memo } from 'react';
 import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
 import { ReportArticleButton } from '#/components/Actions/ReportArticleButton.js';
 import { WatchWalletButton } from '#/components/Actions/WatchWalletButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { Tips } from '#/components/Tips/index.js';

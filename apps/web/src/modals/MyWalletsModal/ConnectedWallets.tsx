@@ -2,6 +2,7 @@ import AddSmallIcon from '@dimensiondev/assets/add-small.svg';
 import FireflyIcon from '@dimensiondev/assets/firefly.round.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { isSameAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -11,7 +12,6 @@ import { useAsyncFn } from 'react-use';
 import { useConnection, useConnections } from 'wagmi';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { appkit } from '#/configs/appkit.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { closeWalletConnectModal, openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';

@@ -3,10 +3,10 @@
 import SendIcon from '@dimensiondev/assets/send.svg';
 import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import ShareIcon from '@dimensiondev/assets/share-solid.svg';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { Popover } from '#/components/Popover.js';

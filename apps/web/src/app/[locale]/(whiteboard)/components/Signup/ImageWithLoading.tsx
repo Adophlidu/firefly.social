@@ -1,11 +1,11 @@
 'use client';
 
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import type { ImageProps } from 'next/image.js';
 import { memo, useState } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Image } from '#/esm/Image.js';
 
 interface ImageWithLoadingProps extends ImageProps {

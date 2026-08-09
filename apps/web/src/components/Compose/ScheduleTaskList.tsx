@@ -4,6 +4,7 @@ import Close from '@dimensiondev/assets/close.svg';
 import Info from '@dimensiondev/assets/info.svg';
 import Trash from '@dimensiondev/assets/trash2.svg';
 import { ScheduleTaskStatus, ScrollListKey } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -14,7 +15,6 @@ import { memo, useCallback } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';

@@ -24,6 +24,7 @@
     "author": "Firefly Team",
     "license": "MIT",
     "dependencies": {
+        "@dimensiondev/assets": "workspace:^",
         "@dimensiondev/utils": "workspace:^"
     },
     "devDependencies": {

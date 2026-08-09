@@ -19,7 +19,7 @@ vi.mock('#/components/DirectMessages/useDebouncedDmSearch.js', () => ({
 vi.mock('#/components/Modal.js', () => ({
     Modal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
 }));
-vi.mock('#/components/LoadingIcon.js', () => ({ LoadingIcon: () => null }));
+vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/components/ModalTitle.js', () => ({ ModalTitle: () => null }));
 vi.mock('#/components/Popover.js', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
 vi.mock('#/components/VirtualList/VirtualList.js', () => ({

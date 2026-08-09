@@ -3,6 +3,7 @@
 import CollectFillIcon from '@dimensiondev/assets/collect-fill.svg';
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { ArticlePlatform, MintStatus } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
@@ -16,7 +17,6 @@ import { sendTransaction } from 'wagmi/actions';
 import { MintParamsPanel } from '#/components/Article/MintParamsPanel.js';
 import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';

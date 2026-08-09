@@ -6,6 +6,7 @@ import GoogleIcon from '@dimensiondev/assets/google-small.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, runInSafeAsync } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -14,7 +15,6 @@ import { type FunctionComponent, type SVGAttributes, useMemo } from 'react';
 
 import { ThirdPartConnectButton } from '#/app/[locale]/(settings)/components/ThirdPartConnectButton.js';
 import { ThirdPartDisconnectButton } from '#/app/[locale]/(settings)/components/ThirdPartDisconnectButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { formatAccountFromConnections } from '#/helpers/formatAccountFromConnections.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';

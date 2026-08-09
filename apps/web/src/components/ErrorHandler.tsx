@@ -1,11 +1,11 @@
 'use client';
 
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AuthenticationError, classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { FetchError } from '#/constants/error.js';
 import { Image } from '#/esm/Image.js';
 import { getErrorMessageFromFetchError } from '#/helpers/getErrorMessageFromFetchError.js';

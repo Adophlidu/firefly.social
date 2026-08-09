@@ -2,6 +2,7 @@
 
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import { Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
@@ -9,7 +10,6 @@ import { useAsyncFn } from 'react-use';
 import type { Address } from 'viem';
 
 import { MenuButton } from '#/components/Actions/MenuButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { setBlockStatus } from '#/decorators/SetQueryDataForBlockProfile.js';

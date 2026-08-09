@@ -1,9 +1,9 @@
 import { useSizeStyle } from '@dimensiondev/hooks';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, memo } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { Link } from '#/esm/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';

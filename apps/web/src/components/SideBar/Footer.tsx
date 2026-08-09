@@ -2,12 +2,12 @@
 
 import DoubleUser from '@dimensiondev/assets/double-user.svg';
 import { SignupStep } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
 import { AccountConnectButton } from '#/components/AccountConnectButton.js';
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { WalletConnectButton } from '#/components/WalletConnectButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';

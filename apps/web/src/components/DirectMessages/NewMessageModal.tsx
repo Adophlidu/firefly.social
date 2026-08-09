@@ -1,6 +1,7 @@
 'use client';
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -8,7 +9,6 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
 import type { DirectMessageContact } from '#/components/DirectMessages/types.js';
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Modal } from '#/components/Modal.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { Popover } from '#/components/Popover.js';

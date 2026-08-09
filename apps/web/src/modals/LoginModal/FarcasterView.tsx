@@ -1,9 +1,9 @@
 import { FarcasterSignType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';

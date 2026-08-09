@@ -3,6 +3,7 @@
 import { FARCASTER_REPLY_COUNTDOWN } from '@dimensiondev/constants/static';
 import { AsyncStatus, FarcasterSignType, FarcasterSignType as SignType, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import {
     AbortError,
     classNames,
@@ -20,7 +21,6 @@ import { useCountdown } from 'usehooks-ts';
 import { UserRejectedRequestError } from 'viem';
 
 import { ClickableButton } from '#/components/ClickableButton.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';
 import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';

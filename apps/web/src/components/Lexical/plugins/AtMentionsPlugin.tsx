@@ -1,6 +1,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import type { AutoLinkNode } from '@lexical/link';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext.js';
@@ -18,7 +19,6 @@ import { useDebounceValue, useOnClickOutside } from 'usehooks-ts';
 
 import { Avatar } from '#/components/Avatar.js';
 import { $createMentionNode, MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { getSafeMentionQueryText } from '#/helpers/getMentionOriginalText.js';

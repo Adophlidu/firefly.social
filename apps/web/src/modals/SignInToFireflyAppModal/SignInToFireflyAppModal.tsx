@@ -2,6 +2,7 @@
 
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, delay } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import QRCode from 'react-qr-code';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { Modal } from '#/components/Modal.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { Link } from '#/esm/Link.js';

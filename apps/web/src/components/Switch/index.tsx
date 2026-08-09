@@ -1,8 +1,7 @@
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Switch as HeadlessSwitch, type SwitchProps } from '@headlessui/react';
 import { memo } from 'react';
-
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 
 interface Props extends Omit<SwitchProps, 'className'> {
     loading?: boolean;

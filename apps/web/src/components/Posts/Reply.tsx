@@ -3,13 +3,13 @@
 import AnonymousAvatar from '@dimensiondev/assets/anonymous-avatar.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ENABLED_REPLY_SOURCES } from '@dimensiondev/constants/computed';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 
 import { Editor } from '#/components/Compose/Editor.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { ExcludeReplyUserListModal } from '#/components/Posts/ExcludeReplyUserList.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';

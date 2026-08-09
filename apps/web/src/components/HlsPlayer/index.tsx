@@ -1,11 +1,11 @@
 'use client';
 
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import Hls from 'hls.js';
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { dispatchCustomEvent, listenCustomEvent } from '#/helpers/dispatchCustomEvents.js';
 import { isStaleStreamEndSegmentUrl } from '#/helpers/prediction/isStaleStreamEndPlaylist.js';
 import { logger } from '#/libs/Logger.js';

@@ -2,13 +2,13 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SearchType, TokenPlatformType } from '@dimensiondev/enums';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { sortBy, uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
