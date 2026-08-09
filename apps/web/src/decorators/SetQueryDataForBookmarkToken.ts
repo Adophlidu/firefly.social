@@ -2,8 +2,8 @@ import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
-import type { PageData } from '#/decorators/types.js';
 import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
+import type { PageData } from '#/decorators/types.js';
 import { resolveTokenBookmarkId } from '#/helpers/resolveTokenBookmarkId.js';
 import type { FireflyBookmark } from '#/providers/firefly/Bookmark.js';
 import type { BookmarkTokenOptions } from '#/providers/types/Bookmark.js';

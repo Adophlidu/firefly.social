@@ -3,8 +3,8 @@ import { SearchType } from '@dimensiondev/enums';
 import { type Draft, produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';
-import type { PageData } from '#/decorators/types.js';
 import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
+import type { PageData } from '#/decorators/types.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { patchNotificationQueryDataOnAuthor } from '#/helpers/patchNotificationQueryData.js';
 import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
