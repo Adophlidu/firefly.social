@@ -5,6 +5,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import UserIcon from '@dimensiondev/assets/user.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { PopoverPanel, Transition } from '@headlessui/react';
@@ -12,7 +13,6 @@ import { Trans } from '@lingui/react/macro';
 import { Fragment, type HTMLProps, useState } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';
-import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';

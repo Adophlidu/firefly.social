@@ -1,5 +1,6 @@
 'use client';
 
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
@@ -9,7 +10,6 @@ import type { ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { toggleSwitchNotificationConfig } from '#/app/[locale]/(settings)/settings/notification-settings/toggleSwitchNotificationConfig.js';
-import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
 import { Switch } from '#/components/Switch/index.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

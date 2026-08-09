@@ -5,12 +5,12 @@ import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import { ANONYMOUS_HANDLE_BY_SOURCE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { RestrictionType } from '@dimensiondev/enums';
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';

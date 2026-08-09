@@ -1,7 +1,8 @@
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { CheckCircleIcon, ExclamationCircleIcon, XCircleIcon } from '@heroicons/react/24/solid';
 
 import { PageHeading } from '#/components/catalog/PageHeading.js';
-import { GhostIcon, LoadingIcon, RadioDisableNoIcon, RadioYesIcon } from '#/components/catalog/real-icons.js';
+import { GhostIcon, LoadingIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -10,7 +11,7 @@ export default function FeedbackPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Feedback"
-                description="Static style reference only — no timers, dismissal, or fetching wired up. Classes and icons are copied from Loading.tsx, LoadingIcon.tsx, Snackbar.tsx, NoResultsFallback.tsx, and CircleCheckboxIcon.tsx."
+                description="Circle Checkbox renders the real @dimensiondev/ui component. The rest is a static style reference only — no timers, dismissal, or fetching wired up. Classes and icons are copied from Loading.tsx, LoadingIcon.tsx, Snackbar.tsx, and NoResultsFallback.tsx."
             />
 
             <Section
@@ -64,15 +65,12 @@ export default function FeedbackPage() {
                 </div>
             </Section>
 
-            <Section
-                title="Circle Checkbox"
-                description="radio.yes.svg (text-highlight) / radio.disable-no.svg (text-secondaryLine)."
-            >
+            <Section title="Circle Checkbox" description="Live @dimensiondev/ui/CircleCheckboxIcon component.">
                 <Swatch label="checked">
-                    <RadioYesIcon className="size-5 text-highlight" />
+                    <CircleCheckboxIcon size={20} checked />
                 </Swatch>
                 <Swatch label="unchecked">
-                    <RadioDisableNoIcon className="size-5 text-secondaryLine" />
+                    <CircleCheckboxIcon size={20} checked={false} />
                 </Swatch>
             </Section>
         </main>

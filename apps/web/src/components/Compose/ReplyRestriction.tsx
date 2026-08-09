@@ -1,8 +1,8 @@
 import type { RestrictionType } from '@dimensiondev/enums';
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 
-import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
 import { ReplyRestrictionText } from '#/components/Compose/ReplyRestrictionText.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';

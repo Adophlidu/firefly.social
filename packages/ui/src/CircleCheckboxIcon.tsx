@@ -3,12 +3,12 @@ import RadioYesIcon from '@dimensiondev/assets/radio.yes.svg';
 import { classNames } from '@dimensiondev/utils';
 import type { SVGProps } from 'react';
 
-interface Props extends SVGProps<SVGAElement> {
+export interface CircleCheckboxIconProps extends SVGProps<SVGAElement> {
     size?: number;
     checked: boolean;
 }
 
-export function CircleCheckboxIcon({ size = 20, checked, className, ...props }: Props) {
+export function CircleCheckboxIcon({ size = 20, checked, className, ...props }: CircleCheckboxIconProps) {
     if (checked)
         return (
             <RadioYesIcon width={size} height={size} {...props} className={classNames('text-highlight', className)} />

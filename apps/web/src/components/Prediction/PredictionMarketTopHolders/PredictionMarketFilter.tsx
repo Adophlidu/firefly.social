@@ -1,5 +1,6 @@
 'use client';
 
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
@@ -7,7 +8,6 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo } from 'react';
 
-import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
 import { capturePolymarketEventTopHolderChangeMarketClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';

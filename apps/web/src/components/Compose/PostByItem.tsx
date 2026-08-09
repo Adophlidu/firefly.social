@@ -4,6 +4,7 @@ import InfoIcon from '@dimensiondev/assets/info.svg';
 import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { RestrictionType, Source } from '@dimensiondev/enums';
+import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, delay } from '@dimensiondev/utils';
@@ -13,7 +14,6 @@ import { useCallback } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { Avatar } from '#/components/Avatar.js';
-import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { SessionExpiredError } from '#/constants/error.js';
