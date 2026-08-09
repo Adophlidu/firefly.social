@@ -2,13 +2,13 @@
 
 import UserIcon from '@dimensiondev/assets/user.svg';
 import { Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { Avatar } from '#/components/Avatar.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Modal } from '#/components/Modal.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

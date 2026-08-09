@@ -1,12 +1,12 @@
 'use client';
 
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 
 enum State {

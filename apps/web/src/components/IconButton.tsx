@@ -5,11 +5,11 @@ import CloseCircleIcon from '@dimensiondev/assets/close-circle.svg';
 import DraftIconIcon from '@dimensiondev/assets/draft.svg';
 import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import UndoIcon from '@dimensiondev/assets/undo.svg';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { Tooltip } from '#/components/Tooltip.js';
 
 interface IconButtonProps extends ClickableButtonProps {

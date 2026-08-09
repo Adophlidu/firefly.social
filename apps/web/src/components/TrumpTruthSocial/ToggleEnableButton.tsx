@@ -2,13 +2,13 @@
 
 import SmallCloseIcon from '@dimensiondev/assets/small-close.svg';
 import { ExploreSwitchType } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useLayoutEffect, useRef } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useHover } from 'usehooks-ts';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { Link } from '#/esm/Link.js';

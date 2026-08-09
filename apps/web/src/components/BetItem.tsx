@@ -3,6 +3,7 @@
 import TimeIcon from '@dimensiondev/assets/time.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -10,7 +11,6 @@ import { capitalize, first } from 'lodash-es';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Link } from '#/components/Link.js';
 import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';

@@ -3,6 +3,7 @@ import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import SwitchIcon from '@dimensiondev/assets/switch.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -16,7 +17,6 @@ import type { FunctionComponent, SVGAttributes } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Image } from '#/components/Image.js';
 import { appkit } from '#/configs/appkit.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';

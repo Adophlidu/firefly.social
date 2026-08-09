@@ -1,11 +1,11 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { abbreviateOutcomeLabel, formatLine } from '#/helpers/prediction/sportScoreUtils.js';

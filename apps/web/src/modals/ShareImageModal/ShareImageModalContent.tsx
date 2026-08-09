@@ -2,6 +2,7 @@ import CheckIcon from '@dimensiondev/assets/check.svg';
 import CopyLinearIcon from '@dimensiondev/assets/copy-linear.svg';
 import Download2Icon from '@dimensiondev/assets/download2.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { delay } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -9,7 +10,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { CloseButton } from '#/components/IconButton.js';
 import { copyImageToClipboard, supportsImageClipboard } from '#/helpers/copyImageToClipboard.js';
 import { downloadImage } from '#/helpers/downloadImage.js';

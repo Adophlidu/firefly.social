@@ -1,6 +1,7 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { anySignal, classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -8,7 +9,6 @@ import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Loading } from '#/components/Loading.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { Link } from '#/esm/Link.js';

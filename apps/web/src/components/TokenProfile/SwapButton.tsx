@@ -2,6 +2,7 @@
 
 import SwapIcon from '@dimensiondev/assets/swap.svg';
 import { SwapAccessPath } from '@dimensiondev/enums';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useAsyncFn } from 'react-use';
@@ -9,7 +10,6 @@ import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';
 import { useConnection } from 'wagmi';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { walletConnectIcon, walletConnectId, WalletId } from '#/constants/reown.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

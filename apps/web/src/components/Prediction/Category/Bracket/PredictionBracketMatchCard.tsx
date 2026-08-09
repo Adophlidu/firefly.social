@@ -1,11 +1,11 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type ReactNode, useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Link } from '#/components/Link.js';
 import { getReadableTextColor } from '#/helpers/getReadableTextColor.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';

@@ -1,10 +1,10 @@
 import type { NODE_ENV } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { omit } from 'lodash-es';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ErrorReportSnackbar, type ErrorReportSnackbarProps } from '#/components/ErrorReportSnackbar.js';
 import type { OptionsObject, SnackbarKey, SnackbarMessage } from '#/components/Snackbar.js';
 import { WarnSnackbar } from '#/components/WarnSnackbar.js';

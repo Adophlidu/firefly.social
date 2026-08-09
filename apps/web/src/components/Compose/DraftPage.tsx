@@ -1,12 +1,12 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
 import { memo, Suspense, useState } from 'react';
 import { useMount } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { DraftList } from '#/components/Compose/DraftList/index.js';
 import { ScheduleTaskList } from '#/components/Compose/ScheduleTaskList.js';
 import { Loading } from '#/components/Loading.js';

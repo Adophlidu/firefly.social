@@ -1,8 +1,8 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { CloseButton } from '#/components/IconButton.js';
 import { Modal } from '#/components/Modal.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';

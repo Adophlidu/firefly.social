@@ -2,6 +2,7 @@
 
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { PasswordWorkflow } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { ContentCard } from '#/app/[locale]/(settings)/settings/privacy-and-security/pages/ContentCard.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Switch } from '#/components/Switch/index.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';

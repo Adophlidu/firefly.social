@@ -2,13 +2,13 @@
 
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';

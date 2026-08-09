@@ -1,3 +1,4 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import type { Connector } from '@reown/appkit';
 import {
@@ -10,7 +11,6 @@ import { useEffect, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Image } from '#/components/Image.js';
 import { walletConnectId } from '#/constants/reown.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

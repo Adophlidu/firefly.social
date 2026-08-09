@@ -1,3 +1,4 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import type { SessionClient } from '@lens-protocol/client';
 import { addAccountManager } from '@lens-protocol/client/actions';
@@ -6,7 +7,6 @@ import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';

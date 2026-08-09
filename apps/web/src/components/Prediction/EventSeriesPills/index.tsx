@@ -2,11 +2,11 @@
 
 import ArrowLineDown from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, use, useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { CurrentSeriesPills } from '#/components/Prediction/EventSeriesPills/CurrentSeriesPills.js';
 import { PastSeriesDropdown } from '#/components/Prediction/EventSeriesPills/PastSeriesDropdown.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';

@@ -1,8 +1,8 @@
 'use client';
 
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { openAppSchemes } from '#/helpers/openAppSchemes.js';
 import { DeviceType, type Schemes } from '#/types/device.js';
 

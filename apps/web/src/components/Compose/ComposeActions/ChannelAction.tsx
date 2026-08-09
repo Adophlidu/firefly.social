@@ -1,9 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ChannelSearchPanel } from '#/components/Compose/ChannelSearchPanel.js';
 import { Popover as PopoverModal } from '#/components/Popover.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

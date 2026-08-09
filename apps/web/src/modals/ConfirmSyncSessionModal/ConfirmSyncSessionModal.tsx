@@ -1,8 +1,8 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ProfileInList } from '#/components/Login/ProfileInList.js';
 import { Modal } from '#/components/Modal.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';

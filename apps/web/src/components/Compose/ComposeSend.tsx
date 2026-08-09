@@ -3,6 +3,7 @@
 import SendIcon from '@dimensiondev/assets/send.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import { compact, values } from 'lodash-es';
 import { type HTMLProps, useMemo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { queryClient } from '#/configs/queryClient.js';

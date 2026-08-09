@@ -1,8 +1,8 @@
 import ChartIcon from '@dimensiondev/assets/chart.svg';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { memo, use } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { CryptoIconButton } from '#/components/Prediction/PredictionSeries/CryptoIconButton.js';
 import { PredictionChartType } from '#/constants/bets.js';

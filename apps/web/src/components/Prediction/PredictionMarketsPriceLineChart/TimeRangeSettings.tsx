@@ -1,11 +1,11 @@
 'use client';
 
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { capturePolymarketEventChartChange } from '#/providers/telemetry/capturePolymarketEvent.js';
 
 interface TimeRangeSettingsProps {

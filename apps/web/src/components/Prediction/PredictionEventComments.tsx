@@ -2,12 +2,12 @@
 
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { createIndicator } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useContext, useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { OrbCommentCell } from '#/components/Posts/OrbCommentCell.js';
 import { OrbReplies } from '#/components/Posts/OrbReplies.js';

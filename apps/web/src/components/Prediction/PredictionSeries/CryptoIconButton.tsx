@@ -5,10 +5,10 @@ import EthIcon from '@dimensiondev/assets/tokens/eth.svg';
 import HypeIcon from '@dimensiondev/assets/tokens/hype.svg';
 import SolIcon from '@dimensiondev/assets/tokens/sol.svg';
 import XrpIcon from '@dimensiondev/assets/tokens/xrp.svg';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, unreachable } from '@dimensiondev/utils';
 import type { HTMLProps } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { PredictionCrypto } from '#/constants/bets.js';
 import { resolveCryptoColor } from '#/providers/prediction/resolveCryptoColor.js';
 

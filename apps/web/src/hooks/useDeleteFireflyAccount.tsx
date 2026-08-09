@@ -1,12 +1,12 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useCountdown } from 'usehooks-ts';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { closeConfirmModal, openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { useRouter } from '#/esm/navigation.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

@@ -1,11 +1,11 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { SessionExpiredError } from '#/constants/error.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';

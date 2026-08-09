@@ -1,9 +1,9 @@
 import { ACCOUNT_CONFLICT_SOLUTION_URL, ACCOUNT_CONFLICT_SOLUTION_ZH_URL } from '@dimensiondev/constants/static';
 import { Locale } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ProfileInList } from '#/components/Login/ProfileInList.js';
 import { closeConfirmFireflyModal } from '#/controllers/openConfirmFireflyModal.js';
 import { closeConfirmModal, openConfirmModal } from '#/controllers/openConfirmModal.js';

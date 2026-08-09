@@ -4,6 +4,7 @@ import LightningIcon from '@dimensiondev/assets/lightning-sharp.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { Source, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
@@ -14,7 +15,6 @@ import { useAsyncFn } from 'react-use';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';

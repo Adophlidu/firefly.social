@@ -1,7 +1,7 @@
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { Image } from '#/components/Image.js';
 import { resolveAppKitNetworkName } from '#/helpers/resolveAppKitNetworkName.js';
 import { WalletConnectContext } from '#/hooks/useWalletConnectContext.js';

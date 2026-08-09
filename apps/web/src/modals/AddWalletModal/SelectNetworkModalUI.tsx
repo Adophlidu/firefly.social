@@ -1,13 +1,13 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { getChainIcon, solana } from '@dimensiondev/web3/chains';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Image } from '#/components/Image.js';
 import { useVerifyAndBindWallet } from '#/hooks/useVerifyAndBindWallet.js';
 import type { BindWalletResponse, FireflyWalletConnection } from '#/providers/types/Firefly.js';

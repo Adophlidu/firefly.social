@@ -1,9 +1,9 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 
 import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ProfileAvatar, type ProfileAvatarProps } from '#/components/ProfileAvatar.js';
 import { ProfileName } from '#/components/ProfileName.js';
 import { Link } from '#/esm/Link.js';

@@ -1,11 +1,11 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type CSSProperties, memo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { FootballLoading } from '#/components/FootballLoading.js';
 import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { getReadableTextColor } from '#/helpers/getReadableTextColor.js';

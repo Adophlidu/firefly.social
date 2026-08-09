@@ -6,6 +6,7 @@ import GlobalIcon from '@dimensiondev/assets/global.svg';
 import LockIcon from '@dimensiondev/assets/lock.svg';
 import SecurityIcon from '@dimensiondev/assets/shield-security.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, classNames, ForbiddenError, parseUrl } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -16,7 +17,6 @@ import { useForm } from 'react-hook-form';
 import { useAsyncFn } from 'react-use';
 import type { z } from 'zod';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ClearButton } from '#/components/IconButton.js';
 import { createLoginBskyFormResolver, type loginBskySchema } from '#/components/Login/createFormResolver.js';
 import { formatBskyLoginIdentifier } from '#/components/Login/formatBskyLoginIdentifier.js';

@@ -1,11 +1,11 @@
 'use client';
 
 import { useDetectOverflow } from '@dimensiondev/hooks';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { PostMarkup } from '#/components/Markup/PostMarkup.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

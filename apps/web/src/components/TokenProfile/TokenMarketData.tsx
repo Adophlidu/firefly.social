@@ -7,6 +7,7 @@ import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
@@ -20,7 +21,6 @@ import { mainnet } from 'viem/chains';
 
 import { ShareAction } from '#/components/Actions/ShareAction.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Link } from '#/components/Link.js';
 import { PriceChart } from '#/components/PriceChart/index.js';

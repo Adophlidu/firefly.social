@@ -1,8 +1,8 @@
 'use client';
 
 import ComeBackIcon from '@dimensiondev/assets/comeback.svg';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
 export function ComeBackButton() {

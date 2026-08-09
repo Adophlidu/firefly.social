@@ -2,11 +2,11 @@
 
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import InfoIcon from '@dimensiondev/assets/info.svg';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import type { ErrorReportSnackbarProps } from '#/components/ErrorReportSnackbar.js';
 import { useSnackbar } from '#/components/Snackbar.js';
 import { useCopyText } from '#/hooks/useCopyText.js';

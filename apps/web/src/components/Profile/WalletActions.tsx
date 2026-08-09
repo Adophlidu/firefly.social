@@ -2,12 +2,12 @@
 
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { HackedButton } from '#/components/Profile/HackedButton.js';
 import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';

@@ -1,11 +1,11 @@
 'use client';
 
 import { type LoginFallbackSource, type ProfileSource, Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, createLookupTableResolver } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { Image } from '#/esm/Image.js';

@@ -1,13 +1,13 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Loading } from '#/components/Loading.js';
 import { OrderBookHeader } from '#/components/Prediction/PredictionMarketOrderBook/OrderBookHeader.js';
 import { OrderBookUI } from '#/components/Prediction/PredictionMarketOrderBook/OrderBookUI.js';

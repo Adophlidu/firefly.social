@@ -7,6 +7,7 @@ import { SORTED_LOGIN_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES_IN_URL } from '
 import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch, useRouter } from '@tanstack/react-router';
@@ -15,7 +16,6 @@ import { useMemo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';

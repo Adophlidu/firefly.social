@@ -2,6 +2,7 @@
 
 import EditIcon from '@dimensiondev/assets/edit.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import { rootRouteId, useRouteContext, useRouter } from '@tanstack/react-router'
 import { compact, first } from 'lodash-es';
 import { useFormContext } from 'react-hook-form';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Path } from '#/components/EditFireflyProfile/EditFireflyProfileRouter.js';
 import type { EditFireflyProfileFromValues } from '#/components/EditFireflyProfile/EditFireflyProfileRouteRoot.js';
 import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';

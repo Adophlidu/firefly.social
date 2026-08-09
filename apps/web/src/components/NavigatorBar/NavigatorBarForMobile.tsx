@@ -4,11 +4,11 @@ import FireflyIcon from '@dimensiondev/assets/firefly.svg';
 import MagnifierIcon from '@dimensiondev/assets/magnifier.svg';
 import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { HomeTabs } from '#/components/HomeTab/index.js';
 import { BackButton } from '#/components/IconButton.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';

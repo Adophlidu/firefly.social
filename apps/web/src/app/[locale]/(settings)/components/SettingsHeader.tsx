@@ -2,9 +2,9 @@
 
 import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { usePathname } from '#/esm/navigation.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 

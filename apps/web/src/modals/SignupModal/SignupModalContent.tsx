@@ -2,6 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import { memo, useCallback } from 'react';
 import { FormProvider, useForm, useFormContext } from 'react-hook-form';
 
 import { refreshPagesCache } from '#/actions/refreshPageCaches.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { FetchError } from '#/constants/error.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';

@@ -3,6 +3,7 @@
 import EmailIcon from '@dimensiondev/assets/email2.svg';
 import LockIcon from '@dimensiondev/assets/lock.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -10,7 +11,6 @@ import { Trans } from '@lingui/react/macro';
 import { useRef, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ClearButton } from '#/components/IconButton.js';
 import { SendPasscodeButton } from '#/components/Login/SendPasscodeButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';

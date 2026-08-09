@@ -1,13 +1,13 @@
 'use client';
 
 import type { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { ComponentType } from 'react';
 import { memo, useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Loading } from '#/components/Loading.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { dynamic } from '#/esm/dynamic.js';

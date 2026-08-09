@@ -1,9 +1,8 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import type { HTMLProps, ReactNode } from 'react';
-
-import { ClickableButton } from '#/components/ClickableButton.js';
 
 interface OptionButtonProps extends Omit<HTMLProps<HTMLButtonElement>, 'label'> {
     label: ReactNode;

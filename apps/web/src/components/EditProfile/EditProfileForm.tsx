@@ -2,6 +2,7 @@
 
 import { ALLOWED_IMAGES_MIMES, EDIT_PROFILE_FIELDS } from '@dimensiondev/constants/computed';
 import { ProfileEditableField } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { parseUrl, safeUnreachable } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -10,7 +11,6 @@ import { first } from 'lodash-es';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
 import { ErrorMessage } from '#/components/Form/ErrorMessage.js';
 import { FormInput } from '#/components/Form/FormInput.js';

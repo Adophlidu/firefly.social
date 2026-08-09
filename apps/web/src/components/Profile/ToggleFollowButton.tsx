@@ -1,7 +1,7 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { memo, type ReactNode, useMemo } from 'react';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';

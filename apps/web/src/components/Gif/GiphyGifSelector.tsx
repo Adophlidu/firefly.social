@@ -3,6 +3,7 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { GiphyTabType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { SearchBar, SearchContextManager } from '@giphy/react-components';
 import { IS_SAFARI } from '@lexical/utils';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { useSize } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { EmojiList } from '#/components/Gif/EmojiList.js';
 import { GiphyGifList } from '#/components/Gif/GiphyGifList.js';
 import { Image } from '#/esm/Image.js';

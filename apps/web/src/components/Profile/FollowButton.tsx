@@ -4,6 +4,7 @@ import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
 import FollowedIcon from '@dimensiondev/assets/followed.svg';
 import MutualFollowIcon from '@dimensiondev/assets/mutual-follow.svg';
 import { Source } from '@dimensiondev/enums';
+import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import { memo, useCallback, useState } from 'react';
 
 import { ToggleMutedProfileButton } from '#/components/Actions/ToggleMutedProfileButton.js';
 import { TwitterFollowButton } from '#/components/Actions/TwitterFollowButton.js';
-import type { ClickableButtonProps } from '#/components/ClickableButton.js';
 import { ToggleFollowButton } from '#/components/Profile/ToggleFollowButton.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';

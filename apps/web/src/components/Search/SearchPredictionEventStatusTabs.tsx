@@ -1,10 +1,10 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import {
     type SearchPredictionEventStatus,
     useSearchPredictionEventStatus,

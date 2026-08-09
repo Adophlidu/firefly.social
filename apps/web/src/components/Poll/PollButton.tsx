@@ -2,11 +2,11 @@
 
 import PollIcon from '@dimensiondev/assets/poll.svg';
 import { SORTED_POLL_SOURCES } from '@dimensiondev/constants/computed';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';

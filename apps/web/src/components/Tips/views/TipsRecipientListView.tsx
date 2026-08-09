@@ -3,11 +3,11 @@
 import SmallFireflyAvatar from '@dimensiondev/assets/small-firefly.svg';
 import WarnIcon from '@dimensiondev/assets/warning-circle.svg';
 import { WalletProfileDataSource } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { AddressLink } from '#/components/Tips/AddressLink.js';
 import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';

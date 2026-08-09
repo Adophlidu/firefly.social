@@ -1,10 +1,10 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import type { PredictionPositionDataForUI } from '#/types/prediction.js';
 

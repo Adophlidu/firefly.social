@@ -1,9 +1,8 @@
 import ButtonBg from '@dimensiondev/assets/button-bg.svg';
+import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { motion } from 'framer-motion';
-
-import type { ClickableButtonProps } from '#/components/ClickableButton.js';
 
 interface SquareButtonProps extends ClickableButtonProps {
     colorMode?: 'light' | 'dark' | 'auto';

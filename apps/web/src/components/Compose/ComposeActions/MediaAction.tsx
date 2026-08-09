@@ -2,12 +2,12 @@
 
 import GalleryIcon from '@dimensiondev/assets/gallery.svg';
 import { FileMimeType } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Popover } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Media } from '#/components/Compose/Media.js';
 import { Popover as PopoverModal } from '#/components/Popover.js';
 import { Tooltip } from '#/components/Tooltip.js';

@@ -1,10 +1,10 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import {
     PREDICTION_CATEGORY_BRACKET_TAB,
     PREDICTION_CATEGORY_GAMES_TAB,

@@ -3,11 +3,11 @@
 import ToggleIcon from '@dimensiondev/assets/toggle.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Loading } from '#/components/Loading.js';
 import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
 import { ChartLabels } from '#/components/Prediction/PredictionMarketsPriceLineChart/ChartLabels.js';

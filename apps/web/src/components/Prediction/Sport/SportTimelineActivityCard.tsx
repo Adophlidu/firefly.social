@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, parseJson } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -8,7 +9,6 @@ import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Link } from '#/components/Link.js';
 import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShootoutDots.js';
 import { SportTennisScoreValue } from '#/components/Prediction/Sport/SportTennisScoreValue.js';

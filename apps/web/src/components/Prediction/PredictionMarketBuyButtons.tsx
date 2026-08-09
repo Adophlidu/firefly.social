@@ -1,13 +1,13 @@
 'use client';
 
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { isUndefined, last } from 'lodash-es';
 import { memo, use, useMemo } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { AnimatedText } from '#/components/Prediction/AnimatedText.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { STALE_TIMES } from '#/constants/query.js';

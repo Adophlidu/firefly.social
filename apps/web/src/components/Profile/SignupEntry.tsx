@@ -1,10 +1,10 @@
 'use client';
 
 import type { SocialSource } from '@dimensiondev/enums';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { memo, type MouseEvent } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { openSignupModal } from '#/controllers/openSignupModal.js';
 import { captureSocialSignupEntryClickEvent } from '#/providers/telemetry/captureSocialAccountSignupEvent.js';
 

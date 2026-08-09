@@ -1,13 +1,13 @@
 'use client';
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { parseAsBoolean, useQueryState } from 'nuqs';
 import { memo, Suspense } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { Loading } from '#/components/Loading.js';

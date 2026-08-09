@@ -1,10 +1,10 @@
 'use client';
 
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { ROUND_SEQUENCE } from '#/helpers/prediction/category/bracket/bracketView.js';
 import type { BracketColumnId } from '#/helpers/prediction/category/bracket/types.js';
 

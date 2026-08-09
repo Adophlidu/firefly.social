@@ -1,11 +1,11 @@
 'use client';
 
 import { useDetectOverflow } from '@dimensiondev/hooks';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useEffect, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { formatUrl } from '#/helpers/formatUrl.js';

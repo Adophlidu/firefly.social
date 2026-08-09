@@ -2,12 +2,11 @@
 
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
-
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 
 enum MuteLabel {
     Mute = 'Mute',

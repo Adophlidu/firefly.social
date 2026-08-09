@@ -1,11 +1,11 @@
 'use client';
 
 import { BetsLeaderboardTab, PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { Suspense, useCallback, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Loading } from '#/components/Loading.js';
 import { PredictionLeaderboardContent } from '#/components/Prediction/PredictionLeaderboardContent.js';
 import { PredictionLeaderboardFilters } from '#/components/Prediction/PredictionLeaderboardFilters.js';

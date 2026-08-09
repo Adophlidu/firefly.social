@@ -1,11 +1,11 @@
 'use client';
 
 import { FileMimeType, type Locale } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { SuperfortuneModal } from '#/components/Prediction/Superfortune/SuperfortuneModal.js';
 import { SuperfortuneSpinningIcon } from '#/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';

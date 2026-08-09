@@ -1,8 +1,8 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { NUMERIC_INPUT_REGEXP_PATTERN } from '#/constants/regexp.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useTipsStore } from '#/store/useTipsStore.js';

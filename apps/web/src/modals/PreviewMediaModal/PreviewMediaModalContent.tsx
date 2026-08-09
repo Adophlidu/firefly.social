@@ -4,6 +4,7 @@ import 'swiper/css';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { AttachmentType, type Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { useMemo, useState } from 'react';
@@ -11,7 +12,6 @@ import type { Swiper as SwiperClass } from 'swiper';
 import { Keyboard, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { CloseButton } from '#/components/IconButton.js';
 import { PostMediaSidebar } from '#/components/PostMediaSidebar.js';
 import { Tooltip } from '#/components/Tooltip.js';

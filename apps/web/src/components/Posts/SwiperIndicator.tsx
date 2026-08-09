@@ -1,7 +1,6 @@
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
-
-import { ClickableButton } from '#/components/ClickableButton.js';
 
 interface SwiperIndicatorProps {
     activeIndex?: number;

@@ -1,11 +1,11 @@
 'use client';
 
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { openAndWaitForCloseAddWalletModal } from '#/controllers/openAddWalletModal.js';
 import { openAndWaitForCloseWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { useVerifyAndBindWallet } from '#/hooks/useVerifyAndBindWallet.js';

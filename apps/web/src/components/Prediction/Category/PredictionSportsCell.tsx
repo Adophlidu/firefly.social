@@ -1,13 +1,13 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type MouseEvent, type ReactNode, type SVGProps } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { Link } from '#/components/Link.js';
 import { AnimatedText } from '#/components/Prediction/AnimatedText.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';

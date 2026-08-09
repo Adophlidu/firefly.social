@@ -3,11 +3,11 @@
 import DownloadIcon from '@dimensiondev/assets/download2.svg';
 import ExportIcon from '@dimensiondev/assets/export.svg';
 import SendIcon from '@dimensiondev/assets/send2.svg';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { Modal } from '#/components/Modal.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { Popover } from '#/components/Popover.js';

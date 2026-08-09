@@ -1,13 +1,13 @@
 'use client';
 
 import type { SocialSource } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, runInSafe } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { WalletAddressMismatchError } from '#/constants/error.js';
 import { POLL_CHOICE_TYPE } from '#/constants/poll.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

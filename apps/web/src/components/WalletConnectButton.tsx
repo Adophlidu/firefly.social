@@ -2,6 +2,7 @@
 
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ClickOrigin, NetworkType } from '@dimensiondev/enums';
+import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames, delay } from '@dimensiondev/utils';
 import { getChainIcon, solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
 import { Trans } from '@lingui/react/macro';
@@ -9,7 +10,6 @@ import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { ClickableButton, type ClickableButtonProps } from '#/components/ClickableButton.js';
 import { Image } from '#/components/Image.js';
 import { openMyWalletsModal } from '#/controllers/openMyWalletsModal.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';

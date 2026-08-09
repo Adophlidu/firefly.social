@@ -1,11 +1,11 @@
 'use client';
 
 import FlagIcon from '@dimensiondev/assets/flag.svg';
+import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 
 import { MenuButton } from '#/components/Actions/MenuButton.js';
-import type { ClickableButtonProps } from '#/components/ClickableButton.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { reportArticle } from '#/providers/firefly/report/reportArticle.js';

@@ -1,12 +1,12 @@
 import AddIcon from '@dimensiondev/assets/add-circle.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { DialogTitle } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 import { useChainId } from 'wagmi';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { BackButton } from '#/components/IconButton.js';
 import { Modal } from '#/components/Modal.js';
 import { SearchTokenPanel } from '#/components/Search/SearchTokenPanel.js';

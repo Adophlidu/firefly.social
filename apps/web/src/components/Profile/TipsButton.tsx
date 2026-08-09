@@ -2,10 +2,10 @@
 
 import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { Source } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openTipsModal } from '#/controllers/openTipsModal.js';
 import { enqueueInfoMessage } from '#/helpers/enqueueMessage.js';

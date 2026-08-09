@@ -5,6 +5,7 @@ import ScanIcon from '@dimensiondev/assets/scan.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { AsyncStatus, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError, runInSafeAsync } from '@dimensiondev/utils';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -19,7 +20,6 @@ import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';

@@ -1,6 +1,7 @@
 'use client';
 
 import { SearchType } from '@dimensiondev/enums';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
@@ -11,7 +12,6 @@ import {
     useSearchPredictionContent,
 } from '#/app/[locale]/(normal)/search/[...slug]/pages/useSearchPredictionContent.js';
 import { CircleCheckboxIcon } from '#/components/CircleCheckboxIcon.js';
-import { ClickableButton } from '#/components/ClickableButton.js';
 import { SEARCH_PREDICTION_EVENT_STATUS_OPTIONS } from '#/components/Search/SearchPredictionEventStatusTabs.js';
 import type { PredictionSearchTag } from '#/providers/firefly/prediction/searchPrediction.js';
 import { capturePolymarketSearchTopicClick } from '#/providers/telemetry/capturePolymarketEvent.js';
