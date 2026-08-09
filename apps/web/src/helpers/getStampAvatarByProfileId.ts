@@ -10,6 +10,13 @@ const STAMP_URL =
     envs.external.NEXT_PUBLIC_FIREFLY_DEV_API === STATUS.Enabled ? FIREFLY_STAMP_DEV_URL : FIREFLY_STAMP_URL;
 
 export function getStampAvatarByProfileId(source: Source, profileId: string, size = 240) {
+    // Every branch below feeds profileId into urlcat as a required :id/:address path
+    // param, which throws ("Path parameter ... cannot be an empty string.") rather than
+    // producing a broken URL. Upstream data (e.g. a tweet author missing from the API's
+    // includes.users expansion) can legitimately yield an empty profileId — treat that
+    // the same as the sources below that have no avatar to build.
+    if (!profileId) return '';
+
     const s = Math.min(size, 500);
     switch (source) {
         case Source.Farcaster:
