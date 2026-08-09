@@ -1,6 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
@@ -12,7 +13,6 @@ import {
 } from '#/app/[locale]/(settings)/components/NotificationConfigItem.js';
 import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
 import { formatNotificationConfigs } from '#/app/[locale]/(settings)/settings/notification-settings/formatNotificationConfigs.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { getWebNotificationPushSwitch } from '#/providers/firefly/endpoint/getWebNotificationPushSwitch.js';
 import { type NotificationConfig, NotificationPlatform } from '#/providers/types/Firefly.js';
 import { setupFirebaseFcmConnection } from '#/services/setupFirebaseFcmConnection.js';
@@ -73,7 +73,13 @@ export default function NotificationPage() {
                 ) : null}
                 <div className="space-y-6">
                     {!data && !isLoading && !isRefetching ? (
-                        <NoResultsFallback />
+                        <NoResultsFallback
+                            message={
+                                <p className="mt-10">
+                                    <Trans>There is no data available for display.</Trans>
+                                </p>
+                            }
+                        />
                     ) : (
                         data?.map(({ list, groupName }) =>
                             !list.length ? null : (

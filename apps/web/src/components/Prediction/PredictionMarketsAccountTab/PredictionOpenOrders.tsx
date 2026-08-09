@@ -2,12 +2,12 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
 import { Loading } from '#/components/Loading.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { OpenOrderItem } from '#/components/Prediction/PredictionMarketsAccountTab/OpenOrderItem.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';

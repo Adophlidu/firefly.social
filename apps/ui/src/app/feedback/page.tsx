@@ -1,8 +1,9 @@
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { CheckCircleIcon, ExclamationCircleIcon, XCircleIcon } from '@heroicons/react/24/solid';
 
 import { PageHeading } from '#/components/catalog/PageHeading.js';
-import { GhostIcon, LoadingIcon } from '#/components/catalog/real-icons.js';
+import { LoadingIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -11,7 +12,7 @@ export default function FeedbackPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Feedback"
-                description="Circle Checkbox renders the real @dimensiondev/ui component. The rest is a static style reference only — no timers, dismissal, or fetching wired up. Classes and icons are copied from Loading.tsx, LoadingIcon.tsx, Snackbar.tsx, and NoResultsFallback.tsx."
+                description="Circle Checkbox and No Results Fallback render the real @dimensiondev/ui components. The rest is a static style reference only — no timers or dismissal wired up. Classes are copied from Loading.tsx and Snackbar.tsx."
             />
 
             <Section
@@ -55,14 +56,8 @@ export default function FeedbackPage() {
                 </Swatch>
             </Section>
 
-            <Section
-                title="No Results Fallback"
-                description="ghost.svg (text-third) + text-medium font-bold message — shown when a list has nothing to display."
-            >
-                <div className="flex flex-col items-center py-8 text-secondary">
-                    <GhostIcon className="h-[71px] w-[100px] text-third" />
-                    <p className="mt-3 text-center text-medium font-bold">There is no data available for display.</p>
-                </div>
+            <Section title="No Results Fallback" description="Live @dimensiondev/ui/NoResultsFallback component.">
+                <NoResultsFallback message="There is no data available for display." />
             </Section>
 
             <Section title="Circle Checkbox" description="Live @dimensiondev/ui/CircleCheckboxIcon component.">

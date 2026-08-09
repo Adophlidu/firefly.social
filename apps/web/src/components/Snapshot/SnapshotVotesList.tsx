@@ -1,13 +1,14 @@
 import { ScrollListKey, Source, SourceInURL } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames, createIndicator } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
 
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
@@ -108,7 +109,16 @@ export const SnapshotVotesList = memo<SnapshotVotesListProps>(function SnapshotV
     );
 
     if (!data?.length) {
-        return <NoResultsFallback className="justify-center" />;
+        return (
+            <NoResultsFallback
+                className="justify-center"
+                message={
+                    <p className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </p>
+                }
+            />
+        );
     }
 
     return (

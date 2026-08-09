@@ -2,12 +2,13 @@
 
 import type { ProfileCategory } from '@dimensiondev/enums';
 import { FollowCategory } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { safeUnreachable } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 
 import { FollowersList } from '#/app/[locale]/(normal)/profile/pages/FollowersList.js';
 import { FollowingList } from '#/app/[locale]/(normal)/profile/pages/FollowingList.js';
 import { MutualFollowersList } from '#/app/[locale]/(normal)/profile/pages/MutualFollowersList.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { ProfileRelationContext } from '#/hooks/useProfileRelationContext.js';
 
 interface RelationContentListProps {
@@ -16,7 +17,17 @@ interface RelationContentListProps {
 
 export function RelationContentList({ category }: RelationContentListProps) {
     const { profile } = ProfileRelationContext.useContainer();
-    if (!profile) return <NoResultsFallback />;
+    if (!profile) {
+        return (
+            <NoResultsFallback
+                message={
+                    <p className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </p>
+                }
+            />
+        );
+    }
 
     const followCategory = category as FollowCategory;
     switch (followCategory) {
@@ -28,6 +39,14 @@ export function RelationContentList({ category }: RelationContentListProps) {
             return <MutualFollowersList profileId={profile.profileId} source={profile.source} />;
         default:
             safeUnreachable(followCategory);
-            return <NoResultsFallback />;
+            return (
+                <NoResultsFallback
+                    message={
+                        <p className="mt-10">
+                            <Trans>There is no data available for display.</Trans>
+                        </p>
+                    }
+                />
+            );
     }
 }

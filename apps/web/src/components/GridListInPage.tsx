@@ -1,12 +1,13 @@
 'use client';
 
 import { EMPTY_OBJECT } from '@dimensiondev/constants';
+import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 import type { GridComponents } from 'react-virtuoso';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { VirtualGridList, type VirtualGridListProps } from '#/components/VirtualList/VirtualGridList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
@@ -21,7 +22,7 @@ export interface GridListInPageProps<T = unknown, C = unknown> {
     VirtualGridListProps?: Omit<VirtualGridListProps<T, C>, 'context'> & {
         context?: Omit<C, 'hasNextPage' | 'fetchNextPage' | 'isFetching' | 'itemsRendered'>;
     };
-    NoResultsFallbackProps?: NoResultsFallbackProps;
+    NoResultsFallbackProps?: Omit<NoResultsFallbackProps, 'message'> & Partial<Pick<NoResultsFallbackProps, 'message'>>;
     className?: string;
     hiddenFooter?: boolean;
 }
@@ -67,7 +68,18 @@ export function GridListInPage<T = unknown, C = unknown>({
     }
 
     if (noResultsFallbackRequired && !data.length) {
-        return <NoResultsFallback {...NoResultsFallbackProps} />;
+        return (
+            <NoResultsFallback
+                {...NoResultsFallbackProps}
+                message={
+                    NoResultsFallbackProps?.message ?? (
+                        <p className="mt-10">
+                            <Trans>There is no data available for display.</Trans>
+                        </p>
+                    )
+                }
+            />
+        );
     }
 
     return (

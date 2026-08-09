@@ -1,8 +1,9 @@
 import { ScrollListKey } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { Trans } from '@lingui/react/macro';
 import { noop } from 'lodash-es';
 import { createContext, type Dispatch, type SetStateAction, useMemo, useState } from 'react';
 
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { RedPacketDetailItem } from '#/modals/RedPacketModal/RedPacketDetailItem.js';
@@ -28,7 +29,16 @@ export function HistoryList({ data, onEndReached }: HistoryListProps) {
     const contextValue = useMemo(() => ({ actionLoading, setActionLoading }), [actionLoading, setActionLoading]);
 
     if (!data?.length) {
-        return <NoResultsFallback className="h-[478px] justify-center" />;
+        return (
+            <NoResultsFallback
+                className="h-[478px] justify-center"
+                message={
+                    <p className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </p>
+                }
+            />
+        );
     }
 
     return (

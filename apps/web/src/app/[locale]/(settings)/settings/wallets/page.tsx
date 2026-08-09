@@ -4,6 +4,7 @@ import EvmIcon from '@dimensiondev/assets/evm.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
@@ -11,7 +12,6 @@ import { AddWalletButton } from '#/app/[locale]/(settings)/components/AddWalletB
 import { SettingsSection } from '#/app/[locale]/(settings)/components/Section.js';
 import { WalletGroup } from '#/app/[locale]/(settings)/components/WalletGroup.js';
 import { Loading } from '#/components/Loading.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';

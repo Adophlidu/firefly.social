@@ -1,10 +1,11 @@
 import { ScrollListKey } from '@dimensiondev/enums';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 
 import { DraftListItem } from '#/components/Compose/DraftList/DraftListItem.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { logger } from '#/libs/Logger.js';
@@ -53,7 +54,14 @@ export const DraftList = memo(function DraftList() {
     if (!mergedDrafts.length) {
         return (
             <div className="flex min-h-[478px] flex-col justify-center">
-                <NoResultsFallback className="h-full" />
+                <NoResultsFallback
+                    className="h-full"
+                    message={
+                        <p className="mt-10">
+                            <Trans>There is no data available for display.</Trans>
+                        </p>
+                    }
+                />
             </div>
         );
     }

@@ -1,10 +1,10 @@
 'use client';
 
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { Image } from '#/components/Image.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { ProjectItem } from '#/components/ProjectItem.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { getTopProjects } from '#/providers/firefly/endpoint/getTopProjects.js';
@@ -19,7 +19,15 @@ export function ProjectTrendingList() {
     });
 
     if (!data.length && isFetching) {
-        return <NoResultsFallback />;
+        return (
+            <NoResultsFallback
+                message={
+                    <p className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </p>
+                }
+            />
+        );
     }
 
     return (

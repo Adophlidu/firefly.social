@@ -1,6 +1,7 @@
 'use client';
 
 import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { memo, useMemo, useState } from 'react';
 
 import { FootballLoading } from '#/components/FootballLoading.js';
 import { Loading } from '#/components/Loading.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { PredictionSportsCell } from '#/components/Prediction/Category/PredictionSportsCell.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { categoryHasGamesDisplayContent } from '#/helpers/prediction/category/categoryGamesPropsTabAvailability.js';

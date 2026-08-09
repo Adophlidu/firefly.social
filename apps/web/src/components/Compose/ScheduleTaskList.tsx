@@ -5,6 +5,7 @@ import Info from '@dimensiondev/assets/info.svg';
 import Trash from '@dimensiondev/assets/trash2.svg';
 import { ScheduleTaskStatus, ScrollListKey } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -15,7 +16,6 @@ import { memo, useCallback } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
-import { NoResultsFallback } from '#/components/NoResultsFallback.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
@@ -223,7 +223,16 @@ export function ScheduleTaskList() {
     const { preferences, setPreference } = usePreferencesState();
 
     if (!data?.length) {
-        return <NoResultsFallback className="h-[478px] justify-center" />;
+        return (
+            <NoResultsFallback
+                className="h-[478px] justify-center"
+                message={
+                    <p className="mt-10">
+                        <Trans>There is no data available for display.</Trans>
+                    </p>
+                }
+            />
+        );
     }
 
     return (

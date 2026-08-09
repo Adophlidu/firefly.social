@@ -2,12 +2,13 @@
 
 import type { LoginFallbackSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { VirtualList, type VirtualListProps } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
@@ -22,7 +23,7 @@ export interface ListInPageProps<T = unknown, C = unknown> {
     VirtualListProps?: Omit<VirtualListProps<T, C>, 'context'> & {
         context?: Omit<C, 'hasNextPage' | 'fetchNextPage' | 'isFetching' | 'itemsRendered' | 'footerText'>;
     };
-    NoResultsFallbackProps?: NoResultsFallbackProps;
+    NoResultsFallbackProps?: Omit<NoResultsFallbackProps, 'message'> & Partial<Pick<NoResultsFallbackProps, 'message'>>;
     className?: string;
     source: Source;
 }
@@ -102,7 +103,18 @@ export function ListInPage<T = unknown, C = unknown>({
     }
 
     if (noResultsFallbackRequired && !data.length) {
-        return <NoResultsFallback {...NoResultsFallbackProps} />;
+        return (
+            <NoResultsFallback
+                {...NoResultsFallbackProps}
+                message={
+                    NoResultsFallbackProps?.message ?? (
+                        <p className="mt-10">
+                            <Trans>There is no data available for display.</Trans>
+                        </p>
+                    )
+                }
+            />
+        );
     }
 
     return (
