@@ -4,6 +4,7 @@
         "allowJs": true
     },
     "include": [
+        ".next-config/**/*.ts",
         "globals.d.ts",
         "next-env.d.ts",
         "src/**/*.ts",

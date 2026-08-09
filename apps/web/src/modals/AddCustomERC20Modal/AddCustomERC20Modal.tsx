@@ -1,6 +1,7 @@
 'use client';
 
 import { CustomTokenType } from '@dimensiondev/enums';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { delay } from '@dimensiondev/utils';
 import { privyVisibleChains, visibleChains } from '@dimensiondev/web3/chains';
 import { isSameAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
@@ -13,7 +14,6 @@ import { mainnet } from 'viem/chains';
 import { useConnection } from 'wagmi';
 import { readContracts } from 'wagmi/actions';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { Modal } from '#/components/Modal.js';
 import { FilterPopover } from '#/components/Search/SearchContentPanel.js';

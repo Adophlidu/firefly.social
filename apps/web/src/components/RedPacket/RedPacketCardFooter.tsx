@@ -4,13 +4,13 @@ import QuestionIcon from '@dimensiondev/assets/question.svg';
 import SendIcon from '@dimensiondev/assets/send.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { solana } from '@dimensiondev/web3/chains';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 import { mainnet } from 'viem/chains';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';

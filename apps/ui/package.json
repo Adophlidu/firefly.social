@@ -26,6 +26,7 @@
     },
     "devDependencies": {
         "@masknet/config": "^0.2.1",
+        "@svgr/webpack": "^8.1.0",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",
         "autoprefixer": "^10.4.21",

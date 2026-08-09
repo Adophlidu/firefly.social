@@ -1,13 +1,13 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
+import { ActionButton, type ActionButtonProps } from '@dimensiondev/ui/ActionButton';
 import { unreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MouseEvent } from 'react';
 import { useAsyncFn } from 'react-use';
 import { switchChain } from 'wagmi/actions';
 
-import { ActionButton, type ActionButtonProps } from '#/components/ActionButton.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { useAccountByNetwork } from '#/hooks/useAccountByNetwork.js';

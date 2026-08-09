@@ -1,8 +1,8 @@
 import type { NetworkType } from '@dimensiondev/enums';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useContext } from 'react';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { useRefundCallback } from '#/components/RedPacket/hooks/useRefundCallback.js';
 import {
     type ResendRedPacketInfo,

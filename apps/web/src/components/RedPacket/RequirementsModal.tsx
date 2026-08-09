@@ -12,13 +12,13 @@ import LoadingIcon from '@dimensiondev/assets/loader2.svg';
 import Repost from '@dimensiondev/assets/repost.svg';
 import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { classNames, getEnumAsArray } from '@dimensiondev/utils';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { sortBy } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { CloseButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
 import { Modal } from '#/components/Modal.js';

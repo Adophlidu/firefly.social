@@ -1,5 +1,8 @@
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+
 import { PageHeading } from '#/components/catalog/PageHeading.js';
-import { CheckIcon, CloseIcon, CopyIcon, LeftArrowIcon, LoadingIcon } from '#/components/catalog/real-icons.js';
+import { CheckIcon, CloseIcon, CopyIcon, LeftArrowIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -8,28 +11,26 @@ export default function ButtonsPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Buttons & Actions"
-                description="Static style reference only — no click handlers or state are wired up here. Classes and icons are copied from ActionButton.tsx, IconButton.tsx, ClickableButton.tsx, RemoveButton.tsx, and CopyTextButton.tsx."
+                description="Action Button and Clickable Button render the real @dimensiondev/ui components. The rest is a static style reference only — no click handlers or state are wired up. Classes and icons are copied from IconButton.tsx, RemoveButton.tsx, and CopyTextButton.tsx."
             />
 
-            <Section title="Action Button" description="Full-width buttons used for primary flows and confirmations.">
+            <Section
+                title="Action Button"
+                description="Live @dimensiondev/ui/ActionButton — full-width buttons used for primary flows and confirmations."
+            >
                 <Swatch label="primary">
-                    <button className="rounded-full bg-main px-6 py-2 font-bold text-primaryBottom">Continue</button>
+                    <ActionButton variant="primary">Continue</ActionButton>
                 </Swatch>
                 <Swatch label="secondary">
-                    <button className="rounded-full border border-main/40 px-6 py-2.5 text-sm font-bold leading-[18px] text-fourMain">
-                        Cancel
-                    </button>
+                    <ActionButton variant="secondary">Cancel</ActionButton>
                 </Swatch>
                 <Swatch label="danger">
-                    <button className="rounded-full bg-commonDanger px-6 py-2 font-bold text-white">Delete</button>
+                    <ActionButton variant="danger">Delete</ActionButton>
                 </Swatch>
                 <Swatch label="disabled">
-                    <button
-                        disabled
-                        className="cursor-not-allowed rounded-full bg-main px-6 py-2 font-bold text-primaryBottom opacity-50"
-                    >
+                    <ActionButton variant="primary" disabled>
                         Continue
-                    </button>
+                    </ActionButton>
                 </Swatch>
             </Section>
 
@@ -49,26 +50,24 @@ export default function ButtonsPage() {
                 </Swatch>
             </Section>
 
-            <Section title="Clickable Button" description="Bare button primitive other buttons are built on top of.">
+            <Section
+                title="Clickable Button"
+                description="Live @dimensiondev/ui/ClickableButton — bare button primitive other buttons are built on top of."
+            >
                 <Swatch label="default">
-                    <button className="rounded-lg border border-line px-4 py-2 text-sm font-medium">Action</button>
+                    <ClickableButton className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
+                        Action
+                    </ClickableButton>
                 </Swatch>
                 <Swatch label="loading">
-                    <button
-                        disabled
-                        className="flex items-center gap-1 rounded-lg border border-line px-4 py-2 text-sm font-medium opacity-50"
-                    >
+                    <ClickableButton loading className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
                         Action
-                        <LoadingIcon className="size-5 animate-spin" />
-                    </button>
+                    </ClickableButton>
                 </Swatch>
                 <Swatch label="disabled">
-                    <button
-                        disabled
-                        className="cursor-not-allowed rounded-lg border border-line px-4 py-2 text-sm font-medium opacity-50"
-                    >
+                    <ClickableButton disabled className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
                         Action
-                    </button>
+                    </ClickableButton>
                 </Swatch>
             </Section>
 

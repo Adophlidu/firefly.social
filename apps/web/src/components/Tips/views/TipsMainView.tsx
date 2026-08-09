@@ -2,10 +2,10 @@
 
 import ErrorIcon from '@dimensiondev/assets/error-circle.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 
-import { ActionButton } from '#/components/ActionButton.js';
 import { SendWithEVM, SendWithSolana } from '#/components/Tips/SendTipsButton.js';
 import { TipsRecipient } from '#/components/Tips/TipsRecipient.js';
 import { TipsTokenInput } from '#/components/Tips/TipsTokenInput.js';
