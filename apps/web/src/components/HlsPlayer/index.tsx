@@ -151,7 +151,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
-                    video.play().catch(() => setIsPlaying(false));
+                    video.play()?.catch(() => setIsPlaying(false));
                 }
             });
 
@@ -252,7 +252,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                 setLoading(false);
                 if (autoPlay && !enableViewportAutoPlay) {
                     video.muted = true;
-                    video.play().catch(() => setIsPlaying(false));
+                    video.play()?.catch(() => setIsPlaying(false));
                 }
             };
 
@@ -292,10 +292,10 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
 
                 if (entry.isIntersecting && !hasInteracted) {
                     video.muted = true;
-                    video.play().catch(() => {
+                    video.play()?.catch(() => {
                         logger.warn('Autoplay blocked by browser. Muting to try again...');
                         video.muted = true;
-                        video.play().catch((e) => logger.error('Playback failed even after mute:', e));
+                        video.play()?.catch((e) => logger.error('Playback failed even after mute:', e));
                     });
                 } else if (!entry.isIntersecting) {
                     video.pause();

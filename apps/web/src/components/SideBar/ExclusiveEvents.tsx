@@ -37,7 +37,7 @@ function ActivityIconVideo({ loop, registerPlay }: ActivityIconVideoProps) {
         const video = isDark ? darkRef.current : lightRef.current;
         if (!video) return;
 
-        void video.play().catch(() => {});
+        void video.play()?.catch(() => {});
     }, []);
 
     useEffect(() => {

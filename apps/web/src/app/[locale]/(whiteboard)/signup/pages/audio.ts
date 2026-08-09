@@ -34,7 +34,7 @@ export function playSignupAudio() {
     audio.muted = false; // Ensure audio is not muted
     audio.currentTime = 0; // Reset to the beginning
     audio.volume = lastVolume; // Set volume to a reasonable level
-    audio.play().catch((error) => {
+    audio.play()?.catch((error) => {
         logger.error('Failed to play signup audio:', error);
     });
     updateAudioVolume();
