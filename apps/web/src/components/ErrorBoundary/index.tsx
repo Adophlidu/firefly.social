@@ -1,6 +1,11 @@
 'use client';
 
-import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import {
+    captureException,
+    ExceptionId,
+    isChunkLoadError,
+    reloadOnceForChunkError,
+} from '@dimensiondev/exception-tracker';
 import { Component, type ErrorInfo } from 'react';
 
 import { type CrashProps, CrashUI, type ErrorBoundaryError } from '#/components/ErrorBoundary/Crash.js';
@@ -38,11 +43,20 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         // Mark as reported to prevent duplicates
         this.setState({ reported: true });
 
+        const isChunk = isChunkLoadError(error);
+
         // Report the error with component stack information
-        captureException(ExceptionId.UI_CRASH, error, {
+        captureException(isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH, error, {
             handler: 'ErrorBoundary.tsx',
             componentStack: errorInfo.componentStack?.substring(0, 1000) ?? 'unavailable',
         });
+
+        // Lazy-loaded chunks (React.lazy()/dynamic imports) throw during render,
+        // which lands here rather than in window.onerror — the global recovery
+        // handler never sees it. Reload once per failure cycle instead of
+        // leaving the user stuck on the crash card (see error.tsx/global-error.tsx
+        // for the same pattern at the route-boundary level).
+        if (isChunk) reloadOnceForChunkError(error);
     }
 
     override render() {
@@ -51,6 +65,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         // app/global-error.tsx, which renders the signed-out screen. Without this
         // they'd be swallowed here as a generic crash card.
         if (FireflyUnauthorizedError.is(this.state.error)) throw this.state.error;
+        // A reload is pending (or was already attempted this cycle) for a
+        // transient chunk-load failure. Render nothing instead of the crash UI —
+        // the reload replaces this section shortly.
+        if (isChunkLoadError(this.state.error)) return null;
         return (
             <CrashUI
                 onRetry={() => this.setState({ error: null, reported: false })}
