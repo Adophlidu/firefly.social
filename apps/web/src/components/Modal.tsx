@@ -1,9 +1,9 @@
+import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { classNames } from '@dimensiondev/utils';
 import { Dialog, Transition } from '@headlessui/react';
 import { noop } from 'lodash-es';
 import { Fragment, memo, type ReactNode, useEffect, useRef } from 'react';
 
-import { ModalBody } from '#/components/ModalBody.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 

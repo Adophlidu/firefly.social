@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo, type PropsWithChildren } from 'react';
 
-interface ModalBodyProps extends PropsWithChildren {
+export interface ModalBodyProps extends PropsWithChildren {
     className?: string;
 }
 

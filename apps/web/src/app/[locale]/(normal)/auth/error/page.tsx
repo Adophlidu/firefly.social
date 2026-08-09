@@ -1,11 +1,11 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 import { Trans } from '@lingui/react/macro';
 
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
-import { TimelineTitle } from '#/components/TimelineTitle.js';
 import { useSearchParams } from '#/esm/navigation.js';
 
 export default function Page() {

@@ -1,13 +1,13 @@
 import type { NotificationSourceInURL } from '@dimensiondev/enums';
 import { SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotificationSettings } from '#/components/Notification/NotificationSettings.js';
 import { NotificationTabs } from '#/components/Notification/NotificationTabs.js';
-import { TimelineTitle } from '#/components/TimelineTitle.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { resolveNotificationSource } from '#/helpers/resolveSourceInUrl.js';
