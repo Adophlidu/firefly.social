@@ -271,7 +271,7 @@ export interface Article {
               displayName: string;
               info: {
                   ethAddress: string;
-              };
+              } | null;
           }
         | MirrorArticleAuthorship
         | null;

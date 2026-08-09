@@ -30,7 +30,7 @@ function resolveArticleAuthor(article: FireflyArticle): Article['author'] {
                 'NaN';
             userName = article.authorship.userName || '';
             displayName = article.authorship.displayName || '';
-            info = article.authorship.info;
+            info = article.authorship.info || { ethAddress: '' };
         }
     } else if (article.platform === ArticlePlatform.Paragraph && !handle) {
         const match = article.author.match(/https:\/\/paragraph.com\/@(.*)/);
