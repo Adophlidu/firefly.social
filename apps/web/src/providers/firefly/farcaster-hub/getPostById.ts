@@ -15,7 +15,11 @@ export async function getPostById(postId: string): Promise<Post> {
             fid: session?.profileId,
             needRootParentHash: true,
         });
-        const { data: cast } = await fireflySessionHolder.fetch<CastResponse>(url);
+        const { data: cast } = await fireflySessionHolder.fetch<CastResponse>(url, {
+            next: {
+                revalidate: 300,
+            },
+        });
 
         const post = cast ? formatFarcasterPostFromFirefly(cast) : null;
         if (!post) throw new NotFoundError(`Farcaster post not found with postId=${postId}.`);

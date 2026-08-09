@@ -19,6 +19,11 @@ export async function getThreadByPostId(postId: string, localPost?: Post): Promi
                 hash: postId,
                 maxDepth: 25,
             }),
+            {
+                next: {
+                    revalidate: 300,
+                },
+            },
         );
         const data = resolveFireflyResponseData(response);
         const posts = data.threads.map((x) => formatFarcasterPostFromFirefly(x));

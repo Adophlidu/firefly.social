@@ -9,6 +9,8 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 import { getPostById } from '#/services/getPostById.js';
 import { getThreads } from '#/services/getThreads.js';
 
+// react `cache()` memoizes by argument identity — layout's generateMetadata and page.tsx share
+// this one fetch per request.
 export const getPostDetailPageData = cache(async (source: SocialSource, postId: string) => {
     let post: Post | null | undefined;
     let unauthorized = false;
