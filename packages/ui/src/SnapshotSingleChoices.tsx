@@ -1,8 +1,7 @@
+import { SnapshotChoice } from '@dimensiondev/ui/SnapshotChoice';
 import { memo } from 'react';
 
-import { SnapshotChoice } from '#/components/Snapshot/SnapshotChoice.js';
-
-interface SnapshotSingleChoicesProps {
+export interface SnapshotSingleChoicesProps {
     choices: string[];
     value?: number;
     disabled?: boolean;

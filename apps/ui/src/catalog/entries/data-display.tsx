@@ -7,6 +7,12 @@ import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { VerifyIcon } from '#/components/catalog/real-icons.js';
+import {
+    SnapshotApprovalChoicesDemo,
+    SnapshotQuadraticChoicesDemo,
+    SnapshotRankChoicesDemo,
+    SnapshotSingleChoicesDemo,
+} from '#/components/catalog/SnapshotChoicesDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const dataDisplayCategory: CatalogCategory = {
@@ -152,6 +158,37 @@ export const dataDisplayCategory: CatalogCategory = {
 <Section title="Suggested Follows" hiddenTitle={false}>
   <SuggestedFollows />
 </Section>`,
+        },
+        {
+            slug: 'snapshot-choices',
+            title: 'Snapshot Choices',
+            description:
+                "Live @dimensiondev/ui/Snapshot{Single,Approval,Quadratic,Rank}Choices — voting-choice pickers for Snapshot proposals, always rendered on a white card regardless of theme (matches Snapshot's own branding). SnapshotRankChoices uses framer-motion for drag-to-reorder. Click / drag to interact.",
+            render: (
+                <>
+                    <Swatch label="single">
+                        <SnapshotSingleChoicesDemo />
+                    </Swatch>
+                    <Swatch label="approval (multi-select)">
+                        <SnapshotApprovalChoicesDemo />
+                    </Swatch>
+                    <Swatch label="quadratic">
+                        <SnapshotQuadraticChoicesDemo />
+                    </Swatch>
+                    <Swatch label="ranked (drag to reorder)">
+                        <SnapshotRankChoicesDemo />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { SnapshotSingleChoices } from '@dimensiondev/ui/SnapshotSingleChoices';
+import { SnapshotApprovalChoices } from '@dimensiondev/ui/SnapshotApprovalChoices';
+import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoices';
+import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
+
+<SnapshotSingleChoices choices={choices} value={value} onChange={setValue} />
+<SnapshotApprovalChoices choices={choices} value={values} onChange={setValues} />
+<SnapshotQuadraticChoices choices={choices} value={quantities} onChange={setQuantities} />
+<SnapshotRankChoices choices={choices} value={order} onChange={setOrder} />`,
         },
     ],
 };

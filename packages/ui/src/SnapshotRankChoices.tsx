@@ -1,10 +1,11 @@
 import ReorderIcon from '@dimensiondev/assets/reorder.svg';
-import { EMPTY_LIST } from '@dimensiondev/constants';
 import { classNames } from '@dimensiondev/utils';
 import { Reorder } from 'framer-motion';
 import { memo } from 'react';
 
-interface SnapshotRankChoicesProps {
+const EMPTY_LIST: never[] = [];
+
+export interface SnapshotRankChoicesProps {
     choices: string[];
     disabled?: boolean;
     value?: number[];
@@ -37,13 +38,13 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                             <Reorder.Item key={choice} value={choice}>
                                 <div
                                     className={classNames(
-                                        'flex w-full items-center justify-between rounded-[10px] border border-lightHighlight bg-white px-5 py-2 text-lightHighlight',
+                                        'border-lightHighlight text-lightHighlight flex w-full items-center justify-between rounded-[10px] border bg-white px-5 py-2',
                                         {
                                             'opacity-40': disabled,
                                         },
                                     )}
                                 >
-                                    <span className="flex-1 truncate pr-2 text-sm font-bold leading-[18px]">
+                                    <span className="flex-1 truncate pr-2 text-sm leading-[18px] font-bold">
                                         #{index + 1} {choice}
                                     </span>
                                     <ReorderIcon width={16} height={16} className="shrink-0" />
@@ -60,7 +61,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                         <div
                             key={choice}
                             className={classNames(
-                                'flex w-full items-center justify-between rounded-[10px] border border-transparent bg-white px-5 py-2 text-commonMain',
+                                'text-commonMain flex w-full items-center justify-between rounded-[10px] border border-transparent bg-white px-5 py-2',
                                 {
                                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,
                                     'opacity-40': disabled,
@@ -70,7 +71,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                                 onChange?.([...selectedChoices, choice].map((x) => choices.indexOf(x) + 1));
                             }}
                         >
-                            <span className="flex-1 truncate text-sm font-bold leading-[18px]">{choice}</span>
+                            <span className="flex-1 truncate text-sm leading-[18px] font-bold">{choice}</span>
                         </div>
                     ))}
             </div>

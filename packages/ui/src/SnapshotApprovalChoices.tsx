@@ -1,10 +1,10 @@
-import { EMPTY_LIST } from '@dimensiondev/constants';
+import { SnapshotChoice } from '@dimensiondev/ui/SnapshotChoice';
 import { uniq } from 'lodash-es';
 import { memo } from 'react';
 
-import { SnapshotChoice } from '#/components/Snapshot/SnapshotChoice.js';
+const EMPTY_LIST: never[] = [];
 
-interface SnapshotApprovalChoicesProps {
+export interface SnapshotApprovalChoicesProps {
     choices: string[];
     value?: number[];
     disabled?: boolean;

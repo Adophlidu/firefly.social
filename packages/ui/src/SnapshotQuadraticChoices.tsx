@@ -1,9 +1,8 @@
+import { SnapshotQuadraticChoice } from '@dimensiondev/ui/SnapshotQuadraticChoice';
 import { sum, values } from 'lodash-es';
 import { memo } from 'react';
 
-import { SnapshotQuadraticChoice } from '#/components/Snapshot/SnapshotQuadraticChoice.js';
-
-interface SnapshotQuadraticChoicesProps {
+export interface SnapshotQuadraticChoicesProps {
     value?: { [key: string]: number };
     choices: string[];
     disabled?: boolean;

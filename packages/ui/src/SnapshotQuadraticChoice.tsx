@@ -4,7 +4,7 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-interface SnapshotQuadraticChoiceProps {
+export interface SnapshotQuadraticChoiceProps {
     label: string;
     quantity: number;
     disabled?: boolean;
@@ -27,13 +27,13 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                 'flex w-full cursor-pointer items-center justify-between rounded-[10px] border bg-white px-5 py-2',
                 {
                     'hover:border-lightHighlight': !disabled,
-                    'border-transparent text-commonMain': !quantity,
-                    'border border-lightHighlight text-lightHighlight': !!quantity,
+                    'text-commonMain border-transparent': !quantity,
+                    'border-lightHighlight text-lightHighlight border': !!quantity,
                     'cursor-default opacity-40': disabled,
                 },
             )}
         >
-            <span className="flex-1 truncate pr-2 text-sm font-bold leading-[18px]">{label}</span>
+            <span className="flex-1 truncate pr-2 text-sm leading-[18px] font-bold">{label}</span>
 
             <div className="flex shrink-0 items-center gap-[6px]">
                 <div
@@ -67,7 +67,7 @@ export const SnapshotQuadraticChoice = memo<SnapshotQuadraticChoiceProps>(functi
                         <PlusIcon />
                     </div>
                 </div>
-                <div className="w-10 text-right text-sm font-bold leading-[18px]">{Math.round(percentage)}%</div>
+                <div className="w-10 text-right text-sm leading-[18px] font-bold">{Math.round(percentage)}%</div>
             </div>
         </ClickableArea>
     );
