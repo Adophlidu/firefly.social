@@ -16,6 +16,7 @@
         "clean": "rm -rf .next .turbo"
     },
     "dependencies": {
+        "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@headlessui/react": "^2.2.10",

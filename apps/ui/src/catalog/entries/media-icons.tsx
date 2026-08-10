@@ -1,3 +1,5 @@
+import { Source } from '@dimensiondev/enums';
+import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { classNames } from '@dimensiondev/utils';
 import QRCode from 'react-qr-code';
 
@@ -89,30 +91,36 @@ export const mediaIconsCategory: CatalogCategory = {
         {
             slug: 'social-source-icon',
             title: 'Social Source Icon',
-            description: 'Real per-platform SVG marks from packages/assets.',
+            description: 'Live @dimensiondev/ui/SocialSourceIcon — real per-platform SVG marks from packages/assets.',
             render: (
                 <>
                     <Swatch label="Lens">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img src="/ui/icons/lens.svg" alt="Lens" width={24} height={24} />
+                        <SocialSourceIcon source={Source.Lens} size={24} />
                     </Swatch>
                     <Swatch label="Farcaster">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img src="/ui/icons/farcaster.svg" alt="Farcaster" width={24} height={24} />
+                        <SocialSourceIcon source={Source.Farcaster} size={24} />
                     </Swatch>
                     <Swatch label="Twitter / X">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img src="/ui/icons/x-circle-light.svg" alt="Twitter / X" width={24} height={24} />
+                        <SocialSourceIcon source={Source.Twitter} size={24} />
                     </Swatch>
                     <Swatch label="Bluesky">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img src="/ui/icons/bsky-circle.svg" alt="Bluesky" width={24} height={24} />
+                        <SocialSourceIcon source={Source.Bsky} size={24} />
+                    </Swatch>
+                    <Swatch label="colorful">
+                        <SocialSourceIcon source={Source.Lens} size={24} colorful />
+                    </Swatch>
+                    <Swatch label="square">
+                        <SocialSourceIcon source={Source.Farcaster} size={24} square />
                     </Swatch>
                 </>
             ),
-            usage: `import LensIcon from '@dimensiondev/assets/lens.svg';
+            usage: `import { Source } from '@dimensiondev/enums';
+import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 
-<LensIcon width={24} height={24} />`,
+<SocialSourceIcon source={Source.Lens} size={24} />
+<SocialSourceIcon source={Source.Farcaster} size={24} />
+<SocialSourceIcon source={Source.Twitter} size={24} />
+<SocialSourceIcon source={Source.Bsky} size={24} />`,
         },
         {
             slug: 'qr-code',

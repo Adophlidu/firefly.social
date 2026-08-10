@@ -146,6 +146,9 @@ importers:
 
   apps/ui:
     dependencies:
+      '@dimensiondev/enums':
+        specifier: workspace:^
+        version: link:../../packages/enums
       '@dimensiondev/ui':
         specifier: workspace:^
         version: link:../../packages/ui
@@ -1292,6 +1295,9 @@ importers:
       '@dimensiondev/assets':
         specifier: workspace:^
         version: link:../assets
+      '@dimensiondev/enums':
+        specifier: workspace:^
+        version: link:../enums
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
