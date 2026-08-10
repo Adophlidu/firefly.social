@@ -1,6 +1,5 @@
-import { classNames } from '@dimensiondev/utils';
-
 import type { CatalogCategory } from '#/catalog/types.js';
+import { TimePickerDemo } from '#/components/catalog/TimePickerDemo.js';
 
 export const formControlsCategory: CatalogCategory = {
     slug: 'form-controls',
@@ -64,55 +63,14 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'time-picker',
             title: 'Time Picker',
             description:
-                'Static style reference only. rounded-2xl border border-line bg-bgModal panel; selected cell is rounded bg-lightHighlight text-white.',
-            render: (
-                <div className="flex flex-col gap-1.5 rounded-2xl border border-line bg-bgModal px-1 pt-2">
-                    <div className="flex items-center justify-center gap-4 p-1">
-                        <div className="flex flex-col gap-1">
-                            {[10, 11, 12].map((h) => (
-                                <div
-                                    key={h}
-                                    className={classNames(
-                                        'flex h-8 w-12 items-center justify-center rounded text-sm',
-                                        h === 11 ? 'bg-lightHighlight text-white' : 'text-second',
-                                    )}
-                                >
-                                    {h}
-                                </div>
-                            ))}
-                        </div>
-                        <div className="h-32 w-px bg-line" />
-                        <div className="flex flex-col gap-1">
-                            {[5, 6, 7].map((m) => (
-                                <div
-                                    key={m}
-                                    className={classNames(
-                                        'flex h-8 w-12 items-center justify-center rounded text-sm',
-                                        m === 6 ? 'bg-lightHighlight text-white' : 'text-second',
-                                    )}
-                                >
-                                    0{m}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            ),
-            usage: `<div className="flex flex-col gap-1.5 rounded-2xl border border-line bg-bgModal px-1 pt-2">
-  <div className="flex items-center justify-center gap-4 p-1">
-    <div className="flex flex-col gap-1">
-      <div className="flex h-8 w-12 items-center justify-center rounded text-sm text-second">10</div>
-      <div className="flex h-8 w-12 items-center justify-center rounded text-sm bg-lightHighlight text-white">11</div>
-      <div className="flex h-8 w-12 items-center justify-center rounded text-sm text-second">12</div>
-    </div>
-    <div className="h-32 w-px bg-line" />
-    <div className="flex flex-col gap-1">
-      <div className="flex h-8 w-12 items-center justify-center rounded text-sm text-second">05</div>
-      <div className="flex h-8 w-12 items-center justify-center rounded text-sm bg-lightHighlight text-white">06</div>
-      <div className="flex h-8 w-12 items-center justify-center rounded text-sm text-second">07</div>
-    </div>
-  </div>
-</div>`,
+                'Live @dimensiondev/ui/TimePicker — click to open a scrollable hour/minute wheel; selected cell is rounded bg-lightHighlight text-white.',
+            render: <TimePickerDemo />,
+            usage: `import { TimePicker } from '@dimensiondev/ui/TimePicker';
+
+const [open, setOpen] = useState(false);
+const [value, setValue] = useState(new Date());
+
+<TimePicker open={open} onToggle={setOpen} value={value} onChange={setValue} />`,
         },
         {
             slug: 'date-picker',

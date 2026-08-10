@@ -1313,6 +1313,9 @@ importers:
       react-qr-code:
         specifier: ^2.0.21
         version: 2.2.0(react@19.2.8)
+      react-use:
+        specifier: 17.6.1
+        version: 17.6.1(patch_hash=ea14a6cdc220517df807df982386ad9b455f0302c4513a5c93aff7ce8f3eb36b)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.0
         version: '@typescript/typescript6@6.0.2'

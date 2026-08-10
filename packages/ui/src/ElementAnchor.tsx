@@ -1,7 +1,9 @@
+'use client';
+
 import { type HTMLProps, memo, useEffect, useRef } from 'react';
 import { useIntersection } from 'react-use';
 
-interface ElementAnchorProps extends HTMLProps<HTMLDivElement> {
+export interface ElementAnchorProps extends HTMLProps<HTMLDivElement> {
     callback: (intersection: IntersectionObserverEntry | undefined) => void;
 }
 

@@ -1,13 +1,15 @@
 'use client';
 
+import '@dimensiondev/ui/FootballLoading.css';
+
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type CSSProperties, memo } from 'react';
 
-import { FootballLoading } from '#/components/FootballLoading.js';
 import { getReadableTextColor } from '#/helpers/getReadableTextColor.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { formatFifaAdvancePercent } from '#/helpers/prediction/category/fifaGroups.js';

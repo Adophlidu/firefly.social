@@ -1,9 +1,13 @@
+import '@dimensiondev/ui/FootballLoading.css';
+
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
+import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
 import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -27,6 +31,9 @@ export const feedbackCategory: CatalogCategory = {
                     <Swatch label="panel">
                         <Loading className="h-24 w-40 rounded-xl border border-line" minHeight="auto" />
                     </Swatch>
+                    <Swatch label="football (FIFA-branded)">
+                        <FootballLoading minHeight="auto" size={40} />
+                    </Swatch>
                 </>
             ),
             usage: `import { Loading } from '@dimensiondev/ui/Loading';
@@ -35,6 +42,18 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 <LoadingIcon size={16} />
 <LoadingIcon />
 <Loading className="h-24 w-40 rounded-xl border border-line" minHeight="auto" />`,
+        },
+        {
+            slug: 'element-anchor',
+            title: 'Element Anchor',
+            description:
+                'Live @dimensiondev/ui/ElementAnchor — invisible intersection-observer trigger (rootMargin: 200px) used for infinite-scroll "load more" pagination.',
+            render: <ElementAnchorDemo />,
+            usage: `import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
+
+<ElementAnchor callback={() => fetchNextPage()}>
+  {isFetchingNextPage ? <Loading /> : null}
+</ElementAnchor>`,
         },
         {
             slug: 'snackbar',

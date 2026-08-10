@@ -1,5 +1,8 @@
 'use client';
 
+import '@dimensiondev/ui/FootballLoading.css';
+
+import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -7,7 +10,6 @@ import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { FootballLoading } from '#/components/FootballLoading.js';
 import { PredictionBracketChampionCard } from '#/components/Prediction/Category/Bracket/PredictionBracketChampionCard.js';
 import { PredictionBracketMatchCard } from '#/components/Prediction/Category/Bracket/PredictionBracketMatchCard.js';
 import { PredictionBracketRoundTabs } from '#/components/Prediction/Category/Bracket/PredictionBracketRoundTabs.js';
