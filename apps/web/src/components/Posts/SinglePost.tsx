@@ -1,6 +1,7 @@
 'use client';
 
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -15,7 +16,6 @@ import { NoSSR } from '#/components/NoSSR.js';
 import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
-import { ShareButtonWithAnimationContext } from '#/components/Posts/ShareButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { usePathname, useRouter } from '#/esm/navigation.js';
 import { isFireflyPostUrl } from '#/helpers/fireflyPostUrl.js';

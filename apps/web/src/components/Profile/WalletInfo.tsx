@@ -3,6 +3,7 @@
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+import { EnsName } from '@dimensiondev/ui/EnsName';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -14,7 +15,6 @@ import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCard.js';
 import { PredictionProfilesCard } from '#/components/Prediction/PredictionProfilesCard.js';
-import { EnsName } from '#/components/Profile/EnsName.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WalletProfileTags } from '#/components/Profile/WalletProfileTags.js';
 import { formatPrice } from '#/helpers/formatPrice.js';

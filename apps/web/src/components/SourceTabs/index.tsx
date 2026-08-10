@@ -1,24 +1,10 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
-import type { HTMLProps, PropsWithChildren } from 'react';
+import { SourceTabsBar, type SourceTabsBarProps } from '@dimensiondev/ui/SourceTabsBar';
 
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 
-export function SourceTabs({ className, children }: PropsWithChildren<HTMLProps<HTMLDivElement>>) {
-    return (
-        <div
-            className={classNames(
-                'no-scrollbar sticky top-[54px] z-30 flex w-full items-center overflow-x-auto overflow-y-hidden border-b border-line bg-primaryBottom px-3 md:top-0',
-                {
-                    'top-[53px]': IS_APPLE && IS_SAFARI,
-                },
-                className,
-            )}
-        >
-            <nav className="no-scrollbar flex min-w-0 grow gap-3 overflow-x-auto text-xl" aria-label="Tabs">
-                {children}
-            </nav>
-        </div>
-    );
+export function SourceTabs(props: Omit<SourceTabsBarProps, 'isStickyOffset'>) {
+    const isStickyOffset = IS_APPLE && IS_SAFARI;
+    return <SourceTabsBar {...props} isStickyOffset={isStickyOffset} />;
 }

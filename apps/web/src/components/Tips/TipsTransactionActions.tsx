@@ -6,6 +6,7 @@ import { ExtraLikeType, Source, TipsDetailViewType, TipsNotificationType, TxReac
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, runInSafeAsync } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -21,7 +22,6 @@ import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
 import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { ShareButtonWithAnimation } from '#/components/Posts/ShareButton.js';
 import { FIREFLY_MENTION } from '#/constants/mentions.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

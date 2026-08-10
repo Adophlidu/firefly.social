@@ -2,6 +2,7 @@
 
 import SettingIcon from '@dimensiondev/assets/setting.svg';
 import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
+import { EnsName } from '@dimensiondev/ui/EnsName';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import { useContext, useEffect, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { ComeBackButton } from '#/components/Profile/ComeBackButton.js';
-import { EnsName } from '#/components/Profile/EnsName.js';
 import { FireflyAccountInfoUI } from '#/components/Profile/FireflyAccountInfoUI.js';
 import { FireflyAccountMoreButton } from '#/components/Profile/FireflyAccountMoreButton.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';

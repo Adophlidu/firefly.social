@@ -19,6 +19,7 @@ import {
     resolvePerpsMarketIconBackground,
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
+import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { classNames } from '@dimensiondev/utils';
 import {
     Dialog,
@@ -45,7 +46,6 @@ import {
     toPerpsMarketDisplayName,
     toRawPerpsMarketName,
 } from '#/components/Perps/marketSelection.js';
-import { PerpsFavoriteButton } from '#/components/Perps/PerpsFavoriteButton.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';

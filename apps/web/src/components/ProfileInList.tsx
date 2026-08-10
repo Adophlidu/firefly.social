@@ -1,6 +1,7 @@
 'use client';
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
+import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils';
 import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
@@ -9,7 +10,6 @@ import type { Components } from 'react-markdown';
 
 import { Avatar } from '#/components/Avatar.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
-import { PlainParagraph, VoidLineBreak } from '#/components/Markup/overrides.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Link } from '#/esm/Link.js';

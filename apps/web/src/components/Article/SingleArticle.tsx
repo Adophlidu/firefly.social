@@ -1,4 +1,5 @@
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import { useQuery } from '@tanstack/react-query';
@@ -12,7 +13,6 @@ import { ArticleBody } from '#/components/Article/ArticleBody.js';
 import { SingleArticleHeader } from '#/components/Article/SingleArticleHeader.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
-import { ShareButtonWithAnimationContext } from '#/components/Posts/ShareButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { useRouter } from '#/esm/navigation.js';
 import { extractFirstImageFromHtml } from '#/helpers/extractFirstImageFromHtml.js';

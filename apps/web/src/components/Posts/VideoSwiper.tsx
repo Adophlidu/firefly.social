@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
+import { SwiperIndicator } from '@dimensiondev/ui/SwiperIndicator';
 import { memo, useState } from 'react';
 
-import { SwiperIndicator } from '#/components/Posts/SwiperIndicator.js';
 import { VideoAsset } from '#/components/Posts/VideoAsset.js';
 import type { Attachment } from '#/providers/types/SocialMedia.js';
 

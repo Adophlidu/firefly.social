@@ -13,7 +13,8 @@
             "import": "./src/*.tsx"
         },
         "./Tooltip.css": "./src/Tooltip.css",
-        "./FootballLoading.css": "./src/FootballLoading.css"
+        "./FootballLoading.css": "./src/FootballLoading.css",
+        "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css"
     },
     "files": [
         "src"

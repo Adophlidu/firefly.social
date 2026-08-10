@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils';
 import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
@@ -12,7 +13,6 @@ import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
 import { FollowButton } from '#/components/Channel/FollowButton.js';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
-import { PlainParagraph, VoidLineBreak } from '#/components/Markup/overrides.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';

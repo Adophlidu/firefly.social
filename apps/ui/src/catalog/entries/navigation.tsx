@@ -8,6 +8,8 @@ import { PureLinkDemo } from '#/components/catalog/PureLinkDemo.js';
 import { SecondTabsDemo } from '#/components/catalog/SecondTabsDemo.js';
 import { SolidTabsDemo } from '#/components/catalog/SolidTabsDemo.js';
 import { SourceNavDemo } from '#/components/catalog/SourceNavDemo.js';
+import { SourceTabsBarDemo } from '#/components/catalog/SourceTabsBarDemo.js';
+import { SwiperIndicatorDemo } from '#/components/catalog/SwiperIndicatorDemo.js';
 import { TabsDemo } from '#/components/catalog/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
@@ -195,6 +197,29 @@ import { Link } from '#/components/Link.js';
 
 <Indicator active />
 <Indicator />`,
+        },
+        {
+            slug: 'swiper-indicator',
+            title: 'Swiper Indicator',
+            description:
+                'Live @dimensiondev/ui/SwiperIndicator — a clickable dot-bar used under image/video/frame swipers. Click a dot to switch.',
+            render: <SwiperIndicatorDemo />,
+            usage: `import { SwiperIndicator } from '@dimensiondev/ui/SwiperIndicator';
+
+<SwiperIndicator activeIndex={activeIndex} total={4} onChange={setActiveIndex} />`,
+        },
+        {
+            slug: 'source-tabs-bar',
+            title: 'Source Tabs Bar',
+            description:
+                "Live @dimensiondev/ui/SourceTabsBar — the sticky nav shell used by token category tabs, compose-intent tabs, and explore's source tabs; isStickyOffset is a plain boolean prop (apps/web computes IS_APPLE && IS_SAFARI). Click a tab to switch.",
+            render: <SourceTabsBarDemo />,
+            usage: `import { SourceTabsBar } from '@dimensiondev/ui/SourceTabsBar';
+
+<SourceTabsBar isStickyOffset={IS_APPLE && IS_SAFARI}>
+  <a href="/posts">Posts</a>
+  <a href="/replies">Replies</a>
+</SourceTabsBar>`,
         },
     ],
 };

@@ -2,6 +2,7 @@
 
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { MenuItem } from '@headlessui/react';
@@ -13,7 +14,6 @@ import urlcat from 'urlcat';
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { PostWithLinkButton } from '#/components/Actions/PostWithLinkButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { ShareButtonWithAnimation } from '#/components/Posts/ShareButton.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';

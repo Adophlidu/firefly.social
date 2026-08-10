@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { memo, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 
 import { LikeButton } from '#/components/Actions/LikeButton.js';
 import { ActivityCellSnapshotAction } from '#/components/ActivityCell/Snapshot/ActivityCellSnapshotAction.js';
 import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
-import { ShareButtonWithAnimationContext } from '#/components/Posts/ShareButton.js';
 import { SingleSnapshotHeader } from '#/components/Snapshot/SingleSnapshotHeader.js';
 import { SnapshotActions } from '#/components/Snapshot/SnapshotActions.js';
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';

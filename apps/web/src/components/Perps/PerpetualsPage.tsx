@@ -11,6 +11,7 @@ import {
 } from '@dimensiondev/iframe-bridge';
 import { formatPerpsFunding, formatPerpsPercent, formatPerpsPrice } from '@dimensiondev/perps-core/utils';
 import { type PerpsAddress, usePerpsClient } from '@dimensiondev/perps-react';
+import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -30,7 +31,6 @@ import {
 } from '#/components/Perps/perpsAccountTab.js';
 import { PerpsChart } from '#/components/Perps/PerpsChart.js';
 import { PerpsMarketSelector } from '#/components/Perps/PerpsMarketSelector.js';
-import { PerpsMetric } from '#/components/Perps/PerpsMetric.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';

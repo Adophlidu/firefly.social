@@ -1,4 +1,5 @@
 import { Source } from '@dimensiondev/enums';
+import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
@@ -7,7 +8,6 @@ import type { Address } from 'viem';
 
 import { ConditionalLink } from '#/components/ConditionalLink.js';
 import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
-import { EnsName } from '#/components/Profile/EnsName.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';

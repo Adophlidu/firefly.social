@@ -3,12 +3,11 @@
 import PostedIcon from '@dimensiondev/assets/posted.svg';
 import RevisedIcon from '@dimensiondev/assets/revised.svg';
 import { ArticlePlatform, ArticleType } from '@dimensiondev/enums';
+import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
+import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
-
-import { ActivityCellAction } from '#/components/ActivityCell/ActivityCellAction.js';
-import { ActivityCellActionTag } from '#/components/ActivityCell/ActivityCellActionTag.js';
 
 interface Props {
     type: ArticleType;

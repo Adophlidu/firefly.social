@@ -3,6 +3,8 @@
 import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import { Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { EnsName } from '@dimensiondev/ui/EnsName';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
@@ -19,8 +21,6 @@ import { useDisableScrollRestore } from '#/components/DisableScrollRestore/index
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
-import { ShareButtonWithAnimationContext } from '#/components/Posts/ShareButton.js';
-import { EnsName } from '#/components/Profile/EnsName.js';
 import { SwapActions } from '#/components/Swap/SwapActions.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { TokenIcon } from '#/components/TokenIcon.js';

@@ -3,12 +3,14 @@ import '@dimensiondev/ui/Tooltip.css';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { HackedButton } from '@dimensiondev/ui/HackedButton';
+import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
 import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
 import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
+import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const buttonsCategory: CatalogCategory = {
@@ -166,6 +168,37 @@ export const buttonsCategory: CatalogCategory = {
 <RestrictedRegionButton tooltipContent="This feature is currently unavailable in your region.">
   Restricted Region
 </RestrictedRegionButton>`,
+        },
+        {
+            slug: 'perps-favorite-button',
+            title: 'Perps Favorite Button',
+            description:
+                'Live @dimensiondev/ui/PerpsFavoriteButton — a star toggle used to favorite a perps market. label is a required aria-label prop.',
+            render: (
+                <>
+                    <Swatch label="favorited">
+                        <PerpsFavoriteButton favorite label="Remove from favorites" className="size-5" />
+                    </Swatch>
+                    <Swatch label="not favorited">
+                        <PerpsFavoriteButton favorite={false} label="Add to favorites" className="size-5" />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
+
+<PerpsFavoriteButton favorite={isFavorite} label="Toggle favorite" onClick={toggle} />`,
+        },
+        {
+            slug: 'share-button-with-animation',
+            title: 'Share Button With Animation',
+            description:
+                'Live @dimensiondev/ui/ShareButtonWithAnimation — the paper-airplane icon in the post action bar; animates via ShareButtonWithAnimationContext when the parent row is hovered. Hover the box below.',
+            render: <ShareButtonWithAnimationDemo />,
+            usage: `import { ShareButtonWithAnimation, ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
+
+<ShareButtonWithAnimationContext value={isHovered}>
+  <ShareButtonWithAnimation />
+</ShareButtonWithAnimationContext>`,
         },
     ],
 };

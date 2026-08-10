@@ -1,6 +1,11 @@
 import { DefiUnitedTier } from '@dimensiondev/enums';
+import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
+import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { Code } from '@dimensiondev/ui/Code';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
+import { EnsName } from '@dimensiondev/ui/EnsName';
+import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
+import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { Time } from '@dimensiondev/ui/Time';
@@ -189,6 +194,89 @@ import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
 <SnapshotApprovalChoices choices={choices} value={values} onChange={setValues} />
 <SnapshotQuadraticChoices choices={choices} value={quantities} onChange={setQuantities} />
 <SnapshotRankChoices choices={choices} value={order} onChange={setOrder} />`,
+        },
+        {
+            slug: 'ens-name',
+            title: 'ENS Name',
+            description:
+                'Live @dimensiondev/ui/EnsName — truncates a long ENS label to 15 chars with an ellipsis, keeping the .eth (or other) suffix always visible.',
+            render: (
+                <>
+                    <Swatch label="short">
+                        <EnsName ens="vitalik.eth" />
+                    </Swatch>
+                    <Swatch label="long (truncated)">
+                        <EnsName ens="areallyreallylongensname.eth" className="max-w-[160px]" />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { EnsName } from '@dimensiondev/ui/EnsName';
+
+<EnsName ens="vitalik.eth" />`,
+        },
+        {
+            slug: 'perps-metric',
+            title: 'Perps Metric',
+            description:
+                'Live @dimensiondev/ui/PerpsMetric — a label/value pair used in the perps market header; an optional description renders as a click-to-toggle tooltip.',
+            render: (
+                <>
+                    <Swatch label="plain">
+                        <PerpsMetric label="24h Volume" value="$1.2M" />
+                    </Swatch>
+                    <Swatch label="with description (click the label)">
+                        <PerpsMetric
+                            label="Funding"
+                            value="0.0021%"
+                            helpLabel="What is funding?"
+                            description="Funding is paid periodically between long and short positions."
+                        />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
+
+<PerpsMetric label="24h Volume" value="$1.2M" />
+<PerpsMetric label="Funding" value="0.0021%" helpLabel="What is funding?" description="..." />`,
+        },
+        {
+            slug: 'activity-cell-action',
+            title: 'Activity Cell Action',
+            description:
+                'Live @dimensiondev/ui/ActivityCellAction and ActivityCellActionTag — a row + bordered pill used in activity-feed rows (votes, article revisions, prediction buys/sells). icon is a required ReactElement, cloned with width/height 12.',
+            render: (
+                <ActivityCellAction>
+                    <ActivityCellActionTag icon={<VerifyIcon />}>Voted</ActivityCellActionTag>
+                </ActivityCellAction>
+            ),
+            usage: `import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
+import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
+
+<ActivityCellAction>
+  <ActivityCellActionTag icon={<VoteIcon />}>Voted</ActivityCellActionTag>
+</ActivityCellAction>`,
+        },
+        {
+            slug: 'markup-overrides',
+            title: 'Markup Overrides',
+            description:
+                "Live @dimensiondev/ui/MarkupOverrides — PlainParagraph unwraps react-markdown's <p> down to its children (avoids nested-block warnings inside profile/channel bios); VoidLineBreak drops <br> entirely. Normally passed as react-markdown `components` overrides rather than called directly — shown here called directly to prove they produce no wrapper markup.",
+            render: (
+                <>
+                    <Swatch label="PlainParagraph (renders children, no <p>)">
+                        <PlainParagraph>Just the text, no paragraph wrapper.</PlainParagraph>
+                    </Swatch>
+                    <Swatch label="VoidLineBreak (renders nothing)">
+                        <span className="text-third">before</span>
+                        <VoidLineBreak />
+                        <span className="text-third">after</span>
+                    </Swatch>
+                </>
+            ),
+            usage: `import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
+import ReactMarkdown from 'react-markdown';
+
+<ReactMarkdown components={{ p: PlainParagraph, br: VoidLineBreak }}>{bio}</ReactMarkdown>`,
         },
     ],
 };

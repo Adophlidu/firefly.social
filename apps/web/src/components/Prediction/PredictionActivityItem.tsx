@@ -1,4 +1,6 @@
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
+import { EnsName } from '@dimensiondev/ui/EnsName';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { memo, useCallback, useRef } from 'react';
@@ -9,11 +11,9 @@ import { Avatar } from '#/components/Avatar.js';
 import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Link } from '#/components/Link.js';
-import { ShareButtonWithAnimationContext } from '#/components/Posts/ShareButton.js';
 import { PredictionActivityAction } from '#/components/Prediction/PredictionActivityAction.js';
 import { PredictionActivityBody } from '#/components/Prediction/PredictionActivityBody.js';
 import { PredictionPlatformIcon } from '#/components/Prediction/PredictionPlatformIcon.js';
-import { EnsName } from '#/components/Profile/EnsName.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';

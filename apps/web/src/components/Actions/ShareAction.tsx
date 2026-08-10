@@ -1,6 +1,7 @@
 'use client';
 
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import { memo } from 'react';
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { PostWithLinkButton } from '#/components/Actions/PostWithLinkButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { ShareButtonWithAnimation } from '#/components/Posts/ShareButton.js';
 import { PolymarketShareMenuItems } from '#/components/Prediction/PolymarketShareMenuItems.js';
 import type { PolymarketShareImagePayload } from '#/hooks/prediction/usePolymarketShareImageActions.js';
 import { captureShareIconClickEvent, type ShareIconCellType } from '#/providers/telemetry/captureClickEvent.js';

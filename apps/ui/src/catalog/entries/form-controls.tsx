@@ -3,6 +3,7 @@ import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { FormInputDemo } from '#/components/catalog/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/FormTextareaDemo.js';
+import { NumberSelectorDemo } from '#/components/catalog/NumberSelectorDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { SwitchDemo } from '#/components/catalog/SwitchDemo.js';
 import { TimePickerDemo } from '#/components/catalog/TimePickerDemo.js';
@@ -160,6 +161,17 @@ const [selected, setSelected] = useState<string[]>(['posts']);
   selectedOptions={selected}
   onOptionsChange={setSelected}
 />`,
+        },
+        {
+            slug: 'number-selector',
+            title: 'Number Selector',
+            description:
+                'Live @dimensiondev/ui/NumberSelector — a Popover-based numeric picker used for the poll duration fields. Click to open the panel.',
+            render: <NumberSelectorDemo />,
+            usage: `import { NumberSelector } from '@dimensiondev/ui/NumberSelector';
+
+<NumberSelector label="Days" value={value} numbers={{ min: 0, max: 7 }} onChange={setValue} />
+<NumberSelector label="Days" value={value} numbers={[0, 1, 2, 3, 7, 14]} onChange={setValue} />`,
         },
     ],
 };
