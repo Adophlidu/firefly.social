@@ -4,12 +4,12 @@ import { envs } from '@dimensiondev/envs/web';
 import { ExceptionId } from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { type SnackbarMessage, useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon, XCircleIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { type ForwardedRef, type ReactNode, useCallback, useMemo, useState } from 'react';
 
 import { CloseButton } from '#/components/IconButton.js';
-import { type SnackbarMessage, useSnackbar } from '#/components/Snackbar.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 
 export interface ErrorReportSnackbarProps {

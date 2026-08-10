@@ -3,12 +3,12 @@
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import InfoIcon from '@dimensiondev/assets/info.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { ClipboardDocumentCheckIcon, ClipboardDocumentIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
 import type { ErrorReportSnackbarProps } from '#/components/ErrorReportSnackbar.js';
-import { useSnackbar } from '#/components/Snackbar.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 
 export function WarnSnackbar({ id, detail, message, ref }: ErrorReportSnackbarProps) {

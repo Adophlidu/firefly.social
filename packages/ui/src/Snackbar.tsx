@@ -1,10 +1,13 @@
+'use client';
+
+import CloseIcon from '@dimensiondev/assets/close.svg';
+import { IconButton } from '@dimensiondev/ui/IconButton';
+import { classNames } from '@dimensiondev/utils';
 import { Transition } from '@headlessui/react';
-import { CheckCircleIcon, ExclamationCircleIcon, InformationCircleIcon, XCircleIcon } from '@heroicons/react/24/solid';
 import {
     createContext,
     forwardRef,
     type HTMLAttributes,
-    type JSX,
     type ReactNode,
     useCallback,
     useContext,
@@ -13,21 +16,21 @@ import {
     useState,
 } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
-
 type SnackbarVariant = 'default' | 'success' | 'error' | 'warning' | 'info';
 
 export type SnackbarKey = string;
 
-export type OptionsObject = Omit<Snackbar, 'id' | 'message'>;
+export type SnackbarMessage = ReactNode;
 
-interface Snackbar {
+export type OptionsObject = Omit<SnackbarItem, 'id' | 'message'>;
+
+interface SnackbarItem {
     id: string;
     message: SnackbarMessage;
     key?: SnackbarKey;
     preventDuplicate?: boolean;
-    action?: (key: SnackbarKey) => JSX.Element;
-    content?: (key: SnackbarKey, message?: SnackbarMessage) => JSX.Element;
+    action?: (key: SnackbarKey) => ReactNode;
+    content?: (key: SnackbarKey, message?: SnackbarMessage) => ReactNode;
     variant?: SnackbarVariant;
     persist?: boolean;
     duration?: number;
@@ -54,7 +57,7 @@ export const useSnackbar = (): SnackbarContextType => {
     return ctx;
 };
 
-interface SnackbarProviderProps {
+export interface SnackbarProviderProps {
     maxSnack: number;
     anchorOrigin: {
         vertical: 'top' | 'bottom';
@@ -65,28 +68,25 @@ interface SnackbarProviderProps {
     children: ReactNode;
 }
 
-export function SnackbarProvider({ maxSnack, autoHideDuration, children }: SnackbarProviderProps) {
-    const [items, setItems] = useState<Snackbar[]>([]);
-    const timers = useRef<Record<string, NodeJS.Timeout>>({});
+export function SnackbarProvider({ autoHideDuration, children }: SnackbarProviderProps) {
+    const [items, setItems] = useState<SnackbarItem[]>([]);
+    const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
     const pausedTimers = useRef<Record<string, { remainingTime: number; startTime: number }>>({});
 
     // Keep a ref in sync with items so callbacks don't need items in their dependency arrays.
     // Assigning directly in the render body (not in useEffect) ensures the ref is always
     // current before any event handler fires.
-    const itemsRef = useRef<Snackbar[]>(items);
+    const itemsRef = useRef<SnackbarItem[]>(items);
     itemsRef.current = items;
 
-    const closeSnackbar = useCallback(
-        (id?: string) => {
-            const targetId = id || (itemsRef.current.length > 0 ? itemsRef.current[0].id : null);
+    const closeSnackbar = useCallback((id?: string) => {
+        const targetId = id || (itemsRef.current.length > 0 ? itemsRef.current[0].id : null);
 
-            if (!targetId) return;
+        if (!targetId) return;
 
-            // Mark the snackbar as closing to trigger the fade animation
-            setItems((prev) => prev.map((s) => (s.id === targetId ? { ...s, isClosing: true } : s)));
-        },
-        [], // stable — reads items via ref
-    );
+        // Mark the snackbar as closing to trigger the fade animation
+        setItems((prev) => prev.map((s) => (s.id === targetId ? { ...s, isClosing: true } : s)));
+    }, []);
 
     const handleSnackbarLeave = useCallback((id: string) => {
         // After the closing animation, trigger the slide animation for remaining items
@@ -108,25 +108,22 @@ export function SnackbarProvider({ maxSnack, autoHideDuration, children }: Snack
         setItems((prev) => prev.map((s) => ({ ...s, isMoving: false })));
     }, []);
 
-    const pauseTimer = useCallback(
-        (id: string) => {
-            if (timers.current[id]) {
-                clearTimeout(timers.current[id]);
-                delete timers.current[id];
+    const pauseTimer = useCallback((id: string) => {
+        if (timers.current[id]) {
+            clearTimeout(timers.current[id]);
+            delete timers.current[id];
 
-                // Store the remaining time and start time for resuming
-                const now = Date.now();
-                const elapsed = now - (pausedTimers.current[id]?.startTime || now);
-                const remainingTime = Math.max(0, (itemsRef.current.find((s) => s.id === id)?.duration || 0) - elapsed);
+            // Store the remaining time and start time for resuming
+            const now = Date.now();
+            const elapsed = now - (pausedTimers.current[id]?.startTime || now);
+            const remainingTime = Math.max(0, (itemsRef.current.find((s) => s.id === id)?.duration || 0) - elapsed);
 
-                pausedTimers.current[id] = {
-                    remainingTime,
-                    startTime: now,
-                };
-            }
-        },
-        [], // stable — reads items via ref
-    );
+            pausedTimers.current[id] = {
+                remainingTime,
+                startTime: now,
+            };
+        }
+    }, []);
 
     const resumeTimer = useCallback(
         (id: string) => {
@@ -161,7 +158,7 @@ export function SnackbarProvider({ maxSnack, autoHideDuration, children }: Snack
 
             const id = crypto.randomUUID();
             const isCustom = typeof options.content === 'function';
-            const snackbar: Snackbar = {
+            const snackbar: SnackbarItem = {
                 id,
                 isCustom,
                 key: options.key,
@@ -185,7 +182,7 @@ export function SnackbarProvider({ maxSnack, autoHideDuration, children }: Snack
 
             return id;
         },
-        [autoHideDuration, closeSnackbar], // items removed — read via ref
+        [autoHideDuration, closeSnackbar],
     );
 
     const snackbarContent = useMemo(() => {
@@ -198,7 +195,7 @@ export function SnackbarProvider({ maxSnack, autoHideDuration, children }: Snack
     return (
         <SnackbarContext.Provider value={snackbarContent}>
             {children}
-            <div className="fixed right-4 top-4 z-50 flex flex-col gap-2">
+            <div className="fixed top-4 right-4 z-50 flex flex-col gap-2">
                 {items.map((snack, index) => (
                     <Transition
                         key={snack.id}
@@ -256,37 +253,55 @@ const variantClasses: Record<SnackbarVariant, string> = {
     info: 'bg-blue-500 text-white',
 };
 
-const variantIcons: Record<SnackbarVariant, JSX.Element> = {
-    default: (
-        <div className="flex size-6 items-center justify-center rounded-full">
-            <InformationCircleIcon width={24} height={24} />
-        </div>
-    ),
-    success: (
-        <div className="flex size-6 items-center justify-center rounded-full">
-            <CheckCircleIcon width={24} height={24} />
-        </div>
-    ),
-    error: (
-        <div className="flex size-6 items-center justify-center rounded-full">
-            <XCircleIcon width={24} height={24} />
-        </div>
-    ),
-    warning: (
-        <div className="flex size-6 items-center justify-center rounded-full">
-            <ExclamationCircleIcon width={24} height={24} />
-        </div>
-    ),
-    info: (
-        <div className="flex size-6 items-center justify-center rounded-full">
-            <InformationCircleIcon width={24} height={24} />
-        </div>
-    ),
-};
+function VariantIcon({ variant }: { variant: SnackbarVariant }) {
+    const common = 'size-6';
+    switch (variant) {
+        case 'success':
+            return (
+                <svg className={common} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path
+                        fillRule="evenodd"
+                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                        clipRule="evenodd"
+                    />
+                </svg>
+            );
+        case 'error':
+            return (
+                <svg className={common} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path
+                        fillRule="evenodd"
+                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
+                        clipRule="evenodd"
+                    />
+                </svg>
+            );
+        case 'warning':
+            return (
+                <svg className={common} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path
+                        fillRule="evenodd"
+                        d="M9.401 1.503c1.155-2.002 4.043-2.002 5.197 0l7.355 12.748c1.154 2.001-.29 4.499-2.598 4.499H4.645c-2.309 0-3.752-2.498-2.598-4.499L9.4 1.503ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+                        clipRule="evenodd"
+                    />
+                </svg>
+            );
+        case 'info':
+        case 'default':
+        default:
+            return (
+                <svg className={common} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path
+                        fillRule="evenodd"
+                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+                        clipRule="evenodd"
+                    />
+                </svg>
+            );
+    }
+}
 
-export type SnackbarMessage = ReactNode;
-
-const SnackbarContent = forwardRef<
+export const SnackbarContent = forwardRef<
     HTMLDivElement,
     HTMLAttributes<HTMLDivElement> & {
         children: SnackbarMessage;
@@ -294,27 +309,37 @@ const SnackbarContent = forwardRef<
         onClose?: () => void;
         onMouseEnter?: () => void;
         onMouseLeave?: () => void;
+        closeTooltip?: ReactNode;
     }
->(({ children, variant = 'default', onClose, onMouseEnter, onMouseLeave, className, ...props }, ref) => {
+>(({ children, variant = 'default', onClose, onMouseEnter, onMouseLeave, closeTooltip, className, ...props }, ref) => {
     return (
         <div
             ref={ref}
-            className={`relative flex min-w-[300px] max-w-[400px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg ${variantClasses[variant]} ${className || ''}`}
+            className={classNames(
+                'relative flex max-w-[400px] min-w-[300px] items-center justify-between rounded-lg px-4 py-3 text-sm shadow-lg',
+                variantClasses[variant],
+                className,
+            )}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
             {...props}
         >
             <div className="flex flex-1 items-center gap-3">
-                {variantIcons[variant]}
+                <div className="flex size-6 items-center justify-center rounded-full">
+                    <VariantIcon variant={variant} />
+                </div>
                 <div className="flex-1">{children}</div>
             </div>
             {onClose ? (
-                <CloseButton
-                    className="ml-4 p-2 hover:bg-snackbarCloseHover"
+                <IconButton
+                    className="hover:bg-snackbarCloseHover ml-4 p-2"
                     size={16}
                     onClick={onClose}
-                    IconProps={{ className: '!text-white' }}
-                />
+                    tooltip={closeTooltip}
+                    aria-label="Close"
+                >
+                    <CloseIcon width={16} height={16} className="!text-white" />
+                </IconButton>
             ) : null}
         </div>
     );

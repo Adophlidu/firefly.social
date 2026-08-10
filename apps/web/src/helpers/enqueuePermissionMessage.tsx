@@ -1,5 +1,6 @@
+import type { SnackbarKey } from '@dimensiondev/ui/Snackbar';
+
 import { PermissionSnackbar } from '#/components/PermissionSnackbar.js';
-import type { SnackbarKey } from '#/components/Snackbar.js';
 import { openSnackbar } from '#/controllers/openSnackbar.js';
 
 export function enqueuePermissionMessage(rejected: boolean, onEnable?: () => void) {

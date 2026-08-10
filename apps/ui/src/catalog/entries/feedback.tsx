@@ -2,9 +2,9 @@ import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { CheckCircleIcon, ExclamationCircleIcon, XCircleIcon } from '@heroicons/react/24/solid';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const feedbackCategory: CatalogCategory = {
@@ -40,33 +40,15 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
             slug: 'snackbar',
             title: 'Snackbar',
             description:
-                'Static style reference only. Solid rounded-lg pill, shadow-lg, min-w-[300px] — variantClasses from Snackbar.tsx.',
-            render: (
-                <>
-                    <Swatch label="success (bg-success)">
-                        <div className="flex min-w-[280px] items-center gap-3 rounded-lg bg-success px-4 py-3 text-sm text-white shadow-lg">
-                            <CheckCircleIcon className="size-6" />
-                            Changes saved
-                        </div>
-                    </Swatch>
-                    <Swatch label="error (bg-commonDanger)">
-                        <div className="flex min-w-[280px] items-center gap-3 rounded-lg bg-commonDanger px-4 py-3 text-sm text-white shadow-lg">
-                            <XCircleIcon className="size-6" />
-                            Something went wrong
-                        </div>
-                    </Swatch>
-                    <Swatch label="warning (bg-commonWarn)">
-                        <div className="flex min-w-[280px] items-center gap-3 rounded-lg bg-commonWarn px-4 py-3 text-sm text-white shadow-lg">
-                            <ExclamationCircleIcon className="size-6" />
-                            Check your connection
-                        </div>
-                    </Swatch>
-                </>
-            ),
-            usage: `<div className="flex min-w-[280px] items-center gap-3 rounded-lg bg-success px-4 py-3 text-sm text-white shadow-lg">
-  <CheckCircleIcon className="size-6" />
-  Changes saved
-</div>`,
+                'Live @dimensiondev/ui/Snackbar — SnackbarContent variants plus enqueue triggers via SnackbarProvider.',
+            render: <SnackbarDemo />,
+            usage: `import { SnackbarContent, SnackbarProvider, useSnackbar } from '@dimensiondev/ui/Snackbar';
+
+<SnackbarProvider maxSnack={3} autoHideDuration={3000} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} classes={{}}>
+  <EnqueueButton />
+</SnackbarProvider>
+
+<SnackbarContent variant="success">Changes saved</SnackbarContent>`,
         },
         {
             slug: 'no-results-fallback',

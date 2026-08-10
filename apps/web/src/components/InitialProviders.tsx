@@ -2,12 +2,12 @@
 
 import { SessionType } from '@dimensiondev/enums';
 import { clearChunkReloadGuard, initGlobalErrorHandlers } from '@dimensiondev/exception-tracker';
+import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom, classNames } from '@dimensiondev/utils';
 import { isServer } from '@tanstack/react-query';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 import { useEffectOnce } from 'react-use';
 
-import { SnackbarProvider } from '#/components/Snackbar.js';
 import { usePathname } from '#/esm/navigation.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { persistSharerSession } from '#/helpers/sharerSession.js';

@@ -1,3 +1,5 @@
+import type { SnackbarMessage } from '@dimensiondev/ui/Snackbar';
+import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 import { UserRejectionError } from '@dimensiondev/utils';
 import { isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -6,8 +8,6 @@ import { first } from 'lodash-es';
 import { EstimateGasExecutionError } from 'viem';
 import { z } from 'zod';
 
-import type { SnackbarMessage } from '#/components/Snackbar.js';
-import { SnackbarErrorMessage } from '#/components/SnackbarErrorMessage.js';
 import { DecryptionError, FarcasterInvalidSignerKey, FetchError } from '#/constants/error.js';
 import { getErrorMessageFromFetchError } from '#/helpers/getErrorMessageFromFetchError.js';
 import { isInsufficientGasError } from '#/helpers/isInsufficientGasError.js';
