@@ -28,6 +28,7 @@
     "dependencies": {
         "@dimensiondev/assets": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
+        "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
         "@headlessui/react": "^2.2.10",
         "@tippyjs/react": "^4.2.6",

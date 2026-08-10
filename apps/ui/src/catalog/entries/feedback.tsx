@@ -8,6 +8,7 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
+import { ErrorBoundaryDemo } from '#/components/catalog/ErrorBoundaryDemo.js';
 import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -96,6 +97,23 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 
 <CircleCheckboxIcon size={20} checked />
 <CircleCheckboxIcon size={20} checked={false} />`,
+        },
+        {
+            slug: 'error-boundary',
+            title: 'Error Boundary',
+            description:
+                'Live @dimensiondev/ui/ErrorBoundary — a class-based error boundary with @dimensiondev/exception-tracker reporting and chunk-load-error auto-recovery baked in. renderCrash is a required render prop (no default crash UI); shouldRethrow lets a caller escalate specific errors past this boundary instead of showing the crash UI. apps/web wraps this with FireflyUnauthorizedError as shouldRethrow and its own CrashUI (dev-panel copy-report button, useDeveloperSettingsStore) in components/ErrorBoundary/index.tsx. Click "Crash it" below (auto-report disabled for this demo).',
+            render: <ErrorBoundaryDemo />,
+            usage: `import { ErrorBoundary } from '@dimensiondev/ui/ErrorBoundary';
+
+<ErrorBoundary
+  shouldRethrow={(error) => MyAppSpecificError.is(error)}
+  renderCrash={({ error, onRetry }) => (
+    <CrashCard type={error.type} message={error.message} onRetry={onRetry} />
+  )}
+>
+  {children}
+</ErrorBoundary>`,
         },
     ],
 };

@@ -1301,6 +1301,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../enums
+      '@dimensiondev/exception-tracker':
+        specifier: workspace:^
+        version: link:../exception-tracker
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
