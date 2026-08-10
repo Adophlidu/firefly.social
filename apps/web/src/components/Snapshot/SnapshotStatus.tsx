@@ -1,10 +1,8 @@
 'use client';
 
-import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
-import ClosedIcon from '@dimensiondev/assets/snapshot-closed.svg';
-import RejectedIcon from '@dimensiondev/assets/snapshot-rejected.svg';
 import { SnapshotState } from '@dimensiondev/enums';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { SnapshotStatus as GenericSnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
+import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
@@ -14,8 +12,6 @@ interface Props {
 }
 
 export function SnapshotStatus({ status, className }: Props) {
-    const isActiveOrPending = status === SnapshotState.Active || status === SnapshotState.Pending;
-
     const title = useMemo(() => {
         switch (status) {
             case SnapshotState.Active:
@@ -35,20 +31,5 @@ export function SnapshotStatus({ status, className }: Props) {
                 return null;
         }
     }, [status]);
-    return (
-        <div
-            className={classNames(
-                'flex items-center gap-1 rounded-full bg-lightMain px-3 py-[2px] text-sm leading-[18px] text-lightBottom opacity-40',
-                {
-                    '!bg-highlight !text-white !opacity-100': status === SnapshotState.Active,
-                    '!bg-highlight !bg-opacity-50 !text-white !opacity-50': status === SnapshotState.Pending,
-                    '!bg-danger !bg-opacity-50 !text-white': status === SnapshotState.Rejected,
-                },
-                className,
-            )}
-        >
-            {isActiveOrPending ? <ActiveIcon /> : status === SnapshotState.Rejected ? <RejectedIcon /> : <ClosedIcon />}
-            <span>{title}</span>
-        </div>
-    );
+    return <GenericSnapshotStatus status={status} className={className} title={title} />;
 }

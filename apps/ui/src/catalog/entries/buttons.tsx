@@ -2,6 +2,8 @@ import '@dimensiondev/ui/Tooltip.css';
 
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { HackedButton } from '@dimensiondev/ui/HackedButton';
+import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
@@ -138,6 +140,32 @@ export const buttonsCategory: CatalogCategory = {
             usage: `import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 
 <RemoveButton tooltip="Remove" onClick={onRemove} />`,
+        },
+        {
+            slug: 'hacked-button',
+            title: 'Hacked Button',
+            description:
+                'Live @dimensiondev/ui/HackedButton — a fixed disabled danger-styled ClickableButton shown on flagged/hacked profiles. children is a required prop (no default text baked in); apps/web wraps this with the lingui-translated label.',
+            render: <HackedButton>Hack / Phish</HackedButton>,
+            usage: `import { HackedButton } from '@dimensiondev/ui/HackedButton';
+
+<HackedButton>Hack / Phish</HackedButton>`,
+        },
+        {
+            slug: 'restricted-region-button',
+            title: 'Restricted Region Button',
+            description:
+                'Live @dimensiondev/ui/RestrictedRegionButton — a disabled ClickableButton with a Tooltip explaining why. tooltipContent/children are required props; apps/web wraps this with the lingui-translated copy.',
+            render: (
+                <RestrictedRegionButton tooltipContent="This feature is currently unavailable in your region.">
+                    Restricted Region
+                </RestrictedRegionButton>
+            ),
+            usage: `import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
+
+<RestrictedRegionButton tooltipContent="This feature is currently unavailable in your region.">
+  Restricted Region
+</RestrictedRegionButton>`,
         },
     ],
 };
