@@ -1,4 +1,5 @@
-import { Source } from '@dimensiondev/enums';
+import { RelatedWalletSource, Source } from '@dimensiondev/enums';
+import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { classNames } from '@dimensiondev/utils';
 import QRCode from 'react-qr-code';
@@ -121,6 +122,31 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 <SocialSourceIcon source={Source.Farcaster} size={24} />
 <SocialSourceIcon source={Source.Twitter} size={24} />
 <SocialSourceIcon source={Source.Bsky} size={24} />`,
+        },
+        {
+            slug: 'related-source-icon',
+            title: 'Related Source Icon',
+            description:
+                'Live @dimensiondev/ui/RelatedSourceIcon — solid-fill marks for wallet-related-account badges (renders null for sources with no icon).',
+            render: (
+                <>
+                    <Swatch label="Lens">
+                        <RelatedSourceIcon source={RelatedWalletSource.lens} size={20} />
+                    </Swatch>
+                    <Swatch label="Farcaster">
+                        <RelatedSourceIcon source={RelatedWalletSource.farcaster} size={20} />
+                    </Swatch>
+                    <Swatch label="Twitter / X">
+                        <RelatedSourceIcon source={RelatedWalletSource.twitter} size={20} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { RelatedWalletSource } from '@dimensiondev/enums';
+import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
+
+<RelatedSourceIcon source={RelatedWalletSource.lens} size={20} />
+<RelatedSourceIcon source={RelatedWalletSource.farcaster} size={20} />
+<RelatedSourceIcon source={RelatedWalletSource.twitter} size={20} />`,
         },
         {
             slug: 'qr-code',

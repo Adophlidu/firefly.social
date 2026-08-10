@@ -1,14 +1,11 @@
-'use client';
-
 import FarcasterIcon from '@dimensiondev/assets/farcaster-fill.svg';
 import LensIcon from '@dimensiondev/assets/lens-fill.svg';
 import XIcon from '@dimensiondev/assets/x-fill.svg';
 import { RelatedWalletSource } from '@dimensiondev/enums';
-import { useSizeStyle } from '@dimensiondev/hooks';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { memo, type SVGProps } from 'react';
 
-interface RelatedSourceIconProps extends SVGProps<SVGSVGElement> {
+export interface RelatedSourceIconProps extends SVGProps<SVGSVGElement> {
     size?: number;
     source: RelatedWalletSource;
 }
@@ -16,17 +13,18 @@ interface RelatedSourceIconProps extends SVGProps<SVGSVGElement> {
 export const RelatedSourceIcon = memo(function RelatedSourceIcon({
     source,
     size = 20,
+    style,
     ...props
 }: RelatedSourceIconProps) {
-    const style = useSizeStyle(size, props.style);
+    const sizeStyle = { width: size, height: size, ...style };
 
     switch (source) {
         case RelatedWalletSource.lens:
-            return <LensIcon {...props} style={style} width={size} height={size} />;
+            return <LensIcon {...props} style={sizeStyle} width={size} height={size} />;
         case RelatedWalletSource.farcaster:
-            return <FarcasterIcon {...props} style={style} width={size} height={size} />;
+            return <FarcasterIcon {...props} style={sizeStyle} width={size} height={size} />;
         case RelatedWalletSource.twitter:
-            return <XIcon {...props} style={style} width={size} height={size} />;
+            return <XIcon {...props} style={sizeStyle} width={size} height={size} />;
         case RelatedWalletSource.cyber:
         case RelatedWalletSource.ethLeaderboard:
         case RelatedWalletSource.firefly:
