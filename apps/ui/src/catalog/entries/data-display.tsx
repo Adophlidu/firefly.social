@@ -1,4 +1,6 @@
+import { DefiUnitedTier } from '@dimensiondev/enums';
 import { Code } from '@dimensiondev/ui/Code';
+import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { Time } from '@dimensiondev/ui/Time';
@@ -91,34 +93,23 @@ export const dataDisplayCategory: CatalogCategory = {
             slug: 'defiunited-badge',
             title: 'DeFiUnited Badge',
             description:
-                'Static style reference only. bronze.svg / silver.svg / gold.svg, 15x15, shown next to a profile. (TimestampFormatter also exists in the codebase but stays in apps/web -- it depends on useLingui()/cookie-based locale resolution and a dayjs-twitter formatting chain, real coupling rather than a hook swappable for a prop.)',
+                'Live @dimensiondev/ui/DefiUnitedBadge — bronze/silver/gold badge with a tooltip, shown next to a profile. Hover to see the tooltip. Takes tooltipContent as a plain ReactNode prop; apps/web wraps this with a lingui-translated donation-amount message in components/DefiUnitedBadge/index.tsx.',
             render: (
                 <>
                     <Swatch label="bronze">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img
-                            src="/ui/icons/defiunited/bronze.svg"
-                            alt="Bronze DeFiUnited badge"
-                            width={15}
-                            height={15}
-                        />
+                        <DefiUnitedBadge tier={DefiUnitedTier.Bronze} tooltipContent="DeFiUnited Supporter" />
                     </Swatch>
                     <Swatch label="silver">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img
-                            src="/ui/icons/defiunited/silver.svg"
-                            alt="Silver DeFiUnited badge"
-                            width={15}
-                            height={15}
-                        />
+                        <DefiUnitedBadge tier={DefiUnitedTier.Silver} tooltipContent="DeFiUnited Supporter" />
                     </Swatch>
                     <Swatch label="gold">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
-                        <img src="/ui/icons/defiunited/gold.svg" alt="Gold DeFiUnited badge" width={15} height={15} />
+                        <DefiUnitedBadge tier={DefiUnitedTier.Gold} tooltipContent="Donated 120 ETH to DeFiUnited" />
                     </Swatch>
                 </>
             ),
-            usage: `<img src="/icons/defiunited/gold.svg" alt="Gold DeFiUnited badge" width={15} height={15} />`,
+            usage: `import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
+
+<DefiUnitedBadge tier={DefiUnitedTier.Gold} tooltipContent="Donated 120 ETH to DeFiUnited" />`,
         },
         {
             slug: 'time',

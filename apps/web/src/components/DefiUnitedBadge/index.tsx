@@ -1,30 +1,17 @@
 'use client';
 
-import BronzeBadge from '@dimensiondev/assets/defiunited/bronze.svg';
-import GoldBadge from '@dimensiondev/assets/defiunited/gold.svg';
-import SilverBadge from '@dimensiondev/assets/defiunited/silver.svg';
-import { DefiUnitedTier } from '@dimensiondev/enums';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import {
+    DefiUnitedBadge as GenericDefiUnitedBadge,
+    type DefiUnitedBadgeProps as GenericDefiUnitedBadgeProps,
+} from '@dimensiondev/ui/DefiUnitedBadge';
 import { Trans } from '@lingui/react/macro';
-import type { SVGAttributes } from 'react';
 
-interface DefiUnitedBadgeProps {
-    tier: DefiUnitedTier;
+interface DefiUnitedBadgeProps extends Omit<GenericDefiUnitedBadgeProps, 'tooltipContent'> {
     symbol?: string;
     amount?: string;
-    className?: string;
 }
 
-const BADGE_SIZE = 15;
-
-const badgeByTier: Record<DefiUnitedTier, React.FunctionComponent<SVGAttributes<SVGElement>>> = {
-    [DefiUnitedTier.Bronze]: BronzeBadge,
-    [DefiUnitedTier.Silver]: SilverBadge,
-    [DefiUnitedTier.Gold]: GoldBadge,
-};
-
-export function DefiUnitedBadge({ tier, symbol, amount, className }: DefiUnitedBadgeProps) {
-    const Icon = badgeByTier[tier];
+export function DefiUnitedBadge({ symbol, amount, ...rest }: DefiUnitedBadgeProps) {
     const formattedAmount = amount ? parseFloat(amount).toString() : undefined;
     const tooltipContent =
         formattedAmount && symbol ? (
@@ -34,9 +21,5 @@ export function DefiUnitedBadge({ tier, symbol, amount, className }: DefiUnitedB
         ) : (
             <Trans>DeFiUnited Supporter</Trans>
         );
-    return (
-        <Tooltip content={tooltipContent} placement="top">
-            <Icon className={className} width={BADGE_SIZE} height={BADGE_SIZE} />
-        </Tooltip>
-    );
+    return <GenericDefiUnitedBadge {...rest} tooltipContent={tooltipContent} />;
 }

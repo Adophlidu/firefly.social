@@ -1,3 +1,5 @@
+import { Indicator } from '@dimensiondev/ui/Indicator';
+
 import type { CatalogCategory } from '#/catalog/types.js';
 
 export const navigationCategory: CatalogCategory = {
@@ -76,11 +78,28 @@ export const navigationCategory: CatalogCategory = {
             slug: 'footnote-link',
             title: 'Footnote Link',
             description:
-                'Static style reference only. text-sm text-secondary hover:underline — shown under embedded content. (ElementAnchor is a behavior-only infinite-scroll sentinel with no visual style of its own, so it is out of scope for this catalog.)',
+                "Static style reference only. text-sm text-secondary hover:underline — shown under embedded content. (ElementAnchor is a behavior-only infinite-scroll sentinel with no visual style of its own, so it is out of scope for this catalog. SecondTabs/SolidTabs/NotFound/NotFoundView/ConditionalLink stay in apps/web too — they all hard-depend on the app Link component's trusted-URL/confirm-leaving-modal/internal-routing logic, real coupling rather than a hook swappable for a prop.)",
             render: <span className="text-sm text-secondary hover:underline">firefly.social</span>,
             usage: `<a href={url} className="text-sm text-secondary hover:underline">
   firefly.social
 </a>`,
+        },
+        {
+            slug: 'indicator',
+            title: 'Indicator',
+            description:
+                'Live @dimensiondev/ui/Indicator — a pagination-dot bar used to page through embedded cards. bg-highlight when active, opacity-50 when not.',
+            render: (
+                <div className="flex">
+                    <Indicator active />
+                    <Indicator />
+                    <Indicator />
+                </div>
+            ),
+            usage: `import { Indicator } from '@dimensiondev/ui/Indicator';
+
+<Indicator active />
+<Indicator />`,
         },
     ],
 };
