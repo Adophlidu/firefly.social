@@ -6,6 +6,7 @@ import { FormTextareaDemo } from '#/components/catalog/FormTextareaDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { SwitchDemo } from '#/components/catalog/SwitchDemo.js';
 import { TimePickerDemo } from '#/components/catalog/TimePickerDemo.js';
+import { TypeFilterDemo } from '#/components/catalog/TypeFilterDemo.js';
 
 export const formControlsCategory: CatalogCategory = {
     slug: 'form-controls',
@@ -140,6 +141,25 @@ const [value, setValue] = useState(new Date());
 <span className="flex size-[28px] items-center justify-center rounded-full border border-second text-sm leading-5 text-second">
   6
 </span>`,
+        },
+        {
+            slug: 'type-filter',
+            title: 'Type Filter',
+            description:
+                "Live @dimensiondev/ui/TypeFilter — a checkbox-style multi/single-select list with a section title. title/signInLabel are required plain-ReactNode props (no lingui default baked in); onTrackSelection fires with the newly-selected value, or 'all' when a multi-select clears back to none. apps/web wraps this with the lingui-translated defaults and analytics wiring (captureTypeFilterClickEvent) in components/TypeFilter/index.tsx — the 4 existing call sites needed zero changes.",
+            render: <TypeFilterDemo />,
+            usage: `import { TypeFilter } from '@dimensiondev/ui/TypeFilter';
+
+const [selected, setSelected] = useState<string[]>(['posts']);
+
+<TypeFilter
+  multiple
+  title="Type filter"
+  signInLabel="Sign in"
+  options={[{ value: 'posts', label: 'Posts' }, { value: 'replies', label: 'Replies' }]}
+  selectedOptions={selected}
+  onOptionsChange={setSelected}
+/>`,
         },
     ],
 };
