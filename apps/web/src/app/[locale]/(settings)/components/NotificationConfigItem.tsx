@@ -3,6 +3,7 @@
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Switch } from '@dimensiondev/ui/Switch';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Checkbox } from '@headlessui/react';
@@ -11,7 +12,6 @@ import type { ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { toggleSwitchNotificationConfig } from '#/app/[locale]/(settings)/settings/notification-settings/toggleSwitchNotificationConfig.js';
-import { Switch } from '#/components/Switch/index.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import type { NotificationPlatform, NotificationPushType } from '#/providers/types/Firefly.js';
 

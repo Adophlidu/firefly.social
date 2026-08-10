@@ -1,20 +1,20 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
-import { Switch as HeadlessSwitch, type SwitchProps } from '@headlessui/react';
+import { Switch as HeadlessSwitch, type SwitchProps as HeadlessSwitchProps } from '@headlessui/react';
 import { memo } from 'react';
 
-interface Props extends Omit<SwitchProps, 'className'> {
+export interface SwitchProps extends Omit<HeadlessSwitchProps, 'className'> {
     loading?: boolean;
     className?: string;
     size?: 'small' | 'medium';
 }
 
-export const Switch = memo<Props>(function Switch({ className, loading, size = 'medium', ...rest }) {
+export const Switch = memo<SwitchProps>(function Switch({ className, loading, size = 'medium', ...rest }) {
     return (
         <HeadlessSwitch
             {...rest}
             className={classNames(
-                'group inline-flex shrink-0 items-center rounded-full bg-second transition data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight',
+                'group bg-second data-[checked]:bg-highlight dark:bg-bg data-[checked]:dark:bg-highlight inline-flex shrink-0 items-center rounded-full transition',
                 className,
                 {
                     'h-[18px] w-[32px]': size === 'small',

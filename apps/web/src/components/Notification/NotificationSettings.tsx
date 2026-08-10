@@ -4,13 +4,13 @@ import FilterIcon from '@dimensiondev/assets/filter.svg';
 import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import type { NotificationSource } from '@dimensiondev/enums';
 import { NotificationType, Source } from '@dimensiondev/enums';
+import { Switch } from '@dimensiondev/ui/Switch';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { Switch } from '#/components/Switch/index.js';
 import { TypeFilter } from '#/components/TypeFilter/index.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';

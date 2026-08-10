@@ -1,4 +1,6 @@
 import type { CatalogCategory } from '#/catalog/types.js';
+import { Swatch } from '#/components/catalog/Swatch.js';
+import { SwitchDemo } from '#/components/catalog/SwitchDemo.js';
 import { TimePickerDemo } from '#/components/catalog/TimePickerDemo.js';
 
 export const formControlsCategory: CatalogCategory = {
@@ -10,23 +12,25 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'switch',
             title: 'Switch',
             description:
-                'Static style reference only. bg-second (off) / data-[checked]:bg-highlight (on), in two sizes.',
+                'Live @dimensiondev/ui/Switch — bg-second (off) / data-[checked]:bg-highlight (on), in two sizes. Click to toggle.',
             render: (
                 <>
-                    <span className="inline-flex h-[22px] w-11 items-center rounded-full bg-second p-1">
-                        <span className="size-4 rounded-full bg-white" />
-                    </span>
-                    <span className="inline-flex h-[22px] w-11 items-center justify-end rounded-full bg-highlight p-1">
-                        <span className="size-4 rounded-full bg-white" />
-                    </span>
-                    <span className="inline-flex h-[18px] w-8 items-center justify-end rounded-full bg-highlight p-0.5">
-                        <span className="size-3.5 rounded-full bg-white" />
-                    </span>
+                    <Swatch label="medium">
+                        <SwitchDemo size="medium" />
+                    </Swatch>
+                    <Swatch label="small">
+                        <SwitchDemo size="small" />
+                    </Swatch>
+                    <Swatch label="loading">
+                        <SwitchDemo size="medium" loading />
+                    </Swatch>
                 </>
             ),
-            usage: `<span className="inline-flex h-[22px] w-11 items-center rounded-full bg-second p-1">
-  <span className="size-4 rounded-full bg-white" />
-</span>`,
+            usage: `import { Switch } from '@dimensiondev/ui/Switch';
+
+<Switch size="medium" checked={checked} onChange={setChecked} />
+<Switch size="small" checked={checked} onChange={setChecked} />
+<Switch size="medium" checked={checked} onChange={setChecked} loading />`,
         },
         {
             slug: 'form-input',
