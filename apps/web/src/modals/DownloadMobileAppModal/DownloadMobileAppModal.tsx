@@ -1,7 +1,7 @@
+import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 
-import { Modal } from '#/components/Modal.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import { DownloadMobileAppContent } from '#/modals/DownloadMobileAppModal/DownloadMobileAppContent.js';
 import type { DownloadMobileAppModalRefType } from '#/modals/DownloadMobileAppModal/refs.js';

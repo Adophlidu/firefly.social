@@ -1,10 +1,10 @@
 'use client';
 
 import { ActivityStatus, PageRoute } from '@dimensiondev/enums';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { Trans } from '@lingui/react/macro';
 import { type ReactNode, useCallback } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { useRouter } from '#/esm/navigation.js';
 import type { ActivityInfoResponse } from '#/providers/types/Firefly.js';
 

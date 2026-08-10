@@ -4,6 +4,7 @@ import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { bom, classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,7 +14,6 @@ import QRCode from 'react-qr-code';
 import { useMount } from 'react-use';
 import urlcat from 'urlcat';
 
-import { Modal } from '#/components/Modal.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { Link } from '#/esm/Link.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -46,7 +46,14 @@ export const SignInWithFireflyAppModal = memo(function SignInWithFireflyAppModal
     }, [dispatch, queryClient]);
 
     return (
-        <Modal size="md" title={<Trans>Sign in via Firefly App</Trans>} enableClose onClose={onClose} open={open}>
+        <Modal
+            size="md"
+            title={<Trans>Sign in via Firefly App</Trans>}
+            enableClose
+            closeTooltip={<Trans>Close</Trans>}
+            onClose={onClose}
+            open={open}
+        >
             <div className="relative rounded-[12px] bg-lightBottom text-second transition-all dark:bg-darkBottom">
                 <div className="flex w-full flex-col items-center space-y-3 text-xs">
                     <Content enabled={open} onClose={onClose} />

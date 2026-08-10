@@ -1,9 +1,9 @@
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { AddLensManagerModalOpenProps, AddLensManagerModalRefType } from '#/modals/AddLensManagerModal/refs.js';

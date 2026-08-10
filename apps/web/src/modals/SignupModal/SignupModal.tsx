@@ -1,9 +1,9 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useCallback, useState } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

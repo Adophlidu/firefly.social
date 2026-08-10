@@ -4,8 +4,8 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ModalDemo } from '#/components/catalog/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
-import { CloseIcon } from '#/components/catalog/real-icons.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { TooltipDemo } from '#/components/catalog/TooltipDemo.js';
 
@@ -18,25 +18,13 @@ export const overlaysCategory: CatalogCategory = {
             slug: 'modal',
             title: 'Modal',
             description:
-                'Static style reference only. Centered dialog, rounded-md md:rounded-xl bg-lightBottom dark:bg-darkBottom.',
-            render: (
-                <div className="w-[355px] overflow-hidden rounded-xl border border-line bg-lightBottom dark:bg-darkBottom">
-                    <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                        <span className="font-bold">Confirm action</span>
-                        <CloseIcon className="size-5 text-second" />
-                    </div>
-                    <div className="p-4 text-sm text-second">
-                        Are you sure you want to continue? This cannot be undone.
-                    </div>
-                </div>
-            ),
-            usage: `<div className="w-[355px] overflow-hidden rounded-xl border border-line bg-lightBottom dark:bg-darkBottom">
-  <div className="flex items-center justify-between border-b border-line px-4 py-3">
-    <span className="font-bold">Confirm action</span>
-    <CloseIcon className="size-5 text-second" />
-  </div>
+                'Live @dimensiondev/ui/Modal — centered dialog with a ModalTitle header and scrollable body. Click to open, since Modal renders a real headlessui Dialog.',
+            render: <ModalDemo />,
+            usage: `import { Modal } from '@dimensiondev/ui/Modal';
+
+<Modal open={open} onClose={onClose} title="Confirm action" enableClose closeTooltip="Close" size="xs">
   <div className="p-4 text-sm text-second">Are you sure you want to continue? This cannot be undone.</div>
-</div>`,
+</Modal>`,
         },
         {
             slug: 'modal-title',

@@ -1,9 +1,9 @@
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { EditFireflyProfileModalRefType } from '#/modals/EditFireflyProfileModal/refs.js';
@@ -46,6 +46,7 @@ export function EditFireflyProfileModal({ ref }: Props) {
             onClose={() => dispatch?.close()}
             title={<Trans>Edit Profile</Trans>}
             enableClose
+            closeTooltip={<Trans>Close</Trans>}
             className="w-screen md:w-[455px]"
             dialogPanelClassName="flex-col"
             panelClassName="flex flex-col overflow-auto !px-4 !pb-4 pt-0 md:max-h-[800px]"

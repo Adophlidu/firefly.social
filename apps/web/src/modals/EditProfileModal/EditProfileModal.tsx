@@ -1,10 +1,10 @@
+import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
 import { EditProfileDialogContent } from '#/components/EditProfile/EditProfileDialogContent.js';
-import { Modal } from '#/components/Modal.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { EditProfileModalRefType } from '#/modals/EditProfileModal/refs.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';

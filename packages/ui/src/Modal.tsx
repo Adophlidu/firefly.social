@@ -1,12 +1,14 @@
+'use client';
+
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { classNames } from '@dimensiondev/utils';
 import { Dialog, Transition } from '@headlessui/react';
-import { Trans } from '@lingui/react/macro';
-import { noop } from 'lodash-es';
-import { Fragment, memo, type ReactNode, useEffect, useRef } from 'react';
+import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useRef } from 'react';
 
-import { stopPropagation } from '#/helpers/stopEvent.js';
+function stopPropagation(event: MouseEvent) {
+    event.stopPropagation();
+}
 
 export interface ModalProps {
     className?: string;
@@ -19,6 +21,8 @@ export interface ModalProps {
     enableClose?: boolean;
     enableBack?: boolean;
     enableBackdrop?: boolean;
+    closeTooltip?: ReactNode;
+    backTooltip?: ReactNode;
     /**
      * Close the `onClose` of the dialog.
      * The `onClose` of Dialog will respond to all click events outside the `Dialog.Panel`.
@@ -43,6 +47,8 @@ export const Modal = memo(function Modal({
     enableClose = false,
     enableBack = false,
     enableBackdrop = true,
+    closeTooltip,
+    backTooltip,
     disableDialogClose = true,
     disableBackdropClose = false,
     dialogClassName,
@@ -72,8 +78,8 @@ export const Modal = memo(function Modal({
     return (
         <Transition appear show={open} as={Fragment}>
             <Dialog
-                className={classNames('relative z-modal', dialogClassName)}
-                onClose={disableDialogClose ? noop : onClose}
+                className={classNames('z-modal relative', dialogClassName)}
+                onClose={disableDialogClose ? () => {} : onClose}
                 tabIndex={-1}
             >
                 <div className="fixed inset-0">
@@ -88,7 +94,7 @@ export const Modal = memo(function Modal({
                         {enableBackdrop ? (
                             <Transition.Child
                                 as="div"
-                                className="fixed inset-0 bg-main/25"
+                                className="bg-main/25 fixed inset-0"
                                 enter="ease-out duration-300"
                                 enterFrom="opacity-0"
                                 enterTo="opacity-100"
@@ -116,7 +122,7 @@ export const Modal = memo(function Modal({
                             {title ? (
                                 <div
                                     className={classNames(
-                                        'relative z-10 flex flex-col rounded-md bg-lightBottom dark:bg-darkBottom md:rounded-xl',
+                                        'bg-lightBottom dark:bg-darkBottom relative z-10 flex flex-col rounded-md md:rounded-xl',
                                         className,
                                         {
                                             'w-[520px]': size === 'lg',
@@ -134,8 +140,8 @@ export const Modal = memo(function Modal({
                                         onClose={onClose}
                                         onBack={onBack}
                                         className={titleClassName}
-                                        closeTooltip={<Trans>Close</Trans>}
-                                        backTooltip={<Trans>Back</Trans>}
+                                        closeTooltip={closeTooltip}
+                                        backTooltip={backTooltip}
                                     />
                                     <ModalBody className={panelClassName}>{children}</ModalBody>
                                 </div>

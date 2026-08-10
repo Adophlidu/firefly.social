@@ -5,12 +5,12 @@ import 'swiper/css';
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { NotFoundError } from '@dimensiondev/utils';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, use, useCallback } from 'react';
 import urlcat from 'urlcat';
 
-import { Modal } from '#/components/Modal.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { notFound, useRouter } from '#/esm/navigation.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

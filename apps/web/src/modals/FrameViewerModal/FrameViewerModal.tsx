@@ -1,7 +1,7 @@
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { useState } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { FrameViewerModalOpenProps } from '#/modals/FrameViewerModal/FrameViewerModalContent.js';

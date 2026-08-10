@@ -3,13 +3,13 @@
 import UserIcon from '@dimensiondev/assets/user.svg';
 import { Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { Avatar } from '#/components/Avatar.js';
-import { Modal } from '#/components/Modal.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
@@ -62,6 +62,7 @@ export function PostRestrictionModal({ ref }: Props) {
             size="xs"
             title={<Trans>Post Restriction</Trans>}
             enableClose
+            closeTooltip={<Trans>Close</Trans>}
             onClose={() => dispatch?.close(undefined)}
             panelClassName="px-4 pb-4 pt-0"
         >

@@ -1,10 +1,10 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { ProfileInList } from '#/components/Login/ProfileInList.js';
-import { Modal } from '#/components/Modal.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { ConfirmSyncSessionModalRefType } from '#/modals/ConfirmSyncSessionModal/refs.js';

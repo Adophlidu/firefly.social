@@ -1,8 +1,8 @@
 'use client';
 
+import { Modal } from '@dimensiondev/ui/Modal';
 import { type Ref, useRef, useState } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { VerifiedAddressModalRefType } from '#/modals/VerifiedAddressModal/refs.js';
 import {

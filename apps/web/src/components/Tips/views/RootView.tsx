@@ -1,11 +1,11 @@
 'use client';
 
+import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { createContext, useContext } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { Popover } from '#/components/Popover.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { closeTipsModal } from '#/controllers/openTipsModal.js';
@@ -61,6 +61,8 @@ export function RootView() {
                 size="md"
                 enableClose={!isListView}
                 enableBack={isListView}
+                closeTooltip={<Trans>Close</Trans>}
+                backTooltip={<Trans>Back</Trans>}
                 open={open}
                 onBack={onBack}
                 onClose={onClose}

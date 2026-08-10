@@ -1,8 +1,8 @@
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils';
 import { type Ref, useState } from 'react';
 
-import { Modal } from '#/components/Modal.js';
 import { Popover } from '#/components/Popover.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';

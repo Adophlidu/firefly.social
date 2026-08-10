@@ -16,11 +16,11 @@ vi.mock('#/components/DirectMessages/ContactAvatar.js', () => ({ ContactAvatar: 
 vi.mock('#/components/DirectMessages/useDebouncedDmSearch.js', () => ({
     useDebouncedDmSearch: (value: string) => value,
 }));
-vi.mock('#/components/Modal.js', () => ({
+vi.mock('@dimensiondev/ui/Modal', () => ({
     Modal: ({ children, open }: { children: ReactNode; open: boolean }) => (open ? children : null),
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
-vi.mock('#/components/ModalTitle.js', () => ({ ModalTitle: () => null }));
+vi.mock('@dimensiondev/ui/ModalTitle', () => ({ ModalTitle: () => null }));
 vi.mock('#/components/Popover.js', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
 vi.mock('#/components/VirtualList/VirtualList.js', () => ({
     VirtualList: ({

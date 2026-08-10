@@ -2,6 +2,7 @@
 
 import { CustomTokenType } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils';
 import { privyVisibleChains, visibleChains } from '@dimensiondev/web3/chains';
 import { isSameAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
@@ -15,7 +16,6 @@ import { useConnection } from 'wagmi';
 import { readContracts } from 'wagmi/actions';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { Modal } from '#/components/Modal.js';
 import { FilterPopover } from '#/components/Search/SearchContentPanel.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
@@ -200,6 +200,7 @@ export function AddCustomERC20Modal({ ref }: Props) {
             className="z-50 w-[calc(100%-40px)] md:w-[450px]"
             title={<Trans>Add Token</Trans>}
             enableClose
+            closeTooltip={<Trans>Close</Trans>}
         >
             {props ? (
                 <AddCustomERC20ModalContent
