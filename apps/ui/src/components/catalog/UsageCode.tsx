@@ -6,9 +6,10 @@ import { CheckIcon, CopyIcon } from '#/components/catalog/real-icons.js';
 
 interface UsageCodeProps {
     code: string;
+    html: string;
 }
 
-export const UsageCode = memo(function UsageCode({ code }: UsageCodeProps) {
+export const UsageCode = memo(function UsageCode({ code, html }: UsageCodeProps) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = () => {
@@ -27,9 +28,13 @@ export const UsageCode = memo(function UsageCode({ code }: UsageCodeProps) {
             >
                 {copied ? <CheckIcon className="size-3.5 text-highlight" /> : <CopyIcon className="size-3.5" />}
             </button>
-            <pre className="overflow-x-auto p-5 text-sm leading-6">
-                <code className="font-mono text-main">{code}</code>
-            </pre>
+            {/* html comes from shiki running server-side over our own catalog source strings, not user input */}
+            {/* eslint-disable react/no-danger */}
+            <div
+                className="overflow-x-auto p-5 text-sm leading-6 [&_pre]:!bg-transparent [&_pre]:font-mono"
+                dangerouslySetInnerHTML={{ __html: html }}
+            />
+            {/* eslint-enable react/no-danger */}
         </div>
     );
 });

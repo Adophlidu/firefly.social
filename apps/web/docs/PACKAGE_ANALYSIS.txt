@@ -3,8 +3,8 @@ Package Analysis
 
 Application: apps/web
 
-Total packages: 2143
-Packages with multiple versions: 309
+Total packages: 2159
+Packages with multiple versions: 310
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -160,6 +160,7 @@ Packages with Multiple Versions
  @solana/transactions@4.0.0,5.5.1
  @swc/helpers@0.5.15,0.5.23
  @tybys/wasm-util@0.10.2,0.10.3
+ @types/hast@3.0.4,3.0.5
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
 *@typescript-eslint/eslint-plugin@8.61.0,8.65.0
@@ -894,6 +895,14 @@ Packages with Single Version
  @scure/base@1.2.6
  @scure/bip32@1.7.0
  @scure/bip39@1.6.0
+ @shikijs/core@4.4.2
+ @shikijs/engine-javascript@4.4.2
+ @shikijs/engine-oniguruma@4.4.2
+ @shikijs/langs@4.4.2
+ @shikijs/primitive@4.4.2
+ @shikijs/themes@4.4.2
+ @shikijs/types@4.4.2
+ @shikijs/vscode-textmate@10.0.2
  @shuding/opentype.js@1.4.0-beta.0
  @sinclair/typebox@0.27.10
  @sindresorhus/is@7.2.0
@@ -1061,7 +1070,6 @@ Packages with Single Version
  @types/deep-eql@4.0.2
  @types/estree@1.0.9
  @types/estree-jsx@1.0.5
- @types/hast@3.0.4
  @types/istanbul-lib-coverage@2.0.6
  @types/istanbul-lib-report@3.0.3
  @types/istanbul-reports@3.0.4
@@ -1513,6 +1521,7 @@ Packages with Single Version
  has-tostringtag@1.0.2
  hash.js@1.1.7
  hasown@2.0.4
+ hast-util-to-html@9.0.5
  hast-util-to-jsx-runtime@2.3.6
  hast-util-whitespace@3.0.0
  hermes-compiler@250829098.0.14
@@ -1522,6 +1531,7 @@ Packages with Single Version
  hookable@6.1.1
  html-encoding-sniffer@6.0.0
  html-url-attributes@3.0.1
+ html-void-elements@3.0.0
  htmlparser2@10.1.0
  http-errors@2.0.1
  http-parser-js@0.5.10
@@ -1791,6 +1801,8 @@ Packages with Single Version
  on-exit-leak-free@2.1.2
  once@1.4.0
  onetime@5.1.2
+ oniguruma-parser@0.12.2
+ oniguruma-to-es@4.3.6
  opener@1.5.2
  openid-client@5.7.1
  optionator@0.9.4
@@ -1900,6 +1912,9 @@ Packages with Single Version
  regenerate@1.4.2
  regenerate-unicode-properties@10.2.2
  regenerator-runtime@0.13.11
+ regex@6.1.0
+ regex-recursion@6.0.2
+ regex-utilities@2.3.0
  regexp-tree@0.1.27
  regexp.prototype.flags@1.5.4
  regexpu-core@6.4.0
@@ -1958,6 +1973,7 @@ Packages with Single Version
  shebang-command@2.0.0
  shebang-regex@3.0.0
  shell-quote@1.10.0
+ shiki@4.4.2
  side-channel@1.1.1
  side-channel-list@1.0.1
  side-channel-map@1.0.1

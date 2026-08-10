@@ -5,6 +5,7 @@ import { Breadcrumb } from '#/components/catalog/Breadcrumb.js';
 import { ComponentFooterNav } from '#/components/catalog/ComponentFooterNav.js';
 import { UsageCode } from '#/components/catalog/UsageCode.js';
 import { notFound } from '#/esm/navigation.js';
+import { highlightCode } from '#/helpers/highlightCode.js';
 
 interface Props {
     params: Promise<{ category: string; component: string }>;
@@ -29,6 +30,7 @@ export default async function ComponentPage({ params }: Props) {
     if (!category || !entry) notFound();
 
     const { prev, next } = getAdjacentEntries(categorySlug, componentSlug);
+    const usageHtml = await highlightCode(entry.usage);
 
     return (
         <main className="mx-auto max-w-3xl px-6 py-16">
@@ -42,7 +44,7 @@ export default async function ComponentPage({ params }: Props) {
             </div>
 
             <h2 className="mb-3 mt-12 text-sm font-semibold uppercase tracking-wide text-third">Usage</h2>
-            <UsageCode code={entry.usage} />
+            <UsageCode code={entry.usage} html={usageHtml} />
 
             <ComponentFooterNav prev={prev} next={next} />
         </main>
