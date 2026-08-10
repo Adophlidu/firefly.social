@@ -2,17 +2,19 @@
 
 import DotsIcon from '@dimensiondev/assets/dots.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { getChainInfo } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { MenuItem, MenuItems, type MenuItemsProps } from '@headlessui/react';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, type HTMLProps, memo, type PropsWithChildren } from 'react';
 
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Image } from '#/components/Image.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { stopEvent } from '#/helpers/stopEvent.js';
 import type { Contract } from '#/providers/types/Trending.js';
 
@@ -89,8 +91,8 @@ function ContractItem({ contract, ...rest }: ContractItemProps) {
                 </div>
             </div>
             <CopyTextButton
-                notification="toast"
                 text={contract.address}
+                onCopied={() => enqueueSuccessMessage(t`Copied`)}
                 onClick={(e) => {
                     e.stopPropagation();
                 }}

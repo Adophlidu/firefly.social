@@ -8,10 +8,12 @@ import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddress, isZeroAddress } from '@dimensiondev/web3/utils';
+import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { first, isNumber } from 'lodash-es';
@@ -21,7 +23,6 @@ import { mainnet } from 'viem/chains';
 
 import { ShareAction } from '#/components/Actions/ShareAction.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Link } from '#/components/Link.js';
 import { PriceChart } from '#/components/PriceChart/index.js';
 import { useWithinRangeRecords } from '#/components/PriceChart/useWithinRangeRecords.js';
@@ -31,6 +32,7 @@ import { TokenIcon } from '#/components/TokenIcon.js';
 import { TokenSecurityBar } from '#/components/TokenProfile/TokenSecurityBar.js';
 import { TradeFilter } from '#/components/TokenProfile/TradeFilter.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { resolveCoinGeckoChain } from '#/helpers/resolveCoinGeckoChain.js';
 import { resolveCoinGeckoCoinChainId } from '#/helpers/resolveCoingeckoCoinChainId.js';
@@ -238,10 +240,10 @@ export const TokenMarketData = memo(function TokenMarketData({
                 </div>
                 <CopyTextButton
                     text={address}
-                    notification="toast"
                     size={14}
                     className="text-main"
                     onClick={stopPropagation}
+                    onCopied={() => enqueueSuccessMessage(t`Copied`)}
                 />
                 {contracts.length > 1 ? <ArrowDownIcon width={14} height={14} className="text-second" /> : null}
             </div>

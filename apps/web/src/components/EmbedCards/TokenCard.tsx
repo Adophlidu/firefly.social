@@ -1,13 +1,13 @@
 'use client';
 
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import type { AddressCardProps } from '#/components/EmbedCards/types.js';
 import { Link } from '#/components/Link.js';
@@ -89,7 +89,11 @@ export const TokenCard = memo<AddressCardProps>(function TokenCard({ address, ..
                         <span className="max-w-28 truncate font-inter text-sm font-bold text-third">
                             {formatAddress(address, 4)}
                         </span>
-                        <CopyTextButton text={address} />
+                        <CopyTextButton
+                            text={address}
+                            copyTooltip={<Trans>Copy</Trans>}
+                            copiedTooltip={<Trans>Copied</Trans>}
+                        />
                     </div>
                     {attributes?.address && tradeInfo.tradable && detected?.type === 'eth' ? (
                         <SwapButton

@@ -1,13 +1,13 @@
 'use client';
 
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
+import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback } from 'react';
 
 import { SingleImage } from '#/components/Posts/SingleImage.js';
-import { RemoveButton } from '#/components/RemoveButton.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { formatImageUrl } from '#/helpers/formatImageUrl.js';
 import { resolveMediaObjectUrl } from '#/helpers/resolveMediaObjectUrl.js';
@@ -95,6 +95,7 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                     {!readonly ? (
                         <RemoveButton
                             className="absolute right-1 top-1 z-10"
+                            tooltip={<Trans>Remove</Trans>}
                             onClick={() => handleRemoveImage(target)}
                         />
                     ) : null}
@@ -133,6 +134,7 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                         {!readonly ? (
                             <RemoveButton
                                 className="absolute right-1 top-1 z-10"
+                                tooltip={<Trans>Remove</Trans>}
                                 onClick={() => handleRemoveImage(image)}
                             />
                         ) : null}

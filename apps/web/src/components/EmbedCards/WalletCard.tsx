@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { solana } from '@dimensiondev/web3/chains';
 import { SolanaExplorerResolver } from '@dimensiondev/web3/resolvers';
@@ -14,7 +15,6 @@ import { memo, useMemo } from 'react';
 import { mainnet } from 'viem/chains';
 
 import { Avatar } from '#/components/Avatar.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import type { AddressCardProps } from '#/components/EmbedCards/types.js';
 import { Image } from '#/components/Image.js';
@@ -125,7 +125,13 @@ export const WalletCard = memo<AddressCardProps>(function WalletCard({ address, 
                         >
                             {formatAddress(address, 4)}
                         </Link>
-                        <CopyTextButton size={11} className="size-3.5" text={address} />
+                        <CopyTextButton
+                            size={11}
+                            className="size-3.5"
+                            text={address}
+                            copyTooltip={<Trans>Copy</Trans>}
+                            copiedTooltip={<Trans>Copied</Trans>}
+                        />
                         <AddressLink address={address} networkType={networkType ?? NetworkType.Ethereum} size={14} />
                     </div>
                 </div>

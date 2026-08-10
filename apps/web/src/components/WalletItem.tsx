@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import { useAsyncFn } from 'react-use';
 
 import { ToggleMutedButton } from '#/components/Actions/ToggleMutedButton.js';
 import { Avatar } from '#/components/Avatar.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Link } from '#/components/Link.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
@@ -87,7 +87,11 @@ export const WalletItem = memo<WalletItemProps>(function WalletItem({
                     <Link href={profileLink} className="truncate">
                         {formatAddress(address, 10, 0)}
                     </Link>
-                    <CopyTextButton text={address} />
+                    <CopyTextButton
+                        text={address}
+                        copyTooltip={<Trans>Copy</Trans>}
+                        copiedTooltip={<Trans>Copied</Trans>}
+                    />
                 </div>
             </div>
             {isValidAddress ? (

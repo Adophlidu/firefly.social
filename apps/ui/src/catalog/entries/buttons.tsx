@@ -4,8 +4,9 @@ import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
 import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
-import { CheckIcon, CloseIcon, CopyIcon } from '#/components/catalog/real-icons.js';
+import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const buttonsCategory: CatalogCategory = {
@@ -114,46 +115,29 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'copy-text-button',
             title: 'Copy Text Button',
             description:
-                'Static style reference only. Toggles from the copy icon to a text-highlight check after copying.',
+                'Live @dimensiondev/ui/CopyTextButton — click to copy; toggles from the copy icon to a check icon for 1.5s.',
             render: (
-                <>
-                    <Swatch label="idle">
-                        <button className="p-1" aria-label="Copy">
-                            <CopyIcon className="size-3.5" />
-                        </button>
-                    </Swatch>
-                    <Swatch label="copied">
-                        <button className="p-1" aria-label="Copied">
-                            <CheckIcon className="size-3.5 text-highlight" />
-                        </button>
-                    </Swatch>
-                </>
+                <Swatch label="default">
+                    <CopyTextButtonDemo />
+                </Swatch>
             ),
-            usage: `<button className="p-1" aria-label="Copy">
-  <CopyIcon className="size-3.5" />
-</button>
-<button className="p-1" aria-label="Copied">
-  <CheckIcon className="size-3.5 text-highlight" />
-</button>`,
+            usage: `import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+
+<CopyTextButton text="0x1234...abcd" copyTooltip="Copy" copiedTooltip="Copied" />`,
         },
         {
             slug: 'remove-button',
             title: 'Remove Button',
             description:
-                'Static style reference only. A CloseButton wrapped in a circular bg-gray-500 chip — shown on hover over removable items.',
+                'Live @dimensiondev/ui/RemoveButton — an IconButton wrapped in a circular bg-gray-500 chip, shown on hover over removable items.',
             render: (
                 <Swatch label="default">
-                    <button
-                        className="inline-flex size-6 items-center justify-center rounded-full bg-gray-500"
-                        aria-label="Remove"
-                    >
-                        <CloseIcon className="size-4 text-white" />
-                    </button>
+                    <RemoveButtonDemo />
                 </Swatch>
             ),
-            usage: `<button className="inline-flex size-6 items-center justify-center rounded-full bg-gray-500" aria-label="Remove">
-  <CloseIcon className="size-4 text-white" />
-</button>`,
+            usage: `import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
+
+<RemoveButton tooltip="Remove" onClick={onRemove} />`,
         },
     ],
 };

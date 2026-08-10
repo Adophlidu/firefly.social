@@ -3,6 +3,7 @@
 import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -11,7 +12,6 @@ import { useQuery } from '@tanstack/react-query';
 import { isNumber, uniq } from 'lodash-es';
 import { type HTMLProps, memo, useMemo, useState } from 'react';
 
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { SecurityBadge } from '#/components/EmbedCards/TokenSecurityBadge.js';
 import { Link } from '#/components/Link.js';
 import { SimplePriceChart } from '#/components/PriceChart/SimplePriceChart.js';
@@ -201,7 +201,14 @@ export const TokenProfileCard = memo<Props>(function TokenProfileCard({ symbol, 
                             <span className="max-w-28 truncate font-inter text-[13px] font-bold leading-4 text-third">
                                 {formatAddress(address, 4)}
                             </span>
-                            {address ? <CopyTextButton text={address} className="leading-4 text-third" /> : null}
+                            {address ? (
+                                <CopyTextButton
+                                    text={address}
+                                    className="leading-4 text-third"
+                                    copyTooltip={<Trans>Copy</Trans>}
+                                    copiedTooltip={<Trans>Copied</Trans>}
+                                />
+                            ) : null}
                         </div>
                     ) : null}
                 </div>

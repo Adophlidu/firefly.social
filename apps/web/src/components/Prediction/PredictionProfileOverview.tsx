@@ -3,6 +3,7 @@
 import { BET_PROFILE_FOLLOW_BUTTON_ID } from '@dimensiondev/constants/static';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -13,7 +14,6 @@ import urlcat from 'urlcat';
 
 import { ShareAction } from '#/components/Actions/ShareAction.js';
 import { Avatar } from '#/components/Avatar.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
 import { PolymarketVolumeTraded } from '#/components/Polymarket/PolymarketVolumeTraded.js';
 import { toRate } from '#/components/Polymarket/toRate.js';
@@ -222,6 +222,8 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                             className="ml-2 text-second"
                             size={14}
                             text={address}
+                            copyTooltip={<Trans>Copy</Trans>}
+                            copiedTooltip={<Trans>Copied</Trans>}
                             data-prevent-progress
                             onClick={(e) => {
                                 e.preventDefault();

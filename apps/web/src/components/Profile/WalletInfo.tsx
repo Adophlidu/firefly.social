@@ -2,6 +2,7 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -9,7 +10,6 @@ import { useQuery } from '@tanstack/react-query';
 import { mainnet } from 'viem/chains';
 
 import { Avatar } from '#/components/Avatar.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCard.js';
@@ -133,7 +133,11 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                             <div className="flex min-w-0 items-center gap-1 text-sm leading-[14px] text-secondary max-md:text-xs">
                                 <span className="truncate">{profile.address}</span>
                                 <NoSSR>
-                                    <CopyTextButton text={profile.address} />
+                                    <CopyTextButton
+                                        text={profile.address}
+                                        copyTooltip={<Trans>Copy</Trans>}
+                                        copiedTooltip={<Trans>Copied</Trans>}
+                                    />
                                     {addressLink ? (
                                         <Link target="_blank" href={addressLink}>
                                             <LinkIcon width={14} height={14} />

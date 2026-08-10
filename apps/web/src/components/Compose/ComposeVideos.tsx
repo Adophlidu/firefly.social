@@ -1,8 +1,9 @@
+import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 
-import { RemoveButton } from '#/components/RemoveButton.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { MediaObject } from '#/types/compose.js';
 
@@ -17,7 +18,12 @@ function ComposeVideo({ video, ...rest }: ComposeVideoProps) {
     return (
         <div {...rest} className={classNames('relative overflow-hidden rounded-2xl', rest.className)}>
             <video className="w-full" controls src={blobURL} />
-            <RemoveButton className="absolute right-1 top-1 z-10" size={18} onClick={() => removeVideo(video)} />
+            <RemoveButton
+                className="absolute right-1 top-1 z-10"
+                size={18}
+                tooltip={<Trans>Remove</Trans>}
+                onClick={() => removeVideo(video)}
+            />
         </div>
     );
 }

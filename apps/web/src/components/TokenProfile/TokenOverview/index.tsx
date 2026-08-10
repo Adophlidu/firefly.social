@@ -1,18 +1,19 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { parseUrl } from '@dimensiondev/utils';
 import { getChainInfo } from '@dimensiondev/web3/chains';
 import { formatAddress, formatTokenAddressSui, isValidAddress, isValidTokenAddressSui } from '@dimensiondev/web3/utils';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { first, sortBy } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 
 import { useUpdateContractParams } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/useUpdateContractParams.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Image } from '#/components/Image.js';
 import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
 import { ContractList } from '#/components/TokenProfile/ContractList.js';
@@ -20,6 +21,7 @@ import { DexCoinOverview } from '#/components/TokenProfile/TokenOverview/DexCoin
 import { InfoCard } from '#/components/TokenProfile/TokenOverview/InfoCard.js';
 import { InfoRow } from '#/components/TokenProfile/TokenOverview/InfoRow.js';
 import { Link } from '#/esm/Link.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatMarketCap } from '#/helpers/formatMarketCap.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useDetectToken } from '#/hooks/useDetectToken.js';
@@ -236,7 +238,10 @@ export const TokenOverview = memo<TokenOverviewProps>(function TokenOverview({
                                         {formatAddress(selectedAddress, 4)}
                                     </span>
                                 </Tooltip>
-                                <CopyTextButton notification="toast" text={selectedAddress} />
+                                <CopyTextButton
+                                    text={selectedAddress}
+                                    onCopied={() => enqueueSuccessMessage(t`Copied`)}
+                                />
                                 {contracts.length > 1 ? (
                                     <ContractList contracts={contracts} onSelect={updateContractParams} />
                                 ) : null}

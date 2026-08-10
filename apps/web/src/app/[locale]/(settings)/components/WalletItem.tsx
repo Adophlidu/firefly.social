@@ -6,6 +6,7 @@ import WalletIcon from '@dimensiondev/assets/wallet-circle.svg';
 import VerifiedDarkIcon from '@dimensiondev/assets/wallet-circle-verified.dark.svg';
 import VerifiedLightIcon from '@dimensiondev/assets/wallet-circle-verified.light.svg';
 import { WalletSource } from '@dimensiondev/enums';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils';
@@ -15,7 +16,6 @@ import { motion } from 'framer-motion';
 import { DisconnectBindAddressButton } from '#/app/[locale]/(settings)/components/DisconnectBindAddressButton.js';
 import { PrimaryButton } from '#/app/[locale]/(settings)/components/PrimaryButton.js';
 import { ReportButton } from '#/app/[locale]/(settings)/components/ReportButton.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { resolveConnectionPlatform } from '#/helpers/resolveConnectionPlatform.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { FireflyWalletConnection } from '#/providers/types/Firefly.js';
@@ -94,7 +94,12 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                               ? formatAddressSolana(connection.address, 8)
                               : connection.address}
                     </span>
-                    <CopyTextButton text={connection.address} className="text-second" />
+                    <CopyTextButton
+                        text={connection.address}
+                        className="text-second"
+                        copyTooltip={<Trans>Copy</Trans>}
+                        copiedTooltip={<Trans>Copied</Trans>}
+                    />
                 </div>
             </div>
             {noAction ? null : (

@@ -2,20 +2,22 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, parseUrl } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
 import { InfoCard } from '#/components/TokenProfile/TokenOverview/InfoCard.js';
 import { InfoRow } from '#/components/TokenProfile/TokenOverview/InfoRow.js';
 import { Link as OriginalLink } from '#/esm/Link.js';
+import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { formatAge } from '#/helpers/formatAge.js';
 import { formatMarketCap } from '#/helpers/formatMarketCap.js';
 import { formatDate } from '#/helpers/formatTimestamp.js';
@@ -142,7 +144,7 @@ export const DexCoinOverview = memo<DexCoinOverviewProps>(function DexCoinOvervi
                                     {formatAddress(address, 4)}
                                 </span>
                             </Tooltip>
-                            <CopyTextButton notification="toast" text={address} />
+                            <CopyTextButton text={address} onCopied={() => enqueueSuccessMessage(t`Copied`)} />
                         </div>
                     }
                 />

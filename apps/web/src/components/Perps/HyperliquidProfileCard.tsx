@@ -2,11 +2,11 @@
 
 import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { formatPerpsPnl } from '@dimensiondev/perps-core/utils';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { formatPerpsAccountBalance } from '#/components/Perps/formatPerpsAccountBalance.js';
 import { useHyperliquidProfileAccount } from '#/components/Perps/useHyperliquidProfileAccount.js';
 
@@ -41,7 +41,13 @@ export const HyperliquidProfileCard = memo<HyperliquidProfileCardProps>(function
                     </div>
                     <div className="flex items-center text-[13px] font-medium text-second">
                         {formatAddressEthereum(address, 4, 2)}
-                        <CopyTextButton className="ml-2 text-second" size={14} text={address} />
+                        <CopyTextButton
+                            className="ml-2 text-second"
+                            size={14}
+                            text={address}
+                            copyTooltip={<Trans>Copy</Trans>}
+                            copiedTooltip={<Trans>Copied</Trans>}
+                        />
                     </div>
                 </div>
             </div>

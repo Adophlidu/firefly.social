@@ -1,11 +1,11 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
 import { PredictionPlatformIcon } from '#/components/Prediction/PredictionPlatformIcon.js';
 import { PredictionPlatformName } from '#/components/Prediction/PredictionPlatformName.js';
@@ -74,6 +74,8 @@ export const PredictionProfileCardUI = memo<PredictionProfileCardUIProps>(functi
                             className="ml-2 text-second"
                             size={14}
                             text={profile.proxy}
+                            copyTooltip={<Trans>Copy</Trans>}
+                            copiedTooltip={<Trans>Copied</Trans>}
                             data-prevent-progress
                             onClick={(e) => {
                                 e.preventDefault();
