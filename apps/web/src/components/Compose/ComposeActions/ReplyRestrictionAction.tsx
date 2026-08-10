@@ -1,13 +1,13 @@
 import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { RestrictionType } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
 
 import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
 import { ReplyRestrictionText } from '#/components/Compose/ReplyRestrictionText.js';
-import { Popover as PopoverModal } from '#/components/Popover.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useValidRestrictionTypes } from '#/hooks/useValidRestrictionTypes.js';

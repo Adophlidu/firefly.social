@@ -1,10 +1,30 @@
+'use client';
+
 import { classNames } from '@dimensiondev/utils';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type ReactNode, useEffect, useState } from 'react';
 
-import { useDisableScrollPassive } from '#/hooks/useDisableScrollPassive.js';
+function stopEvent(event: TouchEvent) {
+    event.stopPropagation();
+    event.preventDefault();
+}
 
-interface PopoverProps {
+function useDisableScrollPassive() {
+    const [ref, setRef] = useState<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        if (!ref) return;
+        ref.addEventListener('touchmove', stopEvent, { passive: false });
+
+        return () => {
+            ref.removeEventListener('touchmove', stopEvent);
+        };
+    }, [ref]);
+
+    return { setRef };
+}
+
+export interface PopoverProps {
     open: boolean;
     children?: ReactNode;
     onClose?: () => void;
@@ -39,9 +59,9 @@ export function Popover({
                         leaveTo="opacity-0"
                     >
                         <div
-                            className="fixed inset-0 z-40 bg-main/25 bg-opacity-30"
-                            ref={(ref) => {
-                                setRef(ref);
+                            className="bg-main/25 bg-opacity-30 fixed inset-0 z-40"
+                            ref={(node) => {
+                                setRef(node);
                             }}
                         />
                     </Transition.Child>
@@ -57,14 +77,14 @@ export function Popover({
                 >
                     <Dialog.Panel
                         className={classNames(
-                            'fixed inset-x-6 bottom-3 top-auto z-40 mx-auto flex max-w-[800px] flex-col justify-center rounded-2xl border border-line bg-primaryBottom p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]',
+                            'border-line bg-primaryBottom fixed inset-x-6 top-auto bottom-3 z-40 mx-auto flex max-w-[800px] flex-col justify-center rounded-2xl border p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]',
                             dialogPanelClassName,
                         )}
                         style={{ overflow: !enableOverflow ? 'unset' : 'hidden' }}
                     >
                         {!hiddenTopLine ? (
                             <div className="absolute inset-x-0 top-0.5 z-10 m-auto flex w-20 cursor-pointer justify-center p-2">
-                                <div className="h-1 w-12 rounded-full bg-main" />
+                                <div className="bg-main h-1 w-12 rounded-full" />
                             </div>
                         ) : null}
                         <div

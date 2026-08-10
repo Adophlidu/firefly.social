@@ -1,12 +1,12 @@
 'use client';
 
 import EmojiIcon from '@dimensiondev/assets/emoji.svg';
+import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { t } from '@lingui/core/macro';
 import type { Theme } from 'emoji-picker-react';
 import { memo, useState } from 'react';
 
 import { EmojiPickerPlaceholder } from '#/components/Compose/ComposeActions/EmojiPickerPlaceholder.js';
-import { Popover as PopoverModal } from '#/components/Popover.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { Tippy } from '#/esm/Tippy.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';

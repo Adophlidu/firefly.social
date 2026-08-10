@@ -21,7 +21,7 @@ vi.mock('@dimensiondev/ui/Modal', () => ({
 }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('@dimensiondev/ui/ModalTitle', () => ({ ModalTitle: () => null }));
-vi.mock('#/components/Popover.js', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@dimensiondev/ui/Popover', () => ({ Popover: ({ children }: { children: ReactNode }) => children }));
 vi.mock('#/components/VirtualList/VirtualList.js', () => ({
     VirtualList: ({
         atBottomStateChange,

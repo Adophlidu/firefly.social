@@ -6,11 +6,11 @@ import SendIcon from '@dimensiondev/assets/send2.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+import { Popover } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
-import { Popover } from '#/components/Popover.js';
 import { SuperfortuneSpinningIcon } from '#/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 

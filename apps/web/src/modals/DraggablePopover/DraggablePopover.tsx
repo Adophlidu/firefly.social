@@ -1,8 +1,8 @@
 'use client';
 
+import { Popover } from '@dimensiondev/ui/Popover';
 import { useRef, useState } from 'react';
 
-import { Popover } from '#/components/Popover.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { DraggablePopoverProps, DraggablePopoverRefType } from '#/modals/DraggablePopover/refs.js';
 

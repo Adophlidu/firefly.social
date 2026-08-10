@@ -1,9 +1,9 @@
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
+import { Popover } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils';
 import { type Ref, useState } from 'react';
 
-import { Popover } from '#/components/Popover.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

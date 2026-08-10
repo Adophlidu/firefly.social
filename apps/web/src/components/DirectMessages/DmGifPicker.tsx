@@ -4,12 +4,12 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+import { Popover } from '@dimensiondev/ui/Popover';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
-import { Popover } from '#/components/Popover.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { createDmGifDraft } from '#/providers/orb/chat/media.js';

@@ -1,11 +1,11 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
 
 import { ChannelSearchPanel } from '#/components/Compose/ChannelSearchPanel.js';
-import { Popover as PopoverModal } from '#/components/Popover.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { resolveChannelName } from '#/helpers/resolveChannelName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';

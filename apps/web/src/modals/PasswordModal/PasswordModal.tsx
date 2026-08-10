@@ -1,7 +1,7 @@
 import { Modal } from '@dimensiondev/ui/Modal';
+import { Popover } from '@dimensiondev/ui/Popover';
 import { type Ref, useCallback, useState } from 'react';
 
-import { Popover } from '#/components/Popover.js';
 import { IS_IOS } from '#/constants/browser.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

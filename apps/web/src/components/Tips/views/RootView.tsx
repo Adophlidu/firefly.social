@@ -1,12 +1,12 @@
 'use client';
 
 import { Modal } from '@dimensiondev/ui/Modal';
+import { Popover } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { createContext, useContext } from 'react';
 
-import { Popover } from '#/components/Popover.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { closeTipsModal } from '#/controllers/openTipsModal.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';

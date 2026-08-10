@@ -2,13 +2,13 @@
 
 import { SORTED_SOCIAL_SOURCES, SUPPORTED_ANONYMOUS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Popover, PopoverButton } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
 import { PostBy } from '#/components/Compose/PostBy.js';
-import { Popover as PopoverModal } from '#/components/Popover.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';

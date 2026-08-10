@@ -6,6 +6,7 @@ import { Menu, MenuItem } from '@headlessui/react';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ModalDemo } from '#/components/catalog/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
+import { PopoverDemo } from '#/components/catalog/PopoverDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { TooltipDemo } from '#/components/catalog/TooltipDemo.js';
 
@@ -50,23 +51,16 @@ export const overlaysCategory: CatalogCategory = {
             slug: 'popover',
             title: 'Popover',
             description:
-                'Static style reference only. Bottom sheet, rounded-2xl border border-line bg-primaryBottom, with a drag handle and scrollable body.',
-            render: (
-                <div className="w-full max-w-[420px] rounded-2xl border border-line bg-primaryBottom p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]">
-                    <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-main" />
-                    <div className="flex flex-col gap-2 p-2 text-sm">
-                        <p className="font-medium">Select an option</p>
-                        <p className="text-second">Sheet content scrolls independently of the page.</p>
-                    </div>
-                </div>
-            ),
-            usage: `<div className="w-full max-w-[420px] rounded-2xl border border-line bg-primaryBottom p-3 shadow-[0px_4px_30px_0px_rgba(0,0,0,0.04)] dark:shadow-[0px_8px_20px_0px_rgba(255,255,255,0.04)]">
-  <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-main" />
-  <div className="flex flex-col gap-2 p-2 text-sm">
+                'Live @dimensiondev/ui/Popover — bottom sheet with a drag handle and scrollable body. Click to open, since Popover renders a real headlessui Dialog.',
+            render: <PopoverDemo />,
+            usage: `import { Popover } from '@dimensiondev/ui/Popover';
+
+<Popover open={open} onClose={onClose}>
+  <div className="flex flex-col gap-2 p-2 pt-4 text-sm">
     <p className="font-medium">Select an option</p>
     <p className="text-second">Sheet content scrolls independently of the page.</p>
   </div>
-</div>`,
+</Popover>`,
         },
         {
             slug: 'tooltip',
