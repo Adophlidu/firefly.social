@@ -16,10 +16,15 @@ import {
     formatPerpsUsd as formatPerpsUsdValue,
     normalizePerpsSizeInput,
 } from '@dimensiondev/perps-core/utils';
-import { type PerpsAddress, usePerpsClient, usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import {
+    perpsAccountQueryOptions,
+    type PerpsAddress,
+    usePerpsClient,
+    usePerpsComputedAccountValue,
+} from '@dimensiondev/perps-react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
 import { ArrowLeftRight, Check, ChevronDown, Minus, Plus, PlusCircle, Star, X } from 'lucide-react';
@@ -31,6 +36,7 @@ import {
     getPerpsLeveragePositionLimit,
     type PerpsMarginTier,
 } from '#/components/Perps/getPerpsLeveragePositionLimit.js';
+import { isPerpsReduceOnlyOrderTooLarge } from '#/components/Perps/isPerpsReduceOnlyOrderTooLarge.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
@@ -84,7 +90,10 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
     });
     const { isBlocked, isLoading: isGeoblockLoading } = useIsPerpsBlocked();
-    const { activeAssetData, coinInfo, isMarketDataFresh, rawCoin } = usePerpsMarketData(coin, address ?? undefined);
+    const { activeAssetData, coinInfo, dex, isMarketDataFresh, rawCoin } = usePerpsMarketData(
+        coin,
+        address ?? undefined,
+    );
     const coinDisplayName = toPerpsCoinDisplayName(rawCoin);
     const [marginMode, setMarginMode] = useState<MarginMode>('isolated');
     const [leverage, setLeverage] = useState(() => getDefaultLeverage(coinInfo?.maxLeverage));
@@ -103,6 +112,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const [sheet, setSheet] = useState<Sheet>(null);
     const [isFavorite, setIsFavorite] = useState(favorite);
     const handleClose = () => navigate({ to: '/perps', replace: true });
+    const queryAddress = (perpsAddress ?? '0x0000000000000000000000000000000000000000') as PerpsAddress;
+    const account = useQuery({
+        ...perpsAccountQueryOptions(client, queryAddress, dex),
+        enabled: Boolean(perpsAddress && dex !== undefined),
+    });
 
     useEffect(() => {
         setIsFavorite(favorite);
@@ -133,6 +147,11 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         const amount = sizeUnit === 'USDC' ? input.dividedBy(price) : input;
         return canonicalizePerpsSize(amount, coinInfo.szDecimals);
     }, [coinInfo, orderPrice, sizeInput, sizeUnit]);
+    const positionSize = account.data?.assetPositions.find(({ position }) => position.coin === rawCoin)?.position.szi;
+    const isReduceOnlyTooLarge =
+        reduceOnly &&
+        account.data !== undefined &&
+        isPerpsReduceOnlyOrderTooLarge({ isBuy: direction === 'buy', orderSize: size, positionSize });
     const tpSlContext = {
         isLong: direction === 'buy',
         entryPrice: orderPrice || '',
@@ -253,9 +272,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const orderMutation = useMutation({
         mutationFn: () =>
             withSkipPinCodeCheck(async () => {
-                if (!walletClient || !address) throw new Error('Wallet is unavailable.');
+                if (!walletClient || !perpsAddress) throw new Error('Wallet is unavailable.');
                 if (isBlocked) throw new Error('Perpetuals are unavailable in this region.');
-                if (!coinInfo || !orderPrice || new BigNumber(orderPrice).lte(0)) {
+                if (!coinInfo || dex === undefined || !orderPrice || new BigNumber(orderPrice).lte(0)) {
                     throw new Error('Market price is unavailable.');
                 }
                 if (orderType === 'limit' && !validatePerpsPriceInput(orderPrice, coinInfo.szDecimals)) {
@@ -268,6 +287,21 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                 if (!reduceOnly && hasInsufficientMargin) throw new Error('Insufficient margin.');
 
                 const isLong = direction === 'buy';
+                if (reduceOnly) {
+                    const latestAccount = await client.info.clearinghouseState({ user: perpsAddress, dex });
+                    const latestPositionSize = latestAccount.assetPositions.find(
+                        ({ position }) => position.coin === rawCoin,
+                    )?.position.szi;
+                    if (
+                        isPerpsReduceOnlyOrderTooLarge({
+                            isBuy: isLong,
+                            orderSize: size,
+                            positionSize: latestPositionSize,
+                        })
+                    ) {
+                        throw new Error('Reduce Only order is too large.');
+                    }
+                }
                 const submitOrderPrice =
                     orderType === 'limit' ? canonicalizePerpsPrice(orderPrice, coinInfo.szDecimals) : orderPrice;
                 if (
@@ -394,6 +428,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         !coinInfo ||
         !orderPrice ||
         new BigNumber(size).lte(0) ||
+        (reduceOnly && (account.data === undefined || isReduceOnlyTooLarge)) ||
         (!reduceOnly && (available === undefined || hasInsufficientMargin));
 
     return (
@@ -661,6 +696,8 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         <Trans>Insufficient Balance</Trans>
                     ) : hasInsufficientMargin && !reduceOnly ? (
                         <Trans>Insufficient Margin</Trans>
+                    ) : isReduceOnlyTooLarge ? (
+                        <Trans>Reduce Only order is too large.</Trans>
                     ) : (
                         <Trans>Place Order</Trans>
                     )}

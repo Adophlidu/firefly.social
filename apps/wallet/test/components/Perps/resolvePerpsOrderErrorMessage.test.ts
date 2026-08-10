@@ -19,6 +19,12 @@ describe('resolvePerpsOrderErrorMessage', () => {
         );
     });
 
+    it('maps Hyperliquid reduce-only failures to a friendly message', () => {
+        expect(resolvePerpsOrderErrorMessage('Order 0: Reduce only order would increase position.\nasset=0')).toBe(
+            'Reduce Only order is too large.',
+        );
+    });
+
     it('localizes known client-side errors while preserving unknown errors', () => {
         i18n.loadAndActivate({ locale: 'zh-Hans', messages: zhHansMessages });
 

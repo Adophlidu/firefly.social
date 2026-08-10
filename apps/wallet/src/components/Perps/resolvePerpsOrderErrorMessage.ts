@@ -6,6 +6,9 @@ export function resolvePerpsOrderErrorMessage(message: string) {
     if (minimumOrderValue) return t`Minimum order value is ${minimumOrderValue} USDC.`;
 
     const normalizedMessage = message.replace(/^Order \d+:\s*/u, '');
+    if (normalizedMessage.startsWith('Reduce only order would increase position')) {
+        return t`Reduce Only order is too large.`;
+    }
     switch (normalizedMessage) {
         case 'Wallet is unavailable.':
             return t`Wallet is unavailable.`;
@@ -56,6 +59,8 @@ export function resolvePerpsOrderErrorMessage(message: string) {
             return t`Enter a valid TP/SL price.`;
         case 'Insufficient margin.':
             return t`Insufficient margin.`;
+        case 'Reduce Only order is too large.':
+            return t`Reduce Only order is too large.`;
         case 'Margin can only be added to isolated positions.':
             return t`Margin can only be added to isolated positions.`;
         case 'The minimum margin amount is 0.01 USDC.':

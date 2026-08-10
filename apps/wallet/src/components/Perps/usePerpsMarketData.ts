@@ -136,5 +136,5 @@ export function usePerpsMarketData(coin: string, address?: string) {
 
     const isMarketDataFresh = useCallback(() => marketFreshness.current.isFresh(monotonicNow()), []);
 
-    return { activeAssetData, coinInfo, isMarketDataFresh, markets, rawCoin };
+    return { activeAssetData, coinInfo, dex: staticPart?.dex, isMarketDataFresh, markets, rawCoin };
 }

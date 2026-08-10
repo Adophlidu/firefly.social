@@ -1526,6 +1526,9 @@ msgstr "Publicar"
 msgid "Failed to search. Please try again."
 msgstr "Error al buscar. Inténtelo nuevamente."
 
+msgid "Reduce Only order is too large."
+msgstr "La orden «Solo reducir» es demasiado grande."
+
 msgid "Transaction completed!"
 msgstr "¡Transacción completada!"
 
