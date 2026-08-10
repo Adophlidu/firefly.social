@@ -1,6 +1,7 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
+import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { compose } from '@dimensiondev/utils';
 import { getChainIcon } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -9,7 +10,6 @@ import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { ShrankPrice } from '#/components/ShrankPrice.js';
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
 import { nFormatter } from '#/helpers/formatCommentCounts.js';

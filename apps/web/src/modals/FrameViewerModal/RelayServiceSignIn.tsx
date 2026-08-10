@@ -3,6 +3,7 @@ import { SessionType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { classNames, parseUrl } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -10,7 +11,6 @@ import { rootRouteId, useRouteContext } from '@tanstack/react-router';
 import { useState } from 'react';
 import urlcat from 'urlcat';
 
-import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

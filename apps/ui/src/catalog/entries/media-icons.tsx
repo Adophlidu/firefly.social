@@ -1,8 +1,8 @@
 import { RelatedWalletSource, Source } from '@dimensiondev/enums';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
+import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { classNames } from '@dimensiondev/utils';
-import QRCode from 'react-qr-code';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -152,17 +152,20 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             slug: 'qr-code',
             title: 'Scannable QR Code',
             description:
-                'Static style reference only. rounded-2xl bg-white p-4, using the real react-qr-code renderer.',
+                'Live @dimensiondev/ui/ScannableQRCode — rounded-2xl bg-white p-4 wrapper around react-qr-code, with a blur + reload-icon overlay once the countdown hits 0 or the code has been scanned.',
             render: (
-                <div className="rounded-2xl bg-white p-4">
-                    <QRCode value="https://firefly.social" size={160} />
-                </div>
+                <>
+                    <Swatch label="default">
+                        <ScannableQRCode url="https://firefly.social" size={160} scanned={false} countdown={30} />
+                    </Swatch>
+                    <Swatch label="expired">
+                        <ScannableQRCode url="https://firefly.social" size={160} scanned={false} countdown={0} />
+                    </Swatch>
+                </>
             ),
-            usage: `import QRCode from 'react-qr-code';
+            usage: `import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 
-<div className="rounded-2xl bg-white p-4">
-  <QRCode value="https://firefly.social" size={160} />
-</div>`,
+<ScannableQRCode url="https://firefly.social" size={160} scanned={false} countdown={30} />`,
         },
     ],
 };

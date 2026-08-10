@@ -2,7 +2,7 @@ import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { classNames } from '@dimensiondev/utils';
 import QRCode from 'react-qr-code';
 
-interface Props {
+export interface ScannableQRCodeProps {
     size?: number;
     iconSize?: number;
     url: string;
@@ -11,8 +11,14 @@ interface Props {
     showReload?: boolean;
 }
 
-export function ScannableQRCode(props: Props) {
-    const { url, size = 238, iconSize = 80, scanned, countdown, showReload = false } = props;
+export function ScannableQRCode({
+    url,
+    size = 238,
+    iconSize = 80,
+    scanned,
+    countdown,
+    showReload = false,
+}: ScannableQRCodeProps) {
     return (
         <div className="relative flex items-center justify-center">
             <div

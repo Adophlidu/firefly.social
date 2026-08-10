@@ -1,4 +1,5 @@
 import { Code } from '@dimensiondev/ui/Code';
+import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { VerifyIcon } from '#/components/catalog/real-icons.js';
@@ -28,6 +29,30 @@ export const dataDisplayCategory: CatalogCategory = {
   <TokenIcon className="size-6" />
 </div>
 <div className="text-sm text-gray-500">≈ $240.32</div>`,
+        },
+        {
+            slug: 'shrank-price',
+            title: 'Shrank Price',
+            description:
+                'Live @dimensiondev/ui/ShrankPrice — renders a {n}-marked leading-zero count (e.g. "0.0{4}1234") with the count subscripted, for very small token prices. Passes through plain strings unchanged.',
+            render: (
+                <>
+                    <Swatch label="shrunk">
+                        <span className="text-2xl font-bold">
+                            $<ShrankPrice shrank="0.0{4}1234" />
+                        </span>
+                    </Swatch>
+                    <Swatch label="plain (no {n} marker)">
+                        <span className="text-2xl font-bold">
+                            $<ShrankPrice shrank="120.5" />
+                        </span>
+                    </Swatch>
+                </>
+            ),
+            usage: `import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
+
+<ShrankPrice shrank="0.0{4}1234" />
+<ShrankPrice shrank="120.5" />`,
         },
         {
             slug: 'code',
@@ -64,7 +89,7 @@ export const dataDisplayCategory: CatalogCategory = {
             slug: 'defiunited-badge',
             title: 'DeFiUnited Badge',
             description:
-                'Static style reference only. bronze.svg / silver.svg / gold.svg, 15x15, shown next to a profile. (TimestampFormatter and ShrankPrice also exist in the codebase but have no visual style of their own — they render plain text that inherits whatever classes the caller applies, so there is nothing distinct to catalog for them.)',
+                'Static style reference only. bronze.svg / silver.svg / gold.svg, 15x15, shown next to a profile. (TimestampFormatter also exists in the codebase but stays in apps/web -- it depends on useLingui()/cookie-based locale resolution and a dayjs-twitter formatting chain, real coupling rather than a hook swappable for a prop.)',
             render: (
                 <>
                     <Swatch label="bronze">

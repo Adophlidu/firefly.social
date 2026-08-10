@@ -5,6 +5,7 @@ import { AsyncStatus, FarcasterSignType, FarcasterSignType as SignType, Source, 
 import { envs } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import {
     AbortError,
     classNames,
@@ -22,7 +23,6 @@ import { useCountdown } from 'usehooks-ts';
 import { UserRejectedRequestError } from 'viem';
 
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';
-import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import {
     FarcasterPatchSignerError,

@@ -1,7 +1,7 @@
+import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { hexToRGBA } from '@dimensiondev/utils';
 import { dividedBy, leftShift } from '@dimensiondev/web3/numbers';
 
-import { ShrankPrice } from '#/components/ShrankPrice.js';
 import { formatBalance } from '#/helpers/formatBalance.js';
 import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { formatPrice } from '#/helpers/formatPrice.js';

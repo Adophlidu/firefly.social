@@ -1,5 +1,6 @@
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -9,7 +10,6 @@ import { useState } from 'react';
 import { useAsyncRetry } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
 import { useAbortController } from '#/hooks/useAbortController.js';
 import { logger } from '#/libs/Logger.js';

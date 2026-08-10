@@ -6,6 +6,7 @@ import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { AbortError, classNames, ForbiddenError, InvalidResultError, retry } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -13,7 +14,6 @@ import { useState } from 'react';
 import { useAsync, useAsyncRetry, useUnmount } from 'react-use';
 import { useCountdown } from 'usehooks-ts';
 
-import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { InvalidOrbPermissionError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
