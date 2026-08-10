@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { type NotificationSource, ScrollListKey, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo } from 'react';
@@ -7,7 +8,6 @@ import { memo } from 'react';
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Loading } from '#/components/Loading.js';
 import { mergeNotifications } from '#/helpers/mergeNotifications.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';

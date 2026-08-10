@@ -4,6 +4,7 @@ import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -18,7 +19,6 @@ import { LensAccountActions } from '#/app/[locale]/(settings)/components/LensAcc
 import { PrimaryButton } from '#/app/[locale]/(settings)/components/PrimaryButton.js';
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { IconButton } from '#/components/IconButton.js';
-import { Loading } from '#/components/Loading.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { ProfileName } from '#/components/ProfileName.js';
 import { openAndWaitForCloseDisconnectFireflyAccountModal } from '#/controllers/openDisconnectFireflyAccountModal.js';

@@ -1,5 +1,6 @@
 'use client';
 
+import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
 import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -7,7 +8,6 @@ import { Suspense, useCallback, useEffect, useMemo } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { FootballLoading } from '#/components/FootballLoading.js';
-import { Loading } from '#/components/Loading.js';
 import { NotFound } from '#/components/NotFound.js';
 import { PredictionBookmarkContent } from '#/components/Prediction/Category/PredictionBookmarkContent.js';
 import { PredictionCategoryBracketList } from '#/components/Prediction/Category/PredictionCategoryBracketList.js';

@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Suspense } from 'react';
 
 import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
-import { Loading } from '#/components/Loading.js';
 import { DiscoverPostList } from '#/components/Posts/DiscoverPostList.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 

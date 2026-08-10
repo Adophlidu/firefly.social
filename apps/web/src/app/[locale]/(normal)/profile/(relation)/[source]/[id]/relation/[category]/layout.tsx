@@ -2,12 +2,12 @@ import { REQUIRE_LOGIN_FOLLOWING_CATEGORY } from '@dimensiondev/constants/comput
 import type { FollowCategory, SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { type PropsWithChildren, Suspense } from 'react';
 
 import { FollowPageLayout } from '#/app/[locale]/(normal)/profile/pages/FollowPageLayout.js';
 import { ProfileRelationContextProvider } from '#/app/[locale]/(normal)/profile/pages/ProfileRelationContextProvider.js';
-import { Loading } from '#/components/Loading.js';
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { Title } from '#/components/Profile/Title.js';

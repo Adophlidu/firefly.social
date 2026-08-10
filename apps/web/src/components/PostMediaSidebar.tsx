@@ -3,6 +3,7 @@
 import { MIN_POST_SIZE_PER_THREAD } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, useEffect, useState } from 'react';
@@ -14,7 +15,6 @@ import { QuickReply } from '#/components/Actions/QuickReply.js';
 import { ChannelInfo } from '#/components/Channel/ChannelInfo.js';
 import { CommentList } from '#/components/Comments/index.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
-import { Loading } from '#/components/Loading.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { PostDetailEffect } from '#/components/PostDetailEffect.js';
 import { SinglePost } from '#/components/Posts/SinglePost.js';

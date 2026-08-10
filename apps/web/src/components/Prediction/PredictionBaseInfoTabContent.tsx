@@ -1,10 +1,10 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { use, useMemo } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { PredictionMarketResolution } from '#/components/Prediction/PredictionMarketResolution.js';
 import { FIFA_SLUG } from '#/constants/bets.js';

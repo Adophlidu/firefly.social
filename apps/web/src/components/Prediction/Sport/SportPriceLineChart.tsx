@@ -1,6 +1,7 @@
 'use client';
 
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -11,7 +12,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { CSSProperties } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { matchesTeamLabel } from '#/helpers/prediction/sportScoreUtils.js';

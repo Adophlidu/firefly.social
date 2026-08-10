@@ -2,6 +2,7 @@
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -10,7 +11,6 @@ import { memo, Suspense } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Loading } from '#/components/Loading.js';
 import { PredictionTradeTimelineItem } from '#/components/Prediction/PredictionTradeTimelineItem.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';

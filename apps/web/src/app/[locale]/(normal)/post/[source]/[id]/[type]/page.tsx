@@ -3,13 +3,13 @@
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { EngagementType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { memo, Suspense, use } from 'react';
 
 import { LikeList } from '#/components/Engagement/LikeList.js';
 import { QuoteList } from '#/components/Engagement/QuoteList.js';
 import { RepostList } from '#/components/Engagement/RepostList.js';
-import { Loading } from '#/components/Loading.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { useMounted } from '#/hooks/useMounted.js';
 

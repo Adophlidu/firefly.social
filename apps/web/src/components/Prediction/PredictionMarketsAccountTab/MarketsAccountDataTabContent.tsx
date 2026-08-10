@@ -1,11 +1,11 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { PredictionMarketList } from '#/components/Prediction/PredictionMarketList.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';

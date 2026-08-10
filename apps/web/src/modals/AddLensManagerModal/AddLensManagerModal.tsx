@@ -1,7 +1,7 @@
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { dynamic } from '#/esm/dynamic.js';

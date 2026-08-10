@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
@@ -9,7 +10,6 @@ import { Trans } from '@lingui/react/macro';
 import { first, sumBy } from 'lodash-es';
 import { memo, use, useCallback } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
 import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';

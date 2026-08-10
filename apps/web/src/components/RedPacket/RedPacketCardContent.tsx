@@ -4,6 +4,7 @@ import { SUPPORTED_MEDIA_CORS_SOURCES } from '@dimensiondev/constants/computed';
 import { NetworkType, RedpacketTxType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
@@ -20,7 +21,6 @@ import type { Address } from 'viem';
 
 import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { Loading } from '#/components/Loading.js';
 import { AmountProgressText } from '#/components/RedPacket/AmountProgressText.js';
 import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import { useAvailabilityComputed } from '#/components/RedPacket/hooks/useAvailabilityComputed.js';

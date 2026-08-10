@@ -1,6 +1,6 @@
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Suspense } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { FollowingPredictionTimeline } from '#/components/Prediction/FollowingPredictionTimeline.js';
 

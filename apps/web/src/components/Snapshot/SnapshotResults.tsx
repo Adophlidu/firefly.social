@@ -1,10 +1,10 @@
 'use client';
 
 import { SnapshotState } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { memo, Suspense } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { SnapshotVotesList } from '#/components/Snapshot/SnapshotVotesList.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { nFormatter } from '#/helpers/formatCommentCounts.js';

@@ -2,11 +2,11 @@
 
 import { BetsLeaderboardTab, PolymarketRankOrder, PolymarketRankPeriod } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { Suspense, useCallback, useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { PredictionLeaderboardContent } from '#/components/Prediction/PredictionLeaderboardContent.js';
 import { PredictionLeaderboardFilters } from '#/components/Prediction/PredictionLeaderboardFilters.js';
 import { useBetsLeaderboardStore } from '#/store/useBetsLeaderboardStore.js';

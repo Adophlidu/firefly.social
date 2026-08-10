@@ -3,6 +3,7 @@
 import type { BookmarkSource, SourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Suspense, use } from 'react';
 
@@ -10,7 +11,6 @@ import { ArticleBookmarkList } from '#/app/[locale]/(normal)/bookmarks/ArticleBo
 import { BookmarkList } from '#/app/[locale]/(normal)/bookmarks/BookmarkList.js';
 import { PredictionBookmarkList } from '#/app/[locale]/(normal)/bookmarks/PredictionBookmarkList.js';
 import { TokenBookmarkList } from '#/app/[locale]/(normal)/bookmarks/TokenBookmarkList.js';
-import { Loading } from '#/components/Loading.js';
 import { SnapshotBookmarkList } from '#/components/Snapshot/SnapshotBookmarkList.js';
 import { resolveSource } from '#/helpers/resolveSource.js';
 import { useMounted } from '#/hooks/useMounted.js';

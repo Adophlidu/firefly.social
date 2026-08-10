@@ -1,6 +1,7 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { useMemo, useRef } from 'react';
 import { useUpdateEffect } from 'react-use';
@@ -11,7 +12,6 @@ import { useNewsList } from '#/components/Calendar/hooks/useEventList.js';
 import { ElementAnchor } from '#/components/ElementAnchor.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
-import { Loading } from '#/components/Loading.js';
 import type { ParsedEvent } from '#/types/calendar.js';
 
 interface NewsListProps {

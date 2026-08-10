@@ -1,12 +1,12 @@
 'use client';
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
-import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';
 import { ModalTitle } from '#/components/ModalTitle.js';
 import { Popover } from '#/components/Popover.js';

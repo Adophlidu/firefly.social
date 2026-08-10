@@ -1,9 +1,9 @@
 'use client';
 
+import { Loading } from '@dimensiondev/ui/Loading';
 import { first } from 'lodash-es';
 import { memo, use } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { PredictionMarketsPriceLineChart } from '#/components/Prediction/PredictionMarketsPriceLineChart/index.js';
 import { PredictionChartType } from '#/constants/bets.js';

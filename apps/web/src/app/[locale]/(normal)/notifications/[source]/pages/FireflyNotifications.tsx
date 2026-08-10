@@ -3,13 +3,13 @@ import { SOCIAL_NOTIFICATION_TYPES, UNIFIED_NOTIFICATION_TYPES } from '@dimensio
 import type { SocialSource } from '@dimensiondev/enums';
 import { NotificationType, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { memo, useEffect, useMemo } from 'react';
 
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Loading } from '#/components/Loading.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';

@@ -1,9 +1,9 @@
 import type { NetworkType } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { useLocation } from '@tanstack/react-router';
 import { first } from 'lodash-es';
 import { memo, Suspense } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { useEthereumClaimedInfo } from '#/components/RedPacket/hooks/useEthereumClaimedInfo.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';

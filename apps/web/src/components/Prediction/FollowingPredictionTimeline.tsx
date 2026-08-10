@@ -1,11 +1,11 @@
 'use client';
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';
-import { Loading } from '#/components/Loading.js';
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { getFollowingPredictionList } from '#/providers/firefly/prediction/getFollowingPredictionList.js';

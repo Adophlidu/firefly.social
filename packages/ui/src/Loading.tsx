@@ -4,14 +4,14 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, memo } from 'react';
 
-interface LoadingProps extends HTMLProps<HTMLDivElement> {
+export interface LoadingProps extends HTMLProps<HTMLDivElement> {
     minHeight?: number | string;
 }
 
 export const Loading = memo(function Loading({ className, minHeight = 500 }: LoadingProps) {
     return (
         <div
-            className={classNames('flex items-center justify-center text-main', className)}
+            className={classNames('text-main flex items-center justify-center', className)}
             style={{
                 minHeight,
             }}

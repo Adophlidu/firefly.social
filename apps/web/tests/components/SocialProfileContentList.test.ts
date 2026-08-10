@@ -26,7 +26,7 @@ vi.mock('#/components/NoSSR.js', () => ({
 
 // The non-Feed tabs import .svg assets and react-query providers; they are never reached by
 // the Feed branch, so stub them to keep the test isolated and free of asset-loader churn.
-vi.mock('#/components/Loading.js', () => ({ Loading: () => createElement('div', { 'data-testid': 'loading' }) }));
+vi.mock('@dimensiondev/ui/Loading', () => ({ Loading: () => createElement('div', { 'data-testid': 'loading' }) }));
 vi.mock('#/components/Profile/ChannelList.js', () => ({ ChannelList: () => null }));
 vi.mock('#/components/Profile/CollectedList.js', () => ({ CollectedList: () => null }));
 vi.mock('#/components/Profile/RepliesList.js', () => ({ RepliesList: () => null }));

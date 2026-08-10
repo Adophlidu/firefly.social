@@ -1,9 +1,9 @@
 'use client';
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { AssetPrices } from '#/components/Prediction/AssetPriceChart/AssetPrices.js';
 import { CRYPTO_PRICE_CHART_HEIGHT, type PredictionCrypto } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';

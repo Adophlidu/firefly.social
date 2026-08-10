@@ -2,6 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -13,7 +14,6 @@ import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Loading } from '#/components/Loading.js';
 import { ProfileInList } from '#/components/ProfileInList.js';
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';

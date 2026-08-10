@@ -1,6 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
@@ -9,7 +10,6 @@ import { useMount } from 'react-use';
 
 import { DraftList } from '#/components/Compose/DraftList/index.js';
 import { ScheduleTaskList } from '#/components/Compose/ScheduleTaskList.js';
-import { Loading } from '#/components/Loading.js';
 import { captureScheduleTabClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 
 export enum DraftPageTab {

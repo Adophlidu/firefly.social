@@ -1,6 +1,6 @@
+import { Loading } from '@dimensiondev/ui/Loading';
 import { useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';

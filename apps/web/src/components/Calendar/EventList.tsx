@@ -3,6 +3,7 @@
 import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import LocationIcon from '@dimensiondev/assets/location.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { format } from 'date-fns';
 import { useRef } from 'react';
@@ -15,7 +16,6 @@ import { ImageLoader } from '#/components/Calendar/ImageLoader.js';
 import { ElementAnchor } from '#/components/ElementAnchor.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
-import { Loading } from '#/components/Loading.js';
 
 interface EventListProps {
     date: Date;

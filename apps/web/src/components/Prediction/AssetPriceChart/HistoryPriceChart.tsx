@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -7,7 +8,6 @@ import { memo, useCallback, useMemo } from 'react';
 import { Customized, Line, LineChart, ResponsiveContainer, Tooltip, type TooltipProps, XAxis, YAxis } from 'recharts';
 import urlcat from 'urlcat';
 
-import { Loading } from '#/components/Loading.js';
 import {
     CRYPTO_PRICE_CHART_LABEL_INSET,
     CRYPTO_PRICE_CHART_MARGIN,

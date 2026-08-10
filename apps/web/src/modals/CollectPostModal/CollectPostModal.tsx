@@ -1,9 +1,9 @@
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
 import { CloseButton } from '#/components/IconButton.js';
-import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

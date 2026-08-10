@@ -4,13 +4,13 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { HomeTab, PostType, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
-import { Loading } from '#/components/Loading.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
 import { mergeThreadPostsWithoutSource } from '#/helpers/mergeThreadPosts.js';

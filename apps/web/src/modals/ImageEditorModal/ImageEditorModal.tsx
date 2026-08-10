@@ -1,9 +1,9 @@
+import { Loading } from '@dimensiondev/ui/Loading';
 import { DialogTitle } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { BackButton } from '#/components/IconButton.js';
-import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

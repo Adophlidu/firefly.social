@@ -2,12 +2,12 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { anySignal } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { PredictionTopHoldersUI } from '#/components/Prediction/PredictionMarketTopHolders/PredictionTopHoldersUI.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getBetsMarketTopHolders } from '#/providers/prediction/getBetsMarketTopHolders.js';

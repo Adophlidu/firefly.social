@@ -1,9 +1,10 @@
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
+import { Loading } from '@dimensiondev/ui/Loading';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { CheckCircleIcon, ExclamationCircleIcon, XCircleIcon } from '@heroicons/react/24/solid';
 
 import { PageHeading } from '#/components/catalog/PageHeading.js';
-import { LoadingIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -12,23 +13,18 @@ export default function FeedbackPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Feedback"
-                description="Circle Checkbox and No Results Fallback render the real @dimensiondev/ui components. The rest is a static style reference only — no timers or dismissal wired up. Classes are copied from Loading.tsx and Snackbar.tsx."
+                description="Loading, Circle Checkbox, and No Results Fallback render the real @dimensiondev/ui components. The rest is a static style reference only — no dismissal wired up. Classes are copied from Snackbar.tsx."
             />
 
-            <Section
-                title="Loading"
-                description="loading.svg with animate-spin, used inline and as a full-panel loading state."
-            >
+            <Section title="Loading" description="Live @dimensiondev/ui/LoadingIcon and @dimensiondev/ui/Loading.">
                 <Swatch label="small">
-                    <LoadingIcon className="size-4 animate-spin" />
+                    <LoadingIcon size={16} />
                 </Swatch>
                 <Swatch label="default (24px)">
-                    <LoadingIcon className="size-6 animate-spin" />
+                    <LoadingIcon />
                 </Swatch>
                 <Swatch label="panel">
-                    <div className="flex h-24 w-40 items-center justify-center rounded-xl border border-line">
-                        <LoadingIcon className="size-6 animate-spin" />
-                    </div>
+                    <Loading className="h-24 w-40 rounded-xl border border-line" minHeight="auto" />
                 </Swatch>
             </Section>
 

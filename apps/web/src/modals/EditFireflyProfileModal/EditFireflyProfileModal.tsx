@@ -1,8 +1,8 @@
+import { Loading } from '@dimensiondev/ui/Loading';
 import { delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

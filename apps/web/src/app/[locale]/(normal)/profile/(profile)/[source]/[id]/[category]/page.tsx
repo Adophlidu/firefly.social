@@ -3,10 +3,10 @@
 import type { ProfileCategory, ProfilePageSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { Suspense, use, useMemo } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { ProfileContext } from '#/components/Profile/ProfileContext.js';
 import { ProfilePageTimeline } from '#/components/Profile/ProfilePageTimeline.js';

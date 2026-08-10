@@ -1,6 +1,6 @@
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Suspense } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { WorldCupTimeline } from '#/components/Prediction/WorldCupTimeline.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';

@@ -2,10 +2,10 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { memo, type ReactNode, useContext } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ChannelList } from '#/components/Profile/ChannelList.js';
 import { CollectedList } from '#/components/Profile/CollectedList.js';

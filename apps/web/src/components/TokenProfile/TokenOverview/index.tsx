@@ -1,6 +1,7 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { parseUrl } from '@dimensiondev/utils';
 import { getChainInfo } from '@dimensiondev/web3/chains';
@@ -13,7 +14,6 @@ import { type HTMLProps, memo, useMemo } from 'react';
 import { useUpdateContractParams } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/useUpdateContractParams.js';
 import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Image } from '#/components/Image.js';
-import { Loading } from '#/components/Loading.js';
 import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
 import { ContractList } from '#/components/TokenProfile/ContractList.js';
 import { DexCoinOverview } from '#/components/TokenProfile/TokenOverview/DexCoinOverview.js';

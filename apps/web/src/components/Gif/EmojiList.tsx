@@ -1,10 +1,10 @@
 import { envs } from '@dimensiondev/envs/web';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { GiphyFetch } from '@giphy/js-fetch-api';
 import { Grid } from '@giphy/react-components';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { Loading } from '#/components/Loading.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { IGif } from '#/types/giphy.js';
 

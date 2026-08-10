@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -9,7 +10,6 @@ import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
 import { memo, useMemo, useState } from 'react';
 
-import { Loading } from '#/components/Loading.js';
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
 import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
 import {
