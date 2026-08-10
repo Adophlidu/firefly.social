@@ -2,6 +2,7 @@
 
 import { ENABLED_BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import { PostType, Source } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { type HTMLProps, memo } from 'react';
 
@@ -12,7 +13,6 @@ import { Mirror } from '#/components/Actions/Mirror.js';
 import { PostBookmark } from '#/components/Actions/PostBookmark.js';
 import { PostStatistics } from '#/components/Actions/PostStatistics.js';
 import { Share } from '#/components/Actions/Share.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { Tips } from '#/components/Tips/index.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { useIsPostDetailPage } from '#/hooks/post/useIsPostDetailPage.js';

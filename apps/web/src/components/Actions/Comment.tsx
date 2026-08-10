@@ -1,12 +1,12 @@
 'use client';
 
 import ReplyIcon from '@dimensiondev/assets/reply.svg';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { CommentOnXMenu } from '#/components/CommentOnXMenu.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { humanize, nFormatter } from '#/helpers/formatCommentCounts.js';

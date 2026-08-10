@@ -1,9 +1,9 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { memo, useEffect } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { useRouter } from '#/esm/navigation.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';

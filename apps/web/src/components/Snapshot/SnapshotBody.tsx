@@ -2,6 +2,7 @@
 
 import SnapshotIcon from '@dimensiondev/assets/snapshot.svg';
 import { SnapshotState, SourceInURL } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
@@ -17,7 +18,6 @@ import { useConnection } from 'wagmi';
 
 import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { Link } from '#/components/Link.js';
 import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 import { Time } from '#/components/Semantic/Time.js';

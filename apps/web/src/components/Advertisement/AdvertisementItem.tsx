@@ -1,9 +1,9 @@
 'use client';
 
 import { AdFunctionType, AdvertisementType } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { safeUnreachable } from '@dimensiondev/utils';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

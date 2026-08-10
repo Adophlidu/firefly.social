@@ -4,11 +4,11 @@ import LikeIcon from '@dimensiondev/assets/like.svg';
 import LikedIcon from '@dimensiondev/assets/liked.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { PageRoute, PostType, Source } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { Link } from '#/components/Link.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
 import { ThreadBodyWithQuery } from '#/components/Posts/ThreadBodyWithQuery.js';

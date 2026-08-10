@@ -3,6 +3,7 @@
 import CloudIcon from '@dimensiondev/assets/cloud.svg';
 import Trash from '@dimensiondev/assets/trash2.svg';
 import { DraftPostType } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, runInSafeAsync } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -13,7 +14,6 @@ import { compact, first, values } from 'lodash-es';
 import { memo, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { IconButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

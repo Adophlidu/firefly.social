@@ -2,6 +2,7 @@
 
 import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import { Source } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
@@ -13,7 +14,6 @@ import type { Address } from 'viem';
 
 import { Avatar } from '#/components/Avatar.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
 import { useDisableScrollRestore } from '#/components/DisableScrollRestore/index.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';

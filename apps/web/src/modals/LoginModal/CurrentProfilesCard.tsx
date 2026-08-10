@@ -6,6 +6,7 @@ import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute } from '@dimensiondev/enums';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, delay } from '@dimensiondev/utils';
@@ -16,7 +17,6 @@ import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { AvatarGroup } from '#/components/AvatarGroup.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { Tooltip } from '#/components/Tooltip.js';

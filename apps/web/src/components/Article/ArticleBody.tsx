@@ -4,11 +4,11 @@ import '#/styles/limo.css';
 import '#/styles/paragraph.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 
 import { ArticleActions } from '#/components/Article/ArticleActions.js';
 import { ArticleAuthor } from '#/components/Article/ArticleAuthor.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { SanitizerDiv } from '#/components/DomPurify.js';
 import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
 import { ImageAsset } from '#/components/Posts/ImageAsset.js';

@@ -5,13 +5,13 @@ import { SUPPORTED_MULTIPLE_EMBED_SOURCES } from '@dimensiondev/constants/comput
 import { MIN_CHAR_LENGTH_TO_TRANSLATE, RP_HASH_TAG } from '@dimensiondev/constants/static';
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
 import { memo, useMemo, useState } from 'react';
 
 import { TwitterArticleBody } from '#/components/Article/TwitterArticleBody.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { EmbedCards } from '#/components/EmbedCards/index.js';
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';

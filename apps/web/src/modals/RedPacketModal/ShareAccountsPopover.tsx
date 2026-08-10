@@ -1,3 +1,4 @@
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import {
     formatAddress,
@@ -8,7 +9,6 @@ import {
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, type PropsWithChildren, type ReactNode } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { useEnsName } from '#/hooks/useEnsName.js';
 
 function formatAccountName(account?: string) {

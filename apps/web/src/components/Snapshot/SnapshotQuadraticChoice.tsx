@@ -1,9 +1,8 @@
 import MinusIcon from '@dimensiondev/assets/snapshot/minus.svg';
 import PlusIcon from '@dimensiondev/assets/snapshot/plus.svg';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
-
-import { ClickableArea } from '#/components/ClickableArea.js';
 
 interface SnapshotQuadraticChoiceProps {
     label: string;

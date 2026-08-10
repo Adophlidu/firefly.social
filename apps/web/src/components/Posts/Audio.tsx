@@ -3,11 +3,11 @@
 import 'plyr-react/plyr.css';
 
 import Music from '@dimensiondev/assets/music.svg';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { Image } from '#/components/Image.js';
 import { Plyr } from '#/esm/Plyr.js';
 import { formatImageUrl } from '#/helpers/formatImageUrl.js';

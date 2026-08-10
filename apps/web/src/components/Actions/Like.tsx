@@ -1,11 +1,11 @@
 'use client';
 
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
 import { LikeButtonUI } from '#/components/Actions/LikeButtonUI.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

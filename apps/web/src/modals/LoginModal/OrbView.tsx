@@ -3,6 +3,7 @@
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { ORB_REPLY_COUNTDOWN, SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, classNames, ForbiddenError, InvalidResultError, retry } from '@dimensiondev/utils';
@@ -12,7 +13,6 @@ import { useState } from 'react';
 import { useAsync, useAsyncRetry, useUnmount } from 'react-use';
 import { useCountdown } from 'usehooks-ts';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { InvalidOrbPermissionError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';

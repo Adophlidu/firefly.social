@@ -1,12 +1,12 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { useQueries } from '@tanstack/react-query';
 import { first, sortBy } from 'lodash-es';
 import { type HTMLProps, memo, useCallback, useMemo, useState } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { AddressCard, AddressCardIndicator } from '#/components/EmbedCards/AddressCard.js';
 import { DomainCard, DomainCardIndicator } from '#/components/EmbedCards/DomainCard.js';
 import { extractEmbedResources, isAvailableAddress } from '#/components/EmbedCards/helpers.js';

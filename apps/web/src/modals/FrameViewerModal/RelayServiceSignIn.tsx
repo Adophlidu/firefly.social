@@ -1,6 +1,7 @@
 import { FARCASTER_REPLY_URL } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames, parseUrl } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -9,7 +10,6 @@ import { rootRouteId, useRouteContext } from '@tanstack/react-router';
 import { useState } from 'react';
 import urlcat from 'urlcat';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { fetchJson } from '#/helpers/fetchJson.js';

@@ -3,6 +3,7 @@
 import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -11,7 +12,6 @@ import { motion } from 'framer-motion';
 import type { HTMLProps } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';

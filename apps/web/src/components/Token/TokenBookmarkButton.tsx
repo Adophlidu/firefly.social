@@ -4,6 +4,7 @@ import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import WarningFill from '@dimensiondev/assets/warning-fill.svg';
 import { FireflyPlatform } from '@dimensiondev/enums';
+import { ClickableArea, type ClickableAreaProps } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import { useMutation } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { ClickableArea, type ClickableAreaProps } from '#/components/ClickableArea.js';
 import { Tooltip } from '#/components/Tooltip.js';
 import { Link } from '#/esm/Link.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

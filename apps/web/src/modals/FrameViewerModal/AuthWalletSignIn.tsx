@@ -1,3 +1,4 @@
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -8,7 +9,6 @@ import { useState } from 'react';
 import { useAsyncRetry } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { ScannableQRCode } from '#/components/ScannableQRCode.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
 import { useAbortController } from '#/hooks/useAbortController.js';

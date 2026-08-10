@@ -1,7 +1,7 @@
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Trans } from '@lingui/react/macro';
 import { useCallback, useState } from 'react';
 
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { CloseButton } from '#/components/IconButton.js';
 import { Loading } from '#/components/Loading.js';
 import { Modal } from '#/components/Modal.js';

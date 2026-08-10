@@ -1,13 +1,13 @@
 'use client';
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
+import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';
-import { ClickableArea } from '#/components/ClickableArea.js';
 import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
