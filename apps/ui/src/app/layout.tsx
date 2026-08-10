@@ -1,9 +1,11 @@
 import '#/app/globals.css';
 
+import { classNames } from '@dimensiondev/utils';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { Header } from '#/components/catalog/Header.js';
+import { Sidebar } from '#/components/catalog/Sidebar.js';
 import { inter } from '#/fonts/inter.js';
 
 export const metadata: Metadata = {
@@ -26,9 +28,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 />
                 {/* eslint-enable react/no-danger */}
             </head>
-            <body className={`${inter.variable} font-inter`}>
+            <body className={classNames(inter.variable, 'flex min-h-screen flex-col font-inter')}>
                 <Header />
-                {children}
+                <div className="flex flex-1">
+                    <Sidebar />
+                    <div className="min-w-0 flex-1">{children}</div>
+                </div>
             </body>
         </html>
     );

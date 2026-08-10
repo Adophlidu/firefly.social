@@ -1,6 +1,5 @@
+import { ColorSwatch } from '#/app/colors/ColorSwatch.js';
 import { PageHeading } from '#/components/catalog/PageHeading.js';
-
-import { ColorSwatch } from './ColorSwatch.js';
 
 export default function ColorsPage() {
     return (

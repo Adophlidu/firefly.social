@@ -1,15 +1,14 @@
+import { CATALOG, getFirstEntrySlug } from '#/catalog/registry.js';
 import { Link } from '#/esm/Link.js';
 
 const CATEGORIES = [
     { name: 'Colors', href: '/colors', description: 'Theme tokens used across the Firefly product.' },
-    { name: 'Buttons & Actions', href: '/buttons', description: 'Buttons, clickable areas, and copy/remove actions.' },
-    { name: 'Overlays', href: '/overlays', description: 'Modals, popovers, tooltips, and menus.' },
-    { name: 'Feedback', href: '/feedback', description: 'Loading states, snackbars, and empty states.' },
-    { name: 'Media & Icons', href: '/media-icons', description: 'Avatars, token/chain icons, and source badges.' },
-    { name: 'Form Controls', href: '/form-controls', description: 'Inputs, switches, time and date pickers.' },
-    { name: 'Data Display', href: '/data-display', description: 'Token values, prices, timestamps, and badges.' },
-    { name: 'Navigation', href: '/navigation', description: 'Tabs and inline links.' },
-] as const;
+    ...CATALOG.map((category) => ({
+        name: category.label,
+        href: `/${category.slug}/${getFirstEntrySlug(category.slug)}`,
+        description: category.description,
+    })),
+];
 
 export default function HomePage() {
     return (

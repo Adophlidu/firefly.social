@@ -1,0 +1,131 @@
+import { classNames } from '@dimensiondev/utils';
+import QRCode from 'react-qr-code';
+
+import type { CatalogCategory } from '#/catalog/types.js';
+import { Swatch } from '#/components/catalog/Swatch.js';
+
+export const mediaIconsCategory: CatalogCategory = {
+    slug: 'media-icons',
+    label: 'Media & Icons',
+    description: 'Avatars, token/chain icons, and source badges.',
+    entries: [
+        {
+            slug: 'avatar',
+            title: 'Avatar',
+            description: 'Static style reference only. rounded-full bg-secondary object-cover — bg-secondary is the real fallback background.',
+            render: (
+                <>
+                    <Swatch label="24px">
+                        <span className="block size-6 rounded-full bg-secondary" />
+                    </Swatch>
+                    <Swatch label="40px">
+                        <span className="block size-10 rounded-full bg-secondary" />
+                    </Swatch>
+                    <Swatch label="64px">
+                        <span className="block size-16 rounded-full bg-secondary" />
+                    </Swatch>
+                </>
+            ),
+            usage: `<img src={avatarUrl} className="size-10 rounded-full bg-secondary object-cover" alt="" />`,
+        },
+        {
+            slug: 'avatar-group',
+            title: 'Avatar Group',
+            description:
+                'Static style reference only. relative inline-flex items-center, -ml-2.5 overlap from the second avatar on.',
+            render: (
+                <div className="flex items-center">
+                    {[0, 1, 2].map((i) => (
+                        <span
+                            key={i}
+                            style={{ zIndex: 3 - i }}
+                            className={classNames(
+                                'size-10 rounded-full border-2 border-primaryBottom bg-secondary',
+                                i > 0 ? '-ml-2.5' : null,
+                            )}
+                        />
+                    ))}
+                </div>
+            ),
+            usage: `<div className="flex items-center">
+  <span className="size-10 rounded-full border-2 border-primaryBottom bg-secondary" />
+  <span className="-ml-2.5 size-10 rounded-full border-2 border-primaryBottom bg-secondary" />
+  <span className="-ml-2.5 size-10 rounded-full border-2 border-primaryBottom bg-secondary" />
+</div>`,
+        },
+        {
+            slug: 'token-icon',
+            title: 'Token Icon',
+            description:
+                "Static style reference only. Real fallback state when the remote logo fails to load: bg-main text-primaryBottom with the token's first letter, plus a bg-white chain badge.",
+            render: (
+                <div className="relative inline-block">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-main text-sm font-semibold text-primaryBottom">
+                        E
+                    </span>
+                    <span className="absolute -bottom-px -right-1.5 overflow-hidden rounded-full bg-white p-px">
+                        <span className="block size-3 rounded-full bg-link" />
+                    </span>
+                </div>
+            ),
+            usage: `<div className="relative inline-block">
+  <span className="flex size-8 items-center justify-center rounded-full bg-main text-sm font-semibold text-primaryBottom">
+    E
+  </span>
+  <span className="absolute -bottom-px -right-1.5 overflow-hidden rounded-full bg-white p-px">
+    <img src={chainIconUrl} className="block size-3 rounded-full" alt="" />
+  </span>
+</div>`,
+        },
+        {
+            slug: 'chain-icon',
+            title: 'Chain Icon',
+            description: 'Static style reference only. Remote-image, rounded-full — no fixed fallback style of its own.',
+            render: <span className="bg-secondary/40 block size-6 rounded-full" />,
+            usage: `<img src={chainIconUrl} className="block size-6 rounded-full" alt="" />`,
+        },
+        {
+            slug: 'social-source-icon',
+            title: 'Social Source Icon',
+            description: 'Real per-platform SVG marks from packages/assets.',
+            render: (
+                <>
+                    <Swatch label="Lens">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
+                        <img src="/ui/icons/lens.svg" alt="Lens" width={24} height={24} />
+                    </Swatch>
+                    <Swatch label="Farcaster">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
+                        <img src="/ui/icons/farcaster.svg" alt="Farcaster" width={24} height={24} />
+                    </Swatch>
+                    <Swatch label="Twitter / X">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
+                        <img src="/ui/icons/x-circle-light.svg" alt="Twitter / X" width={24} height={24} />
+                    </Swatch>
+                    <Swatch label="Bluesky">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- real asset from packages/assets, no svgr loader in this app */}
+                        <img src="/ui/icons/bsky-circle.svg" alt="Bluesky" width={24} height={24} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import LensIcon from '@dimensiondev/assets/lens.svg';
+
+<LensIcon width={24} height={24} />`,
+        },
+        {
+            slug: 'qr-code',
+            title: 'Scannable QR Code',
+            description: 'Static style reference only. rounded-2xl bg-white p-4, using the real react-qr-code renderer.',
+            render: (
+                <div className="rounded-2xl bg-white p-4">
+                    <QRCode value="https://firefly.social" size={160} />
+                </div>
+            ),
+            usage: `import QRCode from 'react-qr-code';
+
+<div className="rounded-2xl bg-white p-4">
+  <QRCode value="https://firefly.social" size={160} />
+</div>`,
+        },
+    ],
+};
