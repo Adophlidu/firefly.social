@@ -1,13 +1,13 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { FormInput } from '@dimensiondev/ui/FormInput';
+import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
 import { classNames, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 import type { RegisterOptions } from 'react-hook-form';
 
 import { ErrorMessage, ValidationErrorCode } from '#/components/Form/ErrorMessage.js';
-import { FormInput } from '#/components/Form/FormInput.js';
-import { FormTextarea } from '#/components/Form/FormTextarea.js';
 import { queryClient } from '#/configs/queryClient.js';
 import {
     MAX_PROFILE_BIO_SIZE,

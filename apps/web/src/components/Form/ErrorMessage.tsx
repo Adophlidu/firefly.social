@@ -1,11 +1,11 @@
 'use client';
 
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { FormErrorText, type FormErrorTextProps } from '@dimensiondev/ui/FormErrorText';
+import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
-import type { HTMLProps } from 'react';
 import { type Control, useFormState } from 'react-hook-form';
 
-interface ErrorMessageProps extends HTMLProps<HTMLParagraphElement> {
+interface ErrorMessageProps extends FormErrorTextProps {
     name: string;
     control?: Control;
 }
@@ -63,8 +63,8 @@ export function ErrorMessage({ name, control, className, ...rest }: ErrorMessage
     const message = errors[name]?.message;
     if (!message || typeof message !== 'string') return null;
     return (
-        <p className={classNames('text-xs font-medium leading-4 text-fail', className)} {...rest}>
+        <FormErrorText className={className} {...rest}>
             <ValidationErrorMessage errorCode={message} />
-        </p>
+        </FormErrorText>
     );
 }

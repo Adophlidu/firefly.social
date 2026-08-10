@@ -1,4 +1,8 @@
+import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
+
 import type { CatalogCategory } from '#/catalog/types.js';
+import { FormInputDemo } from '#/components/catalog/FormInputDemo.js';
+import { FormTextareaDemo } from '#/components/catalog/FormTextareaDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { SwitchDemo } from '#/components/catalog/SwitchDemo.js';
 import { TimePickerDemo } from '#/components/catalog/TimePickerDemo.js';
@@ -36,32 +40,44 @@ export const formControlsCategory: CatalogCategory = {
             slug: 'form-input',
             title: 'Form Input',
             description:
-                'Static style reference only. h-12 rounded-2xl bg-bg — error state uses focus:shadow-inputDanger.',
-            render: (
-                <>
-                    <input
-                        readOnly
-                        placeholder="Display name"
-                        className="h-12 w-56 rounded-2xl border-none bg-bg px-4 text-main outline-none placeholder:text-second"
-                    />
-                    <input
-                        readOnly
-                        defaultValue="taken-handle"
-                        className="h-12 w-56 rounded-2xl border-none bg-bg px-4 text-main outline-none ring-2 ring-fail/50"
-                    />
-                </>
-            ),
-            usage: `<input
-  placeholder="Display name"
-  className="h-12 w-56 rounded-2xl border-none bg-bg px-4 text-main outline-none placeholder:text-second"
-/>`,
+                'Live @dimensiondev/ui/FormInput + FormInputContainer — react-hook-form bound; FormInputContainer shows a maxLength counter once exceeded.',
+            render: <FormInputDemo />,
+            usage: `import { FormInput } from '@dimensiondev/ui/FormInput';
+import { FormInputContainer } from '@dimensiondev/ui/FormInputContainer';
+import { FormProvider, useForm } from 'react-hook-form';
+
+const methods = useForm({ defaultValues: { displayName: '' } });
+
+<FormProvider {...methods}>
+  <FormInputContainer name="displayName" maxLength={20}>
+    <FormInput name="displayName" options={{ maxLength: 20 }} />
+  </FormInputContainer>
+</FormProvider>`,
+        },
+        {
+            slug: 'form-textarea',
+            title: 'Form Textarea',
+            description:
+                'Live @dimensiondev/ui/FormTextarea — react-hook-form bound, placeholder hides once a value is entered.',
+            render: <FormTextareaDemo />,
+            usage: `import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
+import { FormProvider, useForm } from 'react-hook-form';
+
+const methods = useForm({ defaultValues: { bio: '' } });
+
+<FormProvider {...methods}>
+  <FormTextarea name="bio" placeholder="Bio" rows={3} />
+</FormProvider>`,
         },
         {
             slug: 'error-message',
             title: 'Error Message',
-            description: 'Static style reference only. text-xs font-medium leading-4 text-fail, shown beneath a field.',
-            render: <p className="text-xs font-medium leading-4 text-fail">User Name is not available</p>,
-            usage: `<p className="text-xs font-medium leading-4 text-fail">User Name is not available</p>`,
+            description:
+                'Live @dimensiondev/ui/FormErrorText — text-xs font-medium leading-4 text-fail, shown beneath a field. apps/web wraps this with validation-code + i18n mapping in components/Form/ErrorMessage.tsx.',
+            render: <FormErrorText>User Name is not available</FormErrorText>,
+            usage: `import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
+
+<FormErrorText>User Name is not available</FormErrorText>`,
         },
         {
             slug: 'time-picker',

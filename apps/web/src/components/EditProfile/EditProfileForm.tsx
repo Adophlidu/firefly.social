@@ -3,6 +3,9 @@
 import { ALLOWED_IMAGES_MIMES, EDIT_PROFILE_FIELDS } from '@dimensiondev/constants/computed';
 import { ProfileEditableField } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { FormInput } from '@dimensiondev/ui/FormInput';
+import { FormInputContainer } from '@dimensiondev/ui/FormInputContainer';
+import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { parseUrl, safeUnreachable } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
@@ -13,9 +16,6 @@ import { useFormContext } from 'react-hook-form';
 
 import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
 import { ErrorMessage } from '#/components/Form/ErrorMessage.js';
-import { FormInput } from '#/components/Form/FormInput.js';
-import { FormInputContainer } from '#/components/Form/FormInputContainer.js';
-import { FormTextarea } from '#/components/Form/FormTextarea.js';
 import {
     MAX_PROFILE_BIO_SIZE,
     MAX_PROFILE_DISPLAY_NAME_SIZE,
