@@ -152,6 +152,9 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@headlessui/react':
+        specifier: ^2.2.10
+        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
@@ -1289,6 +1292,9 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
+      '@headlessui/react':
+        specifier: ^2.2.10
+        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react:
         specifier: 19.2.8
         version: 19.2.8

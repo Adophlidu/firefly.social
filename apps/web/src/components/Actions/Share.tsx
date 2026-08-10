@@ -1,6 +1,7 @@
 'use client';
 
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import urlcat from 'urlcat';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { PostWithLinkButton } from '#/components/Actions/PostWithLinkButton.js';
-import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { ShareButtonWithAnimation } from '#/components/Posts/ShareButton.js';
 import { Tooltip } from '#/components/Tooltip.js';

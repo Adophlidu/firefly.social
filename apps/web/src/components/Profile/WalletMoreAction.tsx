@@ -2,6 +2,7 @@
 
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { Source } from '@dimensiondev/enums';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { MenuItem, type MenuProps } from '@headlessui/react';
@@ -12,7 +13,6 @@ import type { Address } from 'viem';
 
 import { MuteAllByWallet } from '#/components/Actions/MuteAllProfile.js';
 import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
-import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { Tips } from '#/components/Tips/index.js';
 import { useEnsName } from '#/hooks/useEnsName.js';

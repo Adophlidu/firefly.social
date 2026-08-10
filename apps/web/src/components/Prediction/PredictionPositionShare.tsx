@@ -4,10 +4,10 @@ import SendIcon from '@dimensiondev/assets/send.svg';
 import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import ShareIcon from '@dimensiondev/assets/share-solid.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { Popover } from '#/components/Popover.js';
 import { openPolymarketSharePreview } from '#/components/Prediction/openPolymarketSharePreview.js';

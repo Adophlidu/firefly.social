@@ -1,10 +1,16 @@
+'use client';
+
 import { classNames } from '@dimensiondev/utils';
 import { MenuItems, type MenuItemsProps } from '@headlessui/react';
+import type { MouseEvent } from 'react';
 
-import { stopEvent } from '#/helpers/stopEvent.js';
-
-interface MenuGroupProps extends MenuItemsProps {
+export interface MenuGroupProps extends MenuItemsProps {
     ref?: React.ForwardedRef<HTMLElement>;
+}
+
+function stopEvent(event: MouseEvent | TouchEvent) {
+    event.stopPropagation();
+    event.preventDefault();
 }
 
 export function MenuGroup({ className, children, ref, onClick = stopEvent, ...rest }: MenuGroupProps) {
@@ -12,7 +18,7 @@ export function MenuGroup({ className, children, ref, onClick = stopEvent, ...re
         <MenuItems
             ref={ref}
             className={classNames(
-                'z-menu flex w-max flex-col gap-2 overflow-hidden rounded-2xl border border-line bg-primaryBottom py-3 text-base text-main outline-none',
+                'z-menu border-line bg-primaryBottom text-main flex w-max flex-col gap-2 overflow-hidden rounded-2xl border py-3 text-base outline-none',
                 typeof className === 'string' ? className : '',
             )}
             onClick={onClick}

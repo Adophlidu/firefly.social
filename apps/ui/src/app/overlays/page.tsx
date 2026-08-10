@@ -1,3 +1,6 @@
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Menu, MenuItem } from '@headlessui/react';
+
 import { PageHeading } from '#/components/catalog/PageHeading.js';
 import { CloseIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
@@ -7,7 +10,7 @@ export default function OverlaysPage() {
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Overlays"
-                description="Shown inline as static previews of their 'open' state — no backdrop, focus trap, or dismiss behavior wired up. Classes are copied from Modal.tsx, Popover.tsx, Tooltip.tsx, and MenuGroup.tsx."
+                description="Menu Group renders the real @dimensiondev/ui component. The rest are shown inline as static previews of their 'open' state — no backdrop, focus trap, or dismiss behavior wired up. Classes are copied from Modal.tsx, Popover.tsx, and Tooltip.tsx."
             />
 
             <Section
@@ -46,15 +49,20 @@ export default function OverlaysPage() {
                 </div>
             </Section>
 
-            <Section
-                title="Menu Group"
-                description="rounded-2xl border border-line bg-primaryBottom py-3, dropdown menu panel."
-            >
-                <div className="flex w-max flex-col gap-1 overflow-hidden rounded-2xl border border-line bg-primaryBottom py-3 text-base">
-                    <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
-                    <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Share</div>
-                    <div className="cursor-pointer px-4 py-2 text-danger hover:bg-lightBg">Delete</div>
-                </div>
+            <Section title="Menu Group" description="Live @dimensiondev/ui/MenuGroup component.">
+                <Menu>
+                    <MenuGroup static anchor={undefined}>
+                        <MenuItem>
+                            <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
+                        </MenuItem>
+                        <MenuItem>
+                            <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Share</div>
+                        </MenuItem>
+                        <MenuItem>
+                            <div className="cursor-pointer px-4 py-2 text-danger hover:bg-lightBg">Delete</div>
+                        </MenuItem>
+                    </MenuGroup>
+                </Menu>
             </Section>
         </main>
     );

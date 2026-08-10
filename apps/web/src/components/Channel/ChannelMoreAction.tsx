@@ -4,13 +4,13 @@ import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuItem, type MenuProps } from '@headlessui/react';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { MuteChannelButton } from '#/components/Actions/MuteChannelButton.js';
-import { MenuGroup } from '#/components/MenuGroup.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { getClubShareUrl } from '#/helpers/getChannelUrl.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
