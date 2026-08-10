@@ -32,7 +32,8 @@ export const formControlsCategory: CatalogCategory = {
         {
             slug: 'form-input',
             title: 'Form Input',
-            description: 'Static style reference only. h-12 rounded-2xl bg-bg — error state uses focus:shadow-inputDanger.',
+            description:
+                'Static style reference only. h-12 rounded-2xl bg-bg — error state uses focus:shadow-inputDanger.',
             render: (
                 <>
                     <input

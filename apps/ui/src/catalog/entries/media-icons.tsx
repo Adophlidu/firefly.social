@@ -12,7 +12,8 @@ export const mediaIconsCategory: CatalogCategory = {
         {
             slug: 'avatar',
             title: 'Avatar',
-            description: 'Static style reference only. rounded-full bg-secondary object-cover — bg-secondary is the real fallback background.',
+            description:
+                'Static style reference only. rounded-full bg-secondary object-cover — bg-secondary is the real fallback background.',
             render: (
                 <>
                     <Swatch label="24px">
@@ -80,7 +81,8 @@ export const mediaIconsCategory: CatalogCategory = {
         {
             slug: 'chain-icon',
             title: 'Chain Icon',
-            description: 'Static style reference only. Remote-image, rounded-full — no fixed fallback style of its own.',
+            description:
+                'Static style reference only. Remote-image, rounded-full — no fixed fallback style of its own.',
             render: <span className="bg-secondary/40 block size-6 rounded-full" />,
             usage: `<img src={chainIconUrl} className="block size-6 rounded-full" alt="" />`,
         },
@@ -115,7 +117,8 @@ export const mediaIconsCategory: CatalogCategory = {
         {
             slug: 'qr-code',
             title: 'Scannable QR Code',
-            description: 'Static style reference only. rounded-2xl bg-white p-4, using the real react-qr-code renderer.',
+            description:
+                'Static style reference only. rounded-2xl bg-white p-4, using the real react-qr-code renderer.',
             render: (
                 <div className="rounded-2xl bg-white p-4">
                     <QRCode value="https://firefly.social" size={160} />

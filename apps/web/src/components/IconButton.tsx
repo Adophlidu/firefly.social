@@ -5,34 +5,10 @@ import CloseCircleIcon from '@dimensiondev/assets/close-circle.svg';
 import DraftIconIcon from '@dimensiondev/assets/draft.svg';
 import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import UndoIcon from '@dimensiondev/assets/undo.svg';
-import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
-import { type HTMLProps, memo, type ReactNode } from 'react';
-
-interface IconButtonProps extends ClickableButtonProps {
-    tooltip?: ReactNode;
-    size?: number;
-    children?: ReactNode;
-}
-
-export const IconButton = memo(function IconButton({ size = 24, tooltip, children, ref, ...props }: IconButtonProps) {
-    const Button = (
-        <ClickableButton
-            role="button"
-            {...props}
-            className={classNames('rounded p-1 hover:bg-lightBg', props.className)}
-        >
-            {children}
-        </ClickableButton>
-    );
-    return (
-        <Tooltip content={tooltip} placement="top">
-            {Button}
-        </Tooltip>
-    );
-});
+import { type HTMLProps, memo } from 'react';
 
 interface ButtonProps extends Omit<IconButtonProps, 'children'> {
     IconProps?: HTMLProps<SVGElement>;

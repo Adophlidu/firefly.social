@@ -5,11 +5,11 @@ import RefreshIcon from '@dimensiondev/assets/refresh.svg';
 import SwitchIcon from '@dimensiondev/assets/switch.svg';
 import ToggleIcon from '@dimensiondev/assets/toggle.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { IconButton } from '#/components/IconButton.js';
 import { SPREAD_SETTING_OPTIONS } from '#/constants/bets.js';
 import { abbreviateOutcomeLabel } from '#/helpers/prediction/sportScoreUtils.js';
 import type { BetsMarketDataForUI, MarketOrderBookSpread } from '#/types/prediction.js';

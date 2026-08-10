@@ -31,7 +31,10 @@ export const Sidebar = memo(function Sidebar() {
     const pathname = usePathname();
 
     return (
-        <nav aria-label="Catalog" className="hidden w-60 shrink-0 overflow-y-auto border-r border-line px-4 py-8 md:block">
+        <nav
+            aria-label="Catalog"
+            className="hidden w-60 shrink-0 overflow-y-auto border-r border-line px-4 py-8 md:block"
+        >
             <ul className="mb-6">
                 <li>
                     <NavLink href="/colors" active={pathname === '/colors'}>

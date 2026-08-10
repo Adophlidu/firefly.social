@@ -3,6 +3,7 @@
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
+import { IconButton } from '@dimensiondev/ui/IconButton';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -12,7 +13,6 @@ import { memo, useMemo } from 'react';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
-import { IconButton } from '#/components/IconButton.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { openAndWaitForCloseAddLensManagerModal } from '#/controllers/openAddLensManagerModal.js';
 import { enqueueErrorMessage, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';

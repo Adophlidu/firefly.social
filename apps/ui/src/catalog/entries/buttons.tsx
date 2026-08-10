@@ -1,8 +1,11 @@
+import '@dimensiondev/ui/Tooltip.css';
+
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { CheckIcon, CloseIcon, CopyIcon, LeftArrowIcon } from '#/components/catalog/real-icons.js';
+import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
+import { CheckIcon, CloseIcon, CopyIcon } from '#/components/catalog/real-icons.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const buttonsCategory: CatalogCategory = {
@@ -45,29 +48,31 @@ export const buttonsCategory: CatalogCategory = {
         {
             slug: 'icon-button',
             title: 'Icon Button',
-            description: 'Static style reference only. rounded p-1 hover:bg-lightBg — each carries a tooltip in production.',
+            description: 'Live @dimensiondev/ui/IconButton — wraps an icon in a hoverable, tooltip-carrying button.',
             render: (
                 <>
                     <Swatch label="default">
-                        <button className="rounded p-1 hover:bg-lightBg" aria-label="Close">
-                            <CloseIcon className="size-6 text-main" />
-                        </button>
+                        <IconButtonDemo variant="close" />
                     </Swatch>
                     <Swatch label="back">
-                        <button className="rounded p-1 hover:bg-lightBg" aria-label="Back">
-                            <LeftArrowIcon className="size-6 text-main" />
-                        </button>
+                        <IconButtonDemo variant="back" />
+                    </Swatch>
+                    <Swatch label="disabled">
+                        <IconButtonDemo variant="disabled" />
                     </Swatch>
                 </>
             ),
-            usage: `<button className="rounded p-1 hover:bg-lightBg" aria-label="Close">
+            usage: `import { IconButton } from '@dimensiondev/ui/IconButton';
+
+<IconButton tooltip="Close" aria-label="Close">
   <CloseIcon className="size-6 text-main" />
-</button>`,
+</IconButton>`,
         },
         {
             slug: 'clickable-button',
             title: 'Clickable Button',
-            description: 'Live @dimensiondev/ui/ClickableButton — bare button primitive other buttons are built on top of.',
+            description:
+                'Live @dimensiondev/ui/ClickableButton — bare button primitive other buttons are built on top of.',
             render: (
                 <>
                     <Swatch label="default">
