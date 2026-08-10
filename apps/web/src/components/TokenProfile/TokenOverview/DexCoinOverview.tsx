@@ -2,6 +2,7 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, parseUrl } from '@dimensiondev/utils';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -14,7 +15,6 @@ import { Loading } from '#/components/Loading.js';
 import { ClubLink } from '#/components/TokenProfile/CommunityLink.js';
 import { InfoCard } from '#/components/TokenProfile/TokenOverview/InfoCard.js';
 import { InfoRow } from '#/components/TokenProfile/TokenOverview/InfoRow.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { Link as OriginalLink } from '#/esm/Link.js';
 import { formatAge } from '#/helpers/formatAge.js';
 import { formatMarketCap } from '#/helpers/formatMarketCap.js';

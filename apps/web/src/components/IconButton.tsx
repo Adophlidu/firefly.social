@@ -6,11 +6,10 @@ import DraftIconIcon from '@dimensiondev/assets/draft.svg';
 import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import UndoIcon from '@dimensiondev/assets/undo.svg';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
-
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface IconButtonProps extends ClickableButtonProps {
     tooltip?: ReactNode;

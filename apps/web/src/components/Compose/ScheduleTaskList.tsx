@@ -6,6 +6,7 @@ import Trash from '@dimensiondev/assets/trash2.svg';
 import { ScheduleTaskStatus, ScrollListKey } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -17,7 +18,6 @@ import { useAsyncFn } from 'react-use';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { queryClient } from '#/configs/queryClient.js';

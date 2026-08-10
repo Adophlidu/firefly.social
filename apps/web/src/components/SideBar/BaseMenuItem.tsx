@@ -1,8 +1,8 @@
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import type { HTMLProps, ReactElement, ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface BaseMenuItemProps extends HTMLProps<HTMLAnchorElement> {
     isSelected: boolean;

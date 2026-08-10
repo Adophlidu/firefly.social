@@ -2,6 +2,7 @@
 
 import DotsIcon from '@dimensiondev/assets/dots.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { getChainInfo } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -12,7 +13,6 @@ import { type CSSProperties, type HTMLProps, memo, type PropsWithChildren } from
 import { CopyTextButton } from '#/components/CopyTextButton.js';
 import { Image } from '#/components/Image.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { stopEvent } from '#/helpers/stopEvent.js';
 import type { Contract } from '#/providers/types/Trending.js';
 

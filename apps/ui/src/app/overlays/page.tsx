@@ -1,16 +1,19 @@
+import '@dimensiondev/ui/Tooltip.css';
+
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import { PageHeading } from '#/components/catalog/PageHeading.js';
 import { CloseIcon } from '#/components/catalog/real-icons.js';
 import { Section } from '#/components/catalog/Section.js';
+import { TooltipDemo } from '#/components/catalog/TooltipDemo.js';
 
 export default function OverlaysPage() {
     return (
         <main className="mx-auto max-w-5xl px-6 py-16">
             <PageHeading
                 title="Overlays"
-                description="Menu Group renders the real @dimensiondev/ui component. The rest are shown inline as static previews of their 'open' state — no backdrop, focus trap, or dismiss behavior wired up. Classes are copied from Modal.tsx, Popover.tsx, and Tooltip.tsx."
+                description="Tooltip and Menu Group render the real @dimensiondev/ui components. The rest are shown inline as static previews of their 'open' state — no backdrop, focus trap, or dismiss behavior wired up. Classes are copied from Modal.tsx and Popover.tsx."
             />
 
             <Section
@@ -41,11 +44,12 @@ export default function OverlaysPage() {
                 </div>
             </Section>
 
-            <Section title="Tooltip" description="rounded-lg text-xs bg-gray-800, shown on hover with a delay.">
+            <Section
+                title="Tooltip"
+                description="rounded-lg text-xs bg-gray-800, shown on hover with a delay. Renders the real @dimensiondev/ui component, forced open via the visible prop."
+            >
                 <div className="relative inline-block pt-8">
-                    <span className="rounded-lg bg-gray-800 px-2.5 py-1 text-xs leading-6 tracking-wide text-white">
-                        Helpful hint
-                    </span>
+                    <TooltipDemo />
                 </div>
             </Section>
 

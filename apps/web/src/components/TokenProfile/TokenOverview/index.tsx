@@ -1,6 +1,7 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { parseUrl } from '@dimensiondev/utils';
 import { getChainInfo } from '@dimensiondev/web3/chains';
 import { formatAddress, formatTokenAddressSui, isValidAddress, isValidTokenAddressSui } from '@dimensiondev/web3/utils';
@@ -18,7 +19,6 @@ import { ContractList } from '#/components/TokenProfile/ContractList.js';
 import { DexCoinOverview } from '#/components/TokenProfile/TokenOverview/DexCoinOverview.js';
 import { InfoCard } from '#/components/TokenProfile/TokenOverview/InfoCard.js';
 import { InfoRow } from '#/components/TokenProfile/TokenOverview/InfoRow.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { Link } from '#/esm/Link.js';
 import { formatMarketCap } from '#/helpers/formatMarketCap.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';

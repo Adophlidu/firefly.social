@@ -1,13 +1,19 @@
-import '#/styles/tippy.css';
+'use client';
 
-import { classNames } from '@dimensiondev/utils';
-import type { TippyProps } from '@tippyjs/react';
-import { memo, type ReactElement, type ReactNode } from 'react';
+import './Tooltip.css';
 
-import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
-import { Tippy } from '#/esm/Tippy.js';
+import { classNames, getMobileDevice } from '@dimensiondev/utils';
+import TippyComponent, { type TippyProps } from '@tippyjs/react';
+import { type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
 
-interface TooltipProps extends Omit<TippyProps, 'children'> {
+// TippyComponent's inferred type differs depending on the consuming app's moduleResolution
+// setting (bundler vs node here) -- cast to the concrete component type explicitly rather
+// than deriving it from a `.default` property that only exists under some resolutions.
+const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
+
+const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
+
+export interface TooltipProps extends Omit<TippyProps, 'children'> {
     content: ReactNode;
     withDelay?: boolean;
     children: ReactElement;

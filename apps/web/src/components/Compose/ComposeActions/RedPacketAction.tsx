@@ -6,6 +6,7 @@ import { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import { CharTag, FileMimeType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -15,7 +16,6 @@ import urlcat from 'urlcat';
 import { lens, polygon } from 'viem/chains';
 import { useChainId, useSwitchChain } from 'wagmi';
 
-import { Tooltip } from '#/components/Tooltip.js';
 import { openAndWaitForCloseRedPacketModal } from '#/controllers/openRedPacketModal.js';
 import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
 import { getCompositePost } from '#/helpers/getCompositePost.js';

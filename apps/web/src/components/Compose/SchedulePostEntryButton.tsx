@@ -4,13 +4,13 @@ import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
 import { ENABLED_SCHEDULE_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLProps, useCallback } from 'react';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
 import { openSchedulePostModal } from '#/controllers/openSchedulePostModal.js';
 import { resolveSourcesName } from '#/helpers/resolveSourceName.js';

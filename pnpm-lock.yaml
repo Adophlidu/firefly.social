@@ -1295,6 +1295,9 @@ importers:
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@tippyjs/react':
+        specifier: ^4.2.6
+        version: 4.2.6(patch_hash=a81f16c8d33cafa3f16deff3a84c0e4a34992a29f83223c18149cd65f2d4270a)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react:
         specifier: 19.2.8
         version: 19.2.8

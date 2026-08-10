@@ -4,10 +4,9 @@ import BronzeBadge from '@dimensiondev/assets/defiunited/bronze.svg';
 import GoldBadge from '@dimensiondev/assets/defiunited/gold.svg';
 import SilverBadge from '@dimensiondev/assets/defiunited/silver.svg';
 import { DefiUnitedTier } from '@dimensiondev/enums';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import type { SVGAttributes } from 'react';
-
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface DefiUnitedBadgeProps {
     tier: DefiUnitedTier;

@@ -4,6 +4,7 @@ import { SUPPORTED_MEDIA_CORS_SOURCES } from '@dimensiondev/constants/computed';
 import { NetworkType, RedpacketTxType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { minus, ZERO } from '@dimensiondev/web3/numbers';
@@ -29,7 +30,6 @@ import { useVerifyAndClaim } from '#/components/RedPacket/hooks/useVerifyAndClai
 import { RedPacketCardFooter } from '#/components/RedPacket/RedPacketCardFooter.js';
 import { RequirementsModal } from '#/components/RedPacket/RequirementsModal.js';
 import { Timer } from '#/components/RedPacket/Timer.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { openRedPacketModal } from '#/controllers/openRedPacketModal.js';
 import { Image } from '#/esm/Image.js';

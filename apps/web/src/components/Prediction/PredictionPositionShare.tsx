@@ -5,6 +5,7 @@ import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import ShareIcon from '@dimensiondev/assets/share-solid.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -12,7 +13,6 @@ import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { Popover } from '#/components/Popover.js';
 import { openPolymarketSharePreview } from '#/components/Prediction/openPolymarketSharePreview.js';
 import { PolymarketShareMenuItems } from '#/components/Prediction/PolymarketShareMenuItems.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import {
     type PolymarketShareImagePayload,
     usePolymarketShareImageActions,

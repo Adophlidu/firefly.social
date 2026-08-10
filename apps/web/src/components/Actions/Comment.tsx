@@ -2,13 +2,13 @@
 
 import ReplyIcon from '@dimensiondev/assets/reply.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
 import { CommentOnXMenu } from '#/components/CommentOnXMenu.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { humanize, nFormatter } from '#/helpers/formatCommentCounts.js';
 import { type CommentComposeOptions, useCommentPost } from '#/hooks/useCommentPost.js';
 import type { Post } from '#/providers/types/SocialMedia.js';

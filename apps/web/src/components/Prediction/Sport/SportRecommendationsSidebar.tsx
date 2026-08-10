@@ -1,12 +1,12 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 
 import { Image } from '#/components/Image.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { Link } from '#/esm/Link.js';
 import {
     formatPolymarketSportsEventForUI,

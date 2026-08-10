@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -16,7 +17,6 @@ import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShooto
 import { SportScoreWithPenalty } from '#/components/Prediction/Sport/SportScoreWithPenalty.js';
 import { SportTeamAvatar } from '#/components/Prediction/Sport/SportTeamAvatar.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { useRouter } from '#/esm/navigation.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';

@@ -1,8 +1,8 @@
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import type { ReactNode } from 'react';
 
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface InfoCardProps extends Omit<React.HTMLProps<HTMLDivElement>, 'title' | 'value'> {
     title: ReactNode;

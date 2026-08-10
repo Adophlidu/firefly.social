@@ -1,10 +1,10 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 
-import { Tooltip } from '#/components/Tooltip.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';

@@ -2,11 +2,11 @@
 
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import type { NetworkType } from '@dimensiondev/enums';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { resolveNetworkProvider } from '#/helpers/resolveNetworkProvider.js';
 
 interface AddressLinkProps {

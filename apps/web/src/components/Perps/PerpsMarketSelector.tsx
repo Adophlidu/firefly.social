@@ -1,6 +1,6 @@
 'use client';
 
-import '#/styles/tippy.css';
+import '@dimensiondev/ui/Tooltip.css';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import CloseIcon from '@dimensiondev/assets/close.svg';

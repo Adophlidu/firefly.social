@@ -5,6 +5,7 @@ import StarOutlineIcon from '@dimensiondev/assets/star-outline.svg';
 import type { ConnectionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import {
     formatAddressEthereum,
@@ -17,7 +18,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { Tooltip } from '#/components/Tooltip.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';

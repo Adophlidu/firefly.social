@@ -3,11 +3,11 @@
 import AddThreadIcon from '@dimensiondev/assets/add-thread.svg';
 import { MAX_POST_SIZE_PER_THREAD } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { CountdownCircle } from '#/components/Compose/CountdownCircle.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { measureChars } from '#/helpers/chars.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';

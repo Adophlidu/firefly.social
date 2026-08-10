@@ -1,9 +1,9 @@
 import QuestionIcon from '@dimensiondev/assets/question.svg';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { isNumber } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
 
-import { Tooltip } from '#/components/Tooltip.js';
 import { formatPrice } from '#/helpers/formatPrice.js';
 
 function renderZero(value?: string) {

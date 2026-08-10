@@ -2,6 +2,7 @@
 
 import EmojiIcon from '@dimensiondev/assets/emoji.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { Trans } from '@lingui/react/macro';
 import type { Theme } from 'emoji-picker-react';
@@ -10,7 +11,6 @@ import { memo, useState } from 'react';
 
 import { EmojiPickerPlaceholder } from '#/components/Compose/ComposeActions/EmojiPickerPlaceholder.js';
 import { Popover as PopoverModal } from '#/components/Popover.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { Tippy } from '#/esm/Tippy.js';
 import { writeChars } from '#/helpers/chars.js';

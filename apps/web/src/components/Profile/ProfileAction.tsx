@@ -2,6 +2,7 @@
 
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { useMemo } from 'react';
@@ -11,7 +12,6 @@ import { Link } from '#/components/Link.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { ProfileLoginStatus } from '#/components/Profile/ProfileLoginStatus.js';
 import { ProfileMoreAction, type ProfileMoreActionProps } from '#/components/Profile/ProfileMoreAction.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openDirectMessagePanel } from '#/controllers/openDirectMessagePanel.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';

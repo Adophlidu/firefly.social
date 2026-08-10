@@ -7,6 +7,7 @@ import { RestrictionType, Source } from '@dimensiondev/enums';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useRouteContext } from '@tanstack/react-router';
@@ -15,7 +16,6 @@ import { useAsyncFn } from 'react-use';
 
 import { Avatar } from '#/components/Avatar.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { SessionExpiredError } from '#/constants/error.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

@@ -1,11 +1,10 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface RestrictedRegionButtonProps {
     className?: string;

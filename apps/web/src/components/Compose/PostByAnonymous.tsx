@@ -7,12 +7,12 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { RestrictionType } from '@dimensiondev/enums';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { useAnonymousPostAvailability } from '#/hooks/useAnonymousPostAvailability.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';

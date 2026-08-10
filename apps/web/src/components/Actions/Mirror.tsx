@@ -7,6 +7,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Plural, Trans } from '@lingui/react/macro';
@@ -14,7 +15,6 @@ import { memo, useMemo } from 'react';
 
 import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';

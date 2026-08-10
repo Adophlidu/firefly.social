@@ -2,13 +2,13 @@
 
 import CollectIcon from '@dimensiondev/assets/collect.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
 import { PostCollect } from '#/components/Posts/PostCollect.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { openCollectPostModal } from '#/controllers/openCollectPostModal.js';
 import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
 import { nFormatter } from '#/helpers/formatCommentCounts.js';

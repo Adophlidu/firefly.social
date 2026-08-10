@@ -4,11 +4,11 @@ import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
-import { Tooltip } from '#/components/Tooltip.js';
 import { useHasBookmarked } from '#/hooks/useHasBookmarked.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useToggleEventBookmark } from '#/hooks/useToggleEventBookmark.js';

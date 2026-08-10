@@ -2,6 +2,7 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { Source } from '@dimensiondev/enums';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
@@ -30,7 +31,6 @@ import { toDirectMessageItem } from '#/components/DirectMessages/toDirectMessage
 import type { DirectMessageConversation, DirectMessageItem } from '#/components/DirectMessages/types.js';
 import { BackButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import {
     flattenMessages,
