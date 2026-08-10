@@ -9,6 +9,7 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/ErrorBoundaryDemo.js';
+import { NotFoundDemo } from '#/components/catalog/NotFoundDemo.js';
 import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -114,6 +115,22 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 >
   {children}
 </ErrorBoundary>`,
+        },
+        {
+            slug: 'not-found',
+            title: 'Not Found',
+            description:
+                'Live @dimensiondev/ui/NotFound — ghost-icon empty state with an optional sticky back-header slot and an optional "search instead" link. Decoupled from the app\'s Comeback/Link/resolveSearchUrl via header/search.href/LinkComponent props; apps/web\'s wrapper (components/NotFound.tsx) supplies all three with the original text/backText/search prop shape unchanged, so all 13 existing call sites needed zero changes.',
+            render: <NotFoundDemo />,
+            usage: `import { NotFound } from '@dimensiondev/ui/NotFound';
+import { Link } from '#/components/Link.js';
+
+<NotFound
+  text="Nothing here."
+  header={{ backButton: <Comeback />, title: 'Post' }}
+  search={{ text: 'Search instead', href: '/search?q=...' }}
+  LinkComponent={Link}
+/>`,
         },
     ],
 };

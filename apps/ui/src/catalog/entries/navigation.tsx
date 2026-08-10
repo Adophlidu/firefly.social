@@ -1,6 +1,9 @@
 import { Indicator } from '@dimensiondev/ui/Indicator';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ConditionalLinkDemo } from '#/components/catalog/ConditionalLinkDemo.js';
+import { SecondTabsDemo } from '#/components/catalog/SecondTabsDemo.js';
+import { SolidTabsDemo } from '#/components/catalog/SolidTabsDemo.js';
 import { TabsDemo } from '#/components/catalog/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
@@ -63,11 +66,57 @@ const [value, setValue] = useState('posts');
             slug: 'footnote-link',
             title: 'Footnote Link',
             description:
-                "Static style reference only. text-sm text-secondary hover:underline — shown under embedded content. (ElementAnchor is a behavior-only infinite-scroll sentinel with no visual style of its own, so it is out of scope for this catalog. SecondTabs/SolidTabs/NotFound/NotFoundView/ConditionalLink stay in apps/web too — they all hard-depend on the app Link component's trusted-URL/confirm-leaving-modal/internal-routing logic, real coupling rather than a hook swappable for a prop.)",
+                "Static style reference only. text-sm text-secondary hover:underline — shown under embedded content. (ElementAnchor is a behavior-only infinite-scroll sentinel with no visual style of its own, so it is out of scope for this catalog. NotFoundView and ProfileVerifyBadge stay in apps/web — real coupling beyond just Link: DefaultRightSidebar page layout / a data-fetching hook + Image. SolidSourceTabs also stays, since resolveSourceUIName labeling is inherently app-specific, but it's now built on the portable SolidTabs below.)",
             render: <span className="text-sm text-secondary hover:underline">firefly.social</span>,
             usage: `<a href={url} className="text-sm text-secondary hover:underline">
   firefly.social
 </a>`,
+        },
+        {
+            slug: 'second-tabs',
+            title: 'Second Tabs',
+            description:
+                "Live @dimensiondev/ui/SecondTabs — a route-driven tab bar (each tab is a real link, current is supplied by the caller from router state, not internal state). Decoupled from the app's Link component via a required LinkComponent prop instead of hard-importing it; apps/web's wrapper injects its real Link (trusted-URL checks + confirm-leaving modal) with zero call-site changes. This demo uses a plain anchor stand-in, so clicking doesn't switch tabs — that requires real routing.",
+            render: <SecondTabsDemo />,
+            usage: `import { SecondTabs } from '@dimensiondev/ui/SecondTabs';
+import { Link } from '#/components/Link.js';
+
+<SecondTabs
+  current={activeTab}
+  items={[{ title: 'Posts', link: '/posts', value: 'posts' }]}
+  LinkComponent={Link}
+/>`,
+        },
+        {
+            slug: 'solid-tabs',
+            title: 'Solid Tabs',
+            description:
+                'Live @dimensiondev/ui/SolidTabs — same LinkComponent-injection pattern as SecondTabs, but also takes an onChange fired independently of navigation, so this demo is fully interactive. Click a pill to switch.',
+            render: <SolidTabsDemo />,
+            usage: `import { SolidTabs } from '@dimensiondev/ui/SolidTabs';
+import { Link } from '#/components/Link.js';
+
+<SolidTabs
+  data={['Day', 'Week', 'Month']}
+  isSelected={(v) => v === selected}
+  itemRender={(v) => v}
+  onChange={setSelected}
+  link={(v) => \`/period/\${v}\`}
+  LinkComponent={Link}
+/>`,
+        },
+        {
+            slug: 'conditional-link',
+            title: 'Conditional Link',
+            description:
+                'Live @dimensiondev/ui/ConditionalLink — renders a link when href is set, a plain span otherwise. Same LinkComponent-injection decoupling.',
+            render: <ConditionalLinkDemo />,
+            usage: `import { ConditionalLink } from '@dimensiondev/ui/ConditionalLink';
+import { Link } from '#/components/Link.js';
+
+<ConditionalLink href={href} className="text-highlight underline" LinkComponent={Link}>
+  {children}
+</ConditionalLink>`,
         },
         {
             slug: 'indicator',

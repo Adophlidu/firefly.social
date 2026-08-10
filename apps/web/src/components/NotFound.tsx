@@ -1,5 +1,5 @@
-import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
 import type { SearchType, Source } from '@dimensiondev/enums';
+import { NotFound as GenericNotFound } from '@dimensiondev/ui/NotFound';
 import type { ReactNode } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';
@@ -19,29 +19,15 @@ interface NotFoundProps {
 
 export function NotFound({ text, backText, search }: NotFoundProps) {
     return (
-        <>
-            {backText ? (
-                <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
-                    <div className="flex items-center gap-7">
-                        <Comeback />
-                        <span className="text-xl font-black text-lightMain">{backText}</span>
-                    </div>
-                </div>
-            ) : null}
-            <div className="flex flex-col items-center py-12 text-secondary">
-                <GhostHoleIcon width={200} height={143} className="text-third" />
-                <div className="mt-3 break-all text-center font-bold">
-                    {text ? <div className="mt-10 text-sm">{text}</div> : null}
-                    {search ? (
-                        <Link
-                            className="mt-3 flex h-10 items-center justify-center rounded-full border border-main px-5 text-medium text-main transition-all hover:opacity-80"
-                            href={resolveSearchUrl(search.searchText, search.searchType, search.source)}
-                        >
-                            {search.text}
-                        </Link>
-                    ) : null}
-                </div>
-            </div>
-        </>
+        <GenericNotFound
+            text={text}
+            header={backText ? { backButton: <Comeback />, title: backText } : undefined}
+            search={
+                search
+                    ? { text: search.text, href: resolveSearchUrl(search.searchText, search.searchType, search.source) }
+                    : undefined
+            }
+            LinkComponent={Link}
+        />
     );
 }

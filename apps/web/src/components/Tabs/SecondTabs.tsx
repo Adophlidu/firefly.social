@@ -1,38 +1,12 @@
-import { classNames } from '@dimensiondev/utils';
-import type { ReactNode } from 'react';
+import {
+    SecondTabs as GenericSecondTabs,
+    type SecondTabsProps as GenericSecondTabsProps,
+} from '@dimensiondev/ui/SecondTabs';
 
 import { Link } from '#/components/Link.js';
 
-interface SecondTabsProps<T extends keyof any> {
-    items: Array<{
-        title: ReactNode;
-        link: string;
-        value: T;
-    }>;
-    current: T;
-}
+type SecondTabsProps<T extends keyof any> = Omit<GenericSecondTabsProps<T>, 'LinkComponent'>;
 
-export function SecondTabs<T extends keyof any>({ items, current }: SecondTabsProps<T>) {
-    return (
-        <nav className="border-b border-line bg-primaryBottom">
-            <menu className="scrollable-tab -mb-px flex gap-1.5 px-4 md:w-full" aria-label="Tabs">
-                {items.map((tab) => {
-                    return (
-                        <li key={tab.link} className="flex flex-1 list-none justify-center">
-                            <Link
-                                replace
-                                href={tab.link}
-                                className={classNames(
-                                    current === tab.value ? 'border-b-4 border-highlight text-highlight' : 'text-third',
-                                    'h-[45px] whitespace-nowrap px-4 text-center text-base font-bold leading-[45px] hover:cursor-pointer hover:text-highlight',
-                                )}
-                            >
-                                {tab.title}
-                            </Link>
-                        </li>
-                    );
-                })}
-            </menu>
-        </nav>
-    );
+export function SecondTabs<T extends keyof any>(props: SecondTabsProps<T>) {
+    return <GenericSecondTabs {...props} LinkComponent={Link} />;
 }

@@ -1,30 +1,12 @@
-import type { ReactNode } from 'react';
+import {
+    ConditionalLink as GenericConditionalLink,
+    type ConditionalLinkProps as GenericConditionalLinkProps,
+} from '@dimensiondev/ui/ConditionalLink';
 
 import { Link } from '#/components/Link.js';
-import { stopPropagation } from '#/helpers/stopEvent.js';
 
-interface ConditionalLinkProps {
-    href: string | null;
-    children: ReactNode;
-    className: string;
-    target?: string;
-    onClick?: () => void;
-}
+type ConditionalLinkProps = Omit<GenericConditionalLinkProps, 'LinkComponent'>;
 
-export function ConditionalLink({ href, children, className, target, onClick }: ConditionalLinkProps) {
-    return href ? (
-        <Link
-            href={href}
-            onClick={(event) => {
-                stopPropagation(event);
-                onClick?.();
-            }}
-            className={className}
-            target={target}
-        >
-            {children}
-        </Link>
-    ) : (
-        <span className={className}>{children}</span>
-    );
+export function ConditionalLink(props: ConditionalLinkProps) {
+    return <GenericConditionalLink {...props} LinkComponent={Link} />;
 }
