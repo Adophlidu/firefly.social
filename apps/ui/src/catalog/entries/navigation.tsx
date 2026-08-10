@@ -1,9 +1,13 @@
 import { Indicator } from '@dimensiondev/ui/Indicator';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
+import { ChannelTabsDemo } from '#/components/catalog/ChannelTabsDemo.js';
 import { ConditionalLinkDemo } from '#/components/catalog/ConditionalLinkDemo.js';
+import { PureLinkDemo } from '#/components/catalog/PureLinkDemo.js';
 import { SecondTabsDemo } from '#/components/catalog/SecondTabsDemo.js';
 import { SolidTabsDemo } from '#/components/catalog/SolidTabsDemo.js';
+import { SourceNavDemo } from '#/components/catalog/SourceNavDemo.js';
 import { TabsDemo } from '#/components/catalog/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
@@ -117,6 +121,63 @@ import { Link } from '#/components/Link.js';
 <ConditionalLink href={href} className="text-highlight underline" LinkComponent={Link}>
   {children}
 </ConditionalLink>`,
+        },
+        {
+            slug: 'pure-link',
+            title: 'Pure Link',
+            description:
+                'Live @dimensiondev/ui/PureLink — a card-style external link preview (icon, title, description, domain), same LinkComponent-injection decoupling.',
+            render: <PureLinkDemo />,
+            usage: `import { PureLink } from '@dimensiondev/ui/PureLink';
+import { Link } from '#/components/Link.js';
+
+<PureLink url="https://firefly.social" title="Firefly" description="..." LinkComponent={Link} />`,
+        },
+        {
+            slug: 'source-nav',
+            title: 'Source Nav',
+            description:
+                'Live @dimensiondev/ui/SourceNav — a generic pill-style source switcher (e.g. platform tabs in search results). Same LinkComponent-injection decoupling. Click a pill to switch.',
+            render: <SourceNavDemo />,
+            usage: `import { SourceNav } from '@dimensiondev/ui/SourceNav';
+import { Link } from '#/components/Link.js';
+
+<SourceNav
+  source={source}
+  sources={sources}
+  urlResolver={(s) => resolveUrl(s)}
+  nameResolver={(s) => s.label}
+  LinkComponent={Link}
+/>`,
+        },
+        {
+            slug: 'channel-tabs',
+            title: 'Channel Tabs',
+            description:
+                "Live @dimensiondev/ui/ChannelTabs — tab bar for a channel's Feed/Members/Followers sub-pages, hidden entirely when a source only has one tab. tabLabels/urlResolver/LinkComponent are required props; apps/web's wrapper injects the raw esm Link shim (not the business Link — this one never had trusted-URL coupling to begin with) plus the lingui-translated labels.",
+            render: <ChannelTabsDemo />,
+            usage: `import { ChannelTabs } from '@dimensiondev/ui/ChannelTabs';
+import { Link } from '#/esm/Link.js';
+
+<ChannelTabs
+  channelId={channelId}
+  source={source}
+  currentTab={currentTab}
+  urlResolver={resolveChannelUrl}
+  tabLabels={{ [ChannelTabType.Posts]: 'Feed', ... }}
+  LinkComponent={Link}
+/>`,
+        },
+        {
+            slug: 'address-link',
+            title: 'Address Link',
+            description:
+                'Live @dimensiondev/ui/AddressLink — a small explorer-link icon with a tooltip, shown next to wallet addresses. addressLink/tooltipContent/LinkComponent are required props; apps/web computes the explorer URL via resolveNetworkProvider and supplies the lingui-translated tooltip text. Hover to see the tooltip.',
+            render: <AddressLinkDemo />,
+            usage: `import { AddressLink } from '@dimensiondev/ui/AddressLink';
+import { Link } from '#/components/Link.js';
+
+<AddressLink addressLink={explorerUrl} tooltipContent="View on explorer" LinkComponent={Link} />`,
         },
         {
             slug: 'indicator',

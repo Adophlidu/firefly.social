@@ -27,6 +27,7 @@
     "license": "MIT",
     "dependencies": {
         "@dimensiondev/assets": "workspace:^",
+        "@dimensiondev/constants": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/exception-tracker": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

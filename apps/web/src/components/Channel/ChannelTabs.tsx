@@ -1,9 +1,8 @@
 'use client';
 
-import { CHANNEL_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ChannelTabType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { ChannelTabs as GenericChannelTabs } from '@dimensiondev/ui/ChannelTabs';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
@@ -16,31 +15,14 @@ interface ChannelTabsProps {
     currentTab: ChannelTabType;
 }
 
-export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs({ source, currentTab, channelId }) {
-    const tabTypes = CHANNEL_TAB_TYPE[source];
+const TAB_LABELS = {
+    [ChannelTabType.Posts]: <Trans>Feed</Trans>,
+    [ChannelTabType.Members]: <Trans>Members</Trans>,
+    [ChannelTabType.Followers]: <Trans>Followers</Trans>,
+};
 
-    if (tabTypes.length <= 1) return null;
-
+export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs(props) {
     return (
-        <nav className="flex h-11 gap-1.5 px-3">
-            {tabTypes.map((tab) => (
-                <Link
-                    className={classNames(
-                        'flex h-11 items-center border-b-4 px-4 text-base font-bold',
-                        currentTab === tab ? 'border-highlight text-highlight' : 'border-transparent text-third',
-                    )}
-                    key={tab}
-                    href={resolveChannelUrl(channelId, source, tab)}
-                >
-                    {
-                        {
-                            [ChannelTabType.Posts]: <Trans>Feed</Trans>,
-                            [ChannelTabType.Members]: <Trans>Members</Trans>,
-                            [ChannelTabType.Followers]: <Trans>Followers</Trans>,
-                        }[tab]
-                    }
-                </Link>
-            ))}
-        </nav>
+        <GenericChannelTabs {...props} urlResolver={resolveChannelUrl} tabLabels={TAB_LABELS} LinkComponent={Link} />
     );
 });

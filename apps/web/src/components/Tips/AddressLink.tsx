@@ -1,8 +1,7 @@
 'use client';
 
-import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import type { NetworkType } from '@dimensiondev/enums';
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { AddressLink as GenericAddressLink } from '@dimensiondev/ui/AddressLink';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
@@ -24,13 +23,12 @@ export function AddressLink({ address, chainId, networkType, size = 16 }: Addres
         return network.getAddressUrl(targetChain, address);
     }, [networkType, chainId, address]);
 
-    if (!addressLink) return null;
-
     return (
-        <Tooltip placement="top" content={<Trans>View on explorer</Trans>}>
-            <Link href={addressLink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-                <LinkIcon width={size} height={size} />
-            </Link>
-        </Tooltip>
+        <GenericAddressLink
+            addressLink={addressLink}
+            size={size}
+            tooltipContent={<Trans>View on explorer</Trans>}
+            LinkComponent={Link}
+        />
     );
 }
