@@ -1,5 +1,7 @@
 import { Code } from '@dimensiondev/ui/Code';
+import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
+import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { VerifyIcon } from '#/components/catalog/real-icons.js';
@@ -117,6 +119,48 @@ export const dataDisplayCategory: CatalogCategory = {
                 </>
             ),
             usage: `<img src="/icons/defiunited/gold.svg" alt="Gold DeFiUnited badge" width={15} height={15} />`,
+        },
+        {
+            slug: 'time',
+            title: 'Time',
+            description:
+                'Live @dimensiondev/ui/Time — wraps a native <time> element, normalizing dateTime to an ISO string (falls back to String(dateTime) if invalid).',
+            render: <Time dateTime="2026-03-01T12:00:00Z">Mar 1, 2026</Time>,
+            usage: `import { Time } from '@dimensiondev/ui/Time';
+
+<Time dateTime="2026-03-01T12:00:00Z">Mar 1, 2026</Time>`,
+        },
+        {
+            slug: 'section',
+            title: 'Section',
+            description:
+                'Live @dimensiondev/ui/Section — semantic <section> with an sr-only <h2> title by default (pass hiddenTitle={false} to show it).',
+            render: (
+                <>
+                    <Swatch label="hiddenTitle (default)">
+                        <Section title="Advertisement" className="rounded-2xl border border-line bg-bg p-4">
+                            Advertisement content goes here.
+                        </Section>
+                    </Swatch>
+                    <Swatch label="hiddenTitle={false}">
+                        <Section
+                            title="Suggested Follows"
+                            hiddenTitle={false}
+                            className="rounded-2xl border border-line bg-bg p-4"
+                        >
+                            List content goes here.
+                        </Section>
+                    </Swatch>
+                </>
+            ),
+            usage: `import { Section } from '@dimensiondev/ui/Section';
+
+<Section title="Advertisement">
+  <Advertisement />
+</Section>
+<Section title="Suggested Follows" hiddenTitle={false}>
+  <SuggestedFollows />
+</Section>`,
         },
     ],
 };

@@ -1,9 +1,9 @@
 import type { LayoutProps } from '@dimensiondev/types';
+import { Section } from '@dimensiondev/ui/Section';
 
 import { Advertisement } from '#/components/Advertisement/index.js';
 import { DefaultRightSidebarContent } from '#/components/DefaultRightSidebarContent.js';
 import { SportRecommendationsSidebarLoader } from '#/components/Prediction/Sport/SportRecommendationsSidebarLoader.js';
-import { Section } from '#/components/Semantic/Section.js';
 
 // Parallel slot of /polymarket/event/[id]. The sibling main page reads `searchParams`,
 // so the whole route is fully dynamic and this slot renders in the same per-request pass.

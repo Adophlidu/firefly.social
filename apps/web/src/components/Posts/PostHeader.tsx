@@ -1,6 +1,7 @@
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import TruthSocialIcon from '@dimensiondev/assets/truth-social.svg';
 import VerifyIcon from '@dimensiondev/assets/verify.svg';
+import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
@@ -11,7 +12,6 @@ import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
-import { Time } from '#/components/Semantic/Time.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { PostMoreAction } from '#/components/TrumpTruthSocial/PostMoreAction.js';

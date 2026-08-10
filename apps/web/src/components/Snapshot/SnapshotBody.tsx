@@ -3,6 +3,7 @@
 import SnapshotIcon from '@dimensiondev/assets/snapshot.svg';
 import { SnapshotState, SourceInURL } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
@@ -20,7 +21,6 @@ import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
 import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
-import { Time } from '#/components/Semantic/Time.js';
 import { SnapshotApprovalChoices } from '#/components/Snapshot/SnapshotApprovalChoices.js';
 import { SnapshotQuadraticChoices } from '#/components/Snapshot/SnapshotQuadraticChoices.js';
 import { SnapshotRankChoices } from '#/components/Snapshot/SnapshotRankChoices.js';
