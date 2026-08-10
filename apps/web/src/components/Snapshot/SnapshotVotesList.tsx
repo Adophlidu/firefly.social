@@ -1,5 +1,6 @@
 import { ScrollListKey, Source, SourceInURL } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { classNames, createIndicator } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -10,7 +11,6 @@ import urlcat from 'urlcat';
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
-import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { humanize, nFormatter } from '#/helpers/formatCommentCounts.js';
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';

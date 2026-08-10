@@ -1,10 +1,8 @@
 'use client';
 
 import { useId, useMemo } from 'react';
-import { useWindowSize } from 'react-use';
+import { useMedia, useWindowSize } from 'react-use';
 import { Virtuoso, type VirtuosoHandle, type VirtuosoProps } from 'react-virtuoso';
-
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 export interface VirtualListProps<ItemData = unknown, Context = unknown> extends VirtuosoProps<ItemData, Context> {
     listKey?: string;
@@ -17,7 +15,8 @@ export function VirtualList<ItemData = unknown, Context = unknown>({
     ...rest
 }: VirtualListProps<ItemData, Context>) {
     const { height } = useWindowSize();
-    const isMedium = useIsMedium();
+    // Matches the app's `useIsMedium()` breakpoint (min-width: 619px).
+    const isMedium = useMedia('(min-width: 619px)', false);
     const listId = useId();
 
     const context = useMemo(() => ({ ...rest.context, virtualListId: listId }) as Context, [listId, rest.context]);

@@ -2,6 +2,7 @@ import { buttonsCategory } from '#/catalog/entries/buttons.js';
 import { dataDisplayCategory } from '#/catalog/entries/data-display.js';
 import { feedbackCategory } from '#/catalog/entries/feedback.js';
 import { formControlsCategory } from '#/catalog/entries/form-controls.js';
+import { listsCategory } from '#/catalog/entries/lists.js';
 import { mediaIconsCategory } from '#/catalog/entries/media-icons.js';
 import { navigationCategory } from '#/catalog/entries/navigation.js';
 import { overlaysCategory } from '#/catalog/entries/overlays.js';
@@ -15,6 +16,7 @@ export const CATALOG: CatalogCategory[] = [
     formControlsCategory,
     dataDisplayCategory,
     navigationCategory,
+    listsCategory,
 ];
 
 export interface FlatCatalogEntry extends CatalogEntry {

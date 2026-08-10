@@ -1,12 +1,12 @@
 import { ScrollListKey } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 
 import { DraftListItem } from '#/components/Compose/DraftList/DraftListItem.js';
-import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { logger } from '#/libs/Logger.js';
 import { getCloudDraftList } from '#/providers/firefly/cloud-draft/getCloudDraftList.js';

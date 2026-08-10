@@ -1,10 +1,10 @@
 import { ScrollListKey } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { VirtualList } from '@dimensiondev/ui/VirtualList';
 import { Trans } from '@lingui/react/macro';
 import { noop } from 'lodash-es';
 import { createContext, type Dispatch, type SetStateAction, useMemo, useState } from 'react';
 
-import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { VirtualListFooter } from '#/components/VirtualList/VirtualListFooter.js';
 import { RedPacketDetailItem } from '#/modals/RedPacketModal/RedPacketDetailItem.js';
 import type { RedPacketClaimedInfo, RedPacketSentInfo } from '#/providers/types/FireflyRedPacket.js';

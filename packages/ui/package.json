@@ -31,9 +31,11 @@
         "@dimensiondev/utils": "workspace:^",
         "@headlessui/react": "^2.2.10",
         "@tippyjs/react": "^4.2.6",
+        "react-cool-inview": "^3.0.1",
         "react-hook-form": "7.53.2",
         "react-qr-code": "^2.0.21",
-        "react-use": "17.6.1"
+        "react-use": "17.6.1",
+        "react-virtuoso": "^4.18.11"
     },
     "devDependencies": {
         "@types/react": "^19.2.18",
