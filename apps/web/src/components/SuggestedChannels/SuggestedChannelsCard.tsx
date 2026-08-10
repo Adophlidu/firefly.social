@@ -2,6 +2,7 @@
 
 import { ExploreType } from '@dimensiondev/enums';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
+import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 
@@ -9,7 +10,6 @@ import { Avatar } from '#/components/Avatar.js';
 import { ChannelTippy } from '#/components/Channel/ChannelTippy.js';
 import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
-import { SuggestedChannelsSkeleton } from '#/components/SuggestedChannels/SuggestedChannelsSkeleton.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
@@ -40,7 +40,7 @@ export function SuggestedChannelsCard() {
     });
 
     if (isError) return null;
-    if (isLoading) return <SuggestedChannelsSkeleton />;
+    if (isLoading) return <CardSkeleton height={160} />;
     if (!data?.length) return null;
 
     return (

@@ -2,6 +2,8 @@ import '@dimensiondev/ui/FootballLoading.css';
 
 import { ActivityStatus, SnapshotState } from '@dimensiondev/enums';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
+import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
+import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
@@ -224,6 +226,39 @@ import { Link } from '#/components/Link.js';
             usage: `import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 
 <NoAvailableWallet>Sorry, there is no wallet address available for tipping.</NoAvailableWallet>`,
+        },
+        {
+            slug: 'card-skeleton',
+            title: 'Card Skeleton',
+            description:
+                'Live @dimensiondev/ui/CardSkeleton — generic loading placeholder for a title + card block (used by SuggestedChannels and SuggestedFollows). height is a required prop.',
+            render: (
+                <>
+                    <Swatch label="height=160 (SuggestedChannels)">
+                        <CardSkeleton height={160} />
+                    </Swatch>
+                    <Swatch label="height=247 (SuggestedFollows)">
+                        <CardSkeleton height={247} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
+
+<CardSkeleton height={160} />`,
+        },
+        {
+            slug: 'advertisement-skeleton',
+            title: 'Advertisement Skeleton',
+            description:
+                'Live @dimensiondev/ui/AdvertisementSkeleton — aspect-ratio placeholder shown while the sidebar ad slot loads.',
+            render: (
+                <div className="w-[346px]">
+                    <AdvertisementSkeleton />
+                </div>
+            ),
+            usage: `import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
+
+<AdvertisementSkeleton />`,
         },
     ],
 };

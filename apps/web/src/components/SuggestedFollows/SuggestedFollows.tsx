@@ -1,11 +1,12 @@
-import { SuggestedFollowsSkeleton } from '#/components/SuggestedFollows/SuggestedFollowsSkeleton.js';
+import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
+
 import { dynamic } from '#/esm/dynamic.js';
 
 const SuggestedFollowsCard = dynamic(
     () => import('#/components/SuggestedFollows/SuggestedFollowsCard.js').then((x) => x.SuggestedFollowsCard),
     {
         ssr: false,
-        loading: () => <SuggestedFollowsSkeleton />,
+        loading: () => <CardSkeleton height={247} />,
     },
 );
 

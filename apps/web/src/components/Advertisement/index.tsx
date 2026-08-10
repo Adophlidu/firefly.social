@@ -1,11 +1,11 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ActivityStatus, AdvertisementType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 import { parseUrl, runInSafeAsync } from '@dimensiondev/utils';
 import { Suspense } from 'react';
 
 import { AdvertisementItem } from '#/components/Advertisement/AdvertisementItem.js';
-import { AdvertisementSkeleton } from '#/components/Advertisement/AdvertisementSkeleton.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { logger } from '#/libs/Logger.js';
 import { getFireflyActivityList } from '#/providers/firefly/activity/getFireflyActivityList.js';

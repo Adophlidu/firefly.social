@@ -5,6 +5,7 @@ import 'swiper/css';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { ExploreType, Source } from '@dimensiondev/enums';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
+import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { runInSafeAsync } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -16,7 +17,6 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';
 import { Link } from '#/components/Link.js';
 import { ProfileSlide } from '#/components/SuggestedFollows/ProfileSlide.js';
-import { SuggestedFollowsSkeleton } from '#/components/SuggestedFollows/SuggestedFollowsSkeleton.js';
 import { IS_FIREFOX } from '#/constants/browser.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { isSocialDiscoverSource } from '#/helpers/isSource.js';
@@ -140,7 +140,7 @@ export function SuggestedFollowsCard() {
     }, [currentSource, profileAll.Farcaster, profileAll.Lens, profileAll.Bsky]);
 
     if (isError) return null;
-    if (isLoading) return <SuggestedFollowsSkeleton />;
+    if (isLoading) return <CardSkeleton height={247} />;
     if (!suggestedFollowsWithStats?.length || !isLarge) return null;
 
     const swiperEffect = IS_FIREFOX ? 'slide' : 'coverflow';
