@@ -2,13 +2,13 @@
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { Modal } from '#/components/Modal.js';
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { Popover } from '#/components/Popover.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
@@ -107,7 +107,7 @@ export const DmGifPicker = memo(function DmGifPicker({ open, onClose, onSelect }
             onClose={onClose}
         >
             <div className="flex h-[min(680px,75dvh)] min-h-0 flex-col overflow-hidden">
-                <ModalTitle title={<Trans>GIFs</Trans>} onClose={onClose} />
+                <ModalTitle title={<Trans>GIFs</Trans>} onClose={onClose} closeTooltip={<Trans>Close</Trans>} />
                 {content}
             </div>
         </Popover>

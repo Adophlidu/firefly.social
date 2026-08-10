@@ -5,6 +5,7 @@ import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { ClickOrigin, NetworkType, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { isSameAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -13,7 +14,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { forwardRef } from 'react';
 import { getAccount, getConnections } from 'wagmi/actions';
 
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { WalletNotConnectedError } from '#/constants/error.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
@@ -203,7 +203,11 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
                 ref={ref}
                 className="relative flex w-screen grow flex-col overflow-auto bg-primaryBottom shadow-popover transition-all md:h-auto md:max-h-[800px] md:w-[455px] md:rounded-xl lg:grow-0"
             >
-                <ModalTitle title={<Trans>Verified addresses</Trans>} onClose={onClose} />
+                <ModalTitle
+                    title={<Trans>Verified addresses</Trans>}
+                    onClose={onClose}
+                    closeTooltip={<Trans>Close</Trans>}
+                />
                 <div className="flex flex-col gap-6 px-6 pb-6 pt-0">
                     {isLoading ? (
                         <div className="flex items-center justify-center py-8">

@@ -1,10 +1,11 @@
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { classNames } from '@dimensiondev/utils';
 import { Dialog, Transition } from '@headlessui/react';
+import { Trans } from '@lingui/react/macro';
 import { noop } from 'lodash-es';
 import { Fragment, memo, type ReactNode, useEffect, useRef } from 'react';
 
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 
 export interface ModalProps {
@@ -133,6 +134,8 @@ export const Modal = memo(function Modal({
                                         onClose={onClose}
                                         onBack={onBack}
                                         className={titleClassName}
+                                        closeTooltip={<Trans>Close</Trans>}
+                                        backTooltip={<Trans>Back</Trans>}
                                     />
                                     <ModalBody className={panelClassName}>{children}</ModalBody>
                                 </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { DraftPostType } from '@dimensiondev/enums';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
 import { isEqual } from 'lodash-es';
@@ -8,7 +9,6 @@ import { useEffect } from 'react';
 
 import { ComposeSend } from '#/components/Compose/ComposeSend.js';
 import { DraftButton } from '#/components/IconButton.js';
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
@@ -77,6 +77,8 @@ export function ComposeRouteRoot() {
                     enableBack={enableBack}
                     onBack={() => history.replace('/')}
                     onClose={onClose}
+                    closeTooltip={<Trans>Close</Trans>}
+                    backTooltip={<Trans>Back</Trans>}
                 />
             </div>
             <Outlet />

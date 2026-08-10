@@ -4,7 +4,9 @@ import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Menu, MenuItem } from '@headlessui/react';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
 import { CloseIcon } from '#/components/catalog/real-icons.js';
+import { Swatch } from '#/components/catalog/Swatch.js';
 import { TooltipDemo } from '#/components/catalog/TooltipDemo.js';
 
 export const overlaysCategory: CatalogCategory = {
@@ -35,6 +37,26 @@ export const overlaysCategory: CatalogCategory = {
   </div>
   <div className="p-4 text-sm text-second">Are you sure you want to continue? This cannot be undone.</div>
 </div>`,
+        },
+        {
+            slug: 'modal-title',
+            title: 'Modal Title',
+            description:
+                'Live @dimensiondev/ui/ModalTitle — DialogTitle header bar with an optional close or back IconButton. Click to open a real dialog, since ModalTitle requires a Dialog ancestor.',
+            render: (
+                <>
+                    <Swatch label="close">
+                        <ModalTitleDemo variant="close" />
+                    </Swatch>
+                    <Swatch label="back">
+                        <ModalTitleDemo variant="back" />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+
+<ModalTitle title="Confirm action" closeTooltip="Close" onClose={onClose} />
+<ModalTitle title="Confirm action" enableClose={false} enableBack backTooltip="Back" onBack={onBack} />`,
         },
         {
             slug: 'popover',

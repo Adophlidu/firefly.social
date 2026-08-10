@@ -4,12 +4,12 @@ import DownloadIcon from '@dimensiondev/assets/download2.svg';
 import ExportIcon from '@dimensiondev/assets/export.svg';
 import SendIcon from '@dimensiondev/assets/send2.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 
 import { Modal } from '#/components/Modal.js';
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { Popover } from '#/components/Popover.js';
 import { SuperfortuneSpinningIcon } from '#/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
@@ -162,7 +162,12 @@ export const SuperfortuneModal = memo(function SuperfortuneModal({ onClose, ...r
 
     return (
         <Popover open={rest.open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
-            <ModalTitle title={<Trans>Sign Decoded</Trans>} enableClose onClose={onClose} />
+            <ModalTitle
+                title={<Trans>Sign Decoded</Trans>}
+                enableClose
+                onClose={onClose}
+                closeTooltip={<Trans>Close</Trans>}
+            />
             <div className="px-6 pb-6">
                 <SuperfortuneBody {...rest} compact />
             </div>

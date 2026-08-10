@@ -1,7 +1,7 @@
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 
 import { Modal } from '#/components/Modal.js';
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import { DownloadMobileAppContent } from '#/modals/DownloadMobileAppModal/DownloadMobileAppContent.js';
 import type { DownloadMobileAppModalRefType } from '#/modals/DownloadMobileAppModal/refs.js';
@@ -21,6 +21,7 @@ export function DownloadMobileAppModal({ ref }: Props) {
                     className="!p-6"
                     onClose={() => dispatch?.close()}
                     title={<Trans>Scan and Get Firefly Mobile App</Trans>}
+                    closeTooltip={<Trans>Close</Trans>}
                 />
                 {mounted ? <DownloadMobileAppContent /> : null}
             </div>

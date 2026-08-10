@@ -2,6 +2,7 @@
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -10,7 +11,6 @@ import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
 import type { DirectMessageContact } from '#/components/DirectMessages/types.js';
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { Modal } from '#/components/Modal.js';
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { Popover } from '#/components/Popover.js';
 import { VirtualList } from '#/components/VirtualList/VirtualList.js';
 import { resolveInitials } from '#/helpers/resolveInitials.js';
@@ -275,7 +275,7 @@ export const NewMessageModal = memo(function NewMessageModal({
             onClose={onClose}
         >
             <div className="flex max-h-[75dvh] min-h-0 flex-col overflow-hidden">
-                <ModalTitle title={<Trans>New message</Trans>} onClose={onClose} />
+                <ModalTitle title={<Trans>New message</Trans>} onClose={onClose} closeTooltip={<Trans>Close</Trans>} />
                 {content}
             </div>
         </Popover>

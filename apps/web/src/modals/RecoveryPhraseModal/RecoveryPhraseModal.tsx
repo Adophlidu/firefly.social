@@ -6,12 +6,12 @@ import KeySquareIcon from '@dimensiondev/assets/key-square.svg';
 import ShieldSecurityIcon from '@dimensiondev/assets/shield-security.svg';
 import Warning2Icon from '@dimensiondev/assets/warning-2.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { Modal } from '#/components/Modal.js';
-import { ModalTitle } from '#/components/ModalTitle.js';
 import { FireflyFidNotRegisteredError } from '#/constants/error.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
@@ -84,6 +84,7 @@ export function RecoveryPhraseModal({ ref }: Props) {
                     enableClose
                     onClose={handleClose}
                     className="!p-0"
+                    closeTooltip={<Trans>Close</Trans>}
                 />
 
                 {!showPhrase ? (
