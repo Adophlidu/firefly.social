@@ -2,12 +2,12 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useState } from 'react';
 
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { dynamic } from '#/esm/dynamic.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';

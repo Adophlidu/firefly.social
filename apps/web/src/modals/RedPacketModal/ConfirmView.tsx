@@ -7,6 +7,7 @@ import { ALLOWED_COVER_MIMES } from '@dimensiondev/constants/computed';
 import { NetworkType } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { multipliedBy, rightShift } from '@dimensiondev/web3/numbers';
@@ -19,7 +20,6 @@ import { useAsync, useAsyncFn } from 'react-use';
 
 import { useCreateRedPacketCallback } from '#/components/RedPacket/hooks/useCreateRedPacketCallback.js';
 import { RedPacketEnvelope } from '#/components/RedPacket/RedPacketEnvelope.js';
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { DEFAULT_THEME_ID } from '#/constants/rp.js';
 import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
 import { closeRedPacketModal } from '#/controllers/openRedPacketModal.js';

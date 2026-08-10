@@ -1,11 +1,11 @@
 'use client';
 
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useContext } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';

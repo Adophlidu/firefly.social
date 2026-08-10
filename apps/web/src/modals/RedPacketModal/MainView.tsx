@@ -3,6 +3,7 @@
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import RedPacketIcon from '@dimensiondev/assets/red-packet.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isSolanaChain, rpSupportedChains } from '@dimensiondev/web3/chains';
@@ -32,7 +33,6 @@ import { getChainId, switchChain, writeContract } from 'wagmi/actions';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { FungibleTokenInput } from '#/components/FungibleTokenInput.js';
 import { useDefaultCreateGas } from '#/components/RedPacket/hooks/useDefaultCreateGas.js';
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { TokenValue } from '#/components/TokenValue.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { RED_PACKET_CONTRACT_VERSION, RED_PACKET_DURATION, RED_PACKET_MIN_SHARES } from '#/constants/rp.js';

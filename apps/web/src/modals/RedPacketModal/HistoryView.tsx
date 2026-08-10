@@ -1,9 +1,9 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Trans } from '@lingui/react/macro';
 import { memo, Suspense, useContext, useState } from 'react';
 
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { useChainContext } from '#/hooks/useChainContext.js';
 import { EvmHistoryList } from '#/modals/RedPacketModal/EvmHistoryList.js';
 import { RedPacketContext } from '#/modals/RedPacketModal/RedPacketContext.js';

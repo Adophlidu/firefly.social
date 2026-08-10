@@ -1,9 +1,9 @@
 'use client';
 
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { Category, usePredictionProfileTab } from '#/hooks/prediction/usePredictionProfileTab.js';
 

@@ -1,6 +1,7 @@
 import { Indicator } from '@dimensiondev/ui/Indicator';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { TabsDemo } from '#/components/catalog/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
     slug: 'navigation',
@@ -11,68 +12,52 @@ export const navigationCategory: CatalogCategory = {
             slug: 'tabs-default',
             title: 'Tabs — Default',
             description:
-                'Static style reference only. Active: border-farcasterPrimary text-main. Inactive: border-transparent text-third.',
-            render: (
-                <nav className="flex gap-4">
-                    <span className="border-b-2 border-farcasterPrimary px-4 pb-2 font-bold text-main">Posts</span>
-                    <span className="border-b-2 border-transparent px-4 pb-2 font-bold text-third">Replies</span>
-                    <span className="border-b-2 border-transparent px-4 pb-2 font-bold text-third">Media</span>
-                </nav>
-            ),
-            usage: `<nav className="flex gap-4">
-  <button className="border-b-2 border-farcasterPrimary px-4 pb-2 font-bold text-main">Posts</button>
-  <button className="border-b-2 border-transparent px-4 pb-2 font-bold text-third">Replies</button>
-</nav>`,
+                'Live @dimensiondev/ui/Tabs variant="default" — scrollable with edge arrow buttons once content overflows. Active: border-farcasterPrimary text-main. Inactive: border-transparent text-third. Click a tab to switch.',
+            render: <TabsDemo variant="default" />,
+            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+
+const [value, setValue] = useState('posts');
+
+<Tabs value={value} onChange={setValue} variant="default">
+  <Tab value="posts">Posts</Tab>
+  <Tab value="replies">Replies</Tab>
+</Tabs>`,
         },
         {
             slug: 'tabs-solid',
             title: 'Tabs — Solid',
-            description: 'Static style reference only. Active: bg-bg text-highlight. Inactive: text-second.',
-            render: (
-                <nav className="inline-flex gap-0 rounded-[4px] p-[6px] text-sm">
-                    <span className="rounded-[4px] bg-bg px-3 py-1.5 text-highlight">Day</span>
-                    <span className="px-3 py-1.5 text-second">Week</span>
-                    <span className="px-3 py-1.5 text-second">Month</span>
-                </nav>
-            ),
-            usage: `<nav className="inline-flex gap-0 rounded-[4px] p-[6px] text-sm">
-  <button className="rounded-[4px] bg-bg px-3 py-1.5 text-highlight">Day</button>
-  <button className="px-3 py-1.5 text-second">Week</button>
-</nav>`,
+            description:
+                'Live @dimensiondev/ui/Tabs variant="solid" — Active: bg-bg text-highlight. Inactive: text-second. Click a tab to switch.',
+            render: <TabsDemo variant="solid" />,
+            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+
+<Tabs value={value} onChange={setValue} variant="solid">
+  <Tab value="posts">Posts</Tab>
+</Tabs>`,
         },
         {
             slug: 'tabs-subtle',
             title: 'Tabs — Subtle',
             description:
-                'Static style reference only. Active: border-secondaryLine bg-bg text-main. Inactive: border-transparent text-third.',
-            render: (
-                <nav className="flex gap-2 text-sm">
-                    <span className="rounded-full border border-secondaryLine bg-bg px-4 py-1.5 text-main">All</span>
-                    <span className="rounded-full border border-transparent px-4 py-1.5 text-third">Following</span>
-                    <span className="rounded-full border border-transparent px-4 py-1.5 text-third">Trending</span>
-                </nav>
-            ),
-            usage: `<nav className="flex gap-2 text-sm">
-  <button className="rounded-full border border-secondaryLine bg-bg px-4 py-1.5 text-main">All</button>
-  <button className="rounded-full border border-transparent px-4 py-1.5 text-third">Following</button>
-</nav>`,
+                'Live @dimensiondev/ui/Tabs variant="subtle" — Active: border-secondaryLine bg-bg text-main. Inactive: border-transparent text-third. Click a tab to switch.',
+            render: <TabsDemo variant="subtle" />,
+            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+
+<Tabs value={value} onChange={setValue} variant="subtle">
+  <Tab value="posts">Posts</Tab>
+</Tabs>`,
         },
         {
             slug: 'tabs-main',
             title: 'Tabs — Main',
             description:
-                'Static style reference only. Active: border-highlight text-highlight. Inactive: border-transparent text-third.',
-            render: (
-                <nav className="flex gap-6 text-base font-bold">
-                    <span className="border-b-4 border-highlight pb-2 text-highlight">Home</span>
-                    <span className="border-b-4 border-transparent pb-2 text-third">Explore</span>
-                    <span className="border-b-4 border-transparent pb-2 text-third">Notifications</span>
-                </nav>
-            ),
-            usage: `<nav className="flex gap-6 text-base font-bold">
-  <button className="border-b-4 border-highlight pb-2 text-highlight">Home</button>
-  <button className="border-b-4 border-transparent pb-2 text-third">Explore</button>
-</nav>`,
+                'Live @dimensiondev/ui/Tabs variant="main" — Active: border-highlight text-highlight. Inactive: border-transparent text-third. Click a tab to switch. (variant="second" also exists, matching the visual style of the app-specific, skipped SecondTabs.tsx.)',
+            render: <TabsDemo variant="main" />,
+            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+
+<Tabs value={value} onChange={setValue} variant="main">
+  <Tab value="posts">Posts</Tab>
+</Tabs>`,
         },
         {
             slug: 'footnote-link',

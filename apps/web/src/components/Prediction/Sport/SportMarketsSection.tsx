@@ -1,5 +1,6 @@
 'use client';
 
+import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { parseAsString, useQueryState } from 'nuqs';
 import { memo, useMemo } from 'react';
 
@@ -8,7 +9,6 @@ import {
     type SportMarketSectionConfig,
 } from '#/components/Prediction/Sport/SportMarketGroupCard.js';
 import type { SportChartConfig } from '#/components/Prediction/Sport/SportPriceLineChart.js';
-import { Tab, Tabs } from '#/components/Tabs/index.js';
 import { getSportMarketTabs, type SportMarketResolvedTab } from '#/helpers/prediction/sportMarketTabs.js';
 import type { BetsEventDataForUI, SportEventData } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';

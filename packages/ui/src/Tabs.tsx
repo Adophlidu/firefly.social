@@ -16,8 +16,66 @@ import {
     useState,
 } from 'react';
 
-import { getNextHorizontalScrollLeft } from '#/helpers/prediction/category/getNextHorizontalScrollLeft.js';
-import { useThrottledCallback } from '#/hooks/useThrottledCallback.js';
+type HorizontalScrollDirection = 'left' | 'right';
+
+interface HorizontalScrollMetrics {
+    scrollLeft: number;
+    clientWidth: number;
+    scrollWidth: number;
+}
+
+const HORIZONTAL_SCROLL_PAGE_RATIO = 0.75;
+
+function getNextHorizontalScrollLeft(metrics: HorizontalScrollMetrics, direction: HorizontalScrollDirection): number {
+    const { scrollLeft, clientWidth, scrollWidth } = metrics;
+    const maxScroll = Math.max(0, scrollWidth - clientWidth);
+    const step = clientWidth * HORIZONTAL_SCROLL_PAGE_RATIO;
+
+    if (direction === 'left') {
+        return Math.max(0, scrollLeft - step);
+    }
+
+    return Math.min(maxScroll, scrollLeft + step);
+}
+
+type ThrottledCallback<T extends (...args: any[]) => void> = T & {
+    cancel: () => void;
+};
+
+/**
+ * Creates a throttled callback using requestAnimationFrame.
+ * The callback will be executed at most once per animation frame (~60fps),
+ * making it ideal for scroll and resize event handlers.
+ */
+function useThrottledCallback<T extends (...args: any[]) => void>(callback: T): ThrottledCallback<T> {
+    const rafIdRef = useRef<number | null>(null);
+    const callbackRef = useRef(callback);
+
+    callbackRef.current = callback;
+
+    const cancel = useCallback(() => {
+        if (rafIdRef.current !== null) {
+            cancelAnimationFrame(rafIdRef.current);
+            rafIdRef.current = null;
+        }
+    }, []);
+
+    const throttledCallback = useMemo(() => {
+        const fn = ((...args: Parameters<T>) => {
+            if (rafIdRef.current !== null) return;
+
+            rafIdRef.current = requestAnimationFrame(() => {
+                callbackRef.current(...args);
+                rafIdRef.current = null;
+            });
+        }) as unknown as ThrottledCallback<T>;
+
+        fn.cancel = cancel;
+        return fn;
+    }, [cancel]);
+
+    return throttledCallback;
+}
 
 type Variant = 'default' | 'second' | 'solid' | 'subtle' | 'main';
 
@@ -36,7 +94,7 @@ interface TabContextProps {
 
 const TabContext = createContext<TabContextProps>({
     value: '',
-    onChange: (tab: string) => {
+    onChange: () => {
         throw new Error('The `TabContext` is error');
     },
     variant: 'default',
@@ -146,28 +204,28 @@ export function Tabs<T = string>(props: TabsProps<T>) {
                 <button
                     type="button"
                     className={classNames(
-                        'absolute left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100 hover:text-highlight',
+                        'hover:text-highlight absolute left-0 z-10 flex h-full transform-gpu cursor-pointer items-center pl-4 duration-100',
                         hiddenLeft ? 'pointer-events-none opacity-0' : '',
                     )}
                     aria-label="Scroll tabs left"
                     onClick={() => onScrollTo('left')}
                 >
-                    <span className="absolute left-0 top-0 h-full w-14 bg-gradient-to-l from-transparent to-primaryBottom to-55%" />
-                    <span className="shadow-action relative flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-primaryBottom">
+                    <span className="to-primaryBottom absolute top-0 left-0 h-full w-14 bg-gradient-to-l from-transparent to-55%" />
+                    <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ArrowLeftIcon className="relative h-2 w-auto shrink-0" />
                     </span>
                 </button>
                 <button
                     type="button"
                     className={classNames(
-                        'absolute right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100 hover:text-highlight',
+                        'hover:text-highlight absolute right-0 z-10 flex h-full transform-gpu cursor-pointer items-center pr-4 duration-100',
                         hiddenRight ? 'pointer-events-none opacity-0' : '',
                     )}
                     aria-label="Scroll tabs right"
                     onClick={() => onScrollTo('right')}
                 >
-                    <span className="absolute right-0 top-0 h-full w-14 bg-gradient-to-r from-transparent to-primaryBottom to-55%" />
-                    <span className="shadow-action relative flex size-5 shrink-0 items-center justify-center rounded-full border border-line bg-primaryBottom">
+                    <span className="to-primaryBottom absolute top-0 right-0 h-full w-14 bg-gradient-to-r from-transparent to-55%" />
+                    <span className="shadow-action border-line bg-primaryBottom relative flex size-5 shrink-0 items-center justify-center rounded-full border">
                         <ArrowRightIcon className="relative h-2 w-auto shrink-0" />
                     </span>
                 </button>
@@ -203,24 +261,24 @@ export function Tab({ children, value, className, disabled, ...props }: TabProps
     const variantClassName = (
         {
             default: classNames(
-                'h-[43px] border-b-2 px-4 text-center font-bold leading-[43px] hover:cursor-pointer hover:text-main md:h-[60px] md:py-[18px] md:leading-6',
-                currentTab === value ? 'border-farcasterPrimary text-main' : 'border-transparent text-third',
+                'hover:text-main h-[43px] border-b-2 px-4 text-center leading-[43px] font-bold hover:cursor-pointer md:h-[60px] md:py-[18px] md:leading-6',
+                currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
             ),
             second: classNames(
-                'border-b-2 text-center font-bold hover:cursor-pointer hover:text-main sm:p-4 sm:pb-3 sm:leading-5',
-                currentTab === value ? 'border-farcasterPrimary text-main' : 'border-transparent text-third',
+                'hover:text-main border-b-2 text-center font-bold hover:cursor-pointer sm:p-4 sm:pb-3 sm:leading-5',
+                currentTab === value ? 'border-farcasterPrimary text-main' : 'text-third border-transparent',
             ),
             solid: classNames(
-                'h-8 rounded-[4px] px-[12px] py-[6px] transition-colors hover:text-highlight',
-                currentTab === value ? 'bg-bg text-highlight' : 'cursor-pointer text-second',
+                'hover:text-highlight h-8 rounded-[4px] px-[12px] py-[6px] transition-colors',
+                currentTab === value ? 'bg-bg text-highlight' : 'text-second cursor-pointer',
             ),
             subtle: classNames(
-                'h-8 rounded-full border px-4 leading-8 text-main duration-100',
-                currentTab === value ? 'border-secondaryLine bg-bg' : 'border-transparent text-third',
+                'text-main h-8 rounded-full border px-4 leading-8 duration-100',
+                currentTab === value ? 'border-secondaryLine bg-bg' : 'text-third border-transparent',
             ),
             main: classNames(
-                'h-12 cursor-pointer border-b-4 text-base font-bold !leading-[48px] duration-100 hover:text-highlight',
-                currentTab === value ? 'border-highlight text-highlight' : 'border-transparent text-third',
+                'hover:text-highlight h-12 cursor-pointer border-b-4 text-base !leading-[48px] font-bold duration-100',
+                currentTab === value ? 'border-highlight text-highlight' : 'text-third border-transparent',
             ),
         } satisfies Record<Variant, string>
     )[variant];
