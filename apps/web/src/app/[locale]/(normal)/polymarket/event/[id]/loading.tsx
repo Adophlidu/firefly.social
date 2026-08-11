@@ -1,4 +1,4 @@
-import { SportEventDetailSkeleton } from '#/components/Prediction/Sport/SportEventDetailSkeleton.js';
+import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
 
 export default function LoadingPage() {
     return <SportEventDetailSkeleton />;

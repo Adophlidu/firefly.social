@@ -1,11 +1,11 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { SportRecommendationsSidebar } from '#/components/Prediction/Sport/SportRecommendationsSidebar.js';
-import { SportRecommendationsSkeleton } from '#/components/Prediction/Sport/SportRecommendationsSkeleton.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';

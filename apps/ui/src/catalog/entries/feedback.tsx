@@ -13,6 +13,8 @@ import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
+import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
+import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
@@ -259,6 +261,34 @@ import { Link } from '#/components/Link.js';
             usage: `import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 
 <AdvertisementSkeleton />`,
+        },
+        {
+            slug: 'sport-event-detail-skeleton',
+            title: 'Sport Event Detail Skeleton',
+            description:
+                'Live @dimensiondev/ui/SportEventDetailSkeleton — full-page loading placeholder for the Polymarket sport event detail route.',
+            render: (
+                <div className="max-h-96 w-full max-w-md overflow-hidden rounded-lg border border-line">
+                    <SportEventDetailSkeleton />
+                </div>
+            ),
+            usage: `import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
+
+<SportEventDetailSkeleton />`,
+        },
+        {
+            slug: 'sport-recommendations-skeleton',
+            title: 'Sport Recommendations Skeleton',
+            description:
+                'Live @dimensiondev/ui/SportRecommendationsSkeleton — loading placeholder for the sport event sidebar recommendations list.',
+            render: (
+                <div className="w-full max-w-sm">
+                    <SportRecommendationsSkeleton />
+                </div>
+            ),
+            usage: `import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
+
+<SportRecommendationsSkeleton />`,
         },
     ],
 };

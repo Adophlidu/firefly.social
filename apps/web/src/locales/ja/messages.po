@@ -4399,9 +4399,6 @@ msgstr "/{0} のミュート解除に失敗しました。"
 msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
-msgid "{formattedVol} Vol."
-msgstr "出来高 {formattedVol}"
-
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
 
@@ -5689,6 +5686,9 @@ msgstr "アカウントは Firefly に登録されていません"
 
 msgid "Removed from bookmarks"
 msgstr "ブックマークから削除しました"
+
+msgid "{formattedVolume} Vol."
+msgstr ""
 
 msgid "Close all"
 msgstr "すべて決済"

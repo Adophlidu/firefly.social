@@ -1,11 +1,12 @@
 'use client';
 
+import { SportCellFooter } from '@dimensiondev/ui/SportCellFooter';
+import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
+import { SportLiveScore } from '@dimensiondev/ui/SportLiveScore';
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { SportBuyButtons } from '#/components/Prediction/Sport/SportBuyButtons.js';
-import { SportCellFooter } from '#/components/Prediction/Sport/SportCellFooter.js';
-import { SportFinalScore } from '#/components/Prediction/Sport/SportFinalScore.js';
-import { SportLiveScore } from '#/components/Prediction/Sport/SportLiveScore.js';
 import { SportScoreBar } from '#/components/Prediction/Sport/SportScoreBar.js';
 import { SportTeamDisplay } from '#/components/Prediction/Sport/SportTeamDisplay.js';
 import type { BetsEventDataForUI } from '#/types/prediction.js';
@@ -31,7 +32,7 @@ export const SportActivityCell = memo(function SportActivityCell({ event }: Spor
             <SportTeamDisplay homeTeam={homeTeam} awayTeam={awayTeam} />
 
             {live ? (
-                <SportLiveScore scores={scores} period={period} />
+                <SportLiveScore scores={scores} period={period} liveLabel={<Trans>LIVE</Trans>} />
             ) : ended ? (
                 <SportFinalScore
                     homeTeam={homeTeam}
@@ -39,6 +40,7 @@ export const SportActivityCell = memo(function SportActivityCell({ event }: Spor
                     scores={scores}
                     scoreType={scoreType}
                     winResult={winResult}
+                    finalLabel={<Trans>FINAL</Trans>}
                 />
             ) : (
                 <SportScoreBar
@@ -54,7 +56,12 @@ export const SportActivityCell = memo(function SportActivityCell({ event }: Spor
                 <SportBuyButtons market={primaryMarket} homeTeam={homeTeam} awayTeam={awayTeam} showDraw={isDraw} />
             ) : null}
 
-            <SportCellFooter startTime={startTime || event.startTime} volume={event.volume} leagueName={leagueName} />
+            <SportCellFooter
+                startTime={startTime || event.startTime}
+                volume={event.volume}
+                leagueName={leagueName}
+                renderVolumeLabel={(formattedVolume) => <Trans>{formattedVolume} Vol.</Trans>}
+            />
         </div>
     );
 });

@@ -34,6 +34,7 @@
         "@dimensiondev/utils": "workspace:^",
         "@headlessui/react": "^2.2.10",
         "@tippyjs/react": "^4.2.6",
+        "dayjs": "^1.11.21",
         "framer-motion": "^12.38.0",
         "lodash-es": "^4.17.23",
         "react-cool-inview": "^3.0.1",

@@ -1,18 +1,24 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
-import type { SportScore, SportScoreType, SportTeam } from '#/types/prediction.js';
-import { SportScoreType as SportScoreTypeEnum } from '#/types/prediction.js';
+interface SportScore {
+    score?: number[];
+}
 
-interface SportFinalScoreProps {
-    homeTeam: SportTeam;
-    awayTeam: SportTeam;
+// Mirrors apps/web's SportScoreType enum (Multiple = 2); homeTeam/awayTeam are accepted
+// for call-site parity but are not rendered here.
+const SPORT_SCORE_TYPE_MULTIPLE = 2;
+
+export interface SportFinalScoreProps {
+    homeTeam: unknown;
+    awayTeam: unknown;
     scores: SportScore[];
-    scoreType?: SportScoreType;
+    scoreType?: number;
     winResult?: number;
+    /** Localized "FINAL" label, e.g. `<Trans>FINAL</Trans>`. */
+    finalLabel: ReactNode;
 }
 
 function getSingleFinalScore(scores: SportScore[]): [number, number] {
@@ -30,11 +36,11 @@ function MultipleScores({ scores }: { scores: SportScore[] }) {
                 const away = set.score[1] ?? 0;
                 return (
                     <div key={i} className="flex items-center gap-2 text-xs">
-                        <span className={classNames(home > away ? 'font-bold text-lightMain' : 'text-third')}>
+                        <span className={classNames(home > away ? 'text-lightMain font-bold' : 'text-third')}>
                             {home}
                         </span>
                         <span className="text-third">-</span>
-                        <span className={classNames(away > home ? 'font-bold text-lightMain' : 'text-third')}>
+                        <span className={classNames(away > home ? 'text-lightMain font-bold' : 'text-third')}>
                             {away}
                         </span>
                     </div>
@@ -44,14 +50,19 @@ function MultipleScores({ scores }: { scores: SportScore[] }) {
     );
 }
 
-export const SportFinalScore = memo(function SportFinalScore({ scores, scoreType, winResult }: SportFinalScoreProps) {
-    const isMultiple = scoreType === SportScoreTypeEnum.Multiple && scores.length > 1;
+export const SportFinalScore = memo(function SportFinalScore({
+    scores,
+    scoreType,
+    winResult,
+    finalLabel,
+}: SportFinalScoreProps) {
+    const isMultiple = scoreType === SPORT_SCORE_TYPE_MULTIPLE && scores.length > 1;
 
     if (isMultiple) {
         return (
             <div className="flex items-center gap-2">
-                <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold text-second dark:bg-[#3a3a3a]">
-                    <Trans>FINAL</Trans>
+                <span className="text-second rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold dark:bg-[#3a3a3a]">
+                    {finalLabel}
                 </span>
                 <MultipleScores scores={scores} />
             </div>
@@ -64,8 +75,8 @@ export const SportFinalScore = memo(function SportFinalScore({ scores, scoreType
 
     return (
         <div className="flex items-center gap-2">
-            <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold text-second dark:bg-[#3a3a3a]">
-                <Trans>FINAL</Trans>
+            <span className="text-second rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold dark:bg-[#3a3a3a]">
+                {finalLabel}
             </span>
             <div className="flex items-center gap-2">
                 <span
@@ -76,7 +87,7 @@ export const SportFinalScore = memo(function SportFinalScore({ scores, scoreType
                 >
                     {homeScore}
                 </span>
-                <span className="text-sm text-third">-</span>
+                <span className="text-third text-sm">-</span>
                 <span
                     className={classNames('text-sm font-bold', {
                         'text-lightMain': awayWins || winResult === undefined,

@@ -4422,9 +4422,6 @@ msgstr "No se pudo activar el sonido de /{0}."
 msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
-msgid "{formattedVol} Vol."
-msgstr "{formattedVol} Vol."
-
 msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
 
@@ -5717,6 +5714,9 @@ msgstr "Su cuenta no está registrada en Firefly"
 
 msgid "Removed from bookmarks"
 msgstr "Eliminado de Marcadores"
+
+msgid "{formattedVolume} Vol."
+msgstr ""
 
 msgid "Close all"
 msgstr "Cerrar todo"

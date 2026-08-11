@@ -8,6 +8,10 @@ import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides'
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
+import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
+import { SportLiveScore } from '@dimensiondev/ui/SportLiveScore';
+import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
+import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
@@ -18,6 +22,7 @@ import {
     SnapshotRankChoicesDemo,
     SnapshotSingleChoicesDemo,
 } from '#/components/catalog/SnapshotChoicesDemo.js';
+import { SportCellFooterDemo } from '#/components/catalog/SportCellFooterDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const dataDisplayCategory: CatalogCategory = {
@@ -255,6 +260,60 @@ import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 <ActivityCellAction>
   <ActivityCellActionTag icon={<VoteIcon />}>Voted</ActivityCellActionTag>
 </ActivityCellAction>`,
+        },
+        {
+            slug: 'sport-score-display',
+            title: 'Sport Score Display',
+            description:
+                'Live @dimensiondev/ui/Sport{ScoreWithPenalty,TennisScoreValue,LiveScore,FinalScore,CellFooter} — score-display primitives used across the Polymarket sports cell, activity feed, and event-detail views.',
+            render: (
+                <>
+                    <Swatch label="score with penalty superscript">
+                        <SportScoreWithPenalty score={2} penaltyScore={4} />
+                    </Swatch>
+                    <Swatch label="tennis score (with tie-break)">
+                        <SportTennisScoreValue value={7} tieBreakScore={5} />
+                    </Swatch>
+                    <Swatch label="live score">
+                        <SportLiveScore scores={[{ score: [2, 1] }]} period="2nd Half" liveLabel="LIVE" />
+                    </Swatch>
+                    <Swatch label="final score">
+                        <SportFinalScore
+                            homeTeam={null}
+                            awayTeam={null}
+                            scores={[{ score: [3, 1] }]}
+                            winResult={0}
+                            finalLabel="FINAL"
+                        />
+                    </Swatch>
+                    <Swatch label="cell footer">
+                        <SportCellFooterDemo />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
+import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
+import { SportLiveScore } from '@dimensiondev/ui/SportLiveScore';
+import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
+import { SportCellFooter } from '@dimensiondev/ui/SportCellFooter';
+import { Trans } from '@lingui/react/macro';
+
+<SportScoreWithPenalty score={2} penaltyScore={4} />
+<SportLiveScore scores={scores} period="2nd Half" liveLabel={<Trans>LIVE</Trans>} />
+<SportFinalScore
+  homeTeam={home}
+  awayTeam={away}
+  scores={scores}
+  scoreType={scoreType}
+  winResult={0}
+  finalLabel={<Trans>FINAL</Trans>}
+/>
+<SportCellFooter
+  startTime={startTime}
+  volume={volume}
+  leagueName={leagueName}
+  renderVolumeLabel={(formattedVolume) => <Trans>{formattedVolume} Vol.</Trans>}
+/>`,
         },
         {
             slug: 'markup-overrides',

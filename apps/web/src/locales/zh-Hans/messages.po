@@ -4399,9 +4399,6 @@ msgstr "取消隐藏失败/{0}。"
 msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
-msgid "{formattedVol} Vol."
-msgstr "{formattedVol} 交易量"
-
 msgid "Custom amount is required for this token"
 msgstr "此代币需要自定义数额"
 
@@ -5689,6 +5686,9 @@ msgstr "您的账户尚未在 Firefly 上注册"
 
 msgid "Removed from bookmarks"
 msgstr "已移除收藏"
+
+msgid "{formattedVolume} Vol."
+msgstr ""
 
 msgid "Close all"
 msgstr "全部平仓"

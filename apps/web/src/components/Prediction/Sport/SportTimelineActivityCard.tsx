@@ -2,6 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { classNames, parseJson } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
 import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShootoutDots.js';
-import { SportTennisScoreValue } from '#/components/Prediction/Sport/SportTennisScoreValue.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
