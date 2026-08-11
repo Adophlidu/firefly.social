@@ -10,5 +10,10 @@ function renderItem(_index: number, item: string) {
 }
 
 export const VirtualListDemo = memo(function VirtualListDemo() {
-    return <VirtualList style={{ height: 260 }} data={ITEMS} itemContent={renderItem} />;
+    // w-full: Virtuoso's absolutely positioned scroller collapses to 0 width as a flex item.
+    return (
+        <div className="w-full min-w-0">
+            <VirtualList style={{ height: 260 }} data={ITEMS} itemContent={renderItem} />
+        </div>
+    );
 });

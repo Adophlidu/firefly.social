@@ -18,15 +18,18 @@ function renderItem(_index: number, item: string) {
 }
 
 export const ListInPageDemo = memo(function ListInPageDemo() {
+    // w-full: Virtuoso's absolutely positioned scroller collapses to 0 width as a flex item.
     return (
-        <ListInPage
-            queryResult={queryResult}
-            noResultsMessage="No results."
-            VirtualListProps={{
-                useWindowScroll: false,
-                style: { height: 260 },
-                itemContent: renderItem,
-            }}
-        />
+        <div className="w-full min-w-0">
+            <ListInPage
+                queryResult={queryResult}
+                noResultsMessage="No results."
+                VirtualListProps={{
+                    useWindowScroll: false,
+                    style: { height: 260 },
+                    itemContent: renderItem,
+                }}
+            />
+        </div>
     );
 });
