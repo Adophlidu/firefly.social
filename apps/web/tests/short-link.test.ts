@@ -19,9 +19,8 @@ const LINKS = [
     'https://firefly.social/profile/lens/lens%2Ffireflyapp?sid=2296550846',
     'https://firefly.social/article/9f8c1e2d-1234-4a5b-8c3d-abcdef123456',
     'https://firefly.social/perpetuals/BTC',
-    'https://firefly.social/perpetuals/BTC-USDC?sid=2296550846',
     // percent-encoded opaque segment stays verbatim (never decoded)
-    'https://firefly.social/perpetuals/xyz%3ATSLA-USDC',
+    'https://firefly.social/perpetuals/xyz%3ATSLA',
     'https://firefly.social/tx/1/0x9a8bc31ae4d1b8b2a4d0d17a2d3f7ee94c2b0f11deadbeefdeadbeefdeadbeef',
     'https://firefly.social/polymarket/event/123456?sid=2296550846',
     'https://firefly.social/polymarket/event/123456?type=multi',
@@ -175,18 +174,13 @@ describe('parseLink', () => {
             source: '',
             id: 'BTC',
         });
-        expect(parseLink('https://firefly.social/perpetuals/BTC-USDC?sid=2296550846')).toEqual({
-            kind: 'perps',
-            source: '',
-            id: 'BTC-USDC',
-            sid: '2296550846',
-        });
     });
 
     it('rejects malformed perpetuals paths', () => {
         expect(parseLink('https://firefly.social/perpetuals')).toBeNull();
         expect(parseLink('https://firefly.social/perpetuals/')).toBeNull();
         expect(parseLink('https://firefly.social/perpetuals/BTC/extra')).toBeNull();
+        expect(parseLink('https://firefly.social/perpetuals/BTC-USDC')).toBeNull();
         // locale prefix is not part of the shape
         expect(parseLink('https://firefly.social/en/perpetuals/BTC')).toBeNull();
         // trailing slash makes it a length-4 path

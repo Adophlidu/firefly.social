@@ -15,18 +15,18 @@ beforeEach(() => {
 
 describe('toPerpsMarketPath', () => {
     it('builds a route for a standard perpetual market', () => {
-        expect(toPerpsMarketPath('BTC')).toBe('/perpetuals/BTC-USDC');
-        expect(toPerpsMarketPath('BTC-USDC')).toBe('/perpetuals/BTC-USDC');
+        expect(toPerpsMarketPath('BTC')).toBe('/perpetuals/BTC');
+        expect(toPerpsMarketPath('BTC-USDC')).toBe('/perpetuals/BTC');
     });
 
     it('preserves and encodes a HIP-3 dex prefix', () => {
-        expect(toPerpsMarketPath('xyz:TSLA')).toBe('/perpetuals/xyz%3ATSLA-USDC');
+        expect(toPerpsMarketPath('xyz:TSLA')).toBe('/perpetuals/xyz%3ATSLA');
     });
 
     it('navigates without closing the wallet', async () => {
         await openPerpsMarketOnWeb('ETH');
 
         expect(bridgeRequest).toHaveBeenCalledOnce();
-        expect(bridgeRequest).toHaveBeenCalledWith('NAVIGATE', { path: '/perpetuals/ETH-USDC' });
+        expect(bridgeRequest).toHaveBeenCalledWith('NAVIGATE', { path: '/perpetuals/ETH' });
     });
 });

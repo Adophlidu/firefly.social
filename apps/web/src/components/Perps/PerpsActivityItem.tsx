@@ -19,7 +19,7 @@ import { Avatar } from '#/components/Avatar.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
-import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
+import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { PerpsActions } from '#/components/Perps/PerpsActions.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
@@ -64,7 +64,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const traderInfo = resolvePerpsActivityTraderInfo(activity);
     const walletAddress = activity.wallet || activity.owner;
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: walletAddress });
-    const tradePath = `/perpetuals/${encodeURIComponent(activity.coin)}`;
+    const tradePath = toPerpsMarketPath(activity.coin);
 
     const isLong = isPerpsActivityLong(activity);
     const actionLabel = resolveActionLabel(activity.action);

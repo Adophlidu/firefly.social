@@ -11,6 +11,7 @@ import {
     buildPrefixedRewriteUrl,
     resolveLocaleFromRequest,
 } from '#/proxy/handlers/localeRewrite.js';
+import { handlePerpsRoutes } from '#/proxy/handlers/perpsRoutes.js';
 import { handlePostRequests } from '#/proxy/handlers/postRequests.js';
 import { handleProfileRoutes } from '#/proxy/handlers/profileRoutes.js';
 import { handleReferralTracking } from '#/proxy/handlers/referralTracking.js';
@@ -61,6 +62,8 @@ export default function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
     const disabledRouteResponse = handleDisabledRoutes(request);
     if (disabledRouteResponse) return disabledRouteResponse;
+    const perpsRouteResponse = handlePerpsRoutes(request);
+    if (perpsRouteResponse) return perpsRouteResponse;
 
     // Skip locale rewrite for external app proxies and already-prefixed locale routes.
     if (shouldSkipLocaleRewrite(pathname) || isPublicAssetPath(pathname) || hasLocalePrefix(pathname)) {

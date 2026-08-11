@@ -3,6 +3,7 @@
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ClickOrigin, NetworkType } from '@dimensiondev/enums';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, delay } from '@dimensiondev/utils';
 import { getChainIcon, solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
 import { Trans } from '@lingui/react/macro';
@@ -18,14 +19,20 @@ import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
-interface WalletConnectButtonProps extends ClickableButtonProps {}
+interface WalletConnectButtonProps extends ClickableButtonProps {
+    iconOnly?: boolean;
+}
 
 const IconMap: Record<NetworkType, string | undefined> = {
     [NetworkType.Ethereum]: getChainIcon(mainnet.id),
     [NetworkType.Solana]: getChainIcon(solanaMainnetChain.id),
 };
 
-export const WalletConnectButton = memo<WalletConnectButtonProps>(function WalletConnectButton({ className, ...rest }) {
+export const WalletConnectButton = memo<WalletConnectButtonProps>(function WalletConnectButton({
+    className,
+    iconOnly = false,
+    ...rest
+}) {
     const isLogin = useIsLoginFirefly();
     const { ethereum, solana } = useWalletAccountAll();
     const { sidebarOpen, updateSidebarOpen } = useNavigatorState();
@@ -41,12 +48,16 @@ export const WalletConnectButton = memo<WalletConnectButtonProps>(function Walle
         [privyConnected, solana.isConnected, ethereum.isConnected, wallets.solana.length, wallets.ethereum.length],
     );
 
-    return (
+    const button = (
         <ClickableButton
             className={classNames(
-                'flex h-10 items-center gap-3 whitespace-nowrap rounded-lg bg-lightBg px-4 text-lg leading-6 text-main',
+                'flex items-center text-main',
+                iconOnly
+                    ? 'size-10 justify-center rounded-xl border border-line bg-lightBg shadow-sm hover:bg-bg focus-visible:bg-bg'
+                    : 'h-10 gap-3 whitespace-nowrap rounded-lg bg-lightBg px-4 text-lg leading-6',
                 className,
             )}
+            aria-label={iconOnly ? 'My Wallets' : undefined}
             onClick={async () => {
                 if (sidebarOpen) {
                     updateSidebarOpen(false);
@@ -62,7 +73,9 @@ export const WalletConnectButton = memo<WalletConnectButtonProps>(function Walle
             }}
             {...rest}
         >
-            {!connectedNetworks.length ? (
+            {iconOnly ? (
+                <WalletIcon width={20} height={20} />
+            ) : !connectedNetworks.length ? (
                 <>
                     <WalletIcon width={20} height={20} />
                     <Trans>Connect Wallet</Trans>
@@ -91,5 +104,13 @@ export const WalletConnectButton = memo<WalletConnectButtonProps>(function Walle
                 </>
             )}
         </ClickableButton>
+    );
+
+    return iconOnly ? (
+        <Tooltip content={<Trans>My Wallets</Trans>} placement="right">
+            {button}
+        </Tooltip>
+    ) : (
+        button
     );
 });

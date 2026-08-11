@@ -769,6 +769,9 @@ msgstr "執行此操作需要 PIN 碼。請在安全性設定中將其啟用。"
 msgid "Available {0}"
 msgstr "可用 {0}"
 
+msgid "This order will be submitted to Hyperliquid. Please confirm to continue."
+msgstr "此訂單將提交至 Hyperliquid，請確認後繼續。"
+
 msgid "This order cannot be modified."
 msgstr "此訂單無法修改。"
 

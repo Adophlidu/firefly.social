@@ -9,8 +9,8 @@ describe('disabled routes handler', () => {
         '/en/messages',
         '/perpetuals',
         '/zh-Hans/perpetuals',
-        '/perpetuals/BTC-USDC',
-        '/zh-Hans/perpetuals/ETH-USDC',
+        '/perpetuals/BTC',
+        '/zh-Hans/perpetuals/ETH',
     ])('allows enabled route %s to continue', (pathname) => {
         const response = handleDisabledRoutes(new NextRequest(`https://firefly.social${pathname}`));
 

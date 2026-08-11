@@ -34,6 +34,7 @@ import { PerpsMarketSelector } from '#/components/Perps/PerpsMarketSelector.js';
 import { formatPerpsMarketUsd } from '#/components/Perps/perpsNumberPresentation.js';
 import { PerpsOrderBook } from '#/components/Perps/PerpsOrderBook.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
+import { PerpsRollingNumber } from '#/components/Perps/PerpsRollingNumber.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
@@ -81,7 +82,7 @@ const PerpsFundingMetric = memo(function PerpsFundingMetric({ funding }: { fundi
             value={
                 <>
                     <span className={hasRate ? (rate.gte(0) ? 'text-success' : 'text-fail') : undefined}>
-                        {rateText}
+                        <PerpsRollingNumber value={rateText} numericValue={funding} />
                     </span>
                     <span>{countdown}</span>
                 </>
@@ -266,11 +267,16 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         return {
             leverage: coinInfo ? `${coinInfo.maxLeverage}x` : '--',
             mark: szDecimals === undefined ? '--' : formatPerpsPrice(coinInfo?.assetCtx?.markPx, szDecimals),
+            markNumeric: coinInfo?.assetCtx?.markPx,
             oracle: szDecimals === undefined ? '--' : formatPerpsPrice(coinInfo?.assetCtx?.oraclePx, szDecimals),
+            oracleNumeric: coinInfo?.assetCtx?.oraclePx,
             change:
                 change === undefined ? '--' : `${formattedChangeAmount}${formatPerpsPercent(change, { signed: true })}`,
+            changeNumeric: change,
             volume,
+            volumeNumeric: coinInfo?.assetCtx?.dayNtlVlm,
             interest,
+            interestNumeric: openInterest?.toFixed(),
         };
     }, [change, changeAmount, coinInfo]);
 
@@ -335,7 +341,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         />
                         <div className={styles.mobileMarketSummary}>
                             <div className={styles.mobilePriceSummary}>
-                                <span className={styles.mobilePrice}>{metricValues.mark}</span>
+                                <span className={styles.mobilePrice}>
+                                    <PerpsRollingNumber
+                                        value={metricValues.mark}
+                                        numericValue={metricValues.markNumeric}
+                                    />
+                                </span>
                                 <span
                                     className={classNames(
                                         styles.mobileChange,
@@ -346,7 +357,10 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                                               : 'text-fail',
                                     )}
                                 >
-                                    {metricValues.change}
+                                    <PerpsRollingNumber
+                                        value={metricValues.change}
+                                        numericValue={metricValues.changeNumeric}
+                                    />
                                 </span>
                             </div>
                         </div>
@@ -355,7 +369,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <div className={classNames(styles.mobileDuplicateMetric, styles.markMetric)}>
                             <PerpsMetric
                                 label={<Trans>Mark</Trans>}
-                                value={metricValues.mark}
+                                value={
+                                    <PerpsRollingNumber
+                                        value={metricValues.mark}
+                                        numericValue={metricValues.markNumeric}
+                                    />
+                                }
                                 valueClassName={styles.markMetricValue}
                                 helpLabel={t`About Mark`}
                                 description={
@@ -365,7 +384,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         </div>
                         <PerpsMetric
                             label={<Trans>Oracle</Trans>}
-                            value={metricValues.oracle}
+                            value={
+                                <PerpsRollingNumber
+                                    value={metricValues.oracle}
+                                    numericValue={metricValues.oracleNumeric}
+                                />
+                            }
                             valueClassName="min-w-14"
                             helpLabel={t`About Oracle`}
                             description={<Trans>The external reference price reported to Hyperliquid.</Trans>}
@@ -373,7 +397,12 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         <div className={styles.mobileDuplicateMetric}>
                             <PerpsMetric
                                 label={<Trans>24h Change</Trans>}
-                                value={metricValues.change}
+                                value={
+                                    <PerpsRollingNumber
+                                        value={metricValues.change}
+                                        numericValue={metricValues.changeNumeric}
+                                    />
+                                }
                                 valueClassName={classNames(
                                     'min-w-28',
                                     change === undefined ? 'text-main' : change >= 0 ? 'text-success' : 'text-fail',
@@ -382,13 +411,23 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                         </div>
                         <PerpsMetric
                             label={<Trans>24h Volume</Trans>}
-                            value={metricValues.volume.display}
+                            value={
+                                <PerpsRollingNumber
+                                    value={metricValues.volume.display}
+                                    numericValue={metricValues.volumeNumeric}
+                                />
+                            }
                             valueClassName="min-w-24"
                             valueTitle={metricValues.volume.exact}
                         />
                         <PerpsMetric
                             label={<Trans>Open Interest</Trans>}
-                            value={metricValues.interest.display}
+                            value={
+                                <PerpsRollingNumber
+                                    value={metricValues.interest.display}
+                                    numericValue={metricValues.interestNumeric}
+                                />
+                            }
                             valueClassName="min-w-24"
                             valueTitle={metricValues.interest.exact}
                             helpLabel={t`About Open Interest`}

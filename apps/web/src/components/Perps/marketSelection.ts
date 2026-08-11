@@ -55,13 +55,23 @@ export function decodePerpsMarketRouteParam(coin: string): string | null {
     }
 }
 
+export function resolvePerpsMarketRouteParam(coin: string): string | null {
+    const decodedCoin = decodePerpsMarketRouteParam(coin);
+    if (!decodedCoin || decodedCoin.toUpperCase().endsWith('-USDC')) return null;
+    return toDisplayPerpsMarketName(decodedCoin);
+}
+
 export function parsePerpsMarketFromUrl(url: URL): string {
     const match = url.pathname.match(/\/perpetuals\/([^/]+)\/?$/);
     if (!match) return DEFAULT_PERPS_MARKET;
 
-    return decodePerpsMarketRouteParam(match[1]) ?? DEFAULT_PERPS_MARKET;
+    return resolvePerpsMarketRouteParam(match[1]) ?? DEFAULT_PERPS_MARKET;
 }
 
 export function toPerpsMarketUrl(locale: string, coin: string): string {
-    return `/${locale}/perpetuals/${encodeURIComponent(coin)}`;
+    return `/${locale}${toPerpsMarketPath(coin)}`;
+}
+
+export function toPerpsMarketPath(coin: string): string {
+    return `/perpetuals/${encodeURIComponent(toRawPerpsMarketName(coin))}`;
 }

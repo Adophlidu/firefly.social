@@ -769,6 +769,9 @@ msgstr "Se requiere un código PIN para realizar esta acción. Actívalo en tu c
 msgid "Available {0}"
 msgstr "Disponible {0}"
 
+msgid "This order will be submitted to Hyperliquid. Please confirm to continue."
+msgstr "Esta orden se enviará a Hyperliquid. Confirma para continuar."
+
 msgid "This order cannot be modified."
 msgstr "Esta orden no se puede modificar."
 

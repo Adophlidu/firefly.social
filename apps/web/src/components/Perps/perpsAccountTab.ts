@@ -1,5 +1,7 @@
 import { parseAsStringEnum } from 'nuqs';
 
+import { toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
+
 export const PERPS_ACCOUNT_TABS = ['positions', 'orders', 'history'] as const;
 
 export type PerpsAccountTab = (typeof PERPS_ACCOUNT_TABS)[number];
@@ -19,5 +21,5 @@ export function resolvePerpsMarketPath(
 ) {
     const search = new URLSearchParams(currentSearch?.toString());
     search.set('accountTab', accountTab);
-    return `/perpetuals/${encodeURIComponent(coin)}?${search.toString()}`;
+    return `${toPerpsMarketPath(coin)}?${search.toString()}`;
 }

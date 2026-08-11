@@ -13,7 +13,7 @@ describe('perps account tab routing', () => {
 
     it('preserves the tab while encoding the next market', () => {
         expect(resolvePerpsMarketPath('xyz:SOFT BANK-USDC', 'positions')).toBe(
-            '/perpetuals/xyz%3ASOFT%20BANK-USDC?accountTab=positions',
+            '/perpetuals/xyz%3ASOFT%20BANK?accountTab=positions',
         );
     });
 

@@ -117,7 +117,7 @@ const BookRows = memo(function BookRows({ rows, side, unit, szDecimals, onSelect
                         <span
                             aria-hidden
                             className={classNames(
-                                'absolute inset-y-0 right-0 transition-[width] duration-75 ease-linear motion-reduce:transition-none',
+                                'absolute inset-y-0 left-0 transition-[width] duration-75 ease-linear motion-reduce:transition-none',
                                 side === 'ask' ? 'bg-[#ffe6e4] dark:bg-[#502829]' : 'bg-[#dcf1d9] dark:bg-[#284129]',
                             )}
                             style={{ width: `${Math.min(100, Math.max(0, level.ratio * 100))}%` }}
@@ -288,7 +288,7 @@ const PerpsOrderBookContent = memo(function PerpsOrderBookContent({
                             szDecimals={szDecimals}
                             onSelectPrice={onSelectPrice}
                         />
-                        <div className="my-1 flex h-9 shrink-0 items-center justify-end bg-lightBg px-2 text-xs leading-[14px] text-main">
+                        <div className="my-1 flex h-9 shrink-0 items-center justify-center bg-lightBg px-2 text-xs leading-[14px] text-main">
                             <span className="flex items-center gap-2 text-second">
                                 <Trans>Spread</Trans>
                                 <span className="tabular-nums text-main">

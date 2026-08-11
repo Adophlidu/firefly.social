@@ -229,6 +229,9 @@ function PerpsDepositClient() {
                         icon={arbUsdcTokenFallback.logoURI}
                         symbol={arbUsdcTokenFallback.symbol}
                         name={arbUsdcTokenFallback.name}
+                        disableBadge
+                        iconClassName="translate-y-px"
+                        contentClassName="ml-3"
                         title={
                             <button
                                 type="button"
@@ -236,7 +239,7 @@ function PerpsDepositClient() {
                                 onClick={() => setShowDepositEstimate(true)}
                             >
                                 <Trans>Estimated received</Trans>
-                                <InfoIcon className="size-3.5" />
+                                <InfoIcon className="size-3.5 text-second" />
                             </button>
                         }
                         subtitle={<Trans>into your perps account</Trans>}

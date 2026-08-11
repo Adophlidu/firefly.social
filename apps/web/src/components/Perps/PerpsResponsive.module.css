@@ -647,13 +647,14 @@
 @container perps (min-width: 56.25rem) {
     .page {
         position: relative;
-        padding-bottom: 0;
+        border-right: 1px solid var(--color-line);
+        padding-bottom: 5rem;
     }
 
     .pageHeader {
         position: absolute;
         top: 0;
-        right: 0;
+        right: 1rem;
         z-index: 10;
         height: 4.5rem;
         min-height: 4.5rem;
@@ -681,7 +682,7 @@
         align-items: center;
         row-gap: 0.25rem;
         overflow: visible;
-        padding: 0.5rem 0.75rem;
+        padding: 0.5rem 1rem 0.5rem 0.75rem;
     }
 
     .marketPrimary {
@@ -811,12 +812,12 @@
         height: 3.75rem;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.5rem;
-        padding: 0.5rem 0 0.5rem 0.75rem;
+        padding: 0.5rem 1rem 0.5rem 0.75rem;
     }
 
     .orderBookBody {
         margin-top: 0;
-        padding: 0 0 0 0.75rem;
+        padding: 0 1rem 0 0.75rem;
     }
 
     .mobileTradeBar {
@@ -839,6 +840,11 @@
         display: block;
     }
 
+    .accountTable th:last-child,
+    .accountTable td:last-child {
+        padding-right: 1rem;
+    }
+
     .mobileAccountCards {
         display: none;
     }
@@ -850,6 +856,69 @@
     .accountPanel {
         min-height: 13rem;
         border-top: 1px solid var(--color-line);
+    }
+}
+
+.rollingNumber {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+
+.rollingNumber > span {
+    grid-area: 1 / 1;
+}
+
+.rollingNumberInUp {
+    animation: rolling-number-in-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rollingNumberOutUp {
+    animation: rolling-number-out-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rollingNumberInDown {
+    animation: rolling-number-in-down 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rollingNumberOutDown {
+    animation: rolling-number-out-down 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rolling-number-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(80%);
+    }
+}
+
+@keyframes rolling-number-out-up {
+    to {
+        opacity: 0;
+        transform: translateY(-80%);
+    }
+}
+
+@keyframes rolling-number-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-80%);
+    }
+}
+
+@keyframes rolling-number-out-down {
+    to {
+        opacity: 0;
+        transform: translateY(80%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rollingNumberInUp,
+    .rollingNumberOutUp,
+    .rollingNumberInDown,
+    .rollingNumberOutDown {
+        animation: none;
     }
 }
 

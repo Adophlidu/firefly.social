@@ -4,6 +4,7 @@ import DoubleUser from '@dimensiondev/assets/double-user.svg';
 import { SignupStep } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames, delay } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
@@ -18,7 +19,7 @@ import { restoreFarcasterAccountsIfNeeded } from '#/services/restoreFarcasterAcc
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
 
-export function Footer() {
+export function Footer({ collapsed = false }: { collapsed?: boolean }) {
     const isLogin = useIsLogin();
     const isLoginFirefly = useIsLoginFirefly();
     const isLoading = useAsyncStatusAll();
@@ -26,11 +27,18 @@ export function Footer() {
     const { updateSidebarOpen } = useNavigatorState();
 
     return (
-        <footer className={classNames('absolute inset-x-0 bottom-20 pl-2 pb-safe-or-10 md:pl-6')}>
+        <footer
+            className={classNames('absolute inset-x-0 bottom-20 pb-safe-or-10', {
+                'flex flex-col items-center': collapsed,
+                'pl-2 md:pl-6': !collapsed,
+            })}
+        >
+            {collapsed ? <span aria-hidden className="mb-3 block w-8 border-t border-line" /> : null}
             {isLoginFirefly || isLogin ? (
-                <>
-                    <WalletConnectButton className="mb-6" />
+                <div className={classNames({ 'flex flex-col gap-3': collapsed })}>
+                    <WalletConnectButton iconOnly={collapsed} className={collapsed ? undefined : 'mb-6'} />
                     <AccountConnectButton
+                        iconOnly={collapsed}
                         onClick={async () => {
                             updateSidebarOpen(false);
                             await delay(300);
@@ -38,7 +46,22 @@ export function Footer() {
                             await restoreFarcasterAccountsIfNeeded(farcasterAccounts);
                         }}
                     />
-                </>
+                </div>
+            ) : collapsed ? (
+                <Tooltip content={<Trans>Sign In</Trans>} placement="right">
+                    <ClickableButton
+                        disabled={isLoading}
+                        className="flex size-10 items-center justify-center rounded-xl border border-line bg-lightBg text-main shadow-sm hover:bg-bg focus-visible:bg-bg"
+                        onClick={async () => {
+                            updateSidebarOpen(false);
+                            await delay(300);
+                            location.href = RouteResolver.signup(SignupStep.LoginSocialPlatform);
+                        }}
+                        aria-label="Sign In"
+                    >
+                        {isLoading ? <LoadingIcon size={20} /> : <DoubleUser className="size-5" />}
+                    </ClickableButton>
+                </Tooltip>
             ) : (
                 <div className="mb-4 flex justify-start">
                     <ClickableButton

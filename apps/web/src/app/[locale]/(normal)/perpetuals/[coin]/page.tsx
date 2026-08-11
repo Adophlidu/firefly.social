@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { decodePerpsMarketRouteParam } from '#/components/Perps/marketSelection.js';
+import { resolvePerpsMarketRouteParam } from '#/components/Perps/marketSelection.js';
 import { PerpetualsPage } from '#/components/Perps/PerpetualsPage.js';
 import { PerpetualsSkeleton } from '#/components/Perps/PerpetualsSkeleton.js';
 import { PerpsClientProvider } from '#/components/Perps/PerpsClientProvider.js';
@@ -15,7 +15,7 @@ export default async function Page({ params }: Props) {
     if (!FEATURE_FLAGS.perpetuals) notFound();
 
     const { coin: routeCoin } = await params;
-    const coin = decodePerpsMarketRouteParam(routeCoin);
+    const coin = resolvePerpsMarketRouteParam(routeCoin);
     if (!coin) notFound();
 
     return (

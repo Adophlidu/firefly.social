@@ -544,6 +544,49 @@ export function PerpsActionSheet({
         );
     }
 
+    if (intent.kind === 'cancel-order' && !isTargetLoading && !isTargetMissing) {
+        return (
+            <Drawer
+                open
+                onOpenChange={(open) => {
+                    if (!open) onClose();
+                }}
+            >
+                <DrawerContent
+                    className="mx-auto max-w-[400px] rounded-t-[36px] border border-line bg-primaryBottom text-main shadow-[0_16px_20px_rgba(64,61,87,0.1)] outline-none focus:outline-none dark:shadow-none sm:rounded-t-[36px]"
+                    bodyClassName="gap-4 overflow-visible px-4 pb-4 pt-2"
+                >
+                    <div className="flex flex-col items-center">
+                        <div className="h-1 w-12 rounded-full bg-third" />
+                        <DrawerTitle className="mt-3 flex-none self-stretch text-left text-xl font-bold leading-6 first:mr-0">
+                            <Trans>Cancel order</Trans>
+                        </DrawerTitle>
+                    </div>
+                    <DrawerDescription className="text-[13px] font-medium leading-[17px] text-second">
+                        <Trans>This order will be submitted to Hyperliquid. Please confirm to continue.</Trans>
+                    </DrawerDescription>
+                    <div className="grid grid-cols-2 gap-4">
+                        <button
+                            type="button"
+                            className="h-12 rounded-full border border-main text-sm font-bold leading-6 text-main"
+                            onClick={onClose}
+                        >
+                            <Trans>Back</Trans>
+                        </button>
+                        <button
+                            type="button"
+                            disabled={mutation.isPending}
+                            className="h-12 rounded-full bg-main text-base font-bold leading-6 text-primaryBottom disabled:opacity-40"
+                            onClick={() => mutation.mutate()}
+                        >
+                            {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
+                        </button>
+                    </div>
+                </DrawerContent>
+            </Drawer>
+        );
+    }
+
     return (
         <Drawer
             open

@@ -13,7 +13,7 @@ import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
-import { DEFAULT_PERPS_MARKET } from '#/components/Perps/marketSelection.js';
+import { DEFAULT_PERPS_MARKET, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { BookmarkMenu } from '#/components/SideBar/BookmarkMenu.js';
 import { ExclusiveEvents } from '#/components/SideBar/ExclusiveEvents.js';
 import { ExploreEntranceMenu } from '#/components/SideBar/ExploreEntranceMenu.js';
@@ -61,7 +61,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                             },
                             FEATURE_FLAGS.perpetuals
                                 ? {
-                                      href: `${PageRoute.Perpetuals}/${DEFAULT_PERPS_MARKET}`,
+                                      href: toPerpsMarketPath(DEFAULT_PERPS_MARKET),
                                       name: <Trans>Perpetuals</Trans>,
                                       icon: PerpetualsIcon,
                                       selectedIcon: PerpetualsSelectedIcon,
@@ -177,7 +177,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                     </menu>
                 </li>
             </menu>
-            {collapsed ? null : <Footer />}
+            <Footer collapsed={collapsed} />
         </nav>
     );
 });

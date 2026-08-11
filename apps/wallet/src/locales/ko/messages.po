@@ -769,6 +769,9 @@ msgstr "이 작업을 수행하려면 PIN 코드가 필요합니다. 보안 설�
 msgid "Available {0}"
 msgstr "사용 가능 {0}"
 
+msgid "This order will be submitted to Hyperliquid. Please confirm to continue."
+msgstr "이 주문은 Hyperliquid에 제출됩니다. 계속하려면 확인해 주세요."
+
 msgid "This order cannot be modified."
 msgstr "이 주문은 수정할 수 없습니다."
 

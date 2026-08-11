@@ -19,7 +19,7 @@ import { useAsyncFn } from 'react-use';
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
+import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useRouter } from '#/esm/navigation.js';
@@ -34,16 +34,12 @@ interface PerpsActionsProps {
     activity: PerpsActivity;
 }
 
-function resolvePerpsTradeUrl(coin: string) {
-    return `/perpetuals/${encodeURIComponent(coin)}`;
-}
-
 export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ activity }) {
     const isLogin = useIsLoginFirefly();
     const router = useRouter();
     const [isReposted, setIsReposted] = useState(false);
 
-    const tradePath = resolvePerpsTradeUrl(activity.coin);
+    const tradePath = toPerpsMarketPath(activity.coin);
     const coinName = toPerpsCoinDisplayName(activity.coin); // "BTC-USDC" → "BTC"
     const longShareUrl = useShareUrl(`${SITE_URL}${tradePath}`);
     const { register } = useShortShareUrl(longShareUrl);

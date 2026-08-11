@@ -242,7 +242,7 @@ function PerpsWithdrawPage() {
                             <span>
                                 <Trans>Withdrawal fee:</Trans>${hasAmount ? EXECUTION_FEE : '0'}
                             </span>
-                            <InfoIcon className="size-3.5" />
+                            <InfoIcon className="size-3.5 text-second" />
                         </button>
                     </div>
                 </div>

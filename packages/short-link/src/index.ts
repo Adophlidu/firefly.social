@@ -99,7 +99,7 @@ function isValidId(id: string): boolean {
  *   is a social platform (club is narrower: no Twitter)
  * - `/article/:id` — no source segment
  * - `/perpetuals/:coin` — kind `perps`, no source segment; coin is a single
- *   opaque id segment (e.g. `BTC`, `BTC-USDC`)
+ *   opaque raw market id segment (e.g. `BTC`, `xyz%3ATSLA`)
  * - `/tx/:chainId/:hash` — kind `swap`, source is the numeric chain id
  * - `/:platform/event/:eventId` — kind `prediction`, source is the platform,
  *   no literal kind segment (the platform itself sits where a kind name
@@ -120,7 +120,9 @@ function matchPathname(pathname: string): Omit<ShortLinkIdentity, 'sid' | 'multi
     if (segments.length === 3) {
         const [, first, id] = segments;
         if (first === 'article' && isValidId(id)) return { kind: 'article', source: '', id };
-        if (first === 'perpetuals' && isValidId(id)) return { kind: 'perps', source: '', id };
+        if (first === 'perpetuals' && isValidId(id) && !id.toUpperCase().endsWith('-USDC')) {
+            return { kind: 'perps', source: '', id };
+        }
         return null;
     }
 

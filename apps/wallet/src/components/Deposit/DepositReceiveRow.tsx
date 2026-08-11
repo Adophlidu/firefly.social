@@ -13,6 +13,9 @@ interface DepositReceiveRowProps {
     subtitle: ReactNode;
     amountText: string;
     isAmountLoading?: boolean;
+    disableBadge?: boolean;
+    iconClassName?: string;
+    contentClassName?: string;
     className?: string;
 }
 
@@ -25,6 +28,9 @@ export function DepositReceiveRow({
     subtitle,
     amountText,
     isAmountLoading = false,
+    disableBadge = false,
+    iconClassName,
+    contentClassName,
     className,
 }: DepositReceiveRowProps) {
     return (
@@ -32,14 +38,15 @@ export function DepositReceiveRow({
             <TokenIcon
                 size={36}
                 badgeSize={16}
-                className="shrink-0"
+                className={cn('shrink-0', iconClassName)}
                 badgeClassName="bg-white"
+                disableBadge={disableBadge}
                 chainId={chainId}
                 icon={icon}
                 symbol={symbol}
                 name={name}
             />
-            <div className="ml-4 flex w-full min-w-0 flex-col justify-start text-left">
+            <div className={cn('ml-4 flex w-full min-w-0 flex-col justify-start text-left', contentClassName)}>
                 <div className="h-5 w-full truncate text-sm font-semibold">{title ?? <Trans>Receive</Trans>}</div>
                 <div className="w-full text-xs font-medium leading-3 text-second">{subtitle}</div>
             </div>

@@ -769,6 +769,9 @@ msgstr "A pin code is required to perform this action. Please enable it in your 
 msgid "Available {0}"
 msgstr "Available {0}"
 
+msgid "This order will be submitted to Hyperliquid. Please confirm to continue."
+msgstr "This order will be submitted to Hyperliquid. Please confirm to continue."
+
 msgid "This order cannot be modified."
 msgstr "This order cannot be modified."
 

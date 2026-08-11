@@ -137,7 +137,7 @@ export function FireflyWallet() {
     }, [walletAccounts, isAuthorized, setWallet]);
 
     const isWalletDisabledPath = pathname.startsWith(PageRoute.Settings) || pathname.startsWith(PageRoute.Messages);
-    const isLauncherHiddenPath = isWalletDisabledPath || pathname.startsWith(PageRoute.Perpetuals);
+    const isPerpetualsPath = pathname.startsWith(PageRoute.Perpetuals);
 
     useUpdateEffect(() => {
         if (isWalletDisabledPath && isOpen) {
@@ -292,7 +292,7 @@ export function FireflyWallet() {
                     'fixed bottom-0 left-1/2 h-0 w-full max-w-[1265px] -translate-x-1/2 duration-100',
                     isOpen ? 'z-50' : 'z-30',
                     {
-                        'pointer-events-none translate-y-full opacity-0': isLauncherHiddenPath && !isOpen,
+                        'pointer-events-none translate-y-full opacity-0': isWalletDisabledPath && !isOpen,
                     },
                 )}
             >
@@ -306,8 +306,10 @@ export function FireflyWallet() {
                     className={classNames(
                         'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
+                            'pointer-events-none scale-0 opacity-0 max-md:translate-y-full max-md:scale-100':
+                                !isOpen && isPerpetualsPath,
                             'translate-y-[calc(100%-56px)] max-lg:scale-0 max-lg:opacity-0 max-md:translate-y-full max-md:scale-100':
-                                !isOpen,
+                                !isOpen && !isPerpetualsPath,
                         },
                     )}
                 >
@@ -420,8 +422,9 @@ export function FireflyWallet() {
                     type="button"
                     aria-label="Open Firefly Wallet"
                     className={classNames(
-                        'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0 lg:hidden',
+                        'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
+                        { 'lg:hidden': !isPerpetualsPath },
                     )}
                     onClick={() => updateFireflyWalletIsOpen(true)}
                 >
