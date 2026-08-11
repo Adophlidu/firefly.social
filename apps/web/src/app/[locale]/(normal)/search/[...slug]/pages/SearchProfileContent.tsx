@@ -4,7 +4,6 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Empty } from '@dimensiondev/ui/Empty';
 import { createIndicator } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 
@@ -154,15 +153,7 @@ export function SearchProfileContent() {
                 computeItemKey: (index, item) => `${item.profile.platform_id}_${index}`,
                 itemContent: (_, item) => getSearchItemContent(item),
             }}
-            NoResultsFallbackProps={{
-                message: (
-                    <Empty
-                        keyword={searchKeyword}
-                        renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
-                        defaultMessage={<Trans>Try searching for something else.</Trans>}
-                    />
-                ),
-            }}
+            NoResultsFallbackProps={{ message: <Empty keyword={searchKeyword} /> }}
         />
     );
 }

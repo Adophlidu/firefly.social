@@ -11,14 +11,5 @@ const OPTIONS = [
 
 export const TypeFilterDemo = memo(function TypeFilterDemo() {
     const [selected, setSelected] = useState<string[]>(['posts']);
-    return (
-        <TypeFilter
-            multiple
-            title="Type filter"
-            signInLabel="Sign in"
-            options={OPTIONS}
-            selectedOptions={selected}
-            onOptionsChange={setSelected}
-        />
-    );
+    return <TypeFilter multiple options={OPTIONS} selectedOptions={selected} onOptionsChange={setSelected} />;
 });

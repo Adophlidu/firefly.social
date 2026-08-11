@@ -34,11 +34,23 @@ msgstr "Joined"
 msgid "Opinion"
 msgstr "Opinion"
 
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+msgstr "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+
 msgid "Blocked"
 msgstr "Blocked"
 
 msgid "Stream unavailable."
 msgstr "Stream unavailable."
+
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr "User Name must start with a letter/number, only _ allowed in between"
+
+msgid "Sticker"
+msgstr "Sticker"
+
+msgid "Sign in"
+msgstr "Sign in"
 
 msgid "Made with AI"
 msgstr "Made with AI"
@@ -64,8 +76,14 @@ msgstr "Retry Stream"
 msgid "Unrecoverable player error."
 msgstr "Unrecoverable player error."
 
+msgid "User Name is not available"
+msgstr "User Name is not available"
+
 msgid "FINAL"
 msgstr "FINAL"
+
+msgid "Unsupported message"
+msgstr "Unsupported message"
 
 msgid "Tomorrow"
 msgstr "Tomorrow"
@@ -76,6 +94,9 @@ msgstr "Disputed"
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Supporter"
 
+msgid "Bio should not exceed {extra} characters"
+msgstr "Bio should not exceed {extra} characters"
+
 msgid "Final Outcome"
 msgstr "Final Outcome"
 
@@ -84,6 +105,12 @@ msgstr "Closed"
 
 msgid "Sun"
 msgstr "Sun"
+
+msgid "User Name should not be blank"
+msgstr "User Name should not be blank"
+
+msgid "User Name should not exceed {extra} characters"
+msgstr "User Name should not exceed {extra} characters"
 
 msgid "Today"
 msgstr "Today"
@@ -94,6 +121,9 @@ msgstr "Rejected"
 msgid "Active"
 msgstr "Active"
 
+msgid "Preview sticker"
+msgstr "Preview sticker"
+
 msgid "Mon"
 msgstr "Mon"
 
@@ -102,6 +132,12 @@ msgstr "LIVE"
 
 msgid "Unmuting..."
 msgstr "Unmuting..."
+
+msgid "User Name should be at least {extra} characters"
+msgstr "User Name should be at least {extra} characters"
+
+msgid "Try searching for something else."
+msgstr "Try searching for something else."
 
 msgid "Added"
 msgstr "Added"
@@ -166,6 +202,9 @@ msgstr "Final outcome: {outcomeLabel}"
 msgid "Final review"
 msgstr "Final review"
 
+msgid "Display Name should not be blank"
+msgstr "Display Name should not be blank"
+
 msgid "Remove"
 msgstr "Remove"
 
@@ -177,6 +216,9 @@ msgstr "Sorry, there is no wallet address available for tipping."
 
 msgid "Pending"
 msgstr "Pending"
+
+msgid "Bio should be at least {extra} characters"
+msgstr "Bio should be at least {extra} characters"
 
 msgid "Tue"
 msgstr "Tue"
@@ -190,8 +232,14 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
 
+msgid "Type filter"
+msgstr "Type filter"
+
 msgid "Fri"
 msgstr "Fri"
+
+msgid "No results for \"{keyword}\""
+msgstr "No results for \"{keyword}\""
 
 msgid "No dispute"
 msgstr "No dispute"
@@ -201,6 +249,9 @@ msgstr "Yesterday"
 
 msgid "Following"
 msgstr "Following"
+
+msgid "Display Name should not exceed {extra} characters"
+msgstr "Display Name should not exceed {extra} characters"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

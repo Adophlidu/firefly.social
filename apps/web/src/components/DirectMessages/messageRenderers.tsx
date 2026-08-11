@@ -3,7 +3,6 @@
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
 import { classNames } from '@dimensiondev/utils';
-import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType } from 'react';
 
@@ -67,9 +66,6 @@ function StickerMessageContent({ item }: MessageContentProps<'sticker'>) {
                         medias: [{ type: AttachmentType.Image, uri: url }],
                     })
                 }
-                unsupportedMessageLabel={<Trans>Unsupported message</Trans>}
-                previewLabel={t`Preview sticker`}
-                stickerAltLabel={t`Sticker`}
             />
             <MessageCaption content={item.content} variant="detached" />
         </div>

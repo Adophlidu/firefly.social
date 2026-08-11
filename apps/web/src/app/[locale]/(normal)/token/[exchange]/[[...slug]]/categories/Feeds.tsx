@@ -4,7 +4,6 @@ import { SearchType, Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { Empty } from '@dimensiondev/ui/Empty';
 import { classNames } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import type { ReadonlyURLSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
@@ -91,14 +90,7 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
                         source={source}
                         loading={<TokenPageLoading />}
                         pageSize={10}
-                        emptyMessage={
-                            <Empty
-                                keyword={keywords[0]}
-                                message=""
-                                renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
-                                defaultMessage={<Trans>Try searching for something else.</Trans>}
-                            />
-                        }
+                        emptyMessage={<Empty keyword={keywords[0]} message="" />}
                     />
                 </DisableScrollRestoreContext>
             </Suspense>

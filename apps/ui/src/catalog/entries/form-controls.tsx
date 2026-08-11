@@ -77,7 +77,7 @@ const methods = useForm({ defaultValues: { bio: '' } });
             slug: 'error-message',
             title: 'Error Message',
             description:
-                'Live @dimensiondev/ui/FormErrorText — text-xs font-medium leading-4 text-fail, shown beneath a field. apps/web wraps this with validation-code + i18n mapping in components/Form/ErrorMessage.tsx.',
+                'Live @dimensiondev/ui/FormErrorText — text-xs font-medium leading-4 text-fail, shown beneath a field.',
             render: <FormErrorText>User Name is not available</FormErrorText>,
             usage: `import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 
@@ -87,22 +87,15 @@ const methods = useForm({ defaultValues: { bio: '' } });
             slug: 'form-error-message',
             title: 'Form Error Message',
             description:
-                "Live @dimensiondev/ui/ErrorMessage — reads a react-hook-form field's error via useFormState and renders it through FormErrorText. renderValidationMessage is a required render-prop; apps/web's wrapper (components/Form/ErrorMessage.tsx) supplies the full validation-code → lingui-translated-text switch, so all its call sites needed zero changes (same generic-shell pattern as SourceTabs/PredictionMarketResolution).",
+                "Live @dimensiondev/ui/ErrorMessage — reads a react-hook-form field's error via useFormState (matched by `name` against a `ValidationErrorCode`, split on ':' for the min/max-size codes' numeric suffix) and renders the localized message through FormErrorText.",
             render: <ErrorMessageDemo />,
             usage: `import { ErrorMessage, ValidationErrorCode } from '@dimensiondev/ui/ErrorMessage';
-import { Trans } from '@lingui/react/macro';
 
-<ErrorMessage
-  name="handle"
-  control={control}
-  renderValidationMessage={(code, extra) => {
-    switch (code) {
-      case ValidationErrorCode.HANDLE_NOT_AVAILABLE_ERROR:
-        return <Trans>User Name is not available</Trans>;
-      // ...other codes
-    }
-  }}
-/>`,
+useEffect(() => {
+  setError('handle', { message: ValidationErrorCode.HANDLE_NOT_AVAILABLE_ERROR });
+}, [setError]);
+
+<ErrorMessage name="handle" control={control} />`,
         },
         {
             slug: 'time-picker',
@@ -170,7 +163,7 @@ const [value, setValue] = useState(new Date());
             slug: 'type-filter',
             title: 'Type Filter',
             description:
-                "Live @dimensiondev/ui/TypeFilter — a checkbox-style multi/single-select list with a section title. title/signInLabel are required plain-ReactNode props (no lingui default baked in); onTrackSelection fires with the newly-selected value, or 'all' when a multi-select clears back to none. apps/web wraps this with the lingui-translated defaults and analytics wiring (captureTypeFilterClickEvent) in components/TypeFilter/index.tsx — the 4 existing call sites needed zero changes.",
+                'Live @dimensiondev/ui/TypeFilter — a checkbox-style multi/single-select list with a section title. title defaults to "Type filter" (overridable), the "Sign in" control label is built in via <Trans>; onTrackSelection fires with the newly-selected value, or \'all\' when a multi-select clears back to none. apps/web wraps this with analytics wiring (captureTypeFilterClickEvent) in components/TypeFilter/index.tsx.',
             render: <TypeFilterDemo />,
             usage: `import { TypeFilter } from '@dimensiondev/ui/TypeFilter';
 
@@ -178,8 +171,6 @@ const [selected, setSelected] = useState<string[]>(['posts']);
 
 <TypeFilter
   multiple
-  title="Type filter"
-  signInLabel="Sign in"
   options={[{ value: 'posts', label: 'Posts' }, { value: 'replies', label: 'Replies' }]}
   selectedOptions={selected}
   onOptionsChange={setSelected}

@@ -2,6 +2,7 @@
 
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
 const EMPTY_OPTIONS: never[] = [];
@@ -17,10 +18,8 @@ export interface TypeFilterOption<T extends string> {
 
 interface BaseProps<T extends string> extends Omit<HTMLProps<HTMLDivElement>, 'title'> {
     multiple?: boolean;
-    /** Section title above the list. */
-    title: ReactNode;
-    /** Label for the "Sign in" control shown on signInAction rows. */
-    signInLabel: ReactNode;
+    /** Section title above the list. Defaults to "Type filter". */
+    title?: ReactNode;
     options?: Array<TypeFilterOption<T>>;
     /** Called with the newly-selected value, or 'all' when a multi-select clears back to none. */
     onTrackSelection?: (value: T | 'all') => void;
@@ -41,7 +40,6 @@ function TypeFilter<T extends string = string>(props: MultipleOptionProps<T>): R
 function TypeFilter<T extends string = string>({
     multiple,
     title,
-    signInLabel,
     selectedOption,
     onOptionChange,
     selectedOptions = EMPTY_OPTIONS as T[],
@@ -55,7 +53,7 @@ function TypeFilter<T extends string = string>({
 
     return (
         <div className={classNames('flex flex-col gap-4', className)} {...props}>
-            <div className="text-second text-sm font-normal">{title}</div>
+            <div className="text-second text-sm font-normal">{title ?? <Trans>Type filter</Trans>}</div>
             <div className="flex flex-col gap-2">
                 {options.map((option) => {
                     const selected = multiple
@@ -109,7 +107,7 @@ function TypeFilter<T extends string = string>({
                                         option.onSignIn?.(event);
                                     }}
                                 >
-                                    {signInLabel}
+                                    <Trans>Sign in</Trans>
                                 </button>
                             ) : (
                                 <span className="flex size-5 shrink-0 items-center justify-center" aria-hidden>

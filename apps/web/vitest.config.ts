@@ -26,8 +26,9 @@ export default defineConfig({
             '@': resolve(__dirname, 'src'),
             // mdast is types-only, point to stub file for runtime
             mdast: resolve(__dirname, 'src/stubs/mdast.ts'),
-            // @lingui/core/macro requires SWC/Babel transform; stub for tests
+            // @lingui/core/macro and @lingui/react/macro require SWC/Babel transform; stub for tests
             '@lingui/core/macro': resolve(__dirname, 'src/stubs/lingui-core-macro.ts'),
+            '@lingui/react/macro': resolve(__dirname, 'src/stubs/lingui-react-macro.ts'),
             // next/font/local has no jsdom implementation; stub so font modules load in tests
             'next/font/local': resolve(__dirname, 'src/stubs/next-font-local.ts'),
         },

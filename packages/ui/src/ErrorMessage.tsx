@@ -1,7 +1,8 @@
 'use client';
 
 import { FormErrorText, type FormErrorTextProps } from '@dimensiondev/ui/FormErrorText';
-import type { ReactNode } from 'react';
+import { safeUnreachable } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { type Control, useFormState } from 'react-hook-form';
 
 export enum ValidationErrorCode {
@@ -20,11 +21,39 @@ export enum ValidationErrorCode {
 export interface ErrorMessageProps extends FormErrorTextProps {
     name: string;
     control?: Control;
-    /** errorCode is `code` or `code:extra` (extra used by the min/max-size codes); renders the localized message. */
-    renderValidationMessage: (code: ValidationErrorCode, extra: string) => ReactNode;
 }
 
-export function ErrorMessage({ name, control, renderValidationMessage, className, ...rest }: ErrorMessageProps) {
+function renderValidationMessage(code: ValidationErrorCode, extra: string) {
+    switch (code) {
+        case ValidationErrorCode.LENS_HANDLE_ERROR:
+            return <Trans>User Name must start with a letter/number, only _ allowed in between</Trans>;
+        case ValidationErrorCode.FAR_HANDLE_ERROR:
+            return (
+                <Trans>User Name can only contain lowercase letters, numbers, and -, and should not start with -</Trans>
+            );
+        case ValidationErrorCode.HANDLE_MIN_SIZE_ERROR:
+            return <Trans>User Name should be at least {extra} characters</Trans>;
+        case ValidationErrorCode.HANDLE_MAX_SIZE_ERROR:
+            return <Trans>User Name should not exceed {extra} characters</Trans>;
+        case ValidationErrorCode.HANDLE_EMPTY_ERROR:
+            return <Trans>User Name should not be blank</Trans>;
+        case ValidationErrorCode.HANDLE_NOT_AVAILABLE_ERROR:
+            return <Trans>User Name is not available</Trans>;
+        case ValidationErrorCode.NAME_EMPTY_ERROR:
+            return <Trans>Display Name should not be blank</Trans>;
+        case ValidationErrorCode.NAME_MAX_SIZE_ERROR:
+            return <Trans>Display Name should not exceed {extra} characters</Trans>;
+        case ValidationErrorCode.BIO_MIN_SIZE_ERROR:
+            return <Trans>Bio should be at least {extra} characters</Trans>;
+        case ValidationErrorCode.BIO_MAX_SIZE_ERROR:
+            return <Trans>Bio should not exceed {extra} characters</Trans>;
+        default:
+            safeUnreachable(code);
+            return extra ? `${code}:${extra}` : code;
+    }
+}
+
+export function ErrorMessage({ name, control, className, ...rest }: ErrorMessageProps) {
     const { errors } = useFormState({ control });
     const message = errors[name]?.message;
     if (!message || typeof message !== 'string') return null;

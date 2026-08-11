@@ -7,12 +7,6 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 afterEach(cleanup);
 
-const labelProps = {
-    unsupportedMessageLabel: 'Unsupported message',
-    previewLabel: 'Preview sticker',
-    stickerAltLabel: 'Sticker',
-};
-
 describe('StickerMessage', () => {
     test('falls back to the metadata resource and opens it in the preview', () => {
         const onPreview = vi.fn();
@@ -21,7 +15,6 @@ describe('StickerMessage', () => {
                 url: 'https://cdn.example/sticker.webp',
                 fallbackUrl: 'https://origin.example/sticker.webp',
                 onPreview,
-                ...labelProps,
             }),
         );
 
@@ -39,7 +32,6 @@ describe('StickerMessage', () => {
                 url: 'https://cdn.example/sticker.webp',
                 fallbackUrl: 'https://origin.example/sticker.webp',
                 onPreview: vi.fn(),
-                ...labelProps,
             }),
         );
 

@@ -62,17 +62,7 @@ export function SearchTokenContent() {
 
     if (!groups.length) {
         if (!searchKeyword) redirect('/explore/tokens/trending');
-        return (
-            <NoResultsFallback
-                message={
-                    <Empty
-                        keyword={searchKeyword}
-                        renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
-                        defaultMessage={<Trans>Try searching for something else.</Trans>}
-                    />
-                }
-            />
-        );
+        return <NoResultsFallback message={<Empty keyword={searchKeyword} />} />;
     }
 
     return (

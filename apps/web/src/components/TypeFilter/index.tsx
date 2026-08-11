@@ -1,7 +1,6 @@
 'use client';
 
 import { TypeFilter as GenericTypeFilter, type TypeFilterOption } from '@dimensiondev/ui/TypeFilter';
-import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
 import { captureTypeFilterClickEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
@@ -27,15 +26,8 @@ interface MultipleOptionProps<T extends string = string> extends BaseProps<T> {
 
 function TypeFilter<T extends string = string>(props: SingleOptionProps<T>): ReactNode;
 function TypeFilter<T extends string = string>(props: MultipleOptionProps<T>): ReactNode;
-function TypeFilter<T extends string = string>({ title, ...rest }: SingleOptionProps<T> & MultipleOptionProps<T>) {
-    return (
-        <GenericTypeFilter
-            {...rest}
-            title={title ?? <Trans>Type filter</Trans>}
-            signInLabel={<Trans>Sign in</Trans>}
-            onTrackSelection={captureTypeFilterClickEvent}
-        />
-    );
+function TypeFilter<T extends string = string>(props: SingleOptionProps<T> & MultipleOptionProps<T>) {
+    return <GenericTypeFilter {...props} onTrackSelection={captureTypeFilterClickEvent} />;
 }
 
 const memoed: typeof TypeFilter = memo<SingleOptionProps & MultipleOptionProps>(TypeFilter);

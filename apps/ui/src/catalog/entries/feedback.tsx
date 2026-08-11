@@ -98,7 +98,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
             slug: 'empty',
             title: 'Empty (Search)',
             description:
-                'Live @dimensiondev/ui/Empty — search-results empty state (title + message). renderTitle is a required render-prop (keyword interpolation); defaultMessage is a required ReactNode shown whenever the optional message prop is falsy.',
+                'Live @dimensiondev/ui/Empty — search-results empty state. Title ("No results for …") and the default message ("Try searching for something else.") are built in via <Trans>; the optional message prop overrides the default (e.g. an invalid-query hint).',
             render: <EmptyDemo />,
             usage: `import { Empty } from '@dimensiondev/ui/Empty';
 import { Trans } from '@lingui/react/macro';
@@ -106,8 +106,6 @@ import { Trans } from '@lingui/react/macro';
 <Empty
   keyword={searchKeyword}
   message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
-  renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
-  defaultMessage={<Trans>Try searching for something else.</Trans>}
 />`,
         },
         {

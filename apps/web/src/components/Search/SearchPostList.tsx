@@ -132,8 +132,6 @@ export const SearchPostList = memo<Props>(function SearchPostList({
                           <Empty
                               keyword={keywords.join(',')}
                               message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
-                              renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
-                              defaultMessage={<Trans>Try searching for something else.</Trans>}
                           />
                       )),
             }}

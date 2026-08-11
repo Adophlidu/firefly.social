@@ -3,6 +3,7 @@
 import EditIcon from '@dimensiondev/assets/edit.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { ErrorMessage } from '@dimensiondev/ui/ErrorMessage';
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
@@ -15,7 +16,6 @@ import { useFormContext } from 'react-hook-form';
 import { Path } from '#/components/EditFireflyProfile/EditFireflyProfileRouter.js';
 import type { EditFireflyProfileFromValues } from '#/components/EditFireflyProfile/EditFireflyProfileRouteRoot.js';
 import { EditProfileAvatar } from '#/components/EditProfile/EditProfileAvatar.js';
-import { ErrorMessage } from '#/components/Form/ErrorMessage.js';
 import { FIREFLY_DISPLAY_NAME_REGEXP } from '#/constants/regexp.js';
 import { openAndWaitForCloseImageEditorModal } from '#/controllers/openImageEditorModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
