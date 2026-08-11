@@ -1,4 +1,4 @@
-import { Md5 } from '@dimensiondev/utils';
+import { Md5 } from '@dimensiondev/utils/md5';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useAsyncFn } from 'react-use';

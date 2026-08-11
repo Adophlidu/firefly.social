@@ -1,7 +1,7 @@
 import EditProfileIcon from '@dimensiondev/assets/edit-profile.svg';
 import { SORTED_CROSS_AT_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { FireflyPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import type { LexicalEditor } from 'lexical';
 import { compact, first } from 'lodash-es';

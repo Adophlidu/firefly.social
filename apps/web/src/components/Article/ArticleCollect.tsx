@@ -4,7 +4,7 @@ import CollectFillIcon from '@dimensiondev/assets/collect-fill.svg';
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { ArticlePlatform, MintStatus } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

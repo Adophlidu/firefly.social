@@ -1,4 +1,4 @@
-import { NotImplementedError } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';

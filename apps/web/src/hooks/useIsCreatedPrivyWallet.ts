@@ -1,7 +1,8 @@
 'use client';
 
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { InvalidResultError, retry } from '@dimensiondev/utils';
+import { InvalidResultError } from '@dimensiondev/utils/error';
+import { retry } from '@dimensiondev/utils/retry';
 import { useQuery } from '@tanstack/react-query';
 
 import { queryClient } from '#/configs/queryClient.js';

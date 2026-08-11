@@ -1,6 +1,6 @@
 'use server';
 import { Agent, Locale } from '@dimensiondev/enums';
-import { isValidEnumValue } from '@dimensiondev/utils';
+import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import { cookies } from 'next/headers.js';
 
 import { setupAndActiveI18n } from '#/i18n/server.js';

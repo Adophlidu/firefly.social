@@ -1,7 +1,7 @@
 'use client';
 
 import { CharTag } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable.js';
 import { HashtagPlugin } from '@lexical/react/LexicalHashtagPlugin.js';
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin.js';

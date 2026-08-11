@@ -1,5 +1,5 @@
 import { TipsNotificationType } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';
 
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';

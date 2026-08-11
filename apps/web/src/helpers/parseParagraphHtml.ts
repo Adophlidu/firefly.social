@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { first } from 'lodash-es';
 
 import { parseHtml } from '#/libs/parseHtml.js';

@@ -4,7 +4,7 @@ import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { Source } from '@dimensiondev/enums';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';

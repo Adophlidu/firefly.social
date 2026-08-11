@@ -1,5 +1,5 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 

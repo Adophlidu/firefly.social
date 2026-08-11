@@ -2,7 +2,7 @@
 
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';

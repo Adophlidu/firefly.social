@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 
 import { TWITTER_USER_OPTIONS } from '#/constants/twitter.js';

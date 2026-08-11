@@ -1,5 +1,5 @@
 import { ExternalSiteDomain } from '@dimensiondev/enums';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';
 

@@ -1,5 +1,5 @@
 import { SessionType } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { getChannelByHandle } from '#/providers/firefly/farcaster-hub/getChannelByHandle.js';

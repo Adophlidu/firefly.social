@@ -1,5 +1,5 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import { URL_REGEX } from '#/constants/regexp.js';
 import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';

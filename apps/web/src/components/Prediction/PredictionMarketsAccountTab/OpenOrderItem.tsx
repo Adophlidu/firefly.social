@@ -3,7 +3,8 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames, formatPriceToCents } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { multipliedBy, safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

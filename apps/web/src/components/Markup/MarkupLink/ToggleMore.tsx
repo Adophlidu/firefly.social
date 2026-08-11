@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useCallback, useState } from 'react';
 

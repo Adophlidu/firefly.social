@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { type Account, PageSize } from '@lens-protocol/client';
 import { fetchFollowers } from '@lens-protocol/client/actions';
 

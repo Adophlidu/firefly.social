@@ -1,4 +1,4 @@
-import { InvalidAddressError, NotFoundError } from '@dimensiondev/utils';
+import { InvalidAddressError, NotFoundError } from '@dimensiondev/utils/error';
 
 import { FetchError } from '#/constants/error.js';
 

@@ -2,7 +2,7 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Suspense } from 'react';
 
 import { PredictionProfilePositionList } from '#/components/Prediction/PredictionProfilePositionList.js';

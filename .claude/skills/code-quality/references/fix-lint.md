@@ -211,7 +211,7 @@ Fix: move the shared logic to a Layer 0 package (typically `@dimensiondev/utils`
 import { something } from '@dimensiondev/web3';
 
 // ✅ Move `something` into @dimensiondev/utils, then:
-import { something } from '@dimensiondev/utils';
+import { something } from '@dimensiondev/utils/something';
 ```
 
 ### `unicorn/*` rules

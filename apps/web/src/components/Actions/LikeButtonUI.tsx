@@ -3,7 +3,7 @@
 import LikeIcon from '@dimensiondev/assets/like.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';

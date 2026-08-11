@@ -2,7 +2,7 @@
 
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { ArticlePlatform } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import dayjs from 'dayjs';
 import { ImageResponse } from 'next/og.js';

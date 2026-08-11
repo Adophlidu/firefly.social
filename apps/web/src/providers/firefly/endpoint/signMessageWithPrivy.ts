@@ -1,6 +1,7 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { delay, runInSafeAsync } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import urlcat from 'urlcat';
 import { toHex } from 'viem';
 import { lens } from 'viem/chains';

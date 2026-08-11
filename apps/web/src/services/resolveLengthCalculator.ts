@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createLookupTableResolver, NotImplementedError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 import twitterText from 'twitter-text';
 
 // calculate length for farcaster in bytes

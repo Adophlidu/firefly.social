@@ -3,7 +3,8 @@
 import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
-import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient, useSuspenseInfiniteQuery } from '@tanstack/react-query';

@@ -1,5 +1,5 @@
 import FootballIcon from '@dimensiondev/assets/football.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';
 
 export interface FootballLoadingProps extends HTMLProps<HTMLDivElement> {

@@ -1,4 +1,4 @@
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 /**
  * Get chain id of native coin on coingecko

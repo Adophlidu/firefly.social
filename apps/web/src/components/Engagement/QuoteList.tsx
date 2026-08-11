@@ -1,5 +1,6 @@
 import { EngagementType, ScrollListKey } from '@dimensiondev/enums';
-import { createIndicator, NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { notFound } from 'next/navigation.js';
 

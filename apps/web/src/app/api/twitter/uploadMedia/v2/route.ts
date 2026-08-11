@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { EUploadMimeType } from 'twitter-api-v2';
 import { z } from 'zod';
 

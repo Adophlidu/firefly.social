@@ -2,7 +2,7 @@
 
 import { AdFunctionType, AdvertisementType } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';

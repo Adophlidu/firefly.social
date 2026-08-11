@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import urlcat from 'urlcat';
 
 import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';

@@ -1,5 +1,5 @@
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps } from 'react';
 import { type FieldPath, type FieldValues, useFormContext, useWatch } from 'react-hook-form';
 

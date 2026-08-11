@@ -1,6 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { AttachmentType, PostType, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type {
     AnyMedia,
     AnyPost,

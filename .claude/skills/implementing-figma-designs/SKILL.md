@@ -42,7 +42,7 @@ Both apps are **web** today — apps/wallet ships through Vite SSR, not iOS/Andr
 
 | Surface                                       | When                                                                      | What you import                                                                                                                                                                                                       | Styling                                                                                            |
 | --------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `apps/web` (Next.js 16)                       | Social pages, feeds, modals, profiles                                     | Local components in `apps/web/src/components/` + modals in `apps/web/src/modals/`                                                                                                                                     | Tailwind + `classNames` from `@dimensiondev/utils`                                                 |
+| `apps/web` (Next.js 16)                       | Social pages, feeds, modals, profiles                                     | Local components in `apps/web/src/components/` + modals in `apps/web/src/modals/`                                                                                                                                     | Tailwind + `classNames` from `@dimensiondev/utils/classNames`                                                 |
 | `apps/wallet` (Vite SSR + `react-native-web`) | Wallet, send/receive, transaction flows, perps host shell                 | shadcn/ui primitives in `apps/wallet/src/components/ui/` (Radix-based) + feature composites in `apps/wallet/src/components/`                                                                                          | Tailwind + `cn()` from `#/lib/utils.js`; `lucide-react-native` icons                               |
 | `apps/wallet` perps routes                    | `apps/wallet/src/routes/perps.*.tsx`, `apps/wallet/src/components/Perps/` | Whole-screen + provider exports from `@dimensiondev/rn-ui`: `PerpsMarketDetail`, `PerpsTradeDetail`, `TradesHistory`, `Provider`, `PerpsAuthGate`, `PerpsBindingsProvider` (plus type-only `NavigateFunc`, `ToastFn`) | None at this layer — apps/wallet only mounts these screens; all styling is inside rn-ui's tree     |
 | `@dimensiondev/rn-ui` (external repo)         | The rn-ui source itself (perps screens + providers) — `DimensionDev/firefly-rn-ui` | **The only place** `tamagui` / `@tamagui/*` and primitives like `XStack`, `YStack`, `SizableText` are imported                                                                                                | Tamagui tokens (`$1`–`$10`, `$text`, `$bg`, `$bodyMd`, …) — authored there, never at consumer sites |
@@ -161,7 +161,7 @@ The mounting point in apps/wallet today is `apps/wallet/src/components/Perps/Per
 #### apps/web — Tailwind + classNames
 
 ```tsx
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 // ❌ Forbidden
 className={clsx('foo', isActive && 'active')}
@@ -189,7 +189,7 @@ import { Button } from '#/components/ui/button.js';
 
 Notes:
 
-- `cn` comes from `#/lib/utils.js` in apps/wallet (shadcn's convention — `clsx` + `tailwind-merge` under the hood), **NOT** `classNames` from `@dimensiondev/utils`. Don't mix the two.
+- `cn` comes from `#/lib/utils.js` in apps/wallet (shadcn's convention — `clsx` + `tailwind-merge` under the hood), **NOT** `classNames` from `@dimensiondev/utils/classNames`. Don't mix the two.
 - Tailwind tokens follow `apps/wallet/tailwind.config.cjs` (neutral base color, CSS variables on). Use semantic tokens like `bg-background`, `text-foreground`, `border` rather than raw color values.
 - Icons: `lucide-react-native` (so they render correctly through `react-native-web`). Example: `import { ArrowRight } from 'lucide-react-native';`.
 - Safe-area: `tailwindcss-safe-area` plugin provides classes like `pt-safe`, `pb-safe-bottom` for notched displays in PWA mode.
@@ -297,7 +297,7 @@ A hook cannot import a component or a modal. A service cannot import a hook. See
 
 - **Treating apps/wallet like a native RN app.** It's web (Vite SSR + `react-native-web`). No iOS/Android build, no AsyncStorage, no Metro. Standard web storage and browser APIs apply.
 - **Importing `tamagui` / `@tamagui/*` / `XStack` / `YStack` / `SizableText` anywhere in `apps/*`.** Tamagui is authored only in the external `@dimensiondev/rn-ui` package. If apps/wallet needs a visual change inside a perps screen, the work happens in the `DimensionDev/firefly-rn-ui` repo (then publish + bump the dependency). Non-perps wallet UI is shadcn.
-- **Mixing `classNames` and `cn`.** apps/web uses `classNames` from `@dimensiondev/utils`; apps/wallet uses `cn` from `#/lib/utils.js`. Don't import the other into the wrong app.
+- **Mixing `classNames` and `cn`.** apps/web uses `classNames` from `@dimensiondev/utils/classNames`; apps/wallet uses `cn` from `#/lib/utils.js`. Don't import the other into the wrong app.
 - **Mounting a sheet per call site (rn-ui perps).** For shared/triggered-from-many-places sheets, mount **one global instance** in the perps `Provider.tsx` subtree and trigger via a jotai atom in `store/tradeForm.ts`. Don't mount per-callsite.
 - **Wrong `<Trans>` import path.** Must be `@lingui/react/macro` (or `@lingui/core/macro` for JS). Importing from `@lingui/macro` will silently break extraction.
 - **Hardcoded class strings via template literals.** ESLint will reject. Use `classNames(...)` in apps/web or `cn(...)` in apps/wallet.

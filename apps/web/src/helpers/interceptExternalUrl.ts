@@ -1,6 +1,7 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { ExternalSiteDomain, Source } from '@dimensiondev/enums';
-import { parseUrl, safeUnreachable } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { getArticleIdFromUrl } from '#/helpers/getArticleIdFromUrl.js';

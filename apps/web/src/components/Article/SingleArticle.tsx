@@ -1,7 +1,7 @@
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import { useQuery } from '@tanstack/react-query';
 import { first, isUndefined } from 'lodash-es';

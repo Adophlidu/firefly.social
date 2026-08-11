@@ -1,6 +1,6 @@
 import DangerIcon from '@dimensiondev/assets/danger.svg';
 import WarningIcon from '@dimensiondev/assets/warning.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Fragment, type HTMLProps, memo } from 'react';
 
 import {

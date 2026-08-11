@@ -1,6 +1,7 @@
 'use client';
 
-import { bom, getMobileDevice } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 
 const ua = bom.navigator?.userAgent;
 

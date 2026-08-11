@@ -12,7 +12,9 @@ import {
     type SolanaResponse,
 } from '@dimensiondev/iframe-bridge';
 import type { PerpsWalletClient } from '@dimensiondev/perps-core';
-import { delay, NotImplementedError, unreachable } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { NotImplementedError } from '@dimensiondev/utils/error';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
 import { isVersionedTransaction } from '@solana/wallet-adapter-base';
 import { useNavigate, useRouter } from '@tanstack/react-router';

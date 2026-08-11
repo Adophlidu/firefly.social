@@ -3,7 +3,7 @@
 import { CustomTokenType } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { privyVisibleChains, visibleChains } from '@dimensiondev/web3/chains';
 import { isSameAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';

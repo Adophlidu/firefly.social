@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { use, useMemo } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';

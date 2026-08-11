@@ -2,7 +2,7 @@
 
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
 import { range } from 'lodash-es';

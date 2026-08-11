@@ -1,4 +1,5 @@
-import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getWalletEventParameters } from '#/providers/telemetry/getWalletEventParameters.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';

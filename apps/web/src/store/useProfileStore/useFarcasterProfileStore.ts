@@ -1,7 +1,7 @@
 'use client';
 
 import { AsyncStatus } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { createSelectors } from '#/helpers/createSelector.js';
 import type { FarcasterSession } from '#/providers/farcaster/Session.js';

@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { HOME_CLUB } from '#/constants/channel.js';
 import { isSameChannel } from '#/helpers/isSameChannel.js';

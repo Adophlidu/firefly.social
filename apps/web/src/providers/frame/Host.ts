@@ -1,6 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { assert, NotImplementedError } from '@dimensiondev/utils';
+import { assert } from '@dimensiondev/utils/assert';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 import { ETHEREUM_CHAIN_IDS } from '@dimensiondev/web3/chains';
 import { parseCAIP19 } from '@dimensiondev/web3/utils';
 import type { Context, MiniAppHost, SignInOptions } from '@farcaster/miniapp-host';

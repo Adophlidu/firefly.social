@@ -5,7 +5,8 @@ import { SignupStep } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames, delay } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 
 import { AccountConnectButton } from '#/components/AccountConnectButton.js';

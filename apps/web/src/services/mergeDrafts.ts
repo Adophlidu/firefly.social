@@ -1,6 +1,6 @@
 import { DraftPostType, Source } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
-import { safeUnreachable } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import dayjs from 'dayjs';
 import { compact, first, isUndefined, orderBy, values } from 'lodash-es';
 

@@ -2,7 +2,8 @@ import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
 import ClosedIcon from '@dimensiondev/assets/snapshot-closed.svg';
 import RejectedIcon from '@dimensiondev/assets/snapshot-rejected.svg';
 import { SnapshotState } from '@dimensiondev/enums';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 
 export interface SnapshotStatusProps {

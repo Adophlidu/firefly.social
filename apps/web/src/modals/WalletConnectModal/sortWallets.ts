@@ -1,4 +1,4 @@
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import type { AppkitConnectorItem, AppkitWalletItem } from '#/hooks/appkit/useAppkitWalletList.js';
 

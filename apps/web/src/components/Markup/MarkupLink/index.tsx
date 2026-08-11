@@ -2,7 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { MentionLink } from '@dimensiondev/ui/MentionLink';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isValidAddressEthereum, isValidAddressSolana, isValidDomainEthereum } from '@dimensiondev/web3/utils';
 import { memo } from 'react';
 

@@ -1,6 +1,6 @@
 import { KeyType } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 

@@ -1,6 +1,7 @@
 import { PostType } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose, runInSafeAsync } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { pick } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';

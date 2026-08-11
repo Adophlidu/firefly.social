@@ -1,7 +1,7 @@
 'use client';
 
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Bars3Icon, ChevronDoubleLeftIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
 import { memo } from 'react';

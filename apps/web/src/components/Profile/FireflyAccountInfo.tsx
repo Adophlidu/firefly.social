@@ -3,7 +3,7 @@
 import SettingIcon from '@dimensiondev/assets/setting.svg';
 import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
 import { EnsName } from '@dimensiondev/ui/EnsName';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

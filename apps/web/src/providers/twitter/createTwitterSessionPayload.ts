@@ -1,5 +1,5 @@
 import { envs } from '@dimensiondev/envs/web';
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { cookies, headers } from 'next/headers.js';
 import type { NextRequest } from 'next/server.js';
 import { getToken, type JWT } from 'next-auth/jwt';

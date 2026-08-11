@@ -3,7 +3,7 @@
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
 import { VirtualGridList, type VirtualGridListProps } from '@dimensiondev/ui/VirtualGridList';
 import { VirtualListFooter } from '@dimensiondev/ui/VirtualListFooter';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';

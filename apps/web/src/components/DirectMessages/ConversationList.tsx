@@ -5,7 +5,7 @@ import MuteIcon from '@dimensiondev/assets/mute.svg';
 import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';

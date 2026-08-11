@@ -1,4 +1,4 @@
-import { InvalidAddressError } from '@dimensiondev/utils';
+import { InvalidAddressError } from '@dimensiondev/utils/error';
 import { evmAddress } from '@lens-protocol/client';
 
 export function safeEvmAddress(address: string) {

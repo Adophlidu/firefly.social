@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { mainnet, PublicClient } from '@lens-protocol/client';
 
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';

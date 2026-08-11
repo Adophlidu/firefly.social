@@ -52,7 +52,7 @@ See `/architecture` for the full layer diagram, package list, violation examples
 - ❌ NEVER import `next/image` / `next/link` / `next/navigation` directly
 - ✅ Use ESM shims: `#/esm/Image.js`, `#/esm/Link.js`, `#/esm/navigation.js`, `#/esm/dynamic.js`
 - ❌ NEVER use `clsx`, `cx`, or template literals for class names
-- ✅ Use `classNames(...)` from `@dimensiondev/utils`
+- ✅ Use `classNames(...)` from `@dimensiondev/utils/classNames`
 
 **Components:**
 

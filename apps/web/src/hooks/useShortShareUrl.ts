@@ -1,7 +1,7 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { buildDestinationUrl, parseLink } from '@dimensiondev/short-link';
-import { NetworkError } from '@dimensiondev/utils';
+import { NetworkError } from '@dimensiondev/utils/error';
 import { useMutation } from '@tanstack/react-query';
 import { useRef } from 'react';
 

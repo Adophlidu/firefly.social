@@ -2,7 +2,7 @@
 
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { Code } from '@dimensiondev/ui/Code';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useRef } from 'react';
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';

@@ -1,4 +1,4 @@
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { getChainName } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { multipliedBy } from '@dimensiondev/web3/numbers';

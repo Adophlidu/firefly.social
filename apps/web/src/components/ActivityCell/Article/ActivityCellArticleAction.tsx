@@ -5,7 +5,7 @@ import RevisedIcon from '@dimensiondev/assets/revised.svg';
 import { ArticlePlatform, ArticleType } from '@dimensiondev/enums';
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 

@@ -1,4 +1,4 @@
-import { AbortError } from '@dimensiondev/utils';
+import { AbortError } from '@dimensiondev/utils/error';
 import { useRef } from 'react';
 import { useUnmount } from 'react-use';
 

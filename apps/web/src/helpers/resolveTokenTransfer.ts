@@ -1,5 +1,6 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
 
 import { EthereumTransfer } from '#/providers/ethereum/Transfer.js';
 import { SolanaTransfer } from '#/providers/solana/Transfer.js';

@@ -1,5 +1,6 @@
 import { Source } from '@dimensiondev/enums';
-import { AuthenticationError, NotImplementedError, runInSafeAsync } from '@dimensiondev/utils';
+import { AuthenticationError, NotImplementedError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sendCustomEip712Transaction, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first, sumBy } from 'lodash-es';

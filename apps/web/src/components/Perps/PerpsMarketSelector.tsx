@@ -20,7 +20,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import {
     Dialog,
     Menu,

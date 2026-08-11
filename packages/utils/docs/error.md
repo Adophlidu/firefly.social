@@ -19,7 +19,7 @@ import {
     ForbiddenError,
     NetworkError,
     UserRejectionError,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/error';
 ```
 
 ---

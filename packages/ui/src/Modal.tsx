@@ -2,7 +2,7 @@
 
 import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, memo, type MouseEvent, type ReactNode, useEffect, useRef } from 'react';
 

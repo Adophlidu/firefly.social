@@ -1,6 +1,6 @@
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, WatchType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 export function resolveWatchTypeToSource(watchType: WatchType): ProfilePageSource {
     switch (watchType) {

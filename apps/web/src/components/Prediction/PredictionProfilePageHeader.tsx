@@ -2,7 +2,7 @@
 
 import { BET_PROFILE_FOLLOW_BUTTON_ID } from '@dimensiondev/constants/static';
 import type { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { useEffect } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';

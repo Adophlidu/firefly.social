@@ -1,7 +1,7 @@
 'use client';
 
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { Trans } from '@lingui/react/macro';
 import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';

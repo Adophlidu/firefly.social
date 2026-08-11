@@ -3,7 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type HTMLProps, memo } from 'react';

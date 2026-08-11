@@ -6,7 +6,7 @@ import DraftIconIcon from '@dimensiondev/assets/draft.svg';
 import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import UndoIcon from '@dimensiondev/assets/undo.svg';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 

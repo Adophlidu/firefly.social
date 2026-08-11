@@ -1,5 +1,6 @@
 import PureLinkIcon from '@dimensiondev/assets/pure-link.svg';
-import { classNames, parseUrl } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
 import { memo } from 'react';
 

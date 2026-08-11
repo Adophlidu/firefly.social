@@ -2,7 +2,7 @@
 
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
 import { forwardRef, memo, useRef } from 'react';

@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import type { EventId, Events } from '#/providers/types/Telemetry.js';

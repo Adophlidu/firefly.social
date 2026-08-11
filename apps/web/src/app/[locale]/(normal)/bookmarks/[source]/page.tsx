@@ -4,7 +4,7 @@ import type { BookmarkSource, SourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Suspense, use } from 'react';
 
 import { ArticleBookmarkList } from '#/app/[locale]/(normal)/bookmarks/ArticleBookmarkList.js';

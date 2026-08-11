@@ -1,5 +1,5 @@
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';

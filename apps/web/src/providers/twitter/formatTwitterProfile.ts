@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import type { UserV2, UserV2TimelineResult } from 'twitter-api-v2';
 
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';

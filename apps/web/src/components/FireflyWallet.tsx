@@ -8,7 +8,8 @@ import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { NetworkType, PageRoute, STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import {

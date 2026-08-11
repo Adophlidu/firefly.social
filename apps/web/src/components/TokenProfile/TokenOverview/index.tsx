@@ -4,7 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { getChainInfo } from '@dimensiondev/web3/chains';
 import { formatAddress, formatTokenAddressSui, isValidAddress, isValidTokenAddressSui } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';

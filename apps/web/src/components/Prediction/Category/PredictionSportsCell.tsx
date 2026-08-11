@@ -7,7 +7,7 @@ import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/Cli
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type MouseEvent, type ReactNode, type SVGProps } from 'react';

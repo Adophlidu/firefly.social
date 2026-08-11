@@ -1,6 +1,6 @@
 import { WARPCAST_ROOT_URL_V2 } from '@dimensiondev/constants/static';
 import { SessionType } from '@dimensiondev/enums';
-import { NotAllowedError } from '@dimensiondev/utils';
+import { NotAllowedError } from '@dimensiondev/utils/error';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

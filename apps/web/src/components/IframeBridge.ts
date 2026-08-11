@@ -8,7 +8,8 @@ import {
     type IframeBridgeRequestArguments,
     type IframeBridgeResponseResult,
 } from '@dimensiondev/iframe-bridge';
-import { NotImplementedError, safeUnreachable } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo, useEffect } from 'react';
 import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';

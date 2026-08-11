@@ -1,5 +1,6 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { delay, parseUrl } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { Trans } from '@lingui/react/macro';
 import { useCallback } from 'react';
 import { useAsyncFn } from 'react-use';

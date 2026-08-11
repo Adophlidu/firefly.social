@@ -4,7 +4,7 @@ import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';

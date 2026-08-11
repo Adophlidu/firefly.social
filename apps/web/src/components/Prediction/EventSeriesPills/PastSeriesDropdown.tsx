@@ -2,7 +2,7 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import ArrowLineDown from '@dimensiondev/assets/arrow-line-down.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';

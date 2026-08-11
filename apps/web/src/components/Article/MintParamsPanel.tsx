@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { chains } from '@dimensiondev/web3/chains';
 import { isZero, leftShift, multipliedBy, plus } from '@dimensiondev/web3/numbers';
 import { EthChainResolver } from '@dimensiondev/web3/resolvers';

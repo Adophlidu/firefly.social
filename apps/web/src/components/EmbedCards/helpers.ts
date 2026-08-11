@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { compact, groupBy, uniqBy } from 'lodash-es';
 
 import {

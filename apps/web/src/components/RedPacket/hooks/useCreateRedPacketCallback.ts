@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { useContext } from 'react';
 
 import { useEthereumCreateRedPacketCallback } from '#/components/RedPacket/hooks/useEthereumCreateRedPacketCallback.js';

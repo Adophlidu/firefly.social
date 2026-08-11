@@ -1,4 +1,4 @@
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MediaAudioType, MediaImageType, MediaVideoType } from '@lens-protocol/client';
 
 export function formatLensMediaAudioMimeType(type: MediaAudioType) {

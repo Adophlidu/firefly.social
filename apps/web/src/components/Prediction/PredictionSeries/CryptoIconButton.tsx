@@ -6,7 +6,8 @@ import HypeIcon from '@dimensiondev/assets/tokens/hype.svg';
 import SolIcon from '@dimensiondev/assets/tokens/sol.svg';
 import XrpIcon from '@dimensiondev/assets/tokens/xrp.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames, unreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import type { HTMLProps } from 'react';
 
 import { PredictionCrypto } from '#/constants/bets.js';

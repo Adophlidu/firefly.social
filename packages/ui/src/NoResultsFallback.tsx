@@ -1,5 +1,5 @@
 import GhostHoleIcon from '@dimensiondev/assets/ghost.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps, ReactNode } from 'react';
 
 export interface NoResultsFallbackProps extends Omit<HTMLProps<HTMLDivElement>, 'size'> {

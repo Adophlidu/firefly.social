@@ -1,6 +1,6 @@
 import { MuteType, Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { ReactNode } from 'react';

@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 function memoizePromise<T extends (...args: unknown[]) => Promise<unknown>>(
     func: T,

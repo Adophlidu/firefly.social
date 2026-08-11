@@ -1,4 +1,4 @@
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 // https://docs.coingecko.com/reference/networks-list
 export const COINGECKO_CHAIN_ID_BY_SLUG: Record<string, number> = {

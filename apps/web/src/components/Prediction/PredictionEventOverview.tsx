@@ -3,7 +3,7 @@
 import TimeIcon from '@dimensiondev/assets/time.svg';
 import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { use } from 'react';
 

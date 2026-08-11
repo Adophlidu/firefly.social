@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import { uploadProfileAvatar as uploadTwitterProfileAvatar } from '#/providers/twitter/uploadProfileAvatar.js';
 import { uploadToS3 } from '#/services/uploadToS3.js';

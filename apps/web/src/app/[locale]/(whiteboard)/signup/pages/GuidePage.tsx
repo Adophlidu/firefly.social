@@ -4,7 +4,7 @@ import AppleIcon from '@dimensiondev/assets/apple-small.svg';
 import GoogleStoreIcon from '@dimensiondev/assets/google-store.svg';
 import { SignupStep } from '@dimensiondev/enums';
 import { useThrottledCallback } from '@dimensiondev/hooks';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 

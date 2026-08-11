@@ -1,7 +1,7 @@
 'use client';
 
 import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';

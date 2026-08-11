@@ -1,7 +1,7 @@
 'use client';
 
 import LineArrowUpSVG from '@dimensiondev/assets/line-arrow-up.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { uniq } from 'lodash-es';
 import type { HTMLProps } from 'react';

@@ -1,5 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { classNames, createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
 

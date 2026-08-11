@@ -1,7 +1,7 @@
 'use client';
 
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 

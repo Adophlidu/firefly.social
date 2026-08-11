@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { ogWorker } from '@dimensiondev/workers-client';
 import { uniq } from 'lodash-es';
 

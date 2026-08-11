@@ -2,7 +2,8 @@ import type { BlobRef } from '@atproto/api';
 import { BSKY_VIDEO_ENDPOINT } from '@dimensiondev/constants/static';
 import type { FileMimeType } from '@dimensiondev/enums';
 import { SessionType } from '@dimensiondev/enums';
-import { delay, parseUrl } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

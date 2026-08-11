@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo } from 'react';
 
 import { SearchTokenPanelEVM } from '#/components/Search/SearchTokenPanelEVM.js';

@@ -1,6 +1,6 @@
 import ChartIcon from '@dimensiondev/assets/chart.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, use } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';

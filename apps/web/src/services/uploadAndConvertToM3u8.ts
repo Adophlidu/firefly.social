@@ -1,5 +1,8 @@
 import { S3ConvertStatus } from '@dimensiondev/enums';
-import { delay, parseUrl, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';

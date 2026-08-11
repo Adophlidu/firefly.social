@@ -1,4 +1,4 @@
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import {

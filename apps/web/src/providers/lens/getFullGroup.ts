@@ -1,4 +1,4 @@
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import {
     type Account,
     AccountFragment,

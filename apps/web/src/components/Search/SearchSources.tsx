@@ -6,7 +6,7 @@ import {
     SORTED_SOCIAL_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { SearchType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useMemo } from 'react';
 
 import { SourceNav } from '#/components/SourceNav/SourceNav.js';

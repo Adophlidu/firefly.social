@@ -1,6 +1,7 @@
 import { FIREFLY_NITTER_URL } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
-import { bom, NotFoundError } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import urlcat from 'urlcat';
 
 import { AccountSuspendedError, NitterError } from '#/constants/error.js';

@@ -5,7 +5,7 @@ Converts a six-digit hexadecimal colour string into a CSS `rgba()` colour string
 ## Usage
 
 ```typescript
-import { hexToRGBA } from '@dimensiondev/utils';
+import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 
 hexToRGBA('#ff6600'); // 'rgba(255, 102, 0, 1)'
 hexToRGBA('#ff6600', 0.5); // 'rgba(255, 102, 0, 0.5)'

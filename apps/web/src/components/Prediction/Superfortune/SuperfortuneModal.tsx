@@ -8,7 +8,7 @@ import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Popover } from '@dimensiondev/ui/Popover';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
 

@@ -1,5 +1,6 @@
 import { SessionType } from '@dimensiondev/enums';
-import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import type { BskySession } from '#/providers/bsky/Session.js';
 import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';

@@ -3,7 +3,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Empty } from '@dimensiondev/ui/Empty';
-import { createIndicator } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 

@@ -6,7 +6,7 @@ import '#/styles/matters.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { useCallback } from 'react';

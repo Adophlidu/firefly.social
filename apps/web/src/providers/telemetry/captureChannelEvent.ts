@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';

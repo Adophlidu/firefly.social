@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 

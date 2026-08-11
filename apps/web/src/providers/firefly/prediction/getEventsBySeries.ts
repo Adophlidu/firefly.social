@@ -1,5 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { NotImplementedError, unreachable } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

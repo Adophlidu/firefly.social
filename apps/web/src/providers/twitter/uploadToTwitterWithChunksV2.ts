@@ -1,5 +1,7 @@
 import { type FileMimeType, UploadMediaStatus } from '@dimensiondev/enums';
-import { delay, safeUnreachable, TimeoutError, UnreachableError } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { TimeoutError, UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { UploadMediaV1Params } from 'twitter-api-v2';
 import urlcat from 'urlcat';
 

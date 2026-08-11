@@ -1,5 +1,5 @@
 import { HomeTab, PageRoute, Source } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { resolveSourceInUrl } from '#/helpers/resolveSourceInUrl.js';

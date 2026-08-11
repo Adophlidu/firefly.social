@@ -1,4 +1,5 @@
-import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { getAccount } from 'wagmi/actions';
 

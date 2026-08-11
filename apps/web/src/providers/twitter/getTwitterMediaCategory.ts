@@ -1,5 +1,5 @@
 import { FileMimeType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { UploadMediaV1Params } from 'twitter-api-v2';
 
 export function getTwitterMediaCategory(

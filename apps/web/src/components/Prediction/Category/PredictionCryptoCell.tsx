@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 import { useAsyncFn } from 'react-use';

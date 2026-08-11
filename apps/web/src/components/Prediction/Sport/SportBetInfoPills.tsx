@@ -1,6 +1,6 @@
 'use client';
 
-import { hexToRGBA } from '@dimensiondev/utils';
+import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';

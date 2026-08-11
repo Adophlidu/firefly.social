@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { has, throttle } from 'lodash-es';
 import { useCallback, useEffect, useRef } from 'react';
 

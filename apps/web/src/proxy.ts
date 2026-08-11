@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
 import { hasLocalePrefix } from '#/helpers/stripLocalePathname.js';

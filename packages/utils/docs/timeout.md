@@ -5,7 +5,7 @@ Races a promise against a timer. If the promise does not settle within the given
 ## Usage
 
 ```typescript
-import { timeout } from '@dimensiondev/utils';
+import { timeout } from '@dimensiondev/utils/timeout';
 
 const data = await timeout(fetch('/api/data'), 5000);
 ```

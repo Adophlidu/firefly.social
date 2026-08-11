@@ -1,7 +1,7 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';

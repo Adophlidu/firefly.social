@@ -1,7 +1,7 @@
 import MinusIcon from '@dimensiondev/assets/snapshot/minus.svg';
 import PlusIcon from '@dimensiondev/assets/snapshot/plus.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 export interface SnapshotQuadraticChoiceProps {

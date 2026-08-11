@@ -3,7 +3,7 @@
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { DialogTitle } from '@headlessui/react';
 import { memo, type ReactNode } from 'react';
 

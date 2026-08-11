@@ -4,7 +4,7 @@ import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { EngagementType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo, Suspense, use } from 'react';
 
 import { LikeList } from '#/components/Engagement/LikeList.js';

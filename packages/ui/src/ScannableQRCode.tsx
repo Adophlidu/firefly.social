@@ -1,5 +1,5 @@
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import QRCode from 'react-qr-code';
 
 export interface ScannableQRCodeProps {

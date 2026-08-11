@@ -3,7 +3,7 @@
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { useMemo } from 'react';
 

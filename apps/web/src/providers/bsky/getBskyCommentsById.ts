@@ -1,7 +1,7 @@
 import { moderatePost } from '@atproto/api';
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { runInSafeAsync } from '@dimensiondev/utils';
-import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
 import { PostAtUri } from '#/providers/bsky/AtUri.js';

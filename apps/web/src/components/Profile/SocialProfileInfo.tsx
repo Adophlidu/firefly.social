@@ -3,7 +3,7 @@
 import { ENABLED_FOLLOWING_LIST_SOURCES } from '@dimensiondev/constants/computed';
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Plural, Trans } from '@lingui/react/macro';
 
 import { Avatar } from '#/components/Avatar.js';

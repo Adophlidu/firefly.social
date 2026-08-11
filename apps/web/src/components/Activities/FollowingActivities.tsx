@@ -2,7 +2,7 @@
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 
 import { getFollowingActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';

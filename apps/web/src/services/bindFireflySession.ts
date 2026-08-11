@@ -1,6 +1,7 @@
 import { NOT_DEPEND_SECRET } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { NotAllowedError, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { NotAllowedError, UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { FireflyAlreadyBoundError, FireflyBindTimeoutError } from '#/constants/error.js';

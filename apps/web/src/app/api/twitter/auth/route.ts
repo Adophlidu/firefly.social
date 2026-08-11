@@ -1,5 +1,6 @@
 import { envs } from '@dimensiondev/envs/web';
-import { compose, UnauthorizedError } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { UnauthorizedError } from '@dimensiondev/utils/error';
 
 import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

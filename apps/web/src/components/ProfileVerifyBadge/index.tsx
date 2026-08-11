@@ -4,7 +4,8 @@ import PolymarketSquare from '@dimensiondev/assets/polymarket-square.svg';
 import PolymarketSquareWhite from '@dimensiondev/assets/polymarket-square-white.svg';
 import VerifyIcon from '@dimensiondev/assets/verify.svg';
 import { Source } from '@dimensiondev/enums';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { type HTMLProps, useState } from 'react';
 
 import { Image } from '#/components/Image.js';

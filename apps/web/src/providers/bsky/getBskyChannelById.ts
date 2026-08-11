@@ -1,5 +1,5 @@
 import { SessionType } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isServer } from '@tanstack/react-query';
 
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

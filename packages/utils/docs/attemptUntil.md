@@ -7,7 +7,7 @@ Also exports [`createPredicate`](#createpredicate) for building membership predi
 ## Usage
 
 ```typescript
-import { attemptUntil } from '@dimensiondev/utils';
+import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
 
 const result = await attemptUntil(
     [
@@ -73,7 +73,7 @@ Creates a membership predicate that checks whether a candidate is in a given lis
 ### Usage
 
 ```typescript
-import { createPredicate } from '@dimensiondev/utils';
+import { createPredicate } from '@dimensiondev/utils/attemptUntil';
 
 const isSupported = createPredicate([
     'twitter',

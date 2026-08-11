@@ -2,7 +2,9 @@ import { NEXT_AUTH_SOURCES, SORTED_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES } 
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { NotAllowedError, runInSafe, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { NotAllowedError } from '@dimensiondev/utils/error';
+import { runInSafe, runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { compact, first } from 'lodash-es';
 import { signOut } from 'next-auth/react';

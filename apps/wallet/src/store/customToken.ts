@@ -1,5 +1,5 @@
 import { CustomTokenType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { produce } from 'immer';
 import { atom } from 'jotai';
 import { atomWithStorage, unwrap } from 'jotai/utils';

@@ -2,7 +2,7 @@
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { ListInPage } from '#/components/ListInPage.js';

@@ -6,7 +6,7 @@ import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useHover } from 'usehooks-ts';

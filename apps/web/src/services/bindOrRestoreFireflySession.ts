@@ -1,5 +1,5 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { AbortError, AuthenticationError } from '@dimensiondev/utils';
+import { AbortError, AuthenticationError } from '@dimensiondev/utils/error';
 
 import { FarcasterPatchSignerError, FireflyAlreadyBoundError, FireflyBindTimeoutError } from '#/constants/error.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

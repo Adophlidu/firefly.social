@@ -250,7 +250,7 @@ Cross-validated findings (primary + cross-review agree, or primary + PR comment 
 - Missing cleanup in `useEffect`
 - Missing `.js` extension on `#/` imports
 - Direct `next/image` / `next/link` / `next/navigation` imports → ESM shims
-- `clsx` / `cx` / template-literal class names → `classNames` from `@dimensiondev/utils`
+- `clsx` / `cx` / template-literal class names → `classNames` from `@dimensiondev/utils/classNames`
 - Hardcoded user-visible strings without Lingui wrapping
 - Missing `memo()` on non-trivial components
 - `'use client'` not on the first line of a client component

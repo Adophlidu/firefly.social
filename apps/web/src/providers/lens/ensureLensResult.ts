@@ -1,4 +1,4 @@
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import type { ResultAsync } from '@lens-protocol/client';
 
 export async function ensureLensResult<T, E>(asyncResult: ResultAsync<T, E>) {

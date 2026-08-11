@@ -1,4 +1,6 @@
-import { bom, defer, timeout } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { defer } from '@dimensiondev/utils/defer';
+import { timeout } from '@dimensiondev/utils/timeout';
 
 /**
  * Check if a window is fully loaded by waiting for the load event

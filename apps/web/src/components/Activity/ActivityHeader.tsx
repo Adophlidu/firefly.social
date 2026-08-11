@@ -1,6 +1,6 @@
 import CalendarIcon from '@dimensiondev/assets/activity-calendar.svg';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 import { Image } from '#/components/Image.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';

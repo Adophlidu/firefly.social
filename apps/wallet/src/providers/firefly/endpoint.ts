@@ -1,5 +1,5 @@
 import { Locale, type PredictionPlatform, type SocialSource } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 import type { Address, Hex } from 'viem';
 

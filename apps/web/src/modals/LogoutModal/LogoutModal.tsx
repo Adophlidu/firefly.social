@@ -2,7 +2,8 @@
 
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
-import { classNames, delay } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 

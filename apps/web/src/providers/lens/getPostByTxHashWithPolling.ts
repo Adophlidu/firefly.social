@@ -1,4 +1,5 @@
-import { InvalidResultError, retry } from '@dimensiondev/utils';
+import { InvalidResultError } from '@dimensiondev/utils/error';
+import { retry } from '@dimensiondev/utils/retry';
 import { fetchPost } from '@lens-protocol/client/actions';
 
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';

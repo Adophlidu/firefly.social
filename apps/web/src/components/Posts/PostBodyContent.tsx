@@ -8,7 +8,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
 import { memo, useMemo, useState } from 'react';

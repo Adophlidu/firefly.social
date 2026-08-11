@@ -1,7 +1,8 @@
 'use client';
 
 import { ClubType, SearchType } from '@dimensiondev/enums';
-import { classNames, getEnumAsArray } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 

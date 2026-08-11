@@ -1,5 +1,5 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { SignInOptions } from '@farcaster/miniapp-host';
 import { type Address, checksumAddress, toHex } from 'viem';
 import { optimism } from 'viem/chains';

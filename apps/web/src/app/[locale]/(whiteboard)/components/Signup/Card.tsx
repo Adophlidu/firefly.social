@@ -1,5 +1,5 @@
 import CardBg from '@dimensiondev/assets/card-bg.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {}
 

@@ -3,7 +3,7 @@
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { Source } from '@dimensiondev/enums';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { MenuItem, type MenuProps } from '@headlessui/react';
 import { t } from '@lingui/core/macro';

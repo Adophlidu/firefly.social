@@ -5,7 +5,7 @@ Returns a `Promise` that resolves after the given number of milliseconds.
 ## Usage
 
 ```typescript
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 
 await delay(1000); // wait 1 second
 

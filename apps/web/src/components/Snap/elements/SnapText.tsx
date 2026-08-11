@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapTextProps } from '@dimensiondev/workers-snap';
 
 interface Props {

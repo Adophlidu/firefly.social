@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 export interface ActionButtonProps extends ClickableButtonProps {

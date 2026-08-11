@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import dayjs from 'dayjs';
 import { first, isUndefined } from 'lodash-es';
 import type { TooltipProps } from 'recharts';

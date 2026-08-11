@@ -7,7 +7,7 @@ import PredictionIcon from '@dimensiondev/assets/prediction.svg';
 import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
 import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { NotificationType } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import type { FunctionComponent, SVGAttributes } from 'react';
 
 export const resolveNotificationIcon = createLookupTableResolver<

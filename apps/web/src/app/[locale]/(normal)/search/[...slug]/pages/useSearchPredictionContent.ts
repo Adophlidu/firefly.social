@@ -1,6 +1,6 @@
 import type { Source } from '@dimensiondev/enums';
 import { PredictionPlatform, SearchType } from '@dimensiondev/enums';
-import { createIndicator, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlType.js';

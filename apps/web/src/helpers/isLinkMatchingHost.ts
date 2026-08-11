@@ -1,4 +1,5 @@
-import { bom, parseUrl } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 /**
  * Determines whether the provided link matches the specified host.

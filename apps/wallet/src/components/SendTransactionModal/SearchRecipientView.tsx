@@ -1,7 +1,7 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import type { ErrorPageProps } from '@dimensiondev/types';
-import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import {
     isValidAddressEthereum,
     isValidAddressSolana,

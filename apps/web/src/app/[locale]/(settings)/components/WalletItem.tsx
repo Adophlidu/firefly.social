@@ -8,7 +8,7 @@ import VerifiedLightIcon from '@dimensiondev/assets/wallet-circle-verified.light
 import { WalletSource } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddressEthereum, formatAddressSolana } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';

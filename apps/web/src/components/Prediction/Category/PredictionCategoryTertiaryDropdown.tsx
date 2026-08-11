@@ -2,7 +2,7 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo } from 'react';
 

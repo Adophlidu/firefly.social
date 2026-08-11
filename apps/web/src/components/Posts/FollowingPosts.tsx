@@ -5,7 +5,7 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { HomeTab, PostType, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';

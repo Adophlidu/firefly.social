@@ -1,5 +1,5 @@
 import { Locale } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { i18n as i18nCore, type Messages, setupI18n } from '@lingui/core';
 import { setI18n } from '@lingui/react/server';
 import dayjs from 'dayjs';

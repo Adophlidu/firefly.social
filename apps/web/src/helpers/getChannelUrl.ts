@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';

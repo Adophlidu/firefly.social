@@ -1,4 +1,4 @@
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { type Account, PageSize, PostReactionType } from '@lens-protocol/client';
 import { fetchPostReactions } from '@lens-protocol/client/actions';
 

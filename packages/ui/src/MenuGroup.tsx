@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { MenuItems, type MenuItemsProps } from '@headlessui/react';
 import type { MouseEvent } from 'react';
 

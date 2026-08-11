@@ -1,5 +1,5 @@
 import { SwapFromPage } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback } from 'react';
 

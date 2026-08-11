@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapItemGroupProps } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 

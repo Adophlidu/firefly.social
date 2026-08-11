@@ -1,6 +1,7 @@
 'use client';
 
-import { classNames, parseUrl } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { ImageProps as NextImageProps } from 'next/image.js';
 import { memo, useMemo } from 'react';
 

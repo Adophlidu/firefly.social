@@ -6,7 +6,7 @@ import ArrowLineDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo, useState } from 'react';

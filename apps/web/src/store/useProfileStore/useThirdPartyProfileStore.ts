@@ -1,7 +1,8 @@
 'use client';
 
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
-import { bom, ForbiddenError } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { ForbiddenError } from '@dimensiondev/utils/error';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 import { getSession, signOut } from 'next-auth/react';

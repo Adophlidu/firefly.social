@@ -2,7 +2,7 @@
 
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { useContext } from 'react';
 
 import { ProfileContext } from '#/components/Profile/ProfileContext.js';

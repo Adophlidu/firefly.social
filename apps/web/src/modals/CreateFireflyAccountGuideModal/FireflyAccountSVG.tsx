@@ -4,7 +4,7 @@ import FireflyAccountBg from '@dimensiondev/assets/firefly-account-bg.svg';
 import LensLogo from '@dimensiondev/assets/lens-logo.svg';
 import MessageLogo from '@dimensiondev/assets/message-logo.svg';
 import TwitterLogo from '@dimensiondev/assets/x-logo.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { motion } from 'framer-motion';
 
 interface FireflyAccountSVGProps extends React.HTMLAttributes<HTMLDivElement> {

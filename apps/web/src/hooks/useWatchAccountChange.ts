@@ -1,5 +1,6 @@
 import { PageRoute } from '@dimensiondev/enums';
-import { bom, delay } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { delay } from '@dimensiondev/utils/delay';
 import { t } from '@lingui/core/macro';
 import { useEffect, useRef } from 'react';
 

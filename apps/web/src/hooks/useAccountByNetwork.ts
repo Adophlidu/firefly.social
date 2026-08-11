@@ -1,7 +1,7 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
 import { isSameSolanaAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';

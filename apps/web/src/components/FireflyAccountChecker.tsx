@@ -1,7 +1,7 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { useEffect } from 'react';
 
 import { openCreateFireflyAccountGuideModal } from '#/controllers/openCreateFireflyAccountGuideModal.js';

@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
 import { EthChainResolver } from '@dimensiondev/web3/resolvers';
 import { mainnet } from 'viem/chains';

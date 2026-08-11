@@ -1,5 +1,5 @@
 import type { SiteCookies } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { getClientCookies } from '#/helpers/getCookies.js';
 

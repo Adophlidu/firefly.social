@@ -1,7 +1,7 @@
 'use client';
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Plural } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 

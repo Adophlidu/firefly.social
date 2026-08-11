@@ -1,6 +1,6 @@
 import type { ProfileCategory, ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';

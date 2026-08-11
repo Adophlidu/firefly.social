@@ -1,4 +1,4 @@
-import { runInSafe } from '@dimensiondev/utils';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { formatAddress, getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { useMemo } from 'react';
 

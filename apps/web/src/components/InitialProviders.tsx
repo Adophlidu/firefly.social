@@ -3,7 +3,8 @@
 import { SessionType } from '@dimensiondev/enums';
 import { clearChunkReloadGuard, initGlobalErrorHandlers } from '@dimensiondev/exception-tracker';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
-import { bom, classNames } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isServer } from '@tanstack/react-query';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 import { useEffectOnce } from 'react-use';

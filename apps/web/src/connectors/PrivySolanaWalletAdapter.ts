@@ -9,7 +9,7 @@ import {
     type SolanaRequestArgument,
     type SolanaResponse,
 } from '@dimensiondev/iframe-bridge';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import type { Provider as CoreProvider, RequestArguments } from '@reown/appkit';
 import type { TransactionOrVersionedTransaction } from '@reown/appkit-adapter-solana';
 import type { AnyTransaction, Provider } from '@reown/appkit-utils/solana';

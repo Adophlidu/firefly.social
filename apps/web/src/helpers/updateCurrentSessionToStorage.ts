@@ -1,6 +1,7 @@
 import type { ProfileSource } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { bom, parseJson } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { z } from 'zod';
 
 import { setSessionStateToStorage } from '#/helpers/createSessionStorage.js';

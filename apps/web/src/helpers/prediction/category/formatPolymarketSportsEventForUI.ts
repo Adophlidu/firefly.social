@@ -1,4 +1,5 @@
-import { parseJson, removeTrailingZeros } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import dayjs from 'dayjs';
 
 import { nFormatter } from '#/helpers/formatCommentCounts.js';

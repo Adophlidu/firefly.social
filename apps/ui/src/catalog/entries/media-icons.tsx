@@ -7,7 +7,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { HlsPlayerDemo } from '#/components/catalog/HlsPlayerDemo.js';

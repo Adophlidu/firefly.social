@@ -1,5 +1,5 @@
 import { ArticlePlatform, ArticlePlatformId, ExtraLikeType, Source, TxReactionType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import type { ReactNode } from 'react';

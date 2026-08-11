@@ -1,6 +1,7 @@
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createIndicator, type Pageable, type PageIndicator, runInSafeAsync } from '@dimensiondev/utils';
+import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import type { InfiniteData } from '@tanstack/react-query';
 import { cache } from 'react';
 

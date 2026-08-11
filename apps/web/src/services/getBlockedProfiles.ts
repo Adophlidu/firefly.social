@@ -6,7 +6,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 
 import { getBlockedRelations } from '#/providers/firefly/endpoint/getBlockedRelations.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';

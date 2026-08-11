@@ -1,5 +1,5 @@
 import ReorderIcon from '@dimensiondev/assets/reorder.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Reorder } from 'framer-motion';
 import { memo } from 'react';
 

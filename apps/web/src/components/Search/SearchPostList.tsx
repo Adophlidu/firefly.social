@@ -5,7 +5,7 @@ import { ScrollListKey, type SearchType, type SocialSource, Source } from '@dime
 import { REQUIRE_LOGIN_SOURCES_IN_SEARCH } from '@dimensiondev/envs/web';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
 import { Empty } from '@dimensiondev/ui/Empty';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { compact, isFunction, uniqBy } from 'lodash-es';
 import { memo, type ReactNode } from 'react';

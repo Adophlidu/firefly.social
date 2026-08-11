@@ -1,4 +1,5 @@
-import { Md5, unreachable } from '@dimensiondev/utils';
+import { Md5 } from '@dimensiondev/utils/md5';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useAsyncFn } from 'react-use';

@@ -1,7 +1,7 @@
 'use client';
 
 import { ChannelTabType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo } from 'react';
 
 import { ChannelFollowerList } from '#/components/Channel/ChannelFollowerList.js';

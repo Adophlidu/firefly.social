@@ -1,6 +1,6 @@
 import { Source } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { compact } from 'lodash-es';
 
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';

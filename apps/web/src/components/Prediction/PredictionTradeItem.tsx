@@ -3,7 +3,8 @@
 import BuyIcon from '@dimensiondev/assets/polymarket-bought.svg';
 import SellIcon from '@dimensiondev/assets/polymarket-sold.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { rightShift } from '@dimensiondev/web3/numbers';
 import { Plural, Trans } from '@lingui/react/macro';
 import { compact, first } from 'lodash-es';

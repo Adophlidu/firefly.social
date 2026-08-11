@@ -1,6 +1,7 @@
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import type { FireflySession } from '#/providers/firefly/Session.js';
 import type { ThirdPartySession } from '#/providers/third-party/Session.js';

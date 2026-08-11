@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

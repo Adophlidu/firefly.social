@@ -2,7 +2,8 @@
 
 import { type LoginFallbackSource, type ProfileSource, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames, createLookupTableResolver } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 

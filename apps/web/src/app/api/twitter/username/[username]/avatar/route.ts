@@ -1,5 +1,6 @@
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose, NotFoundError } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 

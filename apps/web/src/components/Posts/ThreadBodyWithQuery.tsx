@@ -1,7 +1,7 @@
 'use client';
 
 import type { SocialSource } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 

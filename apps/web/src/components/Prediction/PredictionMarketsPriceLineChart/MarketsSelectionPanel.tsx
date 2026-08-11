@@ -2,7 +2,8 @@
 
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames, hexToRGBA } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useMount } from 'react-use';

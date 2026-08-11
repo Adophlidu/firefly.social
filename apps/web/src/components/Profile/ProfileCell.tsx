@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';

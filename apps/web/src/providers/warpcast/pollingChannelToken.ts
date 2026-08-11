@@ -1,5 +1,6 @@
 import { FARCASTER_REPLY_URL } from '@dimensiondev/constants/static';
-import { InvalidResultError, retry } from '@dimensiondev/utils';
+import { InvalidResultError } from '@dimensiondev/utils/error';
+import { retry } from '@dimensiondev/utils/retry';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

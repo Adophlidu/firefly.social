@@ -1,4 +1,4 @@
-import { removeTrailingZeros } from '@dimensiondev/utils';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { dividedBy, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { BigNumber } from 'bignumber.js';
 import { useMemo } from 'react';

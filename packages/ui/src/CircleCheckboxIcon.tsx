@@ -1,6 +1,6 @@
 import RadioDisableNoIcon from '@dimensiondev/assets/radio.disable-no.svg';
 import RadioYesIcon from '@dimensiondev/assets/radio.yes.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SVGProps } from 'react';
 
 export interface CircleCheckboxIconProps extends SVGProps<SVGAElement> {

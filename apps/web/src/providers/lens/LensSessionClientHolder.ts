@@ -1,4 +1,4 @@
-import { AuthenticationError } from '@dimensiondev/utils';
+import { AuthenticationError } from '@dimensiondev/utils/error';
 import type { SessionClient } from '@lens-protocol/client';
 
 class LensSessionClientHolder {

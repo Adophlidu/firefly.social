@@ -195,7 +195,7 @@ For each failed check:
         - `no-relative-import-paths` — replace `../` with `#/`
         - layer-rule violations (custom rules `eslint-import-architecture-zones`, `eslint-package-layer-boundaries`) — see `/architecture`
         - direct `next/image` / `next/link` imports — switch to `#/esm/Image.js` etc.
-        - `clsx` / template-literal class names — switch to `classNames` from `@dimensiondev/utils`
+        - `clsx` / template-literal class names — switch to `classNames` from `@dimensiondev/utils/classNames`
     - **`test` failures**: Run `pnpm test` locally. Fix tests at their source, not by changing the expectations.
     - **`validate` failures** (conventional commits): Update the PR title to `type(scope): description` format via `gh pr edit <PR> --title "..."`.
     - **`publish` failures** (Jira key missing): Append `FW-XXX` to the PR title. If no Jira issue exists, ask the user before proceeding.

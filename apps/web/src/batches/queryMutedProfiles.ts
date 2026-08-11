@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { createBatcher } from '@dimensiondev/utils';
+import { createBatcher } from '@dimensiondev/utils/createBatcher';
 import { compact } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';

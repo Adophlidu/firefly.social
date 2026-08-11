@@ -1,5 +1,5 @@
 import { DefiUnitedTier, Source } from '@dimensiondev/enums';
-import { createBatcher } from '@dimensiondev/utils';
+import { createBatcher } from '@dimensiondev/utils/createBatcher';
 import { unifiBadgeLevelWorker } from '@dimensiondev/workers-client';
 
 import { queryClient } from '#/configs/queryClient.js';

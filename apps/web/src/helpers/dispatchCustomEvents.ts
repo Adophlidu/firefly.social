@@ -1,5 +1,5 @@
 import type { SocialSource } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import type {
     EVENT_FIREFLY_SESSION_EXPIRED,

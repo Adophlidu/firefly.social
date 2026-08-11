@@ -1,4 +1,4 @@
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 import { COINGECKO_CHAIN_ID_BY_SLUG } from '#/helpers/resolveCoinGeckoChainId.js';
 

@@ -1,5 +1,6 @@
 import { envs } from '@dimensiondev/envs/web';
-import { bom, delay } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { delay } from '@dimensiondev/utils/delay';
 import { once } from 'lodash-es';
 
 import { IS_IOS } from '#/constants/browser.js';

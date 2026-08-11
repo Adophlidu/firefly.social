@@ -9,7 +9,7 @@ Asserts at compile time that `value` is `never` (all cases handled), and throws 
 ### Usage
 
 ```typescript
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 
 type Shape = 'circle' | 'square' | 'triangle';
 
@@ -60,7 +60,7 @@ Like `unreachable`, but logs instead of throwing. Use when you want exhaustivene
 ### Usage
 
 ```typescript
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 function logEvent(event: AppEvent) {
     switch (event.type) {

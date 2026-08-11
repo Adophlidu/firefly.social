@@ -5,7 +5,7 @@ import MagnifierIcon from '@dimensiondev/assets/magnifier.svg';
 import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 

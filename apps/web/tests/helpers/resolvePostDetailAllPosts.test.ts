@@ -1,4 +1,4 @@
-import { createPageable } from '@dimensiondev/utils';
+import { createPageable } from '@dimensiondev/utils/pageable';
 import { describe, expect, it } from 'vitest';
 
 import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';

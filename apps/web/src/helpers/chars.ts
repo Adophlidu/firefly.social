@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { CharTag, SessionType, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import {

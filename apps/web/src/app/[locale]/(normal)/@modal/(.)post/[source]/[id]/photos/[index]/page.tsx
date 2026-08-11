@@ -5,7 +5,7 @@ import 'swiper/css';
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { use } from 'react';
 

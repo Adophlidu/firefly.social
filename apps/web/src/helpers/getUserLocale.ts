@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 /**
  * Get user's locale for metadata

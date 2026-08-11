@@ -1,5 +1,5 @@
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { ReactNode } from 'react';
 
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';

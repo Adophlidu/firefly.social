@@ -1,4 +1,4 @@
-import { removeTrailingZeros } from '@dimensiondev/utils';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { BigNumber } from 'bignumber.js';
 
 export function getPerpsDepositQuickAmount(

@@ -2,7 +2,7 @@
 
 import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Tab } from '@headlessui/react';
 import { IS_APPLE, IS_SAFARI } from '@lexical/utils';
 import { Trans } from '@lingui/react/macro';

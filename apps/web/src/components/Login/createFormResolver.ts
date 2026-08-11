@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { z } from 'zod';
 
 export const loginBskySchema = z.object({

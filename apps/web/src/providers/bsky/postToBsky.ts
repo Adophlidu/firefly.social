@@ -1,5 +1,5 @@
 import { AttachmentType, FileMimeType, FireflyPlatform, PostType, Source } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { BSKY_IMAGE_LIMITATION, BSKY_SHORT_POST_LIMIT, MAX_IMAGE_SIZE_PER_POST } from '#/constants/limitation.js';
 import { readChars } from '#/helpers/chars.js';

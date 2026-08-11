@@ -10,7 +10,7 @@ import FireflyIcon from '@dimensiondev/assets/logo.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { type ProfileSource, Source } from '@dimensiondev/enums';
 import { useSizeStyle } from '@dimensiondev/hooks';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { SVGProps } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

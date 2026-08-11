@@ -2,7 +2,7 @@
 
 import { useDetectOverflow } from '@dimensiondev/hooks';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Select, Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useEffect, useState } from 'react';
 

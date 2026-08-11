@@ -5,7 +5,7 @@ Parses a URL string into a `URL` object, optionally prepending `https://` when t
 ## Usage
 
 ```typescript
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 parseUrl('https://example.com/path?q=1'); // URL { href: 'https://example.com/path?q=1' }
 parseUrl('example.com'); // URL { href: 'https://example.com/' }  (auto-fixed)

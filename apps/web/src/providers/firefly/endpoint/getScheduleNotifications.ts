@@ -1,5 +1,5 @@
 import { NotificationType, Source } from '@dimensiondev/enums';
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { compact, first } from 'lodash-es';
 import urlcat from 'urlcat';
 

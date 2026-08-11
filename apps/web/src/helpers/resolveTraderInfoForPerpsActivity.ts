@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { runInSafe } from '@dimensiondev/utils';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 

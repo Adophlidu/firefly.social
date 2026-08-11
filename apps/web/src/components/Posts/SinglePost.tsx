@@ -3,7 +3,7 @@
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';

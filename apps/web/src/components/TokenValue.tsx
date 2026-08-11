@@ -1,5 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { EthereumSchemaType } from '@dimensiondev/web3/enums';
 import type { FungibleToken } from '@dimensiondev/web3/types';
 import { BigNumber } from 'bignumber.js';

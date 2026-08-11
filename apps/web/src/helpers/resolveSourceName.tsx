@@ -1,5 +1,6 @@
 import { type ExploreSource, type NotificationSource, Source, TrendingType } from '@dimensiondev/enums';
-import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import type { JSX } from 'react';
 

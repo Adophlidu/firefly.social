@@ -1,5 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';

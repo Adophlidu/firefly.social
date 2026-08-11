@@ -6,7 +6,7 @@ import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, use, useCallback } from 'react';
 import urlcat from 'urlcat';

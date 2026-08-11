@@ -1,7 +1,7 @@
 import OpinionIcon from '@dimensiondev/assets/opinion.svg';
 import PolymarketIcon from '@dimensiondev/assets/polymarket.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 interface PredictionPlatformIconProps {
     platform: PredictionPlatform;

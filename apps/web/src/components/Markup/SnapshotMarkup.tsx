@@ -1,6 +1,6 @@
 import { SNAPSHOT_IPFS_GATEWAY_URL } from '@dimensiondev/constants/static';
 import { Code } from '@dimensiondev/ui/Code';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ComponentType, memo } from 'react';
 import ReactMarkdown, { type Options } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';

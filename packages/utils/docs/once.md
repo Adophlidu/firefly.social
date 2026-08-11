@@ -5,7 +5,7 @@ Wraps an async function so that it cannot be called concurrently. Throws an erro
 ## Usage
 
 ```typescript
-import { once } from '@dimensiondev/utils';
+import { once } from '@dimensiondev/utils/once';
 
 const submitForm = once(async (data: FormData) => {
     return await api.post('/submit', data);

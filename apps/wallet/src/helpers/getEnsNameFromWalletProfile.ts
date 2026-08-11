@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { first } from 'lodash-es';
 
 import type { WalletProfile } from '#/providers/types/Firefly.js';

@@ -1,4 +1,4 @@
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ensureHexPrefix } from '@dimensiondev/web3/utils';
 import bs58 from 'bs58';
 import { toBytes } from 'viem';

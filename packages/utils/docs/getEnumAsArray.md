@@ -5,7 +5,7 @@ Converts a TypeScript enum (or any plain enum-like object) into an array of `{ k
 ## Usage
 
 ```typescript
-import { getEnumAsArray } from '@dimensiondev/utils';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 
 enum Status {
     Active = 'active',

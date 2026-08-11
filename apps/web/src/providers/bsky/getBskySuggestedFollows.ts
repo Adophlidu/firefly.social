@@ -1,4 +1,4 @@
-import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 
 import { getBskySuggestedUsers } from '#/providers/bsky/getBskySuggestedUsers.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';

@@ -1,4 +1,5 @@
-import { bom, timeout } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { timeout } from '@dimensiondev/utils/timeout';
 import { uniqueId } from 'lodash-es';
 
 import { getTargetWindow } from '#/getTargetWindow.js';

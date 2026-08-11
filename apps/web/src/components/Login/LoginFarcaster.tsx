@@ -6,14 +6,9 @@ import { envs } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
-import {
-    AbortError,
-    classNames,
-    ForbiddenError,
-    NotAllowedError,
-    safeUnreachable,
-    TimeoutError,
-} from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { AbortError, ForbiddenError, NotAllowedError, TimeoutError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { ConnectorNotConnectedError } from '@wagmi/core';

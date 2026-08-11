@@ -1,5 +1,5 @@
 import { Locale } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 export function resolvePolymarketLocale(locale?: Locale) {
     if (!locale) return;

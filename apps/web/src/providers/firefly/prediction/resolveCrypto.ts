@@ -1,4 +1,5 @@
-import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
 
 import { PredictionCrypto } from '#/constants/bets.js';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps, PropsWithChildren } from 'react';
 
 export interface SourceTabsBarProps extends PropsWithChildren<HTMLProps<HTMLDivElement>> {

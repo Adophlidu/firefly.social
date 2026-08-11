@@ -1,4 +1,5 @@
-import { InvalidResultError, retry } from '@dimensiondev/utils';
+import { InvalidResultError } from '@dimensiondev/utils/error';
+import { retry } from '@dimensiondev/utils/retry';
 
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 import { Link } from '#/esm/Link.js';

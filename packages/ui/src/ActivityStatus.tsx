@@ -1,5 +1,5 @@
 import { ActivityStatus } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 
 export function ActivityStatusTag({ status }: { status: ActivityStatus }) {

@@ -1,4 +1,4 @@
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';

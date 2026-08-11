@@ -1,5 +1,5 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { muteAccount } from '@lens-protocol/client/actions';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';

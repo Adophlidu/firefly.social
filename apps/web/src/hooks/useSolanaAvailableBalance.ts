@@ -1,5 +1,5 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isGreaterThan } from '@dimensiondev/web3/numbers';
 import { SolanaChainResolver } from '@dimensiondev/web3/resolvers';
 import { isZeroAddressSolana } from '@dimensiondev/web3/utils';

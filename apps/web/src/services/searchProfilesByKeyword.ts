@@ -1,6 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
-import { createIndicator, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
 import { composeSearchProfiles, formatSearchProfile, sortSearchProfiles } from '#/helpers/formatSearchProfile.js';

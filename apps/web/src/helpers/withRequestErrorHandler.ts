@@ -1,7 +1,8 @@
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { reportExceptionServer } from '@dimensiondev/exception-tracker';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { NotFoundError, parseJson, UnauthorizedError } from '@dimensiondev/utils';
+import { NotFoundError, UnauthorizedError } from '@dimensiondev/utils/error';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
 import { ZodError } from 'zod';
 

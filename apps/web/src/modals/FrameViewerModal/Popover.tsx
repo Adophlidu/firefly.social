@@ -1,5 +1,5 @@
 import FireflyLogo from '@dimensiondev/assets/firefly.logo.svg';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, type ReactNode } from 'react';

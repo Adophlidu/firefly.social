@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { NotImplementedError, safeUnreachable } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import type { Account } from '#/providers/types/Account.js';

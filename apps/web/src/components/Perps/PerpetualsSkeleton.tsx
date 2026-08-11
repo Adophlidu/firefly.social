@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 

@@ -1,4 +1,4 @@
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 

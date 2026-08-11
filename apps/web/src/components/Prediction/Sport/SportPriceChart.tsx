@@ -6,7 +6,7 @@ import MarketChartIcon from '@dimensiondev/assets/market-chart.svg';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
 import { HlsPlayer } from '@dimensiondev/ui/HlsPlayer';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';

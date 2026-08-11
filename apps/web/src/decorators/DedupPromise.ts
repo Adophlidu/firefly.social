@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 // Like MemoizePromise, but evicts on settle: only concurrent in-flight calls
 // share a request; later calls re-fetch.

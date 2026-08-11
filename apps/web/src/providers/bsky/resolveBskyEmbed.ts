@@ -1,6 +1,6 @@
 import type { AppBskyEmbedExternal, AppBskyEmbedImages, AppBskyEmbedVideo, RichText } from '@atproto/api';
 import { AttachmentType, BskyEmbedType, FileMimeType } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 

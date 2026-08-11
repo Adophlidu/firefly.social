@@ -5,7 +5,7 @@ Drains an async iterable into an array, automatically filtering out any `Error` 
 ## Usage
 
 ```typescript
-import { asyncIteratorToArray } from '@dimensiondev/utils';
+import { asyncIteratorToArray } from '@dimensiondev/utils/asyncIteratorToArray';
 
 async function* fetchPages(): AsyncIterable<Page | Error> {
     yield await fetchPage(1);

@@ -1,4 +1,4 @@
-import { Md5 } from '@dimensiondev/utils';
+import { Md5 } from '@dimensiondev/utils/md5';
 
 import {
     LIMO_REGEXP,

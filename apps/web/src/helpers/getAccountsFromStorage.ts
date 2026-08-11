@@ -1,5 +1,6 @@
 import type { ProfileSource } from '@dimensiondev/enums';
-import { bom, parseJson } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { resolveProfileStorageKey } from '#/helpers/resolveProfileStorageKey.js';
 import { logger } from '#/libs/Logger.js';

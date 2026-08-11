@@ -5,7 +5,7 @@ Applies a list of transformation functions to an initial value from **right to l
 ## Usage
 
 ```typescript
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 
 const result = compose(
     (x: number) => x * 2, // applied third

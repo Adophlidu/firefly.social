@@ -3,7 +3,8 @@
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { AbortError, delay, ForbiddenError } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'next/navigation.js';

@@ -3,7 +3,7 @@ import TruthSocialIcon from '@dimensiondev/assets/truth-social.svg';
 import VerifyIcon from '@dimensiondev/assets/verify.svg';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 import { MoreAction } from '#/components/Actions/More.js';

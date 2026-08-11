@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';

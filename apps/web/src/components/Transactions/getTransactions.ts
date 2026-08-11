@@ -1,6 +1,6 @@
 import { Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
-import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { polygon } from 'viem/chains';
 
 import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';

@@ -1,14 +1,15 @@
 import type { AppBskyFeedDefs } from '@atproto/api';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NotificationType, PostType, Source } from '@dimensiondev/enums';
-import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import {
     createIndicator,
     createNextIndicator,
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { compact, uniq } from 'lodash-es';
 

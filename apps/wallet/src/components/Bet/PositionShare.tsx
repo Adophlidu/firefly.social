@@ -5,7 +5,7 @@ import SendIcon from '@dimensiondev/assets/send.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useMutation, useQuery } from '@tanstack/react-query';

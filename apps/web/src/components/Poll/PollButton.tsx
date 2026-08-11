@@ -4,7 +4,7 @@ import PollIcon from '@dimensiondev/assets/poll.svg';
 import { SORTED_POLL_SOURCES } from '@dimensiondev/constants/computed';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

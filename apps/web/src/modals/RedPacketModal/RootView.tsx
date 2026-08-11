@@ -1,6 +1,6 @@
 import HistoryIcon from '@dimensiondev/assets/history.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useLocation, useRouter, useRouterState } from '@tanstack/react-router';
 

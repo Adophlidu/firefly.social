@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapBadgeProps } from '@dimensiondev/workers-snap';
 
 import { SnapIcon } from '#/components/Snap/elements/SnapIcon.js';

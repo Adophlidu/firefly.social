@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 /**
  * Encoding helpers that mirror the Firefly app's session serialization so this

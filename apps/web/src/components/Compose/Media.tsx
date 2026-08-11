@@ -10,7 +10,7 @@ import {
 } from '@dimensiondev/constants/computed';
 import { FileMimeType, MediaSource } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';

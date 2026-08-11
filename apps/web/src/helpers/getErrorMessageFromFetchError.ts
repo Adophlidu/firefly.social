@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { t } from '@lingui/core/macro';
 
 import type { FetchError } from '#/constants/error.js';

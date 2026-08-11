@@ -1,7 +1,7 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { formatAddress, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapAction, SnapButtonProps } from '@dimensiondev/workers-snap';
 
 import { SnapIcon } from '#/components/Snap/elements/SnapIcon.js';

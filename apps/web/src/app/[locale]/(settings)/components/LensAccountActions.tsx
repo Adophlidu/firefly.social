@@ -4,7 +4,7 @@ import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

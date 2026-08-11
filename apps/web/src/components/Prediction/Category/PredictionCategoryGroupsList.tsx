@@ -5,7 +5,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type CSSProperties, memo } from 'react';

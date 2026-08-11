@@ -1,6 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { MIN_POST_SIZE_PER_THREAD } from '@dimensiondev/constants/static';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 
 import type { Post } from '#/providers/types/SocialMedia.js';
 

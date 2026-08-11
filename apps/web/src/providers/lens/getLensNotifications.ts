@@ -5,7 +5,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { fetchNotifications } from '@lens-protocol/client/actions';
 import { compact, first, flatMap } from 'lodash-es';
 

@@ -1,5 +1,5 @@
 import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

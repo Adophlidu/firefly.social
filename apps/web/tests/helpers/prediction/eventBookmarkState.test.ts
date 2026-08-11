@@ -1,5 +1,5 @@
 import { BookmarkType, FireflyPlatform } from '@dimensiondev/enums';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { isEventBookmarkAwareQueryKey } from '#/helpers/prediction/isEventBookmarkAwareQueryKey.js';

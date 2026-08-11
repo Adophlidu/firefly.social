@@ -2,7 +2,7 @@
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import { useMemo } from 'react';
 

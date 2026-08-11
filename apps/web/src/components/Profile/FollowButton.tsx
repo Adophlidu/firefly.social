@@ -7,7 +7,7 @@ import { Source } from '@dimensiondev/enums';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useState } from 'react';
 

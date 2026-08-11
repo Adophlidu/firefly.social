@@ -1,7 +1,7 @@
 'use client';
 
 import { Agent } from '@dimensiondev/enums';
-import { isValidEnumValue } from '@dimensiondev/utils';
+import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from 'react';
 
 import { usePathname } from '#/esm/navigation.js';

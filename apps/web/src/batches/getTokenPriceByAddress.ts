@@ -1,4 +1,4 @@
-import { createBatcher } from '@dimensiondev/utils';
+import { createBatcher } from '@dimensiondev/utils/createBatcher';
 
 import { getTokenPrices } from '#/providers/coingecko/getTokenPrices.js';
 

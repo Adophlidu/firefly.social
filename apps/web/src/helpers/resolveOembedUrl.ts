@@ -1,4 +1,4 @@
-import { isSameUrl } from '@dimensiondev/utils';
+import { isSameUrl } from '@dimensiondev/utils/isSameUrl';
 import { uniqWith } from 'lodash-es';
 
 import type { Post } from '#/providers/types/SocialMedia.js';

@@ -1,6 +1,7 @@
 'use client';
 
-import { classNames, parseUrl } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { type IframeHTMLAttributes, memo, useMemo } from 'react';
 
 const ALLOWED_EMBED_HOSTS = new Set([

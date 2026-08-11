@@ -3,7 +3,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { type PropsWithChildren, useState } from 'react';
 

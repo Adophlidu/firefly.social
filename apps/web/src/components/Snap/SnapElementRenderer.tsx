@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAction, SnapUI } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 

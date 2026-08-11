@@ -3,7 +3,7 @@
 import type { ProfileCategory } from '@dimensiondev/enums';
 import { FollowCategory } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 
 import { FollowersList } from '#/app/[locale]/(normal)/profile/pages/FollowersList.js';

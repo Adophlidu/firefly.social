@@ -1,5 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { first } from 'lodash-es';
 
 import { formatOpinionProfile, formatPolymarketProfile } from '#/helpers/formatPredictionProfile.js';

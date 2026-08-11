@@ -3,7 +3,7 @@
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';

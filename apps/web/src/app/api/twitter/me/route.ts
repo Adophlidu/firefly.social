@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { z } from 'zod';
 
 import {

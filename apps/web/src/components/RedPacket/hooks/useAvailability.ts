@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import { useEthereumAvailability } from '#/components/RedPacket/hooks/useEthereumAvailability.js';
 import { useSolanaAvailability } from '#/components/RedPacket/hooks/useSolanaAvailability.js';

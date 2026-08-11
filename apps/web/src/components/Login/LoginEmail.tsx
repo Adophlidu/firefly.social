@@ -5,7 +5,7 @@ import LockIcon from '@dimensiondev/assets/lock.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { AbortError, ForbiddenError } from '@dimensiondev/utils';
+import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useRef, useState } from 'react';

@@ -3,7 +3,7 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useState } from 'react';

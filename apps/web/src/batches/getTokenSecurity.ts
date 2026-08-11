@@ -1,5 +1,5 @@
 import { GO_PLUS_LABS_ROOT_URL } from '@dimensiondev/constants/static';
-import { createBatcher } from '@dimensiondev/utils';
+import { createBatcher } from '@dimensiondev/utils/createBatcher';
 import { isEmpty } from 'lodash-es';
 import urlcat from 'urlcat';
 

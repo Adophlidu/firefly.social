@@ -6,7 +6,7 @@ import SwitchIcon from '@dimensiondev/assets/switch.svg';
 import ToggleIcon from '@dimensiondev/assets/toggle.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 

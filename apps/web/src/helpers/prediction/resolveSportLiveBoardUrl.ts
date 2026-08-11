@@ -1,5 +1,5 @@
 import { Locale } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 const SPORT_LIVE_BOARD_HOST = 'https://worldcup-live.web3.bio';
 

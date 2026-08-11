@@ -1,6 +1,6 @@
 import EyeSlash from '@dimensiondev/assets/eye-slash.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 

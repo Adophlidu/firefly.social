@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 import { ToggleMutedProfileButton } from '#/components/Actions/ToggleMutedProfileButton.js';

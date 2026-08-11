@@ -9,7 +9,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddress, isZeroAddress } from '@dimensiondev/web3/utils';

@@ -3,7 +3,8 @@
 import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import { SignupStep, Source } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames, runInSafeAsync } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';

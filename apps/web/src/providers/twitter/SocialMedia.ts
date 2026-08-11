@@ -1,4 +1,4 @@
-import { NotImplementedError } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 
 import { nitterSocialMediaProvider } from '#/providers/nitter/NitterSocialMedia.js';
 import { type OfficialSocialMedia, officialSocialMediaProvider } from '#/providers/twitter/OfficialSocialMedia.js';

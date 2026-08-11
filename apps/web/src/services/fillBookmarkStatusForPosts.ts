@@ -1,5 +1,5 @@
 import type { SocialSource } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { compact, uniq } from 'lodash-es';
 
 import { resolveFireflyPlatformFromSocialSource } from '#/helpers/resolveFireflyPlatform.js';

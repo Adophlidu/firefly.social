@@ -2,7 +2,7 @@
 
 import { NotificationType, Source } from '@dimensiondev/enums';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Select, Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { first, uniqBy } from 'lodash-es';

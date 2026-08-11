@@ -1,5 +1,5 @@
 import { AttachmentType, FileMimeType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { first, last } from 'lodash-es';
 import type { MediaObjectV2, MediaVariantsV2 } from 'twitter-api-v2';
 

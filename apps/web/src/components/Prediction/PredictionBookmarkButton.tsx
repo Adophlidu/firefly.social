@@ -5,7 +5,7 @@ import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { FireflyPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 

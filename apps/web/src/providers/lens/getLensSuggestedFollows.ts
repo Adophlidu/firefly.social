@@ -6,7 +6,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { AccountsOrderBy, PageSize } from '@lens-protocol/client';
 import { fetchAccountRecommendations, fetchAccounts } from '@lens-protocol/client/actions';
 

@@ -2,7 +2,7 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, NetworkType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon, solana } from '@dimensiondev/web3/chains';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

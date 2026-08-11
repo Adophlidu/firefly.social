@@ -2,7 +2,7 @@
 
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import { IconButton } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Transition } from '@headlessui/react';
 import {
     createContext,

@@ -1,5 +1,5 @@
 import { BetsMarketResolveStatus, PredictionPlatform } from '@dimensiondev/enums';
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import {
     type PolymarketEventListData,

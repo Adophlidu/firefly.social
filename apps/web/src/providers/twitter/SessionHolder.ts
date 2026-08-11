@@ -1,5 +1,5 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 

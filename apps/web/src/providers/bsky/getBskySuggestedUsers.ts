@@ -1,7 +1,7 @@
 import type { AppBskyActorDefs } from '@atproto/api';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
-import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { queryClient } from '#/configs/queryClient.js';

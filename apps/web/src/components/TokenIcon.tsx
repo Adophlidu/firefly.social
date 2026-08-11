@@ -1,5 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 

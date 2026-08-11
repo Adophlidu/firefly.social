@@ -1,4 +1,4 @@
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { type ReactNode, useState } from 'react';
 import { createCallable } from 'react-call';
 

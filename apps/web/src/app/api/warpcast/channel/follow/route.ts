@@ -1,5 +1,5 @@
 import { WARPCAST_ROOT_URL } from '@dimensiondev/constants/static';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';

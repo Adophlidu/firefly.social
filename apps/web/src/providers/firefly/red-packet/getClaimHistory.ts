@@ -1,4 +1,4 @@
-import type { PageIndicator } from '@dimensiondev/utils';
+import type { PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

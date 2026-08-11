@@ -1,4 +1,4 @@
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { robinhood, solana } from '@dimensiondev/web3/chains';
 import { arbitrum, base, bsc, mainnet, optimism, polygon } from 'viem/chains';
 

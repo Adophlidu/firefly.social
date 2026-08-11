@@ -1,7 +1,7 @@
 import ButtonBg from '@dimensiondev/assets/button-bg.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { motion } from 'framer-motion';
 
 interface SquareButtonProps extends ClickableButtonProps {

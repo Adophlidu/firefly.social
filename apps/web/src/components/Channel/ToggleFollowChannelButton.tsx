@@ -3,7 +3,7 @@
 import { Source } from '@dimensiondev/enums';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';

@@ -4,7 +4,7 @@ import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

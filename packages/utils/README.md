@@ -8,6 +8,14 @@ npm install @dimensiondev/utils
 pnpm add @dimensiondev/utils
 ```
 
+Import members by filename (there is no package root barrel):
+
+```ts
+import { classNames } from '@dimensiondev/utils/classNames';
+import { delay } from '@dimensiondev/utils/delay';
+import { createPageable } from '@dimensiondev/utils/pageable';
+```
+
 ---
 
 ## Utilities
@@ -48,6 +56,7 @@ pnpm add @dimensiondev/utils
 - [`hexToRGBA`](./docs/hexToRGBA.md) &mdash; converts a hex colour string to `rgba()`.
 - [`parseJson`](./docs/parseJson.md) &mdash; safely parses a JSON string, returning `undefined` on failure.
 - [`parseUrl`](./docs/parseUrl.md) &mdash; parses a URL string with optional automatic protocol injection.
+- [`isTopLevelDomain`](./docs/isTopLevelDomain.md) &mdash; checks whether a URL hostname ends in a known public TLD.
 - [`isMilliseconds` / `isUnix`](./docs/ts.md) &mdash; detects the format of a numeric timestamp string.
 
 ---

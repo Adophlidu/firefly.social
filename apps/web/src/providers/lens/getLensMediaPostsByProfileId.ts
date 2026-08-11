@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { MainContentFocus, PageSize, PostType } from '@lens-protocol/client';
 import { fetchPosts } from '@lens-protocol/client/actions';
 

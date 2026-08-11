@@ -1,5 +1,5 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { cookies, headers } from 'next/headers.js';
 
 import { resolveLanguageLocale, resolveLocale } from '#/helpers/resolveLocale.js';

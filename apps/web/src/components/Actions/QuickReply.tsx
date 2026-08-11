@@ -4,7 +4,7 @@ import SendIcon from '@dimensiondev/assets/send.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

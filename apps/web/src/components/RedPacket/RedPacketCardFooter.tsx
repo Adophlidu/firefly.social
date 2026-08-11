@@ -6,7 +6,7 @@ import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { NetworkType } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';

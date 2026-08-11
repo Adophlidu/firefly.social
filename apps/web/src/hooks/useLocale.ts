@@ -1,5 +1,6 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
-import { bom, isValidEnumValue } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import { useLingui } from '@lingui/react';
 
 import { resolveLanguageLocale, resolveLocale } from '#/helpers/resolveLocale.js';

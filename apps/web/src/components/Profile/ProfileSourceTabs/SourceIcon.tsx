@@ -4,7 +4,8 @@ import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import WalletIcon from '@dimensiondev/assets/wallet-bold.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { classNames, resolveValue } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { resolveValue } from '@dimensiondev/utils/resolveValue';
 import type { HTMLProps } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

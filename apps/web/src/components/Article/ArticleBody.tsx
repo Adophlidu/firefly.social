@@ -5,7 +5,7 @@ import '#/styles/paragraph.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 import { ArticleActions } from '#/components/Article/ArticleActions.js';
 import { ArticleAuthor } from '#/components/Article/ArticleAuthor.js';

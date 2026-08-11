@@ -1,4 +1,5 @@
-import { compose, parseJson } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import { z } from 'zod';

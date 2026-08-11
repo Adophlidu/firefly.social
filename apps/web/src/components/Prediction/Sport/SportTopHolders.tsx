@@ -3,7 +3,8 @@
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { anySignal, classNames } from '@dimensiondev/utils';
+import { anySignal } from '@dimensiondev/utils/anySignal';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

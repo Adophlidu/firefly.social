@@ -1,5 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
-import { runInSafeAsync, UnauthorizedError } from '@dimensiondev/utils';
+import { UnauthorizedError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';
 
 import type { PostThreadQueryData } from '#/app/[locale]/(normal)/post/[source]/[id]/(detail)/query.js';

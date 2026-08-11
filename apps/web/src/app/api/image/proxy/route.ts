@@ -1,5 +1,5 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 
 import { createErrorResponseJson } from '#/helpers/createResponseJson.js';

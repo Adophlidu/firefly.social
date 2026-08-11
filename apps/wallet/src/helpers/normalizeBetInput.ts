@@ -1,4 +1,4 @@
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { BigNumber } from 'bignumber.js';
 
 import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';

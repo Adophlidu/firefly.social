@@ -1,7 +1,7 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 

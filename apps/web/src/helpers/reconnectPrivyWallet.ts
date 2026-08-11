@@ -1,5 +1,5 @@
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
     ConnectionController as CoreConnectionController,
     ConnectorController as CoreConnectorController,

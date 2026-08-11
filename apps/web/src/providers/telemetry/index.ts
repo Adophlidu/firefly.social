@@ -1,6 +1,7 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { NotImplementedError, runInSafeAsync } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sendGAEvent } from '@next/third-parties/google';
 import { isHex } from 'viem';
 

@@ -1,6 +1,6 @@
 import type { LoginFallbackSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 export const resolveFallbackImageUrl = createLookupTableResolver<LoginFallbackSource, string>(
     {

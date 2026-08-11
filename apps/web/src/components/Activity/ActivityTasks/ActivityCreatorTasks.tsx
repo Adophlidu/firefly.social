@@ -3,7 +3,7 @@
 import { FIREFLY_TELEGRAM_URL } from '@dimensiondev/constants/static';
 import { Locale, Source } from '@dimensiondev/enums';
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 

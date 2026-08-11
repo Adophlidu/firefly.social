@@ -1,4 +1,5 @@
-import { createLookupTableResolver, safeUnreachable } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import type { ChainNamespace } from '#/types/utility.js';
 

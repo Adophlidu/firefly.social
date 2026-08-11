@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import z from 'zod';
 
 import { DEFAULT_DID_SERVICE_URL } from '#/constants/bsky.js';

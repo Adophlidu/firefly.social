@@ -1,5 +1,5 @@
 import { Source, TipsDetailViewType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress } from '@dimensiondev/web3/utils';
 
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';

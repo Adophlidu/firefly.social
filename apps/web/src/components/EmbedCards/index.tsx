@@ -2,7 +2,8 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useQueries } from '@tanstack/react-query';
 import { first, sortBy } from 'lodash-es';
 import { type HTMLProps, memo, useCallback, useMemo, useState } from 'react';

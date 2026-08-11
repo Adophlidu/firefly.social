@@ -5,7 +5,7 @@ Creates a resolver function that maps known keys to values using a lookup table,
 ## Usage
 
 ```typescript
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 const resolveLabel = createLookupTableResolver(
     {

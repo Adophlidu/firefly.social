@@ -1,7 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { bom, createLookupTableResolver, parseJson } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { resolveProfileStorageKeyBySessionType } from '#/helpers/resolveProfileStorageKey.js';
 import { logger } from '#/libs/Logger.js';

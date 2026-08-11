@@ -1,4 +1,4 @@
-import { retryOnError } from '@dimensiondev/utils';
+import { retryOnError } from '@dimensiondev/utils/retryOnError';
 
 import { isNetworkError } from '#/helpers/isNetworkError.js';
 

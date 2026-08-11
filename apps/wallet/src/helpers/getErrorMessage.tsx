@@ -1,4 +1,4 @@
-import { AbortError } from '@dimensiondev/utils';
+import { AbortError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 

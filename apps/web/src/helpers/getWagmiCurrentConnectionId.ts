@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 export function getWagmiCurrentConnectionId() {
     const storage = localStorage.getItem('wagmi.store');

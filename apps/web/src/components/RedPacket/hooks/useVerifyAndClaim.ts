@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
-import { runInSafeAsync, unreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 

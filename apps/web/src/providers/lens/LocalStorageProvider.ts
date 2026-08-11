@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import type { IStorageProvider } from '@lens-protocol/client';
 
 export class LocalStorageProvider implements IStorageProvider {

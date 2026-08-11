@@ -2,7 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey } from '@dimensiondev/enums';
-import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { getFollowInList } from '#/components/FollowInList.js';

@@ -1,5 +1,6 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
-import { InvalidResultError, retry } from '@dimensiondev/utils';
+import { InvalidResultError } from '@dimensiondev/utils/error';
+import { retry } from '@dimensiondev/utils/retry';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';

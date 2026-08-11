@@ -1,6 +1,6 @@
 import { SUPPORTED_VIDEO_SOURCES } from '@dimensiondev/constants/computed';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { compact } from 'lodash-es';
 import { type HTMLProps, useEffect, useRef, useState } from 'react';
 

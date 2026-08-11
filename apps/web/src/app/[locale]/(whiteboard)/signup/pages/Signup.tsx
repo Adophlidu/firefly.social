@@ -4,7 +4,8 @@ import '#/styles/signup.css';
 
 import { SIGNUP_AUDIO_ID } from '@dimensiondev/constants/static';
 import { PageRoute, SignupStep } from '@dimensiondev/enums';
-import { delay, safeUnreachable } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { AnimatePresence } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useUpdateEffect } from 'react-use';

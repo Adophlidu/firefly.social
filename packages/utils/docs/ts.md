@@ -9,7 +9,7 @@ Returns `true` if the string represents a millisecond-precision Unix timestamp (
 ### Usage
 
 ```typescript
-import { isMilliseconds } from '@dimensiondev/utils';
+import { isMilliseconds } from '@dimensiondev/utils/ts';
 
 isMilliseconds('1710000000000'); // true  — 13-digit ms timestamp
 isMilliseconds('1710000000'); // false — 10-digit (Unix seconds)
@@ -34,7 +34,7 @@ Returns `true` if the string represents a second-precision Unix timestamp (10 di
 ### Usage
 
 ```typescript
-import { isUnix } from '@dimensiondev/utils';
+import { isUnix } from '@dimensiondev/utils/ts';
 
 isUnix('1710000000'); // true  — 10-digit Unix timestamp
 isUnix('1710000000000'); // false — 13-digit (milliseconds)
@@ -61,7 +61,7 @@ function isUnix(ts: string): boolean;
 import {
     isMilliseconds,
     isUnix,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/ts';
 
 function toDate(ts: string): Date {
     if (isMilliseconds(ts)) return new Date(Number(ts));

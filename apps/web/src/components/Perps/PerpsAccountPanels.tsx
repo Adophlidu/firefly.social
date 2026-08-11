@@ -24,7 +24,7 @@ import {
     usePerpsMarkets,
 } from '@dimensiondev/perps-react';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query';

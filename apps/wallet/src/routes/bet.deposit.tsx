@@ -1,7 +1,7 @@
 import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
-import { removeTrailingZeros } from '@dimensiondev/utils';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isLessThan, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
 import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';

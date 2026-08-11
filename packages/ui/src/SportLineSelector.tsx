@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 /** "+2.5" / "-2.5" / "0" — the sign is omitted for zero, shown for everything else unless suppressed. */

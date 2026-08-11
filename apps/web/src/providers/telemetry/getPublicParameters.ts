@@ -1,5 +1,5 @@
 import { SessionType, Source } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

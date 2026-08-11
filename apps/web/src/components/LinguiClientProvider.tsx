@@ -1,7 +1,7 @@
 'use client';
 
 import { Locale, SiteCookies } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import type { I18n, Messages } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { isServer } from '@tanstack/react-query';

@@ -1,4 +1,4 @@
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 
 import { logger } from '#/lib/Logger.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';

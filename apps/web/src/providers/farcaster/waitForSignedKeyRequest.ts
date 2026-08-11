@@ -1,5 +1,6 @@
 import { WARPCAST_ROOT_URL_V2 } from '@dimensiondev/constants/static';
-import { AbortError, delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { AbortError } from '@dimensiondev/utils/error';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

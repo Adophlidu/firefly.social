@@ -1,6 +1,6 @@
 import type { Locale } from '@dimensiondev/enums';
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { cache } from 'react';
 import urlcat from 'urlcat';
 

@@ -2,7 +2,7 @@ import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { ActionType } from '@dimensiondev/enums';
 import { useDetectOverflow } from '@dimensiondev/hooks';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { FrameButton } from '#/types/frame.js';
 

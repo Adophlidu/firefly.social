@@ -2,7 +2,8 @@
 
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { bom, runInSafe } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { jwtDecode } from 'jwt-decode';
 
 import { FetchError } from '#/constants/error.js';

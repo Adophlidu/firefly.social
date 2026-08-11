@@ -1,6 +1,6 @@
 import '#/app/globals.css';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 

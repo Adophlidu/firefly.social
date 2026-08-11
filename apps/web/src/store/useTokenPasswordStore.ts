@@ -1,5 +1,5 @@
 import { SessionType } from '@dimensiondev/enums';
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { create } from 'zustand';
 import { persist, type PersistStorage } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';

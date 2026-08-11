@@ -2,7 +2,7 @@
 
 import { SORTED_SEARCH_TYPE, SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { type ClubType, SearchType, type SocialSource, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type JSX, memo, useMemo } from 'react';
 

@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { decodeAscii, encodeAscii } from '#/internal/codec.js';
 import type { AuthContext } from '#/internal/context.js';

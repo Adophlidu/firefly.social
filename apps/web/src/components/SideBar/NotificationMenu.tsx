@@ -8,7 +8,7 @@ import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
 import NotificationDotSelectedIcon from '@dimensiondev/assets/notification-dot-selected.svg';
 import { NotificationSourceType, PageRoute, Source } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 

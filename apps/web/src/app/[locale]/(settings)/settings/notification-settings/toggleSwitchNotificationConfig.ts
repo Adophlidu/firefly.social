@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { deleteToken } from 'firebase/messaging';
 
 import { firebaseClient } from '#/configs/firebaseClient.js';

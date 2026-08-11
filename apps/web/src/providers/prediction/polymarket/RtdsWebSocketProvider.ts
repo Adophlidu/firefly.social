@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { logger } from '#/libs/Logger.js';
 import { POLYMARKET_RTDS_WS_URL } from '#/providers/prediction/polymarket/constants.js';

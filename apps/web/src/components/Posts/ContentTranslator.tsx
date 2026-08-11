@@ -1,7 +1,7 @@
 'use client';
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useEffect, useRef, useState } from 'react';

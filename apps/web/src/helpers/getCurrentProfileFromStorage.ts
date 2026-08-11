@@ -1,6 +1,7 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
-import { bom, parseJson } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { z } from 'zod';
 
 import { resolveProfileStorageKey } from '#/helpers/resolveProfileStorageKey.js';

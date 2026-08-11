@@ -1,5 +1,5 @@
 import type { KeyType } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sha256, stringToHex } from 'viem';
 
 import { logger } from '#/libs/Logger.js';

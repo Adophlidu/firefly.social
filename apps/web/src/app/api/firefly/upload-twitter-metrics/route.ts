@@ -1,6 +1,6 @@
 import { SourceInURL } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 import z from 'zod';
 

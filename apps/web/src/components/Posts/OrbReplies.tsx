@@ -2,7 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
-import { createIndicator } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Plural, Trans } from '@lingui/react/macro';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { memo, useState } from 'react';

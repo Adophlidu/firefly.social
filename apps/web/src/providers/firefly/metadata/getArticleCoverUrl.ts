@@ -1,5 +1,5 @@
 import { ArticlePlatform } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';
 
 import { getMirrorCoverFromArticleUrl } from '#/providers/firefly/metadata/getMirrorCoverFromArticleUrl.js';

@@ -3,7 +3,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo, type ReactNode, useContext } from 'react';
 
 import { NoSSR } from '#/components/NoSSR.js';

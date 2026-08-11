@@ -1,7 +1,7 @@
 import { SITE_DESCRIPTION, SITE_NAME } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import type { Metadata } from 'next';
 import urlcat from 'urlcat';
 

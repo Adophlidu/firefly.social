@@ -2,7 +2,7 @@
 
 import { PageRoute } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
 import type { HTMLProps } from 'react';

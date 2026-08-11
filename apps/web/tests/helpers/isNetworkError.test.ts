@@ -1,4 +1,4 @@
-import { NetworkError } from '@dimensiondev/utils';
+import { NetworkError } from '@dimensiondev/utils/error';
 import { describe, expect, test } from 'vitest';
 
 import { isNetworkError } from '#/helpers/isNetworkError.js';

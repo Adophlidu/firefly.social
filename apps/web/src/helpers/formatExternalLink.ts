@@ -1,7 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ExternalSiteDomain, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import { FARCASTER_DETAIL_REGEX, TWEET_REGEX } from '#/constants/regexp.js';

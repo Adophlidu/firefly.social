@@ -1,4 +1,4 @@
-import { NotImplementedError } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 
 import { queryClient } from '#/configs/queryClient.js';
 import type { NextFetchersOptions } from '#/helpers/fetch.js';

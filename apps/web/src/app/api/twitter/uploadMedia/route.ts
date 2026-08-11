@@ -1,4 +1,5 @@
-import { compose, parseJson } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { z } from 'zod';
 
 import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';

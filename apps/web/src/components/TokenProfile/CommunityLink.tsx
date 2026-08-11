@@ -8,7 +8,7 @@ import TelegramRound from '@dimensiondev/assets/telegram-round.svg';
 import YouTube from '@dimensiondev/assets/youtube.svg';
 import { Source } from '@dimensiondev/enums';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { LinkIcon } from '@heroicons/react/24/outline';
 import { skipToken, useQuery } from '@tanstack/react-query';
 

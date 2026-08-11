@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import bs58 from 'bs58';
 import { isHash } from 'viem';
 

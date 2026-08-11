@@ -5,7 +5,7 @@ Combines multiple `AbortSignal`s into a single signal that aborts when **any** o
 ## Usage
 
 ```typescript
-import { anySignal } from '@dimensiondev/utils';
+import { anySignal } from '@dimensiondev/utils/anySignal';
 
 const controller1 = new AbortController();
 const controller2 = new AbortController();

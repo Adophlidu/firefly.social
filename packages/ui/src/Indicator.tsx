@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';
 
 export interface IndicatorProps extends HTMLProps<HTMLDivElement> {

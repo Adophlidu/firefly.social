@@ -1,6 +1,8 @@
 import { Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { InvalidResultError, retry, runInSafeAsync } from '@dimensiondev/utils';
+import { InvalidResultError } from '@dimensiondev/utils/error';
+import { retry } from '@dimensiondev/utils/retry';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import type { SessionClient } from '@lens-protocol/client';
 import { canCreateUsername, createAccountWithUsername, fetchAccount } from '@lens-protocol/client/actions';
 import { mainnet } from 'viem/chains';

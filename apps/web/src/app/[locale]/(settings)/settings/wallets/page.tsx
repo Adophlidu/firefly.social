@@ -6,7 +6,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 
 import { AddWalletButton } from '#/app/[locale]/(settings)/components/AddWalletButton.js';

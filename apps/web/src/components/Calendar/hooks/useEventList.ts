@@ -1,4 +1,4 @@
-import type { PageIndicator } from '@dimensiondev/utils';
+import type { PageIndicator } from '@dimensiondev/utils/pageable';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { addDays, startOfDay } from 'date-fns';
 import { uniqBy } from 'lodash-es';

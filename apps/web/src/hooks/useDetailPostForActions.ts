@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import { useQuery } from '@tanstack/react-query';
 
 import { queryClient } from '#/configs/queryClient.js';

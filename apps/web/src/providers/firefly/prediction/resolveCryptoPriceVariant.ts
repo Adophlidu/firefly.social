@@ -1,4 +1,4 @@
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import { CryptoPriceVariant } from '#/providers/prediction/polymarket/constants.js';
 import { PredictionRecurrence } from '#/types/prediction.js';

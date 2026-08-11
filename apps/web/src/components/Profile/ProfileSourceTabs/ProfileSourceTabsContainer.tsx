@@ -1,7 +1,7 @@
 import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
 import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type PropsWithChildren, useCallback, useEffect, useRef, useState } from 'react';
 
 import { PROFILE_SOURCE_TABS_CONTAINER_ID, ScrollDirection } from '#/components/Profile/ProfileSourceTabs/constants.js';

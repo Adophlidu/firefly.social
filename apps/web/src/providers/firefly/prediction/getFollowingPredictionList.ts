@@ -1,6 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { Locale, PredictionPlatform, SourceInURL } from '@dimensiondev/enums';
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';

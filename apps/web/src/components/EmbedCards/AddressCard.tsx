@@ -1,5 +1,6 @@
 import { Indicator, type IndicatorProps } from '@dimensiondev/ui/Indicator';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useLayoutEffect } from 'react';
 

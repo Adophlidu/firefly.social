@@ -1,6 +1,7 @@
 import { ClubType, SearchType, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
-import { createLookupTableResolver, isValidEnumValue } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { last } from 'lodash-es';

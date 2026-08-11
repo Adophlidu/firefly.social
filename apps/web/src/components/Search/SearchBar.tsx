@@ -3,7 +3,7 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { ExploreType, PageRoute, SearchType } from '@dimensiondev/enums';
 import { Section } from '@dimensiondev/ui/Section';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isValidAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { type HTMLProps, useCallback, useLayoutEffect, useRef, useState } from 'react';

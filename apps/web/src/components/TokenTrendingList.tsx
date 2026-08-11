@@ -2,7 +2,8 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, Source, TrendingType } from '@dimensiondev/enums';
-import { createIndicator, createPageable, safeUnreachable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 

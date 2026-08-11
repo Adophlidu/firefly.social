@@ -1,6 +1,6 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { t } from '@lingui/core/macro';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import { first } from 'lodash-es';

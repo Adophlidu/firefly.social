@@ -1,7 +1,8 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { delay, safeUnreachable } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { plural, t } from '@lingui/core/macro';
 import { compact, difference, first } from 'lodash-es';
 

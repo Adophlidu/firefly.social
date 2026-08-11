@@ -1,7 +1,7 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { first } from 'lodash-es';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';

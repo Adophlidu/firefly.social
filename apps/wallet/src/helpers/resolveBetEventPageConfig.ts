@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import type { PolymarketEvent, PolymarketMarket } from '#/providers/types/Firefly.js';
 

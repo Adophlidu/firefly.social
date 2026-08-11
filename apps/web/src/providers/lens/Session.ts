@@ -1,5 +1,5 @@
 import { SessionType } from '@dimensiondev/enums';
-import { NotAllowedError } from '@dimensiondev/utils';
+import { NotAllowedError } from '@dimensiondev/utils/error';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 
 import { BaseSession } from '#/providers/base/Session.js';

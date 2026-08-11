@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import { last } from 'lodash-es';
 
 import { extractArticleIdFromUrl } from '#/helpers/fireflyPostUrl.js';

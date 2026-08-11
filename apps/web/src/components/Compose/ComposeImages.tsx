@@ -2,7 +2,7 @@
 
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useCallback } from 'react';

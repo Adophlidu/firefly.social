@@ -1,7 +1,8 @@
 import { FIREFLY_STAMP_DEV_URL, FIREFLY_STAMP_URL } from '@dimensiondev/constants/static';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
-import { bom, safeUnreachable } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 const STAMP_URL =

@@ -1,4 +1,5 @@
-import { anySignal, requestIdleCallbackAsync } from '@dimensiondev/utils';
+import { anySignal } from '@dimensiondev/utils/anySignal';
+import { requestIdleCallbackAsync } from '@dimensiondev/utils/requestIdleCallbackAsync';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { resolveResponseData } from '#/helpers/resolveResponseData.js';

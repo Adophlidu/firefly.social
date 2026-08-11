@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { EVENT_MODAL } from '#/constants/event.js';
 import { activateAppModals } from '#/controllers/activateAppModals.js';

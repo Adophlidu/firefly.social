@@ -1,7 +1,7 @@
 'use client';
 
 import { NetworkType, RedpacketTxType } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import type { Address } from 'viem';
 
 import { SOLANA_REDPACKET_CLAIM_GAS, SOLANA_REDPACKET_CREATE_GAS } from '#/constants/rp.js';

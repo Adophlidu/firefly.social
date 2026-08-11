@@ -1,7 +1,7 @@
 'use client';
 
 import { TokenPlatformType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenAddress, isValidAddress } from '@dimensiondev/web3/utils';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 import { Trans } from '@lingui/react/macro';

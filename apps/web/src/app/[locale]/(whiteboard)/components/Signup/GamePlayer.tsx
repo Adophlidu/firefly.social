@@ -1,5 +1,5 @@
 import FireflyCard from '@dimensiondev/assets/firefly-card.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { throttle } from 'lodash-es';
 import { memo, useEffect, useRef, useState } from 'react';
 

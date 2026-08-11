@@ -1,4 +1,4 @@
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { describe, expect, it } from 'vitest';
 
 import { SSR_LIST_LIMIT, SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';

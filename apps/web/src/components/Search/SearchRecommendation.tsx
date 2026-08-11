@@ -4,7 +4,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import type { Source } from '@dimensiondev/enums';
 import { PageRoute, SearchType } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isValidAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useDebounceValue } from 'usehooks-ts';

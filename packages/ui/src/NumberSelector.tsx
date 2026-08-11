@@ -1,6 +1,6 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, Transition } from '@headlessui/react';
 import { Fragment, useMemo, useRef } from 'react';
 

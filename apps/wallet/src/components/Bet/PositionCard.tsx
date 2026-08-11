@@ -1,6 +1,7 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks';
-import { formatPriceToCents, parseJson } from '@dimensiondev/utils';
+import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

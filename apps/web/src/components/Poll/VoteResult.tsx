@@ -1,5 +1,6 @@
 import RightAnswerIcon from '@dimensiondev/assets/right-answer.svg';
-import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { motion } from 'framer-motion';
 
 import type { PollOption } from '#/providers/types/Poll.js';

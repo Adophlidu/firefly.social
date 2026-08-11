@@ -1,5 +1,5 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 
 import { patchPostsClientToFirefly } from '#/helpers/patchPostClientToFirefly.js';
 import { formatTwitterPostFromNitter } from '#/providers/nitter/formatTwitterPostFromNitter.js';

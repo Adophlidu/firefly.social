@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { resolveFireflyAccountId } from '#/helpers/resolveFireflyProfileId.js';

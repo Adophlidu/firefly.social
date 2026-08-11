@@ -1,5 +1,5 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';
 
 import { compactChannelForPageTransfer } from '#/helpers/compactChannelForPageTransfer.js';

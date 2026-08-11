@@ -1,6 +1,8 @@
 import type { ProfilePageSource, SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createLookupTableResolver, runInSafeAsync, UnreachableError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { getProfileEventParameters } from '#/providers/telemetry/getProfileEventParameters.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';

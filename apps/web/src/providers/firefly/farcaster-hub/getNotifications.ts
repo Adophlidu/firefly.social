@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';

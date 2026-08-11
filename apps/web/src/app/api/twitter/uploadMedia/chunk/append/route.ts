@@ -1,5 +1,5 @@
 import { TWITTER_UPLOAD_MEDIA_URL } from '@dimensiondev/constants/static';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import urlcat from 'urlcat';
 import { z } from 'zod';
 

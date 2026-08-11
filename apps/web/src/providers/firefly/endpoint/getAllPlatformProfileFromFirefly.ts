@@ -1,5 +1,5 @@
 import { NetworkType, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import { isHex } from 'viem';
 

@@ -2,7 +2,8 @@
 
 import './Tooltip.css';
 
-import { classNames, getMobileDevice } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
 import { type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
 

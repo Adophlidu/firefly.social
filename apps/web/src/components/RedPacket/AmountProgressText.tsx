@@ -1,5 +1,5 @@
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
-import { hexToRGBA } from '@dimensiondev/utils';
+import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 import { dividedBy, leftShift } from '@dimensiondev/web3/numbers';
 
 import { formatBalance } from '#/helpers/formatBalance.js';

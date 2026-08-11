@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import type { HTMLProps } from 'react';
 

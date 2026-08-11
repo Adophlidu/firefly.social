@@ -4,7 +4,7 @@ import DotsIcon from '@dimensiondev/assets/dots.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainInfo } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { MenuItem, MenuItems, type MenuItemsProps } from '@headlessui/react';

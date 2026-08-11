@@ -1,7 +1,8 @@
 import { FIREFLY_STAMP_DEV_URL, FIREFLY_STAMP_URL } from '@dimensiondev/constants/static';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs, SITE_URL } from '@dimensiondev/envs/web';
-import { bom, safeUnreachable } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import urlcat from 'urlcat';
 
 import type { FireflyProfile, LensV3Profile, WalletProfile } from '#/providers/types/Firefly.js';

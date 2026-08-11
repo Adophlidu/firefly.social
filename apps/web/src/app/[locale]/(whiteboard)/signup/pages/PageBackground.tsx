@@ -10,7 +10,7 @@ import SmallLogo from '@dimensiondev/assets/logo-small.svg';
 import SignupBg from '@dimensiondev/assets/signup-bg.svg';
 import TwitterLogo from '@dimensiondev/assets/x-logo.svg';
 import { SignupStep, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { PropsWithChildren } from 'react';
 

@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 
 import { getBskyProfilesByIds } from '#/providers/bsky/getBskyProfilesByIds.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';

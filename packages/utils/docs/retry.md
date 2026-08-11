@@ -5,7 +5,7 @@ Retries an async operation up to a maximum number of times, waiting between atte
 ## Usage
 
 ```typescript
-import { retry } from '@dimensiondev/utils';
+import { retry } from '@dimensiondev/utils/retry';
 
 const data = await retry(async () => {
     const result = await fetchData();
@@ -18,7 +18,7 @@ const data = await retry(async () => {
 With custom options:
 
 ```typescript
-import { retry } from '@dimensiondev/utils';
+import { retry } from '@dimensiondev/utils/retry';
 
 const status = await retry(
     async (signal) => {

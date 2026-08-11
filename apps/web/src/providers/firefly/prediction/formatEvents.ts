@@ -1,5 +1,5 @@
 import { BetsMarketResolveStatus, PredictionPlatform } from '@dimensiondev/enums';
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { first, isNil, last } from 'lodash-es';
 
 import { resolveSportData } from '#/helpers/prediction/polymarket/resolveSportData.js';

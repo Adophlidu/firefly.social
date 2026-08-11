@@ -1,5 +1,5 @@
 import { ExtraLikeType, Source, TxReactionType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';

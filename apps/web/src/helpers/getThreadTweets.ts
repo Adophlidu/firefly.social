@@ -1,4 +1,4 @@
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import type { TwitterApi } from 'twitter-api-v2';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';

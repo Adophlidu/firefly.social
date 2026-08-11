@@ -1,4 +1,5 @@
-import { unreachable, UserRejectionError } from '@dimensiondev/utils';
+import { UserRejectionError } from '@dimensiondev/utils/error';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { compact } from 'lodash-es';
 import { type Address, type Hash, type Hex, isHex } from 'viem';
 

@@ -1,4 +1,4 @@
-import { createIndicator } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { Hex } from 'viem';
 

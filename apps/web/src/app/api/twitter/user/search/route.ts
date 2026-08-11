@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { NextRequest } from 'next/server.js';
 import type { UserV2TimelineResult } from 'twitter-api-v2';
 import urlcat from 'urlcat';

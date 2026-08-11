@@ -1,7 +1,7 @@
 import { UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { NotificationType, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { type Draft, produce } from 'immer';
 import { first, uniqBy } from 'lodash-es';
 

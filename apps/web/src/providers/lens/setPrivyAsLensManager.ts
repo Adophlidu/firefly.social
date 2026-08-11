@@ -1,6 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { runInSafe } from '@dimensiondev/utils';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
 import { openAndWaitForCloseAddLensManagerModal } from '#/controllers/openAddLensManagerModal.js';

@@ -1,7 +1,7 @@
 'use client';
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
-import { createIndicator } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo } from 'react';
 

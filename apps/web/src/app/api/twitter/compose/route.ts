@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import type { SendTweetV2Params } from 'twitter-api-v2';
 import { z } from 'zod';
 

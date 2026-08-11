@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ButtonHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 
 export interface ClickableButtonProps extends DetailedHTMLProps<

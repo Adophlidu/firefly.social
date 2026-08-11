@@ -1,5 +1,5 @@
 import { envs } from '@dimensiondev/envs/web';
-import { SeverityError } from '@dimensiondev/utils';
+import { SeverityError } from '@dimensiondev/utils/error';
 import type { ChallengeRequest, SignMessage } from '@lens-protocol/client';
 
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';

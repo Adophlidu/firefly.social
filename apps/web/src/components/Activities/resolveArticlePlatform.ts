@@ -1,5 +1,5 @@
 import { ActivitiesPlatform, ArticlePlatform } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 export const resolveArticlePlatform = createLookupTableResolver<ActivitiesPlatform, ArticlePlatform | undefined>(
     {

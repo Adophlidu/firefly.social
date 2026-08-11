@@ -1,6 +1,7 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { SourceInURL } from '@dimensiondev/enums';
-import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getBskyProfilesByIds } from '#/providers/bsky/getBskyProfilesByIds.js';
 import { getFarcasterProfilesByIds } from '#/providers/farcaster/getFarcasterProfilesByIds.js';

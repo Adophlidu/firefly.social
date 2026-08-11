@@ -2,7 +2,8 @@
 
 import ArrowDownCircleIcon from '@dimensiondev/assets/arrow-circle-down.svg';
 import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
-import { classNames, getEnumAsArray } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useMemo, useRef } from 'react';

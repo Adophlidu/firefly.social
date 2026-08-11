@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { TimelineEventItemType } from '@lens-protocol/client';
 import { fetchTimeline } from '@lens-protocol/client/actions';
 import { compact } from 'lodash-es';

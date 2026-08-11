@@ -3,7 +3,7 @@ import { EXCEPTION_TRACKER_URL } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { configureExceptionTracker } from '@dimensiondev/exception-tracker';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

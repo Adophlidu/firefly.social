@@ -2,7 +2,7 @@
 
 import type { ThemeMode } from '@dimensiondev/enums';
 import { Locale, SiteCookies } from '@dimensiondev/enums';
-import { getEnumAsArray } from '@dimensiondev/utils';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
 import { isServer } from '@tanstack/react-query';
 import { useMediaQuery } from 'usehooks-ts';

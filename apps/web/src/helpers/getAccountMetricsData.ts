@@ -1,6 +1,6 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { sha256, toHex } from 'viem';
 
 import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';

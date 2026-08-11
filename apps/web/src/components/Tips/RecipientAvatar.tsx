@@ -1,7 +1,7 @@
 import EvmDashIcon from '@dimensiondev/assets/evm-dash.svg';
 import WalletIcon from '@dimensiondev/assets/wallet-icon.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon, solana } from '@dimensiondev/web3/chains';
 import { memo } from 'react';
 

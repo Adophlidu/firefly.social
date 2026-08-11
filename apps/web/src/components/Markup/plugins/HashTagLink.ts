@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { resolveValue, safeUnreachable } from '@dimensiondev/utils';
+import { resolveValue } from '@dimensiondev/utils/resolveValue';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { Root } from 'mdast';
 import flatMap from 'unist-util-flatmap';
 

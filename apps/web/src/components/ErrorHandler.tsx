@@ -2,7 +2,8 @@
 
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { AuthenticationError, classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { AuthenticationError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
 

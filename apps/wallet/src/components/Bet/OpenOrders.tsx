@@ -2,7 +2,7 @@ import BetHistoryEmptyIcon from '@dimensiondev/assets/bet-history-empty.svg';
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { formatPriceToCents } from '@dimensiondev/utils';
+import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { multipliedBy, safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

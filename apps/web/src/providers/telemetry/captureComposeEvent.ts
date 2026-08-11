@@ -1,4 +1,6 @@
-import { runInSafeAsync, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import dayjs from 'dayjs';
 
 import { getComposeEventParameters, type Options } from '#/providers/telemetry/getComposeEventParameters.js';

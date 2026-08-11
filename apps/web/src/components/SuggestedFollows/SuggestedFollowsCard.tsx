@@ -6,7 +6,7 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { ExploreType, Source } from '@dimensiondev/enums';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';

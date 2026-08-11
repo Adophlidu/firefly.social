@@ -3,7 +3,7 @@ import PriceUpIcon from '@dimensiondev/assets/price-up.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isZero, minus } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

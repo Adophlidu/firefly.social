@@ -7,7 +7,7 @@ import {
     RichText,
 } from '@atproto/api';
 import { AttachmentType, PostType, RestrictionType, SessionType, Source } from '@dimensiondev/enums';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { produce } from 'immer';
 import { compact, first, initial, isUndefined, omitBy } from 'lodash-es';
 

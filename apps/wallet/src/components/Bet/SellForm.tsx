@@ -1,4 +1,4 @@
-import { formatPriceToCents } from '@dimensiondev/utils';
+import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

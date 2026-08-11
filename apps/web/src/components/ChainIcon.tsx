@@ -1,7 +1,7 @@
 'use client';
 
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon, resolveDebankChain } from '@dimensiondev/web3/chains';
 import type { HTMLProps } from 'react';
 

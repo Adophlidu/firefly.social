@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import type { GetTokenOptions } from '@dimensiondev/workers-token';
 import { cache } from 'react';
 

@@ -1,4 +1,4 @@
-import { removeTrailingZeros } from '@dimensiondev/utils';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 
 const SUFFIXES = [
     { threshold: 1_000_000_000_000, suffix: 'T' },

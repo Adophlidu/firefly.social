@@ -1,5 +1,5 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 export function resolveNetworkIcon(networkType: NetworkType, isDarkMode: boolean) {
     switch (networkType) {

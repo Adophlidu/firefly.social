@@ -1,4 +1,5 @@
-import { runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { isFrameV1, isFrameV2 } from '#/helpers/frame.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';

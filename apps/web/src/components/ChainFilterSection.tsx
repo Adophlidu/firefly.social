@@ -4,7 +4,7 @@ import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import EvmChainsIcon from '@dimensiondev/assets/evm-chains.svg';
 import type { NetworkType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 

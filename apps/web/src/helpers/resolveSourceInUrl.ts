@@ -9,7 +9,8 @@ import type {
     SocialSourceInURL,
 } from '@dimensiondev/enums';
 import { Source, SourceInURL, TrendingType } from '@dimensiondev/enums';
-import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
 
 export const resolveSourceInUrlForApi = createLookupTableResolver<Source, SourceInURL>(
     {

@@ -4,7 +4,7 @@ import '@dimensiondev/ui/FootballLoading.css';
 
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { parseAsStringEnum, useQueryState } from 'nuqs';

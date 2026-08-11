@@ -1,4 +1,4 @@
-import { retry } from '@dimensiondev/utils';
+import { retry } from '@dimensiondev/utils/retry';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

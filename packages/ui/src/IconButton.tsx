@@ -2,7 +2,7 @@
 
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, type ReactNode } from 'react';
 
 export interface IconButtonProps extends ClickableButtonProps {

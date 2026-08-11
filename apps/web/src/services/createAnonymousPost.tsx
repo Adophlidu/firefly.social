@@ -1,7 +1,9 @@
 import { ANONYMOUS_HANDLE_BY_SOURCE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { delay, NotImplementedError, safeUnreachable, TimeoutError, unreachable } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { NotImplementedError, TimeoutError } from '@dimensiondev/utils/error';
+import { safeUnreachable, unreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { compact, first } from 'lodash-es';
 import urlcat from 'urlcat';

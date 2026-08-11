@@ -1,4 +1,4 @@
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';

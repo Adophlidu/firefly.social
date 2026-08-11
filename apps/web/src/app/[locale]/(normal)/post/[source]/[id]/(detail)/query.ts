@@ -1,7 +1,8 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createPageable, NotFoundError, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
+import { createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 
 import { TweetUnavailableError } from '#/constants/error.js';
 import { createDummyPost } from '#/helpers/createDummyPost.js';

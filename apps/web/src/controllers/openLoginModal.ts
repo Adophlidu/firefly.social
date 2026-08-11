@@ -1,6 +1,6 @@
 import { SessionType, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { dispatchModalEvent, openAndWaitForCloseModalEvent } from '#/controllers/dispatchModalEvent.js';
 import { openCreateFireflyAccountGuideModal } from '#/controllers/openCreateFireflyAccountGuideModal.js';

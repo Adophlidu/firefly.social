@@ -1,7 +1,8 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { type SocialSource, Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
-import { compose, safeUnreachable } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';

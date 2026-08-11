@@ -1,5 +1,5 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { InvariantError } from '@lens-protocol/client';
 import { refresh } from '@lens-protocol/client/actions';
 

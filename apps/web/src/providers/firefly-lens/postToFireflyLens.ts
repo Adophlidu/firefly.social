@@ -1,5 +1,5 @@
 import { Source, SourceInURL } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { first } from 'lodash-es';
 
 import { HOME_CLUB } from '#/constants/channel.js';

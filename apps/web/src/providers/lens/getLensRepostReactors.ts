@@ -1,4 +1,4 @@
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { PageSize, PostReferenceType } from '@lens-protocol/client';
 import { fetchWhoReferencedPost } from '@lens-protocol/client/actions';
 

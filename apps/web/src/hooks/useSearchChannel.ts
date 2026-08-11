@@ -2,7 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_CHANNEL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createIndicator } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { type Group, GroupsOrderBy, PageSize } from '@lens-protocol/client';
 import { fetchGroups } from '@lens-protocol/client/actions';

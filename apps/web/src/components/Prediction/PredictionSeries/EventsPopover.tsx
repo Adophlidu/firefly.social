@@ -1,5 +1,5 @@
 import { EventTime } from '@dimensiondev/ui/EventTime';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';

@@ -1,4 +1,4 @@
-import { assert } from '@dimensiondev/utils';
+import { assert } from '@dimensiondev/utils/assert';
 
 import type { BookmarkTokenOptions } from '#/providers/types/Bookmark.js';
 

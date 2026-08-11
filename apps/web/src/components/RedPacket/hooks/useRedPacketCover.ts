@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 import { minus, toFixed } from '@dimensiondev/web3/numbers';
 import { useQuery } from '@tanstack/react-query';
 import urlcat from 'urlcat';

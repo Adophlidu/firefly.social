@@ -1,5 +1,5 @@
 import { COINGECKO_ROOT_URL } from '@dimensiondev/constants/static';
-import type { PageIndicator } from '@dimensiondev/utils';
+import type { PageIndicator } from '@dimensiondev/utils/pageable';
 import { plus } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 

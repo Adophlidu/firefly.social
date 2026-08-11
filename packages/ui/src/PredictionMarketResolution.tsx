@@ -1,7 +1,8 @@
 'use client';
 
 import { BetsMarketResolveStatus } from '@dimensiondev/enums';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { Fragment } from 'react';
 

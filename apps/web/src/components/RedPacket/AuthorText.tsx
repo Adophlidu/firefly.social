@@ -1,4 +1,4 @@
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 
 import { getCSSPropertiesFromThemeSettings } from '#/helpers/getCSSPropertiesFromThemeSettings.js';

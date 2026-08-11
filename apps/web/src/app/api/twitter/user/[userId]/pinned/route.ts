@@ -1,4 +1,5 @@
-import { compose, NotFoundError } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import { z } from 'zod';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';

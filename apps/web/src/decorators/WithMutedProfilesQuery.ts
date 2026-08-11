@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isServer } from '@tanstack/react-query';
 
 import { queryMutedProfiles } from '#/batches/queryMutedProfiles.js';

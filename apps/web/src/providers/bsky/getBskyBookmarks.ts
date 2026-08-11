@@ -6,7 +6,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { PostAtUri } from '#/providers/bsky/AtUri.js';

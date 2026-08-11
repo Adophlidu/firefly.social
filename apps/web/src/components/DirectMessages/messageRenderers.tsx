@@ -2,7 +2,7 @@
 
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType } from 'react';
 

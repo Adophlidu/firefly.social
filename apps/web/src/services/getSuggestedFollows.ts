@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';

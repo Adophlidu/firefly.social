@@ -1,5 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
-import { first, last } from 'lodash-es';
+import { parseUrl } from '#/parseUrl.js';
 
 const TLD_DOMAIN = [
     '.aaa',
@@ -1598,9 +1597,9 @@ const TLD_DOMAIN = [
 export function isTopLevelDomain(url: URL | string) {
     const u = typeof url === 'string' ? parseUrl(url) : url;
     const segments = u?.hostname.split('.');
-    const domain = last(segments)?.toLocaleLowerCase();
+    const domain = segments?.at(-1)?.toLocaleLowerCase();
 
-    if (first(segments) === 'www' && segments?.length === 2) return false;
+    if (segments?.[0] === 'www' && segments.length === 2) return false;
 
     if (domain === 'eth') {
         if (u?.pathname !== '/') {

@@ -4,7 +4,8 @@ import ProtectedIcon from '@dimensiondev/assets/protected.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
-import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
 

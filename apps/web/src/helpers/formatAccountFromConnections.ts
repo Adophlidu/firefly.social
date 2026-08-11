@@ -1,5 +1,5 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

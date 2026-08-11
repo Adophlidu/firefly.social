@@ -1,4 +1,4 @@
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 // https://docs.coingecko.com/reference/networks-list
 export const resolveCoinGeckoChainIcon = createLookupTableResolver<string, string | undefined>(

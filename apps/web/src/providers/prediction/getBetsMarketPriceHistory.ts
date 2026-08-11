@@ -1,5 +1,5 @@
 import { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import dayjs from 'dayjs';
 import { compact, first } from 'lodash-es';
 

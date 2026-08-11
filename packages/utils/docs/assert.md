@@ -5,7 +5,7 @@ Runtime assertion that throws an `Error` when the condition is falsy. Narrows th
 ## Usage
 
 ```typescript
-import { assert } from '@dimensiondev/utils';
+import { assert } from '@dimensiondev/utils/assert';
 
 function getUser(id: string | undefined) {
     assert(id !== undefined, 'User ID is required');

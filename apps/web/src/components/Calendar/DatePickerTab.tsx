@@ -2,7 +2,7 @@ import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { DatePicker, type DatePickerProps } from '@dimensiondev/ui/DatePicker';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { eachDayOfInterval, endOfWeek, startOfWeek } from 'date-fns';
 import { useMemo, useRef } from 'react';
 import { useClickAway } from 'react-use';

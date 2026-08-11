@@ -1,5 +1,5 @@
 import { AttachmentType, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';

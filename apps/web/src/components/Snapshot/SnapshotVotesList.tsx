@@ -1,7 +1,8 @@
 import { ScrollListKey, Source, SourceInURL } from '@dimensiondev/enums';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
-import { classNames, createIndicator } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';

@@ -1,4 +1,5 @@
-import { delay, getMobileDevice } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useCallback, useState } from 'react';
 import { createCallable } from 'react-call';

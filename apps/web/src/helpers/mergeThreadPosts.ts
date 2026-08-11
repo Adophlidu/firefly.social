@@ -1,7 +1,7 @@
 import { MIN_POST_SIZE_PER_THREAD } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { PostType, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { compact, first, last, uniqBy } from 'lodash-es';
 
 import { isSamePost } from '#/helpers/isSamePost.js';

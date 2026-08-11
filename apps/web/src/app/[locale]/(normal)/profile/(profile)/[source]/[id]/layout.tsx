@@ -1,6 +1,6 @@
 import type { LoginFallbackSource } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';

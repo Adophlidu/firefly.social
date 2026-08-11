@@ -1,5 +1,5 @@
 import { NumberSelector } from '@dimensiondev/ui/NumberSelector';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { last } from 'lodash-es';
 

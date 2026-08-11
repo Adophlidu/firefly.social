@@ -2,7 +2,7 @@
 
 import { EngagementType, PageRoute, Source } from '@dimensiondev/enums';
 import { Time } from '@dimensiondev/ui/Time';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Plural, Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { compact, sumBy } from 'lodash-es';

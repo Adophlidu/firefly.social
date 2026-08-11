@@ -1,5 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { NotImplementedError, unreachable } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { has } from 'lodash-es';
 
 import { getPolymarketLastPrice } from '#/providers/firefly/prediction/getPolymarketLastPrice.js';

@@ -2,7 +2,7 @@
 
 import { ClickOrigin } from '@dimensiondev/enums';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { useAppKitTheme } from '@reown/appkit/react';
 import { RouterProvider } from '@tanstack/react-router';
 import type { Ref } from 'react';

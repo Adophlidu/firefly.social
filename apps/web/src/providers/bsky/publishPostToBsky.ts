@@ -1,6 +1,6 @@
 import { type $Typed, type AppBskyFeedThreadgate, ComAtprotoRepoApplyWrites, RichText } from '@atproto/api';
 import { BskyEmbedType, PostType, RestrictionType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { compact, first } from 'lodash-es';
 
 import { resolveBskyEmbed } from '#/providers/bsky/resolveBskyEmbed.js';

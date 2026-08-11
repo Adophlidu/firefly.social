@@ -1,6 +1,6 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { memo, useCallback, useContext } from 'react';
 
 import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';

@@ -2,7 +2,9 @@
 
 import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { SessionType, SourceInURL } from '@dimensiondev/enums';
-import { parseJson, runInSafeAsync, safeUnreachable } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { ensureHexPrefix } from '@dimensiondev/web3/utils';
 import { compact } from 'lodash-es';
 

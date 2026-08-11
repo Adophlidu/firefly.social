@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { LinkProps } from 'next/link.js';
 
 const trustedHosts = [

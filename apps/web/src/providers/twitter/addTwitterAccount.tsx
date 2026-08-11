@@ -1,7 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

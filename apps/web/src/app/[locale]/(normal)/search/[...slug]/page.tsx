@@ -1,7 +1,7 @@
 'use client';
 
 import { SearchType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { SearchChannelContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchChannelContent.js';
 import { SearchCommunityContent } from '#/app/[locale]/(normal)/search/[...slug]/pages/SearchCommunityContent.js';

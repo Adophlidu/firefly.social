@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapSwitchProps } from '@dimensiondev/workers-snap';
 import { useLayoutEffect } from 'react';
 

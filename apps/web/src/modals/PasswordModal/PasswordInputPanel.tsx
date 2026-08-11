@@ -1,5 +1,5 @@
 import { METRICS_PASSWORD_LENGTH, SESSION_PASSWORD_INPUT_ID } from '@dimensiondev/constants/static';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
 interface PasswordInputPanelProps {

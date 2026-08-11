@@ -1,7 +1,8 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { delay, runInSafeAsync } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { InvariantError } from '@lens-protocol/client';
 import { refresh } from '@lens-protocol/client/actions';
 

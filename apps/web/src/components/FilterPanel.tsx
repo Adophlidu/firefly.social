@@ -3,7 +3,8 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import FilterIcon from '@dimensiondev/assets/filter.svg';
 import { NetworkType, TimeRangeFilter } from '@dimensiondev/enums';
-import { classNames, getEnumAsArray } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';

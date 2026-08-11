@@ -1,4 +1,4 @@
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 
 import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
 import { compactPostsForPageTransfer } from '#/helpers/compactPostForPageTransfer.js';

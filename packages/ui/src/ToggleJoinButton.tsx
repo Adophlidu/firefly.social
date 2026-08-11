@@ -4,7 +4,7 @@ import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
 import FollowedIcon from '@dimensiondev/assets/followed.svg';
 import { Source } from '@dimensiondev/enums';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useHover } from 'react-use';

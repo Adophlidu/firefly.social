@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 

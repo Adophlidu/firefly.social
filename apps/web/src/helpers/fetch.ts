@@ -1,6 +1,8 @@
 import { FIREFLY_USER_AGENT, SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { bom, ForbiddenError, NetworkError, parseUrl } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { ForbiddenError, NetworkError } from '@dimensiondev/utils/error';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 

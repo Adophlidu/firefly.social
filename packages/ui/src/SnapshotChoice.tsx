@@ -1,6 +1,6 @@
 import SelectedIcon from '@dimensiondev/assets/selected.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 export interface SnapshotChoiceProps {

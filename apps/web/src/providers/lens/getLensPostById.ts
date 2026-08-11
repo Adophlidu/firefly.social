@@ -1,4 +1,4 @@
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 import { fetchPost } from '@lens-protocol/client/actions';
 
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';

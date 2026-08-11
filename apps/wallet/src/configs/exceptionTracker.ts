@@ -1,7 +1,7 @@
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { envs } from '@dimensiondev/envs/wallet';
 import { configureExceptionTracker } from '@dimensiondev/exception-tracker';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { evmWalletAddressAtom, solanaWalletAddressAtom } from '#/store/embeddedWallets.js';
 import { store } from '#/store/index.js';

@@ -3,7 +3,8 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
-import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';

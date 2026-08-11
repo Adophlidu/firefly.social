@@ -1,11 +1,8 @@
 import { type LoginSource, type ProfileSource, SessionType, Source } from '@dimensiondev/enums';
-import {
-    createLookupTableResolver,
-    NotAllowedError,
-    runInSafeAsync,
-    safeUnreachable,
-    UnreachableError,
-} from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { NotAllowedError, UnreachableError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { getProfilesFromStorage } from '#/helpers/getProfilesFromStorage.js';
 import { FarcasterSession } from '#/providers/farcaster/Session.js';

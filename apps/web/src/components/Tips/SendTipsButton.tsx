@@ -2,7 +2,7 @@
 
 import { NetworkType } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isZero, ZERO } from '@dimensiondev/web3/numbers';
 import { isSameAddress, isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

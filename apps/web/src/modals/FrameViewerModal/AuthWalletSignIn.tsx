@@ -1,7 +1,8 @@
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
-import { classNames, delay } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { rootRouteId, useRouteContext } from '@tanstack/react-router';

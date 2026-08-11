@@ -1,5 +1,5 @@
 import { TokenPlatformType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isValidAddress } from '@dimensiondev/web3/utils';
 import { type HTMLProps, memo } from 'react';
 

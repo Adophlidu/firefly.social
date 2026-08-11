@@ -1,7 +1,7 @@
 import { X_WEBHOOK_WHITELIST_CLIENT_IDS } from '@dimensiondev/constants/computed';
 import { NotificationSourceType, type ProfileSource, Source } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { isSocialSource } from '#/helpers/isSource.js';

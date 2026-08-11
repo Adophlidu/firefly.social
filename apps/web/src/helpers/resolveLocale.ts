@@ -1,5 +1,6 @@
 import { Locale } from '@dimensiondev/enums';
-import { bom, isValidEnumValue } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 
 export function resolveLanguageLocale(language: string | undefined) {
     if (!language) return Locale.en;

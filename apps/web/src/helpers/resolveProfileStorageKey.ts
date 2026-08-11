@@ -1,5 +1,5 @@
 import { type ProfileSource, SessionType, Source } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 const sessionTypeToProfileSource = createLookupTableResolver<SessionType, ProfileSource>(
     {

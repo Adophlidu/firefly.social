@@ -1,4 +1,4 @@
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
 import { applyOptimisticLensChannelMembership } from '#/providers/lens/applyOptimisticLensChannelMembership.js';

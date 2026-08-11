@@ -1,12 +1,13 @@
 import { FIREFLY_S3_URL } from '@dimensiondev/constants/static';
 import { PostType, Source } from '@dimensiondev/enums';
-import { isSameUrl, parseUrl } from '@dimensiondev/utils';
+import { isSameUrl } from '@dimensiondev/utils/isSameUrl';
+import { isTopLevelDomain } from '@dimensiondev/utils/isTopLevelDomain';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { compact, last, uniqWith } from 'lodash-es';
 
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { getEmbedUrls } from '#/helpers/getEmbedUrls.js';
 import { isIpfsCID } from '#/helpers/isIpfsCID.js';
-import { isTopLevelDomain } from '#/helpers/isTopLevelDomain.js';
 import { resolveEmbedMediaType } from '#/helpers/resolveEmbedMediaType.js';
 import { resolveSizeFromS3Url } from '#/helpers/resolveSizeFromS3Url.js';
 import { formatChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';

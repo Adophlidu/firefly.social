@@ -3,7 +3,7 @@
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import TipIcon from '@dimensiondev/assets/tips.svg';
 import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { getChainName } from '@dimensiondev/web3/chains';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

@@ -1,5 +1,6 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
-import { bom, isValidEnumValue } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 
 export function resolveLocale(locale: string): Locale {
     return isValidEnumValue(locale, Locale) ? (locale as Locale) : resolveLanguageLocale(bom.navigator?.language);

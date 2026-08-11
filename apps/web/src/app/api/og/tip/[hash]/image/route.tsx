@@ -2,7 +2,7 @@ import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';

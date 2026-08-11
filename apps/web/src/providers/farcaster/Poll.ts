@@ -1,5 +1,5 @@
 import { SessionType, Source, SourceInURL } from '@dimensiondev/enums';
-import { NotImplementedError } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 import { first } from 'lodash-es';
 
 import { SetQueryDataForVote } from '#/decorators/SetQueryDataForVote.js';

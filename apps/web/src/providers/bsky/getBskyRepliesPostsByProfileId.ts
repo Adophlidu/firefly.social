@@ -5,7 +5,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 
 import { formatBskyFeedPost } from '#/providers/bsky/formatBskyFeedPost.js';
 import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';

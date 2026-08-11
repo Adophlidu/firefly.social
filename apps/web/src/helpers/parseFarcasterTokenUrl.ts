@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import { FARCASTER_TOKEN_PATH_RE } from '#/constants/regexp.js';
 import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';

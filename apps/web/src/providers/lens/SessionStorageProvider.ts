@@ -1,6 +1,7 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { bom, parseJson } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { EnvironmentConfig, IStorageProvider } from '@lens-protocol/client';
 import z from 'zod';
 

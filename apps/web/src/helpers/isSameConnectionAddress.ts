@@ -1,4 +1,4 @@
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isSameEthereumAddress, isSameSolanaAddress } from '@dimensiondev/web3/utils';
 
 export function isSameConnectionAddress(platform: 'eth' | 'solana', address: string, otherAddress: string) {

@@ -1,7 +1,7 @@
 import ColorfulLensIcon from '@dimensiondev/assets/lens-circle-small.svg';
 import XSquareLightIcon from '@dimensiondev/assets/x-square-light.svg';
 import { Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useMemo } from 'react';
 
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

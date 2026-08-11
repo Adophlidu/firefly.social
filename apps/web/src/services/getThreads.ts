@@ -1,7 +1,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { createPageable } from '@dimensiondev/utils';
+import { createPageable } from '@dimensiondev/utils/pageable';
 
 import { isSamePost } from '#/helpers/isSamePost.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';

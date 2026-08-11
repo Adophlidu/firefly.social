@@ -1,4 +1,4 @@
-import { isSameUrl } from '@dimensiondev/utils';
+import { isSameUrl } from '@dimensiondev/utils/isSameUrl';
 import { ogWorker } from '@dimensiondev/workers-client';
 import type { ClassifiedLinkResult } from '@dimensiondev/workers-og';
 import type { Snap } from '@dimensiondev/workers-snap';

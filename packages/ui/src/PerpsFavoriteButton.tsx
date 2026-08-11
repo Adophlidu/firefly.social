@@ -1,6 +1,6 @@
 import StarFilledIcon from '@dimensiondev/assets/star-filled.svg';
 import StarOutlineIcon from '@dimensiondev/assets/star-outline.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ButtonHTMLAttributes, memo } from 'react';
 
 interface Props extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'children' | 'type'> {

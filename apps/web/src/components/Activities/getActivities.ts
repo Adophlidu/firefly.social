@@ -1,7 +1,7 @@
 import type { ArticlePlatform } from '@dimensiondev/enums';
 import { ActivitiesPlatform, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
-import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 
 import { resolveArticlePlatform } from '#/components/Activities/resolveArticlePlatform.js';

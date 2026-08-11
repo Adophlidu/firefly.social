@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';
 import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';

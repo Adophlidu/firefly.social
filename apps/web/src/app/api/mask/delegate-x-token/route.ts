@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { cookies } from 'next/headers.js';
 
 import { DeleteCookieScript, MaskDelegateCookieName } from '#/app/api/mask/delegate-x-token/shared.js';

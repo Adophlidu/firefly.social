@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { ComponentType, HTMLProps, JSX, ReactNode } from 'react';
 
 export interface SourceNavLinkProps {

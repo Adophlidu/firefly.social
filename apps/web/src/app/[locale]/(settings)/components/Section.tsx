@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps, ReactNode } from 'react';
 
 import { PageHeader } from '#/app/[locale]/(settings)/components/PageHeader.js';

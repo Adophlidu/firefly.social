@@ -6,7 +6,7 @@ import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { chains } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Select, Trans } from '@lingui/react/macro';

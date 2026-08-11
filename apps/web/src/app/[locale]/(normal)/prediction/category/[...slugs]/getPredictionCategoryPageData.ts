@@ -1,4 +1,5 @@
-import { createIndicator, runInSafeAsync } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';
 
 import { FIFA_SLUG } from '#/constants/bets.js';

@@ -5,7 +5,7 @@ Safe accessor object for browser globals (`window`, `document`, `location`, `nav
 ## Usage
 
 ```typescript
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 // Safe access — no `typeof window !== 'undefined'` boilerplate
 const href = bom.location?.href;

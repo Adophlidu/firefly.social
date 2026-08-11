@@ -2,7 +2,7 @@ import ComebackIcon from '@dimensiondev/assets/comeback.svg';
 import type { Source } from '@dimensiondev/enums';
 import { MuteType, PageRoute } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { type ReactNode, Suspense } from 'react';
 
 import { MutedWallets } from '#/app/[locale]/(settings)/components/MutedWallets.js';

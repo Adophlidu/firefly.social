@@ -5,7 +5,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 

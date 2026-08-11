@@ -5,7 +5,8 @@ import SwitchAvatar from '@dimensiondev/assets/switch-avatar.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { compact } from 'lodash-es';
 import {
     type ChangeEvent,

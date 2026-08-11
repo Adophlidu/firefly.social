@@ -2,7 +2,7 @@ import { web3 } from '@coral-xyz/anchor';
 import { PRIVY_CONNECTOR_ID, SOLANA_RPC_URL } from '@dimensiondev/constants/static';
 import { SwapAccessPath } from '@dimensiondev/enums';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { delay } from '@dimensiondev/utils';
+import { delay } from '@dimensiondev/utils/delay';
 import { estimateSwapGas, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { type ChainId, isSolanaChain } from '@dimensiondev/web3/chains';
 import { getSolanaRPCUrl } from '@dimensiondev/web3/utils';

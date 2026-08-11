@@ -3,7 +3,8 @@
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { parseAsBoolean, useQueryState } from 'nuqs';

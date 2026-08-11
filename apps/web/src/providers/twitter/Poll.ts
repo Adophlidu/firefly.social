@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { NotImplementedError } from '@dimensiondev/utils';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 
 import { SetQueryDataForVote } from '#/decorators/SetQueryDataForVote.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';

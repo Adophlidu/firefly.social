@@ -5,7 +5,7 @@ Joins CSS class names together, skipping falsy values and conditionally includin
 ## Usage
 
 ```typescript
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 // String arguments
 classNames('btn', 'primary');

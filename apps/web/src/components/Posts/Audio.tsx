@@ -4,7 +4,7 @@ import 'plyr-react/plyr.css';
 
 import Music from '@dimensiondev/assets/music.svg';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 

@@ -7,7 +7,7 @@ import {
     ScrollListKey,
     Source,
 } from '@dimensiondev/enums';
-import { createIndicator } from '@dimensiondev/utils';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 

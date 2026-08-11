@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 const SHARER_SESSION_KEY = 'firefly.sharer-session';
 const SHARER_SESSION_TTL = 24 * 60 * 60 * 1000;

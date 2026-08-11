@@ -2,7 +2,7 @@
 
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { ReactNode } from 'react';
 
 export interface RemoveButtonProps extends Omit<IconButtonProps, 'tooltip' | 'children'> {

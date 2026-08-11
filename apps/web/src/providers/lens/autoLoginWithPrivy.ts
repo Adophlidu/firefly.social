@@ -1,4 +1,4 @@
-import { SeverityError } from '@dimensiondev/utils';
+import { SeverityError } from '@dimensiondev/utils/error';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';

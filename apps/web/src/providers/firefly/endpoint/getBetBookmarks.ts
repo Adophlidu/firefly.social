@@ -1,6 +1,6 @@
 import { BookmarkType } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
-import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { compact } from 'lodash-es';
 import urlcat from 'urlcat';
 

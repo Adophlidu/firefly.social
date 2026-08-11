@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { PIN_CODE_INPUT_ID, PIN_CODE_LENGTH } from '#/constants/pinCode.js';

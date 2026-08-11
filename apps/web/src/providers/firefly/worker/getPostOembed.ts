@@ -1,6 +1,6 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { isValidDomainEthereum } from '@dimensiondev/web3/utils';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import type { LinkDigested } from '@dimensiondev/workers-oembed';

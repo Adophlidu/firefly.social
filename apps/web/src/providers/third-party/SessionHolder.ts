@@ -1,4 +1,4 @@
-import { NotAllowedError } from '@dimensiondev/utils';
+import { NotAllowedError } from '@dimensiondev/utils/error';
 
 import { SessionHolder } from '#/providers/base/SessionHolder.js';
 import type { ThirdPartySession } from '#/providers/third-party/Session.js';

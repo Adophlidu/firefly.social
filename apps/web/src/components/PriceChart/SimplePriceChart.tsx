@@ -1,4 +1,4 @@
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';
 import { Line, LineChart, ResponsiveContainer, YAxis } from 'recharts';
 

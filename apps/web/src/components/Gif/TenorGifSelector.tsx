@@ -1,6 +1,6 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, Suspense, useState } from 'react';
 import { useDebounceValue } from 'usehooks-ts';
 

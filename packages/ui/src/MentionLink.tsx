@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
 export interface MentionLinkLinkProps {

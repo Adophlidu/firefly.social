@@ -1,5 +1,8 @@
 import { SessionType } from '@dimensiondev/enums';
-import { parseJson, parseUrl, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { parseJson } from '@dimensiondev/utils/parseJson';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { z } from 'zod';
 
 import { decodeAsciiPayload, decodeNoAsciiPayload } from '#/helpers/encodeSessionPayload.js';

@@ -1,5 +1,5 @@
 import type { Source } from '@dimensiondev/enums';
-import type { Pageable } from '@dimensiondev/utils';
+import type { Pageable } from '@dimensiondev/utils/pageable';
 import { type Draft, isDraft, original, produce } from 'immer';
 
 import { queryClient } from '#/configs/queryClient.js';

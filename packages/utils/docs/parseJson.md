@@ -5,7 +5,7 @@ Safely parses a JSON string and returns the parsed value, or `undefined` if the 
 ## Usage
 
 ```typescript
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 parseJson<{ name: string }>('{"name":"Alice"}'); // { name: 'Alice' }
 parseJson('not valid json'); // undefined

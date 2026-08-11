@@ -5,7 +5,7 @@ Creates a promise together with its external `resolve` and `reject` handles, so 
 ## Usage
 
 ```typescript
-import { defer } from '@dimensiondev/utils';
+import { defer } from '@dimensiondev/utils/defer';
 
 const [promise, resolve, reject] = defer<string>();
 

@@ -1,6 +1,6 @@
 import Play from '@dimensiondev/assets/play.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo } from 'react';
 
 import { Image } from '#/components/Image.js';

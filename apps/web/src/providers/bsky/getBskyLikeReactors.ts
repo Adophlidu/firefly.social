@@ -1,12 +1,12 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
     createIndicator,
     createNextIndicator,
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 
 import { PostAtUri } from '#/providers/bsky/AtUri.js';
 import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';

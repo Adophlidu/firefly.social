@@ -4,7 +4,7 @@ import NavigationBarBackIcon from '@dimensiondev/assets/navigation-bar-back.svg'
 import ShareIcon from '@dimensiondev/assets/share-navbar.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, useContext } from 'react';
 
 import { ActivityContext } from '#/components/Activity/ActivityContext.js';

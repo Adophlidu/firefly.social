@@ -1,7 +1,7 @@
 'use client';
 
 import { AsyncStatus, Source } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import { FetchError } from '#/constants/error.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';

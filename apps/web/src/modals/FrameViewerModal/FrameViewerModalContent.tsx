@@ -1,6 +1,7 @@
 import { EMPTY_LIST, IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
-import { classNames, delay } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { delay } from '@dimensiondev/utils/delay';
 import { switchEthereumChain } from '@dimensiondev/web3/actions';
 import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { exposeToIframe } from '@farcaster/miniapp-host';

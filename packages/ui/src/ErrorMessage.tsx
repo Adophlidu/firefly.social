@@ -1,7 +1,7 @@
 'use client';
 
 import { FormErrorText, type FormErrorTextProps } from '@dimensiondev/ui/FormErrorText';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { type Control, useFormState } from 'react-hook-form';
 

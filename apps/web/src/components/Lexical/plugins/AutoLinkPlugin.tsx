@@ -1,9 +1,9 @@
+import { isTopLevelDomain } from '@dimensiondev/utils/isTopLevelDomain';
 import { AutoLinkPlugin } from '@lexical/react/LexicalAutoLinkPlugin.js';
 
 import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
 import { LITE_EMAIL_REGEX, MENTION_REGEX } from '#/constants/regexp.js';
 import { fixUrlProtocol } from '#/helpers/fixUrlProtocol.js';
-import { isTopLevelDomain } from '#/helpers/isTopLevelDomain.js';
 
 export const MATCHERS = [
     (text: string) => {

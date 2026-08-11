@@ -1,6 +1,6 @@
 import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { SessionType } from '@dimensiondev/enums';
-import { NotAllowedError } from '@dimensiondev/utils';
+import { NotAllowedError } from '@dimensiondev/utils/error';
 import { signOut } from 'next-auth/react';
 
 import { encodeAsciiPayload } from '#/helpers/encodeSessionPayload.js';

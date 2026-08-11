@@ -6,7 +6,7 @@ import { SUPPORTED_PINNED_POST_SOURCES } from '@dimensiondev/constants/computed'
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
 

@@ -1,13 +1,14 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SessionType } from '@dimensiondev/enums';
-import { NotFoundError, NotImplementedError, runInSafeAsync, UnauthorizedError } from '@dimensiondev/utils';
+import { NotFoundError, NotImplementedError, UnauthorizedError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
     createIndicator,
     createNextIndicator,
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { isServer } from '@tanstack/react-query';
 import { compact, last } from 'lodash-es';
 

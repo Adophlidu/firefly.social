@@ -3,7 +3,7 @@
 import DownloadIcon from '@dimensiondev/assets/download-tip.svg';
 import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { TipsDetailViewType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';

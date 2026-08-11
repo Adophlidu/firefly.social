@@ -4,7 +4,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { GiphyTabType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { SearchBar, SearchContextManager } from '@giphy/react-components';
 import { IS_SAFARI } from '@lexical/utils';
 import { t } from '@lingui/core/macro';

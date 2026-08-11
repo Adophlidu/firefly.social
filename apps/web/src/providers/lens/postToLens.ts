@@ -1,6 +1,6 @@
 import type { RestrictionType } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 

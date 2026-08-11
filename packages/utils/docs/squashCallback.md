@@ -5,7 +5,7 @@ Wraps an async function so that concurrent calls with the same key share a singl
 ## Usage
 
 ```typescript
-import { squashCallback } from '@dimensiondev/utils';
+import { squashCallback } from '@dimensiondev/utils/squashCallback';
 
 const fetchProfile = squashCallback(
     async (userId: string) => {

@@ -1,6 +1,7 @@
 import { ExtraLikeType, Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo } from 'react';
 
 import { LikeButtonUI } from '#/components/Actions/LikeButtonUI.js';

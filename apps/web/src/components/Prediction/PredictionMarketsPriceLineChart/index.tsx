@@ -6,7 +6,7 @@ import { BetsPriceTimeRange } from '@dimensiondev/enums';
 import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 

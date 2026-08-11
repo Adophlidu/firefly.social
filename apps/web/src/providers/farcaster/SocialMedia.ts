@@ -1,7 +1,7 @@
 import type { BookmarkType } from '@dimensiondev/enums';
 import { FireflyPlatform, SessionType, Source } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
-import { NotImplementedError } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
+import { NotImplementedError } from '@dimensiondev/utils/error';
 
 import { SetQueryDataForActPost } from '#/decorators/SetQueryDataForActPost.js';
 import { SetQueryDataForBlockChannel } from '#/decorators/SetQueryDataForBlockChannel.js';

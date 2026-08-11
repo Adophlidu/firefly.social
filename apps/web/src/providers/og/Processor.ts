@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { oembedWorker } from '@dimensiondev/workers-client';
 
 import { MIRROR_HOSTNAME_REGEXP } from '#/constants/regexp.js';

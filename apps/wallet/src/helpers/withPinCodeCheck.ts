@@ -2,7 +2,9 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/wallet';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
-import { Md5, runInSafeAsync, UserRejectionError } from '@dimensiondev/utils';
+import { UserRejectionError } from '@dimensiondev/utils/error';
+import { Md5 } from '@dimensiondev/utils/md5';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 
 import { queryClient } from '#/configs/queryClient.js';

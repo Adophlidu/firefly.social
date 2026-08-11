@@ -1,5 +1,5 @@
 import { FireflyPlatform } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import type { Address } from 'viem';
 import { mainnet } from 'viem/chains';

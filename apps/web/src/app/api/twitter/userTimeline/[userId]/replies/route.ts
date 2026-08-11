@@ -1,4 +1,4 @@
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { compact, uniq } from 'lodash-es';
 import { z } from 'zod';
 

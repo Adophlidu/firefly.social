@@ -1,4 +1,5 @@
-import { removeTrailingZeros, runInSafe } from '@dimensiondev/utils';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 
 import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';

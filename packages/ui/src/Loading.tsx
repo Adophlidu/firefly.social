@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';
 
 export interface LoadingProps extends HTMLProps<HTMLDivElement> {

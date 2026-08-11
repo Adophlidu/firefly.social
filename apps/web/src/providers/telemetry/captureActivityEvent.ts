@@ -1,7 +1,7 @@
 'use client';
 
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { ReferralAccountPlatform } from '#/helpers/resolveActivityUrl.js';

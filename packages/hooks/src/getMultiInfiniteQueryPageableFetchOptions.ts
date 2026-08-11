@@ -1,13 +1,13 @@
+import { delay } from '@dimensiondev/utils/delay';
 import {
     createIndicator,
     createNextIndicator,
     createPageable,
-    delay,
     INITIAL_PAGEABLE_PARAM,
     type Pageable,
     type PageIndicator,
-    parseJson,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 import { compact } from 'lodash-es';
 
 export interface MultiInfiniteQuery<T> {

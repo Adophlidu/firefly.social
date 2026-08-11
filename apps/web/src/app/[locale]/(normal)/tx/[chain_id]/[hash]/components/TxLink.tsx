@@ -1,6 +1,7 @@
 'use client';
 
-import { classNames, runInSafe } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { isValidChainIdSolana } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { type PropsWithChildren, useMemo } from 'react';

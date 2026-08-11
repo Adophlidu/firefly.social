@@ -1,4 +1,6 @@
-import { bom, parseJson, timeout } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { parseJson } from '@dimensiondev/utils/parseJson';
+import { timeout } from '@dimensiondev/utils/timeout';
 import { uniqueId } from 'lodash-es';
 
 import {

@@ -2,7 +2,8 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ActivityStatus, AdvertisementType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
-import { parseUrl, runInSafeAsync } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Suspense } from 'react';
 
 import { AdvertisementItem } from '#/components/Advertisement/AdvertisementItem.js';

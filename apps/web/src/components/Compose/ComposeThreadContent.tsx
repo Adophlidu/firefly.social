@@ -1,7 +1,7 @@
 'use client';
 
 import YesIcon from '@dimensiondev/assets/green-yes.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 
 import { ComposeContent } from '#/components/Compose/ComposeContent.js';

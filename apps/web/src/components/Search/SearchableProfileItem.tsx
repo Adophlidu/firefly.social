@@ -1,7 +1,7 @@
 import WalletIcon from '@dimensiondev/assets/wallet-circle.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddressEthereum, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo } from 'react';

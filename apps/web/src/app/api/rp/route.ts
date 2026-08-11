@@ -1,7 +1,7 @@
 import { IS_PREVIEW } from '@dimensiondev/constants';
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { Locale } from '@dimensiondev/enums';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { toArray } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';

@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 
 import { ChannelAtUri } from '#/providers/bsky/AtUri.js';
 import { formatBskyFeedPost } from '#/providers/bsky/formatBskyFeedPost.js';

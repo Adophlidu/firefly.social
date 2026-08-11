@@ -1,5 +1,5 @@
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { logger } from '#/libs/Logger.js';

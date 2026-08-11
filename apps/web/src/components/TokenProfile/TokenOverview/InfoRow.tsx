@@ -1,6 +1,6 @@
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isNumber } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
 

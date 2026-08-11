@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { type ComponentType, memo, type MouseEvent, type ReactNode } from 'react';
 
 export interface FootnoteLinkLinkProps {

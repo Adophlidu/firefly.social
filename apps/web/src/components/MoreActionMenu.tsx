@@ -1,5 +1,5 @@
 import type { SocialSource } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Menu, MenuButton, type MenuButtonProps, type MenuProps, Transition } from '@headlessui/react';
 import { type ElementType, Fragment, type MouseEvent, type ReactNode, useEffect } from 'react';
 

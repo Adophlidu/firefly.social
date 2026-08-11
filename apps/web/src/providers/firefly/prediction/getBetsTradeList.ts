@@ -1,5 +1,5 @@
 import type { Locale, PredictionPlatform } from '@dimensiondev/enums';
-import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createNextIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { resolvePolymarketLocale } from '#/helpers/prediction/resolvePolymarketLocale.js';

@@ -6,7 +6,7 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { PolymarketBetType } from '@dimensiondev/enums';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import type { PropsWithChildren } from 'react';
 

@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { NotFoundError } from '@dimensiondev/utils';
+import { NotFoundError } from '@dimensiondev/utils/error';
 
 import { AccountSuspendedError } from '#/constants/error.js';
 

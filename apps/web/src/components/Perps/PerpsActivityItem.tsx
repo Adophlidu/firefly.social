@@ -6,7 +6,8 @@ import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@di
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames, removeTrailingZeros } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';

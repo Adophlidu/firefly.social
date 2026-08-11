@@ -1,7 +1,8 @@
 import { NOT_DEPEND_SECRET } from '@dimensiondev/constants/static';
 import { SessionType, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
-import { NotAllowedError, safeUnreachable, TimeoutError, UnreachableError } from '@dimensiondev/utils';
+import { NotAllowedError, TimeoutError, UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 

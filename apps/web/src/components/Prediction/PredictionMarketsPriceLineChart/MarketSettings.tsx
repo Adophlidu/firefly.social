@@ -1,5 +1,5 @@
 import SettingsIcon from '@dimensiondev/assets/settings.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo, useCallback } from 'react';
 

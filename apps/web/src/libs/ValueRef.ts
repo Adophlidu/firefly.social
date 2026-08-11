@@ -1,4 +1,4 @@
-import { defer } from '@dimensiondev/utils';
+import { defer } from '@dimensiondev/utils/defer';
 
 import { logger } from '#/libs/Logger.js';
 

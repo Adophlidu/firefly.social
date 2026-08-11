@@ -12,7 +12,7 @@ import type {
     SessionType,
     SocialSource,
 } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import type { MetadataAttribute } from '@lens-protocol/client';
 
 import type { Account } from '#/providers/types/Account.js';

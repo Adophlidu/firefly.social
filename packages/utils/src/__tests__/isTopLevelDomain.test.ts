@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { isTopLevelDomain } from '#/helpers/isTopLevelDomain.js';
+import { isTopLevelDomain } from '../isTopLevelDomain';
 
 describe('isTopLevelDomain', () => {
     test('should correctly check TLD domain', () => {

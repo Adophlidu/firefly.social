@@ -37,7 +37,7 @@ Layer 2 (Layer 0 + 1 [+ 1.5 for web/ui]):
 import { foo } from '@dimensiondev/web3';
 
 // ✅ FIX: Move shared logic to @dimensiondev/utils (Layer 0)
-import { foo } from '@dimensiondev/utils';
+import { foo } from '@dimensiondev/utils/foo';
 ```
 
 ## In-App Layers (apps/web/src)

@@ -1,6 +1,6 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';

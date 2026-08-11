@@ -1,4 +1,4 @@
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { describe, expect, it } from 'vitest';
 
 import { buildActivityListInitialData } from '#/helpers/buildActivityListInitialData.js';

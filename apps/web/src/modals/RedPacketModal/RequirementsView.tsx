@@ -1,7 +1,7 @@
 import InfoIcon from '@dimensiondev/assets/info.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
-import { getEnumAsArray } from '@dimensiondev/utils';
+import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { memo, useContext } from 'react';

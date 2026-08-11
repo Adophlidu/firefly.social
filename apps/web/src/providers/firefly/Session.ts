@@ -1,6 +1,6 @@
 import { getAccessTokenExpiresAt } from '@dimensiondev/auth';
 import { SessionType } from '@dimensiondev/enums';
-import { NotAllowedError, NotImplementedError } from '@dimensiondev/utils';
+import { NotAllowedError, NotImplementedError } from '@dimensiondev/utils/error';
 import { z } from 'zod';
 
 import { encodeAsciiPayload, encodeNoAsciiPayload } from '#/helpers/encodeSessionPayload.js';

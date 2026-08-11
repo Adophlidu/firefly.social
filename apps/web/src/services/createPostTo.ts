@@ -1,6 +1,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { runInSafeAsync, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { mergeMediaObjects } from '#/helpers/mergeMediaObjects.js';
 import { PostAtUri } from '#/providers/bsky/AtUri.js';

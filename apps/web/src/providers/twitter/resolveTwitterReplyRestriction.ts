@@ -1,5 +1,5 @@
 import { RestrictionType } from '@dimensiondev/enums';
-import { createLookupTableResolver } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 
 export const resolveTwitterReplyRestriction = createLookupTableResolver<
     RestrictionType,

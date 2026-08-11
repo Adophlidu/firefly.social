@@ -1,6 +1,6 @@
 import LinkOut from '@dimensiondev/assets/link.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { memo } from 'react';
 

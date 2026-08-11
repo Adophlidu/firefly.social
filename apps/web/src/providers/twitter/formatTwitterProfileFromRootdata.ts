@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { assert } from '@dimensiondev/utils';
+import { assert } from '@dimensiondev/utils/assert';
 
 import { TWITTER_MENTION_REGEX } from '#/constants/regexp.js';
 import type { RootdataPeople } from '#/providers/types/Firefly.js';

@@ -2,7 +2,7 @@ import FarcasterIcon from '@dimensiondev/assets/farcaster-fill.svg';
 import LensIcon from '@dimensiondev/assets/lens-fill.svg';
 import XIcon from '@dimensiondev/assets/x-fill.svg';
 import { RelatedWalletSource } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { memo, type SVGProps } from 'react';
 
 export interface RelatedSourceIconProps extends SVGProps<SVGSVGElement> {

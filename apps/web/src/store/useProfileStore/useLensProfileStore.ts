@@ -1,7 +1,7 @@
 'use client';
 
 import { AsyncStatus, Source } from '@dimensiondev/enums';
-import { bom } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
 
 import type { CustomSelectors } from '#/helpers/createSelector.js';
 import { createSelectors } from '#/helpers/createSelector.js';

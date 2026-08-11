@@ -1,6 +1,6 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import { useQueries } from '@tanstack/react-query';
 import { compact, first } from 'lodash-es';

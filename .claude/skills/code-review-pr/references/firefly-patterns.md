@@ -27,7 +27,7 @@ Layer 2:
 import { foo } from '@dimensiondev/web3';
 
 // ✅ FIX: Move shared logic to @dimensiondev/utils
-import { foo } from '@dimensiondev/utils';
+import { foo } from '@dimensiondev/utils/foo';
 ```
 
 ### In-app layers (`apps/web/src`)
@@ -124,7 +124,7 @@ className={clsx('foo', isActive && 'active')};
 className={`foo ${isActive ? 'active' : ''}`};
 
 // ✅ REQUIRED
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 className={classNames('foo', isActive && 'active')};
 ```
 
@@ -187,7 +187,7 @@ Firefly has three distinct UI stacks with strict boundaries:
 
 | Surface                            | Stack                                                                                                                 | Where Tamagui lives                                   |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `apps/web`                         | Next.js 16 + Tailwind + `classNames` from `@dimensiondev/utils`                                                       | —                                                     |
+| `apps/web`                         | Next.js 16 + Tailwind + `classNames` from `@dimensiondev/utils/classNames`                                                       | —                                                     |
 | `apps/wallet`                      | Vite SSR + `react-native-web` + **shadcn/ui** (Radix in `src/components/ui/`) + Tailwind + `cn` from `#/lib/utils.js` | — (only mounts rn-ui screens; doesn't author Tamagui) |
 | `@dimensiondev/rn-ui` (ext. repo)  | React Native API + Tamagui (`XStack`, `YStack`, `SizableText`, tokens like `$1`–`$10`, `$bodyMd`, `$text`)            | **There, exclusively** — `DimensionDev/firefly-rn-ui` |
 
@@ -223,7 +223,7 @@ Quick rules:
 - ❌ **Any** import from `tamagui` or `@tamagui/*` inside `apps/`. Tamagui authoring belongs in the external `@dimensiondev/rn-ui` package, never in this repo.
 - ❌ Importing `XStack`, `YStack`, `SizableText`, or any Tamagui-derived re-export from `@dimensiondev/rn-ui` into apps/. apps/wallet should only import whole screens + providers from rn-ui.
 - ❌ Using `classNames` (from `@dimensiondev/utils`) inside apps/wallet — should be `cn` from `#/lib/utils.js`.
-- ❌ Using `cn` from `#/lib/utils.js` inside apps/web — should be `classNames` from `@dimensiondev/utils`.
+- ❌ Using `cn` from `#/lib/utils.js` inside apps/web — should be `classNames` from `@dimensiondev/utils/classNames`.
 - ❌ Reaching into `@dimensiondev/rn-ui` internals. Always import from its public exports (`@dimensiondev/rn-ui`, `/perps`, `/provider`).
 - ❌ Treating apps/wallet as native (no `AsyncStorage`, no Expo APIs, no Metro-only assumptions).
 

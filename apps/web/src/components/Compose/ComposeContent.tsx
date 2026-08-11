@@ -1,7 +1,7 @@
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { AttachmentType, type SocialSource } from '@dimensiondev/enums';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { last } from 'lodash-es';
 

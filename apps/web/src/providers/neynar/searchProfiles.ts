@@ -1,5 +1,5 @@
 import { NEYNAR_URL } from '@dimensiondev/constants/static';
-import { createIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils';
+import { createIndicator, createPageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { fetchNeynarJson } from '#/helpers/fetchNeynarJson.js';

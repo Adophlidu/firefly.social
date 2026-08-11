@@ -1,5 +1,5 @@
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import type { HTMLProps, ReactElement, ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';

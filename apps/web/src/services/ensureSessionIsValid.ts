@@ -1,5 +1,5 @@
 import { SessionType } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import { ensureBskySessionIsValid } from '#/providers/bsky/ensureBskySessionIsValid.js';
 import type { BskySession } from '#/providers/bsky/Session.js';

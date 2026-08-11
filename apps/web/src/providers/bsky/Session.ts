@@ -1,6 +1,6 @@
 import type { AtpSessionData } from '@atproto/api';
 import { SessionType } from '@dimensiondev/enums';
-import { NotAllowedError } from '@dimensiondev/utils';
+import { NotAllowedError } from '@dimensiondev/utils/error';
 
 import { encodeAsciiPayload } from '#/helpers/encodeSessionPayload.js';
 import { BaseSession } from '#/providers/base/Session.js';

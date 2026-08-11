@@ -1,5 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { compose } from '@dimensiondev/utils';
+import { compose } from '@dimensiondev/utils/compose';
 import { z } from 'zod';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';

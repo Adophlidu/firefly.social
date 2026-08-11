@@ -2,7 +2,7 @@
 
 import ArrowDown from '@dimensiondev/assets/arrow-down.svg';
 import { NetworkType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { rpSupportedChains } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero, leftShift } from '@dimensiondev/web3/numbers';

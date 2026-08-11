@@ -1,5 +1,6 @@
 import type { Locale } from '@dimensiondev/enums';
-import { safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import satori from 'satori';
 import urlcat from 'urlcat';
 

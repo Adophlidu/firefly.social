@@ -1,5 +1,6 @@
 import { PasswordStep, PasswordWorkflow } from '@dimensiondev/enums';
-import { runInSafeAsync, safeUnreachable, unreachable } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { safeUnreachable, unreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 
 import { queryClient } from '#/configs/queryClient.js';

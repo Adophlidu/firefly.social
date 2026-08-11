@@ -1,4 +1,4 @@
-import { removeTrailingZeros } from '@dimensiondev/utils';
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 
 import type { FifaGroupScoreTeam } from '#/providers/types/Firefly.js';
 

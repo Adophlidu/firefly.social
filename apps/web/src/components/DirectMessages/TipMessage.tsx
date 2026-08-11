@@ -1,7 +1,7 @@
 'use client';
 
 import DollarIcon from '@dimensiondev/assets/dollar.svg';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';

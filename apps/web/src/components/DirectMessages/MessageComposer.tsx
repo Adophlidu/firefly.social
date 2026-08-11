@@ -5,7 +5,7 @@ import GifIcon from '@dimensiondev/assets/gif.svg';
 import PlayIcon from '@dimensiondev/assets/play.svg';
 import SendIcon from '@dimensiondev/assets/send.svg';
 import { ComposerToolButton } from '@dimensiondev/ui/ComposerToolButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import {

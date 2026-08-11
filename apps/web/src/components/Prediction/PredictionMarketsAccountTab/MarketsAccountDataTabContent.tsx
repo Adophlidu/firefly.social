@@ -2,7 +2,7 @@
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 

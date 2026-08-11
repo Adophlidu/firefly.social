@@ -1,5 +1,5 @@
 import { PredictionPlatform, SearchType, Source } from '@dimensiondev/enums';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import {
     FARCASTER_PROFILE_REGEX,

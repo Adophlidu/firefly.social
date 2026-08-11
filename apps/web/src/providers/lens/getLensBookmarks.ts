@@ -4,7 +4,7 @@ import {
     createPageable,
     type Pageable,
     type PageIndicator,
-} from '@dimensiondev/utils';
+} from '@dimensiondev/utils/pageable';
 import { PageSize } from '@lens-protocol/client';
 import { fetchPostBookmarks } from '@lens-protocol/client/actions';
 

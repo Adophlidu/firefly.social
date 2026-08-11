@@ -1,4 +1,4 @@
-import { unreachable } from '@dimensiondev/utils';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 import { PostReactionType } from '@lens-protocol/client';
 import { undoReaction } from '@lens-protocol/client/actions';
 

@@ -3,7 +3,7 @@
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { isUndefined, last } from 'lodash-es';

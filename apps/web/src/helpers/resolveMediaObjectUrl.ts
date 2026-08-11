@@ -1,7 +1,8 @@
 import { SORTED_MEDIA_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { FileMimeType, MediaSource, Source } from '@dimensiondev/enums';
-import { createLookupTableResolver, UnreachableError } from '@dimensiondev/utils';
+import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
+import { UnreachableError } from '@dimensiondev/utils/error';
 
 import type { MediaObject, VideoMetadata } from '#/types/compose.js';
 import type { IGif } from '#/types/giphy.js';

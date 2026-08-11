@@ -1,7 +1,7 @@
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover } from '@dimensiondev/ui/Popover';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { type Ref, useState } from 'react';
 
 import { dynamic } from '#/esm/dynamic.js';

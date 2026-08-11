@@ -1,7 +1,7 @@
 import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { formatPriceToCents } from '@dimensiondev/utils';
+import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { safe } from '@dimensiondev/web3/numbers';
 import { isSameAddress, resolvePublicRpcUrl } from '@dimensiondev/web3/utils';

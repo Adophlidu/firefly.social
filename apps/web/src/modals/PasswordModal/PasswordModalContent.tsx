@@ -1,6 +1,6 @@
 import { SESSION_PASSWORD_INPUT_ID } from '@dimensiondev/constants/static';
 import { PasswordStep, PasswordWorkflow, PasswordWorkflowConfig } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useState } from 'react';
 import { useAsyncFn } from 'react-use';

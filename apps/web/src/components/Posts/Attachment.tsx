@@ -6,7 +6,7 @@ import Play from '@dimensiondev/assets/play.svg';
 import { SUPPORTED_MULTIPLE_EMBED_SOURCES, SUPPORTED_PREVIEW_MEDIA_TYPES } from '@dimensiondev/constants/computed';
 import { IMAGE_KIT_ATTACHMENT } from '@dimensiondev/constants/static';
 import { AttachmentType } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, type SyntheticEvent, useCallback, useMemo } from 'react';

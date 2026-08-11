@@ -1,7 +1,7 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
-import { parseUrl } from '@dimensiondev/utils';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import type { SignInOptions } from '@farcaster/miniapp-host';
 import { toHex } from 'viem';
 import { optimism } from 'viem/chains';

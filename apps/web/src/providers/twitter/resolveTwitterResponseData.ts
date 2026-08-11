@@ -1,4 +1,4 @@
-import { AuthenticationError, NotFoundError } from '@dimensiondev/utils';
+import { AuthenticationError, NotFoundError } from '@dimensiondev/utils/error';
 
 import type { ResponseJson } from '#/types/utility.js';
 

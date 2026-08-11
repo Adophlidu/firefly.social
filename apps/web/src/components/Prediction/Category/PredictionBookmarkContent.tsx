@@ -2,7 +2,7 @@
 
 import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';

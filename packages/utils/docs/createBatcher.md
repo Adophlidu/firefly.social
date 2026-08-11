@@ -5,7 +5,7 @@ Batches individual async requests into grouped fetches to reduce network overhea
 ## Usage
 
 ```typescript
-import { createBatcher } from '@dimensiondev/utils';
+import { createBatcher } from '@dimensiondev/utils/createBatcher';
 
 const fetchUser = createBatcher(
     'fetch-users',

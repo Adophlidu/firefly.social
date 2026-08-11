@@ -3,7 +3,9 @@
 import { HIDDEN_SECRET } from '@dimensiondev/constants/static';
 import { AsyncStatus, SessionType } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { AuthenticationError, bom, ForbiddenError, runInSafeAsync } from '@dimensiondev/utils';
+import { bom } from '@dimensiondev/utils/bom';
+import { AuthenticationError, ForbiddenError } from '@dimensiondev/utils/error';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { t } from '@lingui/core/macro';
 import dayjs from 'dayjs';
 import { getSession, signOut } from 'next-auth/react';

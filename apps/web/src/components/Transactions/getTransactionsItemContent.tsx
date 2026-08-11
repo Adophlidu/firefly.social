@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { PerpsActivityItem } from '#/components/Perps/PerpsActivityItem.js';
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';

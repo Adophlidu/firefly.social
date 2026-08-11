@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils';
+import { parseJson } from '@dimensiondev/utils/parseJson';
 
 import { normalizeRecord } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import { classifySport } from '#/helpers/prediction/sportClassify.js';

@@ -47,7 +47,7 @@ Don't duplicate the rules here — read the authoritative docs and use ESLint to
 
 - **Layer hierarchy** (in-app and workspace package layers, SingletonModal pattern, common violations) → `/architecture`
 - **Import paths** (`#/` alias with `.js` extension, no relative `../`, no `next/image`/`next/link`/`next/navigation` direct) → `CLAUDE.md` + `/architecture`
-- **Class names** (`classNames` from `@dimensiondev/utils` in apps/web, `cn` from `#/lib/utils.js` in apps/wallet; no `clsx`, no template literals) → `CLAUDE.md`
+- **Class names** (`classNames` from `@dimensiondev/utils/classNames` in apps/web, `cn` from `#/lib/utils.js` in apps/wallet; no `clsx`, no template literals) → `CLAUDE.md`
 - **Client/server components** (`'use client'` as the first line + blank line, then imports) → `CLAUDE.md`
 - **i18n** (Lingui macros from `@lingui/react/macro` and `@lingui/core/macro` — NOT `@lingui/macro`) → `/i18n`
 - **rn-ui imports** (whole-screen + Provider only from the external `@dimensiondev/rn-ui` package; tamagui is never authored in this repo) → `CLAUDE.md` (Tamagui boundary)

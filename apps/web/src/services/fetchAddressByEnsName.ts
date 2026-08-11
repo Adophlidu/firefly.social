@@ -1,5 +1,5 @@
 import { EnsNameSource } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 
 import { resolveAddressFromProfile } from '#/helpers/resolveAddressFromProfile.js';
 import { searchIdentity } from '#/providers/firefly/endpoint/searchIdentity.js';

@@ -1,4 +1,4 @@
-import { assert } from '@dimensiondev/utils';
+import { assert } from '@dimensiondev/utils/assert';
 import { RED_PACKETS } from '@dimensiondev/web3/chains';
 
 export function getRedPacketContractAddress(chainId: number) {

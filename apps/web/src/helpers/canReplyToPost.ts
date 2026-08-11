@@ -1,5 +1,5 @@
 import { RestrictionType, Source } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isUndefined } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';

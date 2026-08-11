@@ -1,5 +1,5 @@
 import { Source } from '@dimensiondev/enums';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
 import { OpenGraphProcessor } from '#/providers/og/Processor.js';
 import { convertTwitterAvatar } from '#/providers/twitter/formatTwitterProfile.js';

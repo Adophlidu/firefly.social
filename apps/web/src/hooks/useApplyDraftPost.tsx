@@ -3,7 +3,7 @@ import { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { CharTag, DraftPostType, FileMimeType, MediaSource } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { runInSafeAsync } from '@dimensiondev/utils';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { toFixed } from '@dimensiondev/web3/numbers';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';

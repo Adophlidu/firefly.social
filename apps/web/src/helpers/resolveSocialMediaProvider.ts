@@ -1,6 +1,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { attemptUntil, safeUnreachable, UnreachableError } from '@dimensiondev/utils';
+import { attemptUntil } from '@dimensiondev/utils/attemptUntil';
+import { UnreachableError } from '@dimensiondev/utils/error';
+import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isServer } from '@tanstack/react-query';
 
 import { bskySocialMediaProvider } from '#/providers/bsky/SocialMedia.js';
