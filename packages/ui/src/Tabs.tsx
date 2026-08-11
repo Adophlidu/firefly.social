@@ -2,6 +2,7 @@
 
 import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
 import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
+import { useThrottledCallback } from '@dimensiondev/hooks';
 import { classNames } from '@dimensiondev/utils';
 import {
     createContext,
@@ -36,45 +37,6 @@ function getNextHorizontalScrollLeft(metrics: HorizontalScrollMetrics, direction
     }
 
     return Math.min(maxScroll, scrollLeft + step);
-}
-
-type ThrottledCallback<T extends (...args: any[]) => void> = T & {
-    cancel: () => void;
-};
-
-/**
- * Creates a throttled callback using requestAnimationFrame.
- * The callback will be executed at most once per animation frame (~60fps),
- * making it ideal for scroll and resize event handlers.
- */
-function useThrottledCallback<T extends (...args: any[]) => void>(callback: T): ThrottledCallback<T> {
-    const rafIdRef = useRef<number | null>(null);
-    const callbackRef = useRef(callback);
-
-    callbackRef.current = callback;
-
-    const cancel = useCallback(() => {
-        if (rafIdRef.current !== null) {
-            cancelAnimationFrame(rafIdRef.current);
-            rafIdRef.current = null;
-        }
-    }, []);
-
-    const throttledCallback = useMemo(() => {
-        const fn = ((...args: Parameters<T>) => {
-            if (rafIdRef.current !== null) return;
-
-            rafIdRef.current = requestAnimationFrame(() => {
-                callbackRef.current(...args);
-                rafIdRef.current = null;
-            });
-        }) as unknown as ThrottledCallback<T>;
-
-        fn.cancel = cancel;
-        return fn;
-    }, [cancel]);
-
-    return throttledCallback;
 }
 
 type Variant = 'default' | 'second' | 'solid' | 'subtle' | 'main';

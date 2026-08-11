@@ -1307,6 +1307,9 @@ importers:
       '@dimensiondev/exception-tracker':
         specifier: workspace:^
         version: link:../exception-tracker
+      '@dimensiondev/hooks':
+        specifier: workspace:^
+        version: link:../hooks
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
