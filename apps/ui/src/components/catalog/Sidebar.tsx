@@ -94,7 +94,7 @@ export const Sidebar = memo(function Sidebar({ onNavigate, className }: SidebarP
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Filter components…"
                     aria-label="Filter components"
-                    className="w-full rounded-lg border border-line bg-input py-1.5 pl-8 pr-3 text-sm text-main placeholder:text-third focus:border-fireflyBrand focus:outline-none"
+                    className="w-full rounded-lg border border-line bg-thirdMain py-1.5 pl-8 pr-3 text-sm text-main placeholder:text-third focus:border-fireflyBrand focus:outline-none"
                 />
             </div>
             <ul className="mb-6">
