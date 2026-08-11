@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { MentionLink } from '@dimensiondev/ui/MentionLink';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { isValidAddressEthereum, isValidAddressSolana, isValidDomainEthereum } from '@dimensiondev/web3/utils';
 import { memo } from 'react';
@@ -12,7 +13,6 @@ import { ChannelTag } from '#/components/Markup/MarkupLink/ChannelTag.js';
 import { DomainTag } from '#/components/Markup/MarkupLink/DomainTag.js';
 import { ExternalLink } from '#/components/Markup/MarkupLink/ExternalLink.js';
 import { Hashtag } from '#/components/Markup/MarkupLink/Hashtag.js';
-import { MentionLink } from '#/components/Markup/MarkupLink/MentionLink.js';
 import { MentionLinkWithQueryProfile } from '#/components/Markup/MarkupLink/MentionLinkWithQueryProfile.js';
 import { SymbolTag } from '#/components/Markup/MarkupLink/SymbolTag.js';
 import { TcoLink } from '#/components/Markup/MarkupLink/TcoLink.js';
@@ -78,6 +78,7 @@ export const MarkupLink = memo<MarkupLinkProps>(function MarkupLink({ title, pos
                             displayHandle={displayHandle}
                             href={link}
                             className="inline-block"
+                            LinkComponent={Link}
                         />
                     </ProfileTippy>
                 );
@@ -99,6 +100,7 @@ export const MarkupLink = memo<MarkupLinkProps>(function MarkupLink({ title, pos
                             handle={handle}
                             href={getProfileUrl({ source, handle })}
                             className="inline-block"
+                            LinkComponent={Link}
                         />
                     </ProfileTippy>
                 );
@@ -106,7 +108,9 @@ export const MarkupLink = memo<MarkupLinkProps>(function MarkupLink({ title, pos
 
             case Source.Twitter:
                 if (post?.isTruthSocial) {
-                    return <MentionLink handle={handle} href={`https://truthsocial.com/@${handle}`} />;
+                    return (
+                        <MentionLink handle={handle} href={`https://truthsocial.com/@${handle}`} LinkComponent={Link} />
+                    );
                 }
                 const bioMention = profile?.bioContext?.mentions?.find((x) => x.id === handle);
                 const postMention = post?.mentions?.find(
@@ -128,6 +132,7 @@ export const MarkupLink = memo<MarkupLinkProps>(function MarkupLink({ title, pos
                             handle={handle}
                             href={getProfileUrl(postMention ? postMention : { source, handle })}
                             className="inline-block"
+                            LinkComponent={Link}
                         />
                     </ProfileTippy>
                 );
@@ -148,6 +153,7 @@ export const MarkupLink = memo<MarkupLinkProps>(function MarkupLink({ title, pos
                             handle={handle}
                             href={getProfileUrl(postMention ? postMention : { source, handle })}
                             className="inline-block"
+                            LinkComponent={Link}
                         />
                     </ProfileTippy>
                 );

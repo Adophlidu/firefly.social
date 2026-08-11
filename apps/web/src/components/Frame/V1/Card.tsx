@@ -1,11 +1,12 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ActionType } from '@dimensiondev/enums';
+import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
 import { useRef } from 'react';
 
-import { FootnoteLink } from '#/components/FootnoteLink.js';
 import { Button } from '#/components/Frame/V1/Button.js';
 import { Input } from '#/components/Frame/V1/Input.js';
 import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { getSessionFromStorageBySource } from '#/helpers/getSessionFromStorage.js';
 import type { FrameButton, FrameV1 } from '#/types/frame.js';
@@ -79,7 +80,7 @@ export function Card({ frame, source, readonly = false, loading = false, onButto
                     </div>
                 ) : null}
             </div>
-            <FootnoteLink href={frame.url} />
+            <FootnoteLink href={frame.url} LinkComponent={Link} />
         </div>
     );
 }

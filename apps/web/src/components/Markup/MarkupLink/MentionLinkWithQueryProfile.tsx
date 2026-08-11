@@ -1,21 +1,20 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { MentionLink } from '@dimensiondev/ui/MentionLink';
 import { useQueries } from '@tanstack/react-query';
 import { compact, first } from 'lodash-es';
-import type { LinkProps } from 'next/link.js';
 import { memo, type ReactNode } from 'react';
 
-import { MentionLink } from '#/components/Markup/MarkupLink/MentionLink.js';
+import { Link } from '#/components/Link.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
 
-interface Props extends Omit<LinkProps, 'href'> {
+interface Props {
     handle: string;
     className?: string;
-    ref?: React.Ref<HTMLAnchorElement>;
     source: SocialSource;
     fallback?: ReactNode;
 }
@@ -23,10 +22,8 @@ interface Props extends Omit<LinkProps, 'href'> {
 export const MentionLinkWithQueryProfile = memo<Props>(function MentionLinkWithQueryProfile({
     handle,
     className,
-    ref,
     source,
     fallback = null,
-    ...rest
 }) {
     const profile = useQueries({
         queries: [
@@ -68,7 +65,12 @@ export const MentionLinkWithQueryProfile = memo<Props>(function MentionLinkWithQ
                 id: profile.profileId,
             }}
         >
-            <MentionLink handle={profile.handle} href={getProfileUrl(profile)} className="inline-block" {...rest} />
+            <MentionLink
+                handle={profile.handle}
+                href={getProfileUrl(profile)}
+                className="inline-block"
+                LinkComponent={Link}
+            />
         </ProfileTippy>
     );
 });

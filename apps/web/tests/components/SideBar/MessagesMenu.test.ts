@@ -19,7 +19,7 @@ vi.mock('@lingui/core/macro', () => ({
         (count === 1 ? forms.one : forms.other).split('#').join(String(count)),
 }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
-vi.mock('#/components/SideBar/BaseMenuItem.js', () => ({
+vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
     BaseMenuItem: ({ icon, menuName }: { icon: ReactNode; menuName: ReactNode }) =>
         createElement('div', null, icon, menuName),
 }));

@@ -1,11 +1,12 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MutableRefObject, useCallback, useEffect, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 
 interface ExclusiveEventsProps {
     isSelected: boolean;
@@ -81,6 +82,7 @@ export const ExclusiveEvents = memo<ExclusiveEventsProps>(function ExclusiveEven
             menuName={<Trans>Exclusive Events</Trans>}
             icon={<ActivityIconVideo loop={isHovering} registerPlay={playActiveVideoRef} />}
             onMouseEnter={() => playActiveVideoRef.current()}
+            LinkComponent={Link}
         />
     );
 });

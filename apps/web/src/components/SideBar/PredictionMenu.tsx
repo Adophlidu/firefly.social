@@ -2,11 +2,12 @@
 
 import PredictionSelectedIcon from '@dimensiondev/assets/prediction.selected.svg';
 import PredictionIcon from '@dimensiondev/assets/prediction.svg';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
@@ -52,6 +53,7 @@ export const PredictionMenu = memo<PredictionMenuProps>(function PredictionMenu(
                     />
                 </span>
             }
+            LinkComponent={Link}
         />
     );
 });

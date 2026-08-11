@@ -4,11 +4,12 @@ import BookmarkSelectedIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { BOOKMARK_SOURCES, DEFAULT_BOOKMARK_SOURCE } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 
@@ -50,6 +51,7 @@ export const BookmarkMenu = memo<BookmarkMenuProps>(function BookmarkMenu({ isSe
             collapsed={collapsed}
             menuName={<Trans>Bookmarks</Trans>}
             icon={<Icon width={20} height={20} />}
+            LinkComponent={Link}
         />
     );
 });

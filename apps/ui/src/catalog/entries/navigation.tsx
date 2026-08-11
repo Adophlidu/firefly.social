@@ -4,10 +4,14 @@ import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCa
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
+import { BaseMenuItemDemo } from '#/components/catalog/BaseMenuItemDemo.js';
 import { ChannelTabsDemo } from '#/components/catalog/ChannelTabsDemo.js';
 import { ConditionalLinkDemo } from '#/components/catalog/ConditionalLinkDemo.js';
+import { FootnoteLinkDemo } from '#/components/catalog/FootnoteLinkDemo.js';
+import { MentionLinkDemo } from '#/components/catalog/MentionLinkDemo.js';
 import { PureLinkDemo } from '#/components/catalog/PureLinkDemo.js';
 import { SecondTabsDemo } from '#/components/catalog/SecondTabsDemo.js';
+import { SolidSourceTabsDemo } from '#/components/catalog/SolidSourceTabsDemo.js';
 import { SolidTabsDemo } from '#/components/catalog/SolidTabsDemo.js';
 import { SourceNavDemo } from '#/components/catalog/SourceNavDemo.js';
 import { SourceTabsBarDemo } from '#/components/catalog/SourceTabsBarDemo.js';
@@ -74,11 +78,12 @@ const [value, setValue] = useState('posts');
             slug: 'footnote-link',
             title: 'Footnote Link',
             description:
-                "Static style reference only. text-sm text-secondary hover:underline — shown under embedded content. (ElementAnchor is a behavior-only infinite-scroll sentinel with no visual style of its own, so it is out of scope for this catalog. NotFoundView and ProfileVerifyBadge stay in apps/web — real coupling beyond just Link: DefaultRightSidebar page layout / a data-fetching hook + Image. SolidSourceTabs also stays, since resolveSourceUIName labeling is inherently app-specific, but it's now built on the portable SolidTabs below.)",
-            render: <span className="text-sm text-secondary hover:underline">firefly.social</span>,
-            usage: `<a href={url} className="text-sm text-secondary hover:underline">
-  firefly.social
-</a>`,
+                'Live @dimensiondev/ui/FootnoteLink — a hostname-only link shown under embedded content (frame/snap cards). Renders null when the URL has no parseable hostname. Same LinkComponent-injection decoupling.',
+            render: <FootnoteLinkDemo />,
+            usage: `import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
+import { Link } from '#/components/Link.js';
+
+<FootnoteLink href="https://firefly.social" LinkComponent={Link} />`,
         },
         {
             slug: 'second-tabs',
@@ -255,6 +260,53 @@ import { Link } from '#/components/Link.js';
             usage: `import { PredictionCategorySecondaryChip } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
 
 <PredictionCategorySecondaryChip isActive={isActive}>Live</PredictionCategorySecondaryChip>`,
+        },
+        {
+            slug: 'base-menu-item',
+            title: 'Base Menu Item',
+            description:
+                'Live @dimensiondev/ui/BaseMenuItem — the sidebar nav row (icon + label, collapsed-state tooltip). Renders null when href is falsy. Same LinkComponent-injection decoupling.',
+            render: <BaseMenuItemDemo />,
+            usage: `import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { Link } from '#/components/Link.js';
+
+<BaseMenuItem
+  href="/home"
+  isSelected={isSelected}
+  collapsed={collapsed}
+  menuName={<Trans>Home</Trans>}
+  icon={<HomeIcon width={20} height={20} />}
+  LinkComponent={Link}
+/>`,
+        },
+        {
+            slug: 'mention-link',
+            title: 'Mention Link',
+            description:
+                'Live @dimensiondev/ui/MentionLink — an inline @handle link used in post/bio markup rendering. Renders null when handle is empty. Same LinkComponent-injection decoupling.',
+            render: <MentionLinkDemo />,
+            usage: `import { MentionLink } from '@dimensiondev/ui/MentionLink';
+import { Link } from '#/components/Link.js';
+
+<MentionLink handle={handle} displayHandle={displayHandle} href={profileUrl} LinkComponent={Link} />`,
+        },
+        {
+            slug: 'solid-source-tabs',
+            title: 'Solid Source Tabs',
+            description:
+                'Live @dimensiondev/ui/SolidSourceTabs — a generic SolidTabs<T> composition for a fixed set of "sources" (e.g. bookmark platform tabs), deriving each link from the sources array. itemRender/LinkComponent are required props; apps/web supplies resolveSourceUIName (a lingui-baked lookup table) and its real Link. Click a tab to switch.',
+            render: <SolidSourceTabsDemo />,
+            usage: `import { SolidSourceTabs } from '@dimensiondev/ui/SolidSourceTabs';
+import { Link } from '#/components/Link.js';
+import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
+
+<SolidSourceTabs
+  active={source}
+  sources={BOOKMARK_SOURCES.map((s) => ({ source: s, link: resolveBookmarkUrl(s) }))}
+  onChange={setSource}
+  itemRender={resolveSourceUIName}
+  LinkComponent={Link}
+/>`,
         },
     ],
 };

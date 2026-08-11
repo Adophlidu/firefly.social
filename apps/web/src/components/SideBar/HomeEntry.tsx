@@ -4,9 +4,10 @@ import HomeSelectedIcon from '@dimensiondev/assets/home.selected.svg';
 import HomeIcon from '@dimensiondev/assets/home.svg';
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { PageRoute, SourceInURL } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { usePathname } from '#/esm/navigation.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
@@ -45,6 +46,7 @@ export function HomeEntry({ collapsed }: HomeEntryProps) {
                 collapsed={collapsed}
                 menuName={<Trans>Home</Trans>}
                 icon={<Icon width={20} height={20} />}
+                LinkComponent={Link}
             />
         </li>
     );

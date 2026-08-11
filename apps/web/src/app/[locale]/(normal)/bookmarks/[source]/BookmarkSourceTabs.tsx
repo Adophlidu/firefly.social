@@ -3,9 +3,11 @@
 import { BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import type { BookmarkSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { SolidSourceTabs } from '@dimensiondev/ui/SolidSourceTabs';
 
-import { SolidSourceTabs } from '#/components/Tabs/SolidSourceTabs.js';
+import { Link } from '#/components/Link.js';
 import { resolveBookmarkUrl } from '#/helpers/resolveBookmarkUrl.js';
+import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
 import { captureBookmarkTabClick } from '#/providers/telemetry/captureBookmarkTabEvent.js';
 import { captureBookmarkTokenViewEvent } from '#/providers/telemetry/captureTokenEvent.js';
 
@@ -25,6 +27,8 @@ export function BookmarkSourceTabs({ source }: Props) {
                 captureBookmarkTabClick(source as BookmarkSource);
                 if (source === Source.Tokens) captureBookmarkTokenViewEvent('direct');
             }}
+            itemRender={resolveSourceUIName}
+            LinkComponent={Link}
         />
     );
 }

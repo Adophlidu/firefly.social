@@ -7,11 +7,12 @@ import NotificationIcon from '@dimensiondev/assets/notification.svg';
 import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
 import NotificationDotSelectedIcon from '@dimensiondev/assets/notification-dot-selected.svg';
 import { NotificationSourceType, PageRoute, Source } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { usePathname } from '#/esm/navigation.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
@@ -77,6 +78,7 @@ export const NotificationMenu = memo<NotificationMenuProps>(function Notificatio
             menuName={<Trans>Notifications</Trans>}
             icon={<Icon className={hasNewNotification ? 'swing-animation' : ''} width={size} height={size} />}
             onClick={onLinkClick}
+            LinkComponent={Link}
         />
     );
 });

@@ -3,11 +3,12 @@
 import ExploreSelectedIcon from '@dimensiondev/assets/explore.selected.svg';
 import ExploreIcon from '@dimensiondev/assets/explore.svg';
 import { DEFAULT_EXPLORE_TYPE } from '@dimensiondev/constants/computed';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { useExploreTabs } from '#/hooks/useExploreTabs.js';
 
@@ -39,6 +40,7 @@ export const ExploreEntranceMenu = memo<ExploreEntranceMenuProps>(function Explo
             collapsed={collapsed}
             menuName={<Trans>Explore</Trans>}
             icon={<Icon width={size} height={size} />}
+            LinkComponent={Link}
         />
     );
 });

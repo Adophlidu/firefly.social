@@ -2,14 +2,15 @@ import type { AppRouterProgressInstance } from '@bprogress/next';
 import { SITE_NAME } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
 import type { Context, SetPrimaryButton } from '@farcaster/miniapp-host';
 import { memo, useMemo, useState } from 'react';
 import type { z } from 'zod';
 
-import { FootnoteLink } from '#/components/FootnoteLink.js';
 import { frameComposeCast } from '#/components/Frame/V2/frameComposeCast.js';
 import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
 import { Image } from '#/components/Image.js';
+import { Link } from '#/components/Link.js';
 import { closeFrameViewerModal, openFrameViewerModal } from '#/controllers/openFrameViewerModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { useRouter } from '#/esm/navigation.js';
@@ -198,7 +199,7 @@ export const Card = memo<CardProps>(function Card({ post, frame }) {
                     </ClickableButton>
                 )}
             </div>
-            <FootnoteLink href={frame.x_url} />
+            <FootnoteLink href={frame.x_url} LinkComponent={Link} />
         </div>
     );
 });

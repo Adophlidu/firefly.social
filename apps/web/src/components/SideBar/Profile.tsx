@@ -4,10 +4,11 @@ import ProfileSelectedIcon from '@dimensiondev/assets/profile.selected.svg';
 import ProfileIcon from '@dimensiondev/assets/profile.svg';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { usePathname } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
@@ -76,6 +77,7 @@ export function Profile({ collapsed: sideBarCollapsed = false }: ProfileProps) {
             collapsed={sideBarCollapsed}
             menuName={<Trans>Profile</Trans>}
             icon={<Icon width={20} height={20} />}
+            LinkComponent={Link}
         />
     );
 }

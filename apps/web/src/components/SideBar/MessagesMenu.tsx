@@ -2,12 +2,13 @@
 
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { classNames } from '@dimensiondev/utils';
 import { plural } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
+import { Link } from '#/components/Link.js';
 import { formatDmUnreadCount } from '#/components/SideBar/formatDmUnreadCount.js';
 import { useAuthenticatedDmAccount, useDmCounters } from '#/hooks/useDmSession.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -66,6 +67,7 @@ export const MessagesMenu = memo<MessagesMenuProps>(function MessagesMenu({ isSe
                     {collapsed ? <UnreadBadge count={unreadCount} collapsed /> : null}
                 </span>
             }
+            LinkComponent={Link}
         />
     );
 });

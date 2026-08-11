@@ -6,13 +6,14 @@ import PerpetualsIcon from '@dimensiondev/assets/perpetuals.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
 import SettingsIcon from '@dimensiondev/assets/setting.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo } from 'react';
 
+import { Link } from '#/components/Link.js';
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { DEFAULT_PERPS_MARKET } from '#/components/Perps/marketSelection.js';
-import { BaseMenuItem } from '#/components/SideBar/BaseMenuItem.js';
 import { BookmarkMenu } from '#/components/SideBar/BookmarkMenu.js';
 import { ExclusiveEvents } from '#/components/SideBar/ExclusiveEvents.js';
 import { ExploreEntranceMenu } from '#/components/SideBar/ExploreEntranceMenu.js';
@@ -157,6 +158,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                                     <></>
                                                 )
                                             }
+                                            LinkComponent={Link}
                                         />
                                     )}
                                 </li>
