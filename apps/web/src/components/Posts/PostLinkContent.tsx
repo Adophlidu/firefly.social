@@ -1,11 +1,11 @@
 import { PostType } from '@dimensiondev/enums';
+import { Player } from '@dimensiondev/ui/Player';
 import { memo, useMemo } from 'react';
 
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
 import { TokenCard } from '#/components/EmbedCards/TokenCard.js';
 import { FrameLayout } from '#/components/Frame/Layout.js';
 import { OembedLayout } from '#/components/Oembed/index.js';
-import { Player } from '#/components/Oembed/Player.js';
 import { checkIfHasRedPacket } from '#/components/Posts/PostBodyContent.js';
 import { PredictionEventCard } from '#/components/Posts/PredictionEventCard.js';
 import { PredictionProfileCard } from '#/components/Posts/PredictionProfileCard.js';

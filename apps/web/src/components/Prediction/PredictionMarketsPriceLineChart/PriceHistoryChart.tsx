@@ -1,6 +1,7 @@
 'use client';
 
 import type { BetsPriceTimeRange, PredictionPlatform } from '@dimensiondev/enums';
+import { ChartTooltip } from '@dimensiondev/ui/ChartTooltip';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
@@ -8,7 +9,6 @@ import { useQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 
-import { ChartTooltip } from '#/components/Prediction/PredictionMarketsPriceLineChart/ChartTooltip.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { getBetsMarketPriceHistory } from '#/providers/prediction/getBetsMarketPriceHistory.js';

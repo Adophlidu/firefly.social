@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseEmbedPlayerIframe } from '#/helpers/parseEmbedPlayerIframe.js';
+import { parseEmbedPlayerIframe } from '#/Player.js';
 
 describe('parseEmbedPlayerIframe', () => {
     it('accepts a single allowlisted iframe from the OG worker', () => {

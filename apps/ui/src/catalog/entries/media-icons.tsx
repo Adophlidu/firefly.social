@@ -1,5 +1,6 @@
 import { PredictionPlatform, RelatedWalletSource, Source } from '@dimensiondev/enums';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+import { Player } from '@dimensiondev/ui/Player';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -249,6 +250,28 @@ import { t } from '@lingui/core/macro';
   previewLabel={t\`Preview sticker\`}
   stickerAltLabel={t\`Sticker\`}
 />`,
+        },
+        {
+            slug: 'oembed-player',
+            title: 'Oembed Player',
+            description:
+                'Live @dimensiondev/ui/Player — renders an allowlisted embed iframe (YouTube, Twitch, Spotify, SoundCloud, TikTok, ...) parsed out of an OG-worker-provided HTML snippet. Renders null for anything that fails the single-iframe/HTTPS/allowlisted-host checks.',
+            render: (
+                <>
+                    <Swatch label="YouTube">
+                        <Player html='<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" width="100%" height="220" allow="accelerometer; encrypted-media" allowfullscreen></iframe>' />
+                    </Swatch>
+                    <Swatch label="Spotify">
+                        <Player
+                            html='<iframe src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT" width="100%" height="152" allow="encrypted-media"></iframe>'
+                            isSpotify
+                        />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { Player } from '@dimensiondev/ui/Player';
+
+<Player html={oembedHtml} isSpotify={isSpotifyEmbed} />`,
         },
     ],
 };

@@ -9,6 +9,7 @@ import { CoverContainer } from '@dimensiondev/ui/CoverContainer';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
+import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 import { Section } from '@dimensiondev/ui/Section';
@@ -20,6 +21,7 @@ import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChartTooltipDemo } from '#/components/catalog/ChartTooltipDemo.js';
 import { CountdownTimerDemo } from '#/components/catalog/CountdownTimerDemo.js';
 import { EventTimeDemo } from '#/components/catalog/EventTimeDemo.js';
 import { PredictionMarketResolutionDemo } from '#/components/catalog/PredictionMarketResolutionDemo.js';
@@ -473,6 +475,32 @@ import { Trans } from '@lingui/react/macro';
             usage: `import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
 
 <CountdownTimer endTime={goLiveTimestamp} onEnd={() => refetch()} />`,
+        },
+        {
+            slug: 'penalty-shootout-dots',
+            title: 'Penalty Shootout Dots',
+            description:
+                'Live @dimensiondev/ui/PenaltyShootoutDots — one side of a penalty shootout as a row of dots: green = scored, red = missed, gray = pending. Grows past five kicks; renders nothing for an empty/missing outcomes array.',
+            render: (
+                <div className="space-y-2">
+                    <PenaltyShootoutDots outcomes={[1, 2, 1, 0]} />
+                    <PenaltyShootoutDots outcomes={[1, 1, 1, 1, 1, 2, 1]} />
+                </div>
+            ),
+            usage: `import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
+
+<PenaltyShootoutDots outcomes={[1, 2, 1, 0]} />`,
+        },
+        {
+            slug: 'chart-tooltip',
+            title: 'Chart Tooltip',
+            description:
+                "Live @dimensiondev/ui/ChartTooltip — a factory that builds a recharts Tooltip content component for a market's price-history line chart. Hover the chart to see the tooltip.",
+            render: <ChartTooltipDemo />,
+            usage: `import { ChartTooltip } from '@dimensiondev/ui/ChartTooltip';
+import { Tooltip } from 'recharts';
+
+<Tooltip content={ChartTooltip(markets, outcomeId)} />`,
         },
     ],
 };

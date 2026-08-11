@@ -3,7 +3,12 @@
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { formatLine } from '#/helpers/prediction/sportScoreUtils.js';
+/** "+2.5" / "-2.5" / "0" — the sign is omitted for zero, shown for everything else unless suppressed. */
+export function formatLine(line: number, showPositiveSign = true): string {
+    if (line === 0) return '0';
+    const sign = showPositiveSign && line > 0 ? '+' : '';
+    return `${sign}${line}`;
+}
 
 interface SportLineSelectorProps {
     lines: number[];

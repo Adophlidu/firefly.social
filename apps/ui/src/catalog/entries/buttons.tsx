@@ -15,6 +15,7 @@ import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
 import { CloseIcon } from '#/components/catalog/real-icons.js';
 import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
+import { SportLineSelectorDemo } from '#/components/catalog/SportLineSelectorDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { ToggleJoinButtonDemo } from '#/components/catalog/ToggleJoinButtonDemo.js';
 import { ToggleMutedButtonDemo } from '#/components/catalog/ToggleMutedButtonDemo.js';
@@ -303,6 +304,16 @@ import { Trans } from '@lingui/react/macro';
   mutedLabel={<Trans>Muted</Trans>}
   onClick={toggleMuted}
 />`,
+        },
+        {
+            slug: 'sport-line-selector',
+            title: 'Sport Line Selector',
+            description:
+                'Live @dimensiondev/ui/SportLineSelector — a row of toggle chips for picking a spread/total line (e.g. "-2.5" / "+2.5"). Renders nothing for a single-line market. Click a chip to select it.',
+            render: <SportLineSelectorDemo />,
+            usage: `import { SportLineSelector } from '@dimensiondev/ui/SportLineSelector';
+
+<SportLineSelector lines={availableLines} selectedLine={selectedLine} onSelect={setSelectedLine} />`,
         },
     ],
 };

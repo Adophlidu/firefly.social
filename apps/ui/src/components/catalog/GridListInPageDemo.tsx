@@ -14,9 +14,7 @@ const queryResult: InfiniteQueryResultLike<string> = {
 };
 
 function renderItem(_index: number, item: string) {
-    return (
-        <div className="flex h-12 items-center justify-center rounded-lg bg-lightBg text-sm text-main">{item}</div>
-    );
+    return <div className="flex h-12 items-center justify-center rounded-lg bg-lightBg text-sm text-main">{item}</div>;
 }
 
 export const GridListInPageDemo = memo(function GridListInPageDemo() {
