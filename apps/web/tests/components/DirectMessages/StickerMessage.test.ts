@@ -25,9 +25,9 @@ describe('StickerMessage', () => {
             }),
         );
 
-        const image = screen.getByRole<HTMLImageElement>('img', { name: 'Sticker' });
-        fireEvent.error(image);
+        fireEvent.error(screen.getByRole('img', { name: 'Sticker' }));
 
+        const image = screen.getByRole<HTMLImageElement>('img', { name: 'Sticker' });
         expect(image.src).toBe('https://origin.example/sticker.webp');
         fireEvent.click(screen.getByRole('button', { name: 'Preview sticker' }));
         expect(onPreview).toHaveBeenCalledWith('https://origin.example/sticker.webp');

@@ -235,7 +235,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             slug: 'sticker-message',
             title: 'Sticker Message',
             description:
-                'Live @dimensiondev/ui/StickerMessage — a DM sticker bubble; falls back to a metadata resource URL on load error, then an "Unsupported message" placeholder if that also fails. unsupportedMessageLabel/previewLabel/stickerAltLabel are required props (the last two also double as accessible names). This demo\'s URL 404s to show the unsupported-message fallback.',
+                'Live @dimensiondev/ui/StickerMessage — a DM sticker bubble; falls back to a metadata resource URL on load error, then an "Unsupported message" placeholder if that also fails. unsupportedMessageLabel/previewLabel/stickerAltLabel are required props (the last two also double as accessible names). Demo shows a working sticker next to a same-origin 404 URL that surfaces the unsupported-message fallback.',
             render: <StickerMessageDemo />,
             usage: `import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
 import { Trans } from '@lingui/react/macro';
