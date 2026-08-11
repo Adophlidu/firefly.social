@@ -4,11 +4,11 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { EventSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { useMemo, useRef } from 'react';
 import { useUpdateEffect } from 'react-use';
 
-import { EmptyStatus } from '#/components/Calendar/EmptyStatus.js';
 import { useNewsList } from '#/components/Calendar/hooks/useEventList.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
@@ -65,9 +65,11 @@ export function NewsList({ date }: NewsListProps) {
     if (!groups.length) {
         return (
             <div className="no-scrollbar relative h-[506px] w-full overflow-y-scroll">
-                <EmptyStatus>
-                    <Trans>No content for the last two weeks.</Trans>
-                </EmptyStatus>
+                <NoResultsFallback
+                    message={<Trans>No content for the last two weeks.</Trans>}
+                    position="absolute"
+                    size="sm"
+                />
             </div>
         );
     }

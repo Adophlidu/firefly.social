@@ -9,6 +9,7 @@ import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningI
 import { classNames } from '@dimensiondev/utils';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { HlsPlayerDemo } from '#/components/catalog/HlsPlayerDemo.js';
 import { StickerMessageDemo } from '#/components/catalog/StickerMessageDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -272,6 +273,34 @@ import { t } from '@lingui/core/macro';
             usage: `import { Player } from '@dimensiondev/ui/Player';
 
 <Player html={oembedHtml} isSpotify={isSpotifyEmbed} />`,
+        },
+        {
+            slug: 'hls-player',
+            title: 'HLS Player',
+            description:
+                'Live @dimensiondev/ui/HlsPlayer — a custom-chrome hls.js/native video player with retry-with-backoff error recovery, viewport autoplay, and a live/gif/video mode switch. streamingErrorTitle/retryLabel/liveLabel/gifLabel and the renderErrorMessage render-prop are required; apps/web supplies the lingui-translated text. Cross-instance "pause every other player" coordination and stale-live-playlist reload are internal, non-configurable behavior.',
+            render: <HlsPlayerDemo />,
+            usage: `import { HlsPlayer, type HlsPlayerErrorKind } from '@dimensiondev/ui/HlsPlayer';
+import { Trans } from '@lingui/react/macro';
+
+function renderErrorMessage(kind: HlsPlayerErrorKind) {
+  switch (kind) {
+    case 'unavailable':
+      return <Trans>Stream unavailable.</Trans>;
+    // ...other kinds
+  }
+}
+
+<HlsPlayer
+  src={stream.url}
+  mode="live"
+  reloadOnStaleEnd
+  streamingErrorTitle={<Trans>Streaming Error</Trans>}
+  retryLabel={<Trans>Retry Stream</Trans>}
+  liveLabel={<Trans>Live</Trans>}
+  gifLabel={<Trans>GIF</Trans>}
+  renderErrorMessage={renderErrorMessage}
+/>`,
         },
     ],
 };

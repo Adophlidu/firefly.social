@@ -23,6 +23,7 @@ export default {
                 'src/store/**',
                 'src/services/**',
                 'src/mask/**',
+                '../../packages/ui/src/**',
             ],
         },
     ],

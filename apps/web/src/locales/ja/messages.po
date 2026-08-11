@@ -575,6 +575,9 @@ msgstr "ストップリミット"
 msgid "Post engagements"
 msgstr "投稿のエンゲージメント"
 
+msgid "Stream unavailable."
+msgstr ""
+
 msgid "No financial crime found."
 msgstr "金融犯罪は検出されませんでした。"
 
@@ -1150,6 +1153,9 @@ msgstr "完全な Lens ハンドル、ENS 名、またはウォレットアド�
 
 msgid "No predictions found"
 msgstr "予測が見つかりません"
+
+msgid "Unrecoverable player error."
+msgstr ""
 
 msgid "Both Teams Slay Dragon"
 msgstr "両チームがドラゴンを討伐"
@@ -4182,6 +4188,9 @@ msgstr "あなたの {0} アカウントが接続されました。"
 msgid "Rewards have been sent to your Prediction Account."
 msgstr "報酬が予測アカウントに送信されました。"
 
+msgid "Media error. Attempting recovery..."
+msgstr ""
+
 msgid "Not Found"
 msgstr "見つかりません"
 
@@ -5655,6 +5664,9 @@ msgstr "<0>{0}</0><1>時価総額</1>{1}"
 
 msgid "Resetting your 6-digit password will clear all previously encrypted login sessions."
 msgstr "6桁のパスワードをリセットすると、以前に暗号化されたすべてのログインセッションがクリアされます。"
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr ""
 
 msgid "Map Winner"
 msgstr "マップの勝者"

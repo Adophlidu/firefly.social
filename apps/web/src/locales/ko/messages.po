@@ -575,6 +575,9 @@ msgstr "스탑 리밋"
 msgid "Post engagements"
 msgstr "게시물 참여"
 
+msgid "Stream unavailable."
+msgstr ""
+
 msgid "No financial crime found."
 msgstr "금융 범죄가 발견되지 않았습니다."
 
@@ -1150,6 +1153,9 @@ msgstr "전체 Lens 핸들, ENS 이름 또는 지갑 주소를 입력해 보세�
 
 msgid "No predictions found"
 msgstr "예측 결과 없음"
+
+msgid "Unrecoverable player error."
+msgstr ""
 
 msgid "Both Teams Slay Dragon"
 msgstr "양 팀 드래곤 처치"
@@ -4182,6 +4188,9 @@ msgstr "{0} 계정이 연결되었습니다."
 msgid "Rewards have been sent to your Prediction Account."
 msgstr "보상이 예측 계정으로 전송되었습니다."
 
+msgid "Media error. Attempting recovery..."
+msgstr ""
+
 msgid "Not Found"
 msgstr "찾을 수 없음"
 
@@ -5655,6 +5664,9 @@ msgstr "<0>{0}</0><1>시가총액</1>{1}"
 
 msgid "Resetting your 6-digit password will clear all previously encrypted login sessions."
 msgstr "6자리 비밀번호를 재설정하면 이전에 암호화된 모든 로그인 세션이 삭제됩니다."
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr ""
 
 msgid "Map Winner"
 msgstr "맵 승자"

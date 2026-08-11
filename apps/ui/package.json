@@ -21,6 +21,8 @@
         "@dimensiondev/utils": "workspace:^",
         "@headlessui/react": "^2.2.10",
         "@heroicons/react": "^2.2.0",
+        "@lingui/core": "^5.9.5",
+        "@lingui/react": "^5.9.5",
         "next": "16.3.0",
         "react": "19.2.8",
         "react-dom": "19.2.8",
@@ -30,6 +32,7 @@
         "shiki": "^4.4.2"
     },
     "devDependencies": {
+        "@lingui/swc-plugin": "^5.9.5",
         "@masknet/config": "^0.2.1",
         "@svgr/webpack": "^8.1.0",
         "@types/react": "^19.2.18",

@@ -1,4 +1,8 @@
+import { dirname, resolve } from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig } from 'vitest/config';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
     // Matches apps/web/vitest.config.ts: transform .tsx with the automatic JSX
@@ -10,5 +14,11 @@ export default defineConfig({
     },
     test: {
         include: ['tests/**/*.ts'],
+    },
+    resolve: {
+        alias: {
+            // @lingui/core/macro requires SWC/Babel transform; stub for tests.
+            '@lingui/core/macro': resolve(__dirname, 'src/stubs/lingui-core-macro.ts'),
+        },
     },
 });

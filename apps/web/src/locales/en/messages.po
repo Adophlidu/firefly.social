@@ -579,6 +579,9 @@ msgstr "Stop Limit"
 msgid "Post engagements"
 msgstr "Post engagements"
 
+msgid "Stream unavailable."
+msgstr "Stream unavailable."
+
 msgid "No financial crime found."
 msgstr "No financial crime found."
 
@@ -1156,6 +1159,9 @@ msgstr "Try a complete Lens handle, ENS name, or wallet address."
 
 msgid "No predictions found"
 msgstr "No predictions found"
+
+msgid "Unrecoverable player error."
+msgstr "Unrecoverable player error."
 
 msgid "Both Teams Slay Dragon"
 msgstr "Both Teams Slay Dragon"
@@ -4203,6 +4209,9 @@ msgstr "Your {0} account is now connected."
 msgid "Rewards have been sent to your Prediction Account."
 msgstr "Rewards have been sent to your Prediction Account."
 
+msgid "Media error. Attempting recovery..."
+msgstr "Media error. Attempting recovery..."
+
 msgid "Not Found"
 msgstr "Not Found"
 
@@ -5683,6 +5692,9 @@ msgstr "<0>{0}</0><1>MC</1>{1}"
 
 msgid "Resetting your 6-digit password will clear all previously encrypted login sessions."
 msgstr "Resetting your 6-digit password will clear all previously encrypted login sessions."
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr "Failed to load video source. Format may be unsupported."
 
 msgid "Map Winner"
 msgstr "Map Winner"

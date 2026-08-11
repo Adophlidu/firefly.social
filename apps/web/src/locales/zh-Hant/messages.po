@@ -575,6 +575,9 @@ msgstr "止損限價"
 msgid "Post engagements"
 msgstr "貼文互動"
 
+msgid "Stream unavailable."
+msgstr ""
+
 msgid "No financial crime found."
 msgstr "未發現金融犯罪。"
 
@@ -1150,6 +1153,9 @@ msgstr "請輸入完整的 Lens 用戶名、ENS 域名或錢包地址。"
 
 msgid "No predictions found"
 msgstr "未發現任何預測"
+
+msgid "Unrecoverable player error."
+msgstr ""
 
 msgid "Both Teams Slay Dragon"
 msgstr "雙方均擊殺小龍"
@@ -4182,6 +4188,9 @@ msgstr "您的 {0} 帳號已連接。"
 msgid "Rewards have been sent to your Prediction Account."
 msgstr "獎勵已發送至您的預測帳戶。"
 
+msgid "Media error. Attempting recovery..."
+msgstr ""
+
 msgid "Not Found"
 msgstr "找不到內容"
 
@@ -5655,6 +5664,9 @@ msgstr "<0>{0}</0><1>市值</1>{1}"
 
 msgid "Resetting your 6-digit password will clear all previously encrypted login sessions."
 msgstr "重設 6 位數字密碼將清除所有已加密的登入授權。"
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr ""
 
 msgid "Map Winner"
 msgstr "地圖勝者"
