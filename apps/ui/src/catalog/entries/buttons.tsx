@@ -154,27 +154,21 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'hacked-button',
             title: 'Hacked Button',
             description:
-                'Live @dimensiondev/ui/HackedButton — a fixed disabled danger-styled ClickableButton shown on flagged/hacked profiles. children is a required prop (no default text baked in); apps/web wraps this with the lingui-translated label.',
-            render: <HackedButton>Hack / Phish</HackedButton>,
+                'Live @dimensiondev/ui/HackedButton — a fixed disabled danger-styled ClickableButton shown on flagged/hacked profiles. Label ("Hack / Phish") is built in via <Trans>.',
+            render: <HackedButton />,
             usage: `import { HackedButton } from '@dimensiondev/ui/HackedButton';
 
-<HackedButton>Hack / Phish</HackedButton>`,
+<HackedButton />`,
         },
         {
             slug: 'restricted-region-button',
             title: 'Restricted Region Button',
             description:
-                'Live @dimensiondev/ui/RestrictedRegionButton — a disabled ClickableButton with a Tooltip explaining why. tooltipContent/children are required props; apps/web wraps this with the lingui-translated copy.',
-            render: (
-                <RestrictedRegionButton tooltipContent="This feature is currently unavailable in your region.">
-                    Restricted Region
-                </RestrictedRegionButton>
-            ),
+                'Live @dimensiondev/ui/RestrictedRegionButton — a disabled ClickableButton with a Tooltip explaining why. Copy is built in via <Trans>.',
+            render: <RestrictedRegionButton />,
             usage: `import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
 
-<RestrictedRegionButton tooltipContent="This feature is currently unavailable in your region.">
-  Restricted Region
-</RestrictedRegionButton>`,
+<RestrictedRegionButton />`,
         },
         {
             slug: 'perps-favorite-button',

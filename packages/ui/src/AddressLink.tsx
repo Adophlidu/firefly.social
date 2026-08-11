@@ -1,5 +1,6 @@
 import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { Trans } from '@lingui/react/macro';
 import type { ComponentType, MouseEvent, ReactNode } from 'react';
 
 export interface AddressLinkLinkProps {
@@ -13,15 +14,14 @@ export interface AddressLinkLinkProps {
 export interface AddressLinkProps {
     addressLink?: string;
     size?: number;
-    tooltipContent: ReactNode;
     LinkComponent: ComponentType<AddressLinkLinkProps>;
 }
 
-export function AddressLink({ addressLink, size = 16, tooltipContent, LinkComponent }: AddressLinkProps) {
+export function AddressLink({ addressLink, size = 16, LinkComponent }: AddressLinkProps) {
     if (!addressLink) return null;
 
     return (
-        <Tooltip placement="top" content={tooltipContent}>
+        <Tooltip placement="top" content={<Trans>View on explorer</Trans>}>
             <LinkComponent
                 href={addressLink}
                 target="_blank"

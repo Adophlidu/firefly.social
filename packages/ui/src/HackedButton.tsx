@@ -1,10 +1,11 @@
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-export interface HackedButtonProps extends ClickableButtonProps {}
+export interface HackedButtonProps extends Omit<ClickableButtonProps, 'children'> {}
 
-export const HackedButton = memo(function HackedButton({ className, children, ...rest }: HackedButtonProps) {
+export const HackedButton = memo(function HackedButton({ className, ...rest }: HackedButtonProps) {
     return (
         <ClickableButton
             {...rest}
@@ -13,7 +14,7 @@ export const HackedButton = memo(function HackedButton({ className, children, ..
                 className,
             )}
         >
-            {children}
+            <Trans>Hack / Phish</Trans>
         </ClickableButton>
     );
 });

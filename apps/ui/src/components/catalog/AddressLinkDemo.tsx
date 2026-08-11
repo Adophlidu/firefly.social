@@ -8,7 +8,6 @@ export function AddressLinkDemo() {
     return (
         <AddressLink
             addressLink="https://etherscan.io/address/0x1234567890abcdef1234567890abcdef12345678"
-            tooltipContent="View on explorer"
             LinkComponent={DemoAnchor}
         />
     );

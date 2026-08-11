@@ -163,7 +163,7 @@ import { Link } from '#/components/Link.js';
             slug: 'channel-tabs',
             title: 'Channel Tabs',
             description:
-                "Live @dimensiondev/ui/ChannelTabs — tab bar for a channel's Feed/Members/Followers sub-pages, hidden entirely when a source only has one tab. tabLabels/urlResolver/LinkComponent are required props; apps/web's wrapper injects the raw esm Link shim (not the business Link — this one never had trusted-URL coupling to begin with) plus the lingui-translated labels.",
+                "Live @dimensiondev/ui/ChannelTabs — tab bar for a channel's Feed/Members/Followers sub-pages, hidden entirely when a source only has one tab. Tab labels are built in via <Trans>; urlResolver/LinkComponent are required props (real routing coupling). apps/web's wrapper injects the raw esm Link shim (not the business Link — this one never had trusted-URL coupling to begin with).",
             render: <ChannelTabsDemo />,
             usage: `import { ChannelTabs } from '@dimensiondev/ui/ChannelTabs';
 import { Link } from '#/esm/Link.js';
@@ -173,7 +173,6 @@ import { Link } from '#/esm/Link.js';
   source={source}
   currentTab={currentTab}
   urlResolver={resolveChannelUrl}
-  tabLabels={{ [ChannelTabType.Posts]: 'Feed', ... }}
   LinkComponent={Link}
 />`,
         },
@@ -181,12 +180,12 @@ import { Link } from '#/esm/Link.js';
             slug: 'address-link',
             title: 'Address Link',
             description:
-                'Live @dimensiondev/ui/AddressLink — a small explorer-link icon with a tooltip, shown next to wallet addresses. addressLink/tooltipContent/LinkComponent are required props; apps/web computes the explorer URL via resolveNetworkProvider and supplies the lingui-translated tooltip text. Hover to see the tooltip.',
+                'Live @dimensiondev/ui/AddressLink — a small explorer-link icon with a tooltip, shown next to wallet addresses. The tooltip text ("View on explorer") is built in via <Trans>; addressLink/LinkComponent are required props — apps/web computes the explorer URL via resolveNetworkProvider and injects the business Link (trusted-URL coupling). Hover to see the tooltip.',
             render: <AddressLinkDemo />,
             usage: `import { AddressLink } from '@dimensiondev/ui/AddressLink';
 import { Link } from '#/components/Link.js';
 
-<AddressLink addressLink={explorerUrl} tooltipContent="View on explorer" LinkComponent={Link} />`,
+<AddressLink addressLink={explorerUrl} LinkComponent={Link} />`,
         },
         {
             slug: 'indicator',

@@ -46,6 +46,9 @@ msgstr "Stream unavailable."
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
+msgid "Hack / Phish"
+msgstr "Hack / Phish"
+
 msgid "Sticker"
 msgstr "Sticker"
 
@@ -76,6 +79,9 @@ msgstr "Retry Stream"
 msgid "Unrecoverable player error."
 msgstr "Unrecoverable player error."
 
+msgid "This feature is currently unavailable in your region."
+msgstr "This feature is currently unavailable in your region."
+
 msgid "User Name is not available"
 msgstr "User Name is not available"
 
@@ -105,6 +111,9 @@ msgstr "Closed"
 
 msgid "Sun"
 msgstr "Sun"
+
+msgid "Feed"
+msgstr "Feed"
 
 msgid "User Name should not be blank"
 msgstr "User Name should not be blank"
@@ -190,6 +199,9 @@ msgstr "Post has been deleted"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
+msgid "Restricted Region"
+msgstr "Restricted Region"
+
 msgid "Mute"
 msgstr "Mute"
 
@@ -204,6 +216,9 @@ msgstr "Final review"
 
 msgid "Display Name should not be blank"
 msgstr "Display Name should not be blank"
+
+msgid "View on explorer"
+msgstr "View on explorer"
 
 msgid "Remove"
 msgstr "Remove"
@@ -226,11 +241,17 @@ msgstr "Tue"
 msgid "Streaming Error"
 msgstr "Streaming Error"
 
+msgid "Members"
+msgstr "Members"
+
 msgid "GIF"
 msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
+
+msgid "Followers"
+msgstr "Followers"
 
 msgid "Type filter"
 msgstr "Type filter"

@@ -4,6 +4,7 @@ import { CHANNEL_TAB_TYPE } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ChannelTabType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import type { ComponentType, ReactNode } from 'react';
 import { memo } from 'react';
 
@@ -18,16 +19,20 @@ export interface ChannelTabsProps {
     source: SocialSource;
     currentTab: ChannelTabType;
     urlResolver: (channelId: string, source: SocialSource, tab: ChannelTabType) => string;
-    tabLabels: Record<ChannelTabType, ReactNode>;
     LinkComponent: ComponentType<ChannelTabsLinkProps>;
 }
+
+const TAB_LABELS: Record<ChannelTabType, ReactNode> = {
+    [ChannelTabType.Posts]: <Trans>Feed</Trans>,
+    [ChannelTabType.Members]: <Trans>Members</Trans>,
+    [ChannelTabType.Followers]: <Trans>Followers</Trans>,
+};
 
 export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs({
     source,
     currentTab,
     channelId,
     urlResolver,
-    tabLabels,
     LinkComponent,
 }) {
     const tabTypes = CHANNEL_TAB_TYPE[source];
@@ -45,7 +50,7 @@ export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs({
                     key={tab}
                     href={urlResolver(channelId, source, tab)}
                 >
-                    {tabLabels[tab]}
+                    {TAB_LABELS[tab]}
                 </LinkComponent>
             ))}
         </nav>

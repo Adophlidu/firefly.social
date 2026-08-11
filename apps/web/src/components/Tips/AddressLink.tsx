@@ -2,7 +2,6 @@
 
 import type { NetworkType } from '@dimensiondev/enums';
 import { AddressLink as GenericAddressLink } from '@dimensiondev/ui/AddressLink';
-import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -23,12 +22,5 @@ export function AddressLink({ address, chainId, networkType, size = 16 }: Addres
         return network.getAddressUrl(targetChain, address);
     }, [networkType, chainId, address]);
 
-    return (
-        <GenericAddressLink
-            addressLink={addressLink}
-            size={size}
-            tooltipContent={<Trans>View on explorer</Trans>}
-            LinkComponent={Link}
-        />
-    );
+    return <GenericAddressLink addressLink={addressLink} size={size} LinkComponent={Link} />;
 }

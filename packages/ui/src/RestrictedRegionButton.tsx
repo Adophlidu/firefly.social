@@ -1,22 +1,16 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
-import type { ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 export interface RestrictedRegionButtonProps {
     className?: string;
-    tooltipContent: ReactNode;
-    children: ReactNode;
 }
 
-export const RestrictedRegionButton = memo<RestrictedRegionButtonProps>(function RestrictedRegionButton({
-    className,
-    tooltipContent,
-    children,
-}) {
+export const RestrictedRegionButton = memo<RestrictedRegionButtonProps>(function RestrictedRegionButton({ className }) {
     return (
-        <Tooltip content={tooltipContent}>
+        <Tooltip content={<Trans>This feature is currently unavailable in your region.</Trans>}>
             <ClickableButton
                 className={classNames(
                     'text-second cursor-not-allowed rounded-lg bg-[var(--color-bg03)] px-4 py-2 text-sm leading-6 font-bold',
@@ -25,7 +19,7 @@ export const RestrictedRegionButton = memo<RestrictedRegionButtonProps>(function
                 disabled
                 type="button"
             >
-                {children}
+                <Trans>Restricted Region</Trans>
             </ClickableButton>
         </Tooltip>
     );

@@ -1,9 +1,7 @@
 'use client';
 
-import type { SocialSource } from '@dimensiondev/enums';
-import { ChannelTabType } from '@dimensiondev/enums';
+import type { ChannelTabType, SocialSource } from '@dimensiondev/enums';
 import { ChannelTabs as GenericChannelTabs } from '@dimensiondev/ui/ChannelTabs';
-import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { Link } from '#/esm/Link.js';
@@ -15,14 +13,6 @@ interface ChannelTabsProps {
     currentTab: ChannelTabType;
 }
 
-const TAB_LABELS = {
-    [ChannelTabType.Posts]: <Trans>Feed</Trans>,
-    [ChannelTabType.Members]: <Trans>Members</Trans>,
-    [ChannelTabType.Followers]: <Trans>Followers</Trans>,
-};
-
 export const ChannelTabs = memo<ChannelTabsProps>(function ChannelTabs(props) {
-    return (
-        <GenericChannelTabs {...props} urlResolver={resolveChannelUrl} tabLabels={TAB_LABELS} LinkComponent={Link} />
-    );
+    return <GenericChannelTabs {...props} urlResolver={resolveChannelUrl} LinkComponent={Link} />;
 });

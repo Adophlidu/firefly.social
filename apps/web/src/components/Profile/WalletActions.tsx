@@ -3,13 +3,13 @@
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { HackedButton } from '@dimensiondev/ui/HackedButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import urlcat from 'urlcat';
 
 import { NoSSR } from '#/components/NoSSR.js';
-import { HackedButton } from '#/components/Profile/HackedButton.js';
 import { WalletMoreAction } from '#/components/Profile/WalletMoreAction.js';
 import { WatchButton } from '#/components/Profile/WatchButton.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';
