@@ -91,7 +91,7 @@ export const Sidebar = memo(function Sidebar({ onNavigate, autoFocus = false, cl
 
     return (
         <nav aria-label="Catalog" className={classNames('flex min-h-0 flex-col', className)}>
-            <div className="shrink-0 border-b border-line px-6 pb-4 pt-8">
+            <div className="shrink-0 px-6 pb-4 pt-8">
                 <div className="relative">
                     <MagnifyingGlassIcon
                         className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-third"
