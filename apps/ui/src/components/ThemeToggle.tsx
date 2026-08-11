@@ -1,5 +1,6 @@
 'use client';
 
+import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useState } from 'react';
 
 function readTheme(): 'light' | 'dark' {
@@ -16,19 +17,25 @@ export const ThemeToggle = memo(function ThemeToggle() {
         setTheme(readTheme());
     }, []);
 
+    const next = theme === 'dark' ? 'light' : 'dark';
+
     return (
         <button
             type="button"
-            className="rounded-full border border-line px-3 py-1.5 text-sm text-second transition-colors hover:border-fireflyBrand hover:text-main"
+            aria-label={next === 'dark' ? 'Switch to dark mode' : 'Switch to light mode'}
+            className="rounded-lg border border-line p-1.5 text-second transition-colors hover:border-fireflyBrand hover:text-main"
             onClick={() => {
-                const next = theme === 'dark' ? 'light' : 'dark';
                 document.documentElement.classList.remove('light', 'dark');
                 document.documentElement.classList.add(next);
                 document.cookie = `firefly_root_class=${next}; path=/; max-age=31536000`;
                 setTheme(next);
             }}
         >
-            {theme === 'dark' ? 'Dark' : 'Light'}
+            {theme === 'dark' ? (
+                <SunIcon className="size-5" aria-hidden />
+            ) : (
+                <MoonIcon className="size-5" aria-hidden />
+            )}
         </button>
     );
 });

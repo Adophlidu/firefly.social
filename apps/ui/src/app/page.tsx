@@ -7,7 +7,7 @@ const CATEGORIES = [
     { name: 'Colors', href: '/colors', description: 'Theme tokens used across the Firefly product.', count: null },
     ...CATALOG.map((category) => ({
         name: category.label,
-        href: `/${category.slug}`,
+        href: `/${category.slug}/${category.entries[0].slug}`,
         description: category.description,
         count: category.entries.length,
     })),

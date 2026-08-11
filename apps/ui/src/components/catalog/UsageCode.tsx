@@ -19,15 +19,17 @@ export const UsageCode = memo(function UsageCode({ code, html }: UsageCodeProps)
     };
 
     return (
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-bgModal">
-            <button
-                type="button"
-                onClick={handleCopy}
-                aria-label={copied ? 'Copied' : 'Copy code'}
-                className="absolute right-3 top-3 rounded-lg p-1.5 text-second hover:bg-lightBg hover:text-main"
-            >
-                {copied ? <CheckIcon className="size-3.5 text-highlight" /> : <CopyIcon className="size-3.5" />}
-            </button>
+        <div className="overflow-hidden rounded-2xl border border-line bg-bgModal">
+            <div className="flex items-center justify-end border-b border-line px-3 py-1.5">
+                <button
+                    type="button"
+                    onClick={handleCopy}
+                    aria-label={copied ? 'Copied' : 'Copy code'}
+                    className="rounded-lg p-1.5 text-second hover:bg-lightBg hover:text-main"
+                >
+                    {copied ? <CheckIcon className="size-3.5 text-highlight" /> : <CopyIcon className="size-3.5" />}
+                </button>
+            </div>
             {/* html comes from shiki running server-side over our own catalog source strings, not user input */}
             {/* eslint-disable react/no-danger */}
             <div

@@ -7,12 +7,12 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
 import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
+import { FlagIcon, LinkIcon, SpeakerXMarkIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ComposerToolButtonDemo } from '#/components/catalog/ComposerToolButtonDemo.js';
 import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
 import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
-import { CloseIcon } from '#/components/catalog/real-icons.js';
 import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -230,9 +230,9 @@ export const buttonsCategory: CatalogCategory = {
                     render: <ShareButtonWithAnimationDemo />,
                     usage: `import { ShareButtonWithAnimation, ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 
-<ShareButtonWithAnimationContext value={isHovered}>
+<ShareButtonWithAnimationContext.Provider value={isHovered}>
   <ShareButtonWithAnimation />
-</ShareButtonWithAnimationContext>`,
+</ShareButtonWithAnimationContext.Provider>`,
                 },
             ],
         },
@@ -244,14 +244,26 @@ export const buttonsCategory: CatalogCategory = {
             examples: [
                 {
                     render: (
-                        <div className="w-48 rounded-lg border border-line">
+                        <div className="w-56 rounded-lg border border-line">
                             <MenuButton className="w-full gap-2">
-                                <CloseIcon className="size-4" />
-                                <span>Menu item</span>
+                                <FlagIcon className="size-4" />
+                                <span>Report @alice</span>
+                            </MenuButton>
+                            <MenuButton className="w-full gap-2">
+                                <SpeakerXMarkIcon className="size-4" />
+                                <span>Mute @alice</span>
+                            </MenuButton>
+                            <MenuButton className="w-full gap-2">
+                                <LinkIcon className="size-4" />
+                                <span>Copy link</span>
+                            </MenuButton>
+                            <MenuButton className="w-full gap-2 text-danger">
+                                <TrashIcon className="size-4" />
+                                <span>Delete post</span>
                             </MenuButton>
                             <MenuButton className="w-full gap-2" disabled>
-                                <CloseIcon className="size-4" />
-                                <span>Disabled item</span>
+                                <FlagIcon className="size-4" />
+                                <span>Report (disabled)</span>
                             </MenuButton>
                         </div>
                     ),
@@ -259,7 +271,19 @@ export const buttonsCategory: CatalogCategory = {
 
 <MenuButton onClick={onReport}>
   <FlagIcon className="size-4" />
-  <span>Report</span>
+  <span>Report @alice</span>
+</MenuButton>
+<MenuButton onClick={onMute}>
+  <MuteIcon className="size-4" />
+  <span>Mute @alice</span>
+</MenuButton>
+<MenuButton onClick={onCopyLink}>
+  <LinkIcon className="size-4" />
+  <span>Copy link</span>
+</MenuButton>
+<MenuButton onClick={onDelete} className="text-danger">
+  <TrashIcon className="size-4" />
+  <span>Delete post</span>
 </MenuButton>`,
                 },
             ],

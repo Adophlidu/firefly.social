@@ -29,13 +29,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 />
                 {/* eslint-enable react/no-danger */}
             </head>
-            <body className={classNames(inter.variable, 'flex min-h-screen flex-col font-inter')}>
+            <body className={classNames(inter.variable, 'flex h-dvh flex-col overflow-hidden font-inter')}>
                 <LinguiProvider>
-                    <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col">
-                        <Header />
-                        <div className="flex flex-1">
-                            <Sidebar className="hidden w-64 shrink-0 overflow-y-auto border-r border-line px-6 py-8 md:block" />
-                            <div className="min-w-0 flex-1">{children}</div>
+                    <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col">
+                        <div className="shrink-0">
+                            <Header />
+                        </div>
+                        <div className="flex min-h-0 flex-1">
+                            <Sidebar autoFocus className="hidden w-64 shrink-0 border-r border-line md:flex" />
+                            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
                         </div>
                     </div>
                 </LinguiProvider>

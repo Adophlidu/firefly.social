@@ -2,6 +2,7 @@ import '@dimensiondev/ui/Tooltip.css';
 
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Menu, MenuItem } from '@headlessui/react';
+import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ModalDemo } from '#/components/catalog/ModalDemo.js';
@@ -109,13 +110,22 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
                             {/* Use false, not undefined — RSC strips undefined, so MenuGroup's default anchor would portal outside the preview. */}
                             <MenuGroup static anchor={false} portal={false}>
                                 <MenuItem>
-                                    <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
+                                    <div className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-lightBg">
+                                        <PencilSquareIcon className="size-4" />
+                                        <span>Edit</span>
+                                    </div>
                                 </MenuItem>
                                 <MenuItem>
-                                    <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Share</div>
+                                    <div className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-lightBg">
+                                        <ShareIcon className="size-4" />
+                                        <span>Share</span>
+                                    </div>
                                 </MenuItem>
                                 <MenuItem>
-                                    <div className="cursor-pointer px-4 py-2 text-danger hover:bg-lightBg">Delete</div>
+                                    <div className="flex cursor-pointer items-center gap-2 px-4 py-2 text-danger hover:bg-lightBg">
+                                        <TrashIcon className="size-4" />
+                                        <span>Delete</span>
+                                    </div>
                                 </MenuItem>
                             </MenuGroup>
                         </Menu>
@@ -126,13 +136,22 @@ import { Menu, MenuItem } from '@headlessui/react';
 <Menu>
   <MenuGroup>
     <MenuItem>
-      <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
+      <div className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-lightBg">
+        <EditIcon className="size-4" />
+        <span>Edit</span>
+      </div>
     </MenuItem>
     <MenuItem>
-      <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Share</div>
+      <div className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-lightBg">
+        <ShareIcon className="size-4" />
+        <span>Share</span>
+      </div>
     </MenuItem>
     <MenuItem>
-      <div className="cursor-pointer px-4 py-2 text-danger hover:bg-lightBg">Delete</div>
+      <div className="flex cursor-pointer items-center gap-2 px-4 py-2 text-danger hover:bg-lightBg">
+        <TrashIcon className="size-4" />
+        <span>Delete</span>
+      </div>
     </MenuItem>
   </MenuGroup>
 </Menu>`,
