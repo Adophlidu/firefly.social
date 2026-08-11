@@ -43,11 +43,13 @@ export async function fetchWithContext(input: RequestInfo | URL, init: RequestIn
 
     // Extract URL for hostname check
     const url = input instanceof URL ? input : input instanceof Request ? parseUrl(input.url) : parseUrl(input);
-    const isFireflyTest =
+    // Include apex `firefly.social` — `endsWith('.firefly.social')` alone misses it.
+    const isFireflyHost =
         url &&
-        (url.hostname.endsWith('.firefly.social') ||
+        (url.hostname === 'firefly.social' ||
+            url.hostname.endsWith('.firefly.social') ||
             (url.hostname.includes('firefly') && url.hostname.endsWith('.vercel.app')));
-    if (isFireflyTest) {
+    if (isFireflyHost) {
         mergedHeaders.set('x-vercel-protection-bypass', VERCEL_PROTECTION_BYPASS);
     }
 
