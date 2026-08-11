@@ -92,6 +92,8 @@ const DrawingsToolbarConfig: KlineDrawingsToolbarConfig = {
     ],
 };
 const ORDER_LINE_DETAIL_SPACER = '\u00A0\u00A0';
+const PLAYGROUND_TIME_SCALE = { rightOffsetPixels: 72 } as const;
+const PLAYGROUND_PANE_LAYOUT = { separatorVisible: false } as const;
 
 export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCoin = coin, address }: Props) {
     const client = usePerpsClient();
@@ -224,6 +226,8 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
                     interval="15m"
                     locale={locale}
                     theme={theme}
+                    timeScale={PLAYGROUND_TIME_SCALE}
+                    paneLayout={PLAYGROUND_PANE_LAYOUT}
                     toolbar={isMobile ? MobileToolbarConfig : DesktopToolbarConfig}
                     drawingsToolbar={isMobile ? false : DrawingsToolbarConfig}
                     persistDrawings
