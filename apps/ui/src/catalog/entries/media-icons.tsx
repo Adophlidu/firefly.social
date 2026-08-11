@@ -1,4 +1,5 @@
 import { PredictionPlatform, RelatedWalletSource, Source } from '@dimensiondev/enums';
+import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -206,6 +207,28 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 
 <SuperfortuneSpinningIcon size={24} />
 <SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />`,
+        },
+        {
+            slug: 'contact-avatar',
+            title: 'Contact Avatar',
+            description:
+                'Live @dimensiondev/ui/ContactAvatar — a circular avatar (image or initials fallback) with an online-status dot, used in the DM contact list.',
+            render: (
+                <div className="flex items-center gap-3">
+                    <Swatch label="initials">
+                        <ContactAvatar name="Vitalik Buterin" initials="VB" />
+                    </Swatch>
+                    <Swatch label="online">
+                        <ContactAvatar name="Vitalik Buterin" initials="VB" isOnline />
+                    </Swatch>
+                    <Swatch label="small">
+                        <ContactAvatar name="Vitalik Buterin" initials="VB" size="sm" />
+                    </Swatch>
+                </div>
+            ),
+            usage: `import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
+
+<ContactAvatar name="Vitalik Buterin" initials="VB" avatarUrl={avatarUrl} isOnline size="md" />`,
         },
     ],
 };

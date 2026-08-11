@@ -5,6 +5,7 @@ import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { Code } from '@dimensiondev/ui/Code';
+import { CoverContainer } from '@dimensiondev/ui/CoverContainer';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
@@ -175,6 +176,30 @@ export const dataDisplayCategory: CatalogCategory = {
 <Section title="Suggested Follows" hiddenTitle={false}>
   <SuggestedFollows />
 </Section>`,
+        },
+        {
+            slug: 'cover-container',
+            title: 'Cover Container',
+            description:
+                'Live @dimensiondev/ui/CoverContainer — fixed 1200×840 layout shell with a bottom gradient overlay, used as the base for generated Red Packet cover images.',
+            render: (
+                <div
+                    className="w-full max-w-md overflow-hidden rounded-lg border border-line"
+                    style={{ aspectRatio: '1200/840' }}
+                >
+                    <div style={{ transform: 'scale(0.33)', transformOrigin: 'top left', width: 1200, height: 840 }}>
+                        <CoverContainer>
+                            <span className="text-white">Red Packet content goes here</span>
+                        </CoverContainer>
+                    </div>
+                </div>
+            ),
+            usage: `import { CoverContainer } from '@dimensiondev/ui/CoverContainer';
+
+<CoverContainer>
+  <AuthorText />
+  <MessageText />
+</CoverContainer>`,
         },
         {
             slug: 'snapshot-choices',

@@ -1,11 +1,11 @@
 'use client';
 
+import { useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { memo, useMemo, useState } from 'react';
 
 import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { Link } from '#/components/Link.js';
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
-import { useTippyContext } from '#/components/TippyContext/index.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { resolveCoinGeckoChainId } from '#/helpers/resolveCoinGeckoChainId.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';

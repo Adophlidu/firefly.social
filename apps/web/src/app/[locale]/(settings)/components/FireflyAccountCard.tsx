@@ -5,12 +5,12 @@ import LogoutIcon from '@dimensiondev/assets/log-out.svg';
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { Avatar } from '#/components/Avatar.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openEditFireflyProfileModal } from '#/controllers/openEditFireflyProfileModal.js';

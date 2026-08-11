@@ -1,6 +1,7 @@
 'use client';
 
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import urlcat from 'urlcat';
 import { useHover } from 'usehooks-ts';
 
 import { PostActions, type PostActionsMask } from '#/components/Actions/PostActions.js';
-import { useDisableScrollRestore } from '#/components/DisableScrollRestore/index.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';

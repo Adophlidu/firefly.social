@@ -3,10 +3,10 @@
 import FlagIcon from '@dimensiondev/assets/flag.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import { useAsyncFn } from 'react-use';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

@@ -1,13 +1,13 @@
 import { SORTED_TOKEN_FEEDS_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
+import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { classNames } from '@dimensiondev/utils';
 import { compact } from 'lodash-es';
 import type { ReadonlyURLSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
 
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
-import { DisableScrollRestoreContext } from '#/components/DisableScrollRestore/index.js';
 import { Empty } from '#/components/Search/Empty.js';
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
 import { Link } from '#/esm/Link.js';

@@ -4,6 +4,7 @@ import CloseIcon from '@dimensiondev/assets/close.svg';
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import MinusIcon from '@dimensiondev/assets/minus.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
@@ -11,7 +12,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useMemo, useState } from 'react';
 
-import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
 import { MessageThread } from '#/components/DirectMessages/MessageThread.js';
 import type { DirectMessageConversation } from '#/components/DirectMessages/types.js';
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';

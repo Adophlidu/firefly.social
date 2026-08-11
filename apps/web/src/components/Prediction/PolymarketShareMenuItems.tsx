@@ -3,11 +3,11 @@
 import SendIcon from '@dimensiondev/assets/send.svg';
 import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useState } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { openPolymarketSharePreview } from '#/components/Prediction/openPolymarketSharePreview.js';
 import {
     type PolymarketShareImagePayload,

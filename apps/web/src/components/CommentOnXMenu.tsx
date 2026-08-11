@@ -1,6 +1,7 @@
 'use client';
 
 import ReplyIcon from '@dimensiondev/assets/reply.svg';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
@@ -8,7 +9,6 @@ import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { humanize } from '#/helpers/formatCommentCounts.js';

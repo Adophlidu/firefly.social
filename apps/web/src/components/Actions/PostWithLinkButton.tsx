@@ -1,10 +1,10 @@
 'use client';
 
 import SendIcon from '@dimensiondev/assets/send.svg';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 
 interface PostWithLinkButtonProps {

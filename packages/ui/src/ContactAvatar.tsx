@@ -28,7 +28,7 @@ export const ContactAvatar = memo(function ContactAvatar({
         <span className="relative inline-flex shrink-0" aria-label={name}>
             <span
                 className={classNames(
-                    'grid place-items-center overflow-hidden rounded-full border border-line font-bold',
+                    'border-line grid place-items-center overflow-hidden rounded-full border font-bold',
                     SIZE_CLASS_NAMES[size],
                     avatarClassName,
                 )}
@@ -44,7 +44,7 @@ export const ContactAvatar = memo(function ContactAvatar({
                 )}
             </span>
             {isOnline ? (
-                <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-primaryBottom bg-[#42C776]" />
+                <span className="border-primaryBottom absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 bg-[#42C776]" />
             ) : null}
         </span>
     );

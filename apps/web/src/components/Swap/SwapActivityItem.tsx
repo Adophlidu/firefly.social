@@ -3,6 +3,7 @@
 import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import { Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
@@ -17,7 +18,6 @@ import type { Address } from 'viem';
 import { Avatar } from '#/components/Avatar.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
-import { useDisableScrollRestore } from '#/components/DisableScrollRestore/index.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';

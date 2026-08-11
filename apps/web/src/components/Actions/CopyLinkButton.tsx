@@ -2,11 +2,11 @@
 
 import LinkIcon from '@dimensiondev/assets/small-link.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useState } from 'react';
 import urlcat from 'urlcat';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 
 interface CopyLinkButtonProps extends Omit<HTMLProps<HTMLButtonElement>, 'onClick'> {

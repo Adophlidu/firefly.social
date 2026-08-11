@@ -1,7 +1,7 @@
+import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
 import { useQuery } from '@tanstack/react-query';
 
 import { Link } from '#/components/Link.js';
-import { LoadingBase } from '#/components/RedPacket/LoadingBase.js';
 import { resolvePlatformProfileUrl } from '#/helpers/resolvePlatformProfile.js';
 import { getUserInfoById } from '#/providers/firefly/endpoint/getUserInfoById.js';
 import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';

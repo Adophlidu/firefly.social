@@ -2,6 +2,7 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
 import { classNames } from '@dimensiondev/utils';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
@@ -13,7 +14,6 @@ import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useSt
 
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
 import { Avatar } from '#/components/Avatar.js';
-import { DisableScrollRestoreContext } from '#/components/DisableScrollRestore/index.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapTimeline, type SwapTimelineProps } from '#/components/Swap/SwapTimeline.js';

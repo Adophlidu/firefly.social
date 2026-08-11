@@ -2,13 +2,13 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { Source } from '@dimensiondev/enums';
+import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { ContactAvatar } from '#/components/DirectMessages/ContactAvatar.js';
 import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
 import { replaceDmConversationInUrl } from '#/components/DirectMessages/dmTargetIntent.js';
 import { MessageBubbleShell } from '#/components/DirectMessages/MessageBubbleShell.js';

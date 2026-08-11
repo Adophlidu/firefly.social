@@ -4,6 +4,7 @@ import GalleryIcon from '@dimensiondev/assets/gallery.svg';
 import GifIcon from '@dimensiondev/assets/gif.svg';
 import PlayIcon from '@dimensiondev/assets/play.svg';
 import SendIcon from '@dimensiondev/assets/send.svg';
+import { ComposerToolButton } from '@dimensiondev/ui/ComposerToolButton';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -19,7 +20,6 @@ import {
     useState,
 } from 'react';
 
-import { ComposerToolButton } from '#/components/DirectMessages/ComposerToolButton.js';
 import { DmEmojiPicker } from '#/components/DirectMessages/DmEmojiPicker.js';
 import { DmGifPicker } from '#/components/DirectMessages/DmGifPicker.js';
 import type { MessageDraft } from '#/components/DirectMessages/types.js';

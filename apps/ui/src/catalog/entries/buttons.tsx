@@ -3,12 +3,15 @@ import '@dimensiondev/ui/Tooltip.css';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { HackedButton } from '@dimensiondev/ui/HackedButton';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { RestrictedRegionButton } from '@dimensiondev/ui/RestrictedRegionButton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ComposerToolButtonDemo } from '#/components/catalog/ComposerToolButtonDemo.js';
 import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
 import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
+import { CloseIcon } from '#/components/catalog/real-icons.js';
 import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -199,6 +202,40 @@ export const buttonsCategory: CatalogCategory = {
 <ShareButtonWithAnimationContext value={isHovered}>
   <ShareButtonWithAnimation />
 </ShareButtonWithAnimationContext>`,
+        },
+        {
+            slug: 'menu-button',
+            title: 'Menu Button',
+            description:
+                'Live @dimensiondev/ui/MenuButton — a plain HTMLProps<HTMLButtonElement> row item, used inside MenuGroup dropdowns for actions like report/mute/copy-link.',
+            render: (
+                <div className="w-48 rounded-lg border border-line">
+                    <MenuButton className="w-full gap-2">
+                        <CloseIcon className="size-4" />
+                        <span>Menu item</span>
+                    </MenuButton>
+                    <MenuButton className="w-full gap-2" disabled>
+                        <CloseIcon className="size-4" />
+                        <span>Disabled item</span>
+                    </MenuButton>
+                </div>
+            ),
+            usage: `import { MenuButton } from '@dimensiondev/ui/MenuButton';
+
+<MenuButton onClick={onReport}>
+  <FlagIcon className="size-4" />
+  <span>Report</span>
+</MenuButton>`,
+        },
+        {
+            slug: 'composer-tool-button',
+            title: 'Composer Tool Button',
+            description:
+                'Live @dimensiondev/ui/ComposerToolButton — a single DM composer toolbar entry (media, GIF, and future input actions).',
+            render: <ComposerToolButtonDemo />,
+            usage: `import { ComposerToolButton } from '@dimensiondev/ui/ComposerToolButton';
+
+<ComposerToolButton icon={<GalleryIcon className="size-5" />} label="Attach media" onClick={openMediaPicker} />`,
         },
     ],
 };

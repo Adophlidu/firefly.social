@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 interface CoverContainerProps {
     children: ReactNode;
-    ContainerStyle?: React.CSSProperties;
+    ContainerStyle?: CSSProperties;
 }
 
 export function CoverContainer({ children, ...props }: CoverContainerProps) {

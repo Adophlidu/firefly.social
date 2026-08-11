@@ -4,10 +4,10 @@ import FollowIcon from '@dimensiondev/assets/follow-user.svg';
 import UnfollowIcon from '@dimensiondev/assets/unfollow-user.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import type { Address } from 'viem';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { useIsFollowingWallet } from '#/hooks/useIsFollowingWallet.js';
 import { useToggleWatchWallet } from '#/hooks/useToggleWatchWallet.js';
 

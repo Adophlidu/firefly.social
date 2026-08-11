@@ -1,10 +1,10 @@
 import { Locale } from '@dimensiondev/enums';
+import { LangSetter } from '@dimensiondev/ui/LangSetter';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { type ReactNode, Suspense } from 'react';
 
 import { LayoutBody } from '#/app/layout-body.js';
 import { AgentProvider } from '#/components/AgentProvider.js';
-import { LangSetter } from '#/components/LangSetter.js';
 import { VercelRegion } from '#/components/VercelRegion.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
 

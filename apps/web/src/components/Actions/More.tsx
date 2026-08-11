@@ -11,13 +11,13 @@ import { ENABLED_BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MuteChannelButton } from '#/components/Actions/MuteChannelButton.js';
 import { MuteProfileButton } from '#/components/Actions/MuteProfileButton.js';
 import { PostBookmark } from '#/components/Actions/PostBookmark.js';

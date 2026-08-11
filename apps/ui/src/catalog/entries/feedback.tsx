@@ -3,11 +3,13 @@ import '@dimensiondev/ui/FootballLoading.css';
 import { ActivityStatus, SnapshotState } from '@dimensiondev/enums';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
+import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
@@ -289,6 +291,30 @@ import { Link } from '#/components/Link.js';
             usage: `import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
 
 <SportRecommendationsSkeleton />`,
+        },
+        {
+            slug: 'calendar-card-skeleton',
+            title: 'Calendar Card Skeleton',
+            description:
+                'Live @dimensiondev/ui/CalendarCardSkeleton — loading placeholder for the calendar events/news card, including its tab bar and date picker rows.',
+            render: (
+                <div className="max-h-96 w-full max-w-md overflow-hidden rounded-lg border border-line">
+                    <CalendarCardSkeleton />
+                </div>
+            ),
+            usage: `import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
+
+<CalendarCardSkeleton />`,
+        },
+        {
+            slug: 'loading-base',
+            title: 'Loading Base',
+            description:
+                'Live @dimensiondev/ui/LoadingBase — a bare spinning-ring SVG, the primitive other loading indicators are built from.',
+            render: <LoadingBase width={24} height={24} className="text-main" />,
+            usage: `import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
+
+<LoadingBase width={24} height={24} className="text-main" />`,
         },
     ],
 };

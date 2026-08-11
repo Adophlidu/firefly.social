@@ -3,13 +3,13 @@
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import SecurityIcon from '@dimensiondev/assets/security2.svg';
 import WalletBoldIcon from '@dimensiondev/assets/wallet-bold2.svg';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openRecoveryPhraseModal } from '#/controllers/openRecoveryPhraseModal.js';
 import { openVerifiedAddressModal } from '#/controllers/openVerifiedAddressModal.js';

@@ -2,10 +2,9 @@
 
 import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 
 interface BookmarkMenuItemProps {
     hasBookmarked?: boolean;

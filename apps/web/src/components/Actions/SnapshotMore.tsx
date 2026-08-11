@@ -5,6 +5,7 @@ import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import MoreIcon from '@dimensiondev/assets/more.svg';
 import { Source } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -12,7 +13,6 @@ import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
 import { WatchWalletButton } from '#/components/Actions/WatchWalletButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';

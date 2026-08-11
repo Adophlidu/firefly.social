@@ -8,13 +8,13 @@ import ScanIcon from '@dimensiondev/assets/scan.svg';
 import { PageRoute, PasswordWorkflow, SessionType, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { Avatar } from '#/components/Avatar.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openEditFireflyProfileModal } from '#/controllers/openEditFireflyProfileModal.js';

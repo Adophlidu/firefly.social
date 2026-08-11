@@ -2,11 +2,11 @@
 
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';

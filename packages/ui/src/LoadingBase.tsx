@@ -1,4 +1,6 @@
-interface LoadingBaseProps extends React.HTMLProps<SVGSVGElement> {}
+import type { HTMLProps } from 'react';
+
+interface LoadingBaseProps extends HTMLProps<SVGSVGElement> {}
 
 export function LoadingBase(props: LoadingBaseProps) {
     return (

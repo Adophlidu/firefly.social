@@ -2,12 +2,12 @@ import CopyIcon from '@dimensiondev/assets/copy.svg';
 import MoreIcon from '@dimensiondev/assets/more.svg';
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 import type { FrameV2 } from '#/types/frame.js';

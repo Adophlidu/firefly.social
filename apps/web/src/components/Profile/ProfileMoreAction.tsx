@@ -5,6 +5,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { SORTED_SEARCHABLE_POST_BY_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils';
 import { MenuItem, type MenuProps } from '@headlessui/react';
@@ -14,7 +15,6 @@ import { memo } from 'react';
 import urlcat from 'urlcat';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MuteAllByProfile } from '#/components/Actions/MuteAllProfile.js';
 import { MuteProfileButton } from '#/components/Actions/MuteProfileButton.js';
 import { ReportProfileButton } from '#/components/Actions/ReportProfileButton.js';

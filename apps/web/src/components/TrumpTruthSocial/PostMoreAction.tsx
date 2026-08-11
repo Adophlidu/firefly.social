@@ -5,13 +5,13 @@ import PostIcon from '@dimensiondev/assets/post.svg';
 import ShareIcon from '@dimensiondev/assets/share.svg';
 import LinkIcon from '@dimensiondev/assets/small-link.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

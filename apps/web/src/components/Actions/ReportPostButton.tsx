@@ -2,9 +2,9 @@
 
 import FlagIcon from '@dimensiondev/assets/flag.svg';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

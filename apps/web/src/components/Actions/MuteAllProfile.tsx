@@ -3,13 +3,13 @@
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import { Source } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
 import { useAsyncFn } from 'react-use';
 import type { Address } from 'viem';
 
-import { MenuButton } from '#/components/Actions/MenuButton.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { setBlockStatus } from '#/decorators/SetQueryDataForBlockProfile.js';
