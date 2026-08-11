@@ -13,6 +13,27 @@ import { webpackConfig } from './.next-config/webpack.config';
 
 const require = createRequire(import.meta.url);
 
+// pnpm forks @lingui/react / @lingui/core into peer-distinct physical copies — apps/web
+// resolves one, packages/ui another. A <Trans> authored in packages/ui then reads a
+// different LinguiContext than apps/web's I18nProvider provides, throwing
+// "Trans component was rendered without I18nProvider". Pin the bare specifiers to the ESM
+// (.mjs) entry on apps/web's copy (via its node_modules symlink) so provider and consumers
+// share one module instance. Turbopack's resolveAlias only accepts specifiers or project-
+// RELATIVE paths (an absolute path is rejected as a "server relative import"), so we emit
+// "./node_modules/<pkg>/<esm target>". @lingui/react/server is apps-web-only and already
+// resolves to this copy; @lingui/*/macro are compile-time via swcPlugins. (Webpack — which
+// does take absolute paths — uses the absolute variant in .next-config/webpack.config.ts.)
+function resolveLinguiEsmRelative(pkg: string): string {
+    const dot = require(`${pkg}/package.json`).exports?.['.'];
+    const target = ((dot?.import && (dot.import.default ?? dot.import)) ??
+        dot?.default ??
+        './dist/index.mjs') as string;
+    return `./node_modules/${pkg}/${target.replace(/^\.\//, '')}`;
+}
+
+const linguiCoreEntry = resolveLinguiEsmRelative('@lingui/core');
+const linguiReactEntry = resolveLinguiEsmRelative('@lingui/react');
+
 const config: NextConfig = {
     allowedDevOrigins: ['firefly.social'],
     productionBrowserSourceMaps: false,
@@ -79,6 +100,16 @@ const config: NextConfig = {
     headers: headersConfig,
     webpack: webpackConfig,
     turbopack: {
+        // pnpm forks @lingui/react / @lingui/core into peer-distinct physical copies
+        // (apps/web resolves one, packages/ui another). Without this, a <Trans>
+        // authored in packages/ui reads a different LinguiContext than apps/web's
+        // I18nProvider provides -> "Trans component was rendered without I18nProvider".
+        // Pin every resolution to apps/web's copy so provider and consumers share one
+        // module instance. (/macro imports are compile-time via swcPlugins, not runtime.)
+        resolveAlias: {
+            '@lingui/core': linguiCoreEntry,
+            '@lingui/react': linguiReactEntry,
+        },
         rules: {
             '*.svg': {
                 loaders: [

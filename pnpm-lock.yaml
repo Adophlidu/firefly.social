@@ -6,6 +6,9 @@ settings:
 
 overrides:
   '@babel/plugin-transform-modules-systemjs': '>=7.29.4'
+  '@lingui/babel-plugin-lingui-macro': 5.9.5
+  '@lingui/core': 5.9.5
+  '@lingui/react': 5.9.5
   '@noble/curves': 1.9.2
   '@reown/appkit': 1.8.23
   '@solana/wallet-adapter-base': 0.9.27
@@ -162,10 +165,10 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.8)
       '@lingui/core':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
       '@lingui/react':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)(react@19.2.8)
       next:
         specifier: 16.3.0
@@ -464,13 +467,13 @@ importers:
         specifier: ^5.9.5
         version: 5.9.5(typescript@7.0.1-rc)
       '@lingui/core':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc))(babel-plugin-macros@3.1.0)
       '@lingui/format-po-gettext':
         specifier: ^5.9.5
         version: 5.9.5(typescript@7.0.1-rc)
       '@lingui/react':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc))(babel-plugin-macros@3.1.0)(react@19.2.8)
       '@lingui/swc-plugin':
         specifier: ^5.9.5
@@ -996,7 +999,7 @@ importers:
         specifier: ^5.9.5
         version: 5.9.5(typescript@7.0.1-rc)
       '@lingui/core':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc))(babel-plugin-macros@3.1.0)
       '@lingui/format-po-gettext':
         specifier: ^5.9.5
@@ -1005,7 +1008,7 @@ importers:
         specifier: ^5.9.5
         version: 5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc)(webpack@5.107.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.27.7)(lightningcss@1.32.0)(postcss@8.5.25))
       '@lingui/react':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc))(babel-plugin-macros@3.1.0)(react@19.2.8)
       '@lingui/swc-plugin':
         specifier: ^5.9.5
@@ -1338,10 +1341,10 @@ importers:
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@lingui/core':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
       '@lingui/react':
-        specifier: ^5.9.5
+        specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)(react@19.2.8)
       '@tippyjs/react':
         specifier: ^4.2.6
@@ -4790,7 +4793,7 @@ packages:
   '@lingui/swc-plugin@5.11.0':
     resolution: {integrity: sha512-0PBYyozQOiA4WtxKPsnCyrbA9da9zOYehyZjvrv56Kzt9w81xbgnNjuAQZyjIX7UYuqFFE48GvzBqnB5SLLOFA==}
     peerDependencies:
-      '@lingui/core': '5'
+      '@lingui/core': 5.9.5
       '@swc/core': '*'
       next: '*'
     peerDependenciesMeta:

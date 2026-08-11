@@ -1,5 +1,7 @@
 /* eslint-disable no-relative-import-paths/no-relative-import-paths */
 
+import { dirname } from 'node:path';
+
 import { createRequire } from 'module';
 import type { NextConfig } from 'next';
 import { resolve } from 'path';
@@ -9,6 +11,20 @@ import { svgrOptions } from './svgrOptions';
 const require = createRequire(import.meta.url);
 
 const projectRoot = resolve(import.meta.dirname, '..');
+
+// Same singleton pin as turbopack.resolveAlias in next.config.ts — pnpm forks
+// @lingui/react / @lingui/core into peer-distinct copies across apps/web and packages/ui.
+// Resolve the ESM (.mjs) entry on apps/web's copy; webpack alias takes a file path.
+function resolveLinguiEsm(pkg: string): string {
+    const pkgJsonPath = require.resolve(`${pkg}/package.json`);
+    const pkgDir = dirname(pkgJsonPath);
+    const dot = require(pkgJsonPath).exports?.['.'];
+    const target = (dot?.import && (dot.import.default ?? dot.import)) ?? dot?.default ?? './dist/index.mjs';
+    return resolve(pkgDir, typeof target === 'string' ? target : './dist/index.mjs');
+}
+
+const linguiCoreMjs = resolveLinguiEsm('@lingui/core');
+const linguiReactMjs = resolveLinguiEsm('@lingui/react');
 
 export const webpackConfig: NonNullable<NextConfig['webpack']> = (config, context) => {
     if (!config.plugins) config.plugins = [];
@@ -67,6 +83,14 @@ export const webpackConfig: NonNullable<NextConfig['webpack']> = (config, contex
     } else {
         config.resolve.alias[loggerClient] = loggerServer;
     }
+
+    // Pin the Lingui singletons to one physical instance (same reason as the
+    // turbopack.resolveAlias in next.config.ts — pnpm forks @lingui/react /
+    // @lingui/core into peer-distinct copies across apps/web and packages/ui).
+    // Trailing `$` = webpack exact-match for the bare specifier; lingui*Mjs is the
+    // resolved ESM entry on apps/web's copy (see resolveLinguiEsm above).
+    config.resolve.alias['@lingui/core$'] = linguiCoreMjs;
+    config.resolve.alias['@lingui/react$'] = linguiReactMjs;
 
     config.module.rules.push(
         {

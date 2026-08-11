@@ -7,6 +7,15 @@ resolutionMode: time-based
 
 overrides:
     '@babel/plugin-transform-modules-systemjs': '>=7.29.4'
+    # Keep every workspace on the same @lingui version. This pins the version only —
+    # pnpm still forks @lingui/react / @lingui/core into peer-distinct physical copies
+    # (apps/web vs packages/ui), so the actual single-instance guarantee for the
+    # LinguiContext/i18n singletons is enforced by the bundler resolveAlias in
+    # apps/web/next.config.ts (without it, a <Trans> in packages/ui reads a different
+    # context than apps/web's I18nProvider -> "Trans rendered without I18nProvider").
+    '@lingui/babel-plugin-lingui-macro': 5.9.5
+    '@lingui/core': 5.9.5
+    '@lingui/react': 5.9.5
     '@noble/curves': 1.9.2
     '@reown/appkit': 1.8.23
     '@solana/wallet-adapter-base': 0.9.27
