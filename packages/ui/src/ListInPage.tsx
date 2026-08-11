@@ -4,6 +4,7 @@ import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui
 import { VirtualList, type VirtualListProps } from '@dimensiondev/ui/VirtualList';
 import { VirtualListFooter } from '@dimensiondev/ui/VirtualListFooter';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
@@ -98,7 +99,14 @@ export function ListInPage<T = unknown, C = unknown>({
         return (
             <NoResultsFallback
                 {...NoResultsFallbackProps}
-                message={NoResultsFallbackProps?.message ?? noResultsMessage}
+                message={
+                    NoResultsFallbackProps?.message ??
+                    noResultsMessage ?? (
+                        <p className="mt-10">
+                            <Trans>There is no data available for display.</Trans>
+                        </p>
+                    )
+                }
             />
         );
     }

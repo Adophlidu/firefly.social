@@ -4,7 +4,6 @@ import {
     GridListInPage as GenericGridListInPage,
     type GridListInPageProps as GenericGridListInPageProps,
 } from '@dimensiondev/ui/GridListInPage';
-import { Trans } from '@lingui/react/macro';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -39,11 +38,6 @@ export function GridListInPage<T = unknown, C = unknown>({
             {...rest}
             queryResult={queryResult}
             loginFallback={loginRequired && !isLogin ? <NotLoginFallback source={currentSocialSource} /> : undefined}
-            noResultsMessage={
-                <p className="mt-10">
-                    <Trans>There is no data available for display.</Trans>
-                </p>
-            }
             VirtualGridListProps={{ initialTopMostItemIndex, ...VirtualGridListProps }}
         />
     );

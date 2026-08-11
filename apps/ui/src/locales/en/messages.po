@@ -112,6 +112,9 @@ msgstr "Closed"
 msgid "Sun"
 msgstr "Sun"
 
+msgid "There is no data available for display."
+msgstr "There is no data available for display."
+
 msgid "Feed"
 msgstr "Feed"
 
@@ -156,6 +159,9 @@ msgstr "Upcoming"
 
 msgid "Everyone can reply"
 msgstr "Everyone can reply"
+
+msgid "You've hit rock bottom."
+msgstr "You've hit rock bottom."
 
 msgid "Muting..."
 msgstr "Muting..."

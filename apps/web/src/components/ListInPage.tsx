@@ -6,7 +6,6 @@ import {
     ListInPage as GenericListInPage,
     type ListInPageProps as GenericListInPageProps,
 } from '@dimensiondev/ui/ListInPage';
-import { Trans } from '@lingui/react/macro';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import type { StateSnapshot } from 'react-virtuoso';
 
@@ -57,11 +56,6 @@ export function ListInPage<T = unknown, C = unknown>({
                         source={isNotSocialSource ? (source as LoginFallbackSource) : currentSocialSource}
                     />
                 ) : undefined
-            }
-            noResultsMessage={
-                <p className="mt-10">
-                    <Trans>There is no data available for display.</Trans>
-                </p>
             }
             restoreStateFrom={listKey ? virtuosoState.cached[listKey] : undefined}
             onScrollStateSnapshot={
