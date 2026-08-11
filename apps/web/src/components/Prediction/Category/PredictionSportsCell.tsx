@@ -1,6 +1,8 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
+import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -11,9 +13,7 @@ import { type CSSProperties, memo, type MouseEvent, type ReactNode, type SVGProp
 import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
-import { AnimatedText } from '#/components/Prediction/AnimatedText.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
-import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
 import { PenaltyShootoutDots } from '#/components/Prediction/Sport/PenaltyShootoutDots.js';
 import { SportTeamAvatar } from '#/components/Prediction/Sport/SportTeamAvatar.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';

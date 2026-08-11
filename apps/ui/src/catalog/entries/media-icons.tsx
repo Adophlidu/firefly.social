@@ -1,7 +1,9 @@
-import { RelatedWalletSource, Source } from '@dimensiondev/enums';
+import { PredictionPlatform, RelatedWalletSource, Source } from '@dimensiondev/enums';
+import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
+import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { classNames } from '@dimensiondev/utils';
 
 import type { CatalogCategory } from '#/catalog/types.js';
@@ -166,6 +168,44 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             usage: `import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 
 <ScannableQRCode url="https://firefly.social" size={160} scanned={false} countdown={30} />`,
+        },
+        {
+            slug: 'prediction-platform-icon',
+            title: 'Prediction Platform Icon',
+            description: 'Live @dimensiondev/ui/PredictionPlatformIcon — per-platform mark for prediction markets.',
+            render: (
+                <>
+                    <Swatch label="Polymarket">
+                        <PredictionPlatformIcon platform={PredictionPlatform.Polymarket} size={24} />
+                    </Swatch>
+                    <Swatch label="Opinion">
+                        <PredictionPlatformIcon platform={PredictionPlatform.Opinion} size={24} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
+
+<PredictionPlatformIcon platform={PredictionPlatform.Polymarket} size={24} />`,
+        },
+        {
+            slug: 'superfortune-spinning-icon',
+            title: 'Superfortune Spinning Icon',
+            description:
+                'Live @dimensiondev/ui/SuperfortuneSpinningIcon — the Superfortune entry logo, with a rotating inner emblem (honours prefers-reduced-motion). durationSeconds controls rotation speed.',
+            render: (
+                <>
+                    <Swatch label="default (8s)">
+                        <SuperfortuneSpinningIcon size={40} />
+                    </Swatch>
+                    <Swatch label="fast loader (1.6s)">
+                        <SuperfortuneSpinningIcon size={40} durationSeconds={1.6} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
+
+<SuperfortuneSpinningIcon size={24} />
+<SuperfortuneSpinningIcon size={24} durationSeconds={1.6} />`,
         },
     ],
 };

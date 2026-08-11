@@ -1,9 +1,9 @@
 'use client';
 
-import { PredictionPlatform } from '@dimensiondev/enums';
+import { BetsMarketResolveStatus, PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-import { classNames } from '@dimensiondev/utils';
+import { classNames, safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useState } from 'react';
@@ -11,6 +11,24 @@ import { memo, useState } from 'react';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { dynamic } from '#/esm/dynamic.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
+
+function renderStatusLabel(status: BetsMarketResolveStatus, outcomeLabel: string) {
+    switch (status) {
+        case BetsMarketResolveStatus.Proposed:
+            return <Trans>Outcome proposed: {outcomeLabel}</Trans>;
+        case BetsMarketResolveStatus.Disputed:
+            return <Trans>Disputed</Trans>;
+        case BetsMarketResolveStatus.NoDisputed:
+            return <Trans>No dispute</Trans>;
+        case BetsMarketResolveStatus.Resolved:
+            return <Trans>Final outcome: {outcomeLabel}</Trans>;
+        case BetsMarketResolveStatus.Review:
+            return <Trans>Final review</Trans>;
+        default:
+            safeUnreachable(status);
+            return null;
+    }
+}
 
 const PredictionMarketOrderBook = dynamic(
     () =>
@@ -27,7 +45,7 @@ const PredictionMarketsPriceLineChart = dynamic(
     { ssr: false, loading: () => <Loading minHeight={282} /> },
 );
 const PredictionMarketResolution = dynamic(
-    () => import('#/components/Prediction/PredictionMarketResolution.js').then((mod) => mod.PredictionMarketResolution),
+    () => import('@dimensiondev/ui/PredictionMarketResolution').then((mod) => mod.PredictionMarketResolution),
     { ssr: false, loading: () => <Loading minHeight={282} /> },
 );
 
@@ -121,7 +139,9 @@ export const PredictionSingleMarketTab = memo<Props>(function PredictionSingleMa
                         eventSlug={eventSlug}
                     />
                 ) : null}
-                {activeTab === SingleMarketTabType.Resolution ? <PredictionMarketResolution market={market} /> : null}
+                {activeTab === SingleMarketTabType.Resolution ? (
+                    <PredictionMarketResolution market={market} renderStatusLabel={renderStatusLabel} />
+                ) : null}
             </div>
         </div>
     );

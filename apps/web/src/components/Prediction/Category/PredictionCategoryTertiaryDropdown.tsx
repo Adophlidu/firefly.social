@@ -1,12 +1,12 @@
 'use client';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
+import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment, memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { secondaryChipClassName } from '#/components/Prediction/Category/PredictionCategorySecondaryChip.js';
 import { PredictionCategorySlugIcon } from '#/components/Prediction/Category/PredictionCategorySlugIcon.js';
 import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
 import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '#/helpers/prediction/category/getCategoryScrollKey.js';

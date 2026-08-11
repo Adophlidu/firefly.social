@@ -3,6 +3,7 @@
 import ArrowLineDown from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { EventTime } from '@dimensiondev/ui/EventTime';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, use, useMemo } from 'react';
@@ -12,7 +13,6 @@ import { PastSeriesDropdown } from '#/components/Prediction/EventSeriesPills/Pas
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
 import { EventsPopover } from '#/components/Prediction/PredictionSeries/EventsPopover.js';
-import { EventTime } from '#/components/Prediction/PredictionSeries/EventTime.js';
 import { ToggleChartTypeButtons } from '#/components/Prediction/PredictionSeries/ToggleChartTypeButtons.js';
 import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
 import {
@@ -165,7 +165,13 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
                     {showEnded && endedLabel ? (
                         <ClickableButton className="flex h-[30px] items-center gap-1 rounded-full bg-main px-3 text-[10px] font-bold text-primaryBottom">
                             <Trans>Ended: </Trans>
-                            <EventTime event={currentEvent} onlyShowDate />
+                            <EventTime
+                                event={currentEvent}
+                                onlyShowDate
+                                todayLabel={<Trans>Today</Trans>}
+                                yesterdayLabel={<Trans>Yesterday</Trans>}
+                                tomorrowLabel={<Trans>Tomorrow</Trans>}
+                            />
                         </ClickableButton>
                     ) : null}
                     <CurrentSeriesPills

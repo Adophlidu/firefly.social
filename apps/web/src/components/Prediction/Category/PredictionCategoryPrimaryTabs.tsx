@@ -2,13 +2,13 @@
 
 import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
+import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
 import { classNames } from '@dimensiondev/utils';
 import { t } from '@lingui/core/macro';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { PredictionCategoryHorizontalScroll } from '#/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
-import { PredictionCategoryVerticalDivider } from '#/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
 import { buildPredictionCategoryHrefForPrimary } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
 import { PREDICTION_CATEGORY_SCROLL_KEY_ATTR } from '#/helpers/prediction/category/getCategoryScrollKey.js';
 import { partitionPrimaryCategorySlugs } from '#/helpers/prediction/category/partitionCategorySlugs.js';

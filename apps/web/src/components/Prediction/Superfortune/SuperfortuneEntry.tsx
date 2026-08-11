@@ -2,12 +2,12 @@
 
 import { FileMimeType, type Locale } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useAsyncFn } from 'react-use';
 
 import { SuperfortuneModal } from '#/components/Prediction/Superfortune/SuperfortuneModal.js';
-import { SuperfortuneSpinningIcon } from '#/components/Prediction/Superfortune/SuperfortuneSpinningIcon.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { downloadImage } from '#/helpers/downloadImage.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';

@@ -1,23 +1,31 @@
 'use client';
 
-import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
 import type { ReactNode } from 'react';
 
-import type { BetsEventDataForUI } from '#/types/prediction.js';
-
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-interface EventTimeProps {
-    event: BetsEventDataForUI;
+export interface EventTimeProps {
+    event: { endDate?: string; slug?: string; id: string };
     onlyShowTime?: boolean;
     onlyShowDate?: boolean;
+    /** Localized relative-day labels, e.g. `<Trans>Today</Trans>` / `<Trans>Yesterday</Trans>` / `<Trans>Tomorrow</Trans>`. */
+    todayLabel: ReactNode;
+    yesterdayLabel: ReactNode;
+    tomorrowLabel: ReactNode;
 }
 
-export function EventTime({ event, onlyShowTime, onlyShowDate }: EventTimeProps) {
+export function EventTime({
+    event,
+    onlyShowTime,
+    onlyShowDate,
+    todayLabel,
+    yesterdayLabel,
+    tomorrowLabel,
+}: EventTimeProps) {
     const { endDate, slug, id } = event;
 
     if (!endDate) return <span>{slug || id}</span>;
@@ -43,11 +51,11 @@ export function EventTime({ event, onlyShowTime, onlyShowDate }: EventTimeProps)
 
     let dayLabel: ReactNode;
     if (isToday) {
-        dayLabel = <Trans>Today</Trans>;
+        dayLabel = todayLabel;
     } else if (d.isSame(now.subtract(1, 'day'), 'day')) {
-        dayLabel = <Trans>Yesterday</Trans>;
+        dayLabel = yesterdayLabel;
     } else if (d.isSame(now.add(1, 'day'), 'day')) {
-        dayLabel = <Trans>Tomorrow</Trans>;
+        dayLabel = tomorrowLabel;
     } else {
         dayLabel = dateStr;
     }

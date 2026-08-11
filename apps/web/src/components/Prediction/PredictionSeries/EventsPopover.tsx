@@ -1,12 +1,13 @@
+import { EventTime } from '@dimensiondev/ui/EventTime';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
 import { Fragment, memo, type PropsWithChildren } from 'react';
 
 import { EventResult } from '#/components/Prediction/PredictionSeries/EventResult.js';
-import { EventTime } from '#/components/Prediction/PredictionSeries/EventTime.js';
 import { Link } from '#/esm/Link.js';
 import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
 import { capturePolymarketEventCryptoRecurrenceClick } from '#/providers/telemetry/capturePolymarketEvent.js';
@@ -75,7 +76,12 @@ export const EventsPopover = memo<PropsWithChildren<EventsPopoverProps>>(functio
                                                 <EventResult className="mr-1.5 shrink-0" event={event} />
                                             ) : null}
                                             <div className="min-w-0 flex-1">
-                                                <EventTime event={event} />
+                                                <EventTime
+                                                    event={event}
+                                                    todayLabel={<Trans>Today</Trans>}
+                                                    yesterdayLabel={<Trans>Yesterday</Trans>}
+                                                    tomorrowLabel={<Trans>Tomorrow</Trans>}
+                                                />
                                             </div>
                                         </Link>
                                     );

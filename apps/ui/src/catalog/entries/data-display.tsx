@@ -1,11 +1,15 @@
 import { DefiUnitedTier } from '@dimensiondev/enums';
+import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
+import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
+import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { Code } from '@dimensiondev/ui/Code';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
+import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
@@ -15,6 +19,9 @@ import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { CountdownTimerDemo } from '#/components/catalog/CountdownTimerDemo.js';
+import { EventTimeDemo } from '#/components/catalog/EventTimeDemo.js';
+import { PredictionMarketResolutionDemo } from '#/components/catalog/PredictionMarketResolutionDemo.js';
 import { VerifyIcon } from '#/components/catalog/real-icons.js';
 import {
     SnapshotApprovalChoicesDemo,
@@ -336,6 +343,111 @@ import { Trans } from '@lingui/react/macro';
 import ReactMarkdown from 'react-markdown';
 
 <ReactMarkdown components={{ p: PlainParagraph, br: VoidLineBreak }}>{bio}</ReactMarkdown>`,
+        },
+        {
+            slug: 'animated-text',
+            title: 'Animated Text',
+            description:
+                'Live @dimensiondev/ui/AnimatedText — framer-motion word-by-word fade/blur transition, used for the animated price-cents display in prediction outcome buttons.',
+            render: <AnimatedText text="42.5¢" className="text-2xl font-bold" />,
+            usage: `import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
+
+<AnimatedText text="42.5¢" className="text-2xl font-bold" />`,
+        },
+        {
+            slug: 'active-tag',
+            title: 'Active Tag',
+            description:
+                'Live @dimensiondev/ui/ActiveTag — a small pulsing dot used to mark a live/active event or market.',
+            render: (
+                <>
+                    <Swatch label="warn (default)">
+                        <ActiveTag />
+                    </Swatch>
+                    <Swatch label="danger">
+                        <ActiveTag variant="danger" />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
+
+<ActiveTag variant="danger" />`,
+        },
+        {
+            slug: 'prediction-event-time-range',
+            title: 'Prediction Event Time Range',
+            description:
+                'Live @dimensiondev/ui/PredictionEventTimeRange — formats a start/end datetime pair into a single ET-zoned range string, collapsing shared year/month/day.',
+            render: <PredictionEventTimeRange startTime="2026-03-01T14:00:00Z" endDate="2026-03-01T22:00:00Z" />,
+            usage: `import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
+
+<PredictionEventTimeRange startTime={event.startTime} endDate={event.endDate} />`,
+        },
+        {
+            slug: 'chart-labels',
+            title: 'Chart Labels',
+            description:
+                'Live @dimensiondev/ui/ChartLabels — legend chips shown above a prediction price-history chart. finalOutcomeLabel is a required ReactNode prop; apps/web supplies the lingui-translated "Final Outcome" text.',
+            render: (
+                <ChartLabels
+                    isSingleMarket={false}
+                    finalOutcomeLabel="Final Outcome"
+                    labels={[
+                        { id: 'yes', label: 'Yes', color: '#5E69FF', value: '62%' },
+                        { id: 'no', label: 'No', color: '#FF372B', value: '38%', isResolved: true },
+                    ]}
+                />
+            ),
+            usage: `import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
+import { Trans } from '@lingui/react/macro';
+
+<ChartLabels labels={labels} isSingleMarket={markets.length === 1} finalOutcomeLabel={<Trans>Final Outcome</Trans>} />`,
+        },
+        {
+            slug: 'event-time',
+            title: 'Event Time',
+            description:
+                'Live @dimensiondev/ui/EventTime — relative-day event timestamp (e.g. "2:00 PM ET · Today"). todayLabel/yesterdayLabel/tomorrowLabel are required ReactNode props; apps/web supplies the lingui-translated text.',
+            render: <EventTimeDemo />,
+            usage: `import { EventTime } from '@dimensiondev/ui/EventTime';
+import { Trans } from '@lingui/react/macro';
+
+<EventTime
+  event={event}
+  todayLabel={<Trans>Today</Trans>}
+  yesterdayLabel={<Trans>Yesterday</Trans>}
+  tomorrowLabel={<Trans>Tomorrow</Trans>}
+/>`,
+        },
+        {
+            slug: 'prediction-market-resolution',
+            title: 'Prediction Market Resolution',
+            description:
+                "Live @dimensiondev/ui/PredictionMarketResolution — a connected-dashed-card timeline of a market's resolution statuses. renderStatusLabel is a required render-prop; apps/web supplies the lingui-translated, interpolated status text.",
+            render: <PredictionMarketResolutionDemo />,
+            usage: `import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
+import { Trans } from '@lingui/react/macro';
+
+<PredictionMarketResolution
+  market={market}
+  renderStatusLabel={(status, outcomeLabel) => {
+    switch (status) {
+      case BetsMarketResolveStatus.Resolved:
+        return <Trans>Final outcome: {outcomeLabel}</Trans>;
+      // ...other statuses
+    }
+  }}
+/>`,
+        },
+        {
+            slug: 'countdown-timer',
+            title: 'Countdown Timer',
+            description:
+                'Live @dimensiondev/ui/CountdownTimer — a live-ticking days/hours/mins/secs countdown with a slide-in digit animation, used for asset-price "goes live" timers.',
+            render: <CountdownTimerDemo />,
+            usage: `import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
+
+<CountdownTimer endTime={goLiveTimestamp} onEnd={() => refetch()} />`,
         },
     ],
 };

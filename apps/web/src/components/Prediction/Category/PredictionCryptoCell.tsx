@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import { Link } from '#/components/Link.js';
 import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
-import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import type {
     PredictionCryptoCellMultiBody,

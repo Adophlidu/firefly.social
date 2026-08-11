@@ -3,14 +3,15 @@
 import ToggleIcon from '@dimensiondev/assets/toggle.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 
 import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMarketBuyButtons.js';
-import { ChartLabels } from '#/components/Prediction/PredictionMarketsPriceLineChart/ChartLabels.js';
 import { MarketSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/MarketSettings.js';
 import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
 import { MAX_MARKETS_COUNT_SELECTABLE, PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
@@ -132,7 +133,11 @@ export function PredictionMarketsPriceLineChart({
     return (
         <div>
             <div className={classNames('p-4', className)}>
-                <ChartLabels labels={labels} isSingleMarket={markets.length === 1} />
+                <ChartLabels
+                    labels={labels}
+                    isSingleMarket={markets.length === 1}
+                    finalOutcomeLabel={<Trans>Final Outcome</Trans>}
+                />
                 <PriceHistoryChart
                     outcomeId={outcomeId}
                     platform={platform}

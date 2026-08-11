@@ -1,4 +1,6 @@
 import { Indicator } from '@dimensiondev/ui/Indicator';
+import { PredictionCategorySecondaryChip } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
+import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
@@ -220,6 +222,39 @@ import { Link } from '#/components/Link.js';
   <a href="/posts">Posts</a>
   <a href="/replies">Replies</a>
 </SourceTabsBar>`,
+        },
+        {
+            slug: 'prediction-category-vertical-divider',
+            title: 'Prediction Category Vertical Divider',
+            description:
+                'Live @dimensiondev/ui/PredictionCategoryVerticalDivider — a "｜" separator used between prediction category nav items.',
+            render: (
+                <div className="flex items-center gap-2">
+                    <span>Sports</span>
+                    <PredictionCategoryVerticalDivider />
+                    <span>Crypto</span>
+                </div>
+            ),
+            usage: `import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
+
+<span>Sports</span>
+<PredictionCategoryVerticalDivider />
+<span>Crypto</span>`,
+        },
+        {
+            slug: 'prediction-category-secondary-chip',
+            title: 'Prediction Category Secondary Chip',
+            description:
+                'Live @dimensiondev/ui/PredictionCategorySecondaryChip — pill-style secondary category filter. Also exports secondaryChipClassName, reused by the tertiary dropdown trigger for a matching look.',
+            render: (
+                <div className="flex gap-2">
+                    <PredictionCategorySecondaryChip isActive>Live</PredictionCategorySecondaryChip>
+                    <PredictionCategorySecondaryChip>Upcoming</PredictionCategorySecondaryChip>
+                </div>
+            ),
+            usage: `import { PredictionCategorySecondaryChip } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
+
+<PredictionCategorySecondaryChip isActive={isActive}>Live</PredictionCategorySecondaryChip>`,
         },
     ],
 };

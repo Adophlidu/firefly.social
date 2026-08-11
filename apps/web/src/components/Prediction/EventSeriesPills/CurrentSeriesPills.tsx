@@ -1,9 +1,9 @@
 'use client';
 
+import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
-import { ActiveTag } from '#/components/Prediction/PredictionSeries/ActiveTag.js';
 import { Link } from '#/esm/Link.js';
 import {
     formatCurrentPillTime,

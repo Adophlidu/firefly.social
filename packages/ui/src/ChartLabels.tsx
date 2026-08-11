@@ -1,8 +1,7 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
 interface ChartLabelsProps {
     isSingleMarket: boolean;
@@ -13,9 +12,11 @@ interface ChartLabelsProps {
         value?: string;
         isResolved?: boolean; // final outcome
     }>;
+    /** Localized "Final Outcome" suffix shown next to a resolved label, e.g. `<Trans>Final Outcome</Trans>`. */
+    finalOutcomeLabel: ReactNode;
 }
 
-export const ChartLabels = memo<ChartLabelsProps>(function ChartLabels({ labels, isSingleMarket }) {
+export const ChartLabels = memo<ChartLabelsProps>(function ChartLabels({ labels, isSingleMarket, finalOutcomeLabel }) {
     return (
         <div className="mb-6 flex flex-wrap gap-2">
             {labels.map((label) => {
@@ -35,16 +36,7 @@ export const ChartLabels = memo<ChartLabelsProps>(function ChartLabels({ labels,
                             )}
                         >
                             {label.label}
-                            {label.isResolved ? (
-                                <>
-                                    {' '}
-                                    <Trans>Final Outcome</Trans>
-                                </>
-                            ) : label.value ? (
-                                ` ${label.value}`
-                            ) : (
-                                ''
-                            )}
+                            {label.isResolved ? <> {finalOutcomeLabel}</> : label.value ? ` ${label.value}` : ''}
                         </span>
                     </button>
                 );

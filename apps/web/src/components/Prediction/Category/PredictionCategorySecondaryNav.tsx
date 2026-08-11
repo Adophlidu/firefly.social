@@ -1,14 +1,14 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { secondaryChipClassName } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
+import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
 import { memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { PredictionCategoryHorizontalScroll } from '#/components/Prediction/Category/PredictionCategoryHorizontalScroll.js';
-import { secondaryChipClassName } from '#/components/Prediction/Category/PredictionCategorySecondaryChip.js';
 import { PredictionCategorySlugIcon } from '#/components/Prediction/Category/PredictionCategorySlugIcon.js';
 import { PredictionCategoryTertiaryDropdown } from '#/components/Prediction/Category/PredictionCategoryTertiaryDropdown.js';
-import { PredictionCategoryVerticalDivider } from '#/components/Prediction/Category/PredictionCategoryVerticalDivider.js';
 import {
     buildPredictionCategoryHref,
     buildPredictionCategoryHrefForPrimary,

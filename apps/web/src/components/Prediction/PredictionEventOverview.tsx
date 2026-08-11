@@ -1,6 +1,8 @@
 'use client';
 
 import TimeIcon from '@dimensiondev/assets/time.svg';
+import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
+import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { use } from 'react';
@@ -8,8 +10,6 @@ import { use } from 'react';
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { PredictionEventEndTime } from '#/components/Prediction/PredictionEventEndTime.js';
 import { PredictionEventImage } from '#/components/Prediction/PredictionEventImage.js';
-import { PredictionEventTimeRange } from '#/components/Prediction/PredictionEventTimeRange.js';
-import { PredictionPlatformIcon } from '#/components/Prediction/PredictionPlatformIcon.js';
 
 export function PredictionEventOverview() {
     const { event: detail, isActive } = use(PredictionContext);

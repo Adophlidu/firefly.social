@@ -2,6 +2,7 @@ import PriceDownIcon from '@dimensiondev/assets/price-down.svg';
 import PriceUpIcon from '@dimensiondev/assets/price-up.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { CountdownTimer } from '@dimensiondev/ui/CountdownTimer';
 import { classNames } from '@dimensiondev/utils';
 import { isZero, minus } from '@dimensiondev/web3/numbers';
 import { Trans } from '@lingui/react/macro';
@@ -9,7 +10,6 @@ import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
-import { CountdownTimer } from '#/components/Prediction/AssetPriceChart/CountdownTimer.js';
 import { GoLiveButton } from '#/components/Prediction/AssetPriceChart/GoLiveButton.js';
 import type { PredictionCrypto } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
