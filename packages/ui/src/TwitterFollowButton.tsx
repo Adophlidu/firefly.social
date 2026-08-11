@@ -4,15 +4,13 @@ import BlockIcon from '@dimensiondev/assets/block.svg';
 import PendingIcon from '@dimensiondev/assets/pending.svg';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
-import type { ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
 import { useRef } from 'react';
 
 interface TwitterBlockButtonProps extends Omit<ClickableButtonProps, 'children'> {
     isBlocked?: boolean;
     isPending?: boolean;
     variant?: 'text' | 'icon';
-    blockedLabel: ReactNode;
-    pendingLabel: ReactNode;
 }
 
 export function TwitterFollowButton({
@@ -20,8 +18,6 @@ export function TwitterFollowButton({
     isPending,
     className,
     variant = 'text',
-    blockedLabel,
-    pendingLabel,
     ref,
     ...rest
 }: TwitterBlockButtonProps) {
@@ -34,8 +30,8 @@ export function TwitterFollowButton({
 
     if (!isBlocked && !isPending) return null;
 
-    const BlockLabel = variant === 'text' ? blockedLabel : <BlockIcon className="size-4 shrink-0" />;
-    const PendingLabel = variant === 'text' ? pendingLabel : <PendingIcon className="size-4 shrink-0" />;
+    const BlockLabel = variant === 'text' ? <Trans>Blocked</Trans> : <BlockIcon className="size-4 shrink-0" />;
+    const PendingLabel = variant === 'text' ? <Trans>Pending</Trans> : <PendingIcon className="size-4 shrink-0" />;
     return (
         <ClickableButton
             ref={hoverRef}

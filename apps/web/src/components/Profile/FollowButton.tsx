@@ -87,8 +87,6 @@ export const FollowButton = memo(function FollowButton({
                 isBlocked={profile.viewerContext?.fullBlocking}
                 isPending={profile.viewerContext?.followPending}
                 variant={variant}
-                blockedLabel={<Trans>Blocked</Trans>}
-                pendingLabel={<Trans>Pending</Trans>}
                 className={classNames(className, 'rounded-lg px-5')}
                 {...rest}
             />

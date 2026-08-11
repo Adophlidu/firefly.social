@@ -58,17 +58,5 @@ export const ToggleMutedChannelButton = memo(function ToggleMutedChannelButton({
         }
     };
 
-    return (
-        <ToggleMutedButton
-            {...rest}
-            isMuted={isMuted}
-            loading={loading}
-            onClick={onToggle}
-            muteLabel={<Trans>Mute</Trans>}
-            mutingLabel={<Trans>Muting...</Trans>}
-            unmuteLabel={<Trans>Unmute</Trans>}
-            unmutingLabel={<Trans>Unmuting...</Trans>}
-            mutedLabel={<Trans>Muted</Trans>}
-        />
-    );
+    return <ToggleMutedButton {...rest} isMuted={isMuted} loading={loading} onClick={onToggle} />;
 });

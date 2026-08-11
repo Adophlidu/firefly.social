@@ -153,7 +153,6 @@ export const ToggleFollowChannelButton = memo<ToggleFollowChannelButtonProps>(fu
     });
 
     const isFollowing = !!channel.isMember;
-    const isBsky = channel.source === Source.Bsky;
     const isLens = channel.source === Source.Lens;
     const membershipStatus = isLens ? resolveChannelMembershipStatus(channel) : undefined;
 
@@ -203,10 +202,7 @@ export const ToggleFollowChannelButton = memo<ToggleFollowChannelButtonProps>(fu
             loading={loading || isLoading}
             joined={!!channel.isMember}
             pending={membershipStatus === 'pendingRequest'}
-            joinLabel={isBsky ? <Trans>Add</Trans> : isLens ? <Trans>Join</Trans> : <Trans>Follow</Trans>}
-            joinedLabel={isBsky ? <Trans>Added</Trans> : isLens ? <Trans>Joined</Trans> : <Trans>Following</Trans>}
-            leaveLabel={isBsky ? <Trans>Remove</Trans> : isLens ? <Trans>Leave</Trans> : <Trans>Unfollow</Trans>}
-            pendingLabel={<Trans>Pending</Trans>}
+            source={channel.source}
             onClick={toggleFollow}
         />
     );

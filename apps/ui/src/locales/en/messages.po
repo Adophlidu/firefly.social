@@ -16,14 +16,26 @@ msgstr ""
 msgid "Thu"
 msgstr "Thu"
 
+msgid "Muted"
+msgstr "Muted"
+
 msgid "Wed"
 msgstr "Wed"
+
+msgid "Join"
+msgstr "Join"
 
 msgid "Ended"
 msgstr "Ended"
 
+msgid "Joined"
+msgstr "Joined"
+
 msgid "Opinion"
 msgstr "Opinion"
+
+msgid "Blocked"
+msgstr "Blocked"
 
 msgid "Stream unavailable."
 msgstr "Stream unavailable."
@@ -88,14 +100,32 @@ msgstr "Mon"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "Unmuting..."
+msgstr "Unmuting..."
+
+msgid "Added"
+msgstr "Added"
+
 msgid "Upcoming"
 msgstr "Upcoming"
 
 msgid "Everyone can reply"
 msgstr "Everyone can reply"
 
+msgid "Muting..."
+msgstr "Muting..."
+
 msgid "Executed"
 msgstr "Executed"
+
+msgid "Add"
+msgstr "Add"
+
+msgid "Follow"
+msgstr "Follow"
+
+msgid "Leave"
+msgstr "Leave"
 
 msgid "Only people you mention"
 msgstr "Only people you mention"
@@ -105,6 +135,9 @@ msgstr "Passed"
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
+
+msgid "Unfollow"
+msgstr "Unfollow"
 
 msgid "No one can reply"
 msgstr "No one can reply"
@@ -121,11 +154,20 @@ msgstr "Post has been deleted"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
+msgid "Mute"
+msgstr "Mute"
+
+msgid "Unmute"
+msgstr "Unmute"
+
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
 
 msgid "Final review"
 msgstr "Final review"
+
+msgid "Remove"
+msgstr "Remove"
 
 msgid "Polymarket"
 msgstr "Polymarket"
@@ -156,6 +198,9 @@ msgstr "No dispute"
 
 msgid "Yesterday"
 msgstr "Yesterday"
+
+msgid "Following"
+msgstr "Following"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

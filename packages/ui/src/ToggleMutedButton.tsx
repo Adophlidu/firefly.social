@@ -4,7 +4,8 @@ import MuteIcon from '@dimensiondev/assets/mute.svg';
 import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
-import { memo, type ReactNode, useMemo, useRef } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo, useMemo, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 
 enum MuteLabel {
@@ -17,11 +18,6 @@ export interface ToggleMutedButtonProps extends Omit<ClickableButtonProps, 'chil
     loading: boolean;
     isMuted: boolean;
     variant?: 'text' | 'icon';
-    muteLabel: ReactNode;
-    mutingLabel: ReactNode;
-    unmuteLabel: ReactNode;
-    unmutingLabel: ReactNode;
-    mutedLabel: ReactNode;
 }
 
 export const ToggleMutedButton = memo(function ToggleMutedButton({
@@ -29,11 +25,6 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
     isMuted,
     className,
     variant = 'text',
-    muteLabel,
-    mutingLabel,
-    unmuteLabel,
-    unmutingLabel,
-    mutedLabel,
     ref,
     ...rest
 }: ToggleMutedButtonProps) {
@@ -47,11 +38,11 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
             return <MuteIcon className="size-4 shrink-0" />;
         }
         if (isMuted) {
-            if (loading) return unmutingLabel;
-            return isHover ? unmuteLabel : mutedLabel;
+            if (loading) return <Trans>Unmuting...</Trans>;
+            return isHover ? <Trans>Unmute</Trans> : <Trans>Muted</Trans>;
         }
-        return loading ? mutingLabel : muteLabel;
-    }, [isHover, isMuted, loading, variant, muteLabel, mutingLabel, unmuteLabel, unmutingLabel, mutedLabel]);
+        return loading ? <Trans>Muting...</Trans> : <Trans>Mute</Trans>;
+    }, [isHover, isMuted, loading, variant]);
 
     const variantClassName = {
         text: 'min-w-[112px]',

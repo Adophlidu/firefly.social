@@ -245,65 +245,44 @@ export const buttonsCategory: CatalogCategory = {
             slug: 'toggle-join-button',
             title: 'Toggle Join Button',
             description:
-                'Live @dimensiondev/ui/ToggleJoinButton — a follow/join toggle that shows a "leave" label on hover once joined. join/joined/leave/pendingLabel are required ReactNode props; apps/web supplies the lingui-translated, per-source text (Join/Add/Follow, etc). Click to toggle, hover while joined to see the leave state.',
+                'Live @dimensiondev/ui/ToggleJoinButton — a follow/join toggle that shows a "leave" label on hover once joined. source controls the per-platform wording (Bsky: Add/Added/Remove, Lens: Join/Joined/Leave, everything else: Follow/Following/Unfollow), built in via <Trans>. Click to toggle, hover while joined to see the leave state.',
             render: <ToggleJoinButtonDemo />,
-            usage: `import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
-import { Trans } from '@lingui/react/macro';
+            usage: `import { Source } from '@dimensiondev/enums';
+import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
 
-<ToggleJoinButton
-  joined={isJoined}
-  pending={isPending}
-  joinLabel={<Trans>Follow</Trans>}
-  joinedLabel={<Trans>Following</Trans>}
-  leaveLabel={<Trans>Unfollow</Trans>}
-  pendingLabel={<Trans>Pending</Trans>}
-  onClick={toggleJoin}
-/>`,
+<ToggleJoinButton joined={isJoined} pending={isPending} source={Source.Lens} onClick={toggleJoin} />`,
         },
         {
             slug: 'twitter-follow-button',
             title: 'Twitter Follow Button',
             description:
-                'Live @dimensiondev/ui/TwitterFollowButton — shows a fixed "Blocked" or "Pending" state for X/Twitter profiles you cannot normally follow-toggle. Renders null unless isBlocked or isPending. blockedLabel/pendingLabel are required ReactNode props.',
+                'Live @dimensiondev/ui/TwitterFollowButton — shows a fixed "Blocked" or "Pending" state (built in via <Trans>) for X/Twitter profiles you cannot normally follow-toggle. Renders null unless isBlocked or isPending.',
             render: (
                 <>
                     <Swatch label="blocked">
-                        <TwitterFollowButton isBlocked blockedLabel="Blocked" pendingLabel="Pending" />
+                        <TwitterFollowButton isBlocked />
                     </Swatch>
                     <Swatch label="pending">
-                        <TwitterFollowButton isPending blockedLabel="Blocked" pendingLabel="Pending" />
+                        <TwitterFollowButton isPending />
                     </Swatch>
                 </>
             ),
             usage: `import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
-import { Trans } from '@lingui/react/macro';
 
 <TwitterFollowButton
   isBlocked={profile.viewerContext?.fullBlocking}
   isPending={profile.viewerContext?.followPending}
-  blockedLabel={<Trans>Blocked</Trans>}
-  pendingLabel={<Trans>Pending</Trans>}
 />`,
         },
         {
             slug: 'toggle-muted-button',
             title: 'Toggle Muted Button',
             description:
-                'Live @dimensiondev/ui/ToggleMutedButton — a mute/unmute toggle that shows an "unmute" label on hover once muted. mute/muting/unmute/unmuting/mutedLabel are all required ReactNode props. Click to toggle, hover while muted to see the unmute state.',
+                'Live @dimensiondev/ui/ToggleMutedButton — a mute/unmute toggle that shows an "unmute" label on hover once muted, with all label text built in via <Trans>. Click to toggle, hover while muted to see the unmute state.',
             render: <ToggleMutedButtonDemo />,
             usage: `import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
-import { Trans } from '@lingui/react/macro';
 
-<ToggleMutedButton
-  isMuted={isMuted}
-  loading={loading}
-  muteLabel={<Trans>Mute</Trans>}
-  mutingLabel={<Trans>Muting...</Trans>}
-  unmuteLabel={<Trans>Unmute</Trans>}
-  unmutingLabel={<Trans>Unmuting...</Trans>}
-  mutedLabel={<Trans>Muted</Trans>}
-  onClick={toggleMuted}
-/>`,
+<ToggleMutedButton isMuted={isMuted} loading={loading} onClick={toggleMuted} />`,
         },
         {
             slug: 'sport-line-selector',
