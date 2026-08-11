@@ -1,22 +1,30 @@
 'use client';
 
-import { t } from '@lingui/core/macro';
-import { Trans } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { memo, type ReactNode, useState } from 'react';
 
-interface StickerMessageProps {
+export interface StickerMessageProps {
     url: string;
     fallbackUrl?: string;
     onPreview: (url: string) => void;
+    unsupportedMessageLabel: ReactNode;
+    previewLabel: string;
+    stickerAltLabel: string;
 }
 
-export const StickerMessage = memo(function StickerMessage({ url, fallbackUrl, onPreview }: StickerMessageProps) {
+export const StickerMessage = memo(function StickerMessage({
+    url,
+    fallbackUrl,
+    onPreview,
+    unsupportedMessageLabel,
+    previewLabel,
+    stickerAltLabel,
+}: StickerMessageProps) {
     const [currentUrl, setCurrentUrl] = useState<string | null>(url);
 
     if (!currentUrl) {
         return (
-            <div className="rounded-2xl border border-line bg-lightBg px-4 py-3 text-sm text-second">
-                <Trans>Unsupported message</Trans>
+            <div className="border-line bg-lightBg text-second rounded-2xl border px-4 py-3 text-sm">
+                {unsupportedMessageLabel}
             </div>
         );
     }
@@ -25,14 +33,14 @@ export const StickerMessage = memo(function StickerMessage({ url, fallbackUrl, o
         <button
             type="button"
             className="flex max-h-48 max-w-48 items-center justify-center overflow-hidden rounded-2xl"
-            aria-label={t`Preview sticker`}
+            aria-label={previewLabel}
             onClick={() => onPreview(currentUrl)}
         >
             {/* Orb stickers can use user-defined hosts that are not compatible with Next Image's allowlist. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 src={currentUrl}
-                alt={t`Sticker`}
+                alt={stickerAltLabel}
                 className="block max-h-48 max-w-48 object-contain"
                 onError={() => {
                     setCurrentUrl((value) =>

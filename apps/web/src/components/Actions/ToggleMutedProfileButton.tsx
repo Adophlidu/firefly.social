@@ -1,10 +1,10 @@
 'use client';
 
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { ToggleMutedButton } from '#/components/Actions/ToggleMutedButton.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { useToggleMutedProfile } from '#/hooks/useToggleMutedProfile.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
@@ -35,5 +35,17 @@ export const ToggleMutedProfileButton = memo(function ToggleMutedProfileButton({
         return toggleMuted(profile, isMuted);
     };
 
-    return <ToggleMutedButton {...rest} isMuted={isMuted} loading={loading} onClick={onToggle} />;
+    return (
+        <ToggleMutedButton
+            {...rest}
+            isMuted={isMuted}
+            loading={loading}
+            onClick={onToggle}
+            muteLabel={<Trans>Mute</Trans>}
+            mutingLabel={<Trans>Muting...</Trans>}
+            unmuteLabel={<Trans>Unmute</Trans>}
+            unmutingLabel={<Trans>Unmuting...</Trans>}
+            mutedLabel={<Trans>Muted</Trans>}
+        />
+    );
 });

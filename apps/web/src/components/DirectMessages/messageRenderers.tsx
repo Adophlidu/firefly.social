@@ -1,14 +1,15 @@
 'use client';
 
 import { AttachmentType, Source } from '@dimensiondev/enums';
+import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
 import { classNames } from '@dimensiondev/utils';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ComponentType } from 'react';
 
 import { MediaMessage } from '#/components/DirectMessages/MediaMessage.js';
 import { MessageCaption } from '#/components/DirectMessages/MessageCaption.js';
 import { MessageText } from '#/components/DirectMessages/MessageText.js';
-import { StickerMessage } from '#/components/DirectMessages/StickerMessage.js';
 import { TipMessage } from '#/components/DirectMessages/TipMessage.js';
 import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
 import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
@@ -66,6 +67,9 @@ function StickerMessageContent({ item }: MessageContentProps<'sticker'>) {
                         medias: [{ type: AttachmentType.Image, uri: url }],
                     })
                 }
+                unsupportedMessageLabel={<Trans>Unsupported message</Trans>}
+                previewLabel={t`Preview sticker`}
+                stickerAltLabel={t`Sticker`}
             />
             <MessageCaption content={item.content} variant="detached" />
         </div>

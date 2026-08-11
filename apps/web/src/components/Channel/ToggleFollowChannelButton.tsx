@@ -2,13 +2,13 @@
 
 import { Source } from '@dimensiondev/enums';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
+import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ToggleJoinButton } from '#/components/ToggleJoinButton.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueErrorMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
@@ -206,6 +206,7 @@ export const ToggleFollowChannelButton = memo<ToggleFollowChannelButtonProps>(fu
             joinLabel={isBsky ? <Trans>Add</Trans> : isLens ? <Trans>Join</Trans> : <Trans>Follow</Trans>}
             joinedLabel={isBsky ? <Trans>Added</Trans> : isLens ? <Trans>Joined</Trans> : <Trans>Following</Trans>}
             leaveLabel={isBsky ? <Trans>Remove</Trans> : isLens ? <Trans>Leave</Trans> : <Trans>Unfollow</Trans>}
+            pendingLabel={<Trans>Pending</Trans>}
             onClick={toggleFollow}
         />
     );

@@ -2,6 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -9,7 +10,6 @@ import { useMutation } from '@tanstack/react-query';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { ToggleMutedButton } from '#/components/Actions/ToggleMutedButton.js';
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
@@ -95,7 +95,17 @@ export const WalletItem = memo<WalletItemProps>(function WalletItem({
                 </div>
             </div>
             {isValidAddress ? (
-                <ToggleMutedButton className="shrink-0" isMuted={isMuted} loading={isLoading} onClick={onToggle} />
+                <ToggleMutedButton
+                    className="shrink-0"
+                    isMuted={isMuted}
+                    loading={isLoading}
+                    onClick={onToggle}
+                    muteLabel={<Trans>Mute</Trans>}
+                    mutingLabel={<Trans>Muting...</Trans>}
+                    unmuteLabel={<Trans>Unmute</Trans>}
+                    unmutingLabel={<Trans>Unmuting...</Trans>}
+                    mutedLabel={<Trans>Muted</Trans>}
+                />
             ) : null}
         </div>
     );

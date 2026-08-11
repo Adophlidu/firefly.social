@@ -2,13 +2,14 @@
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { REQUIRE_LOGIN_SOURCES_IN_SEARCH } from '@dimensiondev/envs/web';
+import { Empty } from '@dimensiondev/ui/Empty';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 
 import { ChannelInList } from '#/components/ChannelInList.js';
 import { ListInPage } from '#/components/ListInPage.js';
-import { Empty } from '#/components/Search/Empty.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
@@ -85,7 +86,13 @@ export function SearchChannelContent() {
                     itemContent: (index, channel) => getSearchItemContent(channel, index, listKey),
                 }}
                 NoResultsFallbackProps={{
-                    message: <Empty keyword={searchKeyword} />,
+                    message: (
+                        <Empty
+                            keyword={searchKeyword}
+                            renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
+                            defaultMessage={<Trans>Try searching for something else.</Trans>}
+                        />
+                    ),
                 }}
             />
         </>

@@ -4,8 +4,7 @@ import MuteIcon from '@dimensiondev/assets/mute.svg';
 import UnmuteIcon from '@dimensiondev/assets/unmute.svg';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
-import { memo, useMemo, useRef } from 'react';
+import { memo, type ReactNode, useMemo, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 
 enum MuteLabel {
@@ -14,10 +13,15 @@ enum MuteLabel {
     Muted = 'Muted',
 }
 
-interface ToggleMutedButtonProps extends Omit<ClickableButtonProps, 'children'> {
+export interface ToggleMutedButtonProps extends Omit<ClickableButtonProps, 'children'> {
     loading: boolean;
     isMuted: boolean;
     variant?: 'text' | 'icon';
+    muteLabel: ReactNode;
+    mutingLabel: ReactNode;
+    unmuteLabel: ReactNode;
+    unmutingLabel: ReactNode;
+    mutedLabel: ReactNode;
 }
 
 export const ToggleMutedButton = memo(function ToggleMutedButton({
@@ -25,6 +29,11 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
     isMuted,
     className,
     variant = 'text',
+    muteLabel,
+    mutingLabel,
+    unmuteLabel,
+    unmutingLabel,
+    mutedLabel,
     ref,
     ...rest
 }: ToggleMutedButtonProps) {
@@ -38,11 +47,11 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
             return <MuteIcon className="size-4 shrink-0" />;
         }
         if (isMuted) {
-            if (loading) return <Trans>Unmuting...</Trans>;
-            return isHover ? <Trans>Unmute</Trans> : <Trans>Muted</Trans>;
+            if (loading) return unmutingLabel;
+            return isHover ? unmuteLabel : mutedLabel;
         }
-        return loading ? <Trans>Muting...</Trans> : <Trans>Mute</Trans>;
-    }, [isHover, isMuted, loading, variant]);
+        return loading ? mutingLabel : muteLabel;
+    }, [isHover, isMuted, loading, variant, muteLabel, mutingLabel, unmuteLabel, unmutingLabel, mutedLabel]);
 
     const variantClassName = {
         text: 'min-w-[112px]',
@@ -53,9 +62,9 @@ export const ToggleMutedButton = memo(function ToggleMutedButton({
         <ClickableButton
             ref={hoverRef}
             className={classNames(
-                'flex h-8 items-center justify-center rounded-full border-danger text-medium font-semibold transition-all',
+                'border-danger text-medium flex h-8 items-center justify-center rounded-full font-semibold transition-all',
                 buttonState === MuteLabel.Muted ? 'border' : '',
-                buttonState === MuteLabel.Unmute ? 'border border-danger border-opacity-50' : '',
+                buttonState === MuteLabel.Unmute ? 'border-danger border-opacity-50 border' : '',
                 isMuted ? 'bg-danger text-white' : 'text-danger',
                 className,
                 variantClassName,

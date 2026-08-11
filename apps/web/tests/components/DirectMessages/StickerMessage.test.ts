@@ -1,14 +1,17 @@
 /// @vitest-environment jsdom
 
+import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { StickerMessage } from '#/components/DirectMessages/StickerMessage.js';
-
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
-
 afterEach(cleanup);
+
+const labelProps = {
+    unsupportedMessageLabel: 'Unsupported message',
+    previewLabel: 'Preview sticker',
+    stickerAltLabel: 'Sticker',
+};
 
 describe('StickerMessage', () => {
     test('falls back to the metadata resource and opens it in the preview', () => {
@@ -18,6 +21,7 @@ describe('StickerMessage', () => {
                 url: 'https://cdn.example/sticker.webp',
                 fallbackUrl: 'https://origin.example/sticker.webp',
                 onPreview,
+                ...labelProps,
             }),
         );
 
@@ -35,6 +39,7 @@ describe('StickerMessage', () => {
                 url: 'https://cdn.example/sticker.webp',
                 fallbackUrl: 'https://origin.example/sticker.webp',
                 onPreview: vi.fn(),
+                ...labelProps,
             }),
         );
 

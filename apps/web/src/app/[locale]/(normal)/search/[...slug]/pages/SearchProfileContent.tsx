@@ -2,12 +2,13 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import { Empty } from '@dimensiondev/ui/Empty';
 import { createIndicator } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact, uniqBy } from 'lodash-es';
 
 import { ListInPage } from '#/components/ListInPage.js';
-import { Empty } from '#/components/Search/Empty.js';
 import { SearchableProfileItem } from '#/components/Search/SearchableProfileItem.js';
 import { toFireflyPlatformId } from '#/helpers/isSameProfile.js';
 import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
@@ -154,7 +155,13 @@ export function SearchProfileContent() {
                 itemContent: (_, item) => getSearchItemContent(item),
             }}
             NoResultsFallbackProps={{
-                message: <Empty keyword={searchKeyword} />,
+                message: (
+                    <Empty
+                        keyword={searchKeyword}
+                        renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
+                        defaultMessage={<Trans>Try searching for something else.</Trans>}
+                    />
+                ),
             }}
         />
     );

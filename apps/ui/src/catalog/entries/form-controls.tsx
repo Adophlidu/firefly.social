@@ -1,6 +1,7 @@
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ErrorMessageDemo } from '#/components/catalog/ErrorMessageDemo.js';
 import { FormInputDemo } from '#/components/catalog/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/FormTextareaDemo.js';
 import { NumberSelectorDemo } from '#/components/catalog/NumberSelectorDemo.js';
@@ -80,6 +81,27 @@ const methods = useForm({ defaultValues: { bio: '' } });
             usage: `import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 
 <FormErrorText>User Name is not available</FormErrorText>`,
+        },
+        {
+            slug: 'form-error-message',
+            title: 'Form Error Message',
+            description:
+                "Live @dimensiondev/ui/ErrorMessage — reads a react-hook-form field's error via useFormState and renders it through FormErrorText. renderValidationMessage is a required render-prop; apps/web's wrapper (components/Form/ErrorMessage.tsx) supplies the full validation-code → lingui-translated-text switch, so all its call sites needed zero changes (same generic-shell pattern as SourceTabs/PredictionMarketResolution).",
+            render: <ErrorMessageDemo />,
+            usage: `import { ErrorMessage, ValidationErrorCode } from '@dimensiondev/ui/ErrorMessage';
+import { Trans } from '@lingui/react/macro';
+
+<ErrorMessage
+  name="handle"
+  control={control}
+  renderValidationMessage={(code, extra) => {
+    switch (code) {
+      case ValidationErrorCode.HANDLE_NOT_AVAILABLE_ERROR:
+        return <Trans>User Name is not available</Trans>;
+      // ...other codes
+    }
+  }}
+/>`,
         },
         {
             slug: 'time-picker',

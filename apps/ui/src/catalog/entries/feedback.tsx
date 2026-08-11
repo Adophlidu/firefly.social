@@ -14,12 +14,14 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
+import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
 import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
+import { EmptyDemo } from '#/components/catalog/EmptyDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/ErrorBoundaryDemo.js';
 import { NotFoundDemo } from '#/components/catalog/NotFoundDemo.js';
 import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
@@ -91,6 +93,47 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
             usage: `import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 
 <NoResultsFallback message="There is no data available for display." />`,
+        },
+        {
+            slug: 'empty',
+            title: 'Empty (Search)',
+            description:
+                'Live @dimensiondev/ui/Empty — search-results empty state (title + message). renderTitle is a required render-prop (keyword interpolation); defaultMessage is a required ReactNode shown whenever the optional message prop is falsy.',
+            render: <EmptyDemo />,
+            usage: `import { Empty } from '@dimensiondev/ui/Empty';
+import { Trans } from '@lingui/react/macro';
+
+<Empty
+  keyword={searchKeyword}
+  message={invalidQuery ? <Trans>Please enter at least 2 characters.</Trans> : undefined}
+  renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
+  defaultMessage={<Trans>Try searching for something else.</Trans>}
+/>`,
+        },
+        {
+            slug: 'protected-posts-message',
+            title: 'Protected Posts Message',
+            description:
+                "Live @dimensiondev/ui/ProtectedPostsMessage — empty state shown in place of a protected profile's post list. titleLabel/messageLabel are required ReactNode props.",
+            render: (
+                <ProtectedPostsMessage
+                    titleLabel="These posts are protected"
+                    messageLabel="Only approved followers can see these posts."
+                />
+            ),
+            usage: `import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+import { Trans } from '@lingui/react/macro';
+
+<ProtectedPostsMessage
+  titleLabel={<Trans>These posts are protected</Trans>}
+  messageLabel={
+    <Trans>
+      Only approved followers can see these posts.
+      <br />
+      To request access, click Follow.
+    </Trans>
+  }
+/>`,
         },
         {
             slug: 'circle-checkbox',

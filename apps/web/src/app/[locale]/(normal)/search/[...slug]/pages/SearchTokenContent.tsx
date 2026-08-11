@@ -1,6 +1,7 @@
 'use client';
 
 import { TokenPlatformType } from '@dimensiondev/enums';
+import { Empty } from '@dimensiondev/ui/Empty';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 import { Trans } from '@lingui/react/macro';
@@ -8,7 +9,6 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { redirect } from 'next/navigation.js';
 import { useState } from 'react';
 
-import { Empty } from '#/components/Search/Empty.js';
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
 import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
 import { useSearchStateStore } from '#/store/useSearchStore.js';
@@ -62,7 +62,17 @@ export function SearchTokenContent() {
 
     if (!groups.length) {
         if (!searchKeyword) redirect('/explore/tokens/trending');
-        return <NoResultsFallback message={<Empty keyword={searchKeyword} />} />;
+        return (
+            <NoResultsFallback
+                message={
+                    <Empty
+                        keyword={searchKeyword}
+                        renderTitle={(keyword) => <Trans>No results for &quot;{keyword}&quot;</Trans>}
+                        defaultMessage={<Trans>Try searching for something else.</Trans>}
+                    />
+                }
+            />
+        );
     }
 
     return (

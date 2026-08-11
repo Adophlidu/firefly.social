@@ -1,34 +1,16 @@
 'use client';
 
-import { FormErrorText, type FormErrorTextProps } from '@dimensiondev/ui/FormErrorText';
+import {
+    ErrorMessage as GenericErrorMessage,
+    type ErrorMessageProps,
+    ValidationErrorCode,
+} from '@dimensiondev/ui/ErrorMessage';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
-import { type Control, useFormState } from 'react-hook-form';
 
-interface ErrorMessageProps extends FormErrorTextProps {
-    name: string;
-    control?: Control;
-}
-interface Props {
-    errorCode: string;
-}
+export { ValidationErrorCode };
 
-export enum ValidationErrorCode {
-    LENS_HANDLE_ERROR = 'LENS_HANDLE_ERROR',
-    FAR_HANDLE_ERROR = 'FAR_HANDLE_ERROR',
-    HANDLE_MIN_SIZE_ERROR = 'HANDLE_MIN_SIZE_ERROR',
-    HANDLE_MAX_SIZE_ERROR = 'HANDLE_MAX_SIZE_ERROR',
-    HANDLE_EMPTY_ERROR = 'HANDLE_EMPTY_ERROR',
-    HANDLE_NOT_AVAILABLE_ERROR = 'HANDLE_NOT_AVAILABLE_ERROR',
-    NAME_EMPTY_ERROR = 'NAME_EMPTY_ERROR',
-    NAME_MAX_SIZE_ERROR = 'NAME_MAX_SIZE_ERROR',
-    BIO_MIN_SIZE_ERROR = 'BIO_MIN_SIZE_ERROR',
-    BIO_MAX_SIZE_ERROR = 'BIO_MAX_SIZE_ERROR',
-}
-
-function ValidationErrorMessage({ errorCode }: Props) {
-    const [code, extra] = errorCode.split(':') as [ValidationErrorCode, string];
-
+function renderValidationMessage(code: ValidationErrorCode, extra: string) {
     switch (code) {
         case ValidationErrorCode.LENS_HANDLE_ERROR:
             return <Trans>User Name must start with a letter/number, only _ allowed in between</Trans>;
@@ -54,17 +36,10 @@ function ValidationErrorMessage({ errorCode }: Props) {
             return <Trans>Bio should not exceed {extra} characters</Trans>;
         default:
             safeUnreachable(code);
-            return errorCode;
+            return extra ? `${code}:${extra}` : code;
     }
 }
 
-export function ErrorMessage({ name, control, className, ...rest }: ErrorMessageProps) {
-    const { errors } = useFormState({ control });
-    const message = errors[name]?.message;
-    if (!message || typeof message !== 'string') return null;
-    return (
-        <FormErrorText className={className} {...rest}>
-            <ValidationErrorMessage errorCode={message} />
-        </FormErrorText>
-    );
+export function ErrorMessage(props: Omit<ErrorMessageProps, 'renderValidationMessage'>) {
+    return <GenericErrorMessage {...props} renderValidationMessage={renderValidationMessage} />;
 }

@@ -8,6 +8,7 @@ import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningI
 import { classNames } from '@dimensiondev/utils';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { StickerMessageDemo } from '#/components/catalog/StickerMessageDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const mediaIconsCategory: CatalogCategory = {
@@ -229,6 +230,25 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
             usage: `import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 
 <ContactAvatar name="Vitalik Buterin" initials="VB" avatarUrl={avatarUrl} isOnline size="md" />`,
+        },
+        {
+            slug: 'sticker-message',
+            title: 'Sticker Message',
+            description:
+                'Live @dimensiondev/ui/StickerMessage — a DM sticker bubble; falls back to a metadata resource URL on load error, then an "Unsupported message" placeholder if that also fails. unsupportedMessageLabel/previewLabel/stickerAltLabel are required props (the last two also double as accessible names). This demo\'s URL 404s to show the unsupported-message fallback.',
+            render: <StickerMessageDemo />,
+            usage: `import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
+import { Trans } from '@lingui/react/macro';
+import { t } from '@lingui/core/macro';
+
+<StickerMessage
+  url={item.url}
+  fallbackUrl={item.fallbackUrl}
+  onPreview={(url) => openPreviewMediaModal(url)}
+  unsupportedMessageLabel={<Trans>Unsupported message</Trans>}
+  previewLabel={t\`Preview sticker\`}
+  stickerAltLabel={t\`Sticker\`}
+/>`,
         },
     ],
 };

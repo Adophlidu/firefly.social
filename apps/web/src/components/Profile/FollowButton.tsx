@@ -6,12 +6,12 @@ import MutualFollowIcon from '@dimensiondev/assets/mutual-follow.svg';
 import { Source } from '@dimensiondev/enums';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useState } from 'react';
 
 import { ToggleMutedProfileButton } from '#/components/Actions/ToggleMutedProfileButton.js';
-import { TwitterFollowButton } from '#/components/Actions/TwitterFollowButton.js';
 import { ToggleFollowButton } from '#/components/Profile/ToggleFollowButton.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
@@ -87,6 +87,8 @@ export const FollowButton = memo(function FollowButton({
                 isBlocked={profile.viewerContext?.fullBlocking}
                 isPending={profile.viewerContext?.followPending}
                 variant={variant}
+                blockedLabel={<Trans>Blocked</Trans>}
+                pendingLabel={<Trans>Pending</Trans>}
                 className={classNames(className, 'rounded-lg px-5')}
                 {...rest}
             />
