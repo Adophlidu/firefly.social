@@ -1,5 +1,10 @@
-import { memo, type ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo } from 'react';
 
-export const NoAvailableWallet = memo(function NoAvailableWallet({ children }: { children: ReactNode }) {
-    return <div className="h-[156px] leading-[18px]">{children}</div>;
+export const NoAvailableWallet = memo(function NoAvailableWallet() {
+    return (
+        <div className="h-[156px] leading-[18px]">
+            <Trans>Sorry, there is no wallet address available for tipping.</Trans>
+        </div>
+    );
 });

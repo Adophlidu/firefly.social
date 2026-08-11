@@ -2,16 +2,35 @@ import ActiveIcon from '@dimensiondev/assets/snapshot-active.svg';
 import ClosedIcon from '@dimensiondev/assets/snapshot-closed.svg';
 import RejectedIcon from '@dimensiondev/assets/snapshot-rejected.svg';
 import { SnapshotState } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
-import type { ReactNode } from 'react';
+import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 
 export interface SnapshotStatusProps {
     status: SnapshotState;
     className?: string;
-    title: ReactNode;
 }
 
-export function SnapshotStatus({ status, className, title }: SnapshotStatusProps) {
+function StatusTitle({ status }: { status: SnapshotState }) {
+    switch (status) {
+        case SnapshotState.Active:
+            return <Trans>Active</Trans>;
+        case SnapshotState.Pending:
+            return <Trans>Pending</Trans>;
+        case SnapshotState.Passed:
+            return <Trans>Passed</Trans>;
+        case SnapshotState.Rejected:
+            return <Trans>Rejected</Trans>;
+        case SnapshotState.Executed:
+            return <Trans>Executed</Trans>;
+        case SnapshotState.Closed:
+            return <Trans>Closed</Trans>;
+        default:
+            safeUnreachable(status);
+            return null;
+    }
+}
+
+export function SnapshotStatus({ status, className }: SnapshotStatusProps) {
     const isActiveOrPending = status === SnapshotState.Active || status === SnapshotState.Pending;
 
     return (
@@ -27,7 +46,9 @@ export function SnapshotStatus({ status, className, title }: SnapshotStatusProps
             )}
         >
             {isActiveOrPending ? <ActiveIcon /> : status === SnapshotState.Rejected ? <RejectedIcon /> : <ClosedIcon />}
-            <span>{title}</span>
+            <span>
+                <StatusTitle status={status} />
+            </span>
         </div>
     );
 }

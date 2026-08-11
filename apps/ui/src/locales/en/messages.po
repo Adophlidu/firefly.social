@@ -13,8 +13,17 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Ended"
+msgstr "Ended"
+
 msgid "Stream unavailable."
 msgstr "Stream unavailable."
+
+msgid "Made with AI"
+msgstr "Made with AI"
+
+msgid "The author is muted by you."
+msgstr "The author is muted by you."
 
 msgid "Retry Stream"
 msgstr "Retry Stream"
@@ -25,14 +34,44 @@ msgstr "Unrecoverable player error."
 msgid "FINAL"
 msgstr "FINAL"
 
+msgid "DeFiUnited Supporter"
+msgstr "DeFiUnited Supporter"
+
+msgid "Closed"
+msgstr "Closed"
+
+msgid "Rejected"
+msgstr "Rejected"
+
+msgid "Active"
+msgstr "Active"
+
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid "Executed"
+msgstr "Executed"
+
+msgid "Passed"
+msgstr "Passed"
 
 msgid "Media error. Attempting recovery..."
 msgstr "Media error. Attempting recovery..."
 
+msgid "Post has been deleted"
+msgstr "Post has been deleted"
+
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
+
+msgid "Sorry, there is no wallet address available for tipping."
+msgstr "Sorry, there is no wallet address available for tipping."
+
+msgid "Pending"
+msgstr "Pending"
 
 msgid "Streaming Error"
 msgstr "Streaming Error"
@@ -42,3 +81,6 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
+
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

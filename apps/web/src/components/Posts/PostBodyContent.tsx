@@ -6,6 +6,8 @@ import { MIN_CHAR_LENGTH_TO_TRANSLATE, RP_HASH_TAG } from '@dimensiondev/constan
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
+import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
@@ -19,9 +21,7 @@ import { PostMarkup } from '#/components/Markup/PostMarkup.js';
 import { FramePoll } from '#/components/Poll/FramePoll.js';
 import { PollCard } from '#/components/Poll/PollCard.js';
 import { Attachments } from '#/components/Posts/Attachment.js';
-import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
 import { ContentTranslator } from '#/components/Posts/ContentTranslator.js';
-import { MadeWithAITag } from '#/components/Posts/MadeWithAITag.js';
 import { PostBodyReplyContent } from '#/components/Posts/PostBodyReplyContent.js';
 import { PostLinks } from '#/components/Posts/PostLinks.js';
 import { Quote } from '#/components/Posts/Quote.js';

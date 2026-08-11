@@ -7,6 +7,7 @@ import { SnapshotApprovalChoices } from '@dimensiondev/ui/SnapshotApprovalChoice
 import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoices';
 import { SnapshotRankChoices } from '@dimensiondev/ui/SnapshotRankChoices';
 import { SnapshotSingleChoices } from '@dimensiondev/ui/SnapshotSingleChoices';
+import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
@@ -26,7 +27,6 @@ import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
 import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
 import { SnapshotResults } from '#/components/Snapshot/SnapshotResults.js';
-import { SnapshotStatus } from '#/components/Snapshot/SnapshotStatus.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';

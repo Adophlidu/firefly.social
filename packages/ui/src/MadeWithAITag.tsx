@@ -1,13 +1,13 @@
 import MadeWithAIIcon from '@dimensiondev/assets/made-with-ai.svg';
 import { classNames } from '@dimensiondev/utils';
-import { memo, type ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo } from 'react';
 
 export interface MadeWithAITagProps {
     className?: string;
-    children: ReactNode;
 }
 
-export const MadeWithAITag = memo(function MadeWithAITag({ className, children }: MadeWithAITagProps) {
+export const MadeWithAITag = memo(function MadeWithAITag({ className }: MadeWithAITagProps) {
     return (
         <div
             className={classNames(
@@ -16,7 +16,9 @@ export const MadeWithAITag = memo(function MadeWithAITag({ className, children }
             )}
         >
             <MadeWithAIIcon width={14} height={14} className="shrink-0" />
-            <span>{children}</span>
+            <span>
+                <Trans>Made with AI</Trans>
+            </span>
         </div>
     );
 });

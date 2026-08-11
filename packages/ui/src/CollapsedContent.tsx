@@ -1,18 +1,17 @@
 import EyeSlash from '@dimensiondev/assets/eye-slash.svg';
 import TrashIcon from '@dimensiondev/assets/trash.svg';
 import { classNames } from '@dimensiondev/utils';
-import { type HTMLProps, memo, type ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { type HTMLProps, memo } from 'react';
 
 export interface CollapsedContentProps extends HTMLProps<HTMLDivElement> {
     authorMuted?: boolean;
     isQuote: boolean;
-    text: ReactNode;
 }
 
 export const CollapsedContent = memo<CollapsedContentProps>(function CollapsedContent({
     isQuote,
     authorMuted: muted,
-    text,
     ...rest
 }) {
     return (
@@ -24,7 +23,7 @@ export const CollapsedContent = memo<CollapsedContentProps>(function CollapsedCo
                 )}
             >
                 {muted ? <EyeSlash width={16} height={16} /> : <TrashIcon width={16} height={16} />}
-                {text}
+                {muted ? <Trans>The author is muted by you.</Trans> : <Trans>Post has been deleted</Trans>}
             </div>
         </div>
     );

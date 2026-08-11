@@ -2,11 +2,11 @@
 
 import { ENABLED_FOLLOWING_LIST_SOURCES } from '@dimensiondev/constants/computed';
 import { FollowCategory, Source } from '@dimensiondev/enums';
+import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { classNames } from '@dimensiondev/utils';
 import { Plural, Trans } from '@lingui/react/macro';
 
 import { Avatar } from '#/components/Avatar.js';
-import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
 import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { NoSSR } from '#/components/NoSSR.js';

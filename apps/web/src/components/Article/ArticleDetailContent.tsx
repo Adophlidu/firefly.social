@@ -5,6 +5,7 @@ import '#/styles/paragraph.css';
 import '#/styles/matters.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
+import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
@@ -15,7 +16,6 @@ import { Comeback } from '#/components/Comeback.js';
 import { SanitizerDiv } from '#/components/DomPurify.js';
 import { Link } from '#/components/Link.js';
 import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
-import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
 import { ImageAsset } from '#/components/Posts/ImageAsset.js';
 import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
 import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';

@@ -119,23 +119,23 @@ export const dataDisplayCategory: CatalogCategory = {
             slug: 'defiunited-badge',
             title: 'DeFiUnited Badge',
             description:
-                'Live @dimensiondev/ui/DefiUnitedBadge — bronze/silver/gold badge with a tooltip, shown next to a profile. Hover to see the tooltip. Takes tooltipContent as a plain ReactNode prop; apps/web wraps this with a lingui-translated donation-amount message in components/DefiUnitedBadge/index.tsx.',
+                'Live @dimensiondev/ui/DefiUnitedBadge — bronze/silver/gold badge with a lingui-translated tooltip, shown next to a profile. Hover to see the tooltip. symbol/amount are optional; without them the tooltip falls back to "DeFiUnited Supporter".',
             render: (
                 <>
                     <Swatch label="bronze">
-                        <DefiUnitedBadge tier={DefiUnitedTier.Bronze} tooltipContent="DeFiUnited Supporter" />
+                        <DefiUnitedBadge tier={DefiUnitedTier.Bronze} />
                     </Swatch>
                     <Swatch label="silver">
-                        <DefiUnitedBadge tier={DefiUnitedTier.Silver} tooltipContent="DeFiUnited Supporter" />
+                        <DefiUnitedBadge tier={DefiUnitedTier.Silver} />
                     </Swatch>
                     <Swatch label="gold">
-                        <DefiUnitedBadge tier={DefiUnitedTier.Gold} tooltipContent="Donated 120 ETH to DeFiUnited" />
+                        <DefiUnitedBadge tier={DefiUnitedTier.Gold} symbol="ETH" amount="120" />
                     </Swatch>
                 </>
             ),
             usage: `import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 
-<DefiUnitedBadge tier={DefiUnitedTier.Gold} tooltipContent="Donated 120 ETH to DeFiUnited" />`,
+<DefiUnitedBadge tier={DefiUnitedTier.Gold} symbol="ETH" amount="120" />`,
         },
         {
             slug: 'time',

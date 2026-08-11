@@ -1,4 +1,5 @@
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
+import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
@@ -9,7 +10,6 @@ import { useHover } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { Avatar } from '#/components/Avatar.js';
-import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { Link } from '#/components/Link.js';
 import { PredictionActivityAction } from '#/components/Prediction/PredictionActivityAction.js';

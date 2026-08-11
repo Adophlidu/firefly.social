@@ -2,12 +2,12 @@
 
 import CalendarIcon from '@dimensiondev/assets/activity-calendar.svg';
 import { ActivityStatus } from '@dimensiondev/enums';
+import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { classNames } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { ActivityEndedDialog } from '#/components/Activity/ActivityEndedDialog.js';
-import { ActivityStatusTag } from '#/components/Activity/ActivityStatus.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';

@@ -1,13 +1,13 @@
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import TruthSocialIcon from '@dimensiondev/assets/truth-social.svg';
 import VerifyIcon from '@dimensiondev/assets/verify.svg';
+import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils';
 import { memo } from 'react';
 
 import { MoreAction } from '#/components/Actions/More.js';
 import { Avatar } from '#/components/Avatar.js';
-import { DefiUnitedBadge } from '#/components/DefiUnitedBadge/index.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';

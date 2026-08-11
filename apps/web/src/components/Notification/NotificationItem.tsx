@@ -1,6 +1,7 @@
 'use client';
 
 import { NotificationType, Source } from '@dimensiondev/enums';
+import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
@@ -14,7 +15,6 @@ import { Link } from '#/components/Link.js';
 import { NotificationPostBody } from '#/components/Notification/NotificationPostBody.js';
 import { NotificationProfiles } from '#/components/Notification/NotificationProfiles.js';
 import { ProfileLink } from '#/components/Notification/ProfileLink.js';
-import { CollapsedContent } from '#/components/Posts/CollapsedContent.js';
 import { Quote } from '#/components/Posts/Quote.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';

@@ -191,88 +191,87 @@ import { Link } from '#/components/Link.js';
             slug: 'activity-status',
             title: 'Activity Status',
             description:
-                'Live @dimensiondev/ui/ActivityStatus (ActivityStatusTag) — status pill for events/activities, styled per ActivityStatus enum value. label is a required ReactNode prop; apps/web wraps this with the lingui-translated text.',
+                'Live @dimensiondev/ui/ActivityStatus (ActivityStatusTag) — status pill for events/activities, styled per ActivityStatus enum value, with the label built in via <Trans>.',
             render: (
                 <>
                     <Swatch label="ended">
-                        <ActivityStatusTag status={ActivityStatus.Ended} label="Ended" />
+                        <ActivityStatusTag status={ActivityStatus.Ended} />
                     </Swatch>
                     <Swatch label="active">
-                        <ActivityStatusTag status={ActivityStatus.Active} label="Active" />
+                        <ActivityStatusTag status={ActivityStatus.Active} />
                     </Swatch>
                     <Swatch label="upcoming">
-                        <ActivityStatusTag status={ActivityStatus.Upcoming} label="Upcoming" />
+                        <ActivityStatusTag status={ActivityStatus.Upcoming} />
                     </Swatch>
                 </>
             ),
             usage: `import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 
-<ActivityStatusTag status={ActivityStatus.Active} label="Active" />`,
+<ActivityStatusTag status={ActivityStatus.Active} />`,
         },
         {
             slug: 'snapshot-status',
             title: 'Snapshot Status',
             description:
-                'Live @dimensiondev/ui/SnapshotStatus — status pill for Snapshot proposals, styled per SnapshotState enum value. title is a required ReactNode prop; apps/web wraps this with the lingui-translated text.',
+                'Live @dimensiondev/ui/SnapshotStatus — status pill for Snapshot proposals, styled per SnapshotState enum value, with the title built in via <Trans>.',
             render: (
                 <>
                     <Swatch label="active">
-                        <SnapshotStatus status={SnapshotState.Active} title="Active" />
+                        <SnapshotStatus status={SnapshotState.Active} />
                     </Swatch>
                     <Swatch label="pending">
-                        <SnapshotStatus status={SnapshotState.Pending} title="Pending" />
+                        <SnapshotStatus status={SnapshotState.Pending} />
                     </Swatch>
                     <Swatch label="rejected">
-                        <SnapshotStatus status={SnapshotState.Rejected} title="Rejected" />
+                        <SnapshotStatus status={SnapshotState.Rejected} />
                     </Swatch>
                     <Swatch label="closed">
-                        <SnapshotStatus status={SnapshotState.Closed} title="Closed" />
+                        <SnapshotStatus status={SnapshotState.Closed} />
                     </Swatch>
                 </>
             ),
             usage: `import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 
-<SnapshotStatus status={SnapshotState.Active} title="Active" />`,
+<SnapshotStatus status={SnapshotState.Active} />`,
         },
         {
             slug: 'made-with-ai-tag',
             title: 'Made With AI Tag',
-            description:
-                'Live @dimensiondev/ui/MadeWithAITag — pill shown under AI-generated post content. children is a required prop; apps/web wraps this with the lingui-translated label.',
-            render: <MadeWithAITag>Made with AI</MadeWithAITag>,
+            description: 'Live @dimensiondev/ui/MadeWithAITag — pill shown under AI-generated post content.',
+            render: <MadeWithAITag />,
             usage: `import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 
-<MadeWithAITag>Made with AI</MadeWithAITag>`,
+<MadeWithAITag />`,
         },
         {
             slug: 'collapsed-content',
             title: 'Collapsed Content',
             description:
-                'Live @dimensiondev/ui/CollapsedContent — shown in place of a deleted or muted-author post. text is a required ReactNode prop; apps/web wraps this with the lingui-translated message picked by the authorMuted flag.',
+                'Live @dimensiondev/ui/CollapsedContent — shown in place of a deleted or muted-author post; the message is built in via <Trans>, picked by the authorMuted flag.',
             render: (
                 <>
                     <Swatch label="deleted">
-                        <CollapsedContent isQuote={false} text="Post has been deleted" />
+                        <CollapsedContent isQuote={false} />
                     </Swatch>
                     <Swatch label="author muted">
-                        <CollapsedContent isQuote={false} authorMuted text="The author is muted by you." />
+                        <CollapsedContent isQuote={false} authorMuted />
                     </Swatch>
                 </>
             ),
             usage: `import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 
-<CollapsedContent isQuote={false} text="Post has been deleted" />
-<CollapsedContent isQuote={false} authorMuted text="The author is muted by you." />`,
+<CollapsedContent isQuote={false} />
+<CollapsedContent isQuote={false} authorMuted />`,
         },
         {
             slug: 'no-available-wallet',
             title: 'No Available Wallet',
             description:
-                'Live @dimensiondev/ui/NoAvailableWallet — empty state shown in the tips modal when no wallet is available. children is a required prop; apps/web wraps this with the lingui-translated message.',
-            render: <NoAvailableWallet>Sorry, there is no wallet address available for tipping.</NoAvailableWallet>,
+                'Live @dimensiondev/ui/NoAvailableWallet — empty state shown in the tips modal when no wallet is available.',
+            render: <NoAvailableWallet />,
             usage: `import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 
-<NoAvailableWallet>Sorry, there is no wallet address available for tipping.</NoAvailableWallet>`,
+<NoAvailableWallet />`,
         },
         {
             slug: 'card-skeleton',
