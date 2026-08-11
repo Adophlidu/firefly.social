@@ -30,22 +30,22 @@ export const buttonsCategory: CatalogCategory = {
             description:
                 'Live @dimensiondev/ui/ActionButton — full-width buttons used for primary flows and confirmations.',
             render: (
-                <>
-                    <Swatch label="primary">
+                <div className="flex w-full max-w-sm flex-col gap-3">
+                    <Swatch label="primary" className="w-full">
                         <ActionButton variant="primary">Continue</ActionButton>
                     </Swatch>
-                    <Swatch label="secondary">
+                    <Swatch label="secondary" className="w-full">
                         <ActionButton variant="secondary">Cancel</ActionButton>
                     </Swatch>
-                    <Swatch label="danger">
+                    <Swatch label="danger" className="w-full">
                         <ActionButton variant="danger">Delete</ActionButton>
                     </Swatch>
-                    <Swatch label="disabled">
+                    <Swatch label="disabled" className="w-full">
                         <ActionButton variant="primary" disabled>
                             Continue
                         </ActionButton>
                     </Swatch>
-                </>
+                </div>
             ),
             usage: `import { ActionButton } from '@dimensiondev/ui/ActionButton';
 

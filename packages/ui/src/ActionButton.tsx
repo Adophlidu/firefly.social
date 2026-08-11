@@ -19,7 +19,7 @@ export const ActionButton = memo<ActionButtonProps>(function ActionButton({
             {...props}
             ref={ref}
             className={classNames(
-                'flex w-full flex-1 items-center justify-center rounded-full py-2 font-bold',
+                'flex w-full flex-1 items-center justify-center rounded-full px-4 py-2 font-bold',
                 {
                     'bg-main text-primaryBottom': variant === 'primary',
                     'border-main border-opacity-40 text-fourMain border py-2.5 text-sm leading-[18px]':

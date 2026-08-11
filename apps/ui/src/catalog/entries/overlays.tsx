@@ -88,7 +88,8 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
             description: 'Live @dimensiondev/ui/MenuGroup component.',
             render: (
                 <Menu>
-                    <MenuGroup static anchor={undefined}>
+                    {/* Use false, not undefined — RSC strips undefined, so MenuGroup's default anchor would portal outside the preview. */}
+                    <MenuGroup static anchor={false} portal={false}>
                         <MenuItem>
                             <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
                         </MenuItem>
