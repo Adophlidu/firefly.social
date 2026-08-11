@@ -6,6 +6,7 @@ import { listsCategory } from '#/catalog/entries/lists.js';
 import { mediaIconsCategory } from '#/catalog/entries/media-icons.js';
 import { navigationCategory } from '#/catalog/entries/navigation.js';
 import { overlaysCategory } from '#/catalog/entries/overlays.js';
+import { predictionSportsCategory } from '#/catalog/entries/prediction-sports.js';
 import type { CatalogCategory, CatalogEntry } from '#/catalog/types.js';
 
 export const CATALOG: CatalogCategory[] = [
@@ -15,6 +16,7 @@ export const CATALOG: CatalogCategory[] = [
     mediaIconsCategory,
     formControlsCategory,
     dataDisplayCategory,
+    predictionSportsCategory,
     navigationCategory,
     listsCategory,
 ];
@@ -34,10 +36,6 @@ export function getCategory(categorySlug: string): CatalogCategory | undefined {
 
 export function getEntry(categorySlug: string, entrySlug: string): CatalogEntry | undefined {
     return getCategory(categorySlug)?.entries.find((entry) => entry.slug === entrySlug);
-}
-
-export function getFirstEntrySlug(categorySlug: string): string | undefined {
-    return getCategory(categorySlug)?.entries[0]?.slug;
 }
 
 export interface AdjacentEntries {

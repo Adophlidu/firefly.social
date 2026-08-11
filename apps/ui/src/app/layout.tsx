@@ -31,10 +31,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </head>
             <body className={classNames(inter.variable, 'flex min-h-screen flex-col font-inter')}>
                 <LinguiProvider>
-                    <Header />
-                    <div className="flex flex-1">
-                        <Sidebar />
-                        <div className="min-w-0 flex-1">{children}</div>
+                    <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col">
+                        <Header />
+                        <div className="flex flex-1">
+                            <Sidebar className="hidden w-64 shrink-0 overflow-y-auto border-r border-line px-6 py-8 md:block" />
+                            <div className="min-w-0 flex-1">{children}</div>
+                        </div>
                     </div>
                 </LinguiProvider>
             </body>

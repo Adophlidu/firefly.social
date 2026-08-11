@@ -1,13 +1,22 @@
 import type { ReactNode } from 'react';
 
+export interface CatalogExample {
+    /** Card header. Omit for a single-example entry — no header is shown. */
+    label?: string;
+    description?: string;
+    render: ReactNode;
+    /** Copy-pasteable snippet shown in this example's Usage block. */
+    usage: string;
+}
+
 export interface CatalogEntry {
     /** Unique within its category — used as the `[component]` route segment. */
     slug: string;
     title: string;
     description: string;
-    render: ReactNode;
-    /** Copy-pasteable snippet shown in the Usage block. */
-    usage: string;
+    examples: CatalogExample[];
+    /** True for style-reference entries that aren't live @dimensiondev/ui exports. */
+    referenceOnly?: boolean;
 }
 
 export interface CatalogCategory {

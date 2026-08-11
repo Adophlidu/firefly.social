@@ -20,40 +20,50 @@ export const overlaysCategory: CatalogCategory = {
             title: 'Modal',
             description:
                 'Live @dimensiondev/ui/Modal — centered dialog with a ModalTitle header and scrollable body. Click to open, since Modal renders a real headlessui Dialog.',
-            render: <ModalDemo />,
-            usage: `import { Modal } from '@dimensiondev/ui/Modal';
+            examples: [
+                {
+                    render: <ModalDemo />,
+                    usage: `import { Modal } from '@dimensiondev/ui/Modal';
 
 <Modal open={open} onClose={onClose} title="Confirm action" enableClose closeTooltip="Close" size="xs">
   <div className="p-4 text-sm text-second">Are you sure you want to continue? This cannot be undone.</div>
 </Modal>`,
+                },
+            ],
         },
         {
             slug: 'modal-title',
             title: 'Modal Title',
             description:
                 'Live @dimensiondev/ui/ModalTitle — DialogTitle header bar with an optional close or back IconButton. Click to open a real dialog, since ModalTitle requires a Dialog ancestor.',
-            render: (
-                <>
-                    <Swatch label="close">
-                        <ModalTitleDemo variant="close" />
-                    </Swatch>
-                    <Swatch label="back">
-                        <ModalTitleDemo variant="back" />
-                    </Swatch>
-                </>
-            ),
-            usage: `import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="close">
+                                <ModalTitleDemo variant="close" />
+                            </Swatch>
+                            <Swatch label="back">
+                                <ModalTitleDemo variant="back" />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 
 <ModalTitle title="Confirm action" closeTooltip="Close" onClose={onClose} />
 <ModalTitle title="Confirm action" enableClose={false} enableBack backTooltip="Back" onBack={onBack} />`,
+                },
+            ],
         },
         {
             slug: 'popover',
             title: 'Popover',
             description:
                 'Live @dimensiondev/ui/Popover — bottom sheet with a drag handle and scrollable body. Click to open, since Popover renders a real headlessui Dialog.',
-            render: <PopoverDemo />,
-            usage: `import { Popover } from '@dimensiondev/ui/Popover';
+            examples: [
+                {
+                    render: <PopoverDemo />,
+                    usage: `import { Popover } from '@dimensiondev/ui/Popover';
 
 <Popover open={open} onClose={onClose}>
   <div className="flex flex-col gap-2 p-2 pt-4 text-sm">
@@ -61,18 +71,22 @@ export const overlaysCategory: CatalogCategory = {
     <p className="text-second">Sheet content scrolls independently of the page.</p>
   </div>
 </Popover>`,
+                },
+            ],
         },
         {
             slug: 'tooltip',
             title: 'Tooltip',
             description:
                 'Live @dimensiondev/ui/Tooltip component, forced open via the visible prop — rounded-lg text-xs bg-gray-800, shown on hover with a delay in production.',
-            render: (
-                <div className="relative inline-block pt-8">
-                    <TooltipDemo />
-                </div>
-            ),
-            usage: `import '@dimensiondev/ui/Tooltip.css';
+            examples: [
+                {
+                    render: (
+                        <div className="relative inline-block pt-8">
+                            <TooltipDemo />
+                        </div>
+                    ),
+                    usage: `import '@dimensiondev/ui/Tooltip.css';
 
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 
@@ -81,28 +95,32 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
     Hover me
   </span>
 </Tooltip>`,
+                },
+            ],
         },
         {
             slug: 'menu-group',
             title: 'Menu Group',
             description: 'Live @dimensiondev/ui/MenuGroup component.',
-            render: (
-                <Menu>
-                    {/* Use false, not undefined — RSC strips undefined, so MenuGroup's default anchor would portal outside the preview. */}
-                    <MenuGroup static anchor={false} portal={false}>
-                        <MenuItem>
-                            <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
-                        </MenuItem>
-                        <MenuItem>
-                            <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Share</div>
-                        </MenuItem>
-                        <MenuItem>
-                            <div className="cursor-pointer px-4 py-2 text-danger hover:bg-lightBg">Delete</div>
-                        </MenuItem>
-                    </MenuGroup>
-                </Menu>
-            ),
-            usage: `import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+            examples: [
+                {
+                    render: (
+                        <Menu>
+                            {/* Use false, not undefined — RSC strips undefined, so MenuGroup's default anchor would portal outside the preview. */}
+                            <MenuGroup static anchor={false} portal={false}>
+                                <MenuItem>
+                                    <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Edit</div>
+                                </MenuItem>
+                                <MenuItem>
+                                    <div className="cursor-pointer px-4 py-2 hover:bg-lightBg">Share</div>
+                                </MenuItem>
+                                <MenuItem>
+                                    <div className="cursor-pointer px-4 py-2 text-danger hover:bg-lightBg">Delete</div>
+                                </MenuItem>
+                            </MenuGroup>
+                        </Menu>
+                    ),
+                    usage: `import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Menu, MenuItem } from '@headlessui/react';
 
 <Menu>
@@ -118,6 +136,8 @@ import { Menu, MenuItem } from '@headlessui/react';
     </MenuItem>
   </MenuGroup>
 </Menu>`,
+                },
+            ],
         },
     ],
 };

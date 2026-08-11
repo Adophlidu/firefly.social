@@ -1,7 +1,8 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils';
-import { memo } from 'react';
+import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import { CATALOG } from '#/catalog/registry.js';
 import { Link } from '#/esm/Link.js';
@@ -11,14 +12,16 @@ interface NavLinkProps {
     href: string;
     active: boolean;
     children: string;
+    onNavigate?: () => void;
 }
 
-const NavLink = memo(function NavLink({ href, active, children }: NavLinkProps) {
+const NavLink = memo(function NavLink({ href, active, children, onNavigate }: NavLinkProps) {
     return (
         <Link
             href={href}
+            onClick={onNavigate}
             className={classNames(
-                'block rounded-lg px-3 py-1.5 text-sm transition-colors',
+                'block truncate rounded-lg px-3 py-1.5 text-sm transition-colors',
                 active ? 'bg-lightBg font-medium text-fireflyBrand' : 'text-second hover:text-main',
             )}
         >
@@ -27,38 +30,116 @@ const NavLink = memo(function NavLink({ href, active, children }: NavLinkProps) 
     );
 });
 
-export const Sidebar = memo(function Sidebar() {
+export interface SidebarProps {
+    /** Called after a link is clicked — lets the mobile drawer close itself. */
+    onNavigate?: () => void;
+    className?: string;
+}
+
+export const Sidebar = memo(function Sidebar({ onNavigate, className }: SidebarProps) {
     const pathname = usePathname();
+    const [query, setQuery] = useState('');
+
+    const activeCategorySlug = useMemo(
+        () =>
+            CATALOG.find((category) => pathname === `/${category.slug}` || pathname.startsWith(`/${category.slug}/`))
+                ?.slug,
+        [pathname],
+    );
+    const [expanded, setExpanded] = useState<Set<string>>(
+        () => new Set(activeCategorySlug ? [activeCategorySlug] : []),
+    );
+
+    // Sidebar lives in the root layout and stays mounted across client-side
+    // navigations, so the initializer above only runs once. Re-expand on every
+    // pathname change too, or navigating into a category that was never
+    // expanded (e.g. via a footer prev/next link) hides the active entry.
+    useEffect(() => {
+        if (!activeCategorySlug) return;
+        setExpanded((prev) => (prev.has(activeCategorySlug) ? prev : new Set(prev).add(activeCategorySlug)));
+    }, [activeCategorySlug]);
+
+    const normalizedQuery = query.trim().toLowerCase();
+    const isFiltering = normalizedQuery.length > 0;
+    const visibleCategories = useMemo(() => {
+        if (!isFiltering) return CATALOG;
+        return CATALOG.map((category) => ({
+            ...category,
+            entries: category.entries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery)),
+        })).filter((category) => category.entries.length > 0);
+    }, [isFiltering, normalizedQuery]);
+
+    const toggleCategory = (slug: string) => {
+        setExpanded((prev) => {
+            const next = new Set(prev);
+            if (next.has(slug)) {
+                next.delete(slug);
+            } else {
+                next.add(slug);
+            }
+            return next;
+        });
+    };
 
     return (
-        <nav
-            aria-label="Catalog"
-            className="hidden w-60 shrink-0 overflow-y-auto border-r border-line px-4 py-8 md:block"
-        >
+        <nav aria-label="Catalog" className={className}>
+            <div className="relative mb-5">
+                <MagnifyingGlassIcon
+                    className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-third"
+                    aria-hidden
+                />
+                <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Filter components…"
+                    aria-label="Filter components"
+                    className="w-full rounded-lg border border-line bg-input py-1.5 pl-8 pr-3 text-sm text-main placeholder:text-third focus:border-fireflyBrand focus:outline-none"
+                />
+            </div>
             <ul className="mb-6">
                 <li>
-                    <NavLink href="/colors" active={pathname === '/colors'}>
+                    <NavLink href="/colors" active={pathname === '/colors'} onNavigate={onNavigate}>
                         Colors
                     </NavLink>
                 </li>
             </ul>
-            {CATALOG.map((category) => (
-                <div key={category.slug} className="mb-6">
-                    <p className="px-3 text-xs font-semibold uppercase tracking-wide text-third">{category.label}</p>
-                    <ul className="mt-2 flex flex-col gap-0.5">
-                        {category.entries.map((entry) => {
-                            const href = `/${category.slug}/${entry.slug}`;
-                            return (
-                                <li key={entry.slug}>
-                                    <NavLink href={href} active={pathname === href}>
-                                        {entry.title}
-                                    </NavLink>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
-            ))}
+            {visibleCategories.length === 0 ? (
+                <p className="px-3 text-sm text-third">No components match &quot;{query}&quot;.</p>
+            ) : null}
+            {visibleCategories.map((category) => {
+                const isOpen = isFiltering || expanded.has(category.slug);
+                return (
+                    <div key={category.slug} className="mb-1">
+                        <button
+                            type="button"
+                            onClick={() => toggleCategory(category.slug)}
+                            aria-expanded={isOpen}
+                            className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-third hover:text-second"
+                        >
+                            <span className="truncate">{category.label}</span>
+                            <ChevronRightIcon
+                                className={classNames('size-3 shrink-0 transition-transform', { 'rotate-90': isOpen })}
+                                aria-hidden
+                            />
+                        </button>
+                        {isOpen ? (
+                            <ul className="mb-2 mt-1 flex flex-col gap-0.5">
+                                {category.entries.map((entry) => {
+                                    const href = `/${category.slug}/${entry.slug}`;
+                                    return (
+                                        <li key={entry.slug}>
+                                            <NavLink href={href} active={pathname === href} onNavigate={onNavigate}>
+                                                {entry.title}
+                                            </NavLink>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        ) : null}
+                    </div>
+                );
+            })}
         </nav>
     );
 });

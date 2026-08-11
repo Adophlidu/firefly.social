@@ -1,7 +1,3 @@
-import { Indicator } from '@dimensiondev/ui/Indicator';
-import { PredictionCategorySecondaryChip } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
-import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
-
 import type { CatalogCategory } from '#/catalog/types.js';
 import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
 import { BaseMenuItemDemo } from '#/components/catalog/BaseMenuItemDemo.js';
@@ -15,7 +11,6 @@ import { SolidSourceTabsDemo } from '#/components/catalog/SolidSourceTabsDemo.js
 import { SolidTabsDemo } from '#/components/catalog/SolidTabsDemo.js';
 import { SourceNavDemo } from '#/components/catalog/SourceNavDemo.js';
 import { SourceTabsBarDemo } from '#/components/catalog/SourceTabsBarDemo.js';
-import { SwiperIndicatorDemo } from '#/components/catalog/SwiperIndicatorDemo.js';
 import { TabsDemo } from '#/components/catalog/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
@@ -24,12 +19,16 @@ export const navigationCategory: CatalogCategory = {
     description: 'Tabs and inline links.',
     entries: [
         {
-            slug: 'tabs-default',
-            title: 'Tabs — Default',
+            slug: 'tabs',
+            title: 'Tabs',
             description:
-                'Live @dimensiondev/ui/Tabs variant="default" — scrollable with edge arrow buttons once content overflows. Active: border-farcasterPrimary text-main. Inactive: border-transparent text-third. Click a tab to switch.',
-            render: <TabsDemo variant="default" />,
-            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+                'Live @dimensiondev/ui/Tabs — a scrollable tab bar with edge arrow buttons once content overflows. 5 style variants share the same value/onChange API; pick the example matching your surface. Click a tab to switch.',
+            examples: [
+                {
+                    label: 'Default',
+                    description: 'Active: border-farcasterPrimary text-main. Inactive: border-transparent text-third.',
+                    render: <TabsDemo variant="default" />,
+                    usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 
 const [value, setValue] = useState('posts');
 
@@ -37,61 +36,67 @@ const [value, setValue] = useState('posts');
   <Tab value="posts">Posts</Tab>
   <Tab value="replies">Replies</Tab>
 </Tabs>`,
-        },
-        {
-            slug: 'tabs-solid',
-            title: 'Tabs — Solid',
-            description:
-                'Live @dimensiondev/ui/Tabs variant="solid" — Active: bg-bg text-highlight. Inactive: text-second. Click a tab to switch.',
-            render: <TabsDemo variant="solid" />,
-            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-
-<Tabs value={value} onChange={setValue} variant="solid">
+                },
+                {
+                    label: 'Second',
+                    description:
+                        'Same active/inactive colors as Default, denser spacing — matches the app-specific SecondTabs.tsx use case.',
+                    render: <TabsDemo variant="second" />,
+                    usage: `<Tabs value={value} onChange={setValue} variant="second">
   <Tab value="posts">Posts</Tab>
 </Tabs>`,
-        },
-        {
-            slug: 'tabs-subtle',
-            title: 'Tabs — Subtle',
-            description:
-                'Live @dimensiondev/ui/Tabs variant="subtle" — Active: border-secondaryLine bg-bg text-main. Inactive: border-transparent text-third. Click a tab to switch.',
-            render: <TabsDemo variant="subtle" />,
-            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-
-<Tabs value={value} onChange={setValue} variant="subtle">
+                },
+                {
+                    label: 'Solid',
+                    description: 'Active: bg-bg text-highlight. Inactive: text-second.',
+                    render: <TabsDemo variant="solid" />,
+                    usage: `<Tabs value={value} onChange={setValue} variant="solid">
   <Tab value="posts">Posts</Tab>
 </Tabs>`,
-        },
-        {
-            slug: 'tabs-main',
-            title: 'Tabs — Main',
-            description:
-                'Live @dimensiondev/ui/Tabs variant="main" — Active: border-highlight text-highlight. Inactive: border-transparent text-third. Click a tab to switch. (variant="second" also exists, matching the visual style of the app-specific, skipped SecondTabs.tsx.)',
-            render: <TabsDemo variant="main" />,
-            usage: `import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
-
-<Tabs value={value} onChange={setValue} variant="main">
+                },
+                {
+                    label: 'Subtle',
+                    description:
+                        'Active: border-secondaryLine bg-bg text-main. Inactive: border-transparent text-third.',
+                    render: <TabsDemo variant="subtle" />,
+                    usage: `<Tabs value={value} onChange={setValue} variant="subtle">
   <Tab value="posts">Posts</Tab>
 </Tabs>`,
+                },
+                {
+                    label: 'Main',
+                    description: 'Active: border-highlight text-highlight. Inactive: border-transparent text-third.',
+                    render: <TabsDemo variant="main" />,
+                    usage: `<Tabs value={value} onChange={setValue} variant="main">
+  <Tab value="posts">Posts</Tab>
+</Tabs>`,
+                },
+            ],
         },
         {
             slug: 'footnote-link',
             title: 'Footnote Link',
             description:
                 'Live @dimensiondev/ui/FootnoteLink — a hostname-only link shown under embedded content (frame/snap cards). Renders null when the URL has no parseable hostname. Same LinkComponent-injection decoupling.',
-            render: <FootnoteLinkDemo />,
-            usage: `import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
+            examples: [
+                {
+                    render: <FootnoteLinkDemo />,
+                    usage: `import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
 import { Link } from '#/components/Link.js';
 
 <FootnoteLink href="https://firefly.social" LinkComponent={Link} />`,
+                },
+            ],
         },
         {
             slug: 'second-tabs',
             title: 'Second Tabs',
             description:
                 "Live @dimensiondev/ui/SecondTabs — a route-driven tab bar (each tab is a real link, current is supplied by the caller from router state, not internal state). Decoupled from the app's Link component via a required LinkComponent prop instead of hard-importing it; apps/web's wrapper injects its real Link (trusted-URL checks + confirm-leaving modal) with zero call-site changes. This demo uses a plain anchor stand-in, so clicking doesn't switch tabs — that requires real routing.",
-            render: <SecondTabsDemo />,
-            usage: `import { SecondTabs } from '@dimensiondev/ui/SecondTabs';
+            examples: [
+                {
+                    render: <SecondTabsDemo />,
+                    usage: `import { SecondTabs } from '@dimensiondev/ui/SecondTabs';
 import { Link } from '#/components/Link.js';
 
 <SecondTabs
@@ -99,14 +104,18 @@ import { Link } from '#/components/Link.js';
   items={[{ title: 'Posts', link: '/posts', value: 'posts' }]}
   LinkComponent={Link}
 />`,
+                },
+            ],
         },
         {
             slug: 'solid-tabs',
             title: 'Solid Tabs',
             description:
                 'Live @dimensiondev/ui/SolidTabs — same LinkComponent-injection pattern as SecondTabs, but also takes an onChange fired independently of navigation, so this demo is fully interactive. Click a pill to switch.',
-            render: <SolidTabsDemo />,
-            usage: `import { SolidTabs } from '@dimensiondev/ui/SolidTabs';
+            examples: [
+                {
+                    render: <SolidTabsDemo />,
+                    usage: `import { SolidTabs } from '@dimensiondev/ui/SolidTabs';
 import { Link } from '#/components/Link.js';
 
 <SolidTabs
@@ -117,38 +126,50 @@ import { Link } from '#/components/Link.js';
   link={(v) => \`/period/\${v}\`}
   LinkComponent={Link}
 />`,
+                },
+            ],
         },
         {
             slug: 'conditional-link',
             title: 'Conditional Link',
             description:
                 'Live @dimensiondev/ui/ConditionalLink — renders a link when href is set, a plain span otherwise. Same LinkComponent-injection decoupling.',
-            render: <ConditionalLinkDemo />,
-            usage: `import { ConditionalLink } from '@dimensiondev/ui/ConditionalLink';
+            examples: [
+                {
+                    render: <ConditionalLinkDemo />,
+                    usage: `import { ConditionalLink } from '@dimensiondev/ui/ConditionalLink';
 import { Link } from '#/components/Link.js';
 
 <ConditionalLink href={href} className="text-highlight underline" LinkComponent={Link}>
   {children}
 </ConditionalLink>`,
+                },
+            ],
         },
         {
             slug: 'pure-link',
             title: 'Pure Link',
             description:
                 'Live @dimensiondev/ui/PureLink — a card-style external link preview (icon, title, description, domain), same LinkComponent-injection decoupling.',
-            render: <PureLinkDemo />,
-            usage: `import { PureLink } from '@dimensiondev/ui/PureLink';
+            examples: [
+                {
+                    render: <PureLinkDemo />,
+                    usage: `import { PureLink } from '@dimensiondev/ui/PureLink';
 import { Link } from '#/components/Link.js';
 
 <PureLink url="https://firefly.social" title="Firefly" description="..." LinkComponent={Link} />`,
+                },
+            ],
         },
         {
             slug: 'source-nav',
             title: 'Source Nav',
             description:
                 'Live @dimensiondev/ui/SourceNav — a generic pill-style source switcher (e.g. platform tabs in search results). Same LinkComponent-injection decoupling. Click a pill to switch.',
-            render: <SourceNavDemo />,
-            usage: `import { SourceNav } from '@dimensiondev/ui/SourceNav';
+            examples: [
+                {
+                    render: <SourceNavDemo />,
+                    usage: `import { SourceNav } from '@dimensiondev/ui/SourceNav';
 import { Link } from '#/components/Link.js';
 
 <SourceNav
@@ -158,14 +179,18 @@ import { Link } from '#/components/Link.js';
   nameResolver={(s) => s.label}
   LinkComponent={Link}
 />`,
+                },
+            ],
         },
         {
             slug: 'channel-tabs',
             title: 'Channel Tabs',
             description:
                 "Live @dimensiondev/ui/ChannelTabs — tab bar for a channel's Feed/Members/Followers sub-pages, hidden entirely when a source only has one tab. Tab labels are built in via <Trans>; urlResolver/LinkComponent are required props (real routing coupling). apps/web's wrapper injects the raw esm Link shim (not the business Link — this one never had trusted-URL coupling to begin with).",
-            render: <ChannelTabsDemo />,
-            usage: `import { ChannelTabs } from '@dimensiondev/ui/ChannelTabs';
+            examples: [
+                {
+                    render: <ChannelTabsDemo />,
+                    usage: `import { ChannelTabs } from '@dimensiondev/ui/ChannelTabs';
 import { Link } from '#/esm/Link.js';
 
 <ChannelTabs
@@ -175,98 +200,50 @@ import { Link } from '#/esm/Link.js';
   urlResolver={resolveChannelUrl}
   LinkComponent={Link}
 />`,
+                },
+            ],
         },
         {
             slug: 'address-link',
             title: 'Address Link',
             description:
                 'Live @dimensiondev/ui/AddressLink — a small explorer-link icon with a tooltip, shown next to wallet addresses. The tooltip text ("View on explorer") is built in via <Trans>; addressLink/LinkComponent are required props — apps/web computes the explorer URL via resolveNetworkProvider and injects the business Link (trusted-URL coupling). Hover to see the tooltip.',
-            render: <AddressLinkDemo />,
-            usage: `import { AddressLink } from '@dimensiondev/ui/AddressLink';
+            examples: [
+                {
+                    render: <AddressLinkDemo />,
+                    usage: `import { AddressLink } from '@dimensiondev/ui/AddressLink';
 import { Link } from '#/components/Link.js';
 
 <AddressLink addressLink={explorerUrl} LinkComponent={Link} />`,
-        },
-        {
-            slug: 'indicator',
-            title: 'Indicator',
-            description:
-                'Live @dimensiondev/ui/Indicator — a pagination-dot bar used to page through embedded cards. bg-highlight when active, opacity-50 when not.',
-            render: (
-                <div className="flex">
-                    <Indicator active />
-                    <Indicator />
-                    <Indicator />
-                </div>
-            ),
-            usage: `import { Indicator } from '@dimensiondev/ui/Indicator';
-
-<Indicator active />
-<Indicator />`,
-        },
-        {
-            slug: 'swiper-indicator',
-            title: 'Swiper Indicator',
-            description:
-                'Live @dimensiondev/ui/SwiperIndicator — a clickable dot-bar used under image/video/frame swipers. Click a dot to switch.',
-            render: <SwiperIndicatorDemo />,
-            usage: `import { SwiperIndicator } from '@dimensiondev/ui/SwiperIndicator';
-
-<SwiperIndicator activeIndex={activeIndex} total={4} onChange={setActiveIndex} />`,
+                },
+            ],
         },
         {
             slug: 'source-tabs-bar',
             title: 'Source Tabs Bar',
             description:
                 "Live @dimensiondev/ui/SourceTabsBar — the sticky nav shell used by token category tabs, compose-intent tabs, and explore's source tabs; isStickyOffset is a plain boolean prop (apps/web computes IS_APPLE && IS_SAFARI). Click a tab to switch.",
-            render: <SourceTabsBarDemo />,
-            usage: `import { SourceTabsBar } from '@dimensiondev/ui/SourceTabsBar';
+            examples: [
+                {
+                    render: <SourceTabsBarDemo />,
+                    usage: `import { SourceTabsBar } from '@dimensiondev/ui/SourceTabsBar';
 
 <SourceTabsBar isStickyOffset={IS_APPLE && IS_SAFARI}>
   <a href="/posts">Posts</a>
   <a href="/replies">Replies</a>
 </SourceTabsBar>`,
-        },
-        {
-            slug: 'prediction-category-vertical-divider',
-            title: 'Prediction Category Vertical Divider',
-            description:
-                'Live @dimensiondev/ui/PredictionCategoryVerticalDivider — a "｜" separator used between prediction category nav items.',
-            render: (
-                <div className="flex items-center gap-2">
-                    <span>Sports</span>
-                    <PredictionCategoryVerticalDivider />
-                    <span>Crypto</span>
-                </div>
-            ),
-            usage: `import { PredictionCategoryVerticalDivider } from '@dimensiondev/ui/PredictionCategoryVerticalDivider';
-
-<span>Sports</span>
-<PredictionCategoryVerticalDivider />
-<span>Crypto</span>`,
-        },
-        {
-            slug: 'prediction-category-secondary-chip',
-            title: 'Prediction Category Secondary Chip',
-            description:
-                'Live @dimensiondev/ui/PredictionCategorySecondaryChip — pill-style secondary category filter. Also exports secondaryChipClassName, reused by the tertiary dropdown trigger for a matching look.',
-            render: (
-                <div className="flex gap-2">
-                    <PredictionCategorySecondaryChip isActive>Live</PredictionCategorySecondaryChip>
-                    <PredictionCategorySecondaryChip>Upcoming</PredictionCategorySecondaryChip>
-                </div>
-            ),
-            usage: `import { PredictionCategorySecondaryChip } from '@dimensiondev/ui/PredictionCategorySecondaryChip';
-
-<PredictionCategorySecondaryChip isActive={isActive}>Live</PredictionCategorySecondaryChip>`,
+                },
+            ],
         },
         {
             slug: 'base-menu-item',
             title: 'Base Menu Item',
             description:
                 'Live @dimensiondev/ui/BaseMenuItem — the sidebar nav row (icon + label, collapsed-state tooltip). Renders null when href is falsy. Same LinkComponent-injection decoupling.',
-            render: <BaseMenuItemDemo />,
-            usage: `import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+            examples: [
+                {
+                    render: <BaseMenuItemDemo />,
+                    usage: `import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Link } from '#/components/Link.js';
 
 <BaseMenuItem
@@ -277,25 +254,33 @@ import { Link } from '#/components/Link.js';
   icon={<HomeIcon width={20} height={20} />}
   LinkComponent={Link}
 />`,
+                },
+            ],
         },
         {
             slug: 'mention-link',
             title: 'Mention Link',
             description:
                 'Live @dimensiondev/ui/MentionLink — an inline @handle link used in post/bio markup rendering. Renders null when handle is empty. Same LinkComponent-injection decoupling.',
-            render: <MentionLinkDemo />,
-            usage: `import { MentionLink } from '@dimensiondev/ui/MentionLink';
+            examples: [
+                {
+                    render: <MentionLinkDemo />,
+                    usage: `import { MentionLink } from '@dimensiondev/ui/MentionLink';
 import { Link } from '#/components/Link.js';
 
 <MentionLink handle={handle} displayHandle={displayHandle} href={profileUrl} LinkComponent={Link} />`,
+                },
+            ],
         },
         {
             slug: 'solid-source-tabs',
             title: 'Solid Source Tabs',
             description:
                 'Live @dimensiondev/ui/SolidSourceTabs — a generic SolidTabs<T> composition for a fixed set of "sources" (e.g. bookmark platform tabs), deriving each link from the sources array. itemRender/LinkComponent are required props; apps/web supplies resolveSourceUIName (a lingui-baked lookup table) and its real Link. Click a tab to switch.',
-            render: <SolidSourceTabsDemo />,
-            usage: `import { SolidSourceTabs } from '@dimensiondev/ui/SolidSourceTabs';
+            examples: [
+                {
+                    render: <SolidSourceTabsDemo />,
+                    usage: `import { SolidSourceTabs } from '@dimensiondev/ui/SolidSourceTabs';
 import { Link } from '#/components/Link.js';
 import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
 
@@ -306,6 +291,8 @@ import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
   itemRender={resolveSourceUIName}
   LinkComponent={Link}
 />`,
+                },
+            ],
         },
     ],
 };

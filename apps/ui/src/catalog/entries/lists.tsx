@@ -14,21 +14,27 @@ export const listsCategory: CatalogCategory = {
             title: 'Virtual List',
             description:
                 'Live @dimensiondev/ui/VirtualList — a react-virtuoso wrapper with mobile overscan tuning. Demo uses a fixed height instead of useWindowScroll to stay boxed.',
-            render: <VirtualListDemo />,
-            usage: `import { VirtualList } from '@dimensiondev/ui/VirtualList';
+            examples: [
+                {
+                    render: <VirtualListDemo />,
+                    usage: `import { VirtualList } from '@dimensiondev/ui/VirtualList';
 
 <VirtualList
   useWindowScroll
   data={items}
   itemContent={(index, item) => <Row item={item} />}
 />`,
+                },
+            ],
         },
         {
             slug: 'virtual-grid-list',
             title: 'Virtual Grid List',
             description: 'Live @dimensiondev/ui/VirtualGridList — a react-virtuoso VirtuosoGrid wrapper.',
-            render: <VirtualGridListDemo />,
-            usage: `import { VirtualGridList } from '@dimensiondev/ui/VirtualGridList';
+            examples: [
+                {
+                    render: <VirtualGridListDemo />,
+                    usage: `import { VirtualGridList } from '@dimensiondev/ui/VirtualGridList';
 
 <VirtualGridList
   useWindowScroll
@@ -36,14 +42,18 @@ export const listsCategory: CatalogCategory = {
   listClassName="grid grid-cols-3 gap-2"
   itemContent={(index, item) => <Cell item={item} />}
 />`,
+                },
+            ],
         },
         {
             slug: 'grid-list-in-page',
             title: 'Grid List In Page',
             description:
                 'Live @dimensiondev/ui/GridListInPage — infinite-scroll grid page shell around VirtualGridList + VirtualListFooter, with a not-found state. noResultsMessage defaults to a <Trans>-built "There is no data available for display." when omitted (and NoResultsFallbackProps.message, if set, wins over both). Takes queryResult as a plain {data, hasNextPage, fetchNextPage, isFetchingNextPage, isFetching} shape (InfiniteQueryResultLike), not a hard @tanstack/react-query dependency. apps/web wraps this with the login-gate check (useIsLogin/NotLoginFallback) and scroll-position restoration (useGlobalState) — real app coupling, so those stay in components/GridListInPage.tsx as a thin wrapper passing loginFallback/VirtualGridListProps.initialTopMostItemIndex through.',
-            render: <GridListInPageDemo />,
-            usage: `import { GridListInPage } from '@dimensiondev/ui/GridListInPage';
+            examples: [
+                {
+                    render: <GridListInPageDemo />,
+                    usage: `import { GridListInPage } from '@dimensiondev/ui/GridListInPage';
 
 <GridListInPage
   queryResult={queryResult}
@@ -51,14 +61,18 @@ export const listsCategory: CatalogCategory = {
   noResultsMessage="No results."
   VirtualGridListProps={{ listClassName: 'grid grid-cols-3 gap-2', itemContent: (i, item) => <Cell item={item} /> }}
 />`,
+                },
+            ],
         },
         {
             slug: 'list-in-page',
             title: 'List In Page',
             description:
                 'Live @dimensiondev/ui/ListInPage — infinite-scroll list page shell around VirtualList + VirtualListFooter, with a not-found state and scroll-position restore/snapshot callbacks the caller wires to its own store. noResultsMessage defaults the same way as GridListInPage. apps/web wraps this the same way as GridListInPage (login gate + useGlobalState-backed virtuosoState persistence) in components/ListInPage.tsx.',
-            render: <ListInPageDemo />,
-            usage: `import { ListInPage } from '@dimensiondev/ui/ListInPage';
+            examples: [
+                {
+                    render: <ListInPageDemo />,
+                    usage: `import { ListInPage } from '@dimensiondev/ui/ListInPage';
 
 <ListInPage
   queryResult={queryResult}
@@ -68,6 +82,8 @@ export const listsCategory: CatalogCategory = {
   onScrollStateSnapshot={(snapshot) => saveSnapshot(snapshot)}
   VirtualListProps={{ itemContent: (i, item) => <Row item={item} /> }}
 />`,
+                },
+            ],
         },
     ],
 };
