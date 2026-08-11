@@ -5,11 +5,11 @@ import SellIcon from '@dimensiondev/assets/bet-sell.svg';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { PolymarketBetType } from '@dimensiondev/enums';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
+import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 import type { PropsWithChildren } from 'react';
 
-import { PredictionPlatformName } from '#/components/Prediction/PredictionPlatformName.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 
 interface Props {

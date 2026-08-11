@@ -1,6 +1,7 @@
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { DatePickerDemo } from '#/components/catalog/DatePickerDemo.js';
 import { ErrorMessageDemo } from '#/components/catalog/ErrorMessageDemo.js';
 import { FormInputDemo } from '#/components/catalog/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/FormTextareaDemo.js';
@@ -194,6 +195,23 @@ const [selected, setSelected] = useState<string[]>(['posts']);
 
 <NumberSelector label="Days" value={value} numbers={{ min: 0, max: 7 }} onChange={setValue} />
 <NumberSelector label="Days" value={value} numbers={[0, 1, 2, 3, 7, 14]} onChange={setValue} />`,
+        },
+        {
+            slug: 'date-picker',
+            title: 'Date Picker',
+            description:
+                'Live @dimensiondev/ui/DatePicker — a month-grid calendar popover, used for scheduling posts and Luma-event date filtering. Day-of-week abbreviations are translated via t (lingui). Click the button to open, disabled dates are outside allowedDates.',
+            render: <DatePickerDemo />,
+            usage: `import { DatePicker } from '@dimensiondev/ui/DatePicker';
+
+<DatePicker
+  open={open}
+  onToggle={setOpen}
+  date={date}
+  allowedDates={allowedDates}
+  onChange={setDate}
+  onMonthChange={(date) => refetchAvailableDates(date)}
+/>`,
         },
     ],
 };

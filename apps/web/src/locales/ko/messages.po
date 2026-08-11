@@ -180,6 +180,9 @@ msgstr "모든 지갑 및 계정 숨기기에 실패했습니다."
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>님이 회원님의 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 인용했습니다"
 
+msgid "Thu"
+msgstr ""
+
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Firefly에서 {handleOrEnsOrAddress}을(를) 팔로우했습니다"
 
@@ -269,6 +272,9 @@ msgstr "신원 확인을 위해 새 비밀번호를 입력하세요."
 
 msgid "Funding"
 msgstr "펀딩비"
+
+msgid "Wed"
+msgstr ""
 
 msgid "This space does not exist."
 msgstr "이 스페이스는 존재하지 않습니다."
@@ -1888,6 +1894,9 @@ msgstr "총 재무부 보유량"
 msgid "Closed"
 msgstr "종료됨"
 
+msgid "Sun"
+msgstr ""
+
 msgid "Non-sanctioned address found."
 msgstr "제재 대상이 아닌 주소가 발견되었습니다."
 
@@ -2400,6 +2409,9 @@ msgstr "업로드하여 변경"
 
 msgid "Sign in within Firefly App"
 msgstr "Firefly 앱에서 로그인"
+
+msgid "Mon"
+msgstr ""
 
 msgid "LIVE"
 msgstr "LIVE"
@@ -4276,6 +4288,9 @@ msgstr "이 Bluesky 계정은 이미 다른 Firefly 계정에 연결되어 있�
 msgid "Failed to send tip."
 msgstr "팁 전송에 실패했습니다."
 
+msgid "Sat"
+msgstr ""
+
 msgid "No conversations found"
 msgstr "대화를 찾을 수 없습니다"
 
@@ -5418,6 +5433,9 @@ msgstr "<0>{0}</0>이(가) 라벨을 지정했습니다."
 msgid "Only mentioned profiles can comment on this post."
 msgstr "멘션된 프로필만 이 게시물에 댓글을 달 수 있습니다."
 
+msgid "Tue"
+msgstr ""
+
 msgid "Oracle Price"
 msgstr "오라클 가격"
 
@@ -5856,6 +5874,9 @@ msgstr "유형 필터"
 
 msgid "No price data."
 msgstr "가격 데이터가 없습니다."
+
+msgid "Fri"
+msgstr ""
 
 msgid "No malicious mining activities involved."
 msgstr "악의적인 채굴 활동이 관련되지 않았습니다."

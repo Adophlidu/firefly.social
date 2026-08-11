@@ -180,6 +180,9 @@ msgstr "未能隐藏所有的钱包和账号。"
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> 引用了你的 <1>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {帖子}}</1>"
 
+msgid "Thu"
+msgstr ""
+
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "已在 Firefly 上关注 {handleOrEnsOrAddress}"
 
@@ -269,6 +272,9 @@ msgstr "请输入新密码以验证身份。"
 
 msgid "Funding"
 msgstr "资金费"
+
+msgid "Wed"
+msgstr ""
 
 msgid "This space does not exist."
 msgstr "该空间不存在。"
@@ -1888,6 +1894,9 @@ msgstr "国库持有总量"
 msgid "Closed"
 msgstr "已关闭"
 
+msgid "Sun"
+msgstr ""
+
 msgid "Non-sanctioned address found."
 msgstr "非黑名单地址。"
 
@@ -2400,6 +2409,9 @@ msgstr "上传以修改"
 
 msgid "Sign in within Firefly App"
 msgstr "在 Firefly App 内登录"
+
+msgid "Mon"
+msgstr ""
 
 msgid "LIVE"
 msgstr "进行中"
@@ -4276,6 +4288,9 @@ msgstr "这个 Bluesky 账号已绑定到另一个 Firefly 账户。"
 msgid "Failed to send tip."
 msgstr "发送打赏失败。"
 
+msgid "Sat"
+msgstr ""
+
 msgid "No conversations found"
 msgstr "未找到会话"
 
@@ -5418,6 +5433,9 @@ msgstr "由 <0>{0}</0> 标记。"
 msgid "Only mentioned profiles can comment on this post."
 msgstr "只有被提及的账号才能评论此帖子。"
 
+msgid "Tue"
+msgstr ""
+
 msgid "Oracle Price"
 msgstr "预言机价格"
 
@@ -5856,6 +5874,9 @@ msgstr "类型筛选"
 
 msgid "No price data."
 msgstr "无价格数据。"
+
+msgid "Fri"
+msgstr ""
 
 msgid "No malicious mining activities involved."
 msgstr "未发现恶意挖矿活动。"

@@ -13,8 +13,17 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Thu"
+msgstr "Thu"
+
+msgid "Wed"
+msgstr "Wed"
+
 msgid "Ended"
 msgstr "Ended"
+
+msgid "Opinion"
+msgstr "Opinion"
 
 msgid "Stream unavailable."
 msgstr "Stream unavailable."
@@ -24,6 +33,9 @@ msgstr "Made with AI"
 
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
+
+msgid "Only people who follow you"
+msgstr "Only people who follow you"
 
 msgid "Retry Stream"
 msgstr "Retry Stream"
@@ -40,11 +52,17 @@ msgstr "DeFiUnited Supporter"
 msgid "Closed"
 msgstr "Closed"
 
+msgid "Sun"
+msgstr "Sun"
+
 msgid "Rejected"
 msgstr "Rejected"
 
 msgid "Active"
 msgstr "Active"
+
+msgid "Mon"
+msgstr "Mon"
 
 msgid "LIVE"
 msgstr "LIVE"
@@ -52,14 +70,29 @@ msgstr "LIVE"
 msgid "Upcoming"
 msgstr "Upcoming"
 
+msgid "Everyone can reply"
+msgstr "Everyone can reply"
+
 msgid "Executed"
 msgstr "Executed"
+
+msgid "Only people you mention"
+msgstr "Only people you mention"
 
 msgid "Passed"
 msgstr "Passed"
 
+msgid "Only people you follow"
+msgstr "Only people you follow"
+
+msgid "No one can reply"
+msgstr "No one can reply"
+
 msgid "Media error. Attempting recovery..."
 msgstr "Media error. Attempting recovery..."
+
+msgid "Sat"
+msgstr "Sat"
 
 msgid "Post has been deleted"
 msgstr "Post has been deleted"
@@ -67,11 +100,17 @@ msgstr "Post has been deleted"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
+msgid "Polymarket"
+msgstr "Polymarket"
+
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "Sorry, there is no wallet address available for tipping."
 
 msgid "Pending"
 msgstr "Pending"
+
+msgid "Tue"
+msgstr "Tue"
 
 msgid "Streaming Error"
 msgstr "Streaming Error"
@@ -81,6 +120,9 @@ msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
+
+msgid "Fri"
+msgstr "Fri"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

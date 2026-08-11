@@ -182,6 +182,9 @@ msgstr "No se pudo silenciar todas las billeteras y cuentas."
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
+msgid "Thu"
+msgstr ""
+
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Seguiste a {handleOrEnsOrAddress} en Firefly"
 
@@ -271,6 +274,9 @@ msgstr "Introduzca una nueva contraseña para verificar su identidad."
 
 msgid "Funding"
 msgstr "Financiación"
+
+msgid "Wed"
+msgstr ""
 
 msgid "This space does not exist."
 msgstr "Este espacio no existe."
@@ -1897,6 +1903,9 @@ msgstr "Tenencia Total de la Tesorería"
 msgid "Closed"
 msgstr "Cerrado"
 
+msgid "Sun"
+msgstr ""
+
 msgid "Non-sanctioned address found."
 msgstr "Dirección no sancionada encontrada."
 
@@ -2411,6 +2420,9 @@ msgstr "Subir para cambiar"
 
 msgid "Sign in within Firefly App"
 msgstr "Iniciar sesión en Firefly App"
+
+msgid "Mon"
+msgstr ""
 
 msgid "LIVE"
 msgstr "EN VIVO"
@@ -4297,6 +4309,9 @@ msgstr "Esta cuenta de Bluesky ya está vinculada a otra cuenta de Firefly."
 msgid "Failed to send tip."
 msgstr "No se pudo enviar la propina."
 
+msgid "Sat"
+msgstr ""
+
 msgid "No conversations found"
 msgstr "No se encontraron conversaciones"
 
@@ -5444,6 +5459,9 @@ msgstr "Etiquetado por <0>{0}</0>."
 msgid "Only mentioned profiles can comment on this post."
 msgstr "Solo los perfiles mencionados pueden comentar esta publicación."
 
+msgid "Tue"
+msgstr ""
+
 msgid "Oracle Price"
 msgstr "Precio del oráculo"
 
@@ -5884,6 +5902,9 @@ msgstr "Filtro de tipo"
 
 msgid "No price data."
 msgstr "No hay datos de precios."
+
+msgid "Fri"
+msgstr ""
 
 msgid "No malicious mining activities involved."
 msgstr "No hay actividades de minería maliciosas involucradas."

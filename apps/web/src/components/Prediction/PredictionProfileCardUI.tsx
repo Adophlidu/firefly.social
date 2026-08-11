@@ -3,12 +3,12 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
+import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
 
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
-import { PredictionPlatformName } from '#/components/Prediction/PredictionPlatformName.js';
 import { Link } from '#/esm/Link.js';
 import { formatPrice } from '#/helpers/formatPrice.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';

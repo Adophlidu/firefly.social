@@ -1,10 +1,8 @@
-'use client';
-
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-interface PredictionPlatformNameProps {
+export interface PredictionPlatformNameProps {
     platform: PredictionPlatform;
 }
 

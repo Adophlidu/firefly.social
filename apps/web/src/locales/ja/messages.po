@@ -180,6 +180,9 @@ msgstr "全てのウォレットとアカウントのミュートに失敗しま
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
 
+msgid "Thu"
+msgstr ""
+
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Firefly で {handleOrEnsOrAddress} をフォローしました"
 
@@ -269,6 +272,9 @@ msgstr "本人確認のため新しいパスワードを入力してください
 
 msgid "Funding"
 msgstr "ファンディング"
+
+msgid "Wed"
+msgstr ""
 
 msgid "This space does not exist."
 msgstr "このスペースは存在しません。"
@@ -1888,6 +1894,9 @@ msgstr "トレジャリー総保有量"
 msgid "Closed"
 msgstr "終了"
 
+msgid "Sun"
+msgstr ""
+
 msgid "Non-sanctioned address found."
 msgstr "制裁対象外のアドレスが検出されました。"
 
@@ -2400,6 +2409,9 @@ msgstr "アップロードして変更"
 
 msgid "Sign in within Firefly App"
 msgstr "Firefly アプリ内でログイン"
+
+msgid "Mon"
+msgstr ""
 
 msgid "LIVE"
 msgstr "LIVE"
@@ -4276,6 +4288,9 @@ msgstr "この Bluesky アカウントは既に別の Firefly アカウントに
 msgid "Failed to send tip."
 msgstr "チップの送信に失敗しました。"
 
+msgid "Sat"
+msgstr ""
+
 msgid "No conversations found"
 msgstr "会話が見つかりません"
 
@@ -5418,6 +5433,9 @@ msgstr "<0>{0}</0> によってラベル付けされました。"
 msgid "Only mentioned profiles can comment on this post."
 msgstr "メンションされたプロフィールのみがこの投稿にコメントできます。"
 
+msgid "Tue"
+msgstr ""
+
 msgid "Oracle Price"
 msgstr "オラクル価格"
 
@@ -5856,6 +5874,9 @@ msgstr "タイプフィルター"
 
 msgid "No price data."
 msgstr "価格データがありません。"
+
+msgid "Fri"
+msgstr ""
 
 msgid "No malicious mining activities involved."
 msgstr "悪意のあるマイニング活動は関与していません。"

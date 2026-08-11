@@ -4,6 +4,7 @@ import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import TimerIcon from '@dimensiondev/assets/timer.svg';
 import { Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { DatePicker } from '@dimensiondev/ui/DatePicker';
 import { TimePicker } from '@dimensiondev/ui/TimePicker';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -11,7 +12,6 @@ import { noop } from 'lodash-es';
 import { memo, useRef, useState } from 'react';
 import { useAsyncFn, useClickAway } from 'react-use';
 
-import { DatePicker } from '#/components/Calendar/DatePicker.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { CreateScheduleError, SessionExpiredError } from '#/constants/error.js';
 import { EVENT_FIREFLY_SESSION_EXPIRED } from '#/constants/event.js';

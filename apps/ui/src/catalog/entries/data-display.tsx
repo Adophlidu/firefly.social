@@ -1,4 +1,4 @@
-import { DefiUnitedTier } from '@dimensiondev/enums';
+import { DefiUnitedTier, PredictionPlatform, RestrictionType } from '@dimensiondev/enums';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
@@ -12,6 +12,8 @@ import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides'
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { PerpsMetric } from '@dimensiondev/ui/PerpsMetric';
 import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
+import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
+import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
@@ -390,6 +392,46 @@ import ReactMarkdown from 'react-markdown';
             usage: `import { PredictionEventTimeRange } from '@dimensiondev/ui/PredictionEventTimeRange';
 
 <PredictionEventTimeRange startTime={event.startTime} endDate={event.endDate} />`,
+        },
+        {
+            slug: 'prediction-platform-name',
+            title: 'Prediction Platform Name',
+            description: 'Live @dimensiondev/ui/PredictionPlatformName — translated platform name, per enum value.',
+            render: (
+                <>
+                    <Swatch label="Polymarket">
+                        <PredictionPlatformName platform={PredictionPlatform.Polymarket} />
+                    </Swatch>
+                    <Swatch label="Opinion">
+                        <PredictionPlatformName platform={PredictionPlatform.Opinion} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
+
+<PredictionPlatformName platform={PredictionPlatform.Polymarket} />`,
+        },
+        {
+            slug: 'reply-restriction-text',
+            title: 'Reply Restriction Text',
+            description:
+                'Live @dimensiondev/ui/ReplyRestrictionText — translated description of who can reply to a post, per RestrictionType enum value.',
+            render: (
+                <>
+                    <Swatch label="everyone">
+                        <ReplyRestrictionText type={RestrictionType.Everyone} />
+                    </Swatch>
+                    <Swatch label="following">
+                        <ReplyRestrictionText type={RestrictionType.OnlyPeopleYouFollow} />
+                    </Swatch>
+                    <Swatch label="mentioned">
+                        <ReplyRestrictionText type={RestrictionType.MentionedProfiles} />
+                    </Swatch>
+                </>
+            ),
+            usage: `import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
+
+<ReplyRestrictionText type={RestrictionType.Everyone} />`,
         },
         {
             slug: 'chart-labels',

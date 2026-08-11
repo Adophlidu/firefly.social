@@ -1,6 +1,9 @@
+'use client';
+
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils';
+import { t } from '@lingui/core/macro';
 import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
 import { range } from 'lodash-es';
 import { useState } from 'react';
@@ -44,12 +47,12 @@ export function DatePicker({
 
     if (!open) return null;
 
-    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const days = [t`Sun`, t`Mon`, t`Tue`, t`Wed`, t`Thu`, t`Fri`, t`Sat`];
 
     const table = (
         <table>
             <thead>
-                <tr className="mb-6 text-sm font-bold text-third">
+                <tr className="text-third mb-6 text-sm font-bold">
                     {days.map((day) => (
                         <th key={day}>
                             <p>{day}</p>
@@ -93,11 +96,11 @@ export function DatePicker({
                                     >
                                         <span
                                             className={classNames(
-                                                'flex size-[28px] items-center justify-center rounded-full text-sm leading-5 text-second',
+                                                'text-second flex size-[28px] items-center justify-center rounded-full text-sm leading-5',
                                                 {
-                                                    '!border-none bg-fireflyBrand text-white':
+                                                    'bg-fireflyBrand !border-none text-white':
                                                         date.toDateString() === currentDatePointer.toDateString(),
-                                                    'cursor-pointer border border-second':
+                                                    'border-second cursor-pointer border':
                                                         allowedDates.includes(localeDateString),
                                                 },
                                             )}
@@ -117,12 +120,12 @@ export function DatePicker({
     return (
         <div
             className={classNames(
-                'absolute right-[15px] top-12 z-50 flex w-[320px] flex-col gap-[6px] rounded-2xl border border-line bg-bgModal px-[6px] pt-[6px]',
+                'border-line bg-bgModal absolute top-12 right-[15px] z-50 flex w-[320px] flex-col gap-[6px] rounded-2xl border px-[6px] pt-[6px]',
                 className,
             )}
         >
             <div className="flex items-center justify-between">
-                <p className="pl-2 font-bold text-main">{format(currentDate, 'MMMM yyyy')}</p>
+                <p className="text-main pl-2 font-bold">{format(currentDate, 'MMMM yyyy')}</p>
                 <div className="flex items-center">
                     <ClickableButton onClick={() => handleMonthClick(-1)}>
                         <RightArrowIcon className="rotate-180" width={24} height={24} />

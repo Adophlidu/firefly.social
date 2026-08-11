@@ -182,6 +182,9 @@ msgstr "Failed to mute all wallets and accounts."
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 
+msgid "Thu"
+msgstr "Thu"
+
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Followed {handleOrEnsOrAddress} on Firefly"
 
@@ -271,6 +274,9 @@ msgstr "Enter a new password to verify your identity."
 
 msgid "Funding"
 msgstr "Funding"
+
+msgid "Wed"
+msgstr "Wed"
 
 msgid "This space does not exist."
 msgstr "This space does not exist."
@@ -1897,6 +1903,9 @@ msgstr "Total Treasury Holding"
 msgid "Closed"
 msgstr "Closed"
 
+msgid "Sun"
+msgstr "Sun"
+
 msgid "Non-sanctioned address found."
 msgstr "Non-sanctioned address found."
 
@@ -2411,6 +2420,9 @@ msgstr "Upload to change"
 
 msgid "Sign in within Firefly App"
 msgstr "Sign in within Firefly App"
+
+msgid "Mon"
+msgstr "Mon"
 
 msgid "LIVE"
 msgstr "LIVE"
@@ -4297,6 +4309,9 @@ msgstr "This Bluesky account is already linked to another Firefly account."
 msgid "Failed to send tip."
 msgstr "Failed to send tip."
 
+msgid "Sat"
+msgstr "Sat"
+
 msgid "No conversations found"
 msgstr "No conversations found"
 
@@ -5444,6 +5459,9 @@ msgstr "Labeled by <0>{0}</0>."
 msgid "Only mentioned profiles can comment on this post."
 msgstr "Only mentioned profiles can comment on this post."
 
+msgid "Tue"
+msgstr "Tue"
+
 msgid "Oracle Price"
 msgstr "Oracle Price"
 
@@ -5884,6 +5902,9 @@ msgstr "Type filter"
 
 msgid "No price data."
 msgstr "No price data."
+
+msgid "Fri"
+msgstr "Fri"
 
 msgid "No malicious mining activities involved."
 msgstr "No malicious mining activities involved."

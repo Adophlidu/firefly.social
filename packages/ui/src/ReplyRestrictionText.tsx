@@ -1,10 +1,8 @@
-'use client';
-
 import { RestrictionType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils';
 import { Trans } from '@lingui/react/macro';
 
-interface ReplyRestrictionTextProps {
+export interface ReplyRestrictionTextProps {
     type: RestrictionType;
 }
 
