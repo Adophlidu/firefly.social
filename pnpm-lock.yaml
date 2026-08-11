@@ -189,6 +189,15 @@ importers:
         specifier: ^4.4.2
         version: 4.4.2
     devDependencies:
+      '@lingui/cli':
+        specifier: ^5.9.5
+        version: 5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)
+      '@lingui/conf':
+        specifier: ^5.9.5
+        version: 5.9.5(@typescript/typescript6@6.0.2)
+      '@lingui/format-po-gettext':
+        specifier: ^5.9.5
+        version: 5.9.5(@typescript/typescript6@6.0.2)
       '@lingui/swc-plugin':
         specifier: ^5.9.5
         version: 5.11.0(@lingui/core@5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0))(next@16.3.0(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(@types/node@22.19.21)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))
@@ -3159,6 +3168,9 @@ packages:
     resolution: {integrity: sha512-Tdjr+Lcgk3NgCSzkE9fy+NCtibd9vFoUH53WPQXxwlcjiWOc1vb07UIb8L8f4QEs+0mhm5kyRuUzThZ7ymIFsQ==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-core/1.3.0/e409ea86da439851f59fe5f576d36e804b580f22}
     peerDependencies:
       react: 19.2.8
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@dimensiondev/kline-hyperliquid@1.3.0':
     resolution: {integrity: sha512-1WMq5xxVfQa6favZkwfon+vr0P8i33HCkCerWRxOMB3tPJrqShNKN6uDaXrvJ0V3Cy/nb5KJIsSegJerSBZSpg==, tarball: https://npm.pkg.github.com/download/@dimensiondev/kline-hyperliquid/1.3.0/c1a137af633663fdf170903b67d2d3fda7f85992}
@@ -9430,10 +9442,6 @@ packages:
   brace-expansion@2.1.1:
     resolution: {integrity: sha512-WR1cURNjuvBLMZBMbqM0UoE+WAfdUcEV1ccD8PVBVOI+Z3ND4+SZbN8RsfT2bMuG1qwz5RFvPukSZm5fF2D5eA==}
 
-  brace-expansion@5.0.6:
-    resolution: {integrity: sha512-kLpxurY4Z4r9sgMsyG0Z9uzsBlgiU/EFKhj/h91/8yHu0edo7XuixOIH3VcJ8kkxs6/jPzoI6U9Vj3WqbMQ94g==}
-    engines: {node: 18 || 20 || >=22}
-
   brace-expansion@5.0.9:
     resolution: {integrity: sha512-ScQ4IuvIEF1TMlP7Zt+vjJ//9zlPb2SDcxWxM3bk8s6t6GGdJ7KO1dCcTidOPJKePW30LE/2cT7wCyPho9/Wxg==}
     engines: {node: 20 || >=22}
@@ -12022,10 +12030,6 @@ packages:
 
   minimalistic-crypto-utils@1.0.1:
     resolution: {integrity: sha512-JIYlbt6g8i5jKfJ3xz7rF0LXmv2TkDxBLUkiBeZ7bAx4GnnNMr8xFpGnOxn6GhTEHx3SjRrZEoU+j04prX1ktg==}
-
-  minimatch@10.2.5:
-    resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
-    engines: {node: 18 || 20 || >=22}
 
   minimatch@10.2.6:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
@@ -16623,7 +16627,7 @@ snapshots:
   '@csstools/css-tokenizer@4.0.0': {}
 
   '@dimensiondev/kline-core@1.3.0(react@19.2.8)':
-    dependencies:
+    optionalDependencies:
       react: 19.2.8
 
   '@dimensiondev/kline-hyperliquid@1.3.0(@dimensiondev/kline-core@1.3.0(react@19.2.8))(@dimensiondev/perps-core@1.3.0(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))(bignumber.js@9.3.1))(@nktkas/hyperliquid@0.32.2(typescript@7.0.1-rc))':
@@ -18052,7 +18056,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/runtime': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.8
       '@lingui/conf': 5.9.5(@typescript/typescript6@6.0.2)
       '@lingui/core': 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
       '@lingui/message-utils': 5.9.5
@@ -18061,13 +18065,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
       - typescript
-    optional: true
 
   '@lingui/babel-plugin-lingui-macro@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc)':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/runtime': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.8
       '@lingui/conf': 5.9.5(typescript@7.0.1-rc)
       '@lingui/core': 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc))(babel-plugin-macros@3.1.0)
       '@lingui/message-utils': 5.9.5
@@ -18077,13 +18080,47 @@ snapshots:
       - supports-color
       - typescript
 
+  '@lingui/cli@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)':
+    dependencies:
+      '@babel/core': 7.29.7
+      '@babel/generator': 7.29.8
+      '@babel/parser': 7.29.8
+      '@babel/runtime': 7.29.7
+      '@babel/types': 7.29.8
+      '@lingui/babel-plugin-extract-messages': 5.9.5
+      '@lingui/babel-plugin-lingui-macro': 5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)
+      '@lingui/conf': 5.9.5(@typescript/typescript6@6.0.2)
+      '@lingui/core': 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
+      '@lingui/format-po': 5.9.5(@typescript/typescript6@6.0.2)
+      '@lingui/message-utils': 5.9.5
+      chokidar: 3.5.1
+      cli-table: 0.3.11
+      commander: 10.0.1
+      convert-source-map: 2.0.0
+      date-fns: 3.6.0
+      esbuild: 0.25.12
+      glob: 13.0.6
+      micromatch: 4.0.8
+      ms: 2.1.3
+      normalize-path: 3.0.0
+      ora: 5.4.1
+      picocolors: 1.1.1
+      pofile: 1.1.4
+      pseudolocale: 2.2.0
+      source-map: 0.7.6
+      threads: 1.7.0
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
+      - typescript
+
   '@lingui/cli@5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc)':
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.7
-      '@babel/parser': 7.29.7
+      '@babel/generator': 7.29.8
+      '@babel/parser': 7.29.8
       '@babel/runtime': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.8
       '@lingui/babel-plugin-extract-messages': 5.9.5
       '@lingui/babel-plugin-lingui-macro': 5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc)
       '@lingui/conf': 5.9.5(typescript@7.0.1-rc)
@@ -18120,7 +18157,6 @@ snapshots:
       picocolors: 1.1.1
     transitivePeerDependencies:
       - typescript
-    optional: true
 
   '@lingui/conf@5.9.5(typescript@7.0.1-rc)':
     dependencies:
@@ -18148,6 +18184,19 @@ snapshots:
       '@lingui/babel-plugin-lingui-macro': 5.9.5(babel-plugin-macros@3.1.0)(typescript@7.0.1-rc)
       babel-plugin-macros: 3.1.0
 
+  '@lingui/format-po-gettext@5.9.5(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lingui/conf': 5.9.5(@typescript/typescript6@6.0.2)
+      '@lingui/format-po': 5.9.5(@typescript/typescript6@6.0.2)
+      '@lingui/message-utils': 5.9.5
+      '@messageformat/parser': 5.1.1
+      cldr-core: 45.0.0
+      node-gettext: 3.0.1
+      plurals-cldr: 2.0.1
+      pofile: 1.1.4
+    transitivePeerDependencies:
+      - typescript
+
   '@lingui/format-po-gettext@5.9.5(typescript@7.0.1-rc)':
     dependencies:
       '@lingui/conf': 5.9.5(typescript@7.0.1-rc)
@@ -18157,6 +18206,15 @@ snapshots:
       cldr-core: 45.0.0
       node-gettext: 3.0.1
       plurals-cldr: 2.0.1
+      pofile: 1.1.4
+    transitivePeerDependencies:
+      - typescript
+
+  '@lingui/format-po@5.9.5(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@lingui/conf': 5.9.5(@typescript/typescript6@6.0.2)
+      '@lingui/message-utils': 5.9.5
+      date-fns: 3.6.0
       pofile: 1.1.4
     transitivePeerDependencies:
       - typescript
@@ -25331,10 +25389,6 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
 
-  brace-expansion@5.0.6:
-    dependencies:
-      balanced-match: 4.0.4
-
   brace-expansion@5.0.9:
     dependencies:
       balanced-match: 4.0.4
@@ -25723,7 +25777,7 @@ snapshots:
   cosmiconfig@8.3.6(@typescript/typescript6@6.0.2):
     dependencies:
       import-fresh: 3.3.1
-      js-yaml: 4.2.0
+      js-yaml: 4.3.1
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
@@ -25732,7 +25786,7 @@ snapshots:
   cosmiconfig@8.3.6(typescript@7.0.1-rc):
     dependencies:
       import-fresh: 3.3.1
-      js-yaml: 4.2.0
+      js-yaml: 4.3.1
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
@@ -27064,7 +27118,7 @@ snapshots:
 
   glob@13.0.6:
     dependencies:
-      minimatch: 10.2.5
+      minimatch: 10.2.6
       minipass: 7.1.3
       path-scurry: 2.0.2
 
@@ -28484,10 +28538,6 @@ snapshots:
   minimalistic-assert@1.0.1: {}
 
   minimalistic-crypto-utils@1.0.1: {}
-
-  minimatch@10.2.5:
-    dependencies:
-      brace-expansion: 5.0.6
 
   minimatch@10.2.6:
     dependencies:

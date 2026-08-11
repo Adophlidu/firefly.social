@@ -8,10 +8,13 @@
     "private": true,
     "scripts": {
         "dev": "next dev --turbo",
-        "build": "next build",
+        "build": "pnpm run lingui:compile && next build",
         "start": "next start",
         "lint": "eslint .",
         "lint:fix": "eslint --fix .",
+        "lingui:compile": "lingui compile",
+        "lingui:extract": "NODE_ENV=development lingui extract --clean",
+        "lingui": "pnpm run lingui:extract && pnpm run lingui:compile",
         "typecheck": "tsc --noEmit",
         "clean": "rm -rf .next .turbo"
     },
@@ -32,6 +35,9 @@
         "shiki": "^4.4.2"
     },
     "devDependencies": {
+        "@lingui/cli": "^5.9.5",
+        "@lingui/conf": "^5.9.5",
+        "@lingui/format-po-gettext": "^5.9.5",
         "@lingui/swc-plugin": "^5.9.5",
         "@masknet/config": "^0.2.1",
         "@svgr/webpack": "^8.1.0",

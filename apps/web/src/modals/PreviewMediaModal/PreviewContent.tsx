@@ -6,7 +6,7 @@ import { VideoAsset } from '#/components/Posts/VideoAsset.js';
 import { dynamic } from '#/esm/dynamic.js';
 import type { Attachment } from '#/providers/types/SocialMedia.js';
 
-const HlsPlayer = dynamic(() => import('#/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
+const HlsPlayer = dynamic(() => import('@dimensiondev/ui/HlsPlayer').then((m) => m.HlsPlayer), { ssr: false });
 
 interface PreviewContentProps {
     source: Source;

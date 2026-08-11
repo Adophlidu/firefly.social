@@ -10,7 +10,7 @@ import { computeSize } from '#/helpers/computeSize.js';
 import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
 import type { Attachment } from '#/providers/types/SocialMedia.js';
 
-const HlsPlayer = dynamic(() => import('#/components/HlsPlayer/index.js').then((m) => m.HlsPlayer), { ssr: false });
+const HlsPlayer = dynamic(() => import('@dimensiondev/ui/HlsPlayer').then((m) => m.HlsPlayer), { ssr: false });
 
 interface VideoAssetProps {
     asset: Attachment;

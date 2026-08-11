@@ -1,7 +1,8 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils';
-import { memo, type ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo } from 'react';
 
 interface SportScore {
     score?: number[];
@@ -17,8 +18,6 @@ export interface SportFinalScoreProps {
     scores: SportScore[];
     scoreType?: number;
     winResult?: number;
-    /** Localized "FINAL" label, e.g. `<Trans>FINAL</Trans>`. */
-    finalLabel: ReactNode;
 }
 
 function getSingleFinalScore(scores: SportScore[]): [number, number] {
@@ -50,19 +49,14 @@ function MultipleScores({ scores }: { scores: SportScore[] }) {
     );
 }
 
-export const SportFinalScore = memo(function SportFinalScore({
-    scores,
-    scoreType,
-    winResult,
-    finalLabel,
-}: SportFinalScoreProps) {
+export const SportFinalScore = memo(function SportFinalScore({ scores, scoreType, winResult }: SportFinalScoreProps) {
     const isMultiple = scoreType === SPORT_SCORE_TYPE_MULTIPLE && scores.length > 1;
 
     if (isMultiple) {
         return (
             <div className="flex items-center gap-2">
                 <span className="text-second rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold dark:bg-[#3a3a3a]">
-                    {finalLabel}
+                    <Trans>FINAL</Trans>
                 </span>
                 <MultipleScores scores={scores} />
             </div>
@@ -76,7 +70,7 @@ export const SportFinalScore = memo(function SportFinalScore({
     return (
         <div className="flex items-center gap-2">
             <span className="text-second rounded bg-[#f0f0f0] px-1.5 py-0.5 text-xs font-bold dark:bg-[#3a3a3a]">
-                {finalLabel}
+                <Trans>FINAL</Trans>
             </span>
             <div className="flex items-center gap-2">
                 <span

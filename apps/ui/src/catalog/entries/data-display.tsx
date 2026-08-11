@@ -309,16 +309,10 @@ import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
                         <SportTennisScoreValue value={7} tieBreakScore={5} />
                     </Swatch>
                     <Swatch label="live score">
-                        <SportLiveScore scores={[{ score: [2, 1] }]} period="2nd Half" liveLabel="LIVE" />
+                        <SportLiveScore scores={[{ score: [2, 1] }]} period="2nd Half" />
                     </Swatch>
                     <Swatch label="final score">
-                        <SportFinalScore
-                            homeTeam={null}
-                            awayTeam={null}
-                            scores={[{ score: [3, 1] }]}
-                            winResult={0}
-                            finalLabel="FINAL"
-                        />
+                        <SportFinalScore homeTeam={null} awayTeam={null} scores={[{ score: [3, 1] }]} winResult={0} />
                     </Swatch>
                     <Swatch label="cell footer">
                         <SportCellFooterDemo />
@@ -330,24 +324,11 @@ import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { SportLiveScore } from '@dimensiondev/ui/SportLiveScore';
 import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
 import { SportCellFooter } from '@dimensiondev/ui/SportCellFooter';
-import { Trans } from '@lingui/react/macro';
 
 <SportScoreWithPenalty score={2} penaltyScore={4} />
-<SportLiveScore scores={scores} period="2nd Half" liveLabel={<Trans>LIVE</Trans>} />
-<SportFinalScore
-  homeTeam={home}
-  awayTeam={away}
-  scores={scores}
-  scoreType={scoreType}
-  winResult={0}
-  finalLabel={<Trans>FINAL</Trans>}
-/>
-<SportCellFooter
-  startTime={startTime}
-  volume={volume}
-  leagueName={leagueName}
-  renderVolumeLabel={(formattedVolume) => <Trans>{formattedVolume} Vol.</Trans>}
-/>`,
+<SportLiveScore scores={scores} period="2nd Half" />
+<SportFinalScore homeTeam={home} awayTeam={away} scores={scores} scoreType={scoreType} winResult={0} />
+<SportCellFooter startTime={startTime} volume={volume} leagueName={leagueName} />`,
         },
         {
             slug: 'markup-overrides',

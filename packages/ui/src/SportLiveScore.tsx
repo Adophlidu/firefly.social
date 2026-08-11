@@ -1,7 +1,8 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils';
-import { memo, type ReactNode } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo } from 'react';
 
 interface SportScore {
     score?: number[];
@@ -10,8 +11,6 @@ interface SportScore {
 export interface SportLiveScoreProps {
     scores: SportScore[];
     period?: string;
-    /** Localized "LIVE" label, e.g. `<Trans>LIVE</Trans>`. */
-    liveLabel: ReactNode;
 }
 
 function formatSingleScore(scores: SportScore[]): string {
@@ -35,10 +34,12 @@ function formatMultipleScores(scores: SportScore[]) {
     });
 }
 
-export const SportLiveScore = memo(function SportLiveScore({ scores, period, liveLabel }: SportLiveScoreProps) {
+export const SportLiveScore = memo(function SportLiveScore({ scores, period }: SportLiveScoreProps) {
     return (
         <div className="flex items-center gap-2">
-            <span className="bg-danger rounded px-1.5 py-0.5 text-xs font-bold text-white">{liveLabel}</span>
+            <span className="bg-danger rounded px-1.5 py-0.5 text-xs font-bold text-white">
+                <Trans>LIVE</Trans>
+            </span>
             {period ? <span className="text-second text-xs">{period}</span> : null}
             <div className="flex items-center gap-1">
                 {scores.length > 1 ? (

@@ -2,8 +2,9 @@
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
 import Hls from 'hls.js';
-import { type ChangeEvent, memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 
 /** Stream relay fallback when rate-limited: finite `endN.ts` playlist that 404s. */
 const STALE_END_PLAYLIST_SEGMENT = /end\d+\.ts/i;
@@ -36,11 +37,19 @@ export interface HlsPlayerProps {
     className?: string;
     mode?: 'video' | 'gif' | 'live';
     poster?: string;
-    streamingErrorTitle: ReactNode;
-    retryLabel: ReactNode;
-    liveLabel: ReactNode;
-    gifLabel: ReactNode;
-    renderErrorMessage: (kind: HlsPlayerErrorKind) => ReactNode;
+}
+
+function ErrorMessage({ kind }: { kind: HlsPlayerErrorKind }) {
+    switch (kind) {
+        case 'unavailable':
+            return <Trans>Stream unavailable.</Trans>;
+        case 'media-error':
+            return <Trans>Media error. Attempting recovery...</Trans>;
+        case 'unrecoverable':
+            return <Trans>Unrecoverable player error.</Trans>;
+        case 'unsupported-format':
+            return <Trans>Failed to load video source. Format may be unsupported.</Trans>;
+    }
 }
 
 // VOD: cap network-error retries so a dead source can't loop forever.
@@ -75,11 +84,6 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
     className = '',
     mode = 'video',
     poster,
-    streamingErrorTitle,
-    retryLabel,
-    liveLabel,
-    gifLabel,
-    renderErrorMessage,
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const hlsRef = useRef<Hls | null>(null);
@@ -459,8 +463,12 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 />
                             </svg>
                         </div>
-                        <p className="mb-2 text-lg font-semibold text-white">{streamingErrorTitle}</p>
-                        <p className="mb-6 text-sm text-slate-400">{renderErrorMessage(error)}</p>
+                        <p className="mb-2 text-lg font-semibold text-white">
+                            <Trans>Streaming Error</Trans>
+                        </p>
+                        <p className="mb-6 text-sm text-slate-400">
+                            <ErrorMessage kind={error} />
+                        </p>
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
@@ -469,7 +477,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             }}
                             className="w-full rounded-xl bg-blue-600 px-4 py-2 font-medium text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-700"
                         >
-                            {retryLabel}
+                            <Trans>Retry Stream</Trans>
                         </button>
                     </div>
                 </div>
@@ -583,7 +591,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                                 {mode === 'live' ? (
                                     <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-white uppercase">
                                         <span className="size-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
-                                        {liveLabel}
+                                        <Trans>LIVE</Trans>
                                     </div>
                                 ) : (
                                     <div className="font-mono text-xs font-medium tracking-wider text-white tabular-nums">
@@ -634,7 +642,7 @@ export const HlsPlayer = memo<HlsPlayerProps>(function HlsPlayer({
                             )}
                         </button>
                         <span className="rounded border border-white/10 bg-white/20 px-1 py-0.5 text-[10px] leading-4 font-bold tracking-widest text-white uppercase">
-                            {gifLabel}
+                            <Trans>GIF</Trans>
                         </span>
                     </div>
                 )}

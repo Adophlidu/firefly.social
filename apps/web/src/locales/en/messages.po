@@ -4431,6 +4431,9 @@ msgstr "Failed to unmute /{0}."
 msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
+msgid "{formattedVol} Vol."
+msgstr "{formattedVol} Vol."
+
 msgid "Custom amount is required for this token"
 msgstr "Custom amount is required for this token"
 
@@ -5726,9 +5729,6 @@ msgstr "Your account has not registered on Firefly"
 
 msgid "Removed from bookmarks"
 msgstr "Removed from bookmarks"
-
-msgid "{formattedVolume} Vol."
-msgstr "{formattedVolume} Vol."
 
 msgid "Close all"
 msgstr "Close all"

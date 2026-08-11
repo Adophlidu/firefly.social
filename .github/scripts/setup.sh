@@ -26,5 +26,6 @@ pnpm --filter "@dimensiondev/workers-*" build
 pnpm --filter @dimensiondev/workers-shared types
 pnpm --filter "@dimensiondev/workers-*" --filter "!@dimensiondev/workers-shared" types
 
+pnpm --filter @dimensiondev/firefly-ui lingui:compile
 pnpm --filter @dimensiondev/firefly-web lingui:compile
 pnpm --filter @dimensiondev/firefly-wallet lingui:compile

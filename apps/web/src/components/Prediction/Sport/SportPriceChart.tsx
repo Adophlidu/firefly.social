@@ -4,6 +4,7 @@ import StreamIcon from '@dimensiondev/assets/live.svg';
 import LiveStatsIcon from '@dimensiondev/assets/live-stats.svg';
 import MarketChartIcon from '@dimensiondev/assets/market-chart.svg';
 import { BetsPriceTimeRange } from '@dimensiondev/enums';
+import { HlsPlayer } from '@dimensiondev/ui/HlsPlayer';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
@@ -23,7 +24,6 @@ import {
     useState,
 } from 'react';
 
-import { HlsPlayer } from '#/components/HlsPlayer/index.js';
 import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPriceLineChart/TimeRangeSettings.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
