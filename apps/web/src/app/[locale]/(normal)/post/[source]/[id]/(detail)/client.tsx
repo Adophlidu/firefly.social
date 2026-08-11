@@ -6,10 +6,12 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Section } from '@dimensiondev/ui/Section';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { last } from 'lodash-es';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { useHover } from 'usehooks-ts';
 
 import {
     getPostDetailQuery,
@@ -58,6 +60,8 @@ export function PageDetail({ id: postId, source, initialPost, initialThread }: P
         initialData: initialThread,
     });
     const [threadsRef, setThreadsRef] = useState<Record<string, HTMLElement | null>>({});
+    const actionsRootRef = useRef<HTMLDivElement>(null!);
+    const isActionsHovered = useHover(actionsRootRef);
 
     const isUnavailableTweet =
         post?.source === Source.Twitter && post.metadata.content?.content === TweetUnavailableError.message;
@@ -145,16 +149,20 @@ export function PageDetail({ id: postId, source, initialPost, initialThread }: P
 
                     <Section title="Post Statistics And Actions">
                         <NoSSR>
-                            <PostStatistics post={post} className="mb-1.5 px-3" />
-                            {!post.isHidden ? (
-                                <PostActionsWithGrid
-                                    disablePadding
-                                    post={post}
-                                    isDetail
-                                    disabled={post.isHidden}
-                                    className="!mt-0 border-y border-line py-3 pl-2 pr-4"
-                                />
-                            ) : null}
+                            <div ref={actionsRootRef}>
+                                <ShareButtonWithAnimationContext value={isActionsHovered}>
+                                    <PostStatistics post={post} className="mb-1.5 px-3" />
+                                    {!post.isHidden ? (
+                                        <PostActionsWithGrid
+                                            disablePadding
+                                            post={post}
+                                            isDetail
+                                            disabled={post.isHidden}
+                                            className="!mt-0 border-y border-line py-3 pl-2 pr-4"
+                                        />
+                                    ) : null}
+                                </ShareButtonWithAnimationContext>
+                            </div>
                         </NoSSR>
                     </Section>
                     <Section title="Reply Post">

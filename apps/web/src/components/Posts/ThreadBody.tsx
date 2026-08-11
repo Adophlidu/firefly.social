@@ -1,10 +1,12 @@
 'use client';
 
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
-import { forwardRef, memo } from 'react';
+import { forwardRef, memo, useRef } from 'react';
+import { useHover } from 'usehooks-ts';
 
 import { PostActions } from '#/components/Actions/PostActions.js';
 import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';
@@ -57,9 +59,16 @@ export const ThreadBody = memo(
 
         const isSamePost = isDetailPage && link.includes(pathname);
 
+        const hoverRef = useRef<HTMLElement>(null!);
+        const isHover = useHover(hoverRef);
+
         return (
             <motion.article
-                ref={ref}
+                ref={(node: HTMLElement | null) => {
+                    hoverRef.current = node!;
+                    if (typeof ref === 'function') ref(node);
+                    else if (ref) ref.current = node;
+                }}
                 initial={!disableAnimate ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -81,71 +90,73 @@ export const ThreadBody = memo(
                 }}
                 data-href={link}
             >
-                <NoSSR mode="mounted">
-                    <FeedActionType isDetail={isDetail} post={post} isThread />
-                </NoSSR>
-                <PostHeader
-                    showDate={!!isDetail && !isLast}
-                    post={post}
-                    onClickProfileLink={() => {
-                        if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-                    }}
-                />
-                <div className="flex">
-                    {isDetail && isLast ? null : (
-                        <div
-                            className={classNames('ml-5 mr-8 border-[0.8px]', {
-                                'border-transparent bg-transparent dark:border-transparent dark:bg-none': isLast,
-                                'border-gray-300 bg-gray-300 dark:border-gray-700 dark:bg-gray-700': !isLast,
-                            })}
-                        />
-                    )}
-
-                    <div
-                        className={classNames('w-full min-w-0 max-w-[calc(100%_-_53px)]', {
-                            'pb-5': !isLast,
-                            'md:-mt-[14px]': !isDetailPage || !isLast,
-                        })}
-                    >
-                        <PostBody
-                            post={post}
-                            disablePadding
-                            showTranslate={showTranslate}
-                            isDetail={isDetail}
-                            hideAttachments={hideAttachments}
-                            fireflyArticleToggle={!!isDetail && !isLast && !isSamePost}
-                        />
-                        <NoSSR mode="mounted">
-                            {showAction ? (
-                                isDetail && isLast ? null : (
-                                    <PostActions
-                                        hideDate={!!isDetail && !isLast}
-                                        post={post}
-                                        disabled={post.isHidden}
-                                        disablePadding
-                                        onSetScrollIndex={() => {
-                                            if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-                                        }}
-                                    />
-                                )
-                            ) : null}
-                        </NoSSR>
-                    </div>
-                </div>
-                <NoSSR mode="mounted">
-                    {showAction && isDetail && isLast ? (
-                        <div className="-mx-4">
-                            <PostStatistics post={post} className="mb-1.5 px-4" />
-                            <PostActionsWithGrid
-                                isDetail={isDetail}
-                                disablePadding
-                                post={post}
-                                disabled={post.isHidden}
-                                className="!mt-0 border-y border-line py-3 pl-2.5 pr-4"
+                <ShareButtonWithAnimationContext value={isHover}>
+                    <NoSSR mode="mounted">
+                        <FeedActionType isDetail={isDetail} post={post} isThread />
+                    </NoSSR>
+                    <PostHeader
+                        showDate={!!isDetail && !isLast}
+                        post={post}
+                        onClickProfileLink={() => {
+                            if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
+                        }}
+                    />
+                    <div className="flex">
+                        {isDetail && isLast ? null : (
+                            <div
+                                className={classNames('ml-5 mr-8 border-[0.8px]', {
+                                    'border-transparent bg-transparent dark:border-transparent dark:bg-none': isLast,
+                                    'border-gray-300 bg-gray-300 dark:border-gray-700 dark:bg-gray-700': !isLast,
+                                })}
                             />
+                        )}
+
+                        <div
+                            className={classNames('w-full min-w-0 max-w-[calc(100%_-_53px)]', {
+                                'pb-5': !isLast,
+                                'md:-mt-[14px]': !isDetailPage || !isLast,
+                            })}
+                        >
+                            <PostBody
+                                post={post}
+                                disablePadding
+                                showTranslate={showTranslate}
+                                isDetail={isDetail}
+                                hideAttachments={hideAttachments}
+                                fireflyArticleToggle={!!isDetail && !isLast && !isSamePost}
+                            />
+                            <NoSSR mode="mounted">
+                                {showAction ? (
+                                    isDetail && isLast ? null : (
+                                        <PostActions
+                                            hideDate={!!isDetail && !isLast}
+                                            post={post}
+                                            disabled={post.isHidden}
+                                            disablePadding
+                                            onSetScrollIndex={() => {
+                                                if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
+                                            }}
+                                        />
+                                    )
+                                ) : null}
+                            </NoSSR>
                         </div>
-                    ) : null}
-                </NoSSR>
+                    </div>
+                    <NoSSR mode="mounted">
+                        {showAction && isDetail && isLast ? (
+                            <div className="-mx-4">
+                                <PostStatistics post={post} className="mb-1.5 px-4" />
+                                <PostActionsWithGrid
+                                    isDetail={isDetail}
+                                    disablePadding
+                                    post={post}
+                                    disabled={post.isHidden}
+                                    className="!mt-0 border-y border-line py-3 pl-2.5 pr-4"
+                                />
+                            </div>
+                        ) : null}
+                    </NoSSR>
+                </ShareButtonWithAnimationContext>
             </motion.article>
         );
     }),
