@@ -1,34 +1,15 @@
 'use client';
 
-import { BetsMarketResolveStatus, PredictionPlatform } from '@dimensiondev/enums';
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
 import { safeUnreachable } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
 import { use, useMemo } from 'react';
 
 import { PredictionContext } from '#/components/Prediction/PredictionContext.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { BetsEventInfoTab, useBetsEventInfoTab } from '#/hooks/prediction/useBetsEventInfoTab.js';
-
-function renderStatusLabel(status: BetsMarketResolveStatus, outcomeLabel: string) {
-    switch (status) {
-        case BetsMarketResolveStatus.Proposed:
-            return <Trans>Outcome proposed: {outcomeLabel}</Trans>;
-        case BetsMarketResolveStatus.Disputed:
-            return <Trans>Disputed</Trans>;
-        case BetsMarketResolveStatus.NoDisputed:
-            return <Trans>No dispute</Trans>;
-        case BetsMarketResolveStatus.Resolved:
-            return <Trans>Final outcome: {outcomeLabel}</Trans>;
-        case BetsMarketResolveStatus.Review:
-            return <Trans>Final review</Trans>;
-        default:
-            safeUnreachable(status);
-            return null;
-    }
-}
 
 const PredictionMarketTopHolders = dynamic(
     () =>
@@ -106,7 +87,7 @@ export function PredictionBaseInfoTabContent({
                 />
             );
         case BetsEventInfoTab.Resolution:
-            return <PredictionMarketResolution market={detail.markets[0]} renderStatusLabel={renderStatusLabel} />;
+            return <PredictionMarketResolution market={detail.markets[0]} />;
         default:
             safeUnreachable(tab);
             return null;

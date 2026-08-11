@@ -7,7 +7,6 @@ import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
 import { first, isUndefined, sumBy } from 'lodash-es';
 import { useMemo, useState } from 'react';
 
@@ -133,11 +132,7 @@ export function PredictionMarketsPriceLineChart({
     return (
         <div>
             <div className={classNames('p-4', className)}>
-                <ChartLabels
-                    labels={labels}
-                    isSingleMarket={markets.length === 1}
-                    finalOutcomeLabel={<Trans>Final Outcome</Trans>}
-                />
+                <ChartLabels labels={labels} isSingleMarket={markets.length === 1} />
                 <PriceHistoryChart
                     outcomeId={outcomeId}
                     platform={platform}

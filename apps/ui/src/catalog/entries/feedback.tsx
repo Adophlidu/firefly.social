@@ -114,26 +114,11 @@ import { Trans } from '@lingui/react/macro';
             slug: 'protected-posts-message',
             title: 'Protected Posts Message',
             description:
-                "Live @dimensiondev/ui/ProtectedPostsMessage — empty state shown in place of a protected profile's post list. titleLabel/messageLabel are required ReactNode props.",
-            render: (
-                <ProtectedPostsMessage
-                    titleLabel="These posts are protected"
-                    messageLabel="Only approved followers can see these posts."
-                />
-            ),
+                "Live @dimensiondev/ui/ProtectedPostsMessage — empty state shown in place of a protected profile's post list, with the fixed title/message text built in via <Trans>.",
+            render: <ProtectedPostsMessage />,
             usage: `import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
-import { Trans } from '@lingui/react/macro';
 
-<ProtectedPostsMessage
-  titleLabel={<Trans>These posts are protected</Trans>}
-  messageLabel={
-    <Trans>
-      Only approved followers can see these posts.
-      <br />
-      To request access, click Follow.
-    </Trans>
-  }
-/>`,
+<ProtectedPostsMessage />`,
         },
         {
             slug: 'circle-checkbox',

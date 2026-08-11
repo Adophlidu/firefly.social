@@ -31,11 +31,20 @@ msgstr "Stream unavailable."
 msgid "Made with AI"
 msgstr "Made with AI"
 
+msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
+msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
+
+msgid "These posts are protected"
+msgstr "These posts are protected"
+
 msgid "The author is muted by you."
 msgstr "The author is muted by you."
 
 msgid "Only people who follow you"
 msgstr "Only people who follow you"
+
+msgid "Outcome proposed: {outcomeLabel}"
+msgstr "Outcome proposed: {outcomeLabel}"
 
 msgid "Retry Stream"
 msgstr "Retry Stream"
@@ -46,14 +55,26 @@ msgstr "Unrecoverable player error."
 msgid "FINAL"
 msgstr "FINAL"
 
+msgid "Tomorrow"
+msgstr "Tomorrow"
+
+msgid "Disputed"
+msgstr "Disputed"
+
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Supporter"
+
+msgid "Final Outcome"
+msgstr "Final Outcome"
 
 msgid "Closed"
 msgstr "Closed"
 
 msgid "Sun"
 msgstr "Sun"
+
+msgid "Today"
+msgstr "Today"
 
 msgid "Rejected"
 msgstr "Rejected"
@@ -100,6 +121,12 @@ msgstr "Post has been deleted"
 msgid "{formattedVol} Vol."
 msgstr "{formattedVol} Vol."
 
+msgid "Final outcome: {outcomeLabel}"
+msgstr "Final outcome: {outcomeLabel}"
+
+msgid "Final review"
+msgstr "Final review"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -123,6 +150,12 @@ msgstr "Failed to load video source. Format may be unsupported."
 
 msgid "Fri"
 msgstr "Fri"
+
+msgid "No dispute"
+msgstr "No dispute"
+
+msgid "Yesterday"
+msgstr "Yesterday"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

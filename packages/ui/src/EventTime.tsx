@@ -1,5 +1,6 @@
 'use client';
 
+import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone.js';
 import utc from 'dayjs/plugin/utc.js';
@@ -12,20 +13,9 @@ export interface EventTimeProps {
     event: { endDate?: string; slug?: string; id: string };
     onlyShowTime?: boolean;
     onlyShowDate?: boolean;
-    /** Localized relative-day labels, e.g. `<Trans>Today</Trans>` / `<Trans>Yesterday</Trans>` / `<Trans>Tomorrow</Trans>`. */
-    todayLabel: ReactNode;
-    yesterdayLabel: ReactNode;
-    tomorrowLabel: ReactNode;
 }
 
-export function EventTime({
-    event,
-    onlyShowTime,
-    onlyShowDate,
-    todayLabel,
-    yesterdayLabel,
-    tomorrowLabel,
-}: EventTimeProps) {
+export function EventTime({ event, onlyShowTime, onlyShowDate }: EventTimeProps) {
     const { endDate, slug, id } = event;
 
     if (!endDate) return <span>{slug || id}</span>;
@@ -51,11 +41,11 @@ export function EventTime({
 
     let dayLabel: ReactNode;
     if (isToday) {
-        dayLabel = todayLabel;
+        dayLabel = <Trans>Today</Trans>;
     } else if (d.isSame(now.subtract(1, 'day'), 'day')) {
-        dayLabel = yesterdayLabel;
+        dayLabel = <Trans>Yesterday</Trans>;
     } else if (d.isSame(now.add(1, 'day'), 'day')) {
-        dayLabel = tomorrowLabel;
+        dayLabel = <Trans>Tomorrow</Trans>;
     } else {
         dayLabel = dateStr;
     }

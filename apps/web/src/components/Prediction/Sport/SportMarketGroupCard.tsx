@@ -1,7 +1,7 @@
 'use client';
 
-import { BetsMarketResolveStatus, BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
-import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
+import { classNames } from '@dimensiondev/utils';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -24,24 +24,6 @@ import {
 import { parseAsBetsPriceTimeRange } from '#/hooks/prediction/parsers.js';
 import type { BetsMarketDataForUI, SportEventData } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
-
-function renderStatusLabel(status: BetsMarketResolveStatus, outcomeLabel: string) {
-    switch (status) {
-        case BetsMarketResolveStatus.Proposed:
-            return <Trans>Outcome proposed: {outcomeLabel}</Trans>;
-        case BetsMarketResolveStatus.Disputed:
-            return <Trans>Disputed</Trans>;
-        case BetsMarketResolveStatus.NoDisputed:
-            return <Trans>No dispute</Trans>;
-        case BetsMarketResolveStatus.Resolved:
-            return <Trans>Final outcome: {outcomeLabel}</Trans>;
-        case BetsMarketResolveStatus.Review:
-            return <Trans>Final review</Trans>;
-        default:
-            safeUnreachable(status);
-            return null;
-    }
-}
 
 const PredictionMarketOrderBook = dynamic(
     () => import('#/components/Prediction/PredictionMarketOrderBook/index.js').then((m) => m.PredictionMarketOrderBook),
@@ -390,7 +372,7 @@ function SportMarketDetailsTabsContent({
                 </div>
             ) : activeTab === 'resolution' ? (
                 <div className="pt-3">
-                    <PredictionMarketResolution market={market} renderStatusLabel={renderStatusLabel} />
+                    <PredictionMarketResolution market={market} />
                 </div>
             ) : (
                 <SportMarketGraph

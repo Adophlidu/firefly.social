@@ -5,7 +5,6 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ScrollListKey, SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { classNames, createIndicator, createPageable } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
 
@@ -77,18 +76,7 @@ export function TwitterMediaGalleryList({ profileId }: TwitterMediaGalleryListPr
             NoResultsFallbackProps={{
                 className: 'mt-20',
                 icon: isProtected ? <ProtectedIcon width={190} height={50} className="text-third" /> : undefined,
-                message: isProtected ? (
-                    <ProtectedPostsMessage
-                        titleLabel={<Trans>These posts are protected</Trans>}
-                        messageLabel={
-                            <Trans>
-                                Only approved followers can see these posts.
-                                <br />
-                                To request access, click Follow.
-                            </Trans>
-                        }
-                    />
-                ) : undefined,
+                message: isProtected ? <ProtectedPostsMessage /> : undefined,
             }}
             VirtualGridListProps={{
                 listKey: `${ScrollListKey.Profile}:${SocialProfileCategory.Media}:${profileId}`,

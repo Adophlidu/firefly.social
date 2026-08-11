@@ -437,11 +437,10 @@ import ReactMarkdown from 'react-markdown';
             slug: 'chart-labels',
             title: 'Chart Labels',
             description:
-                'Live @dimensiondev/ui/ChartLabels — legend chips shown above a prediction price-history chart. finalOutcomeLabel is a required ReactNode prop; apps/web supplies the lingui-translated "Final Outcome" text.',
+                'Live @dimensiondev/ui/ChartLabels — legend chips shown above a prediction price-history chart. The "Final Outcome" suffix is built in via <Trans>.',
             render: (
                 <ChartLabels
                     isSingleMarket={false}
-                    finalOutcomeLabel="Final Outcome"
                     labels={[
                         { id: 'yes', label: 'Yes', color: '#5E69FF', value: '62%' },
                         { id: 'no', label: 'No', color: '#FF372B', value: '38%', isResolved: true },
@@ -449,45 +448,28 @@ import ReactMarkdown from 'react-markdown';
                 />
             ),
             usage: `import { ChartLabels } from '@dimensiondev/ui/ChartLabels';
-import { Trans } from '@lingui/react/macro';
 
-<ChartLabels labels={labels} isSingleMarket={markets.length === 1} finalOutcomeLabel={<Trans>Final Outcome</Trans>} />`,
+<ChartLabels labels={labels} isSingleMarket={markets.length === 1} />`,
         },
         {
             slug: 'event-time',
             title: 'Event Time',
             description:
-                'Live @dimensiondev/ui/EventTime — relative-day event timestamp (e.g. "2:00 PM ET · Today"). todayLabel/yesterdayLabel/tomorrowLabel are required ReactNode props; apps/web supplies the lingui-translated text.',
+                'Live @dimensiondev/ui/EventTime — relative-day event timestamp (e.g. "2:00 PM ET · Today"). The relative-day labels (Today/Yesterday/Tomorrow) are built in via <Trans>.',
             render: <EventTimeDemo />,
             usage: `import { EventTime } from '@dimensiondev/ui/EventTime';
-import { Trans } from '@lingui/react/macro';
 
-<EventTime
-  event={event}
-  todayLabel={<Trans>Today</Trans>}
-  yesterdayLabel={<Trans>Yesterday</Trans>}
-  tomorrowLabel={<Trans>Tomorrow</Trans>}
-/>`,
+<EventTime event={event} />`,
         },
         {
             slug: 'prediction-market-resolution',
             title: 'Prediction Market Resolution',
             description:
-                "Live @dimensiondev/ui/PredictionMarketResolution — a connected-dashed-card timeline of a market's resolution statuses. renderStatusLabel is a required render-prop; apps/web supplies the lingui-translated, interpolated status text.",
+                "Live @dimensiondev/ui/PredictionMarketResolution — a connected-dashed-card timeline of a market's resolution statuses, with the status text built in via <Trans>.",
             render: <PredictionMarketResolutionDemo />,
             usage: `import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
-import { Trans } from '@lingui/react/macro';
 
-<PredictionMarketResolution
-  market={market}
-  renderStatusLabel={(status, outcomeLabel) => {
-    switch (status) {
-      case BetsMarketResolveStatus.Resolved:
-        return <Trans>Final outcome: {outcomeLabel}</Trans>;
-      // ...other statuses
-    }
-  }}
-/>`,
+<PredictionMarketResolution market={market} />`,
         },
         {
             slug: 'countdown-timer',

@@ -5,12 +5,5 @@ import { useState } from 'react';
 
 export function EventTimeDemo() {
     const [endDate] = useState(() => new Date().toISOString());
-    return (
-        <EventTime
-            event={{ id: 'demo', endDate }}
-            todayLabel="Today"
-            yesterdayLabel="Yesterday"
-            tomorrowLabel="Tomorrow"
-        />
-    );
+    return <EventTime event={{ id: 'demo', endDate }} />;
 }

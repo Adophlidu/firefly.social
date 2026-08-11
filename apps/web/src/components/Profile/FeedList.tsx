@@ -7,7 +7,6 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { createIndicator, createPageable } from '@dimensiondev/utils';
-import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
 
@@ -99,18 +98,7 @@ export function FeedList({ profileId, source }: FeedListProps) {
             NoResultsFallbackProps={{
                 className: 'mt-20',
                 icon: isProtected ? <ProtectedIcon width={190} height={50} className="text-third" /> : undefined,
-                message: isProtected ? (
-                    <ProtectedPostsMessage
-                        titleLabel={<Trans>These posts are protected</Trans>}
-                        messageLabel={
-                            <Trans>
-                                Only approved followers can see these posts.
-                                <br />
-                                To request access, click Follow.
-                            </Trans>
-                        }
-                    />
-                ) : undefined,
+                message: isProtected ? <ProtectedPostsMessage /> : undefined,
             }}
         />
     );

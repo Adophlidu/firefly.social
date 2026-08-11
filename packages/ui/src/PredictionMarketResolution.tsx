@@ -1,8 +1,9 @@
 'use client';
 
 import { BetsMarketResolveStatus } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils';
-import { Fragment, type ReactNode } from 'react';
+import { classNames, safeUnreachable } from '@dimensiondev/utils';
+import { Trans } from '@lingui/react/macro';
+import { Fragment } from 'react';
 
 interface BetsMarketOutcome {
     label: string;
@@ -14,11 +15,27 @@ export interface PredictionMarketResolutionProps {
         statusList?: BetsMarketResolveStatus[];
         outcomes: BetsMarketOutcome[];
     };
-    /** Localized status text, e.g. `<Trans>Outcome proposed: {outcomeLabel}</Trans>`. outcomeLabel is '-' when there is no clear leading outcome. */
-    renderStatusLabel: (status: BetsMarketResolveStatus, outcomeLabel: string) => ReactNode;
 }
 
-export function PredictionMarketResolution({ market, renderStatusLabel }: PredictionMarketResolutionProps) {
+function StatusLabel({ status, outcomeLabel }: { status: BetsMarketResolveStatus; outcomeLabel: string }) {
+    switch (status) {
+        case BetsMarketResolveStatus.Proposed:
+            return <Trans>Outcome proposed: {outcomeLabel}</Trans>;
+        case BetsMarketResolveStatus.Disputed:
+            return <Trans>Disputed</Trans>;
+        case BetsMarketResolveStatus.NoDisputed:
+            return <Trans>No dispute</Trans>;
+        case BetsMarketResolveStatus.Resolved:
+            return <Trans>Final outcome: {outcomeLabel}</Trans>;
+        case BetsMarketResolveStatus.Review:
+            return <Trans>Final review</Trans>;
+        default:
+            safeUnreachable(status);
+            return null;
+    }
+}
+
+export function PredictionMarketResolution({ market }: PredictionMarketResolutionProps) {
     const statusList = market.statusList;
     if (!statusList?.length) return null;
 
@@ -44,7 +61,7 @@ export function PredictionMarketResolution({ market, renderStatusLabel }: Predic
                                     : 'border-[#FFB100] bg-[rgba(255,177,0,0.10)] text-[#FFAA16]',
                             )}
                         >
-                            {renderStatusLabel(status, outcomeLabel || '-')}
+                            <StatusLabel status={status} outcomeLabel={outcomeLabel || '-'} />
                         </div>
                         {i < statusList.length - 1 ? <div className="h-10 w-0.5 bg-[#8E96FF]" /> : null}
                     </Fragment>

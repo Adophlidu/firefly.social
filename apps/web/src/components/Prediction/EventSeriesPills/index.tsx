@@ -165,13 +165,7 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
                     {showEnded && endedLabel ? (
                         <ClickableButton className="flex h-[30px] items-center gap-1 rounded-full bg-main px-3 text-[10px] font-bold text-primaryBottom">
                             <Trans>Ended: </Trans>
-                            <EventTime
-                                event={currentEvent}
-                                onlyShowDate
-                                todayLabel={<Trans>Today</Trans>}
-                                yesterdayLabel={<Trans>Yesterday</Trans>}
-                                tomorrowLabel={<Trans>Tomorrow</Trans>}
-                            />
+                            <EventTime event={currentEvent} onlyShowDate />
                         </ClickableButton>
                     ) : null}
                     <CurrentSeriesPills
