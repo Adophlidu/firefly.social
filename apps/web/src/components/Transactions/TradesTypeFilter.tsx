@@ -4,7 +4,7 @@ import FilterIcon from '@dimensiondev/assets/filter.svg';
 import type { NetworkType } from '@dimensiondev/enums';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode } from 'react';
+import { memo, type ReactNode, useEffect } from 'react';
 
 import { ChainFilterSection } from '#/components/ChainFilterSection.js';
 import { TypeFilter } from '#/components/TypeFilter/index.js';
@@ -29,6 +29,17 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
     const { selectedTypes, setTypes } = useTradesTypeFilterStore(namespace);
     const { selectedChainId, validChains, setSelectedChainId } = useTransactionsStateStore(networkType);
 
+    // The chain filter only applies to chain-sensitive types (Token). Empty selection
+    // (= all, which includes Token/Swap) keeps it enabled; it is greyed out only when a
+    // type has been explicitly selected and Token is not among them.
+    const chainDisabled = selectedTypes.length > 0 && !selectedTypes.includes('token');
+
+    // Reset back to All Chains whenever the chain filter becomes disabled, so we never
+    // leave a stale selection (e.g. Ethereum) visible-but-unselectable.
+    useEffect(() => {
+        if (chainDisabled && selectedChainId !== null) setSelectedChainId(null);
+    }, [chainDisabled, selectedChainId, setSelectedChainId]);
+
     return (
         <Popover className="relative flex items-center justify-center">
             <PopoverButton className="p-2 outline-none">
@@ -44,6 +55,7 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
                         networkType={networkType}
                         validChains={validChains}
                         onChainChange={setSelectedChainId}
+                        disableChainChange={chainDisabled}
                         pageSource="profile"
                     />
 
