@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </head>
             <body className={classNames(inter.variable, 'flex h-dvh flex-col overflow-hidden font-inter')}>
                 <LinguiProvider>
-                    <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col">
+                    <div className="mx-auto flex size-full max-w-[1440px] flex-col">
                         <div className="shrink-0">
                             <Header />
                         </div>

@@ -1,4 +1,5 @@
 import nextPlugin from '@next/eslint-plugin-next';
+import * as masknetPlugin from '@masknet/eslint-plugin';
 import typescriptEslintEslintPlugin from '@typescript-eslint/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import importPlugin from 'eslint-plugin-import';
@@ -19,6 +20,9 @@ import { walletStackLazyBoundaryConfigs } from './rules/eslint-wallet-stack-lazy
 export default defineConfig([
     {
         files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx', '**/*.mjs', '**/*.cjs'],
+        plugins: {
+            '@masknet': masknetPlugin,
+        },
     },
     globalIgnores([
         '.github',
@@ -36,9 +40,17 @@ export default defineConfig([
         'apps/**/src/polyfills',
         'apps/**/src/locales/**',
         'packages/**/src/locales/**',
+        'apps/**/.next-config/**',
+        'apps/**/.vercel-config/**',
+        'apps/**/test/**',
+        'apps/**/tests/**',
+        'packages/**/__tests__/**',
+        'packages/**/tests/**',
+        'packages/**/*.test.{js,jsx,ts,tsx}',
+        'packages/**/*.spec.{js,jsx,ts,tsx}',
         'workers/**/dist/**',
         'workers/**/types/**',
-        '*.config.ts',
+        '**/*.config.ts',
         '**/*.config.js',
         '**/*.config.cjs',
         '*.svg',
@@ -71,10 +83,9 @@ export default defineConfig([
             sourceType: 'script',
 
             parserOptions: {
-                project: './apps/web/tsconfig.eslint.json',
+                projectService: true,
                 tsconfigRootDir: import.meta.dirname,
                 warnOnUnsupportedTypeScriptVersion: false,
-                allowAutomaticSingleRunInference: true,
             },
         },
         settings: {
@@ -112,7 +123,7 @@ export default defineConfig([
             'no-relative-import-paths/no-relative-import-paths': [
                 'warn',
                 {
-                    prefix: '@',
+                    prefix: '#',
                     rootDir: 'apps/web/src',
                 },
             ],
@@ -137,10 +148,9 @@ export default defineConfig([
             sourceType: 'script',
 
             parserOptions: {
-                project: './apps/ui/tsconfig.eslint.json',
+                projectService: true,
                 tsconfigRootDir: import.meta.dirname,
                 warnOnUnsupportedTypeScriptVersion: false,
-                allowAutomaticSingleRunInference: true,
             },
         },
         settings: {
@@ -225,10 +235,9 @@ export default defineConfig([
             sourceType: 'script',
 
             parserOptions: {
-                project: './apps/wallet/tsconfig.eslint.json',
+                projectService: true,
                 tsconfigRootDir: import.meta.dirname,
                 warnOnUnsupportedTypeScriptVersion: false,
-                allowAutomaticSingleRunInference: true,
             },
         },
         settings: {
@@ -250,7 +259,7 @@ export default defineConfig([
             'no-relative-import-paths/no-relative-import-paths': [
                 'warn',
                 {
-                    prefix: '@',
+                    prefix: '#',
                     rootDir: 'apps/wallet/src',
                 },
             ],
@@ -276,7 +285,8 @@ export default defineConfig([
             ecmaVersion: 'latest',
             sourceType: 'module',
             parserOptions: {
-                project: true,
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
                 warnOnUnsupportedTypeScriptVersion: false,
             },
         },
@@ -322,6 +332,24 @@ export default defineConfig([
             '@typescript-eslint/no-inferrable-types': ['error', { ignoreParameters: false }],
             '@typescript-eslint/prefer-optional-chain': 'warn',
             '@typescript-eslint/prefer-string-starts-ends-with': 'warn',
+            '@masknet/require-project-reference': 'error',
+        },
+    },
+
+    // Project Service selects each source file's nearest main tsconfig so project references remain visible.
+    {
+        files: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
+        ignores: ['packages/**/__tests__/**', 'packages/**/*.test.{ts,tsx}', 'packages/**/*.spec.{ts,tsx}'],
+        languageOptions: {
+            parser: tsParser,
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+                warnOnUnsupportedTypeScriptVersion: false,
+            },
+        },
+        rules: {
+            '@masknet/require-project-reference': 'error',
         },
     },
 

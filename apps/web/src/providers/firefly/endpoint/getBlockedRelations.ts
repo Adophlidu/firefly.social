@@ -7,7 +7,10 @@ import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { BlockedUsersResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-export async function getBlockedRelations(indicator?: PageIndicator, source?: SocialSourceInURL) {
+export async function getBlockedRelations(
+    indicator?: PageIndicator,
+    source?: SocialSourceInURL,
+): Promise<Exclude<BlockedUsersResponse['data'], undefined>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/user/platformMuteList', {
         size: 20,
         page: indicator?.id ?? 1,

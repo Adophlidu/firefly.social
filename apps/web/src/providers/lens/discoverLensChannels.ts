@@ -1,4 +1,3 @@
-import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
     createIndicator,
     createNextIndicator,
@@ -6,6 +5,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { lensWorker } from '@dimensiondev/workers-client';
 import type { TrendingClubsResponse } from '@dimensiondev/workers-lens';
 import { compact } from 'lodash-es';

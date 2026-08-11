@@ -8,7 +8,7 @@
         "allowImportingTsExtensions": true,
         "resolveJsonModule": true,
         "isolatedModules": true,
-        "noEmit": true,
+        "noEmit": false,
         "strict": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
@@ -21,7 +21,9 @@
         "declarationMap": true,
         "sourceMap": true,
         "outDir": "./dist",
-        "rootDir": "./src"
+        "rootDir": "./src",
+        "composite": true,
+        "emitDeclarationOnly": true
     },
     "include": ["src/**/*"],
     "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.spec.ts"]

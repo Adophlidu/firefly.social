@@ -5,13 +5,20 @@ import type { Address } from 'viem';
 
 import { Fetch } from '#/lib/Fetch.js';
 
+interface FetchJsonResult<T> {
+    status: number;
+    data: T;
+    ok: boolean;
+    raw?: Response;
+}
+
 export interface PolymarketUserValueResponse {
     user: string;
     value: number;
 }
 
 export class PolymarketDataEndpoint extends Fetch {
-    async getUserValue(user: Address) {
+    async getUserValue(user: Address): Promise<FetchJsonResult<PolymarketUserValueResponse[]>> {
         const url = urlcat('/value', { user });
         return this.get<PolymarketUserValueResponse[]>(url);
     }

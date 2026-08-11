@@ -1,6 +1,6 @@
 import localFont from 'next/font/local';
 
-export const bedStead = localFont({
+export const bedStead: ReturnType<typeof localFont> = localFont({
     src: [
         {
             path: './bedstead.woff2',

@@ -31,7 +31,7 @@ const allLocales: Record<string, I18n> = Object.fromEntries(
     locales.map((locale) => [locale, createI18nInstance(locale, messages[locale])]),
 );
 
-export function setupAndActiveI18n(locale_: Locale) {
+export function setupAndActiveI18n(locale_: Locale): I18n {
     const locale = resolveLocale(locale_);
     return activateI18n(locale, allLocales[locale]);
 }

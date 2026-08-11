@@ -29,7 +29,7 @@
     "scripts": {
         "build": "tsdown",
         "dev": "tsdown --watch",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "clean": "rm -rf dist"
     },
     "license": "MIT",
@@ -47,8 +47,7 @@
         "@dimensiondev/utils": "workspace:^"
     },
     "peerDependencies": {
-        "react": ">=18",
-        "typescript": "*"
+        "react": ">=18"
     },
     "peerDependenciesMeta": {
         "react": {

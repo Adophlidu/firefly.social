@@ -29,6 +29,13 @@ import {
 import { Fetch } from '#/lib/Fetch.js';
 import type { Price } from '#/providers/coingecko/types.js';
 
+interface FetchJsonResult<T> {
+    status: number;
+    data: T;
+    ok: boolean;
+    raw?: Response;
+}
+
 function getCoinGeckoConstantsSolana(chainId: number) {
     if (chainId !== solana.id) {
         return {
@@ -147,7 +154,10 @@ export class CoinGecko extends Fetch {
         return price?.[coinId]?.usd;
     }
 
-    async getTokenPrices(platform_id: string, contractAddresses: string[]) {
+    async getTokenPrices(
+        platform_id: string,
+        contractAddresses: string[],
+    ): Promise<FetchJsonResult<Record<string, Price>>> {
         const url = urlcat('/simple/token_price/:platform_id', {
             platform_id,
             contract_addresses: contractAddresses.join(','),

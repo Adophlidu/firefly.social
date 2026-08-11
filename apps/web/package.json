@@ -17,7 +17,7 @@
         "lint": "eslint .",
         "lint:fix": "eslint --fix .",
         "test": "vitest",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "clean": "rm -rf .next .turbo",
         "lingui:compile": "lingui compile",
         "lingui:extract": "NODE_ENV=development lingui extract --clean",

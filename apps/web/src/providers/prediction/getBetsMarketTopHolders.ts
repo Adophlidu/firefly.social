@@ -1,6 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { unreachable } from '@dimensiondev/utils/unreachable';
 import { createIndicator, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import {
     getOpinionBetsTopHolders,

@@ -2,7 +2,6 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { Locale } from '@dimensiondev/enums';
 import { FireflyPlatform, SessionType, Source } from '@dimensiondev/enums';
 import { NotImplementedError } from '@dimensiondev/utils/error';
-import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
     createIndicator,
     createNextIndicator,
@@ -10,6 +9,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { isServer } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import type {

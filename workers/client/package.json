@@ -7,11 +7,18 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "typecheck": "tsc6 --noEmit"
+        "types": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json"
     },
     "exports": {
-        "./*": "./src/*",
-        ".": "./src/index.ts"
+        "./*": {
+            "types": "./types/*",
+            "import": "./src/*"
+        },
+        ".": {
+            "types": "./types/index.d.ts",
+            "import": "./src/index.ts"
+        }
     },
     "dependencies": {
         "@dimensiondev/constants": "workspace:^",
@@ -38,8 +45,5 @@
     "devDependencies": {
         "@cloudflare/workers-types": "^4.20251011.0",
         "@types/node": "22.19.21"
-    },
-    "peerDependencies": {
-        "typescript": "*"
     }
 }

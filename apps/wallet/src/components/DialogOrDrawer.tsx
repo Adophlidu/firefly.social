@@ -26,6 +26,9 @@ import { cn } from '#/lib/utils.js';
 
 type DialogRootProps = React.ComponentProps<typeof Dialog>;
 type DrawerRootProps = React.ComponentProps<typeof Drawer>;
+type ForwardRefComponent<Element, Props> = React.ForwardRefExoticComponent<
+    React.PropsWithoutRef<Props> & React.RefAttributes<Element>
+>;
 
 interface DialogOrDrawerContextValue {
     isDesktop: boolean;
@@ -64,10 +67,10 @@ function DialogOrDrawer({ children, desktopBreakpoint = '(min-width: 619px)', ..
 
 DialogOrDrawer.displayName = 'DialogOrDrawer';
 
-const DialogOrDrawerTrigger = React.forwardRef<
+const DialogOrDrawerTrigger: ForwardRefComponent<
     React.ElementRef<typeof DialogTrigger>,
     React.ComponentPropsWithoutRef<typeof DialogTrigger> & React.ComponentPropsWithoutRef<typeof DrawerTrigger>
->((props, ref) => {
+> = React.forwardRef((props, ref) => {
     const { isDesktop } = useDialogOrDrawerContext('DialogOrDrawerTrigger');
     const TriggerComponent = isDesktop ? DialogTrigger : DrawerTrigger;
     return <TriggerComponent ref={ref} {...props} />;
@@ -75,10 +78,10 @@ const DialogOrDrawerTrigger = React.forwardRef<
 
 DialogOrDrawerTrigger.displayName = 'DialogOrDrawerTrigger';
 
-const DialogOrDrawerClose = React.forwardRef<
+const DialogOrDrawerClose: ForwardRefComponent<
     React.ElementRef<typeof DialogClose>,
     React.ComponentPropsWithoutRef<typeof DialogClose> & React.ComponentPropsWithoutRef<typeof DrawerClose>
->((props, ref) => {
+> = React.forwardRef((props, ref) => {
     const { isDesktop } = useDialogOrDrawerContext('DialogOrDrawerClose');
     const CloseComponent = isDesktop ? DialogClose : DrawerClose;
     return <CloseComponent ref={ref} {...props} />;
@@ -86,10 +89,10 @@ const DialogOrDrawerClose = React.forwardRef<
 
 DialogOrDrawerClose.displayName = 'DialogOrDrawerClose';
 
-const DialogOrDrawerContent = React.forwardRef<
+const DialogOrDrawerContent: ForwardRefComponent<
     React.ElementRef<typeof DialogContent>,
     React.ComponentPropsWithoutRef<typeof DialogContent> & React.ComponentPropsWithoutRef<typeof DrawerContent>
->(({ children, ...props }, ref) => {
+> = React.forwardRef(({ children, ...props }, ref) => {
     const { isDesktop } = useDialogOrDrawerContext('DialogOrDrawerContent');
     if (isDesktop) {
         return (
@@ -130,10 +133,10 @@ function DialogOrDrawerFooter(
 
 DialogOrDrawerFooter.displayName = 'DialogOrDrawerFooter';
 
-const DialogOrDrawerTitle = React.forwardRef<
+const DialogOrDrawerTitle: ForwardRefComponent<
     React.ElementRef<typeof DialogTitle>,
     React.ComponentPropsWithoutRef<typeof DialogTitle> & React.ComponentPropsWithoutRef<typeof DrawerTitle>
->((props, ref) => {
+> = React.forwardRef((props, ref) => {
     const { isDesktop } = useDialogOrDrawerContext('DialogOrDrawerTitle');
     const TitleComponent = isDesktop ? DialogTitle : DrawerTitle;
     return <TitleComponent ref={ref} {...props} />;
@@ -141,10 +144,10 @@ const DialogOrDrawerTitle = React.forwardRef<
 
 DialogOrDrawerTitle.displayName = 'DialogOrDrawerTitle';
 
-const DialogOrDrawerDescription = React.forwardRef<
+const DialogOrDrawerDescription: ForwardRefComponent<
     React.ElementRef<typeof DialogDescription>,
     React.ComponentPropsWithoutRef<typeof DialogDescription> & React.ComponentPropsWithoutRef<typeof DrawerDescription>
->((props, ref) => {
+> = React.forwardRef((props, ref) => {
     const { isDesktop } = useDialogOrDrawerContext('DialogOrDrawerDescription');
     const DescriptionComponent = isDesktop ? DialogDescription : DrawerDescription;
     return <DescriptionComponent ref={ref} {...props} />;

@@ -7,7 +7,7 @@
         "allowImportingTsExtensions": true,
         "resolveJsonModule": true,
         "isolatedModules": true,
-        "noEmit": true,
+        "noEmit": false,
         "jsx": "preserve",
         "strict": true,
         "noUnusedLocals": true,
@@ -22,8 +22,11 @@
         "declarationMap": true,
         "sourceMap": true,
         "outDir": "./dist",
-        "rootDir": "./src"
+        "rootDir": "./src",
+        "composite": true,
+        "emitDeclarationOnly": true
     },
     "include": ["src/**/*"],
-    "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.spec.ts"]
+    "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.spec.ts"],
+    "references": [{ "path": "../constants" }, { "path": "../enums" }]
 }

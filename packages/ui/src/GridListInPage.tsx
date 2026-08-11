@@ -1,13 +1,14 @@
 'use client';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
-import { VirtualGridList, type VirtualGridListProps } from '@dimensiondev/ui/VirtualGridList';
-import { VirtualListFooter } from '@dimensiondev/ui/VirtualListFooter';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
 import type { GridComponents } from 'react-virtuoso';
+
+import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
+import { VirtualGridList, type VirtualGridListProps } from '#/VirtualGridList.js';
+import { VirtualListFooter } from '#/VirtualListFooter.js';
 
 const EMPTY_OBJECT = {};
 

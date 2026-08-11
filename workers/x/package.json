@@ -7,7 +7,6 @@
     "private": true,
     "type": "module",
     "exports": {
-        "./*": "./src/*",
         ".": {
             "types": "./types/index.d.ts",
             "import": "./src/index.ts"
@@ -15,10 +14,10 @@
     },
     "scripts": {
         "build": "wrangler build --config wrangler.jsonc",
-        "types": "tsc6 -p tsconfig.types.json",
+        "types": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json",
         "deploy": "wrangler deploy --config wrangler.jsonc",
         "dev": "wrangler dev --config wrangler.jsonc",
-        "typecheck": "tsc6 --noEmit"
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty tsconfig.json"
     },
     "dependencies": {
         "@dimensiondev/workers-shared": "workspace:*",
@@ -30,8 +29,5 @@
         "@cloudflare/workers-types": "^4.20251011.0",
         "@types/node": "22.19.21",
         "wrangler": "^4.45.4"
-    },
-    "peerDependencies": {
-        "typescript": "*"
     }
 }

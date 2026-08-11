@@ -7,7 +7,10 @@ export function perpsAggregatedFillsQueryKey(address: PerpsAddress) {
     return [...perpsQueryKeys.fills(address), 'aggregate-by-time'] as const;
 }
 
-export function mergePerpsFills(current: UserFillsResponse | undefined, incoming: UserFillsResponse) {
+export function mergePerpsFills(
+    current: UserFillsResponse | undefined,
+    incoming: UserFillsResponse,
+): UserFillsResponse {
     const seen = new Set<string>();
     return [...incoming, ...(current ?? [])]
         .filter((fill) => {

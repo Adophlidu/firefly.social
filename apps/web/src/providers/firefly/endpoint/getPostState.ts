@@ -7,14 +7,14 @@ import { memoizeWithRedis } from '#/helpers/memoizeWithRedis.js';
 import type { PostListState, PostState } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-async function _getPostState(post_id: string) {
+async function _getPostState(post_id: string): Promise<PostState['data']> {
     const res = await fetchJson<PostState>(
         urlcat(settings.FIREFLY_ROOT_URL, '/v1/logreport/getpoststate', { post_id }),
     );
     return res.data;
 }
 
-async function _getPostsState(post_ids: string[]) {
+async function _getPostsState(post_ids: string[]): Promise<PostListState['data']> {
     const res = await fetchJson<PostListState>(
         urlcat(settings.FIREFLY_ROOT_URL, '/v1/logreport/getpostliststate', {
             postid_list: post_ids.join(','),

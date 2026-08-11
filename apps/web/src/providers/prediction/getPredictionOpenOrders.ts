@@ -1,6 +1,6 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { NotImplementedError } from '@dimensiondev/utils/error';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 
 import { getPolymarketOpenOrders } from '#/providers/firefly/prediction/getPolymarketOpenOrders.js';

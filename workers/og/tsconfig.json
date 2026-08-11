@@ -1,4 +1,17 @@
 {
     "extends": "../tsconfig.base.json",
-    "include": ["src/**/*"]
+    "compilerOptions": {
+        "outDir": "./types",
+        "rootDir": "./src"
+    },
+    "include": ["src/**/*"],
+    "references": [
+        { "path": "../../packages/enums" },
+        { "path": "../bsky" },
+        { "path": "../frame" },
+        { "path": "../oembed" },
+        { "path": "../shared" },
+        { "path": "../snap" },
+        { "path": "../snapshot" }
+    ]
 }

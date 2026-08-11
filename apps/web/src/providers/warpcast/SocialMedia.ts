@@ -2,7 +2,6 @@ import { WARPCAST_ROOT_URL_V1 } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
 import { SessionType } from '@dimensiondev/enums';
 import { NotImplementedError } from '@dimensiondev/utils/error';
-import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import {
     createIndicator,
     createNextIndicator,
@@ -10,6 +9,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';

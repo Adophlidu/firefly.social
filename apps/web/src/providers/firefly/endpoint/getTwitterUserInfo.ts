@@ -5,7 +5,9 @@ import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData
 import type { TwitterUserInfoResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-export async function getTwitterUserInfo(screenName: string) {
+export async function getTwitterUserInfo(
+    screenName: string,
+): Promise<Exclude<TwitterUserInfoResponse['data'], undefined>> {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/twitter/userinfo', {
         screenName,
     });

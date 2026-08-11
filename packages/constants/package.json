@@ -37,7 +37,7 @@
     "scripts": {
         "build": "tsdown",
         "dev": "tsdown --watch",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "clean": "rm -rf dist"
     },
     "author": "Firefly Team",
@@ -53,8 +53,5 @@
     },
     "devDependencies": {
         "tsdown": "^0.21.10"
-    },
-    "peerDependencies": {
-        "typescript": "*"
     }
 }

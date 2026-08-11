@@ -59,7 +59,7 @@ class NitterAPI {
     }
 
     @MemoizePromise((handle) => handle.toLowerCase())
-    async getProfileByHandle(handle: string) {
+    async getProfileByHandle(handle: string): Promise<Exclude<GetProfileResponse['data'], undefined>> {
         // Normalize case-insensitive X handles so differently-cased callers share one fetch.
         const normalizedHandle = handle.toLowerCase();
         const url = urlcat(FIREFLY_NITTER_URL, '/api/:handle/profile', {

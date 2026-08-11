@@ -1,6 +1,6 @@
 'use client';
 
-import './Tooltip.css';
+import '#/Tooltip.css';
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';

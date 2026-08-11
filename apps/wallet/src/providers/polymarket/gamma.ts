@@ -5,8 +5,18 @@ import urlcat from 'urlcat';
 import { Fetch } from '#/lib/Fetch.js';
 import type { PolymarketGammaEvent, PolymarketGammaMarket } from '#/providers/polymarket/types.js';
 
+interface FetchJsonResult<T> {
+    status: number;
+    data: T;
+    ok: boolean;
+    raw?: Response;
+}
+
 export class PolymarketGammaEndpoint extends Fetch {
-    async getMarketBySlug(slug: string, options?: { includeTag?: boolean }) {
+    async getMarketBySlug(
+        slug: string,
+        options?: { includeTag?: boolean },
+    ): Promise<FetchJsonResult<PolymarketGammaMarket>> {
         const url = urlcat('/markets/slug/:slug', {
             slug,
             include_tag: options?.includeTag,
@@ -28,7 +38,10 @@ export class PolymarketGammaEndpoint extends Fetch {
         };
     }
 
-    async getEventBySlug(slug: string, options?: { includeChat?: boolean; includeTemplate?: boolean }) {
+    async getEventBySlug(
+        slug: string,
+        options?: { includeChat?: boolean; includeTemplate?: boolean },
+    ): Promise<FetchJsonResult<PolymarketGammaEvent>> {
         const url = urlcat('/events/slug/:slug', {
             slug,
             include_chat: options?.includeChat,

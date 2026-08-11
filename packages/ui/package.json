@@ -20,10 +20,12 @@
         "src"
     ],
     "scripts": {
+        "build": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "lint": "eslint .",
         "lint:fix": "eslint --fix .",
         "test": "vitest",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "clean": "rm -rf dist"
     },
     "author": "Firefly Team",
     "license": "MIT",
@@ -58,7 +60,6 @@
         "vitest": "^3.2.7"
     },
     "peerDependencies": {
-        "react": ">=19.0.0",
-        "typescript": "*"
+        "react": ">=19.0.0"
     }
 }

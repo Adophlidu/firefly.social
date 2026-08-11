@@ -2,8 +2,8 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { NEYNAR_URL } from '@dimensiondev/constants/static';
 import type { NetworkType } from '@dimensiondev/enums';
 import { SessionType } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { NotImplementedError } from '@dimensiondev/utils/error';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import urlcat from 'urlcat';
 
 import { MessageType, ReactionType } from '#/constants/farcaster.js';

@@ -220,8 +220,16 @@ export const TagSchema: z.ZodType<string, z.ZodTypeDef, string> = z
     .min(1)
     .max(50)
     .transform((value) => value.toLowerCase());
-export const ContentWarningSchema = z.nativeEnum(ContentWarning);
-export const Nft721MetadataAttributeSchema: z.ZodType<NftMetadataAttribute, z.ZodTypeDef, object> = z
+export const ContentWarningSchema: z.ZodType<'NSFW' | 'SENSITIVE' | 'SPOILER'> = z.nativeEnum(ContentWarning);
+export const Nft721MetadataAttributeSchema: z.ZodType<
+    {
+        value?: string | number;
+        display_type?: 'number' | 'string' | 'date';
+        trait_type?: string;
+    },
+    z.ZodTypeDef,
+    object
+> = z
     .object({
         display_type: z.nativeEnum(NftMetadataAttributeDisplayType).optional(),
         trait_type: NonEmptyStringSchema.optional(),
@@ -299,12 +307,12 @@ export interface PostMetadataCommon {
     attributes?: MetadataAttribute[];
     locale: string;
     tags?: string[];
-    contentWarning?: ContentWarning;
+    contentWarning?: 'NSFW' | 'SENSITIVE' | 'SPOILER';
 }
 
 interface NftMetadataAttribute {
     value?: string | number;
-    display_type?: NftMetadataAttributeDisplayType;
+    display_type?: 'number' | 'string' | 'date';
     trait_type?: string;
 }
 

@@ -65,7 +65,7 @@ const batchedGetTokenSecurity = createBatcher<TokenSecurityPayload, TokenSecurit
     wait: 100,
 });
 
-export async function getTokenSecurity(chainId: number, address: string) {
+export async function getTokenSecurity(chainId: number, address: string): Promise<TokenSecurityResult | null> {
     const result = await batchedGetTokenSecurity({ chainId, address });
     return result ?? null;
 }

@@ -85,7 +85,7 @@ function getEnsMatchedResult(
 }
 
 export function formatSearchIdentities(identities: SearchProfileListItem[], networkType: NetworkType, keyword: string) {
-    const filteredList = compact(
+    const filteredList: RecipientItemProps[] = compact(
         identities
             .filter((item) => isAddressContained(item, networkType))
             .map((item) => {

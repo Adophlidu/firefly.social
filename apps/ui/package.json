@@ -15,7 +15,7 @@
         "lingui:compile": "lingui compile",
         "lingui:extract": "NODE_ENV=development lingui extract --clean",
         "lingui": "pnpm run lingui:extract && pnpm run lingui:compile",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "clean": "rm -rf .next .turbo"
     },
     "dependencies": {

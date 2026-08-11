@@ -1,6 +1,6 @@
 import { SessionType, Source } from '@dimensiondev/enums';
-import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { NotImplementedError } from '@dimensiondev/utils/error';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 
 import { SetQueryDataForActPost } from '#/decorators/SetQueryDataForActPost.js';

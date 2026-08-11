@@ -14,6 +14,7 @@ pnpm --filter @dimensiondev/native-bridge build
 pnpm --filter @dimensiondev/exception-tracker build
 pnpm --filter @dimensiondev/auth build
 pnpm --filter @dimensiondev/short-link build
+pnpm --filter @dimensiondev/hooks build
 
 # Build workers (depends on the packages built above)
 pnpm --filter "@dimensiondev/workers-*" build

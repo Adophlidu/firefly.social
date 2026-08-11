@@ -7,6 +7,12 @@ interface Options {
     orders: PerpsOpenOrdersData;
 }
 
+interface PositionTpslOrders {
+    tp: OpenOrder | undefined;
+    sl: OpenOrder | undefined;
+    hasAttachedTpslOrders: boolean;
+}
+
 function getPositionTpslKind(order: OpenOrder) {
     if (order.orderType.startsWith('Take Profit')) return 'tp';
     if (order.orderType.startsWith('Stop')) return 'sl';
@@ -19,7 +25,7 @@ function getPositionTpslKind(order: OpenOrder) {
     return isBelow ? 'tp' : isAbove ? 'sl' : undefined;
 }
 
-export function selectPerpsPositionTpslOrders({ coin, orders }: Options) {
+export function selectPerpsPositionTpslOrders({ coin, orders }: Options): PositionTpslOrders {
     const coinOrders = orders.filter((order) => order.coin === coin);
     const positionOrders = coinOrders.filter((order) => order.isPositionTpsl);
     return {

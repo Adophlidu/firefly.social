@@ -8,6 +8,15 @@ import { getCommentsByPostId } from '#/providers/lens/getCommentsByPostId.js';
 import { getLensPostById } from '#/providers/lens/getLensPostById.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
+interface MemoizedFunction {
+    cache: {
+        get: (fieldKey: string) => Promise<unknown | null>;
+        set: (fieldKey: string, fieldValue: string) => Promise<void>;
+        has: (fieldKey: string) => Promise<boolean>;
+        delete: (fieldKey: string) => Promise<boolean>;
+    };
+}
+
 async function fetchThreadComments(postId: string, author: Post['author'], maxDepth: number): Promise<Post[]> {
     if (maxDepth === 0) return [];
 
@@ -30,7 +39,10 @@ async function fetchLensThreadByPostId(postId: string, post?: Post): Promise<Pos
     return [rootPost, ...threadComments];
 }
 
-export const getLensThreadByPostId = memoizeWithRedis(fetchLensThreadByPostId, {
-    key: KeyType.GetLensThreadByPostId,
-    resolver: (postId) => postId,
-});
+export const getLensThreadByPostId: typeof fetchLensThreadByPostId & MemoizedFunction = memoizeWithRedis(
+    fetchLensThreadByPostId,
+    {
+        key: KeyType.GetLensThreadByPostId,
+        resolver: (postId) => postId,
+    },
+);

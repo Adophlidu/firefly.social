@@ -3,9 +3,9 @@
     "compilerOptions": {
         "types": [],
         "noEmit": true,
-        "composite": false,
-        "declaration": false,
-        "declarationMap": false,
+        "composite": true,
+        "declaration": true,
+        "declarationMap": true,
         "experimentalDecorators": true,
         "esModuleInterop": true,
         "jsx": "preserve",
@@ -33,5 +33,33 @@
         "tests/**/*.ts",
         "tests/**/*.tsx"
     ],
-    "exclude": ["node_modules", "src/service-workers"]
+    "exclude": ["node_modules", "src/service-workers"],
+    "references": [
+        { "path": "../../packages/auth" },
+        { "path": "../../packages/constants" },
+        { "path": "../../packages/enums" },
+        { "path": "../../packages/envs" },
+        { "path": "../../packages/exception-tracker" },
+        { "path": "../../packages/hooks" },
+        { "path": "../../packages/iframe-bridge" },
+        { "path": "../../packages/native-bridge" },
+        { "path": "../../packages/short-link" },
+        { "path": "../../packages/types" },
+        { "path": "../../packages/ui" },
+        { "path": "../../packages/utils" },
+        { "path": "../../packages/web3" },
+        { "path": "../../workers/client" },
+        { "path": "../../workers/frame" },
+        { "path": "../../workers/iframe-blocker" },
+        { "path": "../../workers/lens" },
+        { "path": "../../workers/oembed" },
+        { "path": "../../workers/og" },
+        { "path": "../../workers/s3" },
+        { "path": "../../workers/sizeof" },
+        { "path": "../../workers/snap" },
+        { "path": "../../workers/snapshot" },
+        { "path": "../../workers/token" },
+        { "path": "../../workers/ui" },
+        { "path": "../../workers/x" }
+    ]
 }

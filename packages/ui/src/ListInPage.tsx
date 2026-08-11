@@ -1,13 +1,14 @@
 'use client';
 
-import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
-import { VirtualList, type VirtualListProps } from '@dimensiondev/ui/VirtualList';
-import { VirtualListFooter } from '@dimensiondev/ui/VirtualListFooter';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import type { Components, StateSnapshot, VirtuosoHandle } from 'react-virtuoso';
+
+import { NoResultsFallback, type NoResultsFallbackProps } from '#/NoResultsFallback.js';
+import { VirtualList, type VirtualListProps } from '#/VirtualList.js';
+import { VirtualListFooter } from '#/VirtualListFooter.js';
 
 export interface InfiniteQueryResultLike<T> {
     data: T[];

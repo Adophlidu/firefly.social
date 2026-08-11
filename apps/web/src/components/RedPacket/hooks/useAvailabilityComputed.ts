@@ -18,11 +18,48 @@ import { signClaimMessage } from '#/providers/ethereum/signClaimMessage.js';
 import { type RedPacketJSONPayload, RedPacketStatus } from '#/providers/types/FireflyRedPacket.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
+interface RedPacketAvailability {
+    token_address?: string;
+    balance: string;
+    total: string;
+    claimed: string;
+    expired: boolean;
+    claimed_amount: string;
+    isEmpty?: boolean;
+    isClaimed?: boolean;
+    hasShares?: boolean;
+    isRefunded?: boolean;
+}
+
+interface AvailabilityComputed {
+    parsedChainId: number;
+    isEmpty: boolean;
+    isClaimed: boolean;
+    isExpired: boolean;
+    isBlacklist?: boolean;
+    isSponsorable: boolean;
+    availability: RedPacketAvailability | null | undefined;
+    checkAvailability: (options?: RefetchOptions) => Promise<unknown>;
+    payload?: RedPacketJSONPayload;
+    claimStrategyStatus: unknown;
+    checkingClaimStatus: boolean;
+    recheckClaimStatus: () => Promise<boolean | undefined>;
+    password: string | undefined;
+    checkStrategyData?: unknown;
+    computed: {
+        canClaim: boolean;
+        canRefund: boolean;
+        canSend?: boolean;
+        isPasswordValid?: boolean;
+        listOfStatus: RedPacketStatus[];
+    };
+}
+
 /**
  * Fetch the red packet info from the chain
  * @param payload
  */
-export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Post) {
+export function useAvailabilityComputed(payload: RedPacketJSONPayload, post: Post): AvailabilityComputed {
     const payloadChainId = payload.token?.chainId as number | undefined;
     const networkType = getNetworkTypeFromRpPayload(payload);
     const appkitAccount = usePrivyAppkitAccountByNetwork(networkType);

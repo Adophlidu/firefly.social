@@ -29,7 +29,7 @@
     "scripts": {
         "build": "tsdown",
         "dev": "tsdown --watch",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "test": "vitest run",
         "clean": "rm -rf dist"
     },

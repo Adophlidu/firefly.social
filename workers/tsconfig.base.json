@@ -6,7 +6,11 @@
         "strict": true,
         "skipLibCheck": true,
         "lib": ["ESNext", "dom"],
-        "noEmit": true,
+        "composite": true,
+        "declaration": true,
+        "declarationMap": true,
+        "noEmit": false,
+        "emitDeclarationOnly": true,
         "types": ["@cloudflare/workers-types"]
     }
 }

@@ -9,6 +9,7 @@ export function resolvePerpsOrderErrorMessage(message: string) {
     if (normalizedMessage.startsWith('Reduce only order would increase position')) {
         return t`Reduce Only order is too large.`;
     }
+
     switch (normalizedMessage) {
         case 'Wallet is unavailable.':
             return t`Wallet is unavailable.`;

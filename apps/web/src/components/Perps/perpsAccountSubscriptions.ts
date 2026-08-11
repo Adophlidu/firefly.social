@@ -15,7 +15,10 @@ export function perpsOpenOrdersQueryKeyPrefix(address: PerpsAddress) {
     return perpsQueryKeys.openOrders(address).slice(0, -1);
 }
 
-export function mergePerpsFills(current: UserFillsResponse | undefined, incoming: UserFillsResponse) {
+export function mergePerpsFills(
+    current: UserFillsResponse | undefined,
+    incoming: UserFillsResponse,
+): UserFillsResponse {
     const seen = new Set<string>();
     return [...incoming, ...(current ?? [])]
         .filter((fill) => {

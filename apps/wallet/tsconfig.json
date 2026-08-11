@@ -3,9 +3,9 @@
     "compilerOptions": {
         "types": [],
         "noEmit": true,
-        "composite": false,
-        "declaration": false,
-        "declarationMap": false,
+        "composite": true,
+        "declaration": true,
+        "declarationMap": true,
         "experimentalDecorators": true,
         "esModuleInterop": true,
         "jsx": "preserve",
@@ -20,5 +20,19 @@
         "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"]
     },
     "include": ["globals.d.ts", "src/**/*.ts", "src/**/*.tsx"],
-    "exclude": ["node_modules", "src/service-workers"]
+    "exclude": ["node_modules", "src/service-workers"],
+    "references": [
+        { "path": "../../packages/auth" },
+        { "path": "../../packages/constants" },
+        { "path": "../../packages/enums" },
+        { "path": "../../packages/envs" },
+        { "path": "../../packages/exception-tracker" },
+        { "path": "../../packages/hooks" },
+        { "path": "../../packages/iframe-bridge" },
+        { "path": "../../packages/native-bridge" },
+        { "path": "../../packages/types" },
+        { "path": "../../packages/utils" },
+        { "path": "../../packages/web3" },
+        { "path": "../../workers/client" }
+    ]
 }

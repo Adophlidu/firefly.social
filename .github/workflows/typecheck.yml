@@ -34,4 +34,4 @@ jobs:
               run: .github/scripts/setup.sh
 
             - name: Typecheck
-              run: NODE_OPTIONS="--max-old-space-size=6144" pnpm run typecheck --concurrency=4
+              run: NODE_OPTIONS="--max-old-space-size=6144" pnpm run typecheck

@@ -5,6 +5,25 @@ import { compact } from 'lodash-es';
 import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
 import type { WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 
+type WalletProfileOrigin =
+    | WalletProfiles['walletProfiles'][number]
+    | WalletProfiles['solanaWalletProfiles'][number]
+    | WalletProfiles['farcasterProfiles'][number]
+    | WalletProfiles['lensProfilesV3'][number]
+    | WalletProfiles['twitterProfiles'][number]
+    | NonNullable<WalletProfiles['bskyProfiles']>[number];
+
+interface FormattedFireflyProfile {
+    identity: {
+        id: string;
+        source: Source;
+    };
+    handle: string;
+    displayName: string;
+    isDefault?: boolean;
+    __origin__: WalletProfileOrigin;
+}
+
 function patchWalletProfile(profile: WalletProfile) {
     profile.verifiedSources.forEach((source) => {
         if ((source.source as string) === 'Firefly') {
@@ -19,7 +38,7 @@ export function formatFireflyProfilesFromWalletProfiles(
     options?: {
         ignoreParticle?: boolean;
     },
-) {
+): FormattedFireflyProfile[] {
     const fireflyProfiles = compact(
         [
             ...profiles.walletProfiles.map((x) => ({

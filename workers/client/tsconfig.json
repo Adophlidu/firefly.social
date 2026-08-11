@@ -1,4 +1,29 @@
 {
     "extends": "../tsconfig.base.json",
-    "include": ["src/**/*"]
+    "compilerOptions": {
+        "outDir": "./types",
+        "rootDir": "./src"
+    },
+    "include": ["src/**/*"],
+    "references": [
+        { "path": "../../packages/constants" },
+        { "path": "../bsky" },
+        { "path": "../ens" },
+        { "path": "../farcaster" },
+        { "path": "../frame" },
+        { "path": "../iframe-blocker" },
+        { "path": "../lens" },
+        { "path": "../oembed" },
+        { "path": "../og" },
+        { "path": "../proxy-image" },
+        { "path": "../s3" },
+        { "path": "../sizeof" },
+        { "path": "../snap" },
+        { "path": "../snapshot" },
+        { "path": "../tco" },
+        { "path": "../token" },
+        { "path": "../ui" },
+        { "path": "../unifi-badge-level" },
+        { "path": "../x" }
+    ]
 }

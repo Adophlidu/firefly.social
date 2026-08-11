@@ -3,8 +3,8 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { createIndicator, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { sum, uniqBy } from 'lodash-es';
