@@ -1,4 +1,4 @@
-import '@dimensiondev/ui/ShareButtonWithAnimation.css';
+import '#/ShareButtonWithAnimation.css';
 
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import Send2FilledIcon from '@dimensiondev/assets/send2filled.svg';
