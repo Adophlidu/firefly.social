@@ -1,11 +1,11 @@
 import { SUPPORTED_VIDEO_SOURCES } from '@dimensiondev/constants/computed';
 import { FileMimeType, Source } from '@dimensiondev/enums';
+import { formatFileSize } from '@dimensiondev/utils/formatFileSize';
 import { t } from '@lingui/core/macro';
 import { useCallback } from 'react';
 
 import { MAX_FILE_SIZE_PER_VIDEO } from '#/constants/limitation.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { formatFileSize } from '#/helpers/formatFileSize.js';
 import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
 import { getPostVideoSizeLimit } from '#/helpers/getPostLimitation.js';
 import { resolveSourcesName } from '#/helpers/resolveSourceName.js';

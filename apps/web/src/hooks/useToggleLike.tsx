@@ -134,6 +134,7 @@ function resolveLikeParams({ type, data }: LikeTarget): LikeParams | undefined {
             return undefined;
     }
 }
+
 interface LikeToastMessages {
     success: { liked: ReactNode; unliked: ReactNode };
     error: { liked: ReactNode; unliked: ReactNode };

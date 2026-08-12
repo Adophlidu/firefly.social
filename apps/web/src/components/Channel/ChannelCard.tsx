@@ -3,6 +3,7 @@
 import LikeIcon from '@dimensiondev/assets/heart.svg';
 import UserIcon from '@dimensiondev/assets/user.svg';
 import { Source } from '@dimensiondev/enums';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MouseEvent, useCallback } from 'react';
 
@@ -11,7 +12,6 @@ import { ToggleFollowChannelButton } from '#/components/Channel/ToggleFollowChan
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { useRouter } from '#/esm/navigation.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 

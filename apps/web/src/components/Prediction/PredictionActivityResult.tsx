@@ -2,9 +2,9 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { computeVolume } from '#/helpers/polymarket.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 

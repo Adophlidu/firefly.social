@@ -1,4 +1,4 @@
-import { parseUrl } from '@dimensiondev/utils/parseUrl';
+import { parseUrl } from '#/parseUrl.js';
 
 export function isSameOriginUrl(source: string | URL, target: string | URL) {
     const sourceUrl = typeof source === 'string' ? parseUrl(source) : source;

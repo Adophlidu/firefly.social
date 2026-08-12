@@ -4,6 +4,7 @@ import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
@@ -16,7 +17,6 @@ import { PredictionMarketBuyButtons } from '#/components/Prediction/PredictionMa
 import { PLATFORMS_SUPPORTING_ORDER_BOOK } from '#/constants/bets.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
 import { useToggleMarkets } from '#/hooks/prediction/useToggleMarkets.js';
 import { capturePolymarketEventMarketClick } from '#/providers/telemetry/capturePolymarketEvent.js';

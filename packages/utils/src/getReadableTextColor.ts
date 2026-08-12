@@ -1,9 +1,6 @@
 /**
  * Picks a readable text color (black or white) for the given background by computing
  * its perceived grayscale value (ITU-R BT.601 luma) and falling back to white.
- *
- * Used for overlays/badges filled with an arbitrary team national color, where a fixed
- * text color would be illegible on light vs. dark backgrounds.
  */
 export function getReadableTextColor(hex: string): string {
     let normalized = hex.replace('#', '').trim();

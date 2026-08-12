@@ -5,13 +5,13 @@ import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { humanize } from '@dimensiondev/utils/nFormatter';
 import { MenuButton as HeadlessMenuButton, MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { humanize } from '#/helpers/formatCommentCounts.js';
 import { openUrl } from '#/helpers/openUrl.js';
 import { resolveMessageForCommentDisabled } from '#/helpers/resolveMessageForCommentDisabled.js';
 import { resolveXReplyUrl } from '#/helpers/resolveXReplyUrl.js';

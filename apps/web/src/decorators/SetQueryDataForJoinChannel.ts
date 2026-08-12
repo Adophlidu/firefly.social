@@ -63,6 +63,7 @@ export function SetQueryDataForJoinChannel(source: SocialSource) {
                 };
             });
         }
+
         return target;
     };
 }

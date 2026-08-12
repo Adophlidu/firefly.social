@@ -4,6 +4,7 @@ import { ENABLED_FOLLOWING_LIST_SOURCES } from '@dimensiondev/constants/computed
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 
 import { Avatar } from '#/components/Avatar.js';
@@ -14,7 +15,6 @@ import { Mutuals } from '#/components/Profile/Mutuals.js';
 import { ProfileAction } from '#/components/Profile/ProfileAction.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { useDefiUnitedBadgeByProfile } from '#/hooks/useDefiUnitedBadge.js';

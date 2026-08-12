@@ -3,6 +3,17 @@ interface ParseUrlOptions {
 }
 
 /**
+ * Prepends `https://` when the string has no http(s) scheme.
+ * Unlike `parseUrl`, this always returns a string and does not validate the URL.
+ */
+export function fixUrlProtocol(url: string) {
+    if (url.match(/^https?:\/\//)) {
+        return url;
+    }
+    return `https://${url}`;
+}
+
+/**
  * Parses the input URL string and returns a URL object.
  * If the input URL is invalid, it tries prepending "https://" and parses again.
  * Returns null if the URL is still invalid after the modification.

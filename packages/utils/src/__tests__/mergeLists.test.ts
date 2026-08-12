@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { mergeLists } from '#/helpers/mergeLists.js';
+import { mergeLists } from '../mergeLists';
 
 describe('mergeLists', () => {
     test('should merge two lists with equal lengths', () => {

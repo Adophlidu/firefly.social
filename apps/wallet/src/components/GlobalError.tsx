@@ -1,11 +1,11 @@
 import LoadFailedIcon from '@dimensiondev/assets/bet-load-failed.svg';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import type { ErrorPageProps } from '@dimensiondev/types';
+import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { Trans } from '@lingui/react/macro';
 import { useEffect } from 'react';
 
 import { Button } from '#/components/ui/button.js';
-import { isRunningInIframe } from '#/helpers/isRunningInIframe.js';
 
 // Kept in sync with the host subscriber in apps/web/src/components/FireflyWallet.tsx.
 const WALLET_ERROR_NOTIFY_TYPE = 'wallet-error';

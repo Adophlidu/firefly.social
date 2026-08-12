@@ -3,12 +3,12 @@
 import { useDetectOverflow } from '@dimensiondev/hooks';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatUrl } from '@dimensiondev/utils/formatUrl';
 import { Select, Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useEffect, useState } from 'react';
 
 import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
-import { formatUrl } from '#/helpers/formatUrl.js';
 import { isValidUrl } from '#/helpers/isValidUrl.js';
 import { useMounted } from '#/hooks/useMounted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';

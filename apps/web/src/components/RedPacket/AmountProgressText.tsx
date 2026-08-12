@@ -1,9 +1,9 @@
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { dividedBy, leftShift } from '@dimensiondev/web3/numbers';
 
 import { formatBalance } from '#/helpers/formatBalance.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { formatPrice } from '#/helpers/formatPrice.js';
 import { getCSSPropertiesFromThemeSettings } from '#/helpers/getCSSPropertiesFromThemeSettings.js';
 import type { ThemeGroupSettings } from '#/providers/types/FireflyRedPacket.js';

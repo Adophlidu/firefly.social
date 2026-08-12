@@ -2,8 +2,6 @@ import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { BigNumber } from 'bignumber.js';
 
-import { removeUSDTrailingZeros } from '#/helpers/removeUSDTrailingZeros.js';
-
 export interface FormatTokenUSDOptions {
     /** When true, drop decimals for amounts >= 1 */
     integerWhenGte1?: boolean;
@@ -47,13 +45,13 @@ export function formatTokenUSD(amount: string | number, options?: FormatTokenUSD
             return `${sign}$${formatted}`;
         }
         const formatted = abs.decimalPlaces(2, BigNumber.ROUND_DOWN).toFixed(2);
-        return `${sign}$${removeUSDTrailingZeros(formatted)}`;
+        return `${sign}$${removeTrailingZeros(formatted, { minFractionDigits: 2 })}`;
     }
 
     if (bn.gte(0.01)) {
         // Truncate to 2 decimals (no rounding), keep thousands separators.
         const text = bn.decimalPlaces(2, BigNumber.ROUND_DOWN).toFormat(2);
-        return `$${removeUSDTrailingZeros(text)}`;
+        return `$${removeTrailingZeros(text, { minFractionDigits: 2 })}`;
     }
 
     if (bn.lt(0.0001)) {

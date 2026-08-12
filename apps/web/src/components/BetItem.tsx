@@ -5,6 +5,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { capitalize, first } from 'lodash-es';
@@ -19,7 +20,6 @@ import { SportBetItem } from '#/components/Prediction/Sport/SportBetItem.js';
 import { Timer } from '#/components/RedPacket/Timer.js';
 import { SSR_POLYMARKET_LIST_MARKETS_LIMIT } from '#/constants/ssr.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import {
     selectPolymarketListMarketsForDisplay,

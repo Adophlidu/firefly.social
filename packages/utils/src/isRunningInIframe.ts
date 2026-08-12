@@ -1,4 +1,4 @@
-import { bom } from '@dimensiondev/utils/bom';
+import { bom } from '#/bom.js';
 
 export function isRunningInIframe(): boolean {
     const w = bom.window;

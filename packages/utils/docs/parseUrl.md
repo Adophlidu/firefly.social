@@ -52,3 +52,14 @@ function parseUrl(
 
 - Uses the native `URL.canParse()` API for validation, available in modern browsers and Node.js ≥ 18.3.
 - The auto-fix only tries `https://`; custom protocols (e.g. `ftp://`) must be provided in the input string.
+
+## `fixUrlProtocol`
+
+Prepends `https://` when the string has no http(s) scheme. Always returns a string.
+
+```typescript
+import { fixUrlProtocol } from '@dimensiondev/utils/parseUrl';
+
+fixUrlProtocol('example.com'); // 'https://example.com'
+fixUrlProtocol('https://example.com'); // 'https://example.com'
+```

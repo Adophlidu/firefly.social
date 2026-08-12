@@ -1966,6 +1966,9 @@ importers:
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
+      '@dimensiondev/utils':
+        specifier: workspace:^
+        version: link:../../packages/utils
       '@dimensiondev/workers-shared':
         specifier: workspace:*
         version: link:../shared

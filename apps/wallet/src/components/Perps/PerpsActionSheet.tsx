@@ -23,6 +23,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
@@ -49,7 +50,6 @@ import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '#/components/ui/drawer.js';
 import { Spinner } from '#/components/ui/spinner.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
-import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { cn } from '#/lib/utils.js';

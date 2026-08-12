@@ -3,6 +3,7 @@ import { Source } from '@dimensiondev/enums';
 import { ErrorMessage, ValidationErrorCode } from '@dimensiondev/ui/ErrorMessage';
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { FormTextarea } from '@dimensiondev/ui/FormTextarea';
+import { autoWithSignal } from '@dimensiondev/utils/autoWithSignal';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -19,7 +20,6 @@ import {
     MIN_PROFILE_HANDLE_SIZE,
 } from '#/constants/limitation.js';
 import { FARCASTER_USERNAME_REGEXP, LENS_USERNAME_REGEXP } from '#/constants/regexp.js';
-import { autoWithSignal } from '#/helpers/autoWithSignal.js';
 import { ProfileAvatarSelector } from '#/modals/SignupModal/ProfileAvatarSelector.js';
 import { checkHandleAvailability } from '#/services/checkHandleAvailability.js';
 import { resolveLengthCalculator } from '#/services/resolveLengthCalculator.js';

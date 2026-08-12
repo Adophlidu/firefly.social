@@ -185,6 +185,7 @@ export function SetQueryDataForBlockProfile(source: SocialSource) {
                 };
             });
         }
+
         return target;
     };
 }

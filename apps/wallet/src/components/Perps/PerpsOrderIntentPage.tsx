@@ -22,6 +22,7 @@ import {
     usePerpsClient,
     usePerpsComputedAccountValue,
 } from '@dimensiondev/perps-react';
+import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -48,7 +49,6 @@ import { usePerpsOrderIntentState } from '#/components/Perps/usePerpsOrderIntent
 import { useTpSlField } from '#/components/Perps/useTpSlField.js';
 import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
-import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
 import { subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
 import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '#/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';

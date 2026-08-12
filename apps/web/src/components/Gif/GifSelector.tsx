@@ -2,13 +2,13 @@
 
 import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { formatFileSize } from '@dimensiondev/utils/formatFileSize';
 import { Trans } from '@lingui/react/macro';
 import { useCallback } from 'react';
 
 import { TenorGifSelector } from '#/components/Gif/TenorGifSelector.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { formatFileSize } from '#/helpers/formatFileSize.js';
 import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
 import { getPostGifSizeLimit } from '#/helpers/getPostLimitation.js';
 import { createGifMediaObject } from '#/helpers/resolveMediaObjectUrl.js';

@@ -3,6 +3,7 @@
 import { EngagementType, PageRoute, Source } from '@dimensiondev/enums';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { compact, sumBy } from 'lodash-es';
@@ -12,7 +13,6 @@ import { PostPublishPlatform } from '#/components/Actions/PostPublishPlatform.js
 import { Link } from '#/components/Link.js';
 import { ChannelAnchor } from '#/components/Posts/ChannelAnchor.js';
 import { usePathname } from '#/esm/navigation.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { formatLocalizedDate, formatLocalizedTime, getTimeLeft } from '#/helpers/formatTimestamp.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';

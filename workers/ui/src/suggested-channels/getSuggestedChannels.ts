@@ -6,7 +6,7 @@ import { resolveSocialSourceInUrl } from '@dimensiondev/workers-shared/helpers/r
 import type { FireflyChannel } from '@dimensiondev/workers-shared/types/firefly.js';
 import type { Context } from 'hono';
 
-import { mergeLists } from '#/suggested-channels/mergeLists.js';
+import { mergeLists } from '@dimensiondev/utils/mergeLists';
 import type { SuggestedChannel } from '#/suggested-channels/types.js';
 
 const suggestedLensGroups = [

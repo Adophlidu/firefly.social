@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { humanize, nFormatter } from '#/helpers/formatCommentCounts.js';
+import { humanize, nFormatter } from '../nFormatter';
 
 describe('humanize', () => {
     test('adds thousands separators', () => {

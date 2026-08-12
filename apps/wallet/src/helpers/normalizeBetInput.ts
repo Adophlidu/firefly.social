@@ -1,7 +1,6 @@
+import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { BigNumber } from 'bignumber.js';
-
-import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
 
 export type BetInputType = 'usd' | 'shares' | 'limitPriceCents';
 

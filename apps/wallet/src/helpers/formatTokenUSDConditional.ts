@@ -1,6 +1,5 @@
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { BigNumber } from 'bignumber.js';
-
-import { removeUSDTrailingZeros } from '#/helpers/removeUSDTrailingZeros.js';
 
 /**
  * Format USD amount with conditional rounding:
@@ -13,5 +12,5 @@ export function formatTokenUSDConditional(amount: BigNumber | string | number): 
 
     const rounded = bn.lt(1) ? bn.decimalPlaces(2, BigNumber.ROUND_FLOOR) : bn.decimalPlaces(2, BigNumber.ROUND_CEIL);
 
-    return `$${removeUSDTrailingZeros(rounded.toFormat(2))}`;
+    return `$${removeTrailingZeros(rounded.toFormat(2), { minFractionDigits: 2 })}`;
 }

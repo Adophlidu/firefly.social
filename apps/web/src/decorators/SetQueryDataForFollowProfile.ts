@@ -147,6 +147,7 @@ export function SetQueryDataForFollowProfile(source: SocialSource) {
                 };
             });
         }
+
         return target;
     };
 }

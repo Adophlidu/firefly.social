@@ -1,6 +1,8 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatUrl } from '@dimensiondev/utils/formatUrl';
+import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { isTopLevelDomain } from '@dimensiondev/utils/isTopLevelDomain';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
@@ -8,8 +10,6 @@ import type { LinkProps } from 'next/link.js';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { formatUrl } from '#/helpers/formatUrl.js';
-import { isSelfReference } from '#/helpers/isLinkMatchingHost.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 
 interface ExternalLinkProps extends Omit<LinkProps, 'href'> {

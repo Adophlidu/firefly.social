@@ -2,13 +2,13 @@
 
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
 
 import { PredictionDescription } from '#/components/Prediction/PredictionDescription.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getPolymarketOpenInterest } from '#/providers/firefly/prediction/getPolymarketOpenInterest.js';
 import type { BetsEventTagForUI } from '#/types/prediction.js';
 

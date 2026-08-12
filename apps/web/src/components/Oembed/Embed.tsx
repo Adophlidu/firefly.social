@@ -1,9 +1,9 @@
+import { isSelfReference } from '@dimensiondev/utils/isLinkMatchingHost';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { PureLink } from '#/components/Posts/PureLink.js';
-import { isSelfReference } from '#/helpers/isLinkMatchingHost.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import type { OpenGraph } from '#/types/og.js';
 

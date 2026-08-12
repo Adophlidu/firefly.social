@@ -3,11 +3,11 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { getReadableTextColor } from '@dimensiondev/utils/getReadableTextColor';
 import { Trans } from '@lingui/react/macro';
 import { type CSSProperties, memo, type ReactNode, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { getReadableTextColor } from '#/helpers/getReadableTextColor.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import type { FifaBracketMatch, FifaBracketTeam } from '#/helpers/prediction/category/bracket/types.js';
 import { formatPercent } from '#/helpers/prediction/category/fifaGroups.js';

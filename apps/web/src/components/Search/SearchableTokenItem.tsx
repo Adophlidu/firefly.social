@@ -2,6 +2,7 @@
 
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { formatTokenAddress, isValidAddress } from '@dimensiondev/web3/utils';
 import type { TokenWithMarket } from '@dimensiondev/workers-token';
 import { Trans } from '@lingui/react/macro';
@@ -11,7 +12,6 @@ import { type HTMLProps, memo } from 'react';
 import { Link } from '#/components/Link.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { getSingleCoin } from '#/providers/firefly/endpoint/getSingleCoin.js';

@@ -1,7 +1,7 @@
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const tailZero = /\.0+$|(\.\d*[1-9])0+$/;

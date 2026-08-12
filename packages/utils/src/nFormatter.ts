@@ -1,18 +1,15 @@
-import { truncateDecimal } from '#/helpers/truncateDecimal.js';
+import { truncateDecimal } from '#/truncateDecimal.js';
 
 /**
  * Returns the specified number as a string with commas added to separate groups of three digits.
- *
- * @param number The number to humanize.
- * @returns The humanized number as a string.
  */
-export const humanize = (number: number): string => {
+export function humanize(number: number): string {
     if (typeof number !== 'number' || isNaN(number)) {
         return '';
     }
 
     return number.toLocaleString();
-};
+}
 
 /**
  * Formats a number by abbreviating it using SI unit prefixes.
@@ -22,7 +19,7 @@ export const humanize = (number: number): string => {
  * @param useFloor If true, uses Math.floor for rounding down; otherwise uses toFixed for rounding. Default is false.
  * @returns The formatted number as a string with the appropriate prefix.
  */
-export const nFormatter = (num: number, digits = 1, useFloor = false, clip = false): string => {
+export function nFormatter(num: number, digits = 1, useFloor = false, clip = false): string {
     if (typeof num !== 'number' || isNaN(num)) {
         return '0';
     }
@@ -55,6 +52,5 @@ export const nFormatter = (num: number, digits = 1, useFloor = false, clip = fal
         return num >= item.value;
     });
 
-    // Format the number with the appropriate SI prefix and number of digits
     return item ? (num < 1000 ? humanize(num) : formatToDigits(num / item.value, digits) + item.symbol) : '0';
-};
+}

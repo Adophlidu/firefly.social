@@ -1,7 +1,6 @@
 import { ExternalSiteDomain } from '@dimensiondev/enums';
+import { matchDomainSuffix } from '@dimensiondev/utils/matchDomainSuffix';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
-
-import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';
 
 function parseSiteType(url: string) {
     return Object.values(ExternalSiteDomain).find((domain) => matchDomainSuffix(url, domain));

@@ -1,5 +1,6 @@
 import { PostType } from '@dimensiondev/enums';
 import { Player } from '@dimensiondev/ui/Player';
+import { isLinkMatchingHost } from '@dimensiondev/utils/isLinkMatchingHost';
 import { memo, useMemo } from 'react';
 
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
@@ -17,7 +18,6 @@ import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { TWITTER_ARTICLE_REGEX } from '#/constants/regexp.js';
 import { useRouter } from '#/esm/navigation.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
-import { isLinkMatchingHost } from '#/helpers/isLinkMatchingHost.js';
 import { parseFarcasterTokenUrl } from '#/helpers/parseFarcasterTokenUrl.js';
 import type { ClassifyPostLinkResult } from '#/providers/firefly/worker/getClassifyPostLinks.js';
 import type { Post } from '#/providers/types/SocialMedia.js';

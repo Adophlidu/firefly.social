@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatUrl } from '#/helpers/formatUrl.js';
+import { formatUrl } from '../formatUrl';
 
 describe('formatUrl', () => {
     test('strips the protocol and trailing slash for bare domains', () => {

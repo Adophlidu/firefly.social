@@ -23,6 +23,7 @@ export function SetQueryDataForActPost(source: Source) {
                 const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[typeof key]>;
                 return async (postId: string, ...args: unknown[]) => {
                     toggleAct(source, postId, true);
+
                     try {
                         const result = await m.call(target.prototype, postId, ...args);
 

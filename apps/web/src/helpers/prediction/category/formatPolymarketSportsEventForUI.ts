@@ -1,8 +1,8 @@
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import dayjs from 'dayjs';
 
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { sanitizePenaltyKicks } from '#/helpers/prediction/penaltyShootout.js';
 import { getPenaltyShootoutLoser, isPenaltyPeriod } from '#/helpers/prediction/sportScoreUtils.js';
 import type {

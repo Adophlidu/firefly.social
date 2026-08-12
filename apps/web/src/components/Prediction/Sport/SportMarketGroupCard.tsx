@@ -2,6 +2,7 @@
 
 import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
@@ -13,7 +14,6 @@ import { SportMarketResultLabel } from '#/components/Prediction/Sport/SportMarke
 import type { SportChartConfig } from '#/components/Prediction/Sport/SportPriceLineChart.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import {
     formatLine,
     getMarketLine,

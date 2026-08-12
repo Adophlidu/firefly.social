@@ -5,6 +5,7 @@ import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -14,7 +15,6 @@ import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { formatPriceCents } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import {

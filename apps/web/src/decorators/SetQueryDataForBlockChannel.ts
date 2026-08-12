@@ -47,6 +47,7 @@ export function SetQueryDataForBlockChannel(source: SocialSource) {
                 return result;
             });
         }
+
         return target;
     };
 }

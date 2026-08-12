@@ -3,6 +3,7 @@
 import { FollowCategory, Source } from '@dimensiondev/enums';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
 import { memo } from 'react';
@@ -13,7 +14,6 @@ import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { FollowButton } from '#/components/Profile/FollowButton.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { Link } from '#/esm/Link.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isBadProfile } from '#/helpers/isBadProfile.js';
 import { isCurrentProfile } from '#/helpers/isCurrentProfile.js';

@@ -1,8 +1,8 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { matchDomainSuffix } from '@dimensiondev/utils/matchDomainSuffix';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
 import { URL_REGEX } from '#/constants/regexp.js';
-import { matchDomainSuffix } from '#/helpers/matchDomainSuffix.js';
 import { SHORTLINK_CODE_PATTERN } from '#/helpers/shortLink.js';
 
 const FIREFLY_DOMAINS = ['firefly.social', 'firefly.land'];

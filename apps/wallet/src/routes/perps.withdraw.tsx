@@ -2,6 +2,7 @@ import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { createPerpsClient } from '@dimensiondev/perps-core';
 import { formatPerpsDecimal } from '@dimensiondev/perps-core/utils';
 import { usePerpsComputedAccountValue } from '@dimensiondev/perps-react';
+import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
 import { Trans } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
@@ -21,7 +22,6 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '#/compone
 import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
-import { normalizeDecimalInput } from '#/helpers/normalizeDecimalInput.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';

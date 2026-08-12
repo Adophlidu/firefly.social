@@ -1,9 +1,9 @@
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { isSameOriginUrl } from '@dimensiondev/utils/isSameOriginUrl';
 import { Trans } from '@lingui/react/macro';
 
 import { closeConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
 import { closeConfirmModal, openConfirmModal } from '#/controllers/openConfirmModal.js';
-import { isSameOriginUrl } from '#/helpers/isSameOriginUrl.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { ConfirmLeavingModalRefType } from '#/modals/ConfirmLeavingModal/refs.js';
 

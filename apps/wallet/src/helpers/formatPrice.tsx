@@ -1,8 +1,6 @@
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { BigNumber } from 'bignumber.js';
 
-import { removeUSDTrailingZeros } from '#/helpers/removeUSDTrailingZeros.js';
-
 export function formatPrice(price: number | string | undefined, digits?: number) {
     if (price === undefined) return;
     price = +price;
@@ -26,11 +24,12 @@ export function formatPrice(price: number | string | undefined, digits?: number)
         );
     }
 
-    return removeUSDTrailingZeros(
+    return removeTrailingZeros(
         price.toLocaleString('en-US', {
             minimumFractionDigits: Math.min(2, digits),
             maximumFractionDigits: digits,
         }),
+        { minFractionDigits: 2 },
     );
 }
 

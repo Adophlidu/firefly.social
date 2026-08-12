@@ -5,13 +5,13 @@ import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 
 import { Image } from '#/components/Image.js';
 import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { getPenaltyScore } from '#/helpers/prediction/penaltyShootout.js';
 import {
     compareScorePair,

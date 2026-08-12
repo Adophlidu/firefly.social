@@ -1,10 +1,10 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 
-import { nFormatter } from '#/helpers/formatCommentCounts.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 

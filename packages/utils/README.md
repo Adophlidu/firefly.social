@@ -55,8 +55,15 @@ import { createPageable } from '@dimensiondev/utils/pageable';
 - [`classNames`](./docs/classNames.md) &mdash; joins CSS class names conditionally.
 - [`hexToRGBA`](./docs/hexToRGBA.md) &mdash; converts a hex colour string to `rgba()`.
 - [`parseJson`](./docs/parseJson.md) &mdash; safely parses a JSON string, returning `undefined` on failure.
-- [`parseUrl`](./docs/parseUrl.md) &mdash; parses a URL string with optional automatic protocol injection.
+- [`parseUrl`](./docs/parseUrl.md) / `fixUrlProtocol` &mdash; parses a URL string with optional automatic protocol injection.
 - [`isTopLevelDomain`](./docs/isTopLevelDomain.md) &mdash; checks whether a URL hostname ends in a known public TLD.
+- [`matchDomainSuffix`](./docs/matchDomainSuffix.md) &mdash; tests whether a URL is on a domain or subdomain.
+- [`formatUrl`](./docs/formatUrl.md) &mdash; strips scheme/`www` and truncates a URL for display.
+- [`formatFileSize`](./docs/formatFileSize.md) &mdash; formats byte counts as human-readable sizes.
+- [`nFormatter` / `humanize`](./docs/nFormatter.md) &mdash; SI-abbreviate or locale-format numbers.
+- [`formatPercentRate`](./docs/formatPercentRate.md) &mdash; formats a rate in [-1, 1] as a percentage string.
+- [`normalizeDecimalInput`](./docs/normalizeDecimalInput.md) &mdash; sanitizes decimal strings for controlled inputs.
+- [`mergeLists`](./docs/mergeLists.md) &mdash; round-robin interleaves multiple arrays.
 - [`isMilliseconds` / `isUnix`](./docs/ts.md) &mdash; detects the format of a numeric timestamp string.
 
 ---

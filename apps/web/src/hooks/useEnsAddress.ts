@@ -1,9 +1,9 @@
 import { EnsNameSource } from '@dimensiondev/enums';
+import { createDeduplicatedFetch } from '@dimensiondev/utils/createDeduplicatedFetch';
 import { skipToken, useQueries, useQuery } from '@tanstack/react-query';
 import type { Address } from 'viem';
 
 import { STALE_TIMES } from '#/constants/query.js';
-import { createDeduplicatedFetch } from '#/helpers/createDeduplicatedFetch.js';
 import { fetchAddressByEnsName } from '#/services/fetchAddressByEnsName.js';
 
 const deduplicated = createDeduplicatedFetch<string | null>();

@@ -1,7 +1,6 @@
+import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { BigNumber } from 'bignumber.js';
-
-import { removeUSDTrailingZeros } from '#/helpers/removeUSDTrailingZeros.js';
 
 /**
  * Format PnL USD amount:
@@ -23,5 +22,5 @@ export function formatPnlUSD(amount: string | number): string {
         groupSeparator: ',',
         decimalSeparator: '.',
     });
-    return `${sign}$${removeUSDTrailingZeros(formatted)}`;
+    return `${sign}$${removeTrailingZeros(formatted, { minFractionDigits: 2 })}`;
 }

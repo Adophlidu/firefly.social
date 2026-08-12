@@ -14,6 +14,7 @@ import {
 import type { PerpsWalletClient } from '@dimensiondev/perps-core';
 import { delay } from '@dimensiondev/utils/delay';
 import { NotImplementedError } from '@dimensiondev/utils/error';
+import { isRunningInIframe } from '@dimensiondev/utils/isRunningInIframe';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
 import { isVersionedTransaction } from '@solana/wallet-adapter-base';
@@ -31,7 +32,6 @@ import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
 import { decodeFreeGasTxType } from '#/helpers/freeGas/decodeFreeGasTxType.js';
 import { tryFreeGasTransaction } from '#/helpers/freeGas/tryFreeGasTransaction.js';
-import { isRunningInIframe } from '#/helpers/isRunningInIframe.js';
 import { publishPerpsFavoriteState } from '#/helpers/perpsFavoriteSync.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
 import { resolveEvmConnector } from '#/helpers/resolveEvmConnector.js';
