@@ -14,7 +14,7 @@ import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpe
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
-interface PredictionOpenOrdersProps {
+export interface PredictionOpenOrdersProps {
     platform: PredictionPlatform;
     markets: BetsMarketDataForUI[];
 }

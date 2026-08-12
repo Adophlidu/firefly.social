@@ -1,15 +1,18 @@
 'use client';
 
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
+import { Trans } from '@lingui/react/macro';
 import { parseAsString, useQueryState } from 'nuqs';
 import { memo, useMemo } from 'react';
 
+import { useSportAccountTab } from '#/components/Prediction/PredictionMarketsAccountTab/SportAccountTabContext.js';
 import {
     SportMarketGroupCard,
     type SportMarketSectionConfig,
 } from '#/components/Prediction/Sport/SportMarketGroupCard.js';
 import type { SportChartConfig } from '#/components/Prediction/Sport/SportPriceLineChart.js';
 import { getSportMarketTabs, type SportMarketResolvedTab } from '#/helpers/prediction/sportMarketTabs.js';
+import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
 import type { BetsEventDataForUI, SportEventData } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
 
@@ -56,6 +59,11 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
     const disabled = !!ended || !!event.closed;
     const isEventEnded = !!sportData.ended || !!event.closed;
 
+    // Account tabs (Positions / Open Orders) are appended to this bar on the sport surface;
+    // the shell provides the account data via context. Null on non-sport surfaces.
+    const accountApi = useSportAccountTab();
+    const hasAccountTabs = !!accountApi?.hasAccountData;
+
     // Derive tabs directly from market data (data-driven via sportsMarketType patterns)
     const tabs = useMemo(
         () => getSportMarketTabs(event.markets, homeTeam, awayTeam),
@@ -65,14 +73,17 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
     // Filter to tabs with non-empty sections
     const visibleTabs = useMemo(() => tabs.filter((tab) => tab.sections.some((s) => s.markets.length > 0)), [tabs]);
 
-    const showTabBar = visibleTabs.length > 1;
+    // Single URL param (`tab`) drives the whole bar: a sport tab key, or `positions`/`orders`.
+    const [tab, setTab] = useQueryState('tab', parseAsString.withOptions({ clearOnDefault: true }));
+    const isAccountTab = tab === MarketsAccountTabType.Positions || tab === MarketsAccountTabType.Orders;
+    // Positions/Open Orders only count when the user actually has account data; otherwise the
+    // value (if any) is ignored and we fall through to the default sport tab.
+    const accountTabActive = isAccountTab && hasAccountTabs;
 
-    // Active tab state
-    const [activeTabKey, setActiveTabKey] = useQueryState(
-        'sport-tab',
-        parseAsString.withOptions({ clearOnDefault: true }),
-    );
-    const activeTab = visibleTabs.find((t) => t.key === activeTabKey) ?? visibleTabs[0];
+    const showTabBar = visibleTabs.length > 1 || hasAccountTabs;
+
+    // Active sport tab: the `tab` value when it matches a sport tab, else the first one.
+    const activeTab = visibleTabs.find((t) => t.key === tab) ?? visibleTabs[0];
 
     // Build sections for active tab
     const sections = useMemo(
@@ -96,50 +107,69 @@ export const SportMarketsSection = memo(function SportMarketsSection({ event, sp
     const [line, setLine] = useQueryState('line', parseAsString.withOptions({ clearOnDefault: true }));
     const activeSectionKey = activeKey && sections.some((section) => section.key === activeKey) ? activeKey : undefined;
 
+    // Combined bar value/onChange. Every selection just writes to the URL (`tab`); telemetry
+    // for the account tabs is fired by the shell's onAccountTabSelect.
+    const combinedValue = accountTabActive && tab ? tab : activeTab.key;
+    const handleTabChange = (key: string) => {
+        if (key === MarketsAccountTabType.Positions || key === MarketsAccountTabType.Orders) {
+            accountApi?.onAccountTabSelect(key as MarketsAccountTabType.Positions | MarketsAccountTabType.Orders);
+        }
+        void setTab(key);
+    };
+
     return (
         <div className="flex flex-col gap-3 p-4">
             {showTabBar ? (
-                <Tabs
-                    value={activeTab.key}
-                    onChange={setActiveTabKey}
-                    className="border-b border-b-line"
-                    variant="main"
-                >
+                <Tabs value={combinedValue} onChange={handleTabChange} variant="main">
                     {visibleTabs.map((tab) => (
                         <Tab key={tab.key} value={tab.key}>
                             {tab.title}
                         </Tab>
                     ))}
+                    {hasAccountTabs ? (
+                        <>
+                            <Tab value={MarketsAccountTabType.Positions}>
+                                <Trans>Positions</Trans>
+                            </Tab>
+                            <Tab value={MarketsAccountTabType.Orders}>
+                                <Trans>Open Orders</Trans>
+                            </Tab>
+                        </>
+                    ) : null}
                 </Tabs>
             ) : null}
-            {sections.map((section) => (
-                <SportMarketGroupCard
-                    key={section.key}
-                    section={section}
-                    homeTeam={homeTeam}
-                    awayTeam={awayTeam}
-                    showDraw={isDraw}
-                    platform={event.platform}
-                    disabled={disabled}
-                    active={section.key === activeSectionKey}
-                    onActivate={() => {
-                        if (activeSectionKey === section.key) {
-                            void setActiveKey(null);
-                            void setLine(null);
-                        } else {
-                            void setActiveKey(section.key);
-                            void setLine(null);
-                        }
-                    }}
-                    lineKey={section.key === activeSectionKey ? line : undefined}
-                    onLineChange={setLine}
-                    config={chartConfig}
-                    eventSlug={event.slug}
-                    scores={scores}
-                    winResult={winResult}
-                    penaltyShootout={penaltyShootout}
-                />
-            ))}
+            {accountTabActive && accountApi
+                ? tab === MarketsAccountTabType.Positions
+                    ? accountApi.positionsNode
+                    : accountApi.ordersNode
+                : sections.map((section) => (
+                      <SportMarketGroupCard
+                          key={section.key}
+                          section={section}
+                          homeTeam={homeTeam}
+                          awayTeam={awayTeam}
+                          showDraw={isDraw}
+                          platform={event.platform}
+                          disabled={disabled}
+                          active={section.key === activeSectionKey}
+                          onActivate={() => {
+                              if (activeSectionKey === section.key) {
+                                  void setActiveKey(null);
+                                  void setLine(null);
+                              } else {
+                                  void setActiveKey(section.key);
+                                  void setLine(null);
+                              }
+                          }}
+                          lineKey={section.key === activeSectionKey ? line : undefined}
+                          onLineChange={setLine}
+                          config={chartConfig}
+                          eventSlug={event.slug}
+                          scores={scores}
+                          winResult={winResult}
+                          penaltyShootout={penaltyShootout}
+                      />
+                  ))}
         </div>
     );
 });

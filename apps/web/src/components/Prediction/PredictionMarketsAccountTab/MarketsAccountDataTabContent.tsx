@@ -11,7 +11,9 @@ import { dynamic } from '#/esm/dynamic.js';
 import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 
-const MarketsCurrentPositions = dynamic(
+// Exported so the sport shell can reuse the same ssr:false instances when it owns the
+// combined tab bar (Positions / Open Orders are rendered inside SportMarketsSection).
+export const MarketsCurrentPositions = dynamic(
     () =>
         import('#/components/Prediction/PredictionMarketsAccountTab/MarketsCurrentPositions.js').then(
             (m) => m.MarketsCurrentPositions,
@@ -21,7 +23,7 @@ const MarketsCurrentPositions = dynamic(
         loading: () => <Loading minHeight={274} />,
     },
 );
-const PredictionOpenOrders = dynamic(
+export const PredictionOpenOrders = dynamic(
     () =>
         import('#/components/Prediction/PredictionMarketsAccountTab/PredictionOpenOrders.js').then(
             (m) => m.PredictionOpenOrders,

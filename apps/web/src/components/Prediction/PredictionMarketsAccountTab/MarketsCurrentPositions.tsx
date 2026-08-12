@@ -23,7 +23,7 @@ import { useLocale } from '#/hooks/useLocale.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
 
-interface Props {
+export interface Props {
     markets: BetsMarketDataForUI[];
     platform: PredictionPlatform;
     wallets: Array<{
