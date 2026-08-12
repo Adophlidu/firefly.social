@@ -1,12 +1,12 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { mergeLists } from '@dimensiondev/utils/mergeLists';
 import { compact } from '@dimensiondev/workers-shared/helpers/compact.js';
 import { fetchFireflyRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyRpc.js';
 import { resolveSocialSourceInUrl } from '@dimensiondev/workers-shared/helpers/resolveSource.js';
 import type { FireflyChannel } from '@dimensiondev/workers-shared/types/firefly.js';
 import type { Context } from 'hono';
 
-import { mergeLists } from '@dimensiondev/utils/mergeLists';
 import type { SuggestedChannel } from '#/suggested-channels/types.js';
 
 const suggestedLensGroups = [
