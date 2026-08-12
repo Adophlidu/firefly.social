@@ -18,12 +18,16 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
+
+            - name: Install pnpm
+              uses: pnpm/action-setup@v4
 
             - name: Set up Node.js
-              uses: actions/setup-node@v2
+              uses: actions/setup-node@v4
               with:
                   node-version-file: '.node-version'
+                  cache: 'pnpm'
 
             - name: Authenticate NPM
               uses: DimensionDev/github-token-action@latest
@@ -43,4 +47,4 @@ jobs:
                       eslint-${{ runner.os }}-
 
             - name: Run ESLint
-              run: NODE_OPTIONS=--max_old_space_size=8192 npx eslint . --quiet --cache --cache-location .eslintcache
+              run: NODE_OPTIONS=--max_old_space_size=8192 npx eslint . --quiet --cache --cache-location .eslintcache --cache-strategy content
