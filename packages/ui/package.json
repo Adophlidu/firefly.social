@@ -21,8 +21,8 @@
     ],
     "scripts": {
         "build": "pnpm dlx --package typescript@7 tsc --build --pretty",
-        "lint": "eslint .",
-        "lint:fix": "eslint --fix .",
+        "lint": "eslint --cache --cache-location .eslintcache .",
+        "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",
         "test": "vitest",
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
         "clean": "rm -rf dist"
