@@ -1,14 +1,16 @@
 'use client';
 
 import { IS_PRODUCTION } from '@dimensiondev/constants';
-import { ExceptionId } from '@dimensiondev/exception-tracker';
+import { ExceptionId, isChunkLoadError } from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
 
 import { ErrorHandler } from '#/components/ErrorHandler.js';
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
+    const isChunk = isChunkLoadError(error);
+
     useReportErrorOnce(error, {
-        exceptionId: ExceptionId.UI_CRASH,
+        exceptionId: isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH,
         tags: { handler: '/following/prediction/error.tsx' },
     });
 

@@ -44,7 +44,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
     const isChunk = isChunkLoadError(error);
 
     useReportErrorOnce(error, {
-        exceptionId: ExceptionId.UI_CRASH,
+        exceptionId: isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH,
         tags: {
             handler: 'global-error.tsx',
             digest: error?.digest ?? 'none',

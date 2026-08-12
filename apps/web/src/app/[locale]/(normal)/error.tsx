@@ -12,7 +12,7 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
     const isChunk = isChunkLoadError(error);
 
     useReportErrorOnce(error, {
-        exceptionId: ExceptionId.UI_CRASH,
+        exceptionId: isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH,
         tags: { handler: 'error.tsx', pathname: pathname ?? '' },
     });
 
