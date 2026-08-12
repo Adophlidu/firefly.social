@@ -20,7 +20,6 @@ interface EventsListProps {
 
 export function EventsList({ initialActivityListPage }: EventsListProps) {
     const agent = useAgent();
-    const isFireflyApp = agent === Agent.FireflyApp;
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['activity-list'],
         queryFn: async ({ pageParam }) => {
@@ -40,7 +39,7 @@ export function EventsList({ initialActivityListPage }: EventsListProps) {
     });
     return (
         <div className="flex w-full flex-col">
-            {isFireflyApp ? (
+            {agent === Agent.FireflyApp ? (
                 <ActivityMobileNavigationBar>
                     <Trans>Exclusive Events</Trans>
                 </ActivityMobileNavigationBar>

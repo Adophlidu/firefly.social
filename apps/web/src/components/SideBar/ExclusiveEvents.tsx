@@ -3,7 +3,7 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
-import { memo, type MutableRefObject, useCallback, useEffect, useRef } from 'react';
+import { memo, type MutableRefObject, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useHover } from 'usehooks-ts';
 
 import { Link } from '#/components/Link.js';
@@ -49,7 +49,7 @@ function ActivityIconVideo({ loop, registerPlay }: ActivityIconVideoProps) {
         playActiveVideo();
     }, [playActiveVideo, loop]);
 
-    const sharedProps = {
+    const sharedProps = useMemo(() => ({
         autoPlay: true,
         muted: true,
         loop,
@@ -58,7 +58,7 @@ function ActivityIconVideo({ loop, registerPlay }: ActivityIconVideoProps) {
         height: 20,
         disablePictureInPicture: true,
         disableRemotePlayback: true,
-    } as const;
+    }), [loop]);
 
     return (
         <>
