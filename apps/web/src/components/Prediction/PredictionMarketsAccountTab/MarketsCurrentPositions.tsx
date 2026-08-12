@@ -32,6 +32,7 @@ export interface Props {
     }>;
     eventId: string;
 }
+
 interface PositionItemProps {
     position: PredictionPositionDataForUI;
     platform: PredictionPlatform;

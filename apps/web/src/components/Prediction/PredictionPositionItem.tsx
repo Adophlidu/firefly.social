@@ -3,7 +3,7 @@
 import WonIcon from '@dimensiondev/assets/polymarket-claim.svg';
 import LostIcon from '@dimensiondev/assets/polymarket-lost.svg';
 import { PredictionPlatform } from '@dimensiondev/enums';
-import { useLongPress } from '@dimensiondev/hooks';
+import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';

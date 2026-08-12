@@ -94,12 +94,7 @@ export function WalletItem({ connection, noAction = false }: WalletItemProps) {
                               ? formatAddressSolana(connection.address, 8)
                               : connection.address}
                     </span>
-                    <CopyTextButton
-                        text={connection.address}
-                        className="text-second"
-                        copyTooltip={<Trans>Copy</Trans>}
-                        copiedTooltip={<Trans>Copied</Trans>}
-                    />
+                    <CopyTextButton text={connection.address} className="text-second" />
                 </div>
             </div>
             {noAction ? null : (

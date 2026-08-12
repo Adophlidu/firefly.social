@@ -2,7 +2,7 @@
 
 import ArrowLeftIcon from '@dimensiondev/assets/arrow-left.svg';
 import ArrowRightIcon from '@dimensiondev/assets/arrow-right.svg';
-import { useThrottledCallback } from '@dimensiondev/hooks';
+import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { memo, type PropsWithChildren, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';

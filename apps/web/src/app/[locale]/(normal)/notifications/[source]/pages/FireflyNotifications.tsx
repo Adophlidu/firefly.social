@@ -2,7 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SOCIAL_NOTIFICATION_TYPES, UNIFIED_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { NotificationType, ScrollListKey, Source } from '@dimensiondev/enums';
-import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { memo, useEffect, useMemo } from 'react';

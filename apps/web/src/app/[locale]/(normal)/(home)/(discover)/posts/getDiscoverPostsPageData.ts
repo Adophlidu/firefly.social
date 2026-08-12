@@ -1,6 +1,6 @@
 import { SOCIAL_DISCOVER_SOURCE } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
-import { getMultiInfiniteQueryPageableFetchOptions } from '@dimensiondev/hooks/getMultiInfiniteQueryPageableFetchOptions';
+import { getMultiInfiniteQueryPageableFetchOptions } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';

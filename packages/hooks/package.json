@@ -6,19 +6,11 @@
     "version": "0.1.41",
     "description": "Shared React hooks for Firefly projects",
     "type": "module",
-    "main": "./dist/index.js",
-    "module": "./dist/index.js",
-    "types": "./dist/index.d.ts",
     "exports": {
-        ".": {
-            "types": "./dist/index.d.ts",
-            "import": "./dist/index.js",
-            "require": "./dist/index.cjs"
-        },
-        "./getMultiInfiniteQueryPageableFetchOptions": {
-            "types": "./dist/getMultiInfiniteQueryPageableFetchOptions.d.ts",
-            "import": "./dist/getMultiInfiniteQueryPageableFetchOptions.js",
-            "require": "./dist/getMultiInfiniteQueryPageableFetchOptions.cjs"
+        "./*": {
+            "types": "./dist/*.d.ts",
+            "import": "./dist/*.js",
+            "require": "./dist/*.cjs"
         }
     },
     "files": [

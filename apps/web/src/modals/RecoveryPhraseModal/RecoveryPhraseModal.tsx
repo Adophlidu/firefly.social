@@ -84,7 +84,6 @@ export function RecoveryPhraseModal({ ref }: Props) {
                     enableClose
                     onClose={handleClose}
                     className="!p-0"
-                    closeTooltip={<Trans>Close</Trans>}
                 />
 
                 {!showPhrase ? (

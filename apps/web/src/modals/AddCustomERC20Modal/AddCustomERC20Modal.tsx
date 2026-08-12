@@ -200,7 +200,6 @@ export function AddCustomERC20Modal({ ref }: Props) {
             className="z-50 w-[calc(100%-40px)] md:w-[450px]"
             title={<Trans>Add Token</Trans>}
             enableClose
-            closeTooltip={<Trans>Close</Trans>}
         >
             {props ? (
                 <AddCustomERC20ModalContent

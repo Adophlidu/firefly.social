@@ -11,7 +11,7 @@ import LensSquareIcon from '@dimensiondev/assets/lens-square.svg';
 import XFillIcon from '@dimensiondev/assets/x-fill.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
-import { useSizeStyle } from '@dimensiondev/hooks';
+import { useSizeStyle } from '@dimensiondev/hooks/useSizeStyle';
 import { memo } from 'react';
 
 import { XIcon } from '#/components/XIcon.js';

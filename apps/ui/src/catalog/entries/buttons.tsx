@@ -147,7 +147,7 @@ export const buttonsCategory: CatalogCategory = {
                     ),
                     usage: `import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 
-<CopyTextButton text="0x1234...abcd" copyTooltip="Copy" copiedTooltip="Copied" />`,
+<CopyTextButton text="0x1234...abcd" />`,
                 },
             ],
         },
@@ -165,7 +165,7 @@ export const buttonsCategory: CatalogCategory = {
                     ),
                     usage: `import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 
-<RemoveButton tooltip="Remove" onClick={onRemove} />`,
+<RemoveButton onClick={onRemove} />`,
                 },
             ],
         },

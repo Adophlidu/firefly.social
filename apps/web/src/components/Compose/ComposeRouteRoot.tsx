@@ -77,8 +77,6 @@ export function ComposeRouteRoot() {
                     enableBack={enableBack}
                     onBack={() => history.replace('/')}
                     onClose={onClose}
-                    closeTooltip={<Trans>Close</Trans>}
-                    backTooltip={<Trans>Back</Trans>}
                 />
             </div>
             <Outlet />

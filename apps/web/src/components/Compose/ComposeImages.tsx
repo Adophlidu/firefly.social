@@ -95,7 +95,6 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                     {!readonly ? (
                         <RemoveButton
                             className="absolute right-1 top-1 z-10"
-                            tooltip={<Trans>Remove</Trans>}
                             onClick={() => handleRemoveImage(target)}
                         />
                     ) : null}
@@ -134,7 +133,6 @@ export const ComposeImages = memo(function ComposeImages({ images, readonly = fa
                         {!readonly ? (
                             <RemoveButton
                                 className="absolute right-1 top-1 z-10"
-                                tooltip={<Trans>Remove</Trans>}
                                 onClick={() => handleRemoveImage(image)}
                             />
                         ) : null}

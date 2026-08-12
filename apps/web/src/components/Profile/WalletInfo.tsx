@@ -133,11 +133,7 @@ export function WalletInfo({ profile }: WalletInfoProps) {
                             <div className="flex min-w-0 items-center gap-1 text-sm leading-[14px] text-secondary max-md:text-xs">
                                 <span className="truncate">{profile.address}</span>
                                 <NoSSR>
-                                    <CopyTextButton
-                                        text={profile.address}
-                                        copyTooltip={<Trans>Copy</Trans>}
-                                        copiedTooltip={<Trans>Copied</Trans>}
-                                    />
+                                    <CopyTextButton text={profile.address} />
                                     {addressLink ? (
                                         <Link target="_blank" href={addressLink}>
                                             <LinkIcon width={14} height={14} />

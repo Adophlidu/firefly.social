@@ -1,7 +1,8 @@
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-    entry: ['src/index.ts', 'src/getMultiInfiniteQueryPageableFetchOptions.ts'],
+    entry: ['src/*.ts', '!src/index.ts'],
+    format: ['esm', 'cjs'],
     fixedExtension: false,
     dts: true,
     clean: true,

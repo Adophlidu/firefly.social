@@ -27,11 +27,10 @@ export const ModalTitleDemo = memo(function ModalTitleDemo({ variant }: { varian
                                 title="Confirm action"
                                 enableClose={false}
                                 enableBack
-                                backTooltip="Back"
                                 onBack={() => setOpen(false)}
                             />
                         ) : (
-                            <ModalTitle title="Confirm action" closeTooltip="Close" onClose={() => setOpen(false)} />
+                            <ModalTitle title="Confirm action" onClose={() => setOpen(false)} />
                         )}
                     </DialogPanel>
                 </div>

@@ -89,11 +89,7 @@ export const TokenCard = memo<AddressCardProps>(function TokenCard({ address, ..
                         <span className="max-w-28 truncate font-inter text-sm font-bold text-third">
                             {formatAddress(address, 4)}
                         </span>
-                        <CopyTextButton
-                            text={address}
-                            copyTooltip={<Trans>Copy</Trans>}
-                            copiedTooltip={<Trans>Copied</Trans>}
-                        />
+                        <CopyTextButton text={address} />
                     </div>
                     {attributes?.address && tradeInfo.tradable && detected?.type === 'eth' ? (
                         <SwapButton

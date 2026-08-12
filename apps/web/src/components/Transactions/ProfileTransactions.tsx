@@ -1,7 +1,7 @@
 'use client';
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { getAddressType } from '@dimensiondev/web3/utils';
 import { useMemo } from 'react';

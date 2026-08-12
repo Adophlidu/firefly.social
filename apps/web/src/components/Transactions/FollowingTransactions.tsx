@@ -1,7 +1,7 @@
 'use client';
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
 
 import { ListInPage } from '#/components/ListInPage.js';

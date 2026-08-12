@@ -48,6 +48,7 @@ function scrubData(data: Record<string, unknown>): Record<string, unknown> {
         const key = truncateValue(k, 100);
         out[key] = SENSITIVE_DATA_KEY.test(k) ? '[REDACTED]' : truncateValue(v, 500);
     }
+
     return out;
 }
 
@@ -63,6 +64,7 @@ export function configureBreadcrumbs(options?: BreadcrumbConfig): void {
     }
     if (options?.max !== undefined && Number.isFinite(options.max) && options.max > 0) {
         maxBreadcrumbs = Math.floor(options.max);
+
         while (buffer.length > maxBreadcrumbs) buffer.shift();
     }
 }
@@ -80,6 +82,7 @@ export function addBreadcrumb(crumb: Omit<Breadcrumb, 'timestamp'> & { timestamp
     if (crumb.data) entry.data = scrubData(crumb.data);
 
     buffer.push(entry);
+
     while (buffer.length > maxBreadcrumbs) buffer.shift();
 }
 
@@ -95,9 +98,11 @@ export function getBreadcrumbs(): Breadcrumb[] {
 export function getBreadcrumbsForReport(maxBytes = REPORT_BUDGET_BYTES): Breadcrumb[] {
     const all = buffer.slice();
     if (JSON.stringify(all).length <= maxBytes) return all;
+
     while (all.length > 0 && JSON.stringify(all).length > maxBytes) {
         all.shift();
     }
+
     return all;
 }
 

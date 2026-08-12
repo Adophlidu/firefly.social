@@ -57,7 +57,6 @@ export function SignupModal({ ref }: Props) {
                     onClose={onClose}
                     buttonDisabled={loading}
                     title={<Trans>Create {resolveSourceName(props.source)} Profile</Trans>}
-                    closeTooltip={<Trans>Close</Trans>}
                 />
                 <div className="min-h-0 w-full flex-1 overflow-hidden">
                     <SignupModalContent source={props.source} onClose={onClose} onLoadingChange={setLoading} />

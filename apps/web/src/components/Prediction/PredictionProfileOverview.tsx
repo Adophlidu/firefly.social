@@ -222,8 +222,6 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                             className="ml-2 text-second"
                             size={14}
                             text={address}
-                            copyTooltip={<Trans>Copy</Trans>}
-                            copiedTooltip={<Trans>Copied</Trans>}
                             data-prevent-progress
                             onClick={(e) => {
                                 e.preventDefault();

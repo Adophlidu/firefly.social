@@ -2,7 +2,6 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { AttachmentType, type SocialSource } from '@dimensiondev/enums';
 import { RemoveButton } from '@dimensiondev/ui/RemoveButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Trans } from '@lingui/react/macro';
 import { last } from 'lodash-es';
 
 import { ComposeImages } from '#/components/Compose/ComposeImages.js';
@@ -79,11 +78,7 @@ export function ComposeContent(props: ComposeContentProps) {
                         alt={lastImageInUrl}
                         overSize
                     />
-                    <RemoveButton
-                        className="absolute right-1 top-1 z-10"
-                        tooltip={<Trans>Remove</Trans>}
-                        onClick={() => removeUrl(lastImageInUrl)}
-                    />
+                    <RemoveButton className="absolute right-1 top-1 z-10" onClick={() => removeUrl(lastImageInUrl)} />
                 </div>
             ) : null}
 

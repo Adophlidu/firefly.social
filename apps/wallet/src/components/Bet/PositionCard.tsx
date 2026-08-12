@@ -1,5 +1,5 @@
 import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
-import { useLongPress } from '@dimensiondev/hooks';
+import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { parseJson } from '@dimensiondev/utils/parseJson';

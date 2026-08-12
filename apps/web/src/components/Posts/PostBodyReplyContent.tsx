@@ -1,6 +1,6 @@
 'use client';
 
-import { useDetectOverflow } from '@dimensiondev/hooks';
+import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatUrl } from '@dimensiondev/utils/formatUrl';

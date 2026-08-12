@@ -26,6 +26,7 @@ function isInvalidTraceId(traceId: string | undefined): boolean {
 export function resolveTraceContextSync(): TraceContext {
     const cb = getExceptionTrackerConfig()?.getTraceContext;
     if (typeof cb !== 'function') return {};
+
     try {
         const ctx = cb();
         if (!ctx) return {};

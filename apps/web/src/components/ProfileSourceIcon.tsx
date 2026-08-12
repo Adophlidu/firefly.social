@@ -9,7 +9,7 @@ import GoogleSmallIcon from '@dimensiondev/assets/google-small.svg';
 import FireflyIcon from '@dimensiondev/assets/logo.svg';
 import TelegramIcon from '@dimensiondev/assets/telegram.svg';
 import { type ProfileSource, Source } from '@dimensiondev/enums';
-import { useSizeStyle } from '@dimensiondev/hooks';
+import { useSizeStyle } from '@dimensiondev/hooks/useSizeStyle';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { SVGProps } from 'react';
 

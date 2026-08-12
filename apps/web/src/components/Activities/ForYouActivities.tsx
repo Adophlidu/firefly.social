@@ -1,7 +1,7 @@
 'use client';
 
 import { ScrollListKey, Source } from '@dimensiondev/enums';
-import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 
 import { getForYouActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';

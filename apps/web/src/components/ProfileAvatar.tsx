@@ -1,4 +1,4 @@
-import { useSizeStyle } from '@dimensiondev/hooks';
+import { useSizeStyle } from '@dimensiondev/hooks/useSizeStyle';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';

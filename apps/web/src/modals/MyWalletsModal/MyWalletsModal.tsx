@@ -29,7 +29,6 @@ export function MyWalletsModal({ ref }: Props) {
             title={<Trans>My Wallets</Trans>}
             className="max-md:h-svh"
             enableClose
-            closeTooltip={<Trans>Close</Trans>}
         >
             <div className="relative flex max-h-[70vh] w-full flex-col bg-lightBottom text-medium text-lightMain transition-all dark:bg-darkBottom max-md:size-full max-md:max-h-full max-md:max-w-full">
                 <div className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto">

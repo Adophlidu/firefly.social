@@ -62,7 +62,6 @@ export function PostRestrictionModal({ ref }: Props) {
             size="xs"
             title={<Trans>Post Restriction</Trans>}
             enableClose
-            closeTooltip={<Trans>Close</Trans>}
             onClose={() => dispatch?.close(undefined)}
             panelClassName="px-4 pb-4 pt-0"
         >

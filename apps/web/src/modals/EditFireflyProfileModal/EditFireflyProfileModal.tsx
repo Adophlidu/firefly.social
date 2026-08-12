@@ -46,7 +46,6 @@ export function EditFireflyProfileModal({ ref }: Props) {
             onClose={() => dispatch?.close()}
             title={<Trans>Edit Profile</Trans>}
             enableClose
-            closeTooltip={<Trans>Close</Trans>}
             className="w-screen md:w-[455px]"
             dialogPanelClassName="flex-col"
             panelClassName="flex flex-col overflow-auto !px-4 !pb-4 pt-0 md:max-h-[800px]"

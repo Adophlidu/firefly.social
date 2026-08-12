@@ -203,11 +203,7 @@ export const VerifiedAddressModalContent = forwardRef<HTMLDivElement, VerifiedAd
                 ref={ref}
                 className="relative flex w-screen grow flex-col overflow-auto bg-primaryBottom shadow-popover transition-all md:h-auto md:max-h-[800px] md:w-[455px] md:rounded-xl lg:grow-0"
             >
-                <ModalTitle
-                    title={<Trans>Verified addresses</Trans>}
-                    onClose={onClose}
-                    closeTooltip={<Trans>Close</Trans>}
-                />
+                <ModalTitle title={<Trans>Verified addresses</Trans>} onClose={onClose} />
                 <div className="flex flex-col gap-6 px-6 pb-6 pt-0">
                     {isLoading ? (
                         <div className="flex items-center justify-center py-8">

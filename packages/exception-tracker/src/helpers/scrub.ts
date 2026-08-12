@@ -18,6 +18,7 @@ function coerceToString(value: unknown): string {
             return 'function';
         case 'object':
             if (value === null) return '';
+
             try {
                 return JSON.stringify(value) ?? '[object]';
             } catch {
@@ -57,5 +58,6 @@ export function scrubHeaders(headers: Record<string, string> | Headers | undefin
     for (const [k, v] of entries) {
         out[k] = SENSITIVE_HEADERS.has(k.toLowerCase()) ? '[REDACTED]' : v;
     }
+
     return out;
 }

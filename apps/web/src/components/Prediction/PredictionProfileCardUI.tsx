@@ -74,8 +74,6 @@ export const PredictionProfileCardUI = memo<PredictionProfileCardUIProps>(functi
                             className="ml-2 text-second"
                             size={14}
                             text={profile.proxy}
-                            copyTooltip={<Trans>Copy</Trans>}
-                            copiedTooltip={<Trans>Copied</Trans>}
                             data-prevent-progress
                             onClick={(e) => {
                                 e.preventDefault();

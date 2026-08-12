@@ -1,5 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { useThrottledCallback } from '@dimensiondev/hooks';
+import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { type CSSProperties, type HTMLProps, memo, useMemo, useState } from 'react';

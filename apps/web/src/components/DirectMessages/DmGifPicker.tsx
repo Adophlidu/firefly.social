@@ -90,7 +90,6 @@ export const DmGifPicker = memo(function DmGifPicker({ open, onClose, onSelect }
                 className="h-[min(680px,calc(100vh-32px))]"
                 title={<Trans>GIFs</Trans>}
                 enableClose
-                closeTooltip={<Trans>Close</Trans>}
                 disableDialogClose={false}
                 panelClassName="flex min-h-0 flex-1 flex-col overflow-hidden !p-0 !pt-0"
                 onClose={onClose}
@@ -108,7 +107,7 @@ export const DmGifPicker = memo(function DmGifPicker({ open, onClose, onSelect }
             onClose={onClose}
         >
             <div className="flex h-[min(680px,75dvh)] min-h-0 flex-col overflow-hidden">
-                <ModalTitle title={<Trans>GIFs</Trans>} onClose={onClose} closeTooltip={<Trans>Close</Trans>} />
+                <ModalTitle title={<Trans>GIFs</Trans>} onClose={onClose} />
                 {content}
             </div>
         </Popover>

@@ -61,8 +61,6 @@ export function RootView() {
                 size="md"
                 enableClose={!isListView}
                 enableBack={isListView}
-                closeTooltip={<Trans>Close</Trans>}
-                backTooltip={<Trans>Back</Trans>}
                 open={open}
                 onBack={onBack}
                 onClose={onClose}

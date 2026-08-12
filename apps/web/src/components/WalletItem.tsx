@@ -87,11 +87,7 @@ export const WalletItem = memo<WalletItemProps>(function WalletItem({
                     <Link href={profileLink} className="truncate">
                         {formatAddress(address, 10, 0)}
                     </Link>
-                    <CopyTextButton
-                        text={address}
-                        copyTooltip={<Trans>Copy</Trans>}
-                        copiedTooltip={<Trans>Copied</Trans>}
-                    />
+                    <CopyTextButton text={address} />
                 </div>
             </div>
             {isValidAddress ? (

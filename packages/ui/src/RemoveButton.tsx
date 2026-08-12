@@ -3,20 +3,21 @@
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
-import type { ReactNode } from 'react';
+import { Trans, useLingui } from '@lingui/react/macro';
 
-export interface RemoveButtonProps extends Omit<IconButtonProps, 'tooltip' | 'children'> {
-    tooltip?: ReactNode;
+export interface RemoveButtonProps extends Omit<IconButtonProps, 'tooltip' | 'children' | 'aria-label'> {
     size?: number;
 }
 
-export function RemoveButton({ tooltip, size = 24, className, ...props }: RemoveButtonProps) {
+export function RemoveButton({ size = 24, className, ...props }: RemoveButtonProps) {
+    const { t } = useLingui();
+
     return (
         <IconButton
             {...props}
             size={size}
-            tooltip={tooltip}
-            aria-label="Remove"
+            tooltip={<Trans>Remove</Trans>}
+            aria-label={t`Remove`}
             className={classNames(
                 'inline-flex items-center justify-center !rounded-full bg-gray-500 hover:!bg-gray-500 md:group-hover:inline-flex',
                 className,

@@ -61,6 +61,9 @@ msgstr "Made with AI"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
 
+msgid "Copied"
+msgstr "Copied"
+
 msgid "These posts are protected"
 msgstr "These posts are protected"
 
@@ -151,11 +154,17 @@ msgstr "User Name should be at least {extra} characters"
 msgid "Try searching for something else."
 msgstr "Try searching for something else."
 
+msgid "Copy"
+msgstr "Copy"
+
 msgid "Added"
 msgstr "Added"
 
 msgid "Upcoming"
 msgstr "Upcoming"
+
+msgid "Back"
+msgstr "Back"
 
 msgid "Everyone can reply"
 msgstr "Everyone can reply"
@@ -279,6 +288,9 @@ msgstr "Following"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
+
+msgid "Close"
+msgstr "Close"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"

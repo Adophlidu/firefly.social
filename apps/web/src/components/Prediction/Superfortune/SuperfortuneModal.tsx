@@ -154,14 +154,7 @@ export const SuperfortuneModal = memo(function SuperfortuneModal({ onClose, ...r
 
     if (isMedium) {
         return (
-            <Modal
-                open={rest.open}
-                onClose={onClose}
-                title={<Trans>Sign Decoded</Trans>}
-                enableClose
-                closeTooltip={<Trans>Close</Trans>}
-                size="xs"
-            >
+            <Modal open={rest.open} onClose={onClose} title={<Trans>Sign Decoded</Trans>} enableClose size="xs">
                 <SuperfortuneBody {...rest} />
             </Modal>
         );
@@ -169,12 +162,7 @@ export const SuperfortuneModal = memo(function SuperfortuneModal({ onClose, ...r
 
     return (
         <Popover open={rest.open} onClose={onClose} enableOverflow={false} dialogPanelClassName="!p-0">
-            <ModalTitle
-                title={<Trans>Sign Decoded</Trans>}
-                enableClose
-                onClose={onClose}
-                closeTooltip={<Trans>Close</Trans>}
-            />
+            <ModalTitle title={<Trans>Sign Decoded</Trans>} enableClose onClose={onClose} />
             <div className="px-6 pb-6">
                 <SuperfortuneBody {...rest} compact />
             </div>

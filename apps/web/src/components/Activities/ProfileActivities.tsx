@@ -2,7 +2,7 @@
 
 import { VITALIK_ADDRESS } from '@dimensiondev/constants/static';
 import { ActivitiesPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
-import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
 import { getProfileActivities } from '#/components/Activities/getActivities.js';

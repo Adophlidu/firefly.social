@@ -3,28 +3,19 @@
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import CopyIcon from '@dimensiondev/assets/copy.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { Trans } from '@lingui/react/macro';
 import type { TippyProps } from '@tippyjs/react';
-import { type HTMLProps, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type HTMLProps, useEffect, useRef, useState } from 'react';
 
 export interface CopyTextButtonProps extends HTMLProps<HTMLButtonElement> {
     text: string;
     tooltipProps?: Partial<TippyProps>;
     size?: number;
-    copyTooltip?: ReactNode;
-    copiedTooltip?: ReactNode;
     /** Called with the copied text right after it's written to the clipboard. */
     onCopied?: (text: string) => void;
 }
 
-export function CopyTextButton({
-    text,
-    tooltipProps,
-    size = 14,
-    copyTooltip,
-    copiedTooltip,
-    onCopied,
-    ...rest
-}: CopyTextButtonProps) {
+export function CopyTextButton({ text, tooltipProps, size = 14, onCopied, ...rest }: CopyTextButtonProps) {
     const [copied, setCopied] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -32,7 +23,7 @@ export function CopyTextButton({
 
     return (
         <Tooltip
-            content={copied ? copiedTooltip : copyTooltip}
+            content={copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
             placement="top"
             hideOnClick={false}
             interactive

@@ -1,4 +1,4 @@
-import { useDetectOverflow } from '@dimensiondev/hooks';
+import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { TooltipContent } from '@radix-ui/react-tooltip';
 import { cloneElement, memo, type ReactElement, type ReactNode } from 'react';
 

@@ -21,8 +21,6 @@ export interface ModalProps {
     enableClose?: boolean;
     enableBack?: boolean;
     enableBackdrop?: boolean;
-    closeTooltip?: ReactNode;
-    backTooltip?: ReactNode;
     /**
      * Close the `onClose` of the dialog.
      * The `onClose` of Dialog will respond to all click events outside the `Dialog.Panel`.
@@ -47,8 +45,6 @@ export const Modal = memo(function Modal({
     enableClose = false,
     enableBack = false,
     enableBackdrop = true,
-    closeTooltip,
-    backTooltip,
     disableDialogClose = true,
     disableBackdropClose = false,
     dialogClassName,
@@ -140,8 +136,6 @@ export const Modal = memo(function Modal({
                                         onClose={onClose}
                                         onBack={onBack}
                                         className={titleClassName}
-                                        closeTooltip={closeTooltip}
-                                        backTooltip={backTooltip}
                                     />
                                     <ModalBody className={panelClassName}>{children}</ModalBody>
                                 </div>

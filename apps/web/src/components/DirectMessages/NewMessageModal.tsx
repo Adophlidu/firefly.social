@@ -256,7 +256,6 @@ export const NewMessageModal = memo(function NewMessageModal({
                 open={open}
                 size="md"
                 enableClose
-                closeTooltip={<Trans>Close</Trans>}
                 disableDialogClose={false}
                 title={<Trans>New message</Trans>}
                 className="max-h-[calc(100dvh-32px)] overflow-hidden"
@@ -276,7 +275,7 @@ export const NewMessageModal = memo(function NewMessageModal({
             onClose={onClose}
         >
             <div className="flex max-h-[75dvh] min-h-0 flex-col overflow-hidden">
-                <ModalTitle title={<Trans>New message</Trans>} onClose={onClose} closeTooltip={<Trans>Close</Trans>} />
+                <ModalTitle title={<Trans>New message</Trans>} onClose={onClose} />
                 {content}
             </div>
         </Popover>

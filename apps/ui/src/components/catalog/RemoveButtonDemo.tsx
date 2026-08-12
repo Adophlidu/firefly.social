@@ -7,5 +7,5 @@ import { memo } from 'react';
 // real client-side element -- RemoveButton wraps an IconButton that wraps a Tooltip, so it
 // has to originate in a client component rather than directly in the (server) buttons page.
 export const RemoveButtonDemo = memo(function RemoveButtonDemo() {
-    return <RemoveButton tooltip="Remove" />;
+    return <RemoveButton />;
 });

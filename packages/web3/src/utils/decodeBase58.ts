@@ -28,6 +28,7 @@ export function decodeBase58(value: string): Uint8Array | null {
         bytes.push(Number(num % 256n));
         num /= 256n;
     }
+
     bytes.reverse();
 
     const result = new Uint8Array(leadingZeros + bytes.length);

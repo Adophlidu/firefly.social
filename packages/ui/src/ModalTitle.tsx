@@ -5,6 +5,7 @@ import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { DialogTitle } from '@headlessui/react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
 export interface ModalTitleProps {
@@ -14,8 +15,6 @@ export interface ModalTitleProps {
     enableClose?: boolean;
     enableBack?: boolean;
     buttonDisabled?: boolean;
-    closeTooltip?: ReactNode;
-    backTooltip?: ReactNode;
     onBack?: () => void;
     onClose?: () => void;
 }
@@ -27,11 +26,11 @@ export const ModalTitle = memo(function ModalTitle({
     enableClose = true,
     enableBack = false,
     buttonDisabled = false,
-    closeTooltip,
-    backTooltip,
     onBack,
     onClose,
 }: ModalTitleProps) {
+    const { t } = useLingui();
+
     return (
         <DialogTitle
             as="div"
@@ -39,8 +38,8 @@ export const ModalTitle = memo(function ModalTitle({
         >
             {enableClose ? (
                 <IconButton
-                    aria-label="Close"
-                    tooltip={closeTooltip}
+                    aria-label={t`Close`}
+                    tooltip={<Trans>Close</Trans>}
                     disabled={buttonDisabled}
                     onClick={() => onClose?.()}
                     className="text-main cursor-pointer"
@@ -53,8 +52,8 @@ export const ModalTitle = memo(function ModalTitle({
                 </IconButton>
             ) : enableBack ? (
                 <IconButton
-                    aria-label="Back"
-                    tooltip={backTooltip}
+                    aria-label={t`Back`}
+                    tooltip={<Trans>Back</Trans>}
                     disabled={buttonDisabled}
                     onClick={() => onBack?.()}
                     className="text-main cursor-pointer"

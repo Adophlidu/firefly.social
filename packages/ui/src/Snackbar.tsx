@@ -4,6 +4,7 @@ import CloseIcon from '@dimensiondev/assets/close.svg';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Transition } from '@headlessui/react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import {
     createContext,
     forwardRef,
@@ -309,9 +310,13 @@ export const SnackbarContent = forwardRef<
         onClose?: () => void;
         onMouseEnter?: () => void;
         onMouseLeave?: () => void;
-        closeTooltip?: ReactNode;
     }
->(({ children, variant = 'default', onClose, onMouseEnter, onMouseLeave, closeTooltip, className, ...props }, ref) => {
+>(function SnackbarContent(
+    { children, variant = 'default', onClose, onMouseEnter, onMouseLeave, className, ...props },
+    ref,
+) {
+    const { t } = useLingui();
+
     return (
         <div
             ref={ref}
@@ -335,8 +340,8 @@ export const SnackbarContent = forwardRef<
                     className="hover:bg-snackbarCloseHover ml-4 p-2"
                     size={16}
                     onClick={onClose}
-                    tooltip={closeTooltip}
-                    aria-label="Close"
+                    tooltip={<Trans>Close</Trans>}
+                    aria-label={t`Close`}
                 >
                     <CloseIcon width={16} height={16} className="!text-white" />
                 </IconButton>

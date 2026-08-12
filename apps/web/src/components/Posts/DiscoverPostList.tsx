@@ -1,7 +1,7 @@
 'use client';
 
 import { HomeTab, PostType, ScrollListKey, type SocialSource, type Source } from '@dimensiondev/enums';
-import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks';
+import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';

@@ -19,7 +19,6 @@ export const ModalDemo = memo(function ModalDemo() {
                 onClose={() => setOpen(false)}
                 title="Confirm action"
                 enableClose
-                closeTooltip="Close"
                 size="xs"
                 disableDialogClose={false}
             >

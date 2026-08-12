@@ -1,6 +1,6 @@
 'use client';
 
-import { useDetectOverflow } from '@dimensiondev/hooks';
+import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { TippyProps } from '@tippyjs/react';
 import { cloneElement, memo, type ReactElement, type ReactNode } from 'react';

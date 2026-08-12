@@ -50,6 +50,7 @@ export function installAutoBreadcrumbHooks(): Disposer {
                     /* ignore */
                 }
             }
+
             disposers = [];
             installed = false;
         },
@@ -77,6 +78,7 @@ function installNavigation(): () => void {
     const origReplace = history.replaceState;
     history.pushState = function patchedPushState(data: unknown, unused: string, url?: string | URL | null): void {
         origPush.call(history, data, unused, url);
+
         try {
             recordNavigation(window.location.href);
         } catch {
@@ -89,6 +91,7 @@ function installNavigation(): () => void {
         url?: string | URL | null,
     ): void {
         origReplace.call(history, data, unused, url);
+
         try {
             recordNavigation(window.location.href);
         } catch {
@@ -248,6 +251,7 @@ function installConsole(): () => void {
         } catch {
             /* ignore */
         }
+
         return origError(...args);
     };
     return () => {

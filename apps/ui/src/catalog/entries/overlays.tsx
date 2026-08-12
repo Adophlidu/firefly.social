@@ -26,7 +26,7 @@ export const overlaysCategory: CatalogCategory = {
                     render: <ModalDemo />,
                     usage: `import { Modal } from '@dimensiondev/ui/Modal';
 
-<Modal open={open} onClose={onClose} title="Confirm action" enableClose closeTooltip="Close" size="xs">
+<Modal open={open} onClose={onClose} title="Confirm action" enableClose size="xs">
   <div className="p-4 text-sm text-second">Are you sure you want to continue? This cannot be undone.</div>
 </Modal>`,
                 },
@@ -51,8 +51,8 @@ export const overlaysCategory: CatalogCategory = {
                     ),
                     usage: `import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 
-<ModalTitle title="Confirm action" closeTooltip="Close" onClose={onClose} />
-<ModalTitle title="Confirm action" enableClose={false} enableBack backTooltip="Back" onBack={onBack} />`,
+<ModalTitle title="Confirm action" onClose={onClose} />
+<ModalTitle title="Confirm action" enableClose={false} enableBack onBack={onBack} />`,
                 },
             ],
         },
