@@ -19,6 +19,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import { usePathname, useRouter } from '#/esm/navigation.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
@@ -79,6 +80,8 @@ export const ThreadBody = memo(
                     const selection = window.getSelection();
                     if (selection && selection.toString().length !== 0) return;
                     if (isSamePost) return;
+
+                    setPostNavigationSnapshot(post);
 
                     if (post.fireflyArticleUrl) {
                         queryClient.removeQueries({

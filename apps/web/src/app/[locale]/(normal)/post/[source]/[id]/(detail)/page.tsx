@@ -34,7 +34,7 @@ export default async function Page(props: Props) {
         notFound();
     }
 
-    const { post, unauthorized, initialThread } = await getPostDetailPageData(source, params.id);
+    const { post, unauthorized } = await getPostDetailPageData(source, params.id);
 
     if (!post && !unauthorized) {
         if (isRequestedLoginSource(source)) {
@@ -53,5 +53,5 @@ export default async function Page(props: Props) {
         notFound();
     }
 
-    return <PageDetail id={params.id} source={source} initialPost={post ?? null} initialThread={initialThread} />;
+    return <PageDetail id={params.id} source={source} initialPost={post ?? null} />;
 }

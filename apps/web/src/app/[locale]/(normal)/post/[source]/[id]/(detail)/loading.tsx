@@ -2,13 +2,27 @@
 
 import { useLayoutEffect } from 'react';
 
+import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
+import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
+import { getPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { useBodyLock } from '#/hooks/useBodyLock.js';
 
 export default function LoadingPage() {
+    const post = getPostNavigationSnapshot();
+
     useLayoutEffect(() => {
         window.scrollTo(0, 0);
     }, []);
-    useBodyLock(true);
+    useBodyLock(!post);
+
+    if (post) {
+        return (
+            <article className="min-h-svh pb-20 md:pb-0">
+                <PostDetailChannel post={post} />
+                <PostDetailPost post={post} />
+            </article>
+        );
+    }
 
     return (
         <div className="max-h-svh animate-pulse overflow-y-hidden border-b-0 px-3 py-2 md:px-4 md:py-3">

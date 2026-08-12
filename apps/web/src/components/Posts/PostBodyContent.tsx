@@ -35,6 +35,7 @@ import { getEncryptedPayloadFromText } from '#/helpers/getEncryptedPayloadFromTe
 import { getPollIdFromLink } from '#/helpers/getPollIdFromLink.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';
+import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { removeAtEnd } from '#/helpers/removeAtEnd.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { trimify } from '#/helpers/trimify.js';
@@ -267,6 +268,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
                             if (post.isTruthSocial) {
                                 return;
                             }
+                            setPostNavigationSnapshot(post);
                             if (post.fireflyArticleUrl) {
                                 queryClient.removeQueries({
                                     queryKey: [post.source, 'post-detail', post.postId],

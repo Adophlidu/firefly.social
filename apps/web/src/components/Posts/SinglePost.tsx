@@ -23,6 +23,7 @@ import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { matchUrls } from '#/helpers/matchUrls.js';
 import { openWindow } from '#/helpers/openWindow.js';
+import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -125,6 +126,8 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
         }
 
         if (!isPostPage || isComment || isEngagementPage) {
+            setPostNavigationSnapshot(post);
+
             // Clear cache before navigation to ensure fresh data in detail page
             if (isComment && post.source === Source.Bsky) {
                 // For Bsky comments, clear cache to get full content
