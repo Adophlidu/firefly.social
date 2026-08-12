@@ -4,6 +4,7 @@ import CalendarIcon from '@dimensiondev/assets/activity-calendar.svg';
 import { ActivityStatus } from '@dimensiondev/enums';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { withLocationParams } from '@dimensiondev/utils/withLocationParams';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
@@ -16,6 +17,10 @@ import type { ActivityListItem as TypeActivityListItem } from '#/providers/types
 // The FIFA Prediction Festival has ended, but its detail page (`/event/fifa`)
 // is intentionally kept accessible, so we skip the "Event Ended" gate for it.
 const ALWAYS_ACCESSIBLE_ACTIVITY_NAMES = new Set(['fifa']);
+
+// Session-level params that should ride along when navigating to the event
+// detail page (e.g. the app's ?agent launch param), not arbitrary tracking params.
+const CARRIED_URL_PARAM_KEYS = ['agent', 'locale'];
 
 export function getActivityListItem(index: number, data: TypeActivityListItem) {
     return <ActivityListItem data={data} index={index} />;
@@ -35,7 +40,7 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
                 />
             ) : null}
             <Link
-                href={data.url || `/event/${data.name}`}
+                href={withLocationParams(data.url || `/event/${data.name}`, CARRIED_URL_PARAM_KEYS)}
                 data-disable-progress={blockNavigation}
                 className="relative mb-4 flex w-full flex-col rounded-2xl border border-line bg-bg"
                 onClick={(e) => {
