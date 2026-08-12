@@ -3,6 +3,7 @@ import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
 import { BaseMenuItemDemo } from '#/components/catalog/BaseMenuItemDemo.js';
 import { ChannelTabsDemo } from '#/components/catalog/ChannelTabsDemo.js';
 import { ConditionalLinkDemo } from '#/components/catalog/ConditionalLinkDemo.js';
+import { ExternalLinkDemo } from '#/components/catalog/ExternalLinkDemo.js';
 import { FootnoteLinkDemo } from '#/components/catalog/FootnoteLinkDemo.js';
 import { MentionLinkDemo } from '#/components/catalog/MentionLinkDemo.js';
 import { PureLinkDemo } from '#/components/catalog/PureLinkDemo.js';
@@ -85,6 +86,26 @@ const [value, setValue] = useState('posts');
 import { Link } from '#/components/Link.js';
 
 <FootnoteLink href="https://firefly.social" LinkComponent={Link} />`,
+                },
+            ],
+        },
+        {
+            slug: 'external-link',
+            title: 'External Link',
+            description:
+                'Live @dimensiondev/ui/ExternalLink — renders markup-embedded URLs as a truncated, styled link (falls back to plain text when the URL has no valid top-level domain). Same LinkComponent-injection decoupling; apps/web injects the business Link (trusted-URL checks + confirm-leaving modal). The trailing icon is caller-supplied via externalIcon so this package has no icon-library dependency.',
+            examples: [
+                {
+                    render: <ExternalLinkDemo />,
+                    usage: `import { ExternalLink } from '@dimensiondev/ui/ExternalLink';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
+import { Link } from '#/components/Link.js';
+
+<ExternalLink
+    title="https://firefly.social"
+    externalIcon={<ArrowUpRightIcon aria-hidden className="ml-0.5 inline-block size-3 align-baseline" />}
+    LinkComponent={Link}
+/>`,
                 },
             ],
         },
