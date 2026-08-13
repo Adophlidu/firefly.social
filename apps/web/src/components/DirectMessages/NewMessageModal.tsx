@@ -8,13 +8,13 @@ import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Popover } from '@dimensiondev/ui/Popover';
 import { VirtualList } from '@dimensiondev/ui/VirtualList';
+import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { DirectMessageContact } from '#/components/DirectMessages/types.js';
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
-import { resolveInitials } from '#/helpers/resolveInitials.js';
 import { useDmProfileSearch } from '#/hooks/useDirectMessages.js';
 import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 

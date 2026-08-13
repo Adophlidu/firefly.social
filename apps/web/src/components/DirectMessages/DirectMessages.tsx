@@ -5,6 +5,7 @@ import { Source } from '@dimensiondev/enums';
 import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -32,7 +33,6 @@ import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDm
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { useSearchParams } from '#/esm/navigation.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
-import { resolveInitials } from '#/helpers/resolveInitials.js';
 import {
     mergeDmChannels,
     mergeDmLastMessages,

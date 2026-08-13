@@ -8,6 +8,7 @@ import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useMemo, useState } from 'react';
@@ -17,7 +18,6 @@ import type { DirectMessageConversation } from '#/components/DirectMessages/type
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { useRouter } from '#/esm/navigation.js';
-import { resolveInitials } from '#/helpers/resolveInitials.js';
 import { useAuthenticatedDmAccount, useDmTargetChannel } from '#/hooks/useDirectMessages.js';
 import { useDmRealtime } from '#/hooks/useDmRealtime.js';
 import type { ChatChannel } from '#/providers/orb/chat/types.js';
