@@ -1,11 +1,11 @@
 'use client';
 
 import HourGlassIcon from '@dimensiondev/assets/hourglass.svg';
+import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { type HTMLProps, useState } from 'react';
-import { useInterval } from 'usehooks-ts';
 
 import { getTimeLeft } from '#/helpers/formatTimestamp.js';
 

@@ -4,12 +4,12 @@ import EditIcon from '@dimensiondev/assets/edit.svg';
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
-import { useInterval } from 'usehooks-ts';
 
 import { isConversationVisibleInTab } from '#/components/DirectMessages/conversationNavigation.js';
 import {
