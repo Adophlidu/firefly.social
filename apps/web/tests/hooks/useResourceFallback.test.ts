@@ -1,8 +1,8 @@
 /// @vitest-environment jsdom
+import { reportResourceFailure } from '@dimensiondev/utils/resourceFailureTracker';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { reportResourceFailure } from '#/helpers/resourceFailureTracker.js';
 import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 describe('useResourceFallback', () => {

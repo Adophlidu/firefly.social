@@ -1,6 +1,5 @@
+import { reportResourceFailure, shouldSkipResource } from '@dimensiondev/utils/resourceFailureTracker';
 import { useEffect, useState } from 'react';
-
-import { reportResourceFailure, shouldSkipResource } from '#/helpers/resourceFailureTracker.js';
 
 export interface UseResourceFallbackResult {
     /** Current URL to load, or undefined when the chain is exhausted. */

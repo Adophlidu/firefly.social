@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { reportResourceFailure, shouldSkipResource } from '#/helpers/resourceFailureTracker.js';
+import { reportResourceFailure, shouldSkipResource } from '../resourceFailureTracker';
 
 describe('resourceFailureTracker', () => {
     beforeEach(() => {
