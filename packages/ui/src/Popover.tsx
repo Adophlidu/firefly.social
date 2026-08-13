@@ -1,28 +1,9 @@
 'use client';
 
+import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Dialog, Transition } from '@headlessui/react';
-import { Fragment, type ReactNode, useEffect, useState } from 'react';
-
-function stopEvent(event: TouchEvent) {
-    event.stopPropagation();
-    event.preventDefault();
-}
-
-function useDisableScrollPassive() {
-    const [ref, setRef] = useState<HTMLDivElement | null>(null);
-
-    useEffect(() => {
-        if (!ref) return;
-        ref.addEventListener('touchmove', stopEvent, { passive: false });
-
-        return () => {
-            ref.removeEventListener('touchmove', stopEvent);
-        };
-    }, [ref]);
-
-    return { setRef };
-}
+import { Fragment, type ReactNode } from 'react';
 
 export interface PopoverProps {
     open: boolean;
