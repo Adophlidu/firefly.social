@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { trimify, trimifyPost } from '#/helpers/trimify.js';
+import { trimify, trimifyPost } from '../trimify';
 
 describe('trimify', () => {
     test('trims surrounding whitespace and marks newlines with a trailing &nbsp;', () => {

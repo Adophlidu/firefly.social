@@ -2,6 +2,7 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { Code } from '@dimensiondev/ui/Code';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { compact } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -24,7 +25,6 @@ import {
     URL_REGEX,
 } from '#/constants/regexp.js';
 import { isChannelSupported } from '#/helpers/isChannelSupported.js';
-import { trimify } from '#/helpers/trimify.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import type { Pluggable } from '#/types/utility.js';
 

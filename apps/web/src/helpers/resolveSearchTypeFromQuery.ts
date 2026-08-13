@@ -1,7 +1,6 @@
 import { SearchType } from '@dimensiondev/enums';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
-
-import { trimify } from '#/helpers/trimify.js';
 
 export function resolveSearchTypeFromQuery(query: string, isTokenAddress?: boolean) {
     const trimmed = trimify(query || '');

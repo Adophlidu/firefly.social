@@ -1,6 +1,7 @@
 'use client';
 
 import { Code } from '@dimensiondev/ui/Code';
+import { trimifyPost } from '@dimensiondev/utils/trimify';
 import { compact } from 'lodash-es';
 import {
     Children,
@@ -34,7 +35,6 @@ import {
     TCO_URL_REGEX,
 } from '#/constants/regexp.js';
 import { isChannelSupported } from '#/helpers/isChannelSupported.js';
-import { trimifyPost } from '#/helpers/trimify.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { Pluggable } from '#/types/utility.js';
 

@@ -1,10 +1,10 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import type { Account } from '@lens-protocol/client';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
-import { trimify } from '#/helpers/trimify.js';
 import { LENS_ACCOUNT_FRAGMENTS } from '#/providers/lens/queries/lensAccountFragments.js';
 
 const LENS_ACCOUNT_QUERY = `

@@ -1,13 +1,13 @@
 'use client';
 
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { useSearchParams } from 'next/navigation.js';
 import { useEffect } from 'react';
 
 import { ShareLinkPage } from '#/app/[locale]/(normal)/intent/compose/pages/ShareLinkPage.js';
 import { useRouter } from '#/esm/navigation.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
-import { trimify } from '#/helpers/trimify.js';
 
 export default function Page() {
     const router = useRouter();

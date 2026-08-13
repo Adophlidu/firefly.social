@@ -1,5 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { trimify } from '@dimensiondev/utils/trimify';
 
 import {
     POLL_CHOICE_TYPE,
@@ -8,7 +9,6 @@ import {
     POLL_OPTIONS_MIN_COUNT,
     POLL_STRATEGIES,
 } from '#/constants/poll.js';
-import { trimify } from '#/helpers/trimify.js';
 import type { CompositePoll, PollOption } from '#/providers/types/Poll.js';
 
 export const createPollOption = (): PollOption => {

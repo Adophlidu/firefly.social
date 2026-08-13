@@ -3,6 +3,7 @@
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { Code } from '@dimensiondev/ui/Code';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { memo, useRef } from 'react';
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
@@ -14,7 +15,6 @@ import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { ImageAsset, type ImageAssetProps } from '#/components/Posts/ImageAsset.js';
 import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, URL_REGEX } from '#/constants/regexp.js';
 import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
-import { trimify } from '#/helpers/trimify.js';
 import type { Pluggable } from '#/types/utility.js';
 
 const PLUGINS: Pluggable[] = [

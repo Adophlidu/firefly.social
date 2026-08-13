@@ -1,6 +1,7 @@
 'use client';
 
 import { Code } from '@dimensiondev/ui/Code';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { memo } from 'react';
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
@@ -13,7 +14,6 @@ import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
 import { MentionPlugin } from '#/components/Markup/plugins/MentionPlugin.js';
 import { MergeAdjacentTextPlugin } from '#/components/Markup/plugins/MergeAdjacentTextPlugin.js';
 import { BIO_TWITTER_PROFILE_REGEX, EMAIL_REGEX, SYMBOL_REGEX, TCO_URL_REGEX, URL_REGEX } from '#/constants/regexp.js';
-import { trimify } from '#/helpers/trimify.js';
 import type { Pluggable } from '#/types/utility.js';
 
 interface PredictionDescriptionProps extends Omit<ReactMarkdownOptions, 'children'> {

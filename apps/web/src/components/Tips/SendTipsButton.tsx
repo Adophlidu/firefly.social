@@ -3,6 +3,7 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { trimify } from '@dimensiondev/utils/trimify';
 import { isZero, ZERO } from '@dimensiondev/web3/numbers';
 import { isSameAddress, isUserRejectErrorInWallet } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -22,7 +23,6 @@ import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueu
 import { resolveCurrentFireflyAccountId, resolveFireflyAccountId } from '#/helpers/resolveFireflyProfileId.js';
 import { resolveNetworkProvider } from '#/helpers/resolveNetworkProvider.js';
 import { resolveTransferProvider } from '#/helpers/resolveTokenTransfer.js';
-import { trimify } from '#/helpers/trimify.js';
 import { useSolanaWalletProvider } from '#/hooks/useSolanaWalletProvider.js';
 import { checkFreeGasEligibility } from '#/providers/firefly/freeGas/checkFreeGasEligibility.js';
 import { EventId } from '#/providers/types/Telemetry.js';
