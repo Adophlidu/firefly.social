@@ -3,6 +3,7 @@
 import { SUPPORTED_MEDIA_CORS_SOURCES } from '@dimensiondev/constants/computed';
 import { NetworkType, RedpacketTxType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -15,7 +16,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { useCallback, useState } from 'react';
-import { useAsync } from 'react-use';
 import urlcat from 'urlcat';
 import type { Address } from 'viem';
 

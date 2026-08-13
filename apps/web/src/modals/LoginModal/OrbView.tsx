@@ -4,6 +4,8 @@ import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { ORB_REPLY_COUNTDOWN, SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
+import { useAsync } from '@dimensiondev/hooks/useAsync';
+import { useAsyncRetry } from '@dimensiondev/hooks/useAsyncRetry';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -15,7 +17,6 @@ import { retry } from '@dimensiondev/utils/retry';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
-import { useAsync, useAsyncRetry } from 'react-use';
 
 import { InvalidOrbPermissionError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';

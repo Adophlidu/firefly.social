@@ -5,6 +5,7 @@ import InfoIcon from '@dimensiondev/assets/info.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { ALLOWED_COVER_MIMES } from '@dimensiondev/constants/computed';
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useSelectFiles } from '@dimensiondev/hooks/useSelectFiles';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
@@ -18,7 +19,6 @@ import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { compact, flatten } from 'lodash-es';
 import { memo, useCallback, useContext, useMemo, useRef } from 'react';
-import { useAsync } from 'react-use';
 
 import { useCreateRedPacketCallback } from '#/components/RedPacket/hooks/useCreateRedPacketCallback.js';
 import { RedPacketEnvelope } from '#/components/RedPacket/RedPacketEnvelope.js';

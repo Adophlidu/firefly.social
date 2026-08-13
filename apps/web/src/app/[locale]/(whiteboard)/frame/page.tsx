@@ -3,6 +3,7 @@
 import FireflyLogo from '@dimensiondev/assets/firefly.logo.svg';
 import { IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
+import { useAsyncRetry } from '@dimensiondev/hooks/useAsyncRetry';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import type { LayoutProps } from '@dimensiondev/types';
 import { bom } from '@dimensiondev/utils/bom';
@@ -11,7 +12,6 @@ import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { exposeToIframe, type MiniAppHost, type ReadyOptions } from '@farcaster/miniapp-host';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'react';
-import { useAsyncRetry } from 'react-use';
 
 import { FramePage, FramePageBody, FramePageTitle } from '#/app/[locale]/(whiteboard)/components/FramePage.js';
 import { GhostError } from '#/app/[locale]/(whiteboard)/components/GhostError.js';

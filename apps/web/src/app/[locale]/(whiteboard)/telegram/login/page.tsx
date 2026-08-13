@@ -2,6 +2,7 @@
 
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
 import { SessionType, Source } from '@dimensiondev/enums';
+import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { delay } from '@dimensiondev/utils/delay';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -9,7 +10,6 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
-import { useAsync } from 'react-use';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';

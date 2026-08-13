@@ -1,7 +1,7 @@
+import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { useRouter } from '@tanstack/react-router';
 import { memo, useCallback } from 'react';
-import { useAsync } from 'react-use';
 
 import { SearchTokenPanel } from '#/components/Search/SearchTokenPanel.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';

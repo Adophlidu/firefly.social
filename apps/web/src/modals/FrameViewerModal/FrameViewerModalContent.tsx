@@ -1,5 +1,6 @@
 import { EMPTY_LIST, IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
+import { useAsync } from '@dimensiondev/hooks/useAsync';
 import { useStateMachine } from '@dimensiondev/hooks/useStateMachine';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
@@ -8,7 +9,6 @@ import { EthereumMethodType } from '@dimensiondev/web3/enums';
 import { exposeToIframe } from '@farcaster/miniapp-host';
 import { Trans } from '@lingui/react/macro';
 import { useEffect, useRef } from 'react';
-import { useAsync } from 'react-use';
 import type { Address, Hex } from 'viem';
 import { useChainId, useConnection } from 'wagmi';
 
