@@ -652,7 +652,7 @@ Packages with Single Version
  @lit/react@1.0.8
  @lit/reactive-element@2.1.2
 *@masknet/config@0.2.1
-*@masknet/eslint-plugin@0.5.4
+*@masknet/eslint-plugin@0.5.5
  @messageformat/parser@5.1.1
  @modelcontextprotocol/server@2.0.0-alpha.2
  @module-federation/error-codes@0.22.0

@@ -37,14 +37,28 @@ jobs:
             - name: Setup Github Actions
               run: .github/scripts/setup.sh
 
-            - name: Cache ESLint
-              uses: actions/cache@v4
+            - name: Compute ESLint cache key
+              id: eslint-cache-key
+              run: |
+                  echo "config=${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json', 'apps/*/package.json', 'packages/*/package.json', 'workers/*/package.json', 'tsconfig*.json', 'apps/*/tsconfig*.json', 'apps/*/src/**/tsconfig*.json', 'packages/*/tsconfig*.json', 'workers/tsconfig*.json', 'workers/*/tsconfig*.json', 'eslint.config.mjs', 'eslint.shared.mjs', 'rules/**', 'apps/*/tailwind.config.*') }}" >> "$GITHUB_OUTPUT"
+                  echo "week=$(/bin/date -u +'%G-W%V')" >> "$GITHUB_OUTPUT"
+
+            - name: Restore ESLint cache
+              id: eslint-cache
+              uses: actions/cache/restore@v4
               with:
                   path: .eslintcache
-                  key: eslint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs', 'eslint.shared.mjs', 'rules/**') }}-${{ github.ref }}
+                  key: eslint-${{ runner.os }}-${{ steps.eslint-cache-key.outputs.config }}-${{ steps.eslint-cache-key.outputs.week }}
                   restore-keys: |
-                      eslint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs', 'eslint.shared.mjs', 'rules/**') }}-
+                      eslint-${{ runner.os }}-${{ steps.eslint-cache-key.outputs.config }}-
                       eslint-${{ runner.os }}-
 
             - name: Run ESLint
               run: NODE_OPTIONS=--max_old_space_size=8192 npx eslint . --quiet --cache --cache-location .eslintcache --cache-strategy content
+
+            - name: Save ESLint cache
+              if: success() && steps.eslint-cache.outputs.cache-hit != 'true'
+              uses: actions/cache/save@v4
+              with:
+                  path: .eslintcache
+                  key: ${{ steps.eslint-cache.outputs.cache-primary-key }}

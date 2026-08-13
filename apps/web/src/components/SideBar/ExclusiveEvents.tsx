@@ -49,16 +49,19 @@ function ActivityIconVideo({ loop, registerPlay }: ActivityIconVideoProps) {
         playActiveVideo();
     }, [playActiveVideo, loop]);
 
-    const sharedProps = useMemo(() => ({
-        autoPlay: true,
-        muted: true,
-        loop,
-        playsInline: true,
-        width: 20,
-        height: 20,
-        disablePictureInPicture: true,
-        disableRemotePlayback: true,
-    }), [loop]);
+    const sharedProps = useMemo(
+        () => ({
+            autoPlay: true,
+            muted: true,
+            loop,
+            playsInline: true,
+            width: 20,
+            height: 20,
+            disablePictureInPicture: true,
+            disableRemotePlayback: true,
+        }),
+        [loop],
+    );
 
     return (
         <>

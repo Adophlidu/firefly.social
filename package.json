@@ -31,7 +31,7 @@
         "core-js": "3.49.0"
     },
     "devDependencies": {
-        "@masknet/eslint-plugin": "0.5.4",
+        "@masknet/eslint-plugin": "0.5.5",
         "@next/eslint-plugin-next": "^16.2.12",
         "@playwright/test": "^1.60.0",
         "@types/node": "22.19.21",
