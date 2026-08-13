@@ -33,6 +33,7 @@ import {
     enqueueSuccessMessage,
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
+import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useAbortController } from '#/hooks/useAbortController.js';
@@ -116,7 +117,9 @@ export const LensView = memo(function LensView() {
         },
         select: (profiles) => {
             if (!profiles) return EMPTY_LIST;
-            const list = profiles.filter((x) => !currentLensAccounts.some((y) => isSameProfile(x, y.profile)));
+            const list = profiles.filter(
+                (x) => !currentLensAccounts.some((y) => isSameProfile(x, y.profile)) && !isInternalLensHandle(x.handle),
+            );
             if (expectedProfile) return list.sort((x) => (x.profileId === expectedProfile ? -1 : 0));
             return list;
         },
