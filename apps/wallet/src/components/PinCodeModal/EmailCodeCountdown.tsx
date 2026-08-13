@@ -1,9 +1,9 @@
+import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
 import { useAsyncFn, useMount } from 'react-use';
 import { toast } from 'sonner';
-import { useCountdown } from 'usehooks-ts';
 
 import { Button } from '#/components/ui/button.js';
 import { PinCodeAction, PinCodeWorkflow } from '#/constants/pinCode.js';

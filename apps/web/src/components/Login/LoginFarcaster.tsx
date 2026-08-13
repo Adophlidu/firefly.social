@@ -4,6 +4,7 @@ import { FARCASTER_REPLY_COUNTDOWN } from '@dimensiondev/constants/static';
 import { AsyncStatus, FarcasterSignType, FarcasterSignType as SignType, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
+import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -15,7 +16,6 @@ import { useRouter } from '@tanstack/react-router';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import { useState } from 'react';
 import { useAsyncFn, useMount, useUnmount } from 'react-use';
-import { useCountdown } from 'usehooks-ts';
 import { UserRejectedRequestError } from 'viem';
 
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';

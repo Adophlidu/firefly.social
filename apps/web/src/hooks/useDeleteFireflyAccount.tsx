@@ -1,11 +1,11 @@
 'use client';
 
+import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useEffect } from 'react';
 import { useAsyncFn } from 'react-use';
-import { useCountdown } from 'usehooks-ts';
 
 import { closeConfirmModal, openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { useRouter } from '#/esm/navigation.js';
