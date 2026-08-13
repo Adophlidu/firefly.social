@@ -2,13 +2,13 @@
 
 import { BET_PROFILE_FOLLOW_BUTTON_ID } from '@dimensiondev/constants/static';
 import type { PredictionPlatform } from '@dimensiondev/enums';
+import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { useEffect } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';
 import { PredictionProfileFollowButton } from '#/components/Prediction/PredictionProfileFollowButton.js';
 import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
-import { useIntersectionObserver } from '#/hooks/useIntersectionObserver.js';
 
 interface PredictionProfilePageHeaderProps {
     address: string;

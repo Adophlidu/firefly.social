@@ -1,8 +1,4 @@
-'use client';
-
 import { type RefCallback, useCallback, useRef, useState } from 'react';
-
-import { Node } from '#/constants/browser.js';
 
 export function useIntersectionObserver<T extends Element>(
     options: IntersectionObserverInit = {},
@@ -18,7 +14,7 @@ export function useIntersectionObserver<T extends Element>(
                 previousObserver.current.disconnect();
                 previousObserver.current = null;
             }
-            if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
+            if (!node || node.nodeType !== 1) return;
             const observer = new IntersectionObserver(
                 ([entry]) => {
                     setEntry(entry);

@@ -9,7 +9,10 @@ import { settings } from '#/settings/index.js';
 
 export function decryptAes256(cipherText: string, key: string, iv: string) {
     const decipher = crypto.createDecipheriv('aes-256-cbc', Buffer.from(key, 'hex'), Buffer.from(iv, 'hex'));
-    return [decipher.update(cipherText, 'hex', 'utf-8'), decipher.final('utf-8')].join('');
+    const decrypted = Buffer.concat([decipher.update(Buffer.from(cipherText, 'hex')), decipher.final()]);
+    // AES-CBC can succeed with a wrong key if PKCS#7 padding happens to be valid.
+    // Require well-formed UTF-8 instead of inserting U+FFFD for that garbage.
+    return new TextDecoder('utf-8', { fatal: true }).decode(decrypted);
 }
 
 export function encryptAes256(plaintext: string, key: string, iv: string) {

@@ -2,6 +2,7 @@
 
 import SettingIcon from '@dimensiondev/assets/setting.svg';
 import { NetworkType, PageRoute, Source } from '@dimensiondev/enums';
+import { useIntersectionObserver } from '@dimensiondev/hooks/useIntersectionObserver';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
@@ -27,7 +28,6 @@ import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
 import { useFireflyAccountAvatar } from '#/hooks/useFireflyAccountAvatar.js';
-import { useIntersectionObserver } from '#/hooks/useIntersectionObserver.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
 import type {
