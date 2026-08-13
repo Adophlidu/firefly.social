@@ -1,4 +1,5 @@
 import { ClubType, SearchType, Source } from '@dimensiondev/enums';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { useCallback } from 'react';
 import { create } from 'zustand';
@@ -6,7 +7,6 @@ import { immer } from 'zustand/middleware/immer';
 
 import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
 import { createSelectors } from '#/helpers/createSelector.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 import {

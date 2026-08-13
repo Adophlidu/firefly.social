@@ -4,10 +4,10 @@ import ComposeAddIcon from '@dimensiondev/assets/compose-add.svg';
 import ReplyIcon from '@dimensiondev/assets/reply.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { usePathname } from '#/esm/navigation.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';
 import { useCurrentVisitingPost } from '#/hooks/useCurrentVisitingPost.js';

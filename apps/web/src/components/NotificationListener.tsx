@@ -1,10 +1,10 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { useEffect } from 'react';
 
 import { usePathname } from '#/esm/navigation.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useNewestNotification } from '#/hooks/useNewestNotification.js';

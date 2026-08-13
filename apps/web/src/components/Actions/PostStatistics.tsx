@@ -3,6 +3,7 @@
 import { EngagementType, PageRoute, Source } from '@dimensiondev/enums';
 import { Time } from '@dimensiondev/ui/Time';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
@@ -14,7 +15,6 @@ import { Link } from '#/components/Link.js';
 import { ChannelAnchor } from '#/components/Posts/ChannelAnchor.js';
 import { usePathname } from '#/esm/navigation.js';
 import { formatLocalizedDate, formatLocalizedTime, getTimeLeft } from '#/helpers/formatTimestamp.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import type { Poll } from '#/providers/types/Poll.js';

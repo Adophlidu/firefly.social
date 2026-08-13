@@ -2,10 +2,10 @@
 
 import type { PageRoute } from '@dimensiondev/enums';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { memo, type ReactNode, useState } from 'react';
 
 import { usePathname } from '#/esm/navigation.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { stripLocalePathname } from '#/helpers/stripLocalePathname.js';
 
 interface RE {

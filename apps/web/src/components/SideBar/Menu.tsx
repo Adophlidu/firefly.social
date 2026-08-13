@@ -9,6 +9,7 @@ import { PageRoute } from '@dimensiondev/enums';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
 import { memo } from 'react';
@@ -28,7 +29,6 @@ import { Profile } from '#/components/SideBar/Profile.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 const Footer = dynamic(() => import('#/components/SideBar/Footer.js').then((x) => x.Footer), {

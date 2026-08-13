@@ -8,13 +8,13 @@ import NotificationDotIcon from '@dimensiondev/assets/notification-dot.svg';
 import NotificationDotSelectedIcon from '@dimensiondev/assets/notification-dot-selected.svg';
 import { NotificationSourceType, PageRoute, Source } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { usePathname } from '#/esm/navigation.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { resolveNotificationUrl } from '#/helpers/resolveNotificationUrl.js';
 import { useNewestNotification } from '#/hooks/useNewestNotification.js';
 import { captureNotificationMenuClick } from '#/providers/telemetry/captureNotificationEvent.js';

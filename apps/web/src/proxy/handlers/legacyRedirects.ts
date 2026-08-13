@@ -1,7 +1,7 @@
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { parseOldDiscoverUrl } from '#/helpers/parseDiscoverUrl.js';
 import { parseOldEngagementUrl } from '#/helpers/parseEngagementUrl.js';
 import { parseOldBookmarkUrl } from '#/helpers/parseOldBookmarkUrl.js';

@@ -1,10 +1,10 @@
 import { PostType, type SocialSource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { t } from '@lingui/core/macro';
 
 import { usePathname } from '#/esm/navigation.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 import { checkFarcasterInvalidSignerKey } from '#/providers/farcaster/checkFarcasterInvalidSignerKey.js';

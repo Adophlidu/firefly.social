@@ -1,7 +1,7 @@
 import { PageRoute } from '@dimensiondev/enums';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { matchPath } from '@dimensiondev/utils/matchPath';
 
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 import { isDiscoverSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 

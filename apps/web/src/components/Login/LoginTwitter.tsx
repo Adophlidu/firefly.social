@@ -3,13 +3,13 @@
 import { PageRoute } from '@dimensiondev/enums';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
 import { type HTMLProps, useEffect } from 'react';
 import urlcat from 'urlcat';
 
 import { usePathname } from '#/esm/navigation.js';
-import { isRoutePathname } from '#/helpers/isRoutePathname.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {}
 
