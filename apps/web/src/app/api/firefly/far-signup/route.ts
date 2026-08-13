@@ -1,5 +1,6 @@
 import { envs } from '@dimensiondev/envs/web';
 import { compose } from '@dimensiondev/utils/compose';
+import { decryptAes256Edge } from '@dimensiondev/utils/edgeCrypto';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { first, isObject } from 'lodash-es';
 import type { NextRequest } from 'next/server.js';
@@ -7,7 +8,6 @@ import urlcat from 'urlcat';
 import { z } from 'zod';
 
 import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
-import { decryptAes256Edge } from '#/helpers/edgeCrypto.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
