@@ -1,11 +1,11 @@
 'use client';
 
+import { useBodyLock } from '@dimensiondev/hooks/useBodyLock';
 import { useLayoutEffect } from 'react';
 
 import { PostDetailChannel } from '#/components/Posts/PostDetailChannel.js';
 import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { getPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
-import { useBodyLock } from '#/hooks/useBodyLock.js';
 
 export default function LoadingPage() {
     const post = getPostNavigationSnapshot();

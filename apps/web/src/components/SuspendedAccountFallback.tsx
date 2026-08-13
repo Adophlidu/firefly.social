@@ -1,10 +1,9 @@
 'use client';
 
 import SuspendedSVG from '@dimensiondev/assets/suspended.svg';
+import { useBodyLock } from '@dimensiondev/hooks/useBodyLock';
 import { Trans } from '@lingui/react/macro';
 import { useLayoutEffect } from 'react';
-
-import { useBodyLock } from '#/hooks/useBodyLock.js';
 
 export function SuspendedAccountFallback() {
     useLayoutEffect(() => {
