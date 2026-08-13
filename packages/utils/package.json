@@ -36,6 +36,9 @@
         "registry": "https://npm.pkg.github.com",
         "access": "restricted"
     },
+    "dependencies": {
+        "dayjs": "^1.11.21"
+    },
     "devDependencies": {
         "tsdown": "^0.21.10",
         "vitest": "^3.2.7"

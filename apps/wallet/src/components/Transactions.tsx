@@ -1,3 +1,4 @@
+import { groupAndSortByDate } from '@dimensiondev/utils/groupAndSortByDate';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -15,7 +16,6 @@ import {
 } from '#/components/TransactionPresentation.js';
 import { formatDate } from '#/helpers/formatDate.js';
 import { useLocale } from '#/helpers/getCookies.js';
-import { groupAndSortByDate } from '#/helpers/sortAndGroupByDate.js';
 import { cn } from '#/lib/utils.js';
 import { type TransactionHistoryItem, TransactionState } from '#/providers/types/Firefly.js';
 import { getTransactionHistory } from '#/queries/firefly/getTransactionHistory.js';
