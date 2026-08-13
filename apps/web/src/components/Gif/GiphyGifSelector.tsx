@@ -4,13 +4,14 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { GiphyTabType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { useSize } from '@dimensiondev/hooks/useSize';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { SearchBar, SearchContextManager } from '@giphy/react-components';
 import { IS_SAFARI } from '@lexical/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import { EmojiList } from '#/components/Gif/EmojiList.js';
 import { GiphyGifList } from '#/components/Gif/GiphyGifList.js';
@@ -34,17 +35,7 @@ export function GiphyGifSelector({ onSelected }: GiphyGifSelectorProps) {
     const isMedium = useIsMedium('max');
     const [tabType, setTabType] = useState<GiphyTabType>(GiphyTabType.Gifs);
     const footerRef = useRef<HTMLDivElement>(null);
-    const [width, setWidth] = useState(0);
-
-    useEffect(() => {
-        const node = footerRef.current;
-        if (!node) return;
-        const update = () => setWidth(node.offsetWidth);
-        update();
-        const observer = new ResizeObserver(update);
-        observer.observe(node);
-        return () => observer.disconnect();
-    }, []);
+    const { width } = useSize(footerRef);
 
     const searchOptions = useMemo(
         () => ({
