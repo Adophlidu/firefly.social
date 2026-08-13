@@ -5,11 +5,11 @@ import type {
     AnyMedia,
     AnyPost,
     FullPostMetadata,
+    LinkMetadata,
     MetadataAttribute,
     Post as LensPost,
     PostAction,
     PostMention,
-    TextOnlyMetadata,
     TimelineItem,
 } from '@lens-protocol/client';
 import { compact, first, isEmpty, last, uniqBy } from 'lodash-es';
@@ -98,16 +98,26 @@ function getAttachmentsV3(attachments?: AnyMedia[] | null) {
     );
 }
 
-function getOembedUrlsV3(metadata: TextOnlyMetadata, author: Profile): string[] {
-    return getEmbedUrls(
-        metadata.content,
-        metadata.attributes?.reduce<string[]>((acc, attr) => {
+function getOembedUrlsV3(
+    metadata: { content: string; attributes?: MetadataAttribute[] },
+    author: Profile,
+    extraUrls: string[] = EMPTY_LIST,
+): string[] {
+    return getEmbedUrls(metadata.content, [
+        ...extraUrls,
+        ...(metadata.attributes?.reduce<string[]>((acc, attr) => {
             if (attr.key === LensMetadataAttributeKey.Poll) {
                 acc.push(getPollFrameUrl(attr.value, undefined, author));
             }
             return acc;
-        }, []) ?? [],
-    );
+        }, []) ?? []),
+    ]);
+}
+
+function readLinkMetadata(metadata: FullPostMetadata): LinkMetadata {
+    // The SDK FullPostMetadata union masks LinkMetadata to `{ __typename? }`.
+    // PostMetadataFragment replaces that query so these fields are actually fetched.
+    return metadata as LinkMetadata;
 }
 
 function updateContent(content: string, mentions: PostMention[]) {
@@ -140,8 +150,14 @@ function formatContentV3(metadata: FullPostMetadata, author: Profile, mentions: 
                 content: updateContent(metadata.content, mentions),
                 oembedUrls: getOembedUrlsV3(metadata, author),
             };
-        case 'LinkMetadata':
-            return null;
+        case 'LinkMetadata': {
+            const link = readLinkMetadata(metadata);
+            return {
+                content: updateContent(link.content, mentions),
+                oembedUrls: getOembedUrlsV3(link, author, [link.sharingLink]),
+                attachments: getAttachmentsV3(link.attachments),
+            };
+        }
         case 'ImageMetadata': {
             const asset = metadata.image?.item
                 ? ({
@@ -225,6 +241,34 @@ function formatContentV3(metadata: FullPostMetadata, author: Profile, mentions: 
     }
 }
 
+function mapMediaObject(attachment: AnyMedia): MediaObject {
+    const type = attachment.__typename;
+    switch (type) {
+        case 'MediaAudio':
+            return {
+                url: formatLensImageUrl(attachment.item),
+                mimeType: formatLensMediaAudioMimeType(attachment.type),
+            };
+        case 'MediaImage':
+            return {
+                url: formatLensImageUrl(attachment.item),
+                mimeType: formatLensMediaImageMimeType(attachment.type),
+            };
+        case 'MediaVideo':
+            return {
+                url: formatLensImageUrl(attachment.item),
+                mimeType: formatLensMediaVideoMimeType(attachment.type),
+                ...resolveSizeFromS3Url(attachment.item),
+            };
+        default:
+            safeUnreachable(type);
+            return {
+                url: '',
+                mimeType: '',
+            };
+    }
+}
+
 function getMediaObjectsV3(metadata: FullPostMetadata): MediaObject[] | undefined {
     const typename = metadata.__typename;
     if (!typename) return;
@@ -242,34 +286,9 @@ function getMediaObjectsV3(metadata: FullPostMetadata): MediaObject[] | undefine
         case 'ThreeDMetadata':
         case 'TransactionMetadata':
         case 'VideoMetadata':
-            return metadata.attachments.map((attachment) => {
-                const type = attachment.__typename;
-                switch (type) {
-                    case 'MediaAudio':
-                        return {
-                            url: formatLensImageUrl(attachment.item),
-                            mimeType: formatLensMediaAudioMimeType(attachment.type),
-                        };
-                    case 'MediaImage':
-                        return {
-                            url: formatLensImageUrl(attachment.item),
-                            mimeType: formatLensMediaImageMimeType(attachment.type),
-                        };
-                    case 'MediaVideo':
-                        return {
-                            url: formatLensImageUrl(attachment.item),
-                            mimeType: formatLensMediaVideoMimeType(attachment.type),
-                            ...resolveSizeFromS3Url(attachment.item),
-                        };
-                    default:
-                        safeUnreachable(type);
-                        return {
-                            url: '',
-                            mimeType: '',
-                        };
-                }
-            });
+            return metadata.attachments.map((attachment) => mapMediaObject(attachment));
         case 'LinkMetadata':
+            return readLinkMetadata(metadata).attachments.map((attachment) => mapMediaObject(attachment));
         case 'TextOnlyMetadata':
         case 'StoryMetadata':
         case 'UnknownPostMetadata':
@@ -347,6 +366,7 @@ function getPostLocale(metadata: FullPostMetadata) {
         case 'VideoMetadata':
             return (metadata.locale || 'en') as string;
         case 'LinkMetadata':
+            return (readLinkMetadata(metadata).locale || 'en') as string;
         case 'UnknownPostMetadata':
             return 'en';
         default:
