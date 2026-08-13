@@ -1,8 +1,8 @@
 import { envs } from '@dimensiondev/envs/web';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { UnauthorizedError } from '@dimensiondev/utils/error';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { createTwitterSessionBeforeLogin } from '#/providers/twitter/createTwitterSessionPayload.js';
 import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';

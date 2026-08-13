@@ -1,9 +1,9 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { NotFoundError } from '@dimensiondev/utils/error';
 import { z } from 'zod';
 
 import { TWITTER_TIMELINE_OPTIONS } from '#/constants/twitter.js';
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { isNumericalProfileId } from '#/helpers/isNumericalProfileId.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

@@ -2,10 +2,10 @@ import { EXCEPTION_TRACKER_URL } from '@dimensiondev/constants/static';
 import { envs } from '@dimensiondev/envs/web';
 import { isExceptionTrackerEnabled } from '@dimensiondev/exception-tracker';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
 export const runtime = 'edge';

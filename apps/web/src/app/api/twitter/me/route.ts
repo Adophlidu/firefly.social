@@ -1,5 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { z } from 'zod';
 
 import {
@@ -8,7 +9,6 @@ import {
     MAX_PROFILE_LOCATION_SIZE,
     MAX_PROFILE_WEBSITE_SIZE,
 } from '#/constants/limitation.js';
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { logger } from '#/libs/Logger.js';

@@ -1,11 +1,11 @@
 import { envs } from '@dimensiondev/envs/web';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { generateSHA256JWT } from '@dimensiondev/utils/generateSHA256JWT';
 import dayjs from 'dayjs';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { generateFarcasterSignatures } from '#/providers/firefly/auth/generateFarcasterSignatures.js';

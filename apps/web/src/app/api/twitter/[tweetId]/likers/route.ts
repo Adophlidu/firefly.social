@@ -1,9 +1,9 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { z } from 'zod';
 
 import { TWITTER_USER_OPTIONS } from '#/constants/twitter.js';
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

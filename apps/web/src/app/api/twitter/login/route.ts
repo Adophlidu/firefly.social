@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { encodeAsciiPayload } from '@dimensiondev/utils/encodeSessionPayload';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { createTwitterSessionBeforeLogin } from '#/providers/twitter/createTwitterSessionPayload.js';
 import { TwitterSessionPayload } from '#/providers/twitter/SessionPayload.js';

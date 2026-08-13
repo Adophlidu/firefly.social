@@ -1,11 +1,11 @@
 import { envs } from '@dimensiondev/envs/web';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import dayjs from 'dayjs';
 import type { NextRequest } from 'next/server.js';
 import { mnemonicToAccount } from 'viem/accounts';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { HexString } from '#/schemas/HexString.js';

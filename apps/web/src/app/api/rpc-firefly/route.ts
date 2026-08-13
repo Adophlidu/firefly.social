@@ -1,8 +1,8 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
 import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getFormDataWithZodSchema } from '#/helpers/getFormDataWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';

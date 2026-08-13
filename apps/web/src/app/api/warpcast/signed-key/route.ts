@@ -1,8 +1,8 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { waitForSignedKeyRequest } from '#/providers/farcaster/waitForSignedKeyRequest.js';

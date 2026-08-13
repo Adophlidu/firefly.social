@@ -1,6 +1,5 @@
+import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { InlineErrorV2 } from 'twitter-api-v2';
-
-import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
 
 export function createTwitterErrorResponseJSON(errors: InlineErrorV2[] | undefined) {
     if (Array.isArray(errors)) {

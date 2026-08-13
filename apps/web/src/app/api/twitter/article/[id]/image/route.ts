@@ -1,10 +1,10 @@
 import type { NextRequestContext } from '@dimensiondev/types';
 import { compose } from '@dimensiondev/utils/compose';
+import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
-import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { qAny } from '#/helpers/q.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

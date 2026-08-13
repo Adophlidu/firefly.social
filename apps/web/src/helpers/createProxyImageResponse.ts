@@ -1,6 +1,5 @@
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
-
-import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
+import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson';
 
 export async function createProxyImageResponse(url: string) {
     const response = await fetch(url);

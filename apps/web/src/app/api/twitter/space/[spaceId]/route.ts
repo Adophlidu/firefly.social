@@ -1,8 +1,8 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { z } from 'zod';
 
 import { SPACE_OPTIONS } from '#/constants/twitter.js';
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { createAppOnlyTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';

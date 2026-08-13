@@ -1,4 +1,5 @@
-import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
+import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
+
 import type { OrbResponse } from '#/providers/orb/type.js';
 
 export function createResponseJsonFromOrb<T>(response: OrbResponse<T>, fallback?: string) {

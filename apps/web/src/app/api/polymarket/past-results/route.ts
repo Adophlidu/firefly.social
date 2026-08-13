@@ -1,9 +1,9 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import urlcat from 'urlcat';
 import z from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';

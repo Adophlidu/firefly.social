@@ -1,8 +1,8 @@
 import { TWITTER_UPLOAD_MEDIA_URL } from '@dimensiondev/constants/static';
 import { compose } from '@dimensiondev/utils/compose';
+import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import urlcat from 'urlcat';
 
-import { createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { createTwitterClientV2 } from '#/providers/twitter/createTwitterClientV2.js';

@@ -1,8 +1,8 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { createErrorResponseJson, createSuccessResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 import z from 'zod';
 
-import { createErrorResponseJson, createSuccessResponseJson } from '#/helpers/createResponseJson.js';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getPolymarketEventsBySeries } from '#/providers/prediction/polymarket/getEventsBySeries.js';

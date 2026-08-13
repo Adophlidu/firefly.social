@@ -1,13 +1,13 @@
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { reportExceptionServer } from '@dimensiondev/exception-tracker';
 import type { NextRequestContext } from '@dimensiondev/types';
+import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson';
 import { NotFoundError, UnauthorizedError } from '@dimensiondev/utils/error';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import type { NextRequest } from 'next/server.js';
 import { ZodError } from 'zod';
 
 import { AccountSuspendedError, MalformedRequestError } from '#/constants/error.js';
-import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
 import { configureErrorCapture } from '#/providers/errorCapture/configure.js';
 
 // Ensure exception tracker is configured for server-side reporting

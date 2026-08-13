@@ -1,7 +1,7 @@
 import type { NextRequestContext } from '@dimensiondev/types';
+import { createErrorResponseJson } from '@dimensiondev/utils/createResponseJson';
 import type { NextRequest } from 'next/server.js';
 
-import { createErrorResponseJson } from '#/helpers/createResponseJson.js';
 import { getTwitterErrorMessage } from '#/providers/twitter/getTwitterErrorMessage.js';
 
 export function withTwitterRequestErrorHandler(

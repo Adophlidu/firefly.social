@@ -26,5 +26,6 @@
         "emitDeclarationOnly": true
     },
     "include": ["src/**/*"],
-    "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts"]
+    "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts"],
+    "references": [{ "path": "../enums" }]
 }
