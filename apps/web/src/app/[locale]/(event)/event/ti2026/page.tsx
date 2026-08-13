@@ -6,7 +6,7 @@ import { getEventPageMetadata } from '#/providers/firefly/metadata/getEventPageM
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-    return getEventPageMetadata('polymarket_prediction4', '/event/prediction-campaign-4');
+    return getEventPageMetadata('ti2026', '/event/ti2026');
 }
 
 export default function Page() {
