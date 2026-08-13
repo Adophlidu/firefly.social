@@ -5,6 +5,7 @@ import { CharTag, DraftPostType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils/delay';
@@ -17,7 +18,6 @@ import { RouterProvider } from '@tanstack/react-router';
 import { $getRoot } from 'lexical';
 import { compact } from 'lodash-es';
 import { type Ref, useCallback, useRef } from 'react';
-import { useUpdateEffect } from 'react-use';
 import urlcat from 'urlcat';
 
 import { router } from '#/components/Compose/ComposeRouter.js';

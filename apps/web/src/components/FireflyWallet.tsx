@@ -8,6 +8,7 @@ import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { NetworkType, PageRoute, STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -21,7 +22,6 @@ import {
     useMemo,
     useRef,
 } from 'react';
-import { useUpdateEffect } from 'react-use';
 import type { Address } from 'viem';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';

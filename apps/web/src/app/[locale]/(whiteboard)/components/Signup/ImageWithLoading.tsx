@@ -1,10 +1,10 @@
 'use client';
 
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { ImageProps } from 'next/image.js';
 import { memo, useState } from 'react';
-import { useUpdateEffect } from 'react-use';
 
 import { Image } from '#/esm/Image.js';
 

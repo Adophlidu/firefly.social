@@ -1,8 +1,8 @@
 'use client';
 
 import type { PageRoute } from '@dimensiondev/enums';
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { memo, type ReactNode, useState } from 'react';
-import { useUpdateEffect } from 'react-use';
 
 import { usePathname } from '#/esm/navigation.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';

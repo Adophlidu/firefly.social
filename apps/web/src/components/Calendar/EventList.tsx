@@ -3,6 +3,7 @@
 import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import LocationIcon from '@dimensiondev/assets/location.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { EventSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { Loading } from '@dimensiondev/ui/Loading';
@@ -10,7 +11,6 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
 import { format } from 'date-fns';
 import { useRef } from 'react';
-import { useUpdateEffect } from 'react-use';
 
 import { useLumaEvents } from '#/components/Calendar/hooks/useLumaEvents.js';
 import { ImageLoader } from '#/components/Calendar/ImageLoader.js';

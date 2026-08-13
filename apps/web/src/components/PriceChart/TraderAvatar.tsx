@@ -1,5 +1,5 @@
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { memo, type SVGAttributes, useState } from 'react';
-import { useUpdateEffect } from 'react-use';
 
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 

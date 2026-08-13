@@ -4,11 +4,11 @@ import '#/styles/signup.css';
 
 import { SIGNUP_AUDIO_ID } from '@dimensiondev/constants/static';
 import { PageRoute, SignupStep } from '@dimensiondev/enums';
+import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { delay } from '@dimensiondev/utils/delay';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { AnimatePresence } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useUpdateEffect } from 'react-use';
 
 import { AccountForm } from '#/app/[locale]/(whiteboard)/signup/pages/AccountForm.js';
 import { playSignupAudio, preloadSignupAudio } from '#/app/[locale]/(whiteboard)/signup/pages/audio.js';
