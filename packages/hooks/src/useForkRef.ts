@@ -1,5 +1,3 @@
-'use client';
-
 // source: https://github.com/mui/material-ui/blob/bc483df19196832a250328dc97a5483ddea16546/packages/mui-utils/src/useForkRef/useForkRef.ts#L21
 
 import { useMemo } from 'react';

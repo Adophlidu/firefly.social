@@ -5,6 +5,7 @@ import { SUPPORTED_MULTIPLE_EMBED_SOURCES } from '@dimensiondev/constants/comput
 import { MIN_CHAR_LENGTH_TO_TRANSLATE, RP_HASH_TAG } from '@dimensiondev/constants/static';
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
@@ -40,7 +41,6 @@ import { removeAtEnd } from '#/helpers/removeAtEnd.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { trimify } from '#/helpers/trimify.js';
 import { useEverSeen } from '#/hooks/useEverSeen.js';
-import { useForkRef } from '#/hooks/useForkRef.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useMounted } from '#/hooks/useMounted.js';

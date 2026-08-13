@@ -1,12 +1,12 @@
 'use client';
 
+import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode, useEffect, useMemo, useRef } from 'react';
 
 import { toFixedTrimmed } from '#/helpers/polymarket.js';
-import { useForkRef } from '#/hooks/useForkRef.js';
 import type { BetsOrderBookItem } from '#/types/prediction.js';
 
 interface OrderBookUIProps extends HTMLProps<HTMLDivElement> {

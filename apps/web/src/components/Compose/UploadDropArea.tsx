@@ -1,4 +1,5 @@
 import { SUPPORTED_VIDEO_SOURCES } from '@dimensiondev/constants/computed';
+import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { compact } from 'lodash-es';
@@ -7,7 +8,6 @@ import { type HTMLProps, useEffect, useRef, useState } from 'react';
 import { getCurrentPostImageLimits, getCurrentPostVideoLimits } from '#/helpers/getCurrentPostImageLimits.js';
 import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isMediaFileType.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useForkRef } from '#/hooks/useForkRef.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 interface UploadDropAreaProps extends HTMLProps<HTMLDivElement> {
