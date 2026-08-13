@@ -14,8 +14,8 @@ import { AbortError, ForbiddenError, InvalidResultError } from '@dimensiondev/ut
 import { retry } from '@dimensiondev/utils/retry';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useState } from 'react';
-import { useAsync, useAsyncRetry, useUnmount } from 'react-use';
+import { useEffect, useState } from 'react';
+import { useAsync, useAsyncRetry } from 'react-use';
 
 import { InvalidOrbPermissionError } from '#/constants/error.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
@@ -147,10 +147,12 @@ export function OrbView() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initSignInData, setAsyncStatus]);
 
-    useUnmount(() => {
-        stopCountdown();
-        controller.current.abort();
-    });
+    useEffect(() => {
+        return () => {
+            stopCountdown();
+            controller.current.abort();
+        };
+    }, []);
 
     return (
         <div className="box-border flex flex-col rounded-xl p-6 pt-0 md:w-[500px]">

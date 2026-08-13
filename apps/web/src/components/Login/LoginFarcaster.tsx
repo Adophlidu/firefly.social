@@ -15,8 +15,8 @@ import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { ConnectorNotConnectedError } from '@wagmi/core';
-import { useState } from 'react';
-import { useAsyncFn, useUnmount } from 'react-use';
+import { useEffect, useState } from 'react';
+import { useAsyncFn } from 'react-use';
 import { UserRejectedRequestError } from 'viem';
 
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';
@@ -314,9 +314,11 @@ export function LoginFarcaster({ signType }: LoginFarcasterProps) {
         }
     });
 
-    useUnmount(() => {
-        if (IS_MOBILE_DEVICE) resetCountdown();
-    });
+    useEffect(() => {
+        return () => {
+            if (IS_MOBILE_DEVICE) resetCountdown();
+        };
+    }, []);
 
     return (
         <div className="box-border flex flex-col rounded-xl p-6 pt-0 md:w-[500px]">
