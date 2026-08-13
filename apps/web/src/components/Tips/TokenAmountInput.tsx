@@ -1,10 +1,10 @@
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback } from 'react';
 
 import { NUMERIC_INPUT_REGEXP_PATTERN } from '#/constants/regexp.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 
 const usdtValueConfigs = [{ usdt: 1 }, { usdt: 5 }, { usdt: 10 }, { usdt: 50 }];

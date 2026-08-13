@@ -3,6 +3,7 @@
 import 'swiper/css';
 
 import type { SocialSourceInURL } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { NotFoundError } from '@dimensiondev/utils/error';
@@ -13,7 +14,6 @@ import { STALE_TIMES } from '#/constants/query.js';
 import { notFound, useRouter } from '#/esm/navigation.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { PreviewMediaModalContent } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
 
 interface Props extends LayoutProps<{

@@ -2,6 +2,7 @@
 
 import { SessionType } from '@dimensiondev/enums';
 import { clearChunkReloadGuard, initGlobalErrorHandlers } from '@dimensiondev/exception-tracker';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -14,7 +15,6 @@ import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { persistSharerSession } from '#/helpers/sharerSession.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { logger } from '#/libs/Logger.js';
 import { configureErrorCapture } from '#/providers/errorCapture/configure.js';
 import { trackReferralEvent } from '#/providers/firefly/referral/trackReferral.js';

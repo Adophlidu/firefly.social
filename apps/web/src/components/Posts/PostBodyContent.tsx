@@ -7,6 +7,7 @@ import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
@@ -43,7 +44,6 @@ import { removeAtEnd } from '#/helpers/removeAtEnd.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { trimify } from '#/helpers/trimify.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

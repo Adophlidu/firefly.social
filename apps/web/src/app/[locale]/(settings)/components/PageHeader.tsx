@@ -2,12 +2,12 @@
 
 import ComebackIcon from '@dimensiondev/assets/comeback.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { PropsWithChildren } from 'react';
 
 import { Headline } from '#/app/[locale]/(settings)/components/Headline.js';
 import { useComeBack } from '#/hooks/useComeback.js';
-import { useIsLarge } from '#/hooks/useMediaQuery.js';
 
 type PageHeaderProps = PropsWithChildren<{
     enableBack?: boolean;

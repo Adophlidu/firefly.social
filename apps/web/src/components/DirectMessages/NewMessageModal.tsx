@@ -1,6 +1,7 @@
 'use client';
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -15,7 +16,6 @@ import type { DirectMessageContact } from '#/components/DirectMessages/types.js'
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { resolveInitials } from '#/helpers/resolveInitials.js';
 import { useDmProfileSearch } from '#/hooks/useDirectMessages.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 
 const CONTACT_ITEM_HEIGHT = 72;

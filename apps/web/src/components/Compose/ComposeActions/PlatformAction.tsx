@@ -1,6 +1,7 @@
 'use client';
 
 import { SORTED_SOCIAL_SOURCES, SUPPORTED_ANONYMOUS_POST_SOURCES } from '@dimensiondev/constants/computed';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Popover, PopoverButton } from '@headlessui/react';
@@ -12,7 +13,6 @@ import { PostBy } from '#/components/Compose/PostBy.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { postFeatures } from '#/settings/post.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 

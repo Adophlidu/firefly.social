@@ -1,6 +1,7 @@
 'use client';
 
 import CollectIcon from '@dimensiondev/assets/collect.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -12,7 +13,6 @@ import { memo } from 'react';
 import { PostCollect } from '#/components/Posts/PostCollect.js';
 import { openCollectPostModal } from '#/controllers/openCollectPostModal.js';
 import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openDraggablePopover.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface CollectProps {

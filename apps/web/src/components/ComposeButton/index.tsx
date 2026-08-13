@@ -1,9 +1,9 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 
 import { ComposeButtonForMobile } from '#/components/ComposeButton/ComposeButtonForMobile.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 export function ComposeButton() {
     const isMedium = useIsMedium();

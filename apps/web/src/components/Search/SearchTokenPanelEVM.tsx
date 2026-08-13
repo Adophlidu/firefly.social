@@ -1,6 +1,7 @@
 'use client';
 
 import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { chains, visibleChains } from '@dimensiondev/web3/chains';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
@@ -14,7 +15,6 @@ import { SearchContentPanel } from '#/components/Search/SearchContentPanel.js';
 import { TokenItem } from '#/components/Tips/TokenItem.js';
 import type { Token } from '#/hooks/useCustomFungibleTokens.js';
 import { useEvmTokens } from '#/hooks/useEvmTokens.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface SearchTokenPanelProps {
     address: string;

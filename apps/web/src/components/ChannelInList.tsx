@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -16,7 +17,6 @@ import { Link } from '#/components/Link.js';
 import { BioMarkup } from '#/components/Markup/BioMarkup.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { getChannelUrl } from '#/helpers/getChannelUrl.js';
-import { useIsSmall } from '#/hooks/useMediaQuery.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 

@@ -4,6 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { CharTag, DraftPostType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
+import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils/delay';
@@ -29,7 +30,6 @@ import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import { useApplyTempDraftPost } from '#/hooks/useApplyDraftPost.js';
-import { useIsSmall } from '#/hooks/useMediaQuery.js';
 import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
 import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

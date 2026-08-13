@@ -1,6 +1,7 @@
 'use client';
 
 import { FollowCategory, Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -17,7 +18,6 @@ import { Link } from '#/esm/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isBadProfile } from '#/helpers/isBadProfile.js';
 import { isCurrentProfile } from '#/helpers/isCurrentProfile.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 

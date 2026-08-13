@@ -1,13 +1,13 @@
 'use client';
 
 import { AsyncStatus } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { memo, useEffect, useRef } from 'react';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { useSearchParams } from '#/esm/navigation.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 export const ComposeWatcher = memo(function ComposeWatcher() {
     const search = useSearchParams();

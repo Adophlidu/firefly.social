@@ -3,6 +3,7 @@
 import AnonymousAvatar from '@dimensiondev/assets/anonymous-avatar.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ENABLED_REPLY_SOURCES } from '@dimensiondev/constants/computed';
+import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -17,7 +18,6 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentAvailableProfile } from '#/hooks/useCurrentProfile.js';
-import { useIsLarge } from '#/hooks/useMediaQuery.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 import type { CompositePost } from '#/types/compose.js';

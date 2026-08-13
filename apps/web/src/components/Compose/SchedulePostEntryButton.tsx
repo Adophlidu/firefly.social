@@ -4,6 +4,7 @@ import ScheduleIcon from '@dimensiondev/assets/schedule.svg';
 import { ENABLED_SCHEDULE_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -15,7 +16,6 @@ import { closeDraggablePopover, openDraggablePopover } from '#/controllers/openD
 import { openSchedulePostModal } from '#/controllers/openSchedulePostModal.js';
 import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { captureSchedulePostClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 

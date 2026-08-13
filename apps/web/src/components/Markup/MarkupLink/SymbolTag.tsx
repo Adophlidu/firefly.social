@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { memo, useMemo, useState } from 'react';
 
@@ -9,7 +10,6 @@ import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { resolveCoinGeckoChainId } from '#/helpers/resolveCoinGeckoChainId.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useTokenCoin } from '#/hooks/useTokenCoin.js';
 
 // The token hover card pulls in the recharts-backed SimplePriceChart. It only renders on

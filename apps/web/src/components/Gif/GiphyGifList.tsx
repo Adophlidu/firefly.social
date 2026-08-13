@@ -1,9 +1,9 @@
 import { MediaSource } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Grid, SearchContext, SuggestionBar } from '@giphy/react-components';
 import { memo, useContext } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { IGif } from '#/types/giphy.js';
 
 interface GiphyGifListProps {

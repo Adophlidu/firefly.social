@@ -6,6 +6,7 @@ import {
     SORTED_SOCIAL_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { FileMimeType } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { PopoverPanel } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { uniq } from 'lodash-es';
@@ -18,7 +19,6 @@ import { getCurrentPostGifLimits, getCurrentPostImageLimits } from '#/helpers/ge
 import { resolveSourcesName } from '#/helpers/resolveSourceName.js';
 import { validateVideoDuration } from '#/helpers/validateVideo.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { postFeatures } from '#/settings/post.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';

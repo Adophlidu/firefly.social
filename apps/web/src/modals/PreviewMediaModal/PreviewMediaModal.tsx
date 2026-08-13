@@ -1,9 +1,9 @@
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { useState } from 'react';
 
 import { dynamic } from '#/esm/dynamic.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { PreviewMediaModalContentProps } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
 import type { PreviewMediaModalRefType } from '#/modals/PreviewMediaModal/refs.js';

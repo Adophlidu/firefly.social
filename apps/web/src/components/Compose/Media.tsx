@@ -9,6 +9,7 @@ import {
     SUPPORTED_VIDEO_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { FileMimeType, MediaSource } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, Transition } from '@headlessui/react';
@@ -25,7 +26,6 @@ import {
     getCurrentPostVideoLimits,
 } from '#/helpers/getCurrentPostImageLimits.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { captureImageAddClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 

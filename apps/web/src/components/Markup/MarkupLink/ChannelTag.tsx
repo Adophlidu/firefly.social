@@ -1,5 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { useQuery } from '@tanstack/react-query';
@@ -12,7 +13,6 @@ import { useRouter } from '#/esm/navigation.js';
 import { isChannelNotFoundError } from '#/helpers/isChannelNotFoundError.js';
 import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 import { useChannelStoreState } from '#/store/useChannelStore.js';
 

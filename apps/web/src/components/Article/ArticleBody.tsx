@@ -4,6 +4,7 @@ import '#/styles/limo.css';
 import '#/styles/paragraph.css';
 
 import { ArticlePlatform, AttachmentType, Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
 
@@ -16,7 +17,6 @@ import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
 import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { Article } from '#/providers/types/Article.js';
 
 interface Props {

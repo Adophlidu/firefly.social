@@ -1,6 +1,7 @@
 'use client';
 
 import Lock from '@dimensiondev/assets/lock.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
@@ -8,7 +9,6 @@ import { memo } from 'react';
 
 import { PostBodyContent, type PostBodyContentProps } from '#/components/Posts/PostBodyContent.js';
 import { useDecryptPost } from '#/hooks/useDecryptPost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 export const PostBodyDecryption = memo(function PostBodyDecryption({ ref, ...props }: PostBodyContentProps) {
     const isMedium = useIsMedium('max');

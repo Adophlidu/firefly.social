@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { TOKEN_CATEGORIES } from '@dimensiondev/constants/computed';
 import { COINGECKO_SOL_COIN_ID, NO_TRACING_COINS } from '@dimensiondev/constants/static';
 import { TokenCategory } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { isTrackedChain, solana } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS, SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
@@ -11,7 +12,6 @@ import { use } from 'react';
 import type { TokenPageProps } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/types.js';
 import { resolveCoinGeckoCoinChainId } from '#/helpers/resolveCoingeckoCoinChainId.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useTokenInfo } from '#/hooks/useTokenInfo.js';
 
 export function useTokenPageParams({ params, searchParams }: TokenPageProps) {

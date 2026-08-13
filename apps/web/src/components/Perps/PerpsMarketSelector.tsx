@@ -5,6 +5,7 @@ import '@dimensiondev/ui/Tooltip.css';
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import {
     decodePerpsFavoriteChanged,
     IframeBridgeMethod,
@@ -52,7 +53,6 @@ import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { getPerpsCategories } from '#/providers/firefly/perps/getPerpsCategories.js';
 import { getPerpsTokens } from '#/providers/firefly/perps/getPerpsTokens.js';
 import {

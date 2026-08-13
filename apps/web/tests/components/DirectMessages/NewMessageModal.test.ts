@@ -42,7 +42,7 @@ vi.mock('@dimensiondev/ui/VirtualList', () => ({
 vi.mock('#/hooks/useDirectMessages.js', () => ({
     useDmProfileSearch: (...args: unknown[]) => profileSearchMock(...args),
 }));
-vi.mock('#/hooks/useMediaQuery.js', () => ({ useIsMedium: () => true }));
+vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsMedium: () => true }));
 
 const account = '0xCurrent';
 const contacts: DirectMessageContact[] = [

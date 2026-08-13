@@ -3,6 +3,7 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { GiphyTabType } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { SearchBar, SearchContextManager } from '@giphy/react-components';
@@ -15,7 +16,6 @@ import { useSize } from 'react-use';
 import { EmojiList } from '#/components/Gif/EmojiList.js';
 import { GiphyGifList } from '#/components/Gif/GiphyGifList.js';
 import { Image } from '#/esm/Image.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { IGif } from '#/types/giphy.js';
 
 interface GiphyGifSelectorProps {

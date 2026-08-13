@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { TippyContext, useTippyContext } from '@dimensiondev/ui/TippyContext';
 import type { TippyProps } from '@tippyjs/react';
@@ -7,7 +8,6 @@ import { memo, useState } from 'react';
 
 import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { ProfileCard } from '#/components/Profile/ProfileCard.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 

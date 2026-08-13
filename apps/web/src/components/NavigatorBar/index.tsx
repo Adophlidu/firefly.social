@@ -1,9 +1,9 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 
 import { NavigatorBarForMobile } from '#/components/NavigatorBar/NavigatorBarForMobile.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface NavigatorBarProps {
     enableSearch?: boolean;

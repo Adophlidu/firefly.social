@@ -1,6 +1,7 @@
 'use client';
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -11,7 +12,6 @@ import { memo, useState } from 'react';
 
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { createDmGifDraft } from '#/providers/orb/chat/media.js';
 import type { DmAttachmentDraft } from '#/providers/orb/chat/types.js';
 import { fetchDmGifs } from '#/services/fetchDmGifs.js';

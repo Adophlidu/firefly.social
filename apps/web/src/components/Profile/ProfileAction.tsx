@@ -2,6 +2,7 @@
 
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -20,7 +21,6 @@ import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useAuthenticatedDmAccount } from '#/hooks/useDmSession.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useRefreshedProfileInProfilePage } from '#/hooks/useRefreshedProfile.js';
 import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';

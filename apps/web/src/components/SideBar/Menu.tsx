@@ -6,6 +6,7 @@ import PerpetualsIcon from '@dimensiondev/assets/perpetuals.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
 import SettingsIcon from '@dimensiondev/assets/setting.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
@@ -28,7 +29,6 @@ import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
 import { isRoutePathname } from '#/helpers/isRoutePathname.js';
-import { useIsLarge } from '#/hooks/useMediaQuery.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 const Footer = dynamic(() => import('#/components/SideBar/Footer.js').then((x) => x.Footer), {

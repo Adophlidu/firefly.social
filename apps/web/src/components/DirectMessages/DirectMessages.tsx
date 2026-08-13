@@ -2,6 +2,7 @@
 
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -42,7 +43,6 @@ import {
     useStartDmChat,
 } from '#/hooks/useDirectMessages.js';
 import { useDmRealtime } from '#/hooks/useDmRealtime.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 import type { ChatChannel, ChatMessage, UserMetadata } from '#/providers/orb/chat/types.js';
 

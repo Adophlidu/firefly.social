@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import {
     type ChartApi,
@@ -30,7 +31,6 @@ import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/component
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface Props {
     coin: string;

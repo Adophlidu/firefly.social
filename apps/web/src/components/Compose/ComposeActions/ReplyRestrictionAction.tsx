@@ -1,5 +1,6 @@
 import { ENABLED_REPLY_SETTINGS_POST_SOURCES } from '@dimensiondev/constants/computed';
 import { RestrictionType } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
@@ -9,7 +10,6 @@ import { memo, useState } from 'react';
 
 import { ReplyRestriction } from '#/components/Compose/ReplyRestriction.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useValidRestrictionTypes } from '#/hooks/useValidRestrictionTypes.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 

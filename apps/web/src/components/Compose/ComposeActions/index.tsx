@@ -1,5 +1,6 @@
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { compact, values } from 'lodash-es';
 import { useMemo } from 'react';
 
@@ -20,7 +21,6 @@ import {
     getCurrentPostVideoLimits,
 } from '#/helpers/getCurrentPostImageLimits.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 

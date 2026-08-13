@@ -1,4 +1,5 @@
 import FireflyCard from '@dimensiondev/assets/firefly-card.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { throttle } from 'lodash-es';
 import { memo, useEffect, useRef, useState } from 'react';
@@ -6,7 +7,6 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { toggleSignupAudio } from '#/app/[locale]/(whiteboard)/signup/pages/audio.js';
 import { Image } from '#/esm/Image.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface GamePlayerProps {
     avatar?: string;

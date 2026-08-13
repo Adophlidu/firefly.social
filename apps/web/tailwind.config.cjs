@@ -133,7 +133,7 @@ module.exports = {
                 modal: '40',
             },
         },
-        // please apply the same value in src/hooks/useMediaQuery.ts
+        // please apply the same value in packages/hooks/src/useMediaQuery.ts
         screens: {
             sm: '320px',
             md: '619px',

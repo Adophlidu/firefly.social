@@ -2,6 +2,7 @@
 
 import { ENABLED_BOOKMARK_SOURCES } from '@dimensiondev/constants/computed';
 import { PostType, Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { type HTMLProps, memo } from 'react';
@@ -18,7 +19,6 @@ import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { useIsPostDetailPage } from '#/hooks/post/useIsPostDetailPage.js';
 import type { CommentComposeOptions } from '#/hooks/useCommentPost.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 /** Drop selected actions from the PostActions row (used by the Orb comment cell). */

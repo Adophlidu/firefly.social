@@ -1,3 +1,4 @@
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover } from '@dimensiondev/ui/Popover';
@@ -5,7 +6,6 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { type Ref, useState } from 'react';
 
 import { dynamic } from '#/esm/dynamic.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { ShareImageModalOpenProps, ShareImageModalRefType } from '#/modals/ShareImageModal/refs.js';
 

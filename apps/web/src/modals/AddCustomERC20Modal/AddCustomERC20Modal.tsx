@@ -1,6 +1,7 @@
 'use client';
 
 import { CustomTokenType } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils/delay';
@@ -22,7 +23,6 @@ import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { useEvmTokens } from '#/hooks/useEvmTokens.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { AddCustomERC20ModalOpenProps, AddCustomERC20ModalRefType } from '#/modals/AddCustomERC20Modal/refs.js';
 import { searchTokenLogoURI } from '#/providers/firefly/endpoint/searchTokenLogoURI.js';

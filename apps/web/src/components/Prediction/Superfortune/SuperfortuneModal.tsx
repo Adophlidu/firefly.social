@@ -3,6 +3,7 @@
 import DownloadIcon from '@dimensiondev/assets/download2.svg';
 import ExportIcon from '@dimensiondev/assets/export.svg';
 import SendIcon from '@dimensiondev/assets/send2.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
@@ -11,8 +12,6 @@ import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningI
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useState } from 'react';
-
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface SuperfortuneActionProps {
     icon: ReactNode;

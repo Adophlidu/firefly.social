@@ -4,6 +4,7 @@ import 'swiper/css';
 
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { ExploreType, Source } from '@dimensiondev/enums';
+import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
 import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
@@ -26,7 +27,6 @@ import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
-import { useIsLarge } from '#/hooks/useMediaQuery.js';
 import { getSuggestedFollowsInCard } from '#/services/getSuggestedFollows.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';

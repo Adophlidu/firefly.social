@@ -1,6 +1,7 @@
 'use client';
 
 import EmojiIcon from '@dimensiondev/assets/emoji.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -15,7 +16,6 @@ import { dynamic } from '#/esm/dynamic.js';
 import { Tippy } from '#/esm/Tippy.js';
 import { writeChars } from '#/helpers/chars.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useStateStable } from '#/hooks/useStateStable.js';
 import { captureEmojiClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';

@@ -3,6 +3,7 @@ import { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { CharTag, DraftPostType, FileMimeType, MediaSource } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { toFixed } from '@dimensiondev/web3/numbers';
 import { t } from '@lingui/core/macro';
@@ -24,7 +25,6 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { addSharerParam } from '#/helpers/sharerUrl.js';
 import { useCurrentFireflyAccountUID } from '#/hooks/useCurrentFireflyAccountUID.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
-import { useIsSmall } from '#/hooks/useMediaQuery.js';
 import { useSetEditorContent } from '#/hooks/useSetEditorContent.js';
 import { getHistoryDataById } from '#/providers/firefly/red-packet/getHistoryDataById.js';
 import { getMaskTypedMessage } from '#/providers/firefly/red-packet/getMaskTypedMessage.js';

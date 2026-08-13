@@ -1,11 +1,11 @@
 import type { RestrictionType } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { PopoverPanel, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useValidRestrictionTypes } from '#/hooks/useValidRestrictionTypes.js';
 import { captureReplyRestrictionChangeClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 

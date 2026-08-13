@@ -1,4 +1,5 @@
 import type { SocialSource } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Popover, PopoverButton } from '@headlessui/react';
@@ -9,7 +10,6 @@ import { ChannelSearchPanel } from '#/components/Compose/ChannelSearchPanel.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { resolveChannelName } from '#/helpers/resolveChannelName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 
 interface ActionProps {
     hasError: boolean;

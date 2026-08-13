@@ -5,6 +5,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import UserIcon from '@dimensiondev/assets/user.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -20,7 +21,6 @@ import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal
 import { isSameChannel } from '#/helpers/isSameChannel.js';
 import { resolveChannelName } from '#/helpers/resolveChannelName.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSearchChannels } from '#/hooks/useSearchChannel.js';
 import {
     canRequestLensClubMembership,

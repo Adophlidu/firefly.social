@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover } from '@dimensiondev/ui/Popover';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -9,7 +10,6 @@ import { createContext, useContext } from 'react';
 
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';
 import { closeTipsModal } from '#/controllers/openTipsModal.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import { useTipsStore } from '#/store/useTipsStore.js';
 

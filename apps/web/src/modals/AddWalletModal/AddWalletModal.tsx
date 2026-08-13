@@ -1,4 +1,5 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover } from '@dimensiondev/ui/Popover';
@@ -7,7 +8,6 @@ import { type Ref, useState } from 'react';
 
 import { CloseButton } from '#/components/IconButton.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { AddWalletModalOpenProps, AddWalletModalRefType } from '#/modals/AddWalletModal/refs.js';
 

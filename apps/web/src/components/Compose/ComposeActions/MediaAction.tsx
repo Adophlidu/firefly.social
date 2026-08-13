@@ -2,6 +2,7 @@
 
 import GalleryIcon from '@dimensiondev/assets/gallery.svg';
 import { FileMimeType } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -17,7 +18,6 @@ import {
     getCurrentPostVideoLimits,
 } from '#/helpers/getCurrentPostImageLimits.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 
 export const MediaAction = memo(function MediaAction() {

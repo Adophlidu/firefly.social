@@ -1,6 +1,7 @@
 'use client';
 
 import EmojiIcon from '@dimensiondev/assets/emoji.svg';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Popover as PopoverModal } from '@dimensiondev/ui/Popover';
 import { t } from '@lingui/core/macro';
 import type { Theme } from 'emoji-picker-react';
@@ -10,7 +11,6 @@ import { EmojiPickerPlaceholder } from '#/components/Compose/ComposeActions/Emoj
 import { dynamic } from '#/esm/dynamic.js';
 import { Tippy } from '#/esm/Tippy.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useStateStable } from '#/hooks/useStateStable.js';
 
 const DynamicEmojiPicker = dynamic(() => import('#/esm/EmojiPicker.js').then((module) => module.EmojiPicker), {

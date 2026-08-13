@@ -1,3 +1,4 @@
+import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useSizeStyle } from '@dimensiondev/hooks/useSizeStyle';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -8,7 +9,6 @@ import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';
 import { Link } from '#/esm/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { useIsLarge } from '#/hooks/useMediaQuery.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 export interface ProfileAvatarProps extends HTMLProps<HTMLElement> {

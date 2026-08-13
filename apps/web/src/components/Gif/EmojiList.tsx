@@ -1,11 +1,11 @@
 import { envs } from '@dimensiondev/envs/web';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { GiphyFetch } from '@giphy/js-fetch-api';
 import { Grid } from '@giphy/react-components';
 import { memo } from 'react';
 import { useAsyncFn } from 'react-use';
 
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { IGif } from '#/types/giphy.js';
 
 interface EmojiListProps {

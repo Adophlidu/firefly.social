@@ -2,6 +2,7 @@
 
 import WarnIcon from '@dimensiondev/assets/warning-circle.svg';
 import { Source } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -9,7 +10,6 @@ import { memo } from 'react';
 import { Link } from '#/components/Link.js';
 import type { PostBodyContentProps } from '#/components/Posts/PostBodyContent.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 const ModerationDescription = memo(function ModerationDescription({ post }: { post: Post }) {

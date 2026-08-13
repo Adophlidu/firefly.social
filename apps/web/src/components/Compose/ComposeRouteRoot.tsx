@@ -1,6 +1,7 @@
 'use client';
 
 import { DraftPostType } from '@dimensiondev/enums';
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
@@ -10,7 +11,6 @@ import { useEffect } from 'react';
 import { ComposeSend } from '#/components/Compose/ComposeSend.js';
 import { DraftButton } from '#/components/IconButton.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
-import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
 import { useComposeModalContext } from '#/modals/ComposeModal/context.js';
 import { captureDraftClickEvent } from '#/providers/telemetry/captureClickEvent.js';
