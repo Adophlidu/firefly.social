@@ -1,7 +1,7 @@
 import { MAX_SIZE_PER_CHUNK } from '@dimensiondev/constants/static';
+import { getVideoDuration } from '@dimensiondev/utils/getVideoDuration';
 import type { UploadMediaV1Params } from 'twitter-api-v2';
 
-import { getVideoDuration } from '#/helpers/getVideoDuration.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import { uploadToTwitterWithChunksV2 } from '#/providers/twitter/uploadToTwitterWithChunksV2.js';
 import type { TwitterMediaResponse } from '#/types/twitter.js';
