@@ -1,10 +1,10 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { removeAtEnd } from '@dimensiondev/utils/removeAtEnd';
 import { memo, useMemo } from 'react';
 
 import { PostMarkup } from '#/components/Markup/PostMarkup.js';
 import { Attachments } from '#/components/Posts/Attachment.js';
 import { PostLinks } from '#/components/Posts/PostLinks.js';
-import { removeAtEnd } from '#/helpers/removeAtEnd.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

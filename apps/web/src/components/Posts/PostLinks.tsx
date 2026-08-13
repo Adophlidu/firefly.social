@@ -2,6 +2,7 @@
 
 import { SUPPORTED_MULTIPLE_EMBED_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
+import { removeAtEnd } from '@dimensiondev/utils/removeAtEnd';
 import { compact, last, uniq } from 'lodash-es';
 import { memo, useEffect, useMemo } from 'react';
 
@@ -11,7 +12,6 @@ import { LINK_MARK_RE } from '#/constants/linkRegExp.js';
 import { readChars } from '#/helpers/chars.js';
 import { createDummyPost } from '#/helpers/createDummyPost.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
-import { removeAtEnd } from '#/helpers/removeAtEnd.js';
 import { resolveAllOembedUrls, resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { useClassifyPostLink, useClassifyPostLinks } from '#/hooks/useClassifyPostLink.js';
 import type { ClassifyPostLinkResult } from '#/providers/firefly/worker/getClassifyPostLinks.js';
