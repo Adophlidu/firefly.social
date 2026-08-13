@@ -5,6 +5,7 @@ import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { copyImageToClipboard, supportsImageClipboard } from '@dimensiondev/utils/copyImageToClipboard';
 import { delay } from '@dimensiondev/utils/delay';
 import { downloadImage } from '@dimensiondev/utils/downloadImage';
 import { t } from '@lingui/core/macro';
@@ -12,7 +13,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { CloseButton } from '#/components/IconButton.js';
-import { copyImageToClipboard, supportsImageClipboard } from '#/helpers/copyImageToClipboard.js';
 import { enqueueInfoMessage, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 
 interface ShareImageModalContentProps {
