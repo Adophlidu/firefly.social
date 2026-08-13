@@ -3,6 +3,7 @@
 import { FARCASTER_REPLY_COUNTDOWN } from '@dimensiondev/constants/static';
 import { AsyncStatus, FarcasterSignType, FarcasterSignType as SignType, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -35,7 +36,6 @@ import {
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
 import {
     captureFirstTimeClickInLogin,

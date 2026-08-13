@@ -3,6 +3,7 @@
 import SendIcon from '@dimensiondev/assets/send.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { Source } from '@dimensiondev/enums';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -22,7 +23,6 @@ import { getLensPostRestrictionChannel } from '#/helpers/getLensPostRestrictionC
 import { isValidPost } from '#/helpers/isValidPost.js';
 import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { useCheckPostMedias } from '#/hooks/useCheckPostMedias.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';

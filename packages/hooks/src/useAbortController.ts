@@ -1,6 +1,5 @@
 import { AbortError } from '@dimensiondev/utils/error';
-import { useRef } from 'react';
-import { useUnmount } from 'react-use';
+import { useEffect, useRef } from 'react';
 
 class Controller {
     private controller: AbortController | null = null;
@@ -26,9 +25,12 @@ class Controller {
 export function useAbortController() {
     const controllerRef = useRef(new Controller());
 
-    useUnmount(() => {
-        controllerRef.current.abort();
-    });
+    useEffect(() => {
+        const controller = controllerRef.current;
+        return () => {
+            controller.abort();
+        };
+    }, []);
 
     return controllerRef;
 }

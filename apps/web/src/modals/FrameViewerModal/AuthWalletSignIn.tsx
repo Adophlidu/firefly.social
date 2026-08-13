@@ -1,3 +1,4 @@
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -12,7 +13,6 @@ import { useAsyncRetry } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { logger } from '#/libs/Logger.js';
 import { InfoCard } from '#/modals/FrameViewerModal/InfoCard.js';
 import { LoadingCard } from '#/modals/FrameViewerModal/LoadingCard.js';

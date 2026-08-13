@@ -3,6 +3,7 @@
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { ORB_REPLY_COUNTDOWN, SEVEN_DAYS } from '@dimensiondev/constants/static';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -27,7 +28,6 @@ import {
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { getLensProfileById } from '#/providers/lens/getLensProfileById.js';
 import { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';

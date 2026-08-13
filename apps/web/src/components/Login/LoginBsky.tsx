@@ -6,6 +6,7 @@ import GlobalIcon from '@dimensiondev/assets/global.svg';
 import LockIcon from '@dimensiondev/assets/lock.svg';
 import SecurityIcon from '@dimensiondev/assets/shield-security.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -32,7 +33,6 @@ import {
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { createBskyPublicAgent } from '#/providers/bsky/createBskyAgent.js';
 import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
 import { retryOnBskyWhenNetworkError } from '#/providers/bsky/retryOnBskyWhenNetworkError.js';

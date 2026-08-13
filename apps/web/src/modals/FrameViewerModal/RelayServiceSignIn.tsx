@@ -1,6 +1,7 @@
 import { FARCASTER_REPLY_URL } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -15,7 +16,6 @@ import urlcat from 'urlcat';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { logger } from '#/libs/Logger.js';
 import type { RelayConfirmationContext } from '#/modals/FrameViewerModal/RelayConfirmationRouter.js';
 import { captureFrameSignInEvent } from '#/providers/telemetry/captureFrameSignInEvent.js';

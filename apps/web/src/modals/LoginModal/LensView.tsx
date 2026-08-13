@@ -5,6 +5,7 @@ import ScanIcon from '@dimensiondev/assets/scan.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { AsyncStatus, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -36,7 +37,6 @@ import {
 import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { useCanBindMoreAccount } from '#/hooks/useCanBindMoreAccount.js';
 import { logger } from '#/libs/Logger.js';
 import { createAccountForProfileId } from '#/providers/lens/createAccountForProfileId.js';

@@ -3,6 +3,7 @@
 import EmailIcon from '@dimensiondev/assets/email2.svg';
 import LockIcon from '@dimensiondev/assets/lock.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -22,7 +23,6 @@ import {
     enqueueSuccessMessage,
     enqueueWarningMessage,
 } from '#/helpers/enqueueMessage.js';
-import { useAbortController } from '#/hooks/useAbortController.js';
 import { createAccountByPasscode } from '#/providers/email/createAccountByPasscode.js';
 import type { ThirdPartySession } from '#/providers/third-party/Session.js';
 import { thirdPartySessionHolder } from '#/providers/third-party/SessionHolder.js';
