@@ -1,4 +1,5 @@
 import { SwapFromPage } from '@dimensiondev/enums';
+import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isLessThan } from '@dimensiondev/web3/numbers';
@@ -38,7 +39,6 @@ import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { useDecimalInput } from '#/hooks/useDecimalInput.js';
 
 export const Route = createFileRoute('/perps/deposit')({
     component: PerpsDepositPage,

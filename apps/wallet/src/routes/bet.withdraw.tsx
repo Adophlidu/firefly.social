@@ -1,6 +1,7 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { BET_DEPOSIT_MIN_USD, PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
+import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount, isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -28,7 +29,6 @@ import { waitForPolymarketWithdraw } from '#/helpers/waitForPolymarketWithdraw.j
 import { useWithdrawToken } from '#/hooks/bet/useTokenDetail.js';
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { useDecimalInput } from '#/hooks/useDecimalInput.js';
 import { cn } from '#/lib/utils.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getPolymarketProfileListQueryOptions } from '#/queries/firefly/getPolymarketProfileListQueryOptions.js';

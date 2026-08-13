@@ -1,6 +1,7 @@
 import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import { BET_DEPOSIT_MIN_USD } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
+import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isLessThan, multipliedBy, toFixed } from '@dimensiondev/web3/numbers';
@@ -31,7 +32,6 @@ import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConv
 import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import { useEmbeddedWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
-import { useDecimalInput } from '#/hooks/useDecimalInput.js';
 import { getPolymarketWithdrawSupportedTokensQueryOptions } from '#/queries/firefly/getPolymarketWithdrawSupportedTokensQueryOptions.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
