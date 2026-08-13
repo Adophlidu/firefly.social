@@ -2,6 +2,7 @@ import { SORTED_SOCIAL_SOURCES, SUPPORTED_FRAME_SOURCES } from '@dimensiondev/co
 import type { SocialSource } from '@dimensiondev/enums';
 import { NODE_ENV, Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { getDetailedErrorMessage } from '@dimensiondev/utils/getDetailedErrorMessage';
 import { t } from '@lingui/core/macro';
 import { produce } from 'immer';
 import { compact, difference, first } from 'lodash-es';
@@ -20,7 +21,6 @@ import {
 } from '#/helpers/enqueueMessage.js';
 import { getCompositePost } from '#/helpers/getCompositePost.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
-import { getDetailedErrorMessage } from '#/helpers/getDetailedErrorMessage.js';
 import { getPostFailedAt } from '#/helpers/getPostFailedAt.js';
 import { resolveClubGatedMessage } from '#/helpers/resolveClubGatedMessage.js';
 import { resolvePostTo } from '#/helpers/resolvePostTo.js';

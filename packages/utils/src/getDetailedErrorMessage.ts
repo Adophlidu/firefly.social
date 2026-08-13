@@ -1,4 +1,4 @@
-import { isNetworkError } from '@dimensiondev/utils/isNetworkError';
+import { isNetworkError } from '#/isNetworkError.js';
 
 export function getDetailedErrorMessage(error: unknown) {
     if (!(error instanceof Error)) return `${error}`;
