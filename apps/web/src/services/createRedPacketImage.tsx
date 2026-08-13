@@ -1,5 +1,6 @@
 import type { Locale } from '@dimensiondev/enums';
 import { UnreachableError } from '@dimensiondev/utils/error';
+import { removeVS16s } from '@dimensiondev/utils/removeVS16s';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import satori from 'satori';
 import urlcat from 'urlcat';
@@ -8,7 +9,6 @@ import { RedPacketCover } from '#/components/RedPacket/Cover.js';
 import { RedPacketPayload } from '#/components/RedPacket/Payload.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { loadTwemojiUrls } from '#/helpers/loadTwemojiUrls.js';
-import { removeVS16s } from '#/helpers/removeVS16s.js';
 import { logger } from '#/libs/Logger.js';
 import type { ThemeByIdResponse } from '#/providers/types/FireflyRedPacket.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
