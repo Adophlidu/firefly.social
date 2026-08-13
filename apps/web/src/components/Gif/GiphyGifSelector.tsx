@@ -10,8 +10,7 @@ import { SearchBar, SearchContextManager } from '@giphy/react-components';
 import { IS_SAFARI } from '@lexical/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { useMemo, useState } from 'react';
-import { useSize } from 'react-use';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { EmojiList } from '#/components/Gif/EmojiList.js';
 import { GiphyGifList } from '#/components/Gif/GiphyGifList.js';
@@ -34,14 +33,18 @@ function getGiphyMediaTabs() {
 export function GiphyGifSelector({ onSelected }: GiphyGifSelectorProps) {
     const isMedium = useIsMedium('max');
     const [tabType, setTabType] = useState<GiphyTabType>(GiphyTabType.Gifs);
+    const footerRef = useRef<HTMLDivElement>(null);
+    const [width, setWidth] = useState(0);
 
-    const [sizedFooter, { width }] = useSize(
-        <div className="mt-2 flex items-center justify-end pb-2 pr-3 text-[13px] font-bold text-second">
-            <Trans>Powered by</Trans>
-            <Image className="ml-2" alt="GIPHY" src="/image/giphy.png" width={12} height={12} />
-            <span className="text-black dark:text-white">GIPHY</span>
-        </div>,
-    );
+    useEffect(() => {
+        const node = footerRef.current;
+        if (!node) return;
+        const update = () => setWidth(node.offsetWidth);
+        update();
+        const observer = new ResizeObserver(update);
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, []);
 
     const searchOptions = useMemo(
         () => ({
@@ -96,7 +99,14 @@ export function GiphyGifSelector({ onSelected }: GiphyGifSelectorProps) {
                         </ClickableButton>
                     ))}
                 </div>
-                {sizedFooter}
+                <div
+                    ref={footerRef}
+                    className="mt-2 flex items-center justify-end pb-2 pr-3 text-[13px] font-bold text-second"
+                >
+                    <Trans>Powered by</Trans>
+                    <Image className="ml-2" alt="GIPHY" src="/image/giphy.png" width={12} height={12} />
+                    <span className="text-black dark:text-white">GIPHY</span>
+                </div>
             </div>
         </SearchContextManager>
     );
