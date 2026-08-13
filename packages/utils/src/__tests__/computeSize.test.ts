@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { computeSize } from '#/helpers/computeSize.js';
+import { computeSize } from '../computeSize';
 
 describe('computeSize', () => {
     test.each([
