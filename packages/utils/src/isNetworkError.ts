@@ -1,4 +1,4 @@
-import { NetworkError } from '@dimensiondev/utils/error';
+import { NetworkError } from '#/error.js';
 
 // Substrings of the raw `TypeError` browsers throw from `fetch()` when the
 // request never reaches the server (connection dropped, CORS block, ad/script

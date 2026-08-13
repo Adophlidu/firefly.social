@@ -1,6 +1,5 @@
+import { isNetworkError } from '@dimensiondev/utils/isNetworkError';
 import { retryOnError } from '@dimensiondev/utils/retryOnError';
-
-import { isNetworkError } from '#/helpers/isNetworkError.js';
 
 /**
  * Retries `fn` on transient Bluesky transport failures (the browser's raw
