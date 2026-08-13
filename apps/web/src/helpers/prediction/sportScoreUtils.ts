@@ -298,3 +298,14 @@ export function isFirstLineDefaultMarket(market: BetsMarketDataForUI): boolean {
     const type = market.sportsMarketType?.toLowerCase() ?? '';
     return type.includes('team_total') || type.startsWith('soccer_player_') || type.includes('total_corners');
 }
+
+const SPORT_WINNER_TYPE_RE = /^(?:child_moneyline|(?:game|map)(?:_\d+)?_winner)$/i;
+
+/**
+ * True for per-game / per-map "winner" markets (child_moneyline, game_winner, game_1_winner,
+ * map_winner, map_2_winner, …). These are moneyline-style: their `line` is the game/map number
+ * used by the line switcher, NOT a handicap, so they must never render a +/- spread label.
+ */
+export function isSportWinnerMarket(market: { sportsMarketType?: string }): boolean {
+    return SPORT_WINNER_TYPE_RE.test((market.sportsMarketType ?? '').toLowerCase());
+}

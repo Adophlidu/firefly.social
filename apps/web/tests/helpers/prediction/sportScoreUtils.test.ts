@@ -6,6 +6,7 @@ import {
     getResolvedSportOutcome,
     isFirstLineDefaultMarket,
     isPenaltyPeriod,
+    isSportWinnerMarket,
     type ResolvedSportOutcomeContext,
 } from '#/helpers/prediction/sportScoreUtils.js';
 import type { BetsMarketDataForUI, BetsMarketOutcome } from '#/types/prediction.js';
@@ -528,5 +529,29 @@ describe('isFirstLineDefaultMarket', () => {
 
     it('is false when sportsMarketType is missing', () => {
         expect(isFirstLineDefaultMarket(makeMarket({}))).toBe(false);
+    });
+});
+
+describe('isSportWinnerMarket', () => {
+    const mk = (sportsMarketType?: string) => ({ sportsMarketType });
+    it('matches per-game/per-map winner types', () => {
+        expect(isSportWinnerMarket(mk('child_moneyline'))).toBe(true);
+        expect(isSportWinnerMarket(mk('game_winner'))).toBe(true);
+        expect(isSportWinnerMarket(mk('game_1_winner'))).toBe(true);
+        expect(isSportWinnerMarket(mk('map_winner'))).toBe(true);
+        expect(isSportWinnerMarket(mk('map_2_winner'))).toBe(true);
+    });
+    it('is case-insensitive', () => {
+        expect(isSportWinnerMarket(mk('CHILD_MONEYLINE'))).toBe(true);
+    });
+    it('is false for spreads / handicaps / totals / novelty types', () => {
+        expect(isSportWinnerMarket(mk('spreads'))).toBe(false);
+        expect(isSportWinnerMarket(mk('game_handicap'))).toBe(false);
+        expect(isSportWinnerMarket(mk('map_handicap'))).toBe(false);
+        expect(isSportWinnerMarket(mk('game_1_handicap'))).toBe(false);
+        expect(isSportWinnerMarket(mk('totals'))).toBe(false);
+        expect(isSportWinnerMarket(mk('game_4_lol_penta_kill'))).toBe(false);
+        expect(isSportWinnerMarket(mk(undefined))).toBe(false);
+        expect(isSportWinnerMarket(mk(''))).toBe(false);
     });
 });

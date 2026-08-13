@@ -8,7 +8,7 @@ import { useAsyncFn } from 'react-use';
 
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
-import { abbreviateOutcomeLabel, formatLine } from '#/helpers/prediction/sportScoreUtils.js';
+import { abbreviateOutcomeLabel, formatLine, isSportWinnerMarket } from '#/helpers/prediction/sportScoreUtils.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
 import { SportMarketGroupType } from '#/types/prediction.js';
@@ -68,16 +68,17 @@ export const SportBuyButtons = memo(function SportBuyButtons({
     if (isResolved || disabled) return null;
 
     const compact = size === 'compact' || !!showDraw;
-    const isSpread = sectionType === SportMarketGroupType.Spread;
+    const isWinner = isSportWinnerMarket(market);
+    const useSpread = sectionType === SportMarketGroupType.Spread && !isWinner;
     const isTotal = sectionType === SportMarketGroupType.Total;
     const getOutcomeMeta = (index: number, fallbackLabel: string, fallbackColor: string) => {
         const team = outcomeTeams?.[index];
         const abbreviation = team?.abbreviation || team?.name;
         const defaultLabel = abbreviation || outcomes[index]?.label || fallbackLabel;
         const spreadLabel =
-            isSpread && line != null // eslint-disable-line eqeqeq -- != null narrows both null and undefined
+            useSpread && line != null // eslint-disable-line eqeqeq -- != null narrows both null and undefined
                 ? [abbreviation, formatSpreadLabel(line, index)].filter(Boolean).join(' ')
-                : isSpread
+                : useSpread
                   ? extractSpreadValue(outcomes[index]?.label || '') || defaultLabel
                   : defaultLabel;
         // Abbreviate Over/Under for total-type markets, appending the line value
