@@ -2,6 +2,7 @@
 
 import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
 import FollowedIcon from '@dimensiondev/assets/followed.svg';
+import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -11,7 +12,6 @@ import type { Address } from 'viem';
 
 import { ToggleMuteWalletButton } from '#/components/Profile/MuteWalletButton.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useEverSeen } from '#/hooks/useEverSeen.js';
 import { useIsFollowingWallet } from '#/hooks/useIsFollowingWallet.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsWalletMuted } from '#/hooks/useIsWalletMuted.js';

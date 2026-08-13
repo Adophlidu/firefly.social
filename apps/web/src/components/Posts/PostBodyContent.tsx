@@ -5,6 +5,7 @@ import { SUPPORTED_MULTIPLE_EMBED_SOURCES } from '@dimensiondev/constants/comput
 import { MIN_CHAR_LENGTH_TO_TRANSLATE, RP_HASH_TAG } from '@dimensiondev/constants/static';
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
@@ -41,7 +42,6 @@ import { setPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { removeAtEnd } from '#/helpers/removeAtEnd.js';
 import { resolveOembedUrl } from '#/helpers/resolveOembedUrl.js';
 import { trimify } from '#/helpers/trimify.js';
-import { useEverSeen } from '#/hooks/useEverSeen.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';

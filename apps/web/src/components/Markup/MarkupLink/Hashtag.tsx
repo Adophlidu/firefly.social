@@ -1,13 +1,13 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
+import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { memo, useEffect } from 'react';
 
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { useRouter } from '#/esm/navigation.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
-import { useEverSeen } from '#/hooks/useEverSeen.js';
 
 export const Hashtag = memo<Omit<MarkupLinkProps, 'post'>>(function Hashtag({ title, source }) {
     const router = useRouter();
