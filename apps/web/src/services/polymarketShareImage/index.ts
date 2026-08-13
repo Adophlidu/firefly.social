@@ -1,4 +1,5 @@
 import { removeVS16s } from '@dimensiondev/utils/removeVS16s';
+import { svgToPngBlob } from '@dimensiondev/utils/svgToPngBlob';
 import satori from 'satori';
 import { parse as parseTwemoji } from 'twemoji-parser';
 
@@ -9,7 +10,6 @@ import type {
     PolymarketShareSportInfo,
     PolymarketShareSportTeam,
 } from '#/helpers/polymarketShareImage.js';
-import { svgToPngBlob } from '#/helpers/svgToPngBlob.js';
 import { untilImageUrlLoaded } from '#/helpers/untilImageLoaded.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 import { fetchImageAsDataUri } from '#/services/polymarketShareImage/assets.js';
