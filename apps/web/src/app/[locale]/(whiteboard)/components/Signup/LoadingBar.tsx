@@ -1,8 +1,8 @@
 'use client';
 
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { Trans } from '@lingui/react/macro';
 import { memo, useState } from 'react';
-import { useMount } from 'react-use';
 
 const spinSpanPositions = [
     { right: 0, top: 0 },

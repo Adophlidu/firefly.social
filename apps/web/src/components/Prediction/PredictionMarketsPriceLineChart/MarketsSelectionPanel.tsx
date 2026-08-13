@@ -1,12 +1,12 @@
 'use client';
 
 import CloseIcon from '@dimensiondev/assets/close.svg';
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { hexToRGBA } from '@dimensiondev/utils/hexToRGBA';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-import { useMount } from 'react-use';
 
 import { MAX_MARKETS_COUNT_SELECTABLE } from '#/constants/bets.js';
 import { capturePolymarketEventChartChange } from '#/providers/telemetry/capturePolymarketEvent.js';

@@ -4,12 +4,12 @@ import AddIcon from '@dimensiondev/assets/add.svg';
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import MinusIcon from '@dimensiondev/assets/minus.svg';
 import PollIcon from '@dimensiondev/assets/poll.svg';
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useRef } from 'react';
-import { useMount } from 'react-use';
 
 import { DurationSelector } from '#/components/Poll/DurationSelector.js';
 import { POLL_OPTIONS_MIN_COUNT, POLL_PEER_OPTION_MAX_CHARS } from '#/constants/poll.js';

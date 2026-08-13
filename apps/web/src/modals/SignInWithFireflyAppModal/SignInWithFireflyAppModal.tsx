@@ -3,6 +3,7 @@
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { bom } from '@dimensiondev/utils/bom';
@@ -13,7 +14,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useState } from 'react';
 import QRCode from 'react-qr-code';
-import { useMount } from 'react-use';
 import urlcat from 'urlcat';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
@@ -182,17 +182,19 @@ function Content({ enabled, onClose }: { enabled: boolean; onClose?: () => void 
 
 function SchemaLink({ url, session, otp }: { url: string; otp: string; session: string }) {
     const router = useRouter();
-    useMount(async () => {
-        await openAppSchemes({
-            [DeviceType.IOS]: url,
-            [DeviceType.Android]: url,
-        });
-        router.replace(
-            urlcat(bom.location?.origin ?? SITE_URL, '/redirect/login/scan/:session/:otp', {
-                session,
-                otp,
-            }),
-        );
+    useMount(() => {
+        void (async () => {
+            await openAppSchemes({
+                [DeviceType.IOS]: url,
+                [DeviceType.Android]: url,
+            });
+            router.replace(
+                urlcat(bom.location?.origin ?? SITE_URL, '/redirect/login/scan/:session/:otp', {
+                    session,
+                    otp,
+                }),
+            );
+        })();
     });
     return (
         <div className="align-center flex h-[270px] flex-col items-center justify-center text-center">

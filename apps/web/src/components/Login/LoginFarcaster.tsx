@@ -5,6 +5,7 @@ import { AsyncStatus, FarcasterSignType, FarcasterSignType as SignType, Source, 
 import { envs } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
@@ -15,7 +16,7 @@ import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import { useState } from 'react';
-import { useAsyncFn, useMount, useUnmount } from 'react-use';
+import { useAsyncFn, useUnmount } from 'react-use';
 import { UserRejectedRequestError } from 'viem';
 
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';

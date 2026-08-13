@@ -3,12 +3,12 @@ import FireflyLogo from '@dimensiondev/assets/firefly.round.svg';
 import type { ProfilePageSource } from '@dimensiondev/enums';
 import { Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
-import { useMount } from 'react-use';
 
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
@@ -27,9 +27,11 @@ export function TopProfileMenuItem({ profile, identity }: { profile: FireflyProf
     const source = profile.identity.source as ProfilePageSource;
     const [isMounted, setIsMounted] = useState(false);
 
-    useMount(async () => {
-        await delay(500);
-        setIsMounted(true);
+    useMount(() => {
+        void (async () => {
+            await delay(500);
+            setIsMounted(true);
+        })();
     });
 
     if (!isProfilePageSource(source)) return null;

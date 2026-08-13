@@ -1,8 +1,8 @@
 'use client';
 
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useRef } from 'react';
-import { useMount } from 'react-use';
 
 export interface TimePickerProps {
     open: boolean;

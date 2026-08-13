@@ -1,8 +1,9 @@
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
+import { useMount } from '@dimensiondev/hooks/useMount';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
 import { memo } from 'react';
-import { useAsyncFn, useMount } from 'react-use';
+import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
 import { Button } from '#/components/ui/button.js';
