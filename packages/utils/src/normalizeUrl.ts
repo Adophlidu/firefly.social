@@ -1,4 +1,4 @@
-import { fixUrlProtocol } from '@dimensiondev/utils/parseUrl';
+import { fixUrlProtocol } from '#/parseUrl.js';
 
 /**
  * normalizeUrl('example.com') => 'https://example.com/'
