@@ -1,12 +1,12 @@
 import { ENABLED_DECRYPT_SOURCES } from '@dimensiondev/constants/computed';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { t } from '@lingui/core/macro';
 import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
-import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import type { Post } from '#/providers/types/SocialMedia.js';

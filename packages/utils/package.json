@@ -37,9 +37,11 @@
         "access": "restricted"
     },
     "dependencies": {
-        "dayjs": "^1.11.21"
+        "dayjs": "^1.11.21",
+        "lodash-es": "^4.17.23"
     },
     "devDependencies": {
+        "@types/lodash-es": "^4.17.12",
         "tsdown": "^0.21.10",
         "vitest": "^3.2.7"
     }

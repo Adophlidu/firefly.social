@@ -1,9 +1,9 @@
 'use client';
 
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
+import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 
-import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { ReferralAccountPlatform } from '#/helpers/resolveActivityUrl.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 import { getPublicParameters } from '#/providers/telemetry/getPublicParameters.js';

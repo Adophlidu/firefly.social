@@ -1,8 +1,8 @@
+import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { fetchAccount } from '@lens-protocol/client/actions';
 import type { Address } from 'viem';
 
-import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';

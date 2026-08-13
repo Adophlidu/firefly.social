@@ -1,5 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 import { AuthenticationError, NotImplementedError } from '@dimensiondev/utils/error';
+import { memoizePromiseWithTime } from '@dimensiondev/utils/memoizePromise';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sendCustomEip712Transaction, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -13,7 +14,6 @@ import { WalletAddressMismatchError } from '#/constants/error.js';
 import { SetQueryDataForVote } from '#/decorators/SetQueryDataForVote.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
-import { memoizePromiseWithTime } from '#/helpers/memoizePromise.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';
 import { withSkipWalletAuth } from '#/helpers/withSkipWalletAuth.js';
 import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';

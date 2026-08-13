@@ -1,6 +1,6 @@
+import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 
-import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { resolveFireflyAccountId } from '#/helpers/resolveFireflyProfileId.js';
 import { getWalletEventParameters } from '#/providers/telemetry/getWalletEventParameters.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';

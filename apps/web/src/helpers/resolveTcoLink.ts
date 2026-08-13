@@ -1,6 +1,6 @@
+import { memoizePromiseWithTime } from '@dimensiondev/utils/memoizePromise';
 import { tcoWorker } from '@dimensiondev/workers-client';
 
-import { memoizePromiseWithTime } from '#/helpers/memoizePromise.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 type TcoResponse = ResponseJson<{

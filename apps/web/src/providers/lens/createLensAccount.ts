@@ -1,6 +1,7 @@
 import { Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { InvalidResultError } from '@dimensiondev/utils/error';
+import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { retry } from '@dimensiondev/utils/retry';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import type { SessionClient } from '@lens-protocol/client';
@@ -10,7 +11,6 @@ import { mainnet } from 'viem/chains';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
-import { memoizePromise } from '#/helpers/memoizePromise.js';
 import { safeEvmAddress } from '#/helpers/safeEvmAddress.js';
 import { reportLensAccount } from '#/providers/firefly/report/reportLensAccount.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

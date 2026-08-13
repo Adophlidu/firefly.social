@@ -1,4 +1,5 @@
-import { memoizePromise } from '#/helpers/memoizePromise.js';
+import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
+
 import type { VideoMetadata } from '#/types/compose.js';
 
 function resolver(file: File) {
