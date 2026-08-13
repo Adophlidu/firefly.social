@@ -1,5 +1,6 @@
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import SelectedIcon from '@dimensiondev/assets/selected.svg';
+import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -16,7 +17,6 @@ import { Image } from '#/components/Image.js';
 import { Spinner } from '#/components/ui/spinner.js';
 import { splitAddressForHighlight } from '#/helpers/deposit/splitAddressForHighlight.js';
 import { toastLoading } from '#/helpers/toastLoading.js';
-import { useCopyText } from '#/hooks/useCopyText.js';
 import { useTronDepositStatusPolling } from '#/hooks/useTronDepositStatusPolling.js';
 import { cn } from '#/lib/utils.js';
 import type { DepositAllSupportedTokenItem } from '#/providers/types/Firefly.js';

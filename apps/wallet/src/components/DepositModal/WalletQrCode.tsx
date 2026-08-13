@@ -1,4 +1,5 @@
 import InfoIcon from '@dimensiondev/assets/info-outline.svg';
+import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useAtomValue } from 'jotai';
@@ -6,7 +7,6 @@ import { memo } from 'react';
 import QRCode from 'react-qr-code';
 
 import { Button } from '#/components/ui/button.js';
-import { useCopyText } from '#/hooks/useCopyText.js';
 import { evmWalletAddressAtom } from '#/store/embeddedWallets.js';
 
 export const WalletQrCode = memo(function WalletQrCode() {

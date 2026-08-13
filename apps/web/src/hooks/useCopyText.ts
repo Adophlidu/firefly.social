@@ -1,8 +1,8 @@
 'use client';
 
+import { useCopyText as useCopyTextBase } from '@dimensiondev/hooks/useCopyText';
 import { t } from '@lingui/core/macro';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useCopyToClipboard } from 'usehooks-ts';
+import { useCallback } from 'react';
 
 import { enqueueSuccessMessage, type MessageOptions } from '#/helpers/enqueueMessage.js';
 
@@ -15,25 +15,15 @@ export function useCopyText(
     text: string,
     options: Pick<ImmediateOptions, 'enqueueSuccessMessage'> = { enqueueSuccessMessage: true },
 ) {
-    const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-    const [copied, setCopied] = useState(false);
-    const [, copyToClipboard] = useCopyToClipboard();
-
-    useEffect(() => {
-        return () => clearTimeout(timerRef.current);
-    }, []);
+    const [copied, copy] = useCopyTextBase(text);
 
     const handleCopy = useCallback(
         (immediateText?: string, immediateOptions?: ImmediateOptions) => {
-            copyToClipboard(immediateText ?? text);
-            setCopied(true);
-            clearTimeout(timerRef.current);
-            timerRef.current = setTimeout(setCopied, 1500, false);
+            copy(immediateText);
             const finalOptions = { enqueueSuccessMessage: options.enqueueSuccessMessage, ...immediateOptions };
             if (finalOptions.enqueueSuccessMessage) enqueueSuccessMessage(t`Copied`, finalOptions.messageOptions);
         },
-        [text, copyToClipboard, options.enqueueSuccessMessage],
+        [copy, options.enqueueSuccessMessage],
     );
 
     return [copied, handleCopy] as const;

@@ -2,10 +2,11 @@
 
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import CopyIcon from '@dimensiondev/assets/copy.svg';
+import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Trans } from '@lingui/react/macro';
 import type { TippyProps } from '@tippyjs/react';
-import { type HTMLProps, useEffect, useRef, useState } from 'react';
+import type { HTMLProps } from 'react';
 
 export interface CopyTextButtonProps extends HTMLProps<HTMLButtonElement> {
     text: string;
@@ -16,10 +17,7 @@ export interface CopyTextButtonProps extends HTMLProps<HTMLButtonElement> {
 }
 
 export function CopyTextButton({ text, tooltipProps, size = 14, onCopied, ...rest }: CopyTextButtonProps) {
-    const [copied, setCopied] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-    useEffect(() => () => clearTimeout(timerRef.current), []);
+    const [copied, handleCopy] = useCopyText(text);
 
     return (
         <Tooltip
@@ -34,10 +32,7 @@ export function CopyTextButton({ text, tooltipProps, size = 14, onCopied, ...res
                 type="button"
                 onClick={(e) => {
                     rest.onClick?.(e);
-                    void navigator.clipboard.writeText(text);
-                    setCopied(true);
-                    clearTimeout(timerRef.current);
-                    timerRef.current = setTimeout(setCopied, 1500, false);
+                    handleCopy();
                     onCopied?.(text);
                 }}
             >

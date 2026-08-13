@@ -4,6 +4,7 @@ import KeyIcon from '@dimensiondev/assets/key.svg';
 import SecurityIcon from '@dimensiondev/assets/security.svg';
 import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -19,7 +20,6 @@ import {
 import { Button } from '#/components/ui/button.js';
 import type { RouteModalProps } from '#/configs/modalRoutes.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import { useCopyText } from '#/hooks/useCopyText.js';
 import { getPolymarketAccountQueryOptions } from '#/queries/firefly/getPolymarketAccountQueryOptions.js';
 import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 

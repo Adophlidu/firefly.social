@@ -1,4 +1,5 @@
 import LeftArrowIcon from '@dimensiondev/assets/left-arrow.svg';
+import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
@@ -13,7 +14,6 @@ import {
     DialogOrDrawerTopButton,
 } from '#/components/DialogOrDrawer.js';
 import { ReceiveChainItem, type ReceiveChainItemProps } from '#/components/ReceiveModal/ReceiveChainItem.js';
-import { useCopyText } from '#/hooks/useCopyText.js';
 
 interface Props {
     items: Array<Omit<ReceiveChainItemProps, 'onClickQrCodeButton'>>;
