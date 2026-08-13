@@ -1,12 +1,12 @@
 'use client';
 
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
 import { forwardRef, memo, useRef } from 'react';
-import { useHover } from 'usehooks-ts';
 
 import { PostActions } from '#/components/Actions/PostActions.js';
 import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';

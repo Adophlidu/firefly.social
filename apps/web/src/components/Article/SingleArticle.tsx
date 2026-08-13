@@ -1,4 +1,5 @@
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -7,7 +8,6 @@ import { useQuery } from '@tanstack/react-query';
 import { first, isUndefined } from 'lodash-es';
 import { memo, useCallback, useRef } from 'react';
 import { useMount } from 'react-use';
-import { useHover } from 'usehooks-ts';
 
 import { ActivityCellArticleAction } from '#/components/ActivityCell/Article/ActivityCellArticleAction.js';
 import { ArticleBody } from '#/components/Article/ArticleBody.js';

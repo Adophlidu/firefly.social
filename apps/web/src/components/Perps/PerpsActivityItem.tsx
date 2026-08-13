@@ -2,6 +2,7 @@
 
 import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@dimensiondev/perps-core/utils';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
@@ -13,7 +14,6 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { first, isUndefined } from 'lodash-es';
 import { memo, type ReactNode, useRef } from 'react';
-import { useHover } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { Avatar } from '#/components/Avatar.js';

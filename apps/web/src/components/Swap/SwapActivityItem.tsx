@@ -2,6 +2,7 @@
 
 import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import { Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
@@ -13,7 +14,6 @@ import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
 import { first, isUndefined } from 'lodash-es';
 import { memo, useRef } from 'react';
-import { useHover } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { Avatar } from '#/components/Avatar.js';

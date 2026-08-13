@@ -1,6 +1,7 @@
 'use client';
 
 import { PageRoute, Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -9,7 +10,6 @@ import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
 import { type HTMLProps, memo, type ReactNode, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
-import { useHover } from 'usehooks-ts';
 
 import { PostActions, type PostActionsMask } from '#/components/Actions/PostActions.js';
 import { NoSSR } from '#/components/NoSSR.js';

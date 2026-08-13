@@ -1,4 +1,5 @@
 import { Source, WalletProfileCategory } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
@@ -6,7 +7,6 @@ import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWit
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 import { memo, useCallback, useRef } from 'react';
-import { useHover } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { Avatar } from '#/components/Avatar.js';

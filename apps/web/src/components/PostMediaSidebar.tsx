@@ -3,13 +3,13 @@
 import { MIN_POST_SIZE_PER_THREAD } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { useHover } from 'usehooks-ts';
 
 import { getPostDetailQuery, getPostThreadQuery } from '#/app/[locale]/(normal)/post/[source]/[id]/(detail)/query.js';
 import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';

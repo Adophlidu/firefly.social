@@ -1,10 +1,10 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MutableRefObject, useCallback, useEffect, useMemo, useRef } from 'react';
-import { useHover } from 'usehooks-ts';
 
 import { Link } from '#/components/Link.js';
 

@@ -1,8 +1,8 @@
 import { Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { memo, useRef } from 'react';
-import { useHover } from 'usehooks-ts';
 
 import { LikeButton } from '#/components/Actions/LikeButton.js';
 import { ActivityCellSnapshotAction } from '#/components/ActivityCell/Snapshot/ActivityCellSnapshotAction.js';
