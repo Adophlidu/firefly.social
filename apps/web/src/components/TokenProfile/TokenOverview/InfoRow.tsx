@@ -1,10 +1,9 @@
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { isNumber } from 'lodash-es';
 import type { HTMLProps, ReactNode } from 'react';
-
-import { formatPrice } from '#/helpers/formatPrice.js';
 
 function renderZero(value?: string) {
     return !value || value.replace('$', '') === '0' ? '-' : value;

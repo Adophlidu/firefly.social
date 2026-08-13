@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-    entry: ['src/*.ts', '!src/index.ts', '!src/__tests__/**'],
+    entry: ['src/*.ts', 'src/*.tsx', '!src/index.ts', '!src/__tests__/**'],
     format: ['esm', 'cjs'],
     fixedExtension: false,
     dts: true,

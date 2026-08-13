@@ -3,6 +3,7 @@ import { Source } from '@dimensiondev/enums';
 import type { NextRequestContext } from '@dimensiondev/types';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { compose } from '@dimensiondev/utils/compose';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { getChainIcon } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
@@ -13,7 +14,6 @@ import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
-import { formatPrice } from '#/helpers/formatPrice.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';

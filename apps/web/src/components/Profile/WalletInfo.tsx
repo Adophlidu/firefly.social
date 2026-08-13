@@ -4,6 +4,7 @@ import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import { NetworkType, Source, WalletProfileDataSource } from '@dimensiondev/enums';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { EnsName } from '@dimensiondev/ui/EnsName';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress, getAddressType } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -17,7 +18,6 @@ import { HyperliquidProfileCard } from '#/components/Perps/HyperliquidProfileCar
 import { PredictionProfilesCard } from '#/components/Prediction/PredictionProfilesCard.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WalletProfileTags } from '#/components/Profile/WalletProfileTags.js';
-import { formatPrice } from '#/helpers/formatPrice.js';
 import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';

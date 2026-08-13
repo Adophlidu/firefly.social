@@ -1,12 +1,12 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { TokenIcon } from '#/components/Tips/TokenIcon.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 
 export interface TokenTrendingData {

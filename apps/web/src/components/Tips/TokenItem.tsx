@@ -2,12 +2,12 @@
 
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 
 import { TokenIcon } from '#/components/Tips/TokenIcon.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import type { Token as RawToken } from '#/hooks/useCustomFungibleTokens.js';
 
 type Token = Pick<

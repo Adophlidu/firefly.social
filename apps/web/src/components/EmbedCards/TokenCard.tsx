@@ -3,6 +3,7 @@
 import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -16,7 +17,6 @@ import { SwapButton } from '#/components/TokenProfile/SwapButton.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { formatMarketCap } from '#/helpers/formatMarketCap.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { useCoinPrice24hStats } from '#/hooks/useCoinPriceStats.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';

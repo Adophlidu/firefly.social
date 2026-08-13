@@ -8,6 +8,7 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -26,7 +27,6 @@ import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentati
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { useRouter } from '#/esm/navigation.js';
-import { formatPrice } from '#/helpers/formatPrice.js';
 import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolvePerpsActivityTraderInfo } from '#/helpers/resolveTraderInfoForPerpsActivity.js';

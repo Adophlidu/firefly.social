@@ -3,6 +3,7 @@ import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/
 import type { NextRequestContext } from '@dimensiondev/types';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
 import { compose } from '@dimensiondev/utils/compose';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { ImageResponse } from 'next/og.js';
 import type { NextRequest } from 'next/server.js';
@@ -10,7 +11,6 @@ import { z } from 'zod';
 
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64, fetchImageAsBase64FromUrls } from '#/helpers/fetchAvatarAsBase64.js';
-import { formatPrice } from '#/helpers/formatPrice.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';

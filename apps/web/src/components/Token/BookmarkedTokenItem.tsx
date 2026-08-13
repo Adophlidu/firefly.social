@@ -1,5 +1,6 @@
 import { TokenPlatformType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { isValidAddress } from '@dimensiondev/web3/utils';
 import { type HTMLProps, memo } from 'react';
@@ -8,7 +9,6 @@ import { Link } from '#/components/Link.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { TokenBookmarkButton } from '#/components/Token/TokenBookmarkButton.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import type { Bookmarkable, TokenWithMarketData } from '#/providers/types/Firefly.js';
 

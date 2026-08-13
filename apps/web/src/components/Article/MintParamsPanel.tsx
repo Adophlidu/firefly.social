@@ -1,4 +1,5 @@
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { chains } from '@dimensiondev/web3/chains';
 import { isZero, leftShift, multipliedBy, plus } from '@dimensiondev/web3/numbers';
 import { EthChainResolver } from '@dimensiondev/web3/resolvers';
@@ -9,7 +10,6 @@ import { type HTMLProps, memo, type ReactNode } from 'react';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { getFungibleTokenPrice } from '#/providers/coingecko/getFungibleTokenPrice.js';
 import type { MintMetadata } from '#/providers/types/Firefly.js';
 

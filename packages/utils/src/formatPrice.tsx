@@ -1,5 +1,7 @@
-import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { BigNumber } from 'bignumber.js';
+import type { ReactNode } from 'react';
+
+import { removeTrailingZeros } from '#/removeTrailingZeros.js';
 
 export function formatPrice(price: number | string | undefined, digits?: number) {
     if (price === undefined) return;
@@ -29,10 +31,11 @@ export function formatPrice(price: number | string | undefined, digits?: number)
             minimumFractionDigits: Math.min(2, digits),
             maximumFractionDigits: digits,
         }),
+        { minFractionDigits: 2 },
     );
 }
 
-export function renderShrankPrice(shrank: string) {
+export function renderShrankPrice(shrank: string): ReactNode {
     if (!shrank.includes('{')) return shrank;
     const parts = shrank.match(/(^.+){(\d+)}(.+$)/);
     if (!parts) return shrank;

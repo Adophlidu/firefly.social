@@ -4,6 +4,7 @@ import DownloadIcon from '@dimensiondev/assets/download-tip.svg';
 import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { TipsDetailViewType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -22,7 +23,6 @@ import { TipsTransactionActions } from '#/components/Tips/TipsTransactionActions
 import { WalletEnsName } from '#/components/Tips/WalletEnsName.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { notFound } from '#/esm/navigation.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import type { TipsDetail as TipsDetailType } from '#/providers/types/Firefly.js';

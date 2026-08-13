@@ -10,6 +10,7 @@ import { SITE_URL } from '@dimensiondev/envs/web';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddress, isZeroAddress } from '@dimensiondev/web3/utils';
@@ -33,7 +34,6 @@ import { TokenSecurityBar } from '#/components/TokenProfile/TokenSecurityBar.js'
 import { TradeFilter } from '#/components/TokenProfile/TradeFilter.js';
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { resolveCoinGeckoChain } from '#/helpers/resolveCoinGeckoChain.js';
 import { resolveCoinGeckoCoinChainId } from '#/helpers/resolveCoingeckoCoinChainId.js';
 import { resolveDexScreenerUrl } from '#/helpers/resolveDexScreenerUrl.js';

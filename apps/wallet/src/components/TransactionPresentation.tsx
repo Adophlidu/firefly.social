@@ -5,6 +5,7 @@ import Revoke from '@dimensiondev/assets/revoke.svg';
 import Send from '@dimensiondev/assets/send1.svg';
 import Approve from '@dimensiondev/assets/tick-circle.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { solana } from '@dimensiondev/web3/chains';
@@ -13,7 +14,6 @@ import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 
 import { Image } from '#/components/Image.js';
-import { formatPrice, renderShrankPrice } from '#/helpers/formatPrice.js';
 import { isUnlimitedApproval } from '#/helpers/isUnlimitedApproval.js';
 import {
     TransactionHistoryCategory,
