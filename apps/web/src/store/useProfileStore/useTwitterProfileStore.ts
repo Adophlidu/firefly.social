@@ -94,9 +94,18 @@ const state = createProfileState(
                     return;
                 }
 
-                enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
+                // AuthenticationError here means the profile check (getProfileById) rejected the
+                // stored X session as unauthorized — i.e. the session has simply expired. That's
+                // not an unexpected failure worth alarming the user with a generic error toast;
+                // just sign them out of the stale session quietly.
+                if (error instanceof AuthenticationError) {
+                    await signOut({ redirect: false });
+                    state.clear();
+                    twitterSessionHolder.removeSession();
+                    return;
+                }
 
-                if (error instanceof AuthenticationError) await signOut({ redirect: false });
+                enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
                 state.clear();
                 twitterSessionHolder.removeSession();
             } finally {
