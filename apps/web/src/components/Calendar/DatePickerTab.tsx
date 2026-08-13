@@ -1,11 +1,11 @@
 import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
+import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { DatePicker, type DatePickerProps } from '@dimensiondev/ui/DatePicker';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { eachDayOfInterval, endOfWeek, startOfWeek } from 'date-fns';
 import { useMemo, useRef } from 'react';
-import { useClickAway } from 'react-use';
 
 import { useAvailableDates } from '#/components/Calendar/hooks/useAvailableDates.js';
 import { EventProvider } from '#/types/calendar.js';
@@ -20,7 +20,7 @@ export function DatePickerTab(props: DatePickerTabProps) {
         return eachDayOfInterval({ start: startOfWeek(date), end: endOfWeek(date) });
     }, [date]);
     const clickAwayListenerRef = useRef<HTMLDivElement>(null);
-    useClickAway(clickAwayListenerRef, () => onToggle(false));
+    useOnClickOutside(clickAwayListenerRef, () => onToggle(false));
 
     const { data: allowedDates = EMPTY_LIST } = useAvailableDates(
         isNews ? EventProvider.CoinCarp : EventProvider.Luma,

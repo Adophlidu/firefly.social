@@ -3,6 +3,7 @@
 import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import TimerIcon from '@dimensiondev/assets/timer.svg';
 import { Source } from '@dimensiondev/enums';
+import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { DatePicker } from '@dimensiondev/ui/DatePicker';
 import { TimePicker } from '@dimensiondev/ui/TimePicker';
@@ -10,7 +11,7 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { noop } from 'lodash-es';
 import { memo, useRef, useState } from 'react';
-import { useAsyncFn, useClickAway } from 'react-use';
+import { useAsyncFn } from 'react-use';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { CreateScheduleError, SessionExpiredError } from '#/constants/error.js';
@@ -46,8 +47,8 @@ export const SchedulePostSettings = memo<SchedulePostSettingsProps>(function Sch
     const datePickerRef = useRef<HTMLDivElement>(null);
     const timePickerRef = useRef<HTMLDivElement>(null);
 
-    useClickAway(datePickerRef, () => setDatePickerOpen(false));
-    useClickAway(timePickerRef, () => setTimePickerOpen(false));
+    useOnClickOutside(datePickerRef, () => setDatePickerOpen(false));
+    useOnClickOutside(timePickerRef, () => setTimePickerOpen(false));
 
     const { disableSource } = useComposeStateStore();
     const { updateScheduleTime, clearScheduleTime, scheduleTime } = useComposeScheduleStateStore();
