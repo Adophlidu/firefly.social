@@ -5,6 +5,7 @@ import InfoIcon from '@dimensiondev/assets/info.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import { ALLOWED_COVER_MIMES } from '@dimensiondev/constants/computed';
 import { NetworkType } from '@dimensiondev/enums';
+import { useSelectFiles } from '@dimensiondev/hooks/useSelectFiles';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
@@ -29,7 +30,6 @@ import { useChainContext } from '#/hooks/useChainContext.js';
 import { useEnsName } from '#/hooks/useEnsName.js';
 import { useFungibleTokenPrice } from '#/hooks/useFungibleTokenPrice.js';
 import { useProfileStoreAll } from '#/hooks/useProfileStore.js';
-import { useSelectFiles } from '#/hooks/useSelectFiles.js';
 import { REQUIREMENT_ICON_MAP, REQUIREMENT_TITLE_MAP } from '#/modals/RedPacketModal/common.js';
 import {
     RedPacketContext,
