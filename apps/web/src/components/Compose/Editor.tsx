@@ -11,8 +11,7 @@ import { $dfs } from '@lexical/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { $getRoot, $isElementNode, $isLineBreakNode, $isTextNode, type EditorState, type LexicalNode } from 'lexical';
 import { compact, debounce } from 'lodash-es';
-import { memo, type PropsWithChildren, useMemo, useTransition } from 'react';
-import { useDebounce } from 'react-use';
+import { memo, type PropsWithChildren, useEffect, useMemo, useTransition } from 'react';
 
 import { $isMentionNode, type MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
 import { MentionsPlugin } from '#/components/Lexical/plugins/AtMentionsPlugin.js';
@@ -84,13 +83,12 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
     const { chars } = post;
     const index = posts.findIndex((x) => x.id === post.id);
 
-    useDebounce(
-        () => {
+    useEffect(() => {
+        const timer = setTimeout(() => {
             loadComponentsFromChars(post.id);
-        },
-        300,
-        [chars, post.id, loadComponentsFromChars],
-    );
+        }, 300);
+        return () => clearTimeout(timer);
+    }, [chars, post.id, loadComponentsFromChars]);
 
     const onChange = useMemo(
         () =>
