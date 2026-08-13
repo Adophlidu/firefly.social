@@ -4,6 +4,7 @@ import Close from '@dimensiondev/assets/close.svg';
 import Info from '@dimensiondev/assets/info.svg';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useKeyboardHeight } from '@dimensiondev/hooks/useKeyboardHeight';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -23,7 +24,6 @@ import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isM
 import { isValidPostImage } from '#/helpers/validatePostFile.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { useKeyboardHeight } from '#/hooks/useKeyboardHeight.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
 import { useComposeScheduleStateStore } from '#/store/useComposeScheduleStore.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
