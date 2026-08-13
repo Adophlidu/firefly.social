@@ -447,9 +447,6 @@ importers:
       urlcat:
         specifier: ^3.1.0
         version: 3.1.0(patch_hash=330fe3e093f39cbf128f5ba9aad61b6c52761740a8bbaf0b2d7ae92d773fc8a7)
-      usehooks-ts:
-        specifier: ^3.1.1
-        version: 3.1.1(react@19.2.8)
       vaul:
         specifier: ^1.1.2
         version: 1.1.2(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -940,9 +937,6 @@ importers:
       urlcat:
         specifier: ^3.1.0
         version: 3.1.0(patch_hash=330fe3e093f39cbf128f5ba9aad61b6c52761740a8bbaf0b2d7ae92d773fc8a7)
-      usehooks-ts:
-        specifier: ^3.1.1
-        version: 3.1.1(react@19.2.8)
       vfile:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1359,9 +1353,6 @@ importers:
       recharts:
         specifier: ^2.15.4
         version: 2.15.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      usehooks-ts:
-        specifier: ^3.1.1
-        version: 3.1.1(react@19.2.8)
     devDependencies:
       '@types/lodash-es':
         specifier: ^4.17.12
@@ -14253,12 +14244,6 @@ packages:
 
   use-sync-external-store@1.5.0:
     resolution: {integrity: sha512-Rb46I4cGGVBmjamjphe8L/UnvJD+uPPtTkNvX5mZgqdbavhI4EbgIWJiIHXJ8bc/i9EQGPRh4DwEURJ552Do0A==}
-    peerDependencies:
-      react: 19.2.8
-
-  usehooks-ts@3.1.1:
-    resolution: {integrity: sha512-I4diPp9Cq6ieSUH2wu+fDAVQO43xwtulo+fKEidHUwZPnYImbtkTjzIJYcDcJqxgmX31GVqNFURodvcgHcW0pA==}
-    engines: {node: '>=16.15.0'}
     peerDependencies:
       react: 19.2.8
 
@@ -31337,11 +31322,6 @@ snapshots:
     dependencies:
       react: 19.2.8
 
-  usehooks-ts@3.1.1(react@19.2.8):
-    dependencies:
-      lodash.debounce: 4.0.8
-      react: 19.2.8
-
   utf-8-validate@6.0.6:
     dependencies:
       node-gyp-build: 4.8.4
@@ -32352,7 +32332,6 @@ time:
   unist-util-visit@5.1.0: '2026-01-22T19:02:58.977Z'
   unstated-next@1.1.0: '2019-05-13T23:34:47.580Z'
   urlcat@3.1.0: '2023-01-17T18:49:25.457Z'
-  usehooks-ts@3.1.1: '2025-02-05T23:18:19.076Z'
   vaul@1.1.2: '2024-12-14T00:56:00.863Z'
   vfile@6.0.3: '2024-08-27T09:12:42.377Z'
   viem@2.52.2: '2026-06-04T15:27:24.657Z'

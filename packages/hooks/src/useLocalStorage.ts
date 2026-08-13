@@ -6,7 +6,7 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, Dispatch<S
     useEffect(() => {
         try {
             const raw = window.localStorage.getItem(key);
-            if (raw != null) setValue(JSON.parse(raw) as T);
+            if (raw !== null) setValue(JSON.parse(raw) as T);
         } catch {
             // Keep initialValue when storage is unavailable or the stored value is not JSON.
         }
