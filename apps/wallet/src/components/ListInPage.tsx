@@ -1,6 +1,6 @@
+import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
 import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useWindowSize } from 'react-use';
 import type { Components, VirtuosoHandle } from 'react-virtuoso';
 
 import { NoResultsFallback, type NoResultsFallbackProps } from '#/components/NoResultsFallback.js';

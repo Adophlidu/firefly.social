@@ -1,6 +1,6 @@
 'use client';
 
-import { useWindowSize } from 'react-use';
+import { useWindowSize } from '@dimensiondev/hooks/useWindowSize';
 import { VirtuosoGrid, type VirtuosoGridProps } from 'react-virtuoso';
 
 export interface VirtualGridListProps<ItemData = unknown, Context = unknown> extends VirtuosoGridProps<
