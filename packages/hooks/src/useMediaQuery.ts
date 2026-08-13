@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
-// Initialize to false (equivalent to usehooks-ts `initializeWithValue: false`)
-// to prevent hydration mismatch (React Error #418).
-export function useMediaQuery(query: string): boolean {
-    const [matches, setMatches] = useState(false);
+// Default `false` matches usehooks-ts `initializeWithValue: false` and avoids
+// hydration mismatch (React Error #418). Pass `true` only when the first paint
+// should assume the query matches (e.g. desktop-first dialogs).
+export function useMediaQuery(query: string, defaultValue = false): boolean {
+    const [matches, setMatches] = useState(defaultValue);
 
     useEffect(() => {
         const mql = window.matchMedia(query);

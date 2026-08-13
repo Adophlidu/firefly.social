@@ -1,6 +1,6 @@
 import { SiteCookies } from '@dimensiondev/enums';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { useAtomValue } from 'jotai';
-import { useMediaQuery } from 'usehooks-ts';
 
 import { useCookie } from '#/helpers/getCookies.js';
 import { resolveIsDarkMode } from '#/helpers/resolveIsDarkMode.js';

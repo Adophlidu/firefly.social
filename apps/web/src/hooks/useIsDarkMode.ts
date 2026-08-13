@@ -1,4 +1,4 @@
-import { useMediaQuery } from 'usehooks-ts';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 
 import { useThemeModeStore } from '#/store/useThemeModeStore.js';
 

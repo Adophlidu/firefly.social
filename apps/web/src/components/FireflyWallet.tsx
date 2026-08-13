@@ -7,6 +7,7 @@ import SecurityIcon from '@dimensiondev/assets/security-solid.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { NetworkType, PageRoute, STATUS, WalletSource } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -21,7 +22,6 @@ import {
     useRef,
 } from 'react';
 import { useUpdateEffect } from 'react-use';
-import { useMediaQuery } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
@@ -57,7 +57,7 @@ export function FireflyWallet() {
     const { updateFireflyWalletIsOpen, subscribeToWalletEvents } = useGlobalState();
     const allConnectionsQuery = useAllConnections();
     const appKitAccounts = useAppKitAccounts();
-    const isMobile = useMediaQuery(MOBILE_WALLET_QUERY, { defaultValue: false });
+    const isMobile = useMediaQuery(MOBILE_WALLET_QUERY);
     const walletPanelRef = useRef<HTMLDivElement>(null);
     const dragStartYRef = useRef<number | null>(null);
     const dragStartedAtRef = useRef(0);

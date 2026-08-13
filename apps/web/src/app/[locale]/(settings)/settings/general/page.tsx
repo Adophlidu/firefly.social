@@ -2,10 +2,10 @@
 
 import type { ThemeMode } from '@dimensiondev/enums';
 import { Locale, SiteCookies } from '@dimensiondev/enums';
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Trans } from '@lingui/react/macro';
 import { isServer } from '@tanstack/react-query';
-import { useMediaQuery } from 'usehooks-ts';
 
 import { changeCookies } from '#/actions/changeCookies.js';
 import { OptionButton } from '#/app/[locale]/(settings)/components/OptionButton.js';

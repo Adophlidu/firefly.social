@@ -1,5 +1,5 @@
+import { useMediaQuery } from '@dimensiondev/hooks/useMediaQuery';
 import * as React from 'react';
-import { useMediaQuery } from 'usehooks-ts';
 
 import {
     Dialog,
@@ -54,7 +54,7 @@ export type DialogOrDrawerProps = DialogRootProps &
     };
 
 function DialogOrDrawer({ children, desktopBreakpoint = '(min-width: 619px)', ...props }: DialogOrDrawerProps) {
-    const isDesktop = useMediaQuery(desktopBreakpoint, { defaultValue: true });
+    const isDesktop = useMediaQuery(desktopBreakpoint, true);
     const RootComponent = isDesktop ? Dialog : Drawer;
     const contextValue = React.useMemo(() => ({ isDesktop }), [isDesktop]);
 
