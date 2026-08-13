@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
+import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -17,7 +18,6 @@ import { useQuery } from '@tanstack/react-query';
 import { $getSelection, $isRangeSelection, type TextNode } from 'lexical';
 import { type JSX, memo, useCallback, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useOnClickOutside } from 'usehooks-ts';
 
 import { Avatar } from '#/components/Avatar.js';
 import { $createMentionNode, MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';

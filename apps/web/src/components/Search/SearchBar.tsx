@@ -2,12 +2,12 @@
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { ExploreType, PageRoute, SearchType } from '@dimensiondev/enums';
+import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { Section } from '@dimensiondev/ui/Section';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isValidAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { type HTMLProps, useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { useOnClickOutside } from 'usehooks-ts';
 
 import { BackButton } from '#/components/IconButton.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
