@@ -1,9 +1,8 @@
 'use client';
 
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { noSSR } from 'foxact/no-ssr';
 import { type ReactNode, Suspense } from 'react';
-
-import { useMounted } from '#/hooks/useMounted.js';
 
 interface NoSSRProps {
     children: ReactNode;

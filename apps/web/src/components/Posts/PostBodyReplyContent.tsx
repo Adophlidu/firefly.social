@@ -1,6 +1,7 @@
 'use client';
 
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatUrl } from '@dimensiondev/utils/formatUrl';
@@ -10,7 +11,6 @@ import { type HTMLProps, memo, useEffect, useState } from 'react';
 import { NakedMarkup } from '#/components/Markup/NakedMarkup.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
 import { isValidUrl } from '#/helpers/isValidUrl.js';
-import { useMounted } from '#/hooks/useMounted.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
 

@@ -6,6 +6,7 @@ import { MIN_CHAR_LENGTH_TO_TRANSLATE, RP_HASH_TAG } from '@dimensiondev/constan
 import { PageRoute, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useForkRef } from '@dimensiondev/hooks/useForkRef';
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
@@ -43,7 +44,6 @@ import { trimify } from '#/helpers/trimify.js';
 import { useEverSeen } from '#/hooks/useEverSeen.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
-import { useMounted } from '#/hooks/useMounted.js';
 import type { RedPacketJSONPayload } from '#/providers/types/FireflyRedPacket.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 

@@ -2,6 +2,7 @@
 
 import type { BookmarkSource, SourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -13,7 +14,6 @@ import { PredictionBookmarkList } from '#/app/[locale]/(normal)/bookmarks/Predic
 import { TokenBookmarkList } from '#/app/[locale]/(normal)/bookmarks/TokenBookmarkList.js';
 import { SnapshotBookmarkList } from '#/components/Snapshot/SnapshotBookmarkList.js';
 import { resolveSource } from '#/helpers/resolveSource.js';
-import { useMounted } from '#/hooks/useMounted.js';
 
 function BookmarkListContent({ source }: { source: BookmarkSource }) {
     switch (source) {

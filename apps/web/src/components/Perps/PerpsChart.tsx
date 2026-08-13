@@ -1,5 +1,6 @@
 'use client';
 
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import {
     type ChartApi,
     createOrderLinesPrimitive,
@@ -30,7 +31,6 @@ import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { useIsMedium } from '#/hooks/useMediaQuery.js';
-import { useMounted } from '#/hooks/useMounted.js';
 
 interface Props {
     coin: string;

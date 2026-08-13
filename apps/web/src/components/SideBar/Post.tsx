@@ -1,5 +1,6 @@
 'use client';
 
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { PlusIcon } from '@heroicons/react/24/outline';
@@ -9,7 +10,6 @@ import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentVisitingChannel } from '#/hooks/useCurrentVisitingChannel.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
-import { useMounted } from '#/hooks/useMounted.js';
 
 interface PostProps {
     collapsed?: boolean;
