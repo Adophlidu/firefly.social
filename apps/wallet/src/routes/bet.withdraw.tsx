@@ -1,6 +1,7 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import { BET_DEPOSIT_MIN_USD, PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapFromPage } from '@dimensiondev/enums';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isGreaterThan, isLessThan } from '@dimensiondev/web3/numbers';
@@ -11,7 +12,6 @@ import { createFileRoute } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { useDebounceValue } from 'usehooks-ts';
 import { parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { useConnectors, useSignMessage } from 'wagmi';
@@ -81,7 +81,7 @@ function WithdrawClient() {
         getPolymarketWithdrawableAmountQueryOptions(account.proxyAddress),
     );
     const { data: supportedTokens } = useQuery(getPolymarketWithdrawSupportedTokensQueryOptions());
-    const [debounceValue] = useDebounceValue(value, 300);
+    const debounceValue = useDebouncedValue(value, 300);
     const { token: targetToken, isLoading: isLoadingTargetToken } = useWithdrawToken(supportedTokens);
 
     const minCheckoutUsd = useMemo(() => {

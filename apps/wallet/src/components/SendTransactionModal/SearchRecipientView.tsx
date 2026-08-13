@@ -1,5 +1,6 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import type { ErrorPageProps } from '@dimensiondev/types';
 import { createIndicator, createNextIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import {
@@ -14,9 +15,8 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { type HistoryState, useLocation, useRouter } from '@tanstack/react-router';
 import { compact } from 'lodash-es';
 import * as React from 'react';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { useDebounceValue } from 'usehooks-ts';
 import type { Address } from 'viem';
 
 import { BaseNotFound } from '#/components/BaseNotFound.js';
@@ -108,10 +108,7 @@ function SearchRecipient({
 }) {
     const router = useRouter();
     const [keyword, setKeyword] = useState(initialKeyword);
-    const [debouncedKeyword, setDebouncedKeyword] = useDebounceValue(keyword, 300);
-    useEffect(() => {
-        setDebouncedKeyword(keyword);
-    }, [keyword, setDebouncedKeyword]);
+    const debouncedKeyword = useDebouncedValue(keyword, 300);
 
     const isTyping = keyword !== debouncedKeyword;
 

@@ -1,9 +1,9 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { dividedBy } from '@dimensiondev/web3/numbers';
 import { assign } from 'lodash-es';
-import { useDebounceValue } from 'usehooks-ts';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -88,7 +88,7 @@ export function useTipsStore() {
         if (!state.token.price || !state.selectedUsdtValue) return state.amount;
         return dividedBy(state.selectedUsdtValue, state.token.price).toString();
     })();
-    const [tokenAmount] = useDebounceValue(computedTokenAmount, 400);
+    const tokenAmount = useDebouncedValue(computedTokenAmount, 400);
 
     return {
         ...state,

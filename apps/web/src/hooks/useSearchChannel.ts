@@ -2,13 +2,13 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SORTED_CHANNEL_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { type Group, GroupsOrderBy, PageSize } from '@lens-protocol/client';
 import { fetchGroups } from '@lens-protocol/client/actions';
 import { useQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
-import { useDebounceValue } from 'usehooks-ts';
 
 import { FF_GARDEN_CHANNEL, HOME_CHANNEL, HOME_CLUB } from '#/constants/channel.js';
 import { FAKE_REFRESH_TOKEN } from '#/constants/lens.js';
@@ -194,7 +194,7 @@ export function useSearchChannels(
     hasRedPacket: boolean,
     selectedChannel?: Channel | null,
 ) {
-    const [debouncedKeyword] = useDebounceValue(keyword, 300);
+    const debouncedKeyword = useDebouncedValue(keyword, 300);
     const profilesAll = useCurrentProfilesAll();
     const profileIds = SORTED_CHANNEL_SOURCES.map((x) => profilesAll[x]?.profileId);
     const currentLensSession = useLensProfileStore.use.currentProfileSession() as LensSession | null;

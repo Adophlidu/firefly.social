@@ -1,6 +1,7 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { FireflyPlatform, Source } from '@dimensiondev/enums';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -16,7 +17,7 @@ import { useQuery } from '@tanstack/react-query';
 import { $getSelection, $isRangeSelection, type TextNode } from 'lexical';
 import { type JSX, memo, useCallback, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useDebounceValue, useOnClickOutside } from 'usehooks-ts';
+import { useOnClickOutside } from 'usehooks-ts';
 
 import { Avatar } from '#/components/Avatar.js';
 import { $createMentionNode, MentionNode } from '#/components/Lexical/nodes/MentionsNode.js';
@@ -172,7 +173,7 @@ export function MentionsPlugin(): JSX.Element | null {
     const [queryString, setQueryString] = useState<string | null>(null);
     const [editor] = useLexicalComposerContext();
 
-    const [debounceQuery] = useDebounceValue(queryString, 250);
+    const debounceQuery = useDebouncedValue(queryString, 250);
 
     const { data, isLoading } = useQuery({
         enabled: !!debounceQuery,

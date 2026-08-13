@@ -1,9 +1,9 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, Suspense, useState } from 'react';
-import { useDebounceValue } from 'usehooks-ts';
 
 import { TenorGifList } from '#/components/Gif/TenorGifList.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
@@ -16,7 +16,7 @@ interface TenorGifSelectorProps {
 export const TenorGifSelector = memo<TenorGifSelectorProps>(function TenorGifSelector({ onSelected }) {
     const isMedium = useIsMedium('max');
     const [inputText, setInputText] = useState('');
-    const [debouncedKeyword] = useDebounceValue(inputText, 300);
+    const debouncedKeyword = useDebouncedValue(inputText, 300);
 
     return (
         <>

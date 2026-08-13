@@ -3,11 +3,11 @@
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import type { Source } from '@dimensiondev/enums';
 import { PageRoute, SearchType } from '@dimensiondev/enums';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isValidAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
-import { useDebounceValue } from 'usehooks-ts';
 
 import { ClearButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
@@ -98,7 +98,7 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
 
     const { records, addRecord, removeRecord, clearAll } = useSearchHistoryStateStore();
 
-    const [debouncedKeyword] = useDebounceValue(keyword, 300);
+    const debouncedKeyword = useDebouncedValue(keyword, 300);
 
     if (!records.length && !keyword) return null;
 

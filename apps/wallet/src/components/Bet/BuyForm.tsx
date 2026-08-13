@@ -1,6 +1,7 @@
 import LightningIcon from '@dimensiondev/assets/lightning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { safe } from '@dimensiondev/web3/numbers';
@@ -12,7 +13,6 @@ import { BigNumber } from 'bignumber.js';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { useDebounceValue } from 'usehooks-ts';
 import { type Address, erc20Abi, parseUnits } from 'viem';
 import { polygon } from 'viem/chains';
 import { type Config, type Connection, useConfig, useConnection, useConnections } from 'wagmi';
@@ -263,7 +263,7 @@ export function BuyMarketForm({
     }, [amountBN, avgPriceForFee, feeRate]);
     const totalSpendUsd = amountBN.plus(takerFeeUsd);
 
-    const [debouncedAmount] = useDebounceValue(amount, 300);
+    const debouncedAmount = useDebouncedValue(amount, 300);
     const shouldPollQuote = safe(debouncedAmount, 0).gt(0);
     const { data: toWin, isLoading: isLoadingToWin } = useQuery({
         ...getPolymarketToWinAmountQueryOptions('BUY', tokenId, debouncedAmount),
