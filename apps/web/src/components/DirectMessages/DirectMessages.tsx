@@ -2,12 +2,12 @@
 
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { Source } from '@dimensiondev/enums';
+import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocalStorage } from 'usehooks-ts';
 
 import { ConversationList } from '#/components/DirectMessages/ConversationList.js';
 import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
@@ -129,7 +129,6 @@ export const DirectMessages = memo(function DirectMessages() {
     const [isConversationListCollapsed, setIsConversationListCollapsed] = useLocalStorage(
         CONVERSATION_LIST_COLLAPSED_STORAGE_KEY,
         false,
-        { initializeWithValue: false },
     );
     const handledIntentRef = useRef<string | undefined>(undefined);
     const previousAccountRef = useRef<string | undefined>(undefined);

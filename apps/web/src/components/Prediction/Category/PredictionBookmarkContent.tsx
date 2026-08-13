@@ -2,12 +2,12 @@
 
 import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import { memo, useCallback } from 'react';
-import { useLocalStorage } from 'usehooks-ts';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
@@ -34,9 +34,7 @@ function getEventCardContent(index: number, event: PolymarketEventListData, onCl
 export const PredictionBookmarkContent = memo(function PredictionBookmarkContent() {
     const fireflyAccountId = useFireflyAccountId();
     const locale = useLocale();
-    const [showResolved, setShowResolved] = useLocalStorage(SHOW_RESOLVED_STORAGE_KEY, true, {
-        initializeWithValue: false,
-    });
+    const [showResolved, setShowResolved] = useLocalStorage(SHOW_RESOLVED_STORAGE_KEY, true);
 
     const query = useSuspenseInfiniteQuery({
         queryKey: ['bookmarks', 'events', showResolved, fireflyAccountId, locale],
