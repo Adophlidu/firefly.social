@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffectOnce } from 'react-use';
+import { useEffect } from 'react';
 
 import { initGlobalErrorHandlers } from '#/core/globalHandlers.js';
 
@@ -9,7 +9,7 @@ import { initGlobalErrorHandlers } from '#/core/globalHandlers.js';
  * Safe to call from multiple components - handlers are only initialized once.
  */
 export function useInitGlobalErrorHandlers(): void {
-    useEffectOnce(() => {
+    useEffect(() => {
         initGlobalErrorHandlers();
-    });
+    }, []);
 }

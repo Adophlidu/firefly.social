@@ -5,8 +5,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
-import type { HTMLProps } from 'react';
-import { useEffectOnce } from 'react-use';
+import { type HTMLProps, useEffect } from 'react';
 import urlcat from 'urlcat';
 
 import { usePathname } from '#/esm/navigation.js';
@@ -17,7 +16,7 @@ interface Props extends HTMLProps<HTMLDivElement> {}
 export function LoginTwitter(props: Props) {
     const pathname = usePathname();
 
-    useEffectOnce(() => {
+    useEffect(() => {
         signIn('twitter', {
             redirect: false,
             callbackUrl:
@@ -25,7 +24,7 @@ export function LoginTwitter(props: Props) {
                     ? urlcat(location.origin, '/profile?source=twitter')
                     : undefined,
         });
-    });
+    }, []);
 
     return (
         <div

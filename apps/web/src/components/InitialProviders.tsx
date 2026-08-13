@@ -8,7 +8,6 @@ import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isServer } from '@tanstack/react-query';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
-import { useEffectOnce } from 'react-use';
 
 import { usePathname } from '#/esm/navigation.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
@@ -55,7 +54,7 @@ export const InitialProviders = memo(function Providers(props: { children: React
     const viewerId = useLeafwatchPersistStore.use.viewerId();
     const setViewerId = useLeafwatchPersistStore.use.setViewerId();
 
-    useEffectOnce(() => {
+    useEffect(() => {
         if (!viewerId) setViewerId(crypto.randomUUID());
 
         if ('serviceWorker' in navigator) {
@@ -63,7 +62,7 @@ export const InitialProviders = memo(function Providers(props: { children: React
                 .register('/sw.js', { scope: '/' })
                 .catch((error) => logger.error('Failed to register service worker', error));
         }
-    });
+    }, []);
 
     const isLogin = useIsLoginFirefly();
     useEffect(() => {
