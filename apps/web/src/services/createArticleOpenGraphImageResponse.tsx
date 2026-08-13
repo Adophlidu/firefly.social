@@ -2,6 +2,7 @@
 
 import { CACHE_AGE_INDEFINITE_ON_DISK } from '@dimensiondev/constants/static';
 import { ArticlePlatform } from '@dimensiondev/enums';
+import { removeCombiningCharacters } from '@dimensiondev/utils/removeCombiningCharacters';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { formatAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import dayjs from 'dayjs';
@@ -12,7 +13,6 @@ import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
 import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
 import { getImageMetaFromUrl } from '#/helpers/getImageMetaFromUrl.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
-import { removeCombiningCharacters } from '#/helpers/removeCombiningCharacters.js';
 import type { Article } from '#/providers/types/Article.js';
 import { getSatoriFonts } from '#/services/getSatoriFonts.js';
 
