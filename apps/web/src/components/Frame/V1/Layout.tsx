@@ -4,6 +4,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { ActionType, SessionType, Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { untilImageUrlLoaded } from '@dimensiondev/utils/untilImageLoaded';
 import { isValidAddressEthereum, parseCAIP10 } from '@dimensiondev/web3/utils';
 import { frameWorker } from '@dimensiondev/workers-client';
 import { Trans } from '@lingui/react/macro';
@@ -21,7 +22,6 @@ import { getSessionFromStorage, getSessionFromStorageBySource } from '#/helpers/
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { interceptExternalUrl } from '#/helpers/interceptExternalUrl.js';
 import { openWindow } from '#/helpers/openWindow.js';
-import { untilImageUrlLoaded } from '#/helpers/untilImageLoaded.js';
 import { LensFrameProvider } from '#/providers/lens/Frame.js';
 import { NeynarFrameProvider } from '#/providers/neynar/Frame.js';
 import { captureFrameActionEvent } from '#/providers/telemetry/captureFrameActionEvent.js';

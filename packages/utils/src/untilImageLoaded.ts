@@ -1,4 +1,4 @@
-import { AbortError } from '@dimensiondev/utils/error';
+import { AbortError } from '#/error.js';
 
 function untilImageLoaded(img: HTMLImageElement, signal?: AbortSignal) {
     return new Promise<HTMLImageElement>((resolve, reject) => {
