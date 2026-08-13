@@ -29,7 +29,7 @@ const {
 vi.mock('#/helpers/enqueueMessage.js', () => ({
     enqueueErrorMessage: (...args: unknown[]) => enqueueErrorMessageMock(...args),
 }));
-vi.mock('#/helpers/generateVideoCover.js', () => ({
+vi.mock('@dimensiondev/utils/generateVideoCover', () => ({
     generateVideoCover: (...args: unknown[]) => generateVideoCoverMock(...args),
 }));
 vi.mock('#/providers/orb/chat/api.js', async (importOriginal) => ({

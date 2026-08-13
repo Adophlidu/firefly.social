@@ -1,5 +1,6 @@
 'use client';
 
+import { generateVideoCover } from '@dimensiondev/utils/generateVideoCover';
 import { t } from '@lingui/core/macro';
 import {
     type InfiniteData,
@@ -12,7 +13,6 @@ import {
 import { useCallback } from 'react';
 
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { generateVideoCover } from '#/helpers/generateVideoCover.js';
 import { dmKeys } from '#/hooks/useDmSession.js';
 import {
     ChatApiError,
