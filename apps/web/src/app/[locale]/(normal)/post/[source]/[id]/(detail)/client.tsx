@@ -4,6 +4,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { MIN_POST_SIZE_PER_THREAD } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
+import { useFixedScrollInToViewBeforeUserInteraction } from '@dimensiondev/hooks/useFixedScrollInToViewBeforeUserInteraction';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
@@ -32,7 +33,6 @@ import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { clearPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';
 import { resolvePostDetailAllPosts } from '#/helpers/resolvePostDetailAllPosts.js';
-import { useFixedScrollInToViewBeforeUserInteraction } from '#/hooks/useFixedScrollInToViewBeforeUserInteraction.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getPostById } from '#/services/getPostById.js';
 
