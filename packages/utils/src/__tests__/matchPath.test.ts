@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { matchPath } from '#/helpers/matchPath.js';
+import { matchPath } from '../matchPath';
 
 describe('matchPath', () => {
     it('should match a simple path with one parameter (exact match)', () => {

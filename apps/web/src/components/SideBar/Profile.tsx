@@ -5,6 +5,7 @@ import ProfileIcon from '@dimensiondev/assets/profile.svg';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { matchPath } from '@dimensiondev/utils/matchPath';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
@@ -12,7 +13,6 @@ import { Link } from '#/components/Link.js';
 import { usePathname } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
-import { matchPath } from '#/helpers/matchPath.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';
 import { useAllConnectionsFormattedWithProfiles } from '#/hooks/useAllConnectionsFormattedWithProfiles.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
