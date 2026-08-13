@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { computeSize } from '@dimensiondev/utils/computeSize';
 import { useQuery } from '@tanstack/react-query';
@@ -6,7 +7,6 @@ import { type HTMLProps, memo } from 'react';
 
 import { STALE_TIMES } from '#/constants/query.js';
 import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
-import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 interface SingleImageProps extends HTMLProps<HTMLImageElement> {
     minWidth?: number;

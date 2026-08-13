@@ -1,12 +1,12 @@
 'use client';
 
+import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { ImageProps as NextImageProps } from 'next/image.js';
 import { memo, type SyntheticEvent } from 'react';
 
 import { Image as NextImage } from '#/esm/Image.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 import type { LiteralOrString } from '#/types/utility.js';
 
 const resolveFallbackImageUrl = (fallback: LiteralOrString<'avatar' | 'square' | 'rectangle'>, isDarkMode: boolean) => {

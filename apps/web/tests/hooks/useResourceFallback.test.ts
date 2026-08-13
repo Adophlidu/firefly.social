@@ -1,9 +1,8 @@
 /// @vitest-environment jsdom
+import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { reportResourceFailure } from '@dimensiondev/utils/resourceFailureTracker';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-
-import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 describe('useResourceFallback', () => {
     it('starts at the first candidate', () => {

@@ -1,5 +1,6 @@
 'use client';
 
+import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { matchDomainSuffix } from '@dimensiondev/utils/matchDomainSuffix';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
@@ -10,7 +11,6 @@ import { Image as NextImage } from '#/esm/Image.js';
 import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
 import { useDefaultFireflyAvatar } from '#/hooks/useDefaultFireflyAvatar.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
-import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 function resolveImgurUrl(url: string) {
     const u = parseUrl(url);

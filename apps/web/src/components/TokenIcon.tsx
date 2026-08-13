@@ -1,4 +1,5 @@
 import type { NetworkType } from '@dimensiondev/enums';
+import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { first } from 'lodash-es';
 import { type HTMLProps, memo, useMemo } from 'react';
@@ -7,7 +8,6 @@ import { ChainIcon } from '#/components/ChainIcon.js';
 import { Image } from '#/esm/Image.js';
 import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
 import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
-import { useResourceFallback } from '#/hooks/useResourceFallback.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
     networkType?: NetworkType;
