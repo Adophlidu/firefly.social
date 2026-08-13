@@ -3,11 +3,11 @@
 import FollowIcon from '@dimensiondev/assets/follow-bold.svg';
 import FollowedIcon from '@dimensiondev/assets/followed.svg';
 import { Source } from '@dimensiondev/enums';
+import { useHover } from '@dimensiondev/hooks/useHover';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
-import { useHover } from 'react-use';
+import { memo, useRef } from 'react';
 
 export interface ToggleJoinButtonProps extends ClickableButtonProps {
     joined: boolean;
@@ -41,36 +41,36 @@ export const ToggleJoinButton = memo<ToggleJoinButtonProps>(function ToggleJoinB
     className,
     ...rest
 }) {
-    const [hoverable] = useHover((hovered) => {
-        const label = pending ? (
-            <Trans>Pending</Trans>
-        ) : variant === 'icon' ? (
-            joined ? (
-                <FollowedIcon className="size-4 shrink-0" />
-            ) : (
-                <FollowIcon className="size-4 shrink-0" />
-            )
+    const hoverRef = useRef<HTMLButtonElement>(null!);
+    const hovered = useHover(hoverRef);
+
+    const label = pending ? (
+        <Trans>Pending</Trans>
+    ) : variant === 'icon' ? (
+        joined ? (
+            <FollowedIcon className="size-4 shrink-0" />
         ) : (
-            <JoinLabel source={source} joined={joined} hovered={hovered} />
-        );
+            <FollowIcon className="size-4 shrink-0" />
+        )
+    ) : (
+        <JoinLabel source={source} joined={joined} hovered={hovered} />
+    );
 
-        return (
-            <ClickableButton
-                className={classNames('flex h-8 items-center justify-center', className, {
-                    'bg-main text-primaryBottom w-8 rounded-full': variant === 'icon',
-                    'text-medium rounded-lg px-5 font-bold': variant === 'text',
-                    'bg-main text-primaryBottom hover:opacity-80': !joined,
-                    'border-main text-main hover:border-danger hover:bg-danger/50 hover:text-danger border':
-                        joined && variant === 'text' && !pending,
-                })}
-                onlyLoading
-                {...rest}
-                disabled={pending || rest.disabled}
-            >
-                {label}
-            </ClickableButton>
-        );
-    });
-
-    return hoverable;
+    return (
+        <ClickableButton
+            className={classNames('flex h-8 items-center justify-center', className, {
+                'bg-main text-primaryBottom w-8 rounded-full': variant === 'icon',
+                'text-medium rounded-lg px-5 font-bold': variant === 'text',
+                'bg-main text-primaryBottom hover:opacity-80': !joined,
+                'border-main text-main hover:border-danger hover:bg-danger/50 hover:text-danger border':
+                    joined && variant === 'text' && !pending,
+            })}
+            onlyLoading
+            {...rest}
+            ref={hoverRef}
+            disabled={pending || rest.disabled}
+        >
+            {label}
+        </ClickableButton>
+    );
 });
