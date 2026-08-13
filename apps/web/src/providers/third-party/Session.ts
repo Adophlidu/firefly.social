@@ -1,8 +1,8 @@
 import type { SessionType } from '@dimensiondev/enums';
+import { encodeAsciiPayload } from '@dimensiondev/utils/encodeSessionPayload';
 import { NotAllowedError } from '@dimensiondev/utils/error';
 import { signOut } from 'next-auth/react';
 
-import { encodeAsciiPayload } from '#/helpers/encodeSessionPayload.js';
 import { BaseSession } from '#/providers/base/Session.js';
 import type { Session } from '#/providers/types/Session.js';
 

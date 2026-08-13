@@ -1,4 +1,4 @@
-import { parseJson } from '@dimensiondev/utils/parseJson';
+import { parseJson } from '#/parseJson.js';
 
 export function encodeAsciiPayload(payload: unknown) {
     return btoa(JSON.stringify(payload));

@@ -1,11 +1,11 @@
 import { SessionType } from '@dimensiondev/enums';
+import { decodeAsciiPayload, decodeNoAsciiPayload } from '@dimensiondev/utils/encodeSessionPayload';
 import { UnreachableError } from '@dimensiondev/utils/error';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { z } from 'zod';
 
-import { decodeAsciiPayload, decodeNoAsciiPayload } from '#/helpers/encodeSessionPayload.js';
 import { logger } from '#/libs/Logger.js';
 import { BskySession } from '#/providers/bsky/Session.js';
 import { FarcasterSession } from '#/providers/farcaster/Session.js';
