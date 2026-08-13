@@ -2,6 +2,7 @@
 
 import { HomeTab, PostType, ScrollListKey, type SocialSource, type Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
+import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
@@ -14,7 +15,6 @@ import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useDiscoverSources } from '#/hooks/useDiscoverSources.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
-import { useRefetchWhenReady } from '#/hooks/useRefetchWhenReady.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export const DiscoverPostList = memo<{

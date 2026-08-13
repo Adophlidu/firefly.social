@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -24,7 +25,6 @@ import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketL
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import { useRefetchWhenReady } from '#/hooks/useRefetchWhenReady.js';
 import { getEventList } from '#/providers/firefly/prediction/getEventList.js';
 import {
     GAMMA_EVENTS_PAGE_SIZE,

@@ -5,6 +5,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SUPPORTED_PINNED_POST_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { useQuery, useSuspenseInfiniteQuery } from '@tanstack/react-query';
@@ -21,7 +22,6 @@ import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/re
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsProfileProtected } from '#/hooks/useIsProfileProtected.js';
-import { useRefetchWhenReady } from '#/hooks/useRefetchWhenReady.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface FeedListProps {
