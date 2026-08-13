@@ -1,8 +1,8 @@
+import { useSwipe } from '@dimensiondev/hooks/useSwipe';
 import { SwiperIndicator } from '@dimensiondev/ui/SwiperIndicator';
 import { memo, useRef, useState } from 'react';
 
 import { FrameLayout } from '#/components/Frame/Layout.js';
-import useSwipe from '#/hooks/useSwipe.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { Frame } from '#/types/frame.js';
 

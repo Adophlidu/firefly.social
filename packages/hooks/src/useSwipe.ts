@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { type RefObject, useEffect, useRef } from 'react';
 
 type SwipeDirection = 'left' | 'right' | 'none';
 
@@ -7,11 +7,11 @@ interface SwipeHookOptions {
     preventDefault?: boolean; // whether to call preventDefault on touchmove, default true
 }
 
-const useSwipe = (
-    ref: React.RefObject<HTMLElement | null>,
+export function useSwipe(
+    ref: RefObject<HTMLElement | null>,
     callback: (direction: SwipeDirection) => void,
     options: SwipeHookOptions = {},
-) => {
+) {
     const { threshold = 50, preventDefault = true } = options;
 
     const startX = useRef(0);
@@ -63,6 +63,4 @@ const useSwipe = (
             element.removeEventListener('pointerleave', handlePointerLeave);
         };
     }, [ref, callback, threshold, preventDefault]);
-};
-
-export default useSwipe;
+}
