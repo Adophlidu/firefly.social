@@ -7,6 +7,7 @@ import { Source } from '@dimensiondev/enums';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { isToday } from '@dimensiondev/utils/isToday';
+import { isTomorrow } from '@dimensiondev/utils/isTomorrow';
 import { resolveValue } from '@dimensiondev/utils/resolveValue';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -19,7 +20,6 @@ import { Link } from '#/components/Link.js';
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { isTomorrow } from '#/helpers/isTomorrow.js';
 import { formatTwitterProfile } from '#/providers/twitter/formatTwitterProfile.js';
 import { getSpace } from '#/providers/twitter/getSpace.js';
 
