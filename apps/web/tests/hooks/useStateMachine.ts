@@ -1,8 +1,7 @@
 /// @vitest-environment jsdom
+import { useStateMachine } from '@dimensiondev/hooks/useStateMachine';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vitest';
-
-import { useStateMachine } from '#/hooks/useStateMachine.js';
 
 describe('useStateMachine', () => {
     type TestState = 'idle' | 'ready' | 'timeout' | 'blocking';

@@ -1,5 +1,6 @@
 import { EMPTY_LIST, IS_DEVELOPMENT } from '@dimensiondev/constants';
 import { EIP6963_PROVIDER_DESCRIPTION } from '@dimensiondev/constants/static';
+import { useStateMachine } from '@dimensiondev/hooks/useStateMachine';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { switchEthereumChain } from '@dimensiondev/web3/actions';
@@ -18,7 +19,6 @@ import { createEIP1193Provider } from '#/helpers/createEIP1193Provider.js';
 import { eip5792Polyfill } from '#/helpers/eip5792Polyfill.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
-import { useStateMachine } from '#/hooks/useStateMachine.js';
 import {
     RelayConfirmationPopover,
     RelayConfirmationPopoverRef,
