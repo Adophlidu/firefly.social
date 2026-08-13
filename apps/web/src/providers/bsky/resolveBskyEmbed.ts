@@ -2,12 +2,12 @@ import type { AppBskyEmbedExternal, AppBskyEmbedImages, AppBskyEmbedVideo, RichT
 import { AttachmentType, BskyEmbedType, FileMimeType } from '@dimensiondev/enums';
 import { base64ToFile } from '@dimensiondev/utils/base64ToFile';
 import { blobToBase64 } from '@dimensiondev/utils/blobToBase64';
+import { compressImage } from '@dimensiondev/utils/compressImage';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { first } from 'lodash-es';
 import urlcat from 'urlcat';
 
 import { BSKY_IMAGE_LIMITATION } from '#/constants/limitation.js';
-import { compressImage } from '#/helpers/compressImage.js';
 import { fetchBlob } from '#/helpers/fetchBlob.js';
 import { AppBskyEmbed } from '#/providers/bsky/contentChecker.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
