@@ -1,8 +1,8 @@
 import type { NetworkType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { toFixed } from '@dimensiondev/web3/numbers';
 import { t } from '@lingui/core/macro';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { formatSenderName } from '#/components/RedPacket/helpers.js';

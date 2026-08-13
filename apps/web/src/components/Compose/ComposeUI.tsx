@@ -4,13 +4,13 @@ import Close from '@dimensiondev/assets/close.svg';
 import Info from '@dimensiondev/assets/info.svg';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useKeyboardHeight } from '@dimensiondev/hooks/useKeyboardHeight';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { ComposeActions } from '#/components/Compose/ComposeActions/index.js';
 import { ComposeContent } from '#/components/Compose/ComposeContent.js';

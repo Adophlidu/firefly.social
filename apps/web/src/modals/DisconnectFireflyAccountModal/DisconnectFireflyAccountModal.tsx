@@ -2,6 +2,7 @@
 
 import { SORTED_THIRD_PARTY_SOURCES } from '@dimensiondev/constants/computed';
 import type { ThirdPartySource } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -9,7 +10,6 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { CloseButton } from '#/components/IconButton.js';
 import { ProfileInList } from '#/components/Login/ProfileInList.js';

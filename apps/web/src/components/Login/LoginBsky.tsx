@@ -7,6 +7,7 @@ import LockIcon from '@dimensiondev/assets/lock.svg';
 import SecurityIcon from '@dimensiondev/assets/shield-security.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -17,7 +18,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useAsyncFn } from 'react-use';
 import type { z } from 'zod';
 
 import { ClearButton } from '#/components/IconButton.js';

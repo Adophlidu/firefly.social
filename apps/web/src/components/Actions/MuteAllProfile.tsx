@@ -2,12 +2,12 @@
 
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo } from 'react';
-import { useAsyncFn } from 'react-use';
 import type { Address } from 'viem';
 
 import { queryClient } from '#/configs/queryClient.js';

@@ -4,6 +4,7 @@ import ImageDownloadIcon from '@dimensiondev/assets/image-download.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { ExtraLikeType, Source, TipsDetailViewType, TipsNotificationType, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -17,7 +18,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { type HTMLProps, useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';

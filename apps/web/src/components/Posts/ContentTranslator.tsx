@@ -1,12 +1,12 @@
 'use client';
 
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
 import { memo, useEffect, useRef, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { PostMarkup } from '#/components/Markup/PostMarkup.js';
 import { NUMBER_STRING_REGEX } from '#/constants/regexp.js';

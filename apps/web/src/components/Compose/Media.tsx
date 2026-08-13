@@ -9,6 +9,7 @@ import {
     SUPPORTED_VIDEO_SOURCES,
 } from '@dimensiondev/constants/computed';
 import { FileMimeType, MediaSource } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -16,7 +17,6 @@ import { Popover, Transition } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { type ChangeEvent, Fragment, memo, useMemo, useRef } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
 import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';

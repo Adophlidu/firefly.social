@@ -5,6 +5,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.fill.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useAutoHeightTextarea } from '@dimensiondev/hooks/useAutoHeightTextarea';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { normalizeDecimalInput } from '@dimensiondev/utils/normalizeDecimalInput';
@@ -29,7 +30,6 @@ import { omit } from 'lodash-es';
 import { RefreshCcw } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { useAsyncFn } from 'react-use';
 import { type Address, formatEther } from 'viem';
 import { useConnections } from 'wagmi';
 

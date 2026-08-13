@@ -1,11 +1,11 @@
 'use client';
 
 import FlagIcon from '@dimensiondev/assets/flag.svg';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { Trans } from '@lingui/react/macro';
-import { useAsyncFn } from 'react-use';
 
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

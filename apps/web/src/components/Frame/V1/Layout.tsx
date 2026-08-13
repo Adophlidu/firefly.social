@@ -2,12 +2,12 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { ActionType, SessionType, Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isValidAddressEthereum, parseCAIP10 } from '@dimensiondev/web3/utils';
 import { frameWorker } from '@dimensiondev/workers-client';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import { encodePacked, type Hex, type SignTypedDataParameters } from 'viem';
 import { getAccount } from 'wagmi/actions';
 import { z } from 'zod';

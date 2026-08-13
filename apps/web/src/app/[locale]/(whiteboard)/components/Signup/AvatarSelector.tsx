@@ -4,6 +4,7 @@ import RefreshIcon from '@dimensiondev/assets/refresh.svg';
 import SwitchAvatar from '@dimensiondev/assets/switch-avatar.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -17,7 +18,6 @@ import {
     useRef,
     useState,
 } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { ImageWithLoading } from '#/app/[locale]/(whiteboard)/components/Signup/ImageWithLoading.js';
 import { SocialAvatarSelector } from '#/app/[locale]/(whiteboard)/components/Signup/SocialAvatarSelector.js';

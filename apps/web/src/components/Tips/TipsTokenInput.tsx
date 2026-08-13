@@ -1,13 +1,13 @@
 'use client';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Image } from '#/components/Image.js';
 import { TipsRoutePath } from '#/components/Tips/TipsModalRouter.js';

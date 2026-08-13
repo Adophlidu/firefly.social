@@ -3,6 +3,7 @@
 import CloudIcon from '@dimensiondev/assets/cloud.svg';
 import Trash from '@dimensiondev/assets/trash2.svg';
 import { DraftPostType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -15,7 +16,6 @@ import { useRouter } from '@tanstack/react-router';
 import dayjs from 'dayjs';
 import { compact, first, values } from 'lodash-es';
 import { memo, useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

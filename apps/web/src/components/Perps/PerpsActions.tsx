@@ -4,6 +4,7 @@ import LightningIcon from '@dimensiondev/assets/lightning-sharp.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { Source, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { ShareButtonWithAnimation } from '@dimensiondev/ui/ShareButtonWithAnimation';
@@ -14,7 +15,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { memo, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';
 import { LikeButton } from '#/components/Actions/LikeButton.js';

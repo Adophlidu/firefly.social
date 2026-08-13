@@ -2,13 +2,13 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import SuccessIcon from '@dimensiondev/assets/success.svg';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
-import { useAsyncFn } from 'react-use';
 
 import { Image } from '#/components/Image.js';
 import { RecipientAvatar } from '#/components/Tips/RecipientAvatar.js';

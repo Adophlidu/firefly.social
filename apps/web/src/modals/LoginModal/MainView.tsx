@@ -7,6 +7,7 @@ import { SORTED_LOGIN_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES_IN_URL } from '
 import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -14,7 +15,6 @@ import { Trans } from '@lingui/react/macro';
 import { rootRouteId, useMatch, useRouter } from '@tanstack/react-router';
 import { signIn } from 'next-auth/react';
 import { useMemo, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { ProfileSourceIcon } from '#/components/ProfileSourceIcon.js';

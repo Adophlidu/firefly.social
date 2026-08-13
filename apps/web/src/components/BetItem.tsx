@@ -3,6 +3,7 @@
 import TimeIcon from '@dimensiondev/assets/time.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
@@ -10,7 +11,6 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { capitalize, first } from 'lodash-es';
 import { memo, type ReactNode, useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
 import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';

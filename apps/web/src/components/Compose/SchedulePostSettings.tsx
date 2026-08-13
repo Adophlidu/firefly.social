@@ -3,6 +3,7 @@
 import CalendarIcon from '@dimensiondev/assets/calendar.svg';
 import TimerIcon from '@dimensiondev/assets/timer.svg';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { DatePicker } from '@dimensiondev/ui/DatePicker';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { noop } from 'lodash-es';
 import { memo, useRef, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { CreateScheduleError, SessionExpiredError } from '#/constants/error.js';

@@ -2,12 +2,12 @@
 
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { signIn } from 'next-auth/react';
-import { useAsyncFn } from 'react-use';
 
 import { openAndWaitForCloseLoginModal } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';

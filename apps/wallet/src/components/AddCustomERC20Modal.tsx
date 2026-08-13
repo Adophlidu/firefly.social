@@ -1,4 +1,5 @@
 import { CustomTokenType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { visibleChains } from '@dimensiondev/web3/chains';
 import { isSameAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
@@ -6,7 +7,6 @@ import { Trans } from '@lingui/react/macro';
 import { useSetAtom } from 'jotai';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 import { type Address, erc20Abi } from 'viem';
 import { mainnet } from 'viem/chains';

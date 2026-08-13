@@ -5,13 +5,13 @@ import { ENABLED_RP_SOURCES, SORTED_SOCIAL_SOURCES } from '@dimensiondev/constan
 import { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import { CharTag, FileMimeType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 import { lens, polygon } from 'viem/chains';
 import { useChainId, useSwitchChain } from 'wagmi';

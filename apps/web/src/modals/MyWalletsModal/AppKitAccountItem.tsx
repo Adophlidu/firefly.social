@@ -3,6 +3,7 @@ import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import SwitchIcon from '@dimensiondev/assets/switch.svg';
 import WalletIcon from '@dimensiondev/assets/wallet.svg';
 import { ConnectionSource, NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -15,7 +16,6 @@ import {
     ConnectorController as CoreConnectorController,
 } from '@reown/appkit-controllers';
 import type { FunctionComponent, SVGAttributes } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Image } from '#/components/Image.js';
 import { appkit } from '#/configs/appkit.js';

@@ -4,11 +4,11 @@ import KeyIcon from '@dimensiondev/assets/key.svg';
 import SecurityIcon from '@dimensiondev/assets/security.svg';
 import WarningIcon from '@dimensiondev/assets/warning.svg';
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCopyText } from '@dimensiondev/hooks/useCopyText';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import { useConnectors, useSignMessage } from 'wagmi';
 
 import {

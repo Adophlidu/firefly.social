@@ -1,8 +1,8 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { isSameAddress } from '@dimensiondev/web3/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useCallback } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { buildSwapAnalyticsParams } from '#/helpers/swap/buildSwapAnalyticsParams.js';
 import { handleSwapSuccess } from '#/helpers/swap/handleSwapSuccess.js';

@@ -1,6 +1,6 @@
 import { ExploreSwitchType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useQuery } from '@tanstack/react-query';
-import { useAsyncFn } from 'react-use';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';

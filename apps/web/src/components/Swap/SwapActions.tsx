@@ -5,6 +5,7 @@ import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import ShareImageIcon from '@dimensiondev/assets/share-image.svg';
 import { Source, SwapAccessPath, TxReactionType } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -18,7 +19,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { CopyLinkButton } from '#/components/Actions/CopyLinkButton.js';

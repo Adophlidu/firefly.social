@@ -2,11 +2,11 @@
 
 import InfoIcon from '@dimensiondev/assets/info.svg';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';

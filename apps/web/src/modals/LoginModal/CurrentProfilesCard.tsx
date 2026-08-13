@@ -5,6 +5,7 @@ import SwitchIcon from '@dimensiondev/assets/switch.svg';
 import { MAX_ACCOUNT_COUNT_PER_SOURCE } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -15,7 +16,6 @@ import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useRouter } from '@tanstack/react-router';
 import { memo, useCallback, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { AvatarGroup } from '#/components/AvatarGroup.js';

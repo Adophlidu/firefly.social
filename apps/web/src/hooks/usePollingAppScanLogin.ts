@@ -1,10 +1,10 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCallbackRef } from '@dimensiondev/hooks/useCallbackRef';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { enqueueErrorMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { getErrorMessageFromError } from '#/helpers/getSnackbarMessageFromError.js';

@@ -1,5 +1,5 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { t } from '@lingui/core/macro';
-import { useAsyncFn } from 'react-use';
 
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

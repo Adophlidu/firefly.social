@@ -1,6 +1,6 @@
 import type { SocialSource } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { t } from '@lingui/core/macro';
-import { useAsyncFn } from 'react-use';
 
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

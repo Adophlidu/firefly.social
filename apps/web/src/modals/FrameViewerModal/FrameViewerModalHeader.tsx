@@ -1,9 +1,9 @@
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { delay } from '@dimensiondev/utils/delay';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { Trans } from '@lingui/react/macro';
 import { useCallback } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { CloseButton } from '#/components/IconButton.js';
 import { Image } from '#/components/Image.js';

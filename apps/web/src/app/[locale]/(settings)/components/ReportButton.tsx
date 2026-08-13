@@ -1,9 +1,9 @@
 'use client';
 
 import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
-import { useAsyncFn } from 'react-use';
 
 import { waitForDisconnectConfirmation } from '#/app/[locale]/(settings)/components/waitForDisconnectConfirmation.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

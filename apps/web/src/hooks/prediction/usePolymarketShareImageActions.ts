@@ -1,6 +1,6 @@
 import { FileMimeType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { t } from '@lingui/core/macro';
-import { useAsyncFn } from 'react-use';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

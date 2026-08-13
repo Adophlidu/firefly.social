@@ -1,6 +1,7 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { ToggleMutedButton } from '@dimensiondev/ui/ToggleMutedButton';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -8,7 +9,6 @@ import { formatAddress, isValidAddressEthereum, isValidAddressSolana } from '@di
 import { Trans } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';

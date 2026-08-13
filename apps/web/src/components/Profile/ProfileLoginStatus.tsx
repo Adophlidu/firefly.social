@@ -1,10 +1,10 @@
 'use client';
 
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import type { HTMLProps } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { SessionExpiredError } from '#/constants/error.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

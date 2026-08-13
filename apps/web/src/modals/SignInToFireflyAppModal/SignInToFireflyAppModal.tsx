@@ -2,6 +2,7 @@
 
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo, useCallback, useState } from 'react';
 import QRCode from 'react-qr-code';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';

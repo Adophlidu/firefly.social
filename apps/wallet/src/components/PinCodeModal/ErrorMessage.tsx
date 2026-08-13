@@ -1,7 +1,7 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Trans } from '@lingui/react/macro';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
 import { Button } from '#/components/ui/button.js';

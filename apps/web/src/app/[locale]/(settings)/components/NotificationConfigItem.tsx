@@ -1,5 +1,6 @@
 'use client';
 
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -9,7 +10,6 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Checkbox } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { toggleSwitchNotificationConfig } from '#/app/[locale]/(settings)/settings/notification-settings/toggleSwitchNotificationConfig.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

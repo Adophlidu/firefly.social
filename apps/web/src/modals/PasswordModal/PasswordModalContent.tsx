@@ -1,9 +1,9 @@
 import { SESSION_PASSWORD_INPUT_ID } from '@dimensiondev/constants/static';
 import { PasswordStep, PasswordWorkflow, PasswordWorkflowConfig } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { FetchError } from '#/constants/error.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';

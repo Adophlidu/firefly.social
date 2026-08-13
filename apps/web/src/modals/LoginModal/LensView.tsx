@@ -6,6 +6,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { AsyncStatus, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -19,7 +20,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation, useRouter } from '@tanstack/react-router';
 import { compact, first, uniqBy } from 'lodash-es';
 import { memo, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { SignupEntry } from '#/components/Profile/SignupEntry.js';

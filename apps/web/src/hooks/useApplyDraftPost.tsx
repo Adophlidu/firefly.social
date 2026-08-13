@@ -3,13 +3,13 @@ import { RP_HASH_TAG } from '@dimensiondev/constants/static';
 import type { SocialSource } from '@dimensiondev/enums';
 import { CharTag, DraftPostType, FileMimeType, MediaSource } from '@dimensiondev/enums';
 import { SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { toFixed } from '@dimensiondev/web3/numbers';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { compact, first, last, values } from 'lodash-es';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { formatSenderName } from '#/components/RedPacket/helpers.js';

@@ -4,6 +4,7 @@ import SendIcon from '@dimensiondev/assets/send.svg';
 import Send2Icon from '@dimensiondev/assets/send2.svg';
 import { Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -13,7 +14,6 @@ import { Trans } from '@lingui/react/macro';
 import { ConnectorNotConnectedError } from '@wagmi/core';
 import { compact, values } from 'lodash-es';
 import { type HTMLProps, useMemo, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
 import { InteractiveTippy } from '#/components/InteractiveTippy.js';

@@ -2,6 +2,7 @@
 
 import SnapshotIcon from '@dimensiondev/assets/snapshot.svg';
 import { SnapshotState, SourceInURL } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { SnapshotApprovalChoices } from '@dimensiondev/ui/SnapshotApprovalChoices';
 import { SnapshotQuadraticChoices } from '@dimensiondev/ui/SnapshotQuadraticChoices';
@@ -17,7 +18,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { isArray, isEqual, isNumber, isObject, isUndefined, last, sum, values } from 'lodash-es';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 import { getAddress } from 'viem';
 import { useConnection } from 'wagmi';

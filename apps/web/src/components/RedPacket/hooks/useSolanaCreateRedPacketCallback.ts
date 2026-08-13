@@ -1,6 +1,7 @@
 import { web3 } from '@coral-xyz/anchor';
 import { STATUS } from '@dimensiondev/enums';
 import { envs, SITE_URL } from '@dimensiondev/envs/web';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { rightShift, toFixed } from '@dimensiondev/web3/numbers';
 import type { FungibleToken } from '@dimensiondev/web3/types';
 import { isZeroAddressSolana } from '@dimensiondev/web3/utils';
@@ -8,7 +9,6 @@ import { t } from '@lingui/core/macro';
 import { BigNumber } from 'bignumber.js';
 import { omit, pick } from 'lodash-es';
 import { useContext } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { formatSenderName } from '#/components/RedPacket/helpers.js';

@@ -4,6 +4,7 @@ import DisconnectIcon from '@dimensiondev/assets/disconnect.svg';
 import InfoIcon from '@dimensiondev/assets/info-outline.svg';
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -13,7 +14,6 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { FarcasterAccountActions } from '#/app/[locale]/(settings)/components/FarcasterAccountActions.js';
 import { LensAccountActions } from '#/app/[locale]/(settings)/components/LensAccountActions.js';

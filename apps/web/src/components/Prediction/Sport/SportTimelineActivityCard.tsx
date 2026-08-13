@@ -1,6 +1,7 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
@@ -11,7 +12,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';

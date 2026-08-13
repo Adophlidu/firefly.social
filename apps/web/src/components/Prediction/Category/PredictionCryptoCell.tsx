@@ -1,12 +1,12 @@
 'use client';
 
 import { PredictionPlatform } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Link } from '#/components/Link.js';
 import { BUTTON_COLORS } from '#/components/Prediction/PredictionActivityRate.js';

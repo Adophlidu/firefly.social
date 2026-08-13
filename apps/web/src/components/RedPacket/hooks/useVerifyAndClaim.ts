@@ -1,9 +1,9 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
-import { useAsyncFn } from 'react-use';
 
 import { useEthereumVerifyAndClaim } from '#/components/RedPacket/hooks/useEthereumVerifyAndClaim.js';
 import { useParseRedPacket } from '#/components/RedPacket/hooks/useParseRedPacket.js';

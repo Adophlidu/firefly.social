@@ -1,8 +1,8 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { DraftPostType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { compact, values } from 'lodash-es';
-import { useAsyncFn } from 'react-use';
 
 import { getCompositePost } from '#/helpers/getCompositePost.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';

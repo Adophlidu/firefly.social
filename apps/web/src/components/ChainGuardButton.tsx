@@ -1,11 +1,11 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ActionButton, type ActionButtonProps } from '@dimensiondev/ui/ActionButton';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { memo, type MouseEvent } from 'react';
-import { useAsyncFn } from 'react-use';
 import { switchChain } from 'wagmi/actions';
 
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';

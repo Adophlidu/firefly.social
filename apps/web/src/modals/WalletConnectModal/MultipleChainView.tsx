@@ -1,3 +1,4 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Trans } from '@lingui/react/macro';
 import type { Connector } from '@reown/appkit';
@@ -8,7 +9,6 @@ import {
     RouterController as CoreRouterController,
 } from '@reown/appkit-controllers';
 import { useEffect, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import urlcat from 'urlcat';
 
 import { Image } from '#/components/Image.js';

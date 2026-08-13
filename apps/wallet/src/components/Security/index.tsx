@@ -1,7 +1,7 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Md5 } from '@dimensiondev/utils/md5';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
 import { ClickableButton } from '#/components/ClickableButton.js';

@@ -2,13 +2,13 @@
 
 import LinkIcon from '@dimensiondev/assets/link.svg';
 import { AttachmentType, Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { EthExplorerResolver } from '@dimensiondev/web3/resolvers';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 import { lens, polygon } from 'viem/chains';
 import { useConnection } from 'wagmi';
 

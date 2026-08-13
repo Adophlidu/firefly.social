@@ -1,9 +1,9 @@
 import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { createWagmiPublicClient } from '@dimensiondev/web3/actions';
 import { resolvePublicRpcUrl } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
-import { useAsyncFn } from 'react-use';
 import { type Address, encodeFunctionData, erc20Abi, type Hash, parseUnits } from 'viem';
 import { useConfig } from 'wagmi';
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions';

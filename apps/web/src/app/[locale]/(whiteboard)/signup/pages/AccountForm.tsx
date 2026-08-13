@@ -2,6 +2,7 @@
 
 import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import { SignupStep, Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
@@ -11,7 +12,6 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { compact, first } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { type AvatarConfig, AvatarSelector } from '#/app/[locale]/(whiteboard)/components/Signup/AvatarSelector.js';
 import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';

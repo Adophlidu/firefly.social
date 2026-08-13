@@ -1,9 +1,9 @@
 import type { NetworkType } from '@dimensiondev/enums';
 import { WalletSource } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { first } from 'lodash-es';
-import { useAsyncFn } from 'react-use';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { FetchError } from '#/constants/error.js';

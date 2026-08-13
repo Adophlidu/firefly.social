@@ -1,11 +1,11 @@
 'use client';
 
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { OTPExceededMaximumLimit } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';

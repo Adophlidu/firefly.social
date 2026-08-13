@@ -1,5 +1,5 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
-import { useAsyncFn } from 'react-use';
 import { getChainId, switchChain, writeContract } from 'wagmi/actions';
 
 import RED_PACKET_ABI from '#/abis/RedPacket.json' with { type: 'json' };

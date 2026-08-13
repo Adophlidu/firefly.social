@@ -1,8 +1,8 @@
 import { ENABLED_DECRYPT_SOURCES } from '@dimensiondev/constants/computed';
 import { NetworkType, Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { memoizePromise } from '@dimensiondev/utils/memoizePromise';
 import { t } from '@lingui/core/macro';
-import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';

@@ -3,6 +3,7 @@
 import QuestionIcon from '@dimensiondev/assets/question.svg';
 import RedPacketIcon from '@dimensiondev/assets/red-packet.svg';
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Tab, Tabs } from '@dimensiondev/ui/Tabs';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { waitForEthereumTransaction } from '@dimensiondev/web3/actions';
@@ -26,7 +27,6 @@ import { useRouter } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { isUndefined, omit } from 'lodash-es';
 import { type ChangeEvent, useCallback, useContext, useMemo } from 'react';
-import { useAsyncFn } from 'react-use';
 import type { Address } from 'viem';
 import { getChainId, switchChain, writeContract } from 'wagmi/actions';
 

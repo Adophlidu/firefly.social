@@ -1,9 +1,9 @@
 import ErrorIcon from '@dimensiondev/assets/error-circle.svg';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Trans } from '@lingui/react/macro';
 import { Navigate, useLocation, useNavigate } from '@tanstack/react-router';
 import { useRef, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 import { toast } from 'sonner';
 
 import { ActionButton } from '#/components/ActionButton.js';

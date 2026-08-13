@@ -1,13 +1,13 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import type { ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { ToggleJoinButton } from '@dimensiondev/ui/ToggleJoinButton';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { STALE_TIMES } from '#/constants/query.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';

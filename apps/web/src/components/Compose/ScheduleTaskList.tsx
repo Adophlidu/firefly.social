@@ -4,6 +4,7 @@ import Close from '@dimensiondev/assets/close.svg';
 import Info from '@dimensiondev/assets/info.svg';
 import Trash from '@dimensiondev/assets/trash2.svg';
 import { ScheduleTaskStatus, ScrollListKey } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
@@ -17,7 +18,6 @@ import { useRouter } from '@tanstack/react-router';
 import dayjs from 'dayjs';
 import { first, uniq } from 'lodash-es';
 import { memo, useCallback } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';

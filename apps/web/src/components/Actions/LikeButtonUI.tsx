@@ -1,6 +1,7 @@
 'use client';
 
 import LikeIcon from '@dimensiondev/assets/like.svg';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -8,7 +9,6 @@ import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { AnimatePresence, motion } from 'framer-motion';
 import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
-import { useAsyncFn } from 'react-use';
 
 interface LikeButtonUIProps {
     isLiked: boolean;

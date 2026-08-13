@@ -3,6 +3,7 @@
 import StarFilledIcon from '@dimensiondev/assets/star-filled.svg';
 import StarOutlineIcon from '@dimensiondev/assets/star-outline.svg';
 import type { ConnectionPlatform } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -16,7 +17,6 @@ import {
 import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';

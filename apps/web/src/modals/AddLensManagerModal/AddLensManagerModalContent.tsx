@@ -1,10 +1,10 @@
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { formatAddressEthereum, isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import type { SessionClient } from '@lens-protocol/client';
 import { addAccountManager } from '@lens-protocol/client/actions';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
-import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';

@@ -5,11 +5,11 @@ import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import OrbLogo from '@dimensiondev/assets/orb.svg';
 import QrScan from '@dimensiondev/assets/qr-scan.svg';
 import { AsyncStatus, LensSignType, SignupStep, Source } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { first } from 'lodash-es';
 import { type ReactNode, useEffect } from 'react';
-import { useAsyncFn } from 'react-use';
 
 import { Card } from '#/app/[locale]/(whiteboard)/components/Signup/Card.js';
 import {

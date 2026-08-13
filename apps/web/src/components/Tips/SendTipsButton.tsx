@@ -1,6 +1,7 @@
 'use client';
 
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { trimify } from '@dimensiondev/utils/trimify';
@@ -11,7 +12,6 @@ import { useQuery } from '@tanstack/react-query';
 import { rootRouteId, useMatch, useRouter } from '@tanstack/react-router';
 import { motion } from 'framer-motion';
 import { memo, useCallback, useContext } from 'react';
-import { useAsyncFn } from 'react-use';
 import { useConnection } from 'wagmi';
 
 import { EstimatedCost } from '#/components/Tips/EstimatedCost.js';

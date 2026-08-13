@@ -1,8 +1,8 @@
 import { NetworkType } from '@dimensiondev/enums';
+import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { unreachable } from '@dimensiondev/utils/unreachable';
 import { t } from '@lingui/core/macro';
 import { produce } from 'immer';
-import { useAsyncFn } from 'react-use';
 
 import { useEthereumRefundCallback } from '#/components/RedPacket/hooks/useEthereumRefundCallback.js';
 import { useRefundSolanaCallback } from '#/components/RedPacket/hooks/useRefundSolanaCallback.js';
