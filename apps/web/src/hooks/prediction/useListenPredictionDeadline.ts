@@ -15,10 +15,15 @@ export function useListenPredictionDeadline({ platform, endDate, disabled, slug 
     const fetchedRef = useRef(false);
 
     useEffect(() => {
-        if (disabled || !endDate || Date.now() > new Date(endDate).getTime() || !slug) return;
+        if (disabled || !endDate || !slug) return;
+
+        const deadline = new Date(endDate).getTime();
+        if (Number.isNaN(deadline)) return;
+
+        fetchedRef.current = false;
 
         const checkDate = () => {
-            if (!fetchedRef.current && Date.now() > new Date(endDate).getTime()) {
+            if (!fetchedRef.current && Date.now() >= deadline) {
                 fetchedRef.current = true;
                 queryClient.refetchQueries({
                     queryKey: [Source.Prediction, 'event', platform, slug],
@@ -26,7 +31,10 @@ export function useListenPredictionDeadline({ platform, endDate, disabled, slug 
             }
         };
 
-        const timer = setTimeout(checkDate, new Date(endDate).getTime() - Date.now());
+        checkDate();
+        if (fetchedRef.current) return;
+
+        const timer = setTimeout(checkDate, deadline - Date.now());
         document.addEventListener('visibilitychange', checkDate);
 
         return () => {

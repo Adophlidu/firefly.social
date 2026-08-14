@@ -133,6 +133,8 @@ export const Editor = memo(function Editor({ post, replying }: EditorProps) {
         [updateChars, startTransition],
     );
 
+    useEffect(() => onChange.cancel, [onChange]);
+
     return (
         <>
             <PlainTextPlugin
