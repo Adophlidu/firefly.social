@@ -30,6 +30,7 @@ import { getErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance, optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
 import { computePolymarketAvgFillPrice } from '#/helpers/polymarketFillPrice.js';
 import {
+    getPositionsQueryKeys,
     markSoldPosition,
     optimisticAddPosition,
     optimisticSubtractPositionShares,
@@ -390,6 +391,10 @@ export default function BetEventClient({ id }: { id: string }) {
             if (!isLimitOrder && account?.proxyAddress && variables?.side === 'SELL' && conditionId) {
                 const soldShares = BigNumber(variables.amount ?? 0);
                 const matcher = { conditionId, tokenId: selectedTokenId, outcomeLabel };
+                const positionsQueryKeys = getPositionsQueryKeys(account.proxyAddress);
+                // Cancel in-flight positions refetches so they don't overwrite the optimistic
+                // update below (a fetch started on /bet may still resolve after navigation).
+                await queryClient.cancelQueries({ queryKey: positionsQueryKeys.current, exact: true });
                 const { positionRemoved } = optimisticSubtractPositionShares(queryClient, {
                     proxyAddress: account.proxyAddress,
                     matcher,
@@ -401,6 +406,11 @@ export default function BetEventClient({ id }: { id: string }) {
                         matcher,
                     });
                 }
+                // Refetch in the background so the Positions list converges with the backend.
+                // type: 'all' — the positions query has no active observers on this page.
+                // If the backend hasn't indexed the sell yet, the sold marker above keeps
+                // the position hidden (filterSoldPositions in Positions.tsx).
+                queryClient.refetchQueries({ queryKey: positionsQueryKeys.current, exact: true, type: 'all' });
             }
 
             if (!isLimitOrder && account?.proxyAddress && variables?.side === 'BUY' && conditionId && selectedTokenId) {
@@ -451,6 +461,12 @@ export default function BetEventClient({ id }: { id: string }) {
                 const sellPrice = variables.overrideLimitPrice ?? outcomePrices?.bestBid ?? 0;
                 const receivedAmount = soldShares.times(sellPrice);
                 optimisticAddBalance(queryClient, account.proxyAddress, receivedAmount);
+
+                // Notify parent page after SELL so its position lists refetch
+                iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
+                    type: 'position-operation',
+                    data: { action: 'sell', address: account.proxyAddress },
+                });
             }
 
             if (account?.proxyAddress && variables?.side === 'BUY') {
