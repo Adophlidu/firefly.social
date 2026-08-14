@@ -22,10 +22,17 @@ const TYPE_OPTIONS: Array<{ value: TradesTypeFilterValue; label: ReactNode }> = 
 
 interface TradesTypeFilterProps {
     namespace: TradesFilterNamespace;
-    networkType: NetworkType;
+    /** Omit for all-chains filtering (Following); pass Ethereum for the profile filter. */
+    networkType?: NetworkType;
+    /** telemetry page_source; 'home' for Following, 'profile' for the profile trades filter. */
+    pageSource?: 'home' | 'profile';
 }
 
-export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeFilter({ namespace, networkType }) {
+export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeFilter({
+    namespace,
+    networkType,
+    pageSource = 'profile',
+}) {
     const { selectedTypes, setTypes } = useTradesTypeFilterStore(namespace);
     const { selectedChainId, validChains, setSelectedChainId } = useTransactionsStateStore(networkType);
 
@@ -56,7 +63,7 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
                         validChains={validChains}
                         onChainChange={setSelectedChainId}
                         disableChainChange={chainDisabled}
-                        pageSource="profile"
+                        pageSource={pageSource}
                     />
 
                     <TypeFilter

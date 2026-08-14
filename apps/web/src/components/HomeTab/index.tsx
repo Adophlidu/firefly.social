@@ -15,6 +15,7 @@ import { Link } from '#/components/Link.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { ChainFilter } from '#/components/Swap/ChainFilter.js';
 import { SolidTabs } from '#/components/Tabs/SolidTabs.js';
+import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
 import { usePathname } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
@@ -25,6 +26,7 @@ import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
+import { TradesFilterNamespace } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
 const types = {
@@ -213,9 +215,11 @@ export function HomeTabs({
                     {source === Source.Posts ? (
                         <DiscoverFilter tab={currentTab} />
                     ) : source === Source.Transactions ? (
-                        <ChainFilter
-                            networkType={currentTab === HomeTab.Following ? undefined : NetworkType.Ethereum}
-                        />
+                        isFollowingTab ? (
+                            <TradesTypeFilter namespace={TradesFilterNamespace.Following} pageSource="home" />
+                        ) : (
+                            <ChainFilter networkType={NetworkType.Ethereum} />
+                        )
                     ) : source === Source.Activities ? (
                         <ActivitiesFilter namespace={ActivitiesFilterNamespace.Home} hasMatters={!isFollowingTab} />
                     ) : null}

@@ -3,6 +3,7 @@
 import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -13,9 +14,8 @@ import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
+import { TradesFilterNamespace, useTradesTypeFilterStore } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
-
-const availableSources = [Source.Swap, Source.Prediction, Source.Perps] as const;
 
 export function FollowingTransactions() {
     const isLogin = useIsLoginFirefly();
@@ -23,10 +23,21 @@ export function FollowingTransactions() {
     const asyncStatusAll = useAsyncStatusAll();
 
     const { selectedChainId } = useTransactionsStateStore();
+    const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Following);
+
+    // Token (Swap) + Hyperliquid (Perps) only — Prediction has its own dedicated
+    // /following/prediction tab. Selecting neither or both means "all".
+    const sources = useMemo<Array<Source.Swap | Source.Perps>>(() => {
+        const noneSelected = selectedTypes.length === 0;
+        const result: Array<Source.Swap | Source.Perps> = [];
+        if (noneSelected || selectedTypes.includes('token')) result.push(Source.Swap);
+        if (noneSelected || selectedTypes.includes('hyperliquid')) result.push(Source.Perps);
+        return result;
+    }, [selectedTypes]);
 
     const queryResult = useMultiInfiniteQueryPageable<TransactionsItem, Pageable<TransactionsItem, PageIndicator>>(
-        ['transactions', 'following', asyncStatusAll, selectedChainId, profileIds],
-        availableSources.map((source) => ({
+        ['transactions', 'following', asyncStatusAll, selectedChainId, selectedTypes, profileIds],
+        sources.map((source) => ({
             key: source,
             async queryFn({ pageParam }) {
                 if (!isLogin) return createPageable([], createIndicator(undefined, pageParam));

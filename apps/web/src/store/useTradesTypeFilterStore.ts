@@ -6,6 +6,7 @@ import { createSelectors } from '#/helpers/createSelector.js';
 
 export enum TradesFilterNamespace {
     Profile = 'profile',
+    Following = 'following',
 }
 
 /**
@@ -24,6 +25,7 @@ const useStateStore = create<FilterState, [['zustand/persist', unknown], ['zusta
         immer((set) => ({
             types: {
                 [TradesFilterNamespace.Profile]: [],
+                [TradesFilterNamespace.Following]: [],
             },
             setTypes: (namespace, types) =>
                 set((state) => {
@@ -43,7 +45,10 @@ const useTradesTypeFilterStoreBase = createSelectors(useStateStore);
 export function useTradesTypeFilterStore(namespace: TradesFilterNamespace) {
     const { types, setTypes } = useTradesTypeFilterStoreBase();
     return {
-        selectedTypes: types[namespace],
+        // zustand persist shallow-merges, so a session saved before a namespace
+        // existed rehydrates a `types` object lacking that key. Fall back to "all"
+        // (empty) so a missing namespace safely reads as no filter applied.
+        selectedTypes: types[namespace] ?? [],
         setTypes(values: TradesTypeFilterValue[]) {
             setTypes(namespace, values);
         },
