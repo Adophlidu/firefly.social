@@ -2,10 +2,40 @@ import type { NextConfig } from 'next';
 
 import { svgrOptions } from './.next-config/svgrOptions';
 
+const UI_BASE_PATH = '/ui';
+
+/**
+ * apps/web rewrites /ui HTML onto firefly.social, but Vercel serves
+ * /_next/static/immutable from the *parent* deployment. Turbopack hashes from
+ * this app then 404 on staging.firefly.social/ui/_next/.... Point assets at
+ * this deployment's origin instead (keep in sync with rewrite.config.json /ui).
+ * Empty on local `next dev` so chunks stay on localhost.
+ */
+function getUiAssetPrefix(): string {
+    if (!process.env.VERCEL) return '';
+
+    const tier =
+        process.env.VERCEL_ENV === 'production'
+            ? 'production'
+            : process.env.VERCEL_GIT_COMMIT_REF?.startsWith('bump-version-')
+              ? 'canary'
+              : 'staging';
+
+    const origins = {
+        production: 'https://firefly-social-ui.firefly.social',
+        canary: 'https://firefly-social-ui-canary.firefly.social',
+        staging: 'https://firefly-social-ui-staging.firefly.social',
+    } as const;
+
+    // Include /ui: Next replaces basePath with assetPrefix for /_next URLs, and
+    // this host 404s /_next/static/* without the basePath prefix.
+    return `${origins[tier]}${UI_BASE_PATH}`;
+}
+
 const config: NextConfig = {
-    // This app is served under firefly.social/ui via a Next.js rewrite configured
-    // in apps/web/.next-config/rewrite.config.json (same pattern as /wallet-iframe).
-    basePath: '/ui',
+    // Served under firefly.social/ui via apps/web/.next-config/rewrite.config.json.
+    basePath: UI_BASE_PATH,
+    assetPrefix: getUiAssetPrefix(),
     typescript: {
         ignoreBuildErrors: true,
     },
