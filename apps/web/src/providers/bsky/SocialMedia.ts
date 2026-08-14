@@ -191,8 +191,8 @@ class BskySocialMedia implements Provider {
     async getCommentsById(postId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         return getBskyCommentsById(postId, indicator);
     }
-    async discoverPosts(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return discoverBskyPosts(indicator);
+    async discoverPosts(indicator?: PageIndicator, signal?: AbortSignal): Promise<Pageable<Post, PageIndicator>> {
+        return discoverBskyPosts(indicator, signal);
     }
     async discoverChannels(indicator?: PageIndicator): Promise<Pageable<Channel, PageIndicator>> {
         return discoverBskyChannels(indicator);

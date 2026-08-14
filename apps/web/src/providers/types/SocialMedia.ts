@@ -688,9 +688,10 @@ export interface Provider {
      * Retrieves recent posts in reverse chronological order.
      *
      * @param indicator Optional PageIndicator for pagination.
+     * @param signal Optional AbortSignal
      * @returns A promise that resolves to a pageable list of Post objects.
      */
-    discoverPosts: (indicator?: PageIndicator) => Promise<Pageable<Post>>;
+    discoverPosts: (indicator?: PageIndicator, signal?: AbortSignal) => Promise<Pageable<Post>>;
 
     /**
      * Retrieves trending channels.

@@ -13,9 +13,11 @@ export const getDiscoverPostsPageData = cache(async (): Promise<DiscoverFeedInit
         ['posts', Source.Posts, 'discover'],
         SOCIAL_DISCOVER_SOURCE.map((source) => ({
             key: source,
-            queryFn: ({ pageParam }) => {
+            // Bluesky's discover feed is often slower than Lens/Farcaster; cap SSR so it cannot stall the page.
+            timeout: source === Source.Bsky ? 3 * 1000 : undefined,
+            queryFn: ({ pageParam, signal }) => {
                 const indicator = pageParam ? createIndicator(undefined, pageParam) : undefined;
-                return resolveSocialMediaProvider(source).discoverPosts(indicator);
+                return resolveSocialMediaProvider(source).discoverPosts(indicator, signal);
             },
         })),
     );

@@ -34,13 +34,14 @@ describe('isFollowingSource', () => {
 });
 
 describe('isSocialDiscoverSource', () => {
-    test('accepts Lens and Farcaster', () => {
+    test('accepts Lens, Farcaster, and Bsky', () => {
         expect(isSocialDiscoverSource(Source.Lens)).toBe(true);
         expect(isSocialDiscoverSource(Source.Farcaster)).toBe(true);
+        expect(isSocialDiscoverSource(Source.Bsky)).toBe(true);
     });
 
-    test('rejects Bsky, which is social but not in the discover whitelist', () => {
-        expect(isSocialDiscoverSource(Source.Bsky)).toBe(false);
+    test('rejects Twitter, which requires login and is not in the default discover list', () => {
+        expect(isSocialDiscoverSource(Source.Twitter)).toBe(false);
     });
 });
 
