@@ -18,7 +18,7 @@ export const SilentErrorBoundaryDemo = memo(function SilentErrorBoundaryDemo() {
             >
                 Crash it
             </button>
-            <div className="rounded-2xl border border-line border-dashed p-4 text-xs text-second">
+            <div className="rounded-2xl border border-dashed border-line p-4 text-xs text-second">
                 <SilentErrorBoundary disableAutoReport>{armed ? <Bomb /> : 'renders here'}</SilentErrorBoundary>
             </div>
         </div>
