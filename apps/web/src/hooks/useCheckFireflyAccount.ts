@@ -24,7 +24,7 @@ export function useCheckFireflyAccount(withSyncing = true, forceQuery = false) {
 
             const connections = await getAllConnections();
             const fireflyAccount = formatFireflyAccountProfileFromFireflyConnections(connections.account, false);
-            const hasFireflyAccount = !!fireflyAccount?.displayName || !!fireflyAccount?.avatar;
+            const hasFireflyAccount = !!fireflyAccount?.displayName && !!fireflyAccount?.avatar;
             if (hasFireflyAccount) {
                 setPreference('FIREFLY_ACCOUNT_CHECKED_MAP', (prev) => ({
                     ...prev,

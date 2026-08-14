@@ -4,6 +4,7 @@ import EditIcon from '@dimensiondev/assets/edit.svg';
 import { ALLOWED_IMAGES_MIMES } from '@dimensiondev/constants/computed';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { ErrorMessage } from '@dimensiondev/ui/ErrorMessage';
+import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 import { FormInput } from '@dimensiondev/ui/FormInput';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { t } from '@lingui/core/macro';
@@ -11,7 +12,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { rootRouteId, useRouteContext, useRouter } from '@tanstack/react-router';
 import { compact, first } from 'lodash-es';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useWatch } from 'react-hook-form';
 
 import { Path } from '#/components/EditFireflyProfile/EditFireflyProfileRouter.js';
 import type { EditFireflyProfileFromValues } from '#/components/EditFireflyProfile/EditFireflyProfileRouteRoot.js';
@@ -32,8 +33,11 @@ export function EditFireflyProfileForm() {
     const form = useFormContext<EditFireflyProfileFromValues>();
     const {
         handleSubmit,
+        control,
         formState: { isSubmitting, isDirty, isValid, dirtyFields },
     } = form;
+    const avatarValue = useWatch({ control, name: 'avatar' }) as File;
+    const isAvatarMissing = !context.profile?.avatar && !avatarValue;
 
     const onSubmit = async (values: EditFireflyProfileFromValues) => {
         try {
@@ -63,7 +67,7 @@ export function EditFireflyProfileForm() {
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="flex w-full flex-1 flex-col text-left">
             <div className="flex flex-col items-center p-4 text-center">
-                <div className="mb-10">
+                <div className="mb-4">
                     <label htmlFor="avatar-upload" className="relative cursor-pointer">
                         <EditProfileAvatar pfp={context.profile?.avatar} name="avatar" size={120} />
                         <div className="absolute bottom-1 right-1 z-10 flex size-6 items-center justify-center rounded-full bg-main text-primaryBottom">
@@ -90,6 +94,13 @@ export function EditFireflyProfileForm() {
                             history.replace(Path.Root);
                         }}
                     />
+                    <div className="mt-1 h-5">
+                        {isAvatarMissing ? (
+                            <FormErrorText>
+                                <Trans>Avatar is required.</Trans>
+                            </FormErrorText>
+                        ) : null}
+                    </div>
                 </div>
                 <label htmlFor="display-name-input" className="mb-6 text-sm font-bold leading-[18px] text-main">
                     <Trans>Nickname</Trans>
@@ -121,7 +132,7 @@ export function EditFireflyProfileForm() {
                     enableDefault
                     enablePropagate
                     type="submit"
-                    disabled={!isDirty || !isValid || isSubmitting}
+                    disabled={!isDirty || !isValid || isSubmitting || isAvatarMissing}
                     className="flex h-10 w-[120px] items-center justify-center rounded-full bg-main text-medium font-bold leading-10 text-primaryBottom"
                 >
                     {isSubmitting ? <LoadingIcon size={16} /> : <Trans>Save</Trans>}

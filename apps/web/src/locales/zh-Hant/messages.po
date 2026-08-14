@@ -3414,6 +3414,9 @@ msgstr "刷新"
 msgid "Series Lines"
 msgstr "系列賽盤口"
 
+msgid "Avatar is required."
+msgstr ""
+
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
 msgstr "選項 {0}"

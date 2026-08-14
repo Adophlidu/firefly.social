@@ -3414,6 +3414,9 @@ msgstr "새로고침"
 msgid "Series Lines"
 msgstr "시리즈 라인"
 
+msgid "Avatar is required."
+msgstr ""
+
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
 msgstr "선택지 {0}"

@@ -3432,6 +3432,9 @@ msgstr "Refresh"
 msgid "Series Lines"
 msgstr "Series Lines"
 
+msgid "Avatar is required."
+msgstr "Avatar is required."
+
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
 msgstr "Choice {0}"
