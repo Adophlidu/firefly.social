@@ -59,6 +59,26 @@ export function hasReloadedForChunkError(): boolean {
 }
 
 /**
+ * True when a chunk error has already burned its one-shot reload this cycle,
+ * so a fresh call to `reloadOnceForChunkError` would be a no-op. Pure (no
+ * storage writes, no navigation) — safe to call from `render()`.
+ *
+ * Callers use this to stop showing a "reload is coming" placeholder (null /
+ * a minimal splash) once the reload has already been tried and failed to fix
+ * it, and fall through to a real recoverable UI (crash card with retry)
+ * instead of leaving the user stuck forever.
+ */
+export function isChunkErrorReloadExhausted(error: Error | string): boolean {
+    if (typeof window === 'undefined') return false;
+    if (!isChunkLoadError(error)) return false;
+    // During teardown the failure is an aborted fetch, not a real outage —
+    // treat it the same as "not exhausted yet" so callers keep waiting
+    // rather than flashing a crash card mid-navigation.
+    if (isPageTearingDown()) return false;
+    return hasReloadGuard();
+}
+
+/**
  * Recovers from a transient ChunkLoadError by reloading the page exactly once
  * per failure cycle.
  *

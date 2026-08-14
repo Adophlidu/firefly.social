@@ -7,6 +7,7 @@ import { type ReactNode, Suspense } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessages/DirectMessagePanelHost.js';
+import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { IfPathname } from '#/components/IfPathname.js';
 import { IfWalletStackActive } from '#/components/IfWalletStackActive.js';
 import { Providers } from '#/components/Providers.js';
@@ -71,18 +72,27 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                         </div>
                     </IfPathname>
 
-                    <Modals />
+                    {/* Overlay trees loaded via next/dynamic, isolated in their own boundary:
+                        a chunk-load failure here must fail closed (overlay just doesn't
+                        appear) instead of taking the page content above down with it. */}
+                    <SilentErrorBoundary>
+                        <Modals />
+                    </SilentErrorBoundary>
                     <DirectMessagePanelHost />
 
                     {envs.external.NEXT_PUBLIC_IFRAME_BRIDGE === STATUS.Enabled && agent !== Agent.FireflyApp ? (
                         <IfPathname isNotOneOf={WHITEBOARD_ROUTES}>
-                            <IframeBridge />
+                            <SilentErrorBoundary>
+                                <IframeBridge />
+                            </SilentErrorBoundary>
                         </IfPathname>
                     ) : null}
 
                     {envs.external.NEXT_PUBLIC_FORCE_SIGNUP === STATUS.Enabled && agent !== Agent.FireflyApp ? (
                         <IfPathname isNotOneOf={INTERNAL_ROUTES}>
-                            <FireflyAccountChecker />
+                            <SilentErrorBoundary>
+                                <FireflyAccountChecker />
+                            </SilentErrorBoundary>
                         </IfPathname>
                     ) : null}
                 </RouteProgressBar>
@@ -90,21 +100,27 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                 {/* delay render */}
                 {agent !== Agent.FireflyApp ? (
                     <IfPathname isNotOneOf={WHITEBOARD_ROUTES}>
-                        <Suspense>
-                            <NotificationListener />
-                        </Suspense>
+                        <SilentErrorBoundary>
+                            <Suspense>
+                                <NotificationListener />
+                            </Suspense>
+                        </SilentErrorBoundary>
                         {/* FireflyWallet requires a Firefly login (which activates the
                             wallet stack at boot) and pulls AppKit controllers, so keep
                             it unmounted until the wallet stack is active. */}
                         <IfWalletStackActive>
-                            <Suspense>
-                                <FireflyWallet />
-                            </Suspense>
+                            <SilentErrorBoundary>
+                                <Suspense>
+                                    <FireflyWallet />
+                                </Suspense>
+                            </SilentErrorBoundary>
                         </IfWalletStackActive>
                     </IfPathname>
                 ) : null}
             </Providers>
-            <BeforeUnload />
+            <SilentErrorBoundary>
+                <BeforeUnload />
+            </SilentErrorBoundary>
         </>
     );
 }

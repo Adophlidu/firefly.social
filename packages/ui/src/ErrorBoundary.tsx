@@ -3,6 +3,7 @@
 import {
     captureException,
     ExceptionId,
+    isChunkErrorReloadExhausted,
     isChunkLoadError,
     reloadOnceForChunkError,
 } from '@dimensiondev/exception-tracker';
@@ -73,10 +74,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         // past this boundary to whatever outer boundary owns a dedicated
         // screen for them. Without this they'd be swallowed as a generic crash card.
         if (this.props.shouldRethrow?.(this.state.error)) throw this.state.error;
-        // A reload is pending (or was already attempted this cycle) for a
-        // transient chunk-load failure. Render nothing instead of the crash UI —
-        // the reload replaces this section shortly.
-        if (isChunkLoadError(this.state.error)) return null;
+        // A reload is pending for a transient chunk-load failure. Render
+        // nothing instead of the crash UI — the reload replaces this section
+        // shortly. Once the one-shot reload is exhausted (already tried and
+        // didn't fix it, e.g. genuine post-deploy skew), fall through to the
+        // real crash UI below instead of leaving the user stuck on a blank
+        // section forever.
+        if (isChunkLoadError(this.state.error) && !isChunkErrorReloadExhausted(this.state.error)) return null;
         return this.props.renderCrash({
             error: this.normalizedError,
             onRetry: () => this.setState({ error: null, reported: false }),

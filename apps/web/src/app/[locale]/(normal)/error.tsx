@@ -1,6 +1,11 @@
 'use client';
 
-import { ExceptionId, isChunkLoadError, reloadOnceForChunkError } from '@dimensiondev/exception-tracker';
+import {
+    ExceptionId,
+    isChunkErrorReloadExhausted,
+    isChunkLoadError,
+    reloadOnceForChunkError,
+} from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
 import { useEffect } from 'react';
 
@@ -23,9 +28,8 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
         if (isChunk) reloadOnceForChunkError(error);
     }, [isChunk, error]);
 
-    if (isChunk) {
-        // Reload is pending (or was already attempted once this cycle). Render a
-        // minimal, indexable fallback — never the crash UI.
+    if (isChunk && !isChunkErrorReloadExhausted(error)) {
+        // Reload is pending. Render a minimal, indexable fallback — never the crash UI.
         return (
             <div className="flex h-screen flex-col items-center justify-center">
                 <span className="text-lg font-bold">Firefly</span>
@@ -33,5 +37,8 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
         );
     }
 
+    // Either a non-chunk crash, or a chunk error whose one-shot reload already
+    // ran and didn't fix it — give the user a real recovery action instead of
+    // leaving them stuck on the placeholder above forever.
     return <ErrorHandler error={error} reset={reset} />;
 }

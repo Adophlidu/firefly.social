@@ -1,7 +1,12 @@
 'use client';
 
 import { PageRoute } from '@dimensiondev/enums';
-import { ExceptionId, isChunkLoadError, reloadOnceForChunkError } from '@dimensiondev/exception-tracker';
+import {
+    ExceptionId,
+    isChunkErrorReloadExhausted,
+    isChunkLoadError,
+    reloadOnceForChunkError,
+} from '@dimensiondev/exception-tracker';
 import { useReportErrorOnce } from '@dimensiondev/exception-tracker/client';
 import { useEffect } from 'react';
 
@@ -62,7 +67,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         if (isChunk) reloadOnceForChunkError(error);
     }, [isChunk, error]);
 
-    if (isChunk) {
+    if (isChunk && !isChunkErrorReloadExhausted(error)) {
         return (
             <html lang="en">
                 <body style={bodyStyle}>

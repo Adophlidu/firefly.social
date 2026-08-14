@@ -18,7 +18,11 @@ export { addBreadcrumb, clearBreadcrumbs, getBreadcrumbs } from '#/core/breadcru
 export { classifyError, isChunkLoadError } from '#/helpers/classifyError.js';
 export { getErrorMessage } from '#/helpers/getErrorMessage.js';
 export { normalizeError } from '#/helpers/normalizeError.js';
-export { clearChunkReloadGuard, reloadOnceForChunkError } from '#/helpers/reloadOnChunkError.js';
+export {
+    clearChunkReloadGuard,
+    isChunkErrorReloadExhausted,
+    reloadOnceForChunkError,
+} from '#/helpers/reloadOnChunkError.js';
 
 /**
  * Configuration

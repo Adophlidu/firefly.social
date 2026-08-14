@@ -19,6 +19,7 @@ import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
 import { EmptyDemo } from '#/components/catalog/EmptyDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/ErrorBoundaryDemo.js';
 import { NotFoundDemo } from '#/components/catalog/NotFoundDemo.js';
+import { SilentErrorBoundaryDemo } from '#/components/catalog/SilentErrorBoundaryDemo.js';
 import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 
@@ -167,6 +168,22 @@ import { Trans } from '@lingui/react/macro';
 >
   {children}
 </ErrorBoundary>`,
+                },
+            ],
+        },
+        {
+            slug: 'silent-error-boundary',
+            title: 'Silent Error Boundary',
+            description:
+                'Live @dimensiondev/ui/SilentErrorBoundary — wraps ErrorBoundary with renderCrash always returning null. For overlay/utility trees mounted as siblings of a page\'s main content (modals, notification listeners, background widgets), where a crash — most often a stale chunk failing to load — must fail closed instead of surfacing a crash card in place of the whole page. Errors are still reported and chunk errors still get their one-shot auto-reload; shouldRethrow still escalates specific errors (e.g. an unauthorized-session error) past this boundary. Click "Crash it" below — the boundary unmounts silently, no crash UI.',
+            examples: [
+                {
+                    render: <SilentErrorBoundaryDemo />,
+                    usage: `import { SilentErrorBoundary } from '@dimensiondev/ui/SilentErrorBoundary';
+
+<SilentErrorBoundary shouldRethrow={(error) => MyAppSpecificError.is(error)}>
+  <Modals />
+</SilentErrorBoundary>`,
                 },
             ],
         },
