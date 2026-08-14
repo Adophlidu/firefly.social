@@ -34,7 +34,6 @@ export const MarketsSelectionPanel = memo<MarketsSelectionPanelProps>(function M
                 const itemEls = document.getElementsByClassName(MARKET_ITEM_CLASSNAME);
                 const firstSelectedEl = itemEls[firstSelectedIndex] as HTMLElement | undefined;
                 if (firstSelectedEl) {
-                    // @ts-ignore
                     firstSelectedEl.scrollIntoView({ behavior: 'smooth', block: 'center', container: 'nearest' });
                 }
             }

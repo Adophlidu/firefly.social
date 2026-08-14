@@ -37,6 +37,10 @@ interface Navigator {
     };
 }
 
+interface ScrollIntoViewOptions {
+    container?: 'all' | 'nearest';
+}
+
 namespace React {
     namespace JSX {
         interface IntrinsicElements {

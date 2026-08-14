@@ -151,7 +151,6 @@ export class FarcasterFrameHost implements MiniAppHost {
         }
     };
 
-    // @ts-ignore
     composeCast: MiniAppHost['composeCast'] = async (options) => {
         logger.debug('[frame host]: composeCast', options);
         assert(this.options?.composeCast, 'composeCast is not available');

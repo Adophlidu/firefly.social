@@ -1,4 +1,4 @@
-// @ts-ignore skip
+// @ts-expect-error
 import { Inter } from 'next/font/google';
 
 export const inter = Inter({

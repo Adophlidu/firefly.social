@@ -59,11 +59,6 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
         }
     }
 
-    emit(message: string, ...args: unknown[]) {
-        // @ts-ignore
-        super.emit(message, ...args);
-    }
-
     get connecting() {
         return this._connecting;
     }
@@ -110,7 +105,7 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
             this._publicKey = publicKey;
             this.emit('connect', publicKey);
         } catch (error) {
-            this.emit('error', error);
+            this.emit('error', new WalletError('Failed to connect to Privy Solana Wallet', error));
             throw error;
         } finally {
             this._connecting = false;
@@ -128,8 +123,7 @@ class PrivySolanaWalletAdapter extends BaseMessageSignerWalletAdapter {
         return accounts;
     }
 
-    // @ts-ignore
-    async sendTransaction(
+    override async sendTransaction(
         transaction: TransactionOrVersionedTransaction<SupportedTransactionVersions>,
         connection?: web3.Connection,
         options: SendTransactionOptions = {},

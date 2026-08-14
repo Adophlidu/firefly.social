@@ -84,7 +84,6 @@ export const OrderBookUI = memo<OrderBookUIProps>(function OrderBookUI({
     const reversedBids = useMemo(() => bids.slice().reverse(), [bids]);
 
     useEffect(() => {
-        // @ts-ignore
         lastPriceRef.current?.scrollIntoView({ block: 'center', container: 'nearest' });
     }, [bids, asks]);
 

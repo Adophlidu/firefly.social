@@ -59,7 +59,6 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
     });
 
     const scrollToCenter = useCallback(() => {
-        // @ts-ignore
         lastPriceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center', container: 'nearest' });
     }, []);
 
