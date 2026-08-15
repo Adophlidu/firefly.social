@@ -1,6 +1,5 @@
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
-
-import { stripLocalePathname } from '#/helpers/stripLocalePathname.js';
 
 export function handlePerpsRoutes(request: NextRequest) {
     const pathname = stripLocalePathname(request.nextUrl.pathname);

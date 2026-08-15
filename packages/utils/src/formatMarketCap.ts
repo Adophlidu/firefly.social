@@ -1,6 +1,6 @@
-import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
-import { rightShift } from '@dimensiondev/web3/numbers';
 import { BigNumber } from 'bignumber.js';
+
+import { removeTrailingZeros } from '#/removeTrailingZeros.js';
 
 function abbreviationForZero(str: string, zeroCount: number) {
     if (zeroCount <= 1) return str;
@@ -12,7 +12,7 @@ export function formatMarketCap(amount: BigNumber.Value, digits = 2, symbol = ''
     const isNegative = bigNumber.isNegative();
     const prefix = isNegative ? '-' : '';
 
-    if (bounded && bigNumber.gt(rightShift(1, 15))) return `>${symbol}999T`;
+    if (bounded && bigNumber.gt(new BigNumber(1).shiftedBy(15))) return `>${symbol}999T`;
 
     const leading = `${symbol}${prefix}`;
     if (bigNumber.isGreaterThanOrEqualTo(1000)) {

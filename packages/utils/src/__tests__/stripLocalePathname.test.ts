@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasLocalePrefix, stripLocalePathname } from '#/helpers/stripLocalePathname.js';
+import { hasLocalePrefix, stripLocalePathname } from '../stripLocalePathname';
 
 describe('hasLocalePrefix', () => {
     it('should detect a leading locale segment', () => {

@@ -1,6 +1,6 @@
 import { Source } from '@dimensiondev/enums';
+import { isSameConnectionAddress } from '@dimensiondev/web3/utils';
 
-import { isSameConnectionAddress } from '#/helpers/isSameConnectionAddress.js';
 import type {
     AllConnections,
     FireflyIdentity,

@@ -1,7 +1,7 @@
 import { compose } from '@dimensiondev/utils/compose';
+import { hasLocalePrefix } from '@dimensiondev/utils/stripLocalePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
-import { hasLocalePrefix } from '#/helpers/stripLocalePathname.js';
 import { handleClubRoutes } from '#/proxy/handlers/clubRoutes.js';
 import { handleCSP } from '#/proxy/handlers/cspHandler.js';
 import { handleDisabledRoutes } from '#/proxy/handlers/disabledRoutes.js';

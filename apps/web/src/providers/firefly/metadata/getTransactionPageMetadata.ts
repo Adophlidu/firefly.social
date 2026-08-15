@@ -1,7 +1,7 @@
+import { isValidTxId } from '@dimensiondev/utils/isValidTxId';
 import type { Metadata } from 'next';
 
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
-import { isValidTxId } from '#/helpers/isValidTxId.js';
 import {
     createSwapTransactionMetadata,
     createTipsTransactionMetadata,

@@ -1,7 +1,13 @@
 import { NetworkType } from '@dimensiondev/enums';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import bs58 from 'bs58';
-import { isHash } from 'viem';
+
+import { safeUnreachable } from '#/unreachable.js';
+
+// Matches viem's isHash: a 0x-prefixed hex string whose byte length (hex chars / 2,
+// rounded up) is 32 — i.e. 63 or 64 hex characters after the prefix.
+function isHash(hash: string) {
+    return /^0x[0-9a-fA-F]{63,64}$/.test(hash);
+}
 
 function isValidSignature(signature: string) {
     try {

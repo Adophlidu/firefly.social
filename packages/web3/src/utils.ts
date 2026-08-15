@@ -12,6 +12,7 @@ export * from '#/utils/getSolanaRPCUrl.js';
 export * from '#/utils/getTokenAbiForWagmi.js';
 export * from '#/utils/isNativeTokenDebank.js';
 export * from '#/utils/isSameAddress.js';
+export * from '#/utils/isSameConnectionAddress.js';
 export * from '#/utils/isSupportedStablecoin.js';
 export * from '#/utils/isUserRejectErrorInWallet.js';
 export * from '#/utils/isValidAddress.js';
