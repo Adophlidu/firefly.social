@@ -1,6 +1,7 @@
 import { ExploreType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { first } from 'lodash-es';
+import { cacheLife } from 'next/cache.js';
 import urlcat from 'urlcat';
 
 import { ProjectTrendingList } from '#/components/ProjectTrendingList.js';
@@ -9,9 +10,13 @@ import { notFound, redirect, RedirectType } from '#/esm/navigation/server.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugList.js';
 
-export const revalidate = 60;
-
 interface Props extends LayoutProps<{ explore: ExploreType }> {}
+
+async function getCachedEventSlugList() {
+    'use cache';
+    cacheLife({ revalidate: 60 });
+    return getEventSlugList();
+}
 
 export default async function Page(props: Props) {
     const { explore } = await props.params;
@@ -21,7 +26,7 @@ export default async function Page(props: Props) {
     if (explore === ExploreType.Prediction) {
         // Do NOT seed the shared queryClient singleton here: this branch redirects away, so
         // the write never reaches the destination page and only leaks state across requests.
-        const slugList = await getEventSlugList();
+        const slugList = await getCachedEventSlugList();
         const slug = first(slugList);
         if (!slug) return notFound();
         redirect(urlcat('/explore/:explore/:source', { explore, source: slug.slug }), RedirectType.replace);

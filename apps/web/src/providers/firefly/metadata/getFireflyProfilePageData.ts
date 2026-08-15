@@ -1,8 +1,10 @@
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
-import { cache } from 'react';
+import { cacheLife } from 'next/cache.js';
 
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
 
-export const getFireflyProfilePageData = cache(async (uid: string) => {
+export async function getFireflyProfilePageData(uid: string) {
+    'use cache';
+    cacheLife({ revalidate: 300 });
     return runInSafeAsync(() => getAllRelatedProfileInfo({ uid }));
-});
+}

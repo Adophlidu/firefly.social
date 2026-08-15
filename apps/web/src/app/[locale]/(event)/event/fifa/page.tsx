@@ -3,8 +3,6 @@ import type { Metadata } from 'next';
 
 import { WorldCupModal } from '#/components/WorldCup/WorldCupModal.js';
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata(): Promise<Metadata> {
     return {
         metadataBase: 'https://firefly.social/',

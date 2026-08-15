@@ -18,10 +18,7 @@ export function compactProfileForPageTransfer(profile: Profile): Profile {
         verified: profile.verified,
         protected: profile.protected,
         signless: profile.signless,
-        viewerContext: profile.viewerContext,
         isProUser: profile.isProUser,
-        canFollow: profile.canFollow,
-        canUnfollow: profile.canUnfollow,
         fifaCampCountryCode: profile.fifaCampCountryCode,
         fifaCampCountryLogo: profile.fifaCampCountryLogo,
     };

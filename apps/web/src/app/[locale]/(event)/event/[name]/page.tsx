@@ -1,20 +1,14 @@
 import { ActivityStatus } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
+import { cacheLife } from 'next/cache.js';
 
 import { ActivityHeader } from '#/components/Activity/ActivityHeader.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { notFound } from '#/esm/navigation/server.js';
+import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { createEventMetadataFromActivity } from '#/providers/firefly/metadata/createEventMetadataFromActivity.js';
 import { getEventPageData } from '#/providers/firefly/metadata/getEventPageData.js';
-import { getEventPageMetadata } from '#/providers/firefly/metadata/getEventPageMetadata.js';
-
-export const revalidate = 300;
-
-// Static-class stub: with no build-time params, every path is rendered on demand
-// and cached per `revalidate` (routes without generateStaticParams are forced dynamic).
-export function generateStaticParams() {
-    return [];
-}
 
 const ActivityNavigationBar = dynamic(
     () => import('#/components/Activity/ActivityNavigationBar.js').then((m) => m.ActivityNavigationBar),
@@ -31,14 +25,23 @@ const ActivityEndedDialog = dynamic(
 
 interface Props extends LayoutProps<{ name: string }> {}
 
+async function getCachedEventPageData(name: string) {
+    'use cache';
+    cacheLife({ revalidate: 300 });
+    return getEventPageData(name);
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
     const { name } = await props.params;
-    return getEventPageMetadata(name, `/event/${name}`);
+    const pathname = `/event/${name}`;
+    const data = await getCachedEventPageData(name);
+
+    return data ? createEventMetadataFromActivity(data, name, pathname) : createSiteMetadata(pathname);
 }
 
 export default async function Page(props: Props) {
     const { name } = await props.params;
-    const data = await getEventPageData(name);
+    const data = await getCachedEventPageData(name);
     if (!data) notFound();
 
     return (

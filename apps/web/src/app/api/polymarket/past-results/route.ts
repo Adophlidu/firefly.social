@@ -9,8 +9,6 @@ import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSc
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { POLYMARKET_API_DOMAIN } from '#/providers/prediction/polymarket/constants.js';
 
-export const runtime = 'edge';
-
 const POLYMARKET_HEADERS = {
     referer: 'https://polymarket.com',
 } as const;

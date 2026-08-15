@@ -1,9 +1,11 @@
 import type { LayoutProps } from '@dimensiondev/types';
 import { headers } from 'next/headers.js';
 import { notFound, redirect, RedirectType } from 'next/navigation.js';
-import type { PropsWithChildren } from 'react';
+import { connection } from 'next/server.js';
+import { type PropsWithChildren, Suspense } from 'react';
 
 import { CategoryTabs } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/CategoryTabs.js';
+import LoadingPage from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
 import { MobileSwapButton } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/MobileSwapButton.js';
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
@@ -62,7 +64,17 @@ export async function generateMetadata(props: Props) {
  *  - /token/cex/[coingecko_id]
  *  - /token/dex/[chain_id]/[address]
  */
-export default async function TokenPageLayout(props: PropsWithChildren<Props>) {
+export default function TokenPageLayout(props: PropsWithChildren<Props>) {
+    return (
+        <Suspense fallback={<LoadingPage />}>
+            <TokenPageLayoutContent {...props} />
+        </Suspense>
+    );
+}
+
+async function TokenPageLayoutContent(props: PropsWithChildren<Props>) {
+    await connection();
+
     const params = await props.params;
     const legacySymbol = decodeURIComponent(params.exchange).replace(/^\$/, '');
     const { rawSearch, search } = await getForwardedSearch();

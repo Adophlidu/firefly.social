@@ -8,8 +8,6 @@ import urlcat from 'urlcat';
 
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
-export const runtime = 'edge';
-
 // Headers that should not be forwarded to the upstream tracker
 const EXCLUDED_HEADERS = new Set([
     'host',

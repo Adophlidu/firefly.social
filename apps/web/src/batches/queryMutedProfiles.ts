@@ -3,6 +3,8 @@ import { createBatcher } from '@dimensiondev/utils/createBatcher';
 import { compact } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { createProfileMutedQueryKey, resolveProfileMutedViewerSource } from '#/helpers/createProfileMutedQueryKey.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { resolveFireflyPlatform } from '#/helpers/resolveFireflyPlatform.js';
 import { resolveSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';
 import { formatBskyProfile } from '#/providers/bsky/formatBskyProfile.js';
@@ -16,6 +18,11 @@ import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 interface MutedProfilePayload {
     source: Source;
     profileId: string;
+    viewerProfileId?: string | number;
+}
+
+function createMutedProfileResultKey(payload: MutedProfilePayload) {
+    return `${payload.viewerProfileId ?? 'anonymous'}:${payload.source}:${payload.profileId}`;
 }
 
 interface MutedProfileResult {
@@ -71,12 +78,15 @@ async function fetcher(
         const allProfiles = compact(result.map((res) => (res.status === 'fulfilled' ? res.value : null))).flat();
         allProfiles.forEach(({ profileId, viewerContext, source }) => {
             const blocked = !!viewerContext?.blocking;
-            results[`${source}:${profileId}`] = {
-                source,
-                profileId,
-                blocked,
-            };
-            queryClient.setQueryData(['profile-is-muted', source, profileId], blocked);
+            payloads
+                .filter((payload) => payload.source === source && payload.profileId === profileId)
+                .forEach((payload) => {
+                    results[createMutedProfileResultKey(payload)] = { source, profileId, blocked };
+                    queryClient.setQueryData(
+                        createProfileMutedQueryKey(payload.source, payload.profileId, payload.viewerProfileId),
+                        blocked,
+                    );
+                });
         });
     }
 
@@ -98,12 +108,18 @@ async function fetcher(
             });
 
             fireflyPayloads.forEach((payload) => {
-                const queryKey = ['profile-is-muted', payload.source, payload.profileId];
                 const key = `${payload.source}:${payload.profileId}`;
                 const blocked = relationMap.get(key) ?? false;
 
-                results[key] = { source: payload.source, profileId: payload.profileId, blocked };
-                queryClient.setQueryData(queryKey, blocked);
+                results[createMutedProfileResultKey(payload)] = {
+                    source: payload.source,
+                    profileId: payload.profileId,
+                    blocked,
+                };
+                queryClient.setQueryData(
+                    createProfileMutedQueryKey(payload.source, payload.profileId, payload.viewerProfileId),
+                    blocked,
+                );
             });
         }
     }
@@ -112,12 +128,15 @@ async function fetcher(
 }
 
 const batchedQueryMutedProfile = createBatcher<MutedProfilePayload, MutedProfileResult>('queryMutedProfile', fetcher, {
-    makeKey: (payload) => `${payload.source}:${payload.profileId}`,
+    makeKey: createMutedProfileResultKey,
     size: 1000,
     wait: 1000,
     onMissing: (payload) => {
         // Update cache with default value when profile not found
-        queryClient.setQueryData(['profile-is-muted', payload.source, payload.profileId], false);
+        queryClient.setQueryData(
+            createProfileMutedQueryKey(payload.source, payload.profileId, payload.viewerProfileId),
+            false,
+        );
         return {
             source: payload.source,
             profileId: payload.profileId,
@@ -131,8 +150,13 @@ const batchedQueryMutedProfile = createBatcher<MutedProfilePayload, MutedProfile
  * This function batches multiple calls together to reduce API requests.
  * Supports both Bsky and Firefly platforms.
  */
-export async function queryMutedProfile(source: Source, profileId: string): Promise<boolean | undefined> {
-    const result = await batchedQueryMutedProfile({ source, profileId });
+export async function queryMutedProfile(
+    source: Source,
+    profileId: string,
+    viewerProfileId: string | number | undefined = getCurrentProfileFromStorage(resolveProfileMutedViewerSource(source))
+        ?.profileId,
+): Promise<boolean | undefined> {
+    const result = await batchedQueryMutedProfile({ source, profileId, viewerProfileId });
     return result?.blocked;
 }
 

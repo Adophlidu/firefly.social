@@ -11,8 +11,6 @@ import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSc
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import type { SearchClubsResponse } from '#/providers/orb/type.js';
 
-export const runtime = 'edge';
-
 const HeadersSchema = z.object({
     'x-access-token': z.string().min(1, 'No lens access token.'),
 });

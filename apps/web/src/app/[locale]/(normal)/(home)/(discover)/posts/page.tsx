@@ -1,5 +1,6 @@
 import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { cacheLife } from 'next/cache.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
@@ -7,8 +8,6 @@ import { DiscoverPostList } from '#/components/Posts/DiscoverPostList.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export const metadata = createSiteMetadata('/posts');
-
-export const revalidate = 60;
 
 export default function Posts() {
     // Stream a fallback while the feed loads instead of blocking this segment's render — the
@@ -21,6 +20,8 @@ export default function Posts() {
 }
 
 async function DiscoverFeed() {
+    'use cache';
+    cacheLife({ revalidate: 60 });
     // Anonymously prefetch the default (no-filter) discover feed so it ships in the initial
     // HTML (ISR-cached, crawlable) instead of being a client-only shell. The key must match
     // DiscoverPostList's when no source filter is selected: ['posts', Source.Posts, 'discover'].

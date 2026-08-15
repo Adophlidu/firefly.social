@@ -12,6 +12,7 @@ export class SessionHolder<T extends Session> {
         if (!this.session) return;
         const source = resolveSourceFromSessionType(this.session.type);
         queryClient.removeQueries({ queryKey: ['profile', source] });
+        queryClient.removeQueries({ queryKey: ['profile-is-muted', source] });
         queryClient.invalidateQueries({ queryKey: ['@internal', 'suggested-follows', source] });
         queryClient.invalidateQueries({ queryKey: ['suggested-follows', source] });
     }

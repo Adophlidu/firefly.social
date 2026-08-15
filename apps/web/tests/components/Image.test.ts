@@ -31,7 +31,21 @@ vi.mock('#/esm/Image.js', () => ({
 
 afterEach(cleanup);
 
-describe('Image — fallback chain exhaustion (FW-7986)', () => {
+describe('Image', () => {
+    test('does not restore the loading animation when a loaded source mounts again', () => {
+        const src = 'https://loaded-image.test/image.png';
+        const first = render(createElement(Image, { src, alt: '', fallback: false }));
+        const firstImg = first.container.querySelector('img')!;
+
+        expect(firstImg.classList.contains('animate-pulse')).toBe(true);
+        fireEvent.load(firstImg);
+        expect(firstImg.classList.contains('animate-pulse')).toBe(false);
+        first.unmount();
+
+        const second = render(createElement(Image, { src, alt: '', fallback: false }));
+        expect(second.container.querySelector('img')!.classList.contains('animate-pulse')).toBe(false);
+    });
+
     test('never re-requests the fallback once it has failed; renders nothing instead', () => {
         // 1) Drive the first instance through its whole chain until exhausted.
         const first = render(

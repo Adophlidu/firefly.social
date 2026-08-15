@@ -4,6 +4,7 @@ import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
+import { cacheLife } from 'next/cache.js';
 import { type PropsWithChildren, Suspense } from 'react';
 
 import { FollowPageLayout } from '#/app/[locale]/(normal)/profile/pages/FollowPageLayout.js';
@@ -19,14 +20,6 @@ import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
 
 interface Props extends LayoutProps<{ id: string; category: string; source: string; locale: string }> {}
-
-export const revalidate = 300;
-
-// Static-class stub: with no build-time params, every path is rendered on demand
-// and cached per `revalidate` (routes without generateStaticParams are forced dynamic).
-export function generateStaticParams() {
-    return [];
-}
 
 export default async function Layout(props: Props) {
     const params = await props.params;
@@ -53,6 +46,8 @@ async function RelationLayoutChrome({
     category,
     children,
 }: PropsWithChildren<{ id: string; source: SocialSource; category: FollowCategory }>) {
+    'use cache';
+    cacheLife({ revalidate: 300 });
     const profile = await resolveSocialMediaProvider(source)
         .getProfileByHandle(id)
         .catch(() => null);
@@ -75,7 +70,7 @@ async function RelationLayoutChrome({
                     source={profile.source}
                     required={REQUIRE_LOGIN_FOLLOWING_CATEGORY.includes(category)}
                 >
-                    <NoSSR>
+                    <NoSSR mode="mounted">
                         <ProfileRelationContextProvider profile={profile}>{children}</ProfileRelationContextProvider>
                     </NoSSR>
                 </LoginRequiredGuard>

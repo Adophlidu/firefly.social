@@ -1,5 +1,18 @@
 import { reportResourceFailure, shouldSkipResource } from '@dimensiondev/utils/resourceFailureTracker';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+
+const MAX_LOADED_RESOURCES = 1000;
+const loadedResources = new Set<string>();
+
+function markResourceLoaded(src: string): void {
+    loadedResources.delete(src);
+    loadedResources.add(src);
+
+    if (loadedResources.size <= MAX_LOADED_RESOURCES) return;
+
+    const oldestSrc = loadedResources.values().next().value;
+    if (oldestSrc) loadedResources.delete(oldestSrc);
+}
 
 export interface UseResourceFallbackResult {
     /** Current URL to load, or undefined when the chain is exhausted. */
@@ -41,20 +54,23 @@ export function useResourceFallback(candidates: ReadonlyArray<string | undefined
     const src = sources[index];
     const failed = !src;
 
-    const [loading, setLoading] = useState(true);
-    useEffect(() => {
-        setLoading(true);
-    }, [src]);
+    const [loadedSrc, setLoadedSrc] = useState<string>();
+    const loading = !!src && loadedSrc !== src && !loadedResources.has(src);
 
     return {
         src,
         failed,
         loading,
         onError: () => {
+            if (src) loadedResources.delete(src);
             reportResourceFailure(src);
-            setLoading(false);
+            setLoadedSrc(undefined);
             setCursor({ key, errorIndex: Math.min(index + 1, sources.length) });
         },
-        onLoad: () => setLoading(false),
+        onLoad: () => {
+            if (!src) return;
+            markResourceLoaded(src);
+            setLoadedSrc(src);
+        },
     };
 }

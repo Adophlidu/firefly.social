@@ -4,8 +4,6 @@ import type { NextRequest } from 'next/server.js';
 
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
-export const runtime = 'edge';
-
 // Per-visitor geo hints derived from Vercel's edge headers. Middleware used to
 // copy these into cookies, but any Set-Cookie disables Vercel CDN caching for the
 // HTML response, so the client fetches them here instead. The response itself is

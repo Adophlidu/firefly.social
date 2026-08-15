@@ -4,8 +4,6 @@ import { NextResponse } from 'next/server.js';
 
 import { getShortLink } from '#/helpers/shortLink.js';
 
-export const runtime = 'edge';
-
 export async function GET(_request: NextRequest, context: NextRequestContext<{ hash: string }>) {
     const { hash } = await context.params;
 

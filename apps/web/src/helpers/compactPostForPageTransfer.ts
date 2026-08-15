@@ -1,4 +1,36 @@
+import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
+
+type ViewerPostState = Pick<
+    Post,
+    | 'canAct'
+    | 'canComment'
+    | 'canDecrypt'
+    | 'canMirror'
+    | 'canQuote'
+    | 'hasActed'
+    | 'hasBookmarked'
+    | 'hasLiked'
+    | 'hasMirrored'
+    | 'hasQuoted'
+    | 'hasReported'
+>;
+
+function stripViewerPostState(post: Post): Omit<Post, keyof ViewerPostState> {
+    const publicPost = { ...post };
+    delete publicPost.canAct;
+    delete publicPost.canComment;
+    delete publicPost.canDecrypt;
+    delete publicPost.canMirror;
+    delete publicPost.canQuote;
+    delete publicPost.hasActed;
+    delete publicPost.hasBookmarked;
+    delete publicPost.hasLiked;
+    delete publicPost.hasMirrored;
+    delete publicPost.hasQuoted;
+    delete publicPost.hasReported;
+    return publicPost;
+}
 
 function compactAuthor(author: Post['author'], sharedAuthors?: Map<string, Post['author']>): Post['author'] {
     const key = `${author.profileSource}:${author.profileId}`;
@@ -6,7 +38,7 @@ function compactAuthor(author: Post['author'], sharedAuthors?: Map<string, Post[
     if (cached) return cached;
 
     const compacted: Post['author'] = {
-        ...author,
+        ...compactProfileForPageTransfer(author),
         bio: undefined,
     };
     sharedAuthors?.set(key, compacted);
@@ -28,7 +60,7 @@ function compactRelatedPost(
     if (cached) return cached;
 
     const compacted: Post = {
-        ...post,
+        ...stripViewerPostState(post),
         author: compactAuthor(post.author, sharedAuthors),
         root: undefined,
         commentOn: undefined,
@@ -41,7 +73,7 @@ function compactRelatedPost(
 export function compactPostForPageTransfer(post: Post, shared?: Map<string, Post>): Post {
     const sharedAuthors = new Map<string, Post['author']>();
     return {
-        ...post,
+        ...stripViewerPostState(post),
         author: compactAuthor(post.author, sharedAuthors),
         root: post.root ? compactRelatedPost(post.root, shared, sharedAuthors) : undefined,
         commentOn: post.commentOn ? compactRelatedPost(post.commentOn, shared, sharedAuthors) : undefined,
@@ -56,7 +88,7 @@ export function compactPostsForPageTransfer(posts: Post[]) {
     const sharedAuthors = new Map<string, Post['author']>();
     return posts.map((post) => {
         return {
-            ...post,
+            ...stripViewerPostState(post),
             author: compactAuthor(post.author, sharedAuthors),
             root: post.root ? compactRelatedPost(post.root, sharedPosts, sharedAuthors) : undefined,
             commentOn: post.commentOn ? compactRelatedPost(post.commentOn, sharedPosts, sharedAuthors) : undefined,

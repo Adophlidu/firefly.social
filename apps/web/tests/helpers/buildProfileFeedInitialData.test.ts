@@ -12,8 +12,12 @@ function createPost(id: string): Post {
             handle: 'author',
             displayName: 'Author',
             bio: 'bio',
+            viewerContext: { following: true },
+            canFollow: false,
         },
         metadata: { content: { content: `post-${id}` } },
+        hasLiked: true,
+        canComment: false,
     } as Post;
 }
 
@@ -30,6 +34,10 @@ describe('buildProfileFeedInitialData', () => {
         expect(initial?.pageParams).toEqual(['']);
         expect(initial?.pages[0]?.data).toHaveLength(10);
         expect(initial?.pages[0]?.data[0]?.author.bio).toBeUndefined();
+        expect(initial?.pages[0]?.data[0]?.author.viewerContext).toBeUndefined();
+        expect(initial?.pages[0]?.data[0]?.author.canFollow).toBeUndefined();
+        expect(initial?.pages[0]?.data[0]?.hasLiked).toBeUndefined();
+        expect(initial?.pages[0]?.data[0]?.canComment).toBeUndefined();
         expect(initial?.pages[0]?.nextIndicator).toEqual(page.nextIndicator);
     });
 

@@ -4,8 +4,6 @@ import { createSuccessResponseJson } from '@dimensiondev/utils/createResponseJso
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { withTwitterRequestErrorHandler } from '#/providers/twitter/withTwitterRequestErrorHandler.js';
 
-export const runtime = 'edge';
-
 export const POST = compose(withTwitterRequestErrorHandler, withRequestErrorHandler({ throwError: true }), async () => {
     return createSuccessResponseJson(null, {
         headers: {

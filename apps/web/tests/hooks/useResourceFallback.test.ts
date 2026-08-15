@@ -9,6 +9,19 @@ describe('useResourceFallback', () => {
         const { result } = renderHook(() => useResourceFallback(['https://a.test/1.png', 'https://a.test/2.png']));
         expect(result.current.src).toBe('https://a.test/1.png');
         expect(result.current.failed).toBe(false);
+        expect(result.current.loading).toBe(true);
+    });
+
+    it('reuses the loaded state when the same resource mounts again', () => {
+        const src = 'https://loaded.test/resource.png';
+        const first = renderHook(() => useResourceFallback([src]));
+
+        act(() => first.result.current.onLoad());
+        expect(first.result.current.loading).toBe(false);
+        first.unmount();
+
+        const second = renderHook(() => useResourceFallback([src]));
+        expect(second.result.current.loading).toBe(false);
     });
 
     it('drops falsy and duplicate candidates', () => {
@@ -46,5 +59,17 @@ describe('useResourceFallback', () => {
 
         rerender({ list: ['https://d.test/1.png', 'https://d.test/2.png'] });
         expect(result.current.src).toBe('https://d.test/1.png');
+    });
+
+    it('returns to loading when the resource URL changes', () => {
+        const { result, rerender } = renderHook(({ src }) => useResourceFallback([src]), {
+            initialProps: { src: 'https://change.test/first.png' },
+        });
+
+        act(() => result.current.onLoad());
+        expect(result.current.loading).toBe(false);
+
+        rerender({ src: 'https://change.test/second.png' });
+        expect(result.current.loading).toBe(true);
     });
 });

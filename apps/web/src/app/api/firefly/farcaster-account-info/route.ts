@@ -13,8 +13,6 @@ import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import type { EncryptedAccountInfoResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-export const runtime = 'edge';
-
 const HeadersSchema = z.object({
     authorization: z.string().min(1, 'Unauthorized'),
 });

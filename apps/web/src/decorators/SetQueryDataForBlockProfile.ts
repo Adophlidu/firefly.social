@@ -7,6 +7,8 @@ import { first, uniqBy } from 'lodash-es';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { overrideProviderMethod } from '#/decorators/overrideProviderMethod.js';
+import { createProfileMutedQueryKey, resolveProfileMutedViewerSource } from '#/helpers/createProfileMutedQueryKey.js';
+import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { toProfileId } from '#/helpers/isSameProfile.js';
 import { patchNotificationQueryDataOnAuthor } from '#/helpers/patchNotificationQueryData.js';
 import { type Matcher, patchPostQueryData } from '#/helpers/patchPostQueryData.js';
@@ -150,7 +152,8 @@ export function setBlockStatus(source: SocialSource, profileId: string, status: 
     });
 
     queryClient.setQueryData(['profile-is-blocked', source, profileId], status);
-    queryClient.setQueryData(['profile-is-muted', source, profileId], status);
+    const viewerProfile = getCurrentProfileFromStorage(resolveProfileMutedViewerSource(source));
+    queryClient.setQueryData(createProfileMutedQueryKey(source, profileId, viewerProfile?.profileId), status);
     queryClient.setQueriesData<PagesData>({ queryKey: ['profiles', source, 'muted-list'] }, profilesPatcher);
     queryClient.setQueriesData<PagesData>({ queryKey: ['suggested-follows', source], type: 'active' }, profilesPatcher);
     queryClient.invalidateQueries({ queryKey: ['suggested-follows-lite'] });

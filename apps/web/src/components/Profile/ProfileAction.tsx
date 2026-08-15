@@ -6,7 +6,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { EditProfileButton } from '#/components/EditProfile/EditProfileButton.js';
 import { Link } from '#/components/Link.js';
@@ -30,7 +30,10 @@ interface ProfileActionProps {
     ProfileMoreActionProps?: Partial<ProfileMoreActionProps>;
 }
 
-export function ProfileAction({ profile: initialProfile, ProfileMoreActionProps }: ProfileActionProps) {
+export const ProfileAction = memo(function ProfileAction({
+    profile: initialProfile,
+    ProfileMoreActionProps,
+}: ProfileActionProps) {
     const { profile, isRefreshing } = useRefreshedProfileInProfilePage(initialProfile);
     const profiles = useCurrentFireflyProfilesAll();
     const identity = resolveFireflyIdentity(profile);
@@ -52,8 +55,6 @@ export function ProfileAction({ profile: initialProfile, ProfileMoreActionProps 
         });
         if (isRelatedProfile)
             return <ProfileLoginStatus profile={profile} className={classNames(socialThemeClassName, 'z-1')} />;
-        if (isRefreshing) return null;
-
         return (
             <FollowButton
                 profile={profile}
@@ -68,7 +69,11 @@ export function ProfileAction({ profile: initialProfile, ProfileMoreActionProps 
                 })}
             />
         );
-    }, [isEditableProfile, isMedium, isRelatedProfile, profile, isRefreshing]);
+    }, [isEditableProfile, isMedium, isRelatedProfile, profile]);
+
+    if (isRefreshing) {
+        return <div aria-hidden className="h-8 w-28 animate-pulse rounded-lg bg-line max-md:w-[50px]" />;
+    }
 
     return (
         <>
@@ -110,4 +115,4 @@ export function ProfileAction({ profile: initialProfile, ProfileMoreActionProps 
             <ProfileMoreAction {...ProfileMoreActionProps} profile={profile} />
         </>
     );
-}
+});

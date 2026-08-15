@@ -21,6 +21,7 @@ import { TipsButton } from '#/components/Profile/TipsButton.js';
 import { Title } from '#/components/Profile/Title.js';
 import { WalletActions } from '#/components/Profile/WalletActions.js';
 import { WALLET_PROFILE_ACTION_ID } from '#/components/Profile/WalletInfo.js';
+import { STALE_TIMES } from '#/constants/query.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { getEnsNameFromWalletProfile } from '#/helpers/getEnsNameFromWalletProfile.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
@@ -51,11 +52,12 @@ interface Props {
 export function FireflyAccountInfo({ walletProfile, identity, relatedProfile }: Props) {
     const { refreshedSocialProfile: socialProfile } = useContext(ProfileContext);
     const { data } = useQuery({
-        queryKey: ['firefly-profile', identity],
+        queryKey: ['firefly-profile', identity.source, identity.id],
         async queryFn() {
             return getAllPlatformProfileFromFirefly(identity, false);
         },
         initialData: relatedProfile,
+        staleTime: STALE_TIMES.MINUTE_5,
     });
     const { displayName, uid, avatar } = data?.account || {};
     const noFireflyAccount = (!displayName && !avatar) || !uid;

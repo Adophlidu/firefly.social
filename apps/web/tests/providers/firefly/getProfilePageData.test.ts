@@ -3,24 +3,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
 
-const {
-    getAllRelatedProfilesWithDefault,
-    getSocialProfileByHandlePageData,
-    getPostsByProfileId,
-    resolveSocialMediaProvider,
-    buildProfileFeedInitialData,
-} = vi.hoisted(() => ({
+const { cacheLife, getAllRelatedProfilesWithDefault, getSocialProfileByHandlePageData } = vi.hoisted(() => ({
+    cacheLife: vi.fn(),
     getAllRelatedProfilesWithDefault: vi.fn(),
     getSocialProfileByHandlePageData: vi.fn(),
-    getPostsByProfileId: vi.fn(),
-    resolveSocialMediaProvider: vi.fn(),
-    buildProfileFeedInitialData: vi.fn(),
 }));
 
+vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/services/getAllRelatedProfilesWithDefault.js', () => ({ getAllRelatedProfilesWithDefault }));
 vi.mock('#/providers/firefly/metadata/getSocialProfilePageData.js', () => ({ getSocialProfileByHandlePageData }));
-vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({ resolveSocialMediaProvider }));
-vi.mock('#/helpers/buildProfileFeedInitialData.js', () => ({ buildProfileFeedInitialData }));
 
 const EMPTY_RELATED = {
     account: null,
@@ -31,59 +22,58 @@ const EMPTY_RELATED = {
     twitterProfiles: [],
     bskyProfiles: [],
 };
-const FEED_SENTINEL = { pages: [{ data: [{ postId: 'p1' }] }], pageParams: [''] };
 
 describe('getProfilePageData', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        resolveSocialMediaProvider.mockReturnValue({ getPostsByProfileId });
-        buildProfileFeedInitialData.mockReturnValue(FEED_SENTINEL);
-        getPostsByProfileId.mockResolvedValue({ data: [{ postId: 'p1' }] });
+        getAllRelatedProfilesWithDefault.mockResolvedValue(EMPTY_RELATED);
     });
 
-    it('prefetches the feed concurrently with the wallet chain, not after it', async () => {
-        // Hold the wallet chain pending. If the feed were serialized behind it, the timeline fetch
-        // could not fire until we resolve this promise.
-        let resolveWallets!: (value: unknown) => void;
+    it('loads public profile and related account data concurrently', async () => {
+        let resolveRelatedProfiles!: (value: unknown) => void;
         getAllRelatedProfilesWithDefault.mockReturnValue(
             new Promise((resolve) => {
-                resolveWallets = resolve;
+                resolveRelatedProfiles = resolve;
             }),
         );
-        getSocialProfileByHandlePageData.mockResolvedValue({ source: Source.Farcaster, profileId: '123' });
+        getSocialProfileByHandlePageData.mockResolvedValue({ source: Source.Bsky, profileId: 'did:plc:test' });
 
-        const pending = getProfilePageData(Source.Farcaster, 'wp744296');
+        const pending = getProfilePageData(Source.Bsky, 'alice.bsky.social');
+        await vi.waitFor(() => expect(getSocialProfileByHandlePageData).toHaveBeenCalledTimes(1));
 
-        // The timeline fetch fires while the wallet chain is still pending → the two run in parallel.
-        await vi.waitFor(() => expect(getPostsByProfileId).toHaveBeenCalledTimes(1));
-
-        resolveWallets(EMPTY_RELATED);
+        resolveRelatedProfiles(EMPTY_RELATED);
         const result = await pending;
 
-        expect(result?.socialProfile).toMatchObject({ source: Source.Farcaster, profileId: '123' });
-        expect(result?.initialFeedPage).toBe(FEED_SENTINEL);
-        expect(result?.accountSuspended).toBe(false);
+        expect(result.socialProfile).toMatchObject({ source: Source.Bsky, profileId: 'did:plc:test' });
+        expect(result.accountSuspended).toBe(false);
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 300 });
     });
 
-    it('skips the feed for a Twitter profile', async () => {
-        getAllRelatedProfilesWithDefault.mockResolvedValue(EMPTY_RELATED);
-        getSocialProfileByHandlePageData.mockResolvedValue({ source: Source.Twitter, profileId: 't1' });
+    it('does not put a login-required profile into the shared cache entry', async () => {
+        const result = await getProfilePageData(Source.Twitter, 'jack', false);
 
-        const result = await getProfilePageData(Source.Twitter, 'jack');
-
-        expect(getPostsByProfileId).not.toHaveBeenCalled();
-        expect(result?.initialFeedPage).toBeUndefined();
+        expect(getSocialProfileByHandlePageData).not.toHaveBeenCalled();
+        expect(result.socialProfile).toBeNull();
+        expect(result.accountSuspended).toBe(false);
     });
 
-    it('flags accountSuspended and skips the feed when the handle lookup suspends', async () => {
-        getAllRelatedProfilesWithDefault.mockResolvedValue(EMPTY_RELATED);
+    it('returns an explicit suspended state with a shorter lifetime', async () => {
         const { AccountSuspendedError } = await import('#/constants/error.js');
-        getSocialProfileByHandlePageData.mockRejectedValue(new AccountSuspendedError('banned-fc', Source.Farcaster));
+        getSocialProfileByHandlePageData.mockRejectedValue(
+            new AccountSuspendedError('banned-profile', Source.Farcaster),
+        );
 
-        const result = await getProfilePageData(Source.Farcaster, 'banned-fc');
+        const result = await getProfilePageData(Source.Farcaster, 'banned-profile');
 
-        expect(result?.accountSuspended).toBe(true);
-        expect(result?.socialProfile).toBeNull();
-        expect(getPostsByProfileId).not.toHaveBeenCalled();
+        expect(result.accountSuspended).toBe(true);
+        expect(result.socialProfile).toBeNull();
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
+    });
+
+    it('does not convert a transient profile error into a cached absence', async () => {
+        getSocialProfileByHandlePageData.mockRejectedValue(new Error('upstream unavailable'));
+
+        await expect(getProfilePageData(Source.Bsky, 'alice.bsky.social')).rejects.toThrow('upstream unavailable');
+        expect(cacheLife).not.toHaveBeenCalled();
     });
 });

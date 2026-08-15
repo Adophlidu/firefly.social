@@ -1,8 +1,10 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { Source, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';
 import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
@@ -39,7 +41,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         : createSiteMetadata(pathname);
 }
 
-export default async function Page(props: Props) {
+export default function Page(props: Props) {
+    return (
+        <Suspense fallback={<Loading className="!min-h-[unset] flex-1 py-2" />}>
+            <PostEntryContent {...props} />
+        </Suspense>
+    );
+}
+
+async function PostEntryContent(props: Props) {
     const searchParams = await props.searchParams;
     const params = await props.params;
     setupLocaleFromParams(params.locale);

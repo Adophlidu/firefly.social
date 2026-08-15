@@ -8,8 +8,6 @@ import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getBskyProfileById } from '#/providers/bsky/getBskyProfileById.js';
 
-export const runtime = 'edge';
-
 const ParamsSchema = z.object({ handle: z.string() });
 
 export const GET = compose(withRequestErrorHandler(), async (request: NextRequest, context?: NextRequestContext) => {

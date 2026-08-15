@@ -5,8 +5,6 @@ import { z } from 'zod';
 
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 
-export const runtime = 'edge';
-
 const ParamsSchema = z.object({
     q: z.string().default(''),
 });

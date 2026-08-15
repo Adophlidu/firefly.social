@@ -48,7 +48,7 @@ export default async function Layout(props: Props) {
                     <NotificationSettings source={resolveNotificationSource(source)} />
                 </div>
             </div>
-            <NoSSR>{props.children}</NoSSR>
+            <NoSSR mode="mounted">{props.children}</NoSSR>
         </div>
     );
 }

@@ -1,8 +1,6 @@
 import { POLYMARKET_DATA_API_ROOT_URL } from '@dimensiondev/constants/static';
 import type { NextRequest } from 'next/server.js';
 
-export const runtime = 'edge';
-
 interface RouteContext {
     params: Promise<{
         path?: string[];

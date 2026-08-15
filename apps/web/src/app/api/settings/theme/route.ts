@@ -7,8 +7,6 @@ import { z } from 'zod';
 import { getSearchParamsWithZodSchema } from '#/helpers/getSearchParamsWithZodSchema.js';
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 
-export const runtime = 'edge';
-
 const SearchParamsSchema = z.object({
     root_class: z.string(),
 });

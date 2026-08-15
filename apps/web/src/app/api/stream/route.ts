@@ -4,9 +4,6 @@ import { isStaleStreamEndPlaylist } from '#/helpers/prediction/isStaleStreamEndP
 import { logger } from '#/libs/Logger.js';
 import { getFifaLiveStreams } from '#/providers/firefly/prediction/getFifaLiveStreams.js';
 
-export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
-
 const PROXY_PATH = '/api/stream';
 const ALLOWLIST_TTL = 5 * 60_000;
 const UPSTREAM_TIMEOUT = 8_000;

@@ -2,7 +2,7 @@
 
 import { Source } from '@dimensiondev/enums';
 import { skipToken, useQuery } from '@tanstack/react-query';
-import { createContext, type PropsWithChildren, useMemo } from 'react';
+import { createContext, memo, type PropsWithChildren, useContext, useMemo } from 'react';
 
 import { STALE_TIMES } from '#/constants/query.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
@@ -17,10 +17,11 @@ interface ProfileContextProviderProps {
     identity?: FireflyIdentity;
     socialProfile: Profile | null;
     initialFeedPage?: ProfileFeedInitialData;
+    enableProfileRefresh?: boolean;
 }
 
 export const ProfileContext = createContext<
-    Omit<ProfileContextProviderProps, 'socialProfile'> & {
+    Omit<ProfileContextProviderProps, 'enableProfileRefresh' | 'socialProfile'> & {
         refreshedSocialProfile: Profile | null;
         isRefreshing: boolean;
     }
@@ -30,18 +31,19 @@ export const ProfileContext = createContext<
     refreshedSocialProfile: null,
 });
 
-export function ProfileContextProvider({
+export const ProfileContextProvider = memo(function ProfileContextProvider({
     children,
     identity,
     profiles,
     socialProfile,
     initialFeedPage,
+    enableProfileRefresh = true,
 }: PropsWithChildren<ProfileContextProviderProps>) {
     const source = socialProfile?.source || Source.Farcaster;
     const isSyncing = useAsyncStatus(source);
     const currentProfile = useCurrentProfile(source);
 
-    const enabled = !!socialProfile && !isSyncing;
+    const enabled = enableProfileRefresh && !!socialProfile && !isSyncing;
     const { data: refreshedProfile, isLoading } = useQuery({
         enabled,
         staleTime: STALE_TIMES.MINUTE_1,
@@ -59,11 +61,29 @@ export function ProfileContextProvider({
             identity,
             profiles,
             initialFeedPage,
-            isRefreshing: isLoading || isSyncing,
+            isRefreshing: (enableProfileRefresh && isLoading) || isSyncing,
             refreshedSocialProfile: refreshedProfile || socialProfile,
         }),
-        [identity, profiles, initialFeedPage, isLoading, isSyncing, refreshedProfile, socialProfile],
+        [
+            identity,
+            profiles,
+            initialFeedPage,
+            enableProfileRefresh,
+            isLoading,
+            isSyncing,
+            refreshedProfile,
+            socialProfile,
+        ],
     );
 
     return <ProfileContext.Provider value={cachedValue}>{children}</ProfileContext.Provider>;
-}
+});
+
+export const ProfileFeedInitialDataProvider = memo(function ProfileFeedInitialDataProvider({
+    children,
+    initialFeedPage,
+}: PropsWithChildren<{ initialFeedPage?: ProfileFeedInitialData }>) {
+    const parentValue = useContext(ProfileContext);
+    const value = useMemo(() => ({ ...parentValue, initialFeedPage }), [parentValue, initialFeedPage]);
+    return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
+});

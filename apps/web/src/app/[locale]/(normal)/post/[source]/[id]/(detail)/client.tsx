@@ -12,7 +12,7 @@ import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWit
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { last } from 'lodash-es';
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { memo, Suspense, useEffect, useRef, useState } from 'react';
 
 import { getPostDetailQuery, getPostThreadQuery } from '#/app/[locale]/(normal)/post/[source]/[id]/(detail)/query.js';
 import { PostActionsWithGrid } from '#/components/Actions/PostActionsWithGrid.js';
@@ -42,10 +42,29 @@ interface Props {
     initialPost: Post | null;
 }
 
+interface PostDetailScrollRestorationProps {
+    postId: string;
+    lastThread?: string;
+    threadsRef: Record<string, HTMLElement | null>;
+}
+
+const PostDetailScrollRestoration = memo(function PostDetailScrollRestoration({
+    postId,
+    lastThread,
+    threadsRef,
+}: PostDetailScrollRestorationProps) {
+    const pinMore = useSearchParams().get('more');
+
+    useFixedScrollInToViewBeforeUserInteraction(
+        !(pinMore && !lastThread),
+        pinMore ? threadsRef[lastThread || ''] : threadsRef[postId],
+    );
+
+    return null;
+});
+
 export function PageDetail({ id: postId, source, initialPost }: Props) {
     if (!postId) notFound();
-
-    const pinMore = useSearchParams().get('more');
 
     const detailQuery = getPostDetailQuery(source, postId);
     const { data: post } = useSuspenseQuery({
@@ -96,10 +115,6 @@ export function PageDetail({ id: postId, source, initialPost }: Props) {
 
     const allPosts = post ? resolvePostDetailAllPosts(post, threads) : EMPTY_LIST;
     const lastThread = last(allPosts)?.postId;
-    useFixedScrollInToViewBeforeUserInteraction(
-        !(pinMore && !lastThread),
-        pinMore ? threadsRef[lastThread || ''] : threadsRef[postId],
-    );
 
     // Check for null after queries - useSuspenseQuery handles loading states
     if (!post) notFound();
@@ -115,6 +130,9 @@ export function PageDetail({ id: postId, source, initialPost }: Props) {
 
     return (
         <article className="min-h-svh pb-20 md:pb-0">
+            <Suspense fallback={null}>
+                <PostDetailScrollRestoration postId={postId} lastThread={lastThread} threadsRef={threadsRef} />
+            </Suspense>
             <PostDetailChannel post={post} />
             {allPosts.length >= MIN_POST_SIZE_PER_THREAD ? (
                 <article className="px-4 py-3">

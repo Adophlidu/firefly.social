@@ -7,8 +7,6 @@ import { getHeadersWithZodSchema } from '#/helpers/getHeadersWithZodSchema.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { ORB_CHAT_API_URL, ORB_MUTATIONS_API_URL, ORB_QUERIES_API_URL } from '#/providers/orb/chat/constants.js';
 
-export const runtime = 'edge';
-
 const HeadersSchema = z.object({
     'x-access-token': z.string().min(1, 'No Lens access token.'),
 });
