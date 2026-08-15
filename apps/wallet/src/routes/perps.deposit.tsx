@@ -1,5 +1,6 @@
 import { SwapFromPage } from '@dimensiondev/enums';
 import { useDecimalInput } from '@dimensiondev/hooks/useDecimalInput';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { isLessThan } from '@dimensiondev/web3/numbers';
@@ -27,7 +28,6 @@ import {
     isArbitrumUsdcToken,
     MIN_HYPERLIQUID_DEPOSIT_USDC,
 } from '#/constants/hyperliquid.js';
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { getPerpsDepositQuickAmount, getPerpsDepositQuickInputValue } from '#/helpers/getPerpsDepositQuickAmount.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';

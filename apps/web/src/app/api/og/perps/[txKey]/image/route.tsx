@@ -4,6 +4,7 @@ import { resolvePerpsMarketIconBackground, resolvePerpsMarketIconUrl } from '@di
 import type { NextRequestContext } from '@dimensiondev/types';
 import { compose } from '@dimensiondev/utils/compose';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { ImageResponse } from 'next/og.js';
@@ -14,7 +15,6 @@ import { toPerpsCoinDisplayName } from '#/components/Perps/marketSelection.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 import { createProxyImageResponse } from '#/helpers/createProxyImageResponse.js';
 import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { getDefaultOgImageUrl } from '#/helpers/getDefaultOgImageUrl.js';
 import { getParamsWithZodSchema } from '#/helpers/getParamsWithZodSchema.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';

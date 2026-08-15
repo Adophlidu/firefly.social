@@ -1,6 +1,6 @@
-import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
-import { isZero } from '@dimensiondev/web3/numbers';
 import { BigNumber } from 'bignumber.js';
+
+import { removeTrailingZeros } from '#/removeTrailingZeros.js';
 
 export interface FormatTokenUSDOptions {
     /** When true, drop decimals for amounts >= 1 */
@@ -9,13 +9,17 @@ export interface FormatTokenUSDOptions {
     minDisplay?: number;
 }
 
+function isZeroAmount(amount: string | number) {
+    return amount === 0 || amount === '0' || amount === '0x0' || new BigNumber(amount).isZero();
+}
+
 /**
  * Format USD amount according to the following rules:
  * 1. When amount >= $0.01:
- *    - Keep 2 decimal places
+ *    - Truncate to 2 decimal places (no rounding)
  *    - Show thousand separators
  * 2. When $0.01 > amount >= $0.0001:
- *    - Keep 4 decimal places
+ *    - Truncate to 4 decimal places (no rounding)
  * 3. When amount < $0.0001:
  *    - Show "<$0.0001"
  *
@@ -27,7 +31,7 @@ export interface FormatTokenUSDOptions {
  * @param options - Formatting options
  */
 export function formatTokenUSD(amount: string | number, options?: FormatTokenUSDOptions): string {
-    if (!amount || isZero(amount)) return '$0';
+    if (!amount || isZeroAmount(amount)) return '$0';
 
     const bn = new BigNumber(amount);
     if (!bn.isFinite()) return '$0';
@@ -48,17 +52,17 @@ export function formatTokenUSD(amount: string | number, options?: FormatTokenUSD
         return `${sign}$${removeTrailingZeros(formatted, { minFractionDigits: 2 })}`;
     }
 
-    if (bn.gte(0.01)) {
+    if (abs.gte(0.01)) {
         // Truncate to 2 decimals (no rounding), keep thousands separators.
-        const text = bn.decimalPlaces(2, BigNumber.ROUND_DOWN).toFormat(2);
-        return `$${removeTrailingZeros(text, { minFractionDigits: 2 })}`;
+        const text = abs.decimalPlaces(2, BigNumber.ROUND_DOWN).toFormat(2);
+        return `${sign}$${removeTrailingZeros(text, { minFractionDigits: 2 })}`;
     }
 
-    if (bn.lt(0.0001)) {
-        return '<$0.0001';
+    if (abs.lt(0.0001)) {
+        return `${sign}<$0.0001`;
     }
 
     // Truncate to 4 decimals (no rounding).
-    const text = bn.decimalPlaces(4, BigNumber.ROUND_DOWN).toFixed(4);
-    return `$${removeTrailingZeros(text)}`;
+    const text = abs.decimalPlaces(4, BigNumber.ROUND_DOWN).toFixed(4);
+    return `${sign}$${removeTrailingZeros(text)}`;
 }

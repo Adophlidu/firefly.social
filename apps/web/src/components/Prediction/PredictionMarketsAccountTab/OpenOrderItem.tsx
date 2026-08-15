@@ -6,6 +6,7 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy, safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -13,7 +14,6 @@ import { BigNumber } from 'bignumber.js';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';

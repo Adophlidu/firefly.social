@@ -1,5 +1,6 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import SuccessIcon from '@dimensiondev/assets/success.svg';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount, getBlockExplorersURL } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -12,7 +13,6 @@ import { NavigationBar } from '#/components/NavigationBar.js';
 import { RecipientItem, type RecipientItemProps } from '#/components/SendTransactionModal/RecipientItem.js';
 import { type FormValues, RoutePath, useSendToken } from '#/components/SendTransactionModal/types.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 
 export function SuccessView() {
     const navigate = useNavigate();

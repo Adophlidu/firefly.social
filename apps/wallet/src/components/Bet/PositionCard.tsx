@@ -2,6 +2,7 @@ import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { useLongPress } from '@dimensiondev/hooks/useLongPress';
 import { formatPercentRate } from '@dimensiondev/utils/formatPercentRate';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -17,7 +18,6 @@ import { PositionShareEntrance } from '#/components/Bet/PositionShareEntrance.js
 import { Image } from '#/components/Image.js';
 import { Skeleton } from '#/components/Skeleton.js';
 import { Button } from '#/components/ui/button.js';
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
 import { cn } from '#/lib/utils.js';

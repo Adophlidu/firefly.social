@@ -1,5 +1,6 @@
-import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { BigNumber } from 'bignumber.js';
+
+import { removeTrailingZeros } from '#/removeTrailingZeros.js';
 
 /**
  * Format USD amount with conditional rounding:

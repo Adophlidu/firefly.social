@@ -1,4 +1,5 @@
 import { delay } from '@dimensiondev/utils/delay';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { getChainName } from '@dimensiondev/web3/chains';
 import { ETH_ZERO_ADDRESS } from '@dimensiondev/web3/constants';
 import { multipliedBy } from '@dimensiondev/web3/numbers';
@@ -35,7 +36,6 @@ import {
     type TokenApprovalSession,
     unlimitedApprovalAmount,
 } from '#/helpers/evm/tokenApprovalSession.js';
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { formatTokenAmount, parseInputAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { coinGeckoEndpoint } from '#/providers/coingecko/index.js';
 

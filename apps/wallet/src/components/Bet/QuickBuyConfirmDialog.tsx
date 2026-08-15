@@ -1,11 +1,11 @@
 import LightningIcon from '@dimensiondev/assets/lightning.svg';
+import { formatTokenUSDConditional } from '@dimensiondev/utils/formatTokenUSDConditional';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { useMemo } from 'react';
 
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerFooter } from '#/components/DialogOrDrawer.js';
 import { Button } from '#/components/ui/button.js';
-import { formatTokenUSDConditional } from '#/helpers/formatTokenUSDConditional.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { pusdTokenFallback } from '#/hooks/bet/useTokenDetail.js';
 import { cn } from '#/lib/utils.js';

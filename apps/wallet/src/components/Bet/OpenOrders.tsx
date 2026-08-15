@@ -3,6 +3,7 @@ import betImageFallback from '@dimensiondev/assets/bet-image-fallback.svg?url';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
+import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { multipliedBy, safe } from '@dimensiondev/web3/numbers';
 import { formatTokenItemAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
@@ -30,7 +31,6 @@ import {
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { Button } from '#/components/ui/button.js';
-import { formatTokenUSD } from '#/helpers/formatTokenUSD.js';
 import { useLocale } from '#/helpers/getCookies.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { cn } from '#/lib/utils.js';
