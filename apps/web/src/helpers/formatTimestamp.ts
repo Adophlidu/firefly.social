@@ -1,4 +1,5 @@
 import { Locale } from '@dimensiondev/enums';
+import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
 import { i18n } from '@lingui/core';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration.js';
@@ -6,7 +7,6 @@ import relativeTime from 'dayjs/plugin/relativeTime.js';
 import utc from 'dayjs/plugin/utc.js';
 import dayjsTwitter from 'dayjs-twitter';
 
-import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
 import { getLocalFromClientCookies } from '#/helpers/getCookies.js';
 
 dayjs.extend(relativeTime);

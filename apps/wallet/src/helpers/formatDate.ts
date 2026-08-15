@@ -1,7 +1,7 @@
 import { Locale } from '@dimensiondev/enums';
+import { getDayjsLocaleName } from '@dimensiondev/utils/dayjsLocale';
 import type { Dayjs } from 'dayjs';
 
-import { getDayjsLocaleName } from '#/helpers/dayjsLocale.js';
 import { getLocalFromClientCookies } from '#/helpers/getCookies.js';
 
 type DateFormatType = 'date' | 'datetime' | 'shortDate';
