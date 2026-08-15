@@ -5,13 +5,13 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
 import { downloadImage } from '@dimensiondev/utils/downloadImage';
+import { fetchImageAsPNG } from '@dimensiondev/utils/fetchImageAsPNG';
 import { t } from '@lingui/core/macro';
 import { memo, useCallback, useMemo, useState } from 'react';
 
 import { SuperfortuneModal } from '#/components/Prediction/Superfortune/SuperfortuneModal.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
-import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
 import {
     getSuperfortuneDetailUrl,
     getSuperfortuneGameUrl,

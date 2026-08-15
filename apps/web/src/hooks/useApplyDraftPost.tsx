@@ -5,6 +5,7 @@ import { CharTag, DraftPostType, FileMimeType, MediaSource } from '@dimensiondev
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsSmall } from '@dimensiondev/hooks/useMediaQuery';
+import { fetchImageAsPNG } from '@dimensiondev/utils/fetchImageAsPNG';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { toFixed } from '@dimensiondev/web3/numbers';
 import { t } from '@lingui/core/macro';
@@ -16,7 +17,6 @@ import { formatSenderName } from '#/components/RedPacket/helpers.js';
 import { DEFAULT_THEME_ID } from '#/constants/rp.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
-import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';

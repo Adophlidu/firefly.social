@@ -9,6 +9,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { fetchImageAsPNG } from '@dimensiondev/utils/fetchImageAsPNG';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo } from 'react';
@@ -17,7 +18,6 @@ import { lens, polygon } from 'viem/chains';
 import { useChainId, useSwitchChain } from 'wagmi';
 
 import { openAndWaitForCloseRedPacketModal } from '#/controllers/openRedPacketModal.js';
-import { fetchImageAsPNG } from '#/helpers/fetchImageAsPNG.js';
 import { getCompositePost } from '#/helpers/getCompositePost.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { createLocalMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
