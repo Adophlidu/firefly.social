@@ -9,13 +9,15 @@ import { CloseButton } from '#/components/IconButton.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
+const IFRAME_URL = urlcat(SITE_URL, '/prophet-iframe');
+
 export const PredictionCampaignModal = memo(function PredictionCampaignModal() {
     const onClose = useComeBack();
     const [showIframe, setShowIframe] = useState(false);
 
     useEffect(() => {
         if (IS_MOBILE_DEVICE && nativeBridgeProvider.supported) {
-            window.location.replace(urlcat(SITE_URL, '/prophet-iframe'));
+            window.location.replace(IFRAME_URL);
         } else {
             setShowIframe(true);
         }
@@ -32,9 +34,7 @@ export const PredictionCampaignModal = memo(function PredictionCampaignModal() {
                 />
             </div>
             <div className="relative flex-1 bg-white md:rounded-t-[32px]">
-                {showIframe ? (
-                    <iframe src={urlcat(SITE_URL, '/prophet-iframe')} className="size-full md:rounded-t-[32px]" />
-                ) : null}
+                {showIframe ? <iframe src={IFRAME_URL} className="size-full md:rounded-t-[32px]" /> : null}
             </div>
         </div>
     );

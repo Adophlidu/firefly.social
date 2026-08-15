@@ -10,6 +10,8 @@ import { CloseButton } from '#/components/IconButton.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 
+const IFRAME_URL = urlcat(SITE_URL, '/dota-iframe');
+
 export const DotaModal = memo(function DotaModal() {
     const onClose = useComeBack();
     const [isLoaded, setIsLoaded] = useState(false);
@@ -17,7 +19,7 @@ export const DotaModal = memo(function DotaModal() {
 
     useEffect(() => {
         if (IS_MOBILE_DEVICE && nativeBridgeProvider.supported) {
-            window.location.replace(urlcat(SITE_URL, '/dota-iframe'));
+            window.location.replace(IFRAME_URL);
         } else {
             setShowIframe(true);
         }
@@ -46,7 +48,7 @@ export const DotaModal = memo(function DotaModal() {
                 ) : null}
                 {showIframe ? (
                     <iframe
-                        src={urlcat(SITE_URL, '/dota-iframe')}
+                        src={IFRAME_URL}
                         className="size-full md:rounded-t-[32px]"
                         title="Dota 2 The International"
                         onLoad={() => {
