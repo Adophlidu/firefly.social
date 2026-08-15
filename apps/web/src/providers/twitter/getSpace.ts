@@ -9,6 +9,6 @@ export async function getSpace(id: string) {
     const response = await twitterSessionHolder.fetch<ResponseJson<SpaceV2SingleResult>>(
         urlcat('/api/twitter/space/:id', { id }),
     );
-    const data = resolveTwitterResponseData(response, `Failed to fetch space "${id}".`);
+    const data = resolveTwitterResponseData(response);
     return data;
 }

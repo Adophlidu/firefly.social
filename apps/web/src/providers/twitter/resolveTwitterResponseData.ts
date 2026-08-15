@@ -2,7 +2,7 @@ import { AuthenticationError, NotFoundError } from '@dimensiondev/utils/error';
 
 import type { ResponseJson } from '#/types/utility.js';
 
-export function resolveTwitterResponseData<T>(response: ResponseJson<T>, message?: string): T {
+export function resolveTwitterResponseData<T>(response: ResponseJson<T>): T {
     if (response.success) return response.data;
     const errorMessage = response.error.message;
     if (errorMessage === 'Post not found') throw new NotFoundError(errorMessage);
@@ -12,5 +12,5 @@ export function resolveTwitterResponseData<T>(response: ResponseJson<T>, message
     if (errorMessage === 'Unauthorized') {
         throw new AuthenticationError(errorMessage);
     }
-    throw new Error(message ?? errorMessage);
+    throw new Error(errorMessage);
 }

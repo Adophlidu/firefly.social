@@ -525,7 +525,7 @@ class OfficialSocialMedia implements Provider {
             }),
         });
 
-        const data = resolveTwitterResponseData(response, 'Failed to quote post.');
+        const data = resolveTwitterResponseData(response);
         return { postId: data.id };
     }
 
@@ -565,7 +565,7 @@ class OfficialSocialMedia implements Provider {
             }),
         });
 
-        const data = resolveTwitterResponseData(response, 'Failed to publish post.');
+        const data = resolveTwitterResponseData(response);
         return { postId: data.id };
     }
 
@@ -581,7 +581,7 @@ class OfficialSocialMedia implements Provider {
             },
         });
 
-        const data = resolveTwitterResponseData(response, 'Failed to publish post.');
+        const data = resolveTwitterResponseData(response);
         return data.deleted;
     }
     async blockProfile(profileId: string): Promise<boolean> {
@@ -642,7 +642,7 @@ class OfficialSocialMedia implements Provider {
             },
         });
 
-        const data = resolveTwitterResponseData(response, 'Failed to bookmark post.');
+        const data = resolveTwitterResponseData(response);
         return data;
     }
     async unbookmark(tweetId: string): Promise<boolean> {
@@ -653,7 +653,7 @@ class OfficialSocialMedia implements Provider {
             },
         });
 
-        const data = resolveTwitterResponseData(response, 'Failed to unbookmark post.');
+        const data = resolveTwitterResponseData(response);
         return data;
     }
     async getBookmarks(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
@@ -662,7 +662,7 @@ class OfficialSocialMedia implements Provider {
             limit: 25,
         });
         const response = await twitterSessionHolder.fetch<ResponseJson<TweetV2PaginableTimelineResult>>(url);
-        const data = resolveTwitterResponseData(response, 'Failed to fetch bookmarks.');
+        const data = resolveTwitterResponseData(response);
         return formatTweetsPage(data, indicator);
     }
     async reportProfile(profileId: string): Promise<boolean> {

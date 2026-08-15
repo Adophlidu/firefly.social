@@ -110,10 +110,7 @@ async function restoreFireflySessionFromTwitter(session: TwitterSession, signal?
         headers: TwitterSession.payloadToHeaders(session.payload),
         signal,
     });
-    const encrypted = resolveTwitterResponseData(
-        encryptedResponse,
-        '[restoreFireflySession] Failed to encrypt twitter session.',
-    );
+    const encrypted = resolveTwitterResponseData(encryptedResponse);
 
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v3/auth/exchange/twitter');
     const response = await fetchJson<LoginResponse>(url, {

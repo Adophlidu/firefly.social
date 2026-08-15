@@ -100,10 +100,7 @@ async function bindTwitterSessionToFirefly(session: TwitterSession, signal?: Abo
         headers: TwitterSession.payloadToHeaders(session.payload),
         signal,
     });
-    const encrypted = resolveTwitterResponseData(
-        encryptedResponse,
-        '[bindTwitterSessionToFirefly] Failed to encrypt twitter session.',
-    );
+    const encrypted = resolveTwitterResponseData(encryptedResponse);
 
     const response = await fireflySessionHolder.fetch<BindResponse>(
         urlcat(settings.FIREFLY_ROOT_URL, '/exchange/bindTwitter'),
