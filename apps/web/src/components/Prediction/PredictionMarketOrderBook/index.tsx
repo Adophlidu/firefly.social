@@ -4,34 +4,21 @@ import type { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 
 import { OrderBookHeader } from '#/components/Prediction/PredictionMarketOrderBook/OrderBookHeader.js';
+import { buildPolymarketOrderBookPresentation } from '#/components/Prediction/PredictionMarketOrderBook/orderBookPresentation.js';
 import { OrderBookUI } from '#/components/Prediction/PredictionMarketOrderBook/OrderBookUI.js';
 import { SPREAD_SETTING_OPTIONS } from '#/constants/bets.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { getBetsMarketOrderBook } from '#/providers/prediction/getBetsMarketOrderBook.js';
-import type { BetsMarketDataForUI, BetsOrderBookItem, MarketOrderBookSpread } from '#/types/prediction.js';
+import type { BetsMarketDataForUI, MarketOrderBookSpread } from '#/types/prediction.js';
 
 interface PredictionMarketOrderBookProps {
     market: BetsMarketDataForUI;
     platform: PredictionPlatform;
-}
-
-function filterOrderBookDataBySpread(data: BetsOrderBookItem[], spread: MarketOrderBookSpread): BetsOrderBookItem[] {
-    switch (spread) {
-        case 0.1:
-            return data;
-        case 1: {
-            return data.filter((item) => Number.isInteger(item.price * 100));
-        }
-        default:
-            safeUnreachable(spread);
-            return data;
-    }
 }
 
 export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(function PredictionMarketOrderBook({
@@ -51,7 +38,6 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
             ? skipToken
             : async ({ signal }) => {
                   return getBetsMarketOrderBook(platform, {
-                      market,
                       outcomeId,
                       signal,
                   });
@@ -81,10 +67,7 @@ export const PredictionMarketOrderBook = memo<PredictionMarketOrderBookProps>(fu
     const { asks, bids } = useMemo(() => {
         const validSpread = data?.showSpreadSetting ? spread : SPREAD_SETTING_OPTIONS[0];
 
-        return {
-            asks: filterOrderBookDataBySpread(data?.asks || [], validSpread),
-            bids: filterOrderBookDataBySpread(data?.bids || [], validSpread),
-        };
+        return buildPolymarketOrderBookPresentation(data?.asks || [], data?.bids || [], validSpread);
     }, [data?.asks, data?.bids, spread, data?.showSpreadSetting]);
 
     return (

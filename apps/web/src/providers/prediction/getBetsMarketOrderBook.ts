@@ -6,10 +6,9 @@ import { has } from 'lodash-es';
 import { getPolymarketLastPrice } from '#/providers/firefly/prediction/getPolymarketLastPrice.js';
 import { getPolymarketOrderBook } from '#/providers/firefly/prediction/getPolymarketOrderBook.js';
 import { getPolymarketSpreads } from '#/providers/firefly/prediction/getPolymarketSpreads.js';
-import type { BetsMarketDataForUI, BetsOrderBookItem } from '#/types/prediction.js';
+import type { BetsOrderBookItem } from '#/types/prediction.js';
 
 interface Options {
-    market: BetsMarketDataForUI;
     outcomeId: string;
     signal?: AbortSignal;
 }
@@ -27,7 +26,7 @@ function formatPolymarketOrderBook(data: Array<{ price: string; size: string }>)
 
 export async function getBetsMarketOrderBook(
     platform: PredictionPlatform,
-    { market, outcomeId, signal }: Options,
+    { outcomeId, signal }: Options,
 ): Promise<{
     bids: BetsOrderBookItem[];
     asks: BetsOrderBookItem[];
@@ -60,19 +59,14 @@ export async function getBetsMarketOrderBook(
 
             const bids = formatPolymarketOrderBook(orderBookRes.bids || []);
             const asks = formatPolymarketOrderBook(orderBookRes.asks || []);
-            const hasIntegerPrices =
-                bids.some((item) => Number.isInteger(item.price * 100)) ||
-                asks.some((item) => Number.isInteger(item.price * 100));
-            const hasFloatPrices =
-                bids.some((item) => !Number.isInteger(item.price * 100)) ||
-                asks.some((item) => !Number.isInteger(item.price * 100));
+            const tickSize = Number(orderBookRes.tick_size);
 
             return {
                 bids,
                 asks,
                 lastPrice,
                 spreads,
-                showSpreadSetting: hasIntegerPrices && hasFloatPrices,
+                showSpreadSetting: Number.isFinite(tickSize) && tickSize < 0.01,
             };
         }
         case PredictionPlatform.Opinion: {
