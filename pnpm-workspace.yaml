@@ -27,12 +27,12 @@ overrides:
     '@types/react-dom': ^19.2.4
     '@walletconnect/logger': 3.0.2
     '@walletconnect/universal-provider': 2.23.9
-    axios: '>=1.16.0'
+    axios: '>=1.19.0'
     bigint-buffer: npm:four-flap-bigint-buffer@^1.1.6
     core-js-compat: 3.49.0
     crypto-js@<4.2.0: '>=4.2.0'
     elliptic: '>=6.6.1'
-    fast-uri: '>=3.1.2'
+    fast-uri: '>=4.1.2'
     fast-xml-parser@>=4.1.3 <4.5.4: 4.5.6
     flatted: '>=3.4.2'
     glob@10: '>=10.5.0'
@@ -45,6 +45,7 @@ overrides:
     lodash-es: 4.18.1
     picomatch@2: '>=2.3.2'
     pino: 10.1.1
+    postcss: '>=8.5.26'
     preact: '>=10.27.3'
     protobufjs@<7.5.5: 7.5.9
     react: 19.2.8
@@ -62,8 +63,9 @@ overrides:
     # dev worker uses to fetch over its Unix socket. With 8.x, every dev request
     # fails with "fetch failed" (UND_ERR_INVALID_ARG). nitro (^7.18.2), wrangler
     # and miniflare (both 7.24.8) all want the 7.x line.
-    undici: '>=7.24.0 <8'
+    undici: '>=7.28.0 <8'
     use-sync-external-store: 1.5.0
+    ws@8: '>=8.21.3'
     wrangler: '>=4.59.1'
 
 peerDependencyRules:

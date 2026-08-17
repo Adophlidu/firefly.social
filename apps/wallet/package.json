@@ -132,7 +132,7 @@
         "eslint-plugin-tailwindcss": "3.18.2",
         "eslint-plugin-unicorn": "^62.0.0",
         "eslint-plugin-unused-imports": "^4.4.1",
-        "postcss": "^8.5.25",
+        "postcss": "^8.5.26",
         "prettier": "^3.8.5",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "rollup-plugin-visualizer": "^7.0.1",

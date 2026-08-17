@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/wallet
 
 Total packages: 2159
-Packages with multiple versions: 311
+Packages with multiple versions: 309
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -78,7 +78,7 @@ Packages with Multiple Versions
  @img/sharp-win32-ia32@0.34.5,0.35.3
  @img/sharp-win32-x64@0.34.5,0.35.3
  @jridgewell/trace-mapping@0.3.31,0.3.9
- @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.2
+ @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.2,1.2.3
 *@next/eslint-plugin-next@16.2.12,16.3.0
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
  @oxc-project/types@0.127.0,0.142.0
@@ -242,7 +242,7 @@ Packages with Multiple Versions
  hash-base@3.0.5,3.1.2
  hermes-estree@0.25.1,0.35.0,0.36.0
  hermes-parser@0.25.1,0.35.0,0.36.0
- hono@4.12.25,4.12.34
+ hono@4.12.25,4.13.2
  html-escaper@2.0.2,3.0.3
  https-proxy-agent@5.0.1,7.0.6
  idb-keyval@6.2.1,6.2.5
@@ -255,7 +255,6 @@ Packages with Multiple Versions
  jiti@1.21.7,2.7.0
  jose@4.15.9,6.2.7
  js-tokens@4.0.0,9.0.1
-*js-yaml@4.2.0,4.3.1
  json-schema-traverse@0.4.1,1.0.0
  json5@1.0.2,2.2.3
  locate-path@5.0.0,6.0.0
@@ -276,7 +275,6 @@ Packages with Multiple Versions
  p-locate@4.1.0,5.0.0
  pako@0.2.9,1.0.11,2.1.0
  picomatch@4.0.4,4.0.5
-*postcss@8.5.15,8.5.23,8.5.25
  pretty-format@27.5.1,29.7.0,3.8.0
 *punycode@1.4.1,2.3.1
  react-is@16.13.1,17.0.2,18.3.1
@@ -315,7 +313,7 @@ Packages with Multiple Versions
  whatwg-mimetype@4.0.0,5.0.0
  whatwg-url@15.1.0,5.0.0
  wrap-ansi@6.2.0,7.0.0,9.0.2
- ws@7.5.11,7.5.13,8.20.1,8.21.0,8.21.1
+ ws@7.5.11,7.5.13,8.21.3
  y18n@4.0.3,5.0.8
  yallist@3.1.1,4.0.0
  yaml@1.10.3,2.9.0
@@ -1239,7 +1237,7 @@ Packages with Single Version
  available-typed-arrays@1.0.7
  await-lock@2.2.2
  axe-core@4.12.1
- axios@1.17.0
+ axios@1.19.0
  axios-retry@4.5.0
  axobject-query@4.1.0
  babel-dead-code-elimination@1.0.12
@@ -1463,7 +1461,7 @@ Packages with Single Version
  fast-levenshtein@2.0.6
  fast-shallow-equal@1.0.0
  fast-stable-stringify@1.0.0
- fast-uri@4.0.0
+ fast-uri@4.1.2
  fast-xml-parser@4.5.6
  fastest-stable-stringify@2.0.2
  fastestsmallesttextencoderdecoder@1.0.22
@@ -1626,6 +1624,7 @@ Packages with Single Version
 *jotai-tanstack-query@0.11.0
  js-cookie@3.0.8
  js-sha256@0.10.1
+*js-yaml@4.3.1
  jsc-safe-url@0.2.4
  jsdom@27.4.0
  jsesc@3.1.0
@@ -1761,7 +1760,7 @@ Packages with Single Version
  mz@2.7.0
  n-gram@2.0.2
  nano-css@5.6.2
- nanoid@3.3.16
+ nanoid@3.3.18
  napi-postinstall@0.3.4
  natural-compare@1.4.0
  negotiator@1.0.0
@@ -1847,6 +1846,7 @@ Packages with Single Version
  pngjs@5.0.0
  pofile@1.1.4
  possible-typed-array-names@1.1.0
+*postcss@8.5.26
  postcss-import@15.1.0
  postcss-js@4.1.0
  postcss-load-config@6.0.1
@@ -2089,7 +2089,7 @@ Packages with Single Version
  unbox-primitive@1.1.0
  unconfig-core@7.5.0
  uncrypto@0.1.3
- undici@7.27.2
+ undici@7.29.0
  unenv@2.0.0-rc.24
  unicode-canonical-property-names-ecmascript@2.0.1
  unicode-match-property-ecmascript@2.0.0
