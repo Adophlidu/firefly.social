@@ -4369,6 +4369,11 @@ msgstr "No encontrado. Por favor comprueba tu URL. [{0}]"
 msgid "Select price aggregation"
 msgstr "Seleccionar agregación de precio"
 
+#. Prediction explore tab: recently listed markets, not a 'create' action
+#. js-lingui-explicit-id
+msgid "prediction-new-tab"
+msgstr "Más recientes"
+
 msgid "5m"
 msgstr "5m"
 

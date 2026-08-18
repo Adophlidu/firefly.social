@@ -3004,7 +3004,7 @@ msgid "Connect"
 msgstr "連接"
 
 msgid "New"
-msgstr "新增"
+msgstr "新"
 
 msgid "Corners"
 msgstr "角球"
@@ -4346,6 +4346,11 @@ msgstr "未找到。請檢查你的 URL。[ {0} ]"
 
 msgid "Select price aggregation"
 msgstr "選擇價格聚合精度"
+
+#. Prediction explore tab: recently listed markets, not a 'create' action
+#. js-lingui-explicit-id
+msgid "prediction-new-tab"
+msgstr "最新"
 
 msgid "5m"
 msgstr "5分鐘"

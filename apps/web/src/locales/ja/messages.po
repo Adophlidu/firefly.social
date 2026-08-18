@@ -4347,6 +4347,11 @@ msgstr "見つかりません。URL を確認してください。[{0}]"
 msgid "Select price aggregation"
 msgstr "価格の集約単位を選択"
 
+#. Prediction explore tab: recently listed markets, not a 'create' action
+#. js-lingui-explicit-id
+msgid "prediction-new-tab"
+msgstr "最新"
+
 msgid "5m"
 msgstr "5分"
 

@@ -49,7 +49,16 @@ function SlugLabel({ slug, label }: SlugLabelProps) {
         case 'trending':
             return <Trans>Trending</Trans>;
         case 'new':
-            return <Trans>New</Trans>;
+            // Explicit id: the shared "New" msgid is translated as "create new" (zh 新建)
+            // elsewhere; this tab means recently listed markets.
+            return (
+                <Trans
+                    id="prediction-new-tab"
+                    comment="Prediction explore tab: recently listed markets, not a 'create' action"
+                >
+                    New
+                </Trans>
+            );
         case FIFA_SLUG:
             return <Trans>World Cup</Trans>;
         default:

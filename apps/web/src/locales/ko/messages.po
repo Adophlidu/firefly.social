@@ -4347,6 +4347,11 @@ msgstr "찾을 수 없습니다. URL을 확인해 주세요. [{0}]"
 msgid "Select price aggregation"
 msgstr "가격 그룹 단위 선택"
 
+#. Prediction explore tab: recently listed markets, not a 'create' action
+#. js-lingui-explicit-id
+msgid "prediction-new-tab"
+msgstr "최신"
+
 msgid "5m"
 msgstr "5분"
 
