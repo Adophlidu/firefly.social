@@ -5977,6 +5977,9 @@ msgstr "この Lucky drop を削除しますか？24時間後に履歴から返�
 msgid "This Lens account has expired, please log in again."
 msgstr "この Lens アカウントは期限切れです。再度ログインしてください。"
 
+msgid "Event could not be found."
+msgstr ""
+
 msgid "Non-honeypot related address."
 msgstr "ハニーポット関連ではないアドレス。"
 

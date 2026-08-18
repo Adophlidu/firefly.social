@@ -5977,6 +5977,9 @@ msgstr "確定要移除此紅包嗎？您可以在 24 小時後從歷史紀錄�
 msgid "This Lens account has expired, please log in again."
 msgstr "此 Lens 帳號已過期，請重新登入。"
 
+msgid "Event could not be found."
+msgstr ""
+
 msgid "Non-honeypot related address."
 msgstr "非詐騙相關地址。"
 

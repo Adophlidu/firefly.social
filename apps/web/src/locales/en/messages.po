@@ -6005,6 +6005,9 @@ msgstr "Confirm to remove this Lucky drop? You can request a refund from your hi
 msgid "This Lens account has expired, please log in again."
 msgstr "This Lens account has expired, please log in again."
 
+msgid "Event could not be found."
+msgstr "Event could not be found."
+
 msgid "Non-honeypot related address."
 msgstr "Non-honeypot related address."
 

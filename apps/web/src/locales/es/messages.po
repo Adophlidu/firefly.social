@@ -6005,6 +6005,9 @@ msgstr "¿Confirmar la eliminación de este Lucky drop? Puedes solicitar un reem
 msgid "This Lens account has expired, please log in again."
 msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
 
+msgid "Event could not be found."
+msgstr ""
+
 msgid "Non-honeypot related address."
 msgstr "Dirección no relacionada con honeypot."
 
