@@ -39,6 +39,10 @@ import {
 } from '#/components/Perps/getPerpsLeveragePositionLimit.js';
 import { isPerpsReduceOnlyOrderTooLarge } from '#/components/Perps/isPerpsReduceOnlyOrderTooLarge.js';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
+import {
+    getPerpsAvailableMarginDisplayValue,
+    getPerpsDirectionalAvailableMargin,
+} from '#/components/Perps/perpsAvailableMargin.js';
 import { toPerpsCoinDisplayName, toPerpsMarketDisplayName, toRawPerpsCoin } from '#/components/Perps/perpsCoin.js';
 import { resolvePerpsOrderErrorMessage } from '#/components/Perps/resolvePerpsOrderErrorMessage.js';
 import { resolvePerpsOrderOutcome } from '#/components/Perps/resolvePerpsOrderOutcome.js';
@@ -135,7 +139,9 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const midPrice = coinInfo?.assetCtx?.midPx ?? markPrice;
     const priceChange = coinInfo?.priceDiffRatio;
     const maxLeverage = coinInfo?.maxLeverage ?? 1;
-    const available = activeAssetData?.availableToTrade?.[0];
+    const availableToTrade = activeAssetData?.availableToTrade;
+    const available = getPerpsDirectionalAvailableMargin(availableToTrade, direction);
+    const availableDisplay = getPerpsAvailableMarginDisplayValue(availableToTrade);
     const orderPrice = orderType === 'market' ? markPrice : limitPrice;
     const estimatedFillPrice =
         orderType === 'limit' ? resolveEstimatedFillPrice({ direction, limitPrice, markPrice }) : orderPrice;
@@ -598,7 +604,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         className="flex items-center gap-1 font-medium"
                         onClick={() => navigate({ to: '/perps/deposit' })}
                     >
-                        {available === undefined ? '--' : formatPerpsUsdValue(available)}{' '}
+                        {availableDisplay === undefined ? '--' : formatPerpsUsdValue(availableDisplay)}{' '}
                         <PlusCircle className="size-3 text-highlight" />
                     </button>
                 </div>
