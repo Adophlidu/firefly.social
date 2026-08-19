@@ -4,7 +4,6 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { type ChartApi, createTradeMarkersPrimitive, type OrderLine, type TradeMarker } from '@dimensiondev/kline-core';
 import {
-    formatKlineMessage,
     KlineChart,
     type KlineDrawingsToolbarConfig,
     type KlineToolbarConfig,
@@ -27,6 +26,7 @@ import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useStat
 
 import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
 import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
+import { resolvePerpsChartChangeType } from '#/components/Perps/perpsChartTelemetry.js';
 import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/components/Perps/perpsKlineTheme.js';
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
@@ -222,26 +222,7 @@ export const PerpsChart = memo(function PerpsChart({
 
     const handleToolbarClick = useCallback(
         (event: MouseEvent<HTMLElement>) => {
-            const button = (event.target as Element).closest('button');
-            const label = button?.getAttribute('aria-label');
-            if (!label) return;
-
-            const rangeLabels = ['1D', '1W', '1M', 'ALL'].map((range) =>
-                formatKlineMessage(chartMessages['toolbar.range.showLast'], { label: range }),
-            );
-            const drawingLabels = Object.entries(chartMessages)
-                .filter(([key]) => key.startsWith('drawing.tool.') || key.startsWith('drawing.action.'))
-                .map(([, value]) => value);
-            const type = rangeLabels.includes(label)
-                ? 'range'
-                : label === chartMessages['toolbar.screenshot.tooltip']
-                  ? 'screenshot'
-                  : label === chartMessages['toolbar.fullscreen.enter'] ||
-                      label === chartMessages['toolbar.fullscreen.exit']
-                    ? 'max'
-                    : drawingLabels.includes(label)
-                      ? 'draw'
-                      : undefined;
+            const type = resolvePerpsChartChangeType(event.target as Element, event.currentTarget, chartMessages);
             if (type) capturePerpsEvent(EventId.PERPS_CHART_CHANGE, { token: telemetryToken, type });
         },
         [chartMessages, telemetryToken],

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     capturePerpsActionClickAndWait,
     capturePerpsActionConfirmAndWait,
+    createPerpsDepositTelemetryParameters,
     formatPerpsTelemetryToken,
 } from '#/helpers/perpsTelemetry.js';
 import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -46,6 +47,27 @@ describe('Perps telemetry parameters', () => {
         expect(formatPerpsTelemetryToken('BTC', 40)).toBe('BTC-USDC-40x');
         expect(formatPerpsTelemetryToken('xyz:TSLA', 10)).toBe('xyz:TSLA-USDC-10x');
         expect(formatPerpsTelemetryToken('ETH-USDC')).toBe('ETH-USDC');
+    });
+
+    it('uses Arbitrum One as the perps deposit target chain', () => {
+        const parameters = createPerpsDepositTelemetryParameters({
+            depositToken: {
+                address: '0x1234',
+                symbol: 'USDC',
+                name: 'USD Coin',
+                decimals: 6,
+                chainId: 1,
+            },
+            walletAddress: '0xabcd',
+            tokenAmount: 10,
+            amountUsd: 10,
+        });
+
+        expect(parameters).toMatchObject({
+            chain_id: '1',
+            target_chain_id: '42161',
+            firefly_wallet_address: '0xabcd',
+        });
     });
 
     it.each(actionEvents)('dispatches the %s click before navigation', async (kind, event) => {

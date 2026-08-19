@@ -1,10 +1,14 @@
 import type { PerpsIntent } from '@dimensiondev/iframe-bridge';
+import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
 
+import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
 import {
     captureWalletTelemetryEvent,
     captureWalletTelemetryEventAndWait,
     WalletTelemetryEventId,
 } from '#/helpers/swap/swapAnalytics.js';
+import type { SwapToken } from '#/providers/swap/types.js';
 
 interface TokenTransferParameters extends Record<string, unknown> {
     chain_id: string;
@@ -17,6 +21,13 @@ interface TokenTransferParameters extends Record<string, unknown> {
     token_name: string;
     token_amount: number;
     amount_usd: number;
+}
+
+interface PerpsDepositTelemetryOptions {
+    depositToken: SwapToken;
+    walletAddress: string;
+    tokenAmount: number;
+    amountUsd: number;
 }
 
 interface OrderParameters extends Record<string, unknown> {
@@ -162,6 +173,28 @@ export function capturePerpsWalletEventAndWait<E extends PerpsTelemetryEventId>(
 export function formatPerpsTelemetryToken(coin: string, maxLeverage?: number) {
     const market = coin.endsWith('-USDC') ? coin : `${coin}-USDC`;
     return maxLeverage ? `${market}-${maxLeverage}x` : market;
+}
+
+export function createPerpsDepositTelemetryParameters({
+    depositToken,
+    walletAddress,
+    tokenAmount,
+    amountUsd,
+}: PerpsDepositTelemetryOptions): TokenTransferParameters {
+    const isSolana = isSolanaChain(depositToken.chainId);
+    const isNative = isNativeTokenAddress(depositToken.address);
+    return {
+        chain_id: String(depositToken.chainId),
+        target_chain_id: String(ARBITRUM_CHAIN_ID),
+        firefly_wallet_address: walletAddress,
+        firefly_wallet_type: isSolana ? 'sol' : 'evm',
+        token_type: isNative ? 'native_token' : isSolana ? 'spl_token' : 'erc20_token',
+        token_address: isNative ? undefined : depositToken.address,
+        token_symbol: depositToken.symbol,
+        token_name: depositToken.name,
+        token_amount: tokenAmount,
+        amount_usd: amountUsd,
+    };
 }
 
 export function capturePerpsActionClick(intent: PerpsActionIntent, fireflyWalletAddress: string) {
