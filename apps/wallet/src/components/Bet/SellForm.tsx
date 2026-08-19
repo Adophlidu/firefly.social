@@ -8,7 +8,6 @@ import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { BetAmountStepper } from '#/components/Bet/BetAmountStepper.js';
-import { BetLimitExpirationField } from '#/components/Bet/BetLimitExpirationField.js';
 import { BetLimitPriceCentsInput } from '#/components/Bet/BetLimitPriceCentsInput.js';
 import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
 import { RestrictedRegionButton } from '#/components/Geoblock/RestrictedRegionButton.js';
@@ -17,7 +16,6 @@ import { Button } from '#/components/ui/button.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
-import { type BetLimitExpirationRule, expirationRuleToAnalyticsValue } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { cn } from '#/lib/utils.js';
 import { getAvailableSharesByConditionIdQueryOptions } from '#/queries/firefly/getAvailableSharesByConditionIdQueryOptions.js';
@@ -189,7 +187,7 @@ export function SellMarketForm({
                         loading={loading}
                         onClick={() => {
                             if (submitDisabled) return;
-                            captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_SELL_CLICK, {
+                            captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_POSITION_SELL_CLICK, {
                                 ...(telemetryContext || {}),
                                 market_outcome: outcome,
                                 proxy_wallet_address: account.proxyAddress,
@@ -219,8 +217,6 @@ export function SellLimitForm({
     conditionId,
     defaultLimitPrice,
     orderPriceMinTickSize,
-    expiration,
-    onExpirationChange,
     loading,
     onSubmit,
     submitDisabled,
@@ -232,8 +228,6 @@ export function SellLimitForm({
     conditionId: string;
     defaultLimitPrice?: string | number | null;
     orderPriceMinTickSize?: number | null;
-    expiration: BetLimitExpirationRule;
-    onExpirationChange: (rule: BetLimitExpirationRule) => void;
     loading?: boolean;
     onSubmit: (args: SubmitLimitArgs) => Promise<unknown> | void;
     submitDisabled?: boolean;
@@ -378,12 +372,6 @@ export function SellLimitForm({
                         ))}
                     </div>
                 </div>
-
-                <BetLimitExpirationField
-                    value={expiration}
-                    onChange={onExpirationChange}
-                    proxyWalletAddress={account.proxyAddress}
-                />
             </div>
 
             <div className="mt-auto w-full space-y-4 p-4">
@@ -409,7 +397,7 @@ export function SellLimitForm({
                         loading={loading}
                         onClick={() => {
                             if (submitDisabled) return;
-                            captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_MARKET_SELL_CLICK, {
+                            captureWalletTelemetryEvent(WalletTelemetryEventId.BETS_POSITION_SELL_CLICK, {
                                 ...(telemetryContext || {}),
                                 market_outcome: outcome,
                                 proxy_wallet_address: account.proxyAddress,
@@ -417,7 +405,6 @@ export function SellLimitForm({
                                 shares: sharesBN.toString(),
                                 avg_price: limitPriceDollars.isFinite() ? limitPriceDollars.toString() : '',
                                 amount_usd: String(toWin?.win_amount ?? ''),
-                                expiration: expirationRuleToAnalyticsValue(expiration),
                             });
                             return onSubmit({ shares: sharesBN.toNumber(), limitPrice: limitPriceDollars.toNumber() });
                         }}

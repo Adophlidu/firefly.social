@@ -441,10 +441,6 @@ export interface CreatePolymarketLimitOrderBody {
     price: number;
     side: 'BUY' | 'SELL';
     amount: number;
-    /** Limit order lifetime; the backend defaults to GTC when omitted. */
-    orderType?: 'GTC' | 'IOC' | 'DAY_ET';
-    /** Unix seconds expiration (sent for DAY_ET so display == actual order). */
-    expiration?: number;
 }
 
 export interface CreatePolymarketMarketOrderBody {

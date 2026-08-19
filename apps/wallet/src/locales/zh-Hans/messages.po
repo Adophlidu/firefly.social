@@ -119,9 +119,6 @@ msgstr "请输入有效的委托价格。"
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "余额不足？您的 Firefly 钱包可以自动补足差额。"
 
-msgid "Expires {dayEtDateText} ET"
-msgstr "将于美东时间 {dayEtDateText} 到期"
-
 msgid "Failed to create predict wallet. {message}"
 msgstr "创建预测钱包失败。{message}"
 
@@ -626,9 +623,6 @@ msgstr "授权失败"
 msgid "Rate"
 msgstr "汇率"
 
-msgid "Fill immediately; any unfilled amount is canceled."
-msgstr "立即成交，未成交部分将被取消。"
-
 msgid "No more orders"
 msgstr "没有更多订单"
 
@@ -864,9 +858,6 @@ msgstr "{0} 可用"
 msgid "Current Price"
 msgstr "当前价格"
 
-msgid "Order expires at the next 12:00 AM ET."
-msgstr "订单将在下一个美东时间午夜 12 点到期。"
-
 msgid "Wallet is unavailable."
 msgstr "钱包不可用。"
 
@@ -899,9 +890,6 @@ msgstr "请重新输入您刚刚设置的 PIN 码以确认。"
 
 msgid "Market"
 msgstr "市场"
-
-msgid "12am ET"
-msgstr "美东时间午夜 12 点"
 
 msgid "EVM"
 msgstr "EVM"
@@ -966,9 +954,6 @@ msgstr "数量({coinDisplayName})"
 
 msgid "Adjust Leverage"
 msgstr "调整杠杆"
-
-msgid "Expiration"
-msgstr "有效期"
 
 msgid "Stop Loss"
 msgstr "止损"
@@ -1048,9 +1033,6 @@ msgstr "取消订单？"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "持仓期间无法更改保证金模式。"
-
-msgid "Failed to calculate expiration time. Please retry."
-msgstr "计算到期时间失败，请重试。"
 
 msgid "Order submitted."
 msgstr "订单已提交。"
@@ -1209,9 +1191,6 @@ msgstr "已兑换"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN 码太弱。请避免使用连续数字。"
-
-msgid "Selected expiration rule is no longer available. Please select again."
-msgstr "所选有效期规则已不可用，请重新选择。"
 
 msgid "Amount exceeds the available margin"
 msgstr "金额超出可用保证金"
@@ -1443,12 +1422,6 @@ msgstr "永续合约"
 msgid "New Total"
 msgstr "新总额"
 
-msgid "Good Till Canceled"
-msgstr "取消前有效"
-
-msgid "Order remains open until filled or canceled."
-msgstr "订单将持续有效，直至完全成交或取消。"
-
 msgid "Bridged"
 msgstr "已跨链"
 
@@ -1534,9 +1507,6 @@ msgstr "卖出"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "不支持从 <0>CEX</0> 直接转入，最低需 <1>${minDepositUsd}</1>。"
-
-msgid "Immediate or Cancel"
-msgstr "立即成交否则取消"
 
 msgid "The market is marked as closed."
 msgstr "该市场已关闭。"

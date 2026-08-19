@@ -20,7 +20,6 @@ import { type Config, type Connection, useConfig, useConnection, useConnections 
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions';
 
 import { BetAmountStepper } from '#/components/Bet/BetAmountStepper.js';
-import { BetLimitExpirationField } from '#/components/Bet/BetLimitExpirationField.js';
 import { BetLimitPriceCentsInput } from '#/components/Bet/BetLimitPriceCentsInput.js';
 import { QuickBuyConfirmDialog } from '#/components/Bet/QuickBuyConfirmDialog.js';
 import { useSyncLimitPriceCents } from '#/components/Bet/useSyncLimitPriceCents.js';
@@ -34,7 +33,6 @@ import { formatTokenFromFireflyTokenAsset } from '#/helpers/formatTokenFromFiref
 import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
-import { type BetLimitExpirationRule, expirationRuleToAnalyticsValue } from '#/helpers/polymarketExpiration.js';
 import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#/helpers/polymarketTakerFee.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -506,8 +504,6 @@ export function BuyLimitForm({
     tokenId,
     defaultLimitPrice,
     orderPriceMinTickSize,
-    expiration,
-    onExpirationChange,
     onSubmit,
     loading,
     submitDisabled,
@@ -518,8 +514,6 @@ export function BuyLimitForm({
     tokenId: string;
     defaultLimitPrice?: string | number | null;
     orderPriceMinTickSize?: number | null;
-    expiration: BetLimitExpirationRule;
-    onExpirationChange: (rule: BetLimitExpirationRule) => void;
     onSubmit: (params: { shares: number; limitPrice: number }) => Promise<unknown> | void;
     loading?: boolean;
     submitDisabled?: boolean;
@@ -627,7 +621,6 @@ export function BuyLimitForm({
             shares,
             avg_price: String(limitPriceDollars.isFinite() ? limitPriceDollars.toString() : ''),
             amount_usd: totalUSD.isFinite() ? totalUSD.toString() : '',
-            expiration: expirationRuleToAnalyticsValue(expiration),
         });
         return onSubmit({
             shares: Number(shares),
@@ -644,7 +637,6 @@ export function BuyLimitForm({
         outcome,
         account.proxyAddress,
         totalUSD,
-        expiration,
     ]);
 
     const handleQuickBuyOpen = useCallback(() => {
@@ -760,12 +752,6 @@ export function BuyLimitForm({
                         ))}
                     </div>
                 </div>
-
-                <BetLimitExpirationField
-                    value={expiration}
-                    onChange={onExpirationChange}
-                    proxyWalletAddress={account.proxyAddress}
-                />
             </div>
 
             <div className="mt-auto w-full space-y-4 p-4">

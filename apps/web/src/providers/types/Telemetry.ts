@@ -374,9 +374,8 @@ export enum EventId {
     BETS_MARKET_ORDER_TYPE_CHANGE_CLICK = 'bets_market_order_type_change_click',
     BETS_MARKET_QUICK_BUY_OPEN_SUCCESS = 'bets_market_quick_buy_open_success',
     BETS_MARKET_QUICK_BUY_CONFIRM_CLICK = 'bets_market_quick_buy_confirm_click',
-    BETS_LIMIT_EXPIRATION_CLICK = 'bets_limit_expiration_click',
     BETS_POSITION_SELL_OPEN_SUCCESS = 'bets_position_sell_open_success',
-    BETS_MARKET_SELL_CLICK = 'bets_market_sell_click',
+    BETS_POSITION_SELL_CLICK = 'bets_position_sell_click',
     BETS_LEADERBOARD_OPEN_SUCCESS = 'bets_leaderboard_open_success',
     BETS_VIEW_PRIVATE_KEY_PANEL_OPEN = 'bets_view_private_key_panel_open',
     BETS_SHOW_PRIVATE_KEY = 'bets_show_private_key',
@@ -2424,7 +2423,6 @@ export interface Events extends Record<EventId, Event> {
             shares: string;
             avg_price: string;
             amount_usd: string;
-            expiration?: 'Good Till Cancel' | 'Immediate or Cancel' | '12am ET';
         };
     };
     [EventId.BETS_MARKET_ORDER_TYPE_CHANGE_CLICK]: {
@@ -2485,13 +2483,7 @@ export interface Events extends Record<EventId, Event> {
             market_outcome: string;
         };
     };
-    [EventId.BETS_LIMIT_EXPIRATION_CLICK]: {
-        type: EventType.Interact;
-        parameters: {
-            proxy_wallet_address: string;
-        };
-    };
-    [EventId.BETS_MARKET_SELL_CLICK]: {
+    [EventId.BETS_POSITION_SELL_CLICK]: {
         type: EventType.Interact;
         parameters: {
             event_slug: string;
@@ -2505,7 +2497,6 @@ export interface Events extends Record<EventId, Event> {
             shares: string;
             avg_price: string;
             amount_usd: string;
-            expiration?: 'Good Till Cancel' | 'Immediate or Cancel' | '12am ET';
         };
     };
     [EventId.BETS_LEADERBOARD_OPEN_SUCCESS]: {
