@@ -119,6 +119,9 @@ msgstr "유효한 주문 가격을 입력하세요."
 msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "잔액이 부족한가요? Firefly 지갑이 자동으로 나머지를 보충해 드립니다."
 
+msgid "Expires {dayEtDateText} ET"
+msgstr ""
+
 msgid "Failed to create predict wallet. {message}"
 msgstr "예측 지갑 생성에 실패했습니다. {message}"
 
@@ -623,6 +626,9 @@ msgstr "승인 실패"
 msgid "Rate"
 msgstr "환율"
 
+msgid "Fill immediately; any unfilled amount is canceled."
+msgstr ""
+
 msgid "No more orders"
 msgstr "더 이상 주문이 없습니다"
 
@@ -858,6 +864,9 @@ msgstr "{0} 사용 가능"
 msgid "Current Price"
 msgstr "현재가"
 
+msgid "Order expires at the next 12:00 AM ET."
+msgstr ""
+
 msgid "Wallet is unavailable."
 msgstr "지갑을 사용할 수 없습니다."
 
@@ -890,6 +899,9 @@ msgstr "방금 설정한 PIN을 다시 입력하여 확인해 주세요."
 
 msgid "Market"
 msgstr "마켓"
+
+msgid "12am ET"
+msgstr ""
 
 msgid "EVM"
 msgstr "EVM"
@@ -954,6 +966,9 @@ msgstr "수량({coinDisplayName})"
 
 msgid "Adjust Leverage"
 msgstr "레버리지 조정"
+
+msgid "Expiration"
+msgstr ""
 
 msgid "Stop Loss"
 msgstr "스탑 로스"
@@ -1033,6 +1048,9 @@ msgstr "주문을 취소할까요?"
 
 msgid "Margin mode cannot be changed while a position is open."
 msgstr "포지션이 열려 있는 동안에는 마진 모드를 변경할 수 없습니다."
+
+msgid "Failed to calculate expiration time. Please retry."
+msgstr ""
 
 msgid "Order submitted."
 msgstr "주문이 제출되었습니다."
@@ -1191,6 +1209,9 @@ msgstr "스왑됨"
 
 msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN이 너무 약합니다. 연속된 숫자를 사용하지 마세요."
+
+msgid "Selected expiration rule is no longer available. Please select again."
+msgstr ""
 
 msgid "Amount exceeds the available margin"
 msgstr "금액이 사용 가능한 마진을 초과합니다"
@@ -1422,6 +1443,12 @@ msgstr "무기한 계약"
 msgid "New Total"
 msgstr "새 총액"
 
+msgid "Good Till Canceled"
+msgstr ""
+
+msgid "Order remains open until filled or canceled."
+msgstr ""
+
 msgid "Bridged"
 msgstr "브릿지됨"
 
@@ -1507,6 +1534,9 @@ msgstr "매도"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "<0>CEX</0>에서 직접 전송할 수 없으며 최소 <1>${minDepositUsd}</1>이 필요합니다."
+
+msgid "Immediate or Cancel"
+msgstr ""
 
 msgid "The market is marked as closed."
 msgstr "이 마켓은 종료된 것으로 표시되어 있습니다."
