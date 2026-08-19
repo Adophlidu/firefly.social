@@ -60,30 +60,32 @@ export const PredictionBookmarkContent = memo(function PredictionBookmarkContent
 
     return (
         <div className="px-4 pb-8">
-            <button
-                type="button"
-                role="checkbox"
-                aria-checked={showResolved}
-                onClick={handleToggleResolved}
-                className="flex h-10 w-full items-center gap-1.5 text-left"
-            >
-                {showResolved ? (
-                    <TickSquareIcon
-                        width={16}
-                        height={16}
-                        viewBox="0 0 24 24"
-                        className="size-4 shrink-0 text-highlight"
-                    />
-                ) : (
-                    <span
-                        aria-hidden
-                        className="size-4 shrink-0 rounded-[3px] border-[1.5px] border-thirdMain bg-transparent"
-                    />
-                )}
-                <span className="text-sm font-medium text-main">
-                    <Trans>Show Resolved</Trans>
-                </span>
-            </button>
+            <div className="flex justify-end">
+                <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={showResolved}
+                    onClick={handleToggleResolved}
+                    className="flex h-10 items-center gap-1.5 text-left"
+                >
+                    {showResolved ? (
+                        <TickSquareIcon
+                            width={16}
+                            height={16}
+                            viewBox="0 0 24 24"
+                            className="size-4 shrink-0 text-highlight"
+                        />
+                    ) : (
+                        <span
+                            aria-hidden
+                            className="size-4 shrink-0 rounded-[3px] border-[1.5px] border-thirdMain bg-transparent"
+                        />
+                    )}
+                    <span className="text-sm font-medium text-main">
+                        <Trans>Show Resolved</Trans>
+                    </span>
+                </button>
+            </div>
             <ListInPage
                 source={Source.Prediction}
                 loginRequired
