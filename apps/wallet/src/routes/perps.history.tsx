@@ -14,7 +14,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import AccountDepositIcon from '#/assets/perps-history/deposit.svg';
 import AccountWithdrawIcon from '#/assets/perps-history/withdraw.svg';
@@ -26,6 +26,8 @@ import { getPerpsClosedPnl } from '#/components/Perps/formatPerpsPresentation.js
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import { capturePerpsWalletEvent } from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { cn } from '#/lib/utils.js';
 
@@ -180,6 +182,15 @@ function PerpsHistory() {
     const markets = usePerpsMarkets();
     const address = useCachedEvmAddress() as `0x${string}` | null;
     const [tab, setTab] = useState<'trading' | 'account'>('trading');
+    useEffect(() => {
+        if (!address) return;
+        capturePerpsWalletEvent(
+            tab === 'trading'
+                ? WalletTelemetryEventId.PERPS_TRADING_HISTORY_OPEN_SUCCESS
+                : WalletTelemetryEventId.PERPS_ACCOUNT_ACTIVITIES_OPEN_SUCCESS,
+            { firefly_wallet_address: address },
+        );
+    }, [address, tab]);
     const fills = useQuery({
         queryKey: ['hyperliquid', 'perps-history', 'fills', address],
         enabled: Boolean(address),

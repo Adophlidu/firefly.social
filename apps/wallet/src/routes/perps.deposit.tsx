@@ -29,6 +29,8 @@ import {
     MIN_HYPERLIQUID_DEPOSIT_USDC,
 } from '#/constants/hyperliquid.js';
 import { getPerpsDepositQuickAmount, getPerpsDepositQuickInputValue } from '#/helpers/getPerpsDepositQuickAmount.js';
+import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCheckGasForDeposit } from '#/hooks/bet/useCheckGasForDeposit.js';
 import { DepositAmountInputType } from '#/hooks/deposit/depositAmountInputType.js';
 import { useDepositAmountConversion } from '#/hooks/deposit/useDepositAmountConversion.js';
@@ -183,6 +185,32 @@ function PerpsDepositClient() {
     const amountToggleText = inputType === DepositAmountInputType.Amount ? formatTokenUSD(usdValue) : amount;
     const isReceiveAmountLoading = isSameToken ? false : isQuoteLoading;
     const routeFromSymbol = isSameToken ? 'Arbitrum USDC' : depositToken?.symbol;
+    const handleSubmit = async () => {
+        if (isSubmittingRef.current || isPending || !depositToken || !embeddedAddress) return;
+
+        isSubmittingRef.current = true;
+
+        try {
+            await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_CLICK, {
+                chain_id: String(depositToken.chainId),
+                target_chain_id: String(HYPERLIQUID_CHAIN_ID),
+                firefly_wallet_address: embeddedAddress,
+                firefly_wallet_type: isSolanaChain(depositToken.chainId) ? 'sol' : 'evm',
+                token_type: isDepositTokenNative
+                    ? 'native_token'
+                    : isSolanaChain(depositToken.chainId)
+                      ? 'spl_token'
+                      : 'erc20_token',
+                token_address: isDepositTokenNative ? undefined : depositToken.address,
+                token_symbol: depositToken.symbol,
+                token_name: depositToken.name,
+                token_amount: Number(amount),
+                amount_usd: Number(usdValue),
+            });
+        } finally {
+            void mutateAsync();
+        }
+    };
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center px-4">
@@ -267,11 +295,7 @@ function PerpsDepositClient() {
                 buttonLabel={buttonLabel}
                 disabled={disabled}
                 loading={isPending}
-                onSubmit={() => {
-                    if (isSubmittingRef.current || isPending) return;
-                    isSubmittingRef.current = true;
-                    void mutateAsync();
-                }}
+                onSubmit={() => void handleSubmit()}
             />
             <Drawer open={showDepositEstimate} onOpenChange={setShowDepositEstimate}>
                 <DrawerContent

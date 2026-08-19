@@ -1,3 +1,5 @@
+import type { PerpsMarketSource } from '#/providers/telemetry/capturePerpsEvent.js';
+
 export const DEFAULT_PERPS_MARKET = 'BTC-USDC';
 
 export interface PerpsMarketSelectionItem {
@@ -72,6 +74,7 @@ export function toPerpsMarketUrl(locale: string, coin: string): string {
     return `/${locale}${toPerpsMarketPath(coin)}`;
 }
 
-export function toPerpsMarketPath(coin: string): string {
-    return `/perpetuals/${encodeURIComponent(toRawPerpsMarketName(coin))}`;
+export function toPerpsMarketPath(coin: string, source?: PerpsMarketSource): string {
+    const path = `/perpetuals/${encodeURIComponent(toRawPerpsMarketName(coin))}`;
+    return source ? `${path}?source=${encodeURIComponent(source)}` : path;
 }

@@ -133,5 +133,6 @@ describe('Perpetuals market selection contract', () => {
     it('builds raw market paths from internal market names', () => {
         expect(toPerpsMarketPath('BTC-USDC')).toBe('/perpetuals/BTC'); // ASSERTION (frozen)
         expect(toPerpsMarketPath('xyz:TSLA-USDC')).toBe('/perpetuals/xyz%3ATSLA'); // ASSERTION (frozen)
+        expect(toPerpsMarketPath('BTC-USDC', 'following')).toBe('/perpetuals/BTC?source=following'); // ASSERTION (frozen)
     });
 });

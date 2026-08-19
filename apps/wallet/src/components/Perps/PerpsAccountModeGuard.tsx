@@ -24,6 +24,8 @@ import { getPerpsAccountModeRequirement } from '#/components/Perps/perpsAccountM
 import { PerpsFundingGuide } from '#/components/Perps/PerpsFundingGuide.js';
 import { Button } from '#/components/ui/button.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
+import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 
@@ -94,9 +96,28 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
     const handleBackToWallet = useCallback(() => {
         navigate({ to: '/', replace: true });
     }, [navigate]);
-    const handleFundPerps = useCallback(() => {
-        navigate({ to: '/perps/deposit' });
-    }, [navigate]);
+    const handleFundPerps = useCallback(async () => {
+        try {
+            if (perpsAddress) {
+                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: perpsAddress,
+                });
+            }
+        } finally {
+            await navigate({ to: '/perps/deposit' });
+        }
+    }, [navigate, perpsAddress]);
+    const handleWithdraw = useCallback(async () => {
+        try {
+            if (perpsAddress) {
+                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: perpsAddress,
+                });
+            }
+        } finally {
+            await navigate({ to: '/perps/withdraw' });
+        }
+    }, [navigate, perpsAddress]);
 
     useEffect(() => {
         if (!perpsAddress || !walletClient) return;
@@ -174,7 +195,7 @@ export const PerpsAccountModeGuard = memo(function PerpsAccountModeGuard({
             actionLabel={hasSwitchError ? <Trans>Try again</Trans> : <Trans>Switch to Unified Account</Trans>}
             onAction={() => switchToUnified()}
             secondaryActionLabel={<Trans>Withdraw</Trans>}
-            onSecondaryAction={() => navigate({ to: '/perps/withdraw' })}
+            onSecondaryAction={() => void handleWithdraw()}
         />
     );
 });

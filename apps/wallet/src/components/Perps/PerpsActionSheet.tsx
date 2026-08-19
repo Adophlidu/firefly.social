@@ -51,7 +51,9 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } f
 import { Spinner } from '#/components/ui/spinner.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { capturePerpsActionConfirmAndWait, isPerpsActionIntent } from '#/helpers/perpsTelemetry.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
+import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { cn } from '#/lib/utils.js';
 
 type ActionIntent = Exclude<PerpsIntent, { kind: 'account' | 'deposit' | 'withdraw' | 'place-order' }>;
@@ -100,6 +102,7 @@ export function PerpsActionSheet({
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
     const connectors = useConnectors();
+    const address = useCachedEvmAddress();
     const { data: walletClient } = useWalletClient({
         connector: connectors.find((connector) => connector.id === PRIVY_CONNECTOR_ID),
     });
@@ -357,6 +360,16 @@ export function PerpsActionSheet({
             });
         },
     });
+    const confirmAction = async () => {
+        try {
+            if (address && isPerpsActionIntent(intent)) {
+                await capturePerpsActionConfirmAndWait(intent, address, Number(amount) || 0);
+            }
+        } finally {
+            mutation.mutate();
+        }
+    };
+    const handleConfirm = () => void confirmAction();
 
     const isClose = intent.kind === 'market-close' || intent.kind === 'limit-close';
     const isConfirmation =
@@ -383,7 +396,7 @@ export function PerpsActionSheet({
                     setAmount('');
                 }}
                 onClose={onClose}
-                onConfirm={() => mutation.mutate()}
+                onConfirm={handleConfirm}
             />
         );
     }
@@ -448,7 +461,7 @@ export function PerpsActionSheet({
                     setAmount(closeRatioToAmount(absolutePositionSize, ratio, coinInfo.szDecimals));
                 }}
                 onCancel={onClose}
-                onConfirm={() => mutation.mutate()}
+                onConfirm={handleConfirm}
             />
         );
     }
@@ -485,7 +498,7 @@ export function PerpsActionSheet({
                 onCancelTp={() => positionTpsl.tp && cancelTpslMutation.mutate(positionTpsl.tp.oid)}
                 onCancelSl={() => positionTpsl.sl && cancelTpslMutation.mutate(positionTpsl.sl.oid)}
                 onClose={onClose}
-                onConfirm={() => mutation.mutate()}
+                onConfirm={handleConfirm}
             />
         );
     }
@@ -534,7 +547,7 @@ export function PerpsActionSheet({
                             type="button"
                             disabled={mutation.isPending}
                             className="h-12 rounded-full bg-main text-base font-bold leading-6 text-primaryBottom disabled:opacity-40"
-                            onClick={() => mutation.mutate()}
+                            onClick={handleConfirm}
                         >
                             {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
                         </button>
@@ -577,7 +590,7 @@ export function PerpsActionSheet({
                             type="button"
                             disabled={mutation.isPending}
                             className="h-12 rounded-full bg-main text-base font-bold leading-6 text-primaryBottom disabled:opacity-40"
-                            onClick={() => mutation.mutate()}
+                            onClick={handleConfirm}
                         >
                             {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
                         </button>
@@ -691,7 +704,7 @@ export function PerpsActionSheet({
                         type="button"
                         disabled={isTargetMissing || mutation.isPending}
                         className="mb-2 mt-6 h-12 w-full rounded-full bg-main text-base font-bold text-primaryBottom disabled:opacity-40"
-                        onClick={() => mutation.mutate()}
+                        onClick={handleConfirm}
                     >
                         {mutation.isPending ? <Trans>Submitting…</Trans> : <Trans>Confirm</Trans>}
                     </button>

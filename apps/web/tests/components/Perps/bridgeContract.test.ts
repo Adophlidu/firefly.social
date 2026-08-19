@@ -4,6 +4,7 @@ import {
     decodePerpsMutationSettled,
     encodePerpsIntent,
     type PerpsIntent,
+    toPerpsWalletPath,
 } from '@dimensiondev/iframe-bridge';
 import { describe, expect, it } from 'vitest';
 
@@ -18,6 +19,24 @@ describe('Perpetuals web-to-wallet intent contract', () => {
             expect(roundTrip(intent)).toEqual({ ok: true, value: intent }); // ASSERTION (frozen)
         },
     );
+
+    it.each([
+        [{ kind: 'account' }, '/perps?openId=open-1'],
+        [{ kind: 'deposit' }, '/perps/deposit?openId=open-1'],
+        [{ kind: 'withdraw' }, '/perps/withdraw?openId=open-1'],
+        [
+            { kind: 'place-order', coin: 'BTC-USDC', direction: 'buy' },
+            '/perps?kind=place-order&coin=BTC-USDC&direction=buy&openId=open-1',
+        ],
+    ] satisfies [PerpsIntent, string][])('adds a fresh open id to the $0 destination', (intent, expectedPath) => {
+        expect(toPerpsWalletPath(intent, { openId: 'open-1' })).toBe(expectedPath); // ASSERTION (frozen)
+    });
+
+    it('marks account opens that were already tracked at the source', () => {
+        expect(toPerpsWalletPath({ kind: 'account' }, { openId: 'open-1', accountOpenTracked: true })).toBe(
+            '/perps?openId=open-1&accountOpenTracked=true',
+        ); // ASSERTION (frozen)
+    });
 
     it.each([
         { kind: 'place-order', coin: 'BTC-USDC', direction: 'buy', orderType: 'market', favorite: true },

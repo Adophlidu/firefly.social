@@ -18,6 +18,8 @@ interface PerpsTradeSearch {
     requestId?: string;
     favorite?: string;
     token?: string;
+    openId?: string;
+    accountOpenTracked?: string;
 }
 
 function GuardedPerpsTradePage() {
@@ -41,14 +43,21 @@ function PerpsTradePage() {
                 initialLimitPrice={search.limitPrice}
                 requestId={search.requestId}
                 favorite={search.favorite === 'true'}
+                openId={search.openId}
             />
         );
     }
     if (search.kind) {
         const decoded = decodePerpsIntent(new URLSearchParams(search as Record<string, string>));
         if (decoded.ok && !['account', 'deposit', 'withdraw', 'place-order'].includes(decoded.value.kind)) {
-            return <PerpsAccountPage intent={decoded.value as never} />;
+            return (
+                <PerpsAccountPage
+                    intent={decoded.value as never}
+                    openId={search.openId}
+                    accountOpenTracked={search.accountOpenTracked === 'true'}
+                />
+            );
         }
     }
-    return <PerpsAccountPage />;
+    return <PerpsAccountPage openId={search.openId} accountOpenTracked={search.accountOpenTracked === 'true'} />;
 }

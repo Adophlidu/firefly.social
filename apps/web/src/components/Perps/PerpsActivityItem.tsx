@@ -31,6 +31,7 @@ import { useRouter } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolvePerpsActivityTraderInfo } from '#/helpers/resolveTraderInfoForPerpsActivity.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
+import { resolvePerpsMarketSource } from '#/providers/telemetry/capturePerpsEvent.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -65,7 +66,8 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
     const traderInfo = resolvePerpsActivityTraderInfo(activity);
     const walletAddress = activity.wallet || activity.owner;
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: walletAddress });
-    const tradePath = toPerpsMarketPath(activity.coin);
+    const marketSource = resolvePerpsMarketSource(listKey);
+    const tradePath = toPerpsMarketPath(activity.coin, marketSource);
 
     const isLong = isPerpsActivityLong(activity);
     const actionLabel = resolveActionLabel(activity.action);
@@ -180,7 +182,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                         </div>
 
                         <ShareButtonWithAnimationContext value={isHovered}>
-                            <PerpsActions activity={activity} />
+                            <PerpsActions activity={activity} marketSource={marketSource} />
                         </ShareButtonWithAnimationContext>
                     </ClickableArea>
                 </div>

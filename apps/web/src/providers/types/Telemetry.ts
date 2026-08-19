@@ -384,6 +384,39 @@ export enum EventId {
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_CHAIN = 'bets_deposit_via_crypto_change_chain',
     BETS_DEPOSIT_VIA_CRYPTO_CHANGE_TOKEN = 'bets_deposit_via_crypto_change_token',
 
+    // perps
+    PERPS_CLICK = 'perps_click',
+    PERPS_ACCOUNT_OPEN_SUCCESS = 'perps_account_open_success',
+    PERPS_MARKET_OPEN_SUCCESS = 'perps_market_open_success',
+    PERPS_CHART_CHANGE = 'perps_chart_change',
+    PERPS_ADD_FUNDS_OPEN_SUCCESS = 'perps_add_funds_open_success',
+    PERPS_ADD_FUNDS_CLICK = 'perps_add_funds_click',
+    PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS = 'perps_withdraw_funds_open_success',
+    PERPS_WITHDRAW_FUNDS_CLICK = 'perps_withdraw_funds_click',
+    PERPS_POSITIONS_LIST_OPEN_SUCCESS = 'perps_positions_list_open_success',
+    PERPS_ORDERS_LIST_OPEN_SUCCESS = 'perps_orders_list_open_success',
+    PERPS_TRADING_HISTORY_OPEN_SUCCESS = 'perps_trading_history_open_success',
+    PERPS_ACCOUNT_ACTIVITIES_OPEN_SUCCESS = 'perps_account_activities_open_success',
+    PERPS_POSITION_MARGIN_CLICK = 'perps_position_margin_click',
+    PERPS_POSITION_MARGIN_CONFIRM = 'perps_position_margin_confirm',
+    PERPS_POSITION_TPSL_CLICK = 'perps_position_TPSL_click',
+    PERPS_POSITION_TPSL_CONFIRM = 'perps_position_TPSL_confirm',
+    PERPS_POSITION_MARKET_CLOSE_CLICK = 'perps_position_market_close_click',
+    PERPS_POSITION_MARKET_CLOSE_CONFIRM = 'perps_position_market_close_confirm',
+    PERPS_POSITION_LIMIT_CLOSE_CLICK = 'perps_position_limit_close_click',
+    PERPS_POSITION_LIMIT_CLOSE_CONFIRM = 'perps_position_limit_close_confirm',
+    PERPS_ORDERS_CANCEL_CLICK = 'perps_orders_cancel_click',
+    PERPS_ORDERS_CANCEL_CONFIRM = 'perps_orders_cancel_confirm',
+    PERPS_ORDERS_CANCEL_ALL_CLICK = 'perps_orders_cancel_all_click',
+    PERPS_ORDERS_CANCEL_ALL_CONFIRM = 'perps_orders_cancel_all_confirm',
+    PERPS_POSITIONS_CLOSE_ALL_CLICK = 'perps_positions_close_all_click',
+    PERPS_POSITIONS_CLOSE_ALL_CONFIRM = 'perps_positions_close_all_confirm',
+    PERPS_MARKET_BUY_OPEN_SUCCESS = 'perps_market_buy_open_success',
+    PERPS_MARKET_BUY_CLICK = 'perps_market_buy_click',
+    PERPS_MARKET_SELL_OPEN_SUCCESS = 'perps_market_sell_open_success',
+    PERPS_MARKET_SELL_CLICK = 'perps_market_sell_click',
+    PERPS_ORDER_TYPE_CHANGE_CLICK = 'perps_order_type_change_click',
+
     // SuperFortune ("fortune-telling predictions") on FIFA World Cup game detail
     BETS_SUPERFORTUNE_CLICK = 'bets_superfortune_click',
     BETS_SUPERFORTUNE_JUMP = 'bets_superfortune_jump',
@@ -2531,6 +2564,234 @@ export interface Events extends Record<EventId, Event> {
         parameters: {
             chain_id: string;
             token_symbol: string;
+        };
+    };
+
+    [EventId.PERPS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.PERPS_ACCOUNT_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {};
+    };
+    [EventId.PERPS_MARKET_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            token: string;
+            source?: 'for you' | 'following' | 'perps detail' | 'wallet profile' | 'firefly wallet';
+        };
+    };
+    [EventId.PERPS_CHART_CHANGE]: {
+        type: EventType.Interact;
+        parameters: {
+            token: string;
+            type?: 'draw' | 'time' | 'range' | 'graph type' | 'y axis type' | 'screenshot' | 'max';
+        };
+    };
+    [EventId.PERPS_ADD_FUNDS_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ADD_FUNDS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            chain_id: string;
+            target_chain_id: string;
+            firefly_wallet_address: string;
+            firefly_wallet_type: 'evm' | 'sol';
+            token_type: 'native_token' | 'erc20_token' | 'spl_token';
+            token_address?: string;
+            token_symbol: string;
+            token_name: string;
+            token_amount: number;
+            amount_usd: number;
+        };
+    };
+    [EventId.PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_WITHDRAW_FUNDS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            chain_id: string;
+            target_chain_id: string;
+            firefly_wallet_address: string;
+            firefly_wallet_type: 'evm' | 'sol';
+            token_type: 'native_token' | 'erc20_token' | 'spl_token';
+            token_address?: string;
+            token_symbol: string;
+            token_name: string;
+            token_amount: number;
+            amount_usd: number;
+        };
+    };
+    [EventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ORDERS_LIST_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_TRADING_HISTORY_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ACCOUNT_ACTIVITIES_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_MARGIN_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_MARGIN_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+            amount_usd: number;
+        };
+    };
+    [EventId.PERPS_POSITION_TPSL_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_TPSL_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_MARKET_CLOSE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_MARKET_CLOSE_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_LIMIT_CLOSE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITION_LIMIT_CLOSE_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ORDERS_CANCEL_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ORDERS_CANCEL_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ORDERS_CANCEL_ALL_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_ORDERS_CANCEL_ALL_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITIONS_CLOSE_ALL_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_POSITIONS_CLOSE_ALL_CONFIRM]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address: string;
+        };
+    };
+    [EventId.PERPS_MARKET_BUY_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+        };
+    };
+    [EventId.PERPS_MARKET_BUY_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            order_type: 'market' | 'limit';
+            price?: string;
+            leverage: string;
+            margin_mode: 'cross' | 'isolated';
+            order_size: string;
+            reduce_only: 'Y' | 'N';
+            take_profit_price?: string;
+            stop_loss_price?: string;
+        };
+    };
+    [EventId.PERPS_MARKET_SELL_OPEN_SUCCESS]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+        };
+    };
+    [EventId.PERPS_MARKET_SELL_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            order_type: 'market' | 'limit';
+            price?: string;
+            leverage: string;
+            margin_mode: 'cross' | 'isolated';
+            order_size: string;
+            reduce_only: 'Y' | 'N';
+            take_profit_price?: string;
+            stop_loss_price?: string;
+        };
+    };
+    [EventId.PERPS_ORDER_TYPE_CHANGE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_wallet_address?: string;
+            token: string;
+            type: 'buy' | 'sell';
+            order_type: 'market' | 'limit';
+            target_order_type: 'market' | 'limit';
         };
     };
 }

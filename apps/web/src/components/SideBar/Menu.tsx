@@ -29,6 +29,8 @@ import { Profile } from '#/components/SideBar/Profile.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { usePathname } from '#/esm/navigation.js';
+import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
 
 const Footer = dynamic(() => import('#/components/SideBar/Footer.js').then((x) => x.Footer), {
@@ -116,6 +118,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                     className="flex w-full rounded-lg text-main outline-none"
                                     key={item.href}
                                     onClick={() => {
+                                        if (isPerpetuals) capturePerpsEvent(EventId.PERPS_CLICK, {});
                                         updateSidebarOpen(false);
                                     }}
                                 >

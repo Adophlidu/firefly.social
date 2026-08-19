@@ -44,6 +44,13 @@ import { useRouter, useSearchParams } from '#/esm/navigation.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';
+import {
+    capturePerpsEvent,
+    formatPerpsTelemetryToken,
+    parsePerpsMarketSource,
+    resolvePerpsActionClickEvent,
+} from '#/providers/telemetry/capturePerpsEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
@@ -186,6 +193,9 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('chart');
     const [accountTab, setAccountTab] = useQueryState('accountTab', perpsAccountTabParser);
     const [selectedFavorite, setSelectedFavorite] = useState(false);
+    const telemetryMaxLeverage = coinInfo?.maxLeverage;
+    const telemetryToken = formatPerpsTelemetryToken(selectedCoin, telemetryMaxLeverage);
+    const telemetrySource = parsePerpsMarketSource(searchParams.get('source'));
     const annotationQuery = useQuery({
         queryKey: ['hyperliquid', 'perp-annotation', rawCoin],
         queryFn: ({ signal }) => client.info.perpAnnotation({ coin: rawCoin }, signal),
@@ -217,9 +227,30 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
     );
     usePerpsMutationSubscriber(accountAddress, handleOrderOutcome);
 
+    useEffect(() => {
+        if (telemetryMaxLeverage === undefined) return;
+        capturePerpsEvent(EventId.PERPS_MARKET_OPEN_SUCCESS, {
+            token: telemetryToken,
+            source: telemetrySource,
+        });
+    }, [telemetryMaxLeverage, telemetrySource, telemetryToken]);
+
+    useEffect(() => {
+        if (!accountAddress) return;
+        const eventId =
+            accountTab === 'positions'
+                ? EventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS
+                : accountTab === 'orders'
+                  ? EventId.PERPS_ORDERS_LIST_OPEN_SUCCESS
+                  : EventId.PERPS_TRADING_HISTORY_OPEN_SUCCESS;
+        capturePerpsEvent(eventId, { firefly_wallet_address: accountAddress });
+    }, [accountAddress, accountTab]);
+
     const handleSelectMarket = useCallback(
         (coin: string) => {
-            router.replace(resolvePerpsMarketPath(coin, accountTab, searchParams));
+            const nextSearchParams = new URLSearchParams(searchParams);
+            nextSearchParams.set('source', 'perps detail');
+            router.replace(resolvePerpsMarketPath(coin, accountTab, nextSearchParams));
         },
         [accountTab, router, searchParams],
     );
@@ -231,9 +262,39 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                 return;
             }
             if (!useFireflyWalletStore.getState().isAuthorized) await waitForAuthorization();
-            openFireflyWallet({ path: toPerpsWalletPath(intent) });
+            if (accountAddress) {
+                switch (intent.kind) {
+                    case 'add-margin':
+                    case 'edit-tpsl':
+                    case 'market-close':
+                    case 'limit-close':
+                    case 'cancel-order':
+                    case 'cancel-all':
+                    case 'close-all':
+                        capturePerpsEvent(resolvePerpsActionClickEvent(intent), {
+                            firefly_wallet_address: accountAddress,
+                        });
+                }
+            }
+            openFireflyWallet({
+                path: toPerpsWalletPath(intent, {
+                    openId: crypto.randomUUID(),
+                    accountOpenTracked: intent.kind === 'account',
+                }),
+            });
+            if (intent.kind === 'account') {
+                capturePerpsEvent(EventId.PERPS_ACCOUNT_OPEN_SUCCESS, {});
+            } else if (accountAddress && intent.kind === 'deposit') {
+                capturePerpsEvent(EventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: accountAddress,
+                });
+            } else if (accountAddress && intent.kind === 'withdraw') {
+                capturePerpsEvent(EventId.PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: accountAddress,
+                });
+            }
         },
-        [openFireflyWallet],
+        [accountAddress, openFireflyWallet],
     );
     const handleModifyOrder = useCallback(async (intent: PerpsModifyOrderIntent) => {
         if (!useFireflyProfileStore.getState().currentProfileSession) {
@@ -497,6 +558,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
                             szDecimals={coinInfo?.szDecimals}
                             displayCoin={selectedMarketDisplayName}
                             address={accountAddress}
+                            telemetryToken={telemetryToken}
                         />
                     </div>
                     <div

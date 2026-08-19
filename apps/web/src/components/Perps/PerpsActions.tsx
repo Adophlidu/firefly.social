@@ -28,18 +28,20 @@ import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { createTxReaction } from '#/providers/firefly/endpoint/createTxReaction.js';
 import { captureShareIconClickEvent } from '#/providers/telemetry/captureClickEvent.js';
+import type { PerpsMarketSource } from '#/providers/telemetry/capturePerpsEvent.js';
 import type { PerpsActivity } from '#/providers/types/Firefly.js';
 
 interface PerpsActionsProps {
     activity: PerpsActivity;
+    marketSource?: PerpsMarketSource;
 }
 
-export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ activity }) {
+export const PerpsActions = memo<PerpsActionsProps>(function PerpsActions({ activity, marketSource }) {
     const isLogin = useIsLoginFirefly();
     const router = useRouter();
     const [isReposted, setIsReposted] = useState(false);
 
-    const tradePath = toPerpsMarketPath(activity.coin);
+    const tradePath = toPerpsMarketPath(activity.coin, marketSource);
     const coinName = toPerpsCoinDisplayName(activity.coin); // "BTC-USDC" → "BTC"
     const longShareUrl = useShareUrl(`${SITE_URL}${tradePath}`);
     const { register } = useShortShareUrl(longShareUrl);

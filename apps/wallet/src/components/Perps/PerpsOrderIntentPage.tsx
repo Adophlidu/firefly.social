@@ -55,6 +55,12 @@ import { Drawer, DrawerContent } from '#/components/ui/drawer.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { subscribeToPerpsFavoriteChanges } from '#/helpers/perpsFavoriteSync.js';
 import { publishCurrentPerpsMutation, publishPerpsFavoriteChanged } from '#/helpers/perpsMutation.js';
+import {
+    capturePerpsWalletEvent,
+    capturePerpsWalletEventAndWait,
+    formatPerpsTelemetryToken,
+} from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
@@ -68,6 +74,7 @@ interface Props {
     initialLimitPrice?: string;
     requestId?: string;
     favorite?: boolean;
+    openId?: string;
 }
 
 type MarginMode = 'cross' | 'isolated';
@@ -82,6 +89,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     initialLimitPrice,
     requestId,
     favorite = false,
+    openId,
 }: Props) {
     const client = usePerpsClient();
     const navigate = useNavigate();
@@ -116,6 +124,17 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const [sheet, setSheet] = useState<Sheet>(null);
     const [isFavorite, setIsFavorite] = useState(favorite);
     const handleClose = () => navigate({ to: '/perps', replace: true });
+    const handleOpenDeposit = async () => {
+        try {
+            if (perpsAddress) {
+                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: perpsAddress,
+                });
+            }
+        } finally {
+            await navigate({ to: '/perps/deposit' });
+        }
+    };
     const queryAddress = (perpsAddress ?? '0x0000000000000000000000000000000000000000') as PerpsAddress;
     const account = useQuery({
         ...perpsAccountQueryOptions(client, queryAddress, dex),
@@ -139,6 +158,8 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
     const midPrice = coinInfo?.assetCtx?.midPx ?? markPrice;
     const priceChange = coinInfo?.priceDiffRatio;
     const maxLeverage = coinInfo?.maxLeverage ?? 1;
+    const telemetryMaxLeverage = coinInfo?.maxLeverage;
+    const telemetryToken = formatPerpsTelemetryToken(rawCoin, telemetryMaxLeverage);
     const availableToTrade = activeAssetData?.availableToTrade;
     const available = getPerpsDirectionalAvailableMargin(availableToTrade, direction);
     const availableDisplay = getPerpsAvailableMarginDisplayValue(availableToTrade);
@@ -212,6 +233,19 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         setMarginMode(activeAssetData.leverage.type);
         setLeverage(Math.min(activeAssetData.leverage.value, coinInfo.maxLeverage));
     }, [activeAssetData, coinInfo]);
+
+    useEffect(() => {
+        if (telemetryMaxLeverage === undefined || !perpsAddress) return;
+        capturePerpsWalletEvent(
+            direction === 'buy'
+                ? WalletTelemetryEventId.PERPS_MARKET_BUY_OPEN_SUCCESS
+                : WalletTelemetryEventId.PERPS_MARKET_SELL_OPEN_SUCCESS,
+            {
+                firefly_wallet_address: perpsAddress,
+                token: telemetryToken,
+            },
+        );
+    }, [direction, openId, perpsAddress, telemetryMaxLeverage, telemetryToken]);
 
     useEffect(() => {
         if (orderType !== 'limit' || !midPrice || !coinInfo) return;
@@ -427,6 +461,42 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
         setShowUnitMenu(false);
     };
 
+    const handleOrderTypeChange = () => {
+        const targetOrderType = orderType === 'market' ? 'limit' : 'market';
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_ORDER_TYPE_CHANGE_CLICK, {
+            firefly_wallet_address: perpsAddress,
+            token: telemetryToken,
+            type: direction,
+            order_type: orderType,
+            target_order_type: targetOrderType,
+        });
+        setOrderType(targetOrderType);
+    };
+
+    const handleOrderSubmit = async () => {
+        try {
+            await capturePerpsWalletEventAndWait(
+                direction === 'buy'
+                    ? WalletTelemetryEventId.PERPS_MARKET_BUY_CLICK
+                    : WalletTelemetryEventId.PERPS_MARKET_SELL_CLICK,
+                {
+                    firefly_wallet_address: perpsAddress,
+                    token: telemetryToken,
+                    order_type: orderType,
+                    price: orderType === 'limit' ? orderPrice : undefined,
+                    leverage: `${leverage}x`,
+                    margin_mode: marginMode,
+                    order_size: `${sizeInput || '0'} ${sizeUnit === 'USDC' ? 'USDC' : coinDisplayName}`,
+                    reduce_only: reduceOnly ? 'Y' : 'N',
+                    take_profit_price: hasTpSl ? tpField.priceDisplay || undefined : undefined,
+                    stop_loss_price: hasTpSl ? slField.priceDisplay || undefined : undefined,
+                },
+            );
+        } finally {
+            orderMutation.mutate();
+        }
+    };
+
     const submitDisabled =
         orderMutation.isPending ||
         isGeoblockLoading ||
@@ -487,10 +557,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         {marginMode === 'cross' ? <Trans>Cross</Trans> : <Trans>Isolated</Trans>}
                     </ControlButton>
                     <ControlButton onClick={() => setSheet('leverage')}>{leverage}x</ControlButton>
-                    <ControlButton
-                        icon="switch"
-                        onClick={() => setOrderType((current) => (current === 'market' ? 'limit' : 'market'))}
-                    >
+                    <ControlButton icon="switch" onClick={handleOrderTypeChange}>
                         {orderType === 'market' ? <Trans>Market</Trans> : <Trans>Limit</Trans>}
                     </ControlButton>
                 </div>
@@ -602,7 +669,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                     <button
                         type="button"
                         className="flex items-center gap-1 font-medium"
-                        onClick={() => navigate({ to: '/perps/deposit' })}
+                        onClick={() => void handleOpenDeposit()}
                     >
                         {availableDisplay === undefined ? '--' : formatPerpsUsdValue(availableDisplay)}{' '}
                         <PlusCircle className="size-3 text-highlight" />
@@ -694,7 +761,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
                         'h-12 w-full rounded-full text-base font-bold text-white disabled:opacity-40',
                         direction === 'buy' ? 'bg-success' : 'bg-danger',
                     )}
-                    onClick={() => orderMutation.mutate()}
+                    onClick={() => void handleOrderSubmit()}
                 >
                     {orderMutation.isPending ? (
                         <Trans>Submitting…</Trans>

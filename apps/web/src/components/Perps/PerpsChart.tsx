@@ -3,7 +3,13 @@
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { type ChartApi, createTradeMarkersPrimitive, type OrderLine, type TradeMarker } from '@dimensiondev/kline-core';
-import { KlineChart, type KlineDrawingsToolbarConfig, type KlineToolbarConfig } from '@dimensiondev/kline-core/react';
+import {
+    formatKlineMessage,
+    KlineChart,
+    type KlineDrawingsToolbarConfig,
+    type KlineToolbarConfig,
+    resolveKlineMessages,
+} from '@dimensiondev/kline-core/react';
 import { createHyperliquidDataFeed } from '@dimensiondev/kline-hyperliquid';
 import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
 import {
@@ -17,7 +23,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { useQueries, useQuery } from '@tanstack/react-query';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { getPerpsDexes } from '#/components/Perps/getPerpsDexes.js';
 import { perpsAggregatedFillsQueryKey } from '#/components/Perps/perpsAccountSubscriptions.js';
@@ -25,12 +31,15 @@ import { FIREFLY_DARK_KLINE_THEME, FIREFLY_LIGHT_KLINE_THEME } from '#/component
 import styles from '#/components/Perps/PerpsResponsive.module.css';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 import { useLocale } from '#/hooks/useLocale.js';
+import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 interface Props {
     coin: string;
     szDecimals?: number;
     displayCoin?: string;
     address?: PerpsAddress;
+    telemetryToken: string;
 }
 
 function translateFillDirection(direction: string) {
@@ -89,13 +98,20 @@ const ORDER_LINE_DETAIL_SPACER = '\u00A0\u00A0';
 const PLAYGROUND_TIME_SCALE = { rightOffsetPixels: 72 } as const;
 const PLAYGROUND_PANE_LAYOUT = { separatorVisible: false } as const;
 
-export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCoin = coin, address }: Props) {
+export const PerpsChart = memo(function PerpsChart({
+    coin,
+    szDecimals,
+    displayCoin = coin,
+    address,
+    telemetryToken,
+}: Props) {
     const client = usePerpsClient();
     const markets = usePerpsMarkets();
     const mounted = useMounted();
     const isDarkMode = useIsDarkMode();
     const isMobile = useIsMedium('max');
     const locale = useLocale();
+    const chartMessages = useMemo(() => resolveKlineMessages(locale), [locale]);
     const [chartApi, setChartApi] = useState<ChartApi | null>(null);
     const datafeed = useMemo(() => createHyperliquidDataFeed(client), [client]);
     const theme = isDarkMode ? FIREFLY_DARK_KLINE_THEME : FIREFLY_LIGHT_KLINE_THEME;
@@ -204,6 +220,33 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
         chartApi?.invalidate();
     }, [chartApi, orderLines, tradeMarkers]);
 
+    const handleToolbarClick = useCallback(
+        (event: MouseEvent<HTMLElement>) => {
+            const button = (event.target as Element).closest('button');
+            const label = button?.getAttribute('aria-label');
+            if (!label) return;
+
+            const rangeLabels = ['1D', '1W', '1M', 'ALL'].map((range) =>
+                formatKlineMessage(chartMessages['toolbar.range.showLast'], { label: range }),
+            );
+            const drawingLabels = Object.entries(chartMessages)
+                .filter(([key]) => key.startsWith('drawing.tool.') || key.startsWith('drawing.action.'))
+                .map(([, value]) => value);
+            const type = rangeLabels.includes(label)
+                ? 'range'
+                : label === chartMessages['toolbar.screenshot.tooltip']
+                  ? 'screenshot'
+                  : label === chartMessages['toolbar.fullscreen.enter'] ||
+                      label === chartMessages['toolbar.fullscreen.exit']
+                    ? 'max'
+                    : drawingLabels.includes(label)
+                      ? 'draw'
+                      : undefined;
+            if (type) capturePerpsEvent(EventId.PERPS_CHART_CHANGE, { token: telemetryToken, type });
+        },
+        [chartMessages, telemetryToken],
+    );
+
     return (
         <section
             data-testid="perps-chart"
@@ -212,6 +255,7 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
                 styles.chart,
                 'min-w-0 overflow-hidden border-b border-r border-line bg-primaryBottom text-main',
             )}
+            onClickCapture={handleToolbarClick}
         >
             {mounted ? (
                 <KlineChart
@@ -226,6 +270,21 @@ export const PerpsChart = memo(function PerpsChart({ coin, szDecimals, displayCo
                     drawingsToolbar={isMobile ? false : DrawingsToolbarConfig}
                     persistDrawings
                     apiRef={setChartApi}
+                    onIntervalChange={() =>
+                        capturePerpsEvent(EventId.PERPS_CHART_CHANGE, { token: telemetryToken, type: 'time' })
+                    }
+                    onChartTypeChange={() =>
+                        capturePerpsEvent(EventId.PERPS_CHART_CHANGE, {
+                            token: telemetryToken,
+                            type: 'graph type',
+                        })
+                    }
+                    onPriceScaleModeChange={() =>
+                        capturePerpsEvent(EventId.PERPS_CHART_CHANGE, {
+                            token: telemetryToken,
+                            type: 'y axis type',
+                        })
+                    }
                     loadingFallback={<LoadingIcon size={24} />}
                 />
             ) : (

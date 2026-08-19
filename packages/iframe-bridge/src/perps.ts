@@ -191,15 +191,27 @@ export function decodePerpsFavoriteChanged(value: unknown): PerpsDecodeResult<Pe
     return { ok: true, value: candidate as PerpsFavoriteChanged };
 }
 
-export function toPerpsWalletPath(intent: PerpsIntent): string {
-    const encoded = encodePerpsIntent(intent);
+interface PerpsWalletPathOptions {
+    openId?: string;
+    accountOpenTracked?: boolean;
+}
+
+export function toPerpsWalletPath(intent: PerpsIntent, options: PerpsWalletPathOptions = {}): string {
+    const { accountOpenTracked, openId } = options;
+    const params = new URLSearchParams(encodePerpsIntent(intent));
+    if (openId) params.set('openId', openId);
+    const encoded = params.toString();
+    const openParams = new URLSearchParams();
+    if (openId) openParams.set('openId', openId);
+    if (accountOpenTracked) openParams.set('accountOpenTracked', 'true');
+    const openQuery = openParams.size ? `?${openParams.toString()}` : '';
     switch (intent.kind) {
         case 'account':
-            return '/perps';
+            return `/perps${openQuery}`;
         case 'deposit':
-            return '/perps/deposit';
+            return `/perps/deposit${openQuery}`;
         case 'withdraw':
-            return '/perps/withdraw';
+            return `/perps/withdraw${openQuery}`;
         default:
             return `/perps?${encoded}`;
     }

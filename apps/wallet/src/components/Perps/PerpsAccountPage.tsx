@@ -27,7 +27,7 @@ import type { ClearinghouseStateResponse, FrontendOpenOrdersResponse } from '@nk
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import BigNumber from 'bignumber.js';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
 import BackIcon from '#/assets/perps-profile/back.svg';
 import BatchActionIcon from '#/assets/perps-profile/batch-action.svg';
@@ -57,6 +57,13 @@ import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { selectPerpsPositionTpslOrders } from '#/components/Perps/selectPerpsPositionTpslOrders.js';
 import { usePerpsAccountSubscriptions } from '#/components/Perps/usePerpsAccountSubscriptions.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
+import {
+    capturePerpsActionClickAndWait,
+    capturePerpsWalletEvent,
+    capturePerpsWalletEventAndWait,
+    isPerpsActionIntent,
+} from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { useCachedEvmAddress } from '#/hooks/useCachedWalletAddresses.js';
 import { cn } from '#/lib/utils.js';
 
@@ -131,12 +138,17 @@ function PerpsIntentButton({
     className?: string;
 }) {
     const navigate = useNavigate();
+    const address = useCachedEvmAddress();
+    const handleClick = async () => {
+        try {
+            if (address && isPerpsActionIntent(intent)) await capturePerpsActionClickAndWait(intent, address);
+        } finally {
+            await navigate({ to: `/perps/?${encodePerpsIntent(intent)}` });
+        }
+    };
+
     return (
-        <button
-            type="button"
-            className={className}
-            onClick={() => navigate({ to: `/perps/?${encodePerpsIntent(intent)}` })}
-        >
+        <button type="button" className={className} onClick={() => void handleClick()}>
             {children}
         </button>
     );
@@ -442,7 +454,15 @@ const OpenOrderCard = memo(function OpenOrderCard({ order, szDecimals }: { order
     );
 });
 
-export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { intent?: ActionIntent }) {
+export const PerpsAccountPage = memo(function PerpsAccountPage({
+    intent,
+    openId,
+    accountOpenTracked,
+}: {
+    intent?: ActionIntent;
+    openId?: string;
+    accountOpenTracked?: boolean;
+}) {
     const navigate = useNavigate();
     const address = useCachedEvmAddress();
     const client = usePerpsClient();
@@ -489,6 +509,28 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
         staleTime: Number.POSITIVE_INFINITY,
     });
     const [tab, setTab] = useState<PerpsAccountTab>(() => getPerpsAccountTab(intent));
+    const handleOpenWithdraw = useCallback(async () => {
+        try {
+            if (address) {
+                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_WITHDRAW_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: address,
+                });
+            }
+        } finally {
+            await navigate({ to: '/perps/withdraw' });
+        }
+    }, [address, navigate]);
+    const handleOpenDeposit = useCallback(async () => {
+        try {
+            if (address) {
+                await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_ADD_FUNDS_OPEN_SUCCESS, {
+                    firefly_wallet_address: address,
+                });
+            }
+        } finally {
+            await navigate({ to: '/perps/deposit' });
+        }
+    }, [address, navigate]);
     const accountQueries = useQueries({
         queries: dexes.map((dex) => ({
             ...perpsAccountQueryOptions(client, queryAddress, dex),
@@ -560,6 +602,21 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
     const hasBatchAction = tab === 'positions' ? Boolean(visiblePositions.length) : openOrders.length > 0;
 
     useEffect(() => {
+        if (intent || accountOpenTracked) return;
+        capturePerpsWalletEvent(WalletTelemetryEventId.PERPS_ACCOUNT_OPEN_SUCCESS, {});
+    }, [accountOpenTracked, intent, openId]);
+
+    useEffect(() => {
+        if (!address || intent) return;
+        capturePerpsWalletEvent(
+            tab === 'positions'
+                ? WalletTelemetryEventId.PERPS_POSITIONS_LIST_OPEN_SUCCESS
+                : WalletTelemetryEventId.PERPS_ORDERS_LIST_OPEN_SUCCESS,
+            { firefly_wallet_address: address },
+        );
+    }, [address, intent, openId, tab]);
+
+    useEffect(() => {
         if (intent) setTab(getPerpsAccountTab(intent));
     }, [intent]);
 
@@ -629,14 +686,14 @@ export const PerpsAccountPage = memo(function PerpsAccountPage({ intent }: { int
                         <button
                             type="button"
                             className="flex h-10 items-center justify-center gap-1.5 rounded-[20px] bg-lightBg text-sm font-medium"
-                            onClick={() => navigate({ to: '/perps/withdraw' })}
+                            onClick={() => void handleOpenWithdraw()}
                         >
                             <WithdrawIcon className="size-5" /> <Trans>Withdraw</Trans>
                         </button>
                         <button
                             type="button"
                             className="flex h-10 items-center justify-center gap-1.5 rounded-[20px] bg-lightBg text-sm font-medium"
-                            onClick={() => navigate({ to: '/perps/deposit' })}
+                            onClick={() => void handleOpenDeposit()}
                         >
                             <DepositIcon className="size-5" /> <Trans>Add Funds</Trans>
                         </button>

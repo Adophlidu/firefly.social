@@ -19,10 +19,12 @@ import { ChainIcon } from '#/components/ChainIcon.js';
 import { NavigationBar } from '#/components/NavigationBar.js';
 import { Button } from '#/components/ui/button.js';
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '#/components/ui/drawer.js';
-import { ARBITRUM_CHAIN_ID } from '#/constants/hyperliquid.js';
+import { ARBITRUM_CHAIN_ID, arbUsdcTokenFallback, HYPERLIQUID_CHAIN_ID } from '#/constants/hyperliquid.js';
 import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { invalidatePerpsQueries } from '#/helpers/invalidatePerpsQueries.js';
 import { publishPerpsMutation } from '#/helpers/perpsMutation.js';
+import { capturePerpsWalletEventAndWait } from '#/helpers/perpsTelemetry.js';
+import { WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { withSkipPinCodeCheck } from '#/helpers/withSkipPinCodeCheck.js';
 import { useEmbeddedEvmWalletContext } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsPerpsBlocked } from '#/hooks/useGeoblock.js';
@@ -124,6 +126,26 @@ function PerpsWithdrawPage() {
         if (!available.isFinite() || available.isNegative()) return;
         setAmount(available.multipliedBy(percentage).dividedBy(100).decimalPlaces(6, BigNumber.ROUND_DOWN).toFixed());
     };
+    const handleSubmit = async () => {
+        if (isLoading || validation || mutation.isPending || isBlocked || !address) return;
+
+        try {
+            await capturePerpsWalletEventAndWait(WalletTelemetryEventId.PERPS_WITHDRAW_FUNDS_CLICK, {
+                chain_id: String(HYPERLIQUID_CHAIN_ID),
+                target_chain_id: String(ARBITRUM_CHAIN_ID),
+                firefly_wallet_address: address,
+                firefly_wallet_type: 'evm',
+                token_type: 'erc20_token',
+                token_address: arbUsdcTokenFallback.address,
+                token_symbol: arbUsdcTokenFallback.symbol,
+                token_name: arbUsdcTokenFallback.name,
+                token_amount: Number(amount),
+                amount_usd: Number(amount),
+            });
+        } finally {
+            mutation.mutate();
+        }
+    };
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-hidden bg-white px-4 text-lightTextMain dark:bg-neutral-950 dark:text-neutral-50">
@@ -135,7 +157,7 @@ function PerpsWithdrawPage() {
                 className="flex min-h-0 w-full flex-1 flex-col justify-between"
                 onSubmit={(event) => {
                     event.preventDefault();
-                    if (!isLoading && !validation && !mutation.isPending && !isBlocked) mutation.mutate();
+                    void handleSubmit();
                 }}
             >
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
