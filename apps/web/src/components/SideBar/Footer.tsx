@@ -36,7 +36,7 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
         >
             {collapsed ? <span aria-hidden className="mb-3 block w-8 border-t border-line" /> : null}
             {isLoginFirefly || isLogin ? (
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col items-start gap-6">
                     <WalletConnectButton iconOnly={collapsed} />
                     <AccountConnectButton
                         iconOnly={collapsed}
