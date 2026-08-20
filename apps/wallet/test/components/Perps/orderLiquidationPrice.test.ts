@@ -3,6 +3,19 @@ import { describe, expect, it } from 'vitest';
 import { calculateOrderLiquidationPrice, resolveEstimatedFillPrice } from '#/components/Perps/orderLiquidationPrice.js';
 
 describe('calculateOrderLiquidationPrice', () => {
+    it('uses the shared isolated-margin calculation for an isolated order', () => {
+        const result = calculateOrderLiquidationPrice({
+            isLong: true,
+            isIsolated: true,
+            entryPrice: '100',
+            size: '1',
+            leverage: 5,
+            maxLeverage: 10,
+        });
+
+        expect(result?.toFixed(6)).toBe('84.210526');
+    });
+
     it('uses full account equity instead of available-to-trade for cross margin', () => {
         const result = calculateOrderLiquidationPrice({
             isLong: true,

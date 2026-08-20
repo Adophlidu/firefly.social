@@ -5,6 +5,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { Trans } from '@lingui/react/macro';
+import type { MarginTableResponse } from '@nktkas/hyperliquid';
 import BigNumber from 'bignumber.js';
 
 import {
@@ -13,6 +14,7 @@ import {
     MIN_ISOLATED_MARGIN_ADJUST_USD,
 } from '#/components/Perps/adjustMarginInput.js';
 import { formatPerpsPriceUsd } from '#/components/Perps/formatPerpsPresentation.js';
+import { calculateIsolatedLiquidationPrice } from '#/components/Perps/isolatedLiquidationPrice.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerTitle } from '#/components/ui/drawer.js';
@@ -24,10 +26,12 @@ interface Props {
     amount: string;
     mode: AdjustMarginMode;
     markPrice?: string;
-    liquidationPrice: string | null;
     currentMargin: string;
+    positionSize: string;
     positionValue: string;
     leverage: number;
+    maxLeverage: number;
+    marginTiers?: MarginTableResponse['marginTiers'];
     withdrawable?: string;
     canRemove: boolean;
     pending: boolean;
@@ -43,10 +47,12 @@ export function PerpsAdjustMarginDrawer({
     amount,
     mode,
     markPrice,
-    liquidationPrice,
     currentMargin,
+    positionSize,
     positionValue,
     leverage,
+    maxLeverage,
+    marginTiers,
     withdrawable,
     canRemove,
     pending,
@@ -65,6 +71,17 @@ export function PerpsAdjustMarginDrawer({
         leverage,
         canRemove,
     });
+    const estimatedLiquidationPrice =
+        state.newTotal && markPrice
+            ? calculateIsolatedLiquidationPrice({
+                  isLong: new BigNumber(positionSize).gt(0),
+                  referencePrice: markPrice,
+                  size: positionSize,
+                  margin: state.newTotal,
+                  maxLeverage,
+                  marginTiers,
+              })
+            : null;
     const availableLabel = mode === 'add' ? <Trans>Available to add</Trans> : <Trans>Available to remove</Trans>;
     const errorLabel =
         state.error === 'below-minimum' ? (
@@ -167,8 +184,12 @@ export function PerpsAdjustMarginDrawer({
                         <MarginValueRow label={<Trans>Current Margin</Trans>} value={formatPerpsUsd(currentMargin)} />
                         <MarginValueRow label={availableLabel} value={formatPerpsUsd(state.available)} />
                         <MarginValueRow
-                            label={<Trans>Liquidation Price</Trans>}
-                            value={liquidationPrice ? `$${formatPerpsPrice(liquidationPrice, szDecimals)}` : '--'}
+                            label={<Trans>Est. Liquidation</Trans>}
+                            value={
+                                estimatedLiquidationPrice
+                                    ? `$${formatPerpsPrice(estimatedLiquidationPrice, szDecimals)}`
+                                    : '--'
+                            }
                         />
                     </div>
                     <div className="my-1 border-t border-secondaryLine" />

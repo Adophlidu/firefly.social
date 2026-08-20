@@ -383,10 +383,12 @@ export function PerpsActionSheet({
                 amount={amount}
                 mode={marginAdjustMode}
                 markPrice={markPrice}
-                liquidationPrice={targetPosition.liquidationPx}
                 currentMargin={targetPosition.marginUsed}
+                positionSize={targetPosition.szi}
                 positionValue={targetPosition.positionValue}
                 leverage={targetPosition.leverage.value}
+                maxLeverage={targetPosition.maxLeverage}
+                marginTiers={coinInfo.marginTable?.marginTiers}
                 withdrawable={withdrawable}
                 canRemove={coinInfo.marginMode !== 'strictIsolated'}
                 pending={mutation.isPending}

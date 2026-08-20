@@ -209,6 +209,7 @@ export const PerpsOrderIntentPage = memo(function PerpsOrderIntentPage({
             leverage,
             maxLeverage,
             crossAccountValue: computedAccount.accountValue,
+            marginTiers: coinInfo?.marginTable?.marginTiers,
         });
         return value && coinInfo ? formatPerpsPrice(value, coinInfo.szDecimals) : null;
     }, [

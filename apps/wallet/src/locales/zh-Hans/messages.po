@@ -1159,9 +1159,6 @@ msgstr "加载中…"
 msgid "Confirming..."
 msgstr "确认中..."
 
-msgid "Liquidation Price"
-msgstr "强平价格"
-
 msgid "Limit price"
 msgstr "限价"
 

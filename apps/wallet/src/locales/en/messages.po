@@ -1159,9 +1159,6 @@ msgstr "Loading…"
 msgid "Confirming..."
 msgstr "Confirming..."
 
-msgid "Liquidation Price"
-msgstr "Liquidation Price"
-
 msgid "Limit price"
 msgstr "Limit price"
 

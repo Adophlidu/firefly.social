@@ -1,5 +1,8 @@
 import { calculateLiquidationPrice } from '@dimensiondev/perps-core';
+import type { MarginTableResponse } from '@nktkas/hyperliquid';
 import BigNumber from 'bignumber.js';
+
+import { calculateIsolatedLiquidationPrice } from '#/components/Perps/isolatedLiquidationPrice.js';
 
 interface Options {
     isLong: boolean;
@@ -9,6 +12,7 @@ interface Options {
     leverage: number;
     maxLeverage: number;
     crossAccountValue?: string;
+    marginTiers?: MarginTableResponse['marginTiers'];
 }
 
 export function resolveEstimatedFillPrice({
@@ -28,7 +32,19 @@ export function resolveEstimatedFillPrice({
 }
 
 export function calculateOrderLiquidationPrice(options: Options): BigNumber | null {
-    const { isLong, isIsolated, entryPrice, size, leverage, maxLeverage, crossAccountValue } = options;
+    const { isLong, isIsolated, entryPrice, size, leverage, maxLeverage, crossAccountValue, marginTiers } = options;
+    if (isIsolated) {
+        const margin = new BigNumber(entryPrice).multipliedBy(size).abs().dividedBy(leverage);
+        return calculateIsolatedLiquidationPrice({
+            isLong,
+            referencePrice: entryPrice,
+            size,
+            margin: margin.toFixed(),
+            maxLeverage,
+            marginTiers,
+        });
+    }
+
     if (!isIsolated) {
         const accountValue = new BigNumber(crossAccountValue ?? '');
         if (!accountValue.isFinite() || accountValue.lte(0)) return null;

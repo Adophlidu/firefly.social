@@ -1159,9 +1159,6 @@ msgstr "불러오는 중…"
 msgid "Confirming..."
 msgstr "확인 중..."
 
-msgid "Liquidation Price"
-msgstr "청산가"
-
 msgid "Limit price"
 msgstr "지정가"
 
