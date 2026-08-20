@@ -50,8 +50,8 @@
         "production": "https://firefly-social-wallet.firefly.social/wallet-iframe/perp-kline-chart"
     },
     "/chat-iframe": {
-        "staging": "https://firefly-social-chat-staging.firefly.social/chat-iframe",
-        "canary": "https://firefly-social-chat-canary.firefly.social/chat-iframe",
-        "production": "https://firefly-social-chat.firefly.social/chat-iframe"
+        "staging": "https://firefly-social-chat.vercel.app/chat-iframe",
+        "canary": "https://firefly-social-chat.vercel.app/chat-iframe",
+        "production": "https://chat.firefly.social/chat-iframe"
     }
 }
