@@ -219,6 +219,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     };
 
     const handleNewSession = () => {
+        // Already a blank new chat — remounting just flashes the empty page.
+        if (sessionId === null && !effectiveSessionId) return;
         requestHostNewChat();
         // Session id was mirrored with replaceState, so Next still considers
         // this the `/` route — push('/') is a no-op and would keep the live

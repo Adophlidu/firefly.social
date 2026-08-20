@@ -142,10 +142,16 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                     router.push(`/chat/${id}`);
                 }}
                 onNewChat={() => {
-                    lastSyncedSessionId.current = undefined;
                     pendingComposerFocus.current = true;
-                    setBlankChatNonce((n) => n + 1);
+                    // Already sitting on a blank /chat — remounting the iframe
+                    // looks like a full page refresh and wipes in-progress input.
+                    if (!sessionId && !lastSyncedSessionId.current) return;
+                    lastSyncedSessionId.current = undefined;
+                    // replaceState'd /chat/:id keeps Next on `/chat`, so push is
+                    // a no-op; bump the iframe key to actually start over.
+                    if (!sessionId) setBlankChatNonce((n) => n + 1);
                     invalidateChatSessions();
+                    replaceChatUrl('/chat');
                     router.push('/chat');
                 }}
             />
