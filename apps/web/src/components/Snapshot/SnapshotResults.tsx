@@ -2,12 +2,12 @@
 
 import { SnapshotState } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Trans } from '@lingui/react/macro';
 import { memo, Suspense } from 'react';
 
 import { SnapshotVotesList } from '#/components/Snapshot/SnapshotVotesList.js';
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { formatPercentage } from '#/helpers/formatPercentage.js';
 
 interface SnapshotResultsProps {

@@ -7,6 +7,7 @@ import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton, type ClickableButtonProps } from '@dimensiondev/ui/ClickableButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -16,7 +17,6 @@ import { type CSSProperties, memo, type MouseEvent, type ReactNode, type SVGProp
 import { Link } from '#/components/Link.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
 import { SportTeamAvatar } from '#/components/Prediction/Sport/SportTeamAvatar.js';
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { useRouter } from '#/esm/navigation.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';

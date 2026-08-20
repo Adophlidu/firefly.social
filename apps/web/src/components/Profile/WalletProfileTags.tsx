@@ -7,6 +7,7 @@ import SnsIcon from '@dimensiondev/assets/sns.svg';
 import SolanaIcon from '@dimensiondev/assets/solana.svg';
 import { NetworkType, RelatedWalletSource } from '@dimensiondev/enums';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
+import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -17,7 +18,6 @@ import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import { memo, useMemo } from 'react';
 
-import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 import { fireflyWalletProvider } from '#/providers/firefly/Wallet.js';
 import type { VerifiedSource, WalletProfile } from '#/providers/types/Firefly.js';

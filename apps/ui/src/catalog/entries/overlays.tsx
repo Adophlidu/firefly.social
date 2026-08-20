@@ -1,14 +1,17 @@
 import '@dimensiondev/ui/Tooltip.css';
 
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { InteractiveTippyDemo } from '#/components/catalog/InteractiveTippyDemo.js';
 import { ModalDemo } from '#/components/catalog/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
 import { PopoverDemo } from '#/components/catalog/PopoverDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
+import { TextOverflowTooltipDemo } from '#/components/catalog/TextOverflowTooltipDemo.js';
 import { TooltipDemo } from '#/components/catalog/TooltipDemo.js';
 
 export const overlaysCategory: CatalogCategory = {
@@ -57,6 +60,31 @@ export const overlaysCategory: CatalogCategory = {
             ],
         },
         {
+            slug: 'modal-body',
+            title: 'Modal Body',
+            description:
+                'Live @dimensiondev/ui/ModalBody — padded content container (p-6 pt-0) used as the body under ModalTitle.',
+            examples: [
+                {
+                    render: (
+                        <div className="w-[355px] overflow-hidden rounded-xl border border-line bg-lightBottom dark:bg-darkBottom">
+                            <div className="px-6 py-4 text-lg font-bold">Confirm action</div>
+                            <ModalBody>
+                                <p className="text-sm text-second">
+                                    Are you sure you want to continue? This cannot be undone.
+                                </p>
+                            </ModalBody>
+                        </div>
+                    ),
+                    usage: `import { ModalBody } from '@dimensiondev/ui/ModalBody';
+
+<ModalBody>
+  <p>Modal content goes here.</p>
+</ModalBody>`,
+                },
+            ],
+        },
+        {
             slug: 'popover',
             title: 'Popover',
             description:
@@ -96,6 +124,42 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
     Hover me
   </span>
 </Tooltip>`,
+                },
+            ],
+        },
+        {
+            slug: 'interactive-tippy',
+            title: 'Interactive Tippy',
+            description:
+                'Live @dimensiondev/ui/InteractiveTippy — hover the trigger to open an interactive card (a 1000ms delay in production; this demo uses delay={0}). The panel stays open so you can click inside.',
+            examples: [
+                {
+                    render: (
+                        <div className="relative inline-block pt-8">
+                            <InteractiveTippyDemo />
+                        </div>
+                    ),
+                    usage: `import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
+
+<InteractiveTippy content={<ProfileCard />}>
+  <span>Hover me</span>
+</InteractiveTippy>`,
+                },
+            ],
+        },
+        {
+            slug: 'text-overflow-tooltip',
+            title: 'Text Overflow Tooltip',
+            description:
+                'Live @dimensiondev/ui/TextOverflowTooltip — tooltip only appears when the child text is truncated. Hover the overflowing line; the short line stays silent.',
+            examples: [
+                {
+                    render: <TextOverflowTooltipDemo />,
+                    usage: `import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
+
+<TextOverflowTooltip content={fullLabel}>
+  <p className="truncate">{fullLabel}</p>
+</TextOverflowTooltip>`,
                 },
             ],
         },

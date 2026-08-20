@@ -20,6 +20,7 @@ import {
     resolvePerpsMarketIconBackground,
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
+import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { PerpsFavoriteButton } from '@dimensiondev/ui/PerpsFavoriteButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
@@ -39,7 +40,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import { Fragment, memo, useCallback, useEffect, useMemo, useState } from 'react';
 
-import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import {
     filterAndOrderPerpsMarkets,
     type PerpsMarketCategory,

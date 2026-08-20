@@ -2,11 +2,11 @@
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { abbreviateOutcomeLabel, formatLine, isSportWinnerMarket } from '#/helpers/prediction/sportScoreUtils.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';

@@ -1,10 +1,10 @@
 'use client';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { useTippyContext } from '@dimensiondev/ui/TippyContext';
 import { memo, useMemo, useState } from 'react';
 
-import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { Link } from '#/components/Link.js';
 import type { MarkupLinkProps } from '#/components/Markup/MarkupLink/type.js';
 import { dynamic } from '#/esm/dynamic.js';

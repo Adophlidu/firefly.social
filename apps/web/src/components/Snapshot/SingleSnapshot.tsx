@@ -2,6 +2,7 @@ import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { memo, useRef } from 'react';
 
 import { LikeButton } from '#/components/Actions/LikeButton.js';
@@ -10,7 +11,6 @@ import { SingleSnapshotHeader } from '#/components/Snapshot/SingleSnapshotHeader
 import { SnapshotActions } from '#/components/Snapshot/SnapshotActions.js';
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { SnapshotFallbackContent } from '#/components/Snapshot/SnapshotFallbackContent.js';
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';
 import type { SnapshotActivity, SnapshotProposal } from '#/providers/snapshot/type.js';
 

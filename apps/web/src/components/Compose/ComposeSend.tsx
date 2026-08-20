@@ -7,6 +7,7 @@ import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
@@ -16,7 +17,6 @@ import { compact, values } from 'lodash-es';
 import { type HTMLProps, useMemo, useState } from 'react';
 
 import { AddThread } from '#/components/Compose/ComposeActions/AddThread.js';
-import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { closeComposeModal } from '#/controllers/openComposeModal.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';

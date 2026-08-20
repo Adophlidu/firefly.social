@@ -2,14 +2,17 @@
 
 import { useDetectOverflow } from '@dimensiondev/hooks/useDetectOverflow';
 import { classNames } from '@dimensiondev/utils/classNames';
-import type { TippyProps } from '@tippyjs/react';
-import { cloneElement, memo, type ReactElement, type ReactNode } from 'react';
+import TippyComponent, { type TippyProps } from '@tippyjs/react';
+import { cloneElement, type ForwardRefExoticComponent, memo, type ReactElement, type ReactNode } from 'react';
 
-import { Tippy } from '#/esm/Tippy.js';
+// TippyComponent's inferred type differs depending on the consuming app's moduleResolution
+// setting (bundler vs node here) -- cast to the concrete component type explicitly rather
+// than deriving it from a `.default` property that only exists under some resolutions.
+const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
 
 type ChildrenRenderProps = (ref: (node: HTMLDivElement | null) => void) => ReactElement;
 
-interface TextOverflowTooltipProps extends Omit<TippyProps, 'ref' | 'title' | 'children'> {
+export interface TextOverflowTooltipProps extends Omit<TippyProps, 'ref' | 'title' | 'children'> {
     withDelay?: boolean;
     content?: ReactNode;
 

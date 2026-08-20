@@ -1,6 +1,7 @@
 'use client';
 
 import { BetsPriceTimeRange, type PredictionPlatform } from '@dimensiondev/enums';
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
@@ -12,7 +13,6 @@ import { TimeRangeSettings } from '#/components/Prediction/PredictionMarketsPric
 import { SportBuyButtons } from '#/components/Prediction/Sport/SportBuyButtons.js';
 import { SportMarketResultLabel } from '#/components/Prediction/Sport/SportMarketResultLabel.js';
 import type { SportChartConfig } from '#/components/Prediction/Sport/SportPriceLineChart.js';
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { dynamic } from '#/esm/dynamic.js';
 import {
     formatLine,

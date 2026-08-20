@@ -1,7 +1,7 @@
+import { InteractiveTippy } from '@dimensiondev/ui/InteractiveTippy';
 import { first, groupBy } from 'lodash-es';
 import type { ReactElement } from 'react';
 
-import { InteractiveTippy } from '#/components/InteractiveTippy.js';
 import { RiskCard } from '#/components/TokenProfile/RiskCard.js';
 import type { AddressSecurity, SecurityMessageLevel, TokenContractSecurity } from '#/providers/types/Security.js';
 

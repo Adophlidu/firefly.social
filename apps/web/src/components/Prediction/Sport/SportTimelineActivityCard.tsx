@@ -5,6 +5,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { parseJson } from '@dimensiondev/utils/parseJson';
@@ -14,7 +15,6 @@ import dayjs from 'dayjs';
 import { memo, type ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import { formatPriceCents } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import {

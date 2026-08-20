@@ -1,10 +1,10 @@
 'use client';
 
+import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
 import { getResolvedSportOutcome } from '#/helpers/prediction/sportScoreUtils.js';
 import type { BetsMarketDataForUI, PenaltyShootout, SportScore, SportTeam } from '#/types/prediction.js';
