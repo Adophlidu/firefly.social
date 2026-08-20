@@ -481,7 +481,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24">
                         <div className="mb-2 flex items-center gap-2 text-main">
                             <SparklesIcon width={32} height={32} strokeWidth={1} />
-                            <span className="text-2xl font-medium">Web3, answered.</span>
+                            <span className="text-2xl">Web3, answered.</span>
                         </div>
                         {composer}
                     </div>
