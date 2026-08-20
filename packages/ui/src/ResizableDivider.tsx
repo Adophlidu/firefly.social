@@ -3,16 +3,12 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 
-interface ResizableDividerProps {
+export interface ResizableDividerProps {
     /** Fires with the pointer's horizontal movement (px) since the last event. */
     onResize: (delta: number) => void;
 }
 
-/**
- * Vertical drag handle between the chat iframe and the media viewer panel.
- * Ported from firefly-chatbot's ResizableDivider, narrowed to the
- * horizontal-only split this layout uses.
- */
+/** Vertical drag handle for a horizontal split pane. */
 export const ResizableDivider = memo(function ResizableDivider({ onResize }: ResizableDividerProps) {
     const [isDragging, setIsDragging] = useState(false);
     const startPosRef = useRef(0);
@@ -51,7 +47,7 @@ export const ResizableDivider = memo(function ResizableDivider({ onResize }: Res
 
     return (
         <div
-            className={classNames('w-1 shrink-0 cursor-col-resize select-none border-x border-line bg-lightBg')}
+            className={classNames('border-line bg-lightBg w-1 shrink-0 cursor-col-resize border-x select-none')}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}

@@ -2,12 +2,12 @@
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { IconButton } from '@dimensiondev/ui/IconButton';
+import { ResizableDivider } from '@dimensiondev/ui/ResizableDivider';
 import { Dialog, Transition } from '@headlessui/react';
 import { ArrowPathIcon, ArrowTopRightOnSquareIcon, LinkIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, memo, useCallback } from 'react';
 
-import { ResizableDivider } from '#/components/ResizableDivider.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
