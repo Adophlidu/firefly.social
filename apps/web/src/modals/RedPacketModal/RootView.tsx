@@ -1,10 +1,11 @@
 import HistoryIcon from '@dimensiondev/assets/history.svg';
 import QuestionIcon from '@dimensiondev/assets/question.svg';
+import { BackButton } from '@dimensiondev/ui/BackButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useLocation, useRouter, useRouterState } from '@tanstack/react-router';
 
-import { BackButton, CloseButton } from '#/components/IconButton.js';
 import { closeRedPacketModal } from '#/controllers/openRedPacketModal.js';
 import { RedPacketProvider } from '#/modals/RedPacketModal/RedPacketContext.js';
 

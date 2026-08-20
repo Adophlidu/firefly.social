@@ -4,6 +4,7 @@ import FireflyIcon from '@dimensiondev/assets/firefly.svg';
 import MagnifierIcon from '@dimensiondev/assets/magnifier.svg';
 import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
+import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
@@ -11,7 +12,6 @@ import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { HomeTabs } from '#/components/HomeTab/index.js';
-import { BackButton } from '#/components/IconButton.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';

@@ -1,11 +1,11 @@
 'use client';
 
 import YesIcon from '@dimensiondev/assets/green-yes.svg';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 
 import { ComposeContent } from '#/components/Compose/ComposeContent.js';
-import { CloseButton } from '#/components/IconButton.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';

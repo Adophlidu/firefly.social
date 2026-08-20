@@ -5,6 +5,7 @@ import LockIcon from '@dimensiondev/assets/lock.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
@@ -12,7 +13,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useRef, useState } from 'react';
 
-import { ClearButton } from '#/components/IconButton.js';
 import { SendPasscodeButton } from '#/components/Login/SendPasscodeButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
 import { EMAIL_REGEX } from '#/constants/regexp.js';

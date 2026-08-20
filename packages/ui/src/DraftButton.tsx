@@ -1,0 +1,28 @@
+'use client';
+
+import DraftIconIcon from '@dimensiondev/assets/draft.svg';
+import { IconButton, type IconButtonProps } from '@dimensiondev/ui/IconButton';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { type HTMLProps, memo } from 'react';
+
+export interface DraftButtonProps extends Omit<IconButtonProps, 'children'> {
+    IconProps?: HTMLProps<SVGElement>;
+}
+
+export const DraftButton = memo(function DraftButton({ size = 24, tooltip, IconProps, ...rest }: DraftButtonProps) {
+    const { t } = useLingui();
+
+    return (
+        <IconButton size={size} tooltip={tooltip ?? <Trans>Draft</Trans>} aria-label={t`Draft`} {...rest}>
+            <DraftIconIcon
+                {...IconProps}
+                className={classNames('text-main', IconProps?.className, {
+                    'cursor-pointer': !rest.disabled,
+                })}
+                width={size}
+                height={size}
+            />
+        </IconButton>
+    );
+});

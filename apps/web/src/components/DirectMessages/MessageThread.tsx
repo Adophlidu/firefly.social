@@ -2,6 +2,7 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { Source } from '@dimensiondev/enums';
+import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -29,7 +30,6 @@ import {
 } from '#/components/DirectMessages/messageScroll.js';
 import { toDirectMessageItem } from '#/components/DirectMessages/toDirectMessageItem.js';
 import type { DirectMessageConversation, DirectMessageItem } from '#/components/DirectMessages/types.js';
-import { BackButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import {

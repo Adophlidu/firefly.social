@@ -10,9 +10,11 @@ import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
 import { FlagIcon, LinkIcon, SpeakerXMarkIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ClickableAreaDemo } from '#/components/catalog/ClickableAreaDemo.js';
 import { ComposerToolButtonDemo } from '#/components/catalog/ComposerToolButtonDemo.js';
 import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
 import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
+import { IconButtonPresetsDemo } from '#/components/catalog/IconButtonPresetsDemo.js';
 import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -88,6 +90,46 @@ export const buttonsCategory: CatalogCategory = {
             ],
         },
         {
+            slug: 'icon-button-presets',
+            title: 'Icon Button Presets',
+            description:
+                'Live CloseButton, BackButton, ClearButton, DraftButton, and UndoButton — IconButton presets with built-in icons and <Trans> tooltips.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="close">
+                                <IconButtonPresetsDemo variant="close" />
+                            </Swatch>
+                            <Swatch label="back">
+                                <IconButtonPresetsDemo variant="back" />
+                            </Swatch>
+                            <Swatch label="clear">
+                                <IconButtonPresetsDemo variant="clear" />
+                            </Swatch>
+                            <Swatch label="draft">
+                                <IconButtonPresetsDemo variant="draft" />
+                            </Swatch>
+                            <Swatch label="undo">
+                                <IconButtonPresetsDemo variant="undo" />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { CloseButton } from '@dimensiondev/ui/CloseButton';
+import { BackButton } from '@dimensiondev/ui/BackButton';
+import { ClearButton } from '@dimensiondev/ui/ClearButton';
+import { DraftButton } from '@dimensiondev/ui/DraftButton';
+import { UndoButton } from '@dimensiondev/ui/UndoButton';
+
+<CloseButton onClick={onClose} />
+<BackButton onClick={onBack} />
+<ClearButton onClick={onClear} />
+<DraftButton onClick={onDraft} />
+<UndoButton onClick={onUndo} />`,
+                },
+            ],
+        },
+        {
             slug: 'clickable-button',
             title: 'Clickable Button',
             description:
@@ -130,6 +172,26 @@ export const buttonsCategory: CatalogCategory = {
 <ClickableButton disabled className="rounded-lg border border-line px-4 py-2 text-sm font-medium">
   Action
 </ClickableButton>`,
+                },
+            ],
+        },
+        {
+            slug: 'clickable-area',
+            title: 'Clickable Area',
+            description:
+                'Live @dimensiondev/ui/ClickableArea — a clickable wrapper that calls preventDefault and stopPropagation so nested clicks do not fire the parent.',
+            examples: [
+                {
+                    render: (
+                        <Swatch label="nested (inner does not fire parent)" className="w-full max-w-sm">
+                            <ClickableAreaDemo />
+                        </Swatch>
+                    ),
+                    usage: `import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
+
+<div onClick={onParentClick}>
+  <ClickableArea onClick={onInnerClick}>Inner</ClickableArea>
+</div>`,
                 },
             ],
         },

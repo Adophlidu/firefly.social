@@ -4,6 +4,7 @@ import { SORTED_THIRD_PARTY_SOURCES } from '@dimensiondev/constants/computed';
 import type { ThirdPartySource } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -11,7 +12,6 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import { ProfileInList } from '#/components/Login/ProfileInList.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';

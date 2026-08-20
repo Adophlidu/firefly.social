@@ -6,6 +6,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { AttachmentType, type Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { t } from '@lingui/core/macro';
@@ -14,7 +15,6 @@ import type { Swiper as SwiperClass } from 'swiper';
 import { Keyboard, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import { PostMediaSidebar } from '#/components/PostMediaSidebar.js';
 import { GALLERY_MEDIA_TYPES } from '#/helpers/getPostPreviewAttachments.js';
 import { isSocialSource } from '#/helpers/isSource.js';

@@ -1,9 +1,9 @@
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { SchedulePostSettings } from '#/components/Compose/SchedulePostSettings.js';
-import { CloseButton } from '#/components/IconButton.js';
 import { stopEvent } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { SchedulePostModalRefType } from '#/modals/SchedulePostModal/refs.js';

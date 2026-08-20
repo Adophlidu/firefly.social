@@ -1,10 +1,10 @@
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type Ref, useState } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';

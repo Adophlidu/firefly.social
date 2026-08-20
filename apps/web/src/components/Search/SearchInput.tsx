@@ -1,10 +1,9 @@
 'use client';
 
+import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, useRef } from 'react';
-
-import { ClearButton } from '#/components/IconButton.js';
 
 interface SearchInputProps extends HTMLProps<HTMLInputElement> {
     onClear?: () => void;

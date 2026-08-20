@@ -1,10 +1,10 @@
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { ArticleCollect } from '#/components/Article/ArticleCollect.js';
-import { CloseButton } from '#/components/IconButton.js';
 import { stopEvent } from '#/helpers/stopEvent.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { CollectArticleModalOpenProps, CollectArticleModalRefType } from '#/modals/CollectArticleModal/refs.js';

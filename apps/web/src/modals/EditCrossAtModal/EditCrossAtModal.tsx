@@ -2,13 +2,13 @@ import ArrowDown from '@dimensiondev/assets/arrow-line-down.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import type { SocialSource } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { compact, isEqual, values } from 'lodash-es';
 import { Fragment, type Ref, useMemo, useRef, useState } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { formatFireflyProfileToProfile } from '#/helpers/formatSearchProfile.js';

@@ -1,13 +1,13 @@
 'use client';
 
 import { formatPerpsPrice, formatPerpsSize } from '@dimensiondev/perps-core/utils';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { DialogTitle } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import {
     getOpenOrderTpslChildren,
     type OpenOrderPresentationInput,

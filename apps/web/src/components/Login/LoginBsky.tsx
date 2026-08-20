@@ -8,6 +8,7 @@ import SecurityIcon from '@dimensiondev/assets/shield-security.svg';
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { useAbortController } from '@dimensiondev/hooks/useAbortController';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -20,7 +21,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 
-import { ClearButton } from '#/components/IconButton.js';
 import { createLoginBskyFormResolver, type loginBskySchema } from '#/components/Login/createFormResolver.js';
 import { formatBskyLoginIdentifier } from '#/components/Login/formatBskyLoginIdentifier.js';
 import { DEFAULT_SERVICE_URL } from '#/constants/bsky.js';

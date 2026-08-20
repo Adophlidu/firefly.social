@@ -1,11 +1,11 @@
 import { NetworkType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { delay } from '@dimensiondev/utils/delay';
 import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import { Trans } from '@lingui/react/macro';
 import { useCallback } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import { Image } from '#/components/Image.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';

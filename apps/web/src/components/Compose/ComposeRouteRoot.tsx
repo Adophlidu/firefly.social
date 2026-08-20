@@ -2,6 +2,7 @@
 
 import { DraftPostType } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { DraftButton } from '@dimensiondev/ui/DraftButton';
 import { ModalTitle } from '@dimensiondev/ui/ModalTitle';
 import { Trans } from '@lingui/react/macro';
 import { Outlet, useRouter, useRouterState } from '@tanstack/react-router';
@@ -9,7 +10,6 @@ import { isEqual } from 'lodash-es';
 import { useEffect } from 'react';
 
 import { ComposeSend } from '#/components/Compose/ComposeSend.js';
-import { DraftButton } from '#/components/IconButton.js';
 import { isEmptyPost } from '#/helpers/isEmptyPost.js';
 import { useSaveDraftInCompose } from '#/hooks/useSaveDraftInCompose.js';
 import { useComposeModalContext } from '#/modals/ComposeModal/context.js';

@@ -3,10 +3,9 @@
 import NotificationIcon from '@dimensiondev/assets/notification.svg';
 import { NOTIFICATION_PERMISSION_KEY } from '@dimensiondev/constants/static';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { useSnackbar } from '@dimensiondev/ui/Snackbar';
 import { Trans } from '@lingui/react/macro';
-
-import { CloseButton } from '#/components/IconButton.js';
 
 interface PermissionSnackbarProps {
     id: string;

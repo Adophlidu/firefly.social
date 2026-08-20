@@ -133,6 +133,9 @@ msgstr "Today"
 msgid "Rejected"
 msgstr "Rejected"
 
+msgid "Draft"
+msgstr "Draft"
+
 msgid "Active"
 msgstr "Active"
 
@@ -267,6 +270,9 @@ msgstr "Failed to load video source. Format may be unsupported."
 
 msgid "Followers"
 msgstr "Followers"
+
+msgid "Clear"
+msgstr "Clear"
 
 msgid "Type filter"
 msgstr "Type filter"

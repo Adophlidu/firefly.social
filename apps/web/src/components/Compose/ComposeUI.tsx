@@ -7,6 +7,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useKeyboardHeight } from '@dimensiondev/hooks/useKeyboardHeight';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
@@ -19,7 +20,6 @@ import { SchedulePostEntryButton } from '#/components/Compose/SchedulePostEntryB
 import { UploadDropArea } from '#/components/Compose/UploadDropArea.js';
 import { useUpdateImages } from '#/components/Compose/useUpdateImages.js';
 import { useUpdateVideos } from '#/components/Compose/useUpdateVideos.js';
-import { CloseButton } from '#/components/IconButton.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { isImageFileType, isMediaFileType, isVideoFileType } from '#/helpers/isMediaFileType.js';
 import { isValidPostImage } from '#/helpers/validatePostFile.js';

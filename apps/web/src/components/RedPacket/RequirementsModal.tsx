@@ -13,6 +13,7 @@ import Repost from '@dimensiondev/assets/repost.svg';
 import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
@@ -21,7 +22,6 @@ import { Trans } from '@lingui/react/macro';
 import { sortBy } from 'lodash-es';
 import { useMemo } from 'react';
 
-import { CloseButton } from '#/components/IconButton.js';
 import { Link } from '#/components/Link.js';
 import { MentionLink } from '#/components/RedPacket/MentionLink.js';
 import { TextOverflowTooltip } from '#/components/TextOverflowTooltip.js';
