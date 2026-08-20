@@ -1,6 +1,7 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
@@ -20,7 +21,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 
 import { type ChatCommand, ChatCommandMenu } from '#/components/ChatCommandMenu.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
-import { ChatToast, type ChatToastState } from '#/components/ChatToast.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -282,7 +282,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
     const composer = (
         <div className="w-full max-w-2xl">
-            {toast ? <ChatToast type={toast.type} message={toast.message} onClose={() => setToast(null)} /> : null}
+            {toast ? (
+                <ChatToast
+                    type={toast.type}
+                    message={toast.message}
+                    dismissLabel="Dismiss"
+                    onClose={() => setToast(null)}
+                />
+            ) : null}
             <div className="relative flex w-full flex-col gap-3 rounded-3xl border border-line bg-lightBg p-5">
                 {showCommandMenu ? (
                     <ChatCommandMenu

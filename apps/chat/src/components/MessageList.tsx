@@ -1,6 +1,7 @@
 'use client';
 
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
+import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { EveMessage } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
@@ -18,7 +19,6 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { MessageQuickNav } from '#/components/MessageQuickNav.js';
-import { ThinkingIndicator } from '#/components/ThinkingIndicator.js';
 import { UserMessage } from '#/components/UserMessage.js';
 import {
     getUserTurns,

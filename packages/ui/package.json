@@ -14,7 +14,8 @@
         },
         "./Tooltip.css": "./src/Tooltip.css",
         "./FootballLoading.css": "./src/FootballLoading.css",
-        "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css"
+        "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css",
+        "./ThinkingIndicator.css": "./src/ThinkingIndicator.css"
     },
     "files": [
         "src"

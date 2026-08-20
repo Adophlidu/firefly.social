@@ -1,4 +1,5 @@
 import '@dimensiondev/ui/FootballLoading.css';
+import '@dimensiondev/ui/ThinkingIndicator.css';
 
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
@@ -15,8 +16,10 @@ import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
 import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
 import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
+import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChatToastDemo } from '#/components/catalog/ChatToastDemo.js';
 import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
 import { EmptyDemo } from '#/components/catalog/EmptyDemo.js';
 import { ErrorBoundaryDemo } from '#/components/catalog/ErrorBoundaryDemo.js';
@@ -380,6 +383,44 @@ import { Link } from '#/components/Link.js';
                     usage: `import { LoadingBase } from '@dimensiondev/ui/LoadingBase';
 
 <LoadingBase width={24} height={24} className="text-main" />`,
+                },
+            ],
+        },
+        {
+            slug: 'thinking-indicator',
+            title: 'Thinking Indicator',
+            description:
+                'Live @dimensiondev/ui/ThinkingIndicator — a breathing dot shown while the chat assistant is generating a reply.',
+            examples: [
+                {
+                    render: (
+                        <Swatch label="default">
+                            <ThinkingIndicator />
+                        </Swatch>
+                    ),
+                    usage: `import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
+import '@dimensiondev/ui/ThinkingIndicator.css';
+
+<ThinkingIndicator />`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-toast',
+            title: 'Chat Toast',
+            description:
+                'Live @dimensiondev/ui/ChatToast — inline success/error toast for the chat composer, with a dismiss control.',
+            examples: [
+                {
+                    render: <ChatToastDemo />,
+                    usage: `import { ChatToast } from '@dimensiondev/ui/ChatToast';
+
+<ChatToast
+  type="success"
+  message="Session compacted."
+  dismissLabel="Dismiss"
+  onClose={() => setToast(null)}
+/>`,
                 },
             ],
         },

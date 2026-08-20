@@ -1,0 +1,24 @@
+.thinking-indicator__dot {
+    animation: thinking-indicator-breath 1.4s ease-in-out infinite;
+}
+
+@keyframes thinking-indicator-breath {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thinking-indicator__dot {
+        animation: none;
+    }
+}
