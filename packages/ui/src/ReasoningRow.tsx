@@ -1,13 +1,16 @@
 'use client';
 
+import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
+import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ChevronDownIcon, LightBulbIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useRef, useState } from 'react';
 
-interface ReasoningRowProps {
+export interface ReasoningRowProps {
     text: string;
     running: boolean;
+    runningLabel: string;
+    idleLabel: string;
 }
 
 function firstLine(text: string): string {
@@ -29,7 +32,7 @@ function latestLine(text: string): string {
  * rather than staying pinned to the first line, so watching it feels like
  * watching the model think in real time.
  */
-export const ReasoningRow = memo(function ReasoningRow({ text, running }: ReasoningRowProps) {
+export const ReasoningRow = memo(function ReasoningRow({ text, running, runningLabel, idleLabel }: ReasoningRowProps) {
     const [expanded, setExpanded] = useState(false);
     const summaryRef = useRef<HTMLSpanElement>(null);
     const summary = running ? latestLine(text) : firstLine(text);
@@ -54,7 +57,7 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running }: Reason
                 onClick={() => setExpanded((current) => !current)}
             >
                 <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                    <LightBulbIcon
+                    <TipsIcon
                         width={14}
                         height={14}
                         className={classNames(
@@ -62,26 +65,26 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running }: Reason
                             expanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
                         )}
                     />
-                    <ChevronDownIcon
+                    <ArrowDownIcon
                         width={14}
                         height={14}
                         className={classNames(
-                            'absolute inset-0 m-auto text-second transition-opacity',
+                            'text-second absolute inset-0 m-auto transition-opacity',
                             expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
                         )}
                     />
                 </span>
-                <span className="ml-1.5 shrink-0 text-sm text-second">{running ? 'Thinking…' : 'Thought'}</span>
-                <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
+                <span className="text-second ml-1.5 shrink-0 text-sm">{running ? runningLabel : idleLabel}</span>
+                <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
                 <span
                     ref={summaryRef}
-                    className="min-w-0 flex-1 overflow-hidden truncate whitespace-nowrap text-sm text-second"
+                    className="text-second min-w-0 flex-1 truncate overflow-hidden text-sm whitespace-nowrap"
                 >
                     {summary}
                 </span>
             </button>
             {expanded ? (
-                <div className="ml-[21px] mt-1 whitespace-pre-wrap rounded-xl border border-line bg-lightBg px-3 py-2.5 text-xs leading-5 text-second">
+                <div className="border-line bg-lightBg text-second mt-1 ml-[21px] rounded-xl border px-3 py-2.5 text-xs leading-5 whitespace-pre-wrap">
                     {text}
                 </div>
             ) : null}

@@ -1,11 +1,11 @@
 'use client';
 
+import { ReasoningRow } from '@dimensiondev/ui/ReasoningRow';
 import type { EveMessage } from 'eve/client';
 import { memo } from 'react';
 
 import { Markdown } from '#/components/Markdown.js';
 import { MessageActions } from '#/components/MessageActions.js';
-import { ReasoningRow } from '#/components/ReasoningRow.js';
 import { ToolCallCard } from '#/components/ToolCallCard.js';
 
 interface AssistantMessageProps {
@@ -45,7 +45,15 @@ export const AssistantMessage = memo(function AssistantMessage({
                                 </Markdown>
                             ) : null;
                         case 'reasoning':
-                            return <ReasoningRow key={index} text={part.text} running={part.state === 'streaming'} />;
+                            return (
+                                <ReasoningRow
+                                    key={index}
+                                    text={part.text}
+                                    running={part.state === 'streaming'}
+                                    runningLabel="Thinking…"
+                                    idleLabel="Thought"
+                                />
+                            );
                         case 'dynamic-tool':
                             return (
                                 <ToolCallCard

@@ -1,6 +1,6 @@
 /* Visual baseline: DeepSeek Harness CodeBlock.module.css (deepsuite `@deepseek/md` code-block.css). */
 
-.block {
+.code-block {
     --md-code-block-radius: 12px;
     --md-font-code:
         'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
@@ -13,11 +13,11 @@
     border-radius: var(--md-code-block-radius);
 }
 
-.block:not(:last-child) {
+.code-block:not(:last-child) {
     margin-bottom: 11px;
 }
 
-.bannerWrap {
+.code-block__banner-wrap {
     position: sticky;
     top: 0;
     z-index: 6;
@@ -26,7 +26,7 @@
     border-top-right-radius: var(--md-code-block-radius);
 }
 
-.banner {
+.code-block__banner {
     background: var(--color-light-bg);
     padding: 9px 14px;
     display: flex;
@@ -38,7 +38,7 @@
     border-top-right-radius: var(--md-code-block-radius);
 }
 
-.infostring {
+.code-block__infostring {
     color: rgb(var(--color-main));
     font-family: var(--md-font-code);
     font-size: 12px;
@@ -49,13 +49,13 @@
     white-space: nowrap;
 }
 
-.action {
+.code-block__action {
     display: flex;
     align-items: center;
     flex-shrink: 0;
 }
 
-.copyButton {
+.code-block__copy-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -67,13 +67,13 @@
     cursor: pointer;
 }
 
-.copyButton:hover,
-.copyButton:focus-visible {
+.code-block__copy-button:hover,
+.code-block__copy-button:focus-visible {
     color: rgb(var(--color-main));
     outline: none;
 }
 
-.block :where(pre) {
+.code-block :where(pre) {
     font: 13px/22px var(--md-font-code);
     padding: 16px;
     margin: 0 !important;
@@ -81,13 +81,13 @@
     white-space: pre-wrap;
     word-break: break-all;
     background: var(--color-light-bg);
-    /* Bottom radii live on <pre>: overflow:hidden on .block would kill the
+    /* Bottom radii live on <pre>: overflow:hidden on .code-block would kill the
        sticky banner, and this opaque fill otherwise squares off the wrapper. */
     border-bottom-left-radius: var(--md-code-block-radius);
     border-bottom-right-radius: var(--md-code-block-radius);
 }
 
-.block :where(pre) code {
+.code-block :where(pre) code {
     font: inherit;
     background: none;
     padding: 0;

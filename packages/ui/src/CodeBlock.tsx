@@ -1,23 +1,24 @@
 'use client';
 
+import '#/CodeBlock.css';
+
+import CheckIcon from '@dimensiondev/assets/check.svg';
+import CopyIcon from '@dimensiondev/assets/copy.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
-import { classNames } from '@dimensiondev/utils/classNames';
-import { CheckIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
-import css from '#/components/CodeBlock.module.css';
-import { CopyIcon } from '#/components/CopyIcon.js';
-
-interface CodeBlockProps {
+export interface CodeBlockProps {
     /** Source text used as the clipboard fallback when the DOM pre is missing. */
     code: string;
     /** Fence info-string language id; omitted while streaming or when unlabeled. */
     lang?: string;
+    copyLabel: string;
+    copiedLabel: string;
     /** The fenced `<code>` tree (plain or highlight.js spans). */
     children: ReactNode;
 }
 
-export const CodeBlock = memo(function CodeBlock({ code, lang, children }: CodeBlockProps) {
+export const CodeBlock = memo(function CodeBlock({ code, lang, copyLabel, copiedLabel, children }: CodeBlockProps) {
     const rootRef = useRef<HTMLDivElement>(null);
     const [copied, setCopied] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -38,17 +39,19 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, children }: CodeB
         });
     }, [code, copied]);
 
+    const statusLabel = copied ? copiedLabel : copyLabel;
+
     return (
-        <div ref={rootRef} className={classNames(css.block, 'md-code-block')}>
-            <div className={css.bannerWrap}>
-                <div className={css.banner}>
-                    <div className={css.infostring}>{lang ?? ''}</div>
-                    <div className={css.action}>
-                        <Tooltip content={copied ? 'Copied' : 'Copy'} placement="bottom">
+        <div ref={rootRef} className="code-block md-code-block">
+            <div className="code-block__banner-wrap">
+                <div className="code-block__banner">
+                    <div className="code-block__infostring">{lang ?? ''}</div>
+                    <div className="code-block__action">
+                        <Tooltip content={statusLabel} placement="bottom">
                             <button
                                 type="button"
-                                aria-label={copied ? 'Copied' : 'Copy'}
-                                className={css.copyButton}
+                                aria-label={statusLabel}
+                                className="code-block__copy-button"
                                 onClick={handleCopy}
                             >
                                 {copied ? <CheckIcon width={14} height={14} /> : <CopyIcon width={14} height={14} />}

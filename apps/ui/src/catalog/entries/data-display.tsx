@@ -9,6 +9,7 @@ import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { MadeWithAITag } from '@dimensiondev/ui/MadeWithAITag';
 import { PlainParagraph, VoidLineBreak } from '@dimensiondev/ui/MarkupOverrides';
+import { ReasoningRow } from '@dimensiondev/ui/ReasoningRow';
 import { ReplyRestrictionText } from '@dimensiondev/ui/ReplyRestrictionText';
 import { Section } from '@dimensiondev/ui/Section';
 import { ShrankPrice } from '@dimensiondev/ui/ShrankPrice';
@@ -16,6 +17,7 @@ import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { CodeBlockDemo } from '#/components/catalog/CodeBlockDemo.js';
 import { VerifyIcon } from '#/components/catalog/real-icons.js';
 import { StickerMessageDemo } from '#/components/catalog/StickerMessageDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -449,6 +451,77 @@ import ReactMarkdown from 'react-markdown';
   fallbackUrl={item.fallbackUrl}
   onPreview={(url) => openPreviewMediaModal(url)}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'reasoning-row',
+            title: 'Reasoning Row',
+            description:
+                'Live @dimensiondev/ui/ReasoningRow — expandable one-line reasoning disclosure. While running, the summary tracks the latest line and auto-scrolls to the tail; when idle it shows the first line.',
+            examples: [
+                {
+                    label: 'idle',
+                    render: (
+                        <div className="w-full max-w-lg">
+                            <ReasoningRow
+                                text={'Considering the request.\nChecking the relevant files.'}
+                                running={false}
+                                runningLabel="Thinking…"
+                                idleLabel="Thought"
+                            />
+                        </div>
+                    ),
+                    usage: `import { ReasoningRow } from '@dimensiondev/ui/ReasoningRow';
+
+<ReasoningRow
+  text={text}
+  running={false}
+  runningLabel="Thinking…"
+  idleLabel="Thought"
+/>`,
+                },
+                {
+                    label: 'running',
+                    render: (
+                        <div className="w-full max-w-lg">
+                            <ReasoningRow
+                                text={'Considering the request.\nChecking the relevant files.'}
+                                running
+                                runningLabel="Thinking…"
+                                idleLabel="Thought"
+                            />
+                        </div>
+                    ),
+                    usage: `import { ReasoningRow } from '@dimensiondev/ui/ReasoningRow';
+
+<ReasoningRow
+  text={text}
+  running
+  runningLabel="Thinking…"
+  idleLabel="Thought"
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'code-block',
+            title: 'Code Block',
+            description:
+                'Live @dimensiondev/ui/CodeBlock — fenced markdown code with a sticky language banner and copy button. Hover the copy icon for the tooltip.',
+            examples: [
+                {
+                    render: <CodeBlockDemo />,
+                    usage: `import { CodeBlock } from '@dimensiondev/ui/CodeBlock';
+
+<CodeBlock
+  code={source}
+  lang="ts"
+  copyLabel="Copy"
+  copiedLabel="Copied"
+>
+  <code>{source}</code>
+</CodeBlock>`,
                 },
             ],
         },

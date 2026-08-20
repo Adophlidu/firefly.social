@@ -1,5 +1,6 @@
 'use client';
 
+import { CodeBlock } from '@dimensiondev/ui/CodeBlock';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     Children,
@@ -16,7 +17,6 @@ import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 
-import { CodeBlock } from '#/components/CodeBlock.js';
 import css from '#/components/Markdown.module.css';
 import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { remarkCjkFriendlyStrong } from '#/lib/cjkFriendlyStrong.js';
@@ -123,7 +123,7 @@ function Pre({ children, node: _node, streaming, ...props }: MarkdownElement<'pr
     const lang = streaming ? undefined : /language-([\w-]+)/.exec(className)?.[1];
     return (
         <Fence>
-            <CodeBlock code={display} lang={lang}>
+            <CodeBlock code={display} lang={lang} copyLabel="Copy" copiedLabel="Copied">
                 {children}
             </CodeBlock>
         </Fence>
