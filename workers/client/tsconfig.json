@@ -13,6 +13,7 @@
         { "path": "../frame" },
         { "path": "../iframe-blocker" },
         { "path": "../lens" },
+        { "path": "../link-preview" },
         { "path": "../oembed" },
         { "path": "../og" },
         { "path": "../proxy-image" },
