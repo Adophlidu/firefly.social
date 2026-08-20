@@ -76,12 +76,6 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const isComposingRef = useRef(false);
 
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
-    const visibleCommands = isCommandMenuOpen
-        ? commandQuery !== null
-            ? COMMANDS.filter((command) => command.name.startsWith(commandQuery))
-            : COMMANDS
-        : [];
-    const showCommandMenu = visibleCommands.length > 0;
 
     useOnClickOutside([commandButtonRef, commandMenuRef, textareaRef], () => setIsCommandMenuOpen(false));
 
@@ -178,6 +172,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     );
     const displayMessages = useRafCoalescedValue(visibleMessages, isBusy);
     const hasMessages = visibleMessages.length > 0;
+    const availableCommands = hasMessages ? COMMANDS : [];
+    const visibleCommands = isCommandMenuOpen
+        ? commandQuery !== null
+            ? availableCommands.filter((command) => command.name.startsWith(commandQuery))
+            : availableCommands
+        : [];
+    const showCommandMenu = visibleCommands.length > 0;
+    const showCommandEntry = availableCommands.length > 0;
     // Embedded defers to the host's own drawer (rendered outside the iframe
     // so it can truly slide in from the screen edge — see
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
@@ -247,6 +249,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         try {
             await clearSession(token);
             setClearedMessageIds(new Set(messages.map((message) => message.id)));
+            setIsCommandMenuOpen(false);
             setToast({ type: 'success', message: 'Conversation cleared.' });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : 'Clear failed.' });
@@ -338,20 +341,22 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     }}
                 />
 
-                <div className="flex items-center justify-between">
-                    <div ref={commandButtonRef}>
-                        <Tooltip content="Commands">
-                            <button
-                                type="button"
-                                aria-label="Commands"
-                                aria-expanded={isCommandMenuOpen}
-                                className="rounded-full bg-lightBg p-1 hover:bg-line"
-                                onClick={() => setIsCommandMenuOpen((current) => !current)}
-                            >
-                                <PlusIcon width={16} height={16} className="text-main" />
-                            </button>
-                        </Tooltip>
-                    </div>
+                <div className={classNames('flex items-center', showCommandEntry ? 'justify-between' : 'justify-end')}>
+                    {showCommandEntry ? (
+                        <div ref={commandButtonRef}>
+                            <Tooltip content="Commands">
+                                <button
+                                    type="button"
+                                    aria-label="Commands"
+                                    aria-expanded={isCommandMenuOpen}
+                                    className="rounded-full bg-lightBg p-1 hover:bg-line"
+                                    onClick={() => setIsCommandMenuOpen((current) => !current)}
+                                >
+                                    <PlusIcon width={16} height={16} className="text-main" />
+                                </button>
+                            </Tooltip>
+                        </div>
+                    ) : null}
 
                     {isBusy ? (
                         <Tooltip content="Stop">
