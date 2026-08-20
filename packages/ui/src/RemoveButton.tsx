@@ -23,7 +23,7 @@ export function RemoveButton({ size = 24, className, ...props }: RemoveButtonPro
                 className,
             )}
         >
-            <CloseIcon width={size} height={size} className="text-main" />
+            <CloseIcon width={size} height={size} className="text-white" />
         </IconButton>
     );
 }
