@@ -1,6 +1,7 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -19,7 +20,6 @@ import { useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { type ChatCommand, ChatCommandMenu } from '#/components/ChatCommandMenu.js';
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
@@ -294,6 +294,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 {showCommandMenu ? (
                     <ChatCommandMenu
                         ref={commandMenuRef}
+                        heading="Commands"
                         commands={visibleCommands}
                         highlightedIndex={highlightedCommandIndex}
                         onHover={setHighlightedCommandIndex}

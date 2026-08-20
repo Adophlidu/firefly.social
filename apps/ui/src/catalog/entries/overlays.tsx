@@ -6,6 +6,7 @@ import { Menu, MenuItem } from '@headlessui/react';
 import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChatCommandMenuDemo } from '#/components/catalog/ChatCommandMenuDemo.js';
 import { InteractiveTippyDemo } from '#/components/catalog/InteractiveTippyDemo.js';
 import { ModalDemo } from '#/components/catalog/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
@@ -219,6 +220,26 @@ import { Menu, MenuItem } from '@headlessui/react';
     </MenuItem>
   </MenuGroup>
 </Menu>`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-command-menu',
+            title: 'Chat Command Menu',
+            description:
+                'Live @dimensiondev/ui/ChatCommandMenu — slash-command overlay anchored above the composer. Hover a row to highlight it.',
+            examples: [
+                {
+                    render: <ChatCommandMenuDemo />,
+                    usage: `import { ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
+
+<ChatCommandMenu
+  heading="Commands"
+  commands={commands}
+  highlightedIndex={highlightedIndex}
+  onHover={setHighlightedIndex}
+  onSelect={handleSelect}
+/>`,
                 },
             ],
         },
