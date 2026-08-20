@@ -12,9 +12,11 @@ export async function getPredictionProfilePageMetadata(
     pathname: string,
 ): Promise<Metadata> {
     const profile = await getPredictionProfilePageData(address, platform);
-    const walletAddress = profile?.wallet || profile?.proxy || address;
-    const socialName = await getPredictionProfileSocialName(walletAddress, platform);
-    const displayName = socialName || profile?.platform_name || formatAddress(walletAddress, 4);
+    // Query with the URL address (the Polymarket proxy): the backend keys profileinfo/list
+    // responses by the proxy when is_polymarketProxy=true, so querying the resolved EOA
+    // would never key-match. Mirrors the page body (useProxyWalletInfo) and the OG image.
+    const socialName = await getPredictionProfileSocialName(address, platform);
+    const displayName = socialName || profile?.platform_name || formatAddress(address, 4);
 
     return createPredictionProfileMetadataFromProfile({
         displayName: displayName || `this ${platform} profile`,
