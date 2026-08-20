@@ -1,6 +1,5 @@
+import { calculateIsolatedLiquidationPrice } from '@dimensiondev/perps-core';
 import { describe, expect, it } from 'vitest';
-
-import { calculateIsolatedLiquidationPrice } from '#/components/Perps/isolatedLiquidationPrice.js';
 
 describe('calculateIsolatedLiquidationPrice', () => {
     it('matches the clearinghouse estimate for an open isolated position', () => {

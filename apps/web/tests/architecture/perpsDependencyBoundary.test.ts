@@ -47,7 +47,7 @@ describe('Perpetuals dependency boundary', () => {
             .join('\n');
         const viteConfig = readFileSync(join(workspaceRoot, 'apps/wallet/vite.config.ts'), 'utf8');
 
-        expect(walletPackageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
+        expect(walletPackageJson.dependencies['@dimensiondev/perps-core']).toMatch(/^\^?1\.3\./); // ASSERTION (frozen)
         expect(walletPackageJson.dependencies['@dimensiondev/perps-react']).toMatch(/^\^?1\.2\./); // ASSERTION (frozen)
         expect(walletPackageJson.dependencies['@dimensiondev/rn-ui']).toBeUndefined(); // ASSERTION (frozen)
         expect(Object.keys(walletPackageJson.dependencies)).not.toContain('tamagui'); // ASSERTION (frozen)

@@ -1,3 +1,4 @@
+import { calculateIsolatedLiquidationPrice } from '@dimensiondev/perps-core';
 import {
     formatPerpsPrice,
     formatPerpsUsd,
@@ -14,7 +15,6 @@ import {
     MIN_ISOLATED_MARGIN_ADJUST_USD,
 } from '#/components/Perps/adjustMarginInput.js';
 import { formatPerpsPriceUsd } from '#/components/Perps/formatPerpsPresentation.js';
-import { calculateIsolatedLiquidationPrice } from '#/components/Perps/isolatedLiquidationPrice.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { Drawer, DrawerContent, DrawerTitle } from '#/components/ui/drawer.js';

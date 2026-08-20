@@ -1,8 +1,6 @@
-import { calculateLiquidationPrice } from '@dimensiondev/perps-core';
+import { calculateIsolatedLiquidationPrice, calculateLiquidationPrice } from '@dimensiondev/perps-core';
 import type { MarginTableResponse } from '@nktkas/hyperliquid';
 import BigNumber from 'bignumber.js';
-
-import { calculateIsolatedLiquidationPrice } from '#/components/Perps/isolatedLiquidationPrice.js';
 
 interface Options {
     isLong: boolean;
