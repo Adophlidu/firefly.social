@@ -1,10 +1,10 @@
 'use client';
 
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import NextLink from 'next/link.js';
 import { useEffect, useState } from 'react';
 
 import { ChatSession } from '#/components/ChatSession.js';
-import { LoadingIcon } from '#/components/LoadingIcon.js';
 import { type ChatSessionHistory, getSessionHistory } from '#/lib/api.js';
 
 // next/link has no `exports` map entry for this subpath, so nodenext-style

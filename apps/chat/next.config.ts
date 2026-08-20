@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+import { svgrOptions } from './.next-config/svgrOptions';
+
 // The raw, embeddable target — same convention as apps/wallet's /wallet-iframe.
 // apps/web's own /chat page wraps this in an <iframe src="/chat-iframe">, keeping
 // its sidebar chrome; any other product can iframe this path directly too. Also
@@ -23,6 +25,21 @@ const config: NextConfig = {
         // same reason; its own type-checking API path (typescript/lib/typescript.js)
         // resolves through the alias fine either way.
         useTypeScriptCli: false,
+    },
+    // @dimensiondev/ui (LoadingIcon, NoResultsFallback, …) imports SVGs from
+    // @dimensiondev/assets. Same Turbopack SVGR rule as apps/web / apps/ui.
+    turbopack: {
+        rules: {
+            '*.svg': {
+                loaders: [
+                    {
+                        loader: '@svgr/webpack',
+                        options: svgrOptions,
+                    },
+                ],
+                as: '*.js',
+            },
+        },
     },
 };
 

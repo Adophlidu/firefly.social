@@ -1,13 +1,13 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatHistoryDropdown } from '#/components/ChatHistoryDropdown.js';
 import { PinnedIcon } from '#/components/PinnedIcon.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import type { ChatSessionRow } from '#/lib/api.js';
 
 interface ChatHistorySessionRowProps {

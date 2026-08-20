@@ -1,11 +1,11 @@
 'use client';
 
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { useEffect, useRef, useState } from 'react';
 
 import { CopyIcon } from '#/components/CopyIcon.js';
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface MessageActionsProps {
     text: string;

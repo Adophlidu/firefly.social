@@ -26,6 +26,7 @@
         { "path": "../../packages/constants" },
         { "path": "../../packages/hooks" },
         { "path": "../../packages/iframe-bridge" },
+        { "path": "../../packages/ui" },
         { "path": "../../packages/utils" }
     ]
 }

@@ -1,12 +1,12 @@
 'use client';
 
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 import css from '#/components/CodeBlock.module.css';
 import { CopyIcon } from '#/components/CopyIcon.js';
-import { Tooltip } from '#/components/Tooltip.js';
 
 interface CodeBlockProps {
     /** Source text used as the clipboard fallback when the DOM pre is missing. */

@@ -4,7 +4,7 @@
         "#/*": "./src/*"
     },
     "version": "0.0.1",
-    "description": "Shared, live UI components for Firefly's Next.js apps (apps/web, apps/ui) — internal only, never published. See docs/adr/0004-shared-ui-component-package.md and docs/adr/0005-ui-package-layer-tier.md.",
+    "description": "Shared, live UI components for Firefly's Next.js apps (apps/web, apps/ui, apps/chat) — internal only, never published. See docs/adr/0004-shared-ui-component-package.md, docs/adr/0005-ui-package-layer-tier.md, and docs/adr/0007-allow-chat-to-import-ui.md.",
     "type": "module",
     "private": true,
     "exports": {

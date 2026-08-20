@@ -21,12 +21,13 @@ Layer 1 (Layer 0 only):
   @dimensiondev/native-bridge
   @dimensiondev/iframe-bridge
 
-Layer 1.5 (Layer 0 + 1 only; only apps/* may depend on it):
-  @dimensiondev/ui — see docs/adr/0005-ui-package-layer-tier.md
+Layer 1.5 (Layer 0 + 1 only; only Tailwind Next apps may depend on it):
+  @dimensiondev/ui — see docs/adr/0005-ui-package-layer-tier.md and docs/adr/0007-allow-chat-to-import-ui.md
 
-Layer 2 (Layer 0 + 1 [+ 1.5 for web/ui]):
+Layer 2 (Layer 0 + 1 [+ 1.5 for web/ui/chat]):
   apps/web    — may import @dimensiondev/ui
   apps/ui     — may import @dimensiondev/ui
+  apps/chat   — may import @dimensiondev/ui (same Tailwind stack as web)
   apps/wallet — never imports @dimensiondev/ui (Tamagui/@dimensiondev/rn-ui only, see CLAUDE.md)
 ```
 

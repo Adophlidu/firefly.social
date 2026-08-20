@@ -1,6 +1,7 @@
 'use client';
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArrowDownIcon,
@@ -21,7 +22,6 @@ import { type ChatCommand, ChatCommandMenu } from '#/components/ChatCommandMenu.
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatToast, type ChatToastState } from '#/components/ChatToast.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
-import { Tooltip } from '#/components/Tooltip.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
@@ -344,7 +344,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 <div className={classNames('flex items-center', showCommandEntry ? 'justify-between' : 'justify-end')}>
                     {showCommandEntry ? (
                         <div ref={commandButtonRef}>
-                            <Tooltip content="Commands">
+                            <Tooltip content="Commands" placement="top">
                                 <button
                                     type="button"
                                     aria-label="Commands"
@@ -359,7 +359,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     ) : null}
 
                     {isBusy ? (
-                        <Tooltip content="Stop">
+                        <Tooltip content="Stop" placement="top">
                             <button
                                 type="button"
                                 aria-label="Stop"
@@ -370,7 +370,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             </button>
                         </Tooltip>
                     ) : (
-                        <Tooltip content="Send">
+                        <Tooltip content="Send" placement="top">
                             <button
                                 type="button"
                                 disabled={!value.trim()}
@@ -397,7 +397,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                 <div className="flex items-center justify-end p-4 md:px-6">
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
-                            <Tooltip content="Share">
+                            <Tooltip content="Share" placement="top">
                                 <button
                                     type="button"
                                     aria-label="Share"
@@ -407,7 +407,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     <ArrowUpTrayIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
-                            <Tooltip content="History">
+                            <Tooltip content="History" placement="top">
                                 <button
                                     type="button"
                                     aria-label="History"
@@ -417,7 +417,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     <ClockIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
-                            <Tooltip content="New chat">
+                            <Tooltip content="New chat" placement="top">
                                 <button
                                     type="button"
                                     aria-label="New chat"
@@ -452,7 +452,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         />
                         <div className="relative flex w-full justify-center px-4 pb-4 md:px-6">
                             {isFollowingBottom ? null : (
-                                <Tooltip content="Scroll to bottom">
+                                <Tooltip content="Scroll to bottom" placement="top">
                                     <button
                                         type="button"
                                         aria-label="Scroll to bottom"

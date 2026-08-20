@@ -151,8 +151,12 @@ Layer 1 (Layer 0 only):
   @dimensiondev/constants, /envs, /hooks, /web3, /web3-utils,
   /native-bridge, /iframe-bridge, /rn-ui
        ↓
+Layer 1.5 (Layer 0 + 1; Tailwind Next apps only):
+  @dimensiondev/ui
+       ↓
 Layer 2:
-  apps/web, apps/wallet
+  apps/web, apps/ui, apps/chat — may import @dimensiondev/ui
+  apps/wallet — never imports @dimensiondev/ui
 ```
 
 **Rule**: Layer 1 packages must NOT import sibling Layer 1 packages.
