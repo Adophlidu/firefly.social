@@ -36,8 +36,8 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
         >
             {collapsed ? <span aria-hidden className="mb-3 block w-8 border-t border-line" /> : null}
             {isLoginFirefly || isLogin ? (
-                <div className={classNames({ 'flex flex-col gap-3': collapsed })}>
-                    <WalletConnectButton iconOnly={collapsed} className={collapsed ? undefined : 'mb-6'} />
+                <div className="flex flex-col gap-6">
+                    <WalletConnectButton iconOnly={collapsed} />
                     <AccountConnectButton
                         iconOnly={collapsed}
                         onClick={async () => {
@@ -49,20 +49,22 @@ export function Footer({ collapsed = false }: { collapsed?: boolean }) {
                     />
                 </div>
             ) : collapsed ? (
-                <Tooltip content={<Trans>Sign In</Trans>} placement="right">
-                    <ClickableButton
-                        disabled={isLoading}
-                        className="flex size-10 items-center justify-center rounded-xl border border-line bg-lightBg text-main shadow-sm hover:bg-bg focus-visible:bg-bg"
-                        onClick={async () => {
-                            updateSidebarOpen(false);
-                            await delay(300);
-                            location.href = RouteResolver.signup(SignupStep.LoginSocialPlatform);
-                        }}
-                        aria-label="Sign In"
-                    >
-                        {isLoading ? <LoadingIcon size={20} /> : <DoubleUser className="size-5" />}
-                    </ClickableButton>
-                </Tooltip>
+                <div className="mb-4 flex justify-center">
+                    <Tooltip content={<Trans>Sign In</Trans>} placement="right">
+                        <ClickableButton
+                            disabled={isLoading}
+                            className="flex size-10 items-center justify-center rounded-xl border border-line bg-lightBg text-main shadow-sm hover:bg-bg focus-visible:bg-bg"
+                            onClick={async () => {
+                                updateSidebarOpen(false);
+                                await delay(300);
+                                location.href = RouteResolver.signup(SignupStep.LoginSocialPlatform);
+                            }}
+                            aria-label="Sign In"
+                        >
+                            {isLoading ? <LoadingIcon size={20} /> : <DoubleUser className="size-5" />}
+                        </ClickableButton>
+                    </Tooltip>
+                </div>
             ) : (
                 <div className="mb-4 flex justify-start">
                     <ClickableButton
