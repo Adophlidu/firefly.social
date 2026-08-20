@@ -1,5 +1,5 @@
-import { ProfileFeedSkeleton } from '#/components/Profile/ProfilePageSkeleton.js';
+import { Loading } from '@dimensiondev/ui/Loading';
 
 export default function LoadingPage() {
-    return <ProfileFeedSkeleton />;
+    return <Loading />;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { memo, type ReactNode } from 'react';
 
@@ -8,7 +9,6 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { FireflyAccountInfo } from '#/components/Profile/FireflyAccountInfo.js';
 import { ProfileContextProvider } from '#/components/Profile/ProfileContext.js';
 import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
-import { ProfileBodySkeleton } from '#/components/Profile/ProfilePageSkeleton.js';
 import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
 import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
 import { STALE_TIMES } from '#/constants/query.js';
@@ -80,7 +80,7 @@ const ProfileScaffold = memo(function ProfileScaffold({
                 walletProfile={pageData.walletProfile}
             />
             {state === 'loading' ? (
-                <ProfileBodySkeleton />
+                <Loading />
             ) : state === 'auth-required' ? (
                 <NotLoginFallback source={source as LoginFallbackSource} className="md:!pt-0" />
             ) : unavailable ? (

@@ -2,10 +2,10 @@
 
 import type { ProfileCategory, ProfilePageSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { memo, Suspense, useContext, useMemo } from 'react';
 
 import { ProfileContext, ProfileFeedInitialDataProvider } from '#/components/Profile/ProfileContext.js';
-import { ProfileFeedSkeleton } from '#/components/Profile/ProfilePageSkeleton.js';
 import { ProfilePageTimeline } from '#/components/Profile/ProfilePageTimeline.js';
 import { notFound, useSearchParams } from '#/esm/navigation.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
@@ -31,7 +31,7 @@ export const ProfileCategoryPage = memo(function ProfileCategoryPage({
 
     return (
         <ProfileFeedInitialDataProvider initialFeedPage={initialFeedPage}>
-            <Suspense fallback={<ProfileFeedSkeleton />}>
+            <Suspense fallback={<Loading />}>
                 <ProfilePageTimeline category={params.category} identity={identity} />
             </Suspense>
         </ProfileFeedInitialDataProvider>
