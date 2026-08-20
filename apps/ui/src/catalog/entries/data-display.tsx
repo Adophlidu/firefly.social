@@ -2,6 +2,7 @@ import { ActivityStatus, DefiUnitedTier, RestrictionType, SnapshotState } from '
 import { ActivityCellAction } from '@dimensiondev/ui/ActivityCellAction';
 import { ActivityCellActionTag } from '@dimensiondev/ui/ActivityCellActionTag';
 import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
+import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
 import { Code } from '@dimensiondev/ui/Code';
 import { CoverContainer } from '@dimensiondev/ui/CoverContainer';
 import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
@@ -190,6 +191,41 @@ export const dataDisplayCategory: CatalogCategory = {
 <Section title="Suggested Follows" hiddenTitle={false}>
   <SuggestedFollows />
 </Section>`,
+                },
+            ],
+        },
+        {
+            slug: 'aside-title',
+            title: 'Aside Title',
+            description:
+                'Live @dimensiondev/ui/AsideTitle — a sidebar heading row (caption + optional more slot), used above suggested follows, suggested channels, and token lists.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="title only" className="w-full max-w-sm">
+                                <AsideTitle caption="You might like" className="w-full" />
+                            </Swatch>
+                            <Swatch label="with more" className="w-full max-w-sm">
+                                <AsideTitle
+                                    caption="Bookmarked Token"
+                                    more={
+                                        <button type="button" className="text-medium text-highlight">
+                                            See more
+                                        </button>
+                                    }
+                                    className="w-full"
+                                />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { AsideTitle } from '@dimensiondev/ui/AsideTitle';
+
+<AsideTitle caption="You might like" />
+<AsideTitle
+  caption="Bookmarked Token"
+  more={<Link href="/bookmarks/tokens">See more</Link>}
+/>`,
                 },
             ],
         },

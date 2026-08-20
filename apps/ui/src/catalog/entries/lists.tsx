@@ -3,6 +3,7 @@ import { GridListInPageDemo } from '#/components/catalog/GridListInPageDemo.js';
 import { ListInPageDemo } from '#/components/catalog/ListInPageDemo.js';
 import { VirtualGridListDemo } from '#/components/catalog/VirtualGridListDemo.js';
 import { VirtualListDemo } from '#/components/catalog/VirtualListDemo.js';
+import { VirtualListFooterDemo } from '#/components/catalog/VirtualListFooterDemo.js';
 
 export const listsCategory: CatalogCategory = {
     slug: 'lists',
@@ -82,6 +83,44 @@ export const listsCategory: CatalogCategory = {
   onScrollStateSnapshot={(snapshot) => saveSnapshot(snapshot)}
   VirtualListProps={{ itemContent: (i, item) => <Row item={item} /> }}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'virtual-list-footer',
+            title: 'Virtual List Footer',
+            description:
+                'Live @dimensiondev/ui/VirtualListFooter and VirtualListFooterBottomText — Virtuoso Footer that shows a loading spinner while hasNextPage is true, then VirtualListFooterBottomText once the list is scrollable and there is no next page. Pass context via VirtualList (hasNextPage, fetchNextPage, itemsRendered, footerText); VirtualList injects virtualListId for scrollability detection. apps/web wraps this to default footerText to a <Trans>-built "You\'ve hit rock bottom."',
+            examples: [
+                {
+                    label: 'Loading footer',
+                    description: 'hasNextPage is true — the in-view spinner that triggers fetchNextPage.',
+                    render: <VirtualListFooterDemo />,
+                    usage: `import { VirtualList } from '@dimensiondev/ui/VirtualList';
+import { VirtualListFooter } from '@dimensiondev/ui/VirtualListFooter';
+
+<VirtualList
+  data={items}
+  itemContent={(index, item) => <Row item={item} />}
+  components={{ Footer: VirtualListFooter }}
+  context={{
+    hasNextPage,
+    fetchNextPage,
+    isFetching,
+    itemsRendered: true,
+    footerText: "You've hit rock bottom.",
+  }}
+/>`,
+                },
+                {
+                    label: 'Bottom text',
+                    description:
+                        'hasNextPage is false and the list is scrollable — VirtualListFooter renders VirtualListFooterBottomText. The text component can also be used on its own.',
+                    render: <VirtualListFooterDemo showBottomText />,
+                    usage: `import { VirtualListFooterBottomText } from '@dimensiondev/ui/VirtualListFooterBottomText';
+
+<VirtualListFooterBottomText text="You've hit rock bottom." />
+<VirtualListFooterBottomText />`,
                 },
             ],
         },

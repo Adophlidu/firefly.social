@@ -7,6 +7,7 @@ import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningIcon';
+import { XIcon } from '@dimensiondev/ui/XIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { CatalogCategory } from '#/catalog/types.js';
@@ -167,6 +168,38 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 <SocialSourceIcon source={Source.Farcaster} size={24} />
 <SocialSourceIcon source={Source.Twitter} size={24} />
 <SocialSourceIcon source={Source.Bsky} size={24} />`,
+                },
+            ],
+        },
+        {
+            slug: 'x-icon',
+            title: 'X Icon',
+            description:
+                'Live @dimensiondev/ui/XIcon — Twitter/X mark with circle/square shapes and light/dark assets, selected via the isDark prop. apps/web still wraps this with useIsDarkMode so callers can omit isDark; that wrapper is app coupling and is not extracted.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="circle · light">
+                                <XIcon width={24} height={24} />
+                            </Swatch>
+                            <Swatch label="circle · dark">
+                                <XIcon width={24} height={24} isDark />
+                            </Swatch>
+                            <Swatch label="square · light">
+                                <XIcon width={24} height={24} square />
+                            </Swatch>
+                            <Swatch label="square · dark">
+                                <XIcon width={24} height={24} square isDark />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { XIcon } from '@dimensiondev/ui/XIcon';
+
+<XIcon width={24} height={24} />
+<XIcon width={24} height={24} isDark />
+<XIcon width={24} height={24} square />
+<XIcon width={24} height={24} square isDark />`,
                 },
             ],
         },

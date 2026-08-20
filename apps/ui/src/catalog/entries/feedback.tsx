@@ -11,6 +11,8 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoAvailableWallet } from '@dimensiondev/ui/NoAvailableWallet';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { ProtectedPostsMessage } from '@dimensiondev/ui/ProtectedPostsMessage';
+import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
+import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
 import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
 import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
 
@@ -102,6 +104,33 @@ import '@dimensiondev/ui/FootballLoading.css';
 </SnackbarProvider>
 
 <SnackbarContent variant="success">Changes saved</SnackbarContent>`,
+                },
+            ],
+        },
+        {
+            slug: 'snackbar-error-message',
+            title: 'Snackbar Error Message',
+            description:
+                'Live @dimensiondev/ui/SnackbarErrorMessage — a bold title plus message body used as SnackbarContent children for structured error toasts (invalid signer, insufficient funds, user canceled). Render it inside SnackbarContent variant="error" to match production.',
+            examples: [
+                {
+                    render: (
+                        <SnackbarContent variant="error">
+                            <SnackbarErrorMessage
+                                title="Invalid signer key"
+                                message="The signer is not authorized to perform the requested operation. Please approve again."
+                            />
+                        </SnackbarContent>
+                    ),
+                    usage: `import { SnackbarContent } from '@dimensiondev/ui/Snackbar';
+import { SnackbarErrorMessage } from '@dimensiondev/ui/SnackbarErrorMessage';
+
+<SnackbarContent variant="error">
+  <SnackbarErrorMessage
+    title="Invalid signer key"
+    message="The signer is not authorized to perform the requested operation. Please approve again."
+  />
+</SnackbarContent>`,
                 },
             ],
         },

@@ -1,3 +1,5 @@
+import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
+
 import type { CatalogCategory } from '#/catalog/types.js';
 import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
 import { BaseMenuItemDemo } from '#/components/catalog/BaseMenuItemDemo.js';
@@ -312,6 +314,24 @@ import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
   itemRender={resolveSourceUIName}
   LinkComponent={Link}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'timeline-title',
+            title: 'Timeline Title',
+            description:
+                'Live @dimensiondev/ui/TimelineTitle — the 60px desktop title bar used on bookmarks, notifications, and similar timeline layouts. The root is max-md:hidden (no className prop), so production hides it on narrow viewports; this demo forces it visible so the catalog preview is usable at any width.',
+            examples: [
+                {
+                    render: (
+                        <div className="w-full overflow-hidden rounded-lg border border-line max-md:[&>div]:flex">
+                            <TimelineTitle title="Home" />
+                        </div>
+                    ),
+                    usage: `import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
+
+<TimelineTitle title="Home" />`,
                 },
             ],
         },
