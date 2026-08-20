@@ -1,11 +1,11 @@
 'use client';
 
+import { MessageActions } from '@dimensiondev/ui/MessageActions';
 import { ReasoningRow } from '@dimensiondev/ui/ReasoningRow';
 import type { EveMessage } from 'eve/client';
 import { memo } from 'react';
 
 import { Markdown } from '#/components/Markdown.js';
-import { MessageActions } from '#/components/MessageActions.js';
 import { ToolCallCard } from '#/components/ToolCallCard.js';
 
 interface AssistantMessageProps {
@@ -89,7 +89,9 @@ export const AssistantMessage = memo(function AssistantMessage({
                     }
                 })}
             </div>
-            {!isStreaming ? <MessageActions text={copyText} className="-ml-1.5 mt-4" /> : null}
+            {!isStreaming ? (
+                <MessageActions text={copyText} copyLabel="Copy" copiedLabel="Copied" className="-ml-1.5 mt-4" />
+            ) : null}
         </div>
     );
 });

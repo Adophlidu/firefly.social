@@ -15,6 +15,7 @@ import { ComposerToolButtonDemo } from '#/components/catalog/ComposerToolButtonD
 import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
 import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
 import { IconButtonPresetsDemo } from '#/components/catalog/IconButtonPresetsDemo.js';
+import { MessageActionsDemo } from '#/components/catalog/MessageActionsDemo.js';
 import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
 import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -210,6 +211,24 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                     usage: `import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 
 <CopyTextButton text="0x1234...abcd" />`,
+                },
+            ],
+        },
+        {
+            slug: 'message-actions',
+            title: 'Message Actions',
+            description:
+                'Live @dimensiondev/ui/MessageActions — icon-button row under a settled chat message; copy toggles to a check icon for 1s. copyLabel and copiedLabel are required.',
+            examples: [
+                {
+                    render: (
+                        <Swatch label="default">
+                            <MessageActionsDemo />
+                        </Swatch>
+                    ),
+                    usage: `import { MessageActions } from '@dimensiondev/ui/MessageActions';
+
+<MessageActions text={messageText} copyLabel="Copy" copiedLabel="Copied" />`,
                 },
             ],
         },
