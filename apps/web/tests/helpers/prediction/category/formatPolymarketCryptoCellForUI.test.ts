@@ -4,6 +4,7 @@ import { formatPolymarketCryptoCellForUI } from '#/helpers/prediction/category/f
 import {
     type PolymarketEventListData,
     type PolymarketMarketData,
+    type PolymarketSeriesData,
     type PolymarketTagData,
     PolymarketUmaResolutionStatus,
 } from '#/providers/types/Firefly.js';
@@ -276,6 +277,92 @@ describe('formatPolymarketCryptoCellForUI — periodic detection (single variant
         const model = formatPolymarketCryptoCellForUI(singleEvent('bitcoin-up-or-down-special', 'Bitcoin'));
         expect(model).not.toBeNull();
         expect(model!.body.variant).toBe('single');
+    });
+});
+
+describe('formatPolymarketCryptoCellForUI — collapsed title (FW-8060)', () => {
+    it('maps each Up/Down period to its collapsed-title ticker + label', () => {
+        const cases: Array<[string, string, string]> = [
+            ['bitcoin-up-or-down-5m-1716123456', 'BTC', '5m'],
+            ['ethereum-up-or-down-15m-1716123456', 'ETH', '15m'],
+            ['solana-up-or-down-4h-1716123456', 'SOL', '4h'],
+            ['bitcoin-up-or-down-jul-15-2024-1pm-et', 'BTC', '1h'],
+            ['bitcoin-up-or-down-on-jul-15-2024', 'BTC', 'Daily'],
+        ];
+        for (const [slug, ticker, periodLabel] of cases) {
+            const model = formatPolymarketCryptoCellForUI(singleEvent(slug, 'Bitcoin'));
+            expect(model, slug).not.toBeNull();
+            expect(model!.coinTicker, slug).toBe(ticker);
+            expect(model!.periodLabel, slug).toBe(periodLabel);
+        }
+    });
+
+    it('keeps the raw title (no periodLabel) for threshold/multistrike events', () => {
+        const multistrike = baseEvent({
+            slug: 'bitcoin-multistrike-4h-jul-15',
+            markets: [
+                baseMarket({ id: 'a', slug: 'a', groupItemTitle: '62,000', outcomePrices: '["0.6","0.4"]' }),
+                baseMarket({ id: 'b', slug: 'b', groupItemTitle: '63,000', outcomePrices: '["0.3","0.7"]' }),
+            ],
+        });
+        const model = formatPolymarketCryptoCellForUI(multistrike);
+        expect(model).not.toBeNull();
+        expect(model!.periodLabel).toBeUndefined();
+        expect(model!.title).toBe('e1'); // raw event title kept verbatim
+
+        const hitPrice = baseEvent({
+            slug: 'what-price-will-bitcoin-hit-on-july-14',
+            markets: [
+                baseMarket({ id: 'a', slug: 'a', groupItemTitle: '↑ 65,000', outcomePrices: '["0.6","0.4"]' }),
+                baseMarket({ id: 'b', slug: 'b', groupItemTitle: '↑ 70,000', outcomePrices: '["0.3","0.7"]' }),
+            ],
+        });
+        const hitModel = formatPolymarketCryptoCellForUI(hitPrice);
+        expect(hitModel).not.toBeNull();
+        expect(hitModel!.periodLabel).toBeUndefined();
+        expect(hitModel!.coinTicker).toBe('BTC');
+    });
+
+    it('falls back to the display label as ticker for long-tail coins', () => {
+        const event = baseEvent({
+            slug: 'avalanche-up-or-down-15m-1716123456',
+            tags: [tag('crypto', 'Crypto'), tag('avalanche', 'Avalanche')],
+            markets: [
+                baseMarket({
+                    id: 'm1',
+                    slug: 'm1',
+                    outcomes: '["Up","Down"]',
+                    outcomePrices: '["0.6","0.4"]',
+                }),
+            ],
+        });
+        const model = formatPolymarketCryptoCellForUI(event);
+        expect(model).not.toBeNull();
+        expect(model!.coinTicker).toBe('Avalanche');
+        expect(model!.periodLabel).toBe('15m');
+    });
+
+    it('derives the period of an unrecognized Up/Down slug from its series recurrence', () => {
+        const event = singleEvent('bitcoin-up-or-down-special', 'Bitcoin');
+        event.series = [{ recurrence: '15m' } as PolymarketSeriesData];
+        const model = formatPolymarketCryptoCellForUI(event);
+        expect(model).not.toBeNull();
+        expect(model!.periodLabel).toBe('15m');
+    });
+
+    it('never sets periodLabel from series recurrence on a non-Up/Down event', () => {
+        // A hit-price event carrying a series recurrence must keep its raw title.
+        const event = baseEvent({
+            slug: 'what-price-will-bitcoin-hit-on-july-14',
+            series: [{ recurrence: 'daily' } as PolymarketSeriesData],
+            markets: [
+                baseMarket({ id: 'a', slug: 'a', groupItemTitle: '↑ 65,000', outcomePrices: '["0.6","0.4"]' }),
+                baseMarket({ id: 'b', slug: 'b', groupItemTitle: '↑ 70,000', outcomePrices: '["0.3","0.7"]' }),
+            ],
+        });
+        const model = formatPolymarketCryptoCellForUI(event);
+        expect(model).not.toBeNull();
+        expect(model!.periodLabel).toBeUndefined();
     });
 });
 

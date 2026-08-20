@@ -14,6 +14,7 @@ import { BetItem } from '#/components/BetItem.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
 import { SearchPredictionEventStatusTabs } from '#/components/Search/SearchPredictionEventStatusTabs.js';
+import { collapsePeriodicCryptoEvents } from '#/helpers/prediction/category/collapsePeriodicCryptoEvents.js';
 import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
 import { capturePolymarketSearchEventClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
@@ -29,7 +30,11 @@ function selector(data: SearchPredictionContentPagedData) {
         data.pages.flatMap((x) => x?.data?.events || []),
         (e) => e.id,
     );
-    return events;
+    // The pinned prediction (URL search) is a formatted BetsEventDataForUI at the front; only the
+    // raw Polymarket results can hold duplicate Up/Down windows, so collapse those (FW-8060).
+    const pinned = events.filter(isBetsEventDataForUI);
+    const raw = events.filter((x): x is PolymarketEventListData => !isBetsEventDataForUI(x));
+    return [...pinned, ...collapsePeriodicCryptoEvents(raw)];
 }
 
 export function SearchPredictionContent() {

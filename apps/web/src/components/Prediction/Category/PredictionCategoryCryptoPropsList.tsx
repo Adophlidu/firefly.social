@@ -9,6 +9,7 @@ import { memo, useEffect } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
+import { collapsePeriodicCryptoEvents } from '#/helpers/prediction/category/collapsePeriodicCryptoEvents.js';
 import { CRYPTO_PRIMARY_SLUG } from '#/helpers/prediction/category/constants.js';
 import {
     CRYPTO_ALL_SLUG,
@@ -18,7 +19,10 @@ import {
     getCryptoPeriod,
     getCryptoSecondaryCategory,
 } from '#/helpers/prediction/category/cryptoCategoryConfig.js';
-import { filterAndSortCryptoQuickBuyEvents } from '#/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
+import {
+    filterAndSortCryptoQuickBuyEvents,
+    hasAllQuickBuyCoins,
+} from '#/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
 import type { CategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
 import { useLocale } from '#/hooks/useLocale.js';
@@ -72,6 +76,12 @@ const CryptoGammaEventsList = memo<{
     /** Tag IDs to exclude (`exclude_tag_id`) — Pre-Market excludes `ipos`. */
     excludeTagIds?: number[];
     transform?: GammaTransform;
+    /**
+     * Paging stop condition over all events fetched so far (Quick Buy): once every coin has a
+     * collapsed card, more pages can only add duplicate windows — stop so the capped list (footer
+     * always in view) doesn't page the whole tag forever (FW-8060).
+     */
+    isPagingComplete?: (allEvents: PolymarketEventListData[]) => boolean;
     listKeySuffix: string;
 }>(function CryptoGammaEventsList({
     tagSlug,
@@ -80,6 +90,7 @@ const CryptoGammaEventsList = memo<{
     liveOnly,
     excludeTagIds,
     transform,
+    isPagingComplete,
     listKeySuffix,
 }) {
     const locale = useLocale();
@@ -112,12 +123,14 @@ const CryptoGammaEventsList = memo<{
                           offset: pageParam,
                           order: 'volume24hr',
                           locale,
+                          ...(liveOnly ? { end_date_min: new Date().toISOString() } : {}),
                           ...(excludeTagIds?.length ? { exclude_tag_id: excludeTagIds } : {}),
                       },
             ),
         initialPageParam: 0,
-        getNextPageParam: (lastPage, _allPages, lastPageParam) => {
+        getNextPageParam: (lastPage, allPages, lastPageParam) => {
             if (lastPage.length < GAMMA_EVENTS_PAGE_SIZE) return undefined;
+            if (isPagingComplete?.(allPages.flat())) return undefined;
             return lastPageParam + GAMMA_EVENTS_PAGE_SIZE;
         },
         select: (data) => {
@@ -127,6 +140,9 @@ const CryptoGammaEventsList = memo<{
             );
             return transform ? transform(flattened) : flattened;
         },
+        // Quick Buy (tagSlug mode) shows collapsed short-period windows (5m/15m roll over fast) —
+        // refresh so a rolled-over window swaps to the next one without a manual reload.
+        ...(tagSlug ? { refetchInterval: 60_000 } : {}),
     });
 
     // Quick Buy filters to BTC/ETH/SOL in `select`, so a raw gamma page can yield zero kept items
@@ -175,9 +191,13 @@ const CryptoAllEventsList = memo(function CryptoAllEventsList() {
             return lastPage?.nextIndicator?.id;
         },
         select: (data) =>
-            uniqBy(
-                data.pages.flatMap((page) => page?.data || []),
-                'id',
+            // FW-8060: collapse periodic Up/Down windows (one card per coin × period) so the All tab
+            // doesn't show N identically-titled `BTC Up or Down 15m` cards.
+            collapsePeriodicCryptoEvents(
+                uniqBy(
+                    data.pages.flatMap((page) => page?.data || []),
+                    'id',
+                ),
             ),
     });
 
@@ -216,8 +236,13 @@ export const PredictionCategoryCryptoPropsList = memo<Props>(function Prediction
         return (
             <CryptoGammaEventsList
                 tagSlug={period.tagSlug}
+                // Server-side zombie filter (short-period tags are full of past windows) — the
+                // client-side isQuickBuyEventLive equivalent; bounds both paging depth and the 60s
+                // all-pages refetch cost.
+                liveOnly
                 excludeTagIds={[CRYPTO_ETF_TAG_ID]}
                 transform={filterAndSortCryptoQuickBuyEvents}
+                isPagingComplete={hasAllQuickBuyCoins}
                 listKeySuffix={`${CRYPTO_QUICK_BUY_SLUG}:${periodSlug}`}
             />
         );

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { filterAndSortCryptoQuickBuyEvents } from '#/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
+import {
+    filterAndSortCryptoQuickBuyEvents,
+    hasAllQuickBuyCoins,
+} from '#/helpers/prediction/category/filterCryptoQuickBuyEvents.js';
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
 
 function baseEvent(overrides: Partial<PolymarketEventListData>): PolymarketEventListData {
@@ -87,5 +90,56 @@ describe('filterAndSortCryptoQuickBuyEvents', () => {
         ];
         const result = filterAndSortCryptoQuickBuyEvents(events);
         expect(result.map((event) => event.id)).toEqual(['btc-live', 'eth-open']);
+    });
+
+    it('collapses periodic Up/Down windows to one card per coin, current window first (FW-8060)', () => {
+        const now = Date.now();
+        const window = (id: string, coinSlug: string, offsetMinutes: number) =>
+            baseEvent({
+                id,
+                slug: `${coinSlug}-up-or-down-15m-${Math.floor((now + offsetMinutes * 60_000) / 1000)}`,
+                startDate: new Date(now + offsetMinutes * 60_000).toISOString(),
+                endDate: new Date(now + (offsetMinutes + 15) * 60_000).toISOString(),
+            });
+
+        const events = [
+            window('btc-upcoming', 'bitcoin', 15),
+            window('btc-current', 'bitcoin', -5),
+            window('eth-current', 'ethereum', -5),
+            window('sol-upcoming', 'solana', 15),
+        ];
+        const result = filterAndSortCryptoQuickBuyEvents(events);
+        expect(result.map((event) => event.id)).toEqual(['btc-current', 'eth-current', 'sol-upcoming']);
+    });
+});
+
+describe('hasAllQuickBuyCoins (paging stop condition)', () => {
+    const now = Date.now();
+    const window = (id: string, coinSlug: string) =>
+        baseEvent({
+            id,
+            slug: `${coinSlug}-updown-15m-${Math.floor(now / 1000)}`,
+            startDate: new Date(now - 60_000).toISOString(),
+            endDate: new Date(now + 10 * 60_000).toISOString(),
+        });
+
+    it('is false while a Quick Buy coin has no live window, true once BTC/ETH/SOL all have one', () => {
+        expect(hasAllQuickBuyCoins([window('btc', 'btc'), window('eth', 'eth')])).toBe(false);
+        expect(hasAllQuickBuyCoins([window('btc', 'btc'), window('eth', 'eth'), window('sol', 'sol')])).toBe(true);
+    });
+
+    it('is false when the only windows are zombies (paging must continue to find live ones)', () => {
+        const zombie = (id: string, coinSlug: string) =>
+            baseEvent({
+                id,
+                slug: `${coinSlug}-updown-15m-1`,
+                startDate: '2020-01-01T00:00:00Z',
+                endDate: '2020-01-01T00:15:00Z',
+            });
+        expect(hasAllQuickBuyCoins([zombie('btc', 'btc'), zombie('eth', 'eth'), zombie('sol', 'sol')])).toBe(false);
+    });
+
+    it('ignores non-Quick Buy coins, so a page of BNB/XRP windows alone stays incomplete', () => {
+        expect(hasAllQuickBuyCoins([window('bnb', 'bnb'), window('xrp', 'xrp')])).toBe(false);
     });
 });

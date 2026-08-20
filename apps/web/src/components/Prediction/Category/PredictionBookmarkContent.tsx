@@ -26,6 +26,9 @@ function getEventCardContent(index: number, event: PolymarketEventListData, onCl
                 liveMarketPrices={{}}
                 key={`${event.slug}-${index}`}
                 onLinkClick={onClick}
+                // Bookmarks deliberately keep every pinned window, so keep the raw title with its
+                // specific time range instead of the collapsed `{ticker} Up or Down {period}` (FW-8060).
+                collapsedTitle={false}
             />
         </div>
     );

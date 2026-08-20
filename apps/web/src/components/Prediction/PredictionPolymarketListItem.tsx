@@ -17,6 +17,8 @@ interface Props {
     liveMarketPrices: Record<string, string>;
     sportsCellClassName?: string;
     onLinkClick?: () => void;
+    /** See {@link PredictionCryptoCell}. Defaults to `true`; bookmarks opt out. */
+    collapsedTitle?: boolean;
 }
 
 export const PredictionPolymarketListItem = memo<Props>(function PredictionPolymarketListItem({
@@ -24,6 +26,7 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
     liveMarketPrices,
     sportsCellClassName,
     onLinkClick,
+    collapsedTitle = true,
 }) {
     const sportsEvent = data as PolymarketSportsEvent;
     const model = formatPolymarketSportsEventForUI(sportsEvent);
@@ -42,7 +45,14 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
     // the dedicated crypto cell; non-periodic markets fall through to the generic `BetItem`.
     const cryptoCell = formatPolymarketCryptoCellForUI(data);
     if (cryptoCell) {
-        return <PredictionCryptoCell model={cryptoCell} className={sportsCellClassName} onLinkClick={onLinkClick} />;
+        return (
+            <PredictionCryptoCell
+                model={cryptoCell}
+                className={sportsCellClassName}
+                onLinkClick={onLinkClick}
+                collapsedTitle={collapsedTitle}
+            />
+        );
     }
 
     return (

@@ -37,6 +37,34 @@ export const CRYPTO_DISPLAY_NAME: Record<PredictionCrypto, string> = {
 };
 
 /**
+ * Ticker symbols for the collapsed periodic-card title (`BTC Up or Down 15m`, FW-8060). The subtitle
+ * keeps using {@link CRYPTO_DISPLAY_NAME} full names — the ticker is only for the collapsed title.
+ */
+export const CRYPTO_TICKER: Record<PredictionCrypto, string> = {
+    [PredictionCrypto.Bitcoin]: 'BTC',
+    [PredictionCrypto.Ethereum]: 'ETH',
+    [PredictionCrypto.Solana]: 'SOL',
+    [PredictionCrypto.XRP]: 'XRP',
+    [PredictionCrypto.Dogecoin]: 'DOGE',
+    [PredictionCrypto.Hype]: 'HYPE',
+    [PredictionCrypto.BNB]: 'BNB',
+};
+
+/**
+ * Ticker for the collapsed up/down card title. Known coins use {@link CRYPTO_TICKER}; long-tail
+ * assets (Hyperliquid, Chainlink, …) fall back to the display label from
+ * {@link resolveCryptoCoinLabelFromEventListData}, or `null` when nothing resolves.
+ */
+export function resolveCryptoCoinTickerFromEventListData(
+    event: Pick<PolymarketEventListData, 'slug' | 'series' | 'tags'>,
+): string | null {
+    const coin = resolveCryptoCoinFromEventListData(event);
+    if (coin) return CRYPTO_TICKER[coin];
+
+    return resolveCryptoCoinLabelFromEventListData(event);
+}
+
+/**
  * Resolve the coin of a list event from its slug and series slugs. Mirrors the provider-layer
  * `resolveCryptoFromPolymarketEvent` but operates on {@link PolymarketEventListData} (which carries
  * `slug` + `series[].slug`). Returns the first coin whose pattern matches any candidate slug.

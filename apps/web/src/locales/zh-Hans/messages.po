@@ -2596,6 +2596,9 @@ msgstr "定时发布"
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "您也可以在区块链浏览器页面找到更详细的持币者分析。"
 
+msgid "Up or Down"
+msgstr "涨或跌"
+
 msgid "Upload photo"
 msgstr "上传照片"
 
@@ -5149,6 +5152,9 @@ msgstr "正在解读卦象…"
 
 msgid "Choose Wallet"
 msgstr "选择钱包"
+
+msgid "Daily"
+msgstr "每日"
 
 msgid "Final results"
 msgstr "最终结果"

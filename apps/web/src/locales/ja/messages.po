@@ -2596,6 +2596,9 @@ msgstr "予約"
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "場合によっては、エクスプローラーページでホルダーの詳細な内訳を確認できます。"
 
+msgid "Up or Down"
+msgstr "アップかダウンか"
+
 msgid "Upload photo"
 msgstr "写真をアップロード"
 
@@ -5149,6 +5152,9 @@ msgstr "サインを解読中…"
 
 msgid "Choose Wallet"
 msgstr "ウォレットを選択"
+
+msgid "Daily"
+msgstr "デイリー"
 
 msgid "Final results"
 msgstr "最終結果"

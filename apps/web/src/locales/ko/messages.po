@@ -2596,6 +2596,9 @@ msgstr "예약"
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "경우에 따라 익스플로러 페이지에서 보유자에 대한 더 자세한 분석을 확인할 수 있습니다."
 
+msgid "Up or Down"
+msgstr "오를까 내릴까"
+
 msgid "Upload photo"
 msgstr "사진 업로드"
 
@@ -5149,6 +5152,9 @@ msgstr "사인 해독 중…"
 
 msgid "Choose Wallet"
 msgstr "지갑 선택"
+
+msgid "Daily"
+msgstr "데일리"
 
 msgid "Final results"
 msgstr "최종 결과"

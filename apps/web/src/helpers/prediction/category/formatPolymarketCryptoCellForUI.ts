@@ -1,12 +1,20 @@
+import { t } from '@lingui/core/macro';
+
 import { formatPolymarketEventListData } from '#/helpers/formatPolymarketEventListData.js';
-import { resolveCryptoCoinLabelFromEventListData } from '#/helpers/prediction/category/cryptoCoinPatterns.js';
+import {
+    resolveCryptoCoinLabelFromEventListData,
+    resolveCryptoCoinTickerFromEventListData,
+} from '#/helpers/prediction/category/cryptoCoinPatterns.js';
 import {
     isMarketDecided,
     selectPolymarketListMarketsForDisplay,
 } from '#/helpers/prediction/selectPolymarketListMarketsForDisplay.js';
-import { resolveCryptoUpDownFromEvent } from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
+import {
+    getPredictionUpDownRecurrenceFromPolymarketEvent,
+    resolveCryptoUpDownFromEvent,
+} from '#/providers/prediction/polymarket/resolveCryptoUpDownFromEvent.js';
 import type { PolymarketEventListData } from '#/providers/types/Firefly.js';
-import type { BetsMarketDataForUI } from '#/types/prediction.js';
+import { type BetsMarketDataForUI, PredictionRecurrence } from '#/types/prediction.js';
 
 export interface PredictionCryptoCellOutcome {
     label: string;
@@ -44,9 +52,17 @@ export interface PredictionCryptoCellViewModel {
     eventId: string;
     hasBookmarked?: boolean;
     title: string;
+    /**
+     * Collapsed title period label (`5m` / `15m` / `4h` / `1h` / `Daily`, FW-8060). Set only for the
+     * Up/Down family; when present the card renders `{coinTicker} Up or Down {periodLabel}` instead of
+     * {@link title} (which carries the raw window range, e.g. "3:00AM-3:15AM ET").
+     */
+    periodLabel?: string;
     /** Resolved image src (`event.image || event.icon`). */
     image: string;
     coinLabel: string;
+    /** Ticker (`BTC`/`ETH`/…, or the long-tail label) for the collapsed up/down title. */
+    coinTicker: string;
     isLive: boolean;
     body: PredictionCryptoCellSingleBody | PredictionCryptoCellMultiBody;
 }
@@ -76,6 +92,26 @@ const parsePricePercent = (price: string | undefined | null): number =>
     Math.min(100, Math.max(0, parsePrice(price) * 100));
 
 /**
+ * Period → collapsed-title label (FW-8060 vocabulary: "BTC Up or Down 15m" / "BTC Up or Down Daily").
+ * Intentionally differs from the Quick Buy tab `mobileLabel` (`1hr`/`4hrs`). Interval symbols stay
+ * untranslated; `Daily` is a word and goes through Lingui (the tabs localize it too).
+ */
+function getRecurrenceTitleLabel(recurrence: PredictionRecurrence): string {
+    switch (recurrence) {
+        case PredictionRecurrence.FiveMinutes:
+            return '5m';
+        case PredictionRecurrence.FifteenMinutes:
+            return '15m';
+        case PredictionRecurrence.FourHours:
+            return '4h';
+        case PredictionRecurrence.Hour:
+            return '1h';
+        case PredictionRecurrence.Daily:
+            return t`Daily`;
+    }
+}
+
+/**
  * View model for the periodic-crypto list cell (Figma 85151:45725). Returns `null` (→ caller falls
  * back to `BetItem`) unless the event is crypto AND periodic: a known interval slug
  * (5m/15m/4h/hourly/daily/multistrike/up-down) OR a crypto multi-market threshold event
@@ -87,6 +123,9 @@ export function formatPolymarketCryptoCellForUI(event: PolymarketEventListData):
     const classification = resolveCryptoUpDownFromEvent(event);
     const coinLabel = resolveCryptoCoinLabelFromEventListData(event);
     if (!coinLabel) return null;
+    const coinTicker = resolveCryptoCoinTickerFromEventListData(event) ?? coinLabel;
+    const recurrence = getPredictionUpDownRecurrenceFromPolymarketEvent(event);
+    const periodLabel = recurrence ? getRecurrenceTitleLabel(recurrence) : undefined;
 
     const isSlugPeriodic = classification.kind !== 'other' || classification.isUpDownFamily;
     const isCryptoThresholdMulti = event.markets.length > 1 && event.markets.some((market) => !!market.groupItemTitle);
@@ -117,8 +156,10 @@ export function formatPolymarketCryptoCellForUI(event: PolymarketEventListData):
             eventId: event.id,
             hasBookmarked: event.has_bookmarked,
             title: formatted.title,
+            periodLabel,
             image,
             coinLabel,
+            coinTicker,
             isLive,
             body: { variant: 'single', marketSlug: market.slug ?? '', outcomes },
         };
@@ -152,8 +193,10 @@ export function formatPolymarketCryptoCellForUI(event: PolymarketEventListData):
         eventId: event.id,
         hasBookmarked: event.has_bookmarked,
         title: formatted.title,
+        periodLabel,
         image,
         coinLabel,
+        coinTicker,
         isLive,
         body: { variant: 'multi', rows },
     };

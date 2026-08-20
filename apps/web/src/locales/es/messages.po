@@ -2608,6 +2608,9 @@ msgstr "Programar"
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "En algunos casos, también puedes encontrar un desglose más detallado de los titulares en la página del explorador."
 
+msgid "Up or Down"
+msgstr "Sube o baja"
+
 msgid "Upload photo"
 msgstr "Subir foto"
 
@@ -5175,6 +5178,9 @@ msgstr "Decodificando el signo…"
 
 msgid "Choose Wallet"
 msgstr "Seleccionar Cartera"
+
+msgid "Daily"
+msgstr "Diario"
 
 msgid "Final results"
 msgstr "Resultados finales"

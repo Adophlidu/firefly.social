@@ -10,6 +10,7 @@ import { useCallback } from 'react';
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
 import { useSearchParams } from '#/esm/navigation.js';
+import { collapsePeriodicCryptoEvents } from '#/helpers/prediction/category/collapsePeriodicCryptoEvents.js';
 import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
 import { useLocale } from '#/hooks/useLocale.js';
@@ -38,9 +39,13 @@ export function PredictionList({ source }: Props) {
             return lastPage?.nextIndicator?.id;
         },
         select: (data) =>
-            uniqBy(
-                data.pages.flatMap((x) => x?.data || []),
-                'id',
+            // FW-8060: collapse periodic Up/Down windows (one card per coin × period) so the explore
+            // list doesn't show N identically-titled `BTC Up or Down 15m` cards.
+            collapsePeriodicCryptoEvents(
+                uniqBy(
+                    data.pages.flatMap((x) => x?.data || []),
+                    'id',
+                ),
             ),
     });
 

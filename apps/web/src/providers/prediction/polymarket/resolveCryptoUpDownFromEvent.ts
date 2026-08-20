@@ -178,13 +178,29 @@ function isPredictionRecurrence(value: string): value is PredictionRecurrence {
     return (Object.values(PredictionRecurrence) as string[]).includes(value);
 }
 
+/** Accepts both the detail `PolymarketEvent` and the list `PolymarketEventListData` series shapes. */
+type PolymarketEventWithSeries =
+    | PolymarketEvent
+    | (PolymarketEventLike & { series?: Array<{ recurrence?: string | null }> | null });
+
+function getSeriesRecurrence(event: PolymarketEventWithSeries): PredictionRecurrence | undefined {
+    const seriesRecurrence = event.series?.[0]?.recurrence;
+    if (seriesRecurrence && isPredictionRecurrence(seriesRecurrence)) {
+        return seriesRecurrence;
+    }
+
+    return;
+}
+
 /**
- * Resolves `PredictionRecurrence` from a Polymarket event.
+ * Resolves `PredictionRecurrence` from a Polymarket event (detail or list shape).
  *
  * Priority: slug patterns (5m / 15m / 4h / hourly / daily / multistrike-4h) → `event.series[0].recurrence`.
  * Unrecognized markets return `undefined` unless series recurrence is set.
  */
-export function getPredictionRecurrenceFromPolymarketEvent(event: PolymarketEvent): PredictionRecurrence | undefined {
+export function getPredictionRecurrenceFromPolymarketEvent(
+    event: PolymarketEventWithSeries,
+): PredictionRecurrence | undefined {
     const classification = resolveCryptoUpDownFromEvent(event);
 
     switch (classification.kind) {
@@ -200,12 +216,35 @@ export function getPredictionRecurrenceFromPolymarketEvent(event: PolymarketEven
             break;
     }
 
-    const seriesRecurrence = event.series?.[0]?.recurrence;
-    if (seriesRecurrence && isPredictionRecurrence(seriesRecurrence)) {
-        return seriesRecurrence;
-    }
+    return getSeriesRecurrence(event);
+}
 
-    return;
+/**
+ * Resolves the Up/Down-family period of a list event for the collapsed crypto card (FW-8060).
+ *
+ * Unlike {@link getPredictionRecurrenceFromPolymarketEvent}, threshold-style markets (multistrike-4h,
+ * hit-price) are excluded — only the Up/Down family collapses to one card per coin. Unrecognized
+ * Up/Down slug shapes (new period variants) fall back to `series[0].recurrence` so they still
+ * collapse; anything without a resolvable period returns `undefined` (→ passthrough).
+ */
+export function getPredictionUpDownRecurrenceFromPolymarketEvent(
+    event: PolymarketEventLike & { series?: Array<{ recurrence?: string | null }> | null },
+): PredictionRecurrence | undefined {
+    const classification = resolveCryptoUpDownFromEvent(event);
+
+    switch (classification.kind) {
+        case 'crypto-up-down-short':
+            return classification.recurrence;
+        case 'hourly-up-down':
+            return PredictionRecurrence.Hour;
+        case 'daily-up-down':
+            return PredictionRecurrence.Daily;
+        case 'multistrike-4h':
+            return;
+        case 'other':
+            if (!classification.isUpDownFamily) return;
+            return getSeriesRecurrence(event);
+    }
 }
 
 /**

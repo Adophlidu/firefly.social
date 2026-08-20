@@ -14,6 +14,7 @@ import { PredictionPolymarketListItem } from '#/components/Prediction/Prediction
 import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
 import type { PredictionCategoryPropsInitialData } from '#/helpers/buildPredictionCategoryPropsInitialData.js';
 import { formatPolymarketEventListData } from '#/helpers/formatPolymarketEventListData.js';
+import { collapsePeriodicCryptoEvents } from '#/helpers/prediction/category/collapsePeriodicCryptoEvents.js';
 import { FIFA_EXCLUDE_TAG_ID } from '#/helpers/prediction/category/isFifaCategoryContext.js';
 import {
     getCategoryPropsTagSlug,
@@ -127,9 +128,13 @@ const CategoryEventListPropsList = memo<{
             return lastPage?.nextIndicator?.id;
         },
         select: (data) =>
-            uniqBy(
-                data.pages.flatMap((page) => page?.data || []),
-                'id',
+            // FW-8060: collapse periodic Up/Down windows (one card per coin × period) so trending/new
+            // don't show N identically-titled `BTC Up or Down 15m` cards.
+            collapsePeriodicCryptoEvents(
+                uniqBy(
+                    data.pages.flatMap((page) => page?.data || []),
+                    'id',
+                ),
             ),
         initialData: fireflyAccountId ? undefined : initialPropsListPage,
         initialDataUpdatedAt: !fireflyAccountId && initialPropsListPage ? 0 : undefined,

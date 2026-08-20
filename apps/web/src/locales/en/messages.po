@@ -2608,6 +2608,9 @@ msgstr "Schedule"
 msgid "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 msgstr "In some cases, you can also find a more detailed breakdown of holders in the explorer page."
 
+msgid "Up or Down"
+msgstr "Up or Down"
+
 msgid "Upload photo"
 msgstr "Upload photo"
 
@@ -5175,6 +5178,9 @@ msgstr "Decoding the sign…"
 
 msgid "Choose Wallet"
 msgstr "Choose Wallet"
+
+msgid "Daily"
+msgstr "Daily"
 
 msgid "Final results"
 msgstr "Final results"

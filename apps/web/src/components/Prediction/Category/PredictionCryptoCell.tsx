@@ -24,6 +24,12 @@ interface Props {
     model: PredictionCryptoCellViewModel;
     className?: string;
     onLinkClick?: () => void;
+    /**
+     * Render the collapsed `{ticker} Up or Down {period}` title (default). Lists that deliberately
+     * keep every window (bookmarks — the user pinned specific windows) pass `false` to keep the raw
+     * title with its specific time range.
+     */
+    collapsedTitle?: boolean;
 }
 
 /**
@@ -38,7 +44,12 @@ const BAR_RED_CLASS = 'bg-[#ff564d]';
 /** Mirrors BetItem — only render the green gradient when the win-rate clears 5%. */
 const MIN_RATIO_FOR_BACKGROUND = 5;
 
-export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({ model, className, onLinkClick }) {
+export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({
+    model,
+    className,
+    onLinkClick,
+    collapsedTitle = true,
+}) {
     const isMulti = model.body.variant === 'multi';
     const eventHref = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, model.eventSlug, {
         multiple: isMulti,
@@ -53,7 +64,7 @@ export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({ 
             href={eventHref}
             onClick={onLinkClick}
         >
-            <CryptoCellHeader model={model} />
+            <CryptoCellHeader model={model} collapsedTitle={collapsedTitle} />
             {model.body.variant === 'single' ? (
                 <SingleMarketBody body={model.body} />
             ) : (
@@ -63,31 +74,41 @@ export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({ 
     );
 });
 
-const CryptoCellHeader = memo<{ model: PredictionCryptoCellViewModel }>(function CryptoCellHeader({ model }) {
-    return (
-        <div className="flex items-center gap-2">
-            <PredictionEventImage
-                platform={PredictionPlatform.Polymarket}
-                src={model.image}
-                alt={model.title}
-                className="shrink-0"
-                width={40}
-                height={40}
-            />
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <h3 className="line-clamp-1 text-left text-base font-semibold leading-5 text-lightMain">
-                    {model.title}
-                </h3>
-                <LiveSubtitle model={model} />
+const CryptoCellHeader = memo<{ model: PredictionCryptoCellViewModel; collapsedTitle: boolean }>(
+    function CryptoCellHeader({ model, collapsedTitle }) {
+        return (
+            <div className="flex items-center gap-2">
+                <PredictionEventImage
+                    platform={PredictionPlatform.Polymarket}
+                    src={model.image}
+                    alt={model.title}
+                    className="shrink-0"
+                    width={40}
+                    height={40}
+                />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <h3 className="line-clamp-1 text-left text-base font-semibold leading-5 text-lightMain">
+                        {/* FW-8060: periodic windows collapse to one card per coin — the raw title (which
+                    carries the specific time range) becomes `{ticker} Up or Down {period}`. */}
+                        {collapsedTitle && model.periodLabel ? (
+                            <>
+                                {model.coinTicker} <Trans>Up or Down</Trans> {model.periodLabel}
+                            </>
+                        ) : (
+                            model.title
+                        )}
+                    </h3>
+                    <LiveSubtitle model={model} />
+                </div>
+                <PredictionBookmarkButton
+                    eventId={model.eventId}
+                    eventSlug={model.eventSlug}
+                    bookmarked={model.hasBookmarked}
+                />
             </div>
-            <PredictionBookmarkButton
-                eventId={model.eventId}
-                eventSlug={model.eventSlug}
-                bookmarked={model.hasBookmarked}
-            />
-        </div>
-    );
-});
+        );
+    },
+);
 
 const LiveSubtitle = memo<{ model: PredictionCryptoCellViewModel }>(function LiveSubtitle({ model }) {
     if (!model.isLive) {
