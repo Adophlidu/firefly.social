@@ -4,7 +4,7 @@ Package Analysis
 Application: apps/web
 
 Total packages: 2193
-Packages with multiple versions: 309
+Packages with multiple versions: 297
 
 Legend:
   * = Direct dependency (listed in package.json for this app's scope)
@@ -77,7 +77,7 @@ Packages with Multiple Versions
  @img/sharp-win32-x64@0.34.5,0.35.3
  @jridgewell/trace-mapping@0.3.31,0.3.9
  @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.2,1.2.3
-*@next/eslint-plugin-next@16.2.12,16.3.0
+*@next/eslint-plugin-next@16.2.12,16.3.1
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
  @oxc-project/types@0.127.0,0.142.0
  @radix-ui/primitive@1.1.4,1.1.7
@@ -158,20 +158,9 @@ Packages with Multiple Versions
  @solana/transaction-messages@4.0.0,5.5.1
  @solana/transactions@4.0.0,5.5.1
  @standard-schema/spec@1.0.0,1.1.0
- @swc/helpers@0.5.15,0.5.23
  @tybys/wasm-util@0.10.2,0.10.3
  @types/unist@2.0.11,3.0.3
  @types/ws@7.4.7,8.18.1
-*@typescript-eslint/eslint-plugin@8.61.0,8.65.0
-*@typescript-eslint/parser@8.61.0,8.65.0
- @typescript-eslint/project-service@8.61.0,8.65.0
- @typescript-eslint/scope-manager@8.61.0,8.65.0
- @typescript-eslint/tsconfig-utils@8.61.0,8.65.0
- @typescript-eslint/type-utils@8.61.0,8.65.0
- @typescript-eslint/types@8.61.0,8.65.0
- @typescript-eslint/typescript-estree@8.61.0,8.65.0
- @typescript-eslint/utils@8.61.0,8.65.0
- @typescript-eslint/visitor-keys@8.61.0,8.65.0
 *@upstash/redis@1.25.1,1.38.1
  @wallet-standard/base@1.1.0,1.1.1
  @wallet-standard/features@1.1.0,1.1.1
@@ -223,7 +212,7 @@ Packages with Multiple Versions
  es-module-lexer@1.7.0,2.3.1
 *esbuild@0.25.12,0.27.3,0.27.7,0.28.1
  escape-string-regexp@1.0.5,4.0.0,5.0.0
-*eslint-config-next@16.2.12,16.3.0
+*eslint-config-next@16.2.12,16.3.1
 *eslint-plugin-react-hooks@5.2.0,7.1.1
  eslint-scope@5.1.1,8.4.0
  eslint-visitor-keys@3.4.3,4.2.1,5.0.1
@@ -303,7 +292,6 @@ Packages with Multiple Versions
 *twemoji-parser@11.0.2,14.0.0
  type-fest@0.7.1,4.41.0
 *typescript@6.0.3,7.0.2
- typescript-eslint@8.61.0,8.65.0
  undici-types@6.21.0,7.29.0
  unist-util-is@2.1.3,6.0.1
  unist-util-visit-parents@2.0.1,6.0.2
@@ -693,17 +681,17 @@ Packages with Single Version
  @napi-rs/magic-string-win32-arm64-msvc@0.3.4
  @napi-rs/magic-string-win32-ia32-msvc@0.3.4
  @napi-rs/magic-string-win32-x64-msvc@0.3.4
-*@next/bundle-analyzer@16.3.0
- @next/env@16.3.0
- @next/swc-darwin-arm64@16.3.0
- @next/swc-darwin-x64@16.3.0
- @next/swc-linux-arm64-gnu@16.3.0
- @next/swc-linux-arm64-musl@16.3.0
- @next/swc-linux-x64-gnu@16.3.0
- @next/swc-linux-x64-musl@16.3.0
- @next/swc-win32-arm64-msvc@16.3.0
- @next/swc-win32-x64-msvc@16.3.0
-*@next/third-parties@16.3.0
+*@next/bundle-analyzer@16.3.1
+ @next/env@16.3.1
+ @next/swc-darwin-arm64@16.3.1
+ @next/swc-darwin-x64@16.3.1
+ @next/swc-linux-arm64-gnu@16.3.1
+ @next/swc-linux-arm64-musl@16.3.1
+ @next/swc-linux-x64-gnu@16.3.1
+ @next/swc-linux-x64-musl@16.3.1
+ @next/swc-win32-arm64-msvc@16.3.1
+ @next/swc-win32-x64-msvc@16.3.1
+*@next/third-parties@16.3.1
 *@nktkas/hyperliquid@0.32.2
  @nktkas/rews@2.1.2
  @noble/ciphers@1.3.0
@@ -1013,6 +1001,7 @@ Packages with Single Version
  @swc/core-win32-ia32-msvc@1.15.41
  @swc/core-win32-x64-msvc@1.15.41
  @swc/counter@0.1.3
+ @swc/helpers@0.5.23
  @swc/types@0.1.28
 *@tailwindcss/forms@0.5.11
  @tanstack/history@1.162.0
@@ -1103,6 +1092,16 @@ Packages with Single Version
  @types/webpack@5.28.5
  @types/yargs@17.0.35
  @types/yargs-parser@21.0.3
+*@typescript-eslint/eslint-plugin@8.65.0
+*@typescript-eslint/parser@8.65.0
+ @typescript-eslint/project-service@8.65.0
+ @typescript-eslint/scope-manager@8.65.0
+ @typescript-eslint/tsconfig-utils@8.65.0
+ @typescript-eslint/type-utils@8.65.0
+ @typescript-eslint/types@8.65.0
+ @typescript-eslint/typescript-estree@8.65.0
+ @typescript-eslint/utils@8.65.0
+ @typescript-eslint/visitor-keys@8.65.0
  @typescript/typescript-aix-ppc64@7.0.2
  @typescript/typescript-darwin-arm64@7.0.2
  @typescript/typescript-darwin-x64@7.0.2
@@ -1795,7 +1794,7 @@ Packages with Single Version
  natural-compare@1.4.0
  negotiator@1.0.0
  neo-async@2.6.2
-*next@16.3.0
+*next@16.3.1
 *next-auth@4.24.15
  nf3@0.3.17
  no-case@3.0.4
@@ -2116,6 +2115,7 @@ Packages with Single Version
  typed-array-byte-length@1.0.3
  typed-array-byte-offset@1.0.4
  typed-array-length@1.0.8
+ typescript-eslint@8.65.0
  ufo@1.6.4
  uhyphen@0.2.0
  uint8arrays@3.1.1
