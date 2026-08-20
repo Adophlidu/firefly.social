@@ -1,0 +1,116 @@
+import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+
+/**
+ * True when this app is mounted inside a same-origin iframe (embedded in
+ * firefly-web or firefly-wallet), as opposed to a direct top-level
+ * navigation to /chat.
+ */
+export function isEmbedded(): boolean {
+    try {
+        return window.self !== window.top;
+    } catch {
+        return true;
+    }
+}
+
+/** Ask the host to open its login flow. No-op outside an iframe. */
+export function requestHostLogin() {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(IframeBridgeMethod.LOGIN, { source: 'chat' });
+}
+
+/** Ask the host to show a toast. No-op outside an iframe. */
+export function notifyHost(type: 'success' | 'error' | 'info' | 'warning', message: string) {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(IframeBridgeMethod.ENQUEUE_MESSAGE, { type, message });
+}
+
+/**
+ * Best-effort ping after a wallet-signing approval completes, so the host
+ * wallet UI (balances, tx history) refreshes. Safe to call unconditionally —
+ * the bridge is a no-op outside an iframe.
+ */
+export function requestHostWalletRefresh() {
+    if (!isEmbedded()) return;
+    void iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_REFRESH, {});
+}
+
+/**
+ * Ask the host wrapper to mirror this session id into ITS OWN top-level URL
+ * (`/chat/<sessionId>`). Not part of `@dimensiondev/iframe-bridge`: that
+ * package's request/response RPC is shared by every iframe host, including
+ * the wallet, which has no stake in this — this is a fire-and-forget signal
+ * specific to the /chat host wrapper. Same-origin only, checked via
+ * `targetOrigin` on `postMessage`: real deployments reach this same-origin
+ * through the /chat-iframe reverse proxy
+ * (apps/web/.next-config/rewrite.config.json), so `window.location.origin`
+ * here already equals the host's. A cross-origin local dev setup (different
+ * ports) never delivers the message — the browser drops it silently — which
+ * matches every other same-origin-only bridge feature in this app.
+ *
+ * This is what actually survives a refresh: this app's own
+ * `history.replaceState` calls (see ChatSession.tsx) only ever touch the
+ * iframe's own internal URL, which is invisible to the browser's address bar
+ * and is exactly what gets thrown away and reloaded fresh — from this app's
+ * root, with no session — every time the TOP-level page reloads. The host
+ * listens on `(normal)/chat/[sessionId]/page.tsx` and applies this with a raw
+ * `history.replaceState` too, not a Next.js router navigation: a real route
+ * transition would re-render the host tree and reset the iframe's `src`,
+ * reloading the very conversation this is trying to preserve.
+ */
+export function requestHostSessionSync(sessionId: string) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'session', sessionId }, window.location.origin);
+}
+
+/** Ask the host wrapper to drop back to the plain `/chat` URL (no session id). */
+export function requestHostNewChat() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'new-chat' }, window.location.origin);
+}
+
+/**
+ * Host → iframe: focus the composer. Sent after the host history drawer
+ * finishes closing on "New chat", so focus can land on the textarea once
+ * Headless UI's dialog trap has released. Same-origin only; a cross-origin
+ * local-dev iframe never delivers this, matching the other bridge signals.
+ */
+export function isHostFocusComposerMessage(data: unknown): data is { source: 'firefly-web'; type: 'focus-composer' } {
+    return (
+        typeof data === 'object' &&
+        data !== null &&
+        (data as { source?: unknown }).source === 'firefly-web' &&
+        (data as { type?: unknown }).type === 'focus-composer'
+    );
+}
+
+/**
+ * Ask the host wrapper to open ITS OWN history drawer, rendered outside the
+ * iframe so its `fixed inset-0` covers the real browser viewport instead of
+ * being clipped to the iframe's box. A standalone (non-embedded) load has no
+ * host to ask, so it keeps using this app's own ChatHistoryPanel instead.
+ */
+export function requestHostOpenHistory() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'open-history' }, window.location.origin);
+}
+
+/**
+ * Ask the host wrapper to open its Media Viewer panel next to the chat,
+ * previewing a URL the agent produced (e.g. a sandbox-hosted page). Rendered
+ * host-side, not inside this iframe, so it can sit beside — not on top of —
+ * the conversation. No-op outside an embedded load.
+ */
+export function requestHostOpenMediaViewer(url: string, title?: string) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'open-media-viewer', url, title },
+        window.location.origin,
+    );
+}
+
+/** Ask the host wrapper to close the Media Viewer panel. */
+export function requestHostCloseMediaViewer() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'close-media-viewer' }, window.location.origin);
+}

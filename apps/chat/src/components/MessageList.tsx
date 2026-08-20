@@ -1,0 +1,304 @@
+'use client';
+
+import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
+import { classNames } from '@dimensiondev/utils/classNames';
+import type { EveMessage } from 'eve/client';
+import type { UseEveAgentStatus } from 'eve/react';
+import {
+    memo,
+    type Ref,
+    useCallback,
+    useEffect,
+    useImperativeHandle,
+    useLayoutEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
+
+import { AssistantMessage } from '#/components/AssistantMessage.js';
+import { MessageQuickNav } from '#/components/MessageQuickNav.js';
+import { ThinkingIndicator } from '#/components/ThinkingIndicator.js';
+import { UserMessage } from '#/components/UserMessage.js';
+import {
+    getUserTurns,
+    MIN_USER_TURNS_FOR_QUICK_NAV,
+    resolveActiveTurnIndex,
+    shouldShowQuickNav,
+    userMessageElementId,
+} from '#/lib/userTurns.js';
+
+const FOLLOW_THRESHOLD_PX = 80;
+const ACTIVE_TURN_MARKER_PX = 96;
+
+export interface MessageListHandle {
+    scrollToBottom: () => void;
+}
+
+interface MessageListProps {
+    messages: readonly EveMessage[];
+    status: UseEveAgentStatus;
+    onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
+    onFollowingChange?: (following: boolean) => void;
+    className?: string;
+    ref?: Ref<MessageListHandle>;
+}
+
+function hasVisibleContent(message: EveMessage | undefined): boolean {
+    if (!message) return false;
+    return message.parts.some(
+        (part) =>
+            (part.type === 'text' && part.text.length > 0) ||
+            (part.type === 'reasoning' && part.text.length > 0) ||
+            part.type === 'dynamic-tool' ||
+            part.type === 'authorization',
+    );
+}
+
+export const MessageList = memo(function MessageList({
+    messages,
+    status,
+    onRespond,
+    onFollowingChange,
+    className,
+    ref,
+}: MessageListProps) {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const lastUserMessageRef = useRef<HTMLDivElement>(null);
+    // Follow the live tail unless the user has scrolled away to read earlier content.
+    const followingRef = useRef(true);
+    const programmaticScrollRef = useRef(false);
+    const userScrollingRef = useRef(false);
+    const onFollowingChangeRef = useRef(onFollowingChange);
+    onFollowingChangeRef.current = onFollowingChange;
+    const userTurns = useMemo(() => getUserTurns(messages), [messages]);
+    const userMessageCount = userTurns.length;
+    const prevUserMessageCount = useRef(userMessageCount);
+    const [threadSize, setThreadSize] = useState({ contentHeight: 0, viewportHeight: 0 });
+    const showQuickNav = shouldShowQuickNav(userMessageCount, threadSize.contentHeight, threadSize.viewportHeight);
+    const [activeTurnIndex, setActiveTurnIndex] = useState(0);
+    const jumpingRef = useRef(false);
+    const userTurnsRef = useRef(userTurns);
+    userTurnsRef.current = userTurns;
+
+    const syncFollowing = useCallback((next: boolean) => {
+        if (followingRef.current === next) return;
+        followingRef.current = next;
+        onFollowingChangeRef.current?.(next);
+    }, []);
+
+    // Waiting on the model: submitted always, or streaming until the last assistant
+    // message has anything visible yet (text/reasoning/a tool call starting).
+    const lastMessage = messages.at(-1);
+    const showThinking =
+        status === 'submitted' ||
+        (status === 'streaming' && (lastMessage?.role !== 'assistant' || !hasVisibleContent(lastMessage)));
+
+    const pinToBottom = useCallback(() => {
+        if (!followingRef.current || userScrollingRef.current) return;
+        const container = containerRef.current;
+        if (!container) return;
+        programmaticScrollRef.current = true;
+        container.scrollTop = container.scrollHeight;
+        programmaticScrollRef.current = false;
+    }, []);
+
+    const scrollToBottom = useCallback(() => {
+        syncFollowing(true);
+        userScrollingRef.current = false;
+        const container = containerRef.current;
+        if (!container) return;
+        programmaticScrollRef.current = true;
+        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }, [syncFollowing]);
+
+    useImperativeHandle(ref, () => ({ scrollToBottom }), [scrollToBottom]);
+
+    const syncActiveTurn = useThrottledCallback(() => {
+        if (jumpingRef.current) return;
+        const container = containerRef.current;
+        const turns = userTurnsRef.current;
+        if (!container || turns.length < MIN_USER_TURNS_FOR_QUICK_NAV) return;
+        const markerY =
+            container.getBoundingClientRect().top + Math.min(ACTIVE_TURN_MARKER_PX, container.clientHeight * 0.25);
+        const tops = turns.map((turn) => {
+            const element = document.getElementById(userMessageElementId(turn.id));
+            return element ? element.getBoundingClientRect().top : Number.POSITIVE_INFINITY;
+        });
+        const next = resolveActiveTurnIndex(tops, markerY);
+        setActiveTurnIndex((current) => (current === next ? current : next));
+    });
+
+    const syncThreadSize = useThrottledCallback(() => {
+        const container = containerRef.current;
+        if (!container) return;
+        const contentHeight = container.scrollHeight;
+        const viewportHeight = container.clientHeight;
+        setThreadSize((current) =>
+            current.contentHeight === contentHeight && current.viewportHeight === viewportHeight
+                ? current
+                : { contentHeight, viewportHeight },
+        );
+    });
+
+    const handleJumpToTurn = useCallback(
+        (index: number) => {
+            const turn = userTurns[index];
+            const container = containerRef.current;
+            const target = turn ? document.getElementById(userMessageElementId(turn.id)) : null;
+            if (!container || !target) return;
+
+            jumpingRef.current = true;
+            setActiveTurnIndex(index);
+            syncFollowing(false);
+
+            const nextTop =
+                container.scrollTop + (target.getBoundingClientRect().top - container.getBoundingClientRect().top);
+            programmaticScrollRef.current = true;
+            container.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+        },
+        [syncFollowing, userTurns],
+    );
+
+    useEffect(() => {
+        onFollowingChangeRef.current?.(followingRef.current);
+    }, []);
+
+    useEffect(() => {
+        const container = containerRef.current;
+        const content = contentRef.current;
+        if (!container || !content || typeof ResizeObserver === 'undefined') return;
+
+        const onScroll = () => {
+            if (!jumpingRef.current) syncActiveTurn();
+            const distance = container.scrollHeight - container.scrollTop - container.clientHeight;
+            const nearBottom = distance <= FOLLOW_THRESHOLD_PX;
+            // Instant pins fire `scroll` synchronously; ignore those so a layout
+            // jump mid-stream cannot unstick follow. Smooth "jump to bottom" is
+            // async — keep follow on until we arrive (or the user takes over).
+            if (programmaticScrollRef.current) {
+                if (nearBottom) programmaticScrollRef.current = false;
+                return;
+            }
+            syncFollowing(nearBottom);
+            userScrollingRef.current = false;
+        };
+        const onUserScrollIntent = () => {
+            userScrollingRef.current = true;
+            programmaticScrollRef.current = false;
+            jumpingRef.current = false;
+        };
+        const onScrollEnd = () => {
+            programmaticScrollRef.current = false;
+            jumpingRef.current = false;
+            syncActiveTurn();
+        };
+        const observer = new ResizeObserver(() => {
+            pinToBottom();
+            syncActiveTurn();
+            syncThreadSize();
+        });
+        observer.observe(content);
+        observer.observe(container);
+        container.addEventListener('scroll', onScroll, { passive: true });
+        container.addEventListener('scrollend', onScrollEnd, { passive: true });
+        container.addEventListener('wheel', onUserScrollIntent, { passive: true });
+        container.addEventListener('touchmove', onUserScrollIntent, { passive: true });
+        return () => {
+            observer.disconnect();
+            container.removeEventListener('scroll', onScroll);
+            container.removeEventListener('scrollend', onScrollEnd);
+            container.removeEventListener('wheel', onUserScrollIntent);
+            container.removeEventListener('touchmove', onUserScrollIntent);
+            syncActiveTurn.cancel();
+            syncThreadSize.cancel();
+        };
+    }, [pinToBottom, syncActiveTurn, syncFollowing, syncThreadSize]);
+
+    useLayoutEffect(() => {
+        if (userMessageCount > prevUserMessageCount.current) {
+            syncFollowing(true);
+            const container = containerRef.current;
+            const userMessage = lastUserMessageRef.current;
+            // Later turns: place the new question at the top of the viewport so the
+            // reply can fill in below it. Follow stays on, so once that reply grows
+            // past the fold we pin again instead of leaving it off-screen.
+            if (container && userMessage && userMessageCount > 1) {
+                const nextTop =
+                    container.scrollTop +
+                    (userMessage.getBoundingClientRect().top - container.getBoundingClientRect().top);
+                programmaticScrollRef.current = true;
+                container.scrollTop = nextTop;
+                programmaticScrollRef.current = false;
+            } else {
+                pinToBottom();
+            }
+        }
+        prevUserMessageCount.current = userMessageCount;
+        syncActiveTurn();
+        syncThreadSize();
+    }, [userMessageCount, pinToBottom, syncActiveTurn, syncFollowing, syncThreadSize]);
+
+    // ResizeObserver misses some stream steps — a finished tool row is the same
+    // height as a running one, then tokens appear below the fold. Pin on each
+    // streaming commit so the tail stays in view across that transition.
+    useLayoutEffect(() => {
+        if (status !== 'streaming' && status !== 'submitted') return;
+        pinToBottom();
+        syncThreadSize();
+    }, [messages, status, showThinking, pinToBottom, syncThreadSize]);
+
+    const lastUserIndex = useMemo(() => {
+        for (let i = messages.length - 1; i >= 0; i -= 1) {
+            if (messages[i].role === 'user') return i;
+        }
+
+        return -1;
+    }, [messages]);
+
+    const clampedActiveIndex = Math.min(activeTurnIndex, Math.max(0, userMessageCount - 1));
+
+    return (
+        <div className={classNames('relative min-h-0', className)}>
+            <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
+                <div ref={contentRef} className="mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4">
+                    {messages.map((message, index) => {
+                        if (message.role === 'user') {
+                            return (
+                                <UserMessage
+                                    key={message.id}
+                                    message={message}
+                                    ref={index === lastUserIndex ? lastUserMessageRef : undefined}
+                                />
+                            );
+                        }
+                        // eve creates the assistant row on `step.started` with a zero-height
+                        // `step-start` part, and may add empty text/reasoning parts before any
+                        // tokens. Rendering that row inserts an invisible flex child into this
+                        // gap-4 column, adding 16px ahead of the thinking indicator and shifting
+                        // it down. Skip until something visible exists so the indicator stays put
+                        // until content replaces it.
+                        if (!hasVisibleContent(message)) return null;
+                        return (
+                            <AssistantMessage
+                                key={message.id}
+                                message={message}
+                                // HITL parks by emitting `turn.completed` (message status
+                                // becomes `complete`) while the tool stays
+                                // `approval-requested`. Gating on status would hide the
+                                // options of a question that is still waiting for a reply.
+                                interactive={index === messages.length - 1}
+                                onRespond={onRespond}
+                            />
+                        );
+                    })}
+                    {showThinking ? <ThinkingIndicator /> : null}
+                </div>
+            </div>
+            {showQuickNav ? (
+                <MessageQuickNav turns={userTurns} activeIndex={clampedActiveIndex} onJump={handleJumpToTurn} />
+            ) : null}
+        </div>
+    );
+});

@@ -46,6 +46,9 @@ msgstr[0] "轉發或引用"
 msgid "Content is not suitable for all audiences"
 msgstr "內容不適合所有受眾"
 
+msgid "Older"
+msgstr ""
+
 msgid "Ask a question"
 msgstr "提問"
 
@@ -389,6 +392,9 @@ msgstr "此代幣存在 Gas 濫用問題。"
 msgid "{0} and {1}"
 msgstr "{0} 和 {1}"
 
+msgid "Previous 7 Days"
+msgstr ""
+
 msgid "Malicious mining activities found."
 msgstr "發現惡意挖礦活動。"
 
@@ -515,6 +521,9 @@ msgstr "第 {gameNum} 局"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "使用者名稱只能包含小寫字母、數字和連字號 (-)，且不能以連字號開頭"
+
+msgid "Rename"
+msgstr ""
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 剛領取了一個 #FireflyLuckyDrop 🧧💰✨ {postUrl}"
@@ -1330,6 +1339,9 @@ msgstr "{0} 已隱藏用戶"
 msgid "This token is not a gas abuser."
 msgstr "此代幣無 Gas 濫用問題。"
 
+msgid "Chat"
+msgstr ""
+
 msgid "Host"
 msgstr "主持人"
 
@@ -1352,6 +1364,9 @@ msgstr "領取時間："
 #. placeholder {1}: formatFileSize(videoSizeLimit)
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "上傳至 {0} 失敗。影片大小超過 {1}"
+
+msgid "Open in new tab"
+msgstr ""
 
 msgid "Post is decrypting..."
 msgstr "貼文解密中..."
@@ -3952,6 +3967,9 @@ msgstr "回合讓分"
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "您嘗試登入的帳戶已綁定其他 Firefly 帳戶。"
 
+msgid "Unpin"
+msgstr ""
+
 msgid "Something went wrong"
 msgstr "發生錯誤"
 
@@ -4440,6 +4458,9 @@ msgstr "此代幣需要自訂數額"
 msgid "Market added to your favorites"
 msgstr "已將市場加入書籤"
 
+msgid "Previous 30 Days"
+msgstr ""
+
 msgid "No tax changes found for personal addresses."
 msgstr "未檢測到個人地址稅率變更。"
 
@@ -4590,6 +4611,9 @@ msgstr "時間範圍篩選"
 
 msgid "EVM wallets"
 msgstr "EVM 錢包"
+
+msgid "Pin"
+msgstr ""
 
 msgid "Maximum leverage"
 msgstr "最大槓桿"

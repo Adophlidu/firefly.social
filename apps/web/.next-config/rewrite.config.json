@@ -19,11 +19,6 @@
         "canary": "https://firefly-social-ui-canary.firefly.social/ui",
         "production": "https://firefly-social-ui.firefly.social/ui"
     },
-    "/masko-iframe": {
-        "staging": "https://firefly-chatbot-masko-git-main-dimension-dev.vercel.app/masko-iframe",
-        "canary": "https://firefly-chatbot-masko-git-canary-dimension-dev.vercel.app/masko-iframe",
-        "production": "https://firefly-chatbot-masko.vercel.app/masko-iframe"
-    },
     "/prophet-iframe": {
         "staging": "https://firefly-prophet.vercel.app/prophet-iframe",
         "canary": "https://firefly-prophet.vercel.app/prophet-iframe",
@@ -44,11 +39,6 @@
         "canary": "https://firefly-social-about.vercel.app/about",
         "production": "https://firefly-social-about.vercel.app/about"
     },
-    "/chat": {
-        "staging": "https://firefly-chatbot-git-main-dimension-dev.vercel.app/chat",
-        "canary": "https://firefly-chatbot-git-canary-dimension-dev.vercel.app/chat",
-        "production": "https://chat.firefly.social/chat"
-    },
     "/sitemap": {
         "staging": "https://firefly-sitemap.pages.dev/sitemap",
         "canary": "https://firefly-sitemap.pages.dev/sitemap",
@@ -58,5 +48,10 @@
         "staging": "https://firefly-social-wallet-staging.firefly.social/wallet-iframe/perp-kline-chart",
         "canary": "https://firefly-social-wallet-staging.firefly.social/wallet-iframe/perp-kline-chart",
         "production": "https://firefly-social-wallet.firefly.social/wallet-iframe/perp-kline-chart"
+    },
+    "/chat-iframe": {
+        "staging": "https://firefly-social-chat-staging.firefly.social/chat-iframe",
+        "canary": "https://firefly-social-chat-canary.firefly.social/chat-iframe",
+        "production": "https://firefly-social-chat.firefly.social/chat-iframe"
     }
 }

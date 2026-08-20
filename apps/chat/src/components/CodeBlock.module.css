@@ -1,0 +1,94 @@
+/* Visual baseline: DeepSeek Harness CodeBlock.module.css (deepsuite `@deepseek/md` code-block.css). */
+
+.block {
+    --md-code-block-radius: 12px;
+    --md-font-code:
+        'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
+        'Microsoft YaHei';
+
+    position: relative;
+    margin: 16px 0;
+    color: rgb(var(--color-main));
+    background: var(--color-light-bg);
+    border-radius: var(--md-code-block-radius);
+}
+
+.block:not(:last-child) {
+    margin-bottom: 11px;
+}
+
+.bannerWrap {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background-color: rgb(var(--color-bottom));
+    border-top-left-radius: var(--md-code-block-radius);
+    border-top-right-radius: var(--md-code-block-radius);
+}
+
+.banner {
+    background: var(--color-light-bg);
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font: 13px/20px inherit;
+    border-top-left-radius: var(--md-code-block-radius);
+    border-top-right-radius: var(--md-code-block-radius);
+}
+
+.infostring {
+    color: rgb(var(--color-main));
+    font-family: var(--md-font-code);
+    font-size: 12px;
+    line-height: 18px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.copyButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255 255 255 / 0);
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: var(--color-second);
+    cursor: pointer;
+}
+
+.copyButton:hover,
+.copyButton:focus-visible {
+    color: rgb(var(--color-main));
+    outline: none;
+}
+
+.block :where(pre) {
+    font: 13px/22px var(--md-font-code);
+    padding: 16px;
+    margin: 0 !important;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    background: var(--color-light-bg);
+    /* Bottom radii live on <pre>: overflow:hidden on .block would kill the
+       sticky banner, and this opaque fill otherwise squares off the wrapper. */
+    border-bottom-left-radius: var(--md-code-block-radius);
+    border-bottom-right-radius: var(--md-code-block-radius);
+}
+
+.block :where(pre) code {
+    font: inherit;
+    background: none;
+    padding: 0;
+}

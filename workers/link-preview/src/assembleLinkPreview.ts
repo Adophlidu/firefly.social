@@ -50,9 +50,7 @@ export function assembleLinkPreview(url: URL, scraped: ScrapedLinkMetadata): Lin
         scraped.bodyText,
     ]);
     const description =
-        rawDescription !== '' && rawDescription !== title
-            ? truncateText(rawDescription, DESCRIPTION_MAX_CHARS)
-            : '';
+        rawDescription !== '' && rawDescription !== title ? truncateText(rawDescription, DESCRIPTION_MAX_CHARS) : '';
 
     return {
         url: url.href,

@@ -35,11 +35,11 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
                 <main className="w-full md:pl-[72px]">{children}</main>
                 {modal}
             </IfPathname>
-            <IfPathname isOneOf={['/messages']}>
+            <IfPathname isOneOf={['/messages', '/chat']}>
                 <main className={classNames('w-full', SIDEBAR_OFFSET)}>{children}</main>
                 {modal}
             </IfPathname>
-            <IfPathname isNotOneOf={['/messages', '/perpetuals']}>
+            <IfPathname isNotOneOf={['/messages', '/chat', '/perpetuals']}>
                 <main
                     className={classNames(
                         'flex w-full flex-[1_1_100%] flex-col md:border-r md:border-line lg:w-[888px] lg:max-w-[calc(100%-384px)]',
@@ -109,7 +109,7 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
                     </div>
                 </aside>
             </IfPathname>
-            <IfPathname isNotOneOf={['/token', '/messages', '/perpetuals']}>
+            <IfPathname isNotOneOf={['/token', '/messages', '/chat', '/perpetuals']}>
                 <ComposeButton />
             </IfPathname>
             <ComposeWatcher />

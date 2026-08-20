@@ -5,7 +5,8 @@ import PerpetualsSelectedIcon from '@dimensiondev/assets/perpetuals.selected.svg
 import PerpetualsIcon from '@dimensiondev/assets/perpetuals.svg';
 import SettingsSelectedIcon from '@dimensiondev/assets/setting.selected.svg';
 import SettingsIcon from '@dimensiondev/assets/setting.svg';
-import { PageRoute } from '@dimensiondev/enums';
+import { PageRoute, STATUS } from '@dimensiondev/enums';
+import { envs } from '@dimensiondev/envs/web';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
@@ -18,6 +19,7 @@ import { Link } from '#/components/Link.js';
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { DEFAULT_PERPS_MARKET, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { BookmarkMenu } from '#/components/SideBar/BookmarkMenu.js';
+import { ChatMenu } from '#/components/SideBar/ChatMenu.js';
 import { ExclusiveEvents } from '#/components/SideBar/ExclusiveEvents.js';
 import { ExploreEntranceMenu } from '#/components/SideBar/ExploreEntranceMenu.js';
 import { HomeEntry } from '#/components/SideBar/HomeEntry.js';
@@ -92,6 +94,13 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                 name: <Trans>Bookmarks</Trans>,
                                 match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
                             },
+                            envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled
+                                ? {
+                                      href: PageRoute.Chat,
+                                      name: <Trans>Chat</Trans>,
+                                      match: () => isRoutePathname(pathname, PageRoute.Chat),
+                                  }
+                                : null,
                             {
                                 href: '/profile',
                                 name: <Trans>Profile</Trans>,
@@ -133,6 +142,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                         [PageRoute.Messages]: (
                                             <MessagesMenu isSelected={isSelected} collapsed={collapsed} />
                                         ),
+                                        [PageRoute.Chat]: <ChatMenu isSelected={isSelected} collapsed={collapsed} />,
                                         [PageRoute.Bookmarks]: (
                                             <BookmarkMenu isSelected={isSelected} collapsed={collapsed} />
                                         ),

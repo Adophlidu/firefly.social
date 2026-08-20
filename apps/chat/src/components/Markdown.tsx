@@ -1,0 +1,223 @@
+'use client';
+
+import { classNames } from '@dimensiondev/utils/classNames';
+import {
+    Children,
+    type ComponentPropsWithoutRef,
+    createContext,
+    isValidElement,
+    memo,
+    type ReactNode,
+    useContext,
+    useMemo,
+    useRef,
+} from 'react';
+import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown';
+import rehypeHighlight from 'rehype-highlight';
+import remarkGfm from 'remark-gfm';
+
+import { CodeBlock } from '#/components/CodeBlock.js';
+import css from '#/components/Markdown.module.css';
+import { MarkdownLink } from '#/components/MarkdownLink.js';
+import { remarkCjkFriendlyStrong } from '#/lib/cjkFriendlyStrong.js';
+import { IncrementalMarkdownParser } from '#/lib/incrementalMarkdown.js';
+import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/lib/markdownSafeUrl.js';
+
+interface MarkdownProps {
+    children: string;
+    /** Skip syntax highlighting and re-parse only the unfrozen tail. */
+    streaming?: boolean;
+}
+
+const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong];
+const REHYPE_HIGHLIGHT = [rehypeHighlight];
+
+const FenceContext = createContext(false);
+
+function Fence({ children }: { children: ReactNode }) {
+    return <FenceContext.Provider value>{children}</FenceContext.Provider>;
+}
+
+type MarkdownElement<Tag extends 'table' | 'a' | 'img' | 'code' | 'pre'> = ComponentPropsWithoutRef<Tag> & ExtraProps;
+
+function nodeText(node: ReactNode): string {
+    if (node === null || node === undefined || typeof node === 'boolean') return '';
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    if (Array.isArray(node)) return node.map(nodeText).join('');
+    if (isValidElement<{ children?: ReactNode }>(node)) return nodeText(node.props.children);
+    return '';
+}
+
+function Table({ children, node: _node, ...props }: MarkdownElement<'table'>) {
+    return (
+        <div className={css.tableScroll}>
+            <table {...props}>{children}</table>
+        </div>
+    );
+}
+
+function Anchor({ href, children, node: _node, title, ...props }: MarkdownElement<'a'>) {
+    const safeHref = sanitizeUrl(href ?? '');
+    if (safeHref === '') return children;
+    return (
+        <MarkdownLink href={safeHref} label={nodeText(children)} title={title} {...props}>
+            {children}
+        </MarkdownLink>
+    );
+}
+
+function Image({ src, alt, node: _node, ...props }: MarkdownElement<'img'>) {
+    const href = typeof src === 'string' ? src : '';
+    const imageSrc = remoteImageUrl(sanitizeUrl(href));
+    if (imageSrc === undefined) {
+        return <span className={css.imageAlt}>{alt}</span>;
+    }
+    return (
+        <img
+            {...props}
+            className={classNames(css.image, props.className)}
+            src={imageSrc}
+            alt={alt ?? ''}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+        />
+    );
+}
+
+function Code({ className, children, node: _node, ...props }: MarkdownElement<'code'>) {
+    const inFence = useContext(FenceContext);
+    if (inFence)
+        return (
+            <code className={className} {...props}>
+                {children}
+            </code>
+        );
+    const value = nodeText(children).replace(/\r?\n|\r/g, ' ');
+    const href = inlineCodeHttpUrl(value);
+    if (href !== undefined) {
+        return <Anchor href={href}>{value}</Anchor>;
+    }
+    return (
+        <code className={className} {...props}>
+            {children}
+        </code>
+    );
+}
+
+function Pre({ children, node: _node, streaming, ...props }: MarkdownElement<'pre'> & { streaming: boolean }) {
+    const text = nodeText(children);
+    const display = text.endsWith('\n') ? text.slice(0, -1) : text;
+    if (display === '') {
+        return (
+            <Fence>
+                <pre {...props}>{children}</pre>
+            </Fence>
+        );
+    }
+    const codeChild = Children.toArray(children).find(isValidElement);
+    const className =
+        isValidElement<{ className?: string }>(codeChild) && typeof codeChild.props.className === 'string'
+            ? codeChild.props.className
+            : '';
+    const lang = streaming ? undefined : /language-([\w-]+)/.exec(className)?.[1];
+    return (
+        <Fence>
+            <CodeBlock code={display} lang={lang}>
+                {children}
+            </CodeBlock>
+        </Fence>
+    );
+}
+
+function StreamingPre(props: MarkdownElement<'pre'>) {
+    return <Pre {...props} streaming />;
+}
+
+function SettledPre(props: MarkdownElement<'pre'>) {
+    return <Pre {...props} streaming={false} />;
+}
+
+function createComponents(pre: NonNullable<Components['pre']>): Components {
+    return { table: Table, a: Anchor, img: Image, code: Code, pre };
+}
+
+const STREAMING_COMPONENTS = createComponents(StreamingPre);
+const SETTLED_COMPONENTS = createComponents(SettledPre);
+
+function MarkdownDocument({ source }: { source: string }) {
+    return (
+        <ReactMarkdown remarkPlugins={REMARK_PLUGINS} urlTransform={sanitizeUrl} components={STREAMING_COMPONENTS}>
+            {source}
+        </ReactMarkdown>
+    );
+}
+
+function SettledMarkdownDocument({ source }: { source: string }) {
+    return (
+        <ReactMarkdown
+            remarkPlugins={REMARK_PLUGINS}
+            rehypePlugins={REHYPE_HIGHLIGHT}
+            urlTransform={sanitizeUrl}
+            components={SETTLED_COMPONENTS}
+        >
+            {source}
+        </ReactMarkdown>
+    );
+}
+
+/**
+ * Streaming render state for one growing message: frozen blocks stay as
+ * cached React elements so per-chunk work tracks the tail, not the whole reply.
+ */
+class StreamingMarkdownRenderer {
+    private readonly parser = new IncrementalMarkdownParser();
+    private generation = -1;
+    private frozenCount = 0;
+    private frozenElements: ReactNode[] = [];
+    private lastText: string | null = null;
+    private lastRendered: ReactNode[] = [];
+
+    render(text: string): ReactNode[] {
+        if (text === this.lastText) return this.lastRendered;
+        const { frozen, tail, generation } = this.parser.update(text);
+        if (generation !== this.generation) {
+            this.generation = generation;
+            this.frozenCount = 0;
+            this.frozenElements = [];
+        }
+        if (frozen.length > this.frozenCount) {
+            const batch = this.frozenElements.slice();
+            for (const slice of frozen.slice(this.frozenCount)) {
+                const source = text.slice(slice.start, slice.end);
+                if (source) batch.push(<MarkdownDocument key={slice.key} source={source} />);
+            }
+
+            this.frozenElements = batch;
+            this.frozenCount = frozen.length;
+        }
+        const children = this.frozenElements.slice();
+        for (const slice of tail) {
+            const source = text.slice(slice.start, slice.end);
+            if (source) children.push(<MarkdownDocument key={slice.key} source={source} />);
+        }
+
+        this.lastText = text;
+        this.lastRendered = children;
+        return children;
+    }
+}
+
+export const Markdown = memo(function Markdown({ children, streaming = false }: MarkdownProps) {
+    const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
+    const content = useMemo(() => {
+        if (!streaming) {
+            streamRef.current = null;
+            return <SettledMarkdownDocument source={children} />;
+        }
+        streamRef.current ??= new StreamingMarkdownRenderer();
+        return streamRef.current.render(children);
+    }, [children, streaming]);
+
+    return <div className={css.markdown}>{content}</div>;
+});

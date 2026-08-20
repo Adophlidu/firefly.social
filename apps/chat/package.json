@@ -1,0 +1,57 @@
+{
+    "name": "@dimensiondev/firefly-chat",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "type": "module",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev --turbo -p 3002",
+        "build": "next build",
+        "start": "next start -p 3002",
+        "lint": "eslint --cache --cache-location .eslintcache .",
+        "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "clean": "rm -rf .next .turbo"
+    },
+    "dependencies": {
+        "@dimensiondev/auth": "workspace:^",
+        "@dimensiondev/constants": "workspace:^",
+        "@dimensiondev/hooks": "workspace:^",
+        "@dimensiondev/iframe-bridge": "workspace:^",
+        "@dimensiondev/utils": "workspace:^",
+        "@headlessui/react": "^2.2.10",
+        "@heroicons/react": "^2.2.0",
+        "@tippyjs/react": "^4.2.6",
+        "eve": "^0.29.5",
+        "highlight.js": "^11.11.1",
+        "micromark-core-commonmark": "^2.0.3",
+        "micromark-util-character": "^2.1.1",
+        "micromark-util-classify-character": "^2.0.1",
+        "micromark-util-symbol": "^2.0.1",
+        "micromark-util-types": "^2.0.2",
+        "next": "16.3.0",
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "react-markdown": "^9.1.0",
+        "rehype-highlight": "^7.0.2",
+        "remark-gfm": "^4.0.1",
+        "remark-parse": "^11.0.0",
+        "unified": "^11.0.5"
+    },
+    "devDependencies": {
+        "@masknet/config": "^0.2.1",
+        "@tailwindcss/forms": "^0.5.11",
+        "@types/node": "22.19.21",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.4",
+        "autoprefixer": "10.4.27",
+        "postcss": "^8.5.26",
+        "tailwindcss": "^3.4.19",
+        "typescript": "npm:@typescript/typescript6@^6.0.0",
+        "vitest": "^3.2.7"
+    }
+}

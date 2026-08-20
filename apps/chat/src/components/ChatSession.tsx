@@ -1,0 +1,489 @@
+'use client';
+
+import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { classNames } from '@dimensiondev/utils/classNames';
+import {
+    ArrowDownIcon,
+    ArrowUpIcon,
+    ArrowUpTrayIcon,
+    ClockIcon,
+    PencilSquareIcon,
+    PlusIcon,
+    SparklesIcon,
+    StopIcon,
+} from '@heroicons/react/24/outline';
+import { ClientError } from 'eve/client';
+import { useEveAgent } from 'eve/react';
+import { useRouter } from 'next/navigation.js';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+
+import { type ChatCommand, ChatCommandMenu } from '#/components/ChatCommandMenu.js';
+import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
+import { ChatToast, type ChatToastState } from '#/components/ChatToast.js';
+import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
+import { Tooltip } from '#/components/Tooltip.js';
+import { EVE_HOST } from '#/constants.js';
+import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
+import { type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
+import { getAuthHeaders } from '#/lib/auth.js';
+import { createChatReducer } from '#/lib/chatReducer.js';
+import {
+    isEmbedded,
+    isHostFocusComposerMessage,
+    requestHostLogin,
+    requestHostNewChat,
+    requestHostOpenHistory,
+    requestHostSessionSync,
+} from '#/lib/iframeBridge.js';
+
+const MIN_INPUT_HEIGHT_PX = 24;
+const MAX_INPUT_HEIGHT_PX = 200;
+
+const COMMANDS: ChatCommand[] = [
+    { name: 'compact', description: 'Compact older conversation history' },
+    { name: 'reset', description: 'Retire this conversation and start fresh' },
+    { name: 'clear', description: 'Clear conversation history' },
+];
+const TOAST_DURATION_MS = 4000;
+const chatReducer = createChatReducer();
+
+interface ChatSessionProps {
+    sessionId: string | null;
+    initialData: ChatSessionHistory | null;
+    /** Remount this blank chat when Next still thinks we are on `/`. */
+    onResetBlankChat: () => void;
+}
+
+export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSessionProps) {
+    const router = useRouter();
+    const [embedded, setEmbedded] = useState(false);
+    const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const [value, setValue] = useState('');
+    const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
+    const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
+    const [toast, setToast] = useState<ChatToastState | null>(null);
+    // Mirrors the `sessionId` prop until a brand-new chat's id becomes known
+    // (see the effect below); used for the history panel's active-thread
+    // highlight so it doesn't wait for the URL-driven prop it deliberately
+    // never gets.
+    const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
+    const [clearedMessageIds, setClearedMessageIds] = useState<ReadonlySet<string> | null>(null);
+    const [isFollowingBottom, setIsFollowingBottom] = useState(true);
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const commandMenuRef = useRef<HTMLDivElement>(null);
+    const commandButtonRef = useRef<HTMLDivElement>(null);
+    const messageListRef = useRef<MessageListHandle>(null);
+    const isComposingRef = useRef(false);
+
+    const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
+    const visibleCommands = isCommandMenuOpen
+        ? commandQuery !== null
+            ? COMMANDS.filter((command) => command.name.startsWith(commandQuery))
+            : COMMANDS
+        : [];
+    const showCommandMenu = visibleCommands.length > 0;
+
+    useOnClickOutside([commandButtonRef, commandMenuRef, textareaRef], () => setIsCommandMenuOpen(false));
+
+    useEffect(() => {
+        setEmbedded(isEmbedded());
+    }, []);
+
+    useEffect(() => {
+        if (!toast) return;
+        const timer = setTimeout(() => setToast(null), TOAST_DURATION_MS);
+        return () => clearTimeout(timer);
+    }, [toast]);
+
+    useLayoutEffect(() => {
+        const textarea = textareaRef.current;
+        if (!textarea) return;
+        textarea.style.height = 'auto';
+        const nextHeight = Math.max(MIN_INPUT_HEIGHT_PX, Math.min(textarea.scrollHeight, MAX_INPUT_HEIGHT_PX));
+        textarea.style.height = `${nextHeight}px`;
+        textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
+    }, [value]);
+
+    // Focus the composer on a blank new chat. The host also pings
+    // `focus-composer` after its history drawer finishes closing — Headless
+    // UI's trap would otherwise steal this first attempt.
+    useEffect(() => {
+        if (sessionId === null) textareaRef.current?.focus();
+
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin) return;
+            if (!isHostFocusComposerMessage(event.data)) return;
+            textareaRef.current?.focus();
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, [sessionId]);
+
+    const agent = useEveAgent({
+        host: EVE_HOST,
+        headers: getAuthHeaders,
+        reducer: chatReducer,
+        initialEvents: initialData?.events,
+        initialSession: initialData
+            ? {
+                  continuationToken: initialData.session.continuationToken,
+                  sessionId: initialData.session.sessionId,
+                  streamIndex: initialData.events.length,
+              }
+            : undefined,
+        onError: (error) => {
+            if (error instanceof ClientError && error.status === 401) {
+                setToast({ type: 'error', message: 'Sign in to continue.' });
+                requestHostLogin();
+            } else {
+                setToast({ type: 'error', message: error.message });
+            }
+        },
+    });
+
+    // A brand-new chat (sessionId prop null) gets its id from the first stream
+    // event, not from the route. Once it's known, mirror it into the URL so a
+    // refresh reopens this thread instead of starting over — via the raw
+    // History API, not router.push/replace: those would navigate to
+    // `[sessionId]/page.tsx` and remount this component (a new key, per
+    // ChatPage), abandoning the live `useEveAgent` store mid-conversation for
+    // no reason, since we're already looking at the right thread.
+    useEffect(() => {
+        if (sessionId !== null) return;
+        const liveSessionId = agent.session.sessionId;
+        if (!liveSessionId || liveSessionId === effectiveSessionId) return;
+        setEffectiveSessionId(liveSessionId);
+        const path = window.location.pathname.replace(/\/$/, '');
+        window.history.replaceState(null, '', `${path}/${liveSessionId}`);
+    }, [sessionId, agent.session.sessionId, effectiveSessionId]);
+
+    // Same reasoning as the effect above, but for the HOST's own top-level URL:
+    // when embedded, that's the address bar the user actually refreshes, and
+    // it's a different document than this one — a `history.replaceState` call
+    // here never touches it. Fires whenever effectiveSessionId is non-null for
+    // any reason (a brand-new chat's id just arrived above, a thread opened
+    // directly from a URL, or one picked from the history panel), so the host
+    // stays in sync regardless of how this session became the active one.
+    useEffect(() => {
+        if (!effectiveSessionId) return;
+        requestHostSessionSync(effectiveSessionId);
+    }, [effectiveSessionId]);
+
+    const send = agent.send;
+    const messages = agent.data.messages;
+    const isBusy = agent.status === 'submitted' || agent.status === 'streaming';
+    const visibleMessages = useMemo(
+        () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
+        [clearedMessageIds, messages],
+    );
+    const displayMessages = useRafCoalescedValue(visibleMessages, isBusy);
+    const hasMessages = visibleMessages.length > 0;
+    // Embedded defers to the host's own drawer (rendered outside the iframe
+    // so it can truly slide in from the screen edge — see
+    // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
+    // has no host to ask, so it keeps this app's own ChatHistoryPanel.
+    const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
+
+    const handleSend = () => {
+        const message = value.trim();
+        if (!message || isBusy) return;
+        setValue('');
+        setIsCommandMenuOpen(false);
+        setToast(null);
+        void send({ message });
+    };
+
+    const handleRespond = useCallback(
+        (response: { requestId: string; optionId?: string; text?: string }) => {
+            void send({ inputResponses: [response] });
+        },
+        [send],
+    );
+
+    const handleShare = async () => {
+        // window.location here is this app's own document — reachable directly
+        // only outside an iframe. Embedded, the link a user actually wants is the
+        // HOST page's URL, which this same-origin reverse proxy shares an origin
+        // with: swap this app's own /chat-iframe basePath for the host's /chat.
+        const shareUrl = embedded
+            ? `${window.location.origin}${window.location.pathname.replace(/^\/chat-iframe/, '/chat')}`
+            : window.location.href;
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            setToast({ type: 'success', message: 'Link copied.' });
+        } catch {
+            setToast({ type: 'error', message: 'Could not copy the link.' });
+        }
+    };
+
+    const handleNewSession = () => {
+        requestHostNewChat();
+        // Session id was mirrored with replaceState, so Next still considers
+        // this the `/` route — push('/') is a no-op and would keep the live
+        // agent. Bump ChatPage's key instead so this remounts empty.
+        if (sessionId === null) {
+            onResetBlankChat();
+            return;
+        }
+        router.push('/');
+    };
+
+    const handleCompact = async () => {
+        const token = agent.session.continuationToken;
+        if (!token) return;
+
+        try {
+            await compactSession(token);
+            setToast({ type: 'success', message: 'Conversation compacted.' });
+        } catch (error) {
+            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Compact failed.' });
+        }
+    };
+
+    const handleClear = async () => {
+        const token = agent.session.continuationToken;
+        if (!token) return;
+
+        try {
+            await clearSession(token);
+            setClearedMessageIds(new Set(messages.map((message) => message.id)));
+            setToast({ type: 'success', message: 'Conversation cleared.' });
+        } catch (error) {
+            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Clear failed.' });
+        }
+    };
+
+    const handleReset = async () => {
+        const token = agent.session.continuationToken;
+        if (!token) {
+            handleNewSession();
+            return;
+        }
+
+        try {
+            await resetSession(token);
+            handleNewSession();
+        } catch (error) {
+            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Reset failed.' });
+        }
+    };
+
+    const handleSelectCommand = (name: string) => {
+        setValue('');
+        setIsCommandMenuOpen(false);
+        if (name === 'clear') void handleClear();
+        else if (name === 'compact') void handleCompact();
+        else if (name === 'reset') void handleReset();
+        textareaRef.current?.focus();
+    };
+
+    const composer = (
+        <div className="w-full max-w-2xl">
+            {toast ? <ChatToast type={toast.type} message={toast.message} onClose={() => setToast(null)} /> : null}
+            <div className="relative flex w-full flex-col gap-3 rounded-3xl border border-line bg-lightBg p-5">
+                {showCommandMenu ? (
+                    <ChatCommandMenu
+                        ref={commandMenuRef}
+                        commands={visibleCommands}
+                        highlightedIndex={highlightedCommandIndex}
+                        onHover={setHighlightedCommandIndex}
+                        onSelect={handleSelectCommand}
+                    />
+                ) : null}
+
+                <textarea
+                    ref={textareaRef}
+                    rows={1}
+                    className="max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 text-main outline-none placeholder:text-second focus:border-0 focus:outline-none focus:ring-0"
+                    placeholder="Ask anything"
+                    value={value}
+                    onChange={(event) => setValue(event.target.value)}
+                    onCompositionStart={() => {
+                        isComposingRef.current = true;
+                    }}
+                    onCompositionEnd={() => {
+                        isComposingRef.current = false;
+                    }}
+                    onKeyDown={(event) => {
+                        if (showCommandMenu) {
+                            if (event.key === 'ArrowDown') {
+                                event.preventDefault();
+                                setHighlightedCommandIndex((current) => (current + 1) % visibleCommands.length);
+                                return;
+                            }
+                            if (event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                setHighlightedCommandIndex(
+                                    (current) => (current - 1 + visibleCommands.length) % visibleCommands.length,
+                                );
+                                return;
+                            }
+                            if (event.key === 'Enter' && !event.shiftKey) {
+                                event.preventDefault();
+                                handleSelectCommand(visibleCommands[highlightedCommandIndex].name);
+                                return;
+                            }
+                            if (event.key === 'Escape') {
+                                event.preventDefault();
+                                setIsCommandMenuOpen(false);
+                                if (commandQuery !== null) setValue('');
+                                return;
+                            }
+                        }
+
+                        if (event.key !== 'Enter' || event.shiftKey) return;
+                        if (isComposingRef.current || event.nativeEvent.isComposing) return;
+                        event.preventDefault();
+                        handleSend();
+                    }}
+                />
+
+                <div className="flex items-center justify-between">
+                    <div ref={commandButtonRef}>
+                        <Tooltip content="Commands">
+                            <button
+                                type="button"
+                                aria-label="Commands"
+                                aria-expanded={isCommandMenuOpen}
+                                className="rounded-full bg-lightBg p-1 hover:bg-line"
+                                onClick={() => setIsCommandMenuOpen((current) => !current)}
+                            >
+                                <PlusIcon width={16} height={16} className="text-main" />
+                            </button>
+                        </Tooltip>
+                    </div>
+
+                    {isBusy ? (
+                        <Tooltip content="Stop">
+                            <button
+                                type="button"
+                                aria-label="Stop"
+                                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
+                                onClick={() => agent.stop()}
+                            >
+                                <StopIcon width={18} height={18} strokeWidth={2.5} />
+                            </button>
+                        </Tooltip>
+                    ) : (
+                        <Tooltip content="Send">
+                            <button
+                                type="button"
+                                disabled={!value.trim()}
+                                aria-label="Send"
+                                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom disabled:opacity-40"
+                                onClick={handleSend}
+                            >
+                                <ArrowUpIcon width={16} height={16} strokeWidth={2} />
+                            </button>
+                        </Tooltip>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+
+    return (
+        <>
+            <div
+                className={classNames('flex size-full min-h-0 flex-col overflow-hidden', {
+                    'md:border-r md:border-line': !embedded,
+                })}
+            >
+                <div className="flex items-center justify-end p-4 md:px-6">
+                    {hasMessages ? (
+                        <div className="flex items-center gap-3">
+                            <Tooltip content="Share">
+                                <button
+                                    type="button"
+                                    aria-label="Share"
+                                    className="rounded p-1 text-main hover:bg-lightBg"
+                                    onClick={() => void handleShare()}
+                                >
+                                    <ArrowUpTrayIcon width={20} height={20} />
+                                </button>
+                            </Tooltip>
+                            <Tooltip content="History">
+                                <button
+                                    type="button"
+                                    aria-label="History"
+                                    className="rounded p-1 text-main hover:bg-lightBg"
+                                    onClick={openHistory}
+                                >
+                                    <ClockIcon width={20} height={20} />
+                                </button>
+                            </Tooltip>
+                            <Tooltip content="New chat">
+                                <button
+                                    type="button"
+                                    aria-label="New chat"
+                                    className="rounded p-1 text-main hover:bg-lightBg"
+                                    onClick={handleNewSession}
+                                >
+                                    <PencilSquareIcon width={20} height={20} />
+                                </button>
+                            </Tooltip>
+                        </div>
+                    ) : (
+                        <button
+                            type="button"
+                            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-main hover:bg-lightBg"
+                            onClick={openHistory}
+                        >
+                            <ClockIcon width={20} height={20} />
+                            History
+                        </button>
+                    )}
+                </div>
+
+                {hasMessages ? (
+                    <>
+                        <MessageList
+                            ref={messageListRef}
+                            messages={displayMessages}
+                            status={agent.status}
+                            onRespond={handleRespond}
+                            onFollowingChange={setIsFollowingBottom}
+                            className="min-h-0 flex-1 px-4 pb-4 md:px-6"
+                        />
+                        <div className="relative flex w-full justify-center px-4 pb-4 md:px-6">
+                            {isFollowingBottom ? null : (
+                                <Tooltip content="Scroll to bottom">
+                                    <button
+                                        type="button"
+                                        aria-label="Scroll to bottom"
+                                        className="absolute bottom-full left-1/2 z-10 mb-3 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-primaryBottom text-main shadow-popover transition-transform hover:scale-105 active:scale-95"
+                                        onClick={() => messageListRef.current?.scrollToBottom()}
+                                    >
+                                        <ArrowDownIcon width={16} height={16} strokeWidth={2} />
+                                    </button>
+                                </Tooltip>
+                            )}
+                            {composer}
+                        </div>
+                    </>
+                ) : (
+                    // Sit slightly above geometric center — true centering reads as too low.
+                    <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24">
+                        <div className="flex items-center gap-2 text-main">
+                            <SparklesIcon width={32} height={32} />
+                            <span className="text-2xl font-extrabold">Web3, answered.</span>
+                        </div>
+                        {composer}
+                    </div>
+                )}
+            </div>
+
+            {embedded ? null : (
+                <ChatHistoryPanel
+                    open={isHistoryOpen}
+                    onClose={() => setIsHistoryOpen(false)}
+                    onExited={() => {
+                        if (sessionId === null) textareaRef.current?.focus();
+                    }}
+                    activeSessionId={effectiveSessionId}
+                    onNewChat={handleNewSession}
+                />
+            )}
+        </>
+    );
+}

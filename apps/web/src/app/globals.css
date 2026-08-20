@@ -909,9 +909,492 @@ body {
     }
 }
 
+/* Site-wide wash + drifting glows (AmbientBackground, `position: fixed` on the
+   viewport). Colors match firefly-social-about AmbientBackground.
+   `color-scheme: normal` on the chat iframe is required so Chromium doesn't
+   fill the framed document with an opaque canvas even when that document is
+   background: transparent. */
+.ambient-glows {
+    position: absolute;
+    inset: 0;
+    animation: ambient-fade-in 8s ease-out 5s both;
+}
+
+.ambient-background-leave {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+}
+
+@keyframes ambient-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.8;
+    }
+}
+
+.ambient-wash {
+    position: absolute;
+    inset: 0;
+}
+
+.dark .ambient-wash {
+    background: radial-gradient(120% 90% at 78% 12%, #1a0d33 0%, #0c0718 42%, #08050f 100%);
+}
+
+.chat-embed-frame {
+    color-scheme: normal;
+}
+
+.chat-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    will-change: transform;
+}
+
+.light .chat-glow {
+    opacity: 0.28;
+}
+
+.dark .chat-glow {
+    opacity: 0.55;
+}
+
+.chat-glow-pink {
+    top: -18%;
+    right: -12%;
+    width: min(52vw, 720px);
+    height: min(52vw, 720px);
+    background: radial-gradient(circle, rgba(232, 75, 214, 0.16) 0%, rgba(232, 75, 214, 0) 62%);
+    animation: chat-glow-drift 56s ease-in-out infinite;
+}
+
+.chat-glow-purple {
+    bottom: -22%;
+    left: -14%;
+    width: min(48vw, 640px);
+    height: min(48vw, 640px);
+    background: radial-gradient(circle, rgba(91, 75, 255, 0.14) 0%, rgba(91, 75, 255, 0) 64%);
+    animation: chat-glow-drift-2 68s ease-in-out infinite;
+}
+
+.chat-glow-violet {
+    top: 8%;
+    left: -8%;
+    width: min(38vw, 480px);
+    height: min(38vw, 480px);
+    background: radial-gradient(circle, rgba(124, 107, 255, 0.13) 0%, rgba(124, 107, 255, 0) 66%);
+    animation: chat-glow-drift-3 62s ease-in-out infinite;
+}
+
+.chat-glow-magenta {
+    bottom: -10%;
+    right: -8%;
+    width: min(36vw, 460px);
+    height: min(36vw, 460px);
+    background: radial-gradient(
+        circle,
+        rgba(240, 108, 224, 0.12) 0%,
+        rgba(91, 75, 255, 0.06) 50%,
+        rgba(240, 108, 224, 0) 68%
+    );
+    animation: chat-glow-drift-4 76s ease-in-out infinite;
+}
+
+@keyframes chat-glow-drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    25% {
+        transform: translate3d(-28vw, 24vh, 0) scale(1.06);
+    }
+    50% {
+        transform: translate3d(-42vw, 8vh, 0) scale(0.92);
+    }
+    75% {
+        transform: translate3d(-12vw, 32vh, 0) scale(1.1);
+    }
+}
+
+@keyframes chat-glow-drift-2 {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    25% {
+        transform: translate3d(30vw, -18vh, 0) scale(1.08);
+    }
+    50% {
+        transform: translate3d(44vw, 10vh, 0) scale(0.9);
+    }
+    75% {
+        transform: translate3d(16vw, -28vh, 0) scale(1.12);
+    }
+}
+
+@keyframes chat-glow-drift-3 {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    20% {
+        transform: translate3d(22vw, 20vh, 0) scale(1.1);
+    }
+    45% {
+        transform: translate3d(36vw, -12vh, 0) scale(0.94);
+    }
+    70% {
+        transform: translate3d(8vw, 28vh, 0) scale(1.08);
+    }
+}
+
+@keyframes chat-glow-drift-4 {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    30% {
+        transform: translate3d(-24vw, -22vh, 0) scale(1.12);
+    }
+    55% {
+        transform: translate3d(-38vw, 6vh, 0) scale(0.88);
+    }
+    80% {
+        transform: translate3d(-10vw, -30vh, 0) scale(1.06);
+    }
+}
+
+.chat-spark-drift {
+    position: absolute;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.chat-spark-path-a {
+    animation-name: chat-spark-drift-a;
+}
+
+.chat-spark-path-b {
+    animation-name: chat-spark-drift-b;
+}
+
+.chat-spark-path-c {
+    animation-name: chat-spark-drift-c;
+}
+
+.chat-spark-path-d {
+    animation-name: chat-spark-drift-d;
+}
+
+.chat-spark-breathe {
+    display: block;
+    transform: scale(0);
+    animation-name: chat-spark-enter, chat-spark-breathe;
+    animation-timing-function: ease-out, ease-in-out;
+    animation-fill-mode: both, none;
+    animation-iteration-count: 1, infinite;
+}
+
+.chat-spark {
+    display: block;
+    opacity: 0;
+    border-radius: 9999px;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+    animation-iteration-count: infinite;
+}
+
+.chat-spark-path-a .chat-spark {
+    animation-name: chat-spark-life-a;
+}
+
+.chat-spark-path-b .chat-spark {
+    animation-name: chat-spark-life-b;
+}
+
+.chat-spark-path-c .chat-spark {
+    animation-name: chat-spark-life-c;
+}
+
+.chat-spark-path-d .chat-spark {
+    animation-name: chat-spark-life-d;
+}
+
+.chat-spark-pink {
+    background: #e8a8d8;
+    box-shadow: 0 0 5px 1px rgba(232, 75, 214, 0.42);
+}
+
+.chat-spark-purple {
+    background: #c4bcf5;
+    box-shadow: 0 0 5px 1px rgba(124, 107, 255, 0.38);
+}
+
+.light .chat-spark-pink {
+    background: #d96ec8;
+    box-shadow: 0 0 5px 1px rgba(232, 75, 214, 0.32);
+}
+
+.light .chat-spark-purple {
+    background: #8f82ee;
+    box-shadow: 0 0 5px 1px rgba(124, 107, 255, 0.3);
+}
+
+/* Each path keeps a long visible stretch and a short hop-gap, but the gaps
+   sit at different points in the cycle so the field never goes dark together. */
+@keyframes chat-spark-life-a {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.5;
+    }
+    18% {
+        opacity: 0.22;
+    }
+    32% {
+        opacity: 0.48;
+    }
+    42% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0;
+    }
+    56% {
+        opacity: 0.5;
+    }
+    72% {
+        opacity: 0.2;
+    }
+    86% {
+        opacity: 0.45;
+    }
+    100% {
+        opacity: 0.28;
+    }
+}
+
+@keyframes chat-spark-life-b {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.48;
+    }
+    16% {
+        opacity: 0.2;
+    }
+    22% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 0;
+    }
+    36% {
+        opacity: 0.5;
+    }
+    52% {
+        opacity: 0.22;
+    }
+    64% {
+        opacity: 0;
+    }
+    72% {
+        opacity: 0;
+    }
+    78% {
+        opacity: 0.48;
+    }
+    92% {
+        opacity: 0.2;
+    }
+    100% {
+        opacity: 0.32;
+    }
+}
+
+@keyframes chat-spark-life-c {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.5;
+    }
+    22% {
+        opacity: 0.2;
+    }
+    38% {
+        opacity: 0.46;
+    }
+    48% {
+        opacity: 0;
+    }
+    56% {
+        opacity: 0;
+    }
+    62% {
+        opacity: 0.5;
+    }
+    78% {
+        opacity: 0.22;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 0.26;
+    }
+}
+
+@keyframes chat-spark-life-d {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.48;
+    }
+    28% {
+        opacity: 0.2;
+    }
+    36% {
+        opacity: 0;
+    }
+    44% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    66% {
+        opacity: 0.22;
+    }
+    78% {
+        opacity: 0.46;
+    }
+    88% {
+        opacity: 0;
+    }
+    96% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes chat-spark-enter {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes chat-spark-breathe {
+    0%,
+    100% {
+        transform: scale(0.94);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes chat-spark-drift-a {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    42% {
+        transform: translate3d(3vw, -2vh, 0);
+    }
+    50% {
+        transform: translate3d(16vw, 9vh, 0);
+    }
+    86% {
+        transform: translate3d(18vw, 7vh, 0);
+    }
+    100% {
+        transform: translate3d(4vw, 12vh, 0);
+    }
+}
+
+@keyframes chat-spark-drift-b {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    22% {
+        transform: translate3d(-2vw, 2vh, 0);
+    }
+    30% {
+        transform: translate3d(-14vw, 10vh, 0);
+    }
+    64% {
+        transform: translate3d(-12vw, 8vh, 0);
+    }
+    72% {
+        transform: translate3d(11vw, -9vh, 0);
+    }
+    100% {
+        transform: translate3d(8vw, -6vh, 0);
+    }
+}
+
+@keyframes chat-spark-drift-c {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    48% {
+        transform: translate3d(2.5vw, 2vh, 0);
+    }
+    56% {
+        transform: translate3d(8vw, 14vh, 0);
+    }
+    90% {
+        transform: translate3d(6vw, 11vh, 0);
+    }
+    100% {
+        transform: translate3d(-8vw, 4vh, 0);
+    }
+}
+
+@keyframes chat-spark-drift-d {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    36% {
+        transform: translate3d(-2vw, -2vh, 0);
+    }
+    44% {
+        transform: translate3d(12vw, -11vh, 0);
+    }
+    88% {
+        transform: translate3d(10vw, -8vh, 0);
+    }
+    96% {
+        transform: translate3d(-7vw, 12vh, 0);
+    }
+    100% {
+        transform: translate3d(-5vw, 10vh, 0);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .football-bounce {
+    .football-bounce,
+    .chat-glow,
+    .chat-spark,
+    .chat-spark-breathe,
+    .chat-spark-drift,
+    .ambient-glows {
         animation: none;
+    }
+
+    .ambient-background-leave {
+        transition: none;
     }
 }
 

@@ -34,6 +34,16 @@ describe('CSP handler', () => {
         expect(policy).toContain('https://firefly-social-ui-canary.firefly.social');
     });
 
+    test('allows Vercel Sandbox preview origins for the Media Viewer iframe', () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/chat'), () => NextResponse.next());
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+
+        expect(policy).toContain('frame-src');
+        expect(policy).toContain('https://*.vercel.run');
+    });
+
     test('allows Hyperliquid HTTP and WebSocket origins', () => {
         const response = handleCSP(new NextRequest('https://firefly.social/perpetuals'), () => NextResponse.next());
         const policy =

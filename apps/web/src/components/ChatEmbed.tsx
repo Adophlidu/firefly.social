@@ -1,0 +1,154 @@
+'use client';
+
+import { memo, useEffect, useRef, useState } from 'react';
+
+import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
+import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
+import { useRouter } from '#/esm/navigation.js';
+import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
+import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
+
+function replaceChatUrl(path: string) {
+    window.history.replaceState(null, '', path);
+    // replaceState does not notify Next; AmbientBackground keys off this event.
+    window.dispatchEvent(new Event('firefly-chat-url'));
+}
+
+// Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
+// requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
+// requestHostOpenMediaViewer / requestHostCloseMediaViewer / inbound
+// focus-composer). Not part of @dimensiondev/iframe-bridge: that package's
+// request/response RPC is shared by every iframe host, including the wallet,
+// which has no stake in this — these are fire-and-forget signals specific to
+// this one wrapper.
+interface ChatBridgeMessage {
+    source: 'firefly-chat';
+    type: 'session' | 'new-chat' | 'open-history' | 'open-media-viewer' | 'close-media-viewer';
+    sessionId?: string;
+    url?: string;
+    title?: string;
+}
+
+function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
+    return typeof data === 'object' && data !== null && (data as { source?: unknown }).source === 'firefly-chat';
+}
+
+interface ChatEmbedProps {
+    sessionId?: string;
+}
+
+/**
+ * Host wrapper for the standalone chat app. Two things an iframe cannot do
+ * for itself, both driven by postMessage from the child:
+ *
+ * - Session-id URL sync: the browser's address bar is THIS document's URL,
+ *   not the iframe's internal one — a refresh reloads this page and hands the
+ *   iframe a fresh `src` with no session, discarding whatever thread was open.
+ *   Mirroring the active session id here is what makes refresh actually work.
+ *   Uses raw `history.replaceState`, never a Next.js router navigation: a
+ *   route transition would re-render this tree and reset the iframe's `src`,
+ *   reloading the very conversation being preserved.
+ *
+ * - The history drawer is HOST-initiated (open, select a session, start a
+ *   new chat), so those use a real `router.push` — the resulting `sessionId`
+ *   prop change naturally re-points the iframe's `src`, which is exactly the
+ *   remount `useEveAgent` already requires per conversation (see apps/chat's
+ *   ChatPage.tsx). It's rendered as a sibling of the iframe, not inside it,
+ *   so its `fixed inset-0` covers the real browser viewport instead of being
+ *   clipped to the iframe's own box. After the drawer finishes leaving, the
+ *   host pings the iframe to focus the composer (Headless UI's dialog trap
+ *   would otherwise swallow the child's own mount-time focus).
+ *
+ * The iframe itself is background-transparent so the site-wide AmbientBackground
+ * (painted on LayoutBody, behind this column) shows through.
+ */
+export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) {
+    const router = useRouter();
+    const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const lastSyncedSessionId = useRef(sessionId);
+    const iframeRef = useRef<HTMLIFrameElement>(null);
+    const pendingComposerFocus = useRef(false);
+    const [blankChatNonce, setBlankChatNonce] = useState(0);
+
+    const openMediaViewer = useMediaViewerStore.use.open();
+    const closeMediaViewer = useMediaViewerStore.use.close();
+
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            // Only the reverse-proxied /chat-iframe destination (staging/canary/
+            // production) is same-origin with this page; a cross-origin local dev
+            // setup (different ports) never passes this check, matching every
+            // other same-origin-only bridge feature in this app.
+            if (event.origin !== window.location.origin) return;
+            if (!isChatBridgeMessage(event.data)) return;
+
+            if (event.data.type === 'open-history') {
+                setIsHistoryOpen(true);
+                return;
+            }
+            if (event.data.type === 'open-media-viewer' && event.data.url) {
+                openMediaViewer({ url: event.data.url, title: event.data.title });
+                return;
+            }
+            if (event.data.type === 'close-media-viewer') {
+                closeMediaViewer();
+                return;
+            }
+            if (event.data.type === 'session' && event.data.sessionId) {
+                if (event.data.sessionId === lastSyncedSessionId.current) return;
+                lastSyncedSessionId.current = event.data.sessionId;
+                invalidateChatSessions();
+                replaceChatUrl(`/chat/${event.data.sessionId}`);
+                return;
+            }
+            if (event.data.type === 'new-chat') {
+                lastSyncedSessionId.current = undefined;
+                invalidateChatSessions();
+                replaceChatUrl('/chat');
+            }
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, [openMediaViewer, closeMediaViewer]);
+
+    return (
+        <>
+            <div className="relative h-dvh w-full md:border-r md:border-line">
+                <iframe
+                    ref={iframeRef}
+                    key={sessionId ?? `new-${blankChatNonce}`}
+                    title="Firefly Chat"
+                    src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}
+                    className="chat-embed-frame size-full border-0 bg-transparent"
+                />
+            </div>
+
+            <MediaViewerPanel />
+
+            <ChatHistoryDrawer
+                open={isHistoryOpen}
+                activeSessionId={sessionId ?? null}
+                onClose={() => setIsHistoryOpen(false)}
+                onExited={() => {
+                    if (!pendingComposerFocus.current) return;
+                    pendingComposerFocus.current = false;
+                    iframeRef.current?.contentWindow?.postMessage(
+                        { source: 'firefly-web', type: 'focus-composer' },
+                        window.location.origin,
+                    );
+                }}
+                onSelect={(id) => {
+                    lastSyncedSessionId.current = id;
+                    router.push(`/chat/${id}`);
+                }}
+                onNewChat={() => {
+                    lastSyncedSessionId.current = undefined;
+                    pendingComposerFocus.current = true;
+                    setBlankChatNonce((n) => n + 1);
+                    invalidateChatSessions();
+                    router.push('/chat');
+                }}
+            />
+        </>
+    );
+});

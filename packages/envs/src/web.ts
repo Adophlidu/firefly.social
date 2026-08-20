@@ -47,6 +47,10 @@ const ExternalEnvSchema = z.object({
 
     // features
     NEXT_PUBLIC_ACTIVITY_PARTICLE: z.nativeEnum(STATUS).default(STATUS.Disabled),
+    /** Hidden on firefly.social production unless explicitly enabled. */
+    NEXT_PUBLIC_CHAT: z
+        .nativeEnum(STATUS)
+        .default(process.env.NEXT_PUBLIC_VERCEL_ENV === VERCEL_ENV.Production ? STATUS.Disabled : STATUS.Enabled),
     NEXT_PUBLIC_COMPOSE_GIF: z.nativeEnum(STATUS).default(STATUS.Enabled),
     NEXT_PUBLIC_FIREFLY_DEV_API: z.nativeEnum(STATUS).default(STATUS.Disabled),
     /** Master switch for the JWT v3 auth. Disable to fall back to legacy v1 tokens only. */
@@ -128,6 +132,7 @@ export const envs = {
 
         // features
         NEXT_PUBLIC_ACTIVITY_PARTICLE: process.env.NEXT_PUBLIC_ACTIVITY_PARTICLE,
+        NEXT_PUBLIC_CHAT: process.env.NEXT_PUBLIC_CHAT,
         NEXT_PUBLIC_COMPOSE_GIF: process.env.NEXT_PUBLIC_COMPOSE_GIF,
         NEXT_PUBLIC_FIREFLY_DEV_API: process.env.NEXT_PUBLIC_FIREFLY_DEV_API,
         NEXT_PUBLIC_FIREFLY_JWT_V3: process.env.NEXT_PUBLIC_FIREFLY_JWT_V3,

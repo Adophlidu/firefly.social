@@ -9,7 +9,8 @@ const MAX_HTML_BYTES = 512 * 1024;
 const BODY_COLLECT_MAX = 400;
 
 /** Pathnames that are never HTML documents — skip the fetch. */
-const BINARY_PATH = /\.(?:7z|avi|bin|bmp|css|csv|dmg|doc|docx|exe|gif|gz|ico|iso|jpeg|jpg|js|json|m4a|mkv|mov|mp3|mp4|ogg|otf|pdf|png|ppt|pptx|rar|svg|tar|tgz|ttf|wasm|wav|webm|webp|woff2?|xls|xlsx|xml|zip)$/i;
+const BINARY_PATH =
+    /\.(?:7z|avi|bin|bmp|css|csv|dmg|doc|docx|exe|gif|gz|ico|iso|jpeg|jpg|js|json|m4a|mkv|mov|mp3|mp4|ogg|otf|pdf|png|ppt|pptx|rar|svg|tar|tgz|ttf|wasm|wav|webm|webp|woff2?|xls|xlsx|xml|zip)$/i;
 
 const TITLE_META = ['og:title', 'twitter:title', 'lens:title'];
 const DESCRIPTION_META = ['og:description', 'twitter:description', 'lens:description', 'description'];

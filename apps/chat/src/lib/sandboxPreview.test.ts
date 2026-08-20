@@ -1,0 +1,134 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import {
+    extractSandboxPreview,
+    extractSandboxPreviewUrl,
+    isAllowedSandboxPreviewUrl,
+    isSandboxPreviewExpired,
+    isSandboxPreviewGone,
+} from '#/lib/sandboxPreview.js';
+import { fetchSandboxPreviewLiveness, resetSandboxPreviewLivenessCache } from '#/lib/sandboxPreviewLiveness.js';
+
+describe('extractSandboxPreviewUrl', () => {
+    it('reads a bare URL string output', () => {
+        expect(extractSandboxPreviewUrl('sandbox_preview', 'https://sb-1uw01wtihd93.vercel.run')).toBe(
+            'https://sb-1uw01wtihd93.vercel.run',
+        );
+    });
+
+    it('reads a url field off an object output', () => {
+        expect(
+            extractSandboxPreviewUrl('sandbox_preview', {
+                url: 'https://sb-1uw01wtihd93.vercel.run/page',
+                path: '/page',
+            }),
+        ).toBe('https://sb-1uw01wtihd93.vercel.run/page');
+    });
+
+    it('trims whitespace around the URL', () => {
+        expect(extractSandboxPreviewUrl('sandbox_preview', '  https://sb-1uw01wtihd93.vercel.run  ')).toBe(
+            'https://sb-1uw01wtihd93.vercel.run',
+        );
+    });
+
+    it('ignores other tool names', () => {
+        expect(extractSandboxPreviewUrl('bash', 'https://sb-1uw01wtihd93.vercel.run')).toBeNull();
+    });
+
+    it('ignores output with no usable url', () => {
+        expect(extractSandboxPreviewUrl('sandbox_preview', undefined)).toBeNull();
+        expect(extractSandboxPreviewUrl('sandbox_preview', { stdout: 'ok' })).toBeNull();
+        expect(extractSandboxPreviewUrl('sandbox_preview', 'not a url')).toBeNull();
+        expect(extractSandboxPreviewUrl('sandbox_preview', { url: 42 })).toBeNull();
+    });
+});
+
+describe('extractSandboxPreview', () => {
+    it('reads expiresAt in milliseconds', () => {
+        expect(
+            extractSandboxPreview('sandbox_preview', {
+                url: 'https://sb-1uw01wtihd93.vercel.run',
+                expiresAt: 1_800_000_000_000,
+            }),
+        ).toEqual({
+            url: 'https://sb-1uw01wtihd93.vercel.run',
+            expiresAt: 1_800_000_000_000,
+        });
+    });
+
+    it('promotes unix-second expiresAt values to milliseconds', () => {
+        expect(
+            extractSandboxPreview('sandbox_preview', {
+                url: 'https://sb-1uw01wtihd93.vercel.run',
+                expiresAt: 1_800_000_000,
+            })?.expiresAt,
+        ).toBe(1_800_000_000_000);
+    });
+
+    it('treats expired:true as already expired', () => {
+        const preview = extractSandboxPreview('sandbox_preview', {
+            url: 'https://sb-1uw01wtihd93.vercel.run',
+            expired: true,
+        });
+        expect(preview).toEqual({
+            url: 'https://sb-1uw01wtihd93.vercel.run',
+            expiresAt: 0,
+        });
+        expect(preview ? isSandboxPreviewExpired(preview) : false).toBe(true);
+    });
+});
+
+describe('isAllowedSandboxPreviewUrl', () => {
+    it('allows https vercel.run preview hosts', () => {
+        expect(isAllowedSandboxPreviewUrl('https://sb-1uw01wtihd93.vercel.run/page')).toBe(true);
+    });
+
+    it('rejects other hosts', () => {
+        expect(isAllowedSandboxPreviewUrl('https://example.com')).toBe(false);
+        expect(isAllowedSandboxPreviewUrl('http://sb-1uw01wtihd93.vercel.run')).toBe(false);
+    });
+});
+
+describe('isSandboxPreviewGone', () => {
+    it('treats 410, 404, and Vercel sandbox error headers as gone', () => {
+        expect(isSandboxPreviewGone(410)).toBe(true);
+        expect(isSandboxPreviewGone(404)).toBe(true);
+        expect(isSandboxPreviewGone(200, 'SANDBOX_STOPPED')).toBe(true);
+        expect(isSandboxPreviewGone(200)).toBe(false);
+    });
+});
+
+describe('fetchSandboxPreviewLiveness', () => {
+    afterEach(() => {
+        resetSandboxPreviewLivenessCache();
+        vi.unstubAllGlobals();
+    });
+
+    it('caches an expired probe and skips a second fetch', async () => {
+        const fetchMock = vi.fn(async () => ({
+            ok: true,
+            json: async () => ({ expired: true }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const url = 'https://sb-1uw01wtihd93.vercel.run';
+        expect(await fetchSandboxPreviewLiveness(url)).toBe('expired');
+        expect(await fetchSandboxPreviewLiveness(url)).toBe('expired');
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not cache a live or failed probe', async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce({ ok: true, json: async () => ({ expired: false }) })
+            .mockResolvedValueOnce({ ok: false, json: async () => ({}) })
+            .mockResolvedValueOnce({ ok: true, json: async () => ({ expired: true }) });
+        vi.stubGlobal('fetch', fetchMock);
+
+        const url = 'https://sb-live.vercel.run';
+        expect(await fetchSandboxPreviewLiveness(url)).toBe('live');
+        expect(await fetchSandboxPreviewLiveness(url)).toBe('live');
+        expect(await fetchSandboxPreviewLiveness(url)).toBe('expired');
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+});

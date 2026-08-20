@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens mirrored from apps/wallet/src/globals.css (the other standalone,
+   iframe-embedded Firefly app) so this app matches the rest of the product
+   without pulling in a shared CSS package that doesn't exist yet. */
+:root {
+    --color-main: 7 16 27; /* #07101b */
+    --color-link: 142 150 255;
+    --color-bottom: 255 255 255;
+    --color-second: #767676;
+    --color-danger: 255 53 69;
+    --color-warn: 255 177 0;
+    --color-secondary: rgba(118, 127, 141, 1); /* #767f8d */
+    --color-bg: rgba(249, 249, 249, 1); /* #f9f9f9 */
+    --color-third: rgba(177, 177, 177, 1); /* #b1b1b1 */
+    --color-line: #f4f4f4;
+    --color-light-bg: #f5f5f9;
+    --color-light-main: #181818;
+    --color-firefly-brand: rgba(146, 80, 255, 1); /* #9250ff */
+    --color-success: 61 194 51; /* #3dc233 */
+}
+
+@layer base {
+    :root {
+        --primary: 235.9 100% 68.43%;
+    }
+
+    .dark {
+        --primary: 217.2 91.2% 59.8%;
+    }
+}
+
+.light {
+    --color-main: 7 16 27;
+    --color-link: 142 150 255;
+    --color-bottom: 255 255 255;
+    --color-second: #767676;
+    --color-danger: 255 53 69;
+    --color-warn: 255 177 0;
+    --color-secondary: rgba(118, 127, 141, 1);
+    --color-bg: rgba(249, 249, 249, 1);
+    --color-third: rgba(177, 177, 177, 1);
+    --color-line: #f4f4f4;
+    --color-light-bg: #f5f5f9;
+    --color-light-main: #181818;
+    --color-firefly-brand: rgba(146, 80, 255, 1);
+    --color-success: 61 194 51;
+}
+
+.dark {
+    --color-main: 245 245 245;
+    --color-link: 142 150 255;
+    --color-bottom: 3 3 3;
+    --color-second: rgba(255, 255, 255, 0.78);
+    --color-danger: 255 53 69;
+    --color-warn: 255 177 0;
+    --color-secondary: rgba(255, 255, 255, 0.78);
+    --color-bg: rgba(255, 255, 255, 0.08);
+    --color-third: rgba(255, 255, 255, 0.44);
+    --color-line: rgba(255, 255, 255, 0.18);
+    --color-light-bg: rgba(255, 255, 255, 0.08);
+    --color-light-main: #f5f5f5;
+    --color-firefly-brand: rgba(146, 80, 255, 1);
+    --color-success: 61 194 51;
+}
+
+/*
+ * Zero-JS fallback for the instant before layout.tsx's blocking <script> runs
+ * (and the general no-JS case). Once that script adds .light or .dark to
+ * <html>, the explicit class wins over this media query — :not(.light) is the
+ * guard that lets an explicit light-cookie override an OS dark preference.
+ */
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        --color-main: 245 245 245;
+        --color-link: 142 150 255;
+        --color-bottom: 3 3 3;
+        --color-second: rgba(255, 255, 255, 0.78);
+        --color-danger: 255 53 69;
+        --color-warn: 255 177 0;
+        --color-secondary: rgba(255, 255, 255, 0.78);
+        --color-bg: rgba(255, 255, 255, 0.08);
+        --color-third: rgba(255, 255, 255, 0.44);
+        --color-line: rgba(255, 255, 255, 0.18);
+        --color-light-bg: rgba(255, 255, 255, 0.08);
+        --color-light-main: #f5f5f5;
+        --color-success: 61 194 51;
+    }
+}
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    /* Matches the theme immediately, independent of which component-level
+       bg-primaryBottom element has painted yet — the actual fix for the
+       flash-of-white-then-dark bug (body had no background of its own before). */
+    background-color: rgb(var(--color-bottom));
+    color: rgb(var(--color-main));
+}
+
+/* When this app is hosted in apps/web's ChatEmbed iframe, the host paints the
+   page wash + drifting glows. A transparent document is what lets those show
+   through — `color-scheme` is cleared so the browser doesn't fill the iframe
+   with an opaque canvas of its own. */
+html.embedded,
+html.embedded body,
+html.embedded .chat-shell {
+    background-color: transparent;
+    color-scheme: normal;
+}
+
+/* Native Chromium scrollbars follow `color-scheme`. Embedded chat must keep
+   `color-scheme: normal` (see above) so the iframe canvas stays transparent;
+   that also forces a light (white) track even on `.dark`. Paint a thin
+   overlay-style bar with a transparent track instead of using the native one. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-third) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-third);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-second);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+textarea,
+input {
+    background: transparent;
+}
+
+/* @tailwindcss/forms defaults focused fields to blue-600. Match the composer
+   panel (`border-line`) instead of that ring/border. */
+textarea:focus,
+input:focus {
+    border-color: var(--color-line);
+    --tw-ring-color: var(--color-line);
+}
+
+/* Syntax highlighting: GitHub Prettylights (the colors github.com uses on
+   fenced code), not product UI tokens. Keywords, strings, names, and numbers
+   need distinct hues — mapping them onto brand/success/warn made them collapse. */
+:root,
+.light {
+    --md-syntax-comment: #656d76;
+    --md-syntax-keyword: #cf222e;
+    --md-syntax-entity: #8250df;
+    --md-syntax-constant: #0550ae;
+    --md-syntax-string: #0a3069;
+    --md-syntax-variable: #953800;
+    --md-syntax-tag: #116329;
+}
+
+.dark {
+    --md-syntax-comment: #8b949e;
+    --md-syntax-keyword: #ff7b72;
+    --md-syntax-entity: #d2a8ff;
+    --md-syntax-constant: #79c0ff;
+    --md-syntax-string: #a5d6ff;
+    --md-syntax-variable: #ffa657;
+    --md-syntax-tag: #7ee787;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        --md-syntax-comment: #8b949e;
+        --md-syntax-keyword: #ff7b72;
+        --md-syntax-entity: #d2a8ff;
+        --md-syntax-constant: #79c0ff;
+        --md-syntax-string: #a5d6ff;
+        --md-syntax-variable: #ffa657;
+        --md-syntax-tag: #7ee787;
+    }
+}
+
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+    color: var(--md-syntax-comment);
+}
+
+.hljs-quote {
+    color: var(--md-syntax-tag);
+}
+
+.hljs-keyword,
+.hljs-doctag,
+.hljs-type,
+.hljs-template-tag,
+.hljs-variable.language_ {
+    color: var(--md-syntax-keyword);
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_,
+.hljs-section {
+    color: var(--md-syntax-entity);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+    color: var(--md-syntax-constant);
+}
+
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+    color: var(--md-syntax-string);
+}
+
+.hljs-built_in,
+.hljs-symbol {
+    color: var(--md-syntax-variable);
+}
+
+.hljs-name,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+    color: var(--md-syntax-tag);
+}
+
+.hljs-addition {
+    color: var(--md-syntax-tag);
+}
+
+.hljs-deletion {
+    color: var(--md-syntax-keyword);
+}
+
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: 700;
+}
+
+/* Tippy.js base styling, copied from packages/ui/src/Tooltip.css (the same
+   component apps/web and apps/wallet share) rather than importing the npm
+   package's own CSS — matches that file's approach exactly, so this app's
+   tooltips look identical to the rest of the product. */
+.tippy-box[data-animation='fade'][data-state='hidden'] {
+    opacity: 0;
+}
+[data-tippy-root] {
+    max-width: calc(100vw - 10px);
+}
+.tippy-box {
+    position: relative;
+    background-color: #333;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+    outline: 0;
+    transition-property: transform, visibility, opacity;
+}
+.tippy-box[data-placement^='top'] > .tippy-arrow {
+    bottom: 0;
+}
+.tippy-box[data-placement^='top'] > .tippy-arrow:before {
+    bottom: -7px;
+    left: 0;
+    border-width: 8px 8px 0;
+    border-top-color: initial;
+    transform-origin: center top;
+}
+.tippy-box[data-placement^='bottom'] > .tippy-arrow {
+    top: 0;
+}
+.tippy-box[data-placement^='bottom'] > .tippy-arrow:before {
+    top: -7px;
+    left: 0;
+    border-width: 0 8px 8px;
+    border-bottom-color: initial;
+    transform-origin: center bottom;
+}
+.tippy-box[data-placement^='left'] > .tippy-arrow {
+    right: 0;
+}
+.tippy-box[data-placement^='left'] > .tippy-arrow:before {
+    border-width: 8px 0 8px 8px;
+    border-left-color: initial;
+    right: -7px;
+    transform-origin: center left;
+}
+.tippy-box[data-placement^='right'] > .tippy-arrow {
+    left: 0;
+}
+.tippy-box[data-placement^='right'] > .tippy-arrow:before {
+    left: -7px;
+    border-width: 8px 8px 8px 0;
+    border-right-color: initial;
+    transform-origin: center right;
+}
+.tippy-box[data-inertia][data-state='visible'] {
+    transition-timing-function: cubic-bezier(0.54, 1.5, 0.38, 1.11);
+}
+.tippy-arrow {
+    width: 16px;
+    height: 16px;
+    color: #333;
+}
+.tippy-arrow:before {
+    content: '';
+    position: absolute;
+    border-color: transparent;
+    border-style: solid;
+}
+.tippy-content {
+    position: relative;
+    padding: 5px 9px;
+    z-index: 1;
+}

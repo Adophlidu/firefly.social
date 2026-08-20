@@ -47,6 +47,9 @@ msgstr[1] "Reposts or Quotes"
 msgid "Content is not suitable for all audiences"
 msgstr "Content is not suitable for all audiences"
 
+msgid "Older"
+msgstr "Older"
+
 msgid "Ask a question"
 msgstr "Ask a question"
 
@@ -391,6 +394,9 @@ msgstr "This token is a gas abuser."
 msgid "{0} and {1}"
 msgstr "{0} and {1}"
 
+msgid "Previous 7 Days"
+msgstr "Previous 7 Days"
+
 msgid "Malicious mining activities found."
 msgstr "Malicious mining activities found."
 
@@ -518,6 +524,9 @@ msgstr "Game {gameNum}"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+
+msgid "Rename"
+msgstr "Rename"
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
@@ -1336,6 +1345,9 @@ msgstr "{0} muted users"
 msgid "This token is not a gas abuser."
 msgstr "This token is not a gas abuser."
 
+msgid "Chat"
+msgstr "Chat"
+
 msgid "Host"
 msgstr "Host"
 
@@ -1358,6 +1370,9 @@ msgstr "Received time:"
 #. placeholder {1}: formatFileSize(videoSizeLimit)
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "Failed to upload on {0}. Video size exceeds {1}"
+
+msgid "Open in new tab"
+msgstr "Open in new tab"
 
 msgid "Post is decrypting..."
 msgstr "Post is decrypting..."
@@ -3971,6 +3986,9 @@ msgstr "Round Handicap"
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "The account you are trying to log in with is already linked to a different Firefly account."
 
+msgid "Unpin"
+msgstr "Unpin"
+
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -4463,6 +4481,9 @@ msgstr "Custom amount is required for this token"
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"
 
+msgid "Previous 30 Days"
+msgstr "Previous 30 Days"
+
 msgid "No tax changes found for personal addresses."
 msgstr "No tax changes found for personal addresses."
 
@@ -4613,6 +4634,9 @@ msgstr "Time range filter"
 
 msgid "EVM wallets"
 msgstr "EVM wallets"
+
+msgid "Pin"
+msgstr "Pin"
 
 msgid "Maximum leverage"
 msgstr "Maximum leverage"

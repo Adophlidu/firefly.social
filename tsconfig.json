@@ -1,4 +1,9 @@
 {
     "files": [],
-    "references": [{ "path": "./apps/ui" }, { "path": "./apps/wallet" }, { "path": "./apps/web" }]
+    "references": [
+        { "path": "./apps/chat" },
+        { "path": "./apps/ui" },
+        { "path": "./apps/wallet" },
+        { "path": "./apps/web" }
+    ]
 }

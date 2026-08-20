@@ -1,0 +1,89 @@
+const WWW = /^www\./i;
+const DOMAIN_LIKE = /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
+const NUMERIC_CITE = /^\[?\d+\]?$/;
+
+export interface MarkdownLinkView {
+    hostname: string;
+    /** Compact hostname pill when the authored label is itself a URL/host/citation. */
+    chip: boolean;
+    chipLabel: string;
+    previewTitle: string;
+    previewDescription?: string;
+    previewHost: string;
+}
+
+function stripWww(host: string): string {
+    return host.replace(WWW, '');
+}
+
+function isChipLabel(label: string, href: string, hostname: string): boolean {
+    if (label === '') return true;
+    if (NUMERIC_CITE.test(label)) return true;
+    const compact = label.replace(/\/$/, '');
+    const hrefCompact = href.replace(/\/$/, '');
+    if (compact === href || compact === hrefCompact) return true;
+
+    try {
+        const asUrl = new URL(label);
+        if (asUrl.protocol === 'http:' || asUrl.protocol === 'https:') {
+            if (stripWww(asUrl.hostname) === hostname) return true;
+        }
+    } catch {
+        // Label is not an absolute URL — keep checking host/domain shapes.
+    }
+
+    const withoutWww = stripWww(label);
+    if (withoutWww === hostname) return true;
+    return DOMAIN_LIKE.test(label);
+}
+
+/** Last path segment as a readable title when it looks like an article slug. */
+function titleFromPath(pathname: string): string | undefined {
+    const raw = pathname.split('/').filter(Boolean).at(-1);
+    if (raw === undefined) return undefined;
+    const segment = raw.replace(/\.[a-z0-9]{1,8}$/i, '');
+    if (!segment.includes('-') && !segment.includes('_')) return undefined;
+    const words = segment.split(/[-_]+/).filter(Boolean);
+    if (words.length < 3) return undefined;
+    if (words.every((word) => /^\d+$/.test(word))) return undefined;
+    return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+/**
+ * How one allowlisted HTTP(S) markdown link should render. Mailto and other
+ * schemes return null so the caller keeps a plain anchor.
+ */
+export function markdownLinkView(href: string, label: string, title = ''): MarkdownLinkView | null {
+    let url: URL;
+    try {
+        url = new URL(href);
+    } catch {
+        return null;
+    }
+
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+
+    const hostname = stripWww(url.hostname);
+    if (hostname === '') return null;
+
+    const trimmed = label.trim();
+    const chip = isChipLabel(trimmed, href, hostname);
+    const attrTitle = title.trim();
+    const slugTitle = titleFromPath(url.pathname);
+    const previewTitle = attrTitle || (!chip && trimmed ? trimmed : '') || slugTitle || hostname;
+
+    let previewDescription: string | undefined;
+    if (previewTitle === hostname) {
+        const path = `${url.pathname}${url.search}`;
+        previewDescription = path !== '/' && path !== '' ? href : undefined;
+    }
+
+    return {
+        hostname,
+        chip,
+        chipLabel: hostname,
+        previewTitle,
+        previewDescription,
+        previewHost: hostname,
+    };
+}

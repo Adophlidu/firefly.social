@@ -10,6 +10,7 @@ import { SuperfortuneSpinningIcon } from '@dimensiondev/ui/SuperfortuneSpinningI
 import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChatToolIconsDemo } from '#/components/catalog/ChatToolIconsDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/HlsPlayerDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { SwiperIndicatorDemo } from '#/components/catalog/SwiperIndicatorDemo.js';
@@ -19,6 +20,21 @@ export const mediaIconsCategory: CatalogCategory = {
     label: 'Media & Icons',
     description: 'Avatars, token/chain icons, and source badges.',
     entries: [
+        {
+            slug: 'chat-tool-icons',
+            title: 'Chat Tool Icons',
+            referenceOnly: true,
+            description:
+                'Style reference for the chat tool-call row (apps/chat ToolCallCard). Brand rows already have dedicated marks; generic rows still share a variant glyph — review those for per-tool replacements. Icons render at 24px here; chat uses 14px.',
+            examples: [
+                {
+                    render: <ChatToolIconsDemo />,
+                    usage: `// Per-tool glyphs: apps/chat/src/lib/toolRowModel.ts TOOL_ICON_OVERRIDES
+// Prefixes: farcaster_* / lens_* / twitter_* / okx_*
+// Fallback variants: market, chain, trade, social, wallet, search, read, others`,
+                },
+            ],
+        },
         {
             slug: 'avatar',
             title: 'Avatar',

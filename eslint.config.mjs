@@ -193,6 +193,65 @@ export default defineConfig([
         },
     },
     {
+        files: ['apps/chat/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+        plugins: {
+            ...sharedEslintPlugins,
+            '@next/next': nextPlugin,
+            'use-client-newline': useClientNewline,
+        },
+
+        languageOptions: {
+            parser: tsParser,
+            ecmaVersion: 'latest',
+            sourceType: 'script',
+
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+                warnOnUnsupportedTypeScriptVersion: false,
+            },
+        },
+        settings: {
+            next: {
+                rootDir: 'apps/*',
+            },
+            'import/resolver': {
+                typescript: {
+                    alwaysTryTypes: true,
+                    project: './apps/chat/tsconfig.eslint.json',
+                },
+                node: true,
+            },
+            ...sharedReactTailwindSettings,
+            tailwindcss: {
+                ...sharedReactTailwindSettings.tailwindcss,
+                config: 'apps/chat/tailwind.config.cjs',
+                // Scope CSS scanning to this app; the plugin default is `**/*.css` from repo root.
+                cssFiles: ['apps/chat/**/*.css'],
+                whitelist: [
+                    ...sharedReactTailwindSettings.tailwindcss.whitelist,
+                    'overflow-anchor-none',
+                    'breath-dot',
+                    'tool-row-sweep',
+                ],
+            },
+        },
+        rules: {
+            ...sharedEslintRulesWithoutRelativePaths,
+            'use-client-newline/require-newline-after-use-client': 'warn',
+
+            'no-relative-import-paths/no-relative-import-paths': [
+                'warn',
+                {
+                    prefix: '#',
+                    rootDir: 'apps/chat/src',
+                },
+            ],
+
+            ...nextPlugin.configs['core-web-vitals'].rules,
+        },
+    },
+    {
         // The root layout and not-found are the two files that gate ISR/CDN caching for the whole
         // site: pulling a dynamic request API (cookies/headers via next/headers) into either one
         // opts every route into per-request dynamic rendering. Keep them free of next/headers.

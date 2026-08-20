@@ -1,0 +1,89 @@
+import type { MessageStreamEvent } from 'eve/client';
+
+import { EVE_HOST } from '#/constants.js';
+import { getAuthHeaders } from '#/lib/auth.js';
+
+export interface ChatSessionRow {
+    readonly sessionId: string;
+    readonly channel: string | null;
+    readonly title: string | null;
+    readonly isPinned: boolean;
+    readonly pinnedAt: string | null;
+    readonly isArchived: boolean;
+    readonly archivedAt: string | null;
+    readonly createdAt: string;
+    readonly updatedAt: string;
+    readonly continuationToken?: string;
+    readonly modelId?: string | null;
+}
+
+export interface ChatSessionHistory {
+    readonly session: ChatSessionRow;
+    readonly events: readonly MessageStreamEvent[];
+}
+
+type ApiResult<T> = { ok: true } & T;
+
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+    const headers = await getAuthHeaders();
+    const response = await fetch(`${EVE_HOST}${path}`, {
+        ...init,
+        headers: { ...headers, ...init?.headers, ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
+    });
+
+    const body = (await response.json()) as ApiResult<T> | { ok: false; error: string };
+    if (!body.ok) throw new Error(body.error);
+    return body as ApiResult<T>;
+}
+
+export function listSessions(options?: { archived?: boolean }): Promise<{ sessions: ChatSessionRow[] }> {
+    const query = options?.archived ? '?archived=true' : '';
+    return apiFetch(`/api/sessions${query}`);
+}
+
+export function getSessionHistory(sessionId: string): Promise<ChatSessionHistory> {
+    return apiFetch(`/api/sessions/${sessionId}/history`);
+}
+
+export function updateSession(
+    sessionId: string,
+    patch: { title?: string; isPinned?: boolean; isArchived?: boolean },
+): Promise<{ session: ChatSessionRow }> {
+    return apiFetch(`/api/sessions/${sessionId}`, { method: 'PATCH', body: JSON.stringify(patch) });
+}
+
+export function deleteSession(sessionId: string): Promise<Record<string, never>> {
+    return apiFetch(`/api/sessions/${sessionId}`, { method: 'DELETE' });
+}
+
+type SessionControl = 'clear' | 'compact' | 'reset';
+
+/**
+ * `/eve/v1/session/{clear,compact,reset}` — framework routes, not under
+ * `/api/*`, so they do not use the `{ ok: true, ... }` envelope the
+ * read-model routes do.
+ */
+async function postSessionControl(action: SessionControl, continuationToken: string): Promise<void> {
+    const headers = await getAuthHeaders();
+    const response = await fetch(`${EVE_HOST}/eve/v1/session/${action}`, {
+        method: 'POST',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ continuationToken }),
+    });
+    if (!response.ok) {
+        const label = action.charAt(0).toUpperCase() + action.slice(1);
+        throw new Error(`${label} failed (${response.status})`);
+    }
+}
+
+export function compactSession(continuationToken: string): Promise<void> {
+    return postSessionControl('compact', continuationToken);
+}
+
+export function clearSession(continuationToken: string): Promise<void> {
+    return postSessionControl('clear', continuationToken);
+}
+
+export function resetSession(continuationToken: string): Promise<void> {
+    return postSessionControl('reset', continuationToken);
+}

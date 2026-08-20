@@ -144,6 +144,9 @@ function buildCSP(): string {
         'player.twitch.tv',
         'clips.twitch.tv',
         'https://verify.walletconnect.org',
+        // MediaViewerPanel iframes the sandbox page an agent tool call hands
+        // back (e.g. https://sb-1uw01wtihd93.vercel.run) for in-chat review.
+        'https://*.vercel.run',
         ...EXTRA_SOURCES,
     ];
 

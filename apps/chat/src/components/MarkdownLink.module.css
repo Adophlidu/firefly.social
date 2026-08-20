@@ -1,0 +1,92 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    max-width: min(100%, 16em);
+    height: 20px;
+    margin: 0 0.1em 0 0.2em;
+    padding: 0 6px;
+    border: none;
+    border-radius: 4px;
+    background: var(--color-light-bg);
+    color: rgb(var(--color-main) / 0.82);
+    font-size: 12px;
+    line-height: 1;
+    vertical-align: middle;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chip:hover,
+.chip:focus {
+    outline: none;
+    text-decoration: none;
+    background: rgb(var(--color-main) / 0.12);
+}
+
+.chip:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-link));
+}
+
+.link {
+    color: rgb(var(--color-link));
+    text-decoration: none;
+}
+
+.link:hover,
+.link:focus {
+    outline: none;
+    text-decoration: underline rgb(var(--color-link));
+}
+
+.link:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-link));
+}
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: start;
+}
+
+.previewTitle {
+    font: 600 14px/20px inherit;
+    color: rgb(var(--color-main));
+    display: -webkit-box;
+    overflow: hidden;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.previewDescription {
+    font: 13px/18px inherit;
+    color: var(--color-second);
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.previewHost {
+    font: 12px/18px inherit;
+    color: var(--color-third);
+}
+
+:global(.tippy-box).previewBox {
+    background: color-mix(in srgb, rgb(var(--color-bottom)) 88%, rgb(var(--color-main)));
+    color: rgb(var(--color-main));
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+:global(.tippy-box).previewBox :global(.tippy-content) {
+    padding: 12px 14px;
+}

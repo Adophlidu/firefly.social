@@ -46,6 +46,9 @@ msgstr[0] "リポストまたは引用"
 msgid "Content is not suitable for all audiences"
 msgstr "このコンテンツは全ての方に適切ではありません"
 
+msgid "Older"
+msgstr ""
+
 msgid "Ask a question"
 msgstr "質問する"
 
@@ -389,6 +392,9 @@ msgstr "このトークンはガスを悪用しています。"
 msgid "{0} and {1}"
 msgstr "{0} と {1}"
 
+msgid "Previous 7 Days"
+msgstr ""
+
 msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
 
@@ -515,6 +521,9 @@ msgstr "ゲーム {gameNum}"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "ユーザー名は小文字、数字、ハイフン（-）のみ使用できます。ハイフンで始めることはできません"
+
+msgid "Rename"
+msgstr ""
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 {postUrl} で #FireflyLuckyDrop 🧧💰✨ を受け取りました！"
@@ -1330,6 +1339,9 @@ msgstr "{0} のユーザーをミュートしました"
 msgid "This token is not a gas abuser."
 msgstr "このトークンにはガス悪用の問題はありません。"
 
+msgid "Chat"
+msgstr ""
+
 msgid "Host"
 msgstr "ホスト"
 
@@ -1352,6 +1364,9 @@ msgstr "受信時刻:"
 #. placeholder {1}: formatFileSize(videoSizeLimit)
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0} へのアップロードに失敗しました。動画のサイズが {1} を超えています"
+
+msgid "Open in new tab"
+msgstr ""
 
 msgid "Post is decrypting..."
 msgstr "投稿を復号化しています..."
@@ -3952,6 +3967,9 @@ msgstr "ラウンドハンディキャップ"
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "ログインしようとしているアカウントは既に別の Firefly アカウントにリンクされています。"
 
+msgid "Unpin"
+msgstr ""
+
 msgid "Something went wrong"
 msgstr "問題が発生しました"
 
@@ -4440,6 +4458,9 @@ msgstr "このトークンにはカスタム金額が必要です"
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"
 
+msgid "Previous 30 Days"
+msgstr ""
+
 msgid "No tax changes found for personal addresses."
 msgstr "個人アドレスの税変更は見つかりませんでした。"
 
@@ -4590,6 +4611,9 @@ msgstr "期間フィルター"
 
 msgid "EVM wallets"
 msgstr "EVM ウォレット"
+
+msgid "Pin"
+msgstr ""
 
 msgid "Maximum leverage"
 msgstr "最大レバレッジ"

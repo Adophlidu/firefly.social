@@ -1,0 +1,238 @@
+/* Visual baseline: DeepSeek Harness MarkdownText.module.css (deepsuite `@deepseek/md`
+   markdown.css), adapted to this app's design tokens. */
+
+.markdown {
+    --md-font-code:
+        'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
+        'Microsoft YaHei';
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    line-height: 28px;
+    color: rgb(var(--color-main));
+}
+
+.markdown strong {
+    font-weight: 600;
+}
+
+/* Models usually lead sections with ##; treat # the same so H2 is the largest.
+   Do not use the `font` shorthand with `inherit` — browsers reject it as invalid. */
+.markdown h1,
+.markdown h2 {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 34px;
+    margin: 32px 0 16px;
+}
+
+.markdown h3 {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 30px;
+    margin: 32px 0 16px;
+}
+
+.markdown h4 {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 28px;
+    margin: 16px 0;
+}
+
+.markdown :where(h5, h6) {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 28px;
+    margin: 16px 0;
+}
+
+.markdown :where(h1, h2, h3, h4, h5, h6) strong {
+    font-weight: inherit;
+}
+
+.markdown p {
+    margin: 16px 0;
+}
+
+/* Tighten h4–h6 against a following list (design: 8px gap). */
+.markdown :where(h4, h5, h6) + :where(ul, ol) {
+    margin-top: 8px;
+}
+
+.markdown :where(h4, h5, h6):has(+ :where(ul, ol)) {
+    margin-bottom: 8px;
+}
+
+.markdown :where(ul, ol) {
+    margin: 16px 0;
+    padding-left: 18px;
+}
+
+/* Tailwind preflight zeroes list-style; restore markers for Markdown lists. */
+.markdown ul {
+    list-style: disc;
+}
+
+.markdown ol {
+    list-style: decimal;
+}
+
+.markdown :global(ul.contains-task-list) {
+    list-style: none;
+    padding-left: 0;
+}
+
+.markdown :global(li.task-list-item) {
+    list-style: none;
+}
+
+.markdown li:not(:first-child) {
+    margin-top: 6px;
+}
+
+.markdown li > :where(ul, ol) {
+    margin-top: 4px;
+}
+
+.markdown li::marker {
+    line-height: 28px;
+    color: var(--color-second);
+}
+
+/* Nested ol under ul/ol: markers inside (models sometimes emit this shape). */
+.markdown :where(ul, ol) ol {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+.markdown :where(ul, ol) ol li p {
+    display: inline;
+}
+
+.markdown li > p {
+    margin: 8px 0;
+}
+
+.markdown li > *:first-child {
+    margin-top: 0;
+}
+
+/* Keep list-nested code-block vertical margins (design: +4px vs other last children). */
+.markdown li > *:last-child:not(:global(.md-code-block)) {
+    margin-bottom: 0;
+}
+
+.markdown hr {
+    display: block;
+    border: none;
+    height: 1px;
+    margin: 32px 0;
+    background: rgb(var(--color-main) / 0.1);
+}
+
+.markdown blockquote {
+    border-left: 2px solid var(--color-second);
+    margin: 16px 0 0;
+    padding-left: 14px;
+}
+
+.markdown pre {
+    margin: 16px 0;
+    font-family: var(--md-font-code);
+    overflow: auto;
+}
+
+.markdown :not(pre) > code {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    font: 14px/22px var(--md-font-code);
+    font-size: 0.875em !important;
+    background-color: var(--color-light-bg);
+    border-radius: 6px;
+    padding: 0 5px;
+}
+
+.markdown :where(h1, h2, h3, h4, h5, h6) code {
+    font: inherit;
+    font-family: var(--md-font-code);
+}
+
+.markdown input[type='checkbox'] {
+    margin: 0 8px 0 0;
+    accent-color: var(--color-second);
+}
+
+.tableScroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.tableScroll table {
+    border-collapse: collapse;
+    width: max-content;
+    max-width: max-content;
+}
+
+.tableScroll th {
+    text-align: start;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgb(var(--color-main) / 0.14);
+    border-top: none;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 25px;
+    max-width: min(30vw, 320px);
+    min-width: 100px;
+}
+
+.tableScroll td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgb(var(--color-main) / 0.1);
+    font-size: 15px;
+    line-height: 25px;
+    max-width: min(30vw, 320px);
+    min-width: 100px;
+}
+
+.tableScroll th:first-child,
+.tableScroll td:first-child {
+    padding-left: 0;
+}
+
+.tableScroll td:last-child {
+    padding-right: 0;
+}
+
+.tableScroll table code {
+    font-size: 13px;
+}
+
+.markdown > *:first-child,
+.markdown p:first-child {
+    margin-top: 0 !important;
+}
+
+.markdown > *:last-child,
+.markdown p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.imageAlt {
+    color: var(--color-third);
+    font-style: italic;
+}
+
+.image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 8px;
+    background: rgb(var(--color-bottom));
+    object-fit: contain;
+}

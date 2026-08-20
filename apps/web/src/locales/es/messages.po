@@ -47,6 +47,9 @@ msgstr[1] "Reenvíos o Citas"
 msgid "Content is not suitable for all audiences"
 msgstr "Contenido no apto para todo el público"
 
+msgid "Older"
+msgstr ""
+
 msgid "Ask a question"
 msgstr "Hacer una pregunta"
 
@@ -391,6 +394,9 @@ msgstr "Este token abusa del gas."
 msgid "{0} and {1}"
 msgstr "{0} y {1}"
 
+msgid "Previous 7 Days"
+msgstr ""
+
 msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
 
@@ -518,6 +524,9 @@ msgstr "Juego {gameNum}"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "Nombre de usuario solo puede contener letras minúsculas, números y -, y no debe empezar con -"
+
+msgid "Rename"
+msgstr ""
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 ¡Acabo de reclamar un #FireflyLuckyDrop 🧧💰✨ en {postUrl}!"
@@ -1336,6 +1345,9 @@ msgstr "{0} usuarios silenciados"
 msgid "This token is not a gas abuser."
 msgstr "Este token no abusa del gas."
 
+msgid "Chat"
+msgstr ""
+
 msgid "Host"
 msgstr "Anfitrión"
 
@@ -1358,6 +1370,9 @@ msgstr "Hora de recepción:"
 #. placeholder {1}: formatFileSize(videoSizeLimit)
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "No se pudo subir a {0}. El tamaño del vídeo supera {1}"
+
+msgid "Open in new tab"
+msgstr ""
 
 msgid "Post is decrypting..."
 msgstr "Descifrando la publicación..."
@@ -3971,6 +3986,9 @@ msgstr "Hándicap de rondas"
 msgid "The account you are trying to log in with is already linked to a different Firefly account."
 msgstr "La cuenta con la que intentas iniciar sesión ya está vinculada a otra cuenta de Firefly."
 
+msgid "Unpin"
+msgstr ""
+
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
@@ -4463,6 +4481,9 @@ msgstr "Se requiere una cantidad personalizada para este token"
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"
 
+msgid "Previous 30 Days"
+msgstr ""
+
 msgid "No tax changes found for personal addresses."
 msgstr "No se encontraron cambios de impuestos para direcciones personales."
 
@@ -4613,6 +4634,9 @@ msgstr "Filtro de rango de tiempo"
 
 msgid "EVM wallets"
 msgstr "Carteras EVM"
+
+msgid "Pin"
+msgstr ""
 
 msgid "Maximum leverage"
 msgstr "Apalancamiento máximo"

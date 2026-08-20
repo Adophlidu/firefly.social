@@ -138,7 +138,10 @@ export function FireflyWallet() {
     }, [walletAccounts, isAuthorized, setWallet]);
 
     const isWalletDisabledPath = pathname.startsWith(PageRoute.Settings) || pathname.startsWith(PageRoute.Messages);
-    const isPerpetualsPath = pathname.startsWith(PageRoute.Perpetuals);
+    // /chat gets the same collapsed-to-a-mini-FAB treatment as Perpetuals: the closed
+    // drawer disappears entirely (scale-0) instead of peeking a 56px header bar, so
+    // the chat iframe isn't left permanently sharing its bottom edge with that peek.
+    const isMiniWalletPath = pathname.startsWith(PageRoute.Perpetuals) || pathname.startsWith(PageRoute.Chat);
 
     useUpdateEffect(() => {
         if (isWalletDisabledPath && isOpen) {
@@ -308,9 +311,9 @@ export function FireflyWallet() {
                         'absolute bottom-0 right-4 z-50 size-[calc(100%-32px)] h-[600px] max-w-[385px] origin-bottom-right overflow-hidden rounded-xl border border-line bg-primaryBottom bg-bottom pt-14 text-main shadow-lg duration-300 max-md:fixed max-md:inset-x-0 max-md:h-[min(76dvh,680px)] max-md:max-h-[calc(100dvh-24px)] max-md:w-full max-md:max-w-none max-md:origin-bottom max-md:rounded-b-none max-md:rounded-t-2xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-16 lg:right-0',
                         {
                             'pointer-events-none scale-0 opacity-0 max-md:translate-y-full max-md:scale-100':
-                                !isOpen && isPerpetualsPath,
+                                !isOpen && isMiniWalletPath,
                             'translate-y-[calc(100%-56px)] max-lg:scale-0 max-lg:opacity-0 max-md:translate-y-full max-md:scale-100':
-                                !isOpen && !isPerpetualsPath,
+                                !isOpen && !isMiniWalletPath,
                         },
                     )}
                 >
@@ -425,7 +428,7 @@ export function FireflyWallet() {
                     className={classNames(
                         'absolute bottom-4 right-4 z-50 flex size-12 origin-bottom-right items-center justify-center rounded-2xl bg-lightBg text-main shadow-lg duration-150 lg:right-0',
                         isOpen ? 'pointer-events-none scale-[3] opacity-0' : 'cursor-pointer',
-                        { 'lg:hidden': !isPerpetualsPath },
+                        { 'lg:hidden': !isMiniWalletPath },
                     )}
                     onClick={() => updateFireflyWalletIsOpen(true)}
                 >

@@ -294,6 +294,7 @@ export enum PageRoute {
     DiscoverActivities = '/activities',
     Explore = '/explore',
     Messages = '/messages',
+    Chat = '/chat',
     Notifications = '/notifications',
     Profile = '/profile',
     Bookmarks = '/bookmarks/:source',

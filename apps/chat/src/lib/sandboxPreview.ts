@@ -1,0 +1,70 @@
+const URL_PATTERN = /^https?:\/\/\S+$/;
+const SANDBOX_PREVIEW_HOST_SUFFIX = '.vercel.run';
+const UNIX_SECONDS_THRESHOLD = 1e12;
+
+export interface SandboxPreview {
+    url: string;
+    /** Epoch ms when the sandbox session stops. Null if the tool did not send one. */
+    expiresAt: number | null;
+}
+
+function asPreviewUrl(value: unknown): string | null {
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    return URL_PATTERN.test(trimmed) ? trimmed : null;
+}
+
+function parseExpiresAt(value: unknown): number | null {
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+        return value < UNIX_SECONDS_THRESHOLD ? value * 1000 : value;
+    }
+    if (typeof value === 'string') {
+        const parsed = Date.parse(value);
+        return Number.isNaN(parsed) ? null : parsed;
+    }
+    return null;
+}
+
+export function isAllowedSandboxPreviewUrl(url: string): boolean {
+    try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' && parsed.hostname.endsWith(SANDBOX_PREVIEW_HOST_SUFFIX);
+    } catch {
+        return false;
+    }
+}
+
+export function isSandboxPreviewGone(status: number, vercelError?: string | null): boolean {
+    if (status === 410 || status === 404) return true;
+    return vercelError === 'SANDBOX_STOPPED' || vercelError === 'SNAPSHOT_NOT_FOUND';
+}
+
+export function isSandboxPreviewExpired(preview: SandboxPreview, now = Date.now()): boolean {
+    return preview.expiresAt !== null && now >= preview.expiresAt;
+}
+
+/**
+ * The `sandbox_preview` tool's real output shape is defined by the agent
+ * backend (outside this repo) and untyped at the eve client level
+ * (`EveDynamicToolPart.output: unknown`). Detected generically: the tool
+ * name matches and the output is either a bare URL string or an object
+ * carrying a string `url` field — plus optional `expiresAt` / `expired`.
+ */
+export function extractSandboxPreview(toolName: string, output: unknown): SandboxPreview | null {
+    if (toolName !== 'sandbox_preview') return null;
+
+    const direct = asPreviewUrl(output);
+    if (direct) return { url: direct, expiresAt: null };
+
+    if (output === undefined || output === null || typeof output !== 'object') return null;
+    const record = output as { url?: unknown; expiresAt?: unknown; expires_at?: unknown; expired?: unknown };
+    const url = asPreviewUrl(record.url);
+    if (!url) return null;
+
+    if (record.expired === true) return { url, expiresAt: 0 };
+    return { url, expiresAt: parseExpiresAt(record.expiresAt ?? record.expires_at) };
+}
+
+export function extractSandboxPreviewUrl(toolName: string, output: unknown): string | null {
+    return extractSandboxPreview(toolName, output)?.url ?? null;
+}
