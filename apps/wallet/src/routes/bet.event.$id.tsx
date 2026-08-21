@@ -16,6 +16,7 @@ const betEventSearchSchema = z
         side: z.string().optional(),
         type: z.string().optional(),
         outcome: z.string().optional(),
+        expiration: z.string().optional(),
         eventSlug: z.string().optional(),
         conditionId: z.string().optional(),
         limitPrice: z.string().optional(),

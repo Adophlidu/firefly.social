@@ -15,7 +15,7 @@ import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tansta
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
 import { first, isArray, isObject, isUndefined, last } from 'lodash-es';
-import { type ReactNode, useEffect, useMemo, useState, useTransition } from 'react';
+import { type ReactNode, useCallback, useEffect, useMemo, useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { polygon } from 'viem/chains';
 
@@ -28,6 +28,12 @@ import { MarketNotFoundError } from '#/constants/error.js';
 import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
 import { getErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance, optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
+import {
+    BET_LIMIT_EXPIRATION_RULES,
+    BetLimitExpirationRule,
+    nextMidnightEtUnixSeconds,
+    type PolymarketLimitOrderType,
+} from '#/helpers/polymarketExpiration.js';
 import { computePolymarketAvgFillPrice } from '#/helpers/polymarketFillPrice.js';
 import {
     getPositionsQueryKeys,
@@ -78,10 +84,18 @@ function useBetEventQueryParams() {
         const n = v ? Number.parseInt(v, 10) : 0;
         return Number.isFinite(n) && n >= 0 ? n : 0;
     };
+    const parseExpiration = (v: string | null | undefined): BetLimitExpirationRule => {
+        if (v?.toLowerCase() === 'ioc') return BetLimitExpirationRule.IOC;
+        if (v?.toLowerCase() === 'day_et') return BetLimitExpirationRule.DAY_ET;
+        return BetLimitExpirationRule.GTC;
+    };
 
     const [side, setSide] = useState<Side>(() => parseSide(searchParams?.side));
     const [orderType, setOrderType] = useState<OrderType>(() => parseOrderType(searchParams?.type));
     const [outcome, setOutcome] = useState<number>(() => parseOutcomeIndex(searchParams?.outcome));
+    const [expiration, setExpiration] = useState<BetLimitExpirationRule>(() =>
+        parseExpiration(searchParams?.expiration),
+    );
 
     // Keep local optimistic state in sync with URL changes (back/forward, external navigation).
     // Wrapped in startTransition to avoid Suspense fallback flash when external URL
@@ -91,14 +105,18 @@ function useBetEventQueryParams() {
             setSide(parseSide(searchParams?.side));
             setOrderType(parseOrderType(searchParams?.type));
             setOutcome(parseOutcomeIndex(searchParams?.outcome));
+            setExpiration(parseExpiration(searchParams?.expiration));
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [JSON.stringify(searchParams)]);
 
-    const setQueryParams = (patch: Partial<{ side: Side; orderType: OrderType; outcome: number }>) => {
+    const setQueryParams = (
+        patch: Partial<{ side: Side; orderType: OrderType; outcome: number; expiration: BetLimitExpirationRule }>,
+    ) => {
         const nextSide = patch.side ?? side;
         const nextOrderType = patch.orderType ?? orderType;
         const nextOutcome = patch.outcome ?? outcome;
+        const nextExpiration = patch.expiration ?? expiration;
 
         // Wrap state updates and navigation in startTransition to prevent Suspense
         // fallback flash when switching Buy/Sell or Market/Limit — newly mounted form
@@ -107,6 +125,7 @@ function useBetEventQueryParams() {
             if (patch.side !== undefined) setSide(nextSide);
             if (patch.orderType !== undefined) setOrderType(nextOrderType);
             if (patch.outcome !== undefined) setOutcome(nextOutcome);
+            if (patch.expiration !== undefined) setExpiration(nextExpiration);
 
             navigate({
                 to: pathname,
@@ -114,6 +133,7 @@ function useBetEventQueryParams() {
                     side: nextSide,
                     type: nextOrderType.toLowerCase(),
                     outcome: String(nextOutcome),
+                    expiration: nextExpiration.toLowerCase(),
                 },
                 replace: true,
                 resetScroll: false,
@@ -126,7 +146,7 @@ function useBetEventQueryParams() {
             ? Number.parseFloat(searchParams.limitPrice)
             : undefined;
 
-    return { side, orderType, outcome, priceFromUrl, setQueryParams, isPending };
+    return { side, orderType, outcome, expiration, priceFromUrl, setQueryParams, isPending };
 }
 
 export default function BetEventClient({ id }: { id: string }) {
@@ -136,7 +156,14 @@ export default function BetEventClient({ id }: { id: string }) {
     const searchParams = location.search as Record<string, string | undefined>;
     const paramEventSlug = searchParams?.eventSlug ?? '';
     const fallbackConditionId = searchParams?.conditionId ?? '';
-    const { side, orderType, outcome: selectedOutcomeIndex, priceFromUrl, setQueryParams } = useBetEventQueryParams();
+    const {
+        side,
+        orderType,
+        outcome: selectedOutcomeIndex,
+        expiration,
+        priceFromUrl,
+        setQueryParams,
+    } = useBetEventQueryParams();
     const queryClient = useQueryClient();
     const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
     const { isBlocked: isBetsBlocked } = useIsBetsBlocked();
@@ -311,6 +338,25 @@ export default function BetEventClient({ id }: { id: string }) {
 
     const isMarketResolvedOrDisputed = Boolean(submitDisabledReason);
 
+    // Validates the selected expiration rule at click time so the value shown to
+    // the user is exactly the one sent to the backend. Returns null (after a
+    // toast) when the order must be aborted.
+    const buildLimitTif = useCallback((): { orderType: PolymarketLimitOrderType; expiration?: number } | null => {
+        if (!BET_LIMIT_EXPIRATION_RULES.includes(expiration)) {
+            toast.error(<Trans>Selected expiration rule is no longer available. Please select again.</Trans>);
+            return null;
+        }
+        if (expiration === BetLimitExpirationRule.DAY_ET) {
+            const dayEtExpiration = nextMidnightEtUnixSeconds();
+            if (dayEtExpiration === null) {
+                toast.error(<Trans>Failed to calculate expiration time. Please retry.</Trans>);
+                return null;
+            }
+            return { orderType: 'DAY_ET', expiration: dayEtExpiration };
+        }
+        return { orderType: expiration === BetLimitExpirationRule.IOC ? 'IOC' : 'GTC' };
+    }, [expiration]);
+
     const { mutateAsync: placeOrder, isPending } = useMutation({
         mutationKey: ['polymarket-place-order', id, safeOutcomeIndex, orderType],
         async mutationFn(args: {
@@ -318,6 +364,8 @@ export default function BetEventClient({ id }: { id: string }) {
             amount: number;
             overrideLimitPrice?: number;
             fullSell?: boolean;
+            /** Limit-order time-in-force; computed and validated in buildLimitTif at click time. */
+            tif?: { orderType: PolymarketLimitOrderType; expiration?: number };
         }) {
             if (isMarketResolvedOrDisputed) throw new Error(NO_NEW_BETS_ACCEPTED_ERROR_CODE);
             const tokenId = tokenIds[safeOutcomeIndex];
@@ -336,6 +384,8 @@ export default function BetEventClient({ id }: { id: string }) {
                     side: args.side,
                     amount: amountNum,
                     price: limitPrice,
+                    orderType: args.tif?.orderType ?? 'GTC',
+                    ...(args.tif?.expiration !== undefined ? { expiration: args.tif.expiration } : null),
                 });
             }
 
@@ -576,9 +626,13 @@ export default function BetEventClient({ id }: { id: string }) {
                         loading={isPending}
                         submitDisabled={isMarketResolvedOrDisputed}
                         geoRestricted={isBetsBlocked}
-                        onSubmit={({ shares, limitPrice }) =>
-                            placeOrder({ side: 'BUY', amount: shares, overrideLimitPrice: limitPrice })
-                        }
+                        expiration={expiration}
+                        onExpirationChange={(rule) => setQueryParams({ expiration: rule })}
+                        onSubmit={({ shares, limitPrice }) => {
+                            const tif = buildLimitTif();
+                            if (!tif) return;
+                            return placeOrder({ side: 'BUY', amount: shares, overrideLimitPrice: limitPrice, tif });
+                        }}
                         telemetryContext={formTelemetryContext}
                     />
                 );
@@ -603,12 +657,21 @@ export default function BetEventClient({ id }: { id: string }) {
                             conditionId={conditionId}
                             defaultLimitPrice={outcomePrices?.bestBid}
                             orderPriceMinTickSize={orderPriceMinTickSize}
+                            expiration={expiration}
+                            onExpirationChange={(rule) => setQueryParams({ expiration: rule })}
                             loading={isPending}
                             submitDisabled={isMarketResolvedOrDisputed}
                             geoRestricted={isBetsBlocked}
-                            onSubmit={({ shares, limitPrice }) =>
-                                placeOrder({ side: 'SELL', amount: shares, overrideLimitPrice: limitPrice })
-                            }
+                            onSubmit={({ shares, limitPrice }) => {
+                                const tif = buildLimitTif();
+                                if (!tif) return;
+                                return placeOrder({
+                                    side: 'SELL',
+                                    amount: shares,
+                                    overrideLimitPrice: limitPrice,
+                                    tif,
+                                });
+                            }}
                             telemetryContext={formTelemetryContext}
                         />
                     );
