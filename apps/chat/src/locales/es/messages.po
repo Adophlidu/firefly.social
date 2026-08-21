@@ -63,6 +63,9 @@ msgstr "Ir a la pregunta"
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "Aprobar que {0} gaste una cantidad ILIMITADA del token en {1}"
 
+msgid "The connection closed before the agent finished."
+msgstr "La conexión se cerró antes de que el agente terminara."
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -104,6 +107,9 @@ msgstr "Velocidad y calidad"
 
 msgid "Archive"
 msgstr "Archivar"
+
+msgid "Suggested answers"
+msgstr ""
 
 msgid "Conversation cleared."
 msgstr "Conversación borrada."
@@ -191,6 +197,9 @@ msgstr "cadena {0}"
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "Something went wrong."
+msgstr "Algo salió mal."
+
 msgid "Balanced"
 msgstr "Equilibrado"
 
@@ -216,6 +225,9 @@ msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — sin valor real)"
 
+msgid "The reply was interrupted."
+msgstr "La respuesta se interrumpió."
+
 msgid "This preview has expired"
 msgstr "Esta vista previa ha caducado"
 
@@ -230,6 +242,9 @@ msgstr "Desplazarse al final"
 
 msgid "Opening..."
 msgstr "Abriendo..."
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr ""
 
 msgid "Gas at most"
 msgstr "Gas máximo"

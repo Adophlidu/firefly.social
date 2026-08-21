@@ -5,6 +5,7 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { Trans } from '@lingui/react/macro';
 import type { EveMessage } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
 import {
@@ -21,7 +22,9 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { MessageQuickNav } from '#/components/MessageQuickNav.js';
+import { TurnFailureNotice } from '#/components/TurnFailureNotice.js';
 import { UserMessage } from '#/components/UserMessage.js';
+import { hasVisibleContent, resolveStreamFailure, shouldShowThinking } from '#/lib/turnActivity.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -40,6 +43,8 @@ export interface MessageListHandle {
 interface MessageListProps {
     messages: readonly EveMessage[];
     status: UseEveAgentStatus;
+    /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
+    error?: Error;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
     onShare: () => void;
     onReload: () => void;
@@ -48,20 +53,10 @@ interface MessageListProps {
     ref?: Ref<MessageListHandle>;
 }
 
-function hasVisibleContent(message: EveMessage | undefined): boolean {
-    if (!message) return false;
-    return message.parts.some(
-        (part) =>
-            (part.type === 'text' && part.text.length > 0) ||
-            (part.type === 'reasoning' && part.text.length > 0) ||
-            part.type === 'dynamic-tool' ||
-            part.type === 'authorization',
-    );
-}
-
 export const MessageList = memo(function MessageList({
     messages,
     status,
+    error,
     onRespond,
     onShare,
     onReload,
@@ -94,12 +89,10 @@ export const MessageList = memo(function MessageList({
         onFollowingChangeRef.current?.(next);
     }, []);
 
-    // Waiting on the model: submitted always, or streaming until the last assistant
-    // message has anything visible yet (text/reasoning/a tool call starting).
     const lastMessage = messages.at(-1);
-    const showThinking =
-        status === 'submitted' ||
-        (status === 'streaming' && (lastMessage?.role !== 'assistant' || !hasVisibleContent(lastMessage)));
+    // Pre-token wait, and the gap after tools settle before the next part.
+    const streamFailure = resolveStreamFailure(status, error, lastMessage);
+    const showThinking = !streamFailure && shouldShowThinking(status, lastMessage);
 
     const pinToBottom = useCallback(() => {
         if (!followingRef.current || userScrollingRef.current) return;
@@ -253,7 +246,7 @@ export const MessageList = memo(function MessageList({
         if (status !== 'streaming' && status !== 'submitted') return;
         pinToBottom();
         syncThreadSize();
-    }, [messages, status, showThinking, pinToBottom, syncThreadSize]);
+    }, [messages, status, showThinking, streamFailure, pinToBottom, syncThreadSize]);
 
     const lastUserIndex = useMemo(() => {
         for (let i = messages.length - 1; i >= 0; i -= 1) {
@@ -302,7 +295,11 @@ export const MessageList = memo(function MessageList({
                             />
                         );
                     })}
-                    {showThinking ? <ThinkingIndicator /> : null}
+                    {showThinking ? (
+                        <ThinkingIndicator label={<Trans>Thinking…</Trans>} />
+                    ) : streamFailure ? (
+                        <TurnFailureNotice failure={streamFailure} />
+                    ) : null}
                 </div>
             </div>
             {showQuickNav ? (

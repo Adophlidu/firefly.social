@@ -1,0 +1,77 @@
+import { ClientError, type EveMessage, type EveMessagePart } from 'eve/client';
+
+export type AgentTurnStatus = 'error' | 'ready' | 'streaming' | 'submitted';
+
+export type StreamFailure = { kind: 'error'; detail: string } | { kind: 'interrupted' };
+
+function isRunningTool(part: EveMessagePart): boolean {
+    return part.type === 'dynamic-tool' && (part.state === 'input-streaming' || part.state === 'input-available');
+}
+
+/** True when the message already has something the thread would render. */
+export function hasVisibleContent(message: EveMessage | undefined): boolean {
+    if (!message) return false;
+    return message.parts.some(
+        (part) =>
+            (part.type === 'text' && part.text.length > 0) ||
+            (part.type === 'reasoning' && part.text.length > 0) ||
+            part.type === 'dynamic-tool' ||
+            part.type === 'authorization',
+    );
+}
+
+/**
+ * True when some part is itself animating or waiting — a streaming token,
+ * an in-flight tool, or an auth prompt. Settled tool cards do not count: the
+ * model may still be thinking about the next step with no new tokens yet.
+ */
+export function hasActiveProgress(message: EveMessage): boolean {
+    return message.parts.some((part) => {
+        if (part.type === 'text' || part.type === 'reasoning') {
+            return part.state === 'streaming' && part.text.length > 0;
+        }
+        if (isRunningTool(part)) return true;
+        return part.type === 'authorization' && part.state === 'required';
+    });
+}
+
+export function shouldShowThinking(status: AgentTurnStatus, lastMessage: EveMessage | undefined): boolean {
+    if (status === 'submitted') return true;
+    if (status !== 'streaming') return false;
+    if (lastMessage?.role !== 'assistant') return true;
+    if (!hasVisibleContent(lastMessage)) return true;
+    return !hasActiveProgress(lastMessage);
+}
+
+/** HTTP status, server body, and error name — enough to debug a failed turn. */
+export function formatStreamErrorDetail(error: Error): string {
+    if (error instanceof ClientError) {
+        const body = error.body.trim();
+        const summary = body && body !== error.message ? body : error.message.trim();
+        return summary ? `HTTP ${error.status}: ${summary}` : `HTTP ${error.status}`;
+    }
+
+    const name = error.name.trim();
+    const message = error.message.trim();
+    if (name && name !== 'Error' && message) return `${name}: ${message}`;
+    return message || name || 'Unknown error';
+}
+
+/**
+ * A terminal failure to pin under the thread. In-flight turns (`submitted` /
+ * `streaming`) suppress this so a stale resume error cannot cover the live
+ * thinking indicator. A silent drop is an assistant message still marked
+ * `streaming` after the client store has gone idle.
+ */
+export function resolveStreamFailure(
+    status: AgentTurnStatus,
+    error: Error | undefined,
+    lastMessage: EveMessage | undefined,
+): StreamFailure | null {
+    if (status === 'submitted' || status === 'streaming') return null;
+    if (error) return { kind: 'error', detail: formatStreamErrorDetail(error) };
+    if (lastMessage?.role === 'assistant' && lastMessage.metadata?.status === 'streaming') {
+        return { kind: 'interrupted' };
+    }
+    return null;
+}

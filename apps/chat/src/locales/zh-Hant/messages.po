@@ -63,6 +63,9 @@ msgstr "跳轉到問題"
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "批准 {0} 無限額花費 {1} 處的代幣"
 
+msgid "The connection closed before the agent finished."
+msgstr "連線在助手完成之前已中斷。"
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -104,6 +107,9 @@ msgstr "速度與品質兼顧"
 
 msgid "Archive"
 msgstr "封存"
+
+msgid "Suggested answers"
+msgstr ""
 
 msgid "Conversation cleared."
 msgstr "對話已清除。"
@@ -191,6 +197,9 @@ msgstr "鏈 {0}"
 msgid "Nonce"
 msgstr "Nonce"
 
+msgid "Something went wrong."
+msgstr "出了點問題。"
+
 msgid "Balanced"
 msgstr "均衡"
 
@@ -216,6 +225,9 @@ msgstr "使用你的 Firefly {chain} 錢包簽署此訊息？"
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（測試網 — 無實際價值）"
 
+msgid "The reply was interrupted."
+msgstr "回覆已中斷。"
+
 msgid "This preview has expired"
 msgstr "此預覽已過期"
 
@@ -230,6 +242,9 @@ msgstr "捲動到底部"
 
 msgid "Opening..."
 msgstr "正在開啟…"
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr ""
 
 msgid "Gas at most"
 msgstr "最高 Gas"

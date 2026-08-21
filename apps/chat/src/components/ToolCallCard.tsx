@@ -9,6 +9,7 @@ import {
     BuildingStorefrontIcon,
     ChartBarIcon,
     ChatBubbleBottomCenterTextIcon,
+    ChatBubbleLeftRightIcon,
     ChevronDownIcon,
     CircleStackIcon,
     ClipboardDocumentListIcon,
@@ -32,6 +33,7 @@ import {
     PencilSquareIcon,
     PhotoIcon,
     PuzzlePieceIcon,
+    QuestionMarkCircleIcon,
     ScaleIcon,
     SparklesIcon,
     Square3Stack3DIcon,
@@ -43,6 +45,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveDynamicToolPart } from 'eve/client';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { QuestionOptionList } from '#/components/QuestionOptionList.js';
 import css from '#/components/ToolCallCard.module.css';
 import { useSandboxPreviewExpired } from '#/hooks/useSandboxPreviewExpired.js';
 import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
@@ -238,7 +241,9 @@ const WalletApprovalBody = memo(function WalletApprovalBody({ view }: { view: Wa
  * (falling back to the tool part when eve's projection dropped it) and
  * render the signature / typed data / transaction payload. Other
  * tool-approval cards skip the generic "Approve tool call: X" string and
- * only show the option buttons. Once the user has replied, or the card is
+ * only show the option buttons. Question cards render a radio list instead
+ * of chips; arrow keys move the highlight even while the composer is
+ * focused. Once the user has replied, or the card is
  * no longer on the latest message, the selected answer is shown and the
  * reply controls are not.
  */
@@ -287,13 +292,17 @@ export const ToolCallCard = memo(function ToolCallCard({
         return (
             <div className="flex flex-col gap-2">
                 <div className="flex h-6 items-center gap-1.5">
-                    <span
-                        className={classNames(
-                            'block size-2.5 shrink-0 rounded-full',
-                            pending ? 'bg-warn' : 'bg-success',
+                    <span className="flex size-3.5 shrink-0 items-center justify-center text-second" aria-hidden>
+                        {isQuestion ? (
+                            pending ? (
+                                <QuestionMarkCircleIcon width={14} height={14} />
+                            ) : (
+                                <ChatBubbleLeftRightIcon width={14} height={14} />
+                            )
+                        ) : (
+                            TOOL_ICONS[model.icon]
                         )}
-                        aria-hidden
-                    />
+                    </span>
                     <span className="text-xs text-second">{model.title}</span>
                     {pending ? <span className="text-xs text-second">· {t`Needs your approval`}</span> : null}
                 </div>
@@ -303,7 +312,13 @@ export const ToolCallCard = memo(function ToolCallCard({
                 {walletApproval ? <WalletApprovalBody view={walletApproval} /> : null}
                 {pending ? (
                     <>
-                        {options.length > 0 ? (
+                        {isQuestion && inputRequest && options.length > 0 ? (
+                            <QuestionOptionList
+                                requestId={inputRequest.requestId}
+                                options={options}
+                                onSelect={(optionId) => onRespond({ requestId: inputRequest.requestId, optionId })}
+                            />
+                        ) : options.length > 0 ? (
                             <div className="ml-[21px] flex flex-wrap gap-2">
                                 {options.map((option) => (
                                     <button
@@ -333,14 +348,19 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 }}
                             >
                                 <input
-                                    className="flex-1 rounded-full border border-line bg-transparent px-3 py-1.5 text-sm text-main outline-none focus:border-line focus:outline-none focus:ring-0"
+                                    className="flex-1 rounded-full border border-line bg-transparent px-3 py-1.5 text-sm text-main outline-none placeholder:text-second focus:border-line focus:outline-none focus:ring-0"
                                     value={freeformText}
                                     onChange={(event) => setFreeformText(event.target.value)}
                                     placeholder={t`Reply`}
                                 />
                                 <button
                                     type="submit"
-                                    className="rounded-full bg-lightBg px-3 py-1.5 text-sm font-bold text-main"
+                                    disabled={!freeformText.trim()}
+                                    className={classNames('rounded-full px-3 py-1.5 text-sm disabled:opacity-40', {
+                                        'border border-line font-medium text-main hover:bg-lightBg disabled:hover:bg-transparent':
+                                            isQuestion,
+                                        'bg-lightBg font-bold text-main': !isQuestion,
+                                    })}
                                 >
                                     <Trans>Send</Trans>
                                 </button>
@@ -348,11 +368,23 @@ export const ToolCallCard = memo(function ToolCallCard({
                         ) : null}
                     </>
                 ) : inputAnswer ? (
-                    <div className="ml-[21px]">
-                        <span className="inline-block rounded-full bg-lightBg px-4 py-1.5 text-sm font-bold text-main">
-                            {inputAnswer}
-                        </span>
-                    </div>
+                    isQuestion ? (
+                        <div className="ml-[21px] flex items-center gap-2.5 px-2 py-1.5 text-sm text-main">
+                            <span
+                                className="flex size-4 shrink-0 items-center justify-center rounded-full border border-main"
+                                aria-hidden
+                            >
+                                <span className="size-1.5 rounded-full bg-main" />
+                            </span>
+                            <span className="whitespace-pre-wrap leading-5">{inputAnswer}</span>
+                        </div>
+                    ) : (
+                        <div className="ml-[21px]">
+                            <span className="inline-block rounded-full bg-lightBg px-4 py-1.5 text-sm font-bold text-main">
+                                {inputAnswer}
+                            </span>
+                        </div>
+                    )
                 ) : null}
             </div>
         );

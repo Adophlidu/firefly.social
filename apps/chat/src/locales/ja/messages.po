@@ -63,6 +63,9 @@ msgstr "質問へ移動"
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "{0} が {1} のトークンを無制限に使用することを承認"
 
+msgid "The connection closed before the agent finished."
+msgstr "エージェントが完了する前に接続が切断されました。"
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -104,6 +107,9 @@ msgstr "速度と品質のバランス"
 
 msgid "Archive"
 msgstr "アーカイブ"
+
+msgid "Suggested answers"
+msgstr ""
 
 msgid "Conversation cleared."
 msgstr "会話を消去しました。"
@@ -191,6 +197,9 @@ msgstr "チェーン {0}"
 msgid "Nonce"
 msgstr "ノンス"
 
+msgid "Something went wrong."
+msgstr "問題が発生しました。"
+
 msgid "Balanced"
 msgstr "バランス"
 
@@ -216,6 +225,9 @@ msgstr "Firefly の {chain} ウォレットでこのメッセージに署名し�
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（テストネット — 実価値なし）"
 
+msgid "The reply was interrupted."
+msgstr "返信が中断されました。"
+
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
 
@@ -230,6 +242,9 @@ msgstr "一番下へスクロール"
 
 msgid "Opening..."
 msgstr "開いています..."
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr ""
 
 msgid "Gas at most"
 msgstr "ガス上限"

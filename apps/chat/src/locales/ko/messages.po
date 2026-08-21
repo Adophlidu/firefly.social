@@ -63,6 +63,9 @@ msgstr "질문으로 이동"
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "{0}이(가) {1}의 토큰을 무제한으로 사용하도록 승인"
 
+msgid "The connection closed before the agent finished."
+msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -104,6 +107,9 @@ msgstr "속도와 품질의 균형"
 
 msgid "Archive"
 msgstr "보관"
+
+msgid "Suggested answers"
+msgstr ""
 
 msgid "Conversation cleared."
 msgstr "대화가 지워졌습니다."
@@ -191,6 +197,9 @@ msgstr "체인 {0}"
 msgid "Nonce"
 msgstr "논스"
 
+msgid "Something went wrong."
+msgstr "문제가 발생했습니다."
+
 msgid "Balanced"
 msgstr "균형"
 
@@ -216,6 +225,9 @@ msgstr "Firefly {chain} 지갑으로 이 메시지에 서명할까요?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (테스트넷 — 실제 가치 없음)"
 
+msgid "The reply was interrupted."
+msgstr "답변이 중단되었습니다."
+
 msgid "This preview has expired"
 msgstr "이 미리보기는 만료되었습니다"
 
@@ -230,6 +242,9 @@ msgstr "맨 아래로 스크롤"
 
 msgid "Opening..."
 msgstr "여는 중..."
+
+msgid "↑↓ to choose · Enter to confirm"
+msgstr ""
 
 msgid "Gas at most"
 msgstr "최대 가스"

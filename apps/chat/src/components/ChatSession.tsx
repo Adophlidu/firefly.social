@@ -113,6 +113,9 @@ function ChatSessionView({
     const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
     const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
     const [toast, setToast] = useState<ChatToastState | null>(null);
+    // Resume failures live on a sidecar Client, not `agent.error`. Keep them
+    // here so the thread can still show the message after the follower stops.
+    const [streamError, setStreamError] = useState<Error | null>(null);
     // Mirrors the `sessionId` prop until a brand-new chat's id becomes known
     // (see the effect below); used for the history panel's active-thread
     // highlight so it doesn't wait for the URL-driven prop it deliberately
@@ -185,11 +188,10 @@ function ChatSessionView({
 
     const handleAgentError = useCallback(
         (error: Error) => {
+            setStreamError(error);
             if (error instanceof ClientError && error.status === 401) {
                 setToast({ type: 'error', message: t`Sign in to continue.` });
                 requestHostLogin();
-            } else {
-                setToast({ type: 'error', message: error.message });
             }
         },
         [t],
@@ -258,6 +260,7 @@ function ChatSessionView({
     );
     const isBusy = isResuming || agent.status === 'submitted' || agent.status === 'streaming';
     const status = isResuming ? 'streaming' : agent.status;
+    const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? undefined;
     const visibleMessages = useMemo(
         () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
         [clearedMessageIds, messages],
@@ -285,11 +288,13 @@ function ChatSessionView({
         setValue('');
         setIsCommandMenuOpen(false);
         setToast(null);
+        setStreamError(null);
         void send({ message, headers: { 'x-firefly-model': selectedModelId } });
     };
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
+            setStreamError(null);
             void send({ inputResponses: [response], headers: { 'x-firefly-model': selectedModelId } });
         },
         [send, selectedModelId],
@@ -627,6 +632,7 @@ function ChatSessionView({
                             ref={messageListRef}
                             messages={displayMessages}
                             status={status}
+                            error={displayError}
                             onRespond={handleRespond}
                             onShare={handleShareMessage}
                             onReload={handleReloadMessage}

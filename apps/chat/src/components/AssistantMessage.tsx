@@ -8,6 +8,7 @@ import { memo } from 'react';
 
 import { Markdown } from '#/components/Markdown.js';
 import { ToolCallCard } from '#/components/ToolCallCard.js';
+import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
@@ -39,6 +40,7 @@ export const AssistantMessage = memo(function AssistantMessage({
         .filter((part) => part.type === 'text')
         .map((part) => part.text)
         .join('\n\n');
+    const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
 
     return (
         <div className="flex w-full min-w-0 flex-col text-base leading-7 text-main">
@@ -101,9 +103,9 @@ export const AssistantMessage = memo(function AssistantMessage({
                     text={copyText}
                     copyLabel={t`Copy`}
                     copiedLabel={t`Copied`}
-                    shareLabel={t`Share`}
+                    shareLabel={hasQuestion ? undefined : t`Share`}
                     reloadLabel={onReload ? t`Reload` : undefined}
-                    onShare={onShare}
+                    onShare={hasQuestion ? undefined : onShare}
                     onReload={onReload}
                     className="-ml-1.5 mt-4"
                 />
