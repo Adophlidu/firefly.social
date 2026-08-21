@@ -1488,6 +1488,9 @@ msgstr "已驗證地址"
 msgid "Buy {secondOutcome}"
 msgstr "購買 {secondOutcome}"
 
+msgid "Archive"
+msgstr ""
+
 msgid "Mark"
 msgstr "標記"
 

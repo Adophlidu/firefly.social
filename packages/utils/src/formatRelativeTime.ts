@@ -8,15 +8,20 @@ const INTERVALS = [
     { limit: Number.POSITIVE_INFINITY, seconds: 31_557_600, unit: 'year' },
 ] as const satisfies ReadonlyArray<{ limit: number; seconds: number; unit: Intl.RelativeTimeFormatUnit }>;
 
-const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+const formatters = new Map<string, Intl.RelativeTimeFormat>();
+
+export interface FormatRelativeTimeOptions {
+    locale?: string;
+    now?: number;
+}
 
 /**
- * Short relative label ("2h ago", "yesterday") for a session's last-updated
- * timestamp, so the History Panel can show it without pulling in dayjs.
+ * Short relative label ("2 hours ago", "3天前") for a timestamp.
  */
-export function formatRelativeTime(date: string | number | Date, now: number = Date.now()): string {
+export function formatRelativeTime(date: string | number | Date, options: FormatRelativeTimeOptions = {}): string {
+    const { locale = 'en', now = Date.now() } = options;
     const time = new Date(date).getTime();
-    if (Number.isNaN(time)) return '';
+    if (!Number.isFinite(time) || !Number.isFinite(now)) return '';
 
     const elapsedSeconds = Math.round((time - now) / 1_000);
 
@@ -26,6 +31,14 @@ export function formatRelativeTime(date: string | number | Date, now: number = D
         value = Math.round(elapsedSeconds / interval.seconds);
         unit = interval.unit;
         if (Math.abs(value) < interval.limit) break;
+    }
+
+    if (!Number.isFinite(value)) return '';
+
+    let formatter = formatters.get(locale);
+    if (!formatter) {
+        formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'always' });
+        formatters.set(locale, formatter);
     }
 
     return formatter.format(value, unit);

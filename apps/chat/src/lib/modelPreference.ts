@@ -1,4 +1,4 @@
-import { type ChatModelId,DEFAULT_CHAT_MODEL_ID, isChatModelId } from '#/lib/models.js';
+import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, isChatModelId } from '#/lib/models.js';
 
 const STORAGE_KEY_PREFIX = 'firefly-chat:model:';
 

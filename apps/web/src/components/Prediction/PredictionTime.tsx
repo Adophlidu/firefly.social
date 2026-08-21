@@ -1,11 +1,10 @@
 'use client';
 
 import { useMounted } from '@dimensiondev/hooks/useMounted';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime.js';
+import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { memo } from 'react';
 
-dayjs.extend(relativeTime);
+import { useLocale } from '#/hooks/useLocale.js';
 
 interface PredictionTimeProps {
     timestamp: number;
@@ -13,8 +12,9 @@ interface PredictionTimeProps {
 
 export const PredictionTime = memo<PredictionTimeProps>(function PredictionTime({ timestamp }) {
     const isMounted = useMounted();
+    const locale = useLocale();
 
     if (!isMounted) return null;
 
-    return <>{dayjs(timestamp).fromNow()}</>;
+    return <>{formatRelativeTime(timestamp, { locale })}</>;
 });

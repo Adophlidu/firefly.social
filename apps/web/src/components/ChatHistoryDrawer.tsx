@@ -39,6 +39,7 @@ interface ChatHistoryDrawerProps {
     onExited?: () => void;
     onSelect: (sessionId: string) => void;
     onNewChat: () => void;
+    onArchive?: (sessionId: string) => void;
 }
 
 /**
@@ -55,6 +56,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     onExited,
     onSelect,
     onNewChat,
+    onArchive,
 }: ChatHistoryDrawerProps) {
     const { setRef } = useDisableScrollPassive();
     const queryClient = useQueryClient();
@@ -85,6 +87,16 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
         void updateChatSession(sessionId, { isPinned }).catch(() => {
             // best-effort: a stale pin state reappearing on next open is an acceptable failure mode
         });
+    };
+
+    const handleArchive = (sessionId: string) => {
+        queryClient.setQueryData<ChatSessionRow[]>(CHAT_SESSIONS_QUERY_KEY, (current) =>
+            current?.filter((session) => session.sessionId !== sessionId),
+        );
+        void updateChatSession(sessionId, { isArchived: true }).catch(() => {
+            // best-effort: the row already left the list; a stale entry reappearing on next open is fine
+        });
+        onArchive?.(sessionId);
     };
 
     const handleDelete = (sessionId: string) => {
@@ -127,7 +139,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                         leaveFrom="translate-x-0"
                         leaveTo="translate-x-full"
                     >
-                        <Dialog.Panel className="flex h-full w-96 flex-col border-l border-line bg-primaryBottom md:min-w-[384px]">
+                        <Dialog.Panel className="flex h-full w-[420px] flex-col border-l border-line bg-primaryBottom md:min-w-[420px]">
                             <div className="flex items-center gap-4 border-b border-line p-4 md:px-6">
                                 <Tooltip content="Close" placement="bottom">
                                     <button type="button" onClick={onClose} aria-label="Close">
@@ -179,6 +191,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                                             onSelect={handleSelect}
                                                             onRename={handleRename}
                                                             onPin={handlePin}
+                                                            onArchive={handleArchive}
                                                             onDelete={handleDelete}
                                                         />
                                                     ))}

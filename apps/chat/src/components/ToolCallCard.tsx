@@ -389,7 +389,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                     ) : null}
                 </button>
                 {previewUrl && previewExpired ? (
-                    <span className="shrink-0 text-xs text-second">This preview has expired</span>
+                    <span className="shrink-0 text-xs text-danger">This preview has expired</span>
                 ) : previewUrl ? (
                     <button
                         type="button"

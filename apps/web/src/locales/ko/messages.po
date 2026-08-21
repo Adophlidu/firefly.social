@@ -1488,6 +1488,9 @@ msgstr "인증된 주소"
 msgid "Buy {secondOutcome}"
 msgstr "{secondOutcome} 매수"
 
+msgid "Archive"
+msgstr ""
+
 msgid "Mark"
 msgstr "마크"
 

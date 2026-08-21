@@ -1495,6 +1495,9 @@ msgstr "Verified addresses"
 msgid "Buy {secondOutcome}"
 msgstr "Buy {secondOutcome}"
 
+msgid "Archive"
+msgstr "Archive"
+
 msgid "Mark"
 msgstr "Mark"
 

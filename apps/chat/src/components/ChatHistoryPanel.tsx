@@ -153,7 +153,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                         leaveFrom="translate-x-0"
                         leaveTo="translate-x-full"
                     >
-                        <Dialog.Panel className="flex h-full w-96 flex-col border-l border-line bg-primaryBottom md:min-w-[384px]">
+                        <Dialog.Panel className="flex h-full w-[420px] flex-col border-l border-line bg-primaryBottom md:min-w-[420px]">
                             <div className="flex items-center gap-4 border-b border-line p-4 md:px-6">
                                 <Tooltip content="Close" placement="bottom">
                                     <button type="button" onClick={onClose} aria-label="Close">

@@ -3,10 +3,11 @@
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ResizableDivider } from '@dimensiondev/ui/ResizableDivider';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { Dialog, Transition } from '@headlessui/react';
-import { ArrowPathIcon, ArrowTopRightOnSquareIcon, LinkIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { ArrowPathIcon, ArrowTopRightOnSquareIcon, CheckIcon, LinkIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
-import { Fragment, memo, useCallback } from 'react';
+import { Fragment, memo, useCallback, useEffect, useState } from 'react';
 
 import { useCopyText } from '#/hooks/useCopyText.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
@@ -32,7 +33,18 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const refresh = useMediaViewerStore.use.refresh();
     const setWidth = useMediaViewerStore.use.setWidth();
 
-    const [, handleCopy] = useCopyText(url);
+    const [copied, handleCopy] = useCopyText(url, { enqueueSuccessMessage: false });
+    const [isRefreshing, setIsRefreshing] = useState(false);
+
+    useEffect(() => {
+        if (!isOpen) setIsRefreshing(false);
+    }, [isOpen]);
+
+    const handleRefresh = useCallback(() => {
+        if (isRefreshing) return;
+        setIsRefreshing(true);
+        refresh();
+    }, [isRefreshing, refresh]);
 
     // Dragging the divider left grows the (right-side) panel.
     const handleResize = useCallback(
@@ -88,17 +100,25 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                             size={18}
                                             tooltip={<Trans>Refresh</Trans>}
                                             aria-label="Refresh"
-                                            onClick={refresh}
+                                            onClick={handleRefresh}
                                         >
-                                            <ArrowPathIcon width={18} height={18} className="text-second" />
+                                            <ArrowPathIcon
+                                                width={18}
+                                                height={18}
+                                                className={classNames('text-second', isRefreshing ? 'animate-spin' : '')}
+                                            />
                                         </IconButton>
                                         <IconButton
                                             size={18}
-                                            tooltip={<Trans>Copy link</Trans>}
-                                            aria-label="Copy link"
+                                            tooltip={copied ? <Trans>Copied</Trans> : <Trans>Copy link</Trans>}
+                                            aria-label={copied ? 'Copied' : 'Copy link'}
                                             onClick={() => handleCopy(url)}
                                         >
-                                            <LinkIcon width={18} height={18} className="text-second" />
+                                            {copied ? (
+                                                <CheckIcon width={18} height={18} className="text-second" />
+                                            ) : (
+                                                <LinkIcon width={18} height={18} className="text-second" />
+                                            )}
                                         </IconButton>
                                         <IconButton
                                             size={18}
@@ -126,6 +146,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                             src={url}
                                             className="size-full border-0"
                                             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
+                                            onLoad={() => setIsRefreshing(false)}
                                         />
                                     ) : null}
                                 </div>

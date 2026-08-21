@@ -3,13 +3,13 @@
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatHistoryDropdown } from '#/components/ChatHistoryDropdown.js';
 import { PinnedIcon } from '#/components/PinnedIcon.js';
 import type { ChatSessionRow } from '#/lib/api.js';
-import { formatRelativeTime } from '#/lib/formatRelativeTime.js';
 
 interface ChatHistorySessionRowProps {
     session: ChatSessionRow;
@@ -23,9 +23,10 @@ interface ChatHistorySessionRowProps {
 
 /**
  * One history row, adapted from firefly-chatbot's ChatInList + ChatDropdown: hover
- * reveals a pin button (sibling of the ellipsis, always visible once pinned) and an
- * ellipsis whose dropdown offers Rename and Delete. Rename swaps the row into an
- * inline text input — Enter/blur commits, Escape cancels — with the same validation
+ * reveals a pin button (sibling of the ellipsis) and an ellipsis whose dropdown
+ * offers Rename, Archive, and Delete. Pinned rows live in their own group, so the
+ * pin icon stays hover-only there too. Rename swaps the row into an inline text
+ * input — Enter/blur commits, Escape cancels — with the same validation
  * firefly-chatbot's own handleSave applies: trim, and reject an empty or unchanged result.
  */
 export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
@@ -46,6 +47,10 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
     const displayTitle = session.title ?? 'New conversation';
 
     useOnClickOutside([menuButtonRef, menuRef], () => setMenuOpen(false));
+
+    useEffect(() => {
+        if (isActive) setMenuOpen(false);
+    }, [isActive]);
 
     useEffect(() => {
         if (!editing) return;
@@ -114,48 +119,56 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                 }}
             >
                 <span className="h-5 min-w-0 flex-1 truncate text-sm leading-5 text-main">{displayTitle}</span>
-                <span
-                    className={classNames('shrink-0 whitespace-nowrap text-xs text-second', {
-                        'opacity-0': menuOpen,
-                        'group-hover:opacity-0': !menuOpen,
-                    })}
-                >
-                    {formatRelativeTime(session.updatedAt)}
-                </span>
-                <Tooltip content={session.isPinned ? 'Unpin' : 'Pin'} placement="top">
-                    <button
-                        type="button"
-                        aria-label={session.isPinned ? 'Unpin' : 'Pin'}
-                        className={classNames('shrink-0 rounded-full p-1 hover:bg-line', {
-                            'opacity-100': session.isPinned || menuOpen,
-                            'opacity-0 group-hover:opacity-100': !session.isPinned && !menuOpen,
+                <div className="grid shrink-0 grid-cols-1 grid-rows-1 items-center justify-items-end">
+                    <span
+                        className={classNames('col-start-1 row-start-1 whitespace-nowrap text-xs text-second', {
+                            invisible: isActive || menuOpen,
+                            'group-hover:invisible': !isActive && !menuOpen,
                         })}
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            setMenuOpen(false);
-                            onPin(session.sessionId, !session.isPinned);
-                        }}
                     >
-                        <PinnedIcon width={16} height={16} className="text-second" />
-                    </button>
-                </Tooltip>
-                <button
-                    ref={menuButtonRef}
-                    type="button"
-                    aria-label="Session options"
-                    aria-expanded={menuOpen}
-                    className={classNames('shrink-0 rounded-full p-1 opacity-0 hover:bg-line group-hover:opacity-100', {
-                        'bg-line opacity-100': menuOpen,
-                    })}
-                    onClick={(event) => {
-                        event.stopPropagation();
-                        setMenuOpen((current) => !current);
-                    }}
-                >
-                    <EllipsisHorizontalIcon width={20} height={20} className="text-second" />
-                </button>
+                        {formatRelativeTime(session.updatedAt)}
+                    </span>
+                    <div
+                        className={classNames('col-start-1 row-start-1 flex items-center', {
+                            'pointer-events-none opacity-0': isActive,
+                            'opacity-100': !isActive && menuOpen,
+                            'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100':
+                                !isActive && !menuOpen,
+                        })}
+                    >
+                        <Tooltip content={session.isPinned ? 'Unpin' : 'Pin'} placement="top">
+                            <button
+                                type="button"
+                                aria-label={session.isPinned ? 'Unpin' : 'Pin'}
+                                className="shrink-0 rounded-full p-1 hover:bg-line"
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    setMenuOpen(false);
+                                    onPin(session.sessionId, !session.isPinned);
+                                }}
+                            >
+                                <PinnedIcon width={16} height={16} className="text-second" />
+                            </button>
+                        </Tooltip>
+                        <button
+                            ref={menuButtonRef}
+                            type="button"
+                            aria-label="Session options"
+                            aria-expanded={menuOpen}
+                            className={classNames('shrink-0 rounded-full p-1 hover:bg-line', {
+                                'bg-line': menuOpen,
+                            })}
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                setMenuOpen((current) => !current);
+                            }}
+                        >
+                            <EllipsisHorizontalIcon width={20} height={20} className="text-second" />
+                        </button>
+                    </div>
+                </div>
             </div>
-            {menuOpen ? (
+            {menuOpen && !isActive ? (
                 <ChatHistoryDropdown
                     ref={menuRef}
                     onRename={startRename}

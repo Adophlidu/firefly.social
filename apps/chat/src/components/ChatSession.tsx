@@ -34,13 +34,14 @@ import { createChatReducer } from '#/lib/chatReducer.js';
 import {
     isEmbedded,
     isHostFocusComposerMessage,
+    isHostSessionArchivedMessage,
     requestHostLogin,
     requestHostNewChat,
     requestHostOpenHistory,
     requestHostSessionSync,
 } from '#/lib/iframeBridge.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
-import { type ChatModelId,DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
+import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -126,6 +127,17 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
     }, [sessionId]);
+
+    useEffect(() => {
+        const listener = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin) return;
+            if (!isHostSessionArchivedMessage(event.data)) return;
+            if (event.data.sessionId !== effectiveSessionId) return;
+            setIsArchived(true);
+        };
+        window.addEventListener('message', listener);
+        return () => window.removeEventListener('message', listener);
+    }, [effectiveSessionId]);
 
     const agent = useEveAgent({
         host: EVE_HOST,
@@ -375,13 +387,13 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
 
                 <div className={classNames('flex items-center', showCommandEntry ? 'justify-between' : 'justify-end')}>
                     {showCommandEntry ? (
-                        <div ref={commandButtonRef}>
+                        <div ref={commandButtonRef} className="flex items-center">
                             <Tooltip content="Commands" placement="top">
                                 <button
                                     type="button"
                                     aria-label="Commands"
                                     aria-expanded={isCommandMenuOpen}
-                                    className="rounded-full bg-lightBg p-1 hover:bg-line"
+                                    className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
                                     onClick={() => setIsCommandMenuOpen((current) => !current)}
                                 >
                                     <PlusIcon width={16} height={16} className="text-main" />
@@ -399,12 +411,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                 className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs text-main hover:bg-line"
                                 onClick={() => setIsModelMenuOpen((current) => !current)}
                             >
-                                <ChatModelIcon
-                                    modelId={selectedModelId}
-                                    width={14}
-                                    height={14}
-                                    className="shrink-0"
-                                />
+                                <ChatModelIcon modelId={selectedModelId} width={14} height={14} className="shrink-0" />
                                 {selectedModelOption.label}
                                 <ChevronDownIcon
                                     width={12}
@@ -432,7 +439,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
                                     onClick={() => agent.stop()}
                                 >
-                                    <StopIcon width={18} height={18} strokeWidth={2.5} />
+                                    <StopIcon width={18} height={18} strokeWidth={2} />
                                 </button>
                             </Tooltip>
                         ) : (

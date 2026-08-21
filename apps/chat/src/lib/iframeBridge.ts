@@ -85,6 +85,24 @@ export function isHostFocusComposerMessage(data: unknown): data is { source: 'fi
 }
 
 /**
+ * Host → iframe: the currently viewed thread was archived from the host
+ * history drawer. Standalone chat sets this locally via ChatHistoryPanel;
+ * embedded chat has to hear it from the host, or the composer would stay
+ * writable until the next reload.
+ */
+export function isHostSessionArchivedMessage(
+    data: unknown,
+): data is { source: 'firefly-web'; type: 'session-archived'; sessionId: string } {
+    return (
+        typeof data === 'object' &&
+        data !== null &&
+        (data as { source?: unknown }).source === 'firefly-web' &&
+        (data as { type?: unknown }).type === 'session-archived' &&
+        typeof (data as { sessionId?: unknown }).sessionId === 'string'
+    );
+}
+
+/**
  * Ask the host wrapper to open ITS OWN history drawer, rendered outside the
  * iframe so its `fixed inset-0` covers the real browser viewport instead of
  * being clipped to the iframe's box. A standalone (non-embedded) load has no

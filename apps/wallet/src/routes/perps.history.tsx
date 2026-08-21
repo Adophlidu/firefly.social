@@ -8,6 +8,7 @@ import {
     resolvePerpsMarketIconUrl,
 } from '@dimensiondev/perps-core/utils';
 import { usePerpsClient, usePerpsMarkets } from '@dimensiondev/perps-react';
+import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -21,7 +22,7 @@ import AccountWithdrawIcon from '#/assets/perps-history/withdraw.svg';
 import BackIcon from '#/assets/perps-profile/back.svg';
 import CoinArrowIcon from '#/assets/perps-profile/coin-arrow.svg';
 import { NavigationBar } from '#/components/NavigationBar.js';
-import { formatRelativeTime, formatTradingDate } from '#/components/Perps/formatPerpsHistoryTime.js';
+import { formatTradingDate } from '#/components/Perps/formatPerpsHistoryTime.js';
 import { getPerpsClosedPnl } from '#/components/Perps/formatPerpsPresentation.js';
 import { openPerpsMarketOnWeb } from '#/components/Perps/openPerpsMarketOnWeb.js';
 import { toPerpsCoinDisplayName } from '#/components/Perps/perpsCoin.js';
@@ -161,7 +162,7 @@ const AccountActivityCard = memo(function AccountActivityCard({
             <div className="min-w-0 flex-1">
                 <h2 className="truncate text-sm font-semibold leading-5">{presentation.label}</h2>
                 <time className="block text-xs leading-[14px] text-[#767676]">
-                    {formatRelativeTime(update.time, locale)}
+                    {formatRelativeTime(update.time, { locale })}
                 </time>
             </div>
             <strong

@@ -17,10 +17,10 @@ function replaceChatUrl(path: string) {
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostOpenMediaViewer / requestHostCloseMediaViewer / inbound
-// focus-composer). Not part of @dimensiondev/iframe-bridge: that package's
-// request/response RPC is shared by every iframe host, including the wallet,
-// which has no stake in this — these are fire-and-forget signals specific to
-// this one wrapper.
+// focus-composer / inbound session-archived). Not part of
+// @dimensiondev/iframe-bridge: that package's request/response RPC is shared
+// by every iframe host, including the wallet, which has no stake in this —
+// these are fire-and-forget signals specific to this one wrapper.
 interface ChatBridgeMessage {
     source: 'firefly-chat';
     type: 'session' | 'new-chat' | 'open-history' | 'open-media-viewer' | 'close-media-viewer';
@@ -182,6 +182,14 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 onNewChat={() => {
                     pendingComposerFocus.current = true;
                     resetToNewChat();
+                }}
+                onArchive={(id) => {
+                    const currentId = sessionId ?? lastSyncedSessionId.current;
+                    if (id !== currentId) return;
+                    iframeRef.current?.contentWindow?.postMessage(
+                        { source: 'firefly-web', type: 'session-archived', sessionId: id },
+                        window.location.origin,
+                    );
                 }}
             />
         </>

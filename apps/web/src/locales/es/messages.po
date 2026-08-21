@@ -1495,6 +1495,9 @@ msgstr "Direcciones verificadas"
 msgid "Buy {secondOutcome}"
 msgstr "Comprar {secondOutcome}"
 
+msgid "Archive"
+msgstr ""
+
 msgid "Mark"
 msgstr "Marca"
 
