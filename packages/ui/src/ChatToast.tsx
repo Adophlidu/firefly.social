@@ -28,7 +28,7 @@ function ToastIcon({ type }: { type: ChatToastState['type'] }) {
 
 export const ChatToast = memo(function ChatToast({ type, message, dismissLabel, onClose }: ChatToastProps) {
     return (
-        <div className="bg-lightBg text-main mb-2 flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs">
+        <div className="bg-lightBg text-main shadow-popover flex w-full items-center gap-2 rounded-xl px-4 py-2 text-xs">
             <ToastIcon type={type} />
             <span className="min-w-0 flex-1">{message}</span>
             <button

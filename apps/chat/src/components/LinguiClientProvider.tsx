@@ -47,7 +47,9 @@ function getLocaleFromClientCookie(): Locale | null {
  */
 export function LinguiClientProvider({ locale, children }: LinguiClientProviderProps) {
     const resolved =
-        typeof document === 'undefined' ? resolveLocale(locale) : (getLocaleFromClientCookie() ?? resolveLocale(locale));
+        typeof document === 'undefined'
+            ? resolveLocale(locale)
+            : (getLocaleFromClientCookie() ?? resolveLocale(locale));
     const i18n = use(loadI18nInstance(resolved));
     activateI18n(resolved, i18n);
 

@@ -2,7 +2,6 @@
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Trans, useLingui } from '@lingui/react/macro';
 import {
     ArrowsRightLeftIcon,
     ArrowTrendingUpIcon,
@@ -40,6 +39,7 @@ import {
     UserIcon,
     WalletIcon,
 } from '@heroicons/react/24/outline';
+import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveDynamicToolPart } from 'eve/client';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
@@ -50,6 +50,7 @@ import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/l
 import { extractSandboxPreview } from '#/lib/sandboxPreview.js';
 import { fetchSandboxPreviewLiveness } from '#/lib/sandboxPreviewLiveness.js';
 import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/lib/toolRowModel.js';
+import { describeWalletApprovalFromPart, type WalletApprovalView } from '#/lib/walletApproval.js';
 
 interface ToolCallCardProps {
     part: EveDynamicToolPart;
@@ -188,6 +189,39 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
 };
 
 /**
+ * Signature / typed-data / transaction details for a wallet HITL card.
+ * Rendered above the Approve / Deny buttons so the payload can be read
+ * before the call is authorized.
+ */
+const WalletApprovalBody = memo(function WalletApprovalBody({ view }: { view: WalletApprovalView }) {
+    return (
+        <div className="ml-[21px] flex flex-col gap-2">
+            {view.warnings.map((warning) => (
+                <p key={warning} className="whitespace-pre-wrap text-sm leading-5 text-warn">
+                    {warning}
+                </p>
+            ))}
+            <p className="whitespace-pre-wrap text-sm leading-5 text-main">{view.headline}</p>
+            {view.rows.length > 0 ? (
+                <dl className="flex flex-col gap-1 text-sm leading-5">
+                    {view.rows.map((row) => (
+                        <div key={row.label} className="flex gap-2">
+                            <dt className="shrink-0 text-second">{row.label}</dt>
+                            <dd className="min-w-0 break-all text-main">{row.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            ) : null}
+            {view.payload ? (
+                <p className="max-h-36 overflow-y-auto whitespace-pre-wrap break-all text-xs text-second">
+                    {view.payload}
+                </p>
+            ) : null}
+        </div>
+    );
+});
+
+/**
  * One tool-call summary row, adapted from eve's own reference chat UI
  * (deepseek-harness's packages/client/ui-tool/src/client/tool/components/ToolRow.tsx):
  * a single collapsed line — variant icon, tool name, a separator dot, a
@@ -200,10 +234,13 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
  * When the turn is parked on `approval-requested` (firefly_agent's HITL
  * pause, doc/api.md §6), this renders an approval card instead. Question
  * cards (`ask_question` / `kind: 'question'`) show `inputRequest.prompt`
- * as the question body; tool-approval cards skip that generic
- * "Approve tool call: X" string and only show the option buttons. Once the
- * user has replied, or the card is no longer on the latest message, the
- * selected answer is shown and the reply controls are not.
+ * as the question body. Wallet-approval cards read `inputRequest.action`
+ * (falling back to the tool part when eve's projection dropped it) and
+ * render the signature / typed data / transaction payload. Other
+ * tool-approval cards skip the generic "Approve tool call: X" string and
+ * only show the option buttons. Once the user has replied, or the card is
+ * no longer on the latest message, the selected answer is shown and the
+ * reply controls are not.
  */
 export const ToolCallCard = memo(function ToolCallCard({
     part,
@@ -244,6 +281,7 @@ export const ToolCallCard = memo(function ToolCallCard({
         const model = toolRowModel(part.toolName, part.input, undefined, undefined);
         const pending = part.state === 'approval-requested' && interactive && !inputAnswer;
         const questionPrompt = isQuestion ? resolveInputPrompt(part) : undefined;
+        const walletApproval = isQuestion ? null : describeWalletApprovalFromPart(part);
         const options = inputRequest?.options ?? [];
 
         return (
@@ -262,6 +300,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                 {questionPrompt ? (
                     <p className="ml-[21px] whitespace-pre-wrap text-sm leading-5 text-main">{questionPrompt}</p>
                 ) : null}
+                {walletApproval ? <WalletApprovalBody view={walletApproval} /> : null}
                 {pending ? (
                     <>
                         {options.length > 0 ? (

@@ -16,6 +16,9 @@ msgstr ""
 msgid "Older"
 msgstr "それ以前"
 
+msgid "To"
+msgstr "宛先"
+
 msgid "Compact failed."
 msgstr "圧縮に失敗しました。"
 
@@ -25,8 +28,14 @@ msgstr "新しい会話"
 msgid "Thinking…"
 msgstr "考え中…"
 
+msgid "Type"
+msgstr "タイプ"
+
 msgid "History"
 msgstr "履歴"
+
+msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
 msgid "Previous 7 Days"
 msgstr "過去7日間"
@@ -40,14 +49,34 @@ msgstr "名前を変更"
 msgid "Conversation compacted."
 msgstr "会話を圧縮しました。"
 
+msgid "native token"
+msgstr "ネイティブトークン"
+
 msgid "Commands"
 msgstr "コマンド"
 
 msgid "Jump to question"
 msgstr "質問へ移動"
 
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: shortAddress(input.to ?? '')
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
+msgstr "{0} が {1} のトークンを無制限に使用することを承認"
+
+#. placeholder {0}: formatUnits(value.toString(), 18)
+#. placeholder {1}: shortAddress(input.to ?? '')
+msgid "Send {0} {symbol} to {1}"
+msgstr "{1} に {0} {symbol} を送信"
+
 msgid "Copied"
 msgstr "コピーしました"
+
+msgid "Sign this structured data with your Firefly wallet?"
+msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
+
+#. placeholder {0}: summary.chainName
+msgid "Send this transaction from your Firefly wallet on {0}?"
+msgstr "{0} 上の Firefly ウォレットからこのトランザクションを送信しますか？"
 
 msgid "Failed"
 msgstr "失敗"
@@ -57,6 +86,12 @@ msgstr "会話履歴を消去"
 
 msgid "Reset failed."
 msgstr "リセットに失敗しました。"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: amount.toString()
+#. placeholder {2}: shortAddress(input.to ?? '')
+msgid "Approve {0} to spend {1} units of the token at {2}"
+msgstr ""
 
 msgid "Open Preview"
 msgstr "プレビューを開く"
@@ -73,8 +108,14 @@ msgstr "アーカイブ"
 msgid "Conversation cleared."
 msgstr "会話を消去しました。"
 
+msgid "Action"
+msgstr "操作"
+
 msgid "Link copied."
 msgstr "リンクをコピーしました。"
+
+msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+msgstr "「{primaryType}」は通常のメッセージではなく、支出の承認です。署名すると、保有者は追加の確認なしにあなたのトークンを移動できます。トークン、支出者、金額を必ず確認してください。"
 
 msgid "Delete"
 msgstr "削除"
@@ -90,6 +131,9 @@ msgstr "続けるにはサインインしてください。"
 
 msgid "Today"
 msgstr "今日"
+
+msgid "Domain"
+msgstr "ドメイン"
 
 msgid "Needs your approval"
 msgstr "承認が必要です"
@@ -124,6 +168,10 @@ msgstr "返信"
 msgid "Cancel failed."
 msgstr "キャンセルに失敗しました。"
 
+#. placeholder {0}: summary.chainName
+msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
+
 msgid "Select model"
 msgstr "モデルを選択"
 
@@ -136,6 +184,13 @@ msgstr "最も高性能"
 msgid "Denied"
 msgstr "拒否されました"
 
+#. placeholder {0}: input.chain_id
+msgid "chain {0}"
+msgstr "チェーン {0}"
+
+msgid "Nonce"
+msgstr "ノンス"
+
 msgid "Balanced"
 msgstr "バランス"
 
@@ -145,14 +200,27 @@ msgstr "消去に失敗しました。"
 msgid "Pinned"
 msgstr "ピン留め"
 
+msgid "Contract"
+msgstr "コントラクト"
+
 msgid "Fastest responses"
 msgstr "最速の応答"
 
 msgid "Session options"
 msgstr "会話のオプション"
 
+msgid "Sign this message with your Firefly {chain} wallet?"
+msgstr "Firefly の {chain} ウォレットでこのメッセージに署名しますか？"
+
+#. placeholder {0}: summary.chainName
+msgid "{0} (testnet — no real value)"
+msgstr "{0}（テストネット — 実価値なし）"
+
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
+
+msgid "Chain ID"
+msgstr "チェーン ID"
 
 msgid "Unpin"
 msgstr "ピン留め解除"
@@ -163,11 +231,24 @@ msgstr "一番下へスクロール"
 msgid "Opening..."
 msgstr "開いています..."
 
+msgid "Gas at most"
+msgstr "ガス上限"
+
+msgid "Deploy a new contract"
+msgstr "新しいコントラクトをデプロイ"
+
+#. placeholder {0}: shortAddress(input.to ?? '')
+msgid "Send a zero-value transaction to {0}"
+msgstr "{0} に金額 0 のトランザクションを送信"
+
 msgid "Previous 30 Days"
 msgstr "過去30日間"
 
 msgid "Pin"
 msgstr "ピン留め"
+
+msgid "unknown"
+msgstr "不明"
 
 msgid "Web3, answered."
 msgstr "Web3、解決。"
@@ -175,17 +256,53 @@ msgstr "Web3、解決。"
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
 
+#. placeholder {0}: data.slice(0, 10)
+msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+msgstr "このコールデータは単純な送金や承認ではないため、トランザクションから内容を読み取れません。出所を把握している場合にのみ送信してください（{0}…）。"
+
+msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
+msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
+
+msgid "Attachments are not supported yet."
+msgstr "添付ファイルはまだサポートされていません。"
+
 msgid "Flash"
 msgstr "高速"
+
+#. placeholder {0}: shortAddress(input.to ?? '')
+msgid "Call the contract at {0}"
+msgstr "{0} のコントラクトを呼び出し"
 
 msgid "Start a new chat"
 msgstr "新しいチャットを開始"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
+
 msgid "Could not copy the link."
 msgstr "リンクをコピーできませんでした。"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"
+
 msgid "Continue"
 msgstr "続ける"
+
+msgid "Chain"
+msgstr "チェーン"
+
+#. placeholder {0}: amount.toString()
+#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {2}: shortAddress(recipient)
+msgid "Transfer {0} units of the token at {1} to {2}"
+msgstr ""
+
+#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {1}: formatUnits(value.toString(), 18)
+msgid "Call the contract at {0} with {1} {symbol}"
+msgstr "{1} {symbol} で {0} のコントラクトを呼び出し"
 
 msgid "Yesterday"
 msgstr "昨日"

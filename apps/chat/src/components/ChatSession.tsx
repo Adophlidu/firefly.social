@@ -5,7 +5,6 @@ import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandM
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Trans, useLingui } from '@lingui/react/macro';
 import {
     ArchiveBoxIcon,
     ArrowDownIcon,
@@ -19,6 +18,7 @@ import {
     SparklesIcon,
     StopIcon,
 } from '@heroicons/react/24/outline';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type MessageStreamEvent } from 'eve/client';
 import { useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
@@ -303,6 +303,10 @@ function ChatSessionView({
         setToast({ type: 'info', message: t`Reload is coming soon.` });
     }, [t]);
 
+    const handleAttach = useCallback(() => {
+        setToast({ type: 'info', message: t`Attachments are not supported yet.` });
+    }, [t]);
+
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
         setIsModelMenuOpen(false);
@@ -406,15 +410,17 @@ function ChatSessionView({
 
     const composer = (
         <div className="w-full max-w-2xl">
-            {toast ? (
-                <ChatToast
-                    type={toast.type}
-                    message={toast.message}
-                    dismissLabel={t`Dismiss`}
-                    onClose={() => setToast(null)}
-                />
-            ) : null}
             <div className="relative flex w-full flex-col gap-3 rounded-3xl border border-line bg-lightBg p-5">
+                {toast ? (
+                    <div className="absolute inset-x-0 bottom-full z-20 mb-2">
+                        <ChatToast
+                            type={toast.type}
+                            message={toast.message}
+                            dismissLabel={t`Dismiss`}
+                            onClose={() => setToast(null)}
+                        />
+                    </div>
+                ) : null}
                 {showCommandMenu ? (
                     <ChatCommandMenu
                         ref={commandMenuRef}
@@ -481,6 +487,7 @@ function ChatSessionView({
                                 type="button"
                                 aria-label={t`Attach`}
                                 className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
+                                onClick={handleAttach}
                             >
                                 <PaperClipIcon width={16} height={16} className="text-main" />
                             </button>

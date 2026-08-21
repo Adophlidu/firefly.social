@@ -16,6 +16,9 @@ msgstr ""
 msgid "Older"
 msgstr "Older"
 
+msgid "To"
+msgstr "To"
+
 msgid "Compact failed."
 msgstr "Compact failed."
 
@@ -25,8 +28,14 @@ msgstr "New conversation"
 msgid "Thinking…"
 msgstr "Thinking…"
 
+msgid "Type"
+msgstr "Type"
+
 msgid "History"
 msgstr "History"
+
+msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 
 msgid "Previous 7 Days"
 msgstr "Previous 7 Days"
@@ -40,14 +49,34 @@ msgstr "Rename"
 msgid "Conversation compacted."
 msgstr "Conversation compacted."
 
+msgid "native token"
+msgstr "native token"
+
 msgid "Commands"
 msgstr "Commands"
 
 msgid "Jump to question"
 msgstr "Jump to question"
 
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: shortAddress(input.to ?? '')
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
+msgstr "Approve {0} to spend an UNLIMITED amount of the token at {1}"
+
+#. placeholder {0}: formatUnits(value.toString(), 18)
+#. placeholder {1}: shortAddress(input.to ?? '')
+msgid "Send {0} {symbol} to {1}"
+msgstr "Send {0} {symbol} to {1}"
+
 msgid "Copied"
 msgstr "Copied"
+
+msgid "Sign this structured data with your Firefly wallet?"
+msgstr "Sign this structured data with your Firefly wallet?"
+
+#. placeholder {0}: summary.chainName
+msgid "Send this transaction from your Firefly wallet on {0}?"
+msgstr "Send this transaction from your Firefly wallet on {0}?"
 
 msgid "Failed"
 msgstr "Failed"
@@ -57,6 +86,12 @@ msgstr "Clear conversation history"
 
 msgid "Reset failed."
 msgstr "Reset failed."
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: amount.toString()
+#. placeholder {2}: shortAddress(input.to ?? '')
+msgid "Approve {0} to spend {1} units of the token at {2}"
+msgstr "Approve {0} to spend {1} units of the token at {2}"
 
 msgid "Open Preview"
 msgstr "Open Preview"
@@ -73,8 +108,14 @@ msgstr "Archive"
 msgid "Conversation cleared."
 msgstr "Conversation cleared."
 
+msgid "Action"
+msgstr "Action"
+
 msgid "Link copied."
 msgstr "Link copied."
+
+msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
 
 msgid "Delete"
 msgstr "Delete"
@@ -90,6 +131,9 @@ msgstr "Sign in to continue."
 
 msgid "Today"
 msgstr "Today"
+
+msgid "Domain"
+msgstr "Domain"
 
 msgid "Needs your approval"
 msgstr "Needs your approval"
@@ -124,6 +168,10 @@ msgstr "Reply"
 msgid "Cancel failed."
 msgstr "Cancel failed."
 
+#. placeholder {0}: summary.chainName
+msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
+
 msgid "Select model"
 msgstr "Select model"
 
@@ -136,6 +184,13 @@ msgstr "Most capable"
 msgid "Denied"
 msgstr "Denied"
 
+#. placeholder {0}: input.chain_id
+msgid "chain {0}"
+msgstr "chain {0}"
+
+msgid "Nonce"
+msgstr "Nonce"
+
 msgid "Balanced"
 msgstr "Balanced"
 
@@ -145,14 +200,27 @@ msgstr "Clear failed."
 msgid "Pinned"
 msgstr "Pinned"
 
+msgid "Contract"
+msgstr "Contract"
+
 msgid "Fastest responses"
 msgstr "Fastest responses"
 
 msgid "Session options"
 msgstr "Session options"
 
+msgid "Sign this message with your Firefly {chain} wallet?"
+msgstr "Sign this message with your Firefly {chain} wallet?"
+
+#. placeholder {0}: summary.chainName
+msgid "{0} (testnet — no real value)"
+msgstr "{0} (testnet — no real value)"
+
 msgid "This preview has expired"
 msgstr "This preview has expired"
+
+msgid "Chain ID"
+msgstr "Chain ID"
 
 msgid "Unpin"
 msgstr "Unpin"
@@ -163,11 +231,24 @@ msgstr "Scroll to bottom"
 msgid "Opening..."
 msgstr "Opening..."
 
+msgid "Gas at most"
+msgstr "Gas at most"
+
+msgid "Deploy a new contract"
+msgstr "Deploy a new contract"
+
+#. placeholder {0}: shortAddress(input.to ?? '')
+msgid "Send a zero-value transaction to {0}"
+msgstr "Send a zero-value transaction to {0}"
+
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
 
 msgid "Pin"
 msgstr "Pin"
+
+msgid "unknown"
+msgstr "unknown"
 
 msgid "Web3, answered."
 msgstr "Web3, answered."
@@ -175,17 +256,53 @@ msgstr "Web3, answered."
 msgid "Share is coming soon."
 msgstr "Share is coming soon."
 
+#. placeholder {0}: data.slice(0, 10)
+msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+msgstr "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+
+msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
+msgstr "This deploys a contract rather than calling one. Nothing here says what the contract does."
+
+msgid "Attachments are not supported yet."
+msgstr "Attachments are not supported yet."
+
 msgid "Flash"
 msgstr "Flash"
+
+#. placeholder {0}: shortAddress(input.to ?? '')
+msgid "Call the contract at {0}"
+msgstr "Call the contract at {0}"
 
 msgid "Start a new chat"
 msgstr "Start a new chat"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+msgstr "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+
 msgid "Could not copy the link."
 msgstr "Could not copy the link."
 
+#. placeholder {0}: shortAddress(spender)
+msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+msgstr "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+
 msgid "Continue"
 msgstr "Continue"
+
+msgid "Chain"
+msgstr "Chain"
+
+#. placeholder {0}: amount.toString()
+#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {2}: shortAddress(recipient)
+msgid "Transfer {0} units of the token at {1} to {2}"
+msgstr "Transfer {0} units of the token at {1} to {2}"
+
+#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {1}: formatUnits(value.toString(), 18)
+msgid "Call the contract at {0} with {1} {symbol}"
+msgstr "Call the contract at {0} with {1} {symbol}"
 
 msgid "Yesterday"
 msgstr "Yesterday"
