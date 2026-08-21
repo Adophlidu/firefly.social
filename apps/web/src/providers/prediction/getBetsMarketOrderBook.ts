@@ -13,7 +13,8 @@ interface Options {
     signal?: AbortSignal;
 }
 
-function formatPolymarketOrderBook(data: Array<{ price: string; size: string }>): BetsOrderBookItem[] {
+/** Map raw CLOB `{price, size}` string levels (REST book or WS book snapshot) to UI items. */
+export function formatPolymarketOrderBook(data: Array<{ price: string; size: string }>): BetsOrderBookItem[] {
     return data.map((item) => {
         const size = Number.isNaN(+item.size) ? 0 : Number(item.size);
 

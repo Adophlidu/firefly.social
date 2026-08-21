@@ -24,6 +24,7 @@
     "references": [
         { "path": "../../packages/auth" },
         { "path": "../../packages/constants" },
+        { "path": "../../packages/enums" },
         { "path": "../../packages/hooks" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/ui" },

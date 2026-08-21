@@ -79,12 +79,16 @@ export const PredictionContextProvider = memo<PropsWithChildren<PredictionContex
             endDate: updatedEvent.endDate,
             disabled: updatedEvent.markets.every((market) => market.isResolved || market.isClosed),
         });
-        useEffect(() => {
+        // The subscription only depends on which token is watched; derive it as a primitive so
+        // the effect doesn't tear the socket down when the markets array identity changes
+        // (e.g. live price overlays rebuilding event.markets on every tick).
+        const subscribedAssetId = useMemo(() => {
             const market = updatedEvent.markets.find((m) => m.id === marketId);
-            if (!market) return;
+            return first(market?.outcomes)?.id;
+        }, [updatedEvent.markets, marketId]);
 
-            const firstOutcome = first(market.outcomes);
-            if (!firstOutcome) return;
+        useEffect(() => {
+            if (!subscribedAssetId) return;
 
             const provider = new MarketsWebSocketProvider();
             const debouncedHandler = debounce((message?: MarketMessage) => {
@@ -99,13 +103,13 @@ export const PredictionContextProvider = memo<PropsWithChildren<PredictionContex
                     setMarketPrices(message.price_changes);
                 }
             }, 300);
-            provider.subscribeToMarket([firstOutcome.id], debouncedHandler);
+            provider.subscribeToMarket([subscribedAssetId], debouncedHandler);
 
             return () => {
                 debouncedHandler.cancel();
                 provider.close();
             };
-        }, [marketId, updatedEvent.markets]);
+        }, [subscribedAssetId]);
 
         const contextValue = useMemo<PredictionContextValue>(() => {
             const market = updatedEvent.markets.find((market) => market.id === marketId);

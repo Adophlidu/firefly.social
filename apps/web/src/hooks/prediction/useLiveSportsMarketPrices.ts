@@ -36,11 +36,17 @@ function collectPendingPrices(pending: Record<string, string>, changes: MarketPr
     }
 }
 
-export function useLiveSportsMarketPrices(events: PolymarketSportsEvent[]) {
+/**
+ * Live CLOB price subscription for an explicit asset-id set: one WebSocket per hook
+ * instance, price_change events coalesced into a `assetId -> display price` map at a
+ * throttled cadence. Unlike the sports-list wrapper below there is no live-status or
+ * market-type gate — callers decide what to watch (e.g. every market on an event page).
+ */
+export function useLiveMarketPricesByAssetId(assetIds: string[]): Record<string, string> {
     const [pricesByAssetId, setPricesByAssetId] = useState<Record<string, string>>({});
     const pendingRef = useRef<Record<string, string>>({});
 
-    const assetIdsKey = useMemo(() => collectLiveSportsMarketAssetIds(events).join(','), [events]);
+    const assetIdsKey = useMemo(() => assetIds.join(','), [assetIds]);
 
     useEffect(() => {
         if (!assetIdsKey) {
@@ -87,4 +93,10 @@ export function useLiveSportsMarketPrices(events: PolymarketSportsEvent[]) {
     }, [assetIdsKey]);
 
     return pricesByAssetId;
+}
+
+/** Sports-list variant: subscribes the moneyline tokens of live games only. */
+export function useLiveSportsMarketPrices(events: PolymarketSportsEvent[]) {
+    const assetIds = useMemo(() => collectLiveSportsMarketAssetIds(events), [events]);
+    return useLiveMarketPricesByAssetId(assetIds);
 }

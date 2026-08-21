@@ -1,6 +1,7 @@
 'use client';
 
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
+import { AnimatedText } from '@dimensiondev/ui/AnimatedText';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -212,7 +213,10 @@ const SportBuyButton = memo(function SportBuyButton({
                     <span className={classNames('min-w-0 truncate uppercase', isDraw ? 'shrink-0' : '')} ref={ref}>
                         {label}
                     </span>
-                    <span className="shrink-0">{price ? formatCents(price) : ''}</span>
+                    {price ? (
+                        // -my-1 cancels AnimatedText's inner py-1 so the button height is unchanged.
+                        <AnimatedText className="-my-1 shrink-0" text={formatCents(price)} />
+                    ) : null}
                 </ClickableButton>
             )}
         </TextOverflowTooltip>
