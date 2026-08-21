@@ -687,7 +687,7 @@ msgid "Failed to add wallet"
 msgstr "添加钱包失败"
 
 msgid "Markets Traded"
-msgstr "参与过的交易对"
+msgstr "参与过的市场"
 
 msgid "The external call function is included. The project owner may have the ability to control the contract."
 msgstr "包含外部调用功能。项目所有者可能有能力控制合约。"
