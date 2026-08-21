@@ -32,6 +32,7 @@ interface ChatHistoryPanelProps {
     onExited?: () => void;
     activeSessionId: string | null;
     onNewChat: () => void;
+    onArchive?: (sessionId: string) => void;
 }
 
 export const ChatHistoryPanel = memo(function ChatHistoryPanel({
@@ -40,6 +41,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     onExited,
     activeSessionId,
     onNewChat,
+    onArchive,
 }: ChatHistoryPanelProps) {
     const { setRef } = useDisableScrollPassive();
     const router = useRouter();
@@ -92,6 +94,18 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
             return next;
         });
         void updateSession(sessionId, { isPinned }).catch(() => {});
+    };
+
+    const handleArchive = (sessionId: string) => {
+        setSessions((current) => {
+            const next = current?.filter((session) => session.sessionId !== sessionId) ?? current;
+            cachedSessions = next;
+            return next;
+        });
+        void updateSession(sessionId, { isArchived: true }).catch(() => {
+            // best-effort: the row already left the list; a stale entry reappearing on next open is fine
+        });
+        onArchive?.(sessionId);
     };
 
     const handleDelete = (sessionId: string) => {
@@ -187,6 +201,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                                                             onSelect={openSession}
                                                             onRename={handleRename}
                                                             onPin={handlePin}
+                                                            onArchive={handleArchive}
                                                             onDelete={handleDelete}
                                                         />
                                                     ))}

@@ -1,17 +1,19 @@
 'use client';
 
-import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { ArchiveBoxIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { memo, type Ref } from 'react';
 
 interface ChatHistoryDropdownProps {
     onRename: () => void;
+    onArchive: () => void;
     onDelete: () => void;
     ref?: Ref<HTMLDivElement>;
 }
 
-/** Rename/Delete popup for one history row, adapted from firefly-chatbot's ChatDropdown. */
+/** Rename/Archive/Delete popup for one history row, adapted from firefly-chatbot's ChatDropdown. */
 export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
     onRename,
+    onArchive,
     onDelete,
     ref,
 }: ChatHistoryDropdownProps) {
@@ -27,6 +29,14 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
             >
                 <PencilIcon width={15} height={15} />
                 Rename
+            </button>
+            <button
+                type="button"
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-main hover:bg-lightBg"
+                onClick={onArchive}
+            >
+                <ArchiveBoxIcon width={15} height={15} />
+                Archive
             </button>
             <button
                 type="button"

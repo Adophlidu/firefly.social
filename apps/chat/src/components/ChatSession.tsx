@@ -6,6 +6,7 @@ import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
+    ArchiveBoxIcon,
     ArrowDownIcon,
     ArrowUpIcon,
     ArrowUpTrayIcon,
@@ -71,6 +72,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     // highlight so it doesn't wait for the URL-driven prop it deliberately
     // never gets.
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
+    const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
     const [clearedMessageIds, setClearedMessageIds] = useState<ReadonlySet<string> | null>(null);
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
@@ -502,7 +504,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                         />
                         <div className="relative flex w-full justify-center px-4 pb-4 md:px-6">
-                            {isFollowingBottom ? null : (
+                            {!isArchived && !isFollowingBottom ? (
                                 <Tooltip content="Scroll to bottom" placement="top">
                                     <button
                                         type="button"
@@ -513,8 +515,15 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                         <ArrowDownIcon width={16} height={16} strokeWidth={2} />
                                     </button>
                                 </Tooltip>
+                            ) : null}
+                            {isArchived ? (
+                                <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-line bg-lightBg px-5 py-6 text-center">
+                                    <ArchiveBoxIcon width={20} height={20} className="text-second" />
+                                    <p className="text-sm text-second">This conversation is archived.</p>
+                                </div>
+                            ) : (
+                                composer
                             )}
-                            {composer}
                         </div>
                     </>
                 ) : (
@@ -538,6 +547,9 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                     }}
                     activeSessionId={effectiveSessionId}
                     onNewChat={handleNewSession}
+                    onArchive={(archivedSessionId) => {
+                        if (archivedSessionId === effectiveSessionId) setIsArchived(true);
+                    }}
                 />
             )}
         </>
