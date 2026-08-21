@@ -6,6 +6,7 @@ import {
     isAllowedSandboxPreviewUrl,
     isSandboxPreviewExpired,
     isSandboxPreviewGone,
+    latestSandboxPreview,
 } from '#/lib/sandboxPreview.js';
 import { fetchSandboxPreviewLiveness, resetSandboxPreviewLivenessCache } from '#/lib/sandboxPreviewLiveness.js';
 
@@ -75,6 +76,47 @@ describe('extractSandboxPreview', () => {
             expiresAt: 0,
         });
         expect(preview ? isSandboxPreviewExpired(preview) : false).toBe(true);
+    });
+});
+
+describe('latestSandboxPreview', () => {
+    it('returns the last sandbox preview in the part list', () => {
+        expect(
+            latestSandboxPreview([
+                { type: 'text', state: 'done', text: 'hi' },
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 'p1',
+                    toolName: 'sandbox_preview',
+                    state: 'output-available',
+                    input: {},
+                    output: { url: 'https://sb-old.vercel.run' },
+                },
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 'p2',
+                    toolName: 'sandbox_preview',
+                    state: 'output-available',
+                    input: {},
+                    output: { url: 'https://sb-new.vercel.run' },
+                },
+            ]),
+        ).toEqual({ url: 'https://sb-new.vercel.run', expiresAt: null });
+    });
+
+    it('ignores sandbox output that has no preview URL', () => {
+        expect(
+            latestSandboxPreview([
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 'p1',
+                    toolName: 'sandbox_preview',
+                    state: 'output-available',
+                    input: {},
+                    output: { ok: true, available: true, ports: [3000] },
+                },
+            ]),
+        ).toBeNull();
     });
 });
 

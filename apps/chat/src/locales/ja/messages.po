@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Updated todos"
+msgstr "To-do を更新しました"
+
 msgid "Older"
 msgstr "それ以前"
 
@@ -49,8 +52,14 @@ msgstr "名前を変更"
 msgid "Conversation compacted."
 msgstr "会話を圧縮しました。"
 
+msgid "Ran {count} commands"
+msgstr "{count} 件のコマンドを実行しました"
+
 msgid "native token"
 msgstr "ネイティブトークン"
+
+msgid "Used tools"
+msgstr "ツールを使用しました"
 
 msgid "Commands"
 msgstr "コマンド"
@@ -62,6 +71,9 @@ msgstr "質問へ移動"
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "{0} が {1} のトークンを無制限に使用することを承認"
+
+msgid "Exploring"
+msgstr "探索中"
 
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
@@ -90,11 +102,14 @@ msgstr "会話履歴を消去"
 msgid "Reset failed."
 msgstr "リセットに失敗しました。"
 
+msgid "On-chain"
+msgstr "オンチェーン"
+
 #. placeholder {0}: shortAddress(spender)
 #. placeholder {1}: amount.toString()
 #. placeholder {2}: shortAddress(input.to ?? '')
 msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr ""
+msgstr "{0} が {2} のトークンを {1} 単位使うことを承認"
 
 msgid "Open Preview"
 msgstr "プレビューを開く"
@@ -109,13 +124,19 @@ msgid "Archive"
 msgstr "アーカイブ"
 
 msgid "Suggested answers"
-msgstr ""
+msgstr "おすすめの回答"
 
 msgid "Conversation cleared."
 msgstr "会話を消去しました。"
 
 msgid "Action"
 msgstr "操作"
+
+msgid "Editing 1 file"
+msgstr "1 件のファイルを編集中"
+
+msgid "Explored"
+msgstr "探索済み"
 
 msgid "Link copied."
 msgstr "リンクをコピーしました。"
@@ -125,6 +146,9 @@ msgstr "「{primaryType}」は通常のメッセージではなく、支出の�
 
 msgid "Delete"
 msgstr "削除"
+
+msgid "Reading chain"
+msgstr "チェーンを読み取り中"
 
 msgid "There is no data available for display."
 msgstr "表示できるデータがありません。"
@@ -141,6 +165,9 @@ msgstr "今日"
 msgid "Domain"
 msgstr "ドメイン"
 
+msgid "Opening preview"
+msgstr "プレビューを開いています"
+
 msgid "Needs your approval"
 msgstr "承認が必要です"
 
@@ -150,11 +177,17 @@ msgstr "思考"
 msgid "Conversation not found."
 msgstr "会話が見つかりません。"
 
+msgid "Worked"
+msgstr "作業済み"
+
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
 
 msgid "This conversation is archived."
 msgstr "この会話はアーカイブされています。"
+
+msgid "Ran command"
+msgstr "コマンドを実行しました"
 
 msgid "Copy"
 msgstr "コピー"
@@ -162,8 +195,20 @@ msgstr "コピー"
 msgid "New chat"
 msgstr "新規チャット"
 
+msgid "High effort"
+msgstr "じっくり思考"
+
 msgid "Reload"
 msgstr "再生成"
+
+msgid "Still thinking…"
+msgstr "まだ考えています…"
+
+msgid "Trading"
+msgstr "取引中"
+
+msgid "Thought briefly"
+msgstr "短く思考"
 
 msgid "Attach"
 msgstr "添付"
@@ -180,6 +225,9 @@ msgstr "{0} でこのトランザクションに署名しますか？今はブ�
 
 msgid "Select model"
 msgstr "モデルを選択"
+
+msgid "Trade"
+msgstr "取引"
 
 msgid "Send"
 msgstr "送信"
@@ -199,6 +247,9 @@ msgstr "ノンス"
 
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
+
+msgid "Social"
+msgstr "ソーシャル"
 
 msgid "Balanced"
 msgstr "バランス"
@@ -240,11 +291,14 @@ msgstr "ピン留め解除"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
+msgid "Edit {files} files"
+msgstr "{files} 件のファイルを編集"
+
 msgid "Opening..."
 msgstr "開いています..."
 
 msgid "↑↓ to choose · Enter to confirm"
-msgstr ""
+msgstr "↑↓ で選択 · Enter で確定"
 
 msgid "Gas at most"
 msgstr "ガス上限"
@@ -259,8 +313,17 @@ msgstr "{0} に金額 0 のトランザクションを送信"
 msgid "Previous 30 Days"
 msgstr "過去30日間"
 
+msgid "Loading skill"
+msgstr "スキルを読み込み中"
+
 msgid "Pin"
 msgstr "ピン留め"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Edit 1 file"
+msgstr "1 件のファイルを編集"
 
 msgid "unknown"
 msgstr "不明"
@@ -268,12 +331,18 @@ msgstr "不明"
 msgid "Web3, answered."
 msgstr "Web3、解決。"
 
+msgid "Wallet"
+msgstr "ウォレット"
+
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "このコールデータは単純な送金や承認ではないため、トランザクションから内容を読み取れません。出所を把握している場合にのみ送信してください（{0}…）。"
+
+msgid "Updating todos"
+msgstr "To-do を更新中"
 
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
@@ -288,6 +357,9 @@ msgstr "高速"
 msgid "Call the contract at {0}"
 msgstr "{0} のコントラクトを呼び出し"
 
+msgid "Loaded skill"
+msgstr "スキルを読み込みました"
+
 msgid "Start a new chat"
 msgstr "新しいチャットを開始"
 
@@ -298,21 +370,39 @@ msgstr "これは無制限の承認です。取り消されるまで、{0} は�
 msgid "Could not copy the link."
 msgstr "リンクをコピーできませんでした。"
 
+msgid "Checking markets"
+msgstr "市場を確認中"
+
+msgid "Market data"
+msgstr "市場データ"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"
 
+msgid "Running command"
+msgstr "コマンドを実行中"
+
 msgid "Continue"
 msgstr "続ける"
 
+msgid "Checking social"
+msgstr "ソーシャルを確認中"
+
 msgid "Chain"
 msgstr "チェーン"
+
+msgid "Working…"
+msgstr "作業中…"
+
+msgid "Editing {files} files"
+msgstr "{files} 件のファイルを編集中"
 
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
 #. placeholder {2}: shortAddress(recipient)
 msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr ""
+msgstr "{1} のトークン {0} 単位を {2} に送金"
 
 #. placeholder {0}: shortAddress(input.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
@@ -325,8 +415,17 @@ msgstr "昨日"
 msgid "Stop"
 msgstr "停止"
 
+msgid "Checking wallet"
+msgstr "ウォレットを確認中"
+
 msgid "Close"
 msgstr "閉じる"
+
+msgid "Running {count} commands"
+msgstr "{count} 件のコマンドを実行中"
+
+msgid "Using tools"
+msgstr "ツールを使用中"
 
 msgid "Share"
 msgstr "共有"

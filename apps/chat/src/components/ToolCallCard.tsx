@@ -1,6 +1,5 @@
 'use client';
 
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArrowsRightLeftIcon,
@@ -21,7 +20,6 @@ import {
     DocumentCheckIcon,
     DocumentMagnifyingGlassIcon,
     DocumentTextIcon,
-    EyeIcon,
     FolderIcon,
     GlobeAltIcon,
     IdentificationIcon,
@@ -43,15 +41,13 @@ import {
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveDynamicToolPart } from 'eve/client';
-import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
+import { memo, type ReactNode, useState } from 'react';
 
 import { QuestionOptionList } from '#/components/QuestionOptionList.js';
+import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
 import css from '#/components/ToolCallCard.module.css';
-import { useSandboxPreviewExpired } from '#/hooks/useSandboxPreviewExpired.js';
-import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
 import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/lib/resolveInputAnswer.js';
 import { extractSandboxPreview } from '#/lib/sandboxPreview.js';
-import { fetchSandboxPreviewLiveness } from '#/lib/sandboxPreviewLiveness.js';
 import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/lib/toolRowModel.js';
 import { describeWalletApprovalFromPart, type WalletApprovalView } from '#/lib/walletApproval.js';
 
@@ -66,6 +62,8 @@ interface ToolCallCardProps {
      * turn happening right now does.
      */
     isStreaming: boolean;
+    /** False when a parent activity row already shows the preview action. */
+    showPreviewButton?: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
 }
 
@@ -251,28 +249,15 @@ export const ToolCallCard = memo(function ToolCallCard({
     part,
     interactive,
     isStreaming,
+    showPreviewButton = true,
     onRespond,
 }: ToolCallCardProps) {
     const { t } = useLingui();
     const [expanded, setExpanded] = useState(false);
     const [freeformText, setFreeformText] = useState('');
-    const [clickedExpired, setClickedExpired] = useState(false);
-    const [isOpeningPreview, setIsOpeningPreview] = useState(false);
 
-    // Hooks run unconditionally, ahead of the isInputCard early return below
-    // (Rules of Hooks) — a HITL card can settle into a plain output card
-    // across renders of this same instance, so the branch isn't stable.
     const preview = part.state === 'output-available' ? extractSandboxPreview(part.toolName, part.output) : null;
-    const previewUrl = preview?.url ?? null;
-    const probedExpired = useSandboxPreviewExpired(preview, Boolean(preview) && !isStreaming);
-    const previewExpired = clickedExpired || probedExpired;
     const previewTitle = toolRowModel(part.toolName, part.input, undefined, undefined).title;
-    const autoOpenedUrlRef = useRef<string | null>(null);
-    useEffect(() => {
-        if (!isStreaming || !previewUrl || previewExpired || autoOpenedUrlRef.current === previewUrl) return;
-        autoOpenedUrlRef.current = previewUrl;
-        requestHostOpenMediaViewer(previewUrl, previewTitle);
-    }, [isStreaming, previewUrl, previewExpired, previewTitle]);
 
     const inputAnswer = resolveInputAnswer(part);
     const isQuestion = isQuestionInputPart(part);
@@ -465,45 +450,8 @@ export const ToolCallCard = memo(function ToolCallCard({
                         ) : null}
                     </span>
                 </button>
-                {previewUrl && previewExpired ? (
-                    <span className="shrink-0 text-xs text-danger">
-                        <Trans>This preview has expired</Trans>
-                    </span>
-                ) : previewUrl ? (
-                    <button
-                        type="button"
-                        disabled={isOpeningPreview}
-                        aria-busy={isOpeningPreview}
-                        className={classNames(
-                            'flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-lightBg px-2 text-xs font-bold text-main',
-                            isOpeningPreview ? 'cursor-wait opacity-70' : 'hover:bg-line',
-                        )}
-                        onClick={() => {
-                            if (isOpeningPreview) return;
-                            setIsOpeningPreview(true);
-                            void fetchSandboxPreviewLiveness(previewUrl)
-                                .then((status) => {
-                                    if (status === 'expired') {
-                                        setClickedExpired(true);
-                                        return;
-                                    }
-                                    requestHostOpenMediaViewer(previewUrl, previewTitle);
-                                })
-                                .catch(() => undefined)
-                                .finally(() => {
-                                    setIsOpeningPreview(false);
-                                });
-                        }}
-                    >
-                        {isOpeningPreview ? (
-                            <span className="inline-flex size-3 shrink-0 animate-spin">
-                                <LoadingIcon size={12} animate={false} />
-                            </span>
-                        ) : (
-                            <EyeIcon width={12} height={12} />
-                        )}
-                        {isOpeningPreview ? t`Opening...` : t`Open Preview`}
-                    </button>
+                {showPreviewButton && preview ? (
+                    <SandboxPreviewButton preview={preview} title={previewTitle} autoOpen={isStreaming} />
                 ) : null}
             </div>
 

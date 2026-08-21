@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Updated todos"
+msgstr "할 일을 업데이트함"
+
 msgid "Older"
 msgstr "이전"
 
@@ -49,8 +52,14 @@ msgstr "이름 바꾸기"
 msgid "Conversation compacted."
 msgstr "대화가 압축되었습니다."
 
+msgid "Ran {count} commands"
+msgstr "명령 {count}개를 실행함"
+
 msgid "native token"
 msgstr "네이티브 토큰"
+
+msgid "Used tools"
+msgstr "도구를 사용함"
 
 msgid "Commands"
 msgstr "명령어"
@@ -62,6 +71,9 @@ msgstr "질문으로 이동"
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "{0}이(가) {1}의 토큰을 무제한으로 사용하도록 승인"
+
+msgid "Exploring"
+msgstr "탐색 중"
 
 msgid "The connection closed before the agent finished."
 msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
@@ -90,11 +102,14 @@ msgstr "대화 기록 지우기"
 msgid "Reset failed."
 msgstr "재설정에 실패했습니다."
 
+msgid "On-chain"
+msgstr "온체인"
+
 #. placeholder {0}: shortAddress(spender)
 #. placeholder {1}: amount.toString()
 #. placeholder {2}: shortAddress(input.to ?? '')
 msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr ""
+msgstr "{0}이(가) {2} 토큰 {1}개를 사용하도록 승인"
 
 msgid "Open Preview"
 msgstr "미리보기 열기"
@@ -109,13 +124,19 @@ msgid "Archive"
 msgstr "보관"
 
 msgid "Suggested answers"
-msgstr ""
+msgstr "추천 답변"
 
 msgid "Conversation cleared."
 msgstr "대화가 지워졌습니다."
 
 msgid "Action"
 msgstr "작업"
+
+msgid "Editing 1 file"
+msgstr "파일 1개 편집 중"
+
+msgid "Explored"
+msgstr "탐색함"
 
 msgid "Link copied."
 msgstr "링크가 복사되었습니다."
@@ -125,6 +146,9 @@ msgstr "\"{primaryType}\"은 일반 메시지가 아니라 지출 승인입니�
 
 msgid "Delete"
 msgstr "삭제"
+
+msgid "Reading chain"
+msgstr "체인을 읽는 중"
 
 msgid "There is no data available for display."
 msgstr "표시할 데이터가 없습니다."
@@ -141,6 +165,9 @@ msgstr "오늘"
 msgid "Domain"
 msgstr "도메인"
 
+msgid "Opening preview"
+msgstr "미리보기 여는 중"
+
 msgid "Needs your approval"
 msgstr "승인이 필요합니다"
 
@@ -150,11 +177,17 @@ msgstr "생각"
 msgid "Conversation not found."
 msgstr "대화를 찾을 수 없습니다."
 
+msgid "Worked"
+msgstr "작업함"
+
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."
 
 msgid "This conversation is archived."
 msgstr "이 대화는 보관되었습니다."
+
+msgid "Ran command"
+msgstr "명령을 실행함"
 
 msgid "Copy"
 msgstr "복사"
@@ -162,8 +195,20 @@ msgstr "복사"
 msgid "New chat"
 msgstr "새 채팅"
 
+msgid "High effort"
+msgstr "깊이 생각함"
+
 msgid "Reload"
 msgstr "다시 생성"
+
+msgid "Still thinking…"
+msgstr "계속 생각 중…"
+
+msgid "Trading"
+msgstr "거래 중"
+
+msgid "Thought briefly"
+msgstr "짧게 생각함"
 
 msgid "Attach"
 msgstr "첨부"
@@ -180,6 +225,9 @@ msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스
 
 msgid "Select model"
 msgstr "모델 선택"
+
+msgid "Trade"
+msgstr "거래"
 
 msgid "Send"
 msgstr "보내기"
@@ -199,6 +247,9 @@ msgstr "논스"
 
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
+
+msgid "Social"
+msgstr "소셜"
 
 msgid "Balanced"
 msgstr "균형"
@@ -240,11 +291,14 @@ msgstr "고정 해제"
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
+msgid "Edit {files} files"
+msgstr "파일 {files}개 편집"
+
 msgid "Opening..."
 msgstr "여는 중..."
 
 msgid "↑↓ to choose · Enter to confirm"
-msgstr ""
+msgstr "↑↓로 선택 · Enter로 확인"
 
 msgid "Gas at most"
 msgstr "최대 가스"
@@ -259,8 +313,17 @@ msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
 msgid "Previous 30 Days"
 msgstr "지난 30일"
 
+msgid "Loading skill"
+msgstr "스킬 불러오는 중"
+
 msgid "Pin"
 msgstr "고정"
+
+msgid "Preview"
+msgstr "미리보기"
+
+msgid "Edit 1 file"
+msgstr "파일 1개 편집"
 
 msgid "unknown"
 msgstr "알 수 없음"
@@ -268,12 +331,18 @@ msgstr "알 수 없음"
 msgid "Web3, answered."
 msgstr "Web3, 답해드립니다."
 
+msgid "Wallet"
+msgstr "지갑"
+
 msgid "Share is coming soon."
 msgstr "공유 기능은 곧 제공됩니다."
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "이 콜데이터는 단순 전송이나 승인이 아니므로 트랜잭션에서 호출 내용을 확인할 수 없습니다. 출처를 아는 경우에만 보내세요 ({0}…)."
+
+msgid "Updating todos"
+msgstr "할 일 업데이트 중"
 
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "기존 컨트랙트를 호출하는 것이 아니라 새 컨트랙트를 배포합니다. 컨트랙트가 무엇을 하는지는 여기에 나와 있지 않습니다."
@@ -288,6 +357,9 @@ msgstr "고속"
 msgid "Call the contract at {0}"
 msgstr "{0}의 컨트랙트 호출"
 
+msgid "Loaded skill"
+msgstr "스킬을 불러옴"
+
 msgid "Start a new chat"
 msgstr "새 채팅 시작"
 
@@ -298,21 +370,39 @@ msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추
 msgid "Could not copy the link."
 msgstr "링크를 복사하지 못했습니다."
 
+msgid "Checking markets"
+msgstr "시장 확인 중"
+
+msgid "Market data"
+msgstr "시장 데이터"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑에서 이동할 수 있습니다. 사용되거나 철회될 때까지 유효합니다."
 
+msgid "Running command"
+msgstr "명령 실행 중"
+
 msgid "Continue"
 msgstr "계속"
 
+msgid "Checking social"
+msgstr "소셜 확인 중"
+
 msgid "Chain"
 msgstr "체인"
+
+msgid "Working…"
+msgstr "작업 중…"
+
+msgid "Editing {files} files"
+msgstr "파일 {files}개 편집 중"
 
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
 #. placeholder {2}: shortAddress(recipient)
 msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr ""
+msgstr "{1} 토큰 {0}개를 {2}에게 전송"
 
 #. placeholder {0}: shortAddress(input.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
@@ -325,8 +415,17 @@ msgstr "어제"
 msgid "Stop"
 msgstr "중지"
 
+msgid "Checking wallet"
+msgstr "지갑 확인 중"
+
 msgid "Close"
 msgstr "닫기"
+
+msgid "Running {count} commands"
+msgstr "명령 {count}개 실행 중"
+
+msgid "Using tools"
+msgstr "도구 사용 중"
 
 msgid "Share"
 msgstr "공유"

@@ -5,6 +5,7 @@ import {
     formatStreamErrorDetail,
     hasActiveProgress,
     resolveStreamFailure,
+    resolveThinkingActivity,
     shouldShowThinking,
 } from '#/lib/turnActivity.js';
 
@@ -65,12 +66,96 @@ describe('shouldShowThinking', () => {
                 'streaming',
                 assistant([tool('output-available'), { type: 'reasoning', state: 'streaming', text: '' }]),
             ),
-        ).toBe(true);
+        ).toBe(false);
+        expect(
+            shouldShowThinking(
+                'streaming',
+                assistant([tool('output-available'), { type: 'text', state: 'streaming', text: '' }]),
+            ),
+        ).toBe(false);
     });
 
     it('hides when the store is idle or in error', () => {
         expect(shouldShowThinking('ready', assistant([tool('output-available')], 'complete'))).toBe(false);
         expect(shouldShowThinking('error', assistant([tool('output-available')]))).toBe(false);
+    });
+
+    it('hides after the written reply is done, even while the store is still streaming', () => {
+        expect(
+            shouldShowThinking(
+                'streaming',
+                assistant([tool('output-available'), { type: 'text', state: 'done', text: 'Done.' }]),
+            ),
+        ).toBe(false);
+    });
+});
+
+describe('resolveThinkingActivity', () => {
+    it('labels the pre-stream wait as starting', () => {
+        expect(resolveThinkingActivity('submitted', undefined)).toEqual({ kind: 'starting' });
+    });
+
+    it('labels an empty assistant stream as thinking', () => {
+        expect(resolveThinkingActivity('streaming', assistant([{ type: 'step-start' }]))).toEqual({
+            kind: 'thinking',
+        });
+    });
+
+    it('hides while a tool is in flight or tokens are arriving', () => {
+        expect(resolveThinkingActivity('streaming', assistant([tool('input-available')]))).toBe(null);
+        expect(
+            resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: 'Hello' }])),
+        ).toBe(null);
+    });
+
+    it('labels settled tools as thinking while waiting for the next part', () => {
+        expect(resolveThinkingActivity('streaming', assistant([tool('output-available')]))).toEqual({
+            kind: 'thinking',
+        });
+        expect(
+            resolveThinkingActivity(
+                'streaming',
+                assistant([tool('output-available'), { ...tool('output-available'), toolCallId: 'call-2' }]),
+            ),
+        ).toEqual({ kind: 'thinking' });
+    });
+
+    it('hides as soon as a reasoning or text stream starts, even before the first token', () => {
+        expect(
+            resolveThinkingActivity(
+                'streaming',
+                assistant([tool('output-available'), { type: 'reasoning', state: 'streaming', text: '' }]),
+            ),
+        ).toBe(null);
+        expect(
+            resolveThinkingActivity(
+                'streaming',
+                assistant([tool('output-available'), { type: 'text', state: 'streaming', text: '' }]),
+            ),
+        ).toBe(null);
+    });
+
+    it('hides once the reply after the last tool has finished, even if the store is still streaming', () => {
+        expect(
+            resolveThinkingActivity(
+                'streaming',
+                assistant([
+                    tool('output-available'),
+                    { ...tool('output-available'), toolCallId: 'call-2' },
+                    { type: 'text', state: 'done', text: 'Here is what I found.' },
+                ]),
+            ),
+        ).toBe(null);
+        expect(
+            resolveThinkingActivity(
+                'streaming',
+                assistant([tool('output-available'), { type: 'reasoning', state: 'done', text: 'Looked it up.' }]),
+            ),
+        ).toBe(null);
+    });
+
+    it('hides when the assistant message itself has already completed', () => {
+        expect(resolveThinkingActivity('streaming', assistant([tool('output-available')], 'complete'))).toBe(null);
     });
 });
 

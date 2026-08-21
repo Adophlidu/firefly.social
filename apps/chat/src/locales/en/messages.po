@@ -13,6 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+msgid "Updated todos"
+msgstr "Updated todos"
+
 msgid "Older"
 msgstr "Older"
 
@@ -49,8 +52,14 @@ msgstr "Rename"
 msgid "Conversation compacted."
 msgstr "Conversation compacted."
 
+msgid "Ran {count} commands"
+msgstr "Ran {count} commands"
+
 msgid "native token"
 msgstr "native token"
+
+msgid "Used tools"
+msgstr "Used tools"
 
 msgid "Commands"
 msgstr "Commands"
@@ -62,6 +71,9 @@ msgstr "Jump to question"
 #. placeholder {1}: shortAddress(input.to ?? '')
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "Approve {0} to spend an UNLIMITED amount of the token at {1}"
+
+msgid "Exploring"
+msgstr "Exploring"
 
 msgid "The connection closed before the agent finished."
 msgstr "The connection closed before the agent finished."
@@ -90,6 +102,9 @@ msgstr "Clear conversation history"
 msgid "Reset failed."
 msgstr "Reset failed."
 
+msgid "On-chain"
+msgstr "On-chain"
+
 #. placeholder {0}: shortAddress(spender)
 #. placeholder {1}: amount.toString()
 #. placeholder {2}: shortAddress(input.to ?? '')
@@ -117,6 +132,12 @@ msgstr "Conversation cleared."
 msgid "Action"
 msgstr "Action"
 
+msgid "Editing 1 file"
+msgstr "Editing 1 file"
+
+msgid "Explored"
+msgstr "Explored"
+
 msgid "Link copied."
 msgstr "Link copied."
 
@@ -125,6 +146,9 @@ msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Sign
 
 msgid "Delete"
 msgstr "Delete"
+
+msgid "Reading chain"
+msgstr "Reading chain"
 
 msgid "There is no data available for display."
 msgstr "There is no data available for display."
@@ -141,6 +165,9 @@ msgstr "Today"
 msgid "Domain"
 msgstr "Domain"
 
+msgid "Opening preview"
+msgstr "Opening preview"
+
 msgid "Needs your approval"
 msgstr "Needs your approval"
 
@@ -150,11 +177,17 @@ msgstr "Thought"
 msgid "Conversation not found."
 msgstr "Conversation not found."
 
+msgid "Worked"
+msgstr "Worked"
+
 msgid "Failed to load history."
 msgstr "Failed to load history."
 
 msgid "This conversation is archived."
 msgstr "This conversation is archived."
+
+msgid "Ran command"
+msgstr "Ran command"
 
 msgid "Copy"
 msgstr "Copy"
@@ -162,8 +195,20 @@ msgstr "Copy"
 msgid "New chat"
 msgstr "New chat"
 
+msgid "High effort"
+msgstr "High effort"
+
 msgid "Reload"
 msgstr "Reload"
+
+msgid "Still thinking…"
+msgstr "Still thinking…"
+
+msgid "Trading"
+msgstr "Trading"
+
+msgid "Thought briefly"
+msgstr "Thought briefly"
 
 msgid "Attach"
 msgstr "Attach"
@@ -180,6 +225,9 @@ msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holdin
 
 msgid "Select model"
 msgstr "Select model"
+
+msgid "Trade"
+msgstr "Trade"
 
 msgid "Send"
 msgstr "Send"
@@ -199,6 +247,9 @@ msgstr "Nonce"
 
 msgid "Something went wrong."
 msgstr "Something went wrong."
+
+msgid "Social"
+msgstr "Social"
 
 msgid "Balanced"
 msgstr "Balanced"
@@ -240,6 +291,9 @@ msgstr "Unpin"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
+msgid "Edit {files} files"
+msgstr "Edit {files} files"
+
 msgid "Opening..."
 msgstr "Opening..."
 
@@ -259,8 +313,17 @@ msgstr "Send a zero-value transaction to {0}"
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
 
+msgid "Loading skill"
+msgstr "Loading skill"
+
 msgid "Pin"
 msgstr "Pin"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Edit 1 file"
+msgstr "Edit 1 file"
 
 msgid "unknown"
 msgstr "unknown"
@@ -268,12 +331,18 @@ msgstr "unknown"
 msgid "Web3, answered."
 msgstr "Web3, answered."
 
+msgid "Wallet"
+msgstr "Wallet"
+
 msgid "Share is coming soon."
 msgstr "Share is coming soon."
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+
+msgid "Updating todos"
+msgstr "Updating todos"
 
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
 msgstr "This deploys a contract rather than calling one. Nothing here says what the contract does."
@@ -288,6 +357,9 @@ msgstr "Flash"
 msgid "Call the contract at {0}"
 msgstr "Call the contract at {0}"
 
+msgid "Loaded skill"
+msgstr "Loaded skill"
+
 msgid "Start a new chat"
 msgstr "Start a new chat"
 
@@ -298,15 +370,33 @@ msgstr "This is an unlimited approval. {0} can move this token out of the wallet
 msgid "Could not copy the link."
 msgstr "Could not copy the link."
 
+msgid "Checking markets"
+msgstr "Checking markets"
+
+msgid "Market data"
+msgstr "Market data"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 
+msgid "Running command"
+msgstr "Running command"
+
 msgid "Continue"
 msgstr "Continue"
 
+msgid "Checking social"
+msgstr "Checking social"
+
 msgid "Chain"
 msgstr "Chain"
+
+msgid "Working…"
+msgstr "Working…"
+
+msgid "Editing {files} files"
+msgstr "Editing {files} files"
 
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
@@ -325,8 +415,17 @@ msgstr "Yesterday"
 msgid "Stop"
 msgstr "Stop"
 
+msgid "Checking wallet"
+msgstr "Checking wallet"
+
 msgid "Close"
 msgstr "Close"
+
+msgid "Running {count} commands"
+msgstr "Running {count} commands"
+
+msgid "Using tools"
+msgstr "Using tools"
 
 msgid "Share"
 msgstr "Share"

@@ -1,0 +1,201 @@
+import type { EveDynamicToolPart, EveMessage, MessageStreamEvent } from 'eve/client';
+import { describe, expect, it } from 'vitest';
+
+import { buildTurnTimeline, classifyToolActivity, formatDuration, resolveThinkEffort } from '#/lib/turnTimeline.js';
+
+function assistant(
+    parts: EveMessage['parts'],
+    status: NonNullable<EveMessage['metadata']>['status'] = 'streaming',
+): EveMessage {
+    return { id: 'a1', role: 'assistant', metadata: { status, turnId: 'turn-1' }, parts };
+}
+
+function tool(
+    toolName: string,
+    state: EveDynamicToolPart['state'],
+    extra: { toolCallId?: string; input?: Record<string, unknown> } = {},
+): EveDynamicToolPart {
+    const toolCallId = extra.toolCallId ?? `${toolName}-1`;
+    const input = extra.input ?? {};
+    if (state === 'input-streaming') {
+        return { type: 'dynamic-tool', toolCallId, toolName, state, input: undefined };
+    }
+    if (state === 'input-available') {
+        return { type: 'dynamic-tool', toolCallId, toolName, state, input };
+    }
+    if (state === 'output-available') {
+        return { type: 'dynamic-tool', toolCallId, toolName, state, input, output: { ok: true } };
+    }
+    throw new Error(`unused tool state ${state}`);
+}
+
+describe('classifyToolActivity', () => {
+    it('maps search/read tools to explore and writes to edit', () => {
+        expect(classifyToolActivity('grep')).toBe('explore');
+        expect(classifyToolActivity('read_file')).toBe('explore');
+        expect(classifyToolActivity('web_search')).toBe('explore');
+        expect(classifyToolActivity('write_file')).toBe('edit');
+        expect(classifyToolActivity('bash')).toBe('run');
+        expect(classifyToolActivity('todo')).toBe('todo');
+        expect(classifyToolActivity('sandbox_preview')).toBe('preview');
+        expect(classifyToolActivity('firefly_wallet_list')).toBe('wallet');
+    });
+});
+
+describe('formatDuration', () => {
+    it('formats seconds and minutes compactly', () => {
+        expect(formatDuration(0)).toBe('0s');
+        expect(formatDuration(1_200)).toBe('1s');
+        expect(formatDuration(12_000)).toBe('12s');
+        expect(formatDuration(60_000)).toBe('1m');
+        expect(formatDuration(65_000)).toBe('1m 5s');
+    });
+});
+
+describe('resolveThinkEffort', () => {
+    it('prefers duration when present', () => {
+        expect(resolveThinkEffort(1_000, 8_000)).toBe('brief');
+        expect(resolveThinkEffort(8_000, 10)).toBe('normal');
+        expect(resolveThinkEffort(20_000, 10)).toBe('high');
+    });
+});
+
+describe('buildTurnTimeline', () => {
+    it('keeps a lone thought row instead of wrapping Worked', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'Need to look this up.' },
+                    { type: 'text', state: 'done', text: 'Done.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['group', 'standalone']);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'think' } });
+    });
+
+    it('collapses consecutive explore tools, then wraps Worked once the reply starts', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'Search first.' },
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+                    tool('read_file', 'output-available', { toolCallId: 'r2', input: { path: 'b.ts' } }),
+                    tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                    tool('write_file', 'output-available', { toolCallId: 'w2', input: { path: 'c.ts' } }),
+                    { type: 'text', state: 'done', text: 'Patched both files.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes).toHaveLength(2);
+        expect(nodes[0]?.type).toBe('worked');
+        if (nodes[0]?.type !== 'worked') return;
+        expect(nodes[0].groups.map((group) => group.kind)).toEqual(['think', 'explore', 'edit']);
+        expect(nodes[0].groups[1]?.count).toBe(3);
+        expect(nodes[0].groups[2]?.fileCount).toBe(2);
+        expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'text' } });
+    });
+
+    it('does not wrap a single tool call as Worked', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'One lookup.' },
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    { type: 'text', state: 'done', text: 'Found it.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['group', 'group', 'standalone']);
+        expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'explore', count: 1 } });
+    });
+
+    it('does not wrap a single activity kind as Worked, even with several tools', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    tool('etherscan_request', 'output-available', { toolCallId: 'e1' }),
+                    tool('erc20_allowance', 'output-available', { toolCallId: 'e2' }),
+                    { type: 'text', state: 'done', text: 'Allowance looks fine.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['group', 'standalone']);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'chain', count: 2 } });
+    });
+
+    it('does not wrap Worked while tools are still in flight', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('read_file', 'input-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+            ]),
+        );
+        expect(nodes).toHaveLength(1);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', running: true, count: 2 } });
+    });
+
+    it('keeps HITL cards outside the Worked collapse', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    {
+                        type: 'dynamic-tool',
+                        toolCallId: 'q1',
+                        toolName: 'ask_question',
+                        state: 'approval-requested',
+                        input: { prompt: 'Which chain?' },
+                        approval: { id: 'a' },
+                    },
+                    { type: 'text', state: 'done', text: 'Waiting.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['group', 'standalone', 'standalone']);
+        expect(nodes[1]).toMatchObject({
+            type: 'standalone',
+            part: { type: 'dynamic-tool', toolName: 'ask_question' },
+        });
+    });
+
+    it('reads duration from stream event timestamps', () => {
+        const events: MessageStreamEvent[] = [
+            {
+                type: 'actions.requested',
+                data: {
+                    actions: [{ kind: 'tool-call', callId: 'g1', toolName: 'grep', input: {} }],
+                    sequence: 1,
+                    stepIndex: 0,
+                    turnId: 'turn-1',
+                },
+                meta: { at: '2026-01-01T00:00:00.000Z', id: 'e1' },
+            },
+            {
+                type: 'action.result',
+                data: {
+                    result: { kind: 'tool-result', callId: 'g1', toolName: 'grep', output: {} },
+                    sequence: 2,
+                    status: 'completed',
+                    stepIndex: 0,
+                    turnId: 'turn-1',
+                },
+                meta: { at: '2026-01-01T00:00:08.000Z', id: 'e2' },
+            },
+        ];
+        const nodes = buildTurnTimeline(
+            assistant(
+                [tool('grep', 'output-available', { toolCallId: 'g1' }), { type: 'text', state: 'done', text: 'ok' }],
+                'complete',
+            ),
+            { events },
+        );
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', durationMs: 8_000 } });
+    });
+});

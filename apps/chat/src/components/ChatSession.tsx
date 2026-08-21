@@ -45,7 +45,7 @@ import {
 } from '#/lib/iframeBridge.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
-import { applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
+import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -257,6 +257,10 @@ function ChatSessionView({
                 ? agent.data.messages
                 : applyNewStreamEvents(agent.data, initialData?.events ?? [], overlayEvents).messages,
         [agent.data, initialData?.events, overlayEvents],
+    );
+    const streamEvents = useMemo(
+        () => (overlayEvents.length === 0 ? agent.events : appendStreamEvents(agent.events, overlayEvents)),
+        [agent.events, overlayEvents],
     );
     const isBusy = isResuming || agent.status === 'submitted' || agent.status === 'streaming';
     const status = isResuming ? 'streaming' : agent.status;
@@ -631,6 +635,7 @@ function ChatSessionView({
                         <MessageList
                             ref={messageListRef}
                             messages={displayMessages}
+                            events={streamEvents}
                             status={status}
                             error={displayError}
                             onRespond={handleRespond}

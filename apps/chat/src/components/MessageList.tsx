@@ -5,8 +5,7 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Trans } from '@lingui/react/macro';
-import type { EveMessage } from 'eve/client';
+import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
 import {
     memo,
@@ -22,9 +21,10 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { MessageQuickNav } from '#/components/MessageQuickNav.js';
+import { ThinkingStatusLabel } from '#/components/ThinkingStatusLabel.js';
 import { TurnFailureNotice } from '#/components/TurnFailureNotice.js';
 import { UserMessage } from '#/components/UserMessage.js';
-import { hasVisibleContent, resolveStreamFailure, shouldShowThinking } from '#/lib/turnActivity.js';
+import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '#/lib/turnActivity.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,
@@ -42,6 +42,7 @@ export interface MessageListHandle {
 
 interface MessageListProps {
     messages: readonly EveMessage[];
+    events?: readonly MessageStreamEvent[];
     status: UseEveAgentStatus;
     /** Last agent/resume failure to pin under the thread. Ignored while a turn is in flight. */
     error?: Error;
@@ -55,6 +56,7 @@ interface MessageListProps {
 
 export const MessageList = memo(function MessageList({
     messages,
+    events,
     status,
     error,
     onRespond,
@@ -90,9 +92,9 @@ export const MessageList = memo(function MessageList({
     }, []);
 
     const lastMessage = messages.at(-1);
-    // Pre-token wait, and the gap after tools settle before the next part.
     const streamFailure = resolveStreamFailure(status, error, lastMessage);
-    const showThinking = !streamFailure && shouldShowThinking(status, lastMessage);
+    const thinkingActivity = streamFailure ? null : resolveThinkingActivity(status, lastMessage);
+    const showThinking = thinkingActivity !== null;
 
     const pinToBottom = useCallback(() => {
         if (!followingRef.current || userScrollingRef.current) return;
@@ -284,6 +286,7 @@ export const MessageList = memo(function MessageList({
                             <AssistantMessage
                                 key={message.id}
                                 message={message}
+                                events={events}
                                 // HITL parks by emitting `turn.completed` (message status
                                 // becomes `complete`) while the tool stays
                                 // `approval-requested`. Gating on status would hide the
@@ -295,8 +298,8 @@ export const MessageList = memo(function MessageList({
                             />
                         );
                     })}
-                    {showThinking ? (
-                        <ThinkingIndicator label={<Trans>Thinking…</Trans>} />
+                    {thinkingActivity ? (
+                        <ThinkingIndicator label={<ThinkingStatusLabel activity={thinkingActivity} />} />
                     ) : streamFailure ? (
                         <TurnFailureNotice failure={streamFailure} />
                     ) : null}

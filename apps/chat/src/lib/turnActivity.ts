@@ -21,26 +21,65 @@ export function hasVisibleContent(message: EveMessage | undefined): boolean {
 }
 
 /**
- * True when some part is itself animating or waiting — a streaming token,
- * an in-flight tool, or an auth prompt. Settled tool cards do not count: the
+ * True when some part is itself animating or waiting — a streaming reply
+ * (reasoning or text, even before the first token), an in-flight tool, a
+ * HITL prompt, or an auth challenge. Settled tool cards do not count: the
  * model may still be thinking about the next step with no new tokens yet.
  */
 export function hasActiveProgress(message: EveMessage): boolean {
     return message.parts.some((part) => {
-        if (part.type === 'text' || part.type === 'reasoning') {
-            return part.state === 'streaming' && part.text.length > 0;
-        }
+        if (part.type === 'text' || part.type === 'reasoning') return part.state === 'streaming';
         if (isRunningTool(part)) return true;
+        if (part.type === 'dynamic-tool' && part.state === 'approval-requested') return true;
         return part.type === 'authorization' && part.state === 'required';
     });
 }
 
+export type ThinkingActivity = { kind: 'starting' } | { kind: 'thinking' };
+
+function isTurnSettled(message: EveMessage): boolean {
+    const status = message.metadata?.status;
+    return status === 'complete' || status === 'failed';
+}
+
+/**
+ * True when the latest step already has a finished reasoning/text part after
+ * the last tool. The store can stay `streaming` for a beat after those parts
+ * flip to `done`; the reply is on screen, so the thinking row must not come
+ * back.
+ */
+function hasSettledReplyAfterLastTool(message: EveMessage): boolean {
+    let lastToolIndex = -1;
+    for (const [index, part] of message.parts.entries()) {
+        if (part.type === 'dynamic-tool' || part.type === 'authorization') lastToolIndex = index;
+    }
+
+    return message.parts.some((part, index) => {
+        if (index <= lastToolIndex) return false;
+        return (part.type === 'text' || part.type === 'reasoning') && part.state !== 'streaming';
+    });
+}
+
+/**
+ * What the thinking row should say. `null` means hide it — a tool is running
+ * or tokens are already on screen.
+ */
+export function resolveThinkingActivity(
+    status: AgentTurnStatus,
+    lastMessage: EveMessage | undefined,
+): ThinkingActivity | null {
+    if (status === 'submitted') return { kind: 'starting' };
+    if (status !== 'streaming') return null;
+    if (lastMessage?.role !== 'assistant') return { kind: 'thinking' };
+    if (isTurnSettled(lastMessage)) return null;
+    if (!hasVisibleContent(lastMessage)) return { kind: 'thinking' };
+    if (hasActiveProgress(lastMessage)) return null;
+    if (hasSettledReplyAfterLastTool(lastMessage)) return null;
+    return { kind: 'thinking' };
+}
+
 export function shouldShowThinking(status: AgentTurnStatus, lastMessage: EveMessage | undefined): boolean {
-    if (status === 'submitted') return true;
-    if (status !== 'streaming') return false;
-    if (lastMessage?.role !== 'assistant') return true;
-    if (!hasVisibleContent(lastMessage)) return true;
-    return !hasActiveProgress(lastMessage);
+    return resolveThinkingActivity(status, lastMessage) !== null;
 }
 
 /** HTTP status, server body, and error name — enough to debug a failed turn. */

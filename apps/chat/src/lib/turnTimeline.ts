@@ -1,0 +1,333 @@
+import type { EveDynamicToolPart, EveMessage, EveMessagePart, MessageStreamEvent } from 'eve/client';
+
+import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
+import { classifyTool } from '#/lib/toolRowModel.js';
+
+export type ActivityKind =
+    | 'think'
+    | 'explore'
+    | 'edit'
+    | 'run'
+    | 'preview'
+    | 'market'
+    | 'chain'
+    | 'trade'
+    | 'social'
+    | 'wallet'
+    | 'skill'
+    | 'todo'
+    | 'other';
+
+export type ThinkEffort = 'brief' | 'normal' | 'high';
+
+export interface TimelinePart {
+    readonly index: number;
+    readonly part: EveMessagePart;
+}
+
+export interface ActivityGroup {
+    readonly kind: ActivityKind;
+    readonly parts: readonly TimelinePart[];
+    readonly running: boolean;
+    readonly settled: boolean;
+    readonly count: number;
+    readonly fileCount: number;
+    readonly thinkEffort: ThinkEffort | null;
+    readonly durationMs: number | undefined;
+    readonly startMs: number | undefined;
+}
+
+export type TimelineNode =
+    | {
+          readonly type: 'worked';
+          readonly groups: readonly ActivityGroup[];
+          readonly running: boolean;
+          readonly durationMs: number | undefined;
+          readonly startMs: number | undefined;
+      }
+    | { readonly type: 'group'; readonly group: ActivityGroup }
+    | { readonly type: 'standalone'; readonly index: number; readonly part: EveMessagePart };
+
+const EXPLORE_TOOLS = new Set(['grep', 'glob', 'web_search', 'web_fetch', 'read_file', 'image_context']);
+
+const BRIEF_MS = 3_000;
+const HIGH_MS = 15_000;
+const BRIEF_CHARS = 240;
+const HIGH_CHARS = 2_000;
+
+export function formatDuration(ms: number): string {
+    const total = Math.max(0, Math.round(ms / 1000));
+    const minutes = Math.floor(total / 60);
+    const seconds = total % 60;
+    if (minutes === 0) return `${seconds}s`;
+    if (seconds === 0) return `${minutes}m`;
+    return `${minutes}m ${seconds}s`;
+}
+
+export function classifyActivity(part: EveMessagePart): ActivityKind | 'standalone' | null {
+    if (part.type === 'step-start') return null;
+    if (part.type === 'text') return part.text.length > 0 ? 'standalone' : null;
+    if (part.type === 'authorization') return 'standalone';
+    if (part.type === 'reasoning') return part.text.length > 0 ? 'think' : null;
+    if (part.type !== 'dynamic-tool') return null;
+    if (isInteractiveTool(part)) return 'standalone';
+    return classifyToolActivity(part.toolName);
+}
+
+export function classifyToolActivity(toolName: string): ActivityKind {
+    if (toolName === 'write_file') return 'edit';
+    if (toolName === 'bash') return 'run';
+    if (toolName === 'todo') return 'todo';
+    if (toolName === 'load_skill') return 'skill';
+    if (toolName === 'sandbox_preview') return 'preview';
+    if (EXPLORE_TOOLS.has(toolName)) return 'explore';
+    const variant = classifyTool(toolName);
+    if (variant === 'search' || variant === 'read') return 'explore';
+    if (variant === 'others') return 'other';
+    return variant;
+}
+
+export function buildTurnTimeline(
+    message: EveMessage,
+    options: { events?: readonly MessageStreamEvent[]; nowMs?: number } = {},
+): TimelineNode[] {
+    const times = indexActivityTimes(options.events);
+    const nowMs = options.nowMs;
+    const turnId = message.metadata?.turnId;
+    const groups: ActivityGroup[] = [];
+    const nodes: TimelineNode[] = [];
+    let buffer: TimelinePart[] = [];
+    let bufferKind: ActivityKind | null = null;
+
+    const flushGroups = (wrap: boolean) => {
+        if (bufferKind && buffer.length > 0) {
+            groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId));
+            buffer = [];
+            bufferKind = null;
+        }
+        if (groups.length === 0) return;
+        if (wrap && shouldWrapAsWorked(groups) && groups.every((group) => group.settled)) {
+            nodes.push(toWorkedNode(groups.slice()));
+        } else {
+            for (const group of groups) nodes.push({ type: 'group', group });
+        }
+        groups.length = 0;
+    };
+
+    for (const [index, part] of message.parts.entries()) {
+        const classified = classifyActivity(part);
+        if (classified === null) continue;
+        if (classified === 'standalone') {
+            const wrap = part.type === 'text' || isTurnSettled(message);
+            flushGroups(wrap);
+            nodes.push({ type: 'standalone', index, part });
+            continue;
+        }
+        if (bufferKind && classified !== bufferKind) {
+            groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId));
+            buffer = [];
+        }
+        bufferKind = classified;
+        buffer.push({ index, part });
+    }
+
+    flushGroups(isTurnSettled(message));
+    return nodes;
+}
+
+function isInteractiveTool(part: EveDynamicToolPart): boolean {
+    if (isQuestionInputPart(part)) return true;
+    if (part.state === 'approval-requested' || part.state === 'approval-responded') return true;
+    return Boolean(part.toolMetadata?.eve?.inputRequest);
+}
+
+function isTurnSettled(message: EveMessage): boolean {
+    const status = message.metadata?.status;
+    return status === 'complete' || status === 'failed';
+}
+
+function shouldWrapAsWorked(groups: readonly ActivityGroup[]): boolean {
+    if (groups.length < 2) return false;
+    let toolCount = 0;
+    for (const group of groups) {
+        for (const { part } of group.parts) {
+            if (part.type === 'dynamic-tool') toolCount += 1;
+        }
+    }
+
+    return toolCount > 1;
+}
+
+function isPartRunning(part: EveMessagePart): boolean {
+    if (part.type === 'text' || part.type === 'reasoning') return part.state === 'streaming';
+    if (part.type === 'dynamic-tool') {
+        return part.state === 'input-streaming' || part.state === 'input-available';
+    }
+    return part.type === 'authorization' && part.state === 'required';
+}
+
+function toolTargetPath(input: unknown): string | undefined {
+    if (!input || typeof input !== 'object') return undefined;
+    const record = input as Record<string, unknown>;
+    for (const key of ['path', 'file_path', 'filePath', 'target_file']) {
+        const value = record[key];
+        if (typeof value === 'string' && value.trim()) return value;
+    }
+
+    return undefined;
+}
+
+function uniqueFileCount(parts: readonly TimelinePart[]): number {
+    const paths = new Set<string>();
+    for (const { part } of parts) {
+        if (part.type !== 'dynamic-tool') continue;
+        const path = toolTargetPath(part.input);
+        if (path) paths.add(path);
+    }
+
+    return paths.size;
+}
+
+function reasoningLength(parts: readonly TimelinePart[]): number {
+    let length = 0;
+    for (const { part } of parts) {
+        if (part.type === 'reasoning') length += part.text.length;
+    }
+
+    return length;
+}
+
+export function resolveThinkEffort(durationMs: number | undefined, textLength: number): ThinkEffort {
+    if (durationMs !== undefined) {
+        if (durationMs < BRIEF_MS) return 'brief';
+        if (durationMs >= HIGH_MS) return 'high';
+        return 'normal';
+    }
+    if (textLength < BRIEF_CHARS) return 'brief';
+    if (textLength >= HIGH_CHARS) return 'high';
+    return 'normal';
+}
+
+interface Span {
+    startMs: number;
+    endMs?: number;
+}
+
+interface ActivityTimes {
+    tools: Map<string, Span>;
+    reasoning: Map<string, Span>;
+}
+
+function parseTime(at: string | undefined): number | undefined {
+    if (!at) return undefined;
+    const value = Date.parse(at);
+    return Number.isFinite(value) ? value : undefined;
+}
+
+function rememberStart(map: Map<string, Span>, key: string, at: string | undefined) {
+    const startMs = parseTime(at);
+    if (startMs === undefined || map.has(key)) return;
+    map.set(key, { startMs });
+}
+
+function rememberEnd(map: Map<string, Span>, key: string, at: string | undefined) {
+    const endMs = parseTime(at);
+    if (endMs === undefined) return;
+    const current = map.get(key);
+    if (current) {
+        current.endMs = endMs;
+        return;
+    }
+    map.set(key, { startMs: endMs, endMs });
+}
+
+function indexActivityTimes(events: readonly MessageStreamEvent[] | undefined): ActivityTimes {
+    const times: ActivityTimes = { tools: new Map(), reasoning: new Map() };
+    if (!events) return times;
+
+    for (const event of events) {
+        if (event.type === 'actions.requested') {
+            for (const action of event.data.actions) {
+                rememberStart(times.tools, action.callId, event.meta.at);
+            }
+        } else if (event.type === 'action.result') {
+            rememberEnd(times.tools, event.data.result.callId, event.meta.at);
+        } else if (event.type === 'reasoning.appended') {
+            rememberStart(times.reasoning, `${event.data.turnId}:${event.data.stepIndex}`, event.meta.at);
+        } else if (event.type === 'reasoning.completed') {
+            rememberEnd(times.reasoning, `${event.data.turnId}:${event.data.stepIndex}`, event.meta.at);
+        }
+    }
+
+    return times;
+}
+
+function partSpan(part: EveMessagePart, turnId: string | undefined, times: ActivityTimes): Span | undefined {
+    if (part.type === 'dynamic-tool') return times.tools.get(part.toolCallId);
+    if (part.type !== 'reasoning' || turnId === undefined || part.stepIndex === undefined) return undefined;
+    return times.reasoning.get(`${turnId}:${part.stepIndex}`);
+}
+
+function groupSpan(
+    parts: readonly TimelinePart[],
+    turnId: string | undefined,
+    times: ActivityTimes,
+    running: boolean,
+    nowMs: number | undefined,
+): { startMs: number | undefined; durationMs: number | undefined } {
+    let startMs: number | undefined;
+    let endMs: number | undefined;
+    for (const { part } of parts) {
+        const span = partSpan(part, turnId, times);
+        if (!span) continue;
+        startMs = startMs === undefined ? span.startMs : Math.min(startMs, span.startMs);
+        const partEnd = span.endMs;
+        if (partEnd !== undefined) endMs = endMs === undefined ? partEnd : Math.max(endMs, partEnd);
+    }
+
+    if (startMs === undefined) return { startMs: undefined, durationMs: undefined };
+    const resolvedEnd = running ? nowMs : endMs;
+    if (resolvedEnd === undefined) return { startMs, durationMs: undefined };
+    return { startMs, durationMs: Math.max(0, resolvedEnd - startMs) };
+}
+
+function toActivityGroup(
+    kind: ActivityKind,
+    parts: readonly TimelinePart[],
+    times: ActivityTimes,
+    nowMs: number | undefined,
+    turnId: string | undefined,
+): ActivityGroup {
+    const running = parts.some(({ part }) => isPartRunning(part));
+    const { startMs, durationMs } = groupSpan(parts, turnId, times, running, nowMs);
+    const fileCount = uniqueFileCount(parts);
+    return {
+        kind,
+        parts,
+        running,
+        settled: !running,
+        count: parts.length,
+        fileCount,
+        thinkEffort: kind === 'think' ? resolveThinkEffort(durationMs, reasoningLength(parts)) : null,
+        durationMs,
+        startMs,
+    };
+}
+
+function toWorkedNode(groups: readonly ActivityGroup[]): Extract<TimelineNode, { type: 'worked' }> {
+    const running = groups.some((group) => group.running);
+    let startMs: number | undefined;
+    let endMs: number | undefined;
+    for (const group of groups) {
+        if (group.startMs !== undefined) {
+            startMs = startMs === undefined ? group.startMs : Math.min(startMs, group.startMs);
+        }
+        if (group.startMs !== undefined && group.durationMs !== undefined) {
+            const groupEnd = group.startMs + group.durationMs;
+            endMs = endMs === undefined ? groupEnd : Math.max(endMs, groupEnd);
+        }
+    }
+
+    const durationMs = startMs !== undefined && endMs !== undefined ? Math.max(0, endMs - startMs) : undefined;
+    return { type: 'worked', groups, running, durationMs, startMs };
+}
