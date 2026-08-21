@@ -55,9 +55,11 @@ interface ChatEmbedProps {
  *   remount `useEveAgent` already requires per conversation (see apps/chat's
  *   ChatPage.tsx). It's rendered as a sibling of the iframe, not inside it,
  *   so its `fixed inset-0` covers the real browser viewport instead of being
- *   clipped to the iframe's own box. After the drawer finishes leaving, the
- *   host pings the iframe to focus the composer (Headless UI's dialog trap
- *   would otherwise swallow the child's own mount-time focus).
+ *   clipped to the iframe's own box. The host focuses the iframe (and pings
+ *   `focus-composer`) on load so a page open / refresh lands in the
+ *   composer; after the drawer finishes leaving, it pings again (Headless
+ *   UI's dialog trap would otherwise swallow the child's own mount-time
+ *   focus).
  *
  * The iframe itself is background-transparent so the site-wide AmbientBackground
  * (painted on LayoutBody, behind this column) shows through.
@@ -158,6 +160,23 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                     title="Firefly Chat"
                     src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}
                     className="chat-embed-frame size-full border-0 bg-transparent"
+                    onLoad={() => {
+                        // History-drawer close pings after its leave transition
+                        // — Headless UI's trap still holds focus until then.
+                        if (pendingComposerFocus.current) return;
+                        // Move keyboard focus into the iframe so the child's
+                        // mount-time composer focus actually takes — browsers
+                        // otherwise keep focus on the host document after a
+                        // refresh. Also ping `focus-composer` in case React
+                        // mounted before this load event.
+                        const frame = iframeRef.current;
+                        if (!frame) return;
+                        frame.focus();
+                        frame.contentWindow?.postMessage(
+                            { source: 'firefly-web', type: 'focus-composer' },
+                            window.location.origin,
+                        );
+                    }}
                 />
             </div>
 
@@ -176,6 +195,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                     );
                 }}
                 onSelect={(id) => {
+                    pendingComposerFocus.current = true;
                     lastSyncedSessionId.current = id;
                     router.push(`/chat/${id}`);
                 }}

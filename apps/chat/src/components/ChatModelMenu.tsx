@@ -4,7 +4,7 @@ import { CheckIcon } from '@heroicons/react/24/outline';
 import { memo, type Ref } from 'react';
 
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
-import { CHAT_MODEL_OPTIONS, type ChatModelId } from '#/lib/models.js';
+import { type ChatModelId, getChatModelOptions } from '#/lib/models.js';
 
 interface ChatModelMenuProps {
     selectedModelId: ChatModelId;
@@ -13,13 +13,14 @@ interface ChatModelMenuProps {
 }
 
 export const ChatModelMenu = memo(function ChatModelMenu({ selectedModelId, onSelect, ref }: ChatModelMenuProps) {
+    const options = getChatModelOptions();
     return (
         <div
             ref={ref}
             className="absolute bottom-full right-0 z-10 mb-2 w-56 overflow-hidden rounded-2xl border border-line bg-primaryBottom shadow-popover"
         >
             <div className="flex flex-col gap-0.5 p-2">
-                {CHAT_MODEL_OPTIONS.map((option) => (
+                {options.map((option) => (
                     <button
                         key={option.id}
                         type="button"

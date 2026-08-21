@@ -47,7 +47,7 @@ msgid "Content is not suitable for all audiences"
 msgstr "모든 연령에 적합하지 않은 콘텐츠입니다"
 
 msgid "Older"
-msgstr ""
+msgstr "이전"
 
 msgid "Ask a question"
 msgstr "질문하기"
@@ -184,7 +184,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/>님이 회원님의 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 인용했습니다"
 
 msgid "Thu"
-msgstr ""
+msgstr "목"
 
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Firefly에서 {handleOrEnsOrAddress}을(를) 팔로우했습니다"
@@ -277,7 +277,7 @@ msgid "Funding"
 msgstr "펀딩비"
 
 msgid "Wed"
-msgstr ""
+msgstr "수"
 
 msgid "This space does not exist."
 msgstr "이 스페이스는 존재하지 않습니다."
@@ -393,7 +393,7 @@ msgid "{0} and {1}"
 msgstr "{0} 및 {1}"
 
 msgid "Previous 7 Days"
-msgstr ""
+msgstr "지난 7일"
 
 msgid "Malicious mining activities found."
 msgstr "악성 채굴 행위가 발견되었습니다."
@@ -523,7 +523,7 @@ msgid "User Name can only contain lowercase letters, numbers, and -, and should 
 msgstr "사용자 이름은 소문자, 숫자, 하이픈(-)만 포함할 수 있으며 하이픈(-)으로 시작할 수 없습니다"
 
 msgid "Rename"
-msgstr ""
+msgstr "이름 바꾸기"
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 {postUrl}에서 #FireflyLuckyDrop 🧧💰✨을 받았습니다!"
@@ -591,7 +591,7 @@ msgid "Post engagements"
 msgstr "게시물 참여"
 
 msgid "Stream unavailable."
-msgstr ""
+msgstr "스트림을 재생할 수 없습니다."
 
 msgid "No financial crime found."
 msgstr "금융 범죄가 발견되지 않았습니다."
@@ -1170,7 +1170,7 @@ msgid "No predictions found"
 msgstr "예측 결과 없음"
 
 msgid "Unrecoverable player error."
-msgstr ""
+msgstr "복구할 수 없는 플레이어 오류입니다."
 
 msgid "Both Teams Slay Dragon"
 msgstr "양 팀 드래곤 처치"
@@ -1340,7 +1340,7 @@ msgid "This token is not a gas abuser."
 msgstr "이 토큰은 가스를 남용하지 않습니다."
 
 msgid "Chat"
-msgstr ""
+msgstr "채팅"
 
 msgid "Host"
 msgstr "호스트"
@@ -1366,7 +1366,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0}에 업로드하지 못했습니다. 동영상 크기가 {1}을(를) 초과합니다"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "새 탭에서 열기"
 
 msgid "Post is decrypting..."
 msgstr "게시물 복호화 중..."
@@ -1489,7 +1489,7 @@ msgid "Buy {secondOutcome}"
 msgstr "{secondOutcome} 매수"
 
 msgid "Archive"
-msgstr ""
+msgstr "보관"
 
 msgid "Mark"
 msgstr "마크"
@@ -1913,7 +1913,7 @@ msgid "Closed"
 msgstr "종료됨"
 
 msgid "Sun"
-msgstr ""
+msgstr "일"
 
 msgid "Non-sanctioned address found."
 msgstr "제재 대상이 아닌 주소가 발견되었습니다."
@@ -2429,7 +2429,7 @@ msgid "Sign in within Firefly App"
 msgstr "Firefly 앱에서 로그인"
 
 msgid "Mon"
-msgstr ""
+msgstr "월"
 
 msgid "LIVE"
 msgstr "LIVE"
@@ -3436,7 +3436,7 @@ msgid "Series Lines"
 msgstr "시리즈 라인"
 
 msgid "Avatar is required."
-msgstr ""
+msgstr "아바타가 필요합니다."
 
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
@@ -3974,7 +3974,7 @@ msgid "The account you are trying to log in with is already linked to a differen
 msgstr "로그인하려는 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
 
 msgid "Unpin"
-msgstr ""
+msgstr "고정 해제"
 
 msgid "Something went wrong"
 msgstr "문제가 발생했습니다"
@@ -4228,7 +4228,7 @@ msgid "Rewards have been sent to your Prediction Account."
 msgstr "보상이 예측 계정으로 전송되었습니다."
 
 msgid "Media error. Attempting recovery..."
-msgstr ""
+msgstr "미디어 오류. 복구를 시도하는 중..."
 
 msgid "Not Found"
 msgstr "찾을 수 없음"
@@ -4316,7 +4316,7 @@ msgid "Failed to send tip."
 msgstr "팁 전송에 실패했습니다."
 
 msgid "Sat"
-msgstr ""
+msgstr "토"
 
 msgid "No conversations found"
 msgstr "대화를 찾을 수 없습니다"
@@ -4456,7 +4456,7 @@ msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
-msgstr ""
+msgstr "{formattedVol} 거래량"
 
 msgid "Custom amount is required for this token"
 msgstr "이 토큰에는 사용자 지정 금액이 필요합니다"
@@ -4465,7 +4465,7 @@ msgid "Market added to your favorites"
 msgstr "마켓이 북마크에 추가되었습니다"
 
 msgid "Previous 30 Days"
-msgstr ""
+msgstr "지난 30일"
 
 msgid "No tax changes found for personal addresses."
 msgstr "개인 주소에 대한 세금 변경이 발견되지 않았습니다."
@@ -4619,7 +4619,7 @@ msgid "EVM wallets"
 msgstr "EVM 지갑"
 
 msgid "Pin"
-msgstr ""
+msgstr "고정"
 
 msgid "Maximum leverage"
 msgstr "최대 레버리지"
@@ -5475,7 +5475,7 @@ msgid "Only mentioned profiles can comment on this post."
 msgstr "멘션된 프로필만 이 게시물에 댓글을 달 수 있습니다."
 
 msgid "Tue"
-msgstr ""
+msgstr "화"
 
 msgid "Oracle Price"
 msgstr "오라클 가격"
@@ -5728,7 +5728,7 @@ msgid "Resetting your 6-digit password will clear all previously encrypted login
 msgstr "6자리 비밀번호를 재설정하면 이전에 암호화된 모든 로그인 세션이 삭제됩니다."
 
 msgid "Failed to load video source. Format may be unsupported."
-msgstr ""
+msgstr "동영상 소스를 불러오지 못했습니다. 지원되지 않는 형식일 수 있습니다."
 
 msgid "Map Winner"
 msgstr "맵 승자"
@@ -5917,7 +5917,7 @@ msgid "No price data."
 msgstr "가격 데이터가 없습니다."
 
 msgid "Fri"
-msgstr ""
+msgstr "금"
 
 msgid "No malicious mining activities involved."
 msgstr "악의적인 채굴 활동이 관련되지 않았습니다."
@@ -6011,7 +6011,7 @@ msgid "This Lens account has expired, please log in again."
 msgstr "이 Lens 계정이 만료되었습니다. 다시 로그인해 주세요."
 
 msgid "Event could not be found."
-msgstr ""
+msgstr "이벤트를 찾을 수 없습니다."
 
 msgid "Non-honeypot related address."
 msgstr "허니팟 관련이 아닌 주소."

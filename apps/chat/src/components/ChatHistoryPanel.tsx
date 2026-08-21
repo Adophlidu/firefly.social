@@ -6,21 +6,13 @@ import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { Dialog, Transition } from '@headlessui/react';
 import { PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { Fragment, memo, useEffect, useState } from 'react';
 
 import { ChatHistorySessionRow } from '#/components/ChatHistorySessionRow.js';
 import { type ChatSessionRow, deleteSession, listSessions, updateSession } from '#/lib/api.js';
 import { type ChatHistoryTimeGroup, groupChatSessions } from '#/lib/sortChatSessions.js';
-
-const CHAT_HISTORY_GROUP_LABELS: Record<ChatHistoryTimeGroup, string> = {
-    pinned: 'Pinned',
-    today: 'Today',
-    yesterday: 'Yesterday',
-    previous7Days: 'Previous 7 Days',
-    previous30Days: 'Previous 30 Days',
-    older: 'Older',
-};
 
 // Survives ChatSession remounts (keyed by session id) so reopening History
 // doesn't flash a spinner.
@@ -43,10 +35,19 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     onNewChat,
     onArchive,
 }: ChatHistoryPanelProps) {
+    const { t } = useLingui();
     const { setRef } = useDisableScrollPassive();
     const router = useRouter();
     const [sessions, setSessions] = useState<ChatSessionRow[] | null>(cachedSessions);
     const [error, setError] = useState<string | null>(null);
+    const groupLabels: Record<ChatHistoryTimeGroup, string> = {
+        pinned: t`Pinned`,
+        today: t`Today`,
+        yesterday: t`Yesterday`,
+        previous7Days: t`Previous 7 Days`,
+        previous30Days: t`Previous 30 Days`,
+        older: t`Older`,
+    };
 
     useEffect(() => {
         if (!open) return;
@@ -60,7 +61,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
             })
             .catch((err: unknown) => {
                 if (!cancelled && cachedSessions === null) {
-                    setError(err instanceof Error ? err.message : 'Failed to load history.');
+                    setError(err instanceof Error ? err.message : t`Failed to load history.`);
                 }
             });
         return () => {
@@ -155,12 +156,14 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                     >
                         <Dialog.Panel className="flex h-full w-[420px] flex-col border-l border-line bg-primaryBottom md:min-w-[420px]">
                             <div className="flex items-center gap-4 border-b border-line p-4 md:px-6">
-                                <Tooltip content="Close" placement="bottom">
-                                    <button type="button" onClick={onClose} aria-label="Close">
+                                <Tooltip content={t`Close`} placement="bottom">
+                                    <button type="button" onClick={onClose} aria-label={t`Close`}>
                                         <XMarkIcon width={20} height={20} className="text-main" />
                                     </button>
                                 </Tooltip>
-                                <Dialog.Title className="text-lg font-bold text-main">History</Dialog.Title>
+                                <Dialog.Title className="text-lg font-bold text-main">
+                                    <Trans>History</Trans>
+                                </Dialog.Title>
                                 <button
                                     type="button"
                                     className="ml-auto flex items-center gap-1 rounded-full bg-lightBg px-3 py-1.5 text-sm font-bold text-main"
@@ -170,7 +173,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                                     }}
                                 >
                                     <PlusIcon width={16} height={16} />
-                                    New chat
+                                    <Trans>New chat</Trans>
                                 </button>
                             </div>
 
@@ -183,14 +186,14 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                                     </div>
                                 ) : sessions.length === 0 ? (
                                     <div className="flex flex-1 items-center justify-center">
-                                        <NoResultsFallback message="There is no data available for display." />
+                                        <NoResultsFallback message={t`There is no data available for display.`} />
                                     </div>
                                 ) : (
                                     <ul className="flex flex-col p-2">
                                         {groupChatSessions(sessions).map((group) => (
                                             <li key={group.key} className="flex flex-col gap-0.5 pt-3 first:pt-0">
                                                 <div className="px-3 pb-1 text-xs font-medium tracking-wide text-second">
-                                                    {CHAT_HISTORY_GROUP_LABELS[group.key]}
+                                                    {groupLabels[group.key]}
                                                 </div>
                                                 <ul className="flex flex-col gap-0.5">
                                                     {group.sessions.map((session) => (

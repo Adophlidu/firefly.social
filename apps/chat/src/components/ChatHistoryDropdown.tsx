@@ -1,6 +1,7 @@
 'use client';
 
 import { ArchiveBoxIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { Trans } from '@lingui/react/macro';
 import { memo, type Ref } from 'react';
 
 interface ChatHistoryDropdownProps {
@@ -28,7 +29,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 onClick={onRename}
             >
                 <PencilIcon width={15} height={15} />
-                Rename
+                <Trans>Rename</Trans>
             </button>
             <button
                 type="button"
@@ -36,7 +37,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 onClick={onArchive}
             >
                 <ArchiveBoxIcon width={15} height={15} />
-                Archive
+                <Trans>Archive</Trans>
             </button>
             <button
                 type="button"
@@ -44,7 +45,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
                 onClick={onDelete}
             >
                 <TrashIcon width={15} height={15} />
-                Delete
+                <Trans>Delete</Trans>
             </button>
         </div>
     );

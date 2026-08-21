@@ -2,6 +2,7 @@
 
 import { MessageActions } from '@dimensiondev/ui/MessageActions';
 import { ReasoningRow } from '@dimensiondev/ui/ReasoningRow';
+import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveMessage } from 'eve/client';
 import { memo } from 'react';
 
@@ -32,6 +33,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onShare,
     onReload,
 }: AssistantMessageProps) {
+    const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
     const copyText = message.parts
         .filter((part) => part.type === 'text')
@@ -55,8 +57,8 @@ export const AssistantMessage = memo(function AssistantMessage({
                                     key={index}
                                     text={part.text}
                                     running={part.state === 'streaming'}
-                                    runningLabel="Thinking…"
-                                    idleLabel="Thought"
+                                    runningLabel={t`Thinking…`}
+                                    idleLabel={t`Thought`}
                                 />
                             );
                         case 'dynamic-tool':
@@ -84,7 +86,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                                             rel="noreferrer"
                                             className="ml-[21px] inline-block w-fit rounded-full bg-main px-4 py-1.5 text-sm font-bold text-primaryBottom"
                                         >
-                                            Continue
+                                            <Trans>Continue</Trans>
                                         </a>
                                     ) : null}
                                 </div>
@@ -97,10 +99,10 @@ export const AssistantMessage = memo(function AssistantMessage({
             {!isStreaming ? (
                 <MessageActions
                     text={copyText}
-                    copyLabel="Copy"
-                    copiedLabel="Copied"
-                    shareLabel="Share"
-                    reloadLabel={onReload ? 'Reload' : undefined}
+                    copyLabel={t`Copy`}
+                    copiedLabel={t`Copied`}
+                    shareLabel={t`Share`}
+                    reloadLabel={onReload ? t`Reload` : undefined}
                     onShare={onShare}
                     onReload={onReload}
                     className="-ml-1.5 mt-4"

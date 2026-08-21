@@ -51,7 +51,7 @@ msgid "Available: {availableText} {0}"
 msgstr "Disponible: {availableText} {0}"
 
 msgid "Simply fund your Firefly perps wallet to begin."
-msgstr ""
+msgstr "Simplemente fondea tu billetera de perps de Firefly para comenzar."
 
 msgid "Show assets < 1 USD"
 msgstr "Mostrar activos menores a 1 USD"
@@ -1235,7 +1235,7 @@ msgid "Reduce Only"
 msgstr "Solo reducir"
 
 msgid "Minimum $2 required"
-msgstr ""
+msgstr "Se requiere un mínimo de $2"
 
 msgid "Close Long"
 msgstr "Cerrar Long"
@@ -1575,7 +1575,7 @@ msgid "Hide assets < 1 USD"
 msgstr "Ocultar activos menores a 1 USD"
 
 msgid "Perpetuals on Hyperliquid"
-msgstr ""
+msgstr "Perpetuos en Hyperliquid"
 
 msgid "You lost"
 msgstr "Perdió"

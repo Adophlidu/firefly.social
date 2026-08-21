@@ -51,7 +51,7 @@ msgid "Available: {availableText} {0}"
 msgstr "利用可能：{availableText} {0}"
 
 msgid "Simply fund your Firefly perps wallet to begin."
-msgstr ""
+msgstr "Fireflyのパープスウォレットに入金するだけで始められます。"
 
 msgid "Show assets < 1 USD"
 msgstr "1ドル未満の資産を表示"
@@ -1235,7 +1235,7 @@ msgid "Reduce Only"
 msgstr "ポジション縮小のみ"
 
 msgid "Minimum $2 required"
-msgstr ""
+msgstr "最低 $2 が必要です"
 
 msgid "Close Long"
 msgstr "ロングを決済"
@@ -1575,7 +1575,7 @@ msgid "Hide assets < 1 USD"
 msgstr "1ドル未満の資産を非表示"
 
 msgid "Perpetuals on Hyperliquid"
-msgstr ""
+msgstr "Hyperliquidの無期限契約"
 
 msgid "You lost"
 msgstr "損失"

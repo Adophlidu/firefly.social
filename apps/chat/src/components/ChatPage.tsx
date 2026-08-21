@@ -1,6 +1,8 @@
 'use client';
 
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { t } from '@lingui/core/macro';
+import { Trans } from '@lingui/react/macro';
 import NextLink from 'next/link.js';
 import { useEffect, useState } from 'react';
 
@@ -52,7 +54,7 @@ export function ChatPage({ sessionId }: ChatPageProps) {
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
-                setError(err instanceof Error ? err.message : 'Conversation not found.');
+                setError(err instanceof Error ? err.message : t`Conversation not found.`);
             });
         return () => {
             cancelled = true;
@@ -65,7 +67,7 @@ export function ChatPage({ sessionId }: ChatPageProps) {
                 <div className="flex size-full flex-col items-center justify-center gap-3">
                     <p className="text-sm text-second">{error}</p>
                     <Link href="/" className="text-sm font-bold text-link">
-                        Start a new chat
+                        <Trans>Start a new chat</Trans>
                     </Link>
                 </div>
             ) : loaded ? (

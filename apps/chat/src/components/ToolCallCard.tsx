@@ -1,6 +1,8 @@
 'use client';
 
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { Trans, useLingui } from '@lingui/react/macro';
 import {
     ArrowsRightLeftIcon,
     ArrowTrendingUpIcon,
@@ -209,9 +211,11 @@ export const ToolCallCard = memo(function ToolCallCard({
     isStreaming,
     onRespond,
 }: ToolCallCardProps) {
+    const { t } = useLingui();
     const [expanded, setExpanded] = useState(false);
     const [freeformText, setFreeformText] = useState('');
     const [clickedExpired, setClickedExpired] = useState(false);
+    const [isOpeningPreview, setIsOpeningPreview] = useState(false);
 
     // Hooks run unconditionally, ahead of the isInputCard early return below
     // (Rules of Hooks) — a HITL card can settle into a plain output card
@@ -253,7 +257,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                         aria-hidden
                     />
                     <span className="text-xs text-second">{model.title}</span>
-                    {pending ? <span className="text-xs text-second">· Needs your approval</span> : null}
+                    {pending ? <span className="text-xs text-second">· {t`Needs your approval`}</span> : null}
                 </div>
                 {questionPrompt ? (
                     <p className="ml-[21px] whitespace-pre-wrap text-sm leading-5 text-main">{questionPrompt}</p>
@@ -293,13 +297,13 @@ export const ToolCallCard = memo(function ToolCallCard({
                                     className="flex-1 rounded-full border border-line bg-transparent px-3 py-1.5 text-sm text-main outline-none focus:border-line focus:outline-none focus:ring-0"
                                     value={freeformText}
                                     onChange={(event) => setFreeformText(event.target.value)}
-                                    placeholder="Reply"
+                                    placeholder={t`Reply`}
                                 />
                                 <button
                                     type="submit"
                                     className="rounded-full bg-lightBg px-3 py-1.5 text-sm font-bold text-main"
                                 >
-                                    Send
+                                    <Trans>Send</Trans>
                                 </button>
                             </form>
                         ) : null}
@@ -319,9 +323,9 @@ export const ToolCallCard = memo(function ToolCallCard({
     const isError = part.state === 'output-error' || part.state === 'output-denied';
     const errorText =
         part.state === 'output-error'
-            ? part.errorText.trim() || 'Failed'
+            ? part.errorText.trim() || t`Failed`
             : part.state === 'output-denied'
-              ? part.approval.reason?.trim() || 'Denied'
+              ? part.approval.reason?.trim() || t`Denied`
               : undefined;
     const model = toolRowModel(
         part.toolName,
@@ -391,23 +395,43 @@ export const ToolCallCard = memo(function ToolCallCard({
                     </span>
                 </button>
                 {previewUrl && previewExpired ? (
-                    <span className="shrink-0 text-xs text-danger">This preview has expired</span>
+                    <span className="shrink-0 text-xs text-danger">
+                        <Trans>This preview has expired</Trans>
+                    </span>
                 ) : previewUrl ? (
                     <button
                         type="button"
-                        className="flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-lightBg px-2 text-xs font-bold text-main hover:bg-line"
+                        disabled={isOpeningPreview}
+                        aria-busy={isOpeningPreview}
+                        className={classNames(
+                            'flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-lightBg px-2 text-xs font-bold text-main',
+                            isOpeningPreview ? 'cursor-wait opacity-70' : 'hover:bg-line',
+                        )}
                         onClick={() => {
-                            void fetchSandboxPreviewLiveness(previewUrl).then((status) => {
-                                if (status === 'expired') {
-                                    setClickedExpired(true);
-                                    return;
-                                }
-                                requestHostOpenMediaViewer(previewUrl, previewTitle);
-                            });
+                            if (isOpeningPreview) return;
+                            setIsOpeningPreview(true);
+                            void fetchSandboxPreviewLiveness(previewUrl)
+                                .then((status) => {
+                                    if (status === 'expired') {
+                                        setClickedExpired(true);
+                                        return;
+                                    }
+                                    requestHostOpenMediaViewer(previewUrl, previewTitle);
+                                })
+                                .catch(() => undefined)
+                                .finally(() => {
+                                    setIsOpeningPreview(false);
+                                });
                         }}
                     >
-                        <EyeIcon width={12} height={12} />
-                        Open Preview
+                        {isOpeningPreview ? (
+                            <span className="inline-flex size-3 shrink-0 animate-spin">
+                                <LoadingIcon size={12} animate={false} />
+                            </span>
+                        ) : (
+                            <EyeIcon width={12} height={12} />
+                        )}
+                        {isOpeningPreview ? t`Opening...` : t`Open Preview`}
                     </button>
                 ) : null}
             </div>

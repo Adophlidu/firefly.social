@@ -1,0 +1,209 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-08-21 14:35+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: es\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+msgid "Older"
+msgstr "Anteriores"
+
+msgid "Compact failed."
+msgstr "Error al compactar."
+
+msgid "New conversation"
+msgstr "Nueva conversación"
+
+msgid "Thinking…"
+msgstr "Pensando…"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "Previous 7 Days"
+msgstr "Últimos 7 días"
+
+msgid "Dismiss"
+msgstr "Descartar"
+
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgid "Conversation compacted."
+msgstr "Conversación compactada."
+
+msgid "Commands"
+msgstr "Comandos"
+
+msgid "Jump to question"
+msgstr "Ir a la pregunta"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Clear conversation history"
+msgstr "Borrar el historial de la conversación"
+
+msgid "Reset failed."
+msgstr "Error al reiniciar."
+
+msgid "Open Preview"
+msgstr "Abrir vista previa"
+
+msgid "Ask anything"
+msgstr "Pregunta lo que quieras"
+
+msgid "Speed and quality"
+msgstr "Velocidad y calidad"
+
+msgid "Archive"
+msgstr "Archivar"
+
+msgid "Conversation cleared."
+msgstr "Conversación borrada."
+
+msgid "Link copied."
+msgstr "Enlace copiado."
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "There is no data available for display."
+msgstr "No hay datos disponibles para mostrar."
+
+msgid "Compact older conversation history"
+msgstr "Compactar el historial de conversación anterior"
+
+msgid "Sign in to continue."
+msgstr "Inicia sesión para continuar."
+
+msgid "Today"
+msgstr "Hoy"
+
+msgid "Needs your approval"
+msgstr "Requiere tu aprobación"
+
+msgid "Thought"
+msgstr "Pensamiento"
+
+msgid "Conversation not found."
+msgstr "Conversación no encontrada."
+
+msgid "Failed to load history."
+msgstr "No se pudo cargar el historial."
+
+msgid "This conversation is archived."
+msgstr "Esta conversación está archivada."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "New chat"
+msgstr "Nuevo chat"
+
+msgid "Reload"
+msgstr "Regenerar"
+
+msgid "Attach"
+msgstr "Adjuntar"
+
+msgid "Reply"
+msgstr "Responder"
+
+msgid "Cancel failed."
+msgstr "Error al cancelar."
+
+msgid "Select model"
+msgstr "Seleccionar modelo"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Most capable"
+msgstr "El más capaz"
+
+msgid "Denied"
+msgstr "Denegado"
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Clear failed."
+msgstr "Error al borrar."
+
+msgid "Pinned"
+msgstr "Fijados"
+
+msgid "Fastest responses"
+msgstr "Respuestas más rápidas"
+
+msgid "Session options"
+msgstr "Opciones de la conversación"
+
+msgid "This preview has expired"
+msgstr "Esta vista previa ha caducado"
+
+msgid "Unpin"
+msgstr "Desfijar"
+
+msgid "Scroll to bottom"
+msgstr "Desplazarse al final"
+
+msgid "Opening..."
+msgstr "Abriendo..."
+
+msgid "Previous 30 Days"
+msgstr "Últimos 30 días"
+
+msgid "Pin"
+msgstr "Fijar"
+
+msgid "Web3, answered."
+msgstr "Web3, resuelto."
+
+msgid "Share is coming soon."
+msgstr "Compartir estará disponible próximamente."
+
+msgid "Flash"
+msgstr "Rápido"
+
+msgid "Start a new chat"
+msgstr "Iniciar un chat nuevo"
+
+msgid "Could not copy the link."
+msgstr "No se pudo copiar el enlace."
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Yesterday"
+msgstr "Ayer"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Smart"
+msgstr "Inteligente"
+
+msgid "Retire this conversation and start fresh"
+msgstr "Retirar esta conversación y empezar de nuevo"
+
+msgid "Reload is coming soon."
+msgstr "Regenerar estará disponible próximamente."

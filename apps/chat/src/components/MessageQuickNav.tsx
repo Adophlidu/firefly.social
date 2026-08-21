@@ -1,6 +1,7 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
+import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { getQuickNavTickCount, resolveQuickNavTickIndex, type UserTurn } from '#/lib/userTurns.js';
@@ -12,6 +13,7 @@ interface MessageQuickNavProps {
 }
 
 export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeIndex, onJump }: MessageQuickNavProps) {
+    const { t } = useLingui();
     const [expanded, setExpanded] = useState(false);
     const activeButtonRef = useRef<HTMLButtonElement>(null);
     const tickCount = getQuickNavTickCount(turns.length);
@@ -25,7 +27,7 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
     return (
         <nav
             tabIndex={0}
-            aria-label="Jump to question"
+            aria-label={t`Jump to question`}
             aria-expanded={expanded}
             className={classNames(
                 'absolute right-1 top-1/2 z-10 hidden max-h-[calc(100%-2rem)] -translate-y-1/2 flex-col outline-none md:right-2 md:flex',

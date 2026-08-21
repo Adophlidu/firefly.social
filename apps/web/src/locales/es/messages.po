@@ -48,7 +48,7 @@ msgid "Content is not suitable for all audiences"
 msgstr "Contenido no apto para todo el público"
 
 msgid "Older"
-msgstr ""
+msgstr "Anteriores"
 
 msgid "Ask a question"
 msgstr "Hacer una pregunta"
@@ -186,7 +186,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
 msgid "Thu"
-msgstr ""
+msgstr "Jue"
 
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Seguiste a {handleOrEnsOrAddress} en Firefly"
@@ -279,7 +279,7 @@ msgid "Funding"
 msgstr "Financiación"
 
 msgid "Wed"
-msgstr ""
+msgstr "Mié"
 
 msgid "This space does not exist."
 msgstr "Este espacio no existe."
@@ -395,7 +395,7 @@ msgid "{0} and {1}"
 msgstr "{0} y {1}"
 
 msgid "Previous 7 Days"
-msgstr ""
+msgstr "Últimos 7 días"
 
 msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
@@ -526,7 +526,7 @@ msgid "User Name can only contain lowercase letters, numbers, and -, and should 
 msgstr "Nombre de usuario solo puede contener letras minúsculas, números y -, y no debe empezar con -"
 
 msgid "Rename"
-msgstr ""
+msgstr "Cambiar nombre"
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 ¡Acabo de reclamar un #FireflyLuckyDrop 🧧💰✨ en {postUrl}!"
@@ -595,7 +595,7 @@ msgid "Post engagements"
 msgstr "Interacciones de publicaciones"
 
 msgid "Stream unavailable."
-msgstr ""
+msgstr "Transmisión no disponible."
 
 msgid "No financial crime found."
 msgstr "No se detectó delito financiero."
@@ -1176,7 +1176,7 @@ msgid "No predictions found"
 msgstr "No se encontraron predicciones"
 
 msgid "Unrecoverable player error."
-msgstr ""
+msgstr "Error irrecuperable del reproductor."
 
 msgid "Both Teams Slay Dragon"
 msgstr "Ambos Equipos Matan al Dragón"
@@ -1346,7 +1346,7 @@ msgid "This token is not a gas abuser."
 msgstr "Este token no abusa del gas."
 
 msgid "Chat"
-msgstr ""
+msgstr "Chat"
 
 msgid "Host"
 msgstr "Anfitrión"
@@ -1372,7 +1372,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "No se pudo subir a {0}. El tamaño del vídeo supera {1}"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "Abrir en una pestaña nueva"
 
 msgid "Post is decrypting..."
 msgstr "Descifrando la publicación..."
@@ -1496,7 +1496,7 @@ msgid "Buy {secondOutcome}"
 msgstr "Comprar {secondOutcome}"
 
 msgid "Archive"
-msgstr ""
+msgstr "Archivar"
 
 msgid "Mark"
 msgstr "Marca"
@@ -1922,7 +1922,7 @@ msgid "Closed"
 msgstr "Cerrado"
 
 msgid "Sun"
-msgstr ""
+msgstr "Dom"
 
 msgid "Non-sanctioned address found."
 msgstr "Dirección no sancionada encontrada."
@@ -2440,7 +2440,7 @@ msgid "Sign in within Firefly App"
 msgstr "Iniciar sesión en Firefly App"
 
 msgid "Mon"
-msgstr ""
+msgstr "Lun"
 
 msgid "LIVE"
 msgstr "EN VIVO"
@@ -3454,7 +3454,7 @@ msgid "Series Lines"
 msgstr "Líneas de la serie"
 
 msgid "Avatar is required."
-msgstr ""
+msgstr "Se requiere un avatar."
 
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
@@ -3993,7 +3993,7 @@ msgid "The account you are trying to log in with is already linked to a differen
 msgstr "La cuenta con la que intentas iniciar sesión ya está vinculada a otra cuenta de Firefly."
 
 msgid "Unpin"
-msgstr ""
+msgstr "Desanclar"
 
 msgid "Something went wrong"
 msgstr "Algo salió mal"
@@ -4249,7 +4249,7 @@ msgid "Rewards have been sent to your Prediction Account."
 msgstr "Las recompensas se han enviado a tu cuenta de Predicción."
 
 msgid "Media error. Attempting recovery..."
-msgstr ""
+msgstr "Error de contenido multimedia. Intentando recuperar..."
 
 msgid "Not Found"
 msgstr "No Encontrado"
@@ -4337,7 +4337,7 @@ msgid "Failed to send tip."
 msgstr "No se pudo enviar la propina."
 
 msgid "Sat"
-msgstr ""
+msgstr "Sáb"
 
 msgid "No conversations found"
 msgstr "No se encontraron conversaciones"
@@ -4479,7 +4479,7 @@ msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
-msgstr ""
+msgstr "{formattedVol} vol."
 
 msgid "Custom amount is required for this token"
 msgstr "Se requiere una cantidad personalizada para este token"
@@ -4488,7 +4488,7 @@ msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"
 
 msgid "Previous 30 Days"
-msgstr ""
+msgstr "Últimos 30 días"
 
 msgid "No tax changes found for personal addresses."
 msgstr "No se encontraron cambios de impuestos para direcciones personales."
@@ -4642,7 +4642,7 @@ msgid "EVM wallets"
 msgstr "Carteras EVM"
 
 msgid "Pin"
-msgstr ""
+msgstr "Anclar"
 
 msgid "Maximum leverage"
 msgstr "Apalancamiento máximo"
@@ -5501,7 +5501,7 @@ msgid "Only mentioned profiles can comment on this post."
 msgstr "Solo los perfiles mencionados pueden comentar esta publicación."
 
 msgid "Tue"
-msgstr ""
+msgstr "Mar"
 
 msgid "Oracle Price"
 msgstr "Precio del oráculo"
@@ -5756,7 +5756,7 @@ msgid "Resetting your 6-digit password will clear all previously encrypted login
 msgstr "Restablecer su contraseña de 6 dígitos borrará todas las sesiones de inicio de sesión previamente cifradas."
 
 msgid "Failed to load video source. Format may be unsupported."
-msgstr ""
+msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
 
 msgid "Map Winner"
 msgstr "Ganador del mapa"
@@ -5945,7 +5945,7 @@ msgid "No price data."
 msgstr "No hay datos de precios."
 
 msgid "Fri"
-msgstr ""
+msgstr "Vie"
 
 msgid "No malicious mining activities involved."
 msgstr "No hay actividades de minería maliciosas involucradas."
@@ -6039,7 +6039,7 @@ msgid "This Lens account has expired, please log in again."
 msgstr "Esta cuenta de Lens ha caducado, por favor vuelva a iniciar sesión."
 
 msgid "Event could not be found."
-msgstr ""
+msgstr "No se pudo encontrar el evento."
 
 msgid "Non-honeypot related address."
 msgstr "Dirección no relacionada con honeypot."

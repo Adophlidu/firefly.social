@@ -47,7 +47,7 @@ msgid "Content is not suitable for all audiences"
 msgstr "このコンテンツは全ての方に適切ではありません"
 
 msgid "Older"
-msgstr ""
+msgstr "それ以前"
 
 msgid "Ask a question"
 msgstr "質問する"
@@ -184,7 +184,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
 
 msgid "Thu"
-msgstr ""
+msgstr "木"
 
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "Firefly で {handleOrEnsOrAddress} をフォローしました"
@@ -277,7 +277,7 @@ msgid "Funding"
 msgstr "ファンディング"
 
 msgid "Wed"
-msgstr ""
+msgstr "水"
 
 msgid "This space does not exist."
 msgstr "このスペースは存在しません。"
@@ -393,7 +393,7 @@ msgid "{0} and {1}"
 msgstr "{0} と {1}"
 
 msgid "Previous 7 Days"
-msgstr ""
+msgstr "過去7日間"
 
 msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
@@ -523,7 +523,7 @@ msgid "User Name can only contain lowercase letters, numbers, and -, and should 
 msgstr "ユーザー名は小文字、数字、ハイフン（-）のみ使用できます。ハイフンで始めることはできません"
 
 msgid "Rename"
-msgstr ""
+msgstr "名前を変更"
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 {postUrl} で #FireflyLuckyDrop 🧧💰✨ を受け取りました！"
@@ -591,7 +591,7 @@ msgid "Post engagements"
 msgstr "投稿のエンゲージメント"
 
 msgid "Stream unavailable."
-msgstr ""
+msgstr "ストリームを再生できません。"
 
 msgid "No financial crime found."
 msgstr "金融犯罪は検出されませんでした。"
@@ -1170,7 +1170,7 @@ msgid "No predictions found"
 msgstr "予測が見つかりません"
 
 msgid "Unrecoverable player error."
-msgstr ""
+msgstr "回復できないプレーヤーエラーです。"
 
 msgid "Both Teams Slay Dragon"
 msgstr "両チームがドラゴンを討伐"
@@ -1340,7 +1340,7 @@ msgid "This token is not a gas abuser."
 msgstr "このトークンにはガス悪用の問題はありません。"
 
 msgid "Chat"
-msgstr ""
+msgstr "チャット"
 
 msgid "Host"
 msgstr "ホスト"
@@ -1366,7 +1366,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0} へのアップロードに失敗しました。動画のサイズが {1} を超えています"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "新しいタブで開く"
 
 msgid "Post is decrypting..."
 msgstr "投稿を復号化しています..."
@@ -1489,7 +1489,7 @@ msgid "Buy {secondOutcome}"
 msgstr "{secondOutcome} を購入"
 
 msgid "Archive"
-msgstr ""
+msgstr "アーカイブ"
 
 msgid "Mark"
 msgstr "マーク"
@@ -1913,7 +1913,7 @@ msgid "Closed"
 msgstr "終了"
 
 msgid "Sun"
-msgstr ""
+msgstr "日"
 
 msgid "Non-sanctioned address found."
 msgstr "制裁対象外のアドレスが検出されました。"
@@ -2429,7 +2429,7 @@ msgid "Sign in within Firefly App"
 msgstr "Firefly アプリ内でログイン"
 
 msgid "Mon"
-msgstr ""
+msgstr "月"
 
 msgid "LIVE"
 msgstr "LIVE"
@@ -3436,7 +3436,7 @@ msgid "Series Lines"
 msgstr "シリーズライン"
 
 msgid "Avatar is required."
-msgstr ""
+msgstr "アバターが必要です。"
 
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
@@ -3974,7 +3974,7 @@ msgid "The account you are trying to log in with is already linked to a differen
 msgstr "ログインしようとしているアカウントは既に別の Firefly アカウントにリンクされています。"
 
 msgid "Unpin"
-msgstr ""
+msgstr "ピン留め解除"
 
 msgid "Something went wrong"
 msgstr "問題が発生しました"
@@ -4228,7 +4228,7 @@ msgid "Rewards have been sent to your Prediction Account."
 msgstr "報酬が予測アカウントに送信されました。"
 
 msgid "Media error. Attempting recovery..."
-msgstr ""
+msgstr "メディアエラー。復旧を試みています..."
 
 msgid "Not Found"
 msgstr "見つかりません"
@@ -4316,7 +4316,7 @@ msgid "Failed to send tip."
 msgstr "チップの送信に失敗しました。"
 
 msgid "Sat"
-msgstr ""
+msgstr "土"
 
 msgid "No conversations found"
 msgstr "会話が見つかりません"
@@ -4456,7 +4456,7 @@ msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
-msgstr ""
+msgstr "{formattedVol} 取引量"
 
 msgid "Custom amount is required for this token"
 msgstr "このトークンにはカスタム金額が必要です"
@@ -4465,7 +4465,7 @@ msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"
 
 msgid "Previous 30 Days"
-msgstr ""
+msgstr "過去30日間"
 
 msgid "No tax changes found for personal addresses."
 msgstr "個人アドレスの税変更は見つかりませんでした。"
@@ -4619,7 +4619,7 @@ msgid "EVM wallets"
 msgstr "EVM ウォレット"
 
 msgid "Pin"
-msgstr ""
+msgstr "ピン留め"
 
 msgid "Maximum leverage"
 msgstr "最大レバレッジ"
@@ -5475,7 +5475,7 @@ msgid "Only mentioned profiles can comment on this post."
 msgstr "メンションされたプロフィールのみがこの投稿にコメントできます。"
 
 msgid "Tue"
-msgstr ""
+msgstr "火"
 
 msgid "Oracle Price"
 msgstr "オラクル価格"
@@ -5728,7 +5728,7 @@ msgid "Resetting your 6-digit password will clear all previously encrypted login
 msgstr "6桁のパスワードをリセットすると、以前に暗号化されたすべてのログインセッションがクリアされます。"
 
 msgid "Failed to load video source. Format may be unsupported."
-msgstr ""
+msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
 
 msgid "Map Winner"
 msgstr "マップの勝者"
@@ -5917,7 +5917,7 @@ msgid "No price data."
 msgstr "価格データがありません。"
 
 msgid "Fri"
-msgstr ""
+msgstr "金"
 
 msgid "No malicious mining activities involved."
 msgstr "悪意のあるマイニング活動は関与していません。"
@@ -6011,7 +6011,7 @@ msgid "This Lens account has expired, please log in again."
 msgstr "この Lens アカウントは期限切れです。再度ログインしてください。"
 
 msgid "Event could not be found."
-msgstr ""
+msgstr "イベントが見つかりませんでした。"
 
 msgid "Non-honeypot related address."
 msgstr "ハニーポット関連ではないアドレス。"

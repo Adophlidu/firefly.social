@@ -1,7 +1,13 @@
 import '#/app/globals.css';
 
+import { SiteCookies } from '@dimensiondev/enums';
+import { LangSetter } from '@dimensiondev/ui/LangSetter';
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers.js';
 import type { ReactNode } from 'react';
+
+import { LinguiClientProvider } from '#/components/LinguiClientProvider.js';
+import { setupAndActiveI18n } from '#/i18n/server.js';
 
 export const metadata: Metadata = {
     title: 'Firefly Chat',
@@ -22,14 +28,29 @@ const THEME_INIT_SCRIPT = `(function(){
     if (window.self !== window.top) document.documentElement.classList.add('embedded');
 })();`;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+    // Same-origin cookie as apps/web's language switcher writes (SiteCookies.Locale) —
+    // directly readable here through the /chat-iframe reverse proxy, same precedent as
+    // the theme script below reading `firefly_root_class`. Falls back to 'en' when the
+    // cookie is absent (standalone load, or cross-origin local dev where the cookie
+    // can't reach this app — matches every other same-origin-only bridge feature).
+    const localeCookie = (await cookies()).get(SiteCookies.Locale)?.value ?? 'en';
+    setupAndActiveI18n(localeCookie);
+
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang={localeCookie} suppressHydrationWarning>
             <head>
                 {/* eslint-disable-next-line react/no-danger -- must run synchronously before first paint */}
                 <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
             </head>
-            <body>{children}</body>
+            <body>
+                <LinguiClientProvider locale={localeCookie}>
+                    {/* Client cookie can differ from the SSR-resolved locale above only in the
+                        cross-origin-dev edge case; LangSetter keeps <html lang> in sync either way. */}
+                    <LangSetter locale={localeCookie} />
+                    {children}
+                </LinguiClientProvider>
+            </body>
         </html>
     );
 }

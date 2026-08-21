@@ -5,6 +5,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
 import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
+import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatHistoryDropdown } from '#/components/ChatHistoryDropdown.js';
@@ -38,13 +39,14 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
     onArchive,
     onDelete,
 }: ChatHistorySessionRowProps) {
+    const { t } = useLingui();
     const [menuOpen, setMenuOpen] = useState(false);
     const [editing, setEditing] = useState(false);
     const [draftTitle, setDraftTitle] = useState('');
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
-    const displayTitle = session.title ?? 'New conversation';
+    const displayTitle = session.title ?? t`New conversation`;
 
     useOnClickOutside([menuButtonRef, menuRef], () => setMenuOpen(false));
 
@@ -136,10 +138,10 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                                 !isActive && !menuOpen,
                         })}
                     >
-                        <Tooltip content={session.isPinned ? 'Unpin' : 'Pin'} placement="top">
+                        <Tooltip content={session.isPinned ? t`Unpin` : t`Pin`} placement="top">
                             <button
                                 type="button"
-                                aria-label={session.isPinned ? 'Unpin' : 'Pin'}
+                                aria-label={session.isPinned ? t`Unpin` : t`Pin`}
                                 className="shrink-0 rounded-full p-1 hover:bg-line"
                                 onClick={(event) => {
                                     event.stopPropagation();
@@ -153,7 +155,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                         <button
                             ref={menuButtonRef}
                             type="button"
-                            aria-label="Session options"
+                            aria-label={t`Session options`}
                             aria-expanded={menuOpen}
                             className={classNames('shrink-0 rounded-full p-1 hover:bg-line', {
                                 'bg-line': menuOpen,

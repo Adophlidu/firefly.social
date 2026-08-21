@@ -2,6 +2,7 @@
 
 import { CodeBlock } from '@dimensiondev/ui/CodeBlock';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { useLingui } from '@lingui/react/macro';
 import {
     Children,
     type ComponentPropsWithoutRef,
@@ -106,6 +107,7 @@ function Code({ className, children, node: _node, ...props }: MarkdownElement<'c
 }
 
 function Pre({ children, node: _node, streaming, ...props }: MarkdownElement<'pre'> & { streaming: boolean }) {
+    const { t } = useLingui();
     const text = nodeText(children);
     const display = text.endsWith('\n') ? text.slice(0, -1) : text;
     if (display === '') {
@@ -123,7 +125,7 @@ function Pre({ children, node: _node, streaming, ...props }: MarkdownElement<'pr
     const lang = streaming ? undefined : /language-([\w-]+)/.exec(className)?.[1];
     return (
         <Fence>
-            <CodeBlock code={display} lang={lang} copyLabel="Copy" copiedLabel="Copied">
+            <CodeBlock code={display} lang={lang} copyLabel={t`Copy`} copiedLabel={t`Copied`}>
                 {children}
             </CodeBlock>
         </Fence>

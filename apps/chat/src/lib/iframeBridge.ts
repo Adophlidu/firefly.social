@@ -70,10 +70,11 @@ export function requestHostNewChat() {
 }
 
 /**
- * Host → iframe: focus the composer. Sent after the host history drawer
- * finishes closing on "New chat", so focus can land on the textarea once
- * Headless UI's dialog trap has released. Same-origin only; a cross-origin
- * local-dev iframe never delivers this, matching the other bridge signals.
+ * Host → iframe: focus the composer. Sent on iframe load (page open /
+ * refresh) and after the host history drawer finishes closing, so focus
+ * can land on the textarea once Headless UI's dialog trap has released.
+ * Same-origin only; a cross-origin local-dev iframe never delivers this,
+ * matching the other bridge signals.
  */
 export function isHostFocusComposerMessage(data: unknown): data is { source: 'firefly-web'; type: 'focus-composer' } {
     return (

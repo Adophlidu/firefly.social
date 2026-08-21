@@ -1,6 +1,28 @@
+import { createRequire } from 'module';
 import type { NextConfig } from 'next';
 
 import { svgrOptions } from './.next-config/svgrOptions';
+
+const require = createRequire(import.meta.url);
+
+// pnpm forks @lingui/react / @lingui/core into peer-distinct physical copies —
+// apps/chat resolves one, packages/ui another. A <Trans> authored in packages/ui
+// (MessageActions, ReasoningRow, …) then reads a different LinguiContext than this
+// app's own I18nProvider provides, throwing "Trans component was rendered without
+// I18nProvider". Pin the bare specifiers to the ESM (.mjs) entry on this app's copy
+// so provider and consumers share one module instance. Turbopack's resolveAlias only
+// accepts specifiers or project-relative paths, so we emit
+// "./node_modules/<pkg>/<esm target>". Mirrors apps/web/next.config.ts exactly.
+function resolveLinguiEsmRelative(pkg: string): string {
+    const dot = require(`${pkg}/package.json`).exports?.['.'];
+    const target = ((dot?.import && (dot.import.default ?? dot.import)) ??
+        dot?.default ??
+        './dist/index.mjs') as string;
+    return `./node_modules/${pkg}/${target.replace(/^\.\//, '')}`;
+}
+
+const linguiCoreEntry = resolveLinguiEsmRelative('@lingui/core');
+const linguiReactEntry = resolveLinguiEsmRelative('@lingui/react');
 
 // The raw, embeddable target — same convention as apps/wallet's /wallet-iframe.
 // apps/web's own /chat page wraps this in an <iframe src="/chat-iframe">, keeping
@@ -25,10 +47,15 @@ const config: NextConfig = {
         // same reason; its own type-checking API path (typescript/lib/typescript.js)
         // resolves through the alias fine either way.
         useTypeScriptCli: false,
+        swcPlugins: [['@lingui/swc-plugin', {}]],
     },
     // @dimensiondev/ui (LoadingIcon, NoResultsFallback, …) imports SVGs from
     // @dimensiondev/assets. Same Turbopack SVGR rule as apps/web / apps/ui.
     turbopack: {
+        resolveAlias: {
+            '@lingui/core': linguiCoreEntry,
+            '@lingui/react': linguiReactEntry,
+        },
         rules: {
             '*.svg': {
                 loaders: [

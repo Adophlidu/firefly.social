@@ -51,7 +51,7 @@ msgid "Available: {availableText} {0}"
 msgstr "可用余额：{availableText} {0}"
 
 msgid "Simply fund your Firefly perps wallet to begin."
-msgstr ""
+msgstr "向 Firefly 永续合约钱包充值即可开始。"
 
 msgid "Show assets < 1 USD"
 msgstr "显示小于 1 美元的资产"
@@ -1235,7 +1235,7 @@ msgid "Reduce Only"
 msgstr "只减仓"
 
 msgid "Minimum $2 required"
-msgstr ""
+msgstr "最低需要 $2"
 
 msgid "Close Long"
 msgstr "平多"
@@ -1575,7 +1575,7 @@ msgid "Hide assets < 1 USD"
 msgstr "隐藏小于 1 美元的资产"
 
 msgid "Perpetuals on Hyperliquid"
-msgstr ""
+msgstr "Hyperliquid 上的永续合约"
 
 msgid "You lost"
 msgstr "亏损"

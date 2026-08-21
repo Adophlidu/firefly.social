@@ -51,7 +51,7 @@ msgid "Available: {availableText} {0}"
 msgstr "사용 가능: {availableText} {0}"
 
 msgid "Simply fund your Firefly perps wallet to begin."
-msgstr ""
+msgstr "Firefly 퍼프 지갑에 입금하면 바로 시작할 수 있습니다."
 
 msgid "Show assets < 1 USD"
 msgstr "1 USD 미만 자산 표시"
@@ -1235,7 +1235,7 @@ msgid "Reduce Only"
 msgstr "축소 전용"
 
 msgid "Minimum $2 required"
-msgstr ""
+msgstr "최소 $2 필요"
 
 msgid "Close Long"
 msgstr "롱 종료"
@@ -1575,7 +1575,7 @@ msgid "Hide assets < 1 USD"
 msgstr "1 USD 미만 자산 숨기기"
 
 msgid "Perpetuals on Hyperliquid"
-msgstr ""
+msgstr "Hyperliquid의 무기한 계약"
 
 msgid "You lost"
 msgstr "손실"

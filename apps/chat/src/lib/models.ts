@@ -1,3 +1,5 @@
+import { t } from '@lingui/core/macro';
+
 /**
  * Backend model choices, switched per turn via the `x-firefly-model` header.
  * `label`/`description` are the fuzzed-down copy shown in the UI; `id` is the
@@ -19,6 +21,12 @@ export interface ChatModelOption {
 
 export const DEFAULT_CHAT_MODEL_ID: ChatModelId = CHAT_MODEL_IDS.terra;
 
+const CHAT_MODEL_ID_LIST: readonly ChatModelId[] = [
+    CHAT_MODEL_IDS.terra,
+    CHAT_MODEL_IDS.luna,
+    CHAT_MODEL_IDS.deepseekFlash,
+];
+
 /** Display names that used to be stored / sent before the header was aligned. */
 const LEGACY_CHAT_MODEL_IDS: Readonly<Record<string, ChatModelId>> = {
     Terra: CHAT_MODEL_IDS.terra,
@@ -26,14 +34,22 @@ const LEGACY_CHAT_MODEL_IDS: Readonly<Record<string, ChatModelId>> = {
     'DeepSeek V4 Flash': CHAT_MODEL_IDS.deepseekFlash,
 };
 
-export const CHAT_MODEL_OPTIONS: readonly ChatModelOption[] = [
-    { id: CHAT_MODEL_IDS.terra, label: 'Smart', description: 'Most capable' },
-    { id: CHAT_MODEL_IDS.luna, label: 'Balanced', description: 'Speed and quality' },
-    { id: CHAT_MODEL_IDS.deepseekFlash, label: 'Flash', description: 'Fastest responses' },
-];
+/**
+ * A function, not a module-level constant: `t` resolves against the active
+ * locale at call time, and this module is imported (and evaluated) before
+ * LinguiClientProvider activates i18n on the client. Call from a component's
+ * render body — which always runs after that activation — never at module scope.
+ */
+export function getChatModelOptions(): readonly ChatModelOption[] {
+    return [
+        { id: CHAT_MODEL_IDS.terra, label: t`Smart`, description: t`Most capable` },
+        { id: CHAT_MODEL_IDS.luna, label: t`Balanced`, description: t`Speed and quality` },
+        { id: CHAT_MODEL_IDS.deepseekFlash, label: t`Flash`, description: t`Fastest responses` },
+    ];
+}
 
 export function isChatModelId(value: string): value is ChatModelId {
-    return CHAT_MODEL_OPTIONS.some((option) => option.id === value);
+    return CHAT_MODEL_ID_LIST.includes(value as ChatModelId);
 }
 
 /** Accepts current allowlist keys and the old UI labels that used to be stored. */
@@ -43,5 +59,6 @@ export function parseChatModelId(value: string): ChatModelId | null {
 }
 
 export function getChatModelOption(modelId: ChatModelId): ChatModelOption {
-    return CHAT_MODEL_OPTIONS.find((option) => option.id === modelId) ?? CHAT_MODEL_OPTIONS[0];
+    const options = getChatModelOptions();
+    return options.find((option) => option.id === modelId) ?? options[0];
 }

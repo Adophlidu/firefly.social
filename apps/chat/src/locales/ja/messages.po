@@ -1,0 +1,209 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-08-21 14:35+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ja\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+msgid "Older"
+msgstr "それ以前"
+
+msgid "Compact failed."
+msgstr "圧縮に失敗しました。"
+
+msgid "New conversation"
+msgstr "新しい会話"
+
+msgid "Thinking…"
+msgstr "考え中…"
+
+msgid "History"
+msgstr "履歴"
+
+msgid "Previous 7 Days"
+msgstr "過去7日間"
+
+msgid "Dismiss"
+msgstr "閉じる"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Conversation compacted."
+msgstr "会話を圧縮しました。"
+
+msgid "Commands"
+msgstr "コマンド"
+
+msgid "Jump to question"
+msgstr "質問へ移動"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Clear conversation history"
+msgstr "会話履歴を消去"
+
+msgid "Reset failed."
+msgstr "リセットに失敗しました。"
+
+msgid "Open Preview"
+msgstr "プレビューを開く"
+
+msgid "Ask anything"
+msgstr "何でも聞いてください"
+
+msgid "Speed and quality"
+msgstr "速度と品質のバランス"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Conversation cleared."
+msgstr "会話を消去しました。"
+
+msgid "Link copied."
+msgstr "リンクをコピーしました。"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "There is no data available for display."
+msgstr "表示できるデータがありません。"
+
+msgid "Compact older conversation history"
+msgstr "過去の会話履歴を圧縮"
+
+msgid "Sign in to continue."
+msgstr "続けるにはサインインしてください。"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Needs your approval"
+msgstr "承認が必要です"
+
+msgid "Thought"
+msgstr "思考"
+
+msgid "Conversation not found."
+msgstr "会話が見つかりません。"
+
+msgid "Failed to load history."
+msgstr "履歴の読み込みに失敗しました。"
+
+msgid "This conversation is archived."
+msgstr "この会話はアーカイブされています。"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "New chat"
+msgstr "新規チャット"
+
+msgid "Reload"
+msgstr "再生成"
+
+msgid "Attach"
+msgstr "添付"
+
+msgid "Reply"
+msgstr "返信"
+
+msgid "Cancel failed."
+msgstr "キャンセルに失敗しました。"
+
+msgid "Select model"
+msgstr "モデルを選択"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Most capable"
+msgstr "最も高性能"
+
+msgid "Denied"
+msgstr "拒否されました"
+
+msgid "Balanced"
+msgstr "バランス"
+
+msgid "Clear failed."
+msgstr "消去に失敗しました。"
+
+msgid "Pinned"
+msgstr "ピン留め"
+
+msgid "Fastest responses"
+msgstr "最速の応答"
+
+msgid "Session options"
+msgstr "会話のオプション"
+
+msgid "This preview has expired"
+msgstr "このプレビューは期限切れです"
+
+msgid "Unpin"
+msgstr "ピン留め解除"
+
+msgid "Scroll to bottom"
+msgstr "一番下へスクロール"
+
+msgid "Opening..."
+msgstr "開いています..."
+
+msgid "Previous 30 Days"
+msgstr "過去30日間"
+
+msgid "Pin"
+msgstr "ピン留め"
+
+msgid "Web3, answered."
+msgstr "Web3、解決。"
+
+msgid "Share is coming soon."
+msgstr "共有機能は近日公開予定です。"
+
+msgid "Flash"
+msgstr "高速"
+
+msgid "Start a new chat"
+msgstr "新しいチャットを開始"
+
+msgid "Could not copy the link."
+msgstr "リンクをコピーできませんでした。"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "Smart"
+msgstr "スマート"
+
+msgid "Retire this conversation and start fresh"
+msgstr "この会話を終了して新しく始める"
+
+msgid "Reload is coming soon."
+msgstr "再生成機能は近日公開予定です。"

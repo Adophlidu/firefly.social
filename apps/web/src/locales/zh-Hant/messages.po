@@ -47,7 +47,7 @@ msgid "Content is not suitable for all audiences"
 msgstr "內容不適合所有受眾"
 
 msgid "Older"
-msgstr ""
+msgstr "更早"
 
 msgid "Ask a question"
 msgstr "提問"
@@ -184,7 +184,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> 引用了您的<1>{0, select, Post {貼文} Comment {評論} Quote {引用} Mirror {轉發} other {貼文}}</1>"
 
 msgid "Thu"
-msgstr ""
+msgstr "四"
 
 msgid "Followed {handleOrEnsOrAddress} on Firefly"
 msgstr "已在 Firefly 上追蹤 {handleOrEnsOrAddress}"
@@ -277,7 +277,7 @@ msgid "Funding"
 msgstr "資金費"
 
 msgid "Wed"
-msgstr ""
+msgstr "三"
 
 msgid "This space does not exist."
 msgstr "該空間不存在。"
@@ -393,7 +393,7 @@ msgid "{0} and {1}"
 msgstr "{0} 和 {1}"
 
 msgid "Previous 7 Days"
-msgstr ""
+msgstr "過去 7 天"
 
 msgid "Malicious mining activities found."
 msgstr "發現惡意挖礦活動。"
@@ -523,7 +523,7 @@ msgid "User Name can only contain lowercase letters, numbers, and -, and should 
 msgstr "使用者名稱只能包含小寫字母、數字和連字號 (-)，且不能以連字號開頭"
 
 msgid "Rename"
-msgstr ""
+msgstr "重新命名"
 
 msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} !"
 msgstr "🤑 剛領取了一個 #FireflyLuckyDrop 🧧💰✨ {postUrl}"
@@ -591,7 +591,7 @@ msgid "Post engagements"
 msgstr "貼文互動"
 
 msgid "Stream unavailable."
-msgstr ""
+msgstr "影片串流無法使用。"
 
 msgid "No financial crime found."
 msgstr "未發現金融犯罪。"
@@ -1170,7 +1170,7 @@ msgid "No predictions found"
 msgstr "未發現任何預測"
 
 msgid "Unrecoverable player error."
-msgstr ""
+msgstr "播放器發生無法復原的錯誤。"
 
 msgid "Both Teams Slay Dragon"
 msgstr "雙方均擊殺小龍"
@@ -1340,7 +1340,7 @@ msgid "This token is not a gas abuser."
 msgstr "此代幣無 Gas 濫用問題。"
 
 msgid "Chat"
-msgstr ""
+msgstr "聊天"
 
 msgid "Host"
 msgstr "主持人"
@@ -1366,7 +1366,7 @@ msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "上傳至 {0} 失敗。影片大小超過 {1}"
 
 msgid "Open in new tab"
-msgstr ""
+msgstr "在新分頁中開啟"
 
 msgid "Post is decrypting..."
 msgstr "貼文解密中..."
@@ -1489,7 +1489,7 @@ msgid "Buy {secondOutcome}"
 msgstr "購買 {secondOutcome}"
 
 msgid "Archive"
-msgstr ""
+msgstr "封存"
 
 msgid "Mark"
 msgstr "標記"
@@ -1913,7 +1913,7 @@ msgid "Closed"
 msgstr "已關閉"
 
 msgid "Sun"
-msgstr ""
+msgstr "日"
 
 msgid "Non-sanctioned address found."
 msgstr "非黑名單地址。"
@@ -2429,7 +2429,7 @@ msgid "Sign in within Firefly App"
 msgstr "在 Firefly App 內登入"
 
 msgid "Mon"
-msgstr ""
+msgstr "一"
 
 msgid "LIVE"
 msgstr "進行中"
@@ -3436,7 +3436,7 @@ msgid "Series Lines"
 msgstr "系列賽盤口"
 
 msgid "Avatar is required."
-msgstr ""
+msgstr "需要上傳頭像。"
 
 #. placeholder {0}: index + 1
 msgid "Choice {0}"
@@ -3974,7 +3974,7 @@ msgid "The account you are trying to log in with is already linked to a differen
 msgstr "您嘗試登入的帳戶已綁定其他 Firefly 帳戶。"
 
 msgid "Unpin"
-msgstr ""
+msgstr "取消釘選"
 
 msgid "Something went wrong"
 msgstr "發生錯誤"
@@ -4228,7 +4228,7 @@ msgid "Rewards have been sent to your Prediction Account."
 msgstr "獎勵已發送至您的預測帳戶。"
 
 msgid "Media error. Attempting recovery..."
-msgstr ""
+msgstr "媒體出錯，正在嘗試復原…"
 
 msgid "Not Found"
 msgstr "找不到內容"
@@ -4316,7 +4316,7 @@ msgid "Failed to send tip."
 msgstr "打賞失敗。"
 
 msgid "Sat"
-msgstr ""
+msgstr "六"
 
 msgid "No conversations found"
 msgstr "找不到對話"
@@ -4456,7 +4456,7 @@ msgid "Hyperliquid"
 msgstr "Hyperliquid"
 
 msgid "{formattedVol} Vol."
-msgstr ""
+msgstr "{formattedVol} 交易量"
 
 msgid "Custom amount is required for this token"
 msgstr "此代幣需要自訂數額"
@@ -4465,7 +4465,7 @@ msgid "Market added to your favorites"
 msgstr "已將市場加入書籤"
 
 msgid "Previous 30 Days"
-msgstr ""
+msgstr "過去 30 天"
 
 msgid "No tax changes found for personal addresses."
 msgstr "未檢測到個人地址稅率變更。"
@@ -4619,7 +4619,7 @@ msgid "EVM wallets"
 msgstr "EVM 錢包"
 
 msgid "Pin"
-msgstr ""
+msgstr "釘選"
 
 msgid "Maximum leverage"
 msgstr "最大槓桿"
@@ -5475,7 +5475,7 @@ msgid "Only mentioned profiles can comment on this post."
 msgstr "只有被提及的帳號才能回覆此貼文。"
 
 msgid "Tue"
-msgstr ""
+msgstr "二"
 
 msgid "Oracle Price"
 msgstr "預言機價格"
@@ -5728,7 +5728,7 @@ msgid "Resetting your 6-digit password will clear all previously encrypted login
 msgstr "重設 6 位數字密碼將清除所有已加密的登入授權。"
 
 msgid "Failed to load video source. Format may be unsupported."
-msgstr ""
+msgstr "無法載入影片來源。可能不支援該格式。"
 
 msgid "Map Winner"
 msgstr "地圖勝者"
@@ -5917,7 +5917,7 @@ msgid "No price data."
 msgstr "無價格資料。"
 
 msgid "Fri"
-msgstr ""
+msgstr "五"
 
 msgid "No malicious mining activities involved."
 msgstr "未涉及惡意挖礦活動。"
@@ -6011,7 +6011,7 @@ msgid "This Lens account has expired, please log in again."
 msgstr "此 Lens 帳號已過期，請重新登入。"
 
 msgid "Event could not be found."
-msgstr ""
+msgstr "找不到該活動。"
 
 msgid "Non-honeypot related address."
 msgstr "非詐騙相關地址。"

@@ -5,6 +5,7 @@ import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandM
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { Trans, useLingui } from '@lingui/react/macro';
 import {
     ArchiveBoxIcon,
     ArrowDownIcon,
@@ -49,11 +50,6 @@ import { applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTur
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
 
-const COMMANDS: ChatCommand[] = [
-    { name: 'compact', description: 'Compact older conversation history' },
-    { name: 'reset', description: 'Retire this conversation and start fresh' },
-    { name: 'clear', description: 'Clear conversation history' },
-];
 const TOAST_DURATION_MS = 4000;
 const chatReducer = createChatReducer();
 
@@ -104,7 +100,13 @@ function ChatSessionView({
     onResumeSettled,
     skipResume,
 }: ChatSessionViewProps) {
+    const { t } = useLingui();
     const router = useRouter();
+    const COMMANDS: ChatCommand[] = [
+        { name: 'compact', description: t`Compact older conversation history` },
+        { name: 'reset', description: t`Retire this conversation and start fresh` },
+        { name: 'clear', description: t`Clear conversation history` },
+    ];
     const [embedded, setEmbedded] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
@@ -155,11 +157,11 @@ function ChatSessionView({
         textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
     }, [value]);
 
-    // Focus the composer on a blank new chat. The host also pings
-    // `focus-composer` after its history drawer finishes closing — Headless
-    // UI's trap would otherwise steal this first attempt.
+    // Focus the composer on mount (page open / refresh / session switch). The
+    // host also pings `focus-composer` after its history drawer finishes
+    // closing — Headless UI's trap would otherwise steal this first attempt.
     useEffect(() => {
-        if (sessionId === null) textareaRef.current?.focus();
+        textareaRef.current?.focus();
 
         const listener = (event: MessageEvent) => {
             if (event.origin !== window.location.origin) return;
@@ -168,7 +170,7 @@ function ChatSessionView({
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
-    }, [sessionId]);
+    }, []);
 
     useEffect(() => {
         const listener = (event: MessageEvent) => {
@@ -181,14 +183,17 @@ function ChatSessionView({
         return () => window.removeEventListener('message', listener);
     }, [effectiveSessionId]);
 
-    const handleAgentError = useCallback((error: Error) => {
-        if (error instanceof ClientError && error.status === 401) {
-            setToast({ type: 'error', message: 'Sign in to continue.' });
-            requestHostLogin();
-        } else {
-            setToast({ type: 'error', message: error.message });
-        }
-    }, []);
+    const handleAgentError = useCallback(
+        (error: Error) => {
+            if (error instanceof ClientError && error.status === 401) {
+                setToast({ type: 'error', message: t`Sign in to continue.` });
+                requestHostLogin();
+            } else {
+                setToast({ type: 'error', message: error.message });
+            }
+        },
+        [t],
+    );
 
     const agent = useEveAgent({
         host: EVE_HOST,
@@ -291,12 +296,12 @@ function ChatSessionView({
     );
 
     const handleShareMessage = useCallback(() => {
-        setToast({ type: 'info', message: 'Share is coming soon.' });
-    }, []);
+        setToast({ type: 'info', message: t`Share is coming soon.` });
+    }, [t]);
 
     const handleReloadMessage = useCallback(() => {
-        setToast({ type: 'info', message: 'Reload is coming soon.' });
-    }, []);
+        setToast({ type: 'info', message: t`Reload is coming soon.` });
+    }, [t]);
 
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
@@ -314,9 +319,9 @@ function ChatSessionView({
             : window.location.href;
         try {
             await navigator.clipboard.writeText(shareUrl);
-            setToast({ type: 'success', message: 'Link copied.' });
+            setToast({ type: 'success', message: t`Link copied.` });
         } catch {
-            setToast({ type: 'error', message: 'Could not copy the link.' });
+            setToast({ type: 'error', message: t`Could not copy the link.` });
         }
     };
 
@@ -340,9 +345,9 @@ function ChatSessionView({
 
         try {
             await compactSession(token);
-            setToast({ type: 'success', message: 'Conversation compacted.' });
+            setToast({ type: 'success', message: t`Conversation compacted.` });
         } catch (error) {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Compact failed.' });
+            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Compact failed.` });
         }
     };
 
@@ -354,9 +359,9 @@ function ChatSessionView({
             await clearSession(token);
             setClearedMessageIds(new Set(messages.map((message) => message.id)));
             setIsCommandMenuOpen(false);
-            setToast({ type: 'success', message: 'Conversation cleared.' });
+            setToast({ type: 'success', message: t`Conversation cleared.` });
         } catch (error) {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Clear failed.' });
+            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Clear failed.` });
         }
     };
 
@@ -371,7 +376,7 @@ function ChatSessionView({
             await resetSession(token);
             handleNewSession();
         } catch (error) {
-            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Reset failed.' });
+            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Reset failed.` });
         }
     };
 
@@ -386,7 +391,7 @@ function ChatSessionView({
         // assistant message. `agent.stop()` only aborts the client reader.
         void cancelSession(liveSessionId).catch((error) => {
             agent.stop();
-            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Cancel failed.' });
+            setToast({ type: 'error', message: error instanceof Error ? error.message : t`Cancel failed.` });
         });
     };
 
@@ -405,7 +410,7 @@ function ChatSessionView({
                 <ChatToast
                     type={toast.type}
                     message={toast.message}
-                    dismissLabel="Dismiss"
+                    dismissLabel={t`Dismiss`}
                     onClose={() => setToast(null)}
                 />
             ) : null}
@@ -413,7 +418,7 @@ function ChatSessionView({
                 {showCommandMenu ? (
                     <ChatCommandMenu
                         ref={commandMenuRef}
-                        heading="Commands"
+                        heading={t`Commands`}
                         commands={visibleCommands}
                         highlightedIndex={highlightedCommandIndex}
                         onHover={setHighlightedCommandIndex}
@@ -423,9 +428,10 @@ function ChatSessionView({
 
                 <textarea
                     ref={textareaRef}
+                    autoFocus
                     rows={1}
                     className="max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 text-main outline-none placeholder:text-second focus:border-0 focus:outline-none focus:ring-0"
-                    placeholder="Ask anything"
+                    placeholder={t`Ask anything`}
                     value={value}
                     onChange={(event) => setValue(event.target.value)}
                     onCompositionStart={() => {
@@ -470,10 +476,10 @@ function ChatSessionView({
 
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <Tooltip content="Attach" placement="top">
+                        <Tooltip content={t`Attach`} placement="top">
                             <button
                                 type="button"
-                                aria-label="Attach"
+                                aria-label={t`Attach`}
                                 className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
                             >
                                 <PaperClipIcon width={16} height={16} className="text-main" />
@@ -481,10 +487,10 @@ function ChatSessionView({
                         </Tooltip>
                         {showCommandEntry ? (
                             <div ref={commandButtonRef} className="flex items-center">
-                                <Tooltip content="Commands" placement="top">
+                                <Tooltip content={t`Commands`} placement="top">
                                     <button
                                         type="button"
-                                        aria-label="Commands"
+                                        aria-label={t`Commands`}
                                         aria-expanded={isCommandMenuOpen}
                                         className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
                                         onClick={() => setIsCommandMenuOpen((current) => !current)}
@@ -500,7 +506,7 @@ function ChatSessionView({
                         <div ref={modelButtonRef} className="relative">
                             <button
                                 type="button"
-                                aria-label="Select model"
+                                aria-label={t`Select model`}
                                 aria-expanded={isModelMenuOpen}
                                 className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs text-main hover:bg-line"
                                 onClick={() => setIsModelMenuOpen((current) => !current)}
@@ -526,10 +532,10 @@ function ChatSessionView({
                         </div>
 
                         {isBusy ? (
-                            <Tooltip content="Stop" placement="top">
+                            <Tooltip content={t`Stop`} placement="top">
                                 <button
                                     type="button"
-                                    aria-label="Stop"
+                                    aria-label={t`Stop`}
                                     className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
                                     onClick={handleStop}
                                 >
@@ -537,11 +543,11 @@ function ChatSessionView({
                                 </button>
                             </Tooltip>
                         ) : (
-                            <Tooltip content="Send" placement="top">
+                            <Tooltip content={t`Send`} placement="top">
                                 <button
                                     type="button"
                                     disabled={!value.trim()}
-                                    aria-label="Send"
+                                    aria-label={t`Send`}
                                     className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom disabled:opacity-40"
                                     onClick={handleSend}
                                 >
@@ -565,30 +571,30 @@ function ChatSessionView({
                 <div className="flex items-center justify-end p-4 md:px-6">
                     {hasMessages ? (
                         <div className="flex items-center gap-3">
-                            <Tooltip content="Share" placement="top">
+                            <Tooltip content={t`Share`} placement="top">
                                 <button
                                     type="button"
-                                    aria-label="Share"
+                                    aria-label={t`Share`}
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={() => void handleShare()}
                                 >
                                     <ArrowUpTrayIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
-                            <Tooltip content="History" placement="top">
+                            <Tooltip content={t`History`} placement="top">
                                 <button
                                     type="button"
-                                    aria-label="History"
+                                    aria-label={t`History`}
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={openHistory}
                                 >
                                     <ClockIcon width={20} height={20} />
                                 </button>
                             </Tooltip>
-                            <Tooltip content="New chat" placement="top">
+                            <Tooltip content={t`New chat`} placement="top">
                                 <button
                                     type="button"
-                                    aria-label="New chat"
+                                    aria-label={t`New chat`}
                                     className="rounded p-1 text-main hover:bg-lightBg"
                                     onClick={handleNewSession}
                                 >
@@ -603,7 +609,7 @@ function ChatSessionView({
                             onClick={openHistory}
                         >
                             <ClockIcon width={20} height={20} />
-                            History
+                            <Trans>History</Trans>
                         </button>
                     )}
                 </div>
@@ -622,10 +628,10 @@ function ChatSessionView({
                         />
                         <div className="relative flex w-full justify-center px-4 pb-4 md:px-6">
                             {!isArchived && !isFollowingBottom ? (
-                                <Tooltip content="Scroll to bottom" placement="top">
+                                <Tooltip content={t`Scroll to bottom`} placement="top">
                                     <button
                                         type="button"
-                                        aria-label="Scroll to bottom"
+                                        aria-label={t`Scroll to bottom`}
                                         className="absolute bottom-full left-1/2 z-10 mb-3 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-primaryBottom text-main shadow-popover transition-transform hover:scale-105 active:scale-95"
                                         onClick={() => messageListRef.current?.scrollToBottom()}
                                     >
@@ -636,7 +642,9 @@ function ChatSessionView({
                             {isArchived ? (
                                 <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-line bg-lightBg px-5 py-6 text-center">
                                     <ArchiveBoxIcon width={20} height={20} className="text-second" />
-                                    <p className="text-sm text-second">This conversation is archived.</p>
+                                    <p className="text-sm text-second">
+                                        <Trans>This conversation is archived.</Trans>
+                                    </p>
                                 </div>
                             ) : (
                                 composer
@@ -648,7 +656,9 @@ function ChatSessionView({
                     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24">
                         <div className="mb-2 flex items-center gap-2 text-main">
                             <SparklesIcon width={32} height={32} strokeWidth={1} />
-                            <span className="text-2xl">Web3, answered.</span>
+                            <span className="text-2xl">
+                                <Trans>Web3, answered.</Trans>
+                            </span>
                         </div>
                         {composer}
                     </div>
@@ -660,7 +670,7 @@ function ChatSessionView({
                     open={isHistoryOpen}
                     onClose={() => setIsHistoryOpen(false)}
                     onExited={() => {
-                        if (sessionId === null) textareaRef.current?.focus();
+                        textareaRef.current?.focus();
                     }}
                     activeSessionId={effectiveSessionId}
                     onNewChat={handleNewSession}
