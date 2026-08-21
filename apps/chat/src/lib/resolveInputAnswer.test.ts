@@ -83,6 +83,53 @@ describe('resolveInputAnswer', () => {
         });
         expect(resolveInputAnswer(part)).toBe('其他 AV 项目');
     });
+
+    it('unwraps AI SDK json envelopes on the tool output', () => {
+        const part = questionPart({
+            state: 'output-available',
+            output: { type: 'json', value: { optionId: 'aave', status: 'answered' } },
+        });
+        expect(resolveInputAnswer(part)).toBe('AAVE（Aave）');
+    });
+
+    it('parses a JSON-string tool output', () => {
+        const part = questionPart({
+            state: 'output-available',
+            output: '{"optionId":"other","status":"answered"}',
+        });
+        expect(resolveInputAnswer(part)).toBe('其他 AV 项目');
+    });
+
+    it('uses a stored response when history replay left the question pending', () => {
+        const part = questionPart({ state: 'approval-requested' });
+        expect(resolveInputAnswer(part, { optionId: 'aave' })).toBe('AAVE（Aave）');
+    });
+
+    it('uses stored freeform text when history replay left the question pending', () => {
+        const part = questionPart({ state: 'approval-requested' });
+        expect(resolveInputAnswer(part, { text: 'Just Aave' })).toBe('Just Aave');
+    });
+
+    it('resolves a stored option from the tool input when inputRequest options are missing', () => {
+        const part = questionPart({
+            state: 'approval-requested',
+            input: {
+                prompt: 'Which one?',
+                options: [
+                    { id: 'aave', label: 'AAVE（Aave）' },
+                    { id: 'other', label: '其他 AV 项目' },
+                ],
+            },
+            toolMetadata: {
+                eve: {
+                    kind: 'tool-call',
+                    name: 'ask_question',
+                    inputRequest: { kind: 'question', prompt: 'Which one?', requestId: 'req-1' },
+                },
+            },
+        });
+        expect(resolveInputAnswer(part, { optionId: 'other' })).toBe('其他 AV 项目');
+    });
 });
 
 describe('isQuestionInputPart', () => {

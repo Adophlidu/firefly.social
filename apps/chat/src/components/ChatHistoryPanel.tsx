@@ -23,6 +23,7 @@ interface ChatHistoryPanelProps {
     onClose: () => void;
     onExited?: () => void;
     activeSessionId: string | null;
+    streamingSessionId?: string | null;
     onNewChat: () => void;
     onArchive?: (sessionId: string) => void;
 }
@@ -32,6 +33,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
     onClose,
     onExited,
     activeSessionId,
+    streamingSessionId = null,
     onNewChat,
     onArchive,
 }: ChatHistoryPanelProps) {
@@ -201,6 +203,7 @@ export const ChatHistoryPanel = memo(function ChatHistoryPanel({
                                                             key={session.sessionId}
                                                             session={session}
                                                             isActive={session.sessionId === activeSessionId}
+                                                            isStreaming={session.sessionId === streamingSessionId}
                                                             onSelect={openSession}
                                                             onRename={handleRename}
                                                             onPin={handlePin}

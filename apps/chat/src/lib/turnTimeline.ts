@@ -2,6 +2,7 @@ import type { EveDynamicToolPart, EveMessage, EveMessagePart, MessageStreamEvent
 
 import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
 import { classifyTool } from '#/lib/toolRowModel.js';
+import { hasVisibleText } from '#/lib/turnActivity.js';
 
 export type ActivityKind =
     | 'think'
@@ -64,11 +65,71 @@ export function formatDuration(ms: number): string {
     return `${minutes}m ${seconds}s`;
 }
 
+/** Hide sub-second / missing spans so the row does not flash a meaningless `0s`. */
+export function formatVisibleDuration(ms: number | undefined): string | null {
+    if (ms === undefined) return null;
+    if (Math.max(0, Math.round(ms / 1000)) === 0) return null;
+    return formatDuration(ms);
+}
+
+export type SocialNetwork = 'farcaster' | 'lens' | 'x';
+
+function socialNetworkOf(toolName: string): SocialNetwork | null {
+    if (toolName.startsWith('farcaster_')) return 'farcaster';
+    if (toolName.startsWith('lens_')) return 'lens';
+    if (toolName.startsWith('twitter_')) return 'x';
+    return null;
+}
+
+/** Distinct social platforms in a group (Farcaster / Lens / X), not raw tool-call count. */
+export function uniqueSocialNetworks(parts: readonly TimelinePart[]): readonly SocialNetwork[] {
+    const seen = new Set<SocialNetwork>();
+    const networks: SocialNetwork[] = [];
+    for (const { part } of parts) {
+        if (part.type !== 'dynamic-tool') continue;
+        const network = socialNetworkOf(part.toolName);
+        if (!network || seen.has(network)) continue;
+
+        seen.add(network);
+        networks.push(network);
+    }
+
+    return networks;
+}
+
+/**
+ * How many social networks this group queried. Falls back to the tool-call
+ * count when the tools have no platform prefix (e.g. `search_identity`).
+ */
+export function countSocialNetworks(parts: readonly TimelinePart[]): number {
+    const networks = uniqueSocialNetworks(parts);
+    if (networks.length > 0) return networks.length;
+
+    let count = 0;
+    for (const { part } of parts) {
+        if (part.type === 'dynamic-tool') count += 1;
+    }
+
+    return count;
+}
+
+/** How many dynamic-tool parts in this group, optionally filtered by tool name. */
+export function countToolCalls(parts: readonly TimelinePart[], toolName?: string): number {
+    let count = 0;
+    for (const { part } of parts) {
+        if (part.type !== 'dynamic-tool') continue;
+
+        if (toolName === undefined || part.toolName === toolName) count += 1;
+    }
+
+    return count;
+}
+
 export function classifyActivity(part: EveMessagePart): ActivityKind | 'standalone' | null {
     if (part.type === 'step-start') return null;
-    if (part.type === 'text') return part.text.length > 0 ? 'standalone' : null;
+    if (part.type === 'text') return hasVisibleText(part.text) ? 'standalone' : null;
     if (part.type === 'authorization') return 'standalone';
-    if (part.type === 'reasoning') return part.text.length > 0 ? 'think' : null;
+    if (part.type === 'reasoning') return hasVisibleText(part.text) ? 'think' : null;
     if (part.type !== 'dynamic-tool') return null;
     if (isInteractiveTool(part)) return 'standalone';
     return classifyToolActivity(part.toolName);

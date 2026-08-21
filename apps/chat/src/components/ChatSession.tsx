@@ -42,7 +42,9 @@ import {
     requestHostNewChat,
     requestHostOpenHistory,
     requestHostSessionSync,
+    requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
+import { rememberInputResponse } from '#/lib/inputResponseStore.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
@@ -264,6 +266,16 @@ function ChatSessionView({
     );
     const isBusy = isResuming || agent.status === 'submitted' || agent.status === 'streaming';
     const status = isResuming ? 'streaming' : agent.status;
+    const streamingSessionId = isBusy ? effectiveSessionId : null;
+
+    useEffect(() => {
+        if (!embedded || !effectiveSessionId) return;
+        requestHostStreamingStatus(effectiveSessionId, isBusy);
+        return () => {
+            requestHostStreamingStatus(effectiveSessionId, false);
+        };
+    }, [embedded, effectiveSessionId, isBusy]);
+
     const displayError = (agent.status === 'error' ? agent.error : undefined) ?? streamError ?? undefined;
     const visibleMessages = useMemo(
         () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
@@ -299,6 +311,7 @@ function ChatSessionView({
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
             setStreamError(null);
+            rememberInputResponse(response);
             void send({ inputResponses: [response], headers: { 'x-firefly-model': selectedModelId } });
         },
         [send, selectedModelId],
@@ -691,6 +704,7 @@ function ChatSessionView({
                         textareaRef.current?.focus();
                     }}
                     activeSessionId={effectiveSessionId}
+                    streamingSessionId={streamingSessionId}
                     onNewChat={handleNewSession}
                     onArchive={(archivedSessionId) => {
                         if (archivedSessionId === effectiveSessionId) setIsArchived(true);

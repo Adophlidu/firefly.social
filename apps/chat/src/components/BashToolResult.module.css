@@ -5,10 +5,90 @@
 
     margin-left: 21px;
     margin-top: 4px;
+    margin-bottom: 8px;
     overflow: hidden;
-    border: 1px solid rgb(var(--color-main) / 0.1);
+    border: 1px solid var(--color-line);
     border-radius: 12px;
     background: var(--color-light-bg);
+    color: var(--color-second);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid var(--color-line);
+    padding: 8px 12px;
+}
+
+.fileHeader {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.headerCopy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wrapModes {
+    display: flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+}
+
+.wrapMode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-third);
+    cursor: pointer;
+}
+
+.wrapMode:hover {
+    color: rgb(var(--color-main));
+}
+
+.wrapModes > * + * {
+    border-left: 1px solid var(--color-line);
+}
+
+.wrapModeActive {
+    background: rgb(var(--color-main) / 0.08);
+    color: rgb(var(--color-main));
+}
+
+.title {
+    margin: 0;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: var(--color-second);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reason {
+    margin: 0;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--color-third);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .body {
@@ -17,17 +97,38 @@
     overflow: auto;
     padding: 10px 12px;
     font: 12px/20px var(--md-font-code);
-    color: rgb(var(--color-main));
+    color: var(--color-second);
     white-space: pre-wrap;
     word-break: break-all;
 }
 
+.commandLine {
+    display: block;
+    margin: 0 -6px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: rgb(var(--color-main) / 0.08);
+}
+
 .prompt {
-    color: var(--color-second);
+    color: var(--color-third);
 }
 
 .command {
+    font: inherit;
     color: rgb(var(--color-main));
+    background: transparent;
+}
+
+.output,
+.stderr,
+.failed {
+    display: block;
+    margin-top: 6px;
+}
+
+.output {
+    color: var(--color-second);
 }
 
 .stderr,
@@ -37,9 +138,100 @@
 
 .truncated {
     margin: 0;
-    border-top: 1px solid rgb(var(--color-main) / 0.08);
+    border-top: 1px solid var(--color-line);
     padding: 6px 12px;
     font-size: 11px;
     line-height: 16px;
     color: var(--color-second);
+}
+
+/* File-write body: same chrome as the bash terminal, GitHub-style diff rows. */
+
+.diffBody {
+    display: flex;
+    flex-direction: column;
+    max-height: 16rem;
+    padding: 0;
+    overflow: auto;
+    /* Cancel `.body`'s pre-wrap: a wrapping <pre> plus flex rows stacks
+       two line boxes on the same pixels, so wrapped tokens overlap. */
+    white-space: normal;
+    word-break: normal;
+}
+
+.diffWrap .lineCode {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.diffNoWrap {
+    display: grid;
+    grid-template-columns: minmax(100%, max-content);
+}
+
+.diffNoWrap .line,
+.diffNoWrap .lineGap {
+    width: auto;
+    min-width: 100%;
+}
+
+.diffNoWrap .lineCode {
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.line {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    column-gap: 8px;
+    padding: 0 12px;
+    min-height: 20px;
+}
+
+.lineAdd {
+    background: rgb(var(--color-success) / 0.14);
+}
+
+.lineDelete {
+    background: rgb(var(--color-danger) / 0.12);
+}
+
+.lineGap {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 16px;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--color-third);
+    user-select: none;
+}
+
+.gutter {
+    flex-shrink: 0;
+    width: 1em;
+    font: inherit;
+    color: var(--color-third);
+    user-select: none;
+}
+
+.gutterAdd {
+    color: rgb(var(--color-success));
+}
+
+.gutterDelete {
+    color: rgb(var(--color-danger));
+}
+
+.lineCode {
+    min-width: 0;
+    flex: 1;
+    font: inherit;
+    line-height: 20px;
+    color: inherit;
+    background: transparent;
 }

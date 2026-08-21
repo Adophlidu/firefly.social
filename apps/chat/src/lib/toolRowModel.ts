@@ -1,4 +1,6 @@
-import { summarizeToolResult } from '#/lib/toolResultSummary.js';
+import { t } from '@lingui/core/macro';
+
+import { summarizeToolResult, toolResultHref } from '#/lib/toolResultSummary.js';
 
 /**
  * Pure derivation for the tool-call summary row: which visual variant a tool
@@ -74,9 +76,61 @@ const TOOL_ICON_OVERRIDES: Record<string, ToolRowIcon> = {
     load_skill: 'skill',
 };
 
-const TOOL_TITLES: Record<string, string> = {
-    okx_request: 'OKX Request',
+/**
+ * Display titles. Callers must invoke these at render time so `t` sees the
+ * active locale (same constraint as `getChatModelOptions`).
+ */
+const TOOL_TITLES: Record<string, () => string> = {
+    search_identity: () => t`Search Identity`,
+    load_skill: () => t`Load Skill`,
+    etherscan_request: () => t`Etherscan Request`,
+    okx_request: () => t`OKX Request`,
+    bash: () => t`Bash`,
+    sandbox_preview: () => t`Preview Site`,
+    read_file: () => t`Read File`,
+    write_file: () => t`Write File`,
+    todo: () => t`Todo`,
+    crypto_quotes_latest: () => t`Crypto Quotes`,
+    get_crypto_metadata: () => t`Crypto Metadata`,
+    exchange_info: () => t`Exchange Info`,
+    fear_and_greed_latest: () => t`Fear and Greed`,
+    search_markets: () => t`Search Markets`,
+    erc20_allowance: () => t`ERC-20 Allowance`,
+    evm_transaction_rescue: () => t`EVM Transaction Rescue`,
+    uniswap_v3_liquidity: () => t`Uniswap V3 Liquidity`,
+    firefly_get_account_connection: () => t`Account Connection`,
+    firefly_wallet_list: () => t`Wallet List`,
+    firefly_wallet_balance: () => t`Wallet Balance`,
+    firefly_wallet_transactions: () => t`Wallet Transactions`,
+    firefly_wallet_sign_message: () => t`Sign Message`,
+    firefly_wallet_sign_typed_data: () => t`Sign Typed Data`,
+    firefly_wallet_sign_transaction: () => t`Sign Transaction`,
+    firefly_wallet_send_transaction: () => t`Send Transaction`,
+    grep: () => t`Grep`,
+    glob: () => t`Glob`,
+    image_context: () => t`Image Context`,
+    web_fetch: () => t`Web Fetch`,
+    web_search: () => t`Web Search`,
+    get_profile: () => t`Get Profile`,
+    get_cast: () => t`Get Cast`,
+    get_post: () => t`Get Post`,
+    get_tweet: () => t`Get Tweet`,
+    get_feed: () => t`Get Feed`,
+    get_followers: () => t`Get Followers`,
+    get_following: () => t`Get Following`,
+    search_casts: () => t`Search Casts`,
+    search_posts: () => t`Search Posts`,
+    search_tweets: () => t`Search Tweets`,
+    search_users: () => t`Search Users`,
+    swap: () => t`Swap`,
 };
+
+const TOOL_PREFIX_BRANDS: Array<{ prefix: string; brand: string }> = [
+    { prefix: 'farcaster_', brand: 'Farcaster' },
+    { prefix: 'lens_', brand: 'Lens' },
+    { prefix: 'twitter_', brand: 'X' },
+    { prefix: 'okx_', brand: 'OKX' },
+];
 
 const TOOL_VARIANTS: Record<string, ToolRowVariant> = {
     crypto_quotes_latest: 'market',
@@ -135,14 +189,49 @@ function firstLine(text: string): string {
     return (nl === -1 ? text : text.slice(0, nl)).trim();
 }
 
-function humanizeToolName(name: string): string {
-    const titled = TOOL_TITLES[name];
-    if (titled) return titled;
+function humanizeSnake(name: string): string {
     return name
-        .replace(/^firefly_/, '')
         .split('_')
+        .filter((word) => word.length > 0)
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
+}
+
+function isExistingFileWrite(output: unknown): boolean {
+    if (typeof output === 'string') {
+        const trimmed = output.trim();
+
+        if (!trimmed.startsWith('{')) return false;
+
+        try {
+            return isExistingFileWrite(JSON.parse(trimmed) as unknown);
+        } catch {
+            return false;
+        }
+    }
+
+    return (
+        output !== null &&
+        typeof output === 'object' &&
+        !Array.isArray(output) &&
+        (output as Record<string, unknown>).existed === true
+    );
+}
+
+function translateToolTitle(name: string, output: unknown): string {
+    if (name === 'write_file' && isExistingFileWrite(output)) return t`Update File`;
+
+    const titled = TOOL_TITLES[name];
+    if (titled) return titled();
+
+    for (const { prefix, brand } of TOOL_PREFIX_BRANDS) {
+        if (!name.startsWith(prefix)) continue;
+        const rest = name.slice(prefix.length);
+        const action = TOOL_TITLES[rest];
+        return action ? `${brand} ${action()}` : `${brand} ${humanizeSnake(rest)}`;
+    }
+
+    return humanizeSnake(name.replace(/^firefly_/, ''));
 }
 
 export interface ToolRowModel {
@@ -150,6 +239,7 @@ export interface ToolRowModel {
     icon: ToolRowIcon;
     title: string;
     summary: string | null;
+    summaryHref: string | null;
     errorSummary: string | null;
 }
 
@@ -162,8 +252,9 @@ export function toolRowModel(
     return {
         variant: classifyTool(toolName),
         icon: resolveToolIcon(toolName),
-        title: humanizeToolName(toolName),
+        title: translateToolTitle(toolName, output),
         summary: summarizeToolResult(toolName, input, output),
+        summaryHref: toolResultHref(toolName, input),
         errorSummary: errorText ? firstLine(errorText) : null,
     };
 }

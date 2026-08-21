@@ -16,6 +16,17 @@ describe('toolRowModel', () => {
         expect(model.icon).toBe('etherscan');
     });
 
+    it('links etherscan_request to the public explorer page', () => {
+        const model = toolRowModel(
+            'etherscan_request',
+            { operation: 'account_txlist', chainid: '1', params: { address: '0xabc' } },
+            {},
+            undefined,
+        );
+        expect(model.summary).toBe('etherscan.io/address/0xabc');
+        expect(model.summaryHref).toBe('https://etherscan.io/address/0xabc');
+    });
+
     it('uses the command-line icon for bash', () => {
         const model = toolRowModel('bash', undefined, undefined, undefined);
         expect(model.title).toBe('Bash');
@@ -24,6 +35,7 @@ describe('toolRowModel', () => {
 
     it('uses the sandbox icon for sandbox_preview', () => {
         const model = toolRowModel('sandbox_preview', undefined, undefined, undefined);
+        expect(model.title).toBe('Preview Site');
         expect(model.icon).toBe('sandbox');
         expect(model.variant).toBe('read');
     });
@@ -36,6 +48,27 @@ describe('toolRowModel', () => {
     it('uses the pencil icon for write_file', () => {
         const model = toolRowModel('write_file', undefined, undefined, undefined);
         expect(model.icon).toBe('writeFile');
+        expect(model.title).toBe('Write File');
+    });
+
+    it('titles write_file as Update File when the path already existed', () => {
+        const model = toolRowModel(
+            'write_file',
+            { filePath: '/workspace/foo.ts' },
+            { path: '/workspace/foo.ts', existed: true },
+            undefined,
+        );
+        expect(model.title).toBe('Update File');
+    });
+
+    it('keeps Write File when creating a new path', () => {
+        const model = toolRowModel(
+            'write_file',
+            { filePath: '/workspace/foo.ts' },
+            { path: '/workspace/foo.ts', existed: false },
+            undefined,
+        );
+        expect(model.title).toBe('Write File');
     });
 
     it('uses the clipboard-list icon for todo', () => {
@@ -97,6 +130,17 @@ describe('toolRowModel', () => {
     it('strips the firefly_ prefix from the title', () => {
         const model = toolRowModel('firefly_wallet_list', undefined, undefined, undefined);
         expect(model.title).toBe('Wallet List');
+    });
+
+    it('uses a translated title for load_skill', () => {
+        expect(toolRowModel('load_skill', undefined, undefined, undefined).title).toBe('Load Skill');
+    });
+
+    it('keeps the platform brand and translates the action', () => {
+        expect(toolRowModel('farcaster_get_profile', undefined, undefined, undefined).title).toBe(
+            'Farcaster Get Profile',
+        );
+        expect(toolRowModel('okx_swap', undefined, undefined, undefined).title).toBe('OKX Swap');
     });
 
     it('summarizes in-flight args as a phrase, not JSON', () => {

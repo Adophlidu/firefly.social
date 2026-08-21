@@ -286,7 +286,7 @@ const GROUPS: ToolGroup[] = [
         tools: [
             { name: 'web_fetch', title: 'Web Fetch', icon: 'read' },
             { name: 'image_context', title: 'Image Context', icon: 'image', brand: true },
-            { name: 'sandbox_preview', title: 'Sandbox Preview', icon: 'sandbox', brand: true },
+            { name: 'sandbox_preview', title: 'Preview Site', icon: 'sandbox', brand: true },
         ],
     },
     {

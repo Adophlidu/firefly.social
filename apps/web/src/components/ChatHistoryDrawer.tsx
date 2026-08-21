@@ -35,6 +35,7 @@ function ChatHistoryGroupLabel({ group }: { group: ChatHistoryTimeGroup }) {
 interface ChatHistoryDrawerProps {
     open: boolean;
     activeSessionId: string | null;
+    streamingSessionId?: string | null;
     onClose: () => void;
     onExited?: () => void;
     onSelect: (sessionId: string) => void;
@@ -52,6 +53,7 @@ interface ChatHistoryDrawerProps {
 export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
     open,
     activeSessionId,
+    streamingSessionId = null,
     onClose,
     onExited,
     onSelect,
@@ -188,6 +190,7 @@ export const ChatHistoryDrawer = memo(function ChatHistoryDrawer({
                                                             key={session.sessionId}
                                                             session={session}
                                                             isActive={session.sessionId === activeSessionId}
+                                                            isStreaming={session.sessionId === streamingSessionId}
                                                             onSelect={handleSelect}
                                                             onRename={handleRename}
                                                             onPin={handlePin}

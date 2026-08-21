@@ -2509,6 +2509,9 @@ msgstr "e스포츠 라이브"
 msgid "Create your Firefly Profile"
 msgstr "Firefly 프로필 만들기"
 
+msgid "Streaming…"
+msgstr "응답 중…"
+
 #. js-lingui:icu=%7BtotalVotes%2C+plural%2C+one+%7B%7BtotalVotes%7D+Vote%7D+other+%7B%7BtotalVotes%7D+Votes%7D%7D&pluralize_on=totalVotes
 msgid "{totalVotes} Vote"
 msgid_plural "{totalVotes} Votes"

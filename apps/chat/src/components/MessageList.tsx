@@ -287,6 +287,7 @@ export const MessageList = memo(function MessageList({
                                 key={message.id}
                                 message={message}
                                 events={events}
+                                thread={messages}
                                 // HITL parks by emitting `turn.completed` (message status
                                 // becomes `complete`) while the tool stays
                                 // `approval-requested`. Gating on status would hide the

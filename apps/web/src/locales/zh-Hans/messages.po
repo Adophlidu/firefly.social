@@ -2509,6 +2509,9 @@ msgstr "电竞直播"
 msgid "Create your Firefly Profile"
 msgstr "创建 Firefly 账户"
 
+msgid "Streaming…"
+msgstr "正在回复…"
+
 #. js-lingui:icu=%7BtotalVotes%2C+plural%2C+one+%7B%7BtotalVotes%7D+Vote%7D+other+%7B%7BtotalVotes%7D+Votes%7D%7D&pluralize_on=totalVotes
 msgid "{totalVotes} Vote"
 msgid_plural "{totalVotes} Votes"

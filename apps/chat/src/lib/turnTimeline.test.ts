@@ -1,7 +1,16 @@
 import type { EveDynamicToolPart, EveMessage, MessageStreamEvent } from 'eve/client';
 import { describe, expect, it } from 'vitest';
 
-import { buildTurnTimeline, classifyToolActivity, formatDuration, resolveThinkEffort } from '#/lib/turnTimeline.js';
+import {
+    buildTurnTimeline,
+    classifyToolActivity,
+    countSocialNetworks,
+    countToolCalls,
+    formatDuration,
+    formatVisibleDuration,
+    resolveThinkEffort,
+    uniqueSocialNetworks,
+} from '#/lib/turnTimeline.js';
 
 function assistant(
     parts: EveMessage['parts'],
@@ -52,6 +61,46 @@ describe('formatDuration', () => {
     });
 });
 
+describe('formatVisibleDuration', () => {
+    it('hides missing and sub-second spans', () => {
+        expect(formatVisibleDuration(undefined)).toBeNull();
+        expect(formatVisibleDuration(0)).toBeNull();
+        expect(formatVisibleDuration(400)).toBeNull();
+        expect(formatVisibleDuration(1_200)).toBe('1s');
+    });
+});
+
+describe('countSocialNetworks', () => {
+    it('counts distinct platforms, not tool calls', () => {
+        const parts = [
+            { index: 0, part: tool('farcaster_get_cast_search', 'output-available', { toolCallId: 'f1' }) },
+            { index: 1, part: tool('lens_get_posts_by_author', 'output-available', { toolCallId: 'l1' }) },
+            { index: 2, part: tool('lens_get_profile', 'output-available', { toolCallId: 'l2' }) },
+        ];
+        expect(uniqueSocialNetworks(parts)).toEqual(['farcaster', 'lens']);
+        expect(countSocialNetworks(parts)).toBe(2);
+    });
+
+    it('falls back to the tool-call count when there is no platform prefix', () => {
+        const parts = [
+            { index: 0, part: tool('search_identity', 'output-available', { toolCallId: 's1' }) },
+            { index: 1, part: tool('search_identity', 'output-available', { toolCallId: 's2' }) },
+        ];
+        expect(countSocialNetworks(parts)).toBe(2);
+    });
+});
+
+describe('countToolCalls', () => {
+    it('counts etherscan_request calls in a chain group', () => {
+        const parts = [
+            { index: 0, part: tool('etherscan_request', 'output-available', { toolCallId: 'e1' }) },
+            { index: 1, part: tool('etherscan_request', 'output-available', { toolCallId: 'e2' }) },
+        ];
+        expect(countToolCalls(parts, 'etherscan_request')).toBe(2);
+        expect(countToolCalls(parts)).toBe(2);
+    });
+});
+
 describe('resolveThinkEffort', () => {
     it('prefers duration when present', () => {
         expect(resolveThinkEffort(1_000, 8_000)).toBe('brief');
@@ -97,6 +146,21 @@ describe('buildTurnTimeline', () => {
         expect(nodes[0].groups[1]?.count).toBe(3);
         expect(nodes[0].groups[2]?.fileCount).toBe(2);
         expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'text' } });
+    });
+
+    it('skips whitespace-only text so adjacent explore tools stay in one group', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    { type: 'text', state: 'done', text: '\n' },
+                    tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes).toHaveLength(1);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', count: 2 } });
     });
 
     it('does not wrap a single tool call as Worked', () => {

@@ -8,15 +8,19 @@ import { memo, useMemo } from 'react';
 import { Markdown } from '#/components/Markdown.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
 import { ToolCallCard } from '#/components/ToolCallCard.js';
-import { TurnActivityGroupRow, TurnActivityRow, WorkedKindSummary } from '#/components/TurnActivityGroup.js';
+import { TurnActivityGroupRow, TurnActivityRow } from '#/components/TurnActivityGroup.js';
+import { previousFileContent, writeTargetPath } from '#/lib/parseFileWrite.js';
 import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
 import { latestSandboxPreview } from '#/lib/sandboxPreview.js';
 import { toolRowModel } from '#/lib/toolRowModel.js';
+import { hasVisibleText } from '#/lib/turnActivity.js';
 import { type ActivityGroup, buildTurnTimeline } from '#/lib/turnTimeline.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
     events?: readonly MessageStreamEvent[];
+    /** Thread messages, used to diff a write against the previous version of the file. */
+    thread?: readonly EveMessage[];
     /** True when this is the latest message, so unanswered HITL cards can still collect a reply. */
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
@@ -42,6 +46,7 @@ function ReasoningBody({ text }: { text: string }) {
 export const AssistantMessage = memo(function AssistantMessage({
     message,
     events,
+    thread,
     interactive,
     onRespond,
     onShare,
@@ -55,6 +60,14 @@ export const AssistantMessage = memo(function AssistantMessage({
         .join('\n\n');
     const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
+    const fileThread = thread ?? [message];
+
+    const priorFileContent = (part: EveMessagePart, index: number) => {
+        if (part.type !== 'dynamic-tool' || part.toolName !== 'write_file') return null;
+        const path = writeTargetPath(part.input, part.state === 'output-available' ? part.output : undefined);
+        if (!path) return null;
+        return previousFileContent(fileThread, message.id, index, path);
+    };
 
     const renderStandalone = (part: EveMessagePart, index: number) => {
         switch (part.type) {
@@ -71,6 +84,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                         part={part}
                         interactive={interactive}
                         isStreaming={isStreaming}
+                        previousFileContent={priorFileContent(part, index)}
                         onRespond={onRespond}
                     />
                 );
@@ -102,7 +116,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     const renderGroupParts = (group: ActivityGroup) =>
         group.parts.map(({ part, index }) => {
             if (part.type === 'reasoning') {
-                return part.text ? <ReasoningBody key={index} text={part.text} /> : null;
+                return hasVisibleText(part.text) ? <ReasoningBody key={index} text={part.text} /> : null;
             }
             if (part.type === 'dynamic-tool') {
                 return (
@@ -112,6 +126,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                         interactive={interactive}
                         isStreaming={isStreaming}
                         showPreviewButton={false}
+                        previousFileContent={priorFileContent(part, index)}
                         onRespond={onRespond}
                     />
                 );
@@ -141,6 +156,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                             <TurnActivityGroupRow
                                 key={`group:${nodeIndex}`}
                                 group={node.group}
+                                expandAll
                                 trailing={previewTrailing(node.group.parts.map(({ part }) => part))}
                             >
                                 {renderGroupParts(node.group)}
@@ -157,7 +173,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                             thinkEffort={null}
                             durationMs={node.durationMs}
                             startMs={node.startMs}
-                            extra={<WorkedKindSummary groups={node.groups} />}
+                            expandAll
                             trailing={previewTrailing(
                                 node.groups.flatMap((group) => group.parts.map(({ part }) => part)),
                             )}

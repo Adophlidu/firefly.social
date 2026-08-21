@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import {
     formatStreamErrorDetail,
     hasActiveProgress,
+    hasVisibleContent,
+    hasVisibleText,
     resolveStreamFailure,
     resolveThinkingActivity,
     shouldShowThinking,
@@ -35,6 +37,22 @@ function tool(state: EveDynamicToolPart['state']): EveDynamicToolPart {
     }
     throw new Error(`unused tool state ${state}`);
 }
+
+describe('hasVisibleText', () => {
+    it('rejects empty and whitespace-only copy', () => {
+        expect(hasVisibleText('')).toBe(false);
+        expect(hasVisibleText('\n')).toBe(false);
+        expect(hasVisibleText('  \n\t')).toBe(false);
+        expect(hasVisibleText('Hello')).toBe(true);
+    });
+});
+
+describe('hasVisibleContent', () => {
+    it('ignores whitespace-only text parts', () => {
+        expect(hasVisibleContent(assistant([{ type: 'text', state: 'done', text: '\n' }]))).toBe(false);
+        expect(hasVisibleContent(assistant([{ type: 'text', state: 'done', text: 'Hi' }]))).toBe(true);
+    });
+});
 
 describe('shouldShowThinking', () => {
     it('shows while the turn is submitted, before any stream event', () => {

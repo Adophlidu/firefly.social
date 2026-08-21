@@ -8,13 +8,18 @@ function isRunningTool(part: EveMessagePart): boolean {
     return part.type === 'dynamic-tool' && (part.state === 'input-streaming' || part.state === 'input-available');
 }
 
+/** True when markdown would render visible copy, not just an empty wrapper. */
+export function hasVisibleText(text: string): boolean {
+    return text.trim().length > 0;
+}
+
 /** True when the message already has something the thread would render. */
 export function hasVisibleContent(message: EveMessage | undefined): boolean {
     if (!message) return false;
     return message.parts.some(
         (part) =>
-            (part.type === 'text' && part.text.length > 0) ||
-            (part.type === 'reasoning' && part.text.length > 0) ||
+            (part.type === 'text' && hasVisibleText(part.text)) ||
+            (part.type === 'reasoning' && hasVisibleText(part.text)) ||
             part.type === 'dynamic-tool' ||
             part.type === 'authorization',
     );

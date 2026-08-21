@@ -68,6 +68,48 @@ function hostFromUrl(url: string): string {
     }
 }
 
+function previewUrlLabel(url: string): string | null {
+    if (!/^https?:\/\//.test(url)) return null;
+
+    try {
+        const parsed = new URL(url);
+        const path = parsed.pathname.replace(/\/+$/, '');
+        return path ? `${parsed.hostname}${path}` : parsed.hostname;
+    } catch {
+        return url;
+    }
+}
+
+function readPreviewUrl(value: unknown): string | null {
+    const direct = asString(unwrap(value));
+    if (direct && /^https?:\/\//.test(direct)) return direct;
+    return pickString(recordOf(value), ['url', 'previewUrl', 'preview_url']);
+}
+
+function coercePort(value: unknown): number | null {
+    if (typeof value === 'number' && Number.isInteger(value) && value > 0 && value <= 65_535) return value;
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    if (!/^\d+$/.test(trimmed)) return null;
+    const port = Number(trimmed);
+    return port > 0 && port <= 65_535 ? port : null;
+}
+
+function readPorts(record: Record<string, unknown> | null): number[] {
+    if (!record) return [];
+    const single = coercePort(record.port);
+    if (single !== null) return [single];
+    if (!Array.isArray(record.ports)) return [];
+
+    const ports: number[] = [];
+    for (const item of record.ports) {
+        const port = coercePort(item);
+        if (port !== null) ports.push(port);
+    }
+
+    return ports;
+}
+
 function countOf(value: unknown, keys: readonly string[]): number | null {
     if (Array.isArray(value)) return value.length;
     const record = recordOf(value);
@@ -115,6 +157,128 @@ const IDENTITY_KEYS = [
 ] as const;
 
 const LIST_KEYS = ['list', 'results', 'items', 'data', 'wallets', 'transactions', 'matches'] as const;
+
+const IDENTITY_PLATFORM_KEYS = [
+    'twitter',
+    'farcaster',
+    'lens',
+    'ens',
+    'eth',
+    'bsky',
+    'account',
+    'solana',
+    'base.eth',
+    'sns',
+    'skr',
+] as const;
+
+const IDENTITY_NAME_PREVIEW = 3;
+const WALLET_NAME_PREVIEW = 2;
+
+function compactLabel(value: string): string {
+    const trimmed = firstLine(value);
+    if (/^0x[a-fA-F0-9]{40}$/.test(trimmed)) return `${trimmed.slice(0, 6)}…${trimmed.slice(-4)}`;
+    if (/^0x[a-fA-F0-9]{64}$/.test(trimmed)) return `${trimmed.slice(0, 8)}…${trimmed.slice(-4)}`;
+    if (trimmed.length > 32) return `${trimmed.slice(0, 29)}…`;
+    return trimmed;
+}
+
+function profileLabel(profile: Record<string, unknown> | null): string | null {
+    const raw =
+        pickString(profile, ['name', 'handle', 'displayName', 'display_name', 'username']) ??
+        asString(profile?.platform_id);
+    return raw ? compactLabel(raw) : null;
+}
+
+function identityItemLabel(item: unknown): string | null {
+    const record = asRecord(item);
+    if (!record) return null;
+
+    const direct = profileLabel(record);
+    if (direct) return direct;
+
+    let hit: Record<string, unknown> | null = null;
+    let first: Record<string, unknown> | null = null;
+    for (const key of IDENTITY_PLATFORM_KEYS) {
+        const entries = record[key];
+        if (!Array.isArray(entries)) continue;
+
+        for (const entry of entries) {
+            const profile = asRecord(entry);
+            if (!profile) continue;
+
+            if (!first) first = profile;
+            if (profile.hit === true) {
+                hit = profile;
+                break;
+            }
+        }
+
+        if (hit) break;
+    }
+
+    return profileLabel(hit ?? first);
+}
+
+function listItems(value: unknown): unknown[] {
+    const unwrapped = unwrap(value);
+    if (Array.isArray(unwrapped)) return unwrapped;
+
+    const record = recordOf(unwrapped);
+    if (!record) return [];
+
+    for (const key of ['list', ...LIST_KEYS]) {
+        const field = record[key];
+        if (Array.isArray(field)) return field;
+    }
+
+    return [];
+}
+
+function previewIdentityNames(output: unknown): { names: string[]; total: number } {
+    const items = listItems(output);
+    const names: string[] = [];
+    const seen = new Set<string>();
+    for (const item of items) {
+        const label = identityItemLabel(item);
+        if (!label || seen.has(label)) continue;
+
+        seen.add(label);
+        if (names.length < IDENTITY_NAME_PREVIEW) names.push(label);
+    }
+
+    return { names, total: items.length };
+}
+
+function formatNameList(names: readonly string[]): string {
+    return names.join(', ');
+}
+
+function compactWalletAddress(value: string): string {
+    const trimmed = firstLine(value);
+    if (trimmed.length <= 12) return trimmed;
+    return `${trimmed.slice(0, 6)}…${trimmed.slice(-4)}`;
+}
+
+function walletItemLabel(item: unknown): string | null {
+    const address = asString(item) ?? pickString(asRecord(item), ['address']);
+    return address ? compactWalletAddress(address) : null;
+}
+
+function previewWalletLabels(output: unknown): { names: string[]; total: number } {
+    const items = listItems(output);
+    const names: string[] = [];
+    const seen = new Set<string>();
+    for (const item of items) {
+        const label = walletItemLabel(item);
+        if (!label || seen.has(label)) continue;
+
+        seen.add(label);
+        if (names.length < WALLET_NAME_PREVIEW) names.push(label);
+    }
+
+    return { names, total: items.length };
+}
 
 function summarizeBash(input: unknown, _output: unknown): string | null {
     return parseBashResult(input, undefined)?.command ?? null;
@@ -192,20 +356,50 @@ function summarizeLoadSkill(input: unknown, _output: unknown): string | null {
     return pickString(recordOf(input), ['name', 'skill', 'id']);
 }
 
-function summarizeSandboxPreview(_input: unknown, output: unknown): string | null {
-    const url = asString(unwrap(output)) ?? pickString(recordOf(output), ['url']);
-    return url && /^https?:\/\//.test(url) ? hostFromUrl(url) : null;
+function summarizeSandboxPreview(input: unknown, output: unknown): string | null {
+    const url = readPreviewUrl(output) ?? readPreviewUrl(input);
+    const urlLabel = url ? previewUrlLabel(url) : null;
+    if (urlLabel) return urlLabel;
+
+    const path = pickString(recordOf(output), ['path']) ?? pickString(recordOf(input), ['path']);
+    const ports = readPorts(recordOf(output));
+    const previewPorts = ports.length > 0 ? ports : readPorts(recordOf(input));
+    const [port, ...extraPorts] = previewPorts;
+    if (port !== undefined && extraPorts.length === 0) {
+        return path ? t`Port ${port} · ${path}` : t`Port ${port}`;
+    }
+    if (previewPorts.length > 1) {
+        const list = previewPorts.join(', ');
+        return path ? t`Ports ${list} · ${path}` : t`Ports ${list}`;
+    }
+    if (path) return path;
+    if (output !== undefined && output !== null) return t`Live site`;
+    return null;
 }
 
 function summarizeSearchIdentity(input: unknown, output: unknown): string | null {
+    const { names, total } = previewIdentityNames(output);
+    if (names.length > 0) {
+        const head = formatNameList(names);
+        if (total > names.length) return t`${head} among ${total} identities`;
+        return head;
+    }
+
     const n = countOf(output, ['list', ...LIST_KEYS]);
     if (n !== null) {
         return plural(n, { one: '# identity', other: '# identities' });
     }
-    return pickString(recordOf(input), ['query', 'q']);
+    return pickString(recordOf(input), ['keyword', 'query', 'q']);
 }
 
 function summarizeWalletList(_input: unknown, output: unknown): string | null {
+    const { names, total } = previewWalletLabels(output);
+    if (names.length > 0) {
+        const head = formatNameList(names);
+        if (total > names.length) return t`${head} among ${total} wallets`;
+        return head;
+    }
+
     const n = countOf(output, ['wallets', ...LIST_KEYS]);
     if (n === null) return null;
     return plural(n, { one: '# wallet', other: '# wallets' });
@@ -217,30 +411,190 @@ function summarizeWalletTransactions(_input: unknown, output: unknown): string |
     return plural(n, { one: '# transaction', other: '# transactions' });
 }
 
-function summarizeSocial(input: unknown, output: unknown): string | null {
-    const n = countOf(output, LIST_KEYS);
+function summarizeSocial(toolName: string, input: unknown, output: unknown): string | null {
+    const n = countOf(output, ['casts', 'posts', 'followers', ...LIST_KEYS]);
     const label =
-        pickString(recordOf(input), ['handle', 'username', 'fid', 'query', 'q', 'url', 'address']) ??
-        pickString(recordOf(output), ['handle', 'username', 'name', 'title']);
+        pickString(recordOf(input), [
+            'keyword',
+            'fidHandle',
+            'channelHandle',
+            'handle',
+            'username',
+            'fid',
+            'query',
+            'q',
+            'url',
+            'address',
+        ]) ?? pickString(recordOf(output), ['handle', 'username', 'name', 'title']);
+
+    if (toolName.includes('_cast')) {
+        if (label && n !== null) {
+            return plural(n, { one: `# cast for ${label}`, other: `# casts for ${label}` });
+        }
+        if (n !== null) return plural(n, { one: '# cast', other: '# casts' });
+        return label;
+    }
+
+    if (toolName.includes('_post')) {
+        if (label && n !== null) {
+            return plural(n, { one: `# post for ${label}`, other: `# posts for ${label}` });
+        }
+        if (n !== null) return plural(n, { one: '# post', other: '# posts' });
+        return label;
+    }
+
     if (label && n !== null) {
         return plural(n, {
             one: `# result for ${label}`,
             other: `# results for ${label}`,
         });
     }
-    return label ?? (n !== null ? String(n) : null);
+    if (n !== null) return plural(n, { one: '# result', other: '# results' });
+    return label;
+}
+
+const ETHERSCAN_EXPLORERS: Record<string, string> = {
+    '1': 'etherscan.io',
+    '10': 'optimistic.etherscan.io',
+    '56': 'bscscan.com',
+    '137': 'polygonscan.com',
+    '8453': 'basescan.org',
+    '42161': 'arbiscan.io',
+    '59144': 'lineascan.build',
+    '11155111': 'sepolia.etherscan.io',
+};
+
+/** Address-page tabs that match firefly_agent operation / Etherscan action names. */
+const ETHERSCAN_ADDRESS_TABS: Record<string, string> = {
+    account_txlist_internal: 'internaltx',
+    txlistinternal: 'internaltx',
+    account_token_tx: 'tokentx',
+    tokentx: 'tokentx',
+    account_token_nft_tx: 'nfttransfers',
+    tokennfttx: 'nfttransfers',
+    account_token_1155_tx: 'tokenerc1155',
+    token1155tx: 'tokenerc1155',
+    contract_abi: 'code',
+    getabi: 'code',
+    contract_source_code: 'code',
+    getsourcecode: 'code',
+    logs_get_logs: 'events',
+    getLogs: 'events',
+};
+
+const ETHERSCAN_TOKEN_PAGES = new Set(['token_supply', 'tokensupply', 'account_token_balance', 'tokenbalance']);
+const ETHERSCAN_BLOCK_PAGES = new Set([
+    'block_countdown',
+    'block_txns_count',
+    'getblockcountdown',
+    'getblocktxnscount',
+    'eth_getBlockByNumber',
+    'proxy_get_block_by_number',
+]);
+
+function stringParams(record: Record<string, unknown> | null): Record<string, string> {
+    if (!record) return {};
+
+    const params: Record<string, string> = {};
+    for (const [key, value] of Object.entries(record)) {
+        if (
+            key === 'params' ||
+            key === 'operation' ||
+            key === 'module' ||
+            key === 'action' ||
+            key === 'chainid' ||
+            key === 'apikey'
+        ) {
+            continue;
+        }
+
+        const text = asString(value);
+        if (text) params[key] = text;
+    }
+
+    return { ...params, ...stringParams(recordOf(record.params)) };
+}
+
+function etherscanAction(record: Record<string, unknown> | null): string | null {
+    const nested = recordOf(record?.params);
+    return pickString(record, ['operation', 'action', 'method']) ?? pickString(nested, ['action', 'method']);
+}
+
+function etherscanExplorerHost(chainid: string | null): { host: string; chainQuery: string | null } {
+    const id = chainid && chainid !== '' ? chainid : '1';
+    const host = ETHERSCAN_EXPLORERS[id];
+    if (host) return { host, chainQuery: null };
+
+    return { host: 'etherscan.io', chainQuery: id };
+}
+
+function etherscanExplorerPath(action: string | null, params: Record<string, string>): string | null {
+    const txhash = params.txhash ?? params.txHash;
+    if (txhash) return `/tx/${txhash}`;
+
+    if (action === 'gas_oracle' || action === 'gasoracle') return '/gastracker';
+
+    if (action === 'proxy_block_number' || action === 'eth_blockNumber') return '/blocks';
+
+    const token = params.contractaddress;
+    if (token && action && ETHERSCAN_TOKEN_PAGES.has(action)) return `/token/${token}`;
+
+    const block = params.blockno ?? params.block;
+    if (block && (action?.startsWith('block_') || (action !== null && ETHERSCAN_BLOCK_PAGES.has(action)))) {
+        return `/block/${block}`;
+    }
+
+    const address = params.address ?? token;
+    if (address) {
+        const tab = action ? (ETHERSCAN_ADDRESS_TABS[action] ?? null) : null;
+        return tab ? `/address/${address}#${tab}` : `/address/${address}`;
+    }
+
+    if (block) return `/block/${block}`;
+
+    return null;
+}
+
+function displayExplorerUrl(href: string): string {
+    try {
+        const url = new URL(href);
+        const path = url.pathname
+            .split('/')
+            .map((segment) => (segment ? compactLabel(segment) : segment))
+            .join('/');
+        const chainid = url.searchParams.get('chainid');
+        const query = chainid && chainid !== '1' ? `?chainid=${chainid}` : '';
+        return `${url.host}${path}${url.hash}${query}`;
+    } catch {
+        return href;
+    }
+}
+
+/** Public explorer page for an `etherscan_request` call, or null if none can be built. */
+export function etherscanExplorerHref(input: unknown): string | null {
+    const record = recordOf(input);
+    if (!record) return null;
+
+    const { host, chainQuery } = etherscanExplorerHost(pickString(record, ['chainid', 'chainId']));
+    const path = etherscanExplorerPath(etherscanAction(record), stringParams(record));
+    if (!path) return null;
+
+    const hashIndex = path.indexOf('#');
+    const pathname = hashIndex === -1 ? path : path.slice(0, hashIndex);
+    const hash = hashIndex === -1 ? '' : path.slice(hashIndex);
+    const query = chainQuery ? `?chainid=${chainQuery}` : '';
+    return `https://${host}${pathname}${query}${hash}`;
+}
+
+export function toolResultHref(toolName: string, input: unknown): string | null {
+    if (toolName !== 'etherscan_request') return null;
+    return etherscanExplorerHref(input);
 }
 
 function summarizeEtherscan(input: unknown, output: unknown): string | null {
-    const record = recordOf(input);
-    const operation = pickString(record, ['operation']);
-    if (operation) return operation;
+    const href = etherscanExplorerHref(input);
+    if (href) return displayExplorerUrl(href);
 
-    const nested = recordOf(record?.params);
-    const action = pickString(record, ['action', 'method']) ?? pickString(nested, ['action', 'method']);
-    const moduleName = pickString(record, ['module']) ?? pickString(nested, ['module']);
-    if (action && moduleName) return `${moduleName}.${action}`;
-    if (action) return action;
     return summarizeGeneric(input, output);
 }
 
@@ -299,7 +653,7 @@ export function summarizeToolResult(toolName: string, input: unknown, output: un
     const specific = SUMMARIZERS[toolName];
     if (specific) return specific(input, output);
     if (toolName.startsWith('farcaster_') || toolName.startsWith('lens_') || toolName.startsWith('twitter_')) {
-        return summarizeSocial(input, output);
+        return summarizeSocial(toolName, input, output);
     }
     if (toolName.startsWith('okx_')) return summarizeOkx(input, output);
     return summarizeGeneric(input, output);

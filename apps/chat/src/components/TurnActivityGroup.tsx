@@ -1,11 +1,14 @@
 'use client';
 
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArrowsRightLeftIcon,
     ArrowTrendingUpIcon,
     BanknotesIcon,
     CheckCircleIcon,
+    ChevronDoubleDownIcon,
+    ChevronDoubleUpIcon,
     ChevronDownIcon,
     CircleStackIcon,
     ClipboardDocumentListIcon,
@@ -18,11 +21,18 @@ import {
     SparklesIcon,
     UserIcon,
 } from '@heroicons/react/24/outline';
-import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { createContext, memo, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 
 import css from '#/components/ToolCallCard.module.css';
-import { type ActivityGroup, type ActivityKind, formatDuration, type ThinkEffort } from '#/lib/turnTimeline.js';
+import {
+    type ActivityGroup,
+    type ActivityKind,
+    countSocialNetworks,
+    countToolCalls,
+    formatVisibleDuration,
+    type ThinkEffort,
+} from '#/lib/turnTimeline.js';
 
 const ACTIVITY_ICONS: Record<ActivityKind | 'worked', ReactNode> = {
     think: <LightBulbIcon width={14} height={14} />,
@@ -64,12 +74,16 @@ function ActivityLabel({
     count,
     fileCount,
     thinkEffort,
+    networkCount,
+    etherscanCount,
 }: {
     kind: ActivityKind | 'worked';
     running: boolean;
     count: number;
     fileCount: number;
     thinkEffort: ThinkEffort | null;
+    networkCount: number;
+    etherscanCount: number;
 }) {
     if (kind === 'worked') return running ? <Trans>Working…</Trans> : <Trans>Worked</Trans>;
     if (kind === 'think') {
@@ -79,7 +93,10 @@ function ActivityLabel({
         return <Trans>Thought</Trans>;
     }
     if (kind === 'explore') {
-        return running ? <Trans>Exploring</Trans> : <Trans>Explored</Trans>;
+        if (running) {
+            return count === 1 ? <Trans>Exploring 1 source</Trans> : <Trans>Exploring {count} sources</Trans>;
+        }
+        return count === 1 ? <Trans>Explored 1 source</Trans> : <Trans>Explored {count} sources</Trans>;
     }
     if (kind === 'edit') {
         const files = fileCount > 0 ? fileCount : count;
@@ -92,34 +109,129 @@ function ActivityLabel({
         if (running) return count === 1 ? <Trans>Running command</Trans> : <Trans>Running {count} commands</Trans>;
         return count === 1 ? <Trans>Ran command</Trans> : <Trans>Ran {count} commands</Trans>;
     }
-    if (kind === 'preview') return running ? <Trans>Opening preview</Trans> : <Trans>Preview</Trans>;
-    if (kind === 'skill') return running ? <Trans>Loading skill</Trans> : <Trans>Loaded skill</Trans>;
-    if (kind === 'todo') return running ? <Trans>Updating todos</Trans> : <Trans>Updated todos</Trans>;
-    if (kind === 'market') return running ? <Trans>Checking markets</Trans> : <Trans>Market data</Trans>;
-    if (kind === 'chain') return running ? <Trans>Reading chain</Trans> : <Trans>On-chain</Trans>;
-    if (kind === 'trade') return running ? <Trans>Trading</Trans> : <Trans>Trade</Trans>;
-    if (kind === 'social') return running ? <Trans>Checking social</Trans> : <Trans>Social</Trans>;
-    if (kind === 'wallet') return running ? <Trans>Checking wallet</Trans> : <Trans>Wallet</Trans>;
-    return running ? <Trans>Using tools</Trans> : <Trans>Used tools</Trans>;
+    if (kind === 'preview') {
+        if (running) {
+            return count === 1 ? <Trans>Opening 1 site preview</Trans> : <Trans>Opening {count} site previews</Trans>;
+        }
+        return count === 1 ? <Trans>Opened 1 site preview</Trans> : <Trans>Opened {count} site previews</Trans>;
+    }
+    if (kind === 'skill') {
+        if (running) {
+            return count === 1 ? <Trans>Loading 1 skill</Trans> : <Trans>Loading {count} skills</Trans>;
+        }
+        return count === 1 ? <Trans>Loaded 1 skill</Trans> : <Trans>Loaded {count} skills</Trans>;
+    }
+    if (kind === 'todo') {
+        if (running) {
+            return count === 1 ? <Trans>Updating todos</Trans> : <Trans>Updating todos {count} times</Trans>;
+        }
+        return count === 1 ? <Trans>Updated todos</Trans> : <Trans>Updated todos {count} times</Trans>;
+    }
+    if (kind === 'market') {
+        if (running) {
+            return count === 1 ? <Trans>Checking 1 market</Trans> : <Trans>Checking {count} markets</Trans>;
+        }
+        return count === 1 ? <Trans>Checked 1 market</Trans> : <Trans>Checked {count} markets</Trans>;
+    }
+    if (kind === 'chain') {
+        if (etherscanCount === count && etherscanCount > 0) {
+            if (running) {
+                return etherscanCount === 1 ? (
+                    <Trans>Making 1 Etherscan request</Trans>
+                ) : (
+                    <Trans>Making {etherscanCount} Etherscan requests</Trans>
+                );
+            }
+            return etherscanCount === 1 ? (
+                <Trans>Made 1 Etherscan request</Trans>
+            ) : (
+                <Trans>Made {etherscanCount} Etherscan requests</Trans>
+            );
+        }
+        if (running) {
+            return count === 1 ? (
+                <Trans>Making 1 on-chain lookup</Trans>
+            ) : (
+                <Trans>Making {count} on-chain lookups</Trans>
+            );
+        }
+        return count === 1 ? <Trans>Made 1 on-chain lookup</Trans> : <Trans>Made {count} on-chain lookups</Trans>;
+    }
+    if (kind === 'trade') {
+        if (running) {
+            return count === 1 ? <Trans>Making 1 trade lookup</Trans> : <Trans>Making {count} trade lookups</Trans>;
+        }
+        return count === 1 ? <Trans>Made 1 trade lookup</Trans> : <Trans>Made {count} trade lookups</Trans>;
+    }
+    if (kind === 'social') {
+        const networks = networkCount > 0 ? networkCount : count;
+        if (running) {
+            return networks === 1 ? (
+                <Trans>Querying 1 social network</Trans>
+            ) : (
+                <Trans>Querying {networks} social networks</Trans>
+            );
+        }
+        return networks === 1 ? (
+            <Trans>Queried 1 social network</Trans>
+        ) : (
+            <Trans>Queried {networks} social networks</Trans>
+        );
+    }
+    if (kind === 'wallet') {
+        if (running) {
+            return count === 1 ? <Trans>Making 1 wallet lookup</Trans> : <Trans>Making {count} wallet lookups</Trans>;
+        }
+        return count === 1 ? <Trans>Made 1 wallet lookup</Trans> : <Trans>Made {count} wallet lookups</Trans>;
+    }
+    if (running) {
+        return count === 1 ? <Trans>Using 1 tool</Trans> : <Trans>Using {count} tools</Trans>;
+    }
+    return count === 1 ? <Trans>Used 1 tool</Trans> : <Trans>Used {count} tools</Trans>;
 }
 
-function MetaBits({ durationMs, extra }: { durationMs: number | undefined; extra?: ReactNode }) {
-    const duration = durationMs !== undefined ? formatDuration(durationMs) : null;
-    if (!duration && !extra) return null;
+interface NestedExpandCommand {
+    readonly value: boolean;
+    readonly generation: number;
+}
+
+const NestedExpandContext = createContext<NestedExpandCommand | null>(null);
+
+const ActivityExpandAllButton = memo(function ActivityExpandAllButton({
+    expanded,
+    onClick,
+}: {
+    expanded: boolean;
+    onClick: () => void;
+}) {
+    const { t } = useLingui();
+    const label = expanded ? t`Collapse all` : t`Expand all`;
+    return (
+        <Tooltip content={label} placement="top">
+            <button
+                type="button"
+                aria-label={label}
+                aria-expanded={expanded}
+                className="flex size-5 shrink-0 items-center justify-center rounded text-second opacity-0 transition-opacity hover:bg-lightBg hover:text-main focus-visible:opacity-100 group-hover/activity:opacity-100"
+                onClick={onClick}
+            >
+                {expanded ? (
+                    <ChevronDoubleUpIcon width={14} height={14} />
+                ) : (
+                    <ChevronDoubleDownIcon width={14} height={14} />
+                )}
+            </button>
+        </Tooltip>
+    );
+});
+
+function MetaBits({ durationMs }: { durationMs: number | undefined }) {
+    const duration = formatVisibleDuration(durationMs);
+    if (!duration) return null;
     return (
         <>
-            {duration ? (
-                <>
-                    <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
-                    <span className="shrink-0 text-xs text-second">{duration}</span>
-                </>
-            ) : null}
-            {extra ? (
-                <>
-                    <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
-                    <span className="min-w-0 truncate whitespace-nowrap text-xs text-second">{extra}</span>
-                </>
-            ) : null}
+            <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
+            <span className="shrink-0 text-xs text-second">{duration}</span>
         </>
     );
 }
@@ -132,10 +244,15 @@ interface TurnActivityRowProps {
     thinkEffort: ThinkEffort | null;
     durationMs: number | undefined;
     startMs: number | undefined;
-    extra?: ReactNode;
     trailing?: ReactNode;
+    /** Distinct social networks in this group; used by the social label. */
+    networkCount?: number;
+    /** `etherscan_request` calls in this group; used by the chain label. */
+    etherscanCount?: number;
     /** Open the nested tool list on mount. Todo groups default to expanded. */
     defaultExpanded?: boolean;
+    /** Control next to the label that expands or collapses this row and nested activity rows. */
+    expandAll?: boolean;
     children?: ReactNode;
 }
 
@@ -147,12 +264,17 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     thinkEffort,
     durationMs,
     startMs,
-    extra,
     trailing,
+    networkCount = 0,
+    etherscanCount = 0,
     defaultExpanded = false,
+    expandAll = false,
     children,
 }: TurnActivityRowProps) {
+    const nestedExpand = useContext(NestedExpandContext);
     const [expanded, setExpanded] = useState(defaultExpanded);
+    const [seenGeneration, setSeenGeneration] = useState(0);
+    const [nestedCommand, setNestedCommand] = useState<NestedExpandCommand>({ value: false, generation: 0 });
     const [fallbackStartMs] = useState(() => Date.now());
     const effectiveStartMs = startMs ?? (running ? fallbackStartMs : undefined);
     const displayedDurationMs = useDisplayedDurationMs(effectiveStartMs, durationMs, running);
@@ -160,77 +282,118 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     if (displayedDurationMs !== undefined) frozenDurationRef.current = displayedDurationMs;
     const durationToShow = displayedDurationMs ?? frozenDurationRef.current;
     const expandable = Boolean(children);
+    if (nestedExpand && nestedExpand.generation !== seenGeneration) {
+        setSeenGeneration(nestedExpand.generation);
+        setExpanded(nestedExpand.value);
+    }
+    const allExpanded = kind === 'worked' ? expanded && nestedCommand.generation > 0 && nestedCommand.value : expanded;
+
+    const body = expanded && expandable ? <div className="ml-[21px] flex flex-col">{children}</div> : null;
 
     return (
-        <div className="flex flex-col" data-state={running ? 'running' : undefined}>
+        <div
+            className={classNames('flex flex-col', { 'group/activity': expandAll })}
+            data-state={running ? 'running' : undefined}
+        >
             <div className="flex h-6 w-full items-center gap-2">
-                <button
-                    type="button"
-                    className={classNames('group flex h-6 min-w-0 flex-1 items-center text-left', {
-                        'cursor-default': !expandable,
-                    })}
-                    onClick={() => expandable && setExpanded((current) => !current)}
-                >
-                    <span
-                        className={classNames('flex min-w-0 max-w-full items-center', running ? css.pulse : undefined)}
+                <div className="flex min-w-0 flex-1 items-center gap-1">
+                    <button
+                        type="button"
+                        className={classNames('group flex h-6 min-w-0 items-center text-left', {
+                            'cursor-default': !expandable,
+                        })}
+                        onClick={() => expandable && setExpanded((current) => !current)}
                     >
                         <span
-                            className="relative flex size-3.5 shrink-0 items-center justify-center text-second"
-                            aria-hidden
+                            className={classNames(
+                                'flex min-w-0 max-w-full items-center',
+                                running ? css.pulse : undefined,
+                            )}
                         >
                             <span
-                                className={classNames(
-                                    'inline-flex transition-opacity',
-                                    expandable ? (expanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0') : '',
-                                )}
+                                className="relative flex size-3.5 shrink-0 items-center justify-center text-second"
+                                aria-hidden
                             >
-                                {ACTIVITY_ICONS[kind]}
-                            </span>
-                            {expandable ? (
-                                <ChevronDownIcon
-                                    width={14}
-                                    height={14}
+                                <span
                                     className={classNames(
-                                        'absolute inset-0 m-auto text-second transition-opacity',
-                                        expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                                        'inline-flex transition-opacity',
+                                        expandable
+                                            ? expanded
+                                                ? 'opacity-0'
+                                                : 'opacity-100 group-hover:opacity-0'
+                                            : '',
                                     )}
+                                >
+                                    {ACTIVITY_ICONS[kind]}
+                                </span>
+                                {expandable ? (
+                                    <ChevronDownIcon
+                                        width={14}
+                                        height={14}
+                                        className={classNames(
+                                            'absolute inset-0 m-auto text-second transition-opacity',
+                                            expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                                        )}
+                                    />
+                                ) : null}
+                            </span>
+                            <span className="ml-1.5 shrink-0 text-xs text-second">
+                                <ActivityLabel
+                                    kind={kind}
+                                    running={running}
+                                    count={count}
+                                    fileCount={fileCount}
+                                    thinkEffort={thinkEffort}
+                                    networkCount={networkCount}
+                                    etherscanCount={etherscanCount}
                                 />
-                            ) : null}
+                            </span>
+                            <MetaBits durationMs={durationToShow} />
                         </span>
-                        <span className="ml-1.5 shrink-0 text-xs text-second">
-                            <ActivityLabel
-                                kind={kind}
-                                running={running}
-                                count={count}
-                                fileCount={fileCount}
-                                thinkEffort={thinkEffort}
-                            />
-                        </span>
-                        <MetaBits durationMs={durationToShow} extra={extra} />
-                    </span>
-                </button>
+                    </button>
+                    {expandAll && expandable ? (
+                        <ActivityExpandAllButton
+                            expanded={allExpanded}
+                            onClick={() => {
+                                const next = !allExpanded;
+                                setExpanded(next);
+                                setNestedCommand({ value: next, generation: nestedCommand.generation + 1 });
+                            }}
+                        />
+                    ) : null}
+                </div>
                 {trailing}
             </div>
-            {expanded && expandable ? <div className="ml-[21px] flex flex-col">{children}</div> : null}
+            {expandAll ? (
+                <NestedExpandContext.Provider value={nestedCommand}>{body}</NestedExpandContext.Provider>
+            ) : (
+                body
+            )}
         </div>
     );
 });
 
+function groupLabelCounts(group: ActivityGroup) {
+    return {
+        networkCount: group.kind === 'social' ? countSocialNetworks(group.parts) : 0,
+        etherscanCount: group.kind === 'chain' ? countToolCalls(group.parts, 'etherscan_request') : 0,
+    };
+}
+
 export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
     group,
-    extra,
     trailing,
     defaultExpanded,
+    expandAll,
     children,
 }: {
     group: ActivityGroup;
-    extra?: ReactNode;
     trailing?: ReactNode;
     defaultExpanded?: boolean;
+    expandAll?: boolean;
     children?: ReactNode;
 }) {
-    const countExtra =
-        extra ?? (group.kind !== 'edit' && group.kind !== 'think' && group.count > 1 ? String(group.count) : undefined);
+    const { networkCount, etherscanCount } = groupLabelCounts(group);
     return (
         <TurnActivityRow
             kind={group.kind}
@@ -240,30 +403,13 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
             thinkEffort={group.thinkEffort}
             durationMs={group.durationMs}
             startMs={group.startMs}
-            extra={countExtra}
             trailing={trailing}
+            networkCount={networkCount}
+            etherscanCount={etherscanCount}
             defaultExpanded={defaultExpanded ?? group.kind === 'todo'}
+            expandAll={expandAll}
         >
             {children}
         </TurnActivityRow>
     );
 });
-
-export function WorkedKindSummary({ groups }: { groups: readonly ActivityGroup[] }) {
-    return (
-        <>
-            {groups.map((group, index) => (
-                <span key={`${group.kind}:${index}`}>
-                    {index > 0 ? <span className="text-second"> · </span> : null}
-                    <ActivityLabel
-                        kind={group.kind}
-                        running={false}
-                        count={group.count}
-                        fileCount={group.fileCount}
-                        thinkEffort={group.thinkEffort}
-                    />
-                </span>
-            ))}
-        </>
-    );
-}

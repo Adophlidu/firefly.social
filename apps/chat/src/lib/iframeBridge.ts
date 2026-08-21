@@ -115,6 +115,19 @@ export function requestHostOpenHistory() {
 }
 
 /**
+ * Tell the host history drawer whether this session is currently streaming
+ * so its row can show a live indicator. Cleared on unmount / when the turn
+ * settles. No-op outside an iframe.
+ */
+export function requestHostStreamingStatus(sessionId: string, streaming: boolean) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'streaming', sessionId, streaming },
+        window.location.origin,
+    );
+}
+
+/**
  * Ask the host wrapper to open its Media Viewer panel next to the chat,
  * previewing a URL the agent produced (e.g. a sandbox-hosted page). Rendered
  * host-side, not inside this iframe, so it can sit beside — not on top of —

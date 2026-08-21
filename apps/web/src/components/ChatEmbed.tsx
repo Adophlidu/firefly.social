@@ -16,15 +16,17 @@ function replaceChatUrl(path: string) {
 
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
-// requestHostOpenMediaViewer / requestHostCloseMediaViewer / inbound
-// focus-composer / inbound session-archived). Not part of
-// @dimensiondev/iframe-bridge: that package's request/response RPC is shared
-// by every iframe host, including the wallet, which has no stake in this —
-// these are fire-and-forget signals specific to this one wrapper.
+// requestHostStreamingStatus / requestHostOpenMediaViewer /
+// requestHostCloseMediaViewer / inbound focus-composer / inbound
+// session-archived). Not part of @dimensiondev/iframe-bridge: that package's
+// request/response RPC is shared by every iframe host, including the wallet,
+// which has no stake in this — these are fire-and-forget signals specific to
+// this one wrapper.
 interface ChatBridgeMessage {
     source: 'firefly-chat';
-    type: 'session' | 'new-chat' | 'open-history' | 'open-media-viewer' | 'close-media-viewer';
+    type: 'session' | 'new-chat' | 'open-history' | 'streaming' | 'open-media-viewer' | 'close-media-viewer';
     sessionId?: string;
+    streaming?: boolean;
     url?: string;
     title?: string;
 }
@@ -67,6 +69,7 @@ interface ChatEmbedProps {
 export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) {
     const router = useRouter();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const [streamingSessionId, setStreamingSessionId] = useState<string | null>(null);
     const lastSyncedSessionId = useRef(sessionId);
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const pendingComposerFocus = useRef(false);
@@ -85,6 +88,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
         // looks like a full page refresh and wipes in-progress input.
         if (!sessionId && !lastSyncedSessionId.current) return;
         lastSyncedSessionId.current = undefined;
+        setStreamingSessionId(null);
         // replaceState'd /chat/:id keeps Next on `/chat`, so push is
         // a no-op; bump the iframe key to actually start over.
         if (!sessionId) setBlankChatNonce((n) => n + 1);
@@ -126,6 +130,12 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 setIsHistoryOpen(true);
                 return;
             }
+            if (event.data.type === 'streaming' && event.data.sessionId) {
+                const nextId = event.data.sessionId;
+                const streaming = event.data.streaming === true;
+                setStreamingSessionId((current) => (streaming ? nextId : current === nextId ? null : current));
+                return;
+            }
             if (event.data.type === 'open-media-viewer' && event.data.url) {
                 openMediaViewer({ url: event.data.url, title: event.data.title });
                 return;
@@ -143,6 +153,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             }
             if (event.data.type === 'new-chat') {
                 lastSyncedSessionId.current = undefined;
+                setStreamingSessionId(null);
                 invalidateChatSessions();
                 replaceChatUrl('/chat');
             }
@@ -150,6 +161,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
     }, [openMediaViewer, closeMediaViewer]);
+
+    useEffect(() => {
+        setStreamingSessionId(null);
+    }, [sessionId, blankChatNonce]);
 
     return (
         <>
@@ -185,6 +200,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             <ChatHistoryDrawer
                 open={isHistoryOpen}
                 activeSessionId={sessionId ?? null}
+                streamingSessionId={streamingSessionId}
                 onClose={() => setIsHistoryOpen(false)}
                 onExited={() => {
                     if (!pendingComposerFocus.current) return;

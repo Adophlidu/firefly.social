@@ -44,14 +44,22 @@ import type { EveDynamicToolPart } from 'eve/client';
 import { memo, type ReactNode, useState } from 'react';
 
 import { BashToolResult } from '#/components/BashToolResult.js';
+import { FileToolResult } from '#/components/FileToolResult.js';
 import { QuestionOptionList } from '#/components/QuestionOptionList.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
 import { TodoToolResult } from '#/components/TodoToolResult.js';
 import css from '#/components/ToolCallCard.module.css';
+import { getStoredInputResponse } from '#/lib/inputResponseStore.js';
 import { parseBashResult } from '#/lib/parseBashResult.js';
 import { type FileDiffStat as FileDiffStatView, parseFileDiff } from '#/lib/parseFileDiff.js';
+import { fileDiffStatFromLines, parseFileWrite } from '#/lib/parseFileWrite.js';
 import { parseTodoResult } from '#/lib/parseTodoResult.js';
-import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/lib/resolveInputAnswer.js';
+import {
+    inputRequestId,
+    isQuestionInputPart,
+    resolveInputAnswer,
+    resolveInputPrompt,
+} from '#/lib/resolveInputAnswer.js';
 import { extractSandboxPreview } from '#/lib/sandboxPreview.js';
 import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/lib/toolRowModel.js';
 import { describeWalletApprovalFromPart, type WalletApprovalView } from '#/lib/walletApproval.js';
@@ -69,6 +77,8 @@ interface ToolCallCardProps {
     isStreaming: boolean;
     /** False when a parent activity row already shows the preview action. */
     showPreviewButton?: boolean;
+    /** Prior contents of this path, used to show only the changed lines on update. */
+    previousFileContent?: string | null;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
 }
 
@@ -243,8 +253,9 @@ const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatVi
  * one-line schema-aware phrase. The detail tracks live status: a short
  * phrase while the call is in flight, a result sentence once it arrives,
  * or the error message (in the error color) if it fails. `write_file` shows
- * green `+N` / red `-N` next to the phrase when a diff is present. `bash` also
- * renders a compact terminal with the command and shell output. `todo`
+ * green `+N` / red `-N` next to the phrase when a diff is present, and a
+ * compact card (same chrome as bash) with a syntax-highlighted diff body.
+ * `bash` also renders a compact terminal with the command and shell output. `todo`
  * renders each step with a status icon and strikes through finished items.
  * A running call keeps its icon and pulses the whole summary row left-to-right
  * instead of a spinner.
@@ -267,6 +278,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     interactive,
     isStreaming,
     showPreviewButton = true,
+    previousFileContent = null,
     onRespond,
 }: ToolCallCardProps) {
     const { t } = useLingui();
@@ -275,7 +287,8 @@ export const ToolCallCard = memo(function ToolCallCard({
     const preview = part.state === 'output-available' ? extractSandboxPreview(part.toolName, part.output) : null;
     const previewTitle = toolRowModel(part.toolName, part.input, undefined, undefined).title;
 
-    const inputAnswer = resolveInputAnswer(part);
+    const requestId = inputRequestId(part);
+    const inputAnswer = resolveInputAnswer(part, requestId ? getStoredInputResponse(requestId) : undefined);
     const isQuestion = isQuestionInputPart(part);
     const isInputCard =
         part.state === 'approval-requested' ||
@@ -407,6 +420,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     );
 
     const summaryText = toolRowDetail(model);
+    const summaryHref = !isError && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
     const bashView =
         part.toolName === 'bash'
             ? parseBashResult(part.input, part.state === 'output-available' ? part.output : undefined)
@@ -415,9 +429,17 @@ export const ToolCallCard = memo(function ToolCallCard({
         part.toolName === 'todo'
             ? parseTodoResult(part.input, part.state === 'output-available' ? part.output : undefined)
             : null;
+    const fileView =
+        part.toolName === 'write_file'
+            ? parseFileWrite(
+                  part.input,
+                  part.state === 'output-available' ? part.output : undefined,
+                  previousFileContent,
+              )
+            : null;
     const fileDiff =
         part.toolName === 'write_file' && part.state === 'output-available'
-            ? parseFileDiff(part.input, part.output)
+            ? (parseFileDiff(part.input, part.output) ?? (fileView ? fileDiffStatFromLines(fileView.lines) : null))
             : null;
 
     return (
@@ -437,14 +459,25 @@ export const ToolCallCard = memo(function ToolCallCard({
                         {summaryText ? (
                             <>
                                 <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
-                                <span
-                                    className={classNames(
-                                        'min-w-0 truncate text-xs',
-                                        isError ? 'text-danger' : 'text-second',
-                                    )}
-                                >
-                                    {summaryText}
-                                </span>
+                                {summaryHref ? (
+                                    <a
+                                        href={summaryHref}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="min-w-0 truncate text-xs text-second hover:underline"
+                                    >
+                                        {summaryText}
+                                    </a>
+                                ) : (
+                                    <span
+                                        className={classNames(
+                                            'min-w-0 truncate text-xs',
+                                            isError ? 'text-danger' : 'text-second',
+                                        )}
+                                    >
+                                        {summaryText}
+                                    </span>
+                                )}
                             </>
                         ) : null}
                         {fileDiff ? <FileDiffStat stat={fileDiff} /> : null}
@@ -456,6 +489,7 @@ export const ToolCallCard = memo(function ToolCallCard({
             </div>
 
             {bashView ? <BashToolResult view={bashView} /> : null}
+            {fileView ? <FileToolResult view={fileView} /> : null}
             {todoItems ? <TodoToolResult items={todoItems} /> : null}
         </div>
     );

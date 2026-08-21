@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { summarizeToolResult } from '#/lib/toolResultSummary.js';
+import { etherscanExplorerHref, summarizeToolResult } from '#/lib/toolResultSummary.js';
 
 describe('summarizeToolResult', () => {
     it('uses the bash command as the one-liner', () => {
@@ -66,28 +66,144 @@ describe('summarizeToolResult', () => {
     });
 
     it('counts search_identity list items once output arrives', () => {
-        expect(summarizeToolResult('search_identity', { query: 'sujiyan' }, undefined)).toBe('sujiyan');
+        expect(summarizeToolResult('search_identity', { keyword: 'sujiyan' }, undefined)).toBe('sujiyan');
         expect(summarizeToolResult('search_identity', { query: 'sujiyan' }, { list: [1, 2] })).toBe('2 identities');
     });
 
-    it('uses the preview host for sandbox_preview', () => {
+    it('lists the first search_identity names and summarizes the rest', () => {
+        expect(
+            summarizeToolResult(
+                'search_identity',
+                { keyword: 'suji' },
+                {
+                    list: [
+                        { twitter: [{ handle: 'sujiyan', hit: true }] },
+                        { farcaster: [{ handle: 'dwr', name: 'Dan', hit: true }] },
+                        { ens: [{ name: 'vitalik.eth', hit: true }] },
+                    ],
+                },
+            ),
+        ).toBe('sujiyan, Dan, vitalik.eth');
+        expect(
+            summarizeToolResult(
+                'search_identity',
+                { keyword: 'suji' },
+                {
+                    list: [
+                        { twitter: [{ handle: 'alice', hit: true }] },
+                        { twitter: [{ handle: 'bob', hit: true }] },
+                        { twitter: [{ handle: 'carol', hit: true }] },
+                        { twitter: [{ handle: 'dave', hit: true }] },
+                        { twitter: [{ handle: 'erin', hit: true }] },
+                    ],
+                },
+            ),
+        ).toBe('alice, bob, carol among 5 identities');
+    });
+
+    it('lists up to two firefly_wallet_list addresses and summarizes the rest', () => {
+        expect(
+            summarizeToolResult(
+                'firefly_wallet_list',
+                {},
+                {
+                    count: 1,
+                    wallets: [{ address: '0x1234567890abcdef1234567890abcdef12345678', chainType: 'ethereum' }],
+                },
+            ),
+        ).toBe('0x1234…5678');
+        expect(
+            summarizeToolResult(
+                'firefly_wallet_list',
+                {},
+                {
+                    count: 2,
+                    wallets: [
+                        { address: '0x1234567890abcdef1234567890abcdef12345678', chainType: 'ethereum' },
+                        { address: '7xKXtdkJwS5rxNrL34cRSuNg1DVupFjheW4Sft9uK7R', chainType: 'solana' },
+                    ],
+                },
+            ),
+        ).toBe('0x1234…5678, 7xKXtd…uK7R');
+        expect(
+            summarizeToolResult(
+                'firefly_wallet_list',
+                {},
+                {
+                    count: 4,
+                    wallets: [
+                        { address: '0x1234567890abcdef1234567890abcdef12345678', chainType: 'ethereum' },
+                        { address: '7xKXtdkJwS5rxNrL34cRSuNg1DVupFjheW4Sft9uK7R', chainType: 'solana' },
+                        { address: '0xabcdefabcdefabcdefabcdefabcdefabcdefabcd', chainType: 'ethereum' },
+                        { address: '9xKXtdkJwS5rxNrL34cRSuNg1DVupFjheW4Sft9uK7R', chainType: 'solana' },
+                    ],
+                },
+            ),
+        ).toBe('0x1234…5678, 7xKXtd…uK7R among 4 wallets');
+    });
+
+    it('uses the preview host and path for sandbox_preview', () => {
         expect(summarizeToolResult('sandbox_preview', {}, { url: 'https://sb-1uw01wtihd93.vercel.run/page' })).toBe(
+            'sb-1uw01wtihd93.vercel.run/page',
+        );
+        expect(summarizeToolResult('sandbox_preview', {}, { url: 'https://sb-1uw01wtihd93.vercel.run/' })).toBe(
             'sb-1uw01wtihd93.vercel.run',
         );
     });
 
-    it('uses the Etherscan operation name as the method', () => {
+    it('falls back to the sandbox_preview input url', () => {
+        expect(summarizeToolResult('sandbox_preview', { url: 'https://sb-1uw01wtihd93.vercel.run' }, undefined)).toBe(
+            'sb-1uw01wtihd93.vercel.run',
+        );
+    });
+
+    it('describes a sandbox port when there is no preview url', () => {
+        expect(
+            summarizeToolResult('sandbox_preview', { port: 3000 }, { ok: true, available: true, ports: [3000] }),
+        ).toBe('Port 3000');
+        expect(summarizeToolResult('sandbox_preview', { port: 3000, path: '/app' }, undefined)).toBe(
+            'Port 3000 · /app',
+        );
+        expect(summarizeToolResult('sandbox_preview', {}, { ports: [3000, 5173] })).toBe('Ports 3000, 5173');
+    });
+
+    it('uses a live-site fallback once sandbox_preview returns without a target', () => {
+        expect(summarizeToolResult('sandbox_preview', {}, { ok: true })).toBe('Live site');
+        expect(summarizeToolResult('sandbox_preview', undefined, undefined)).toBeNull();
+    });
+
+    it('uses an explorer page URL for etherscan_request', () => {
         expect(
             summarizeToolResult(
                 'etherscan_request',
                 { operation: 'account_txlist', chainid: '1', params: { address: '0xabc', offset: '10' } },
                 {},
             ),
-        ).toBe('account_txlist');
+        ).toBe('etherscan.io/address/0xabc');
+        expect(
+            etherscanExplorerHref({
+                operation: 'account_txlist',
+                chainid: '1',
+                params: { address: '0xabc', offset: '10' },
+            }),
+        ).toBe('https://etherscan.io/address/0xabc');
+        expect(
+            summarizeToolResult(
+                'etherscan_request',
+                {
+                    operation: 'account_token_tx',
+                    chainid: '137',
+                    params: { address: '0x1234567890abcdef1234567890abcdef12345678', sort: 'desc' },
+                },
+                {},
+            ),
+        ).toBe('polygonscan.com/address/0x1234…5678#tokentx');
         expect(
             summarizeToolResult('etherscan_request', { module: 'account', action: 'txlist', address: '0xabc' }, {}),
-        ).toBe('account.txlist');
-        expect(summarizeToolResult('etherscan_request', { action: 'getabi', address: '0xabc' }, {})).toBe('getabi');
+        ).toBe('etherscan.io/address/0xabc');
+        expect(summarizeToolResult('etherscan_request', { action: 'getabi', address: '0xabc' }, {})).toBe(
+            'etherscan.io/address/0xabc#code',
+        );
     });
 
     it('uses the OKX operation name as the method', () => {
@@ -98,12 +214,22 @@ describe('summarizeToolResult', () => {
 
     it('does not stringify unknown objects as JSON', () => {
         expect(summarizeToolResult('etherscan_request', { address: '0xabc' }, { status: '1', result: [] })).toBe(
-            '0xabc',
+            'etherscan.io/address/0xabc',
         );
         expect(summarizeToolResult('mystery_tool', { foo: 1 }, { bar: 2 })).toBeNull();
     });
 
     it('summarizes platform-prefixed social tools from a handle', () => {
         expect(summarizeToolResult('farcaster_get_profile', { handle: 'dwr.eth' }, undefined)).toBe('dwr.eth');
+    });
+
+    it('describes Farcaster cast search hits instead of a bare count', () => {
+        expect(
+            summarizeToolResult('farcaster_get_cast_search', { keyword: 'firefly' }, { casts: Array(20).fill({}) }),
+        ).toBe('20 casts for firefly');
+        expect(summarizeToolResult('farcaster_get_cast_search', { fid: '966' }, { list: Array(20).fill({}) })).toBe(
+            '20 casts for 966',
+        );
+        expect(summarizeToolResult('farcaster_get_cast_search', {}, { casts: Array(20).fill({}) })).toBe('20 casts');
     });
 });

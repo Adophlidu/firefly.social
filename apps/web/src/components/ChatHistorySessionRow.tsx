@@ -2,6 +2,7 @@
 
 import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatRelativeTime } from '@dimensiondev/utils/formatRelativeTime';
@@ -16,6 +17,7 @@ import type { ChatSessionRow } from '#/libs/ChatSessionsApi.js';
 interface ChatHistorySessionRowProps {
     session: ChatSessionRow;
     isActive: boolean;
+    isStreaming?: boolean;
     onSelect: (sessionId: string) => void;
     onRename: (sessionId: string, title: string) => void;
     onPin: (sessionId: string, isPinned: boolean) => void;
@@ -35,6 +37,7 @@ interface ChatHistorySessionRowProps {
 export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
     session,
     isActive,
+    isStreaming = false,
     onSelect,
     onRename,
     onPin,
@@ -115,6 +118,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                         'bg-lightBg': isActive,
                     },
                 )}
+                aria-busy={isStreaming}
                 onClick={() => onSelect(session.sessionId)}
                 onKeyDown={(event) => {
                     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -125,12 +129,24 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                 <span className="h-5 min-w-0 flex-1 truncate text-sm leading-5 text-main">{displayTitle}</span>
                 <div className="grid shrink-0 grid-cols-1 grid-rows-1 items-center justify-items-end">
                     <span
-                        className={classNames('col-start-1 row-start-1 whitespace-nowrap text-xs text-second', {
-                            invisible: isActive || menuOpen,
-                            'group-hover:invisible': !isActive && !menuOpen,
-                        })}
+                        className={classNames(
+                            'col-start-1 row-start-1 flex items-center gap-1 whitespace-nowrap text-xs text-second',
+                            {
+                                invisible: menuOpen || (isActive && !isStreaming),
+                                'group-hover:invisible': !isActive && !menuOpen,
+                            },
+                        )}
                     >
-                        {formatRelativeTime(session.updatedAt, { locale })}
+                        {isStreaming ? (
+                            <>
+                                <span aria-hidden="true">
+                                    <LoadingIcon size={14} className="text-second" />
+                                </span>
+                                <Trans>Streaming…</Trans>
+                            </>
+                        ) : (
+                            formatRelativeTime(session.updatedAt, { locale })
+                        )}
                     </span>
                     <div
                         className={classNames('col-start-1 row-start-1 flex items-center', {
