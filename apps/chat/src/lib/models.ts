@@ -14,8 +14,8 @@ export interface ChatModelOption {
 export const DEFAULT_CHAT_MODEL_ID: ChatModelId = 'Terra';
 
 export const CHAT_MODEL_OPTIONS: readonly ChatModelOption[] = [
-    { id: 'Terra', label: 'Terra', description: 'Smartest, best for complex questions' },
-    { id: 'Luna', label: 'Luna', description: 'Balanced speed and quality' },
+    { id: 'Terra', label: 'Smart', description: 'Most capable' },
+    { id: 'Luna', label: 'Balanced', description: 'Speed and quality' },
     { id: 'DeepSeek V4 Flash', label: 'Flash', description: 'Fastest responses' },
 ];
 

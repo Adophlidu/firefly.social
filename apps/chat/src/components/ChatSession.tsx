@@ -23,6 +23,7 @@ import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
+import { ChatModelIcon } from '#/components/ChatModelIcon.js';
 import { ChatModelMenu } from '#/components/ChatModelMenu.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
@@ -395,11 +396,24 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                 type="button"
                                 aria-label="Select model"
                                 aria-expanded={isModelMenuOpen}
-                                className="flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs font-bold text-main hover:bg-line"
+                                className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs text-main hover:bg-line"
                                 onClick={() => setIsModelMenuOpen((current) => !current)}
                             >
+                                <ChatModelIcon
+                                    modelId={selectedModelId}
+                                    width={14}
+                                    height={14}
+                                    className="shrink-0"
+                                />
                                 {selectedModelOption.label}
-                                <ChevronDownIcon width={12} height={12} strokeWidth={2.5} />
+                                <ChevronDownIcon
+                                    width={12}
+                                    height={12}
+                                    strokeWidth={2.5}
+                                    className={classNames('text-second transition-transform', {
+                                        'rotate-180': isModelMenuOpen,
+                                    })}
+                                />
                             </button>
                             {isModelMenuOpen ? (
                                 <ChatModelMenu
