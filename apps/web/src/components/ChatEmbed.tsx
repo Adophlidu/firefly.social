@@ -73,6 +73,37 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const openMediaViewer = useMediaViewerStore.use.open();
     const closeMediaViewer = useMediaViewerStore.use.close();
 
+    // pendingComposerFocus is deliberately NOT set here: it exists only to
+    // survive the history drawer's close transition (see onExited below), and
+    // the 'firefly-chat-reset' listener below fires with the drawer already
+    // closed, so there's no transition to key the composer-focus ping off of
+    // — the newly (re)mounted iframe focuses its own composer on mount instead.
+    const resetToNewChat = () => {
+        // Already sitting on a blank /chat — remounting the iframe
+        // looks like a full page refresh and wipes in-progress input.
+        if (!sessionId && !lastSyncedSessionId.current) return;
+        lastSyncedSessionId.current = undefined;
+        // replaceState'd /chat/:id keeps Next on `/chat`, so push is
+        // a no-op; bump the iframe key to actually start over.
+        if (!sessionId) setBlankChatNonce((n) => n + 1);
+        invalidateChatSessions();
+        replaceChatUrl('/chat');
+        router.push('/chat');
+    };
+    const resetToNewChatRef = useRef(resetToNewChat);
+    resetToNewChatRef.current = resetToNewChat;
+
+    useEffect(() => {
+        // The sidebar's "Chat" entry can't reach this component's state
+        // directly (it lives outside this tree), so it asks for a reset via
+        // this event when it detects the same replaceState-vs-Next desync
+        // documented above: the address bar shows a session id that Next's
+        // own router never actually navigated to.
+        const listener = () => resetToNewChatRef.current();
+        window.addEventListener('firefly-chat-reset', listener);
+        return () => window.removeEventListener('firefly-chat-reset', listener);
+    }, []);
+
     useEffect(() => {
         const listener = (event: MessageEvent) => {
             // Only the reverse-proxied /chat-iframe destination (staging/canary/
@@ -80,6 +111,13 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
             // setup (different ports) never passes this check, matching every
             // other same-origin-only bridge feature in this app.
             if (event.origin !== window.location.origin) return;
+            // A session switch swaps the iframe via its `key`, tearing the old
+            // one down — but window.postMessage is delivered asynchronously, so
+            // a message queued by the outgoing iframe right before teardown can
+            // still arrive here afterward. Without this check that stale message
+            // (e.g. the old session's id) gets treated as the latest sync and
+            // flips the address bar back, racing with the new session's own sync.
+            if (event.source !== iframeRef.current?.contentWindow) return;
             if (!isChatBridgeMessage(event.data)) return;
 
             if (event.data.type === 'open-history') {
@@ -143,16 +181,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 }}
                 onNewChat={() => {
                     pendingComposerFocus.current = true;
-                    // Already sitting on a blank /chat — remounting the iframe
-                    // looks like a full page refresh and wipes in-progress input.
-                    if (!sessionId && !lastSyncedSessionId.current) return;
-                    lastSyncedSessionId.current = undefined;
-                    // replaceState'd /chat/:id keeps Next on `/chat`, so push is
-                    // a no-op; bump the iframe key to actually start over.
-                    if (!sessionId) setBlankChatNonce((n) => n + 1);
-                    invalidateChatSessions();
-                    replaceChatUrl('/chat');
-                    router.push('/chat');
+                    resetToNewChat();
                 }}
             />
         </>
