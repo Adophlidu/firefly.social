@@ -140,10 +140,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                                 !isActive && !menuOpen,
                         })}
                     >
-                        <Tooltip
-                            content={session.isPinned ? <Trans>Unpin</Trans> : <Trans>Pin</Trans>}
-                            placement="top"
-                        >
+                        <Tooltip content={session.isPinned ? <Trans>Unpin</Trans> : <Trans>Pin</Trans>} placement="top">
                             <button
                                 type="button"
                                 aria-label={session.isPinned ? 'Unpin' : 'Pin'}

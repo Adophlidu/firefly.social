@@ -409,7 +409,7 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
             slug: 'chat-toast',
             title: 'Chat Toast',
             description:
-                'Live @dimensiondev/ui/ChatToast — inline success/error toast for the chat composer, with a dismiss control.',
+                'Live @dimensiondev/ui/ChatToast — inline success/info/error toast for the chat composer, with a dismiss control.',
             examples: [
                 {
                     render: <ChatToastDemo />,

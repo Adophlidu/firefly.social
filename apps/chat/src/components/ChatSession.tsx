@@ -28,7 +28,7 @@ import { ChatModelMenu } from '#/components/ChatModelMenu.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
-import { type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
+import { cancelSession, type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import { createChatReducer } from '#/lib/chatReducer.js';
 import {
@@ -230,6 +230,14 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         [send, selectedModelId],
     );
 
+    const handleShareMessage = useCallback(() => {
+        setToast({ type: 'info', message: 'Share is coming soon.' });
+    }, []);
+
+    const handleReloadMessage = useCallback(() => {
+        setToast({ type: 'info', message: 'Reload is coming soon.' });
+    }, []);
+
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
         setIsModelMenuOpen(false);
@@ -305,6 +313,21 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : 'Reset failed.' });
         }
+    };
+
+    const handleStop = () => {
+        const liveSessionId = agent.session.sessionId;
+        if (!liveSessionId) {
+            agent.stop();
+            return;
+        }
+
+        // Keep the local stream open so `turn.cancelled` can settle the in-flight
+        // assistant message. `agent.stop()` only aborts the client reader.
+        void cancelSession(liveSessionId).catch((error) => {
+            agent.stop();
+            setToast({ type: 'error', message: error instanceof Error ? error.message : 'Cancel failed.' });
+        });
     };
 
     const handleSelectCommand = (name: string) => {
@@ -437,7 +460,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                                     type="button"
                                     aria-label="Stop"
                                     className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
-                                    onClick={() => agent.stop()}
+                                    onClick={handleStop}
                                 >
                                     <StopIcon width={18} height={18} strokeWidth={2} />
                                 </button>
@@ -521,6 +544,8 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                             messages={displayMessages}
                             status={agent.status}
                             onRespond={handleRespond}
+                            onShare={handleShareMessage}
+                            onReload={handleReloadMessage}
                             onFollowingChange={setIsFollowingBottom}
                             className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                         />

@@ -105,7 +105,10 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                                             <ArrowPathIcon
                                                 width={18}
                                                 height={18}
-                                                className={classNames('text-second', isRefreshing ? 'animate-spin' : '')}
+                                                className={classNames(
+                                                    'text-second',
+                                                    isRefreshing ? 'animate-spin' : '',
+                                                )}
                                             />
                                         </IconButton>
                                         <IconButton

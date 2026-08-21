@@ -1,5 +1,7 @@
 'use client';
 
+import '@dimensiondev/ui/ThinkingIndicator.css';
+
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -39,6 +41,8 @@ interface MessageListProps {
     messages: readonly EveMessage[];
     status: UseEveAgentStatus;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
+    onShare: () => void;
+    onReload: () => void;
     onFollowingChange?: (following: boolean) => void;
     className?: string;
     ref?: Ref<MessageListHandle>;
@@ -59,6 +63,8 @@ export const MessageList = memo(function MessageList({
     messages,
     status,
     onRespond,
+    onShare,
+    onReload,
     onFollowingChange,
     className,
     ref,
@@ -280,6 +286,7 @@ export const MessageList = memo(function MessageList({
                         // it down. Skip until something visible exists so the indicator stays put
                         // until content replaces it.
                         if (!hasVisibleContent(message)) return null;
+                        const isLatest = index === messages.length - 1;
                         return (
                             <AssistantMessage
                                 key={message.id}
@@ -288,8 +295,10 @@ export const MessageList = memo(function MessageList({
                                 // becomes `complete`) while the tool stays
                                 // `approval-requested`. Gating on status would hide the
                                 // options of a question that is still waiting for a reply.
-                                interactive={index === messages.length - 1}
+                                interactive={isLatest}
                                 onRespond={onRespond}
+                                onShare={onShare}
+                                onReload={isLatest ? onReload : undefined}
                             />
                         );
                     })}

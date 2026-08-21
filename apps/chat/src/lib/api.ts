@@ -87,3 +87,19 @@ export function clearSession(continuationToken: string): Promise<void> {
 export function resetSession(continuationToken: string): Promise<void> {
     return postSessionControl('reset', continuationToken);
 }
+
+/**
+ * Requests cooperative cancellation of the in-flight turn. Both `accepted`
+ * and `no_active_turn` are success; the turn then settles on the open event
+ * stream as `turn.cancelled` followed by `session.waiting`.
+ */
+export async function cancelSession(sessionId: string): Promise<void> {
+    const headers = await getAuthHeaders();
+    const response = await fetch(`${EVE_HOST}/eve/v1/session/${encodeURIComponent(sessionId)}/cancel`, {
+        method: 'POST',
+        headers,
+    });
+    if (!response.ok) {
+        throw new Error(`Cancel failed (${response.status})`);
+    }
+}

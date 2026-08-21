@@ -13,19 +13,24 @@ interface AssistantMessageProps {
     /** True when this is the latest message, so unanswered HITL cards can still collect a reply. */
     interactive: boolean;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
+    onShare: () => void;
+    /** Reload is only wired on the latest thread message. */
+    onReload?: () => void;
 }
 
 /**
  * Renders one assistant turn part-by-part, in stream order — reasoning, then
  * tool calls, then the final text, composed together as they actually
  * happened rather than hidden behind a single collapsed summary. A response
- * actions row (copy, for now) sits under the settled turn, matching eve's own
- * reference chat UI (deepseek-harness's MessageIconActions).
+ * actions row (reload, copy, share) sits under the settled turn, matching
+ * eve's own reference chat UI (deepseek-harness's MessageIconActions).
  */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
     interactive,
     onRespond,
+    onShare,
+    onReload,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
     const copyText = message.parts
@@ -90,7 +95,16 @@ export const AssistantMessage = memo(function AssistantMessage({
                 })}
             </div>
             {!isStreaming ? (
-                <MessageActions text={copyText} copyLabel="Copy" copiedLabel="Copied" className="-ml-1.5 mt-4" />
+                <MessageActions
+                    text={copyText}
+                    copyLabel="Copy"
+                    copiedLabel="Copied"
+                    shareLabel="Share"
+                    reloadLabel={onReload ? 'Reload' : undefined}
+                    onShare={onShare}
+                    onReload={onReload}
+                    className="-ml-1.5 mt-4"
+                />
             ) : null}
         </div>
     );

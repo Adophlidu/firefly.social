@@ -9,6 +9,7 @@ export const ChatToastDemo = memo(function ChatToastDemo() {
     return (
         <div className="flex w-full max-w-md flex-col gap-2">
             <ChatToast type="success" message="Session compacted." dismissLabel="Dismiss" onClose={() => undefined} />
+            <ChatToast type="info" message="Share is coming soon." dismissLabel="Dismiss" onClose={() => undefined} />
             <ChatToast
                 type="error"
                 message="Failed to clear session."

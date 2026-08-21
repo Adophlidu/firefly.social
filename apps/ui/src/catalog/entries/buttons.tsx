@@ -218,7 +218,7 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
             slug: 'message-actions',
             title: 'Message Actions',
             description:
-                'Live @dimensiondev/ui/MessageActions — icon-button row under a settled chat message; copy toggles to a check icon for 1s. copyLabel and copiedLabel are required.',
+                'Live @dimensiondev/ui/MessageActions — icon-button row under a settled chat message; copy toggles to a check icon for 1s. copyLabel and copiedLabel are required. Reload (when provided) is first, then copy, then share.',
             examples: [
                 {
                     render: (
@@ -228,7 +228,15 @@ import { UndoButton } from '@dimensiondev/ui/UndoButton';
                     ),
                     usage: `import { MessageActions } from '@dimensiondev/ui/MessageActions';
 
-<MessageActions text={messageText} copyLabel="Copy" copiedLabel="Copied" />`,
+<MessageActions
+    text={messageText}
+    copyLabel="Copy"
+    copiedLabel="Copied"
+    shareLabel="Share"
+    reloadLabel="Reload"
+    onReload={onReload}
+    onShare={onShare}
+/>`,
                 },
             ],
         },

@@ -1,4 +1,8 @@
 .thinking-indicator__dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background-color: rgb(var(--color-main));
     animation: thinking-indicator-breath 1.4s ease-in-out infinite;
 }
 
