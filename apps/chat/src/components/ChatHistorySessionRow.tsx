@@ -9,6 +9,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { ChatHistoryDropdown } from '#/components/ChatHistoryDropdown.js';
 import { PinnedIcon } from '#/components/PinnedIcon.js';
 import type { ChatSessionRow } from '#/lib/api.js';
+import { formatRelativeTime } from '#/lib/formatRelativeTime.js';
 
 interface ChatHistorySessionRowProps {
     session: ChatSessionRow;
@@ -111,6 +112,14 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                 }}
             >
                 <span className="h-5 min-w-0 flex-1 truncate text-sm leading-5 text-main">{displayTitle}</span>
+                <span
+                    className={classNames('shrink-0 whitespace-nowrap text-xs text-second', {
+                        'opacity-0': menuOpen,
+                        'group-hover:opacity-0': !menuOpen,
+                    })}
+                >
+                    {formatRelativeTime(session.updatedAt)}
+                </span>
                 <Tooltip content={session.isPinned ? 'Unpin' : 'Pin'} placement="top">
                     <button
                         type="button"
