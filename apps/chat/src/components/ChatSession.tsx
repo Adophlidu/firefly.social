@@ -12,6 +12,7 @@ import {
     ArrowUpTrayIcon,
     ChevronDownIcon,
     ClockIcon,
+    PaperClipIcon,
     PencilSquareIcon,
     PlusIcon,
     SparklesIcon,
@@ -467,22 +468,33 @@ function ChatSessionView({
                     }}
                 />
 
-                <div className={classNames('flex items-center', showCommandEntry ? 'justify-between' : 'justify-end')}>
-                    {showCommandEntry ? (
-                        <div ref={commandButtonRef} className="flex items-center">
-                            <Tooltip content="Commands" placement="top">
-                                <button
-                                    type="button"
-                                    aria-label="Commands"
-                                    aria-expanded={isCommandMenuOpen}
-                                    className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
-                                    onClick={() => setIsCommandMenuOpen((current) => !current)}
-                                >
-                                    <PlusIcon width={16} height={16} className="text-main" />
-                                </button>
-                            </Tooltip>
-                        </div>
-                    ) : null}
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                        <Tooltip content="Attach" placement="top">
+                            <button
+                                type="button"
+                                aria-label="Attach"
+                                className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
+                            >
+                                <PaperClipIcon width={16} height={16} className="text-main" />
+                            </button>
+                        </Tooltip>
+                        {showCommandEntry ? (
+                            <div ref={commandButtonRef} className="flex items-center">
+                                <Tooltip content="Commands" placement="top">
+                                    <button
+                                        type="button"
+                                        aria-label="Commands"
+                                        aria-expanded={isCommandMenuOpen}
+                                        className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
+                                        onClick={() => setIsCommandMenuOpen((current) => !current)}
+                                    >
+                                        <PlusIcon width={16} height={16} className="text-main" />
+                                    </button>
+                                </Tooltip>
+                            </div>
+                        ) : null}
+                    </div>
 
                     <div className="flex items-center gap-2">
                         <div ref={modelButtonRef} className="relative">

@@ -193,7 +193,7 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
  * is in flight, the return value once it arrives, or the error message (in
  * the error color) if it fails. Expanding hides that detail and moves the
  * compact output below so the same text is never shown twice. A running call
- * keeps its icon and pulses the summary text left-to-right instead of a spinner.
+ * keeps its icon and pulses the whole summary row left-to-right instead of a spinner.
  *
  * When the turn is parked on `approval-requested` (firefly_agent's HITL
  * pause, doc/api.md §6), this renders an approval card instead. Question
@@ -343,50 +343,52 @@ export const ToolCallCard = memo(function ToolCallCard({
                     })}
                     onClick={() => expandable && setExpanded((current) => !current)}
                 >
-                    <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                        <span
-                            className={classNames(
-                                'inline-flex transition-opacity',
-                                isError ? 'text-danger' : 'text-second',
-                                expandable ? (expanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0') : '',
-                            )}
-                        >
-                            {isError ? (
-                                <span className="block size-2.5 rounded-full bg-danger" />
-                            ) : (
-                                TOOL_ICONS[model.icon]
-                            )}
-                        </span>
-                        {expandable ? (
-                            <ChevronDownIcon
-                                width={14}
-                                height={14}
-                                className={classNames(
-                                    'absolute inset-0 m-auto text-second transition-opacity',
-                                    expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-                                )}
-                            />
-                        ) : null}
-                    </span>
                     <span
-                        className={classNames('ml-1.5 shrink-0 text-xs text-second', isRunning ? css.pulse : undefined)}
+                        className={classNames(
+                            'flex min-w-0 max-w-full items-center',
+                            isRunning ? css.pulse : undefined,
+                        )}
                     >
-                        {model.title}
-                    </span>
-                    {!expanded && summaryText ? (
-                        <>
-                            <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
+                        <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
                             <span
                                 className={classNames(
-                                    'min-w-0 flex-1 truncate text-xs',
+                                    'inline-flex transition-opacity',
                                     isError ? 'text-danger' : 'text-second',
-                                    isRunning ? css.pulse : undefined,
+                                    expandable ? (expanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0') : '',
                                 )}
                             >
-                                {summaryText}
+                                {isError ? (
+                                    <span className="block size-2.5 rounded-full bg-danger" />
+                                ) : (
+                                    TOOL_ICONS[model.icon]
+                                )}
                             </span>
-                        </>
-                    ) : null}
+                            {expandable ? (
+                                <ChevronDownIcon
+                                    width={14}
+                                    height={14}
+                                    className={classNames(
+                                        'absolute inset-0 m-auto text-second transition-opacity',
+                                        expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                                    )}
+                                />
+                            ) : null}
+                        </span>
+                        <span className="ml-1.5 shrink-0 text-xs text-second">{model.title}</span>
+                        {!expanded && summaryText ? (
+                            <>
+                                <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
+                                <span
+                                    className={classNames(
+                                        'min-w-0 truncate text-xs',
+                                        isError ? 'text-danger' : 'text-second',
+                                    )}
+                                >
+                                    {summaryText}
+                                </span>
+                            </>
+                        ) : null}
+                    </span>
                 </button>
                 {previewUrl && previewExpired ? (
                     <span className="shrink-0 text-xs text-danger">This preview has expired</span>
