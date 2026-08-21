@@ -22,6 +22,9 @@ msgstr "それ以前"
 msgid "To"
 msgstr "宛先"
 
+msgid "In progress"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "圧縮に失敗しました。"
 
@@ -129,6 +132,12 @@ msgstr "おすすめの回答"
 msgid "Conversation cleared."
 msgstr "会話を消去しました。"
 
+msgid "{completed} of {total} done"
+msgstr ""
+
+msgid "Empty list"
+msgstr ""
+
 msgid "Action"
 msgstr "操作"
 
@@ -159,6 +168,12 @@ msgstr "過去の会話履歴を圧縮"
 msgid "Sign in to continue."
 msgstr "続けるにはサインインしてください。"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Today"
 msgstr "今日"
 
@@ -183,6 +198,12 @@ msgstr "作業済み"
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "This conversation is archived."
 msgstr "この会話はアーカイブされています。"
 
@@ -194,6 +215,12 @@ msgstr "コピー"
 
 msgid "New chat"
 msgstr "新規チャット"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "High effort"
 msgstr "じっくり思考"
@@ -207,11 +234,26 @@ msgstr "まだ考えています…"
 msgid "Trading"
 msgstr "取引中"
 
+msgid "Output truncated"
+msgstr ""
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Thought briefly"
 msgstr "短く思考"
 
 msgid "Attach"
 msgstr "添付"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Reply"
 msgstr "返信"
@@ -242,6 +284,9 @@ msgstr "拒否されました"
 msgid "chain {0}"
 msgstr "チェーン {0}"
 
+msgid "Updated {name}"
+msgstr ""
+
 msgid "Nonce"
 msgstr "ノンス"
 
@@ -263,6 +308,9 @@ msgstr "ピン留め"
 msgid "Contract"
 msgstr "コントラクト"
 
+msgid "exit {exitCode}"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "最速の応答"
 
@@ -276,6 +324,9 @@ msgstr "Firefly の {chain} ウォレットでこのメッセージに署名し�
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（テストネット — 実価値なし）"
 
+msgid "Created {name}"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
 
@@ -288,11 +339,23 @@ msgstr "チェーン ID"
 msgid "Unpin"
 msgstr "ピン留め解除"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
 msgid "Edit {files} files"
 msgstr "{files} 件のファイルを編集"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Opening..."
 msgstr "開いています..."
@@ -315,6 +378,9 @@ msgstr "過去30日間"
 
 msgid "Loading skill"
 msgstr "スキルを読み込み中"
+
+msgid "Completed"
+msgstr ""
 
 msgid "Pin"
 msgstr "ピン留め"
@@ -353,6 +419,9 @@ msgstr "添付ファイルはまだサポートされていません。"
 msgid "Flash"
 msgstr "高速"
 
+msgid "Pending"
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "{0} のコントラクトを呼び出し"
@@ -366,6 +435,9 @@ msgstr "新しいチャットを開始"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
+
+msgid "Cancelled"
+msgstr ""
 
 msgid "Could not copy the link."
 msgstr "リンクをコピーできませんでした。"
@@ -438,3 +510,9 @@ msgstr "この会話を終了して新しく始める"
 
 msgid "Reload is coming soon."
 msgstr "再生成機能は近日公開予定です。"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] ""
+msgstr[1] ""

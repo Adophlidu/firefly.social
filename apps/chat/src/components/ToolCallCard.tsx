@@ -9,7 +9,6 @@ import {
     ChartBarIcon,
     ChatBubbleBottomCenterTextIcon,
     ChatBubbleLeftRightIcon,
-    ChevronDownIcon,
     CircleStackIcon,
     ClipboardDocumentListIcon,
     ClockIcon,
@@ -38,14 +37,20 @@ import {
     TagIcon,
     UserIcon,
     WalletIcon,
+    XCircleIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveDynamicToolPart } from 'eve/client';
 import { memo, type ReactNode, useState } from 'react';
 
+import { BashToolResult } from '#/components/BashToolResult.js';
 import { QuestionOptionList } from '#/components/QuestionOptionList.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
+import { TodoToolResult } from '#/components/TodoToolResult.js';
 import css from '#/components/ToolCallCard.module.css';
+import { parseBashResult } from '#/lib/parseBashResult.js';
+import { type FileDiffStat as FileDiffStatView, parseFileDiff } from '#/lib/parseFileDiff.js';
+import { parseTodoResult } from '#/lib/parseTodoResult.js';
 import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/lib/resolveInputAnswer.js';
 import { extractSandboxPreview } from '#/lib/sandboxPreview.js';
 import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/lib/toolRowModel.js';
@@ -222,15 +227,27 @@ const WalletApprovalBody = memo(function WalletApprovalBody({ view }: { view: Wa
     );
 });
 
+const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatView }) {
+    return (
+        <span className="ml-1.5 flex shrink-0 items-center gap-1 text-xs tabular-nums">
+            {stat.additions > 0 ? <span className="text-success">+{stat.additions}</span> : null}
+            {stat.deletions > 0 ? <span className="text-danger">-{stat.deletions}</span> : null}
+        </span>
+    );
+});
+
 /**
  * One tool-call summary row, adapted from eve's own reference chat UI
  * (deepseek-harness's packages/client/ui-tool/src/client/tool/components/ToolRow.tsx):
  * a single collapsed line — variant icon, tool name, a separator dot, a
- * one-line detail. The detail tracks live status: input args while the call
- * is in flight, the return value once it arrives, or the error message (in
- * the error color) if it fails. Expanding hides that detail and moves the
- * compact output below so the same text is never shown twice. A running call
- * keeps its icon and pulses the whole summary row left-to-right instead of a spinner.
+ * one-line schema-aware phrase. The detail tracks live status: a short
+ * phrase while the call is in flight, a result sentence once it arrives,
+ * or the error message (in the error color) if it fails. `write_file` shows
+ * green `+N` / red `-N` next to the phrase when a diff is present. `bash` also
+ * renders a compact terminal with the command and shell output. `todo`
+ * renders each step with a status icon and strikes through finished items.
+ * A running call keeps its icon and pulses the whole summary row left-to-right
+ * instead of a spinner.
  *
  * When the turn is parked on `approval-requested` (firefly_agent's HITL
  * pause, doc/api.md §6), this renders an approval card instead. Question
@@ -253,7 +270,6 @@ export const ToolCallCard = memo(function ToolCallCard({
     onRespond,
 }: ToolCallCardProps) {
     const { t } = useLingui();
-    const [expanded, setExpanded] = useState(false);
     const [freeformText, setFreeformText] = useState('');
 
     const preview = part.state === 'output-available' ? extractSandboxPreview(part.toolName, part.output) : null;
@@ -391,51 +407,34 @@ export const ToolCallCard = memo(function ToolCallCard({
     );
 
     const summaryText = toolRowDetail(model);
-    const expandable = !isRunning && model.output !== null;
+    const bashView =
+        part.toolName === 'bash'
+            ? parseBashResult(part.input, part.state === 'output-available' ? part.output : undefined)
+            : null;
+    const todoItems =
+        part.toolName === 'todo'
+            ? parseTodoResult(part.input, part.state === 'output-available' ? part.output : undefined)
+            : null;
+    const fileDiff =
+        part.toolName === 'write_file' && part.state === 'output-available'
+            ? parseFileDiff(part.input, part.output)
+            : null;
 
     return (
         <div className="flex flex-col" data-state={isRunning ? 'running' : undefined}>
             <div className="flex h-6 w-full items-center gap-2">
-                <button
-                    type="button"
-                    className={classNames('group flex h-6 min-w-0 flex-1 items-center text-left', {
-                        'cursor-default': !expandable,
-                    })}
-                    onClick={() => expandable && setExpanded((current) => !current)}
-                >
+                <div className="flex h-6 min-w-0 flex-1 items-center">
                     <span
                         className={classNames(
                             'flex min-w-0 max-w-full items-center',
                             isRunning ? css.pulse : undefined,
                         )}
                     >
-                        <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                            <span
-                                className={classNames(
-                                    'inline-flex transition-opacity',
-                                    isError ? 'text-danger' : 'text-second',
-                                    expandable ? (expanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0') : '',
-                                )}
-                            >
-                                {isError ? (
-                                    <span className="block size-2.5 rounded-full bg-danger" />
-                                ) : (
-                                    TOOL_ICONS[model.icon]
-                                )}
-                            </span>
-                            {expandable ? (
-                                <ChevronDownIcon
-                                    width={14}
-                                    height={14}
-                                    className={classNames(
-                                        'absolute inset-0 m-auto text-second transition-opacity',
-                                        expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-                                    )}
-                                />
-                            ) : null}
+                        <span className="flex size-3.5 shrink-0 items-center justify-center text-second" aria-hidden>
+                            {isError ? <XCircleIcon width={14} height={14} /> : TOOL_ICONS[model.icon]}
                         </span>
                         <span className="ml-1.5 shrink-0 text-xs text-second">{model.title}</span>
-                        {!expanded && summaryText ? (
+                        {summaryText ? (
                             <>
                                 <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
                                 <span
@@ -448,20 +447,16 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 </span>
                             </>
                         ) : null}
+                        {fileDiff ? <FileDiffStat stat={fileDiff} /> : null}
                     </span>
-                </button>
+                </div>
                 {showPreviewButton && preview ? (
                     <SandboxPreviewButton preview={preview} title={previewTitle} autoOpen={isStreaming} />
                 ) : null}
             </div>
 
-            {expanded && expandable && model.output ? (
-                <div className="ml-[21px] mt-1 max-h-36 overflow-y-auto text-xs">
-                    <span className={classNames('break-all', isError ? 'text-danger' : 'text-second')}>
-                        {model.output}
-                    </span>
-                </div>
-            ) : null}
+            {bashView ? <BashToolResult view={bashView} /> : null}
+            {todoItems ? <TodoToolResult items={todoItems} /> : null}
         </div>
     );
 });

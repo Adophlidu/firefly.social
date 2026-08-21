@@ -99,27 +99,26 @@ describe('toolRowModel', () => {
         expect(model.title).toBe('Wallet List');
     });
 
-    it('compacts input args for the in-flight detail', () => {
+    it('summarizes in-flight args as a phrase, not JSON', () => {
         const model = toolRowModel('load_skill', { name: 'farcaster-and-lens' }, undefined, undefined);
-        expect(model.input).toBe('{"name":"farcaster-and-lens"}');
-        expect(toolRowDetail(model)).toBe('{"name":"farcaster-and-lens"}');
+        expect(model.summary).toBe('farcaster-and-lens');
+        expect(toolRowDetail(model)).toBe('farcaster-and-lens');
     });
 
-    it('prefers the return value over input once output is available', () => {
+    it('prefers a result sentence once output is available', () => {
         const model = toolRowModel('search_identity', { query: 'sujiyan' }, { list: [1, 2] }, undefined);
-        expect(model.input).toBe('{"query":"sujiyan"}');
-        expect(model.output).toBe('{"list":[1,2]}');
-        expect(toolRowDetail(model)).toBe('{"list":[1,2]}');
+        expect(model.summary).toBe('2 identities');
+        expect(toolRowDetail(model)).toBe('2 identities');
     });
 
-    it('prefers the error message over input and output', () => {
+    it('prefers the error message over the summary', () => {
         const model = toolRowModel('web_fetch', { url: 'https://example.com' }, undefined, 'Timed out\nretry later');
         expect(toolRowDetail(model)).toBe('Timed out');
     });
 
-    it('keeps showing input when the return value is empty', () => {
+    it('keeps showing a useful phrase when the return value is empty', () => {
         const model = toolRowModel('glob', { pattern: '*.ts' }, {}, undefined);
-        expect(toolRowDetail(model)).toBe('{"pattern":"*.ts"}');
+        expect(toolRowDetail(model)).toBe('*.ts');
     });
 
     it('returns null detail when nothing has arrived yet', () => {

@@ -1,9 +1,11 @@
+import { summarizeToolResult } from '#/lib/toolResultSummary.js';
+
 /**
  * Pure derivation for the tool-call summary row: which visual variant a tool
- * belongs to, compact input args, compact output text, and a one-line error.
+ * belongs to, a one-line schema-aware summary, and a one-line error.
  * The collapsed row shows the humanized tool name on the left and a live
- * detail on the right — input while the call is in flight, the return value
- * once it arrives, or the error message if it fails.
+ * detail on the right — a short phrase while the call is in flight, a
+ * result sentence once it arrives, or the error message if it fails.
  */
 
 export type ToolRowVariant = 'market' | 'chain' | 'trade' | 'social' | 'wallet' | 'search' | 'read' | 'others';
@@ -143,51 +145,11 @@ function humanizeToolName(name: string): string {
         .join(' ');
 }
 
-/**
- * Compact JSON with no pretty-print whitespace (`{"a":1}` not `{ "a": 1 }`).
- * Pretty-printed JSON strings are parsed and re-stringified; anything else
- * has newlines and leftover indent spaces stripped. Empty values (including
- * `{}` / `[]`) return null so the collapsed row can keep showing the previous
- * stage instead of going blank.
- */
-function compactStringify(value: unknown): string | null {
-    if (value === undefined || value === null) return null;
-    if (typeof value === 'object') {
-        if (Array.isArray(value)) {
-            if (value.length === 0) return null;
-        } else if (Object.keys(value).length === 0) {
-            return null;
-        }
-    }
-    if (typeof value === 'string') {
-        const trimmed = value.trim();
-        return trimmed === '' ? null : compactJsonText(trimmed);
-    }
-
-    try {
-        return JSON.stringify(value);
-    } catch {
-        return null;
-    }
-}
-
-function compactJsonText(text: string): string {
-    if (text.startsWith('{') || text.startsWith('[')) {
-        try {
-            return JSON.stringify(JSON.parse(text));
-        } catch {
-            return text.replace(/\s+/g, '');
-        }
-    }
-    return text.replace(/[\n\r]+/g, '').replace(/ {2,}/g, ' ');
-}
-
 export interface ToolRowModel {
     variant: ToolRowVariant;
     icon: ToolRowIcon;
     title: string;
-    input: string | null;
-    output: string | null;
+    summary: string | null;
     errorSummary: string | null;
 }
 
@@ -201,13 +163,12 @@ export function toolRowModel(
         variant: classifyTool(toolName),
         icon: resolveToolIcon(toolName),
         title: humanizeToolName(toolName),
-        input: compactStringify(input),
-        output: compactStringify(output),
+        summary: summarizeToolResult(toolName, input, output),
         errorSummary: errorText ? firstLine(errorText) : null,
     };
 }
 
-/** Collapsed-row detail: input while running, output once it returns, error if it failed. */
+/** Collapsed-row detail: result sentence once it returns, error if it failed. */
 export function toolRowDetail(model: ToolRowModel): string | null {
-    return model.errorSummary ?? model.output ?? model.input;
+    return model.errorSummary ?? model.summary;
 }

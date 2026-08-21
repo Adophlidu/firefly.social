@@ -22,6 +22,9 @@ msgstr "Anteriores"
 msgid "To"
 msgstr "Para"
 
+msgid "In progress"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "Error al compactar."
 
@@ -129,6 +132,12 @@ msgstr "Respuestas sugeridas"
 msgid "Conversation cleared."
 msgstr "Conversación borrada."
 
+msgid "{completed} of {total} done"
+msgstr ""
+
+msgid "Empty list"
+msgstr ""
+
 msgid "Action"
 msgstr "Acción"
 
@@ -159,6 +168,12 @@ msgstr "Compactar el historial de conversación anterior"
 msgid "Sign in to continue."
 msgstr "Inicia sesión para continuar."
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Today"
 msgstr "Hoy"
 
@@ -183,6 +198,12 @@ msgstr "Trabajó"
 msgid "Failed to load history."
 msgstr "No se pudo cargar el historial."
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "This conversation is archived."
 msgstr "Esta conversación está archivada."
 
@@ -194,6 +215,12 @@ msgstr "Copiar"
 
 msgid "New chat"
 msgstr "Nuevo chat"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "High effort"
 msgstr "Alto esfuerzo"
@@ -207,11 +234,26 @@ msgstr "Sigue pensando…"
 msgid "Trading"
 msgstr "Operando"
 
+msgid "Output truncated"
+msgstr ""
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
 msgid "Attach"
 msgstr "Adjuntar"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Reply"
 msgstr "Responder"
@@ -242,6 +284,9 @@ msgstr "Denegado"
 msgid "chain {0}"
 msgstr "cadena {0}"
 
+msgid "Updated {name}"
+msgstr ""
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -263,6 +308,9 @@ msgstr "Fijados"
 msgid "Contract"
 msgstr "Contrato"
 
+msgid "exit {exitCode}"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "Respuestas más rápidas"
 
@@ -276,6 +324,9 @@ msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — sin valor real)"
 
+msgid "Created {name}"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 
@@ -288,11 +339,23 @@ msgstr "ID de cadena"
 msgid "Unpin"
 msgstr "Desfijar"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
 msgid "Edit {files} files"
 msgstr "Editar {files} archivos"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Opening..."
 msgstr "Abriendo..."
@@ -315,6 +378,9 @@ msgstr "Últimos 30 días"
 
 msgid "Loading skill"
 msgstr "Cargando habilidad"
+
+msgid "Completed"
+msgstr ""
 
 msgid "Pin"
 msgstr "Fijar"
@@ -353,6 +419,9 @@ msgstr "Los archivos adjuntos aún no son compatibles."
 msgid "Flash"
 msgstr "Rápido"
 
+msgid "Pending"
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "Llamar al contrato en {0}"
@@ -366,6 +435,9 @@ msgstr "Iniciar un chat nuevo"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
+
+msgid "Cancelled"
+msgstr ""
 
 msgid "Could not copy the link."
 msgstr "No se pudo copiar el enlace."
@@ -438,3 +510,9 @@ msgstr "Retirar esta conversación y empezar de nuevo"
 
 msgid "Reload is coming soon."
 msgstr "Regenerar estará disponible próximamente."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] ""
+msgstr[1] ""

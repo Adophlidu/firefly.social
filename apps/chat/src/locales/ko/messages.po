@@ -22,6 +22,9 @@ msgstr "이전"
 msgid "To"
 msgstr "수신"
 
+msgid "In progress"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "압축에 실패했습니다."
 
@@ -129,6 +132,12 @@ msgstr "추천 답변"
 msgid "Conversation cleared."
 msgstr "대화가 지워졌습니다."
 
+msgid "{completed} of {total} done"
+msgstr ""
+
+msgid "Empty list"
+msgstr ""
+
 msgid "Action"
 msgstr "작업"
 
@@ -159,6 +168,12 @@ msgstr "이전 대화 기록 압축"
 msgid "Sign in to continue."
 msgstr "계속하려면 로그인하세요."
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Today"
 msgstr "오늘"
 
@@ -183,6 +198,12 @@ msgstr "작업함"
 msgid "Failed to load history."
 msgstr "기록을 불러오지 못했습니다."
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "This conversation is archived."
 msgstr "이 대화는 보관되었습니다."
 
@@ -194,6 +215,12 @@ msgstr "복사"
 
 msgid "New chat"
 msgstr "새 채팅"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "High effort"
 msgstr "깊이 생각함"
@@ -207,11 +234,26 @@ msgstr "계속 생각 중…"
 msgid "Trading"
 msgstr "거래 중"
 
+msgid "Output truncated"
+msgstr ""
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Thought briefly"
 msgstr "짧게 생각함"
 
 msgid "Attach"
 msgstr "첨부"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Reply"
 msgstr "답장"
@@ -242,6 +284,9 @@ msgstr "거부됨"
 msgid "chain {0}"
 msgstr "체인 {0}"
 
+msgid "Updated {name}"
+msgstr ""
+
 msgid "Nonce"
 msgstr "논스"
 
@@ -263,6 +308,9 @@ msgstr "고정됨"
 msgid "Contract"
 msgstr "컨트랙트"
 
+msgid "exit {exitCode}"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "가장 빠른 응답"
 
@@ -276,6 +324,9 @@ msgstr "Firefly {chain} 지갑으로 이 메시지에 서명할까요?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (테스트넷 — 실제 가치 없음)"
 
+msgid "Created {name}"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "답변이 중단되었습니다."
 
@@ -288,11 +339,23 @@ msgstr "체인 ID"
 msgid "Unpin"
 msgstr "고정 해제"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
 msgid "Edit {files} files"
 msgstr "파일 {files}개 편집"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Opening..."
 msgstr "여는 중..."
@@ -315,6 +378,9 @@ msgstr "지난 30일"
 
 msgid "Loading skill"
 msgstr "스킬 불러오는 중"
+
+msgid "Completed"
+msgstr ""
 
 msgid "Pin"
 msgstr "고정"
@@ -353,6 +419,9 @@ msgstr "첨부 파일은 아직 지원되지 않습니다."
 msgid "Flash"
 msgstr "고속"
 
+msgid "Pending"
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "{0}의 컨트랙트 호출"
@@ -366,6 +435,9 @@ msgstr "새 채팅 시작"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
+
+msgid "Cancelled"
+msgstr ""
 
 msgid "Could not copy the link."
 msgstr "링크를 복사하지 못했습니다."
@@ -438,3 +510,9 @@ msgstr "이 대화를 종료하고 새로 시작"
 
 msgid "Reload is coming soon."
 msgstr "다시 생성 기능은 곧 제공됩니다."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] ""
+msgstr[1] ""

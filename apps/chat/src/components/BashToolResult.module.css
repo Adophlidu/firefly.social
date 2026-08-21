@@ -1,0 +1,45 @@
+.terminal {
+    --md-font-code:
+        'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
+        'Microsoft YaHei';
+
+    margin-left: 21px;
+    margin-top: 4px;
+    overflow: hidden;
+    border: 1px solid rgb(var(--color-main) / 0.1);
+    border-radius: 12px;
+    background: var(--color-light-bg);
+}
+
+.body {
+    max-height: 9rem;
+    margin: 0;
+    overflow: auto;
+    padding: 10px 12px;
+    font: 12px/20px var(--md-font-code);
+    color: rgb(var(--color-main));
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.prompt {
+    color: var(--color-second);
+}
+
+.command {
+    color: rgb(var(--color-main));
+}
+
+.stderr,
+.failed {
+    color: rgb(var(--color-danger));
+}
+
+.truncated {
+    margin: 0;
+    border-top: 1px solid rgb(var(--color-main) / 0.08);
+    padding: 6px 12px;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--color-second);
+}

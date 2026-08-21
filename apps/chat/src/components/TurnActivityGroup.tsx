@@ -134,6 +134,8 @@ interface TurnActivityRowProps {
     startMs: number | undefined;
     extra?: ReactNode;
     trailing?: ReactNode;
+    /** Open the nested tool list on mount. Todo groups default to expanded. */
+    defaultExpanded?: boolean;
     children?: ReactNode;
 }
 
@@ -147,9 +149,10 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     startMs,
     extra,
     trailing,
+    defaultExpanded = false,
     children,
 }: TurnActivityRowProps) {
-    const [expanded, setExpanded] = useState(false);
+    const [expanded, setExpanded] = useState(defaultExpanded);
     const [fallbackStartMs] = useState(() => Date.now());
     const effectiveStartMs = startMs ?? (running ? fallbackStartMs : undefined);
     const displayedDurationMs = useDisplayedDurationMs(effectiveStartMs, durationMs, running);
@@ -217,11 +220,13 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
     group,
     extra,
     trailing,
+    defaultExpanded,
     children,
 }: {
     group: ActivityGroup;
     extra?: ReactNode;
     trailing?: ReactNode;
+    defaultExpanded?: boolean;
     children?: ReactNode;
 }) {
     const countExtra =
@@ -237,6 +242,7 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
             startMs={group.startMs}
             extra={countExtra}
             trailing={trailing}
+            defaultExpanded={defaultExpanded ?? group.kind === 'todo'}
         >
             {children}
         </TurnActivityRow>

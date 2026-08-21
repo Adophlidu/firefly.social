@@ -22,6 +22,9 @@ msgstr "更早"
 msgid "To"
 msgstr "至"
 
+msgid "In progress"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "压缩失败。"
 
@@ -129,6 +132,12 @@ msgstr "建议回答"
 msgid "Conversation cleared."
 msgstr "对话已清除。"
 
+msgid "{completed} of {total} done"
+msgstr ""
+
+msgid "Empty list"
+msgstr ""
+
 msgid "Action"
 msgstr "操作"
 
@@ -159,6 +168,12 @@ msgstr "压缩较早的对话历史记录"
 msgid "Sign in to continue."
 msgstr "请登录后继续。"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Today"
 msgstr "今天"
 
@@ -183,6 +198,12 @@ msgstr "已完成工作"
 msgid "Failed to load history."
 msgstr "加载历史记录失败。"
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "This conversation is archived."
 msgstr "此对话已归档。"
 
@@ -194,6 +215,12 @@ msgstr "复制"
 
 msgid "New chat"
 msgstr "新对话"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "High effort"
 msgstr "深度思考"
@@ -207,11 +234,26 @@ msgstr "仍在思考…"
 msgid "Trading"
 msgstr "正在交易"
 
+msgid "Output truncated"
+msgstr ""
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Thought briefly"
 msgstr "短暂思考"
 
 msgid "Attach"
 msgstr "添加附件"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Reply"
 msgstr "回复"
@@ -242,6 +284,9 @@ msgstr "已拒绝"
 msgid "chain {0}"
 msgstr "链 {0}"
 
+msgid "Updated {name}"
+msgstr ""
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -263,6 +308,9 @@ msgstr "已置顶"
 msgid "Contract"
 msgstr "合约"
 
+msgid "exit {exitCode}"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "响应最快"
 
@@ -276,6 +324,9 @@ msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（测试网 — 无实际价值）"
 
+msgid "Created {name}"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "回复已中断。"
 
@@ -288,11 +339,23 @@ msgstr "链 ID"
 msgid "Unpin"
 msgstr "取消置顶"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
 msgid "Edit {files} files"
 msgstr "编辑了 {files} 个文件"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Opening..."
 msgstr "正在打开…"
@@ -315,6 +378,9 @@ msgstr "过去 30 天"
 
 msgid "Loading skill"
 msgstr "正在加载技能"
+
+msgid "Completed"
+msgstr ""
 
 msgid "Pin"
 msgstr "置顶"
@@ -353,6 +419,9 @@ msgstr "暂不支持附件。"
 msgid "Flash"
 msgstr "极速"
 
+msgid "Pending"
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "调用 {0} 处的合约"
@@ -366,6 +435,9 @@ msgstr "开始新对话"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
+
+msgid "Cancelled"
+msgstr ""
 
 msgid "Could not copy the link."
 msgstr "无法复制链接。"
@@ -438,3 +510,9 @@ msgstr "结束此对话并重新开始"
 
 msgid "Reload is coming soon."
 msgstr "重新生成功能即将推出。"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] ""
+msgstr[1] ""

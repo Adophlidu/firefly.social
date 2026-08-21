@@ -22,6 +22,9 @@ msgstr "Older"
 msgid "To"
 msgstr "To"
 
+msgid "In progress"
+msgstr "In progress"
+
 msgid "Compact failed."
 msgstr "Compact failed."
 
@@ -129,6 +132,12 @@ msgstr "Suggested answers"
 msgid "Conversation cleared."
 msgstr "Conversation cleared."
 
+msgid "{completed} of {total} done"
+msgstr "{completed} of {total} done"
+
+msgid "Empty list"
+msgstr "Empty list"
+
 msgid "Action"
 msgstr "Action"
 
@@ -159,6 +168,12 @@ msgstr "Compact older conversation history"
 msgid "Sign in to continue."
 msgstr "Sign in to continue."
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
+msgid "# identity"
+msgid_plural "# identities"
+msgstr[0] "# identity"
+msgstr[1] "# identities"
+
 msgid "Today"
 msgstr "Today"
 
@@ -183,6 +198,12 @@ msgstr "Worked"
 msgid "Failed to load history."
 msgstr "Failed to load history."
 
+#. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
+msgid "# file for {pattern}"
+msgid_plural "# files for {pattern}"
+msgstr[0] "# file for {pattern}"
+msgstr[1] "# files for {pattern}"
+
 msgid "This conversation is archived."
 msgstr "This conversation is archived."
 
@@ -194,6 +215,12 @@ msgstr "Copy"
 
 msgid "New chat"
 msgstr "New chat"
+
+#. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
+msgid "# result for {query}"
+msgid_plural "# results for {query}"
+msgstr[0] "# result for {query}"
+msgstr[1] "# results for {query}"
 
 msgid "High effort"
 msgstr "High effort"
@@ -207,11 +234,26 @@ msgstr "Still thinking…"
 msgid "Trading"
 msgstr "Trading"
 
+msgid "Output truncated"
+msgstr "Output truncated"
+
+#. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
+msgid "# match for {pattern}"
+msgid_plural "# matches for {pattern}"
+msgstr[0] "# match for {pattern}"
+msgstr[1] "# matches for {pattern}"
+
 msgid "Thought briefly"
 msgstr "Thought briefly"
 
 msgid "Attach"
 msgstr "Attach"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
+msgid "# result for {label}"
+msgid_plural "# results for {label}"
+msgstr[0] "# result for {label}"
+msgstr[1] "# results for {label}"
 
 msgid "Reply"
 msgstr "Reply"
@@ -242,6 +284,9 @@ msgstr "Denied"
 msgid "chain {0}"
 msgstr "chain {0}"
 
+msgid "Updated {name}"
+msgstr "Updated {name}"
+
 msgid "Nonce"
 msgstr "Nonce"
 
@@ -263,6 +308,9 @@ msgstr "Pinned"
 msgid "Contract"
 msgstr "Contract"
 
+msgid "exit {exitCode}"
+msgstr "exit {exitCode}"
+
 msgid "Fastest responses"
 msgstr "Fastest responses"
 
@@ -276,6 +324,9 @@ msgstr "Sign this message with your Firefly {chain} wallet?"
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — no real value)"
 
+msgid "Created {name}"
+msgstr "Created {name}"
+
 msgid "The reply was interrupted."
 msgstr "The reply was interrupted."
 
@@ -288,11 +339,23 @@ msgstr "Chain ID"
 msgid "Unpin"
 msgstr "Unpin"
 
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "# result"
+msgstr[1] "# results"
+
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
 msgid "Edit {files} files"
 msgstr "Edit {files} files"
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
+msgid "# transaction"
+msgid_plural "# transactions"
+msgstr[0] "# transaction"
+msgstr[1] "# transactions"
 
 msgid "Opening..."
 msgstr "Opening..."
@@ -315,6 +378,9 @@ msgstr "Previous 30 Days"
 
 msgid "Loading skill"
 msgstr "Loading skill"
+
+msgid "Completed"
+msgstr "Completed"
 
 msgid "Pin"
 msgstr "Pin"
@@ -353,6 +419,9 @@ msgstr "Attachments are not supported yet."
 msgid "Flash"
 msgstr "Flash"
 
+msgid "Pending"
+msgstr "Pending"
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "Call the contract at {0}"
@@ -366,6 +435,9 @@ msgstr "Start a new chat"
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
+
+msgid "Cancelled"
+msgstr "Cancelled"
 
 msgid "Could not copy the link."
 msgstr "Could not copy the link."
@@ -438,3 +510,9 @@ msgstr "Retire this conversation and start fresh"
 
 msgid "Reload is coming soon."
 msgstr "Reload is coming soon."
+
+#. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
+msgid "# wallet"
+msgid_plural "# wallets"
+msgstr[0] "# wallet"
+msgstr[1] "# wallets"
