@@ -9,6 +9,7 @@ import {
     ArrowDownIcon,
     ArrowUpIcon,
     ArrowUpTrayIcon,
+    ChevronDownIcon,
     ClockIcon,
     PencilSquareIcon,
     PlusIcon,
@@ -21,6 +22,7 @@ import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
+import { ChatModelMenu } from '#/components/ChatModelMenu.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -35,6 +37,8 @@ import {
     requestHostOpenHistory,
     requestHostSessionSync,
 } from '#/lib/iframeBridge.js';
+import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
+import { type ChatModelId,DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -69,15 +73,22 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
     const [clearedMessageIds, setClearedMessageIds] = useState<ReadonlySet<string> | null>(null);
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
+    const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
+        sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
+    );
+    const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const commandMenuRef = useRef<HTMLDivElement>(null);
     const commandButtonRef = useRef<HTMLDivElement>(null);
+    const modelMenuRef = useRef<HTMLDivElement>(null);
+    const modelButtonRef = useRef<HTMLDivElement>(null);
     const messageListRef = useRef<MessageListHandle>(null);
     const isComposingRef = useRef(false);
 
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
 
     useOnClickOutside([commandButtonRef, commandMenuRef, textareaRef], () => setIsCommandMenuOpen(false));
+    useOnClickOutside([modelButtonRef, modelMenuRef], () => setIsModelMenuOpen(false));
 
     useEffect(() => {
         setEmbedded(isEmbedded());
@@ -147,9 +158,10 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         const liveSessionId = agent.session.sessionId;
         if (!liveSessionId || liveSessionId === effectiveSessionId) return;
         setEffectiveSessionId(liveSessionId);
+        setStoredModelId(liveSessionId, selectedModelId);
         const path = window.location.pathname.replace(/\/$/, '');
         window.history.replaceState(null, '', `${path}/${liveSessionId}`);
-    }, [sessionId, agent.session.sessionId, effectiveSessionId]);
+    }, [sessionId, agent.session.sessionId, effectiveSessionId, selectedModelId]);
 
     // Same reasoning as the effect above, but for the HOST's own top-level URL:
     // when embedded, that's the address bar the user actually refreshes, and
@@ -180,6 +192,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         : [];
     const showCommandMenu = visibleCommands.length > 0;
     const showCommandEntry = availableCommands.length > 0;
+    const selectedModelOption = getChatModelOption(selectedModelId);
     // Embedded defers to the host's own drawer (rendered outside the iframe
     // so it can truly slide in from the screen edge — see
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
@@ -192,15 +205,21 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         setValue('');
         setIsCommandMenuOpen(false);
         setToast(null);
-        void send({ message });
+        void send({ message, headers: { 'x-firefly-model': selectedModelId } });
     };
 
     const handleRespond = useCallback(
         (response: { requestId: string; optionId?: string; text?: string }) => {
-            void send({ inputResponses: [response] });
+            void send({ inputResponses: [response], headers: { 'x-firefly-model': selectedModelId } });
         },
-        [send],
+        [send, selectedModelId],
     );
+
+    const handleSelectModel = (modelId: ChatModelId) => {
+        setSelectedModelId(modelId);
+        setIsModelMenuOpen(false);
+        if (effectiveSessionId) setStoredModelId(effectiveSessionId, modelId);
+    };
 
     const handleShare = async () => {
         // window.location here is this app's own document — reachable directly
@@ -368,30 +387,52 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         </div>
                     ) : null}
 
-                    {isBusy ? (
-                        <Tooltip content="Stop" placement="top">
+                    <div className="flex items-center gap-2">
+                        <div ref={modelButtonRef} className="relative">
                             <button
                                 type="button"
-                                aria-label="Stop"
-                                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
-                                onClick={() => agent.stop()}
+                                aria-label="Select model"
+                                aria-expanded={isModelMenuOpen}
+                                className="flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs font-bold text-main hover:bg-line"
+                                onClick={() => setIsModelMenuOpen((current) => !current)}
                             >
-                                <StopIcon width={18} height={18} strokeWidth={2.5} />
+                                {selectedModelOption.label}
+                                <ChevronDownIcon width={12} height={12} strokeWidth={2.5} />
                             </button>
-                        </Tooltip>
-                    ) : (
-                        <Tooltip content="Send" placement="top">
-                            <button
-                                type="button"
-                                disabled={!value.trim()}
-                                aria-label="Send"
-                                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom disabled:opacity-40"
-                                onClick={handleSend}
-                            >
-                                <ArrowUpIcon width={16} height={16} strokeWidth={2} />
-                            </button>
-                        </Tooltip>
-                    )}
+                            {isModelMenuOpen ? (
+                                <ChatModelMenu
+                                    ref={modelMenuRef}
+                                    selectedModelId={selectedModelId}
+                                    onSelect={handleSelectModel}
+                                />
+                            ) : null}
+                        </div>
+
+                        {isBusy ? (
+                            <Tooltip content="Stop" placement="top">
+                                <button
+                                    type="button"
+                                    aria-label="Stop"
+                                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
+                                    onClick={() => agent.stop()}
+                                >
+                                    <StopIcon width={18} height={18} strokeWidth={2.5} />
+                                </button>
+                            </Tooltip>
+                        ) : (
+                            <Tooltip content="Send" placement="top">
+                                <button
+                                    type="button"
+                                    disabled={!value.trim()}
+                                    aria-label="Send"
+                                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom disabled:opacity-40"
+                                    onClick={handleSend}
+                                >
+                                    <ArrowUpIcon width={16} height={16} strokeWidth={2} />
+                                </button>
+                            </Tooltip>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>
