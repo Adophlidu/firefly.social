@@ -17,7 +17,7 @@ import {
     SparklesIcon,
     StopIcon,
 } from '@heroicons/react/24/outline';
-import { ClientError } from 'eve/client';
+import { ClientError, type MessageStreamEvent } from 'eve/client';
 import { useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -28,6 +28,7 @@ import { ChatModelMenu } from '#/components/ChatModelMenu.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
+import { useResumeInFlightTurn } from '#/hooks/useResumeInFlightTurn.js';
 import { cancelSession, type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import { createChatReducer } from '#/lib/chatReducer.js';
@@ -42,6 +43,7 @@ import {
 } from '#/lib/iframeBridge.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
+import { applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -61,7 +63,46 @@ interface ChatSessionProps {
     onResetBlankChat: () => void;
 }
 
+interface ChatSessionViewProps extends ChatSessionProps {
+    readonly onResumeSettled: (extra: readonly MessageStreamEvent[]) => void;
+    readonly skipResume: boolean;
+}
+
+/**
+ * Reloads hydrate the durable event prefix into `useEveAgent`, which does not
+ * follow an in-flight turn on mount. After a resumed stream settles, remount
+ * the view so the hook's cursor matches the completed log.
+ */
 export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSessionProps) {
+    const [boot, setBoot] = useState({ generation: 0, history: initialData });
+
+    return (
+        <ChatSessionView
+            key={boot.generation}
+            sessionId={sessionId}
+            initialData={boot.history}
+            skipResume={boot.generation > 0}
+            onResetBlankChat={onResetBlankChat}
+            onResumeSettled={(extra) => {
+                setBoot((current) => {
+                    if (!current.history) return current;
+                    return {
+                        generation: current.generation + 1,
+                        history: withResumedEvents(current.history, extra),
+                    };
+                });
+            }}
+        />
+    );
+}
+
+function ChatSessionView({
+    sessionId,
+    initialData,
+    onResetBlankChat,
+    onResumeSettled,
+    skipResume,
+}: ChatSessionViewProps) {
     const router = useRouter();
     const [embedded, setEmbedded] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -139,6 +180,15 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
         return () => window.removeEventListener('message', listener);
     }, [effectiveSessionId]);
 
+    const handleAgentError = useCallback((error: Error) => {
+        if (error instanceof ClientError && error.status === 401) {
+            setToast({ type: 'error', message: 'Sign in to continue.' });
+            requestHostLogin();
+        } else {
+            setToast({ type: 'error', message: error.message });
+        }
+    }, []);
+
     const agent = useEveAgent({
         host: EVE_HOST,
         headers: getAuthHeaders,
@@ -151,14 +201,16 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                   streamIndex: initialData.events.length,
               }
             : undefined,
-        onError: (error) => {
-            if (error instanceof ClientError && error.status === 401) {
-                setToast({ type: 'error', message: 'Sign in to continue.' });
-                requestHostLogin();
-            } else {
-                setToast({ type: 'error', message: error.message });
-            }
-        },
+        onError: handleAgentError,
+    });
+
+    const { isResuming, overlayEvents } = useResumeInFlightTurn({
+        continuationToken: initialData?.session.continuationToken,
+        enabled: !skipResume,
+        events: initialData?.events ?? [],
+        onError: handleAgentError,
+        onSettled: onResumeSettled,
+        sessionId: initialData?.session.sessionId,
     });
 
     // A brand-new chat (sessionId prop null) gets its id from the first stream
@@ -191,8 +243,15 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
     }, [effectiveSessionId]);
 
     const send = agent.send;
-    const messages = agent.data.messages;
-    const isBusy = agent.status === 'submitted' || agent.status === 'streaming';
+    const messages = useMemo(
+        () =>
+            overlayEvents.length === 0
+                ? agent.data.messages
+                : applyNewStreamEvents(agent.data, initialData?.events ?? [], overlayEvents).messages,
+        [agent.data, initialData?.events, overlayEvents],
+    );
+    const isBusy = isResuming || agent.status === 'submitted' || agent.status === 'streaming';
+    const status = isResuming ? 'streaming' : agent.status;
     const visibleMessages = useMemo(
         () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
         [clearedMessageIds, messages],
@@ -542,7 +601,7 @@ export function ChatSession({ sessionId, initialData, onResetBlankChat }: ChatSe
                         <MessageList
                             ref={messageListRef}
                             messages={displayMessages}
-                            status={agent.status}
+                            status={status}
                             onRespond={handleRespond}
                             onShare={handleShareMessage}
                             onReload={handleReloadMessage}

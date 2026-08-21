@@ -228,12 +228,7 @@ export default defineConfig([
                 config: 'apps/chat/tailwind.config.cjs',
                 // Scope CSS scanning to this app; the plugin default is `**/*.css` from repo root.
                 cssFiles: ['apps/chat/**/*.css'],
-                whitelist: [
-                    ...sharedReactTailwindSettings.tailwindcss.whitelist,
-                    'overflow-anchor-none',
-                    'breath-dot',
-                    'tool-row-sweep',
-                ],
+                whitelist: [...sharedReactTailwindSettings.tailwindcss.whitelist, 'overflow-anchor-none', 'breath-dot'],
             },
         },
         rules: {

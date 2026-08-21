@@ -41,6 +41,7 @@ import {
 import type { EveDynamicToolPart } from 'eve/client';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
+import css from '#/components/ToolCallCard.module.css';
 import { useSandboxPreviewExpired } from '#/hooks/useSandboxPreviewExpired.js';
 import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
 import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/lib/resolveInputAnswer.js';
@@ -192,7 +193,7 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
  * is in flight, the return value once it arrives, or the error message (in
  * the error color) if it fails. Expanding hides that detail and moves the
  * compact output below so the same text is never shown twice. A running call
- * keeps its icon and gets a sweeping shimmer instead of a spinner.
+ * keeps its icon and pulses the summary text left-to-right instead of a spinner.
  *
  * When the turn is parked on `approval-requested` (firefly_agent's HITL
  * pause, doc/api.md §6), this renders an approval card instead. Question
@@ -337,12 +338,9 @@ export const ToolCallCard = memo(function ToolCallCard({
             <div className="flex h-6 w-full items-center gap-2">
                 <button
                     type="button"
-                    className={classNames(
-                        'group relative flex h-6 min-w-0 flex-1 items-center overflow-hidden text-left',
-                        {
-                            'cursor-default': !expandable,
-                        },
-                    )}
+                    className={classNames('group flex h-6 min-w-0 flex-1 items-center text-left', {
+                        'cursor-default': !expandable,
+                    })}
                     onClick={() => expandable && setExpanded((current) => !current)}
                 >
                     <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
@@ -370,7 +368,11 @@ export const ToolCallCard = memo(function ToolCallCard({
                             />
                         ) : null}
                     </span>
-                    <span className="ml-1.5 shrink-0 text-xs text-second">{model.title}</span>
+                    <span
+                        className={classNames('ml-1.5 shrink-0 text-xs text-second', isRunning ? css.pulse : undefined)}
+                    >
+                        {model.title}
+                    </span>
                     {!expanded && summaryText ? (
                         <>
                             <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
@@ -378,14 +380,12 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 className={classNames(
                                     'min-w-0 flex-1 truncate text-xs',
                                     isError ? 'text-danger' : 'text-second',
+                                    isRunning ? css.pulse : undefined,
                                 )}
                             >
                                 {summaryText}
                             </span>
                         </>
-                    ) : null}
-                    {isRunning ? (
-                        <span className="tool-row-sweep pointer-events-none absolute inset-0" aria-hidden />
                     ) : null}
                 </button>
                 {previewUrl && previewExpired ? (
@@ -417,27 +417,6 @@ export const ToolCallCard = memo(function ToolCallCard({
                     </span>
                 </div>
             ) : null}
-
-            <style jsx>{`
-                .tool-row-sweep {
-                    background: linear-gradient(
-                        90deg,
-                        transparent 0%,
-                        rgb(var(--color-bottom) / 0.6) 55%,
-                        transparent 100%
-                    );
-                    animation: tool-row-sweep 2.6s ease-out infinite;
-                }
-                @keyframes tool-row-sweep {
-                    0% {
-                        transform: translateX(-100%);
-                    }
-                    90%,
-                    100% {
-                        transform: translateX(200%);
-                    }
-                }
-            `}</style>
         </div>
     );
 });
