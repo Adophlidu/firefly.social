@@ -1,4 +1,4 @@
-import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, isChatModelId } from '#/lib/models.js';
+import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, parseChatModelId } from '#/lib/models.js';
 
 const STORAGE_KEY_PREFIX = 'firefly-chat:model:';
 
@@ -15,8 +15,13 @@ function resolveStorage(storage?: Storage): Storage | null {
 
 /** Reads the model previously picked for `sessionId`, or the app default if none was stored. */
 export function getStoredModelId(sessionId: string, storage?: Storage): ChatModelId {
-    const raw = resolveStorage(storage)?.getItem(`${STORAGE_KEY_PREFIX}${sessionId}`);
-    return raw && isChatModelId(raw) ? raw : DEFAULT_CHAT_MODEL_ID;
+    const store = resolveStorage(storage);
+    const key = `${STORAGE_KEY_PREFIX}${sessionId}`;
+    const raw = store?.getItem(key);
+    const parsed = raw ? parseChatModelId(raw) : null;
+    if (!parsed) return DEFAULT_CHAT_MODEL_ID;
+    if (store && raw !== parsed) store.setItem(key, parsed);
+    return parsed;
 }
 
 /** Persists the model picked for `sessionId`, so switching away and back restores it. */

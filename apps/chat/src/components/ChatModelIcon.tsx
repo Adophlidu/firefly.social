@@ -3,12 +3,12 @@
 import { BoltIcon, LightBulbIcon, ScaleIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 
-import type { ChatModelId } from '#/lib/models.js';
+import { CHAT_MODEL_IDS, type ChatModelId } from '#/lib/models.js';
 
 const MODEL_ICONS = {
-    Terra: LightBulbIcon,
-    Luna: ScaleIcon,
-    'DeepSeek V4 Flash': BoltIcon,
+    [CHAT_MODEL_IDS.terra]: LightBulbIcon,
+    [CHAT_MODEL_IDS.luna]: ScaleIcon,
+    [CHAT_MODEL_IDS.deepseekFlash]: BoltIcon,
 } as const satisfies Record<ChatModelId, typeof LightBulbIcon>;
 
 interface ChatModelIconProps {
