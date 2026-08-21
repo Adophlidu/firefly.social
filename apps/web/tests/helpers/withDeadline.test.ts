@@ -1,0 +1,110 @@
+import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { SERVER_PAGE_DATA_DEADLINE_MS, withDeadline, withServerDeadline } from '#/helpers/withDeadline.js';
+
+// `isServer` is true in the node test environment; the getter lets tests flip it.
+const isServerFlag = { value: true };
+
+vi.mock('@tanstack/react-query', () => ({
+    get isServer() {
+        return isServerFlag.value;
+    },
+}));
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+describe('withDeadline', () => {
+    test('resolves with the value when the load finishes before the deadline', async () => {
+        const result = await withDeadline(() => Promise.resolve(42), 1_000);
+
+        expect(result).toEqual({ done: true, value: 42 });
+    });
+
+    test('resolves as missed when the deadline elapses first', async () => {
+        const result = await withDeadline(() => sleep(500).then(() => 42), 20);
+
+        expect(result).toEqual({ done: false });
+    });
+
+    test('hands the load an abort signal that trips at the deadline', async () => {
+        let signal: AbortSignal | undefined;
+        const result = await withDeadline((received: AbortSignal) => {
+            signal = received;
+            return sleep(50).then(() => 'late');
+        }, 20);
+
+        expect(result).toEqual({ done: false });
+        expect(signal?.aborted).toBe(true);
+    });
+
+    test('keeps the load running in the background and observes its eventual settlement', async () => {
+        let settled: unknown;
+        const load = () =>
+            sleep(20)
+                .then(() => 'late')
+                .then((value) => {
+                    settled = value;
+                    return value;
+                });
+
+        const result = await withDeadline(load, 5);
+        expect(result).toEqual({ done: false });
+
+        // The abandoned promise is not aborted — give it time to settle.
+        await sleep(40);
+        expect(settled).toBe('late');
+    });
+
+    test('propagates a rejection that happens before the deadline', async () => {
+        await expect(withDeadline(() => Promise.reject(new Error('boom')), 1_000)).rejects.toThrow('boom');
+    });
+
+    test('does not leave an unhandled rejection when the load fails after the deadline', async () => {
+        const onUnhandled = vi.fn();
+        const onUnhandledRejection = (event: PromiseRejectionEvent) => {
+            event.preventDefault();
+            onUnhandled();
+        };
+        process.on('unhandledRejection', onUnhandledRejection);
+        try {
+            const result = await withDeadline(() => sleep(20).then(() => Promise.reject(new Error('late boom'))), 5);
+            expect(result).toEqual({ done: false });
+
+            await sleep(60);
+            expect(onUnhandled).not.toHaveBeenCalled();
+        } finally {
+            process.off('unhandledRejection', onUnhandledRejection);
+        }
+    });
+
+    test('exposes a 2s server page-data deadline constant', () => {
+        expect(SERVER_PAGE_DATA_DEADLINE_MS).toBe(2_000);
+    });
+});
+
+describe('withServerDeadline', () => {
+    afterEach(() => {
+        isServerFlag.value = true;
+        vi.restoreAllMocks();
+    });
+
+    test('on the server, caps the load with the page-data deadline', async () => {
+        const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+        isServerFlag.value = true;
+
+        const result = await withServerDeadline(() => Promise.resolve('value'));
+
+        expect(result).toEqual({ done: true, value: 'value' });
+        expect(timeoutSpy).toHaveBeenCalledWith(SERVER_PAGE_DATA_DEADLINE_MS);
+    });
+
+    test('on the client, awaits the load without installing a deadline', async () => {
+        const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+        isServerFlag.value = false;
+
+        const result = await withServerDeadline(() => Promise.resolve('value'));
+
+        expect(result).toEqual({ done: true, value: 'value' });
+        expect(timeoutSpy).not.toHaveBeenCalled();
+    });
+});

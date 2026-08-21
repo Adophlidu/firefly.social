@@ -3,15 +3,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getProfilePageData } from '#/providers/firefly/metadata/getProfilePageData.js';
 
-const { cacheLife, getAllRelatedProfilesWithDefault, getSocialProfileByHandlePageData } = vi.hoisted(() => ({
+const { cacheLife, getAllRelatedProfilesWithDefault, getSocialProfileResultByHandle } = vi.hoisted(() => ({
     cacheLife: vi.fn(),
     getAllRelatedProfilesWithDefault: vi.fn(),
-    getSocialProfileByHandlePageData: vi.fn(),
+    getSocialProfileResultByHandle: vi.fn(),
 }));
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
 vi.mock('#/services/getAllRelatedProfilesWithDefault.js', () => ({ getAllRelatedProfilesWithDefault }));
-vi.mock('#/providers/firefly/metadata/getSocialProfilePageData.js', () => ({ getSocialProfileByHandlePageData }));
+vi.mock('#/providers/firefly/metadata/getSocialProfilePageData.js', () => ({ getSocialProfileResultByHandle }));
 
 const EMPTY_RELATED = {
     account: null,
@@ -36,10 +36,13 @@ describe('getProfilePageData', () => {
                 resolveRelatedProfiles = resolve;
             }),
         );
-        getSocialProfileByHandlePageData.mockResolvedValue({ source: Source.Bsky, profileId: 'did:plc:test' });
+        getSocialProfileResultByHandle.mockResolvedValue({
+            kind: 'active',
+            profile: { source: Source.Bsky, profileId: 'did:plc:test' },
+        });
 
         const pending = getProfilePageData(Source.Bsky, 'alice.bsky.social');
-        await vi.waitFor(() => expect(getSocialProfileByHandlePageData).toHaveBeenCalledTimes(1));
+        await vi.waitFor(() => expect(getSocialProfileResultByHandle).toHaveBeenCalledTimes(1));
 
         resolveRelatedProfiles(EMPTY_RELATED);
         const result = await pending;
@@ -52,28 +55,23 @@ describe('getProfilePageData', () => {
     it('does not put a login-required profile into the shared cache entry', async () => {
         const result = await getProfilePageData(Source.Twitter, 'jack', false);
 
-        expect(getSocialProfileByHandlePageData).not.toHaveBeenCalled();
+        expect(getSocialProfileResultByHandle).not.toHaveBeenCalled();
         expect(result.socialProfile).toBeNull();
         expect(result.accountSuspended).toBe(false);
     });
 
-    it('returns an explicit suspended state with a shorter lifetime', async () => {
-        const { AccountSuspendedError } = await import('#/constants/error.js');
-        getSocialProfileByHandlePageData.mockRejectedValue(
-            new AccountSuspendedError('banned-profile', Source.Farcaster),
-        );
+    it('maps a suspended result from the cached social fetch', async () => {
+        getSocialProfileResultByHandle.mockResolvedValue({ kind: 'suspended' });
 
         const result = await getProfilePageData(Source.Farcaster, 'banned-profile');
 
         expect(result.accountSuspended).toBe(true);
         expect(result.socialProfile).toBeNull();
-        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
     });
 
-    it('does not convert a transient profile error into a cached absence', async () => {
-        getSocialProfileByHandlePageData.mockRejectedValue(new Error('upstream unavailable'));
+    it('propagates a transient profile error instead of swallowing it', async () => {
+        getSocialProfileResultByHandle.mockRejectedValue(new Error('upstream unavailable'));
 
         await expect(getProfilePageData(Source.Bsky, 'alice.bsky.social')).rejects.toThrow('upstream unavailable');
-        expect(cacheLife).not.toHaveBeenCalled();
     });
 });

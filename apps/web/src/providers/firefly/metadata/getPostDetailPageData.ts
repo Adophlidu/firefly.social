@@ -4,6 +4,8 @@ import { cacheLife } from 'next/cache.js';
 import { cache } from 'react';
 
 import { compactPostForPageTransfer } from '#/helpers/compactPostForPageTransfer.js';
+import { withServerDeadline } from '#/helpers/withDeadline.js';
+import { logger } from '#/libs/Logger.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import { getPostById } from '#/services/getPostById.js';
 
@@ -16,12 +18,22 @@ async function getCachedPostDetailPageData(source: SocialSource, postId: string)
 }
 
 // React `cache()` keeps generateMetadata and page.tsx on the same request-scoped result.
+//
+// `unauthorized` doubles as "resolve on the client": it is set for a real
+// UnauthorizedError AND for a server-side deadline miss, so the page renders
+// `PageDetail` with `initialPost=null` (client-side fetch) instead of stalling
+// the first byte on a slow upstream (FW-8112).
 export const getPostDetailPageData = cache(async (source: SocialSource, postId: string) => {
     let post: Post | undefined;
     let unauthorized = false;
 
     try {
-        post = await getCachedPostDetailPageData(source, postId);
+        const result = await withServerDeadline(() => getCachedPostDetailPageData(source, postId));
+        if (result.done) post = result.value;
+        else {
+            unauthorized = true;
+            logger.warn('[ssr-deadline] post detail fetch timed out', { source, postId });
+        }
     } catch (error) {
         if (error instanceof UnauthorizedError) {
             unauthorized = true;

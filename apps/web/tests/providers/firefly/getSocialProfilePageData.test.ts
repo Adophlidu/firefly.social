@@ -1,0 +1,87 @@
+import { Source } from '@dimensiondev/enums';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import {
+    getSocialProfileByHandlePageData,
+    getSocialProfileResultByHandle,
+} from '#/providers/firefly/metadata/getSocialProfilePageData.js';
+
+const { cacheLife, getProfileByHandle, loggerWarn, withServerDeadline } = vi.hoisted(() => ({
+    cacheLife: vi.fn(),
+    getProfileByHandle: vi.fn(),
+    loggerWarn: vi.fn(),
+    withServerDeadline: vi.fn(),
+}));
+
+vi.mock('next/cache.js', () => ({ cacheLife }));
+// The real deadline uses AbortSignal.timeout, which fake timers cannot drive —
+// the helper has its own unit tests, so passthrough by default here.
+vi.mock('#/helpers/withDeadline.js', () => ({ withServerDeadline }));
+vi.mock('#/helpers/resolveSocialMediaProvider.js', () => ({
+    resolveSocialMediaProvider: () => ({ getProfileByHandle }),
+}));
+vi.mock('#/helpers/compactProfileForPageTransfer.js', () => ({
+    // passthrough so the active-profile shape flows through unchanged
+    compactProfileForPageTransfer: <T>(profile: T) => profile,
+}));
+vi.mock('#/libs/Logger.js', () => ({ logger: { warn: loggerWarn } }));
+
+describe('getSocialProfilePageData', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        withServerDeadline.mockImplementation(async (load: () => Promise<unknown>) => {
+            return { done: true, value: await load() };
+        });
+    });
+
+    it('returns an active profile with a 5-minute lifetime', async () => {
+        getProfileByHandle.mockResolvedValue({ source: Source.Bsky, profileId: 'did:plc:test' });
+
+        const result = await getSocialProfileResultByHandle(Source.Bsky, 'alice.bsky.social');
+
+        expect(result).toEqual({ kind: 'active', profile: { source: Source.Bsky, profileId: 'did:plc:test' } });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 300 });
+    });
+
+    it('returns absent when the provider resolves no profile', async () => {
+        getProfileByHandle.mockResolvedValue(null);
+
+        const result = await getSocialProfileResultByHandle(Source.Bsky, 'alice.bsky.social');
+
+        expect(result).toEqual({ kind: 'absent' });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 300 });
+    });
+
+    it('encodes a suspended account with a shorter lifetime', async () => {
+        const { AccountSuspendedError } = await import('#/constants/error.js');
+        getProfileByHandle.mockRejectedValue(new AccountSuspendedError('banned-profile', Source.Farcaster));
+
+        const result = await getSocialProfileResultByHandle(Source.Farcaster, 'banned-profile');
+
+        expect(result).toEqual({ kind: 'suspended' });
+        expect(cacheLife).toHaveBeenCalledWith({ revalidate: 60 });
+    });
+
+    it('does not convert a transient profile error into a cached absence', async () => {
+        getProfileByHandle.mockRejectedValue(new Error('upstream unavailable'));
+
+        await expect(getSocialProfileResultByHandle(Source.Bsky, 'alice.bsky.social')).rejects.toThrow(
+            'upstream unavailable',
+        );
+        expect(cacheLife).not.toHaveBeenCalled();
+    });
+
+    it('degrades to absent on the server when the fetch exceeds the deadline', async () => {
+        withServerDeadline.mockResolvedValue({ done: false });
+
+        const result = await getSocialProfileResultByHandle(Source.Bsky, 'alice.bsky.social');
+
+        expect(result).toEqual({ kind: 'absent' });
+        expect(loggerWarn).toHaveBeenCalledWith('[ssr-deadline] social profile fetch timed out', expect.anything());
+    });
+
+    it('maps everything but active to null for page data consumers', async () => {
+        getProfileByHandle.mockResolvedValue(null);
+        await expect(getSocialProfileByHandlePageData(Source.Bsky, 'alice.bsky.social')).resolves.toBeNull();
+    });
+});

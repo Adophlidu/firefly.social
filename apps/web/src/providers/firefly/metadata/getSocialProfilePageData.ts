@@ -1,13 +1,52 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { cacheLife } from 'next/cache.js';
 
+import { AccountSuspendedError } from '#/constants/error.js';
 import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { withServerDeadline } from '#/helpers/withDeadline.js';
+import { logger } from '#/libs/Logger.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
-export async function getSocialProfileByHandlePageData(source: SocialSource, handle: string): Promise<Profile | null> {
+export type SocialProfileResult = { kind: 'active'; profile: Profile } | { kind: 'absent' } | { kind: 'suspended' };
+
+async function fetchSocialProfileResultForPage(source: SocialSource, handle: string): Promise<SocialProfileResult> {
     'use cache';
-    cacheLife({ revalidate: 300 });
-    const profile = await resolveSocialMediaProvider(source).getProfileByHandle(handle, true);
-    return compactProfileForPageTransfer(profile);
+
+    try {
+        const profile = await resolveSocialMediaProvider(source).getProfileByHandle(handle, true);
+        const compacted = compactProfileForPageTransfer(profile);
+        cacheLife({ revalidate: 300 });
+        return compacted ? { kind: 'active', profile: compacted } : { kind: 'absent' };
+    } catch (error) {
+        if (error instanceof AccountSuspendedError) {
+            // Suspended states must not stick around for the full 5 minutes.
+            cacheLife({ revalidate: 60 });
+            return { kind: 'suspended' };
+        }
+        // Transient errors throw: a thrown cached function writes no entry, so an
+        // upstream blip is never converted into a cached absence.
+        throw error;
+    }
+}
+
+/**
+ * The deadline applies on the server only: SSR (generateMetadata included) blocks
+ * the first byte on this fetch, and a slow upstream must degrade to "absent"
+ * instead of stalling the whole response (FW-8112). A timed-out fetch keeps
+ * running in the background and can still warm the cache for the next request.
+ */
+export async function getSocialProfileResultByHandle(
+    source: SocialSource,
+    handle: string,
+): Promise<SocialProfileResult> {
+    const result = await withServerDeadline(() => fetchSocialProfileResultForPage(source, handle));
+    if (result.done) return result.value;
+    logger.warn('[ssr-deadline] social profile fetch timed out', { source, handle });
+    return { kind: 'absent' };
+}
+
+export async function getSocialProfileByHandlePageData(source: SocialSource, handle: string): Promise<Profile | null> {
+    const result = await getSocialProfileResultByHandle(source, handle);
+    return result.kind === 'active' ? result.profile : null;
 }

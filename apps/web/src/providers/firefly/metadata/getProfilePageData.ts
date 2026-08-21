@@ -4,14 +4,18 @@ import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import type { InfiniteData } from '@tanstack/react-query';
 import { cacheLife } from 'next/cache.js';
 
-import { AccountSuspendedError } from '#/constants/error.js';
 import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFireflyProfilesFromWalletProfiles.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { narrowToSocialSource } from '#/helpers/narrowToSocialSource.js';
 import { resolveFireflyProfiles } from '#/helpers/resolveFireflyProfiles.js';
 import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';
-import { getSocialProfileByHandlePageData } from '#/providers/firefly/metadata/getSocialProfilePageData.js';
-import type { FireflyIdentity, FireflyProfile, WalletProfile } from '#/providers/types/Firefly.js';
+import { withServerDeadline } from '#/helpers/withDeadline.js';
+import { logger } from '#/libs/Logger.js';
+import {
+    getSocialProfileResultByHandle,
+    type SocialProfileResult,
+} from '#/providers/firefly/metadata/getSocialProfilePageData.js';
+import type { FireflyIdentity, FireflyProfile, WalletProfile, WalletProfiles } from '#/providers/types/Firefly.js';
 import type { Post, Profile } from '#/providers/types/SocialMedia.js';
 import { getAllRelatedProfilesWithDefault } from '#/services/getAllRelatedProfilesWithDefault.js';
 
@@ -37,8 +41,6 @@ function fixIdentity(identity: FireflyIdentity, profiles: FireflyProfile[]) {
     return identity;
 }
 
-type SocialProfileResult = { kind: 'active'; profile: Profile } | { kind: 'absent' } | { kind: 'suspended' };
-
 async function resolvePublicSocialProfile(
     identityFromUrl: FireflyIdentity,
     includeSocialProfile: boolean,
@@ -47,16 +49,36 @@ async function resolvePublicSocialProfile(
         return { kind: 'absent' };
     }
 
-    try {
-        const profile = await getSocialProfileByHandlePageData(
-            narrowToSocialSource(identityFromUrl.source),
-            identityFromUrl.id,
-        );
-        return profile ? { kind: 'active', profile } : { kind: 'absent' };
-    } catch (error) {
-        if (error instanceof AccountSuspendedError) return { kind: 'suspended' };
-        throw error;
-    }
+    // Suspended is encoded as data (with a shorter cache lifetime) inside the
+    // cached fetch; transient errors still throw so nothing stale is cached.
+    return getSocialProfileResultByHandle(narrowToSocialSource(identityFromUrl.source), identityFromUrl.id);
+}
+
+const EMPTY_WALLET_PROFILES: WalletProfiles = {
+    walletProfiles: [],
+    solanaWalletProfiles: [],
+    lensProfilesV3: [],
+    farcasterProfiles: [],
+    twitterProfiles: [],
+    bskyProfiles: [],
+};
+
+async function getCachedRelatedProfiles(identity: { source: ProfilePageSource; id: string }): Promise<WalletProfiles> {
+    'use cache';
+    cacheLife({ revalidate: 300 });
+    return getAllRelatedProfilesWithDefault(identity);
+}
+
+/**
+ * Deadline-capped on the server: an empty result on timeout must never be written
+ * to the cache entry, so the cap lives outside `getCachedRelatedProfiles`. The
+ * abandoned fetch keeps running and can still warm the cache for later requests.
+ */
+async function resolveRelatedProfiles(identity: { source: ProfilePageSource; id: string }): Promise<WalletProfiles> {
+    const result = await withServerDeadline(() => getCachedRelatedProfiles(identity));
+    if (result.done) return result.value;
+    logger.warn('[ssr-deadline] related profiles fetch timed out', identity);
+    return EMPTY_WALLET_PROFILES;
 }
 
 /**
@@ -68,11 +90,9 @@ export async function getProfilePageData(
     urlId: string,
     includeSocialProfile = true,
 ): Promise<ProfilePageData> {
-    'use cache';
-
     const identityFromUrl = resolveSpecialProfileIdentity({ source, id: urlId });
     const [relatedProfile, socialProfileResult] = await Promise.all([
-        getAllRelatedProfilesWithDefault(identityFromUrl),
+        resolveRelatedProfiles(identityFromUrl),
         resolvePublicSocialProfile(identityFromUrl, includeSocialProfile),
     ]);
 
@@ -81,8 +101,6 @@ export async function getProfilePageData(
     const { walletProfile } = resolveFireflyProfiles(identity, profiles);
     const socialProfile = socialProfileResult.kind === 'active' ? socialProfileResult.profile : null;
     const accountSuspended = socialProfileResult.kind === 'suspended';
-
-    cacheLife({ revalidate: accountSuspended ? 60 : 300 });
 
     return {
         relatedProfile,
