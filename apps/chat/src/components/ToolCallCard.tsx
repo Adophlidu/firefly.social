@@ -77,6 +77,8 @@ interface ToolCallCardProps {
     isStreaming: boolean;
     /** False when a parent activity row already shows the preview action. */
     showPreviewButton?: boolean;
+    /** Hide bash/file/todo bodies so a parent live window stays one line. */
+    summaryOnly?: boolean;
     /** Prior contents of this path, used to show only the changed lines on update. */
     previousFileContent?: string | null;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
@@ -278,6 +280,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     interactive,
     isStreaming,
     showPreviewButton = true,
+    summaryOnly = false,
     previousFileContent = null,
     onRespond,
 }: ToolCallCardProps) {
@@ -422,15 +425,15 @@ export const ToolCallCard = memo(function ToolCallCard({
     const summaryText = toolRowDetail(model);
     const summaryHref = !isError && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
     const bashView =
-        part.toolName === 'bash'
+        !summaryOnly && part.toolName === 'bash'
             ? parseBashResult(part.input, part.state === 'output-available' ? part.output : undefined)
             : null;
     const todoItems =
-        part.toolName === 'todo'
+        !summaryOnly && part.toolName === 'todo'
             ? parseTodoResult(part.input, part.state === 'output-available' ? part.output : undefined)
             : null;
     const fileView =
-        part.toolName === 'write_file'
+        !summaryOnly && part.toolName === 'write_file'
             ? parseFileWrite(
                   part.input,
                   part.state === 'output-available' ? part.output : undefined,

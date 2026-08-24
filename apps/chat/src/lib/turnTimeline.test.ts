@@ -6,8 +6,10 @@ import {
     classifyToolActivity,
     countSocialNetworks,
     countToolCalls,
+    featuredToolPart,
     formatDuration,
     formatVisibleDuration,
+    isToolIncomplete,
     resolveThinkEffort,
     type TimelineNode,
     uniqueSocialNetworks,
@@ -119,6 +121,40 @@ describe('resolveThinkEffort', () => {
         expect(resolveThinkEffort(1_000, 8_000)).toBe('brief');
         expect(resolveThinkEffort(8_000, 10)).toBe('normal');
         expect(resolveThinkEffort(20_000, 10)).toBe('high');
+    });
+});
+
+describe('featuredToolPart', () => {
+    it('prefers an incomplete call over a later completed one', () => {
+        const featured = featuredToolPart([
+            { index: 0, part: tool('grep', 'input-available', { toolCallId: 'g1' }) },
+            { index: 1, part: tool('read_file', 'output-available', { toolCallId: 'r1' }) },
+        ]);
+        expect(featured?.part.toolCallId).toBe('g1');
+    });
+
+    it('prefers the later incomplete call', () => {
+        const featured = featuredToolPart([
+            { index: 0, part: tool('grep', 'input-available', { toolCallId: 'g1' }) },
+            { index: 1, part: tool('read_file', 'input-available', { toolCallId: 'r1' }) },
+        ]);
+        expect(featured?.part.toolCallId).toBe('r1');
+    });
+
+    it('falls back to the later completed call when none are running', () => {
+        const featured = featuredToolPart([
+            { index: 0, part: tool('grep', 'output-available', { toolCallId: 'g1' }) },
+            { index: 1, part: tool('read_file', 'output-available', { toolCallId: 'r1' }) },
+        ]);
+        expect(featured?.part.toolCallId).toBe('r1');
+    });
+});
+
+describe('isToolIncomplete', () => {
+    it('treats input-streaming and input-available as incomplete', () => {
+        expect(isToolIncomplete(tool('grep', 'input-streaming', { toolCallId: 'g1' }))).toBe(true);
+        expect(isToolIncomplete(tool('grep', 'input-available', { toolCallId: 'g1' }))).toBe(true);
+        expect(isToolIncomplete(tool('grep', 'output-available', { toolCallId: 'g1' }))).toBe(false);
     });
 });
 
@@ -276,7 +312,7 @@ describe('buildTurnTimeline', () => {
         expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'chain', count: 2 } });
     });
 
-    it('does not wrap Worked while tools are still in flight', () => {
+    it('collapses consecutive in-flight tools into a featured window', () => {
         const nodes = buildTurnTimeline(
             assistant([
                 tool('grep', 'output-available', { toolCallId: 'g1' }),
@@ -284,7 +320,60 @@ describe('buildTurnTimeline', () => {
             ]),
         );
         expect(nodes).toHaveLength(1);
-        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', running: true, count: 2 } });
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'r1' } },
+        });
+        if (nodes[0]?.type !== 'tool-window') return;
+        expect(nodes[0].parts).toHaveLength(2);
+    });
+
+    it('features the later incomplete tool across kinds', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'input-available', { toolCallId: 'g1' }),
+                tool('write_file', 'input-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+            ]),
+        );
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'w1' } },
+        });
+    });
+
+    it('keeps a single in-flight tool as a group', () => {
+        const nodes = buildTurnTimeline(assistant([tool('grep', 'input-available', { toolCallId: 'g1' })]));
+        expect(nodes).toHaveLength(1);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', running: true, count: 1 } });
+    });
+
+    it('splits the live window around a think row', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'input-available', { toolCallId: 'g1' }),
+                tool('read_file', 'input-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+                { type: 'reasoning', state: 'done', text: 'Need a write next.' },
+                tool('write_file', 'input-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window', 'group', 'group']);
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'r1' } },
+        });
+        expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'think' } });
+        expect(nodes[2]).toMatchObject({ type: 'group', group: { kind: 'edit', running: true, count: 1 } });
+    });
+
+    it('returns settled groups once every tool in the run has finished', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+            ]),
+        );
+        expect(nodes).toHaveLength(1);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', running: false, count: 2 } });
     });
 
     it('keeps HITL cards outside the Worked collapse', () => {

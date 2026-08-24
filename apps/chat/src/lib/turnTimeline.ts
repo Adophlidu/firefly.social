@@ -26,6 +26,11 @@ export interface TimelinePart {
     readonly part: EveMessagePart;
 }
 
+export interface FeaturedToolPart {
+    readonly index: number;
+    readonly part: EveDynamicToolPart;
+}
+
 export interface ActivityGroup {
     readonly kind: ActivityKind;
     readonly parts: readonly TimelinePart[];
@@ -50,6 +55,11 @@ export type TimelineNode =
           readonly running: boolean;
           readonly durationMs: number | undefined;
           readonly startMs: number | undefined;
+      }
+    | {
+          readonly type: 'tool-window';
+          readonly parts: readonly TimelinePart[];
+          readonly featured: FeaturedToolPart;
       }
     | { readonly type: 'group'; readonly group: ActivityGroup }
     | { readonly type: 'standalone'; readonly index: number; readonly part: EveMessagePart };
@@ -175,7 +185,7 @@ export function buildTurnTimeline(
         if (wrap && shouldWrapAsWorked(groups) && groups.every((group) => group.settled)) {
             nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId));
         } else {
-            for (const group of groups) nodes.push({ type: 'group', group });
+            nodes.push(...toLiveActivityNodes(groups));
         }
         groups.length = 0;
     };
@@ -224,11 +234,77 @@ function shouldWrapAsWorked(groups: readonly ActivityGroup[]): boolean {
     return toolCount > 1;
 }
 
+export function isToolIncomplete(part: EveMessagePart): boolean {
+    return part.type === 'dynamic-tool' && (part.state === 'input-streaming' || part.state === 'input-available');
+}
+
+/** Incomplete first; among equals, later parts-index wins. */
+export function featuredToolPart(parts: readonly TimelinePart[]): FeaturedToolPart | undefined {
+    let featured: FeaturedToolPart | undefined;
+    for (const { index, part } of parts) {
+        if (part.type !== 'dynamic-tool') continue;
+        const candidate = { index, part };
+        if (!featured || compareFeatured(candidate, featured) < 0) featured = candidate;
+    }
+
+    return featured;
+}
+
+function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
+    const aOpen = isToolIncomplete(a.part);
+    const bOpen = isToolIncomplete(b.part);
+    if (aOpen !== bOpen) return aOpen ? -1 : 1;
+    return b.index - a.index;
+}
+
+/**
+ * While consecutive tools are in flight, collapse them into one one-line
+ * window. Think rows stay in stream order and split the run.
+ */
+function toLiveActivityNodes(groups: readonly ActivityGroup[]): TimelineNode[] {
+    const nodes: TimelineNode[] = [];
+    let run: ActivityGroup[] = [];
+
+    const flushRun = () => {
+        if (run.length === 0) return;
+        const parts = collectToolParts(run);
+        const anyRunning = run.some((group) => group.running);
+        const featured = parts.length >= 2 && anyRunning ? featuredToolPart(parts) : undefined;
+        if (featured) {
+            nodes.push({ type: 'tool-window', parts, featured });
+        } else {
+            for (const group of run) nodes.push({ type: 'group', group });
+        }
+        run = [];
+    };
+
+    for (const group of groups) {
+        if (group.kind === 'think') {
+            flushRun();
+            nodes.push({ type: 'group', group });
+            continue;
+        }
+        run.push(group);
+    }
+
+    flushRun();
+    return nodes;
+}
+
+function collectToolParts(groups: readonly ActivityGroup[]): TimelinePart[] {
+    const parts: TimelinePart[] = [];
+    for (const group of groups) {
+        for (const item of group.parts) {
+            if (item.part.type === 'dynamic-tool') parts.push(item);
+        }
+    }
+
+    return parts;
+}
+
 function isPartRunning(part: EveMessagePart): boolean {
     if (part.type === 'text' || part.type === 'reasoning') return part.state === 'streaming';
-    if (part.type === 'dynamic-tool') {
-        return part.state === 'input-streaming' || part.state === 'input-available';
-    }
+    if (part.type === 'dynamic-tool') return isToolIncomplete(part);
     return part.type === 'authorization' && part.state === 'required';
 }
 

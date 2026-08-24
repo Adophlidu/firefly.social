@@ -8,6 +8,7 @@ import { memo, useMemo } from 'react';
 import { Markdown } from '#/components/Markdown.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
 import { ToolCallCard } from '#/components/ToolCallCard.js';
+import { ToolFeedbackWindow } from '#/components/ToolFeedbackWindow.js';
 import { TurnActivityGroupRow, TurnActivityRow } from '#/components/TurnActivityGroup.js';
 import { previousFileContent, writeTargetPath } from '#/lib/parseFileWrite.js';
 import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
@@ -54,10 +55,12 @@ function ReasoningBody({ text }: { text: string }) {
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
  * into Explore / Think / Edit rows, and once the reply starts those rows
- * collapse into a single Worked summary. Under Worked, a secondary group is
- * only created when it merges two or more consecutive calls of the same
- * tool — a single tool row stays unwrapped so the nest stays shallow. HITL
- * and text stay outside the fold.
+ * collapse into a single Worked summary. While consecutive tools are still
+ * in flight, they collapse into a one-line window that shows the newest
+ * incomplete call. Under Worked, a secondary group is only created when it
+ * merges two or more consecutive calls of the same tool — a single tool row
+ * stays unwrapped so the nest stays shallow. HITL and text stay outside
+ * the fold.
  */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
@@ -177,35 +180,53 @@ export const AssistantMessage = memo(function AssistantMessage({
         <div className="flex w-full min-w-0 flex-col text-base leading-7 text-main">
             <div className="flex flex-col gap-4">
                 {timeline.map((node, nodeIndex) => {
-                    if (node.type === 'standalone') return renderStandalone(node.part, node.index);
-                    if (node.type === 'group') {
-                        return (
-                            <TurnActivityGroupRow
-                                key={`group:${nodeIndex}`}
-                                group={node.group}
-                                expandAll
-                                trailing={previewTrailing(node.group.parts.map(({ part }) => part))}
-                            >
-                                {renderGroupParts(node.group)}
-                            </TurnActivityGroupRow>
-                        );
+                    switch (node.type) {
+                        case 'standalone':
+                            return renderStandalone(node.part, node.index);
+                        case 'group':
+                            return (
+                                <TurnActivityGroupRow
+                                    key={`group:${nodeIndex}`}
+                                    group={node.group}
+                                    expandAll
+                                    trailing={previewTrailing(node.group.parts.map(({ part }) => part))}
+                                >
+                                    {renderGroupParts(node.group)}
+                                </TurnActivityGroupRow>
+                            );
+                        case 'tool-window':
+                            return (
+                                <ToolFeedbackWindow
+                                    key={`tool-window:${node.parts[0]?.index ?? nodeIndex}`}
+                                    part={node.featured.part}
+                                    interactive={interactive}
+                                    isStreaming={isStreaming}
+                                    previousFileContent={priorFileContent(node.featured.part, node.featured.index)}
+                                    onRespond={onRespond}
+                                />
+                            );
+                        case 'worked':
+                            return (
+                                <TurnActivityRow
+                                    key={`worked:${nodeIndex}`}
+                                    kind="worked"
+                                    running={node.running}
+                                    count={workedCount(node.items)}
+                                    fileCount={0}
+                                    thinkEffort={null}
+                                    durationMs={node.durationMs}
+                                    startMs={node.startMs}
+                                    expandAll
+                                    trailing={previewTrailing(workedParts(node.items))}
+                                >
+                                    {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
+                                </TurnActivityRow>
+                            );
+                        default: {
+                            const _exhaustive: never = node;
+                            return _exhaustive;
+                        }
                     }
-                    return (
-                        <TurnActivityRow
-                            key={`worked:${nodeIndex}`}
-                            kind="worked"
-                            running={node.running}
-                            count={workedCount(node.items)}
-                            fileCount={0}
-                            thinkEffort={null}
-                            durationMs={node.durationMs}
-                            startMs={node.startMs}
-                            expandAll
-                            trailing={previewTrailing(workedParts(node.items))}
-                        >
-                            {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
-                        </TurnActivityRow>
-                    );
                 })}
             </div>
             {!isStreaming ? (
