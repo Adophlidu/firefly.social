@@ -54,8 +54,8 @@ export const BashToolResult = memo(function BashToolResult({ view }: BashToolRes
         <div className={css.terminal}>
             <div className={classNames(css.header, css.fileHeader)}>
                 <div className={css.headerCopy}>
-                    <p className={css.title}>{view.title}</p>
-                    {view.reason ? <p className={css.reason}>{view.reason}</p> : null}
+                    <span className={css.title}>{view.title}</span>
+                    {view.reason ? <span className={css.reason}>{view.reason}</span> : null}
                 </div>
                 <ToolResultWrapModes wrap={wrap} onWrapChange={setWrap} />
             </div>

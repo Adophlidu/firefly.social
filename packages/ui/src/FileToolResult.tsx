@@ -84,8 +84,8 @@ export const FileToolResult = memo(function FileToolResult({ view, stat }: FileT
         <div className={css.terminal}>
             <div className={classNames(css.header, css.fileHeader)}>
                 <div className={css.headerCopy}>
-                    <p className={css.title}>{view.title}</p>
-                    {view.reason ? <p className={css.reason}>{view.reason}</p> : null}
+                    <span className={css.title}>{view.title}</span>
+                    {view.reason ? <span className={css.reason}>{view.reason}</span> : null}
                 </div>
                 <div className={css.headerTools}>
                     {diffStat ? <FileDiffStat stat={diffStat} /> : null}
