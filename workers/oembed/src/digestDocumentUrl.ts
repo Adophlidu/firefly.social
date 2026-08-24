@@ -22,7 +22,6 @@ const IGNORED_URL_PATTERNS = [
 /**
  * Extract OpenGraph and related metadata from HTML using HTMLRewriter (Cloudflare Workers).
  * @param html The HTML string to parse
- * @param documentUrl The original document URL (for fallback hostname)
  * @returns Promise resolving to an object with metadata fields
  */
 async function parseOpenGraphMetadata(html: string) {
@@ -36,16 +35,8 @@ async function parseOpenGraphMetadata(html: string) {
         twitterCard: ['twitter:card'],
     };
 
-    const metadata: {
-        title?: string;
-        description?: string;
-        site?: string;
-        image?: string;
-        embedUrl?: string;
-        lensCard?: string;
-        twitterCard?: string;
-        titleTag?: string;
-    } = {};
+    const metaValues = new Map<string, string>();
+    let titleTag = '';
 
     const rewriter = new HTMLRewriter()
         .on('meta', {
@@ -53,40 +44,40 @@ async function parseOpenGraphMetadata(html: string) {
                 const name = el.getAttribute('name') || el.getAttribute('property');
                 const content = el.getAttribute('content');
                 if (!name || !content) return;
-                if (!metadata.title) {
-                    if (metaKeys.title.includes(name)) metadata.title = content;
-                }
-                if (!metadata.description) {
-                    if (metaKeys.description.includes(name)) metadata.description = content;
-                }
-                if (!metadata.site) {
-                    if (metaKeys.site.includes(name)) metadata.site = content;
-                }
-                if (!metadata.image) {
-                    if (metaKeys.image.includes(name)) metadata.image = content;
-                }
-                if (!metadata.embedUrl) {
-                    if (metaKeys.embedUrl.includes(name)) metadata.embedUrl = content;
-                }
-                if (!metadata.lensCard && metaKeys.lensCard.includes(name)) {
-                    metadata.lensCard = content;
-                }
-                if (!metadata.twitterCard && metaKeys.twitterCard.includes(name)) {
-                    metadata.twitterCard = content;
-                }
+                if (!metaValues.has(name)) metaValues.set(name, content);
             },
         })
         .on('title', {
             text(txt: { text: string }) {
-                if (!metadata.title) {
-                    metadata.titleTag = (metadata.titleTag || '') + txt.text;
-                }
+                titleTag += txt.text;
             },
         });
 
     await rewriter.transform(new Response(html)).text();
 
-    return Object.fromEntries(Object.entries(metadata).map(([key, value]) => [key, unescapeHtmlEntities(value)]));
+    const getValue = (keys: readonly string[]) => {
+        const value = selectMetadataValue(metaValues, keys);
+        return value ? unescapeHtmlEntities(value) : undefined;
+    };
+
+    return {
+        title: getValue(metaKeys.title),
+        description: getValue(metaKeys.description),
+        site: getValue(metaKeys.site),
+        image: getValue(metaKeys.image),
+        embedUrl: getValue(metaKeys.embedUrl),
+        lensCard: getValue(metaKeys.lensCard),
+        twitterCard: getValue(metaKeys.twitterCard),
+        titleTag: titleTag ? unescapeHtmlEntities(titleTag) : undefined,
+    };
+}
+
+export function selectMetadataValue(metaValues: ReadonlyMap<string, string>, keys: readonly string[]) {
+    for (const key of keys) {
+        const value = metaValues.get(key);
+        if (value) return value;
+    }
+    return;
 }
 
 /**

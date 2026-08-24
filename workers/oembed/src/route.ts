@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { digestDocumentUrl } from '#/digestDocumentUrl.js';
 
-const VERSION = 1;
+const VERSION = 2;
 
 const QuerySchema = z.object({
     link: z.url('Invalid URL format'),
