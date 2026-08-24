@@ -15,7 +15,7 @@ export const FollowupSuggestionsDemo = memo(function FollowupSuggestionsDemo() {
     return (
         <div className="flex w-full max-w-md flex-col gap-3">
             <FollowupSuggestions suggestions={SUGGESTIONS} onSelect={setSelected} />
-            <p className="text-sm text-second">{selected ? `Selected: ${selected}` : 'No chip clicked yet.'}</p>
+            {selected ? <p className="text-sm text-second">{`Selected: ${selected}`}</p> : null}
         </div>
     );
 });

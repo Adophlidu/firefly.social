@@ -1,6 +1,7 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ArrowTurnDownRightIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 
 export interface FollowupSuggestionsProps {
@@ -11,7 +12,7 @@ export interface FollowupSuggestionsProps {
     className?: string;
 }
 
-/** Chips offering what the user could say next, rendered under a settled chat reply. */
+/** Suggested follow-ups the user could say next, rendered under a settled chat reply. */
 export const FollowupSuggestions = memo(function FollowupSuggestions({
     suggestions,
     onSelect,
@@ -21,18 +22,20 @@ export const FollowupSuggestions = memo(function FollowupSuggestions({
     if (suggestions.length === 0) return null;
 
     return (
-        <div className={classNames('flex flex-wrap gap-2', className)} role="group">
+        <ul className={classNames('flex flex-col gap-1', className)}>
             {suggestions.map((suggestion) => (
-                <button
-                    key={suggestion}
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => onSelect(suggestion)}
-                    className="border-secondaryLine bg-lightBg text-second hover:bg-line hover:text-main rounded-full border px-3 py-1.5 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                    {suggestion}
-                </button>
+                <li key={suggestion}>
+                    <button
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => onSelect(suggestion)}
+                        className="text-second hover:text-main flex w-full items-start gap-2 py-1 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        <ArrowTurnDownRightIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
+                        <span className="min-w-0 flex-1 leading-5">{suggestion}</span>
+                    </button>
+                </li>
             ))}
-        </div>
+        </ul>
     );
 });

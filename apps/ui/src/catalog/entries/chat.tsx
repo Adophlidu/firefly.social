@@ -651,7 +651,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             slug: 'followup-suggestions',
             title: 'Followup Suggestions',
             description:
-                'Live @dimensiondev/ui/FollowupSuggestions — chips offering what the user could say next, rendered under a settled reply, below MessageActions. Renders nothing for an empty list — apps/chat hides the row entirely when the agent has nothing to suggest, or while the reply is still streaming.',
+                'Live @dimensiondev/ui/FollowupSuggestions — a list of follow-ups the user could say next, rendered under a settled reply, below MessageActions. Renders nothing for an empty list — apps/chat hides the row entirely when the agent has nothing to suggest, or while the reply is still streaming.',
             examples: [
                 {
                     label: 'default',
