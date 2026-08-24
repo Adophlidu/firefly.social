@@ -1,7 +1,7 @@
-import type { EveDynamicToolPart } from 'eve/client';
+import type { ChatToolPart } from '#/chatToolTypes.js';
 import { describe, expect, it } from 'vitest';
 
-import { describeWalletApproval, describeWalletApprovalFromPart, resolveApprovalAction } from '#/lib/walletApproval.js';
+import { describeWalletApproval, describeWalletApprovalFromPart, resolveApprovalAction } from '#/walletApproval.js';
 
 function messageAction(input: Record<string, unknown>) {
     return { toolName: 'firefly_wallet_sign_message', input };
@@ -15,11 +15,7 @@ function txAction(toolName: string, input: Record<string, unknown>) {
     return { toolName, input };
 }
 
-function approvalPart(
-    toolName: string,
-    input: unknown,
-    action?: { toolName: string; input: unknown },
-): EveDynamicToolPart {
+function approvalPart(toolName: string, input: unknown, action?: { toolName: string; input: unknown }): ChatToolPart {
     return {
         type: 'dynamic-tool',
         toolCallId: 'call-1',
@@ -43,7 +39,7 @@ function approvalPart(
                 },
             },
         },
-    } as EveDynamicToolPart;
+    } as ChatToolPart;
 }
 
 const MAIL = {

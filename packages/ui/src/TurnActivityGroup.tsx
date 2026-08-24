@@ -1,6 +1,5 @@
 'use client';
 
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArrowsRightLeftIcon,
@@ -10,6 +9,7 @@ import {
     ChevronDoubleDownIcon,
     ChevronDoubleUpIcon,
     ChevronDownIcon,
+    ChevronUpIcon,
     CircleStackIcon,
     ClipboardDocumentListIcon,
     CommandLineIcon,
@@ -24,7 +24,8 @@ import {
 import { Trans, useLingui } from '@lingui/react/macro';
 import { createContext, memo, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 
-import css from '#/components/ToolCallCard.module.css';
+import css from '#/ToolCallCard.module.css';
+import { Tooltip } from '#/Tooltip.js';
 import {
     type ActivityGroup,
     type ActivityKind,
@@ -32,7 +33,7 @@ import {
     countToolCalls,
     formatVisibleDuration,
     type ThinkEffort,
-} from '#/lib/turnTimeline.js';
+} from '#/turnTimeline.js';
 
 const ACTIVITY_ICONS: Record<ActivityKind | 'worked', ReactNode> = {
     think: <LightBulbIcon width={14} height={14} />,
@@ -212,7 +213,7 @@ const ActivityExpandAllButton = memo(function ActivityExpandAllButton({
                 type="button"
                 aria-label={label}
                 aria-expanded={expanded}
-                className="flex size-5 shrink-0 items-center justify-center rounded text-second opacity-0 transition-opacity hover:bg-lightBg hover:text-main focus-visible:opacity-100 group-hover/activity:opacity-100"
+                className="text-second hover:bg-lightBg hover:text-main flex size-5 shrink-0 items-center justify-center rounded opacity-0 transition-opacity group-hover/activity:opacity-100 focus-visible:opacity-100"
                 onClick={onClick}
             >
                 {expanded ? (
@@ -230,8 +231,8 @@ function MetaBits({ durationMs }: { durationMs: number | undefined }) {
     if (!duration) return null;
     return (
         <>
-            <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
-            <span className="shrink-0 text-xs text-second">{duration}</span>
+            <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
+            <span className="text-second shrink-0 text-xs">{duration}</span>
         </>
     );
 }
@@ -288,7 +289,7 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     }
     const allExpanded = kind === 'worked' ? expanded && nestedCommand.generation > 0 && nestedCommand.value : expanded;
 
-    const body = expanded && expandable ? <div className="ml-[21px] flex flex-col">{children}</div> : null;
+    const body = expanded && expandable ? <div className="flex flex-col">{children}</div> : null;
 
     return (
         <div
@@ -306,12 +307,12 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                     >
                         <span
                             className={classNames(
-                                'flex min-w-0 max-w-full items-center',
+                                'flex max-w-full min-w-0 items-center',
                                 running ? css.pulse : undefined,
                             )}
                         >
                             <span
-                                className="relative flex size-3.5 shrink-0 items-center justify-center text-second"
+                                className="text-second relative flex size-3.5 shrink-0 items-center justify-center"
                                 aria-hidden
                             >
                                 <span
@@ -327,17 +328,22 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                                     {ACTIVITY_ICONS[kind]}
                                 </span>
                                 {expandable ? (
-                                    <ChevronDownIcon
-                                        width={14}
-                                        height={14}
-                                        className={classNames(
-                                            'absolute inset-0 m-auto text-second transition-opacity',
-                                            expanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-                                        )}
-                                    />
+                                    expanded ? (
+                                        <ChevronUpIcon
+                                            width={14}
+                                            height={14}
+                                            className="text-second absolute inset-0 m-auto"
+                                        />
+                                    ) : (
+                                        <ChevronDownIcon
+                                            width={14}
+                                            height={14}
+                                            className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
+                                        />
+                                    )
                                 ) : null}
                             </span>
-                            <span className="ml-1.5 shrink-0 text-xs text-second">
+                            <span className="text-second ml-1.5 shrink-0 text-xs">
                                 <ActivityLabel
                                     kind={kind}
                                     running={running}

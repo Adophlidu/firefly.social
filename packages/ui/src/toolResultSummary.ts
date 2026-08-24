@@ -1,6 +1,6 @@
 import { plural, t } from '@lingui/core/macro';
 
-import { parseBashResult } from '#/lib/parseBashResult.js';
+import { parseBashResult } from '#/parseBashResult.js';
 
 /**
  * One-line detail for the tool-call row, derived from each tool's input/output

@@ -1,0 +1,4 @@
+/* Catalog page scroll must not jump when the live turn appends rows. */
+.scroller {
+    overflow-anchor: none;
+}

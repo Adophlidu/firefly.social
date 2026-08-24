@@ -10,7 +10,14 @@ export default {
     catalogs: [
         {
             path: 'src/locales/{locale}/messages',
-            include: ['src/app/**', 'src/components/**', 'src/constants.ts', 'src/hooks/**', 'src/lib/**'],
+            include: [
+                'src/app/**',
+                'src/components/**',
+                'src/constants.ts',
+                'src/hooks/**',
+                'src/lib/**',
+                '../../packages/ui/src/**',
+            ],
         },
     ],
     orderBy: 'messageId',

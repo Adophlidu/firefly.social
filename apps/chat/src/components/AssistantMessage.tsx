@@ -1,21 +1,22 @@
 'use client';
 
+import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
 import { MessageActions } from '@dimensiondev/ui/MessageActions';
+import { previousFileContent, writeTargetPath } from '@dimensiondev/ui/parseFileWrite';
+import { isQuestionInputPart } from '@dimensiondev/ui/resolveInputAnswer';
+import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
+import { toolRowModel } from '@dimensiondev/ui/toolRowModel';
+import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
+import { type ActivityGroup, buildTurnTimeline, type WorkedItem } from '@dimensiondev/ui/turnTimeline';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { EveMessage, EveMessagePart, MessageStreamEvent } from 'eve/client';
-import { memo, useMemo } from 'react';
+import type { EveMessage, MessageStreamEvent } from 'eve/client';
+import { memo, type ReactNode, useMemo } from 'react';
 
 import { Markdown } from '#/components/Markdown.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
-import { ToolCallCard } from '#/components/ToolCallCard.js';
-import { ToolFeedbackWindow } from '#/components/ToolFeedbackWindow.js';
-import { TurnActivityGroupRow, TurnActivityRow } from '#/components/TurnActivityGroup.js';
-import { previousFileContent, writeTargetPath } from '#/lib/parseFileWrite.js';
-import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
-import { latestSandboxPreview } from '#/lib/sandboxPreview.js';
-import { toolRowModel } from '#/lib/toolRowModel.js';
+import { extractSandboxPreview, latestSandboxPreview } from '#/lib/sandboxPreview.js';
 import { hasVisibleText } from '#/lib/turnActivity.js';
-import { type ActivityGroup, buildTurnTimeline, type WorkedItem } from '#/lib/turnTimeline.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
@@ -30,7 +31,7 @@ interface AssistantMessageProps {
     onReload?: () => void;
 }
 
-function workedParts(items: readonly WorkedItem[]): EveMessagePart[] {
+function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
     return items.flatMap((item) => (item.type === 'group' ? item.group.parts.map(({ part }) => part) : [item.part]));
 }
 
@@ -54,13 +55,14 @@ function ReasoningBody({ text }: { text: string }) {
 /**
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
- * into Explore / Think / Edit rows, and once the reply starts those rows
- * collapse into a single Worked summary. While consecutive tools are still
- * in flight, they collapse into a one-line window that shows the newest
- * incomplete call. Under Worked, a secondary group is only created when it
- * merges two or more consecutive calls of the same tool — a single tool row
- * stays unwrapped so the nest stays shallow. HITL and text stay outside
- * the fold.
+ * into Explore / Think / Edit rows, and settled mixed-kind tails collapse
+ * into Worked (when the reply starts, the turn completes, or a HITL card
+ * splits the stream). In-flight calls stay in a one-line window that only
+ * shows the newest incomplete call; finished calls leave that window so
+ * Approve / Deny cannot dump every prior row. Under Worked, a secondary
+ * group is only created when it merges two or more consecutive calls of
+ * the same tool — a single tool row stays unwrapped so the nest stays
+ * shallow. HITL and text stay outside the fold.
  */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
@@ -78,17 +80,33 @@ export const AssistantMessage = memo(function AssistantMessage({
         .map((part) => part.text)
         .join('\n\n');
     const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
-    const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
+    const timeline = useMemo(
+        () => buildTurnTimeline(message as ChatMessage, { events: events as readonly ChatStreamEvent[] | undefined }),
+        [message, events],
+    );
     const fileThread = thread ?? [message];
 
-    const priorFileContent = (part: EveMessagePart, index: number) => {
+    const priorFileContent = (part: ChatMessagePart, index: number) => {
         if (part.type !== 'dynamic-tool' || part.toolName !== 'write_file') return null;
         const path = writeTargetPath(part.input, part.state === 'output-available' ? part.output : undefined);
         if (!path) return null;
         return previousFileContent(fileThread, message.id, index, path);
     };
 
-    const renderStandalone = (part: EveMessagePart, index: number) => {
+    const previewButtonFor = (part: ChatMessagePart): ReactNode => {
+        if (part.type !== 'dynamic-tool' || part.state !== 'output-available') return undefined;
+        const preview = extractSandboxPreview(part.toolName, part.output);
+        if (!preview) return undefined;
+        return (
+            <SandboxPreviewButton
+                preview={preview}
+                title={toolRowModel(part.toolName, part.input, undefined, undefined).title}
+                autoOpen={isStreaming}
+            />
+        );
+    };
+
+    const renderStandalone = (part: ChatMessagePart, index: number) => {
         switch (part.type) {
             case 'text':
                 return part.text ? (
@@ -104,6 +122,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                         interactive={interactive}
                         isStreaming={isStreaming}
                         previousFileContent={priorFileContent(part, index)}
+                        previewButton={previewButtonFor(part)}
                         onRespond={onRespond}
                     />
                 );
@@ -132,7 +151,7 @@ export const AssistantMessage = memo(function AssistantMessage({
         }
     };
 
-    const renderActivityPart = (part: EveMessagePart, index: number) => {
+    const renderActivityPart = (part: ChatMessagePart, index: number) => {
         if (part.type === 'reasoning') {
             return hasVisibleText(part.text) ? <ReasoningBody key={index} text={part.text} /> : null;
         }
@@ -164,7 +183,7 @@ export const AssistantMessage = memo(function AssistantMessage({
         );
     };
 
-    const previewTrailing = (parts: Iterable<EveMessagePart>) => {
+    const previewTrailing = (parts: Iterable<ChatMessagePart>) => {
         const preview = latestSandboxPreview(parts);
         if (!preview) return undefined;
         return (

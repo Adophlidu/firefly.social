@@ -1,8 +1,12 @@
-import type { EveDynamicToolPart, EveMessage, EveMessagePart, MessageStreamEvent } from 'eve/client';
-
-import { isQuestionInputPart } from '#/lib/resolveInputAnswer.js';
-import { classifyTool } from '#/lib/toolRowModel.js';
-import { hasVisibleText } from '#/lib/turnActivity.js';
+import {
+    type ChatMessage,
+    type ChatMessagePart,
+    type ChatStreamEvent,
+    type ChatToolPart,
+    hasVisibleText,
+} from '#/chatToolTypes.js';
+import { isQuestionInputPart } from '#/resolveInputAnswer.js';
+import { classifyTool } from '#/toolRowModel.js';
 
 export type ActivityKind =
     | 'think'
@@ -23,12 +27,12 @@ export type ThinkEffort = 'brief' | 'normal' | 'high';
 
 export interface TimelinePart {
     readonly index: number;
-    readonly part: EveMessagePart;
+    readonly part: ChatMessagePart;
 }
 
 export interface FeaturedToolPart {
     readonly index: number;
-    readonly part: EveDynamicToolPart;
+    readonly part: ChatToolPart;
 }
 
 export interface ActivityGroup {
@@ -46,7 +50,7 @@ export interface ActivityGroup {
 /** A child of the Worked summary: a merged tool group, or one unwrapped part. */
 export type WorkedItem =
     | { readonly type: 'group'; readonly group: ActivityGroup }
-    | { readonly type: 'part'; readonly index: number; readonly part: EveMessagePart };
+    | { readonly type: 'part'; readonly index: number; readonly part: ChatMessagePart };
 
 export type TimelineNode =
     | {
@@ -62,7 +66,7 @@ export type TimelineNode =
           readonly featured: FeaturedToolPart;
       }
     | { readonly type: 'group'; readonly group: ActivityGroup }
-    | { readonly type: 'standalone'; readonly index: number; readonly part: EveMessagePart };
+    | { readonly type: 'standalone'; readonly index: number; readonly part: ChatMessagePart };
 
 const EXPLORE_TOOLS = new Set(['grep', 'glob', 'web_search', 'web_fetch', 'read_file', 'image_context']);
 
@@ -140,7 +144,7 @@ export function countToolCalls(parts: readonly TimelinePart[], toolName?: string
     return count;
 }
 
-export function classifyActivity(part: EveMessagePart): ActivityKind | 'standalone' | null {
+export function classifyActivity(part: ChatMessagePart): ActivityKind | 'standalone' | null {
     if (part.type === 'step-start') return null;
     if (part.type === 'text') return hasVisibleText(part.text) ? 'standalone' : null;
     if (part.type === 'authorization') return 'standalone';
@@ -164,8 +168,8 @@ export function classifyToolActivity(toolName: string): ActivityKind {
 }
 
 export function buildTurnTimeline(
-    message: EveMessage,
-    options: { events?: readonly MessageStreamEvent[]; nowMs?: number } = {},
+    message: ChatMessage,
+    options: { events?: readonly ChatStreamEvent[]; nowMs?: number } = {},
 ): TimelineNode[] {
     const times = indexActivityTimes(options.events);
     const nowMs = options.nowMs;
@@ -185,7 +189,7 @@ export function buildTurnTimeline(
         if (wrap && shouldWrapAsWorked(groups) && groups.every((group) => group.settled)) {
             nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId));
         } else {
-            nodes.push(...toLiveActivityNodes(groups));
+            nodes.push(...toLiveActivityNodes(groups, times, nowMs, turnId));
         }
         groups.length = 0;
     };
@@ -194,7 +198,10 @@ export function buildTurnTimeline(
         const classified = classifyActivity(part);
         if (classified === null) continue;
         if (classified === 'standalone') {
-            const wrap = part.type === 'text' || isTurnSettled(message);
+            // HITL / text / auth split the stream. Fold already-settled
+            // tools into Worked so a later reply does not dump them out of
+            // the live window as individual rows.
+            const wrap = part.type === 'text' || part.type === 'dynamic-tool' || isTurnSettled(message);
             flushGroups(wrap);
             nodes.push({ type: 'standalone', index, part });
             continue;
@@ -211,13 +218,13 @@ export function buildTurnTimeline(
     return nodes;
 }
 
-function isInteractiveTool(part: EveDynamicToolPart): boolean {
+function isInteractiveTool(part: ChatToolPart): boolean {
     if (isQuestionInputPart(part)) return true;
     if (part.state === 'approval-requested' || part.state === 'approval-responded') return true;
     return Boolean(part.toolMetadata?.eve?.inputRequest);
 }
 
-function isTurnSettled(message: EveMessage): boolean {
+function isTurnSettled(message: ChatMessage): boolean {
     const status = message.metadata?.status;
     return status === 'complete' || status === 'failed';
 }
@@ -234,7 +241,7 @@ function shouldWrapAsWorked(groups: readonly ActivityGroup[]): boolean {
     return toolCount > 1;
 }
 
-export function isToolIncomplete(part: EveMessagePart): boolean {
+export function isToolIncomplete(part: ChatMessagePart): boolean {
     return part.type === 'dynamic-tool' && (part.state === 'input-streaming' || part.state === 'input-available');
 }
 
@@ -258,23 +265,22 @@ function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
 }
 
 /**
- * While consecutive tools are in flight, collapse them into one one-line
- * window. Think rows stay in stream order and split the run.
+ * Finished tools leave the live window as they settle (Worked when the
+ * tail qualifies, otherwise their activity rows). In-flight calls stay in
+ * one one-line window. Think rows stay in stream order and split the run.
  */
-function toLiveActivityNodes(groups: readonly ActivityGroup[]): TimelineNode[] {
+function toLiveActivityNodes(
+    groups: readonly ActivityGroup[],
+    times: ActivityTimes,
+    nowMs: number | undefined,
+    turnId: string | undefined,
+): TimelineNode[] {
     const nodes: TimelineNode[] = [];
     let run: ActivityGroup[] = [];
 
     const flushRun = () => {
         if (run.length === 0) return;
-        const parts = collectToolParts(run);
-        const anyRunning = run.some((group) => group.running);
-        const featured = parts.length >= 2 && anyRunning ? featuredToolPart(parts) : undefined;
-        if (featured) {
-            nodes.push({ type: 'tool-window', parts, featured });
-        } else {
-            for (const group of run) nodes.push({ type: 'group', group });
-        }
+        nodes.push(...partitionLiveRun(run, times, nowMs, turnId));
         run = [];
     };
 
@@ -291,18 +297,80 @@ function toLiveActivityNodes(groups: readonly ActivityGroup[]): TimelineNode[] {
     return nodes;
 }
 
-function collectToolParts(groups: readonly ActivityGroup[]): TimelinePart[] {
-    const parts: TimelinePart[] = [];
-    for (const group of groups) {
+/**
+ * Keep completed calls and in-flight calls on separate nodes so Approve /
+ * Deny (or the last running tool settling) cannot explode the window into
+ * every prior ToolCallCard.
+ */
+function partitionLiveRun(
+    run: readonly ActivityGroup[],
+    times: ActivityTimes,
+    nowMs: number | undefined,
+    turnId: string | undefined,
+): TimelineNode[] {
+    const settledParts: TimelinePart[] = [];
+    const runningParts: TimelinePart[] = [];
+    for (const group of run) {
         for (const item of group.parts) {
-            if (item.part.type === 'dynamic-tool') parts.push(item);
+            if (isPartRunning(item.part)) runningParts.push(item);
+            else settledParts.push(item);
         }
     }
 
-    return parts;
+    const nodes: TimelineNode[] = [];
+    const settledGroups = regroupParts(settledParts, times, nowMs, turnId);
+    if (shouldWrapAsWorked(settledGroups)) {
+        nodes.push(toWorkedNode(settledGroups, times, nowMs, turnId));
+    } else {
+        for (const group of settledGroups) nodes.push({ type: 'group', group });
+    }
+
+    const featured = runningParts.length >= 2 ? featuredToolPart(runningParts) : undefined;
+    if (featured) {
+        nodes.push({ type: 'tool-window', parts: runningParts, featured });
+        return nodes;
+    }
+
+    for (const group of regroupParts(runningParts, times, nowMs, turnId)) {
+        nodes.push({ type: 'group', group });
+    }
+
+    return nodes;
 }
 
-function isPartRunning(part: EveMessagePart): boolean {
+function regroupParts(
+    parts: readonly TimelinePart[],
+    times: ActivityTimes,
+    nowMs: number | undefined,
+    turnId: string | undefined,
+): ActivityGroup[] {
+    const groups: ActivityGroup[] = [];
+    let buffer: TimelinePart[] = [];
+    let bufferKind: ActivityKind | null = null;
+
+    const flush = () => {
+        if (!bufferKind || buffer.length === 0) return;
+        groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId));
+        buffer = [];
+        bufferKind = null;
+    };
+
+    for (const item of parts) {
+        const classified = classifyActivity(item.part);
+        if (classified === null || classified === 'standalone') {
+            flush();
+            continue;
+        }
+        if (bufferKind && classified !== bufferKind) flush();
+        bufferKind = classified;
+        buffer.push(item);
+    }
+
+    flush();
+    return groups;
+}
+
+function isPartRunning(part: ChatMessagePart): boolean {
     if (part.type === 'text' || part.type === 'reasoning') return part.state === 'streaming';
     if (part.type === 'dynamic-tool') return isToolIncomplete(part);
     return part.type === 'authorization' && part.state === 'required';
@@ -383,28 +451,36 @@ function rememberEnd(map: Map<string, Span>, key: string, at: string | undefined
     map.set(key, { startMs: endMs, endMs });
 }
 
-function indexActivityTimes(events: readonly MessageStreamEvent[] | undefined): ActivityTimes {
+function indexActivityTimes(events: readonly ChatStreamEvent[] | undefined): ActivityTimes {
     const times: ActivityTimes = { tools: new Map(), reasoning: new Map() };
     if (!events) return times;
 
     for (const event of events) {
+        const at = event.meta?.at;
         if (event.type === 'actions.requested') {
-            for (const action of event.data.actions) {
-                rememberStart(times.tools, action.callId, event.meta.at);
+            for (const action of event.data?.actions ?? []) {
+                rememberStart(times.tools, action.callId, at);
             }
         } else if (event.type === 'action.result') {
-            rememberEnd(times.tools, event.data.result.callId, event.meta.at);
+            const callId = event.data?.result?.callId;
+            if (callId) rememberEnd(times.tools, callId, at);
         } else if (event.type === 'reasoning.appended') {
-            rememberStart(times.reasoning, `${event.data.turnId}:${event.data.stepIndex}`, event.meta.at);
+            const turnId = event.data?.turnId;
+            const stepIndex = event.data?.stepIndex;
+            if (turnId === undefined || stepIndex === undefined) continue;
+            rememberStart(times.reasoning, `${turnId}:${stepIndex}`, at);
         } else if (event.type === 'reasoning.completed') {
-            rememberEnd(times.reasoning, `${event.data.turnId}:${event.data.stepIndex}`, event.meta.at);
+            const turnId = event.data?.turnId;
+            const stepIndex = event.data?.stepIndex;
+            if (turnId === undefined || stepIndex === undefined) continue;
+            rememberEnd(times.reasoning, `${turnId}:${stepIndex}`, at);
         }
     }
 
     return times;
 }
 
-function partSpan(part: EveMessagePart, turnId: string | undefined, times: ActivityTimes): Span | undefined {
+function partSpan(part: ChatMessagePart, turnId: string | undefined, times: ActivityTimes): Span | undefined {
     if (part.type === 'dynamic-tool') return times.tools.get(part.toolCallId);
     if (part.type !== 'reasoning' || turnId === undefined || part.stepIndex === undefined) return undefined;
     return times.reasoning.get(`${turnId}:${part.stepIndex}`);

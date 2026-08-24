@@ -1,10 +1,10 @@
 'use client';
 
-import type { EveDynamicToolPart } from 'eve/client';
 import { memo } from 'react';
 
-import { ToolCallCard } from '#/components/ToolCallCard.js';
-import { isToolIncomplete } from '#/lib/turnTimeline.js';
+import type { ChatToolPart } from '#/chatToolTypes.js';
+import { ToolCallCard } from '#/ToolCallCard.js';
+import { isToolIncomplete } from '#/turnTimeline.js';
 
 export const ToolFeedbackWindow = memo(function ToolFeedbackWindow({
     part,
@@ -13,7 +13,7 @@ export const ToolFeedbackWindow = memo(function ToolFeedbackWindow({
     previousFileContent,
     onRespond,
 }: {
-    part: EveDynamicToolPart;
+    part: ChatToolPart;
     interactive: boolean;
     isStreaming: boolean;
     previousFileContent?: string | null;

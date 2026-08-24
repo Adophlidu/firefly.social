@@ -284,6 +284,9 @@ importers:
 
   apps/ui:
     dependencies:
+      '@dimensiondev/assets':
+        specifier: workspace:^
+        version: link:../../packages/assets
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -1437,6 +1440,9 @@ importers:
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@heroicons/react':
+        specifier: ^2.2.0
+        version: 2.2.0(react@19.2.8)
       '@lingui/core':
         specifier: 5.9.5
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0))(babel-plugin-macros@3.1.0)
@@ -1455,6 +1461,9 @@ importers:
       framer-motion:
         specifier: ^12.38.0
         version: 12.40.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      highlight.js:
+        specifier: ^11.11.1
+        version: 11.12.0
       hls.js:
         specifier: ^1.6.16
         version: 1.6.16

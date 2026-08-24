@@ -1,4 +1,9 @@
-import type { EveMessagePart } from 'eve/client';
+interface PreviewPart {
+    readonly type: string;
+    readonly state?: string;
+    readonly toolName?: string;
+    readonly output?: unknown;
+}
 
 const URL_PATTERN = /^https?:\/\/\S+$/;
 const SANDBOX_PREVIEW_HOST_SUFFIX = '.vercel.run';
@@ -72,10 +77,10 @@ export function extractSandboxPreviewUrl(toolName: string, output: unknown): str
 }
 
 /** Last successful sandbox preview in stream order, if any. */
-export function latestSandboxPreview(parts: Iterable<EveMessagePart>): SandboxPreview | null {
+export function latestSandboxPreview<T extends PreviewPart>(parts: Iterable<T>): SandboxPreview | null {
     let found: SandboxPreview | null = null;
     for (const part of parts) {
-        if (part.type !== 'dynamic-tool' || part.state !== 'output-available') continue;
+        if (part.type !== 'dynamic-tool' || part.state !== 'output-available' || !part.toolName) continue;
         const preview = extractSandboxPreview(part.toolName, part.output);
         if (preview) found = preview;
     }

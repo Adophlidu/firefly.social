@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseTodoResult } from '#/lib/parseTodoResult.js';
+import { parseTodoResult } from '#/parseTodoResult.js';
 
 describe('parseTodoResult', () => {
     it('returns null when there are no items', () => {

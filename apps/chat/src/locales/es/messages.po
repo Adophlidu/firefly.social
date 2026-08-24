@@ -34,11 +34,17 @@ msgstr ""
 msgid "Making 1 Etherscan request"
 msgstr ""
 
+msgid "Thu"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "Error al compactar."
 
 msgid "New conversation"
 msgstr "Nueva conversación"
+
+msgid "Muted"
+msgstr ""
 
 msgid "Made {count} wallet lookups"
 msgstr ""
@@ -52,6 +58,12 @@ msgstr "Tipo"
 msgid "History"
 msgstr "Historial"
 
+msgid "Wed"
+msgstr ""
+
+msgid "Join"
+msgstr ""
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
@@ -64,7 +76,19 @@ msgstr "Descartar"
 msgid "Crypto Quotes"
 msgstr ""
 
+msgid "Ended"
+msgstr ""
+
+msgid "Joined"
+msgstr ""
+
 msgid "Made {count} on-chain lookups"
+msgstr ""
+
+msgid "Opinion"
+msgstr ""
+
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr ""
 
 msgid "Rename"
@@ -79,14 +103,23 @@ msgstr ""
 msgid "Conversation compacted."
 msgstr "Conversación compactada."
 
+msgid "Blocked"
+msgstr ""
+
 msgid "Ran {count} commands"
 msgstr "Ejecutó {count} comandos"
 
 msgid "Search Casts"
 msgstr ""
 
+msgid "Stream unavailable."
+msgstr ""
+
 msgid "native token"
 msgstr "token nativo"
+
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -100,8 +133,17 @@ msgstr "Comandos"
 msgid "Get Tweet"
 msgstr ""
 
+msgid "Hack / Phish"
+msgstr ""
+
 msgid "Jump to question"
 msgstr "Ir a la pregunta"
+
+msgid "Sticker"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
 
 msgid "Search Users"
 msgstr ""
@@ -111,7 +153,13 @@ msgstr ""
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "Aprobar que {0} gaste una cantidad ILIMITADA del token en {1}"
 
+msgid "Made with AI"
+msgstr ""
+
 msgid "Get Post"
+msgstr ""
+
+msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr ""
 
 msgid "The connection closed before the agent finished."
@@ -138,10 +186,22 @@ msgstr "Fallido"
 msgid "Clear conversation history"
 msgstr "Borrar el historial de la conversación"
 
+msgid "These posts are protected"
+msgstr ""
+
+msgid "The author is muted by you."
+msgstr ""
+
 msgid "Search Identity"
 msgstr ""
 
+msgid "Only people who follow you"
+msgstr ""
+
 msgid "Search Tweets"
+msgstr ""
+
+msgid "Outcome proposed: {outcomeLabel}"
 msgstr ""
 
 msgid "Made 1 Etherscan request"
@@ -153,7 +213,13 @@ msgstr ""
 msgid "Made 1 wallet lookup"
 msgstr ""
 
+msgid "Retry Stream"
+msgstr ""
+
 msgid "Made {count} trade lookups"
+msgstr ""
+
+msgid "Unrecoverable player error."
 msgstr ""
 
 msgid "Reset failed."
@@ -163,6 +229,9 @@ msgid "Grep"
 msgstr ""
 
 msgid "Get Profile"
+msgstr ""
+
+msgid "This feature is currently unavailable in your region."
 msgstr ""
 
 #. placeholder {0}: shortAddress(spender)
@@ -175,6 +244,9 @@ msgid "Open Preview"
 msgstr "Abrir vista previa"
 
 msgid "Used {count} tools"
+msgstr ""
+
+msgid "User Name is not available"
 msgstr ""
 
 msgid "Ask anything"
@@ -192,7 +264,13 @@ msgstr ""
 msgid "Queried 1 social network"
 msgstr ""
 
+msgid "FINAL"
+msgstr ""
+
 msgid "Wallet Transactions"
+msgstr ""
+
+msgid "Unsupported message"
 msgstr ""
 
 msgid "Suggested answers"
@@ -204,7 +282,13 @@ msgstr "Conversación borrada."
 msgid "{completed} of {total} done"
 msgstr ""
 
+msgid "Tomorrow"
+msgstr ""
+
 msgid "Preview Site"
+msgstr ""
+
+msgid "Disputed"
 msgstr ""
 
 msgid "Empty list"
@@ -222,10 +306,16 @@ msgstr ""
 msgid "Link copied."
 msgstr "Enlace copiado."
 
+msgid "DeFiUnited Supporter"
+msgstr ""
+
 msgid "Making 1 wallet lookup"
 msgstr ""
 
 msgid "Querying {networks} social networks"
+msgstr ""
+
+msgid "Bio should not exceed {extra} characters"
 msgstr ""
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
@@ -233,6 +323,9 @@ msgstr "\"{primaryType}\" es una autorización de gasto, no un mensaje simple. F
 
 msgid "Delete"
 msgstr "Eliminar"
+
+msgid "Final Outcome"
+msgstr ""
 
 msgid "Making {count} wallet lookups"
 msgstr ""
@@ -243,8 +336,20 @@ msgstr ""
 msgid "Send Transaction"
 msgstr ""
 
+msgid "Closed"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
 msgid "There is no data available for display."
 msgstr "No hay datos disponibles para mostrar."
+
+msgid "Feed"
+msgstr ""
+
+msgid "User Name should not be blank"
+msgstr ""
 
 msgid "Bash"
 msgstr ""
@@ -254,6 +359,9 @@ msgstr ""
 
 msgid "Compact older conversation history"
 msgstr "Compactar el historial de conversación anterior"
+
+msgid "User Name should not exceed {extra} characters"
+msgstr ""
 
 msgid "Ports {list} · {path}"
 msgstr ""
@@ -273,7 +381,13 @@ msgstr[1] ""
 msgid "Today"
 msgstr "Hoy"
 
+msgid "Rejected"
+msgstr ""
+
 msgid "Sign Transaction"
+msgstr ""
+
+msgid "Draft"
 msgstr ""
 
 msgid "Domain"
@@ -285,13 +399,31 @@ msgstr ""
 msgid "Making 1 on-chain lookup"
 msgstr ""
 
+msgid "Active"
+msgstr ""
+
 msgid "Needs your approval"
 msgstr "Requiere tu aprobación"
 
 msgid "Thought"
 msgstr "Pensamiento"
 
+msgid "Preview sticker"
+msgstr ""
+
 msgid "Sign Typed Data"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "Unmuting..."
+msgstr ""
+
+msgid "User Name should be at least {extra} characters"
 msgstr ""
 
 msgid "Web Fetch"
@@ -336,6 +468,9 @@ msgid_plural "# casts for {label}"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Try searching for something else."
+msgstr ""
+
 msgid "Ran command"
 msgstr "Ejecutó un comando"
 
@@ -360,6 +495,9 @@ msgstr[1] ""
 msgid "High effort"
 msgstr "Alto esfuerzo"
 
+msgid "Added"
+msgstr ""
+
 msgid "Reload"
 msgstr "Regenerar"
 
@@ -370,6 +508,9 @@ msgid "Output truncated"
 msgstr ""
 
 msgid "Used 1 tool"
+msgstr ""
+
+msgid "Upcoming"
 msgstr ""
 
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
@@ -383,6 +524,9 @@ msgstr "Pensó brevemente"
 
 msgid "Attach"
 msgstr "Adjuntar"
+
+msgid "Back"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -406,11 +550,17 @@ msgstr "Seleccionar modelo"
 msgid "Etherscan Request"
 msgstr ""
 
+msgid "Everyone can reply"
+msgstr ""
+
 msgid "Send"
 msgstr "Enviar"
 
 msgid "Most capable"
 msgstr "El más capaz"
+
+msgid "You've hit rock bottom."
+msgstr ""
 
 msgid "Denied"
 msgstr "Denegado"
@@ -429,6 +579,9 @@ msgid "Queried {networks} social networks"
 msgstr ""
 
 msgid "Updated {name}"
+msgstr ""
+
+msgid "Muting..."
 msgstr ""
 
 msgid "Exchange Info"
@@ -470,6 +623,9 @@ msgstr ""
 msgid "ERC-20 Allowance"
 msgstr ""
 
+msgid "Executed"
+msgstr ""
+
 msgid "exit {exitCode}"
 msgstr ""
 
@@ -495,6 +651,9 @@ msgstr "{0} (testnet — sin valor real)"
 msgid "Created {name}"
 msgstr ""
 
+msgid "Add"
+msgstr ""
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -507,10 +666,16 @@ msgstr ""
 msgid "Exploring {count} sources"
 msgstr ""
 
+msgid "Follow"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "La respuesta se interrumpió."
 
 msgid "Opening 1 site preview"
+msgstr ""
+
+msgid "Leave"
 msgstr ""
 
 msgid "This preview has expired"
@@ -519,10 +684,19 @@ msgstr "Esta vista previa ha caducado"
 msgid "Chain ID"
 msgstr "ID de cadena"
 
+msgid "Only people you mention"
+msgstr ""
+
 msgid "Opened 1 site preview"
 msgstr ""
 
 msgid "Wallet Balance"
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Only people you follow"
 msgstr ""
 
 msgid "Unpin"
@@ -543,6 +717,15 @@ msgstr ""
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
+msgid "Unfollow"
+msgstr ""
+
+msgid "No one can reply"
+msgstr ""
+
+msgid "Media error. Attempting recovery..."
+msgstr ""
+
 msgid "Edit {files} files"
 msgstr "Editar {files} archivos"
 
@@ -552,6 +735,9 @@ msgid_plural "# transactions"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Sat"
+msgstr ""
+
 msgid "Opening..."
 msgstr "Abriendo..."
 
@@ -559,6 +745,9 @@ msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ para elegir · Enter para confirmar"
 
 msgid "{head} among {total} wallets"
+msgstr ""
+
+msgid "Post has been deleted"
 msgstr ""
 
 msgid "Making 1 trade lookup"
@@ -570,12 +759,18 @@ msgstr "Gas máximo"
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
 
+msgid "{formattedVol} Vol."
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Enviar una transacción de valor cero a {0}"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
+
+msgid "Restricted Region"
+msgstr ""
 
 msgid "Loading 1 skill"
 msgstr ""
@@ -595,19 +790,34 @@ msgstr ""
 msgid "Unwrap"
 msgstr ""
 
+msgid "Mute"
+msgstr ""
+
 msgid "Checking {count} markets"
 msgstr ""
 
 msgid "Edit 1 file"
 msgstr "Editar 1 archivo"
 
+msgid "Unmute"
+msgstr ""
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr ""
+
 msgid "Todo"
+msgstr ""
+
+msgid "Final review"
 msgstr ""
 
 msgid "unknown"
 msgstr "desconocido"
 
 msgid "Line wrap"
+msgstr ""
+
+msgid "Display Name should not be blank"
 msgstr ""
 
 msgid "Get Following"
@@ -625,12 +835,18 @@ msgstr ""
 msgid "Share is coming soon."
 msgstr "Compartir estará disponible próximamente."
 
+msgid "View on explorer"
+msgstr ""
+
 msgid "Using 1 tool"
 msgstr ""
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "Los calldata no son una transferencia o aprobación simple, por lo que no se puede leer qué hace esta llamada en la transacción. Envíala solo si sabes qué la produjo ({0}…)."
+
+msgid "Remove"
+msgstr ""
 
 msgid "Ports {list}"
 msgstr ""
@@ -647,11 +863,17 @@ msgstr ""
 msgid "Load Skill"
 msgstr ""
 
+msgid "Polymarket"
+msgstr ""
+
 msgid "Account Connection"
 msgstr ""
 
 msgid "Attachments are not supported yet."
 msgstr "Los archivos adjuntos aún no son compatibles."
+
+msgid "Sorry, there is no wallet address available for tipping."
+msgstr ""
 
 msgid "Flash"
 msgstr "Rápido"
@@ -669,6 +891,9 @@ msgstr ""
 msgid "Call the contract at {0}"
 msgstr "Llamar al contrato en {0}"
 
+msgid "Bio should be at least {extra} characters"
+msgstr ""
+
 msgid "Fear and Greed"
 msgstr ""
 
@@ -678,11 +903,17 @@ msgstr ""
 msgid "Start a new chat"
 msgstr "Iniciar un chat nuevo"
 
+msgid "Tue"
+msgstr ""
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
 
 msgid "Cancelled"
+msgstr ""
+
+msgid "Streaming Error"
 msgstr ""
 
 msgid "Could not copy the link."
@@ -691,9 +922,24 @@ msgstr "No se pudo copiar el enlace."
 msgid "Get Feed"
 msgstr ""
 
+msgid "Members"
+msgstr ""
+
+msgid "GIF"
+msgstr ""
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr ""
+
+msgid "Followers"
+msgstr ""
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otra confirmación. Permanece vigente hasta que se gaste o se revoque."
+
+msgid "Clear"
+msgstr ""
 
 msgid "Running command"
 msgstr "Ejecutando comando"
@@ -713,11 +959,23 @@ msgstr "Editando {files} archivos"
 msgid "Making {count} trade lookups"
 msgstr ""
 
+msgid "Type filter"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "No results for \"{keyword}\""
+msgstr ""
+
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
 #. placeholder {2}: shortAddress(recipient)
 msgid "Transfer {0} units of the token at {1} to {2}"
 msgstr "Transferir {0} unidades del token en {1} a {2}"
+
+msgid "No dispute"
+msgstr ""
 
 #. placeholder {0}: shortAddress(input.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
@@ -733,7 +991,13 @@ msgstr "Ayer"
 msgid "Opening {count} site previews"
 msgstr ""
 
+msgid "Following"
+msgstr ""
+
 msgid "Loaded {count} skills"
+msgstr ""
+
+msgid "Display Name should not exceed {extra} characters"
 msgstr ""
 
 msgid "Stop"
@@ -759,6 +1023,9 @@ msgstr[1] ""
 
 msgid "Running {count} commands"
 msgstr "Ejecutando {count} comandos"
+
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr ""
 
 msgid "Share"
 msgstr "Compartir"

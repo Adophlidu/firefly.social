@@ -1,4 +1,4 @@
-import type { EveDynamicToolPart } from 'eve/client';
+import type { ChatToolPart } from '#/chatToolTypes.js';
 
 interface InputOption {
     readonly id: string;
@@ -56,7 +56,7 @@ function optionsFromUnknown(value: unknown): readonly InputOption[] | undefined 
     return parsed.length > 0 ? parsed : undefined;
 }
 
-function partOptions(part: EveDynamicToolPart): readonly InputOption[] | undefined {
+function partOptions(part: ChatToolPart): readonly InputOption[] | undefined {
     return part.toolMetadata?.eve?.inputRequest?.options ?? optionsFromUnknown(part.input);
 }
 
@@ -85,7 +85,7 @@ function outputAnswer(output: unknown, options: readonly InputOption[] | undefin
  * response (history replay drops `client.input.responded`), the tool output,
  * or the approval reason. `undefined` when nothing has been answered yet.
  */
-export function resolveInputAnswer(part: EveDynamicToolPart, storedResponse?: InputAnswerSource): string | undefined {
+export function resolveInputAnswer(part: ChatToolPart, storedResponse?: InputAnswerSource): string | undefined {
     const options = partOptions(part);
     const fromLive = answerFromSource(part.toolMetadata?.eve?.inputResponse, options);
     if (fromLive) return fromLive;
@@ -101,7 +101,7 @@ export function resolveInputAnswer(part: EveDynamicToolPart, storedResponse?: In
     return undefined;
 }
 
-export function isQuestionInputPart(part: EveDynamicToolPart): boolean {
+export function isQuestionInputPart(part: ChatToolPart): boolean {
     return part.toolName === 'ask_question' || part.toolMetadata?.eve?.inputRequest?.kind === 'question';
 }
 
@@ -115,10 +115,10 @@ function promptFromUnknown(value: unknown): string | undefined {
  * The question text for an `ask_question` (or `kind: 'question'`) HITL card.
  * Prefers `inputRequest.prompt`, then the tool call's own `input.prompt`.
  */
-export function resolveInputPrompt(part: EveDynamicToolPart): string | undefined {
+export function resolveInputPrompt(part: ChatToolPart): string | undefined {
     return promptFromUnknown(part.toolMetadata?.eve?.inputRequest) ?? promptFromUnknown(part.input);
 }
 
-export function inputRequestId(part: EveDynamicToolPart): string | undefined {
+export function inputRequestId(part: ChatToolPart): string | undefined {
     return part.toolMetadata?.eve?.inputRequest?.requestId ?? part.approval?.id;
 }

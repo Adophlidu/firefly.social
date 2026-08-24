@@ -123,7 +123,7 @@ export const QuestionOptionList = memo(function QuestionOptionList({
                             />
                             <span
                                 className={classNames(
-                                    'min-w-0 flex-1 whitespace-pre-wrap leading-5',
+                                    'min-w-0 flex-1 leading-5 whitespace-pre-wrap',
                                     option.style === 'danger' ? 'text-danger' : 'text-main',
                                 )}
                             >
@@ -133,7 +133,7 @@ export const QuestionOptionList = memo(function QuestionOptionList({
                     );
                 })}
             </div>
-            <p className="px-2 text-xs text-second">
+            <p className="text-second px-2 text-xs">
                 <Trans>↑↓ to choose · Enter to confirm</Trans>
             </p>
         </div>

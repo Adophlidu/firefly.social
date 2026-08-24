@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { bashCommandLanguage, bashCommandTitle, parseBashResult } from '#/lib/parseBashResult.js';
+import { bashCommandLanguage, bashCommandTitle, parseBashResult } from '#/parseBashResult.js';
 
 describe('bashCommandTitle', () => {
     it('uses a human program name, skipping env assignments and wrappers', () => {

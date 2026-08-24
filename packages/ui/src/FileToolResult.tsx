@@ -1,14 +1,14 @@
 'use client';
 
-import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Bars3Icon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo, useState } from 'react';
 
-import css from '#/components/BashToolResult.module.css';
-import { type HighlightNode, highlightSourceLines, highlightSourceTree } from '#/lib/highlightCommand.js';
-import type { FileDiffLine, FileDiffLineKind, FileWriteView } from '#/lib/parseFileWrite.js';
+import css from '#/BashToolResult.module.css';
+import { type HighlightNode, highlightSourceLines, highlightSourceTree } from '#/highlightCommand.js';
+import type { FileDiffLine, FileDiffLineKind, FileWriteView } from '#/parseFileWrite.js';
+import { Tooltip } from '#/Tooltip.js';
 
 interface FileToolResultProps {
     view: FileWriteView;

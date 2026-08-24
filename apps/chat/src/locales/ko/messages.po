@@ -34,11 +34,17 @@ msgstr ""
 msgid "Making 1 Etherscan request"
 msgstr ""
 
+msgid "Thu"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "압축에 실패했습니다."
 
 msgid "New conversation"
 msgstr "새 대화"
+
+msgid "Muted"
+msgstr ""
 
 msgid "Made {count} wallet lookups"
 msgstr ""
@@ -52,6 +58,12 @@ msgstr "유형"
 msgid "History"
 msgstr "기록"
 
+msgid "Wed"
+msgstr ""
+
+msgid "Join"
+msgstr ""
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
@@ -64,7 +76,19 @@ msgstr "닫기"
 msgid "Crypto Quotes"
 msgstr ""
 
+msgid "Ended"
+msgstr ""
+
+msgid "Joined"
+msgstr ""
+
 msgid "Made {count} on-chain lookups"
+msgstr ""
+
+msgid "Opinion"
+msgstr ""
+
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr ""
 
 msgid "Rename"
@@ -79,14 +103,23 @@ msgstr ""
 msgid "Conversation compacted."
 msgstr "대화가 압축되었습니다."
 
+msgid "Blocked"
+msgstr ""
+
 msgid "Ran {count} commands"
 msgstr "명령 {count}개를 실행함"
 
 msgid "Search Casts"
 msgstr ""
 
+msgid "Stream unavailable."
+msgstr ""
+
 msgid "native token"
 msgstr "네이티브 토큰"
+
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -100,8 +133,17 @@ msgstr "명령어"
 msgid "Get Tweet"
 msgstr ""
 
+msgid "Hack / Phish"
+msgstr ""
+
 msgid "Jump to question"
 msgstr "질문으로 이동"
+
+msgid "Sticker"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
 
 msgid "Search Users"
 msgstr ""
@@ -111,7 +153,13 @@ msgstr ""
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "{0}이(가) {1}의 토큰을 무제한으로 사용하도록 승인"
 
+msgid "Made with AI"
+msgstr ""
+
 msgid "Get Post"
+msgstr ""
+
+msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr ""
 
 msgid "The connection closed before the agent finished."
@@ -138,10 +186,22 @@ msgstr "실패"
 msgid "Clear conversation history"
 msgstr "대화 기록 지우기"
 
+msgid "These posts are protected"
+msgstr ""
+
+msgid "The author is muted by you."
+msgstr ""
+
 msgid "Search Identity"
 msgstr ""
 
+msgid "Only people who follow you"
+msgstr ""
+
 msgid "Search Tweets"
+msgstr ""
+
+msgid "Outcome proposed: {outcomeLabel}"
 msgstr ""
 
 msgid "Made 1 Etherscan request"
@@ -153,7 +213,13 @@ msgstr ""
 msgid "Made 1 wallet lookup"
 msgstr ""
 
+msgid "Retry Stream"
+msgstr ""
+
 msgid "Made {count} trade lookups"
+msgstr ""
+
+msgid "Unrecoverable player error."
 msgstr ""
 
 msgid "Reset failed."
@@ -163,6 +229,9 @@ msgid "Grep"
 msgstr ""
 
 msgid "Get Profile"
+msgstr ""
+
+msgid "This feature is currently unavailable in your region."
 msgstr ""
 
 #. placeholder {0}: shortAddress(spender)
@@ -175,6 +244,9 @@ msgid "Open Preview"
 msgstr "미리보기 열기"
 
 msgid "Used {count} tools"
+msgstr ""
+
+msgid "User Name is not available"
 msgstr ""
 
 msgid "Ask anything"
@@ -192,7 +264,13 @@ msgstr ""
 msgid "Queried 1 social network"
 msgstr ""
 
+msgid "FINAL"
+msgstr ""
+
 msgid "Wallet Transactions"
+msgstr ""
+
+msgid "Unsupported message"
 msgstr ""
 
 msgid "Suggested answers"
@@ -204,7 +282,13 @@ msgstr "대화가 지워졌습니다."
 msgid "{completed} of {total} done"
 msgstr ""
 
+msgid "Tomorrow"
+msgstr ""
+
 msgid "Preview Site"
+msgstr ""
+
+msgid "Disputed"
 msgstr ""
 
 msgid "Empty list"
@@ -222,10 +306,16 @@ msgstr ""
 msgid "Link copied."
 msgstr "링크가 복사되었습니다."
 
+msgid "DeFiUnited Supporter"
+msgstr ""
+
 msgid "Making 1 wallet lookup"
 msgstr ""
 
 msgid "Querying {networks} social networks"
+msgstr ""
+
+msgid "Bio should not exceed {extra} characters"
 msgstr ""
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
@@ -233,6 +323,9 @@ msgstr "\"{primaryType}\"은 일반 메시지가 아니라 지출 승인입니�
 
 msgid "Delete"
 msgstr "삭제"
+
+msgid "Final Outcome"
+msgstr ""
 
 msgid "Making {count} wallet lookups"
 msgstr ""
@@ -243,8 +336,20 @@ msgstr ""
 msgid "Send Transaction"
 msgstr ""
 
+msgid "Closed"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
 msgid "There is no data available for display."
 msgstr "표시할 데이터가 없습니다."
+
+msgid "Feed"
+msgstr ""
+
+msgid "User Name should not be blank"
+msgstr ""
 
 msgid "Bash"
 msgstr ""
@@ -254,6 +359,9 @@ msgstr ""
 
 msgid "Compact older conversation history"
 msgstr "이전 대화 기록 압축"
+
+msgid "User Name should not exceed {extra} characters"
+msgstr ""
 
 msgid "Ports {list} · {path}"
 msgstr ""
@@ -273,7 +381,13 @@ msgstr[1] ""
 msgid "Today"
 msgstr "오늘"
 
+msgid "Rejected"
+msgstr ""
+
 msgid "Sign Transaction"
+msgstr ""
+
+msgid "Draft"
 msgstr ""
 
 msgid "Domain"
@@ -285,13 +399,31 @@ msgstr ""
 msgid "Making 1 on-chain lookup"
 msgstr ""
 
+msgid "Active"
+msgstr ""
+
 msgid "Needs your approval"
 msgstr "승인이 필요합니다"
 
 msgid "Thought"
 msgstr "생각"
 
+msgid "Preview sticker"
+msgstr ""
+
 msgid "Sign Typed Data"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "Unmuting..."
+msgstr ""
+
+msgid "User Name should be at least {extra} characters"
 msgstr ""
 
 msgid "Web Fetch"
@@ -336,6 +468,9 @@ msgid_plural "# casts for {label}"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Try searching for something else."
+msgstr ""
+
 msgid "Ran command"
 msgstr "명령을 실행함"
 
@@ -360,6 +495,9 @@ msgstr[1] ""
 msgid "High effort"
 msgstr "깊이 생각함"
 
+msgid "Added"
+msgstr ""
+
 msgid "Reload"
 msgstr "다시 생성"
 
@@ -370,6 +508,9 @@ msgid "Output truncated"
 msgstr ""
 
 msgid "Used 1 tool"
+msgstr ""
+
+msgid "Upcoming"
 msgstr ""
 
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
@@ -383,6 +524,9 @@ msgstr "짧게 생각함"
 
 msgid "Attach"
 msgstr "첨부"
+
+msgid "Back"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -406,11 +550,17 @@ msgstr "모델 선택"
 msgid "Etherscan Request"
 msgstr ""
 
+msgid "Everyone can reply"
+msgstr ""
+
 msgid "Send"
 msgstr "보내기"
 
 msgid "Most capable"
 msgstr "가장 강력함"
+
+msgid "You've hit rock bottom."
+msgstr ""
 
 msgid "Denied"
 msgstr "거부됨"
@@ -429,6 +579,9 @@ msgid "Queried {networks} social networks"
 msgstr ""
 
 msgid "Updated {name}"
+msgstr ""
+
+msgid "Muting..."
 msgstr ""
 
 msgid "Exchange Info"
@@ -470,6 +623,9 @@ msgstr ""
 msgid "ERC-20 Allowance"
 msgstr ""
 
+msgid "Executed"
+msgstr ""
+
 msgid "exit {exitCode}"
 msgstr ""
 
@@ -495,6 +651,9 @@ msgstr "{0} (테스트넷 — 실제 가치 없음)"
 msgid "Created {name}"
 msgstr ""
 
+msgid "Add"
+msgstr ""
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -507,10 +666,16 @@ msgstr ""
 msgid "Exploring {count} sources"
 msgstr ""
 
+msgid "Follow"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "답변이 중단되었습니다."
 
 msgid "Opening 1 site preview"
+msgstr ""
+
+msgid "Leave"
 msgstr ""
 
 msgid "This preview has expired"
@@ -519,10 +684,19 @@ msgstr "이 미리보기는 만료되었습니다"
 msgid "Chain ID"
 msgstr "체인 ID"
 
+msgid "Only people you mention"
+msgstr ""
+
 msgid "Opened 1 site preview"
 msgstr ""
 
 msgid "Wallet Balance"
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Only people you follow"
 msgstr ""
 
 msgid "Unpin"
@@ -543,6 +717,15 @@ msgstr ""
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
+msgid "Unfollow"
+msgstr ""
+
+msgid "No one can reply"
+msgstr ""
+
+msgid "Media error. Attempting recovery..."
+msgstr ""
+
 msgid "Edit {files} files"
 msgstr "파일 {files}개 편집"
 
@@ -552,6 +735,9 @@ msgid_plural "# transactions"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Sat"
+msgstr ""
+
 msgid "Opening..."
 msgstr "여는 중..."
 
@@ -559,6 +745,9 @@ msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓로 선택 · Enter로 확인"
 
 msgid "{head} among {total} wallets"
+msgstr ""
+
+msgid "Post has been deleted"
 msgstr ""
 
 msgid "Making 1 trade lookup"
@@ -570,12 +759,18 @@ msgstr "최대 가스"
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"
 
+msgid "{formattedVol} Vol."
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0}에게 금액이 0인 트랜잭션 보내기"
 
 msgid "Previous 30 Days"
 msgstr "지난 30일"
+
+msgid "Restricted Region"
+msgstr ""
 
 msgid "Loading 1 skill"
 msgstr ""
@@ -595,19 +790,34 @@ msgstr ""
 msgid "Unwrap"
 msgstr ""
 
+msgid "Mute"
+msgstr ""
+
 msgid "Checking {count} markets"
 msgstr ""
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"
 
+msgid "Unmute"
+msgstr ""
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr ""
+
 msgid "Todo"
+msgstr ""
+
+msgid "Final review"
 msgstr ""
 
 msgid "unknown"
 msgstr "알 수 없음"
 
 msgid "Line wrap"
+msgstr ""
+
+msgid "Display Name should not be blank"
 msgstr ""
 
 msgid "Get Following"
@@ -625,12 +835,18 @@ msgstr ""
 msgid "Share is coming soon."
 msgstr "공유 기능은 곧 제공됩니다."
 
+msgid "View on explorer"
+msgstr ""
+
 msgid "Using 1 tool"
 msgstr ""
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "이 콜데이터는 단순 전송이나 승인이 아니므로 트랜잭션에서 호출 내용을 확인할 수 없습니다. 출처를 아는 경우에만 보내세요 ({0}…)."
+
+msgid "Remove"
+msgstr ""
 
 msgid "Ports {list}"
 msgstr ""
@@ -647,11 +863,17 @@ msgstr ""
 msgid "Load Skill"
 msgstr ""
 
+msgid "Polymarket"
+msgstr ""
+
 msgid "Account Connection"
 msgstr ""
 
 msgid "Attachments are not supported yet."
 msgstr "첨부 파일은 아직 지원되지 않습니다."
+
+msgid "Sorry, there is no wallet address available for tipping."
+msgstr ""
 
 msgid "Flash"
 msgstr "고속"
@@ -669,6 +891,9 @@ msgstr ""
 msgid "Call the contract at {0}"
 msgstr "{0}의 컨트랙트 호출"
 
+msgid "Bio should be at least {extra} characters"
+msgstr ""
+
 msgid "Fear and Greed"
 msgstr ""
 
@@ -678,11 +903,17 @@ msgstr ""
 msgid "Start a new chat"
 msgstr "새 채팅 시작"
 
+msgid "Tue"
+msgstr ""
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "무제한 승인입니다. 승인이 철회될 때까지 {0}은(는) 추가 확인 없이 언제든지 이 토큰을 지갑에서 이동할 수 있습니다."
 
 msgid "Cancelled"
+msgstr ""
+
+msgid "Streaming Error"
 msgstr ""
 
 msgid "Could not copy the link."
@@ -691,9 +922,24 @@ msgstr "링크를 복사하지 못했습니다."
 msgid "Get Feed"
 msgstr ""
 
+msgid "Members"
+msgstr ""
+
+msgid "GIF"
+msgstr ""
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr ""
+
+msgid "Followers"
+msgstr ""
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑에서 이동할 수 있습니다. 사용되거나 철회될 때까지 유효합니다."
+
+msgid "Clear"
+msgstr ""
 
 msgid "Running command"
 msgstr "명령 실행 중"
@@ -713,11 +959,23 @@ msgstr "파일 {files}개 편집 중"
 msgid "Making {count} trade lookups"
 msgstr ""
 
+msgid "Type filter"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "No results for \"{keyword}\""
+msgstr ""
+
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
 #. placeholder {2}: shortAddress(recipient)
 msgid "Transfer {0} units of the token at {1} to {2}"
 msgstr "{1} 토큰 {0}개를 {2}에게 전송"
+
+msgid "No dispute"
+msgstr ""
 
 #. placeholder {0}: shortAddress(input.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
@@ -733,7 +991,13 @@ msgstr "어제"
 msgid "Opening {count} site previews"
 msgstr ""
 
+msgid "Following"
+msgstr ""
+
 msgid "Loaded {count} skills"
+msgstr ""
+
+msgid "Display Name should not exceed {extra} characters"
 msgstr ""
 
 msgid "Stop"
@@ -759,6 +1023,9 @@ msgstr[1] ""
 
 msgid "Running {count} commands"
 msgstr "명령 {count}개 실행 중"
+
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr ""
 
 msgid "Share"
 msgstr "공유"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { etherscanExplorerHref, summarizeToolResult } from '#/lib/toolResultSummary.js';
+import { etherscanExplorerHref, summarizeToolResult } from '#/toolResultSummary.js';
 
 describe('summarizeToolResult', () => {
     it('uses the bash command as the one-liner', () => {

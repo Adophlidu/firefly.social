@@ -1,9 +1,9 @@
-import type { EveDynamicToolPart } from 'eve/client';
+import type { ChatToolPart } from '#/chatToolTypes.js';
 import { describe, expect, it } from 'vitest';
 
-import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/lib/resolveInputAnswer.js';
+import { isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/resolveInputAnswer.js';
 
-function questionPart(overrides: Partial<EveDynamicToolPart> & Pick<EveDynamicToolPart, 'state'>): EveDynamicToolPart {
+function questionPart(overrides: Partial<ChatToolPart> & Pick<ChatToolPart, 'state'>): ChatToolPart {
     return {
         type: 'dynamic-tool',
         toolCallId: 'call-1',
@@ -26,7 +26,7 @@ function questionPart(overrides: Partial<EveDynamicToolPart> & Pick<EveDynamicTo
             },
         },
         ...overrides,
-    } as EveDynamicToolPart;
+    } as ChatToolPart;
 }
 
 describe('resolveInputAnswer', () => {

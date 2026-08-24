@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { toolRowDetail, toolRowModel } from '#/lib/toolRowModel.js';
+import { toolRowDetail, toolRowModel } from '#/toolRowModel.js';
 
 describe('toolRowModel', () => {
     it('uses the humanized tool name, not the variant category', () => {

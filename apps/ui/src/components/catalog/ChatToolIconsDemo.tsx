@@ -126,7 +126,9 @@ function OkxIcon({ width = 14, height = 14 }: { width?: number; height?: number 
     );
 }
 
-function ToolIcon({ icon, size }: { icon: ToolRowIcon; size: number }) {
+export type ChatToolRowIcon = ToolRowIcon;
+
+export function ChatToolIcon({ icon, size }: { icon: ToolRowIcon; size: number }) {
     switch (icon) {
         case 'market':
             return <ArrowTrendingUpIcon width={size} height={size} />;
@@ -306,7 +308,7 @@ function ToolRow({ tool }: { tool: ToolEntry }) {
     return (
         <li className="flex h-10 items-center gap-3 border-b border-line last:border-b-0">
             <span className="flex size-6 shrink-0 items-center justify-center text-second" aria-hidden>
-                <ToolIcon icon={tool.icon} size={24} />
+                <ChatToolIcon icon={tool.icon} size={24} />
             </span>
             <span className="min-w-0 flex-1 truncate text-sm text-main">{tool.title}</span>
             <code className="hidden shrink-0 text-xs text-third sm:block">{tool.name}</code>

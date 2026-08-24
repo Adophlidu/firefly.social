@@ -11,6 +11,7 @@ import { XIcon } from '@dimensiondev/ui/XIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
 import { ChatToolIconsDemo } from '#/components/catalog/ChatToolIconsDemo.js';
 import { HlsPlayerDemo } from '#/components/catalog/HlsPlayerDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
@@ -26,13 +27,30 @@ export const mediaIconsCategory: CatalogCategory = {
             title: 'Chat Tool Icons',
             referenceOnly: true,
             description:
-                'Style reference for the chat tool-call row (apps/chat ToolCallCard). Brand rows already have dedicated marks; generic rows still share a variant glyph — review those for per-tool replacements. Icons render at 24px here; chat uses 14px.',
+                'Style reference for the live ToolCallCard glyphs in @dimensiondev/ui. Brand rows already have dedicated marks; generic rows still share a variant glyph — review those for per-tool replacements. Icons render at 24px here; chat uses 14px.',
             examples: [
                 {
                     render: <ChatToolIconsDemo />,
-                    usage: `// Per-tool glyphs: apps/chat/src/lib/toolRowModel.ts TOOL_ICON_OVERRIDES
+                    usage: `// Per-tool glyphs: packages/ui/src/toolRowModel.ts TOOL_ICON_OVERRIDES
 // Prefixes: farcaster_* / lens_* / twitter_* / okx_*
 // Fallback variants: market, chain, trade, social, wallet, search, read, others`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-tool-calls',
+            title: 'Chat Tool Calls',
+            referenceOnly: true,
+            description:
+                'Live @dimensiondev/ui ToolCallCard / ToolFeedbackWindow / TurnActivityRow — the same imports apps/chat AssistantMessage uses. The catalog only feeds Eve-shaped parts; grouping comes from buildTurnTimeline. Remote tools stay in flight for a few seconds. In-flight tools stay in a one-line Tool window; finished calls fold into Worked so Approve / Deny cannot dump every prior row. A pending approval or question parks new calls until you reply. Pause stops scheduling and folds the tail into Worked once the turn is settled (Resume unfolds). Abort fails in-flight rows; Clear drops every part; Complete waits, then marks the turn complete.',
+            examples: [
+                {
+                    render: <ChatToolCallsDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
+import { TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
+import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
+// apps/chat AssistantMessage.tsx uses these same imports.`,
                 },
             ],
         },

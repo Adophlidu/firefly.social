@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseFileDiff } from '#/lib/parseFileDiff.js';
+import { parseFileDiff } from '#/parseFileDiff.js';
 
 describe('parseFileDiff', () => {
     it('returns null when there is no diff information', () => {

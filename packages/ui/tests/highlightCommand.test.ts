@@ -7,7 +7,7 @@ import {
     highlightSourceTree,
     parseHighlightedHtml,
     splitHighlightNodesByLine,
-} from '#/lib/highlightCommand.js';
+} from '#/highlightCommand.js';
 
 describe('highlightCommand', () => {
     it('highlights python keywords in a python command', () => {

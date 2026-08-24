@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { fileHighlightLanguage, parseFileWrite, previousFileContent } from '#/lib/parseFileWrite.js';
+import { fileHighlightLanguage, parseFileWrite, previousFileContent } from '#/parseFileWrite.js';
 
 describe('fileHighlightLanguage', () => {
     it('maps common extensions to highlight.js languages', () => {

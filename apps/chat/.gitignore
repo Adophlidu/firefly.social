@@ -8,3 +8,7 @@ next-env.d.ts
 .eslintcache
 .env*.local
 .DS_Store
+
+# Generated locales
+src/locales/**/*.mjs
+src/locales/**/*.ts

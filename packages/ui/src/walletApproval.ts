@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import type { EveDynamicToolPart } from 'eve/client';
+
+import type { ChatToolPart } from '#/chatToolTypes.js';
 
 /**
  * Web counterpart of firefly_agent's `describeWalletApproval`.
@@ -87,7 +88,7 @@ function readAction(value: unknown): ApprovalAction | undefined {
  * The wallet call being approved: `inputRequest.action` when the projection
  * kept it, otherwise the tool part's own name and input.
  */
-export function resolveApprovalAction(part: EveDynamicToolPart): ApprovalAction {
+export function resolveApprovalAction(part: ChatToolPart): ApprovalAction {
     const fromRequest = readAction(part.toolMetadata?.eve?.inputRequest);
     if (fromRequest && typeof fromRequest.toolName === 'string') return fromRequest;
     return { toolName: part.toolName, input: part.input };
@@ -313,6 +314,6 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
     return null;
 }
 
-export function describeWalletApprovalFromPart(part: EveDynamicToolPart): WalletApprovalView | null {
+export function describeWalletApprovalFromPart(part: ChatToolPart): WalletApprovalView | null {
     return describeWalletApproval(resolveApprovalAction(part));
 }

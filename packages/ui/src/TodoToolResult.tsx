@@ -5,7 +5,7 @@ import { CheckCircleIcon, EllipsisHorizontalCircleIcon, XCircleIcon } from '@her
 import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
-import type { TodoItemStatus, TodoItemView } from '#/lib/parseTodoResult.js';
+import type { TodoItemStatus, TodoItemView } from '#/parseTodoResult.js';
 
 interface TodoToolResultProps {
     items: readonly TodoItemView[];
@@ -30,7 +30,7 @@ export const TodoToolResult = memo(function TodoToolResult({ items }: TodoToolRe
     const { t } = useLingui();
 
     return (
-        <ul className="ml-[21px] mt-1 flex flex-col gap-1">
+        <ul className="mt-1 ml-[21px] flex flex-col gap-1">
             {items.map((item, index) => {
                 const done = item.status === 'completed' || item.status === 'cancelled';
                 const label =
@@ -44,14 +44,14 @@ export const TodoToolResult = memo(function TodoToolResult({ items }: TodoToolRe
                 return (
                     <li key={`${item.status}:${index}`} className="flex items-start gap-1.5">
                         <span
-                            className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center text-second"
+                            className="text-second mt-0.5 flex size-3.5 shrink-0 items-center justify-center"
                             aria-label={label}
                         >
                             {statusIcon(item.status)}
                         </span>
                         <span
                             className={classNames(
-                                'min-w-0 whitespace-pre-wrap break-words text-xs leading-5 text-second',
+                                'text-second min-w-0 text-xs leading-5 break-words whitespace-pre-wrap',
                                 done ? 'line-through' : undefined,
                             )}
                         >

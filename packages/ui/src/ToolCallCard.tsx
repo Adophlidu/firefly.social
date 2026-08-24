@@ -40,32 +40,25 @@ import {
     XCircleIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { EveDynamicToolPart } from 'eve/client';
 import { memo, type ReactNode, useState } from 'react';
 
-import { BashToolResult } from '#/components/BashToolResult.js';
-import { FileToolResult } from '#/components/FileToolResult.js';
-import { QuestionOptionList } from '#/components/QuestionOptionList.js';
-import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
-import { TodoToolResult } from '#/components/TodoToolResult.js';
-import css from '#/components/ToolCallCard.module.css';
-import { getStoredInputResponse } from '#/lib/inputResponseStore.js';
-import { parseBashResult } from '#/lib/parseBashResult.js';
-import { type FileDiffStat as FileDiffStatView, parseFileDiff } from '#/lib/parseFileDiff.js';
-import { fileDiffStatFromLines, parseFileWrite } from '#/lib/parseFileWrite.js';
-import { parseTodoResult } from '#/lib/parseTodoResult.js';
-import {
-    inputRequestId,
-    isQuestionInputPart,
-    resolveInputAnswer,
-    resolveInputPrompt,
-} from '#/lib/resolveInputAnswer.js';
-import { extractSandboxPreview } from '#/lib/sandboxPreview.js';
-import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/lib/toolRowModel.js';
-import { describeWalletApprovalFromPart, type WalletApprovalView } from '#/lib/walletApproval.js';
+import { BashToolResult } from '#/BashToolResult.js';
+import type { ChatToolPart } from '#/chatToolTypes.js';
+import { FileToolResult } from '#/FileToolResult.js';
+import { getStoredInputResponse } from '#/inputResponseStore.js';
+import { parseBashResult } from '#/parseBashResult.js';
+import { type FileDiffStat as FileDiffStatView, parseFileDiff } from '#/parseFileDiff.js';
+import { fileDiffStatFromLines, parseFileWrite } from '#/parseFileWrite.js';
+import { parseTodoResult } from '#/parseTodoResult.js';
+import { QuestionOptionList } from '#/QuestionOptionList.js';
+import { inputRequestId, isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/resolveInputAnswer.js';
+import { TodoToolResult } from '#/TodoToolResult.js';
+import css from '#/ToolCallCard.module.css';
+import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/toolRowModel.js';
+import { describeWalletApprovalFromPart, type WalletApprovalView } from '#/walletApproval.js';
 
 interface ToolCallCardProps {
-    part: EveDynamicToolPart;
+    part: ChatToolPart;
     /** True when this part sits on the latest message. */
     interactive: boolean;
     /**
@@ -77,6 +70,8 @@ interface ToolCallCardProps {
     isStreaming: boolean;
     /** False when a parent activity row already shows the preview action. */
     showPreviewButton?: boolean;
+    /** Host-owned sandbox preview control; omitted in catalog / when the parent row already shows it. */
+    previewButton?: ReactNode;
     /** Hide bash/file/todo bodies so a parent live window stays one line. */
     summaryOnly?: boolean;
     /** Prior contents of this path, used to show only the changed lines on update. */
@@ -215,23 +210,23 @@ const WalletApprovalBody = memo(function WalletApprovalBody({ view }: { view: Wa
     return (
         <div className="ml-[21px] flex flex-col gap-2">
             {view.warnings.map((warning) => (
-                <p key={warning} className="whitespace-pre-wrap text-sm leading-5 text-warn">
+                <p key={warning} className="text-warn text-sm leading-5 whitespace-pre-wrap">
                     {warning}
                 </p>
             ))}
-            <p className="whitespace-pre-wrap text-sm leading-5 text-main">{view.headline}</p>
+            <p className="text-main text-sm leading-5 whitespace-pre-wrap">{view.headline}</p>
             {view.rows.length > 0 ? (
                 <dl className="flex flex-col gap-1 text-sm leading-5">
                     {view.rows.map((row) => (
                         <div key={row.label} className="flex gap-2">
-                            <dt className="shrink-0 text-second">{row.label}</dt>
-                            <dd className="min-w-0 break-all text-main">{row.value}</dd>
+                            <dt className="text-second shrink-0">{row.label}</dt>
+                            <dd className="text-main min-w-0 break-all">{row.value}</dd>
                         </div>
                     ))}
                 </dl>
             ) : null}
             {view.payload ? (
-                <p className="max-h-36 overflow-y-auto whitespace-pre-wrap break-all text-xs text-second">
+                <p className="text-second max-h-36 overflow-y-auto text-xs break-all whitespace-pre-wrap">
                     {view.payload}
                 </p>
             ) : null}
@@ -278,17 +273,15 @@ const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatVi
 export const ToolCallCard = memo(function ToolCallCard({
     part,
     interactive,
-    isStreaming,
+    isStreaming: _isStreaming,
     showPreviewButton = true,
+    previewButton,
     summaryOnly = false,
     previousFileContent = null,
     onRespond,
 }: ToolCallCardProps) {
     const { t } = useLingui();
     const [freeformText, setFreeformText] = useState('');
-
-    const preview = part.state === 'output-available' ? extractSandboxPreview(part.toolName, part.output) : null;
-    const previewTitle = toolRowModel(part.toolName, part.input, undefined, undefined).title;
 
     const requestId = inputRequestId(part);
     const inputAnswer = resolveInputAnswer(part, requestId ? getStoredInputResponse(requestId) : undefined);
@@ -309,7 +302,7 @@ export const ToolCallCard = memo(function ToolCallCard({
         return (
             <div className="flex flex-col gap-2">
                 <div className="flex h-6 items-center gap-1.5">
-                    <span className="flex size-3.5 shrink-0 items-center justify-center text-second" aria-hidden>
+                    <span className="text-second flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
                         {isQuestion ? (
                             pending ? (
                                 <QuestionMarkCircleIcon width={14} height={14} />
@@ -320,11 +313,11 @@ export const ToolCallCard = memo(function ToolCallCard({
                             TOOL_ICONS[model.icon]
                         )}
                     </span>
-                    <span className="text-xs text-second">{model.title}</span>
-                    {pending ? <span className="text-xs text-second">· {t`Needs your approval`}</span> : null}
+                    <span className="text-second text-xs">{model.title}</span>
+                    {pending ? <span className="text-second text-xs">· {t`Needs your approval`}</span> : null}
                 </div>
                 {questionPrompt ? (
-                    <p className="ml-[21px] whitespace-pre-wrap text-sm leading-5 text-main">{questionPrompt}</p>
+                    <p className="text-main ml-[21px] text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
                 ) : null}
                 {walletApproval ? <WalletApprovalBody view={walletApproval} /> : null}
                 {pending ? (
@@ -365,7 +358,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 }}
                             >
                                 <input
-                                    className="flex-1 rounded-full border border-line bg-transparent px-3 py-1.5 text-sm text-main outline-none placeholder:text-second focus:border-line focus:outline-none focus:ring-0"
+                                    className="border-line text-main placeholder:text-second focus:border-line flex-1 rounded-full border bg-transparent px-3 py-1.5 text-sm outline-none focus:ring-0 focus:outline-none"
                                     value={freeformText}
                                     onChange={(event) => setFreeformText(event.target.value)}
                                     placeholder={t`Reply`}
@@ -374,9 +367,9 @@ export const ToolCallCard = memo(function ToolCallCard({
                                     type="submit"
                                     disabled={!freeformText.trim()}
                                     className={classNames('rounded-full px-3 py-1.5 text-sm disabled:opacity-40', {
-                                        'border border-line font-medium text-main hover:bg-lightBg disabled:hover:bg-transparent':
+                                        'border-line text-main hover:bg-lightBg border font-medium disabled:hover:bg-transparent':
                                             isQuestion,
-                                        'bg-lightBg font-bold text-main': !isQuestion,
+                                        'bg-lightBg text-main font-bold': !isQuestion,
                                     })}
                                 >
                                     <Trans>Send</Trans>
@@ -386,18 +379,18 @@ export const ToolCallCard = memo(function ToolCallCard({
                     </>
                 ) : inputAnswer ? (
                     isQuestion ? (
-                        <div className="ml-[21px] flex items-center gap-2.5 px-2 py-1.5 text-sm text-main">
+                        <div className="text-main ml-[21px] flex items-center gap-2.5 px-2 py-1.5 text-sm">
                             <span
-                                className="flex size-4 shrink-0 items-center justify-center rounded-full border border-main"
+                                className="border-main flex size-4 shrink-0 items-center justify-center rounded-full border"
                                 aria-hidden
                             >
-                                <span className="size-1.5 rounded-full bg-main" />
+                                <span className="bg-main size-1.5 rounded-full" />
                             </span>
-                            <span className="whitespace-pre-wrap leading-5">{inputAnswer}</span>
+                            <span className="leading-5 whitespace-pre-wrap">{inputAnswer}</span>
                         </div>
                     ) : (
                         <div className="ml-[21px]">
-                            <span className="inline-block rounded-full bg-lightBg px-4 py-1.5 text-sm font-bold text-main">
+                            <span className="bg-lightBg text-main inline-block rounded-full px-4 py-1.5 text-sm font-bold">
                                 {inputAnswer}
                             </span>
                         </div>
@@ -411,9 +404,9 @@ export const ToolCallCard = memo(function ToolCallCard({
     const isError = part.state === 'output-error' || part.state === 'output-denied';
     const errorText =
         part.state === 'output-error'
-            ? part.errorText.trim() || t`Failed`
+            ? part.errorText?.trim() || t`Failed`
             : part.state === 'output-denied'
-              ? part.approval.reason?.trim() || t`Denied`
+              ? part.approval?.reason?.trim() || t`Denied`
               : undefined;
     const model = toolRowModel(
         part.toolName,
@@ -451,23 +444,23 @@ export const ToolCallCard = memo(function ToolCallCard({
                 <div className="flex h-6 min-w-0 flex-1 items-center">
                     <span
                         className={classNames(
-                            'flex min-w-0 max-w-full items-center',
+                            'flex max-w-full min-w-0 items-center',
                             isRunning ? css.pulse : undefined,
                         )}
                     >
-                        <span className="flex size-3.5 shrink-0 items-center justify-center text-second" aria-hidden>
+                        <span className="text-second flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
                             {isError ? <XCircleIcon width={14} height={14} /> : TOOL_ICONS[model.icon]}
                         </span>
-                        <span className="ml-1.5 shrink-0 text-xs text-second">{model.title}</span>
+                        <span className="text-second ml-1.5 shrink-0 text-xs">{model.title}</span>
                         {summaryText ? (
                             <>
-                                <span className="mx-2 size-0.5 shrink-0 rounded-full bg-second" aria-hidden />
+                                <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
                                 {summaryHref ? (
                                     <a
                                         href={summaryHref}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="min-w-0 truncate text-xs text-second hover:underline"
+                                        className="text-second min-w-0 truncate text-xs hover:underline"
                                     >
                                         {summaryText}
                                     </a>
@@ -486,9 +479,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                         {fileDiff ? <FileDiffStat stat={fileDiff} /> : null}
                     </span>
                 </div>
-                {showPreviewButton && preview ? (
-                    <SandboxPreviewButton preview={preview} title={previewTitle} autoOpen={isStreaming} />
-                ) : null}
+                {showPreviewButton ? previewButton : null}
             </div>
 
             {bashView ? <BashToolResult view={bashView} /> : null}

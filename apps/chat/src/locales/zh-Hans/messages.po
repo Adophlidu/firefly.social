@@ -34,11 +34,17 @@ msgstr ""
 msgid "Making 1 Etherscan request"
 msgstr ""
 
+msgid "Thu"
+msgstr ""
+
 msgid "Compact failed."
 msgstr "压缩失败。"
 
 msgid "New conversation"
 msgstr "新对话"
+
+msgid "Muted"
+msgstr ""
 
 msgid "Made {count} wallet lookups"
 msgstr ""
@@ -52,6 +58,12 @@ msgstr "类型"
 msgid "History"
 msgstr "历史记录"
 
+msgid "Wed"
+msgstr ""
+
+msgid "Join"
+msgstr ""
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
@@ -64,7 +76,19 @@ msgstr "关闭"
 msgid "Crypto Quotes"
 msgstr ""
 
+msgid "Ended"
+msgstr ""
+
+msgid "Joined"
+msgstr ""
+
 msgid "Made {count} on-chain lookups"
+msgstr ""
+
+msgid "Opinion"
+msgstr ""
+
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr ""
 
 msgid "Rename"
@@ -79,14 +103,23 @@ msgstr ""
 msgid "Conversation compacted."
 msgstr "对话已压缩。"
 
+msgid "Blocked"
+msgstr ""
+
 msgid "Ran {count} commands"
 msgstr "运行了 {count} 条命令"
 
 msgid "Search Casts"
 msgstr ""
 
+msgid "Stream unavailable."
+msgstr ""
+
 msgid "native token"
 msgstr "原生代币"
+
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -100,8 +133,17 @@ msgstr "命令"
 msgid "Get Tweet"
 msgstr ""
 
+msgid "Hack / Phish"
+msgstr ""
+
 msgid "Jump to question"
 msgstr "跳转到问题"
+
+msgid "Sticker"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
 
 msgid "Search Users"
 msgstr ""
@@ -111,7 +153,13 @@ msgstr ""
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "批准 {0} 无限额花费 {1} 处的代币"
 
+msgid "Made with AI"
+msgstr ""
+
 msgid "Get Post"
+msgstr ""
+
+msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr ""
 
 msgid "The connection closed before the agent finished."
@@ -138,10 +186,22 @@ msgstr "失败"
 msgid "Clear conversation history"
 msgstr "清除对话历史记录"
 
+msgid "These posts are protected"
+msgstr ""
+
+msgid "The author is muted by you."
+msgstr ""
+
 msgid "Search Identity"
 msgstr ""
 
+msgid "Only people who follow you"
+msgstr ""
+
 msgid "Search Tweets"
+msgstr ""
+
+msgid "Outcome proposed: {outcomeLabel}"
 msgstr ""
 
 msgid "Made 1 Etherscan request"
@@ -153,7 +213,13 @@ msgstr ""
 msgid "Made 1 wallet lookup"
 msgstr ""
 
+msgid "Retry Stream"
+msgstr ""
+
 msgid "Made {count} trade lookups"
+msgstr ""
+
+msgid "Unrecoverable player error."
 msgstr ""
 
 msgid "Reset failed."
@@ -163,6 +229,9 @@ msgid "Grep"
 msgstr ""
 
 msgid "Get Profile"
+msgstr ""
+
+msgid "This feature is currently unavailable in your region."
 msgstr ""
 
 #. placeholder {0}: shortAddress(spender)
@@ -175,6 +244,9 @@ msgid "Open Preview"
 msgstr "打开预览"
 
 msgid "Used {count} tools"
+msgstr ""
+
+msgid "User Name is not available"
 msgstr ""
 
 msgid "Ask anything"
@@ -192,7 +264,13 @@ msgstr ""
 msgid "Queried 1 social network"
 msgstr ""
 
+msgid "FINAL"
+msgstr ""
+
 msgid "Wallet Transactions"
+msgstr ""
+
+msgid "Unsupported message"
 msgstr ""
 
 msgid "Suggested answers"
@@ -204,7 +282,13 @@ msgstr "对话已清除。"
 msgid "{completed} of {total} done"
 msgstr ""
 
+msgid "Tomorrow"
+msgstr ""
+
 msgid "Preview Site"
+msgstr ""
+
+msgid "Disputed"
 msgstr ""
 
 msgid "Empty list"
@@ -222,10 +306,16 @@ msgstr ""
 msgid "Link copied."
 msgstr "链接已复制。"
 
+msgid "DeFiUnited Supporter"
+msgstr ""
+
 msgid "Making 1 wallet lookup"
 msgstr ""
 
 msgid "Querying {networks} social networks"
+msgstr ""
+
+msgid "Bio should not exceed {extra} characters"
 msgstr ""
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
@@ -233,6 +323,9 @@ msgstr "「{primaryType}」是一项支出授权，不是普通消息。签名�
 
 msgid "Delete"
 msgstr "删除"
+
+msgid "Final Outcome"
+msgstr ""
 
 msgid "Making {count} wallet lookups"
 msgstr ""
@@ -243,8 +336,20 @@ msgstr ""
 msgid "Send Transaction"
 msgstr ""
 
+msgid "Closed"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
 msgid "There is no data available for display."
 msgstr "暂无可显示的数据。"
+
+msgid "Feed"
+msgstr ""
+
+msgid "User Name should not be blank"
+msgstr ""
 
 msgid "Bash"
 msgstr ""
@@ -254,6 +359,9 @@ msgstr ""
 
 msgid "Compact older conversation history"
 msgstr "压缩较早的对话历史记录"
+
+msgid "User Name should not exceed {extra} characters"
+msgstr ""
 
 msgid "Ports {list} · {path}"
 msgstr ""
@@ -273,7 +381,13 @@ msgstr[1] ""
 msgid "Today"
 msgstr "今天"
 
+msgid "Rejected"
+msgstr ""
+
 msgid "Sign Transaction"
+msgstr ""
+
+msgid "Draft"
 msgstr ""
 
 msgid "Domain"
@@ -285,13 +399,31 @@ msgstr ""
 msgid "Making 1 on-chain lookup"
 msgstr ""
 
+msgid "Active"
+msgstr ""
+
 msgid "Needs your approval"
 msgstr "需要你的批准"
 
 msgid "Thought"
 msgstr "思考过程"
 
+msgid "Preview sticker"
+msgstr ""
+
 msgid "Sign Typed Data"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "Unmuting..."
+msgstr ""
+
+msgid "User Name should be at least {extra} characters"
 msgstr ""
 
 msgid "Web Fetch"
@@ -336,6 +468,9 @@ msgid_plural "# casts for {label}"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Try searching for something else."
+msgstr ""
+
 msgid "Ran command"
 msgstr "已运行命令"
 
@@ -360,6 +495,9 @@ msgstr[1] ""
 msgid "High effort"
 msgstr "深度思考"
 
+msgid "Added"
+msgstr ""
+
 msgid "Reload"
 msgstr "重新生成"
 
@@ -370,6 +508,9 @@ msgid "Output truncated"
 msgstr ""
 
 msgid "Used 1 tool"
+msgstr ""
+
+msgid "Upcoming"
 msgstr ""
 
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
@@ -383,6 +524,9 @@ msgstr "短暂思考"
 
 msgid "Attach"
 msgstr "添加附件"
+
+msgid "Back"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -406,11 +550,17 @@ msgstr "选择模型"
 msgid "Etherscan Request"
 msgstr ""
 
+msgid "Everyone can reply"
+msgstr ""
+
 msgid "Send"
 msgstr "发送"
 
 msgid "Most capable"
 msgstr "能力最强"
+
+msgid "You've hit rock bottom."
+msgstr ""
 
 msgid "Denied"
 msgstr "已拒绝"
@@ -429,6 +579,9 @@ msgid "Queried {networks} social networks"
 msgstr ""
 
 msgid "Updated {name}"
+msgstr ""
+
+msgid "Muting..."
 msgstr ""
 
 msgid "Exchange Info"
@@ -470,6 +623,9 @@ msgstr ""
 msgid "ERC-20 Allowance"
 msgstr ""
 
+msgid "Executed"
+msgstr ""
+
 msgid "exit {exitCode}"
 msgstr ""
 
@@ -495,6 +651,9 @@ msgstr "{0}（测试网 — 无实际价值）"
 msgid "Created {name}"
 msgstr ""
 
+msgid "Add"
+msgstr ""
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -507,10 +666,16 @@ msgstr ""
 msgid "Exploring {count} sources"
 msgstr ""
 
+msgid "Follow"
+msgstr ""
+
 msgid "The reply was interrupted."
 msgstr "回复已中断。"
 
 msgid "Opening 1 site preview"
+msgstr ""
+
+msgid "Leave"
 msgstr ""
 
 msgid "This preview has expired"
@@ -519,10 +684,19 @@ msgstr "此预览已过期"
 msgid "Chain ID"
 msgstr "链 ID"
 
+msgid "Only people you mention"
+msgstr ""
+
 msgid "Opened 1 site preview"
 msgstr ""
 
 msgid "Wallet Balance"
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Only people you follow"
 msgstr ""
 
 msgid "Unpin"
@@ -543,6 +717,15 @@ msgstr ""
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
+msgid "Unfollow"
+msgstr ""
+
+msgid "No one can reply"
+msgstr ""
+
+msgid "Media error. Attempting recovery..."
+msgstr ""
+
 msgid "Edit {files} files"
 msgstr "编辑了 {files} 个文件"
 
@@ -552,6 +735,9 @@ msgid_plural "# transactions"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Sat"
+msgstr ""
+
 msgid "Opening..."
 msgstr "正在打开…"
 
@@ -559,6 +745,9 @@ msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 选择 · Enter 确认"
 
 msgid "{head} among {total} wallets"
+msgstr ""
+
+msgid "Post has been deleted"
 msgstr ""
 
 msgid "Making 1 trade lookup"
@@ -570,12 +759,18 @@ msgstr "最高 Gas"
 msgid "Deploy a new contract"
 msgstr "部署新合约"
 
+msgid "{formattedVol} Vol."
+msgstr ""
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "向 {0} 发送一笔金额为零的交易"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
+
+msgid "Restricted Region"
+msgstr ""
 
 msgid "Loading 1 skill"
 msgstr ""
@@ -595,19 +790,34 @@ msgstr ""
 msgid "Unwrap"
 msgstr ""
 
+msgid "Mute"
+msgstr ""
+
 msgid "Checking {count} markets"
 msgstr ""
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
 
+msgid "Unmute"
+msgstr ""
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr ""
+
 msgid "Todo"
+msgstr ""
+
+msgid "Final review"
 msgstr ""
 
 msgid "unknown"
 msgstr "未知"
 
 msgid "Line wrap"
+msgstr ""
+
+msgid "Display Name should not be blank"
 msgstr ""
 
 msgid "Get Following"
@@ -625,12 +835,18 @@ msgstr ""
 msgid "Share is coming soon."
 msgstr "分享功能即将推出。"
 
+msgid "View on explorer"
+msgstr ""
+
 msgid "Using 1 tool"
 msgstr ""
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "该调用数据不是普通的转账或授权，因此无法从交易中直接读出其作用。只有在你知道其来源时才应发送（{0}…）。"
+
+msgid "Remove"
+msgstr ""
 
 msgid "Ports {list}"
 msgstr ""
@@ -647,11 +863,17 @@ msgstr ""
 msgid "Load Skill"
 msgstr ""
 
+msgid "Polymarket"
+msgstr ""
+
 msgid "Account Connection"
 msgstr ""
 
 msgid "Attachments are not supported yet."
 msgstr "暂不支持附件。"
+
+msgid "Sorry, there is no wallet address available for tipping."
+msgstr ""
 
 msgid "Flash"
 msgstr "极速"
@@ -669,6 +891,9 @@ msgstr ""
 msgid "Call the contract at {0}"
 msgstr "调用 {0} 处的合约"
 
+msgid "Bio should be at least {extra} characters"
+msgstr ""
+
 msgid "Fear and Greed"
 msgstr ""
 
@@ -678,11 +903,17 @@ msgstr ""
 msgid "Start a new chat"
 msgstr "开始新对话"
 
+msgid "Tue"
+msgstr ""
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
 
 msgid "Cancelled"
+msgstr ""
+
+msgid "Streaming Error"
 msgstr ""
 
 msgid "Could not copy the link."
@@ -691,9 +922,24 @@ msgstr "无法复制链接。"
 msgid "Get Feed"
 msgstr ""
 
+msgid "Members"
+msgstr ""
+
+msgid "GIF"
+msgstr ""
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr ""
+
+msgid "Followers"
+msgstr ""
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "这将授予 {0} 在无需再次确认的情况下将此代币转出钱包的权限。该授权在使用完毕或被撤销前一直有效。"
+
+msgid "Clear"
+msgstr ""
 
 msgid "Running command"
 msgstr "正在运行命令"
@@ -713,11 +959,23 @@ msgstr "正在编辑 {files} 个文件"
 msgid "Making {count} trade lookups"
 msgstr ""
 
+msgid "Type filter"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "No results for \"{keyword}\""
+msgstr ""
+
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
 #. placeholder {2}: shortAddress(recipient)
 msgid "Transfer {0} units of the token at {1} to {2}"
 msgstr "将代币 {1} 的 {0} 单位转给 {2}"
+
+msgid "No dispute"
+msgstr ""
 
 #. placeholder {0}: shortAddress(input.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
@@ -733,7 +991,13 @@ msgstr "昨天"
 msgid "Opening {count} site previews"
 msgstr ""
 
+msgid "Following"
+msgstr ""
+
 msgid "Loaded {count} skills"
+msgstr ""
+
+msgid "Display Name should not exceed {extra} characters"
 msgstr ""
 
 msgid "Stop"
@@ -759,6 +1023,9 @@ msgstr[1] ""
 
 msgid "Running {count} commands"
 msgstr "正在运行 {count} 条命令"
+
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr ""
 
 msgid "Share"
 msgstr "分享"

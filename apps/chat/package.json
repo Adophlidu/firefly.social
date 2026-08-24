@@ -8,7 +8,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev --turbo -p 3002",
-        "build": "next build",
+        "build": "pnpm run lingui:compile && next build",
         "start": "next start -p 3002",
         "lint": "eslint --cache --cache-location .eslintcache .",
         "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",

@@ -34,11 +34,17 @@ msgstr "Explored {count} sources"
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
 
+msgid "Thu"
+msgstr "Thu"
+
 msgid "Compact failed."
 msgstr "Compact failed."
 
 msgid "New conversation"
 msgstr "New conversation"
+
+msgid "Muted"
+msgstr "Muted"
 
 msgid "Made {count} wallet lookups"
 msgstr "Made {count} wallet lookups"
@@ -52,6 +58,12 @@ msgstr "Type"
 msgid "History"
 msgstr "History"
 
+msgid "Wed"
+msgstr "Wed"
+
+msgid "Join"
+msgstr "Join"
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 
@@ -64,8 +76,20 @@ msgstr "Dismiss"
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
 
+msgid "Ended"
+msgstr "Ended"
+
+msgid "Joined"
+msgstr "Joined"
+
 msgid "Made {count} on-chain lookups"
 msgstr "Made {count} on-chain lookups"
+
+msgid "Opinion"
+msgstr "Opinion"
+
+msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+msgstr "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 
 msgid "Rename"
 msgstr "Rename"
@@ -79,14 +103,23 @@ msgstr "{head} among {total} identities"
 msgid "Conversation compacted."
 msgstr "Conversation compacted."
 
+msgid "Blocked"
+msgstr "Blocked"
+
 msgid "Ran {count} commands"
 msgstr "Ran {count} commands"
 
 msgid "Search Casts"
 msgstr "Search Casts"
 
+msgid "Stream unavailable."
+msgstr "Stream unavailable."
+
 msgid "native token"
 msgstr "native token"
+
+msgid "User Name must start with a letter/number, only _ allowed in between"
+msgstr "User Name must start with a letter/number, only _ allowed in between"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
@@ -100,8 +133,17 @@ msgstr "Commands"
 msgid "Get Tweet"
 msgstr "Get Tweet"
 
+msgid "Hack / Phish"
+msgstr "Hack / Phish"
+
 msgid "Jump to question"
 msgstr "Jump to question"
+
+msgid "Sticker"
+msgstr "Sticker"
+
+msgid "Sign in"
+msgstr "Sign in"
 
 msgid "Search Users"
 msgstr "Search Users"
@@ -111,8 +153,14 @@ msgstr "Search Users"
 msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 msgstr "Approve {0} to spend an UNLIMITED amount of the token at {1}"
 
+msgid "Made with AI"
+msgstr "Made with AI"
+
 msgid "Get Post"
 msgstr "Get Post"
+
+msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
+msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
 
 msgid "The connection closed before the agent finished."
 msgstr "The connection closed before the agent finished."
@@ -138,11 +186,23 @@ msgstr "Failed"
 msgid "Clear conversation history"
 msgstr "Clear conversation history"
 
+msgid "These posts are protected"
+msgstr "These posts are protected"
+
+msgid "The author is muted by you."
+msgstr "The author is muted by you."
+
 msgid "Search Identity"
 msgstr "Search Identity"
 
+msgid "Only people who follow you"
+msgstr "Only people who follow you"
+
 msgid "Search Tweets"
 msgstr "Search Tweets"
+
+msgid "Outcome proposed: {outcomeLabel}"
+msgstr "Outcome proposed: {outcomeLabel}"
 
 msgid "Made 1 Etherscan request"
 msgstr "Made 1 Etherscan request"
@@ -153,8 +213,14 @@ msgstr "Making {count} on-chain lookups"
 msgid "Made 1 wallet lookup"
 msgstr "Made 1 wallet lookup"
 
+msgid "Retry Stream"
+msgstr "Retry Stream"
+
 msgid "Made {count} trade lookups"
 msgstr "Made {count} trade lookups"
+
+msgid "Unrecoverable player error."
+msgstr "Unrecoverable player error."
 
 msgid "Reset failed."
 msgstr "Reset failed."
@@ -164,6 +230,9 @@ msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "Get Profile"
+
+msgid "This feature is currently unavailable in your region."
+msgstr "This feature is currently unavailable in your region."
 
 #. placeholder {0}: shortAddress(spender)
 #. placeholder {1}: amount.toString()
@@ -176,6 +245,9 @@ msgstr "Open Preview"
 
 msgid "Used {count} tools"
 msgstr "Used {count} tools"
+
+msgid "User Name is not available"
+msgstr "User Name is not available"
 
 msgid "Ask anything"
 msgstr "Ask anything"
@@ -192,8 +264,14 @@ msgstr "Get Cast"
 msgid "Queried 1 social network"
 msgstr "Queried 1 social network"
 
+msgid "FINAL"
+msgstr "FINAL"
+
 msgid "Wallet Transactions"
 msgstr "Wallet Transactions"
+
+msgid "Unsupported message"
+msgstr "Unsupported message"
 
 msgid "Suggested answers"
 msgstr "Suggested answers"
@@ -204,8 +282,14 @@ msgstr "Conversation cleared."
 msgid "{completed} of {total} done"
 msgstr "{completed} of {total} done"
 
+msgid "Tomorrow"
+msgstr "Tomorrow"
+
 msgid "Preview Site"
 msgstr "Preview Site"
+
+msgid "Disputed"
+msgstr "Disputed"
 
 msgid "Empty list"
 msgstr "Empty list"
@@ -222,17 +306,26 @@ msgstr "Making {etherscanCount} Etherscan requests"
 msgid "Link copied."
 msgstr "Link copied."
 
+msgid "DeFiUnited Supporter"
+msgstr "DeFiUnited Supporter"
+
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
 
 msgid "Querying {networks} social networks"
 msgstr "Querying {networks} social networks"
 
+msgid "Bio should not exceed {extra} characters"
+msgstr "Bio should not exceed {extra} characters"
+
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
 msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
 
 msgid "Delete"
 msgstr "Delete"
+
+msgid "Final Outcome"
+msgstr "Final Outcome"
 
 msgid "Making {count} wallet lookups"
 msgstr "Making {count} wallet lookups"
@@ -243,8 +336,20 @@ msgstr "Port {port}"
 msgid "Send Transaction"
 msgstr "Send Transaction"
 
+msgid "Closed"
+msgstr "Closed"
+
+msgid "Sun"
+msgstr "Sun"
+
 msgid "There is no data available for display."
 msgstr "There is no data available for display."
+
+msgid "Feed"
+msgstr "Feed"
+
+msgid "User Name should not be blank"
+msgstr "User Name should not be blank"
 
 msgid "Bash"
 msgstr "Bash"
@@ -254,6 +359,9 @@ msgstr "Live site"
 
 msgid "Compact older conversation history"
 msgstr "Compact older conversation history"
+
+msgid "User Name should not exceed {extra} characters"
+msgstr "User Name should not exceed {extra} characters"
 
 msgid "Ports {list} · {path}"
 msgstr "Ports {list} · {path}"
@@ -273,8 +381,14 @@ msgstr[1] "# identities"
 msgid "Today"
 msgstr "Today"
 
+msgid "Rejected"
+msgstr "Rejected"
+
 msgid "Sign Transaction"
 msgstr "Sign Transaction"
+
+msgid "Draft"
+msgstr "Draft"
 
 msgid "Domain"
 msgstr "Domain"
@@ -285,14 +399,32 @@ msgstr "Using {count} tools"
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
 
+msgid "Active"
+msgstr "Active"
+
 msgid "Needs your approval"
 msgstr "Needs your approval"
 
 msgid "Thought"
 msgstr "Thought"
 
+msgid "Preview sticker"
+msgstr "Preview sticker"
+
 msgid "Sign Typed Data"
 msgstr "Sign Typed Data"
+
+msgid "Mon"
+msgstr "Mon"
+
+msgid "LIVE"
+msgstr "LIVE"
+
+msgid "Unmuting..."
+msgstr "Unmuting..."
+
+msgid "User Name should be at least {extra} characters"
+msgstr "User Name should be at least {extra} characters"
 
 msgid "Web Fetch"
 msgstr "Web Fetch"
@@ -336,6 +468,9 @@ msgid_plural "# casts for {label}"
 msgstr[0] "# cast for {label}"
 msgstr[1] "# casts for {label}"
 
+msgid "Try searching for something else."
+msgstr "Try searching for something else."
+
 msgid "Ran command"
 msgstr "Ran command"
 
@@ -360,6 +495,9 @@ msgstr[1] "# results for {query}"
 msgid "High effort"
 msgstr "High effort"
 
+msgid "Added"
+msgstr "Added"
+
 msgid "Reload"
 msgstr "Reload"
 
@@ -372,6 +510,9 @@ msgstr "Output truncated"
 msgid "Used 1 tool"
 msgstr "Used 1 tool"
 
+msgid "Upcoming"
+msgstr "Upcoming"
+
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
@@ -383,6 +524,9 @@ msgstr "Thought briefly"
 
 msgid "Attach"
 msgstr "Attach"
+
+msgid "Back"
+msgstr "Back"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
@@ -406,11 +550,17 @@ msgstr "Select model"
 msgid "Etherscan Request"
 msgstr "Etherscan Request"
 
+msgid "Everyone can reply"
+msgstr "Everyone can reply"
+
 msgid "Send"
 msgstr "Send"
 
 msgid "Most capable"
 msgstr "Most capable"
+
+msgid "You've hit rock bottom."
+msgstr "You've hit rock bottom."
 
 msgid "Denied"
 msgstr "Denied"
@@ -430,6 +580,9 @@ msgstr "Queried {networks} social networks"
 
 msgid "Updated {name}"
 msgstr "Updated {name}"
+
+msgid "Muting..."
+msgstr "Muting..."
 
 msgid "Exchange Info"
 msgstr "Exchange Info"
@@ -470,6 +623,9 @@ msgstr "Wallet List"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 Allowance"
 
+msgid "Executed"
+msgstr "Executed"
+
 msgid "exit {exitCode}"
 msgstr "exit {exitCode}"
 
@@ -495,6 +651,9 @@ msgstr "{0} (testnet — no real value)"
 msgid "Created {name}"
 msgstr "Created {name}"
 
+msgid "Add"
+msgstr "Add"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
@@ -507,11 +666,17 @@ msgstr "Sign Message"
 msgid "Exploring {count} sources"
 msgstr "Exploring {count} sources"
 
+msgid "Follow"
+msgstr "Follow"
+
 msgid "The reply was interrupted."
 msgstr "The reply was interrupted."
 
 msgid "Opening 1 site preview"
 msgstr "Opening 1 site preview"
+
+msgid "Leave"
+msgstr "Leave"
 
 msgid "This preview has expired"
 msgstr "This preview has expired"
@@ -519,11 +684,20 @@ msgstr "This preview has expired"
 msgid "Chain ID"
 msgstr "Chain ID"
 
+msgid "Only people you mention"
+msgstr "Only people you mention"
+
 msgid "Opened 1 site preview"
 msgstr "Opened 1 site preview"
 
 msgid "Wallet Balance"
 msgstr "Wallet Balance"
+
+msgid "Passed"
+msgstr "Passed"
+
+msgid "Only people you follow"
+msgstr "Only people you follow"
 
 msgid "Unpin"
 msgstr "Unpin"
@@ -543,6 +717,15 @@ msgstr "Expand all"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
+msgid "Unfollow"
+msgstr "Unfollow"
+
+msgid "No one can reply"
+msgstr "No one can reply"
+
+msgid "Media error. Attempting recovery..."
+msgstr "Media error. Attempting recovery..."
+
 msgid "Edit {files} files"
 msgstr "Edit {files} files"
 
@@ -551,6 +734,9 @@ msgid "# transaction"
 msgid_plural "# transactions"
 msgstr[0] "# transaction"
 msgstr[1] "# transactions"
+
+msgid "Sat"
+msgstr "Sat"
 
 msgid "Opening..."
 msgstr "Opening..."
@@ -561,6 +747,9 @@ msgstr "↑↓ to choose · Enter to confirm"
 msgid "{head} among {total} wallets"
 msgstr "{head} among {total} wallets"
 
+msgid "Post has been deleted"
+msgstr "Post has been deleted"
+
 msgid "Making 1 trade lookup"
 msgstr "Making 1 trade lookup"
 
@@ -570,12 +759,18 @@ msgstr "Gas at most"
 msgid "Deploy a new contract"
 msgstr "Deploy a new contract"
 
+msgid "{formattedVol} Vol."
+msgstr "{formattedVol} Vol."
+
 #. placeholder {0}: shortAddress(input.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Send a zero-value transaction to {0}"
 
 msgid "Previous 30 Days"
 msgstr "Previous 30 Days"
+
+msgid "Restricted Region"
+msgstr "Restricted Region"
 
 msgid "Loading 1 skill"
 msgstr "Loading 1 skill"
@@ -595,20 +790,35 @@ msgstr "Read File"
 msgid "Unwrap"
 msgstr "Unwrap"
 
+msgid "Mute"
+msgstr "Mute"
+
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"
 
+msgid "Unmute"
+msgstr "Unmute"
+
+msgid "Final outcome: {outcomeLabel}"
+msgstr "Final outcome: {outcomeLabel}"
+
 msgid "Todo"
 msgstr "Todo"
+
+msgid "Final review"
+msgstr "Final review"
 
 msgid "unknown"
 msgstr "unknown"
 
 msgid "Line wrap"
 msgstr "Line wrap"
+
+msgid "Display Name should not be blank"
+msgstr "Display Name should not be blank"
 
 msgid "Get Following"
 msgstr "Get Following"
@@ -625,12 +835,18 @@ msgstr "Glob"
 msgid "Share is coming soon."
 msgstr "Share is coming soon."
 
+msgid "View on explorer"
+msgstr "View on explorer"
+
 msgid "Using 1 tool"
 msgstr "Using 1 tool"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
+
+msgid "Remove"
+msgstr "Remove"
 
 msgid "Ports {list}"
 msgstr "Ports {list}"
@@ -647,11 +863,17 @@ msgstr "Search Markets"
 msgid "Load Skill"
 msgstr "Load Skill"
 
+msgid "Polymarket"
+msgstr "Polymarket"
+
 msgid "Account Connection"
 msgstr "Account Connection"
 
 msgid "Attachments are not supported yet."
 msgstr "Attachments are not supported yet."
+
+msgid "Sorry, there is no wallet address available for tipping."
+msgstr "Sorry, there is no wallet address available for tipping."
 
 msgid "Flash"
 msgstr "Flash"
@@ -669,6 +891,9 @@ msgstr "Made 1 on-chain lookup"
 msgid "Call the contract at {0}"
 msgstr "Call the contract at {0}"
 
+msgid "Bio should be at least {extra} characters"
+msgstr "Bio should be at least {extra} characters"
+
 msgid "Fear and Greed"
 msgstr "Fear and Greed"
 
@@ -678,6 +903,9 @@ msgstr "Swap"
 msgid "Start a new chat"
 msgstr "Start a new chat"
 
+msgid "Tue"
+msgstr "Tue"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
@@ -685,15 +913,33 @@ msgstr "This is an unlimited approval. {0} can move this token out of the wallet
 msgid "Cancelled"
 msgstr "Cancelled"
 
+msgid "Streaming Error"
+msgstr "Streaming Error"
+
 msgid "Could not copy the link."
 msgstr "Could not copy the link."
 
 msgid "Get Feed"
 msgstr "Get Feed"
 
+msgid "Members"
+msgstr "Members"
+
+msgid "GIF"
+msgstr "GIF"
+
+msgid "Failed to load video source. Format may be unsupported."
+msgstr "Failed to load video source. Format may be unsupported."
+
+msgid "Followers"
+msgstr "Followers"
+
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
+
+msgid "Clear"
+msgstr "Clear"
 
 msgid "Running command"
 msgstr "Running command"
@@ -713,11 +959,23 @@ msgstr "Editing {files} files"
 msgid "Making {count} trade lookups"
 msgstr "Making {count} trade lookups"
 
+msgid "Type filter"
+msgstr "Type filter"
+
+msgid "Fri"
+msgstr "Fri"
+
+msgid "No results for \"{keyword}\""
+msgstr "No results for \"{keyword}\""
+
 #. placeholder {0}: amount.toString()
 #. placeholder {1}: shortAddress(input.to ?? '')
 #. placeholder {2}: shortAddress(recipient)
 msgid "Transfer {0} units of the token at {1} to {2}"
 msgstr "Transfer {0} units of the token at {1} to {2}"
+
+msgid "No dispute"
+msgstr "No dispute"
 
 #. placeholder {0}: shortAddress(input.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
@@ -733,8 +991,14 @@ msgstr "Yesterday"
 msgid "Opening {count} site previews"
 msgstr "Opening {count} site previews"
 
+msgid "Following"
+msgstr "Following"
+
 msgid "Loaded {count} skills"
 msgstr "Loaded {count} skills"
+
+msgid "Display Name should not exceed {extra} characters"
+msgstr "Display Name should not exceed {extra} characters"
 
 msgid "Stop"
 msgstr "Stop"
@@ -759,6 +1023,9 @@ msgstr[1] "# posts"
 
 msgid "Running {count} commands"
 msgstr "Running {count} commands"
+
+msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
+msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"
 
 msgid "Share"
 msgstr "Share"

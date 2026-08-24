@@ -3,6 +3,7 @@
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
+import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
@@ -44,7 +45,6 @@ import {
     requestHostSessionSync,
     requestHostStreamingStatus,
 } from '#/lib/iframeBridge.js';
-import { rememberInputResponse } from '#/lib/inputResponseStore.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';

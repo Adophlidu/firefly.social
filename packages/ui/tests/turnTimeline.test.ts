@@ -1,4 +1,4 @@
-import type { EveDynamicToolPart, EveMessage, MessageStreamEvent } from 'eve/client';
+import type { ChatToolPart, ChatMessage, ChatStreamEvent } from '#/chatToolTypes.js';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -13,7 +13,7 @@ import {
     resolveThinkEffort,
     type TimelineNode,
     uniqueSocialNetworks,
-} from '#/lib/turnTimeline.js';
+} from '#/turnTimeline.js';
 
 function describeWorked(node: Extract<TimelineNode, { type: 'worked' }>) {
     return node.items.map((item) => {
@@ -28,17 +28,17 @@ function describeWorked(node: Extract<TimelineNode, { type: 'worked' }>) {
 }
 
 function assistant(
-    parts: EveMessage['parts'],
-    status: NonNullable<EveMessage['metadata']>['status'] = 'streaming',
-): EveMessage {
+    parts: ChatMessage['parts'],
+    status: NonNullable<ChatMessage['metadata']>['status'] = 'streaming',
+): ChatMessage {
     return { id: 'a1', role: 'assistant', metadata: { status, turnId: 'turn-1' }, parts };
 }
 
 function tool(
     toolName: string,
-    state: EveDynamicToolPart['state'],
+    state: ChatToolPart['state'],
     extra: { toolCallId?: string; input?: Record<string, unknown> } = {},
-): EveDynamicToolPart {
+): ChatToolPart {
     const toolCallId = extra.toolCallId ?? `${toolName}-1`;
     const input = extra.input ?? {};
     if (state === 'input-streaming') {
@@ -315,7 +315,7 @@ describe('buildTurnTimeline', () => {
     it('collapses consecutive in-flight tools into a featured window', () => {
         const nodes = buildTurnTimeline(
             assistant([
-                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('grep', 'input-available', { toolCallId: 'g1' }),
                 tool('read_file', 'input-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
             ]),
         );
@@ -326,6 +326,28 @@ describe('buildTurnTimeline', () => {
         });
         if (nodes[0]?.type !== 'tool-window') return;
         expect(nodes[0].parts).toHaveLength(2);
+    });
+
+    it('folds settled tools into Worked and keeps the live window to in-flight calls', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                tool('read_file', 'input-available', { toolCallId: 'r1', input: { path: 'b.ts' } }),
+                tool('bash', 'input-available', { toolCallId: 'b1' }),
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'tool-window']);
+        expect(nodes[1]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'b1' } },
+        });
+        if (nodes[0]?.type !== 'worked' || nodes[1]?.type !== 'tool-window') return;
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'part', toolName: 'grep' },
+            { type: 'part', toolName: 'write_file' },
+        ]);
+        expect(nodes[1].parts.map((item) => item.part.toolCallId)).toEqual(['r1', 'b1']);
     });
 
     it('features the later incomplete tool across kinds', () => {
@@ -401,8 +423,108 @@ describe('buildTurnTimeline', () => {
         });
     });
 
+    it('wraps settled tools as Worked when a HITL card splits the turn', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 'approve-1',
+                    toolName: 'signTx',
+                    state: 'approval-requested',
+                    input: {},
+                    approval: { id: 'a' },
+                    toolMetadata: {
+                        eve: {
+                            inputRequest: {
+                                kind: 'tool-approval',
+                                prompt: 'Approve tool call: signTx',
+                                requestId: 'a',
+                            },
+                        },
+                    },
+                },
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone']);
+        expect(nodes[1]).toMatchObject({
+            type: 'standalone',
+            part: { type: 'dynamic-tool', toolName: 'signTx' },
+        });
+    });
+
+    it('keeps later settled tools in Worked after a HITL reply', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 'approve-1',
+                    toolName: 'signTx',
+                    state: 'approval-responded',
+                    input: {},
+                    approval: { id: 'a' },
+                    toolMetadata: {
+                        eve: {
+                            inputRequest: {
+                                kind: 'tool-approval',
+                                prompt: 'Approve tool call: signTx',
+                                requestId: 'a',
+                            },
+                            inputResponse: { optionId: 'approve' },
+                        },
+                    },
+                },
+                tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'b.ts' } }),
+                tool('bash', 'output-available', { toolCallId: 'b1' }),
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone', 'worked']);
+        if (nodes[2]?.type !== 'worked') return;
+        expect(describeWorked(nodes[2])).toEqual([
+            { type: 'part', toolName: 'read_file' },
+            { type: 'part', toolName: 'bash' },
+        ]);
+    });
+
+    it('keeps the tool window after HITL when later calls are still running', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 'approve-1',
+                    toolName: 'signTx',
+                    state: 'approval-responded',
+                    input: {},
+                    approval: { id: 'a' },
+                    toolMetadata: {
+                        eve: {
+                            inputRequest: {
+                                kind: 'tool-approval',
+                                prompt: 'Approve tool call: signTx',
+                                requestId: 'a',
+                            },
+                            inputResponse: { optionId: 'approve' },
+                        },
+                    },
+                },
+                tool('read_file', 'input-available', { toolCallId: 'r1', input: { path: 'b.ts' } }),
+                tool('bash', 'input-available', { toolCallId: 'b1' }),
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone', 'tool-window']);
+        expect(nodes[2]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'b1' } },
+        });
+    });
+
     it('reads duration from stream event timestamps', () => {
-        const events: MessageStreamEvent[] = [
+        const events: ChatStreamEvent[] = [
             {
                 type: 'actions.requested',
                 data: {

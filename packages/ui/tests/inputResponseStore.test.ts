@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getStoredInputResponse, rememberInputResponse } from '#/lib/inputResponseStore.js';
+import { getStoredInputResponse, rememberInputResponse } from '#/inputResponseStore.js';
 
 class FakeStorage implements Storage {
     private readonly map = new Map<string, string>();

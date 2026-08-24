@@ -3,9 +3,9 @@
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 
-import css from '#/components/BashToolResult.module.css';
-import { highlightCommandTree, type HighlightNode } from '#/lib/highlightCommand.js';
-import type { BashResultView } from '#/lib/parseBashResult.js';
+import css from '#/BashToolResult.module.css';
+import { highlightCommandTree, type HighlightNode } from '#/highlightCommand.js';
+import type { BashResultView } from '#/parseBashResult.js';
 
 interface BashToolResultProps {
     view: BashResultView;

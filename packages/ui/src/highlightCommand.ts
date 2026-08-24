@@ -13,7 +13,7 @@ import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
 
-import type { BashHighlightLanguage } from '#/lib/parseBashResult.js';
+import type { BashHighlightLanguage } from '#/parseBashResult.js';
 
 // xml before markdown (inline HTML is a subLanguage). css before scss.
 hljs.registerLanguage('xml', xml);

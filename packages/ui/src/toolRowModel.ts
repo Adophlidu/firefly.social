@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 
-import { summarizeToolResult, toolResultHref } from '#/lib/toolResultSummary.js';
+import { summarizeToolResult, toolResultHref } from '#/toolResultSummary.js';
 
 /**
  * Pure derivation for the tool-call summary row: which visual variant a tool
