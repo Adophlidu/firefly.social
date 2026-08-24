@@ -86,7 +86,7 @@ export const TurnActivityWorkedDemo = memo(function TurnActivityWorkedDemo() {
                 defaultExpanded
                 expandAll
             >
-                <TurnActivityGroupRow group={EXPLORE_SETTLED} defaultExpanded>
+                <TurnActivityGroupRow group={EXPLORE_SETTLED}>
                     <ToolCallCard part={SEARCH} interactive={false} isStreaming={false} onRespond={noopRespond} />
                     <ToolCallCard part={QUOTE} interactive={false} isStreaming={false} onRespond={noopRespond} />
                 </TurnActivityGroupRow>

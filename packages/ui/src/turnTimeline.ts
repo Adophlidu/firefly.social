@@ -192,7 +192,7 @@ export function buildTurnTimeline(
         } else if (closed) {
             for (const group of groups) nodes.push(toGroupOrPart(group));
         } else {
-            nodes.push(...toLiveActivityNodes(groups, times, nowMs, turnId));
+            nodes.push(...partitionLiveRun(groups, times, nowMs, turnId));
         }
         groups.length = 0;
     };
@@ -219,9 +219,10 @@ export function buildTurnTimeline(
 
 /**
  * A tool-call window closes when every call inside has settled and no
- * further call will join. That happens when HITL splits the stream, the
- * turn is done, or the agent starts non-tool content (the summary reply,
- * or an authorization card).
+ * further call will join. Reasoning counts as a call, so it stays in the
+ * window. The window closes when HITL splits the stream, the turn is
+ * done, or the agent starts non-tool content (the summary reply, or an
+ * authorization card).
  */
 function closesToolWindow(part: ChatMessagePart): boolean {
     if (part.type === 'text') return hasVisibleText(part.text);
@@ -241,16 +242,20 @@ function isTurnSettled(message: ChatMessage): boolean {
     return status === 'complete' || status === 'failed';
 }
 
+function isWindowCall(part: ChatMessagePart): boolean {
+    return part.type === 'dynamic-tool' || part.type === 'reasoning';
+}
+
 function shouldWrapAsWorked(groups: readonly ActivityGroup[]): boolean {
     if (groups.length < 2) return false;
-    let toolCount = 0;
+    let callCount = 0;
     for (const group of groups) {
         for (const { part } of group.parts) {
-            if (part.type === 'dynamic-tool') toolCount += 1;
+            if (isWindowCall(part)) callCount += 1;
         }
     }
 
-    return toolCount > 1;
+    return callCount > 1;
 }
 
 export function isToolIncomplete(part: ChatMessagePart): boolean {
@@ -277,43 +282,10 @@ function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
 }
 
 /**
- * An open tool-call window: every call in this run stays together until
- * HITL or the summary reply closes it. Think rows stay in stream order
- * and split the run.
- */
-function toLiveActivityNodes(
-    groups: readonly ActivityGroup[],
-    times: ActivityTimes,
-    nowMs: number | undefined,
-    turnId: string | undefined,
-): TimelineNode[] {
-    const nodes: TimelineNode[] = [];
-    let run: ActivityGroup[] = [];
-
-    const flushRun = () => {
-        if (run.length === 0) return;
-        nodes.push(...partitionLiveRun(run, times, nowMs, turnId));
-        run = [];
-    };
-
-    for (const group of groups) {
-        if (group.kind === 'think') {
-            flushRun();
-            nodes.push({ type: 'group', group });
-            continue;
-        }
-        run.push(group);
-    }
-
-    flushRun();
-    return nodes;
-}
-
-/**
- * Keep the open window as one node. Two or more calls collapse to a
- * one-line featured window so later tools can still join; a single call
- * stays its activity row. Worked is not emitted here — the window is
- * still open.
+ * Keep the open window as one node. Reasoning counts as a call, same as
+ * a tool, so two or more calls collapse to a one-line featured window
+ * and later tools can still join; a single call stays its activity row.
+ * Worked is not emitted here — the window is still open.
  */
 function partitionLiveRun(
     run: readonly ActivityGroup[],

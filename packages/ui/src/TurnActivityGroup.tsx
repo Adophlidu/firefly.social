@@ -214,7 +214,7 @@ const ActivityExpandAllButton = memo(function ActivityExpandAllButton({
                 type="button"
                 aria-label={label}
                 aria-expanded={expanded}
-                className="text-second hover:bg-lightBg hover:text-main flex size-5 shrink-0 items-center justify-center rounded opacity-0 transition-opacity group-hover/activity:opacity-100 focus-visible:opacity-100"
+                className="text-second hover:bg-lightBg hover:text-main pointer-events-none flex size-5 shrink-0 items-center justify-center rounded opacity-0 transition-opacity group-hover/activity:pointer-events-auto group-hover/activity:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100"
                 onClick={onClick}
             >
                 {expanded ? (
@@ -256,7 +256,7 @@ interface TurnActivityRowProps {
     etherscanCount?: number;
     /** Open the nested tool list on mount. Todo groups default to expanded. */
     defaultExpanded?: boolean;
-    /** Control next to the label that expands or collapses this row and nested activity rows. */
+    /** After this row is expanded, a hover-only control that expands or collapses nested activity rows. */
     expandAll?: boolean;
     children?: ReactNode;
 }
@@ -299,12 +299,15 @@ export const TurnActivityRow = memo(function TurnActivityRow({
             <div className={classNames('flex flex-col', { 'gap-2': kind === 'worked' })}>{children}</div>
         ) : null;
 
+    const showExpandAll = expandAll && expandable && expanded;
+
     return (
-        <div
-            className={classNames('flex flex-col', { 'group/activity': expandAll })}
-            data-state={running ? 'running' : undefined}
-        >
-            <div className="flex h-6 w-full items-center gap-2">
+        <div className="flex flex-col" data-state={running ? 'running' : undefined}>
+            <div
+                className={classNames('flex h-6 w-full items-center gap-2', {
+                    'group/activity': showExpandAll,
+                })}
+            >
                 <div className="flex min-w-0 flex-1 items-center gap-1">
                     <button
                         type="button"
@@ -365,7 +368,7 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                             <MetaBits durationMs={durationToShow} running={running} />
                         </span>
                     </button>
-                    {expandAll && expandable ? (
+                    {showExpandAll ? (
                         <ActivityExpandAllButton
                             expanded={allExpanded}
                             onClick={() => {

@@ -271,7 +271,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 {
                     label: 'worked',
                     description:
-                        'Explore group of two calls, plus a single write unwrapped — not "Edit 1 file". Hover Worked for Expand All.',
+                        'Explore group of two calls, plus a single write unwrapped — not "Edit 1 file". Nested groups stay collapsed until Expand All; hover the Worked label to reveal it.',
                     render: <TurnActivityWorkedDemo />,
                     usage: `import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 

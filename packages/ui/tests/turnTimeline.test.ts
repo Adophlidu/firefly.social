@@ -347,7 +347,7 @@ describe('buildTurnTimeline', () => {
         });
     });
 
-    it('does not wrap a single tool call as Worked', () => {
+    it('wraps a think row plus one tool as Worked', () => {
         const nodes = buildTurnTimeline(
             assistant(
                 [
@@ -358,8 +358,12 @@ describe('buildTurnTimeline', () => {
                 'complete',
             ),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['group', 'standalone', 'standalone']);
-        expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'dynamic-tool', toolName: 'grep' } });
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone']);
+        if (nodes[0]?.type !== 'worked') return;
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'group', kind: 'think', count: 1 },
+            { type: 'part', toolName: 'grep' },
+        ]);
     });
 
     it('does not wrap a single activity kind as Worked, even with several tools', () => {
@@ -498,7 +502,7 @@ describe('buildTurnTimeline', () => {
         });
     });
 
-    it('splits the live window around a think row', () => {
+    it('keeps reasoning inside the live tool window', () => {
         const nodes = buildTurnTimeline(
             assistant([
                 tool('grep', 'input-available', { toolCallId: 'g1' }),
@@ -507,16 +511,31 @@ describe('buildTurnTimeline', () => {
                 tool('write_file', 'input-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
             ]),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['tool-window', 'group', 'standalone']);
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window']);
         expect(nodes[0]).toMatchObject({
             type: 'tool-window',
-            featured: { part: { toolCallId: 'r1' } },
+            featured: { part: { toolCallId: 'w1' } },
         });
-        expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'think' } });
-        expect(nodes[2]).toMatchObject({
-            type: 'standalone',
-            part: { type: 'dynamic-tool', toolName: 'write_file', state: 'input-available' },
+        if (nodes[0]?.type !== 'tool-window') return;
+        expect(
+            nodes[0].parts.map((item) => (item.part.type === 'dynamic-tool' ? item.part.toolCallId : item.part.type)),
+        ).toEqual(['g1', 'r1', 'reasoning', 'w1']);
+    });
+
+    it('counts a think row as a call so one tool still opens the live window', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                { type: 'reasoning', state: 'streaming', text: 'Need a lookup.' },
+                tool('grep', 'input-available', { toolCallId: 'g1' }),
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window']);
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'g1' } },
         });
+        if (nodes[0]?.type !== 'tool-window') return;
+        expect(nodes[0].parts).toHaveLength(2);
     });
 
     it('keeps a settled same-kind run in the open window until the turn completes', () => {

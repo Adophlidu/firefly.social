@@ -55,16 +55,17 @@ function workedCount(items: readonly WorkedItem[]): number {
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
  * into Explore / Think / Edit rows, and a tool-call window stays open until
- * every call inside has settled and no further call will join. Worked is
- * that closed window — a HITL card splits two windows, and non-tool
- * content (the summary reply, or a completed turn) closes the current
- * one. The open window is
- * one line and features the newest incomplete call so later tools can
- * still join. Under Worked, a secondary group is only created when it
- * merges two or more consecutive calls of the same tool — a single tool
- * row stays unwrapped so the nest stays shallow. The same unwrap applies
- * at the top level: one write is the file card, not "Edit 1 file" around
- * it. HITL and text stay outside the fold.
+ * every call inside has settled and no further call will join. Reasoning
+ * counts as a call, so it stays inside the window rather than splitting
+ * it. Worked is that closed window — a HITL card splits two windows, and
+ * non-tool content (the summary reply, or a completed turn) closes the
+ * current one. The open window is one line and features the newest
+ * incomplete tool so later calls can still join. Under Worked, a
+ * secondary group is only created when it merges two or more consecutive
+ * calls of the same tool — a single tool row stays unwrapped so the nest
+ * stays shallow. The same unwrap applies at the top level: one write is
+ * the file card, not "Edit 1 file" around it. HITL and text stay outside
+ * the fold.
  */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
