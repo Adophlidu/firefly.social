@@ -1,7 +1,7 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
-import { type ComponentPropsWithoutRef, memo, useCallback, useLayoutEffect, useRef } from 'react';
+import { type ComponentPropsWithoutRef, memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -82,6 +82,37 @@ export const ReasoningMarkdown = memo(function ReasoningMarkdown({
         if (!element || !follow || !pinRef.current) return;
         element.scrollTop = element.scrollHeight;
     }, [children, follow]);
+
+    // The thread / catalog page is also a scroller. Without trapping wheel here,
+    // hover-scroll moves that parent instead of this max-height box.
+    const hasContent = Boolean(children);
+    useEffect(() => {
+        if (!hasContent) return;
+        const element = scrollRef.current;
+        if (!element) return;
+
+        const onWheel = (event: WheelEvent) => {
+            if (event.ctrlKey || event.metaKey) return;
+            const { scrollTop, scrollHeight, clientHeight } = element;
+            if (scrollHeight <= clientHeight) return;
+
+            let delta = event.deltaY;
+            if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) delta *= 16;
+            else if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) delta *= clientHeight;
+            if (delta === 0) return;
+
+            const maxTop = scrollHeight - clientHeight;
+            const nextTop = Math.min(Math.max(0, scrollTop + delta), maxTop);
+            if (Math.abs(nextTop - scrollTop) < 1) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            element.scrollTop = nextTop;
+        };
+
+        element.addEventListener('wheel', onWheel, { passive: false });
+        return () => element.removeEventListener('wheel', onWheel);
+    }, [hasContent]);
 
     if (!children) return null;
 

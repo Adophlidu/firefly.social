@@ -1,9 +1,10 @@
 .scroll {
     max-height: 240px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
     min-width: 0;
+    /* `clip` rather than `hidden`: overflow-x:hidden can stop the box from
+       receiving vertical wheel events when nested in another scroller. */
+    overflow-x: clip;
+    overflow-y: auto;
 }
 
 .markdown {
