@@ -30,6 +30,7 @@ import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openShareImageModal } from '#/controllers/openShareImageModal.js';
 import { patchTransactionsQuery } from '#/helpers/patchTransactionsQuery.js';
+import { isSwapIntentActivity } from '#/helpers/resolveSwapActivityStatus.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
@@ -42,19 +43,30 @@ import type { SwapActivity } from '#/providers/types/Firefly.js';
 interface SwapActionsProps {
     activity: SwapActivity;
     isDetail?: boolean;
+    isIntent?: boolean;
 }
 
-export const SwapActions = memo<SwapActionsProps>(function SwapActions({ activity, isDetail = false }) {
+export const SwapActions = memo<SwapActionsProps>(function SwapActions({
+    activity,
+    isDetail = false,
+    isIntent: intent,
+}) {
+    const isIntent = isSwapIntentActivity(activity, intent === true);
     const isLogin = useIsLoginFirefly();
-    const longShareUrl = useShareUrl(urlcat(SITE_URL, resolveTxPageUrl(activity.hash, activity.chain_id)));
+    const longShareUrl = useShareUrl(
+        urlcat(SITE_URL, resolveTxPageUrl(activity.hash, activity.chain_id, activity, intent === true)),
+    );
     const { register } = useShortShareUrl(longShareUrl);
+    const swapQueryKey = isIntent
+        ? ['swap-intent', activity.hash, activity.chain_id]
+        : ['swap', activity.hash, activity.chain_id];
 
     const { data = activity } = useQuery({
         enabled: isDetail,
-        queryKey: ['swap', activity?.hash, activity?.chain_id],
+        queryKey: swapQueryKey,
         queryFn: async () => {
             if (!activity) return;
-            const data = await getSwapActivityByHash(activity.hash, activity.chain_id);
+            const data = await getSwapActivityByHash(activity.hash, activity.chain_id, { isIntent });
             return data;
         },
     });
@@ -83,13 +95,18 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({ activit
             );
 
             if (repostResult) {
-                queryClient.setQueryData(['swap', activity.hash, activity.chain_id], (old?: SwapActivity) => {
-                    return {
-                        ...(old || activity),
-                        repost_count: (old?.repost_count || activity.repost_count || 0) + 1,
-                        is_repost: true,
-                    };
-                });
+                queryClient.setQueryData(
+                    isIntent
+                        ? ['swap-intent', activity.hash, activity.chain_id]
+                        : ['swap', activity.hash, activity.chain_id],
+                    (old?: SwapActivity) => {
+                        return {
+                            ...(old || activity),
+                            repost_count: (old?.repost_count || activity.repost_count || 0) + 1,
+                            is_repost: true,
+                        };
+                    },
+                );
 
                 patchTransactionsQuery(Source.Swap, (data?: SwapActivity) => {
                     if (data?.hash === activity.hash) {
@@ -99,7 +116,7 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({ activit
                 });
             }
         }
-    }, [isLogin, longShareUrl, activity]);
+    }, [isLogin, longShareUrl, activity, isIntent]);
 
     return (
         <div className={classNames('mt-2 flex items-center justify-between gap-2')}>
@@ -118,27 +135,31 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({ activit
                 <Trans>Buy</Trans>
             </SwapButton>
             <div className="flex items-center gap-5">
-                <div
-                    className={classNames('flex items-center gap-1 text-sm text-second', {
-                        '!text-secondarySuccess': !!data?.is_repost,
-                    })}
-                >
-                    <Tooltip placement="top" content={<Trans>Repost</Trans>}>
-                        <ClickableButton
-                            loading={handleMirrorLoading}
-                            className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-secondarySuccess/[.20] hover:text-secondarySuccess"
-                            onClick={handleMirror}
-                        >
-                            <MirrorIcon
-                                className={classNames('size-4', {
-                                    'text-secondarySuccess': !!data?.is_repost,
-                                })}
-                            />
-                        </ClickableButton>
-                    </Tooltip>
-                    {data?.repost_count && data.repost_count > 0 ? <span>{nFormatter(data.repost_count)}</span> : null}
-                </div>
-                {data ? <LikeButton type={Source.Swap} data={data} /> : null}
+                {!isIntent ? (
+                    <div
+                        className={classNames('flex items-center gap-1 text-sm text-second', {
+                            '!text-secondarySuccess': !!data?.is_repost,
+                        })}
+                    >
+                        <Tooltip placement="top" content={<Trans>Repost</Trans>}>
+                            <ClickableButton
+                                loading={handleMirrorLoading}
+                                className="inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-secondarySuccess/[.20] hover:text-secondarySuccess"
+                                onClick={handleMirror}
+                            >
+                                <MirrorIcon
+                                    className={classNames('size-4', {
+                                        'text-secondarySuccess': !!data?.is_repost,
+                                    })}
+                                />
+                            </ClickableButton>
+                        </Tooltip>
+                        {data?.repost_count && data.repost_count > 0 ? (
+                            <span>{nFormatter(data.repost_count)}</span>
+                        ) : null}
+                    </div>
+                ) : null}
+                {!isIntent && data ? <LikeButton type={Source.Swap} data={data} /> : null}
 
                 <MoreActionMenu
                     buttonClassName="!text-second"
@@ -156,30 +177,32 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({ activit
                 >
                     <MenuGroup>
                         <MenuItem>{({ close }) => <CopyLinkButton getLink={register} onClick={close} />}</MenuItem>
-                        <MenuItem>
-                            {({ close }) => (
-                                <MenuButton
-                                    onClick={() => {
-                                        close();
-                                        openShareImageModal({
-                                            imageUrl: urlcat(SITE_URL, 'api/og/swap/:chainId/:hash/image', {
-                                                chainId: activity.chain_id,
-                                                hash: activity.hash,
-                                            }),
-                                            aspectRatio: '432 / 226',
-                                            fileName: 'firefly_swap_share.jpg',
-                                            enableCopy: true,
-                                            onPost: handleMirror,
-                                        });
-                                    }}
-                                >
-                                    <ShareImageIcon width={18} height={18} className="text-main" />
-                                    <span className="font-bold leading-[22px] text-main">
-                                        <Trans>Share Image</Trans>
-                                    </span>
-                                </MenuButton>
-                            )}
-                        </MenuItem>
+                        {!isIntent ? (
+                            <MenuItem>
+                                {({ close }) => (
+                                    <MenuButton
+                                        onClick={() => {
+                                            close();
+                                            openShareImageModal({
+                                                imageUrl: urlcat(SITE_URL, 'api/og/swap/:chainId/:hash/image', {
+                                                    chainId: activity.chain_id,
+                                                    hash: activity.hash,
+                                                }),
+                                                aspectRatio: '432 / 226',
+                                                fileName: 'firefly_swap_share.jpg',
+                                                enableCopy: true,
+                                                onPost: handleMirror,
+                                            });
+                                        }}
+                                    >
+                                        <ShareImageIcon width={18} height={18} className="text-main" />
+                                        <span className="font-bold leading-[22px] text-main">
+                                            <Trans>Share Image</Trans>
+                                        </span>
+                                    </MenuButton>
+                                )}
+                            </MenuItem>
+                        ) : null}
                     </MenuGroup>
                 </MoreActionMenu>
             </div>

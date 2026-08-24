@@ -150,6 +150,7 @@ export interface TokenWithMarketData {
 /** Results from /v2/token/search */
 export interface SearchTokenInfo extends Omit<TokenWithMarketData, 'id'> {
     id: string | null;
+    is_stock?: boolean;
     platform_type: TokenPlatformType;
     /** coingecko chian id */
     chain: string;
@@ -296,6 +297,7 @@ export interface CoinGeckoCoinInfo {
 export interface SearchableToken {
     /** only search by keyword has platform_type */
     platform_type?: TokenPlatformType;
+    is_stock?: boolean;
     api_symbol: string;
     id: string;
     chainId?: number;

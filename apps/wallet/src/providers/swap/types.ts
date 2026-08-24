@@ -12,6 +12,12 @@ export interface SwapToken {
     price?: number;
     networkType?: NetworkType;
     isRiskToken?: boolean;
+    isStockToken?: boolean;
+    rwaChainId?: number;
+    stockCode?: string;
+    issuer?: string;
+    issuerLogoURI?: string;
+    volume24h?: string;
     marketCapUsd?: string;
     priceChange24h?: string;
 }
@@ -22,6 +28,19 @@ export interface SupportedChain {
     networkType?: NetworkType;
     logoUrl?: string;
     nativeToken?: string;
+    isStockSwap?: boolean;
+}
+
+export type StockIntentSignData = string | Record<string, unknown>;
+
+export interface SwapTransaction {
+    to: string;
+    data: string;
+    value: string;
+    from?: string;
+    minReceiveAmount?: string;
+    gas?: string;
+    gasPrice?: string;
 }
 
 export interface SwapQuote {
@@ -34,14 +53,20 @@ export interface SwapQuote {
     minReceived?: string;
     gasEstimate?: string;
     gasUsd?: number;
-    tx?: {
-        to: string;
-        data: string;
-        value: string;
-        gas?: string;
-        gasPrice?: string;
-    };
+    platformFeeUsd?: number;
+    platformFeePercent?: number;
+    tx?: SwapTransaction;
     routerAddress?: string;
+}
+
+export interface StockQuote extends SwapQuote {
+    receiverAddress?: string;
+    mode?: string;
+    quoteId?: string;
+    signData?: StockIntentSignData;
+    rawFromAmount?: string;
+    rawToAmount?: string;
+    rawMinReceived?: string;
 }
 
 export interface CrossChainQuote {
@@ -52,6 +77,7 @@ export interface CrossChainQuote {
     rate: number;
     minReceived?: string;
     gasUsd?: number;
+    platformFeeUsd?: number;
     estimatedTime?: number;
     bridgeProvider?: string;
     tx?: {
@@ -70,6 +96,12 @@ export interface ApproveTransaction {
     gasLimit?: string;
     gasPrice?: string;
     dexContractAddress?: string;
+}
+
+export interface StockSwapResult {
+    routerResult: StockQuote;
+    tx?: SwapTransaction;
+    orderUid?: string;
 }
 
 export interface SwapApiResponse<T> {
@@ -100,6 +132,30 @@ export interface GetSwapParams {
     slippage?: string;
     userWalletAddress: string;
     swapReceiverAddress?: string;
+}
+
+export interface GetStockQuoteParams {
+    fromTokenAddress: string;
+    toTokenAddress: string;
+    amount: string;
+    chainId: number;
+    fromDecimals: number;
+    userWalletAddress: string;
+    swapReceiverAddress?: string;
+    slippagePercent?: string;
+}
+
+export interface GetStockApproveTransactionParams {
+    chainId: number;
+    tokenContractAddress: string;
+    approveAmount: string;
+}
+
+export interface GetStockSwapParams extends GetStockQuoteParams {
+    autoSlippage: boolean;
+    signature?: string;
+    quoteId?: string;
+    signData?: StockIntentSignData;
 }
 
 export interface GetCrossChainQuoteParams {
@@ -143,12 +199,20 @@ export interface CrossChainBuildTxResponse {
 export interface SearchTokenParams {
     keyword: string;
     chain?: string;
+    isFilterStock?: boolean;
+}
+
+export const enum StockFilter {
+    All = 0,
+    ExcludeStock = 1,
+    StockOnly = 2,
 }
 
 export interface RecentTokenParams {
     chains?: string;
     size?: number;
     cursor?: string;
+    stockFilter?: StockFilter;
 }
 
 export interface RecentToken {
@@ -162,11 +226,52 @@ export interface RecentToken {
     market_cap_usd?: string;
     decimal: number;
     timestamp: number;
+    is_stock_token?: boolean;
 }
 
 export interface RecentTokenResponse {
     list: RecentToken[];
     cursor?: string;
+}
+
+export interface GetRwaTokensParams {
+    page?: number;
+    size?: number;
+    chainId?: number;
+}
+
+export interface SearchRwaTokensParams extends GetRwaTokensParams {
+    query: string;
+}
+
+export interface GetSameStockTokensParams {
+    chainId: number;
+    address: string;
+}
+
+export interface UploadSwapParams {
+    chain_id: number;
+    hash: string;
+    is_bridge: boolean;
+    is_copy?: boolean;
+    is_free_gas?: boolean;
+    is_intent?: boolean;
+    comment?: string;
+}
+
+export interface GetSwapDetailParams {
+    chain_id: number;
+    hash: string;
+    is_bridge: boolean;
+    is_intent?: boolean;
+}
+
+export interface SwapDetail {
+    chain_id?: number;
+    hash?: string;
+    tx_status?: string;
+    is_intent?: boolean;
+    intent_status?: number;
 }
 
 export interface SelectTokenSearch {

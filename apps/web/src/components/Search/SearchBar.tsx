@@ -162,7 +162,11 @@ export function SearchBar({ slot, autoSearchType = false, className, ...rest }: 
                                 : isTokenAddress
                                   ? SearchType.Tokens
                                   : autoRouting
-                                    ? resolveSearchTypeFromQuery(inputText, isTokenAddress)
+                                    ? resolveSearchTypeFromQuery(
+                                          inputText,
+                                          isTokenAddress,
+                                          isSearchPage ? searchType : undefined,
+                                      )
                                     : undefined);
 
                         handleInputSubmit({

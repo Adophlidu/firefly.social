@@ -35,13 +35,11 @@ import {
     externalEvmIconAtom,
     externalEvmNameAtom,
     externalSolanaAddressAtom,
-    fromAddressAtom,
     fromAmountAtom,
-    fromChainIdAtom,
     selectedPayWalletAtom,
     selectedReceiveWalletAtom,
-    toAddressAtom,
-    toChainIdAtom,
+    setFromTokenAtom,
+    setToTokenAtom,
 } from '#/store/swap/swapState.js';
 
 export interface TokenInputProps {
@@ -84,10 +82,8 @@ export const TokenInput = memo(function TokenInput({
     const setSelectedPayWallet = useSetAtom(selectedPayWalletAtom);
     const setSelectedReceiveWallet = useSetAtom(selectedReceiveWalletAtom);
     const setFromAmount = useSetAtom(fromAmountAtom);
-    const setFromAddress = useSetAtom(fromAddressAtom);
-    const setToAddress = useSetAtom(toAddressAtom);
-    const setFromChainId = useSetAtom(fromChainIdAtom);
-    const setToChainId = useSetAtom(toChainIdAtom);
+    const setFromToken = useSetAtom(setFromTokenAtom);
+    const setToToken = useSetAtom(setToTokenAtom);
 
     const [walletFilterOpen, setWalletFilterOpen] = useState(false);
 
@@ -154,11 +150,29 @@ export const TokenInput = memo(function TokenInput({
                 if (defaults) {
                     if (type === 'pay') {
                         setFromAmount('');
-                        setFromAddress(defaults.first.contractAddress);
-                        setFromChainId(newChainId);
+                        setFromToken({
+                            address: defaults.first.contractAddress,
+                            chainId: newChainId,
+                            token: {
+                                address: defaults.first.contractAddress,
+                                symbol: defaults.first.symbol,
+                                name: defaults.first.symbol,
+                                decimals: defaults.first.decimals,
+                                chainId: newChainId,
+                            },
+                        });
                     } else {
-                        setToAddress(defaults.second.contractAddress);
-                        setToChainId(newChainId);
+                        setToToken({
+                            address: defaults.second.contractAddress,
+                            chainId: newChainId,
+                            token: {
+                                address: defaults.second.contractAddress,
+                                symbol: defaults.second.symbol,
+                                name: defaults.second.symbol,
+                                decimals: defaults.second.decimals,
+                                chainId: newChainId,
+                            },
+                        });
                     }
                 }
             }
@@ -172,10 +186,8 @@ export const TokenInput = memo(function TokenInput({
         connections,
         type,
         setFromAmount,
-        setFromAddress,
-        setToAddress,
-        setFromChainId,
-        setToChainId,
+        setFromToken,
+        setToToken,
         chainId,
     ]);
 

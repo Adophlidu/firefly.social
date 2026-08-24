@@ -8,7 +8,13 @@ const UPLOAD_RETRY_DELAY_MS = 3000;
 const DETAIL_MAX_RETRIES = 5;
 const DETAIL_RETRY_DELAY_MS = 2000;
 
-export async function uploadSwapTx(endpoint: SwapEndpoint, chainId: number, hash: string, isBridge: boolean) {
+export async function uploadSwapTx(
+    endpoint: SwapEndpoint,
+    chainId: number,
+    hash: string,
+    isBridge: boolean,
+    isIntent = false,
+) {
     // Step 1: Retry upload
     for (let attempt = 1; attempt <= UPLOAD_MAX_RETRIES; attempt += 1) {
         try {
@@ -16,6 +22,7 @@ export async function uploadSwapTx(endpoint: SwapEndpoint, chainId: number, hash
                 chain_id: chainId,
                 hash,
                 is_bridge: isBridge,
+                ...(isIntent ? { is_intent: true } : {}),
             });
             if (ok) break;
         } catch (err) {
@@ -34,6 +41,7 @@ export async function uploadSwapTx(endpoint: SwapEndpoint, chainId: number, hash
                 chain_id: chainId,
                 hash,
                 is_bridge: isBridge,
+                ...(isIntent ? { is_intent: true } : {}),
             });
             if (ready) return;
         } catch (err) {
@@ -45,5 +53,5 @@ export async function uploadSwapTx(endpoint: SwapEndpoint, chainId: number, hash
         }
     }
 
-    logger.error(`Swap detail not available after ${DETAIL_MAX_RETRIES} polls for tx: ${hash}`);
+    logger.error(`Swap detail not available after ${DETAIL_MAX_RETRIES} polls for swap: ${hash}`);
 }

@@ -5,7 +5,8 @@ export async function searchTokensBulk(searchKeyword: string, fuzzy?: boolean): 
     const res = await tokenWorker.token['search-bulk'].$get({
         query: { keyword: searchKeyword, fuzzy: fuzzy?.toString() as 'true' | 'false' | undefined },
     });
-    if (!res.ok) return [];
+    if (!res.ok) throw new Error('Failed to search tokens');
     const json = await res.json();
-    return json.success ? json.data : [];
+    if (!json.success) throw new Error('Failed to search tokens');
+    return json.data;
 }

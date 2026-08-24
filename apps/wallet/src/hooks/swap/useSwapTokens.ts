@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
-import type { RecentToken, SupportedChain, SwapToken } from '#/providers/swap/types.js';
+import { type RecentToken, StockFilter, type SupportedChain, type SwapToken } from '#/providers/swap/types.js';
 import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 
 const SUPPORTED_SWAP_TRENDING_CHAIN_IDS = [...SUPPORTED_SWAP_EVM_CHAIN_IDS, 101] as const;
@@ -131,6 +131,7 @@ export function useSwapTokens(options: UseSwapTokensOptions = {}): SwapTokensRes
             return endpoint.getRecentTokens({
                 chains: chainId ? String(chainId) : undefined,
                 size: 20,
+                stockFilter: StockFilter.ExcludeStock,
             });
         },
         enabled: enabled && !hideRecent,
@@ -187,7 +188,7 @@ export function useSwapTokens(options: UseSwapTokensOptions = {}): SwapTokensRes
         // My tokens: directly from user balance API
         const myTokens = orderBy(
             (userTokensData ?? [])
-                .filter((t) => t.balance && Number.parseFloat(t.balance) > 0)
+                .filter((t) => !t.isStockToken && t.balance && Number.parseFloat(t.balance) > 0)
                 .map((t) => {
                     const usdValue =
                         t.usdValue ?? (t.balance && t.price ? Number.parseFloat(t.balance) * t.price : undefined);
@@ -211,11 +212,13 @@ export function useSwapTokens(options: UseSwapTokensOptions = {}): SwapTokensRes
 
         // Trending tokens: from recommend-tokens API, enriched with balances
         const trendingTokens = Array.isArray(trendingTokensData)
-            ? trendingTokensData.map((token) => ({
-                  ...token,
-                  balance: userBalanceMap.get(`${token.chainId}:${token.address.toLowerCase()}`),
-                  usdValue: userUsdValueMap.get(`${token.chainId}:${token.address.toLowerCase()}`),
-              }))
+            ? trendingTokensData
+                  .filter((token) => !token.isStockToken)
+                  .map((token) => ({
+                      ...token,
+                      balance: userBalanceMap.get(`${token.chainId}:${token.address.toLowerCase()}`),
+                      usdValue: userUsdValueMap.get(`${token.chainId}:${token.address.toLowerCase()}`),
+                  }))
             : [];
 
         return {
@@ -245,7 +248,7 @@ export function useSearchTokens(keyword: string, chain?: string) {
             if (!keyword || keyword.length < 2) return [];
 
             const endpoint = getSwapEndpoint();
-            return endpoint.searchToken({ keyword, chain });
+            return endpoint.searchToken({ keyword, chain, isFilterStock: true });
         },
         enabled: keyword.length >= 2,
         staleTime: 60 * 1000, // 1 minute

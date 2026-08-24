@@ -8,6 +8,7 @@ import { ActionButton } from '#/components/ActionButton.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
+import type { SwapExecutionErrorCode } from '#/hooks/swap/useSwapExecuteCore.js';
 import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useIsSwapBlocked } from '#/hooks/useGeoblock.js';
@@ -19,6 +20,8 @@ export interface SwapActionButtonProps {
     disabled?: boolean;
     fromBalance?: string;
     isBalanceLoading?: boolean;
+    executionErrorCode?: SwapExecutionErrorCode | null;
+    onExecutionErrorReset?: () => void;
 }
 
 export const SwapActionButton = memo(function SwapActionButton({
@@ -27,11 +30,13 @@ export const SwapActionButton = memo(function SwapActionButton({
     disabled = false,
     fromBalance,
     isBalanceLoading = false,
+    executionErrorCode,
+    onExecutionErrorReset,
 }: SwapActionButtonProps) {
-    const { fromToken, toToken, resolvedFromChain } = useResolvedSwapTokens();
+    const { fromToken, toToken, resolvedFromChain, areTokenKindsResolved } = useResolvedSwapTokens();
     const fromAmount = useAtomValue(fromAmountAtom);
     const isCrossChain = useAtomValue(isCrossChainAtom);
-    const { quote, isPending } = useSwapQuote();
+    const { quote, isPending, error: quoteError, refetch: refetchQuote } = useSwapQuote();
     const { gasReserve } = useNativeTokenGasReserve(fromToken, resolvedFromChain);
     const { isBlocked: isSwapBlocked } = useIsSwapBlocked();
 
@@ -60,12 +65,24 @@ export const SwapActionButton = memo(function SwapActionButton({
         return isLessThan(remaining, gasReserve);
     }, [fromToken, fromAmount, fromBalance, gasReserve]);
 
-    const buttonState = useMemo<{ label: ReactNode; disabled: boolean; isLoading?: boolean }>(() => {
+    const buttonState = useMemo<{
+        label: ReactNode;
+        disabled: boolean;
+        isLoading?: boolean;
+        onClick?: () => void;
+    }>(() => {
         const actionLabel = isCrossChain ? <Trans>Bridge</Trans> : <Trans>Swap</Trans>;
 
         if (isSwapBlocked) {
             return {
                 label: <Trans>Restricted Region</Trans>,
+                disabled: true,
+            };
+        }
+
+        if (!areTokenKindsResolved) {
+            return {
+                label: actionLabel,
                 disabled: true,
             };
         }
@@ -119,6 +136,41 @@ export const SwapActionButton = memo(function SwapActionButton({
             };
         }
 
+        if (executionErrorCode === 'QUOTE_EXPIRED') {
+            return {
+                label: <Trans>Quote Expired — Refresh</Trans>,
+                disabled: false,
+                onClick: () => {
+                    onExecutionErrorReset?.();
+                    onClick();
+                },
+            };
+        }
+
+        if (quoteError) {
+            const normalizedError = quoteError.toLowerCase();
+            if (normalizedError.includes('expired')) {
+                return {
+                    label: <Trans>Quote Expired — Refresh</Trans>,
+                    disabled: false,
+                    onClick: refetchQuote,
+                };
+            }
+            if (normalizedError.includes('market') && normalizedError.includes('closed')) {
+                return { label: <Trans>Market Closed</Trans>, disabled: true };
+            }
+            if (normalizedError.includes('suspend')) {
+                return { label: <Trans>Trading Suspended</Trans>, disabled: true };
+            }
+            if (normalizedError.includes('tokenized stocks')) {
+                return { label: <Trans>Not supported for Tokenized Stocks</Trans>, disabled: true };
+            }
+            if (normalizedError.includes('liquidity') || normalizedError.includes('route')) {
+                return { label: <Trans>No liquidity route found</Trans>, disabled: true };
+            }
+            return { label: quoteError, disabled: true };
+        }
+
         if (!quote) {
             return {
                 label: <Trans>No Route Found</Trans>,
@@ -132,6 +184,7 @@ export const SwapActionButton = memo(function SwapActionButton({
         };
     }, [
         isSwapBlocked,
+        areTokenKindsResolved,
         isPrivyReady,
         hasWallet,
         fromToken,
@@ -140,8 +193,13 @@ export const SwapActionButton = memo(function SwapActionButton({
         isLoading,
         isInsufficientBalance,
         isInsufficientGas,
+        quoteError,
         quote,
         isCrossChain,
+        refetchQuote,
+        executionErrorCode,
+        onExecutionErrorReset,
+        onClick,
     ]);
 
     const isDisabled = disabled || buttonState.disabled || loading;
@@ -169,7 +227,7 @@ export const SwapActionButton = memo(function SwapActionButton({
         <ActionButton
             type="button"
             className="box-border h-14 w-full shrink-0 grow-0 rounded-[48px] text-base font-bold leading-[32px] transition-opacity"
-            onClick={onClick}
+            onClick={buttonState.onClick ?? onClick}
             disabled={isDisabled}
         >
             {buttonState.label}

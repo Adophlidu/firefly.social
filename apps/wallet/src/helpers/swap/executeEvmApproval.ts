@@ -2,7 +2,8 @@ import { estimateSwapGas, waitForEthereumTransaction } from '@dimensiondev/web3/
 import type { ChainId } from '@dimensiondev/web3/chains';
 import { rightShift } from '@dimensiondev/web3/numbers';
 import { isNativeTokenAddress } from '@dimensiondev/web3/utils';
-import { type Address, erc20Abi, type Hex, toHex } from 'viem';
+import BigNumber from 'bignumber.js';
+import { type Address, encodeFunctionData, erc20Abi, type Hex, toHex } from 'viem';
 import { readContract, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
@@ -30,6 +31,30 @@ interface ExecuteEvmApprovalParams {
     toTokenAddress?: string;
     slippage?: string;
     recipientAddress?: string;
+    isStockSwap?: boolean;
+}
+
+// OKX Token Approval contracts are independent from the intent verifying contract.
+// Fail closed because an exact allowance to an arbitrary spender can still be stolen.
+const TRUSTED_STOCK_APPROVAL_SPENDERS: Readonly<Record<number, ReadonlySet<string>>> = {
+    1: new Set(['0x40aa958dd87fc8305b97f2ba922cddca374bcd7f']),
+    56: new Set(['0x2c34a2fb1d0b4f55de51e1d0bdefaddce6b7cdd6']),
+    4663: new Set(['0x42170295f1173c9e5874ea9d00c6d137e1a4f53d']),
+    42161: new Set(['0x70cbb871e8f30fc8ce23609e9e0ea87b6b222f58']),
+};
+
+function assertTrustedStockApprovalSpender(chainId: number, spenderAddress: string) {
+    if (!TRUSTED_STOCK_APPROVAL_SPENDERS[chainId]?.has(spenderAddress.toLowerCase())) {
+        throw new Error('Untrusted stock approval spender');
+    }
+}
+
+export function encodeExactStockApproval(spenderAddress: Address, amount: bigint): Hex {
+    return encodeFunctionData({
+        abi: erc20Abi,
+        functionName: 'approve',
+        args: [spenderAddress, amount],
+    });
 }
 
 export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Promise<void> {
@@ -45,27 +70,36 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
         toTokenAddress,
         slippage,
         recipientAddress,
+        isStockSwap = false,
     } = params;
-    const amountInSmallest = rightShift(fromAmount, fromToken.decimals).toFixed(0);
+    const amountInSmallest = rightShift(fromAmount, fromToken.decimals).toFixed(0, BigNumber.ROUND_DOWN);
 
-    // All EVM approvals now go through the cross-chain approve endpoint (the aggregator
-    // approve endpoint doesn't cover every EVM chain, e.g. Robinhood). Spender comes from the
-    // Relay quote response. `routerAddress` / `isCrossChain` are intentionally unused.
-    const approveTxData = await endpoint.getCrossChainApproveTransaction({
-        fromTokenAddress: fromToken.address,
-        toTokenAddress: toTokenAddress!,
-        amount: fromAmount,
-        fromChainId: chainId,
-        toChainId: toChainId!,
-        fromDecimals: fromToken.decimals,
-        slippage,
-        userWalletAddress: walletAddress,
-        recipientWalletAddress: recipientAddress,
-    });
+    if (isNativeTokenAddress(fromToken.address)) return;
+
+    const approveTxData = isStockSwap
+        ? await endpoint.getStockApproveTransaction({
+              chainId,
+              tokenContractAddress: fromToken.address,
+              approveAmount: amountInSmallest,
+          })
+        : await endpoint.getCrossChainApproveTransaction({
+              fromTokenAddress: fromToken.address,
+              toTokenAddress: toTokenAddress!,
+              amount: fromAmount,
+              fromChainId: chainId,
+              toChainId: toChainId!,
+              fromDecimals: fromToken.decimals,
+              slippage,
+              userWalletAddress: walletAddress,
+              recipientWalletAddress: recipientAddress,
+          });
+    if (isStockSwap && (!approveTxData?.dexContractAddress || !approveTxData.data)) {
+        throw new Error('Failed to create token approval');
+    }
     const spenderAddress: string = approveTxData?.dexContractAddress ?? '';
+    if (isStockSwap) assertTrustedStockApprovalSpender(chainId, spenderAddress);
 
-    const needsApproval =
-        !isNativeTokenAddress(fromToken.address) && fromToken.address && walletAddress && spenderAddress;
+    const needsApproval = fromToken.address && walletAddress && spenderAddress;
     if (!needsApproval) return;
 
     // Check allowance on-chain
@@ -90,7 +124,12 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
     if (!approveTxData) return;
 
     const approveTo = fromToken.address as Address;
-    const approveData = approveTxData.data as Hex;
+    // The stock service identifies the spender, but the wallet constructs the
+    // exact ERC-20 call locally so backend calldata cannot alter the spender or amount.
+    const approveData = isStockSwap
+        ? encodeExactStockApproval(spenderAddress as Address, amountBigInt)
+        : (approveTxData.data as Hex);
+    const approveGasPrice = isStockSwap ? undefined : approveTxData.gasPrice;
     const approveValue = BigInt(0);
     const approveGasLimit = approveTxData.gasLimit
         ? BigInt(approveTxData.gasLimit)
@@ -124,7 +163,7 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
             data: approveData,
             value: approveValue,
             gas: approveGasLimit,
-            ...(approveTxData.gasPrice ? { gasPrice: BigInt(approveTxData.gasPrice) } : {}),
+            ...(approveGasPrice ? { gasPrice: BigInt(approveGasPrice) } : {}),
         });
     } else if (requestHostEvmRpc) {
         approveHash = (await requestHostEvmRpc({
@@ -138,7 +177,7 @@ export async function executeEvmApproval(params: ExecuteEvmApprovalParams): Prom
                     value: toHex(approveValue),
                     gas: toHex(approveGasLimit),
                     chainId: toHex(chainId),
-                    ...(approveTxData.gasPrice ? { gasPrice: toHex(BigInt(approveTxData.gasPrice)) } : {}),
+                    ...(approveGasPrice ? { gasPrice: toHex(BigInt(approveGasPrice)) } : {}),
                 },
             ],
         })) as Hex;

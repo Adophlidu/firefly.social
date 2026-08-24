@@ -85,6 +85,36 @@ const ERROR_HANDLERS: ErrorHandler[] = [
         renderMessage: () => <Trans>Transaction was rejected.</Trans>,
     },
     {
+        id: 'stock-network-not-supported',
+        test: (_error, details) => /not supported for tokenized stocks/i.test(details),
+        renderMessage: () => <Trans>Not supported for Tokenized Stocks</Trans>,
+    },
+    {
+        id: 'stock-no-liquidity',
+        test: (_error, details) => /no liquidity|no route/i.test(details),
+        renderMessage: () => <Trans>No liquidity route found</Trans>,
+    },
+    {
+        id: 'stock-quote-expired',
+        test: (_error, details) => /quote.{0,12}expired|expired.{0,12}quote/i.test(details),
+        renderMessage: () => <Trans>Quote Expired — Refresh</Trans>,
+    },
+    {
+        id: 'stock-market-closed',
+        test: (_error, details) => /market.{0,12}closed/i.test(details),
+        renderMessage: () => <Trans>Market Closed</Trans>,
+    },
+    {
+        id: 'stock-trading-suspended',
+        test: (_error, details) => /trading.{0,12}suspend|suspend.{0,12}trading/i.test(details),
+        renderMessage: () => <Trans>Trading Suspended</Trans>,
+    },
+    {
+        id: 'stock-minimum-amount',
+        test: (_error, details) => /enter at least .+tokenized stocks/i.test(details),
+        renderMessage: (_error, details) => details,
+    },
+    {
         id: 'network',
         test: (_error, details) =>
             /network|timeout|timed out|failed to fetch|websocket failed to connect|websocket closed/i.test(details),

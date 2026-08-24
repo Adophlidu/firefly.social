@@ -74,6 +74,9 @@ msgstr "Error al cargar"
 msgid "Failed to disable authentication"
 msgstr "Error al deshabilitar la autenticación"
 
+msgid "Crypto"
+msgstr "Cripto"
+
 msgid "Failed to remove favorite."
 msgstr "No se pudo quitar de favoritos."
 
@@ -207,6 +210,9 @@ msgstr "¿Confirmar el restablecimiento del PIN? Por su seguridad, esta acción 
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "Los PIN ingresados no coinciden. Verifique e inténtelo nuevamente."
 
+msgid "Your order has been submitted."
+msgstr "Su orden ha sido enviada."
+
 msgid "Trading history"
 msgstr "Historial de operaciones"
 
@@ -230,6 +236,9 @@ msgstr "Su clave privada"
 
 msgid "Retry"
 msgstr "Reintentar"
+
+msgid "Show less"
+msgstr "Mostrar menos"
 
 msgid "Tokens"
 msgstr "Tokens"
@@ -473,6 +482,9 @@ msgstr "La cartera o el mercado no están disponibles."
 msgid "Slippage"
 msgstr "Deslizamiento"
 
+msgid "Token categories"
+msgstr "Categorías de tokens"
+
 msgid "Available"
 msgstr "Disponible"
 
@@ -539,8 +551,14 @@ msgstr "Historial de perpetuos"
 msgid "Pay Wallet"
 msgstr "Billetera de pago"
 
+msgid "Unable to load tokenized stocks"
+msgstr ""
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Controla el apalancamiento utilizado para las posiciones de {coin}. El apalancamiento máximo es {max}x."
+
+msgid "No liquidity route found"
+msgstr "No se encontró ninguna ruta con liquidez"
 
 msgid "Margin can only be added to isolated positions."
 msgstr "Solo se puede añadir margen a posiciones aisladas."
@@ -701,6 +719,9 @@ msgstr "Actual"
 msgid "Added"
 msgstr "Agregado"
 
+msgid "Submitting your order..."
+msgstr "Enviando su orden..."
+
 msgid "Reload"
 msgstr "Recargar"
 
@@ -805,6 +826,9 @@ msgstr "Has llegado al fondo."
 msgid "View"
 msgstr "Ver"
 
+msgid "Same-stock tokens"
+msgstr "Tokens de la misma acción"
+
 msgid "Trading History"
 msgstr "Historial de operaciones"
 
@@ -894,6 +918,9 @@ msgstr "Comisión de red"
 msgid "Isolated"
 msgstr "Aislado"
 
+msgid "Quote Expired — Refresh"
+msgstr "Cotización caducada — Actualizar"
+
 msgid "Please re-enter the PIN you just set to confirm."
 msgstr "Vuelva a ingresar el PIN que acaba de establecer para confirmar."
 
@@ -905,6 +932,9 @@ msgstr "12 a. m. ET"
 
 msgid "EVM"
 msgstr "EVM"
+
+msgid "{sameStockSymbol} tokens"
+msgstr "Tokens de {sameStockSymbol}"
 
 msgid "Confirming your transaction..."
 msgstr "Confirmando su transacción..."
@@ -970,11 +1000,17 @@ msgstr "Ajustar apalancamiento"
 msgid "Expiration"
 msgstr "Vencimiento"
 
+msgid "Show all"
+msgstr "Mostrar todo"
+
 msgid "Stop Loss"
 msgstr "Stop Loss"
 
 msgid "Add"
 msgstr "Agregar"
+
+msgid "Choose a network"
+msgstr "Elegir una red"
 
 msgid "Confirm new PIN"
 msgstr "Confirmar nuevo PIN"
@@ -1001,6 +1037,9 @@ msgstr "{betText} • Ganó <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "Con <0>{0}</0>"
 
+msgid "Some token data could not be loaded."
+msgstr ""
+
 msgid "Max position size decreases the higher your leverage."
 msgstr "El tamaño máximo de posición disminuye cuanto mayor es tu apalancamiento."
 
@@ -1021,6 +1060,9 @@ msgstr "Todos"
 
 msgid "Search symbol or contract"
 msgstr "Buscar símbolo o contrato"
+
+msgid "Not supported for Tokenized Stocks"
+msgstr "No compatible con acciones tokenizadas"
 
 msgid "Custom Allowance"
 msgstr "Límite personalizado"
@@ -1090,6 +1132,9 @@ msgstr "Precio prom."
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "Posición máxima con el apalancamiento actual: {maxPosition} USDC."
+
+msgid "Platform Fee"
+msgstr ""
 
 msgid "Total traded"
 msgstr "Total operado"
@@ -1301,14 +1346,23 @@ msgstr "Para proteger sus activos, ingrese el código de verificación enviado a
 msgid "Close losses"
 msgstr "Cerrar posiciones con pérdida"
 
+msgid "Tokenized stock"
+msgstr "Acción tokenizada"
+
 msgid "Primary"
 msgstr "Principal"
 
 msgid "Remove"
 msgstr "Quitar"
 
+msgid "Price Impact"
+msgstr ""
+
 msgid "No history yet"
 msgstr "Aún no hay historial"
+
+msgid "Market Closed"
+msgstr "Mercado cerrado"
 
 msgid "Save"
 msgstr "Guardar"
@@ -1337,11 +1391,18 @@ msgstr "Depositar con dirección cripto"
 msgid "Contract address"
 msgstr "Dirección del contrato"
 
+#. placeholder {0}: token.symbol
+msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
+msgstr ""
+
 msgid "Trade Value"
 msgstr "Valor de la operación"
 
 msgid "Cancel order"
 msgstr "Cancelar orden"
+
+msgid "Deposit via QR code"
+msgstr ""
 
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
@@ -1394,6 +1455,9 @@ msgstr "Predicciones"
 
 msgid "Your transaction failed."
 msgstr "Su transacción falló."
+
+msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
+msgstr ""
 
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
@@ -1629,3 +1693,6 @@ msgstr "Saldo: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "Esta dirección de billetera no es válida"
+
+msgid "Trading Suspended"
+msgstr "Negociación suspendida"

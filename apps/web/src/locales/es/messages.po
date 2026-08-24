@@ -770,6 +770,9 @@ msgstr "Buscar en el perfil"
 msgid "Casts"
 msgstr "Publicaciones"
 
+msgid "Search results could not be loaded."
+msgstr ""
+
 msgid "Club details"
 msgstr "Detalles del club"
 
@@ -2968,6 +2971,9 @@ msgstr "Publicación Fallida"
 msgid "Internal Server Error. Please try again later."
 msgstr "Error interno del servidor. Por favor, inténtelo de nuevo más tarde."
 
+msgid "Some search results could not be loaded."
+msgstr ""
+
 msgid "No cybercrime involved."
 msgstr "No hay ciberdelitos involucrados."
 
@@ -3310,6 +3316,9 @@ msgstr "Firmar para confirmar"
 
 msgid "Due to <0>X's API limitations</0>, you can only reply to posts that mention you."
 msgstr "Debido a <0>las limitaciones de la API de X</0>, solo puedes responder a publicaciones que te mencionen."
+
+msgid "Tokenized Stock"
+msgstr "Acción tokenizada"
 
 msgid "Failed to load groups"
 msgstr "No se pudieron cargar los grupos"

@@ -74,6 +74,9 @@ msgstr "Load failed"
 msgid "Failed to disable authentication"
 msgstr "Failed to disable authentication"
 
+msgid "Crypto"
+msgstr "Crypto"
+
 msgid "Failed to remove favorite."
 msgstr "Failed to remove favorite."
 
@@ -207,6 +210,9 @@ msgstr "Confirm to reset PIN code? For your security, this action requires sendi
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "The PINs you entered do not match. Please check and try again."
 
+msgid "Your order has been submitted."
+msgstr "Your order has been submitted."
+
 msgid "Trading history"
 msgstr "Trading history"
 
@@ -230,6 +236,9 @@ msgstr "Your Private Key"
 
 msgid "Retry"
 msgstr "Retry"
+
+msgid "Show less"
+msgstr "Show less"
 
 msgid "Tokens"
 msgstr "Tokens"
@@ -473,6 +482,9 @@ msgstr "Wallet or market is unavailable."
 msgid "Slippage"
 msgstr "Slippage"
 
+msgid "Token categories"
+msgstr "Token categories"
+
 msgid "Available"
 msgstr "Available"
 
@@ -539,8 +551,14 @@ msgstr "Perpetuals history"
 msgid "Pay Wallet"
 msgstr "Pay Wallet"
 
+msgid "Unable to load tokenized stocks"
+msgstr "Unable to load tokenized stocks"
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
+
+msgid "No liquidity route found"
+msgstr "No liquidity route found"
 
 msgid "Margin can only be added to isolated positions."
 msgstr "Margin can only be added to isolated positions."
@@ -701,6 +719,9 @@ msgstr "Current"
 msgid "Added"
 msgstr "Added"
 
+msgid "Submitting your order..."
+msgstr "Submitting your order..."
+
 msgid "Reload"
 msgstr "Reload"
 
@@ -805,6 +826,9 @@ msgstr "You've hit rock bottom."
 msgid "View"
 msgstr "View"
 
+msgid "Same-stock tokens"
+msgstr "Same-stock tokens"
+
 msgid "Trading History"
 msgstr "Trading History"
 
@@ -894,6 +918,9 @@ msgstr "Network Fee"
 msgid "Isolated"
 msgstr "Isolated"
 
+msgid "Quote Expired — Refresh"
+msgstr "Quote Expired — Refresh"
+
 msgid "Please re-enter the PIN you just set to confirm."
 msgstr "Please re-enter the PIN you just set to confirm."
 
@@ -905,6 +932,9 @@ msgstr "12am ET"
 
 msgid "EVM"
 msgstr "EVM"
+
+msgid "{sameStockSymbol} tokens"
+msgstr "{sameStockSymbol} tokens"
 
 msgid "Confirming your transaction..."
 msgstr "Confirming your transaction..."
@@ -970,11 +1000,17 @@ msgstr "Adjust Leverage"
 msgid "Expiration"
 msgstr "Expiration"
 
+msgid "Show all"
+msgstr "Show all"
+
 msgid "Stop Loss"
 msgstr "Stop Loss"
 
 msgid "Add"
 msgstr "Add"
+
+msgid "Choose a network"
+msgstr "Choose a network"
 
 msgid "Confirm new PIN"
 msgstr "Confirm new PIN"
@@ -1001,6 +1037,9 @@ msgstr "{betText} • Won <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "With <0>{0}</0>"
 
+msgid "Some token data could not be loaded."
+msgstr "Some token data could not be loaded."
+
 msgid "Max position size decreases the higher your leverage."
 msgstr "Max position size decreases the higher your leverage."
 
@@ -1021,6 +1060,9 @@ msgstr "All"
 
 msgid "Search symbol or contract"
 msgstr "Search symbol or contract"
+
+msgid "Not supported for Tokenized Stocks"
+msgstr "Not supported for Tokenized Stocks"
 
 msgid "Custom Allowance"
 msgstr "Custom Allowance"
@@ -1090,6 +1132,9 @@ msgstr "Avg Price"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "Maximum position at current leverage: {maxPosition} USDC."
+
+msgid "Platform Fee"
+msgstr "Platform Fee"
 
 msgid "Total traded"
 msgstr "Total traded"
@@ -1301,14 +1346,23 @@ msgstr "To secure your assets, please enter the verification code sent to your r
 msgid "Close losses"
 msgstr "Close losses"
 
+msgid "Tokenized stock"
+msgstr "Tokenized stock"
+
 msgid "Primary"
 msgstr "Primary"
 
 msgid "Remove"
 msgstr "Remove"
 
+msgid "Price Impact"
+msgstr "Price Impact"
+
 msgid "No history yet"
 msgstr "No history yet"
+
+msgid "Market Closed"
+msgstr "Market Closed"
 
 msgid "Save"
 msgstr "Save"
@@ -1337,11 +1391,18 @@ msgstr "Deposit via Crypto Address"
 msgid "Contract address"
 msgstr "Contract address"
 
+#. placeholder {0}: token.symbol
+msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
+msgstr "Balance {formattedBalance} {0}; value {formattedUsdValue}"
+
 msgid "Trade Value"
 msgstr "Trade Value"
 
 msgid "Cancel order"
 msgstr "Cancel order"
+
+msgid "Deposit via QR code"
+msgstr "Deposit via QR code"
 
 msgid "into your perps account"
 msgstr "into your perps account"
@@ -1394,6 +1455,9 @@ msgstr "Predictions"
 
 msgid "Your transaction failed."
 msgstr "Your transaction failed."
+
+msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
+msgstr "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
 
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
@@ -1629,3 +1693,6 @@ msgstr "Balance: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "This wallet address is invalid"
+
+msgid "Trading Suspended"
+msgstr "Trading Suspended"

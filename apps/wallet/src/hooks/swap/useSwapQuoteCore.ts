@@ -1,8 +1,10 @@
 import { useDebouncedValue } from '@dimensiondev/hooks/useDebouncedValue';
 import { isSolanaChain } from '@dimensiondev/web3/chains';
+import { t } from '@lingui/core/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import { isSameSwapChain, isStockPairNetworkMismatch, isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
 import type { SwapToken } from '#/providers/swap/types.js';
 import { getSlippagePercent, type SlippageValue } from '#/store/swap/swapSettings.js';
 import { getSwapEndpoint } from '#/store/swapEndpoint.js';
@@ -10,6 +12,7 @@ import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 interface UseSwapExecuteCoreParams {
     enabled?: boolean;
     refetchInterval?: number;
+    areTokenKindsResolved?: boolean;
     fromToken: SwapToken | null;
     toToken: SwapToken | null;
     fromChainId: number | null;
@@ -20,9 +23,40 @@ interface UseSwapExecuteCoreParams {
     recipientAddress: string | null;
 }
 
+interface StockSwapQuoteQueryKeyParams {
+    fromToken: SwapToken | null;
+    toToken: SwapToken | null;
+    amount: string;
+    slippagePercent: number;
+    walletAddress: string | null;
+    recipientAddress: string | null;
+}
+
+export function getStockSwapQuoteQueryKey({
+    fromToken,
+    toToken,
+    amount,
+    slippagePercent,
+    walletAddress,
+    recipientAddress,
+}: StockSwapQuoteQueryKeyParams) {
+    return [
+        'stock-swap-quote',
+        fromToken?.chainId,
+        fromToken?.address,
+        toToken?.chainId,
+        toToken?.address,
+        amount,
+        slippagePercent,
+        walletAddress,
+        recipientAddress,
+    ] as const;
+}
+
 export function useSwapQuoteCore({
     enabled = true,
     refetchInterval = 10_000,
+    areTokenKindsResolved = true,
     fromToken,
     toToken,
     fromChainId,
@@ -36,20 +70,62 @@ export function useSwapQuoteCore({
     const debouncedAmount = useDebouncedValue(fromAmount, 300);
 
     const slippagePercent = getSlippagePercent(slippage);
-    const isCrossChain = !!fromChainId && fromChainId !== toChainId;
+    const isCrossChain = !!fromChainId && !isSameSwapChain(fromChainId, toChainId);
+    const shouldUseStockEndpoint = isStockSwap(fromToken, toToken);
+    const hasStockNetworkMismatch = isStockPairNetworkMismatch(fromToken, toToken);
+    const hasUnsupportedSolanaStock = shouldUseStockEndpoint && isSolanaChain(fromChainId);
+    const canResolveQuote = areTokenKindsResolved && !hasUnsupportedSolanaStock;
     // OKX DEX aggregator does not cover every EVM chain (e.g. Robinhood), so all EVM swaps route
     // through the cross-chain endpoint (same-chain when origin === destination). Solana same-chain
     // keeps the aggregator/Jupiter path. `isCrossChain` is unchanged for UI labels / analytics.
-    const useCrossChainEndpoint = isCrossChain || !isSolanaChain(fromChainId);
+    const useCrossChainEndpoint = !shouldUseStockEndpoint && (isCrossChain || !isSolanaChain(fromChainId));
 
     const shouldFetch =
         enabled &&
+        canResolveQuote &&
         !!fromToken &&
         !!toToken &&
         !!debouncedAmount &&
         Number.parseFloat(debouncedAmount) > 0 &&
         !!walletAddress &&
-        fromChainId !== null;
+        fromChainId !== null &&
+        !hasStockNetworkMismatch;
+
+    const {
+        data: stockQuote,
+        isLoading: isLoadingStock,
+        isFetching: isFetchingStock,
+        error: stockError,
+        refetch: refetchStock,
+    } = useQuery({
+        queryKey: getStockSwapQuoteQueryKey({
+            fromToken,
+            toToken,
+            amount: debouncedAmount,
+            slippagePercent,
+            walletAddress,
+            recipientAddress,
+        }),
+        queryFn: async () => {
+            if (!fromToken || !toToken || !debouncedAmount || !walletAddress || !fromChainId) return null;
+
+            const endpoint = getSwapEndpoint();
+            return endpoint.getStockQuote({
+                fromTokenAddress: fromToken.address,
+                toTokenAddress: toToken.address,
+                amount: debouncedAmount,
+                chainId: fromChainId,
+                fromDecimals: fromToken.decimals,
+                userWalletAddress: walletAddress,
+                swapReceiverAddress: recipientAddress ?? undefined,
+                slippagePercent: slippagePercent.toString(),
+            });
+        },
+        enabled: shouldFetch && shouldUseStockEndpoint,
+        staleTime: 10_000,
+        refetchInterval: shouldFetch && shouldUseStockEndpoint ? refetchInterval : false,
+        retry: 1,
+    });
 
     // Fetch same-chain swap quote
     const {
@@ -82,9 +158,9 @@ export function useSwapQuoteCore({
                 userWalletAddress: walletAddress,
             });
         },
-        enabled: shouldFetch && !useCrossChainEndpoint,
+        enabled: shouldFetch && !shouldUseStockEndpoint && !useCrossChainEndpoint,
         staleTime: 10_000, // 10 seconds
-        refetchInterval: shouldFetch && !useCrossChainEndpoint ? refetchInterval : false,
+        refetchInterval: shouldFetch && !shouldUseStockEndpoint && !useCrossChainEndpoint ? refetchInterval : false,
         retry: 1,
     });
 
@@ -123,16 +199,39 @@ export function useSwapQuoteCore({
                 recipientWalletAddress: recipientAddress ?? undefined,
             });
         },
-        enabled: shouldFetch && useCrossChainEndpoint,
+        enabled: shouldFetch && !shouldUseStockEndpoint && useCrossChainEndpoint,
         staleTime: 10_000, // 10 seconds
-        refetchInterval: shouldFetch && useCrossChainEndpoint ? refetchInterval : false,
+        refetchInterval: shouldFetch && !shouldUseStockEndpoint && useCrossChainEndpoint ? refetchInterval : false,
         retry: 1,
     });
 
-    const quote = useCrossChainEndpoint ? bridgeQuote : swapQuote;
-    const isLoading = useCrossChainEndpoint ? isLoadingBridge : isLoadingSwap;
-    const isFetching = useCrossChainEndpoint ? isFetchingBridge : isFetchingSwap;
-    const error = useCrossChainEndpoint ? bridgeError : swapError;
+    const quote = canResolveQuote
+        ? shouldUseStockEndpoint
+            ? stockQuote
+            : useCrossChainEndpoint
+              ? bridgeQuote
+              : swapQuote
+        : null;
+    const isLoading =
+        canResolveQuote &&
+        (shouldUseStockEndpoint ? isLoadingStock : useCrossChainEndpoint ? isLoadingBridge : isLoadingSwap);
+    const isFetching =
+        canResolveQuote &&
+        (shouldUseStockEndpoint ? isFetchingStock : useCrossChainEndpoint ? isFetchingBridge : isFetchingSwap);
+    const error = canResolveQuote
+        ? shouldUseStockEndpoint
+            ? stockError
+            : useCrossChainEndpoint
+              ? bridgeError
+              : swapError
+        : null;
+    const stockNoRoute =
+        shouldFetch &&
+        shouldUseStockEndpoint &&
+        stockQuote === null &&
+        !isLoadingStock &&
+        !isFetchingStock &&
+        !stockError;
 
     // Track when quote is pending (debouncing or loading)
     // Handles the case where queries are disabled during debounce period
@@ -159,12 +258,20 @@ export function useSwapQuoteCore({
         isLoading,
         isFetching,
         isPending,
-        error: error?.message ?? null,
+        error:
+            hasStockNetworkMismatch || hasUnsupportedSolanaStock
+                ? t`Not supported for Tokenized Stocks`
+                : stockNoRoute
+                  ? t`No liquidity route found`
+                  : (error?.message ?? null),
         refetch: () => {
-            if (useCrossChainEndpoint) {
-                refetchBridge();
+            if (!canResolveQuote) return;
+            if (shouldUseStockEndpoint) {
+                void refetchStock();
+            } else if (useCrossChainEndpoint) {
+                void refetchBridge();
             } else {
-                refetchSwap();
+                void refetchSwap();
             }
         },
         rate,

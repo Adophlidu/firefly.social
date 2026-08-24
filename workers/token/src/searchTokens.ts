@@ -34,6 +34,7 @@ async function searchByKeyword(keyword: string, fuzzy: boolean, context: Context
     const tokens = infos.map((info) => {
         return {
             platform_type: info.platform_type,
+            is_stock: info.is_stock,
             symbol: info.symbol,
             api_symbol: info.symbol,
             id: info.id || info.contract_address,

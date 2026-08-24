@@ -10,23 +10,29 @@ import { settings } from '#/settings/index.js';
 interface Options {
     polling?: boolean;
     waitForToken?: boolean;
+    isIntent?: boolean;
 }
 
 export async function getSwapActivityByHash(hash: string, chainId: number, options?: Options) {
-    const { polling = false, waitForToken = true } = options ?? {};
+    const { polling = false, waitForToken = true, isIntent = false } = options ?? {};
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/swap/detail');
-    const response = await fireflySessionHolder.fetch<SwapActivityDetail>(url, {
-        method: 'POST',
-        body: JSON.stringify({
-            list: [
-                {
-                    hash,
-                    chain_id: chainId,
-                },
-            ],
-            is_realtime: false,
-        }),
-    });
+
+    const fetchDetail = (isRealtime: boolean) =>
+        fireflySessionHolder.fetch<SwapActivityDetail>(url, {
+            method: 'POST',
+            body: JSON.stringify({
+                list: [
+                    {
+                        hash,
+                        chain_id: chainId,
+                    },
+                ],
+                is_realtime: isRealtime,
+                is_intent: isIntent || undefined,
+            }),
+        });
+
+    const response = await fetchDetail(isIntent);
 
     const data = resolveFireflyResponseData(response);
 
@@ -38,13 +44,7 @@ export async function getSwapActivityByHash(hash: string, chainId: number, optio
     // fallback to realtime data if not found.
     // with `is_realtime=true`, there is always one result.
     const fetchRealtime = async () => {
-        const realResult = await fireflySessionHolder.fetch<SwapActivityDetail>(url, {
-            method: 'POST',
-            body: JSON.stringify({
-                list: [{ hash, chain_id: chainId }],
-                is_realtime: true,
-            }),
-        });
+        const realResult = await fetchDetail(true);
         const realData = resolveFireflyResponseData(realResult);
         return first(realData);
     };

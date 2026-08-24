@@ -13,12 +13,13 @@ import {
     ConnectionController as CoreConnectionController,
     ProviderController as CoreProviderController,
 } from '@reown/appkit-controllers';
+import { useQueryClient } from '@tanstack/react-query';
 import bs58 from 'bs58';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useCallback, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { type Address, type Hex, toHex } from 'viem';
 import { type Connection, useConnections } from 'wagmi';
-import { sendTransaction } from 'wagmi/actions';
+import { getWalletClient, sendTransaction } from 'wagmi/actions';
 
 import { config } from '#/configs/wagmiClient.js';
 import { privySolanaProvider } from '#/connectors/PrivySolanaWalletAdapter.js';
@@ -27,6 +28,7 @@ import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { signAndBroadcastSolanaTransaction } from '#/helpers/signAndBroadcastSolanaTransaction.js';
 import type { BuildSwapAnalyticsParamsInput } from '#/helpers/swap/buildSwapAnalyticsParams.js';
+import { createStockSwapExecution } from '#/helpers/swap/createStockSwapExecution.js';
 import { executeEvmApproval } from '#/helpers/swap/executeEvmApproval.js';
 import { fetchSwapQuote } from '#/helpers/swap/fetchSwapQuote.js';
 import type { HandleSwapSuccessParams } from '#/helpers/swap/handleSwapSuccess.js';
@@ -34,11 +36,14 @@ import {
     resolveSwapEvmSigningWallet,
     resolveSwapSolanaSigningWallet,
 } from '#/helpers/swap/resolveSwapSigningWallet.js';
+import { signStockIntent } from '#/helpers/swap/signStockIntent.js';
+import { isSameSwapChain, isStockPairNetworkMismatch, isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
 import { toastLoading } from '#/helpers/toastLoading.js';
+import { getStockSwapQuoteQueryKey } from '#/hooks/swap/useSwapQuoteCore.js';
 import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
 import { logger } from '#/lib/Logger.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
-import type { SwapToken } from '#/providers/swap/types.js';
+import type { StockIntentSignData, StockQuote, SwapToken, SwapTransaction } from '#/providers/swap/types.js';
 import type { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { getSlippagePercent, type SlippageValue } from '#/store/swap/swapSettings.js';
 import type { SwapStep } from '#/store/swap/swapState.js';
@@ -47,10 +52,43 @@ import { getSwapEndpoint } from '#/store/swapEndpoint.js';
 export type SwapSuccessParams = Omit<HandleSwapSuccessParams, 'refetchBalances' | 'analyticsParams'>;
 export type SwapAnalyticsParams = Omit<BuildSwapAnalyticsParamsInput, 'solanaWalletName' | 'evmWalletName'>;
 
+export enum SwapExecutionErrorCode {
+    QuoteExpired = 'QUOTE_EXPIRED',
+    UserRejected = 'USER_REJECTED',
+    Failed = 'EXECUTION_FAILED',
+}
+
+export interface SwapExecutionError {
+    code: SwapExecutionErrorCode;
+    details: string;
+}
+
+function classifySwapExecutionError(error: unknown): SwapExecutionErrorCode {
+    if (!(error instanceof Error)) return SwapExecutionErrorCode.Failed;
+    const normalizedMessage = error.message.toLowerCase();
+    if (
+        (normalizedMessage.includes('quote') &&
+            (normalizedMessage.includes('expired') ||
+                normalizedMessage.includes('changed') ||
+                normalizedMessage.includes('does not match the quote'))) ||
+        normalizedMessage.includes('reviewed minimum')
+    ) {
+        return SwapExecutionErrorCode.QuoteExpired;
+    }
+    if (
+        normalizedMessage.includes('rejected') ||
+        normalizedMessage.includes('denied') ||
+        normalizedMessage.includes('cancelled')
+    ) {
+        return SwapExecutionErrorCode.UserRejected;
+    }
+    return SwapExecutionErrorCode.Failed;
+}
+
 interface ExecuteEvmSwapParams {
     quoteParams: Parameters<typeof fetchSwapQuote>[0];
     evmSigningWallet: Connection | null;
-    fromToken: { address: string; decimals: number };
+    fromToken: SwapToken;
     fromAmount: string;
     chainId: number;
     walletAddress: string;
@@ -67,6 +105,43 @@ interface ExecuteEvmSwapParams {
         params?: unknown[] | object;
         walletAddress?: string;
     }) => Promise<unknown>;
+}
+
+type HostEvmRpcRequest = (args: {
+    method: string;
+    params?: unknown[] | object;
+    walletAddress?: string;
+}) => Promise<unknown>;
+
+interface SendEvmSwapTransactionParams {
+    tx: SwapTransaction;
+    connector?: Connection['connector'];
+    requestHostEvmRpc?: HostEvmRpcRequest;
+    chainId: number;
+    walletAddress: string;
+    fromTokenAddress: string;
+    freeGasTxType?: FreeGasTxType;
+}
+
+interface ExecuteStockEvmSwapParams {
+    evmSigningWallet: Connection | null;
+    fromToken: SwapToken;
+    toToken: SwapToken;
+    fromAmount: string;
+    chainId: number;
+    walletAddress: string;
+    recipientAddress?: string;
+    reviewedQuote: StockQuote;
+    autoSlippage: boolean;
+    slippagePercent: string;
+    toastId: string;
+    endpoint: SwapEndpoint;
+    setTxHash: (hash: string | null) => void;
+    setFromAmount: (amount: string) => void;
+    setSwapStep: (step: SwapStep) => void;
+    onSuccess?: (data: SwapSuccessParams) => Promise<void>;
+    freeGasTxType?: FreeGasTxType;
+    requestHostEvmRpc?: HostEvmRpcRequest;
 }
 
 interface ExecuteSolanaSwapParams {
@@ -94,6 +169,7 @@ interface ExecuteSwapParams {
     toChainId: number;
     recipientAddress: string | null;
     isPrivyReady: boolean;
+    areTokenKindsResolved?: boolean;
     accessPath: SwapAccessPath;
     throwError?: boolean;
     onStepChange: (step: SwapStep) => void;
@@ -101,6 +177,70 @@ interface ExecuteSwapParams {
     onSwapStart?: (data: SwapAnalyticsParams) => void;
     onSuccess: (data: SwapSuccessParams, eventParams: SwapAnalyticsParams) => Promise<void>;
     freeGasTxType?: FreeGasTxType;
+}
+
+async function sendEvmSwapTransaction({
+    tx,
+    connector,
+    requestHostEvmRpc,
+    chainId,
+    walletAddress,
+    fromTokenAddress,
+    freeGasTxType,
+}: SendEvmSwapTransactionParams): Promise<Hex> {
+    const value = BigInt(tx.value || '0');
+    const gas = await estimateSwapGas(config, {
+        chainId,
+        to: tx.to as Address,
+        data: tx.data as Hex,
+        value,
+        account: walletAddress as Address,
+    });
+
+    if (freeGasTxType) {
+        const freeGasResult = await tryFreeGasTransaction({
+            chainId,
+            txType: freeGasTxType,
+            from: walletAddress as Address,
+            to: tx.to as Address,
+            data: tx.data as Hex,
+            value: value.toString(),
+            tokenAddress: fromTokenAddress,
+        });
+        if (freeGasResult.type === 'free-gas') return freeGasResult.hash as Hex;
+    }
+
+    if (connector) {
+        return sendTransaction(config, {
+            chainId: chainId as ChainId,
+            connector,
+            account: walletAddress as Address,
+            to: tx.to as Address,
+            data: tx.data as Hex,
+            value,
+            gas,
+            ...(tx.gasPrice ? { gasPrice: BigInt(tx.gasPrice) } : {}),
+        });
+    }
+    if (requestHostEvmRpc) {
+        return (await requestHostEvmRpc({
+            method: 'eth_sendTransaction',
+            walletAddress,
+            params: [
+                {
+                    from: walletAddress,
+                    to: tx.to,
+                    data: tx.data,
+                    value: toHex(value),
+                    gas: toHex(gas),
+                    chainId: toHex(chainId),
+                    ...(tx.gasPrice ? { gasPrice: toHex(BigInt(tx.gasPrice)) } : {}),
+                },
+            ],
+        })) as Hex;
+    }
+
+    throw new Error('Selected EVM wallet is not available for transaction signing');
 }
 
 async function executeEvmSwap({
@@ -139,7 +279,7 @@ async function executeEvmSwap({
     // Check and execute ERC20 approval if needed
     await executeEvmApproval({
         endpoint,
-        fromToken: fromToken as any,
+        fromToken,
         fromAmount,
         chainId,
         walletAddress,
@@ -153,62 +293,15 @@ async function executeEvmSwap({
         recipientAddress: quoteParams.recipientAddress,
     });
 
-    // Send swap transaction
-    const gas = await estimateSwapGas(config, {
+    const hash = await sendEvmSwapTransaction({
+        tx: quoteResult.tx,
+        connector,
+        requestHostEvmRpc,
         chainId,
-        to: quoteResult.tx.to as Address,
-        data: quoteResult.tx.data as Hex,
-        value: BigInt(quoteResult.tx.value || '0'),
-        account: walletAddress as Address,
+        walletAddress,
+        fromTokenAddress: fromToken.address,
+        freeGasTxType,
     });
-
-    let hash: Hex | undefined;
-
-    // Try free-gas if available
-    if (freeGasTxType) {
-        const freeGasResult = await tryFreeGasTransaction({
-            chainId,
-            txType: freeGasTxType,
-            from: walletAddress as Address,
-            to: quoteResult.tx.to as Address,
-            data: quoteResult.tx.data as Hex,
-            value: BigInt(quoteResult.tx.value || '0').toString(),
-            tokenAddress: fromToken.address,
-        });
-        if (freeGasResult.type === 'free-gas') {
-            hash = freeGasResult.hash as Hex;
-        }
-    }
-
-    if (!hash && connector) {
-        hash = await sendTransaction(config, {
-            chainId: chainId as ChainId,
-            connector,
-            account: walletAddress as Address,
-            to: quoteResult.tx.to as Address,
-            data: quoteResult.tx.data as Hex,
-            value: BigInt(quoteResult.tx.value || '0'),
-            gas,
-            ...(quoteResult.tx.gasPrice ? { gasPrice: BigInt(quoteResult.tx.gasPrice) } : {}),
-        });
-    } else if (!hash && requestHostEvmRpc) {
-        hash = (await requestHostEvmRpc({
-            method: 'eth_sendTransaction',
-            walletAddress,
-            params: [
-                {
-                    from: walletAddress,
-                    to: quoteResult.tx.to,
-                    data: quoteResult.tx.data,
-                    value: toHex(BigInt(quoteResult.tx.value || '0')),
-                    gas: toHex(gas),
-                    chainId: toHex(chainId),
-                    ...(quoteResult.tx.gasPrice ? { gasPrice: toHex(BigInt(quoteResult.tx.gasPrice)) } : {}),
-                },
-            ],
-        })) as Hex;
-    }
-    if (!hash) throw new Error('Failed to submit EVM swap transaction');
 
     setTxHash(hash);
 
@@ -226,6 +319,120 @@ async function executeEvmSwap({
             chainId,
             isCrossChain,
             isSolana: false,
+            toastId,
+            endpoint,
+        });
+    }
+}
+
+async function executeStockEvmSwap({
+    evmSigningWallet,
+    fromToken,
+    toToken,
+    fromAmount,
+    chainId,
+    walletAddress,
+    recipientAddress,
+    reviewedQuote,
+    autoSlippage,
+    slippagePercent,
+    toastId,
+    endpoint,
+    setTxHash,
+    setFromAmount,
+    setSwapStep,
+    onSuccess,
+    freeGasTxType,
+    requestHostEvmRpc,
+}: ExecuteStockEvmSwapParams): Promise<void> {
+    const connector = evmSigningWallet?.connector;
+    if (!connector && !requestHostEvmRpc) {
+        throw new Error('Selected EVM wallet connector is not available for signing');
+    }
+
+    if (connector) {
+        await switchEvmConnectorChain(connector, chainId);
+    } else {
+        await requestHostEvmRpc?.({
+            method: 'wallet_switchEthereumChain',
+            walletAddress,
+            params: [{ chainId: toHex(chainId) }],
+        });
+    }
+
+    await executeEvmApproval({
+        endpoint,
+        fromToken,
+        fromAmount,
+        chainId,
+        walletAddress,
+        routerAddress: '',
+        connector,
+        requestHostEvmRpc,
+        toChainId: chainId,
+        toTokenAddress: toToken.address,
+        slippage: slippagePercent,
+        recipientAddress,
+        isStockSwap: true,
+    });
+
+    const execution = await createStockSwapExecution({
+        endpoint,
+        fromToken,
+        toToken,
+        amount: fromAmount,
+        chainId,
+        walletAddress,
+        recipientAddress,
+        reviewedQuote,
+        autoSlippage,
+        slippagePercent,
+        signIntent: async (signData: StockIntentSignData) => {
+            return signStockIntent({
+                walletAddress,
+                signData,
+                request: async (args) => {
+                    if (connector) {
+                        const walletClient = await getWalletClient(config, { connector });
+                        return walletClient.request({ method: args.method, params: args.params } as never);
+                    }
+                    if (requestHostEvmRpc) return requestHostEvmRpc(args);
+                    throw new Error('Selected EVM wallet is not available for typed-data signing');
+                },
+            });
+        },
+    });
+
+    const hash =
+        execution.kind === 'intent'
+            ? execution.orderUid
+            : await sendEvmSwapTransaction({
+                  tx: execution.tx,
+                  connector,
+                  requestHostEvmRpc,
+                  chainId,
+                  walletAddress,
+                  fromTokenAddress: fromToken.address,
+                  freeGasTxType,
+              });
+    setTxHash(hash);
+    toastLoading(execution.kind === 'intent' ? t`Submitting your order...` : t`Confirming your transaction...`, {
+        id: toastId,
+    });
+    setFromAmount('');
+    setSwapStep('input');
+
+    if (execution.kind === 'transaction') {
+        await waitForEthereumTransaction(config, chainId, hash as Hex);
+    }
+
+    if (onSuccess) {
+        await onSuccess({
+            hash,
+            chainId,
+            isCrossChain: false,
+            isSolana: false,
+            isIntent: execution.kind === 'intent',
             toastId,
             endpoint,
         });
@@ -287,12 +494,12 @@ async function executeSolanaSwap({
     for (let i = 0; i < 60; i += 1) {
         const statuses = await connection.getSignatureStatuses([hash]);
         const status = statuses.value[0];
+        if (status?.err) {
+            throw new Error(`Transaction failed on-chain: ${JSON.stringify(status.err)}`);
+        }
         if (status?.confirmationStatus === 'confirmed' || status?.confirmationStatus === 'finalized') {
             confirmed = true;
             break;
-        }
-        if (status?.err) {
-            throw new Error(`Transaction failed on-chain: ${JSON.stringify(status.err)}`);
         }
         await new Promise<void>((resolve) => setTimeout(resolve, 1000));
     }
@@ -323,6 +530,7 @@ export function useSwapExecuteCore({
     toChainId,
     recipientAddress,
     isPrivyReady,
+    areTokenKindsResolved = true,
     accessPath,
     throwError,
     onStepChange,
@@ -332,7 +540,10 @@ export function useSwapExecuteCore({
     freeGasTxType,
 }: ExecuteSwapParams) {
     const [error, setError] = useState<string | null>(null);
+    const [executionError, setExecutionError] = useState<SwapExecutionError | null>(null);
     const [txHash, setTxHash] = useState<string | null>(null);
+    const expiredQuoteRefreshKeyRef = useRef<string | null>(null);
+    const queryClient = useQueryClient();
 
     const appKitSolanaWallets = useAppKitSolanaWallets(false);
     const connections = useConnections();
@@ -345,148 +556,242 @@ export function useSwapExecuteCore({
         preferEmbedded: preferEmbeddedSigner,
     });
 
-    const [{ loading }, execute] = useAsyncFn(async () => {
-        if (!fromToken || !toToken || !fromAmount || !fromChainId || !isPrivyReady) {
-            setError('Missing swap parameters');
-            return;
-        }
-
-        if (!walletAddress) {
-            setError('Wallet not connected');
-            return;
-        }
-
+    const clearError = useCallback(() => {
         setError(null);
-        setTxHash(null);
-        onStepChange('processing');
+        setExecutionError(null);
+    }, []);
 
-        const toastId = `swap-${Date.now()}`;
-        const isSolana = isSolanaChain(fromChainId);
+    const [{ loading }, execute] = useAsyncFn(
+        async (reviewedStockQuote?: StockQuote | null) => {
+            clearError();
+            if (!areTokenKindsResolved) {
+                setError('Token classification is still loading');
+                return;
+            }
+            if (!fromToken || !toToken || !fromAmount || !fromChainId || !isPrivyReady) {
+                setError('Missing swap parameters');
+                return;
+            }
 
-        try {
+            if (!walletAddress) {
+                setError('Wallet not connected');
+                return;
+            }
+
+            setTxHash(null);
+            expiredQuoteRefreshKeyRef.current = null;
+            onStepChange('processing');
+
+            const toastId = `swap-${Date.now()}`;
+            const isSolana = isSolanaChain(fromChainId);
+
             const slippagePercent = getSlippagePercent(slippage);
-            const endpoint = getSwapEndpoint();
-            const isCrossChain = toChainId !== fromChainId;
+            const shouldUseStockSwap = isStockSwap(fromToken, toToken);
 
-            const analyticsParams: SwapAnalyticsParams = {
-                walletAddress,
-                isSolana,
-                fromToken,
-                toToken,
-                fromAmount,
-                fromChainId,
-                toChainId: toChainId ?? fromChainId,
-                isCrossChain,
-                accessPath,
-            };
-            onSwapStart?.(analyticsParams);
-
-            const quoteParams = {
-                endpoint,
-                isCrossChain,
-                fromTokenAddress: fromToken.address,
-                toTokenAddress: toToken.address,
-                amount: fromAmount,
-                fromChainId,
-                toChainId: toChainId ?? fromChainId,
-                fromDecimals: fromToken.decimals,
-                slippagePercent: slippagePercent.toString(),
-                walletAddress,
-                recipientAddress: recipientAddress ?? undefined,
-            };
-            if (isSolana) {
-                const quoteResult = await fetchSwapQuote(quoteParams);
-                if (!solanaSigningWallet) throw new Error('Selected Solana wallet is not available for signing');
-
-                await executeSolanaSwap({
-                    quoteResult,
-                    solanaSigningWallet,
-                    chainId: fromChainId,
-                    isCrossChain,
-                    toastId,
-                    endpoint,
-                    setTxHash,
-                    setFromAmount: onFromAmountChange,
-                    setSwapStep: onStepChange,
-                    onSuccess: (data) => onSuccess(data, analyticsParams),
-                });
-            } else {
-                const canUseHostExternalSigner =
-                    accessPath !== SwapAccessPath.WalletGUI && !evmSigningWallet?.connector;
-                if (!evmSigningWallet?.connector && !canUseHostExternalSigner) {
-                    throw new Error('Selected EVM wallet is not available for signing');
+            try {
+                if (shouldUseStockSwap && !reviewedStockQuote) {
+                    throw new Error('Quote changed — review again');
                 }
-                await executeEvmSwap({
-                    quoteParams,
-                    evmSigningWallet,
+                if (shouldUseStockSwap && isSolana) {
+                    throw new Error('Tokenized stock swaps are not supported on Solana');
+                }
+                const endpoint = getSwapEndpoint();
+                const isCrossChain = !isSameSwapChain(toChainId, fromChainId);
+                if (isStockPairNetworkMismatch(fromToken, toToken)) {
+                    throw new Error(t`Not supported for Tokenized Stocks`);
+                }
+
+                const analyticsParams: SwapAnalyticsParams = {
+                    walletAddress,
+                    isSolana,
                     fromToken,
+                    toToken,
                     fromAmount,
-                    chainId: fromChainId,
-                    walletAddress: walletAddress!,
+                    fromChainId,
+                    toChainId: toChainId ?? fromChainId,
                     isCrossChain,
-                    toastId,
+                    accessPath,
+                };
+                onSwapStart?.(analyticsParams);
+
+                const quoteParams = {
                     endpoint,
-                    setTxHash,
-                    setFromAmount: onFromAmountChange,
-                    setSwapStep: onStepChange,
-                    onSuccess: (data) => onSuccess(data, analyticsParams),
-                    freeGasTxType,
-                    requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
-                });
-            }
-        } catch (err) {
-            let errorMessage: ReturnType<typeof t> | ReactNode = t`Your transaction failed.`;
-            const isUserRejection =
-                err instanceof Error &&
-                (err.message.toLowerCase().includes('rejected') ||
-                    err.message.toLowerCase().includes('denied') ||
-                    err.message.toLowerCase().includes('cancelled'));
+                    isCrossChain,
+                    fromTokenAddress: fromToken.address,
+                    toTokenAddress: toToken.address,
+                    amount: fromAmount,
+                    fromChainId,
+                    toChainId: toChainId ?? fromChainId,
+                    fromDecimals: fromToken.decimals,
+                    slippagePercent: slippagePercent.toString(),
+                    walletAddress,
+                    recipientAddress: recipientAddress ?? undefined,
+                };
+                if (isSolana) {
+                    const quoteResult = await fetchSwapQuote(quoteParams);
+                    if (!solanaSigningWallet) throw new Error('Selected Solana wallet is not available for signing');
 
-            if (isUserRejection) {
-                errorMessage = t`User rejected`;
-                // icon of `loading` is exactly matching the design.
-                toastLoading(errorMessage, { id: toastId });
-                await delay(2000);
-                toast.dismiss(toastId);
-            } else {
-                logger.error('Swap execution failed:', err);
-                if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
-                    errorMessage = t`Transaction failed: minimum return amount not reached. Try increasing slippage.`;
+                    await executeSolanaSwap({
+                        quoteResult,
+                        solanaSigningWallet,
+                        chainId: fromChainId,
+                        isCrossChain: shouldUseStockSwap ? false : isCrossChain,
+                        toastId,
+                        endpoint,
+                        setTxHash,
+                        setFromAmount: onFromAmountChange,
+                        setSwapStep: onStepChange,
+                        onSuccess: (data) => onSuccess(data, analyticsParams),
+                    });
                 } else {
-                    errorMessage = getUserFacingErrorMessage(err).message;
+                    const canUseHostExternalSigner =
+                        accessPath !== SwapAccessPath.WalletGUI && !evmSigningWallet?.connector;
+                    if (!evmSigningWallet?.connector && !canUseHostExternalSigner) {
+                        throw new Error('Selected EVM wallet is not available for signing');
+                    }
+                    if (shouldUseStockSwap) {
+                        if (!reviewedStockQuote) throw new Error('Quote changed — review again');
+                        await executeStockEvmSwap({
+                            evmSigningWallet,
+                            fromToken,
+                            toToken,
+                            fromAmount,
+                            chainId: fromChainId,
+                            walletAddress,
+                            recipientAddress: recipientAddress ?? undefined,
+                            reviewedQuote: reviewedStockQuote,
+                            // The Review minimum is calculated from this fixed percentage. Adaptive OKX
+                            // slippage is only known after order creation and could silently weaken it.
+                            autoSlippage: false,
+                            slippagePercent: slippagePercent.toString(),
+                            toastId,
+                            endpoint,
+                            setTxHash,
+                            setFromAmount: onFromAmountChange,
+                            setSwapStep: onStepChange,
+                            onSuccess: (data) => onSuccess(data, analyticsParams),
+                            freeGasTxType,
+                            requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
+                        });
+                    } else {
+                        await executeEvmSwap({
+                            quoteParams,
+                            evmSigningWallet,
+                            fromToken,
+                            fromAmount,
+                            chainId: fromChainId,
+                            walletAddress,
+                            isCrossChain,
+                            toastId,
+                            endpoint,
+                            setTxHash,
+                            setFromAmount: onFromAmountChange,
+                            setSwapStep: onStepChange,
+                            onSuccess: (data) => onSuccess(data, analyticsParams),
+                            freeGasTxType,
+                            requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
+                        });
+                    }
                 }
-                toast.error(errorMessage, { id: toastId });
-            }
-            setError(getUserFacingErrorMessage(err).details);
-            onStepChange('input');
+            } catch (err) {
+                let errorMessage: ReturnType<typeof t> | ReactNode = t`Your transaction failed.`;
+                const errorCode = classifySwapExecutionError(err);
+                const isUserRejection = errorCode === SwapExecutionErrorCode.UserRejected;
 
-            if (throwError) throw err;
-        }
-    }, [
-        fromToken,
-        toToken,
-        fromAmount,
-        fromChainId,
-        walletAddress,
-        slippage,
-        toChainId,
-        recipientAddress,
-        isPrivyReady,
-        evmSigningWallet,
-        solanaSigningWallet,
-        accessPath,
-        throwError,
-        onStepChange,
-        onFromAmountChange,
-        onSuccess,
-        onSwapStart,
-        freeGasTxType,
-    ]);
+                if (isUserRejection) {
+                    errorMessage = t`User rejected`;
+                    // icon of `loading` is exactly matching the design.
+                    toastLoading(errorMessage, { id: toastId });
+                    await delay(2000);
+                    toast.dismiss(toastId);
+                } else if (errorCode === SwapExecutionErrorCode.QuoteExpired) {
+                    errorMessage = t`Quote Expired — Refresh`;
+                    toast.error(errorMessage, { id: toastId });
+                } else {
+                    logger.error('Swap execution failed:', err);
+                    if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
+                        errorMessage = t`Transaction failed: minimum return amount not reached. Try increasing slippage.`;
+                    } else {
+                        errorMessage = getUserFacingErrorMessage(err).message;
+                    }
+                    toast.error(errorMessage, { id: toastId });
+                }
+                const errorDetails = getUserFacingErrorMessage(err).details;
+                setError(errorDetails);
+                setExecutionError({ code: errorCode, details: errorDetails });
+                onStepChange('input');
+
+                if (errorCode === SwapExecutionErrorCode.QuoteExpired && shouldUseStockSwap) {
+                    const queryKey = getStockSwapQuoteQueryKey({
+                        fromToken,
+                        toToken,
+                        amount: fromAmount,
+                        slippagePercent,
+                        walletAddress,
+                        recipientAddress,
+                    });
+                    const refreshKey = JSON.stringify(queryKey);
+                    if (expiredQuoteRefreshKeyRef.current !== refreshKey) {
+                        expiredQuoteRefreshKeyRef.current = refreshKey;
+
+                        try {
+                            const endpoint = getSwapEndpoint();
+                            await queryClient.fetchQuery({
+                                queryKey,
+                                queryFn: () =>
+                                    endpoint.getStockQuote({
+                                        fromTokenAddress: fromToken.address,
+                                        toTokenAddress: toToken.address,
+                                        amount: fromAmount,
+                                        chainId: fromChainId,
+                                        fromDecimals: fromToken.decimals,
+                                        userWalletAddress: walletAddress,
+                                        swapReceiverAddress: recipientAddress ?? undefined,
+                                        slippagePercent: slippagePercent.toString(),
+                                    }),
+                                staleTime: 0,
+                                retry: false,
+                            });
+                        } catch (refreshError) {
+                            logger.error('Failed to refresh an expired stock quote:', refreshError);
+                        }
+                    }
+                }
+
+                if (throwError) throw err;
+            }
+        },
+        [
+            fromToken,
+            toToken,
+            fromAmount,
+            fromChainId,
+            walletAddress,
+            slippage,
+            toChainId,
+            recipientAddress,
+            isPrivyReady,
+            areTokenKindsResolved,
+            evmSigningWallet,
+            solanaSigningWallet,
+            accessPath,
+            throwError,
+            onStepChange,
+            onFromAmountChange,
+            onSuccess,
+            onSwapStart,
+            freeGasTxType,
+            clearError,
+            queryClient,
+        ],
+    );
 
     return {
         error,
+        executionError,
         txHash,
         loading,
         execute,
+        clearError,
     };
 }

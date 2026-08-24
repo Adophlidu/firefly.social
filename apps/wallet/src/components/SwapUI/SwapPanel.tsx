@@ -13,12 +13,14 @@ import { SwapActionButton } from '#/components/SwapUI/SwapActionButton.js';
 import { SwapReview } from '#/components/SwapUI/SwapReview.js';
 import { TokenInput } from '#/components/SwapUI/TokenInput.js';
 import { formatRate } from '#/helpers/swap/formatSwapAmount.js';
+import { isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import { useSwapExecute } from '#/hooks/swap/useSwapExecute.js';
 import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import type { CrossChainQuote, StockQuote, SwapQuote } from '#/providers/swap/types.js';
 import { skipReviewAtom } from '#/store/swap/swapSettings.js';
 import { fromAmountAtom, swapTokensAtom } from '#/store/swap/swapState.js';
 import { getSwapEndpoint } from '#/store/swapEndpoint.js';
@@ -27,11 +29,29 @@ export interface SwapPanelProps {
     className?: string;
 }
 
+type ReviewQuote = SwapQuote | StockQuote | CrossChainQuote;
+
+function cloneReviewQuote(quote: ReviewQuote | null | undefined): ReviewQuote | null {
+    if (!quote) return null;
+    return {
+        ...quote,
+        fromToken: { ...quote.fromToken },
+        toToken: { ...quote.toToken },
+    };
+}
+
+function getReviewedStockQuote(quote: ReviewQuote | null, isStockTrade: boolean): StockQuote | null {
+    if (!isStockTrade || !quote) return null;
+    const stockQuote = quote as StockQuote;
+    return stockQuote.rawFromAmount && stockQuote.rawToAmount && stockQuote.rawMinReceived ? stockQuote : null;
+}
+
 export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) {
     const [showReview, setShowReview] = useState(false);
+    const [reviewQuote, setReviewQuote] = useState<ReviewQuote | null>(null);
     const [rateReversed, setRateReversed] = useState(false);
 
-    const { fromToken, toToken, resolvedFromChain, resolvedToChain } = useResolvedSwapTokens();
+    const { fromToken, toToken, resolvedFromChain, resolvedToChain, areTokenKindsResolved } = useResolvedSwapTokens();
     const skipReview = useAtomValue(skipReviewAtom);
 
     const [fromAmount, setFromAmount] = useAtom(fromAmountAtom);
@@ -39,8 +59,9 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
 
     const { quote, rate, isLoading: quoteLoading, isFetching: quoteFetching } = useSwapQuote();
     const toAmount = quote?.toAmount || '';
+    const isStockTrade = isStockSwap(fromToken, toToken);
 
-    const { loading: executionLoading, execute } = useSwapExecute();
+    const { loading: executionLoading, executionError, execute, clearError } = useSwapExecute();
 
     const { isPrivyReady } = useSwapContextWalletAddresses();
     const payAddress = useEffectiveSwapWalletAddress('pay', resolvedFromChain);
@@ -94,17 +115,27 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
     }, [balancesByWallet, toToken, receiveAddress]);
 
     const handleAction = useCallback(async () => {
-        if (skipReview) {
+        if (!areTokenKindsResolved) return;
+        const quoteSnapshot = cloneReviewQuote(quote);
+        if (skipReview && !isStockTrade) {
             await execute();
         } else {
+            setReviewQuote(quoteSnapshot);
             setShowReview(true);
         }
-    }, [skipReview, execute]);
+    }, [areTokenKindsResolved, quote, skipReview, isStockTrade, execute]);
 
     const handleConfirm = useCallback(async () => {
+        const reviewedStockQuote = getReviewedStockQuote(reviewQuote, isStockTrade);
         setShowReview(false);
-        await execute();
-    }, [execute]);
+        setReviewQuote(null);
+        await execute(reviewedStockQuote);
+    }, [execute, isStockTrade, reviewQuote]);
+
+    const handleReviewOpenChange = useCallback((open: boolean) => {
+        setShowReview(open);
+        if (!open) setReviewQuote(null);
+    }, []);
 
     const handlePercentageClick = useCallback(
         (percentage: number) => {
@@ -218,12 +249,15 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
                 loading={isLoading}
                 fromBalance={fromBalance}
                 isBalanceLoading={isBalanceLoading}
+                executionErrorCode={executionError?.code}
+                onExecutionErrorReset={clearError}
             />
 
             <SwapReview
                 open={showReview}
+                quote={reviewQuote}
                 onConfirm={handleConfirm}
-                onOpenChange={setShowReview}
+                onOpenChange={handleReviewOpenChange}
                 loading={isLoading}
                 fetching={quoteFetching}
             />

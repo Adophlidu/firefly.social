@@ -12,26 +12,36 @@ import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWall
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import {
     type SwapAnalyticsParams,
+    type SwapExecutionError,
     type SwapSuccessParams,
     useSwapExecuteCore,
 } from '#/hooks/swap/useSwapExecuteCore.js';
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
+import type { StockQuote } from '#/providers/swap/types.js';
 import { slippageAtom } from '#/store/swap/swapSettings.js';
 import { accessPathAtom, fromAmountAtom, swapStepAtom } from '#/store/swap/swapState.js';
 
 export interface UseSwapExecuteResult {
     error: string | null;
+    executionError: SwapExecutionError | null;
     txHash: string | null;
     loading: boolean;
-    execute: () => Promise<void>;
+    execute: (reviewedStockQuote?: StockQuote | null) => Promise<void>;
+    clearError: () => void;
 }
 
 export function useSwapExecute(): UseSwapExecuteResult {
     const queryClient = useQueryClient();
     const { evmAddress, solanaAddress } = usePrivyWallet();
 
-    const { fromToken, toToken, resolvedFromChain: fromChainId, resolvedToChain: toChainId } = useResolvedSwapTokens();
+    const {
+        fromToken,
+        toToken,
+        resolvedFromChain: fromChainId,
+        resolvedToChain: toChainId,
+        areTokenKindsResolved,
+    } = useResolvedSwapTokens();
     const fromAmount = useAtomValue(fromAmountAtom);
     const slippage = useAtomValue(slippageAtom);
 
@@ -89,6 +99,7 @@ export function useSwapExecute(): UseSwapExecuteResult {
         toChainId,
         recipientAddress,
         isPrivyReady,
+        areTokenKindsResolved,
         accessPath,
         onStepChange: setSwapStep,
         onFromAmountChange: setFromAmount,
@@ -96,19 +107,23 @@ export function useSwapExecute(): UseSwapExecuteResult {
         onSwapStart,
     });
 
-    const [{ loading, error }, handleExecute] = useAsyncFn(async () => {
-        if (!walletAddress || !recipientAddress || !evmAddress || !solanaAddress) return execute();
+    const [{ loading, error }, handleExecute] = useAsyncFn(
+        async (reviewedStockQuote?: StockQuote | null) => {
+            const executeWithQuote = () => execute(reviewedStockQuote);
+            if (!walletAddress || !recipientAddress || !evmAddress || !solanaAddress) return executeWithQuote();
 
-        const allAddresses = [evmAddress, solanaAddress];
-        if (
-            allAddresses.some((x) => isSameAddress(x, walletAddress)) &&
-            allAddresses.some((x) => isSameAddress(x, recipientAddress))
-        ) {
-            return withSkipPinCodeCheck(execute);
-        }
+            const allAddresses = [evmAddress, solanaAddress];
+            if (
+                allAddresses.some((x) => isSameAddress(x, walletAddress)) &&
+                allAddresses.some((x) => isSameAddress(x, recipientAddress))
+            ) {
+                return withSkipPinCodeCheck(executeWithQuote);
+            }
 
-        return execute();
-    }, [walletAddress, recipientAddress, evmAddress, solanaAddress, execute]);
+            return executeWithQuote();
+        },
+        [walletAddress, recipientAddress, evmAddress, solanaAddress, execute],
+    );
 
     return {
         ...rest,

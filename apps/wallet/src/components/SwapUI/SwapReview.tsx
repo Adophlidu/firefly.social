@@ -14,15 +14,25 @@ import {
 } from '#/components/DialogOrDrawer.js';
 import { SwapSettings } from '#/components/SwapUI/SwapSettings.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
-import { formatGasEstimate, formatRate, formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
+import {
+    formatGasEstimate,
+    formatPlatformFee,
+    formatPriceImpact,
+    formatRate,
+    formatTokenAmount,
+    isHighPriceImpact,
+} from '#/helpers/swap/formatSwapAmount.js';
+import { isStockSwap } from '#/helpers/swap/swapPairPolicy.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
-import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
+import { cn } from '#/lib/utils.js';
+import type { CrossChainQuote, StockQuote, SwapQuote } from '#/providers/swap/types.js';
 import { getSlippagePercent, slippageAtom } from '#/store/swap/swapSettings.js';
 import { fromAmountAtom } from '#/store/swap/swapState.js';
 
 export interface SwapReviewProps {
     open: boolean;
+    quote: SwapQuote | StockQuote | CrossChainQuote | null;
     onConfirm: () => void;
     onOpenChange: (open: boolean) => void;
     loading?: boolean;
@@ -31,6 +41,7 @@ export interface SwapReviewProps {
 
 export const SwapReview = memo(function SwapReview({
     open,
+    quote,
     onConfirm,
     onOpenChange,
     loading = false,
@@ -38,7 +49,6 @@ export const SwapReview = memo(function SwapReview({
 }: SwapReviewProps) {
     const { fromToken, toToken, resolvedFromChain: fromChainId, resolvedToChain: toChainId } = useResolvedSwapTokens();
     const fromAmount = useAtomValue(fromAmountAtom);
-    const { quote } = useSwapQuote();
     const toAmount = quote?.toAmount || '';
     const slippage = useAtomValue(slippageAtom);
 
@@ -59,6 +69,9 @@ export const SwapReview = memo(function SwapReview({
             : 0;
 
     const gasUsd = quote && 'gasUsd' in quote ? quote.gasUsd : undefined;
+    const platformFeeUsd = quote && 'platformFeeUsd' in quote ? quote.platformFeeUsd : undefined;
+    const platformFeePercent = quote && 'platformFeePercent' in quote ? quote.platformFeePercent : undefined;
+    const priceImpact = quote && 'priceImpact' in quote ? quote.priceImpact : undefined;
     const minReceived = quote?.minReceived;
 
     return (
@@ -161,6 +174,15 @@ export const SwapReview = memo(function SwapReview({
 
                             <div className="flex items-center justify-between text-[13px]">
                                 <span className="text-secondary">
+                                    <Trans>Price Impact</Trans>
+                                </span>
+                                <span className={cn('font-medium', isHighPriceImpact(priceImpact) && 'text-danger')}>
+                                    {formatPriceImpact(priceImpact)}
+                                </span>
+                            </div>
+
+                            <div className="flex items-center justify-between text-[13px]">
+                                <span className="text-secondary">
                                     <Trans>Network Fee</Trans>
                                 </span>
                                 <span className="font-medium">{formatGasEstimate(gasUsd)}</span>
@@ -168,16 +190,29 @@ export const SwapReview = memo(function SwapReview({
 
                             <div className="flex items-center justify-between text-[13px]">
                                 <span className="text-secondary">
+                                    <Trans>Platform Fee</Trans>
+                                </span>
+                                <span className="font-medium">
+                                    {formatPlatformFee(platformFeeUsd, platformFeePercent)}
+                                </span>
+                            </div>
+
+                            <div className="flex items-center justify-between text-[13px]">
+                                <span className="text-secondary">
                                     <Trans>Slippage</Trans>
                                 </span>
-                                <SwapSettings
-                                    trigger={
-                                        <span className="flex cursor-pointer items-center gap-1 font-medium">
-                                            {slippage === 'auto' ? t`Auto` : `${slippagePercent}%`}
-                                            <ArrowSwapHorizontalIcon className="size-3 text-main" />
-                                        </span>
-                                    }
-                                />
+                                {isStockSwap(fromToken, toToken) ? (
+                                    <span className="font-medium">{slippagePercent}%</span>
+                                ) : (
+                                    <SwapSettings
+                                        trigger={
+                                            <span className="flex cursor-pointer items-center gap-1 font-medium">
+                                                {slippage === 'auto' ? t`Auto` : `${slippagePercent}%`}
+                                                <ArrowSwapHorizontalIcon className="size-3 text-main" />
+                                            </span>
+                                        }
+                                    />
+                                )}
                             </div>
                         </div>
 

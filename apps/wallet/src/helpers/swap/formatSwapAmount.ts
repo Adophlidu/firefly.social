@@ -42,7 +42,26 @@ export function formatRate(fromSymbol: string, toSymbol: string, rate: number): 
  * Format gas estimate for display
  */
 export function formatGasEstimate(gasUsd: number | undefined | null): string {
-    return `~${formatTokenUSD(gasUsd ?? 0, { minDisplay: 0.01 })}`;
+    return gasUsd === undefined || gasUsd === null ? '--' : `~${formatTokenUSD(gasUsd, { minDisplay: 0.01 })}`;
+}
+
+export function formatPlatformFee(feeUsd: number | undefined | null, feePercent?: number | undefined | null): string {
+    if (feeUsd !== undefined && feeUsd !== null) return formatTokenUSD(feeUsd, { minDisplay: 0.01 });
+    if (feePercent === undefined || feePercent === null || !Number.isFinite(feePercent)) return '--';
+    return `${feePercent.toLocaleString('en-US', { maximumFractionDigits: 4 })}%`;
+}
+
+export function formatPriceImpact(priceImpact: string | undefined | null): string {
+    if (!priceImpact) return '--';
+    const value = Number.parseFloat(priceImpact.replace('%', ''));
+    if (!Number.isFinite(value)) return '--';
+    return `${value.toFixed(2)}%`;
+}
+
+export function isHighPriceImpact(priceImpact: string | undefined | null): boolean {
+    if (!priceImpact) return false;
+    const value = Number.parseFloat(priceImpact.replace('%', ''));
+    return Number.isFinite(value) && Math.abs(value) >= 5;
 }
 
 /**

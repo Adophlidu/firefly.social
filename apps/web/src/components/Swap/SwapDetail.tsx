@@ -32,7 +32,14 @@ import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.j
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
+import { isIntentSwapDetail } from '#/helpers/isIntentSwapDetail.js';
 import { resolveExplorerLink } from '#/helpers/resolveExplorerLink.js';
+import {
+    isSwapIntentActivity,
+    resolveSwapActivityStatus,
+    resolveSwapDetailRefetchInterval,
+    shouldKeepSwapDetailPending,
+} from '#/helpers/resolveSwapActivityStatus.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
 
@@ -44,23 +51,16 @@ interface SwapDetailProps {
 export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, hash }) {
     const searchParams = useSearchParams();
     const polling = searchParams.get('polling') === 'true';
+    const isIntent = isIntentSwapDetail(searchParams.get('intent'), searchParams.get('is_intent'));
 
     const { data: activity, isLoading } = useQuery({
-        queryKey: ['swap-detail', hash, chainId, polling],
-        queryFn: () => getSwapActivityByHash(hash, chainId, { polling, waitForToken: false }),
-        refetchInterval: (query) => {
-            const data = query.state.data;
-            // When polling, keep refetching every 2s until data appears
-            if (polling && !data) return 2000;
-            // Stop refetching if owner exists or data is null
-            if (!data || data.owner) return false;
-            // Refetch every 2 seconds while owner is null
-            return 2000;
-        },
+        queryKey: ['swap-detail', hash, chainId, polling, isIntent],
+        queryFn: () => getSwapActivityByHash(hash, chainId, { polling, waitForToken: false, isIntent }),
+        refetchInterval: (query) => resolveSwapDetailRefetchInterval({ activity: query.state.data, polling, isIntent }),
         retry: 8,
     });
 
-    if (isLoading) {
+    if (isLoading || shouldKeepSwapDetailPending({ activity, polling, isIntent })) {
         return (
             <div className="flex flex-col">
                 <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
@@ -87,12 +87,14 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
     const profileUrl = activity.owner ? getProfileUrl({ source: Source.Wallet, profileId: activity.owner }) : '';
 
     const chain = activity.chain_id !== 101 ? chains.find((x) => x.id === activity.chain_id) : null;
-    const explorerLink =
-        activity.chain_id !== 101
-            ? resolveExplorerLink(activity.chain_id, activity.hash, 'tx')
-            : `https://solscan.io/tx/${activity.hash}`;
+    const isIntentActivity = isSwapIntentActivity(activity, isIntent);
+    const explorerLink = isIntentActivity
+        ? null
+        : activity.chain_id !== 101
+          ? resolveExplorerLink(activity.chain_id, activity.hash, 'tx')
+          : `https://solscan.io/tx/${activity.hash}`;
     const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
-    const txStatus = activity.tx_status.toLowerCase();
+    const txStatus = resolveSwapActivityStatus(activity);
     const isFailed = txStatus === 'fail';
 
     const avatar = (
@@ -267,7 +269,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
 
                     {!isFailed ? (
                         <NoSSR>
-                            <SwapActions activity={activity} isDetail />
+                            <SwapActions activity={activity} isDetail isIntent={isIntentActivity} />
                         </NoSSR>
                     ) : null}
                 </div>

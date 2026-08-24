@@ -252,6 +252,17 @@ export type SearchTokenResponse = Response<{
     coins?: Array<{ largeLogo?: string }>;
 }>;
 
+/** Token identities returned by `/v2/token/search`. */
+export interface SearchTokenInfo {
+    is_stock?: boolean;
+    chain_id: number;
+    contract_address: string;
+    name: string;
+    symbol: string;
+}
+
+export type SearchTokenInfosResponse = Response<SearchTokenInfo[]>;
+
 export interface FireflyProfile {
     identity: FireflyIdentity;
     displayName: string;

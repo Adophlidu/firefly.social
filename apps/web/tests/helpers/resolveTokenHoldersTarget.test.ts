@@ -108,8 +108,14 @@ describe('resolveTokenHideItems', () => {
 });
 
 describe('getHiddenTokenKey', () => {
-    test('lowercases the address for stable comparisons', () => {
+    test('lowercases EVM addresses for stable comparisons', () => {
         expect(getHiddenTokenKey(1, USDT)).toBe(`1:${USDT.toLowerCase()}`);
-        expect(getHiddenTokenKey(101, SOL_NATIVE_TOKEN_ADDRESS)).toBe(`101:${SOL_NATIVE_TOKEN_ADDRESS}`);
+    });
+
+    test('preserves Solana address case and normalizes the 101 and 501 aliases', () => {
+        const solanaMint = 'So11111111111111111111111111111111111111112';
+        expect(getHiddenTokenKey(101, solanaMint)).toBe(`501:${solanaMint}`);
+        expect(getHiddenTokenKey(501, solanaMint)).toBe(`501:${solanaMint}`);
+        expect(getHiddenTokenKey(101, solanaMint.toLowerCase())).not.toBe(getHiddenTokenKey(101, solanaMint));
     });
 });

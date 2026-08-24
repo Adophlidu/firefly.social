@@ -1,3 +1,4 @@
+import { isSolanaChain, normalizeSolChainId } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
@@ -80,5 +81,6 @@ export function resolveTokenHideItems(
 
 /** Stable key for the client-side hidden-token set. */
 export function getHiddenTokenKey(chainId: number, address: string): string {
-    return `${chainId}:${address.toLowerCase()}`;
+    const normalizedAddress = isSolanaChain(chainId) ? address : address.toLowerCase();
+    return `${normalizeSolChainId(chainId)}:${normalizedAddress}`;
 }

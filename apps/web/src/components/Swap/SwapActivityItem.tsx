@@ -53,7 +53,7 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
     const addressName = formatAddress(activity.owner, 4);
     const profileUrl = getProfileUrl({ source: Source.Wallet, profileId: activity.owner });
 
-    const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id);
+    const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id, activity);
     const disableScrollRestore = useDisableScrollRestore();
     const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
     const isCrossChain = isCrossChainSwap(activity);

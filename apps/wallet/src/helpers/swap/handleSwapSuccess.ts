@@ -18,18 +18,33 @@ export interface HandleSwapSuccessParams {
     analyticsParams: SwapAnalyticsParams;
     endpoint: SwapEndpoint;
     refetchBalances: () => void;
+    isIntent?: boolean;
 }
 
 export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promise<void> {
-    const { hash, chainId, isCrossChain, isSolana, toastId, analyticsParams, endpoint, refetchBalances } = params;
-    const txUrl = getBlockExplorersURL(isSolana ? solana.id : chainId, hash, 'tx');
+    const {
+        hash,
+        chainId,
+        isCrossChain,
+        isSolana,
+        toastId,
+        analyticsParams,
+        endpoint,
+        refetchBalances,
+        isIntent = false,
+    } = params;
+    const txUrl = isIntent ? null : getBlockExplorersURL(isSolana ? solana.id : chainId, hash, 'tx');
 
-    toast.success(t`Your transaction has been completed.`, {
+    toast.success(isIntent ? t`Your order has been submitted.` : t`Your transaction has been completed.`, {
         id: toastId,
-        action: {
-            label: t`View`,
-            onClick: () => window.open(txUrl, '_blank'),
-        },
+        ...(txUrl
+            ? {
+                  action: {
+                      label: t`View`,
+                      onClick: () => window.open(txUrl, '_blank'),
+                  },
+              }
+            : {}),
     });
     refetchBalances();
 
@@ -41,8 +56,8 @@ export async function handleSwapSuccess(params: HandleSwapSuccessParams): Promis
         },
     );
 
-    await uploadSwapTx(endpoint, chainId, hash, isCrossChain);
+    await uploadSwapTx(endpoint, chainId, hash, isCrossChain, isIntent);
     iframeBridgeProvider.request(IframeBridgeMethod.NAVIGATE, {
-        path: `/tx/${chainId}/${hash}?polling=true`,
+        path: `/tx/${chainId}/${hash}?polling=true${isIntent ? '&intent=true' : ''}`,
     });
 }

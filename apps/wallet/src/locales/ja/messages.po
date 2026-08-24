@@ -74,6 +74,9 @@ msgstr "読み込みに失敗しました"
 msgid "Failed to disable authentication"
 msgstr "認証の無効化に失敗しました"
 
+msgid "Crypto"
+msgstr "暗号資産"
+
 msgid "Failed to remove favorite."
 msgstr "お気に入りの削除に失敗しました。"
 
@@ -207,6 +210,9 @@ msgstr "PIN コードをリセットしますか？セキュリティのため�
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "入力した PIN が一致しません。確認して再試行してください。"
 
+msgid "Your order has been submitted."
+msgstr "注文を送信しました。"
+
 msgid "Trading history"
 msgstr "取引履歴"
 
@@ -230,6 +236,9 @@ msgstr "秘密鍵"
 
 msgid "Retry"
 msgstr "再試行"
+
+msgid "Show less"
+msgstr "折りたたむ"
 
 msgid "Tokens"
 msgstr "トークン"
@@ -473,6 +482,9 @@ msgstr "ウォレットまたは市場を利用できません。"
 msgid "Slippage"
 msgstr "スリッページ"
 
+msgid "Token categories"
+msgstr "トークンカテゴリー"
+
 msgid "Available"
 msgstr "利用可能"
 
@@ -539,8 +551,14 @@ msgstr "無期限契約履歴"
 msgid "Pay Wallet"
 msgstr "支払いウォレット"
 
+msgid "Unable to load tokenized stocks"
+msgstr ""
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin}ポジションに使用するレバレッジを設定します。最大レバレッジは{max}倍です。"
+
+msgid "No liquidity route found"
+msgstr "流動性のあるルートが見つかりません"
 
 msgid "Margin can only be added to isolated positions."
 msgstr "証拠金は分離マージンポジションにのみ追加できます。"
@@ -701,6 +719,9 @@ msgstr "現在"
 msgid "Added"
 msgstr "追加済み"
 
+msgid "Submitting your order..."
+msgstr "注文を送信中..."
+
 msgid "Reload"
 msgstr "再読み込み"
 
@@ -805,6 +826,9 @@ msgstr "一番下まで来ました。"
 msgid "View"
 msgstr "表示"
 
+msgid "Same-stock tokens"
+msgstr "同一銘柄のトークン"
+
 msgid "Trading History"
 msgstr "取引履歴"
 
@@ -894,6 +918,9 @@ msgstr "ネットワーク手数料"
 msgid "Isolated"
 msgstr "分離"
 
+msgid "Quote Expired — Refresh"
+msgstr "見積もりの有効期限が切れました — 更新"
+
 msgid "Please re-enter the PIN you just set to confirm."
 msgstr "確認のため、設定した PIN を再入力してください。"
 
@@ -905,6 +932,9 @@ msgstr "東部時間午前 0 時"
 
 msgid "EVM"
 msgstr "EVM"
+
+msgid "{sameStockSymbol} tokens"
+msgstr "{sameStockSymbol}トークン"
 
 msgid "Confirming your transaction..."
 msgstr "トランザクションを確認中..."
@@ -970,11 +1000,17 @@ msgstr "レバレッジを調整"
 msgid "Expiration"
 msgstr "有効期限"
 
+msgid "Show all"
+msgstr "すべて表示"
+
 msgid "Stop Loss"
 msgstr "ストップロス"
 
 msgid "Add"
 msgstr "追加"
+
+msgid "Choose a network"
+msgstr "ネットワークを選択"
 
 msgid "Confirm new PIN"
 msgstr "新しい PIN を確認"
@@ -1001,6 +1037,9 @@ msgstr "{betText} • 勝利 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> で"
 
+msgid "Some token data could not be loaded."
+msgstr ""
+
 msgid "Max position size decreases the higher your leverage."
 msgstr "レバレッジが高いほど、最大ポジションサイズは小さくなります。"
 
@@ -1021,6 +1060,9 @@ msgstr "すべて"
 
 msgid "Search symbol or contract"
 msgstr "シンボルまたはコントラクトで検索"
+
+msgid "Not supported for Tokenized Stocks"
+msgstr "トークン化株式には対応していません"
 
 msgid "Custom Allowance"
 msgstr "カスタム承認額"
@@ -1090,6 +1132,9 @@ msgstr "平均価格"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "現在のレバレッジでの最大ポジション: {maxPosition} USDC。"
+
+msgid "Platform Fee"
+msgstr ""
 
 msgid "Total traded"
 msgstr "合計取引量"
@@ -1301,14 +1346,23 @@ msgstr "資産を保護するため、リカバリーメール {0} に送信さ�
 msgid "Close losses"
 msgstr "損失をクローズ"
 
+msgid "Tokenized stock"
+msgstr "トークン化株式"
+
 msgid "Primary"
 msgstr "プライマリ"
 
 msgid "Remove"
 msgstr "削除"
 
+msgid "Price Impact"
+msgstr ""
+
 msgid "No history yet"
 msgstr "履歴はまだありません"
+
+msgid "Market Closed"
+msgstr "市場は閉場しています"
 
 msgid "Save"
 msgstr "保存"
@@ -1337,11 +1391,18 @@ msgstr "暗号アドレスで入金"
 msgid "Contract address"
 msgstr "コントラクトアドレス"
 
+#. placeholder {0}: token.symbol
+msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
+msgstr ""
+
 msgid "Trade Value"
 msgstr "取引金額"
 
 msgid "Cancel order"
 msgstr "注文をキャンセル"
+
+msgid "Deposit via QR code"
+msgstr ""
 
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
@@ -1394,6 +1455,9 @@ msgstr "予測市場"
 
 msgid "Your transaction failed."
 msgstr "トランザクションが失敗しました。"
+
+msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
+msgstr ""
 
 msgid "Take Profit / Stop Loss"
 msgstr "テイクプロフィット / ストップロス"
@@ -1629,3 +1693,6 @@ msgstr "残高：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "このウォレットアドレスは無効です"
+
+msgid "Trading Suspended"
+msgstr "取引停止中"

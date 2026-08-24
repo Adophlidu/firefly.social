@@ -1,7 +1,10 @@
+import { isSolanaChain, normalizeSolChainId } from '@dimensiondev/web3/chains';
 import { leftShift, rightShift } from '@dimensiondev/web3/numbers';
+import BigNumber from 'bignumber.js';
 import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
+import { getApprovedStockIntentCommissionPercent } from '#/helpers/swap/signStockIntent.js';
 import { Fetch } from '#/lib/Fetch.js';
 import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
 import type {
@@ -11,15 +14,28 @@ import type {
     GetCrossChainBuildTxParams,
     GetCrossChainQuoteParams,
     GetQuoteParams,
+    GetRwaTokensParams,
+    GetSameStockTokensParams,
+    GetStockApproveTransactionParams,
+    GetStockQuoteParams,
+    GetStockSwapParams,
+    GetSwapDetailParams,
     GetSwapParams,
     RecentToken,
     RecentTokenParams,
     RecentTokenResponse,
+    SearchRwaTokensParams,
     SearchTokenParams,
+    StockIntentSignData,
+    StockQuote,
+    StockSwapResult,
     SupportedChain,
     SwapApiResponse,
+    SwapDetail,
     SwapQuote,
     SwapToken,
+    SwapTransaction,
+    UploadSwapParams,
 } from '#/providers/swap/types.js';
 
 // Raw OKX token shape from the backend (via OKX API)
@@ -30,6 +46,7 @@ interface RawOkxToken {
     decimal: string;
     tokenUnitPrice?: string;
     tokenLogoUrl?: string;
+    isStockToken?: boolean;
 }
 
 // Raw quote response shape from backend (inner data array element)
@@ -40,6 +57,13 @@ interface RawQuoteData {
     fromTokenAmount: string;
     toTokenAmount: string;
     tradeFee?: string;
+    estimateGasFee?: string;
+    priceImpactPercentage?: string;
+    priceImpactPercent?: string;
+    platformFee?: string;
+    mode?: string;
+    quoteId?: string;
+    signData?: StockIntentSignData;
 }
 
 // Raw swap response shape from backend (inner data array element)
@@ -80,6 +104,7 @@ interface RawCrossChainQuoteData {
     };
     estimateGasFee?: string;
     tradeFee?: string;
+    platformFee?: string;
     tx?: {
         from?: string;
         to?: string;
@@ -98,11 +123,16 @@ interface InnerSwapResponse<T> {
     msg: string;
 }
 
+type FlexibleCodeResponse<T> = Omit<SwapApiResponse<T>, 'code'> & {
+    code: number | string;
+};
+
 // Raw supported chain shape from the backend
 interface RawSupportedChain {
     chainId: string;
     chainName: string;
     chainLogo: string;
+    isStockSwap?: boolean;
 }
 
 interface RawTokenListItem {
@@ -115,6 +145,39 @@ interface RawTokenListItem {
     tokenPrice?: string;
     tokenPriceChange24h?: string;
     marketCapUsd?: string;
+    isStockToken?: boolean;
+    is_stock_token?: boolean;
+    isRWAToken?: boolean;
+    rwaChainId?: number;
+}
+
+interface RawRwaToken {
+    id: number;
+    chain_index?: string;
+    chain_id: number;
+    token_contract_address: string;
+    token_symbol?: string;
+    token_name?: string;
+    decimal?: string;
+    issuer?: string;
+    logo_url?: string;
+    issue_logo_url?: string;
+    price?: string;
+    price_change_24h?: string;
+    market_cap?: string;
+    volume_24h?: string;
+    token_to_asset_ratio?: string;
+    stock_code?: string;
+}
+
+interface RawRwaTokenList {
+    list: RawRwaToken[];
+}
+
+interface RawStockSwapData {
+    routerResult: RawQuoteData;
+    tx?: Partial<SwapTransaction>;
+    orderUid?: string;
 }
 
 interface RawTrendingToken {
@@ -141,10 +204,11 @@ function mapRawTokenToSwapToken(raw: RawOkxToken, chainId: number): SwapToken {
         address: raw.tokenContractAddress,
         symbol: raw.tokenSymbol,
         name: raw.tokenName ?? raw.tokenSymbol,
-        decimals: Number.parseInt(raw.decimal, 10) || 18,
+        decimals: parseTokenDecimals(raw.decimal),
         chainId,
         logoURI: raw.tokenLogoUrl,
-        price: raw.tokenUnitPrice ? Number.parseFloat(raw.tokenUnitPrice) : undefined,
+        price: parseOptionalNumber(raw.tokenUnitPrice),
+        isStockToken: raw.isStockToken,
     });
 }
 
@@ -159,7 +223,170 @@ interface RawTokenAsset {
     tokenPrice?: string;
     tokenLogoUrl?: string;
     isRiskToken?: boolean;
+    isStockToken?: boolean;
     hide?: boolean;
+}
+
+function parseTokenDecimals(value: string | number | undefined): number {
+    const decimals = typeof value === 'number' ? value : Number.parseInt(value ?? '', 10);
+    return Number.isInteger(decimals) && decimals >= 0 ? decimals : 18;
+}
+
+function parseOptionalNumber(value: string | undefined): number | undefined {
+    if (!value) return undefined;
+    const parsed = Number.parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function isSuccessfulResponseCode(code: number | string | undefined): boolean {
+    return code === 0 || code === '0';
+}
+
+function toRwaBackendChainId(chainId: number): number {
+    return isSolanaChain(chainId) ? 101 : chainId;
+}
+
+function mapRawTokenListItem(token: RawTokenListItem): SwapToken {
+    return normalizeSwapToken({
+        address: token.tokenContractAddress,
+        symbol: token.tokenSymbol,
+        name: token.tokenName,
+        decimals: parseTokenDecimals(token.decimals),
+        chainId: normalizeSolChainId(Number.parseInt(token.chainIndex, 10)),
+        logoURI: token.tokenLogoUrl,
+        price: parseOptionalNumber(token.tokenPrice),
+        marketCapUsd: token.marketCapUsd,
+        priceChange24h: token.tokenPriceChange24h,
+        isStockToken: token.isStockToken ?? token.is_stock_token ?? token.isRWAToken,
+        rwaChainId: token.rwaChainId,
+    });
+}
+
+function mapRawRwaToken(token: RawRwaToken): SwapToken {
+    return normalizeSwapToken({
+        address: token.token_contract_address,
+        symbol: token.token_symbol ?? '',
+        name: token.token_name ?? token.token_symbol ?? '',
+        decimals: parseTokenDecimals(token.decimal),
+        chainId: normalizeSolChainId(Number.parseInt(token.chain_index ?? String(token.chain_id), 10)),
+        logoURI: token.logo_url,
+        price: parseOptionalNumber(token.price),
+        isStockToken: true,
+        rwaChainId: token.chain_id,
+        stockCode: token.stock_code,
+        issuer: token.issuer,
+        issuerLogoURI: token.issue_logo_url,
+        volume24h: token.volume_24h,
+        marketCapUsd: token.market_cap,
+        priceChange24h: token.price_change_24h,
+    });
+}
+
+function getStockIntentMinimumToAmount(raw: RawQuoteData): string | undefined {
+    if (raw.mode?.toUpperCase() !== 'INTENT') return undefined;
+
+    let signData: unknown = raw.signData;
+    try {
+        if (typeof signData === 'string') signData = JSON.parse(signData);
+    } catch {
+        throw new Error('Invalid stock intent quote');
+    }
+
+    if (!signData || typeof signData !== 'object' || Array.isArray(signData)) {
+        throw new Error('Invalid stock intent quote');
+    }
+
+    const message = Reflect.get(signData, 'message');
+    const toTokenAmount =
+        message && typeof message === 'object' && !Array.isArray(message)
+            ? Reflect.get(message, 'toTokenAmount')
+            : undefined;
+    if (typeof toTokenAmount !== 'string' || !/^\d+$/.test(toTokenAmount)) {
+        throw new Error('Invalid stock intent quote');
+    }
+    return toTokenAmount;
+}
+
+function mapRawStockQuote(raw: RawQuoteData, chainId: number, slippagePercent = '0.5'): StockQuote {
+    const fromDecimals = parseTokenDecimals(raw.fromToken.decimal);
+    const toDecimals = parseTokenDecimals(raw.toToken.decimal);
+    const rawToAmount = new BigNumber(raw.toTokenAmount);
+    const intentMinimumToAmount = getStockIntentMinimumToAmount(raw);
+    const intentMinimum = intentMinimumToAmount ? new BigNumber(intentMinimumToAmount) : undefined;
+    if (!rawToAmount.isInteger() || (intentMinimum && (!intentMinimum.isInteger() || intentMinimum.gt(rawToAmount)))) {
+        throw new Error('Invalid stock quote output amount');
+    }
+    const fromAmount = leftShift(raw.fromTokenAmount, fromDecimals).toFixed();
+    const toAmount = leftShift(raw.toTokenAmount, toDecimals).toFixed();
+    const fromAmountNumber = Number.parseFloat(fromAmount);
+    const toAmountNumber = Number.parseFloat(toAmount);
+    const slippage = Number.parseFloat(slippagePercent);
+    const rawMinReceived =
+        intentMinimumToAmount ??
+        (Number.isFinite(slippage)
+            ? rawToAmount
+                  .multipliedBy(new BigNumber(1).minus(new BigNumber(slippage).dividedBy(100)))
+                  .integerValue(BigNumber.ROUND_DOWN)
+                  .toFixed(0)
+            : undefined);
+    const minReceived = rawMinReceived
+        ? leftShift(rawMinReceived, toDecimals).toFixed(Math.min(toDecimals, 8), BigNumber.ROUND_DOWN)
+        : undefined;
+
+    return {
+        fromToken: mapRawTokenToSwapToken(raw.fromToken, chainId),
+        toToken: mapRawTokenToSwapToken(raw.toToken, chainId),
+        fromAmount,
+        toAmount,
+        rate: fromAmountNumber > 0 ? toAmountNumber / fromAmountNumber : 0,
+        priceImpact: raw.priceImpactPercentage ?? raw.priceImpactPercent,
+        minReceived,
+        gasEstimate: raw.estimateGasFee,
+        gasUsd: parseOptionalNumber(raw.tradeFee),
+        platformFeeUsd: parseOptionalNumber(raw.platformFee),
+        platformFeePercent:
+            intentMinimumToAmount !== undefined && raw.signData
+                ? getApprovedStockIntentCommissionPercent(raw.signData)
+                : undefined,
+        mode: raw.mode,
+        quoteId: raw.quoteId,
+        signData: raw.signData,
+        rawFromAmount: raw.fromTokenAmount,
+        rawToAmount: raw.toTokenAmount,
+        rawMinReceived,
+    };
+}
+
+function serializeStockIntentSignData(signData: StockIntentSignData | undefined): string | undefined {
+    if (!signData || typeof signData === 'string') return signData;
+    return JSON.stringify(signData);
+}
+
+function getExecutableStockTransaction(tx: Partial<SwapTransaction> | undefined): SwapTransaction | undefined {
+    if (!tx?.to || tx.data === undefined || tx.value === undefined) return undefined;
+    return {
+        to: tx.to,
+        data: tx.data,
+        value: tx.value,
+        from: tx.from,
+        minReceiveAmount: tx.minReceiveAmount,
+        gas: tx.gas,
+        gasPrice: tx.gasPrice,
+    };
+}
+
+function applyStockTransactionMinimum(quote: StockQuote, tx: SwapTransaction | undefined): StockQuote {
+    if (!tx?.minReceiveAmount) return quote;
+    if (!/^\d+$/.test(tx.minReceiveAmount)) throw new Error('Invalid stock swap transaction minimum output');
+
+    return {
+        ...quote,
+        rawMinReceived: tx.minReceiveAmount,
+        minReceived: leftShift(tx.minReceiveAmount, quote.toToken.decimals).toFixed(
+            Math.min(quote.toToken.decimals, 8),
+            BigNumber.ROUND_DOWN,
+        ),
+    };
 }
 
 export class SwapEndpoint extends Fetch {
@@ -179,13 +406,78 @@ export class SwapEndpoint extends Fetch {
             chainId: Number.parseInt(chain.chainId, 10),
             chainName: chain.chainName,
             logoUrl: chain.chainLogo,
+            isStockSwap: chain.isStockSwap,
         }));
+    }
+
+    async getRwaTokens(
+        params: GetRwaTokensParams = {},
+        options: { throwOnError?: boolean } = {},
+    ): Promise<SwapToken[]> {
+        const url = urlcat('/v1/token/rwa', {
+            page: params.page ?? 1,
+            size: params.size ?? 20,
+            chain_id: params.chainId === undefined ? undefined : toRwaBackendChainId(params.chainId),
+        });
+        const result = await this.get<SwapApiResponse<RawRwaTokenList>>(url);
+        if (!result.ok || result.data.code !== 0) {
+            if (options.throwOnError) {
+                throw new Error(result.data.message ?? result.data.error?.[0] ?? 'Failed to load tokenized stocks');
+            }
+            return [];
+        }
+        return (result.data.data?.list ?? []).map(mapRawRwaToken);
+    }
+
+    async searchRwaTokens(
+        params: SearchRwaTokensParams,
+        options: { throwOnError?: boolean } = {},
+    ): Promise<SwapToken[]> {
+        const url = urlcat('/v1/token/rwa/search', {
+            query: params.query,
+            page: params.page ?? 1,
+            size: params.size ?? 20,
+            chain_id: params.chainId === undefined ? undefined : toRwaBackendChainId(params.chainId),
+        });
+        const result = await this.get<SwapApiResponse<RawRwaTokenList>>(url);
+        if (!result.ok || result.data.code !== 0) {
+            if (options.throwOnError) {
+                throw new Error(result.data.message ?? result.data.error?.[0] ?? 'Failed to search tokenized stocks');
+            }
+            return [];
+        }
+        return (result.data.data?.list ?? []).map(mapRawRwaToken);
+    }
+
+    async getSameStockTokens(
+        params: GetSameStockTokensParams,
+        options: { throwOnError?: boolean } = {},
+    ): Promise<SwapToken[]> {
+        const url = urlcat('/v1/token/rwa/tokens', {
+            chain_id: toRwaBackendChainId(params.chainId),
+            address: params.address,
+        });
+        const result = await this.get<SwapApiResponse<RawRwaTokenList>>(url);
+        if (!result.ok || result.data.code !== 0) {
+            if (options.throwOnError) {
+                throw new Error(result.data.message ?? result.data.error?.[0] ?? 'Failed to load related stocks');
+            }
+            return [];
+        }
+        return (result.data.data?.list ?? []).map(mapRawRwaToken);
+    }
+
+    async getAllTokens(chainId: number): Promise<SwapToken[]> {
+        const url = urlcat('/swap/dex/aggregator/all-tokens', { chainId: normalizeSolChainId(chainId) });
+        const result = await this.get<SwapApiResponse<InnerSwapResponse<RawTokenListItem>>>(url);
+        if (!result.ok || result.data.code !== 0 || result.data.data?.code !== '0') return [];
+        return (result.data.data.data ?? []).map(mapRawTokenListItem);
     }
 
     // Backend response is double-wrapped: TransformInterceptor { code: 0, data: SwapService { code: "0", data: [...] } }
     async getSwapQuote(params: GetQuoteParams): Promise<SwapQuote | null> {
         // Convert user decimal amount to smallest units (e.g., 0.1 ETH → 100000000000000000)
-        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0);
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const url = urlcat('/swap/dex/aggregator/quote', {
             fromTokenAddress: params.fromTokenAddress,
             toTokenAddress: params.toTokenAddress,
@@ -220,8 +512,94 @@ export class SwapEndpoint extends Fetch {
             fromAmount: fromAmountDecimal,
             toAmount: toAmountDecimal,
             rate: fromAmountNum > 0 ? toAmountNum / fromAmountNum : 0,
+            priceImpact: raw.priceImpactPercentage ?? raw.priceImpactPercent,
+            gasEstimate: raw.estimateGasFee,
             gasUsd: raw.tradeFee ? Number.parseFloat(raw.tradeFee) : undefined,
+            platformFeeUsd: parseOptionalNumber(raw.platformFee),
             minReceived,
+        };
+    }
+
+    async getStockQuote(params: GetStockQuoteParams): Promise<StockQuote | null> {
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
+        const url = urlcat('/swap/dex/stock/quote', {
+            chainId: toRwaBackendChainId(params.chainId),
+            amount: amountInSmallest,
+            fromTokenAddress: params.fromTokenAddress,
+            toTokenAddress: params.toTokenAddress,
+            userWalletAddress: params.userWalletAddress,
+            swapReceiverAddress: params.swapReceiverAddress,
+            slippagePercent: params.slippagePercent,
+        });
+        const result = await this.get<SwapApiResponse<InnerSwapResponse<RawQuoteData>>>(url);
+        const response = result.data as SwapApiResponse<InnerSwapResponse<RawQuoteData>> | undefined;
+        if (!result.ok || response?.code !== 0) {
+            throw new Error(response?.message ?? response?.error?.[0] ?? 'Failed to get stock quote');
+        }
+        const inner = response.data;
+        if (inner?.code !== '0') throw new Error(inner?.msg || 'Failed to get stock quote');
+        if (!inner.data?.length) return null;
+        return {
+            ...mapRawStockQuote(inner.data[0], normalizeSolChainId(params.chainId), params.slippagePercent),
+            receiverAddress: params.swapReceiverAddress ?? params.userWalletAddress,
+        };
+    }
+
+    async getStockApproveTransaction(params: GetStockApproveTransactionParams): Promise<ApproveTransaction | null> {
+        const url = urlcat('/swap/dex/stock/approve-transaction', {
+            chainId: toRwaBackendChainId(params.chainId),
+            tokenContractAddress: params.tokenContractAddress,
+            approveAmount: params.approveAmount,
+        });
+        const result = await this.get<SwapApiResponse<InnerSwapResponse<ApproveTransaction>>>(url);
+        const response = result.data as SwapApiResponse<InnerSwapResponse<ApproveTransaction>> | undefined;
+        if (!result.ok || response?.code !== 0) {
+            throw new Error(response?.message ?? response?.error?.[0] ?? 'Failed to create token approval');
+        }
+        const inner = response.data;
+        if (inner?.code !== '0') throw new Error(inner?.msg || 'Failed to create token approval');
+        if (!inner.data?.length) return null;
+        return inner.data[0];
+    }
+
+    async createStockOrder(params: GetStockSwapParams): Promise<StockSwapResult | null> {
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
+        const url = urlcat('/swap/dex/stock/swap', {
+            chainId: toRwaBackendChainId(params.chainId),
+            amount: amountInSmallest,
+            fromTokenAddress: params.fromTokenAddress,
+            toTokenAddress: params.toTokenAddress,
+            autoSlippage: params.autoSlippage,
+            slippage: params.slippagePercent,
+            userWalletAddress: params.userWalletAddress,
+            swapReceiverAddress: params.swapReceiverAddress,
+            signature: params.signature,
+            quoteId: params.quoteId,
+            signData: serializeStockIntentSignData(params.signData),
+        });
+        const result = await this.get<SwapApiResponse<InnerSwapResponse<RawStockSwapData>>>(url);
+        const response = result.data as SwapApiResponse<InnerSwapResponse<RawStockSwapData>> | undefined;
+        if (!result.ok || response?.code !== 0) {
+            throw new Error(response?.message ?? response?.error?.[0] ?? 'Failed to create stock swap order');
+        }
+        const inner = response.data;
+        if (inner?.code !== '0') throw new Error(inner?.msg || 'Failed to create stock swap order');
+        if (!inner.data?.length) return null;
+
+        const raw = inner.data[0];
+        const tx = getExecutableStockTransaction(raw.tx);
+        const rawRouterResult =
+            params.quoteId && params.signData
+                ? { ...raw.routerResult, mode: 'INTENT', signData: params.signData }
+                : raw.routerResult;
+        const routerResult = {
+            ...mapRawStockQuote(rawRouterResult, normalizeSolChainId(params.chainId), params.slippagePercent),
+            receiverAddress: params.swapReceiverAddress ?? params.userWalletAddress,
+        };
+        return {
+            routerResult: applyStockTransactionMinimum(routerResult, tx),
+            tx,
+            orderUid: raw.orderUid,
         };
     }
 
@@ -229,7 +607,7 @@ export class SwapEndpoint extends Fetch {
     // Backend response is double-wrapped: TransformInterceptor { code: 0, data: SwapService { code: "0", data: [...] } }
     async getSwapTransaction(params: GetSwapParams): Promise<SwapQuote | null> {
         // Convert user decimal amount to smallest units
-        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0);
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const url = urlcat('/swap/dex/aggregator/swap', {
             fromTokenAddress: params.fromTokenAddress,
             toTokenAddress: params.toTokenAddress,
@@ -265,7 +643,10 @@ export class SwapEndpoint extends Fetch {
             fromAmount: fromAmountDecimal,
             toAmount: toAmountDecimal,
             rate: fromAmountNum > 0 ? toAmountNum / fromAmountNum : 0,
+            priceImpact: raw.routerResult.priceImpactPercentage ?? raw.routerResult.priceImpactPercent,
+            gasEstimate: raw.routerResult.estimateGasFee,
             gasUsd: raw.routerResult.tradeFee ? Number.parseFloat(raw.routerResult.tradeFee) : undefined,
+            platformFeeUsd: parseOptionalNumber(raw.routerResult.platformFee),
             tx: raw.tx,
             routerAddress: raw.tx.to,
             minReceived,
@@ -275,7 +656,7 @@ export class SwapEndpoint extends Fetch {
     // Uses POST /swap/dex/cross-chain/approve-transaction/v2 which returns the correct
     // spender address from Relay quote (unlike the swap approve endpoint)
     async getCrossChainApproveTransaction(params: GetCrossChainBuildTxParams): Promise<ApproveTransaction | null> {
-        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0);
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const result = await this.post<SwapApiResponse<ApproveTransaction>>(
             '/swap/dex/cross-chain/approve-transaction/v2',
             {
@@ -297,7 +678,7 @@ export class SwapEndpoint extends Fetch {
 
     async getCrossChainQuote(params: GetCrossChainQuoteParams): Promise<CrossChainQuote | null> {
         // Convert user decimal amount to smallest units (e.g., 0.1 ETH → 100000000000000000)
-        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0);
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const result = await this.post<SwapApiResponse<RawCrossChainQuoteData>>('/swap/dex/cross-chain/quote', {
             originChainId: String(params.fromChainId),
             destinationChainId: String(params.toChainId),
@@ -373,6 +754,7 @@ export class SwapEndpoint extends Fetch {
             rate: fromAmountNum > 0 ? toAmountNum / fromAmountNum : 0,
             minReceived,
             gasUsd: raw.tradeFee ? Number.parseFloat(raw.tradeFee) : undefined,
+            platformFeeUsd: parseOptionalNumber(raw.platformFee),
             tx: raw.tx
                 ? {
                       data: raw.tx.data ?? '',
@@ -388,7 +770,7 @@ export class SwapEndpoint extends Fetch {
     // Build cross-chain swap transaction (uses same endpoint as quote)
     async getCrossChainBuildTx(params: GetCrossChainBuildTxParams): Promise<CrossChainBuildTxResponse | null> {
         // Convert user decimal amount to smallest units (e.g., 0.1 ETH → 100000000000000000)
-        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0);
+        const amountInSmallest = rightShift(params.amount, params.fromDecimals).toFixed(0, BigNumber.ROUND_DOWN);
         const result = await this.post<SwapApiResponse<RawCrossChainQuoteData>>('/swap/dex/cross-chain/quote', {
             originChainId: String(params.fromChainId),
             destinationChainId: String(params.toChainId),
@@ -424,13 +806,31 @@ export class SwapEndpoint extends Fetch {
     }
 
     // API response is double-wrapped: { code: 0, data: { code: "0", data: { tokenAssets: [...] } } }
-    async getUserTokenBalances(walletAddress: string, chainIds?: number[]): Promise<SwapToken[]> {
+    async getUserTokenBalances(
+        walletAddress: string,
+        chainIds?: number[],
+        options: { throwOnError?: boolean } = {},
+    ): Promise<SwapToken[]> {
         const url = urlcat('/swap/wallet/asset/muti-chain', {
             addresses: walletAddress,
             chains: chainIds?.join(','),
         });
-        const result = await this.get<SwapApiResponse<SwapApiResponse<{ tokenAssets: RawTokenAsset[] }>>>(url);
-        const outer = resolveFireflyResponseData(result.data);
+        const result =
+            await this.get<FlexibleCodeResponse<FlexibleCodeResponse<{ tokenAssets: RawTokenAsset[] }>>>(url);
+        const response = result.data;
+        const outer = response.data;
+        if (!result.ok || !isSuccessfulResponseCode(response.code) || !isSuccessfulResponseCode(outer?.code)) {
+            if (options.throwOnError) {
+                throw new Error(
+                    response.message ??
+                        response.error?.[0] ??
+                        outer?.message ??
+                        outer?.error?.[0] ??
+                        'Failed to load wallet balances',
+                );
+            }
+            return [];
+        }
         const rawAssets = outer?.data?.tokenAssets ?? [];
 
         return rawAssets.map((t) =>
@@ -439,11 +839,12 @@ export class SwapEndpoint extends Fetch {
                 symbol: t.symbol,
                 name: t.name,
                 decimals: Number.parseInt(t.decimals, 10) || 18,
-                chainId: Number.parseInt(t.chainIndex, 10),
+                chainId: normalizeSolChainId(Number.parseInt(t.chainIndex, 10)),
                 logoURI: t.tokenLogoUrl,
                 balance: t.balance,
                 price: t.tokenPrice ? Number.parseFloat(t.tokenPrice) : undefined,
                 isRiskToken: t.isRiskToken,
+                isStockToken: t.isStockToken,
             }),
         );
     }
@@ -467,11 +868,12 @@ export class SwapEndpoint extends Fetch {
                 symbol: t.symbol,
                 name: t.name,
                 decimals: Number.parseInt(t.decimals, 10) || 18,
-                chainId: Number.parseInt(t.chainIndex, 10),
+                chainId: normalizeSolChainId(Number.parseInt(t.chainIndex, 10)),
                 logoURI: t.tokenLogoUrl,
                 balance: t.balance,
                 price: t.tokenPrice ? Number.parseFloat(t.tokenPrice) : undefined,
                 isRiskToken: t.isRiskToken,
+                isStockToken: t.isStockToken,
             });
             const list = grouped.get(walletAddr);
             if (list) {
@@ -491,6 +893,7 @@ export class SwapEndpoint extends Fetch {
         const url = urlcat('/swap/wallet/token/search', {
             keyword: params.keyword,
             chain: params.chain,
+            is_filter_stock: params.isFilterStock ? 1 : undefined,
         });
         const result = await this.get<SwapApiResponse<InnerSwapResponse<RawTokenListItem>>>(url);
 
@@ -501,19 +904,7 @@ export class SwapEndpoint extends Fetch {
         const rawTokens = result.data.data?.data;
         if (!Array.isArray(rawTokens)) return [];
 
-        return rawTokens.map((token) =>
-            normalizeSwapToken({
-                address: token.tokenContractAddress,
-                symbol: token.tokenSymbol,
-                name: token.tokenName,
-                decimals: Number.parseInt(token.decimals, 10) || 18,
-                chainId: Number.parseInt(token.chainIndex, 10),
-                logoURI: token.tokenLogoUrl,
-                price: token.tokenPrice ? Number.parseFloat(token.tokenPrice) : undefined,
-                marketCapUsd: token.marketCapUsd,
-                priceChange24h: token.tokenPriceChange24h,
-            }),
-        );
+        return rawTokens.map(mapRawTokenListItem);
     }
 
     async getRecentTokens(params: RecentTokenParams = {}): Promise<RecentToken[]> {
@@ -521,6 +912,7 @@ export class SwapEndpoint extends Fetch {
             chains: params.chains,
             size: params.size ?? 20,
             cursor: params.cursor,
+            is_filter_stock: params.stockFilter,
         });
         const result = await this.get<SwapApiResponse<RecentTokenResponse>>(url);
 
@@ -576,28 +968,11 @@ export class SwapEndpoint extends Fetch {
 
         const rawTokens = result.data.data?.data ?? [];
 
-        return rawTokens.map((token) =>
-            normalizeSwapToken({
-                address: token.tokenContractAddress,
-                symbol: token.tokenSymbol,
-                name: token.tokenName,
-                decimals: Number.parseInt(token.decimals, 10) || 18,
-                chainId: Number.parseInt(token.chainIndex, 10),
-                logoURI: token.tokenLogoUrl,
-                price: token.tokenPrice ? Number.parseFloat(token.tokenPrice) : undefined,
-            }),
-        );
+        return rawTokens.map(mapRawTokenListItem);
     }
 
     // Upload swap transaction to backend for tx detail page
-    async uploadSwap(params: {
-        chain_id: number;
-        hash: string;
-        is_bridge: boolean;
-        is_copy?: boolean;
-        is_free_gas?: boolean;
-        comment?: string;
-    }): Promise<boolean> {
+    async uploadSwap(params: UploadSwapParams): Promise<boolean> {
         const result = await this.post<SwapApiResponse<string>>('/v1/swap/upload', {
             chain_id: params.chain_id,
             hash: params.hash,
@@ -605,17 +980,20 @@ export class SwapEndpoint extends Fetch {
             is_copy: params.is_copy ?? false,
             is_free_gas: params.is_free_gas ?? false,
             comment: params.comment ?? '',
+            ...(params.is_intent ? { is_intent: true } : {}),
         });
         return result.ok && result.data.code === 0;
     }
 
     // Fetch swap detail by hash (is_realtime=true forces API lookup)
-    async getSwapDetail(params: { chain_id: number; hash: string; is_bridge: boolean }): Promise<boolean> {
-        const result = await this.post<SwapApiResponse<unknown[]>>('/v1/swap/detail', {
+    async getSwapDetail(params: GetSwapDetailParams): Promise<SwapDetail | null> {
+        const result = await this.post<SwapApiResponse<SwapDetail[]>>('/v1/swap/detail', {
             list: [{ chain_id: params.chain_id, hash: params.hash }],
             is_realtime: true,
             is_bridge: params.is_bridge,
+            ...(params.is_intent ? { is_intent: true } : {}),
         });
-        return result.ok && result.data.code === 0 && !!result.data.data?.length;
+        if (!result.ok || result.data.code !== 0) return null;
+        return result.data.data?.[0] ?? null;
     }
 }

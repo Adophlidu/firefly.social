@@ -765,6 +765,9 @@ msgstr "프로필에서 검색"
 msgid "Casts"
 msgstr "게시물"
 
+msgid "Search results could not be loaded."
+msgstr ""
+
 msgid "Club details"
 msgstr "클럽 상세"
 
@@ -2951,6 +2954,9 @@ msgstr "게시 실패"
 msgid "Internal Server Error. Please try again later."
 msgstr "내부 서버 오류입니다. 나중에 다시 시도해 주세요."
 
+msgid "Some search results could not be loaded."
+msgstr ""
+
 msgid "No cybercrime involved."
 msgstr "사이버 범죄가 관련되어 있지 않습니다."
 
@@ -3289,6 +3295,9 @@ msgstr "서명하여 확인"
 
 msgid "Due to <0>X's API limitations</0>, you can only reply to posts that mention you."
 msgstr "<0>X API 제한</0>으로 인해 회원님을 멘션한 게시물에만 답글을 달 수 있습니다."
+
+msgid "Tokenized Stock"
+msgstr "토큰화 주식"
 
 msgid "Failed to load groups"
 msgstr "그룹을 불러오지 못했습니다"

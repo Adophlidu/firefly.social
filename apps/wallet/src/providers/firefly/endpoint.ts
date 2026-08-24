@@ -43,6 +43,7 @@ import {
     type PreviewPolymarketWithdrawResponse,
     type Response,
     type SearchProfileResponse,
+    type SearchTokenInfosResponse,
     type SearchTokenResponse,
     type TokenAsset,
     type WalletHistoryTransactionsResponse,
@@ -177,6 +178,15 @@ export class FireflyEndpoint extends Fetch {
             query,
         });
         const result = await this.get<SearchTokenResponse>(url);
+        return resolveFireflyResponseData(result.data);
+    }
+
+    async searchTokenInfos(query: string, fuzzy = false) {
+        const url = urlcat('/v2/token/search', {
+            query,
+            full: fuzzy ? 0 : 1,
+        });
+        const result = await this.get<SearchTokenInfosResponse>(url);
         return resolveFireflyResponseData(result.data);
     }
 

@@ -1,9 +1,10 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
-import { isNativeTokenOrSameAddress } from '@dimensiondev/web3/utils';
 import { atom } from 'jotai';
 import { mainnet } from 'viem/chains';
 
+import { isSameSwapChain, isSameSwapToken } from '#/helpers/swap/swapPairPolicy.js';
 import { DEFAULT_SWAP_TOKENS, getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
+import type { SwapToken } from '#/providers/swap/types.js';
 
 export const accessPathAtom = atom<SwapAccessPath>(SwapAccessPath.WalletGUI); // Default to Wallet GUI
 
@@ -35,6 +36,13 @@ export const fromAddressAtom = atom<string | null>(defaultPair.first.contractAdd
 export const toAddressAtom = atom<string | null>(defaultPair.second.contractAddress);
 export const fromAmountAtom = atom<string>('');
 
+// The generic token-detail endpoint does not expose stock metadata, so preserve it with the selection.
+export const fromStockTokenAtom = atom<SwapToken | null>(null);
+export const toStockTokenAtom = atom<SwapToken | null>(null);
+export type SwapTokenKind = 'crypto' | 'stock' | 'unknown';
+export const fromTokenKindAtom = atom<SwapTokenKind>('crypto');
+export const toTokenKindAtom = atom<SwapTokenKind>('crypto');
+
 // Chain selection (default to Ethereum mainnet)
 export const fromChainIdAtom = atom<number | null>(mainnet.id);
 export const toChainIdAtom = atom<number | null>(mainnet.id);
@@ -43,7 +51,7 @@ export const toChainIdAtom = atom<number | null>(mainnet.id);
 export const isCrossChainAtom = atom((get) => {
     const from = get(fromChainIdAtom) || mainnet.id;
     const to = get(toChainIdAtom) || mainnet.id;
-    return from !== to;
+    return !isSameSwapChain(from, to);
 });
 
 // UI state
@@ -67,14 +75,29 @@ export const swapTokensAtom = atom(null, (get, set) => {
 
     const payWallet = get(selectedPayWalletAtom);
     const receiveWallet = get(selectedReceiveWalletAtom);
+    const fromStockToken = get(fromStockTokenAtom);
+    const toStockToken = get(toStockTokenAtom);
+    const fromTokenKind = get(fromTokenKindAtom);
+    const toTokenKind = get(toTokenKindAtom);
 
     set(fromAddressAtom, toAddr);
     set(toAddressAtom, fromAddr);
     set(fromChainIdAtom, resolvedToChain);
     set(toChainIdAtom, resolvedFromChain);
+    set(fromStockTokenAtom, toStockToken);
+    set(toStockTokenAtom, fromStockToken);
+    set(fromTokenKindAtom, toTokenKind);
+    set(toTokenKindAtom, fromTokenKind);
 
     // Safety: if both sides end up being the same token after flip, auto-switch "to"
-    if (resolvedToChain === resolvedFromChain && toAddr && fromAddr && isNativeTokenOrSameAddress(toAddr, fromAddr)) {
+    if (
+        toAddr &&
+        fromAddr &&
+        isSameSwapToken(
+            { chainId: resolvedToChain, address: toAddr },
+            { chainId: resolvedFromChain, address: fromAddr },
+        )
+    ) {
         const counterpart = getCounterpartAddress(resolvedToChain, toAddr);
         if (counterpart) set(toAddressAtom, counterpart);
     }
@@ -88,33 +111,137 @@ export const swapTokensAtom = atom(null, (get, set) => {
 function getCounterpartAddress(chainId: number, address: string): string | null {
     const defaults = getDefaultSwapToken(chainId);
     if (!defaults) return null;
-    if (isNativeTokenOrSameAddress(address, defaults.first.contractAddress)) return defaults.second.contractAddress;
-    if (isNativeTokenOrSameAddress(address, defaults.second.contractAddress)) return defaults.first.contractAddress;
+    if (isSameSwapToken({ chainId, address }, { chainId, address: defaults.first.contractAddress })) {
+        return defaults.second.contractAddress;
+    }
+    if (isSameSwapToken({ chainId, address }, { chainId, address: defaults.second.contractAddress })) {
+        return defaults.first.contractAddress;
+    }
     return defaults.first.contractAddress;
 }
 
+interface SetSwapTokenPayload {
+    address: string;
+    chainId: number;
+    token?: SwapToken;
+}
+
+interface HydrateSwapPairPayload {
+    from: SetSwapTokenPayload;
+    to: SetSwapTokenPayload;
+}
+
+function getSelectedStockToken(payload: SetSwapTokenPayload) {
+    return payload.token?.isStockToken === true ? payload.token : null;
+}
+
+function getSelectedTokenKind(payload: SetSwapTokenPayload): SwapTokenKind {
+    if (!payload.token) return 'unknown';
+    return payload.token.isStockToken === true ? 'stock' : 'crypto';
+}
+
+export const hydrateSwapPairAtom = atom(null, (_, set, payload: HydrateSwapPairPayload) => {
+    set(fromAddressAtom, payload.from.address);
+    set(fromChainIdAtom, payload.from.chainId);
+    set(fromStockTokenAtom, getSelectedStockToken(payload.from));
+    set(fromTokenKindAtom, getSelectedTokenKind(payload.from));
+
+    set(toAddressAtom, payload.to.address);
+    set(toChainIdAtom, payload.to.chainId);
+    set(toStockTokenAtom, getSelectedStockToken(payload.to));
+    set(toTokenKindAtom, getSelectedTokenKind(payload.to));
+
+    set(fromAmountAtom, '');
+});
+
+function isOffSelectedStockNetwork(
+    payload: SetSwapTokenPayload,
+    stockToken: SwapToken | null,
+    stockChainId: number | null,
+): boolean {
+    if (!stockToken) return false;
+    return !isSameSwapChain(payload.chainId, stockChainId ?? stockToken.chainId);
+}
+
 /** Set the "from" token with automatic conflict resolution: if it matches "to", switch "to" to the counterpart */
-export const setFromTokenAtom = atom(null, (get, set, { address, chainId }: { address: string; chainId: number }) => {
-    set(fromAddressAtom, address);
-    set(fromChainIdAtom, chainId);
+export const setFromTokenAtom = atom(null, (get, set, payload: SetSwapTokenPayload) => {
+    const { address, chainId } = payload;
+    const selectedStockToken = getSelectedStockToken(payload);
+    const selectedTokenKind = getSelectedTokenKind(payload);
+    const toStockToken = get(toStockTokenAtom);
     const toChain = get(toChainIdAtom);
     const toAddr = get(toAddressAtom);
-    if (chainId === toChain && toAddr && isNativeTokenOrSameAddress(address, toAddr)) {
+
+    // A stock leg fixes the pair's network. Ignore stale or off-network selections instead of
+    // silently deleting the stock leg and changing the user's configured amount.
+    if (isOffSelectedStockNetwork(payload, toStockToken, toChain)) return;
+
+    const shouldMoveOppositeCrypto =
+        selectedStockToken !== null && toStockToken === null && !isSameSwapChain(chainId, toChain);
+    const oppositeCryptoAddress = shouldMoveOppositeCrypto ? getCounterpartAddress(chainId, address) : null;
+    if (shouldMoveOppositeCrypto && !oppositeCryptoAddress) return;
+
+    set(fromAddressAtom, address);
+    set(fromChainIdAtom, chainId);
+    set(fromStockTokenAtom, selectedStockToken);
+    set(fromTokenKindAtom, selectedTokenKind);
+
+    if (shouldMoveOppositeCrypto) {
+        set(toAddressAtom, oppositeCryptoAddress);
+        set(toChainIdAtom, chainId);
+        set(toStockTokenAtom, null);
+        set(toTokenKindAtom, 'crypto');
+        return;
+    }
+
+    if (toChain && toAddr && isSameSwapToken({ address, chainId }, { address: toAddr, chainId: toChain })) {
         const counterpart = getCounterpartAddress(chainId, address);
-        if (counterpart) set(toAddressAtom, counterpart);
+        if (counterpart) {
+            set(toAddressAtom, counterpart);
+            set(toStockTokenAtom, null);
+            set(toTokenKindAtom, 'crypto');
+        }
     }
 });
 
 /** Set the "to" token with automatic conflict resolution: if it matches "from", switch "from" to the counterpart */
-export const setToTokenAtom = atom(null, (get, set, { address, chainId }: { address: string; chainId: number }) => {
-    set(toAddressAtom, address);
-    set(toChainIdAtom, chainId);
+export const setToTokenAtom = atom(null, (get, set, payload: SetSwapTokenPayload) => {
+    const { address, chainId } = payload;
+    const selectedStockToken = getSelectedStockToken(payload);
+    const selectedTokenKind = getSelectedTokenKind(payload);
+    const fromStockToken = get(fromStockTokenAtom);
     const fromChain = get(fromChainIdAtom);
     const fromAddr = get(fromAddressAtom);
-    if (chainId === fromChain && fromAddr && isNativeTokenOrSameAddress(address, fromAddr)) {
+
+    // A stock leg fixes the pair's network. Ignore stale or off-network selections instead of
+    // silently deleting the stock leg and changing the user's configured amount.
+    if (isOffSelectedStockNetwork(payload, fromStockToken, fromChain)) return;
+
+    const shouldMoveOppositeCrypto =
+        selectedStockToken !== null && fromStockToken === null && !isSameSwapChain(chainId, fromChain);
+    const oppositeCryptoAddress = shouldMoveOppositeCrypto ? getCounterpartAddress(chainId, address) : null;
+    if (shouldMoveOppositeCrypto && !oppositeCryptoAddress) return;
+
+    set(toAddressAtom, address);
+    set(toChainIdAtom, chainId);
+    set(toStockTokenAtom, selectedStockToken);
+    set(toTokenKindAtom, selectedTokenKind);
+
+    if (shouldMoveOppositeCrypto) {
+        set(fromAddressAtom, oppositeCryptoAddress);
+        set(fromChainIdAtom, chainId);
+        set(fromStockTokenAtom, null);
+        set(fromTokenKindAtom, 'crypto');
+        set(fromAmountAtom, '');
+        return;
+    }
+
+    if (fromChain && fromAddr && isSameSwapToken({ address, chainId }, { address: fromAddr, chainId: fromChain })) {
         const counterpart = getCounterpartAddress(chainId, address);
         if (counterpart) {
             set(fromAddressAtom, counterpart);
+            set(fromStockTokenAtom, null);
+            set(fromTokenKindAtom, 'crypto');
             set(fromAmountAtom, '');
         }
     }

@@ -74,6 +74,9 @@ msgstr "載入失敗"
 msgid "Failed to disable authentication"
 msgstr "停用身份驗證失敗"
 
+msgid "Crypto"
+msgstr "加密貨幣"
+
 msgid "Failed to remove favorite."
 msgstr "移除收藏失敗。"
 
@@ -207,6 +210,9 @@ msgstr "確認重設 PIN 碼？為了您的安全，此操作需要向您的備�
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "您輸入的 PIN 碼不一致。請檢查並重試。"
 
+msgid "Your order has been submitted."
+msgstr "您的訂單已提交。"
+
 msgid "Trading history"
 msgstr "交易記錄"
 
@@ -230,6 +236,9 @@ msgstr "您的私鑰"
 
 msgid "Retry"
 msgstr "重試"
+
+msgid "Show less"
+msgstr "收起"
 
 msgid "Tokens"
 msgstr "代幣"
@@ -473,6 +482,9 @@ msgstr "錢包或市場無法使用。"
 msgid "Slippage"
 msgstr "滑點"
 
+msgid "Token categories"
+msgstr "代幣類別"
+
 msgid "Available"
 msgstr "可用"
 
@@ -539,8 +551,14 @@ msgstr "永續合約記錄"
 msgid "Pay Wallet"
 msgstr "支付錢包"
 
+msgid "Unable to load tokenized stocks"
+msgstr ""
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "控制用於 {coin} 倉位的槓桿。最大槓桿為 {max} 倍。"
+
+msgid "No liquidity route found"
+msgstr "找不到可用的流動性路由"
 
 msgid "Margin can only be added to isolated positions."
 msgstr "只有逐倉倉位可以追加保證金。"
@@ -701,6 +719,9 @@ msgstr "當前"
 msgid "Added"
 msgstr "已新增"
 
+msgid "Submitting your order..."
+msgstr "正在提交您的訂單..."
+
 msgid "Reload"
 msgstr "重新載入"
 
@@ -805,6 +826,9 @@ msgstr "已經到底啦。"
 msgid "View"
 msgstr "查看"
 
+msgid "Same-stock tokens"
+msgstr "同一股票的代幣"
+
 msgid "Trading History"
 msgstr "交易記錄"
 
@@ -894,6 +918,9 @@ msgstr "網路費用 (Gas)"
 msgid "Isolated"
 msgstr "逐倉"
 
+msgid "Quote Expired — Refresh"
+msgstr "報價已過期 — 重新整理"
+
 msgid "Please re-enter the PIN you just set to confirm."
 msgstr "請重新輸入您剛剛設定的 PIN 碼以確認。"
 
@@ -905,6 +932,9 @@ msgstr "美東時間午夜 12 點"
 
 msgid "EVM"
 msgstr "EVM"
+
+msgid "{sameStockSymbol} tokens"
+msgstr "{sameStockSymbol} 代幣"
 
 msgid "Confirming your transaction..."
 msgstr "正在確認交易..."
@@ -970,11 +1000,17 @@ msgstr "調整槓桿"
 msgid "Expiration"
 msgstr "有效期"
 
+msgid "Show all"
+msgstr "顯示全部"
+
 msgid "Stop Loss"
 msgstr "止損"
 
 msgid "Add"
 msgstr "新增"
+
+msgid "Choose a network"
+msgstr "選擇網路"
 
 msgid "Confirm new PIN"
 msgstr "確認新 PIN 碼"
@@ -1001,6 +1037,9 @@ msgstr "{betText} • 獲利 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "使用 <0>{0}</0>"
 
+msgid "Some token data could not be loaded."
+msgstr ""
+
 msgid "Max position size decreases the higher your leverage."
 msgstr "槓桿越高，最大持倉規模越小。"
 
@@ -1021,6 +1060,9 @@ msgstr "全部"
 
 msgid "Search symbol or contract"
 msgstr "搜尋代號或合約地址"
+
+msgid "Not supported for Tokenized Stocks"
+msgstr "不支援代幣化股票"
 
 msgid "Custom Allowance"
 msgstr "自訂額度"
@@ -1090,6 +1132,9 @@ msgstr "均價"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "目前槓桿下的最大持倉：{maxPosition} USDC。"
+
+msgid "Platform Fee"
+msgstr ""
 
 msgid "Total traded"
 msgstr "總交易量"
@@ -1301,14 +1346,23 @@ msgstr "為了保護您的資產安全，請輸入發送到您的備援信箱 {0
 msgid "Close losses"
 msgstr "平掉虧損"
 
+msgid "Tokenized stock"
+msgstr "代幣化股票"
+
 msgid "Primary"
 msgstr "主要"
 
 msgid "Remove"
 msgstr "移除"
 
+msgid "Price Impact"
+msgstr ""
+
 msgid "No history yet"
 msgstr "暫無記錄"
+
+msgid "Market Closed"
+msgstr "市場已休市"
 
 msgid "Save"
 msgstr "儲存"
@@ -1337,11 +1391,18 @@ msgstr "透過加密貨幣地址入金"
 msgid "Contract address"
 msgstr "合約地址"
 
+#. placeholder {0}: token.symbol
+msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
+msgstr ""
+
 msgid "Trade Value"
 msgstr "成交額"
 
 msgid "Cancel order"
 msgstr "取消訂單"
+
+msgid "Deposit via QR code"
+msgstr ""
 
 msgid "into your perps account"
 msgstr "到您的永續合約帳戶"
@@ -1394,6 +1455,9 @@ msgstr "預測市場"
 
 msgid "Your transaction failed."
 msgstr "您的交易失敗。"
+
+msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
+msgstr ""
 
 msgid "Take Profit / Stop Loss"
 msgstr "止盈 / 止損"
@@ -1629,3 +1693,6 @@ msgstr "餘額：{0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "錢包地址無效"
+
+msgid "Trading Suspended"
+msgstr "交易已暫停"

@@ -1455,6 +1455,29 @@ export interface SearchTokenInfo extends Omit<TokenWithMarketData, 'id'> {
 
 export type SearchTokenInfosResponse = Response<SearchTokenInfo[]>;
 
+export interface RWAToken {
+    id: number;
+    chain_index?: string | null;
+    chain_id: number;
+    token_contract_address: string;
+    token_symbol?: string | null;
+    token_name?: string | null;
+    stock_code?: string | null;
+    issuer?: string | null;
+    logo_url?: string | null;
+    issue_logo_url?: string | null;
+    decimal?: string | null;
+    price?: string | null;
+    price_change_24h?: string | null;
+    market_cap?: string | null;
+    volume_24h?: string | null;
+    token_to_asset_ratio?: string | null;
+}
+
+export type SearchRWATokensResponse = Response<{
+    list: RWAToken[];
+}>;
+
 export interface TrendingToken {
     market_cap_usd: string;
     volume_usd: {
@@ -1784,6 +1807,8 @@ export interface SwapActivity {
     owner: string;
     chain_id: number;
     tx_status: string;
+    is_intent?: boolean;
+    intent_status?: number | null;
     error_msg: string;
     hash: string;
     router_address: string;

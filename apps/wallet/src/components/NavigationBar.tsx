@@ -1,4 +1,5 @@
 import ComebackIcon from '@dimensiondev/assets/comeback2.svg';
+import { t } from '@lingui/core/macro';
 import type { HTMLProps, ReactNode } from 'react';
 
 import { Button } from '#/components/ui/button.js';
@@ -29,10 +30,11 @@ export function NavigationBar({
             <Button
                 variant="ghost"
                 size="icon"
+                aria-label={t`Back`}
                 className="absolute left-2 top-1/2 -translate-y-1/2 [&_svg]:size-6"
                 onClick={() => (onBack ? onBack() : comeback())}
             >
-                {backIcon ?? <ComebackIcon />}
+                {backIcon ?? <ComebackIcon aria-hidden />}
             </Button>
             {children}
         </div>

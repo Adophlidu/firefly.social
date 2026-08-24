@@ -74,6 +74,9 @@ msgstr "불러오기 실패"
 msgid "Failed to disable authentication"
 msgstr "인증 비활성화 실패"
 
+msgid "Crypto"
+msgstr "암호화폐"
+
 msgid "Failed to remove favorite."
 msgstr "즐겨찾기 삭제에 실패했습니다."
 
@@ -207,6 +210,9 @@ msgstr "PIN 코드를 재설정하시겠습니까? 보안을 위해 신원 확�
 msgid "The PINs you entered do not match. Please check and try again."
 msgstr "입력한 PIN이 일치하지 않습니다. 확인 후 다시 시도해 주세요."
 
+msgid "Your order has been submitted."
+msgstr "주문이 제출되었습니다."
+
 msgid "Trading history"
 msgstr "거래 내역"
 
@@ -230,6 +236,9 @@ msgstr "개인 키"
 
 msgid "Retry"
 msgstr "다시 시도"
+
+msgid "Show less"
+msgstr "간략히 보기"
 
 msgid "Tokens"
 msgstr "토큰"
@@ -473,6 +482,9 @@ msgstr "지갑 또는 시장을 사용할 수 없습니다."
 msgid "Slippage"
 msgstr "슬리피지"
 
+msgid "Token categories"
+msgstr "토큰 카테고리"
+
 msgid "Available"
 msgstr "사용 가능"
 
@@ -539,8 +551,14 @@ msgstr "무기한 계약 내역"
 msgid "Pay Wallet"
 msgstr "결제 지갑"
 
+msgid "Unable to load tokenized stocks"
+msgstr ""
+
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin} 포지션에 사용되는 레버리지를 조정합니다. 최대 레버리지는 {max}x입니다."
+
+msgid "No liquidity route found"
+msgstr "유동성 경로를 찾을 수 없습니다"
 
 msgid "Margin can only be added to isolated positions."
 msgstr "격리 포지션에만 증거금을 추가할 수 있습니다."
@@ -701,6 +719,9 @@ msgstr "현재"
 msgid "Added"
 msgstr "추가됨"
 
+msgid "Submitting your order..."
+msgstr "주문 제출 중..."
+
 msgid "Reload"
 msgstr "새로고침"
 
@@ -805,6 +826,9 @@ msgstr "더 이상 없습니다."
 msgid "View"
 msgstr "보기"
 
+msgid "Same-stock tokens"
+msgstr "동일 종목 토큰"
+
 msgid "Trading History"
 msgstr "거래 내역"
 
@@ -894,6 +918,9 @@ msgstr "네트워크 수수료"
 msgid "Isolated"
 msgstr "격리"
 
+msgid "Quote Expired — Refresh"
+msgstr "견적 만료 — 새로고침"
+
 msgid "Please re-enter the PIN you just set to confirm."
 msgstr "방금 설정한 PIN을 다시 입력하여 확인해 주세요."
 
@@ -905,6 +932,9 @@ msgstr "동부시간 오전 12시"
 
 msgid "EVM"
 msgstr "EVM"
+
+msgid "{sameStockSymbol} tokens"
+msgstr "{sameStockSymbol} 토큰"
 
 msgid "Confirming your transaction..."
 msgstr "트랜잭션 확인 중..."
@@ -970,11 +1000,17 @@ msgstr "레버리지 조정"
 msgid "Expiration"
 msgstr "만료"
 
+msgid "Show all"
+msgstr "모두 보기"
+
 msgid "Stop Loss"
 msgstr "스탑 로스"
 
 msgid "Add"
 msgstr "추가"
+
+msgid "Choose a network"
+msgstr "네트워크 선택"
 
 msgid "Confirm new PIN"
 msgstr "새 PIN 확인"
@@ -1001,6 +1037,9 @@ msgstr "{betText} • 수익 <0>{wonText}({pctText})</0>"
 msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> 사용"
 
+msgid "Some token data could not be loaded."
+msgstr ""
+
 msgid "Max position size decreases the higher your leverage."
 msgstr "레버리지가 높을수록 최대 포지션 규모가 줄어듭니다."
 
@@ -1021,6 +1060,9 @@ msgstr "전체"
 
 msgid "Search symbol or contract"
 msgstr "심볼 또는 컨트랙트 검색"
+
+msgid "Not supported for Tokenized Stocks"
+msgstr "토큰화 주식은 지원되지 않습니다"
 
 msgid "Custom Allowance"
 msgstr "사용자 지정 한도"
@@ -1090,6 +1132,9 @@ msgstr "평균가"
 
 msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "현재 레버리지에서 최대 포지션: {maxPosition} USDC."
+
+msgid "Platform Fee"
+msgstr ""
 
 msgid "Total traded"
 msgstr "총 거래량"
@@ -1301,14 +1346,23 @@ msgstr "자산 보호를 위해 복구 이메일 {0}로 전송된 인증 코드�
 msgid "Close losses"
 msgstr "손실 포지션 종료"
 
+msgid "Tokenized stock"
+msgstr "토큰화 주식"
+
 msgid "Primary"
 msgstr "기본"
 
 msgid "Remove"
 msgstr "제거"
 
+msgid "Price Impact"
+msgstr ""
+
 msgid "No history yet"
 msgstr "아직 내역이 없습니다"
+
+msgid "Market Closed"
+msgstr "시장 마감"
 
 msgid "Save"
 msgstr "저장"
@@ -1337,11 +1391,18 @@ msgstr "암호화 주소로 입금"
 msgid "Contract address"
 msgstr "컨트랙트 주소"
 
+#. placeholder {0}: token.symbol
+msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
+msgstr ""
+
 msgid "Trade Value"
 msgstr "거래 금액"
 
 msgid "Cancel order"
 msgstr "주문 취소"
+
+msgid "Deposit via QR code"
+msgstr ""
 
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
@@ -1394,6 +1455,9 @@ msgstr "예측 마켓"
 
 msgid "Your transaction failed."
 msgstr "트랜잭션이 실패했습니다."
+
+msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
+msgstr ""
 
 msgid "Take Profit / Stop Loss"
 msgstr "테이크 프로핏 / 스탑 로스"
@@ -1629,3 +1693,6 @@ msgstr "잔액: {0} {1}"
 
 msgid "This wallet address is invalid"
 msgstr "유효하지 않은 지갑 주소입니다"
+
+msgid "Trading Suspended"
+msgstr "거래 중단"

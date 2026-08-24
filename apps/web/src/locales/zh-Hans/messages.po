@@ -765,6 +765,9 @@ msgstr "在个人资料中搜索"
 msgid "Casts"
 msgstr "帖子"
 
+msgid "Search results could not be loaded."
+msgstr ""
+
 msgid "Club details"
 msgstr "圈子详情"
 
@@ -2951,6 +2954,9 @@ msgstr "发布失败"
 msgid "Internal Server Error. Please try again later."
 msgstr "内部服务错误。请稍后重试。"
 
+msgid "Some search results could not be loaded."
+msgstr ""
+
 msgid "No cybercrime involved."
 msgstr "不涉及网络犯罪。"
 
@@ -3289,6 +3295,9 @@ msgstr "签名确认"
 
 msgid "Due to <0>X's API limitations</0>, you can only reply to posts that mention you."
 msgstr "由于 <0>X 的 API 限制</0>，你只能回复提及你的帖子。"
+
+msgid "Tokenized Stock"
+msgstr "代币化股票"
 
 msgid "Failed to load groups"
 msgstr "加载群组失败"
