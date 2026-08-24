@@ -31,7 +31,6 @@ import {
     PaperAirplaneIcon,
     PencilSquareIcon,
     PhotoIcon,
-    PuzzlePieceIcon,
     QuestionMarkCircleIcon,
     ScaleIcon,
     SparklesIcon,
@@ -208,7 +207,7 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
     grep: <DocumentMagnifyingGlassIcon width={14} height={14} />,
     glob: <FolderIcon width={14} height={14} />,
     image: <PhotoIcon width={14} height={14} />,
-    skill: <PuzzlePieceIcon width={14} height={14} />,
+    skill: null,
 };
 
 /** Phrase after the tool name. In-flight keeps the separator dot; settled rows drop it and mute the detail. */
@@ -437,17 +436,19 @@ export const ToolCallCard = memo(function ToolCallCard({
         return (
             <div className="flex flex-col gap-2">
                 <div className="flex h-6 items-center gap-1.5">
-                    <span className="text-second flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                        {isQuestion ? (
-                            pending ? (
+                    {isQuestion ? (
+                        <span className="text-second flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
+                            {pending ? (
                                 <QuestionMarkCircleIcon width={14} height={14} />
                             ) : (
                                 <ChatBubbleLeftRightIcon width={14} height={14} />
-                            )
-                        ) : (
-                            TOOL_ICONS[model.icon]
-                        )}
-                    </span>
+                            )}
+                        </span>
+                    ) : TOOL_ICONS[model.icon] ? (
+                        <span className="text-second flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
+                            {TOOL_ICONS[model.icon]}
+                        </span>
+                    ) : null}
                     <span className="text-second text-xs">{model.title}</span>
                     {pending ? <span className="text-second text-xs">· {t`Needs your approval`}</span> : null}
                 </div>
@@ -601,40 +602,53 @@ export const ToolCallCard = memo(function ToolCallCard({
     const todosFinished = todoItems !== null && areTodosFinished(todoItems);
     const showTodoList = todoItems !== null && (!todosFinished || todosExpanded);
     const rowIcon = isError ? <XCircleIcon width={14} height={14} /> : TOOL_ICONS[model.icon];
+    const showIconSlot = Boolean(rowIcon) || todosFinished;
     const summaryInner = (
         <span className={classNames('flex max-w-full min-w-0 items-center', isRunning ? css.pulse : undefined)}>
-            <span
-                className={classNames(
-                    'text-second flex size-3.5 shrink-0 items-center justify-center',
-                    todosFinished ? 'relative' : undefined,
-                )}
-                aria-hidden
-            >
-                {todosFinished ? (
-                    <>
-                        <span
-                            className={classNames(
-                                'inline-flex transition-opacity',
-                                todosExpanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
+            {showIconSlot ? (
+                <span
+                    className={classNames(
+                        'text-second flex size-3.5 shrink-0 items-center justify-center',
+                        todosFinished ? 'relative' : undefined,
+                    )}
+                    aria-hidden
+                >
+                    {todosFinished ? (
+                        <>
+                            <span
+                                className={classNames(
+                                    'inline-flex transition-opacity',
+                                    todosExpanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
+                                )}
+                            >
+                                {rowIcon}
+                            </span>
+                            {todosExpanded ? (
+                                <ChevronUpIcon
+                                    width={14}
+                                    height={14}
+                                    className="text-second absolute inset-0 m-auto"
+                                />
+                            ) : (
+                                <ChevronDownIcon
+                                    width={14}
+                                    height={14}
+                                    className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
+                                />
                             )}
-                        >
-                            {rowIcon}
-                        </span>
-                        {todosExpanded ? (
-                            <ChevronUpIcon width={14} height={14} className="text-second absolute inset-0 m-auto" />
-                        ) : (
-                            <ChevronDownIcon
-                                width={14}
-                                height={14}
-                                className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
-                            />
-                        )}
-                    </>
-                ) : (
-                    rowIcon
-                )}
+                        </>
+                    ) : (
+                        rowIcon
+                    )}
+                </span>
+            ) : null}
+            <span
+                className={classNames('text-second shrink-0 text-xs', {
+                    'ml-1.5': showIconSlot,
+                })}
+            >
+                {model.title}
             </span>
-            <span className="text-second ml-1.5 shrink-0 text-xs">{model.title}</span>
             {summaryText ? (
                 <ToolRowPhrase running={isRunning} href={summaryHref} danger={isError}>
                     {summaryText}

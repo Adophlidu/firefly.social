@@ -251,7 +251,6 @@ export const AssistantMessage = memo(function AssistantMessage({
                                     thinkEffort={null}
                                     durationMs={node.durationMs}
                                     startMs={node.startMs}
-                                    expandAll={node.items.some((item) => item.type === 'group')}
                                     trailing={previewTrailing(workedParts(node.items))}
                                 >
                                     {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}

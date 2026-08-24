@@ -1,7 +1,6 @@
 'use client';
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
-import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -58,14 +57,6 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                 onClick={() => setExpanded((current) => !current)}
             >
                 <span className="relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                    <TipsIcon
-                        width={14}
-                        height={14}
-                        className={classNames(
-                            'text-second transition-opacity',
-                            expanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
-                        )}
-                    />
                     <ArrowDownIcon
                         width={14}
                         height={14}

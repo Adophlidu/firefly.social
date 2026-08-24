@@ -234,7 +234,6 @@ const DemoTimeline = memo(function DemoTimeline({
                                 thinkEffort={null}
                                 durationMs={node.durationMs}
                                 startMs={node.startMs}
-                                expandAll={node.items.some((item) => item.type === 'group')}
                             >
                                 {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
                             </TurnActivityRow>

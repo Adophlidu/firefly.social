@@ -6,26 +6,21 @@ import {
     ArrowTrendingUpIcon,
     BanknotesIcon,
     CheckCircleIcon,
-    ChevronDoubleDownIcon,
-    ChevronDoubleUpIcon,
     ChevronDownIcon,
     ChevronUpIcon,
     CircleStackIcon,
     ClipboardDocumentListIcon,
     CommandLineIcon,
     CubeTransparentIcon,
-    LightBulbIcon,
     MagnifyingGlassIcon,
     PencilSquareIcon,
-    PuzzlePieceIcon,
     SparklesIcon,
     UserIcon,
 } from '@heroicons/react/24/outline';
-import { Trans, useLingui } from '@lingui/react/macro';
-import { createContext, memo, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { Trans } from '@lingui/react/macro';
+import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import css from '#/ToolCallCard.module.css';
-import { Tooltip } from '#/Tooltip.js';
 import {
     type ActivityGroup,
     type ActivityKind,
@@ -37,7 +32,7 @@ import {
 } from '#/turnTimeline.js';
 
 const ACTIVITY_ICONS: Record<ActivityKind | 'worked', ReactNode> = {
-    think: <LightBulbIcon width={14} height={14} />,
+    think: null,
     explore: <MagnifyingGlassIcon width={14} height={14} />,
     edit: <PencilSquareIcon width={14} height={14} />,
     run: <CommandLineIcon width={14} height={14} />,
@@ -47,7 +42,7 @@ const ACTIVITY_ICONS: Record<ActivityKind | 'worked', ReactNode> = {
     trade: <ArrowsRightLeftIcon width={14} height={14} />,
     social: <UserIcon width={14} height={14} />,
     wallet: <BanknotesIcon width={14} height={14} />,
-    skill: <PuzzlePieceIcon width={14} height={14} />,
+    skill: null,
     todo: <ClipboardDocumentListIcon width={14} height={14} />,
     other: <SparklesIcon width={14} height={14} />,
     worked: <CheckCircleIcon width={14} height={14} />,
@@ -192,41 +187,6 @@ function ActivityLabel({
     return count === 1 ? <Trans>Used 1 tool</Trans> : <Trans>Used {count} tools</Trans>;
 }
 
-interface NestedExpandCommand {
-    readonly value: boolean;
-    readonly generation: number;
-}
-
-const NestedExpandContext = createContext<NestedExpandCommand | null>(null);
-
-const ActivityExpandAllButton = memo(function ActivityExpandAllButton({
-    expanded,
-    onClick,
-}: {
-    expanded: boolean;
-    onClick: () => void;
-}) {
-    const { t } = useLingui();
-    const label = expanded ? t`Collapse all` : t`Expand all`;
-    return (
-        <Tooltip content={label} placement="top">
-            <button
-                type="button"
-                aria-label={label}
-                aria-expanded={expanded}
-                className="text-second hover:bg-lightBg hover:text-main pointer-events-none flex size-5 shrink-0 items-center justify-center rounded opacity-0 transition-opacity group-hover/activity:pointer-events-auto group-hover/activity:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100"
-                onClick={onClick}
-            >
-                {expanded ? (
-                    <ChevronDoubleUpIcon width={14} height={14} />
-                ) : (
-                    <ChevronDoubleDownIcon width={14} height={14} />
-                )}
-            </button>
-        </Tooltip>
-    );
-});
-
 function MetaBits({ durationMs, running }: { durationMs: number | undefined; running: boolean }) {
     const duration = formatVisibleDuration(durationMs);
     if (!duration) return null;
@@ -256,8 +216,6 @@ interface TurnActivityRowProps {
     etherscanCount?: number;
     /** Open the nested tool list on mount. Todo groups default to expanded. */
     defaultExpanded?: boolean;
-    /** After this row is expanded, a hover-only control that expands or collapses nested activity rows. */
-    expandAll?: boolean;
     children?: ReactNode;
 }
 
@@ -273,13 +231,9 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     networkCount = 0,
     etherscanCount = 0,
     defaultExpanded = false,
-    expandAll = false,
     children,
 }: TurnActivityRowProps) {
-    const nestedExpand = useContext(NestedExpandContext);
     const [expanded, setExpanded] = useState(defaultExpanded);
-    const [seenGeneration, setSeenGeneration] = useState(0);
-    const [nestedCommand, setNestedCommand] = useState<NestedExpandCommand>({ value: false, generation: 0 });
     const [fallbackStartMs] = useState(() => Date.now());
     const effectiveStartMs = startMs ?? (running ? fallbackStartMs : undefined);
     const displayedDurationMs = useDisplayedDurationMs(effectiveStartMs, durationMs, running);
@@ -287,11 +241,8 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     if (displayedDurationMs !== undefined) frozenDurationRef.current = displayedDurationMs;
     const durationToShow = displayedDurationMs ?? frozenDurationRef.current;
     const expandable = Boolean(children);
-    if (nestedExpand && nestedExpand.generation !== seenGeneration) {
-        setSeenGeneration(nestedExpand.generation);
-        setExpanded(nestedExpand.value);
-    }
-    const allExpanded = kind === 'worked' ? expanded && nestedCommand.generation > 0 && nestedCommand.value : expanded;
+    const kindIcon = ACTIVITY_ICONS[kind];
+    const showIconSlot = Boolean(kindIcon) || expandable;
 
     // Worked is the closed tool window; keep an 8px gap between items.
     const body =
@@ -299,16 +250,10 @@ export const TurnActivityRow = memo(function TurnActivityRow({
             <div className={classNames('flex flex-col', { 'gap-2': kind === 'worked' })}>{children}</div>
         ) : null;
 
-    const showExpandAll = expandAll && expandable && expanded;
-
     return (
         <div className="flex flex-col" data-state={running ? 'running' : undefined}>
-            <div
-                className={classNames('flex h-6 w-full items-center gap-2', {
-                    'group/activity': showExpandAll,
-                })}
-            >
-                <div className="flex min-w-0 flex-1 items-center gap-1">
+            <div className="flex h-6 w-full items-center gap-2">
+                <div className="flex min-w-0 flex-1 items-center">
                     <button
                         type="button"
                         className={classNames('group flex h-6 min-w-0 items-center text-left', {
@@ -322,39 +267,47 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                                 running ? css.pulse : undefined,
                             )}
                         >
-                            <span
-                                className="text-second relative flex size-3.5 shrink-0 items-center justify-center"
-                                aria-hidden
-                            >
+                            {showIconSlot ? (
                                 <span
-                                    className={classNames(
-                                        'inline-flex transition-opacity',
-                                        expandable
-                                            ? expanded
-                                                ? 'opacity-0'
-                                                : 'opacity-100 group-hover:opacity-0'
-                                            : '',
-                                    )}
+                                    className="text-second relative flex size-3.5 shrink-0 items-center justify-center"
+                                    aria-hidden
                                 >
-                                    {ACTIVITY_ICONS[kind]}
+                                    {kindIcon ? (
+                                        <span
+                                            className={classNames(
+                                                'inline-flex transition-opacity',
+                                                expandable
+                                                    ? expanded
+                                                        ? 'opacity-0'
+                                                        : 'opacity-100 group-hover:opacity-0'
+                                                    : '',
+                                            )}
+                                        >
+                                            {kindIcon}
+                                        </span>
+                                    ) : null}
+                                    {expandable ? (
+                                        expanded ? (
+                                            <ChevronUpIcon
+                                                width={14}
+                                                height={14}
+                                                className="text-second absolute inset-0 m-auto"
+                                            />
+                                        ) : (
+                                            <ChevronDownIcon
+                                                width={14}
+                                                height={14}
+                                                className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
+                                            />
+                                        )
+                                    ) : null}
                                 </span>
-                                {expandable ? (
-                                    expanded ? (
-                                        <ChevronUpIcon
-                                            width={14}
-                                            height={14}
-                                            className="text-second absolute inset-0 m-auto"
-                                        />
-                                    ) : (
-                                        <ChevronDownIcon
-                                            width={14}
-                                            height={14}
-                                            className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
-                                        />
-                                    )
-                                ) : null}
-                            </span>
-                            <span className="text-second ml-1.5 shrink-0 text-xs">
+                            ) : null}
+                            <span
+                                className={classNames('text-second shrink-0 text-xs', {
+                                    'ml-1.5': showIconSlot,
+                                })}
+                            >
                                 <ActivityLabel
                                     kind={kind}
                                     running={running}
@@ -368,24 +321,10 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                             <MetaBits durationMs={durationToShow} running={running} />
                         </span>
                     </button>
-                    {showExpandAll ? (
-                        <ActivityExpandAllButton
-                            expanded={allExpanded}
-                            onClick={() => {
-                                const next = !allExpanded;
-                                setExpanded(next);
-                                setNestedCommand({ value: next, generation: nestedCommand.generation + 1 });
-                            }}
-                        />
-                    ) : null}
                 </div>
                 {trailing}
             </div>
-            {expandAll ? (
-                <NestedExpandContext.Provider value={nestedCommand}>{body}</NestedExpandContext.Provider>
-            ) : (
-                body
-            )}
+            {body}
         </div>
     );
 });
@@ -401,13 +340,11 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
     group,
     trailing,
     defaultExpanded,
-    expandAll,
     children,
 }: {
     group: ActivityGroup;
     trailing?: ReactNode;
     defaultExpanded?: boolean;
-    expandAll?: boolean;
     children?: ReactNode;
 }) {
     const { networkCount, etherscanCount } = groupLabelCounts(group);
@@ -425,7 +362,6 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
             networkCount={networkCount}
             etherscanCount={etherscanCount}
             defaultExpanded={defaultExpanded ?? group.kind === 'todo'}
-            expandAll={expandAll}
         >
             {children}
         </TurnActivityRow>

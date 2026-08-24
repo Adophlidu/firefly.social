@@ -280,16 +280,16 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'turn-activity-group',
             title: 'Turn Activity Group',
             description:
-                'Live @dimensiondev/ui/TurnActivityGroup — Worked and secondary groups (explore / run / todo). A group of one tool is the card itself, not Edit 1 file / Ran command around it. Expand All only belongs on Worked when it contains nested groups.',
+                'Live @dimensiondev/ui/TurnActivityGroup — Worked and secondary groups (explore / run / todo). A group of one tool is the card itself, not Edit 1 file / Ran command around it.',
             examples: [
                 {
                     label: 'worked',
                     description:
-                        'Explore group of two calls, plus a single write unwrapped — not "Edit 1 file". Nested groups stay collapsed until Expand All; hover the Worked label to reveal it.',
+                        'Explore group of two calls, plus a single write unwrapped — not "Edit 1 file". Nested groups stay collapsed until you expand them.',
                     render: <TurnActivityWorkedDemo />,
                     usage: `import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 
-<TurnActivityRow kind="worked" running={false} count={3} fileCount={1} thinkEffort={null} durationMs={12400} startMs={undefined} defaultExpanded expandAll>
+<TurnActivityRow kind="worked" running={false} count={3} fileCount={1} thinkEffort={null} durationMs={12400} startMs={undefined} defaultExpanded>
   <TurnActivityGroupRow group={exploreGroup}>{children}</TurnActivityGroupRow>
   <ToolCallCard part={writeFilePart} interactive={false} isStreaming={false} previousFileContent={previous} onRespond={onRespond} />
 </TurnActivityRow>`,
