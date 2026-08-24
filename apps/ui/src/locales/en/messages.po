@@ -52,10 +52,6 @@ msgstr "Wed"
 msgid "Join"
 msgstr "Join"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-msgstr "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 
@@ -131,11 +127,6 @@ msgstr "Get Post"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
 
-#. placeholder {0}: shortAddress(transaction.to ?? '')
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} of the token at {0} to {1}"
-msgstr "Transfer {formatted} of the token at {0} to {1}"
-
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -147,7 +138,10 @@ msgstr "Copied"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Sign this structured data with your Firefly wallet?"
 
-#. placeholder {0}: summary.chainName
+msgid "Checking risk"
+msgstr "Checking risk"
+
+#. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
 msgstr "Send this transaction from your Firefly wallet on {0}?"
 
@@ -169,8 +163,15 @@ msgstr "Only people who follow you"
 msgid "Search Tweets"
 msgstr "Search Tweets"
 
+msgid "Loading token details"
+msgstr "Loading token details"
+
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Outcome proposed: {outcomeLabel}"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr "Approve {who} to spend {formatted} of the token at {0}"
 
 msgid "Made 1 Etherscan request"
 msgstr "Made 1 Etherscan request"
@@ -190,13 +191,12 @@ msgstr "Made {count} trade lookups"
 msgid "Unrecoverable player error."
 msgstr "Unrecoverable player error."
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr "Approve {who} to spend {formatted} {0}"
+
 msgid "Grep"
 msgstr "Grep"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend UNLIMITED {1}"
-msgstr "Approve {0} to spend UNLIMITED {1}"
 
 msgid "Get Profile"
 msgstr "Get Profile"
@@ -209,6 +209,9 @@ msgstr "Used {count} tools"
 
 msgid "User Name is not available"
 msgstr "User Name is not available"
+
+msgid "JSON"
+msgstr "JSON"
 
 msgid "Get Cast"
 msgstr "Get Cast"
@@ -243,9 +246,6 @@ msgstr "Disputed"
 msgid "Empty list"
 msgstr "Empty list"
 
-msgid "Action"
-msgstr "Action"
-
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
 
@@ -276,10 +276,6 @@ msgstr "Making {count} wallet lookups"
 msgid "Port {port}"
 msgstr "Port {port}"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
-msgstr "Approve {0} to spend {formatted} of the token at {tokenAt}"
-
 msgid "Send Transaction"
 msgstr "Send Transaction"
 
@@ -306,6 +302,10 @@ msgstr "Live site"
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "User Name should not exceed {extra} characters"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr "Approve {who} to spend UNLIMITED {0}"
 
 msgid "Ports {list} · {path}"
 msgstr "Ports {list} · {path}"
@@ -388,11 +388,6 @@ msgid_plural "# files for {pattern}"
 msgstr[0] "# file for {pattern}"
 msgstr[1] "# files for {pattern}"
 
-#. placeholder {0}: token.symbol
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} {0} to {1}"
-msgstr "Transfer {formatted} {0} to {1}"
-
 msgid "Search Posts"
 msgstr "Search Posts"
 
@@ -441,6 +436,9 @@ msgstr "Output truncated"
 msgid "Used 1 tool"
 msgstr "Used 1 tool"
 
+msgid "Recipient"
+msgstr "Recipient"
+
 msgid "Upcoming"
 msgstr "Upcoming"
 
@@ -465,7 +463,7 @@ msgstr[1] "# results for {label}"
 msgid "Reply"
 msgstr "Reply"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 
@@ -536,6 +534,17 @@ msgstr "Executed"
 msgid "exit {exitCode}"
 msgstr "exit {exitCode}"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr "Transfer {formatted} of the token at {0} to {who}"
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr "{0} bytes"
+
+msgid "Deploy contract"
+msgstr "Deploy contract"
+
 msgid "Web Search"
 msgstr "Web Search"
 
@@ -545,7 +554,7 @@ msgstr "EVM Transaction Rescue"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Sign this message with your Firefly {chain} wallet?"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — no real value)"
 
@@ -579,6 +588,9 @@ msgstr "Leave"
 msgid "Chain ID"
 msgstr "Chain ID"
 
+msgid "Unlimited"
+msgstr "Unlimited"
+
 msgid "Only people you mention"
 msgstr "Only people you mention"
 
@@ -594,6 +606,10 @@ msgstr "Passed"
 msgid "Only people you follow"
 msgstr "Only people you follow"
 
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr "Transfer {formatted} {0} to {who}"
+
 msgid "Image Context"
 msgstr "Image Context"
 
@@ -606,9 +622,6 @@ msgstr[1] "# results"
 msgid "Expand all"
 msgstr "Expand all"
 
-msgid "Network"
-msgstr "Network"
-
 msgid "Unfollow"
 msgstr "Unfollow"
 
@@ -620,6 +633,9 @@ msgstr "Media error. Attempting recovery..."
 
 msgid "Edit {files} files"
 msgstr "Edit {files} files"
+
+msgid "Bytecode"
+msgstr "Bytecode"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -688,6 +704,9 @@ msgstr "Unmute"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
 
+msgid "{bytecodeBytes} bytes"
+msgstr "{bytecodeBytes} bytes"
+
 msgid "Todo"
 msgstr "Todo"
 
@@ -708,6 +727,9 @@ msgstr "Get Following"
 
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
+
+msgid "Wallet"
+msgstr "Wallet"
 
 msgid "Glob"
 msgstr "Glob"
@@ -745,6 +767,9 @@ msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "Account Connection"
+
+msgid "Token"
+msgstr "Token"
 
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "Sorry, there is no wallet address available for tipping."
@@ -802,6 +827,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
 
+msgid "Spender"
+msgstr "Spender"
+
 msgid "Followers"
 msgstr "Followers"
 
@@ -832,6 +860,10 @@ msgstr "Type filter"
 
 msgid "Fri"
 msgstr "Fri"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No results for \"{keyword}\""
@@ -868,6 +900,9 @@ msgstr "Opened {count} site previews"
 msgid "Loaded 1 skill"
 msgstr "Loaded 1 skill"
 
+msgid "Loading"
+msgstr "Loading"
+
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 Liquidity"
 
@@ -885,11 +920,6 @@ msgstr "Running {count} commands"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend {formatted} {1}"
-msgstr "Approve {0} to spend {formatted} {1}"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Made {etherscanCount} Etherscan requests"

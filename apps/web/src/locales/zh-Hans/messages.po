@@ -379,10 +379,6 @@ msgstr "任务仍在进行中，您可稍后在<0>此页面</0>查看"
 msgid "Functions that can suspend trading"
 msgstr "可以暂停交易的功能"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-msgstr "授权 {0} 无限额使用地址 {tokenAt} 的代币"
-
 msgid "{count}s"
 msgstr "{count}秒"
 
@@ -961,11 +957,6 @@ msgstr "收起"
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "你正在通过 {0} 账户 <0>@{1}</0> 登录到另一个 Firefly 账户。继续操作将 <1>退出</1> 当前 Firefly 账户。"
 
-#. placeholder {0}: shortAddress(transaction.to ?? '')
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} of the token at {0} to {1}"
-msgstr "向 {1} 转账 {formatted} 枚地址 {0} 的代币"
-
 msgid "Scan and Get Firefly Mobile App"
 msgstr "扫描二维码下载 Firefly 移动端应用"
 
@@ -1012,6 +1003,9 @@ msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 msgid "Liquidity"
 msgstr "流动性"
 
+msgid "Checking risk"
+msgstr ""
+
 msgid "Total"
 msgstr "总额"
 
@@ -1033,7 +1027,7 @@ msgstr "Bluesky"
 msgid "True Token"
 msgstr "真实代币"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
 msgstr "通过 {0} 上的 Firefly 钱包发送此交易？"
 
@@ -1122,6 +1116,9 @@ msgstr "搜索推文"
 msgid "[Video]"
 msgstr "[视频]"
 
+msgid "Loading token details"
+msgstr ""
+
 #. placeholder {0}: trade.displayInfo?.ensHandle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
 #. placeholder {2}: trade.outcome
@@ -1141,6 +1138,10 @@ msgstr "糟糕！你的账户当前已被封禁。请联系客服了解具体原
 
 msgid "Keep Your Recovery Phrase Safe"
 msgstr "请妥善保管，切勿分享"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr ""
 
 msgid "Hope this sparks a smile."
 msgstr "希望这能让你会心一笑。"
@@ -1307,6 +1308,10 @@ msgstr "双方均击杀小龙"
 msgid "Won"
 msgstr "获胜"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr ""
+
 msgid "Edit profile"
 msgstr "编辑个人资料"
 
@@ -1430,11 +1435,6 @@ msgstr "资金费率"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "热门前 200 榜单｜数据来源：<0> Rootdata </0>"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend UNLIMITED {1}"
-msgstr "授权 {0} 无限额使用 {1}"
 
 msgid "Failed to bookmark post."
 msgstr "收藏帖子失败。"
@@ -1621,6 +1621,9 @@ msgstr "黑名单功能未启用。如果启用，有些地址可能无法正常
 
 msgid "Bio should be at least {minBioSize} characters"
 msgstr "个人简介应至少包含 {minBioSize} 个字符"
+
+msgid "JSON"
+msgstr ""
 
 msgid "The contract owner may not contain the authority to modify the transaction tax. If the transaction tax is increased to more than 49%, the tokens will not be able to be traded (honeypot risk)."
 msgstr "合约所有人也许没有拥有修改交易费用的权力。如果交易费用增加到超过49%，代币将无法交易（欺诈风险）。"
@@ -1817,9 +1820,6 @@ msgstr "争议中"
 
 msgid "Empty list"
 msgstr "列表为空"
-
-msgid "Action"
-msgstr "操作"
 
 msgid "No Airdrop Scam"
 msgstr "没有空投骗局"
@@ -2091,10 +2091,6 @@ msgstr "正在查询 {count} 个钱包"
 msgid "Port {port}"
 msgstr "端口 {port}"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
-msgstr "授权 {0} 使用地址 {tokenAt} 的代币 {formatted}"
-
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "移动端二维码登录已中断。请重试。"
 
@@ -2267,6 +2263,10 @@ msgstr "用户名长度不能超过 {extra} 个字符"
 
 msgid "Failed to unfollow {handleOrEnsOrAddress} on Firefly."
 msgstr "未能在 Firefly 上取消关注 @{handleOrEnsOrAddress}。"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr ""
 
 msgid "Sign in to modify this order"
 msgstr "登录以修改此订单"
@@ -2870,11 +2870,6 @@ msgstr "涨或跌"
 msgid "Upload photo"
 msgstr "上传照片"
 
-#. placeholder {0}: token.symbol
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} {0} to {1}"
-msgstr "向 {1} 转账 {formatted} {0}"
-
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "此代币合约包含不可出售条款，可能是有欺诈风险。"
 
@@ -3200,6 +3195,9 @@ msgstr "已使用 1 个工具"
 msgid "Sign in with recovery phrase"
 msgstr "使用助记词登录"
 
+msgid "Recipient"
+msgstr ""
+
 msgid "Mint price"
 msgstr "铸造价格"
 
@@ -3331,7 +3329,7 @@ msgstr "发布时间最多可设置 7 天内。请重新设置"
 msgid "Posting..."
 msgstr "发帖中..."
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "在 {0} 上签署此交易？现在不会广播，但持有该签名的任何人之后都可以广播。"
 
@@ -3824,6 +3822,14 @@ msgstr "详细信息"
 msgid "<0>Revised</0><1>an article on <2/></1>"
 msgstr "<0>更新</0><1>一篇文章于 <2/></1>"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr ""
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr ""
+
 msgid "Failed to create anonymous post"
 msgstr "创建匿名帖子失败"
 
@@ -3875,6 +3881,9 @@ msgstr "保证金"
 
 msgid "Something went wrong. Please try again later."
 msgstr "哎呀！出错了。 请再试一次。"
+
+msgid "Deploy contract"
+msgstr ""
 
 msgid "Messages are tied to your active Lens account."
 msgstr "消息与当前使用的 Lens 账号关联。"
@@ -3948,7 +3957,7 @@ msgstr "盈亏(ROE%)"
 msgid "Ended on {0}"
 msgstr "结束时间 {0}"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（测试网 — 无实际价值）"
 
@@ -4314,6 +4323,9 @@ msgstr "新消息"
 msgid "[Poll]"
 msgstr "[投票]"
 
+msgid "Unlimited"
+msgstr ""
+
 msgid "Only people you mention"
 msgstr "只有你提及的人"
 
@@ -4439,6 +4451,10 @@ msgstr[0] "收集"
 
 msgid "All wallets and accounts are muted."
 msgstr "已隐藏所有的钱包和账号。"
+
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr ""
 
 msgid "Email"
 msgstr "Email"
@@ -4667,6 +4683,9 @@ msgstr "未发现内容"
 
 msgid "Edit {files} files"
 msgstr "编辑了 {files} 个文件"
+
+msgid "Bytecode"
+msgstr ""
 
 msgid "Inhibitor Handicap"
 msgstr "抑制器让分"
@@ -5192,6 +5211,9 @@ msgstr "取消隐藏"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
+
+msgid "{bytecodeBytes} bytes"
+msgstr ""
 
 msgid "Todo"
 msgstr "待办"
@@ -6298,6 +6320,9 @@ msgstr "在 {sourceName} 退出了 #{0}"
 msgid "Translating..."
 msgstr "翻译中..."
 
+msgid "Spender"
+msgstr ""
+
 msgid "Export recovery phrase"
 msgstr "导出助记词"
 
@@ -6504,6 +6529,10 @@ msgstr "五"
 
 msgid "No malicious mining activities involved."
 msgstr "未发现恶意挖矿活动。"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr ""
 
 msgid "No results for \"{keyword}\""
 msgstr "未找到与 \"{keyword}\" 相关的结果"
@@ -6832,11 +6861,6 @@ msgstr "剩余"
 
 msgid "Cancel recast successfully"
 msgstr "成功取消转发"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend {formatted} {1}"
-msgstr "授权 {0} 使用 {formatted} {1}"
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

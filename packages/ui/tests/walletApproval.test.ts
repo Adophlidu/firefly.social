@@ -1,7 +1,12 @@
 import type { ChatToolPart } from '#/chatToolTypes.js';
 import { describe, expect, it } from 'vitest';
 
-import { describeWalletApproval, describeWalletApprovalFromPart, resolveApprovalAction } from '#/walletApproval.js';
+import {
+    applyWalletToken,
+    describeWalletApproval,
+    describeWalletApprovalFromPart,
+    resolveApprovalAction,
+} from '#/walletApproval.js';
 
 function messageAction(input: Record<string, unknown>) {
     return { toolName: 'firefly_wallet_sign_message', input };
@@ -94,7 +99,7 @@ describe('describeWalletApproval', () => {
         expect(view?.headline).toContain('Firefly EVM wallet');
         expect(view?.summary).toBe('Sign in to example.com');
         expect(view?.payload).toBe('Sign in to example.com');
-        expect(view?.rows).toEqual([{ label: 'Network', value: 'EVM' }]);
+        expect(view?.rows).toEqual([{ label: 'Wallet', value: 'EVM' }]);
         expect(view?.warnings).toEqual([]);
     });
 
@@ -104,9 +109,9 @@ describe('describeWalletApproval', () => {
     });
 
     it('names the Solana wallet when that is the one signing', () => {
-        expect(describeWalletApproval(messageAction({ chain: 'solana', message: 'hi' }))?.headline).toContain(
-            'Firefly Solana wallet',
-        );
+        const view = describeWalletApproval(messageAction({ chain: 'solana', message: 'hi' }));
+        expect(view?.headline).toContain('Firefly Solana wallet');
+        expect(view?.rows).toEqual([{ label: 'Wallet', value: 'Solana' }]);
     });
 
     it('warns when the message is an unreadable hash', () => {
@@ -124,7 +129,7 @@ describe('describeWalletApproval', () => {
             { label: 'Chain ID', value: '1' },
             { label: 'Contract', value: '0xCcCc' },
         ]);
-        expect(view?.payload).toContain('Hello, Bob!');
+        expect(view?.payload).toBe('{\n    "contents": "Hello, Bob!"\n}');
         expect(view?.summary).toBe('Mail · Ether Mail');
         expect(view?.warnings).toEqual([]);
     });
@@ -151,11 +156,11 @@ describe('describeWalletApproval — transactions', () => {
         const view = describeWalletApproval(txAction('firefly_wallet_send_transaction', SEPOLIA_SEND));
 
         expect(view?.headline).toContain('Send this transaction from your Firefly wallet on Sepolia?');
+        expect(view?.kind).toBe('native-send');
         expect(view?.summary).toBe('Send 0.05 ETH to 0x1111…1111');
         expect(view?.rows).toEqual(
             expect.arrayContaining([
                 { label: 'Value', value: '0.05 ETH' },
-                { label: 'Action', value: 'Send 0.05 ETH to 0x1111…1111' },
                 { label: 'Chain', value: 'Sepolia (testnet — no real value)' },
                 { label: 'From', value: '0xf178…F162' },
                 { label: 'To', value: '0x1111…1111' },
@@ -163,6 +168,7 @@ describe('describeWalletApproval — transactions', () => {
                 { label: 'Gas at most', value: '0.0000315 ETH' },
             ]),
         );
+        expect(view?.rows.some((row) => row.label === 'Action')).toBe(false);
     });
 
     it('does not let a signature read as harmless just because nothing is broadcast', () => {
@@ -180,9 +186,12 @@ describe('describeWalletApproval — transactions', () => {
             }),
         );
 
+        expect(view?.kind).toBe('erc20-transfer');
         expect(view?.summary).toBe('Transfer 0.05 of the token at 0x1111…1111 to 0x1111…1111');
+        expect(view?.needsToken).toBe(true);
         expect(view?.rows.find((row) => row.label === 'Amount')?.value).toBe('0.05 tokens');
-        expect(JSON.stringify(view)).not.toContain('50000000000000000');
+        expect(view?.rows.find((row) => row.label === 'Recipient')?.value).toBe('0x1111…1111');
+        expect(JSON.stringify({ ...view, decodedAmount: undefined })).not.toContain('50000000000000000');
     });
 
     it('uses well-known token decimals and symbol for USDC', () => {
@@ -196,8 +205,15 @@ describe('describeWalletApproval — transactions', () => {
             }),
         );
 
+        expect(view?.kind).toBe('erc20-transfer');
         expect(view?.summary).toBe('Transfer 1 USDC to 0x1111…1111');
+        expect(view?.token?.name).toBe('USD Coin');
+        expect(view?.token?.logoUrl).toBe(
+            'https://stamp.firefly.land/logo/1/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
+        );
+        expect(view?.needsToken).toBe(false);
         expect(view?.rows.find((row) => row.label === 'Amount')?.value).toBe('1 USDC');
+        expect(view?.rows.find((row) => row.label === 'Token')?.value).toBe('0xA0b8…eB48');
     });
 
     it('prefers token metadata from the tool input over the well-known table', () => {
@@ -225,8 +241,14 @@ describe('describeWalletApproval — transactions', () => {
             }),
         );
 
+        expect(view?.kind).toBe('erc20-approve');
         expect(view?.warnings[0]).toContain('unlimited approval');
-        expect(view?.rows.find((row) => row.label === 'Action')?.value).toContain('UNLIMITED');
+        expect(view?.summary).toContain('UNLIMITED');
+        expect(view?.amount).toEqual({ formatted: 'Unlimited', symbol: 'USDC', unlimited: true });
+        expect(view?.spender).toBe('0x2222222222222222222222222222222222222222');
+        expect(view?.token?.name).toBe('USD Coin');
+        expect(view?.needsRisk).toBe(true);
+        expect(view?.rows.find((row) => row.label === 'Spender')?.value).toBe('0x2222…2222');
         expect(view?.rows.find((row) => row.label === 'Chain')?.value).toBe('Ethereum');
     });
 
@@ -236,7 +258,60 @@ describe('describeWalletApproval — transactions', () => {
         );
 
         expect(view?.payload).toBe('0xdeadbeef');
+        expect(view?.kind).toBe('contract-call');
         expect(view?.warnings[0]).toContain('cannot be read off the transaction');
+    });
+
+    it('treats missing to plus calldata as a contract deploy', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                chain_id: 1,
+                from: '0xf17879A84780701532502c0053afB5513623F162',
+                data: `0x6080604052${'aa'.repeat(120)}`,
+                gas_limit: '0x30d40',
+                max_fee_per_gas: '0x59682f00',
+            }),
+        );
+
+        expect(view?.kind).toBe('deploy');
+        expect(view?.summary).toBe('Deploy a new contract');
+        expect(view?.bytecodeBytes).toBe(125);
+        expect(view?.needsRisk).toBe(true);
+        expect(view?.rows.find((row) => row.label === 'Bytecode')?.value).toBe('125 bytes');
+        expect(view?.rows.some((row) => row.label === 'To')).toBe(false);
+        expect(view?.payload).toBeUndefined();
+    });
+
+    it('treats a zero to-address plus calldata as a contract deploy', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                chain_id: 1,
+                to: '0x0000000000000000000000000000000000000000',
+                data: '0x60806040',
+            }),
+        );
+
+        expect(view?.kind).toBe('deploy');
+        expect(view?.rows.some((row) => row.label === 'To')).toBe(false);
+    });
+
+    it('shows a limited ERC-20 approve as token details and an amount', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                ...SEPOLIA_SEND,
+                chain_id: 1,
+                to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
+                value: '0x0',
+                data: `0x095ea7b3${'0'.repeat(24)}${'22'.repeat(20)}${'0'.repeat(58)}0f4240`,
+            }),
+        );
+
+        expect(view?.kind).toBe('erc20-approve');
+        expect(view?.amount).toEqual({ formatted: '1', symbol: 'USDC' });
+        expect(view?.token?.name).toBe('USD Coin');
+        expect(view?.needsToken).toBe(false);
+        expect(view?.rows.find((row) => row.label === 'Spender')?.value).toBe('0x2222…2222');
+        expect(view?.rows.find((row) => row.label === 'Token')?.value).toBe('0xA0b8…eB48');
     });
 
     it('leaves out a field the request never carried rather than printing undefined', () => {
@@ -246,6 +321,35 @@ describe('describeWalletApproval — transactions', () => {
         expect(JSON.stringify(view)).not.toContain('undefined');
         expect(view?.rows.some((row) => row.label === 'Nonce')).toBe(false);
         expect(view?.rows.some((row) => row.label === 'To')).toBe(false);
+    });
+});
+
+describe('applyWalletToken', () => {
+    it('reformats an unknown approve once decimals and symbol arrive', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                ...SEPOLIA_SEND,
+                to: '0x3333333333333333333333333333333333333333',
+                value: '0x0',
+                data: `0x095ea7b3${'0'.repeat(24)}${'22'.repeat(20)}${'0'.repeat(58)}0f4240`,
+            }),
+        );
+        expect(view?.needsToken).toBe(true);
+        expect(view?.amount?.symbol).toBe('tokens');
+
+        const enriched = applyWalletToken(view!, {
+            address: '0x3333333333333333333333333333333333333333',
+            symbol: 'USDC',
+            name: 'USD Coin',
+            decimals: 6,
+            named: true,
+        });
+
+        expect(enriched.needsToken).toBe(false);
+        expect(enriched.amount).toEqual({ formatted: '1', symbol: 'USDC' });
+        expect(enriched.token?.name).toBe('USD Coin');
+        expect(enriched.summary).toContain('1 USDC');
+        expect(enriched.rows.find((row) => row.label === 'Token')?.value).toBe('0x3333…3333');
     });
 });
 

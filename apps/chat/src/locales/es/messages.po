@@ -64,10 +64,6 @@ msgstr "Mié"
 msgid "Join"
 msgstr "Unirse"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-msgstr "Autorizar a {0} a gastar una cantidad ILIMITADA del token en {tokenAt}"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
@@ -161,11 +157,6 @@ msgstr "Obtener publicación"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
 
-#. placeholder {0}: shortAddress(transaction.to ?? '')
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} of the token at {0} to {1}"
-msgstr "Transferir {formatted} del token en {0} a {1}"
-
 msgid "The connection closed before the agent finished."
 msgstr "La conexión se cerró antes de que el agente terminara."
 
@@ -180,7 +171,10 @@ msgstr "Copiado"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
-#. placeholder {0}: summary.chainName
+msgid "Checking risk"
+msgstr ""
+
+#. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
 msgstr "¿Enviar esta transacción desde tu cartera Firefly en {0}?"
 
@@ -205,8 +199,15 @@ msgstr "Solo las personas que te siguen"
 msgid "Search Tweets"
 msgstr "Buscar tweets"
 
+msgid "Loading token details"
+msgstr ""
+
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Resultado propuesto: {outcomeLabel}"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
@@ -226,16 +227,15 @@ msgstr "Consultó {count} datos de trading"
 msgid "Unrecoverable player error."
 msgstr "Error irrecuperable del reproductor."
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr ""
+
 msgid "Reset failed."
 msgstr "Error al reiniciar."
 
 msgid "Grep"
 msgstr "Grep"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend UNLIMITED {1}"
-msgstr "Autorizar a {0} a gastar {1} ILIMITADO"
 
 msgid "Get Profile"
 msgstr "Obtener perfil"
@@ -257,6 +257,9 @@ msgstr "Pregunta lo que quieras"
 
 msgid "Speed and quality"
 msgstr "Velocidad y calidad"
+
+msgid "JSON"
+msgstr ""
 
 msgid "Archive"
 msgstr "Archivar"
@@ -297,9 +300,6 @@ msgstr "En disputa"
 msgid "Empty list"
 msgstr "Lista vacía"
 
-msgid "Action"
-msgstr "Acción"
-
 msgid "Editing 1 file"
 msgstr "Editando 1 archivo"
 
@@ -336,10 +336,6 @@ msgstr "Consultando {count} wallets"
 msgid "Port {port}"
 msgstr "Puerto {port}"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
-msgstr "Autorizar a {0} a gastar {formatted} del token en {tokenAt}"
-
 msgid "Send Transaction"
 msgstr "Enviar transacción"
 
@@ -369,6 +365,10 @@ msgstr "Compactar el historial de conversación anterior"
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr ""
 
 msgid "Ports {list} · {path}"
 msgstr "Puertos {list} · {path}"
@@ -466,11 +466,6 @@ msgstr[1] "# archivos para {pattern}"
 msgid "This conversation is archived."
 msgstr "Esta conversación está archivada."
 
-#. placeholder {0}: token.symbol
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} {0} to {1}"
-msgstr "Transferir {formatted} {0} a {1}"
-
 msgid "Search Posts"
 msgstr "Buscar publicaciones"
 
@@ -528,6 +523,9 @@ msgstr "Salida truncada"
 msgid "Used 1 tool"
 msgstr "Usó 1 herramienta"
 
+msgid "Recipient"
+msgstr ""
+
 msgid "Upcoming"
 msgstr "Próximos"
 
@@ -558,7 +556,7 @@ msgstr "Responder"
 msgid "Cancel failed."
 msgstr "Error al cancelar."
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
@@ -647,8 +645,19 @@ msgstr "Ejecutado"
 msgid "exit {exitCode}"
 msgstr "salida {exitCode}"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr ""
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "Respuestas más rápidas"
+
+msgid "Deploy contract"
+msgstr ""
 
 msgid "Session options"
 msgstr "Opciones de la conversación"
@@ -662,7 +671,7 @@ msgstr "Rescate de transacción EVM"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — sin valor real)"
 
@@ -702,6 +711,9 @@ msgstr "Esta vista previa ha caducado"
 msgid "Chain ID"
 msgstr "ID de cadena"
 
+msgid "Unlimited"
+msgstr ""
+
 msgid "Only people you mention"
 msgstr "Solo las personas que mencionas"
 
@@ -720,6 +732,10 @@ msgstr "Solo las personas que sigues"
 msgid "Unpin"
 msgstr "Desfijar"
 
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr ""
+
 msgid "Image Context"
 msgstr "Contexto de imagen"
 
@@ -735,9 +751,6 @@ msgstr "Expandir todo"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
-msgid "Network"
-msgstr "Red"
-
 msgid "Unfollow"
 msgstr "Dejar de seguir"
 
@@ -749,6 +762,9 @@ msgstr "Error de contenido multimedia. Intentando recuperar..."
 
 msgid "Edit {files} files"
 msgstr "Editar {files} archivos"
+
+msgid "Bytecode"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -826,6 +842,9 @@ msgstr "Dejar de silenciar"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
+msgid "{bytecodeBytes} bytes"
+msgstr ""
+
 msgid "Todo"
 msgstr "Tareas"
 
@@ -849,6 +868,9 @@ msgstr "Web3, resuelto."
 
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
+
+msgid "Wallet"
+msgstr ""
 
 msgid "Glob"
 msgstr "Glob"
@@ -889,6 +911,9 @@ msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "Conexión de cuenta"
+
+msgid "Token"
+msgstr ""
 
 msgid "Attachments are not supported yet."
 msgstr "Los archivos adjuntos aún no son compatibles."
@@ -958,6 +983,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
 
+msgid "Spender"
+msgstr ""
+
 msgid "Followers"
 msgstr "Seguidores"
 
@@ -991,6 +1019,10 @@ msgstr "Filtro de tipo"
 
 msgid "Fri"
 msgstr "Vie"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr ""
 
 msgid "No results for \"{keyword}\""
 msgstr "No hay resultados para \"{keyword}\""
@@ -1030,6 +1062,9 @@ msgstr "Abrió {count} vistas previas"
 msgid "Loaded 1 skill"
 msgstr "Cargó 1 habilidad"
 
+msgid "Loading"
+msgstr ""
+
 msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"
 
@@ -1053,11 +1088,6 @@ msgstr "Compartir"
 
 msgid "Smart"
 msgstr "Inteligente"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend {formatted} {1}"
-msgstr "Autorizar a {0} a gastar {formatted} {1}"
 
 msgid "Retire this conversation and start fresh"
 msgstr "Retirar esta conversación y empezar de nuevo"

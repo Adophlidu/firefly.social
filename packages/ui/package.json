@@ -36,6 +36,10 @@
             "types": "./src/parseFileWrite.ts",
             "import": "./src/parseFileWrite.ts"
         },
+        "./walletApproval": {
+            "types": "./src/walletApproval.ts",
+            "import": "./src/walletApproval.ts"
+        },
         "./resolveInputAnswer": {
             "types": "./src/resolveInputAnswer.ts",
             "import": "./src/resolveInputAnswer.ts"

@@ -58,18 +58,62 @@ export interface ApprovalAction {
     input?: unknown;
 }
 
+export type WalletApprovalKind =
+    | 'sign-message'
+    | 'typed-data'
+    | 'native-send'
+    | 'erc20-transfer'
+    | 'erc20-approve'
+    | 'deploy'
+    | 'contract-call';
+
 export interface WalletApprovalRow {
     label: string;
     value: string;
 }
 
+export interface WalletTokenInfo {
+    address?: string;
+    symbol: string;
+    name?: string;
+    decimals: number;
+    logoUrl?: string;
+    named: boolean;
+}
+
+export interface WalletTokenRequest {
+    chainId?: number;
+    address: string;
+}
+
+export interface WalletRiskRequest {
+    chainId?: number;
+    address?: string;
+    kind: WalletApprovalKind;
+}
+
+export interface WalletDecodedAmount {
+    raw: string;
+    unlimited?: boolean;
+}
+
 export interface WalletApprovalView {
+    kind: WalletApprovalKind;
     headline: string;
     /** One-line collapsed-row phrase: the message, typed-data type, or tx action. */
     summary: string;
     warnings: string[];
     rows: WalletApprovalRow[];
     payload?: string;
+    token?: WalletTokenInfo;
+    amount?: { formatted: string; symbol: string; unlimited?: boolean };
+    spender?: string;
+    recipient?: string;
+    bytecodeBytes?: number;
+    chainId?: number;
+    decodedAmount?: WalletDecodedAmount;
+    needsToken?: boolean;
+    needsRisk?: boolean;
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -144,15 +188,16 @@ function shortAddress(address: string): string {
 
 interface KnownToken {
     symbol: string;
+    name: string;
     decimals: number;
 }
 
 /** Common ERC-20s so approval copy can show 1 USDC instead of 1000000 units. */
 const WELL_KNOWN_TOKENS: Record<string, KnownToken> = {
-    '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': { symbol: 'USDC', decimals: 6 },
-    '0xdac17f958d2ee523a2206206994597c13d831ec7': { symbol: 'USDT', decimals: 6 },
-    '0x6b175474e89094c44da98b954eedeac495271d0f': { symbol: 'DAI', decimals: 18 },
-    '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': { symbol: 'WETH', decimals: 18 },
+    '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': { symbol: 'USDC', name: 'USD Coin', decimals: 6 },
+    '0xdac17f958d2ee523a2206206994597c13d831ec7': { symbol: 'USDT', name: 'Tether USD', decimals: 6 },
+    '0x6b175474e89094c44da98b954eedeac495271d0f': { symbol: 'DAI', name: 'Dai Stablecoin', decimals: 18 },
+    '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': { symbol: 'WETH', name: 'Wrapped Ether', decimals: 18 },
 };
 
 function parseDecimals(value: unknown): number | undefined {
@@ -164,25 +209,94 @@ function parseDecimals(value: unknown): number | undefined {
     return undefined;
 }
 
+function stampTokenLogoUrl(chainId: number | undefined, address: string | undefined): string | undefined {
+    if (typeof chainId !== 'number' || !address) return undefined;
+    return `https://stamp.firefly.land/logo/${chainId}/${address}`;
+}
+
 function resolveToken(
     input: Record<string, unknown>,
     tokenAddress: string | undefined,
-): KnownToken & { named: boolean } {
+    chainId: number | undefined,
+): WalletTokenInfo {
     const nested = asRecord(input.token);
     const symbol =
         (typeof input.symbol === 'string' && input.symbol) ||
         (typeof input.token_symbol === 'string' && input.token_symbol) ||
         (typeof nested.symbol === 'string' && nested.symbol) ||
         undefined;
+    const name =
+        (typeof input.name === 'string' && input.name) ||
+        (typeof input.token_name === 'string' && input.token_name) ||
+        (typeof nested.name === 'string' && nested.name) ||
+        undefined;
+    const logoUrl =
+        (typeof input.logo_url === 'string' && input.logo_url) ||
+        (typeof nested.logo_url === 'string' && nested.logo_url) ||
+        (typeof nested.logo === 'string' && nested.logo) ||
+        undefined;
     const decimals =
         parseDecimals(input.decimals) ?? parseDecimals(input.token_decimals) ?? parseDecimals(nested.decimals);
     const known = tokenAddress ? WELL_KNOWN_TOKENS[tokenAddress.toLowerCase()] : undefined;
     const named = Boolean(symbol || known?.symbol);
     return {
+        address: tokenAddress,
         symbol: symbol || known?.symbol || t`tokens`,
+        name: name || known?.name,
         decimals: decimals ?? known?.decimals ?? 18,
+        logoUrl: logoUrl || stampTokenLogoUrl(chainId, tokenAddress),
         named,
     };
+}
+
+function hexByteLength(data: string): number {
+    const hex = data.startsWith('0x') || data.startsWith('0X') ? data.slice(2) : data;
+    return Math.floor(hex.length / 2);
+}
+
+function isZeroAddress(value: string | undefined): boolean {
+    return Boolean(value && /^0x0+$/i.test(value));
+}
+
+function isContractCreation(to: string | undefined, data: string): boolean {
+    if (!data) return false;
+    return !to || to === '0x' || isZeroAddress(to);
+}
+
+function tokenRowValue(token: WalletTokenInfo): string {
+    return token.address ? shortAddress(token.address) : token.symbol;
+}
+
+function formatApproveSummary(spender: string, token: WalletTokenInfo, formatted: string, unlimited: boolean): string {
+    const who = shortAddress(spender);
+    if (unlimited) {
+        return token.named
+            ? t`Approve ${who} to spend UNLIMITED ${token.symbol}`
+            : t`Approve ${who} to spend an UNLIMITED amount of the token at ${shortAddress(token.address ?? '')}`;
+    }
+    return token.named
+        ? t`Approve ${who} to spend ${formatted} ${token.symbol}`
+        : t`Approve ${who} to spend ${formatted} of the token at ${shortAddress(token.address ?? '')}`;
+}
+
+function formatTransferSummary(recipient: string, token: WalletTokenInfo, formatted: string): string {
+    const who = shortAddress(recipient);
+    return token.named
+        ? t`Transfer ${formatted} ${token.symbol} to ${who}`
+        : t`Transfer ${formatted} of the token at ${shortAddress(token.address ?? '')} to ${who}`;
+}
+
+function amountDisplay(
+    token: WalletTokenInfo,
+    raw: string,
+    unlimited?: boolean,
+): {
+    formatted: string;
+    symbol: string;
+    unlimited?: boolean;
+} {
+    if (unlimited) return { formatted: t`Unlimited`, symbol: token.symbol, unlimited: true };
+    return { formatted: formatTokenAmount(BigInt(raw), token.decimals), symbol: token.symbol };
 }
 
 function formatTokenAmount(amount: bigint, decimals: number): string {
@@ -222,87 +336,217 @@ interface TransactionLike {
     gasPrice?: string;
 }
 
-function classifyTransaction(
-    transaction: TransactionLike,
-    rawInput: Record<string, unknown>,
-): {
+interface ClassifiedTx {
+    kind: Extract<WalletApprovalKind, 'native-send' | 'erc20-transfer' | 'erc20-approve' | 'deploy' | 'contract-call'>;
     action: string;
     chainName: string;
     symbol: string;
     nativeValue: bigint;
-    tokenAmount?: { formatted: string; symbol: string };
     testnet: boolean;
     warnings: string[];
+    token?: WalletTokenInfo;
+    amount?: { formatted: string; symbol: string; unlimited?: boolean };
+    spender?: string;
+    recipient?: string;
+    bytecodeBytes?: number;
+    decodedAmount?: WalletDecodedAmount;
     opaqueCalldata?: string;
-} {
+}
+
+function classifyTransaction(transaction: TransactionLike, rawInput: Record<string, unknown>): ClassifiedTx {
     const warnings: string[] = [];
-    let opaqueCalldata: string | undefined;
-    let tokenAmount: { formatted: string; symbol: string } | undefined;
     const chain = transaction.chain_id === undefined ? undefined : EVM_CHAINS[transaction.chain_id];
     const chainName =
         chain?.name ?? (transaction.chain_id === undefined ? t`unknown` : t`chain ${transaction.chain_id}`);
     const symbol = chain?.symbol ?? t`native token`;
     const data = transaction.data && transaction.data !== '0x' ? transaction.data : '';
     const value = hexToBigInt(transaction.value);
+    const base = {
+        chainName,
+        symbol,
+        nativeValue: value,
+        testnet: chain?.testnet === true,
+    };
 
-    let action: string;
-
-    if (!transaction.to && data) {
-        action = t`Deploy a new contract`;
+    if (isContractCreation(transaction.to, data)) {
+        const bytecodeBytes = hexByteLength(data);
         warnings.push(t`This deploys a contract rather than calling one. Nothing here says what the contract does.`);
-    } else if (data.startsWith(ERC20_TRANSFER) && data.length >= 138) {
+        return {
+            ...base,
+            kind: 'deploy',
+            action: t`Deploy a new contract`,
+            bytecodeBytes,
+            warnings,
+        };
+    }
+
+    if (data.startsWith(ERC20_TRANSFER) && data.length >= 138) {
         const recipient = `0x${data.slice(34, 74)}`;
         const amount = hexToBigInt(`0x${data.slice(74, 138)}`);
-        const token = resolveToken(rawInput, transaction.to);
-        const formatted = formatTokenAmount(amount, token.decimals);
-        tokenAmount = { formatted, symbol: token.symbol };
-        action = token.named
-            ? t`Transfer ${formatted} ${token.symbol} to ${shortAddress(recipient)}`
-            : t`Transfer ${formatted} of the token at ${shortAddress(transaction.to ?? '')} to ${shortAddress(recipient)}`;
-    } else if (data.startsWith(ERC20_APPROVE) && data.length >= 138) {
+        const token = resolveToken(rawInput, transaction.to, transaction.chain_id);
+        const display = amountDisplay(token, amount.toString());
+        return {
+            ...base,
+            kind: 'erc20-transfer',
+            action: formatTransferSummary(recipient, token, display.formatted),
+            token,
+            amount: display,
+            recipient,
+            decodedAmount: { raw: amount.toString() },
+            warnings,
+        };
+    }
+
+    if (data.startsWith(ERC20_APPROVE) && data.length >= 138) {
         const spender = `0x${data.slice(34, 74)}`;
         const amount = hexToBigInt(`0x${data.slice(74, 138)}`);
         const unlimited = amount.toString() === UNLIMITED;
-        const token = resolveToken(rawInput, transaction.to);
-        const formatted = formatTokenAmount(amount, token.decimals);
-        if (!unlimited) tokenAmount = { formatted, symbol: token.symbol };
-        const tokenAt = shortAddress(transaction.to ?? '');
-        action = unlimited
-            ? token.named
-                ? t`Approve ${shortAddress(spender)} to spend UNLIMITED ${token.symbol}`
-                : t`Approve ${shortAddress(spender)} to spend an UNLIMITED amount of the token at ${tokenAt}`
-            : token.named
-              ? t`Approve ${shortAddress(spender)} to spend ${formatted} ${token.symbol}`
-              : t`Approve ${shortAddress(spender)} to spend ${formatted} of the token at ${tokenAt}`;
+        const token = resolveToken(rawInput, transaction.to, transaction.chain_id);
+        const display = amountDisplay(token, amount.toString(), unlimited);
         warnings.push(
             unlimited
                 ? t`This is an unlimited approval. ${shortAddress(spender)} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked.`
                 : t`This grants ${shortAddress(spender)} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked.`,
         );
-    } else if (data) {
-        action =
-            value > 0n
-                ? t`Call the contract at ${shortAddress(transaction.to ?? '')} with ${formatUnits(value.toString(), 18)} ${symbol}`
-                : t`Call the contract at ${shortAddress(transaction.to ?? '')}`;
+        return {
+            ...base,
+            kind: 'erc20-approve',
+            action: formatApproveSummary(spender, token, display.formatted, unlimited),
+            token,
+            amount: display,
+            spender,
+            decodedAmount: { raw: amount.toString(), unlimited },
+            warnings,
+        };
+    }
+
+    if (data) {
         warnings.push(
             t`The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it (${data.slice(0, 10)}…).`,
         );
-        opaqueCalldata = data;
-    } else if (value > 0n) {
-        action = t`Send ${formatUnits(value.toString(), 18)} ${symbol} to ${shortAddress(transaction.to ?? '')}`;
-    } else {
-        action = t`Send a zero-value transaction to ${shortAddress(transaction.to ?? '')}`;
+        return {
+            ...base,
+            kind: 'contract-call',
+            action:
+                value > 0n
+                    ? t`Call the contract at ${shortAddress(transaction.to ?? '')} with ${formatUnits(value.toString(), 18)} ${symbol}`
+                    : t`Call the contract at ${shortAddress(transaction.to ?? '')}`,
+            warnings,
+            opaqueCalldata: data,
+        };
     }
 
     return {
-        action,
-        chainName,
-        symbol,
-        nativeValue: value,
-        tokenAmount,
-        testnet: chain?.testnet === true,
+        ...base,
+        kind: 'native-send',
+        action:
+            value > 0n
+                ? t`Send ${formatUnits(value.toString(), 18)} ${symbol} to ${shortAddress(transaction.to ?? '')}`
+                : t`Send a zero-value transaction to ${shortAddress(transaction.to ?? '')}`,
         warnings,
-        opaqueCalldata,
+    };
+}
+
+function transactionRows(
+    classified: ClassifiedTx,
+    transaction: TransactionLike,
+    gas: { formatted: string; symbol: string },
+    chainValue: string,
+): WalletApprovalRow[] {
+    const rows: WalletApprovalRow[] = [];
+    if (classified.amount) {
+        rows.push({
+            label: t`Amount`,
+            value: `${classified.amount.formatted} ${classified.amount.symbol}`,
+        });
+    } else if (classified.nativeValue > 0n && classified.kind !== 'deploy') {
+        rows.push({
+            label: t`Value`,
+            value: `${formatUnits(classified.nativeValue.toString(), 18)} ${classified.symbol}`,
+        });
+    }
+
+    if (classified.token) {
+        rows.push({
+            label: t`Token`,
+            value: tokenRowValue(classified.token),
+        });
+    }
+    if (classified.spender) {
+        rows.push({ label: t`Spender`, value: shortAddress(classified.spender) });
+    }
+    if (classified.recipient) {
+        rows.push({ label: t`Recipient`, value: shortAddress(classified.recipient) });
+    }
+    if (classified.kind === 'deploy' && classified.bytecodeBytes !== undefined) {
+        rows.push({ label: t`Bytecode`, value: t`${classified.bytecodeBytes} bytes` });
+    }
+
+    rows.push({ label: t`Chain`, value: chainValue });
+    if (typeof transaction.from === 'string') rows.push({ label: t`From`, value: shortAddress(transaction.from) });
+    if (
+        classified.kind !== 'deploy' &&
+        classified.kind !== 'erc20-approve' &&
+        classified.kind !== 'erc20-transfer' &&
+        typeof transaction.to === 'string' &&
+        !isZeroAddress(transaction.to)
+    ) {
+        rows.push({ label: t`To`, value: shortAddress(transaction.to) });
+    }
+    if (typeof transaction.nonce === 'number') rows.push({ label: t`Nonce`, value: String(transaction.nonce) });
+    rows.push({ label: t`Gas at most`, value: `${gas.formatted} ${gas.symbol}` });
+    return rows;
+}
+
+/**
+ * Re-apply ERC-20 metadata after an async lookup. Decimals, symbol, and
+ * name change the amount line and the collapsed-row summary.
+ */
+export function applyWalletToken(view: WalletApprovalView, token: WalletTokenInfo): WalletApprovalView {
+    const nextToken = {
+        ...token,
+        address: token.address || view.token?.address,
+        named: token.named || Boolean(token.symbol),
+        logoUrl:
+            token.logoUrl ||
+            view.token?.logoUrl ||
+            stampTokenLogoUrl(view.chainId, token.address || view.token?.address),
+    };
+    const decoded = view.decodedAmount;
+    const amount = decoded ? amountDisplay(nextToken, decoded.raw, decoded.unlimited) : view.amount;
+    let summary = view.summary;
+    if (view.kind === 'erc20-approve' && view.spender && amount) {
+        summary = formatApproveSummary(view.spender, nextToken, amount.formatted, Boolean(amount.unlimited));
+    } else if (view.kind === 'erc20-transfer' && view.recipient && amount) {
+        summary = formatTransferSummary(view.recipient, nextToken, amount.formatted);
+    }
+
+    const rows = view.rows.map((row) => {
+        if (row.label === 'Amount' && amount) {
+            return { ...row, value: `${amount.formatted} ${amount.symbol}` };
+        }
+        if (row.label === 'Token') {
+            return { ...row, value: tokenRowValue(nextToken) };
+        }
+        return row;
+    });
+
+    return {
+        ...view,
+        token: nextToken,
+        amount,
+        summary,
+        rows,
+        needsToken: false,
+    };
+}
+
+export function applyWalletRisk(view: WalletApprovalView, warnings: string[]): WalletApprovalView {
+    const extra = warnings.filter((warning) => !view.warnings.includes(warning));
+    return {
+        ...view,
+        warnings: extra.length ? [...view.warnings, ...extra] : view.warnings,
+        needsRisk: false,
     };
 }
 
@@ -318,7 +562,7 @@ function maxGasCost(input: TransactionLike): { formatted: string; symbol: string
 
 function prettyJson(value: unknown): string {
     try {
-        return JSON.stringify(value ?? {}, null, 2);
+        return JSON.stringify(value ?? {}, null, 4);
     } catch {
         return String(value);
     }
@@ -337,10 +581,11 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
         const chain = input.chain === 'solana' ? 'Solana' : 'EVM';
         const payload = decodeHexMessage(message);
         return {
+            kind: 'sign-message',
             headline: t`Sign this message with your Firefly ${chain} wallet?`,
             summary: firstLine(payload) || chain,
             warnings: classifyMessageRisk(message),
-            rows: [{ label: t`Network`, value: chain }],
+            rows: [{ label: t`Wallet`, value: chain }],
             payload,
         };
     }
@@ -359,6 +604,7 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
         }
         const domainName = typeof domain.name === 'string' ? domain.name : undefined;
         return {
+            kind: 'typed-data',
             headline: t`Sign this structured data with your Firefly wallet?`,
             summary: domainName ? `${primaryType} · ${domainName}` : primaryType,
             warnings: classifyTypedDataRisk(typedData),
@@ -380,36 +626,35 @@ export function describeWalletApproval(action: ApprovalAction | undefined): Wall
             ...(typeof input.max_fee_per_gas === 'string' ? { max_fee_per_gas: input.max_fee_per_gas } : {}),
             ...(typeof input.gasPrice === 'string' ? { gasPrice: input.gasPrice } : {}),
         };
-        const summary = classifyTransaction(transaction, input);
+        const classified = classifyTransaction(transaction, input);
         const gas = maxGasCost(transaction);
-        const chainValue = summary.testnet ? t`${summary.chainName} (testnet — no real value)` : summary.chainName;
-
-        const rows: WalletApprovalRow[] = [];
-        if (summary.tokenAmount) {
-            rows.push({
-                label: t`Amount`,
-                value: `${summary.tokenAmount.formatted} ${summary.tokenAmount.symbol}`,
-            });
-        } else if (summary.nativeValue > 0n) {
-            rows.push({
-                label: t`Value`,
-                value: `${formatUnits(summary.nativeValue.toString(), 18)} ${summary.symbol}`,
-            });
-        }
-        rows.push({ label: t`Action`, value: summary.action }, { label: t`Chain`, value: chainValue });
-        if (typeof transaction.from === 'string') rows.push({ label: t`From`, value: shortAddress(transaction.from) });
-        if (typeof transaction.to === 'string') rows.push({ label: t`To`, value: shortAddress(transaction.to) });
-        if (typeof transaction.nonce === 'number') rows.push({ label: t`Nonce`, value: String(transaction.nonce) });
-        rows.push({ label: t`Gas at most`, value: `${gas.formatted} ${gas.symbol}` });
+        const chainValue = classified.testnet
+            ? t`${classified.chainName} (testnet — no real value)`
+            : classified.chainName;
+        const needsToken =
+            (classified.kind === 'erc20-approve' || classified.kind === 'erc20-transfer') &&
+            Boolean(classified.token?.address) &&
+            !classified.token?.named;
+        const needsRisk = classified.kind === 'erc20-approve' || classified.kind === 'deploy';
 
         return {
+            kind: classified.kind,
             headline: sending
-                ? t`Send this transaction from your Firefly wallet on ${summary.chainName}?`
-                : t`Sign this transaction on ${summary.chainName}? It is not broadcast now, but anyone holding the signature can broadcast it later.`,
-            summary: summary.action,
-            warnings: summary.warnings,
-            rows,
-            payload: summary.opaqueCalldata,
+                ? t`Send this transaction from your Firefly wallet on ${classified.chainName}?`
+                : t`Sign this transaction on ${classified.chainName}? It is not broadcast now, but anyone holding the signature can broadcast it later.`,
+            summary: classified.action,
+            warnings: classified.warnings,
+            rows: transactionRows(classified, transaction, gas, chainValue),
+            payload: classified.opaqueCalldata,
+            token: classified.token,
+            amount: classified.amount,
+            spender: classified.spender,
+            recipient: classified.recipient,
+            bytecodeBytes: classified.bytecodeBytes,
+            chainId: transaction.chain_id,
+            decodedAmount: classified.decodedAmount,
+            needsToken,
+            needsRisk,
         };
     }
 

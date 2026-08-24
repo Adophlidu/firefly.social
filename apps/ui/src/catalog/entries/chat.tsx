@@ -38,6 +38,21 @@ import {
     TurnActivityTodoDemo,
     TurnActivityWorkedDemo,
 } from '#/components/catalog/TurnActivityGroupDemo.js';
+import {
+    WalletToolResultApproveDemo,
+    WalletToolResultDeployDemo,
+    WalletToolResultLoadingDemo,
+    WalletToolResultPermitDemo,
+    WalletToolResultSendDemo,
+    WalletToolResultSettledDemo,
+    WalletToolResultSignHashDemo,
+    WalletToolResultSignMessageDemo,
+    WalletToolResultSignMessageSolanaDemo,
+    WalletToolResultSignTxDemo,
+    WalletToolResultTokenLookupDemo,
+    WalletToolResultTypedDataDemo,
+    WalletToolResultUnlimitedApproveDemo,
+} from '#/components/catalog/WalletToolResultDemos.js';
 
 export const chatCategory: CatalogCategory = {
     slug: 'chat',
@@ -467,6 +482,130 @@ if (view) return <FileToolResult view={view} />;`,
     { content: 'Skip the old venue', status: 'cancelled' },
   ]}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'wallet-tool-result',
+            title: 'Wallet Tool Result',
+            description:
+                'Live @dimensiondev/ui/WalletToolResult — compact card for Firefly wallet HITL. Transaction calldata is classified (native send, ERC-20 transfer/approve, deploy, contract call) so each kind gets its own layout. Unknown tokens and future risking load inside the card. Approve / Deny live in children.',
+            examples: [
+                {
+                    label: 'sign message',
+                    description: 'Plain EVM message with Approve / Deny.',
+                    render: <WalletToolResultSignMessageDemo />,
+                    usage: `import { WalletToolResult } from '@dimensiondev/ui/WalletToolResult';
+import { describeWalletApproval } from '@dimensiondev/ui/walletApproval';
+
+const view = describeWalletApproval({
+  toolName: 'firefly_wallet_sign_message',
+  input: { chain: 'evm', message: 'Sign in to example.com' },
+});
+if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
+                },
+                {
+                    label: 'sign message · solana',
+                    render: <WalletToolResultSignMessageSolanaDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_sign_message',
+  input: { chain: 'solana', message },
+});`,
+                },
+                {
+                    label: 'sign hash',
+                    description: 'A bare 32-byte hash is not readable text — the card leads with a warning.',
+                    render: <WalletToolResultSignHashDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_sign_message',
+  input: { chain: 'evm', message: opaqueHash },
+});`,
+                },
+                {
+                    label: 'typed data',
+                    description: 'EIP-712 Mail payload.',
+                    render: <WalletToolResultTypedDataDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_sign_typed_data',
+  input: { typed_data: mail },
+});`,
+                },
+                {
+                    label: 'permit',
+                    description: 'Permit is a spending authorization, not a plain message.',
+                    render: <WalletToolResultPermitDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_sign_typed_data',
+  input: { typed_data: permit },
+});`,
+                },
+                {
+                    label: 'send tx',
+                    description: 'ERC-20 transfer: token mark, amount, and recipient.',
+                    render: <WalletToolResultSendDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_send_transaction',
+  input: usdcTransfer,
+});`,
+                },
+                {
+                    label: 'sign tx',
+                    description: 'Signed but not broadcast. Anyone holding the signature can send it later.',
+                    render: <WalletToolResultSignTxDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_sign_transaction',
+  input: sepoliaSend,
+});`,
+                },
+                {
+                    label: 'approve',
+                    description: 'ERC-20 approve: token details and the allowance amount.',
+                    render: <WalletToolResultApproveDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_send_transaction',
+  input: usdcApprove,
+});`,
+                },
+                {
+                    label: 'unlimited approve',
+                    description: 'ERC-20 approve(max) leads with the unlimited-spend warning.',
+                    render: <WalletToolResultUnlimitedApproveDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_send_transaction',
+  input: unlimitedApprove,
+});`,
+                },
+                {
+                    label: 'deploy',
+                    description: 'No `to` (or a zero address) plus calldata is a contract creation.',
+                    render: <WalletToolResultDeployDemo />,
+                    usage: `const view = describeWalletApproval({
+  toolName: 'firefly_wallet_send_transaction',
+  input: { chain_id: 1, data: bytecode },
+});`,
+                },
+                {
+                    label: 'loading',
+                    description: 'While token metadata or risking is fetched, the card body is a loading state.',
+                    render: <WalletToolResultLoadingDemo />,
+                    usage: `<WalletToolResult view={view} loading />`,
+                },
+                {
+                    label: 'token lookup',
+                    description: 'Unknown ERC-20: the card loads, then fills in name, symbol, and decimals.',
+                    render: <WalletToolResultTokenLookupDemo />,
+                    usage: `<WalletToolResult view={view} resolveToken={resolveToken} />`,
+                },
+                {
+                    label: 'settled',
+                    description:
+                        'After Approve or Deny, the choice chip sits in the card footer with a check or close icon.',
+                    render: <WalletToolResultSettledDemo />,
+                    usage: `import { WalletToolResult, WalletToolResultStatus } from '@dimensiondev/ui/WalletToolResult';
+
+<WalletToolResult view={view}>
+  <WalletToolResultStatus denied={false} label="Approve" />
+</WalletToolResult>`,
                 },
             ],
         },

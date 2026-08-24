@@ -64,10 +64,6 @@ msgstr "Wed"
 msgid "Join"
 msgstr "Join"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-msgstr "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 
@@ -161,11 +157,6 @@ msgstr "Get Post"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
 
-#. placeholder {0}: shortAddress(transaction.to ?? '')
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} of the token at {0} to {1}"
-msgstr "Transfer {formatted} of the token at {0} to {1}"
-
 msgid "The connection closed before the agent finished."
 msgstr "The connection closed before the agent finished."
 
@@ -180,7 +171,10 @@ msgstr "Copied"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Sign this structured data with your Firefly wallet?"
 
-#. placeholder {0}: summary.chainName
+msgid "Checking risk"
+msgstr "Checking risk"
+
+#. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
 msgstr "Send this transaction from your Firefly wallet on {0}?"
 
@@ -205,8 +199,15 @@ msgstr "Only people who follow you"
 msgid "Search Tweets"
 msgstr "Search Tweets"
 
+msgid "Loading token details"
+msgstr "Loading token details"
+
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Outcome proposed: {outcomeLabel}"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr "Approve {who} to spend {formatted} of the token at {0}"
 
 msgid "Made 1 Etherscan request"
 msgstr "Made 1 Etherscan request"
@@ -226,16 +227,15 @@ msgstr "Made {count} trade lookups"
 msgid "Unrecoverable player error."
 msgstr "Unrecoverable player error."
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr "Approve {who} to spend {formatted} {0}"
+
 msgid "Reset failed."
 msgstr "Reset failed."
 
 msgid "Grep"
 msgstr "Grep"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend UNLIMITED {1}"
-msgstr "Approve {0} to spend UNLIMITED {1}"
 
 msgid "Get Profile"
 msgstr "Get Profile"
@@ -257,6 +257,9 @@ msgstr "Ask anything"
 
 msgid "Speed and quality"
 msgstr "Speed and quality"
+
+msgid "JSON"
+msgstr "JSON"
 
 msgid "Archive"
 msgstr "Archive"
@@ -297,9 +300,6 @@ msgstr "Disputed"
 msgid "Empty list"
 msgstr "Empty list"
 
-msgid "Action"
-msgstr "Action"
-
 msgid "Editing 1 file"
 msgstr "Editing 1 file"
 
@@ -336,10 +336,6 @@ msgstr "Making {count} wallet lookups"
 msgid "Port {port}"
 msgstr "Port {port}"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
-msgstr "Approve {0} to spend {formatted} of the token at {tokenAt}"
-
 msgid "Send Transaction"
 msgstr "Send Transaction"
 
@@ -369,6 +365,10 @@ msgstr "Compact older conversation history"
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "User Name should not exceed {extra} characters"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr "Approve {who} to spend UNLIMITED {0}"
 
 msgid "Ports {list} · {path}"
 msgstr "Ports {list} · {path}"
@@ -466,11 +466,6 @@ msgstr[1] "# files for {pattern}"
 msgid "This conversation is archived."
 msgstr "This conversation is archived."
 
-#. placeholder {0}: token.symbol
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} {0} to {1}"
-msgstr "Transfer {formatted} {0} to {1}"
-
 msgid "Search Posts"
 msgstr "Search Posts"
 
@@ -528,6 +523,9 @@ msgstr "Output truncated"
 msgid "Used 1 tool"
 msgstr "Used 1 tool"
 
+msgid "Recipient"
+msgstr "Recipient"
+
 msgid "Upcoming"
 msgstr "Upcoming"
 
@@ -558,7 +556,7 @@ msgstr "Reply"
 msgid "Cancel failed."
 msgstr "Cancel failed."
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 
@@ -647,8 +645,19 @@ msgstr "Executed"
 msgid "exit {exitCode}"
 msgstr "exit {exitCode}"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr "Transfer {formatted} of the token at {0} to {who}"
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr "{0} bytes"
+
 msgid "Fastest responses"
 msgstr "Fastest responses"
+
+msgid "Deploy contract"
+msgstr "Deploy contract"
 
 msgid "Session options"
 msgstr "Session options"
@@ -662,7 +671,7 @@ msgstr "EVM Transaction Rescue"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Sign this message with your Firefly {chain} wallet?"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0} (testnet — no real value)"
 
@@ -702,6 +711,9 @@ msgstr "This preview has expired"
 msgid "Chain ID"
 msgstr "Chain ID"
 
+msgid "Unlimited"
+msgstr "Unlimited"
+
 msgid "Only people you mention"
 msgstr "Only people you mention"
 
@@ -720,6 +732,10 @@ msgstr "Only people you follow"
 msgid "Unpin"
 msgstr "Unpin"
 
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr "Transfer {formatted} {0} to {who}"
+
 msgid "Image Context"
 msgstr "Image Context"
 
@@ -735,9 +751,6 @@ msgstr "Expand all"
 msgid "Scroll to bottom"
 msgstr "Scroll to bottom"
 
-msgid "Network"
-msgstr "Network"
-
 msgid "Unfollow"
 msgstr "Unfollow"
 
@@ -749,6 +762,9 @@ msgstr "Media error. Attempting recovery..."
 
 msgid "Edit {files} files"
 msgstr "Edit {files} files"
+
+msgid "Bytecode"
+msgstr "Bytecode"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -826,6 +842,9 @@ msgstr "Unmute"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
 
+msgid "{bytecodeBytes} bytes"
+msgstr "{bytecodeBytes} bytes"
+
 msgid "Todo"
 msgstr "Todo"
 
@@ -849,6 +868,9 @@ msgstr "Web3, answered."
 
 msgid "Updating todos {count} times"
 msgstr "Updating todos {count} times"
+
+msgid "Wallet"
+msgstr "Wallet"
 
 msgid "Glob"
 msgstr "Glob"
@@ -889,6 +911,9 @@ msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "Account Connection"
+
+msgid "Token"
+msgstr "Token"
 
 msgid "Attachments are not supported yet."
 msgstr "Attachments are not supported yet."
@@ -958,6 +983,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "Failed to load video source. Format may be unsupported."
 
+msgid "Spender"
+msgstr "Spender"
+
 msgid "Followers"
 msgstr "Followers"
 
@@ -991,6 +1019,10 @@ msgstr "Type filter"
 
 msgid "Fri"
 msgstr "Fri"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No results for \"{keyword}\""
@@ -1030,6 +1062,9 @@ msgstr "Opened {count} site previews"
 msgid "Loaded 1 skill"
 msgstr "Loaded 1 skill"
 
+msgid "Loading"
+msgstr "Loading"
+
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 Liquidity"
 
@@ -1053,11 +1088,6 @@ msgstr "Share"
 
 msgid "Smart"
 msgstr "Smart"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend {formatted} {1}"
-msgstr "Approve {0} to spend {formatted} {1}"
 
 msgid "Retire this conversation and start fresh"
 msgstr "Retire this conversation and start fresh"

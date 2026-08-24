@@ -64,10 +64,6 @@ msgstr "三"
 msgid "Join"
 msgstr "加入"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-msgstr "授权 {0} 无限额使用地址 {tokenAt} 的代币"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
@@ -160,11 +156,6 @@ msgstr "获取帖子"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
 
-#. placeholder {0}: shortAddress(transaction.to ?? '')
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} of the token at {0} to {1}"
-msgstr "向 {1} 转账 {formatted} 枚地址 {0} 的代币"
-
 msgid "The connection closed before the agent finished."
 msgstr "连接在助手完成之前已断开。"
 
@@ -179,7 +170,10 @@ msgstr "已复制"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 
-#. placeholder {0}: summary.chainName
+msgid "Checking risk"
+msgstr ""
+
+#. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
 msgstr "通过 {0} 上的 Firefly 钱包发送此交易？"
 
@@ -204,8 +198,15 @@ msgstr "仅限关注您的人"
 msgid "Search Tweets"
 msgstr "搜索推文"
 
+msgid "Loading token details"
+msgstr ""
+
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "已提议结果：{outcomeLabel}"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "已发起 1 次 Etherscan 请求"
@@ -225,16 +226,15 @@ msgstr "已查询 {count} 次交易数据"
 msgid "Unrecoverable player error."
 msgstr "播放器发生无法恢复的错误。"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr ""
+
 msgid "Reset failed."
 msgstr "重置失败。"
 
 msgid "Grep"
 msgstr "Grep"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend UNLIMITED {1}"
-msgstr "授权 {0} 无限额使用 {1}"
 
 msgid "Get Profile"
 msgstr "获取资料"
@@ -256,6 +256,9 @@ msgstr "问点什么"
 
 msgid "Speed and quality"
 msgstr "速度与质量兼顾"
+
+msgid "JSON"
+msgstr ""
 
 msgid "Archive"
 msgstr "归档"
@@ -296,9 +299,6 @@ msgstr "争议中"
 msgid "Empty list"
 msgstr "列表为空"
 
-msgid "Action"
-msgstr "操作"
-
 msgid "Editing 1 file"
 msgstr "正在编辑 1 个文件"
 
@@ -335,10 +335,6 @@ msgstr "正在查询 {count} 个钱包"
 msgid "Port {port}"
 msgstr "端口 {port}"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
-msgstr "授权 {0} 使用地址 {tokenAt} 的代币 {formatted}"
-
 msgid "Send Transaction"
 msgstr "发送交易"
 
@@ -368,6 +364,10 @@ msgstr "压缩较早的对话历史记录"
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "用户名长度不能超过 {extra} 个字符"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr ""
 
 msgid "Ports {list} · {path}"
 msgstr "端口 {list} · {path}"
@@ -463,11 +463,6 @@ msgstr[0] "# 个文件匹配 {pattern}"
 msgid "This conversation is archived."
 msgstr "此对话已归档。"
 
-#. placeholder {0}: token.symbol
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} {0} to {1}"
-msgstr "向 {1} 转账 {formatted} {0}"
-
 msgid "Search Posts"
 msgstr "搜索帖子"
 
@@ -523,6 +518,9 @@ msgstr "输出已截断"
 msgid "Used 1 tool"
 msgstr "已使用 1 个工具"
 
+msgid "Recipient"
+msgstr ""
+
 msgid "Upcoming"
 msgstr "即将推出"
 
@@ -551,7 +549,7 @@ msgstr "回复"
 msgid "Cancel failed."
 msgstr "取消失败。"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "在 {0} 上签署此交易？现在不会广播，但持有该签名的任何人之后都可以广播。"
 
@@ -640,8 +638,19 @@ msgstr "已执行"
 msgid "exit {exitCode}"
 msgstr "退出 {exitCode}"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr ""
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "响应最快"
+
+msgid "Deploy contract"
+msgstr ""
 
 msgid "Session options"
 msgstr "对话选项"
@@ -655,7 +664,7 @@ msgstr "EVM 交易救援"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（测试网 — 无实际价值）"
 
@@ -694,6 +703,9 @@ msgstr "此预览已过期"
 msgid "Chain ID"
 msgstr "链 ID"
 
+msgid "Unlimited"
+msgstr ""
+
 msgid "Only people you mention"
 msgstr "只有你提及的人"
 
@@ -712,6 +724,10 @@ msgstr "只有你关注的人"
 msgid "Unpin"
 msgstr "取消置顶"
 
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr ""
+
 msgid "Image Context"
 msgstr "图像上下文"
 
@@ -726,9 +742,6 @@ msgstr "全部展开"
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
-msgid "Network"
-msgstr "网络"
-
 msgid "Unfollow"
 msgstr "取消关注"
 
@@ -740,6 +753,9 @@ msgstr "媒体出错，正在尝试恢复…"
 
 msgid "Edit {files} files"
 msgstr "编辑了 {files} 个文件"
+
+msgid "Bytecode"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -816,6 +832,9 @@ msgstr "取消隐藏"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
 
+msgid "{bytecodeBytes} bytes"
+msgstr ""
+
 msgid "Todo"
 msgstr "待办"
 
@@ -839,6 +858,9 @@ msgstr "Web3，有问必答。"
 
 msgid "Updating todos {count} times"
 msgstr "正在更新待办 {count} 次"
+
+msgid "Wallet"
+msgstr ""
 
 msgid "Glob"
 msgstr "Glob"
@@ -879,6 +901,9 @@ msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "账户连接"
+
+msgid "Token"
+msgstr ""
 
 msgid "Attachments are not supported yet."
 msgstr "暂不支持附件。"
@@ -948,6 +973,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "无法加载视频源。可能不支持该格式。"
 
+msgid "Spender"
+msgstr ""
+
 msgid "Followers"
 msgstr "关注者"
 
@@ -981,6 +1009,10 @@ msgstr "类型筛选"
 
 msgid "Fri"
 msgstr "五"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr ""
 
 msgid "No results for \"{keyword}\""
 msgstr "未找到与 \"{keyword}\" 相关的结果"
@@ -1020,6 +1052,9 @@ msgstr "已打开 {count} 个站点预览"
 msgid "Loaded 1 skill"
 msgstr "已加载 1 个技能"
 
+msgid "Loading"
+msgstr ""
+
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流动性"
 
@@ -1042,11 +1077,6 @@ msgstr "分享"
 
 msgid "Smart"
 msgstr "智能"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend {formatted} {1}"
-msgstr "授权 {0} 使用 {formatted} {1}"
 
 msgid "Retire this conversation and start fresh"
 msgstr "结束此对话并重新开始"

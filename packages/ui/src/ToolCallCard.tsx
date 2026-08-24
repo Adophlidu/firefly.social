@@ -1,6 +1,5 @@
 'use client';
 
-import EthereumChainIcon from '@dimensiondev/assets/chains/ethereum.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArrowsRightLeftIcon,
@@ -58,7 +57,13 @@ import { inputRequestId, isQuestionInputPart, resolveInputAnswer, resolveInputPr
 import { TodoToolResult } from '#/TodoToolResult.js';
 import css from '#/ToolCallCard.module.css';
 import { toolRowDetail, type ToolRowIcon, toolRowModel } from '#/toolRowModel.js';
-import { describeWalletApprovalFromPart, type WalletApprovalView } from '#/walletApproval.js';
+import {
+    describeWalletApprovalFromPart,
+    type WalletRiskRequest,
+    type WalletTokenInfo,
+    type WalletTokenRequest,
+} from '#/walletApproval.js';
+import { WalletToolResult, WalletToolResultStatus } from '#/WalletToolResult.js';
 
 interface ToolCallCardProps {
     part: ChatToolPart;
@@ -80,6 +85,8 @@ interface ToolCallCardProps {
     /** Prior contents of this path, used to show only the changed lines on update. */
     previousFileContent?: string | null;
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
+    resolveWalletToken?: (request: WalletTokenRequest) => Promise<WalletTokenInfo | null>;
+    resolveWalletRisk?: (request: WalletRiskRequest) => Promise<string[] | null>;
 }
 
 /**
@@ -204,77 +211,6 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
     skill: <PuzzlePieceIcon width={14} height={14} />,
 };
 
-/**
- * Signature / typed-data / transaction details for a wallet HITL card.
- * Rendered above the Approve / Deny buttons so the payload can be read
- * before the call is authorized.
- */
-function isAmountRow(label: string): boolean {
-    return label === 'Value' || label === 'Amount';
-}
-
-function isNetworkRow(label: string): boolean {
-    return label === 'Network' || label === 'Chain';
-}
-
-function showEthereumMark(label: string, value: string): boolean {
-    return isNetworkRow(label) && !value.toLowerCase().includes('solana');
-}
-
-const WalletApprovalBody = memo(function WalletApprovalBody({
-    view,
-    children,
-}: {
-    view: WalletApprovalView;
-    children?: ReactNode;
-}) {
-    const amount = view.rows.find((row) => isAmountRow(row.label));
-    const detailRows = amount ? view.rows.filter((row) => !isAmountRow(row.label)) : view.rows;
-
-    return (
-        <div className="border-secondaryLine bg-lightBg w-full max-w-80 overflow-hidden rounded-2xl border">
-            {view.warnings.map((warning) => (
-                <p key={warning} className="border-line text-warn border-b px-3 py-2 text-xs leading-4">
-                    {warning}
-                </p>
-            ))}
-            {amount ? (
-                <div className="border-line border-b p-3 text-center">
-                    <p className="text-main text-xl font-semibold tracking-tight">{amount.value}</p>
-                </div>
-            ) : !view.payload ? (
-                <p className="border-line text-main border-b px-3 py-2.5 text-sm leading-5">{view.headline}</p>
-            ) : null}
-            {view.payload ? (
-                <div className="border-line border-b px-3 py-2.5">
-                    <p className="bg-primaryBottom text-main max-h-24 overflow-y-auto rounded-xl px-2.5 py-2 text-sm leading-5 break-words whitespace-pre-wrap">
-                        {view.payload}
-                    </p>
-                </div>
-            ) : null}
-            {detailRows.length > 0 ? (
-                <dl className="divide-line divide-y">
-                    {detailRows.map((row) => (
-                        <div key={row.label} className="flex items-center justify-between gap-3 px-3 py-2">
-                            <dt className="text-second shrink-0 text-xs">{row.label}</dt>
-                            <dd
-                                className="text-main flex min-w-0 items-center justify-end gap-1 text-right text-xs font-medium"
-                                title={row.value}
-                            >
-                                {showEthereumMark(row.label, row.value) ? (
-                                    <EthereumChainIcon className="size-3.5 shrink-0" width={14} height={14} />
-                                ) : null}
-                                <span className="truncate">{row.value}</span>
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
-            ) : null}
-            {children ? <div className="border-line border-t p-3">{children}</div> : null}
-        </div>
-    );
-});
-
 const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatView }) {
     return (
         <span className="ml-1.5 flex shrink-0 items-center gap-1 text-xs tabular-nums">
@@ -359,6 +295,8 @@ export const ToolCallCard = memo(function ToolCallCard({
     summaryOnly = false,
     previousFileContent = null,
     onRespond,
+    resolveWalletToken,
+    resolveWalletRisk,
 }: ToolCallCardProps) {
     const { t } = useLingui();
     const [freeformText, setFreeformText] = useState('');
@@ -492,18 +430,15 @@ export const ToolCallCard = memo(function ToolCallCard({
                         </span>
                     </button>
                     {walletExpanded ? (
-                        <WalletApprovalBody view={walletApproval}>
+                        <WalletToolResult
+                            view={walletApproval}
+                            resolveToken={resolveWalletToken}
+                            resolveRisk={resolveWalletRisk}
+                        >
                             {walletSettledDetail ? (
-                                <span
-                                    className={classNames(
-                                        'inline-block rounded-full px-3 py-1 text-xs font-bold',
-                                        walletDenied ? 'bg-danger text-primaryBottom' : 'bg-primaryBottom text-main',
-                                    )}
-                                >
-                                    {walletSettledDetail}
-                                </span>
+                                <WalletToolResultStatus denied={walletDenied} label={walletSettledDetail} />
                             ) : null}
-                        </WalletApprovalBody>
+                        </WalletToolResult>
                     ) : null}
                 </div>
             );
@@ -530,7 +465,11 @@ export const ToolCallCard = memo(function ToolCallCard({
                     <p className="text-main text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
                 ) : null}
                 {walletApproval ? (
-                    <WalletApprovalBody view={walletApproval}>
+                    <WalletToolResult
+                        view={walletApproval}
+                        resolveToken={resolveWalletToken}
+                        resolveRisk={resolveWalletRisk}
+                    >
                         {options.length > 0 ? (
                             <div className="grid grid-cols-2 gap-2">
                                 {options.map((option) => (
@@ -551,7 +490,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 ))}
                             </div>
                         ) : null}
-                    </WalletApprovalBody>
+                    </WalletToolResult>
                 ) : null}
                 {pending ? (
                     <>

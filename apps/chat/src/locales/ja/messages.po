@@ -64,10 +64,6 @@ msgstr "水"
 msgid "Join"
 msgstr "参加"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
-msgstr "{0} に {tokenAt} のトークンの無制限使用を許可"
-
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
@@ -160,11 +156,6 @@ msgstr "投稿を取得"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
 
-#. placeholder {0}: shortAddress(transaction.to ?? '')
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} of the token at {0} to {1}"
-msgstr "{0} のトークン {formatted} を {1} に送金"
-
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
 
@@ -179,7 +170,10 @@ msgstr "コピーしました"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
-#. placeholder {0}: summary.chainName
+msgid "Checking risk"
+msgstr ""
+
+#. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
 msgstr "{0} 上の Firefly ウォレットからこのトランザクションを送信しますか？"
 
@@ -204,8 +198,15 @@ msgstr "あなたをフォローしている人のみ"
 msgid "Search Tweets"
 msgstr "ツイートを検索"
 
+msgid "Loading token details"
+msgstr ""
+
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "提案された結果: {outcomeLabel}"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend {formatted} of the token at {0}"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行しました"
@@ -225,16 +226,15 @@ msgstr "取引照会を {count} 件実行しました"
 msgid "Unrecoverable player error."
 msgstr "回復できないプレーヤーエラーです。"
 
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend {formatted} {0}"
+msgstr ""
+
 msgid "Reset failed."
 msgstr "リセットに失敗しました。"
 
 msgid "Grep"
 msgstr "Grep"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend UNLIMITED {1}"
-msgstr "{0} に無制限の {1} 使用を許可"
 
 msgid "Get Profile"
 msgstr "プロフィールを取得"
@@ -256,6 +256,9 @@ msgstr "何でも聞いてください"
 
 msgid "Speed and quality"
 msgstr "速度と品質のバランス"
+
+msgid "JSON"
+msgstr ""
 
 msgid "Archive"
 msgstr "アーカイブ"
@@ -296,9 +299,6 @@ msgstr "異議申し立て中"
 msgid "Empty list"
 msgstr "リストは空です"
 
-msgid "Action"
-msgstr "操作"
-
 msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
 
@@ -335,10 +335,6 @@ msgstr "ウォレット照会を {count} 件実行中"
 msgid "Port {port}"
 msgstr "ポート {port}"
 
-#. placeholder {0}: shortAddress(spender)
-msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
-msgstr "{0} に {tokenAt} のトークン {formatted} の使用を許可"
-
 msgid "Send Transaction"
 msgstr "トランザクションを送信"
 
@@ -368,6 +364,10 @@ msgstr "過去の会話履歴を圧縮"
 
 msgid "User Name should not exceed {extra} characters"
 msgstr "ユーザー名は {extra} 文字以内にしてください"
+
+#. placeholder {0}: token.symbol
+msgid "Approve {who} to spend UNLIMITED {0}"
+msgstr ""
 
 msgid "Ports {list} · {path}"
 msgstr "ポート {list} · {path}"
@@ -463,11 +463,6 @@ msgstr[0] "{pattern} に # 件のファイル"
 msgid "This conversation is archived."
 msgstr "この会話はアーカイブされています。"
 
-#. placeholder {0}: token.symbol
-#. placeholder {1}: shortAddress(recipient)
-msgid "Transfer {formatted} {0} to {1}"
-msgstr "{formatted} {0} を {1} に送金"
-
 msgid "Search Posts"
 msgstr "投稿を検索"
 
@@ -523,6 +518,9 @@ msgstr "出力が切り詰められました"
 msgid "Used 1 tool"
 msgstr "ツールを 1 件使用しました"
 
+msgid "Recipient"
+msgstr ""
+
 msgid "Upcoming"
 msgstr "近日公開"
 
@@ -551,7 +549,7 @@ msgstr "返信"
 msgid "Cancel failed."
 msgstr "キャンセルに失敗しました。"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
@@ -640,8 +638,19 @@ msgstr "実行済み"
 msgid "exit {exitCode}"
 msgstr "終了 {exitCode}"
 
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Transfer {formatted} of the token at {0} to {who}"
+msgstr ""
+
+#. placeholder {0}: classified.bytecodeBytes
+msgid "{0} bytes"
+msgstr ""
+
 msgid "Fastest responses"
 msgstr "最速の応答"
+
+msgid "Deploy contract"
+msgstr ""
 
 msgid "Session options"
 msgstr "会話のオプション"
@@ -655,7 +664,7 @@ msgstr "EVM トランザクション救援"
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Firefly の {chain} ウォレットでこのメッセージに署名しますか？"
 
-#. placeholder {0}: summary.chainName
+#. placeholder {0}: classified.chainName
 msgid "{0} (testnet — no real value)"
 msgstr "{0}（テストネット — 実価値なし）"
 
@@ -694,6 +703,9 @@ msgstr "このプレビューは期限切れです"
 msgid "Chain ID"
 msgstr "チェーン ID"
 
+msgid "Unlimited"
+msgstr ""
+
 msgid "Only people you mention"
 msgstr "メンションした人のみ"
 
@@ -712,6 +724,10 @@ msgstr "フォローしている人のみ"
 msgid "Unpin"
 msgstr "ピン留め解除"
 
+#. placeholder {0}: token.symbol
+msgid "Transfer {formatted} {0} to {who}"
+msgstr ""
+
 msgid "Image Context"
 msgstr "画像コンテキスト"
 
@@ -726,9 +742,6 @@ msgstr "すべて展開"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
-msgid "Network"
-msgstr "ネットワーク"
-
 msgid "Unfollow"
 msgstr "フォロー解除"
 
@@ -740,6 +753,9 @@ msgstr "メディアエラー。復旧を試みています..."
 
 msgid "Edit {files} files"
 msgstr "{files} 件のファイルを編集"
+
+msgid "Bytecode"
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -816,6 +832,9 @@ msgstr "ミュート解除"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
 
+msgid "{bytecodeBytes} bytes"
+msgstr ""
+
 msgid "Todo"
 msgstr "To-do"
 
@@ -839,6 +858,9 @@ msgstr "Web3、解決。"
 
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
+
+msgid "Wallet"
+msgstr ""
 
 msgid "Glob"
 msgstr "Glob"
@@ -879,6 +901,9 @@ msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "アカウント接続"
+
+msgid "Token"
+msgstr ""
 
 msgid "Attachments are not supported yet."
 msgstr "添付ファイルはまだサポートされていません。"
@@ -948,6 +973,9 @@ msgstr "GIF"
 msgid "Failed to load video source. Format may be unsupported."
 msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
 
+msgid "Spender"
+msgstr ""
+
 msgid "Followers"
 msgstr "フォロワー"
 
@@ -981,6 +1009,10 @@ msgstr "タイプフィルター"
 
 msgid "Fri"
 msgstr "金"
+
+#. placeholder {0}: shortAddress(token.address ?? '')
+msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
+msgstr ""
 
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\" の検索結果がありません"
@@ -1020,6 +1052,9 @@ msgstr "サイトプレビューを {count} 件開きました"
 msgid "Loaded 1 skill"
 msgstr "スキルを 1 件読み込みました"
 
+msgid "Loading"
+msgstr ""
+
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
 
@@ -1042,11 +1077,6 @@ msgstr "共有"
 
 msgid "Smart"
 msgstr "スマート"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: token.symbol
-msgid "Approve {0} to spend {formatted} {1}"
-msgstr "{0} に {formatted} {1} の使用を許可"
 
 msgid "Retire this conversation and start fresh"
 msgstr "この会話を終了して新しく始める"
