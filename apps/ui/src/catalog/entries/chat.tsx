@@ -12,6 +12,11 @@ import {
 } from '#/components/catalog/ChatToolResultDemos.js';
 import { QuestionOptionListDemo } from '#/components/catalog/QuestionOptionListDemo.js';
 import {
+    ReasoningMarkdownBlocksDemo,
+    ReasoningMarkdownFollowDemo,
+    ReasoningMarkdownOverflowDemo,
+} from '#/components/catalog/ReasoningMarkdownDemo.js';
+import {
     ToolCallCardAskDemo,
     ToolCallCardBashDemo,
     ToolCallCardErrorDemo,
@@ -329,6 +334,38 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 
 <TurnActivityRow kind="think" running={false} count={1} fileCount={0} thinkEffort="high" durationMs={3200} startMs={undefined} />
 <TurnActivityRow kind="chain" running={false} count={2} fileCount={0} thinkEffort={null} durationMs={5400} startMs={undefined} etherscanCount={2} />`,
+                },
+            ],
+        },
+        {
+            slug: 'reasoning-markdown',
+            title: 'Reasoning Markdown',
+            description:
+                'Live @dimensiondev/ui/ReasoningMarkdown — compact markdown for assistant thinking. Block tags stay (headings, lists, paragraphs); size and color flatten to text-xs / text-second. No border or background. Content taller than 240px scrolls; pass follow to pin the viewport to the tail while the source grows.',
+            examples: [
+                {
+                    label: 'blocks',
+                    description: 'Headings, lists, and paragraphs share one size and secondary color.',
+                    render: <ReasoningMarkdownBlocksDemo />,
+                    usage: `import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
+
+<ReasoningMarkdown>{text}</ReasoningMarkdown>`,
+                },
+                {
+                    label: 'overflow',
+                    description: 'Past 240px the body becomes a scroller. Starts at the top when follow is off.',
+                    render: <ReasoningMarkdownOverflowDemo />,
+                    usage: `import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
+
+<ReasoningMarkdown>{longText}</ReasoningMarkdown>`,
+                },
+                {
+                    label: 'follow',
+                    description: 'While the source is still growing, follow keeps the newest line in view.',
+                    render: <ReasoningMarkdownFollowDemo />,
+                    usage: `import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
+
+<ReasoningMarkdown follow>{streamingText}</ReasoningMarkdown>`,
                 },
             ],
         },

@@ -3,6 +3,7 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import TipsIcon from '@dimensiondev/assets/tips.svg';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
+import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
 
@@ -87,9 +88,9 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                 </span>
             </button>
             {expanded ? (
-                <div className="border-secondaryLine bg-lightBg text-second mt-1 ml-[21px] rounded-xl border px-3 py-2.5 text-xs leading-5 whitespace-pre-wrap">
+                <ReasoningMarkdown className="mt-1 ml-[21px]" follow={running}>
                     {text}
-                </div>
+                </ReasoningMarkdown>
             ) : null}
         </div>
     );

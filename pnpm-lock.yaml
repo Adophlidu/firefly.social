@@ -1479,6 +1479,9 @@ importers:
       react-hook-form:
         specifier: 7.53.2
         version: 7.53.2(react@19.2.8)
+      react-markdown:
+        specifier: ^9.1.0
+        version: 9.1.0(@types/react@19.2.18)(react@19.2.8)
       react-qr-code:
         specifier: ^2.0.21
         version: 2.2.0(react@19.2.8)
@@ -1491,6 +1494,9 @@ importers:
       recharts:
         specifier: ^2.15.4
         version: 2.15.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      remark-gfm:
+        specifier: ^4.0.1
+        version: 4.0.1
     devDependencies:
       '@types/lodash-es':
         specifier: ^4.17.12

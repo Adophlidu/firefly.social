@@ -3,6 +3,7 @@
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
 import { MessageActions } from '@dimensiondev/ui/MessageActions';
 import { previousFileContent, writeTargetPath } from '@dimensiondev/ui/parseFileWrite';
+import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
 import { isQuestionInputPart } from '@dimensiondev/ui/resolveInputAnswer';
 import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
@@ -42,14 +43,6 @@ function workedCount(items: readonly WorkedItem[]): number {
     }
 
     return count;
-}
-
-function ReasoningBody({ text }: { text: string }) {
-    return (
-        <div className="ml-[21px] mt-1 whitespace-pre-wrap rounded-xl border border-secondaryLine bg-lightBg px-3 py-2.5 text-xs leading-5 text-second">
-            {text}
-        </div>
-    );
 }
 
 /**
@@ -156,7 +149,11 @@ export const AssistantMessage = memo(function AssistantMessage({
 
     const renderActivityPart = (part: ChatMessagePart, index: number) => {
         if (part.type === 'reasoning') {
-            return hasVisibleText(part.text) ? <ReasoningBody key={index} text={part.text} /> : null;
+            return hasVisibleText(part.text) ? (
+                <ReasoningMarkdown key={index} className="ml-[21px] mt-1" follow={part.state === 'streaming'}>
+                    {part.text}
+                </ReasoningMarkdown>
+            ) : null;
         }
         if (part.type === 'dynamic-tool') {
             return (

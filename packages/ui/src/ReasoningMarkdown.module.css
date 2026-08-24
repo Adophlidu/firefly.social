@@ -1,0 +1,145 @@
+.scroll {
+    max-height: 240px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+}
+
+.markdown {
+    --md-font-code:
+        'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
+        'Microsoft YaHei';
+
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--color-second);
+}
+
+.markdown :where(h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th, pre, code, a, strong, em, hr) {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+.markdown :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+    margin: 8px 0 4px;
+}
+
+.markdown p {
+    margin: 4px 0;
+}
+
+.markdown :where(ul, ol) {
+    margin: 4px 0;
+    padding-left: 18px;
+}
+
+.markdown ul {
+    list-style: disc;
+}
+
+.markdown ol {
+    list-style: decimal;
+}
+
+.markdown :global(ul.contains-task-list) {
+    list-style: none;
+    padding-left: 0;
+}
+
+.markdown :global(li.task-list-item) {
+    list-style: none;
+}
+
+.markdown li:not(:first-child) {
+    margin-top: 2px;
+}
+
+.markdown li > :where(ul, ol) {
+    margin-top: 2px;
+}
+
+.markdown li > p {
+    margin: 2px 0;
+}
+
+.markdown li > *:first-child {
+    margin-top: 0;
+}
+
+.markdown li > *:last-child {
+    margin-bottom: 0;
+}
+
+.markdown hr {
+    display: block;
+    border: none;
+    height: 1px;
+    margin: 8px 0;
+    background: currentColor;
+    opacity: 0.24;
+}
+
+.markdown blockquote {
+    margin: 4px 0;
+    padding-left: 12px;
+    border-left: 2px solid currentColor;
+}
+
+.markdown pre {
+    margin: 4px 0;
+    overflow-x: auto;
+    font-family: var(--md-font-code);
+}
+
+.markdown :not(pre) > code {
+    font-family: var(--md-font-code);
+    font-size: inherit;
+}
+
+.markdown a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.markdown strong {
+    font-weight: 600;
+}
+
+.markdown input[type='checkbox'] {
+    margin: 0 8px 0 0;
+    pointer-events: none;
+    accent-color: currentColor;
+}
+
+.tableScroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.tableScroll table {
+    border-collapse: collapse;
+    width: max-content;
+    max-width: max-content;
+}
+
+.tableScroll th,
+.tableScroll td {
+    padding: 2px 12px 2px 0;
+    text-align: start;
+    vertical-align: top;
+}
+
+.markdown > *:first-child,
+.markdown p:first-child {
+    margin-top: 0;
+}
+
+.markdown > *:last-child,
+.markdown p:last-child {
+    margin-bottom: 0;
+}
