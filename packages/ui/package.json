@@ -43,7 +43,7 @@
         "@lingui/react": "^5.9.5",
         "@tippyjs/react": "^4.2.6",
         "date-fns": "^2.30.0",
-        "dayjs": "^1.11.21",
+        "dayjs": "^1.11.23",
         "framer-motion": "^12.38.0",
         "hls.js": "^1.6.16",
         "lodash-es": "^4.17.23",

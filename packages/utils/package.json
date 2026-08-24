@@ -40,7 +40,7 @@
         "@dimensiondev/enums": "workspace:^",
         "bignumber.js": "9.3.1",
         "bs58": "^6.0.0",
-        "dayjs": "^1.11.21",
+        "dayjs": "^1.11.23",
         "lodash-es": "^4.17.23"
     },
     "devDependencies": {

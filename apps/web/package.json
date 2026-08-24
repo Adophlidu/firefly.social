@@ -95,7 +95,7 @@
         "d3-scale": "^4.0.2",
         "d3-shape": "^3.2.0",
         "date-fns": "^2.30.0",
-        "dayjs": "^1.11.21",
+        "dayjs": "^1.11.23",
         "dayjs-twitter": "^0.5.0",
         "dompurify": "^3.4.13",
         "emoji-picker-react": "^4.12.4",
