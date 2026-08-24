@@ -293,7 +293,11 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     }
     const allExpanded = kind === 'worked' ? expanded && nestedCommand.generation > 0 && nestedCommand.value : expanded;
 
-    const body = expanded && expandable ? <div className="flex flex-col">{children}</div> : null;
+    // Keep the same 16px gap the items had as unwrapped timeline siblings.
+    const body =
+        expanded && expandable ? (
+            <div className={classNames('flex flex-col', { 'gap-4': kind === 'worked' })}>{children}</div>
+        ) : null;
 
     return (
         <div
