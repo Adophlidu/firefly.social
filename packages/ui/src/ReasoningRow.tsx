@@ -88,7 +88,7 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                 </span>
             </button>
             {expanded ? (
-                <ReasoningMarkdown className="mt-1 ml-[21px]" follow={running}>
+                <ReasoningMarkdown className="mt-1" follow={running}>
                     {text}
                 </ReasoningMarkdown>
             ) : null}

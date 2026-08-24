@@ -59,7 +59,7 @@ function Image({ alt }: MarkdownElement<'img'>) {
 const COMPONENTS: Components = { table: Table, a: Anchor, img: Image };
 
 /**
- * Compact markdown for assistant reasoning: one font size, secondary color,
+ * Compact markdown for assistant reasoning: one font size, tertiary color,
  * block structure kept, no chrome. Overflows into a max-height scroller and
  * can follow the tail while the source is still growing.
  */

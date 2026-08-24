@@ -165,7 +165,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     const renderActivityPart = (part: ChatMessagePart, index: number) => {
         if (part.type === 'reasoning') {
             return hasVisibleText(part.text) ? (
-                <ReasoningMarkdown key={index} className="ml-[21px] mt-1" follow={part.state === 'streaming'}>
+                <ReasoningMarkdown key={index} className="mt-1" follow={part.state === 'streaming'}>
                     {part.text}
                 </ReasoningMarkdown>
             ) : null;

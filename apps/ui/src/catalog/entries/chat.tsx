@@ -342,11 +342,11 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'reasoning-markdown',
             title: 'Reasoning Markdown',
             description:
-                'Live @dimensiondev/ui/ReasoningMarkdown — compact markdown for assistant thinking. Block tags stay (headings, lists, paragraphs); size and color flatten to text-xs / text-second. No border or background. Content taller than 240px scrolls; pass follow to pin the viewport to the tail while the source grows.',
+                'Live @dimensiondev/ui/ReasoningMarkdown — compact markdown for assistant thinking. Block tags stay (headings, lists, paragraphs); size and color flatten to text-xs / text-third. No border or background. Content taller than 240px scrolls; pass follow to pin the viewport to the tail while the source grows.',
             examples: [
                 {
                     label: 'blocks',
-                    description: 'Headings, lists, and paragraphs share one size and secondary color.',
+                    description: 'Headings, lists, and paragraphs share one size and tertiary color.',
                     render: <ReasoningMarkdownBlocksDemo />,
                     usage: `import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
 

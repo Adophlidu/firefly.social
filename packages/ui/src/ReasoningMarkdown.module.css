@@ -14,7 +14,7 @@
     overflow-wrap: anywhere;
     font-size: 12px;
     line-height: 20px;
-    color: var(--color-second);
+    color: var(--color-third);
 }
 
 .markdown :where(h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th, pre, code, a, strong, em, hr) {
@@ -24,7 +24,7 @@
 }
 
 .markdown :where(h1, h2, h3, h4, h5, h6) {
-    font-weight: 600;
+    font-weight: inherit;
     margin: 8px 0 4px;
 }
 
@@ -34,7 +34,8 @@
 
 .markdown :where(ul, ol) {
     margin: 4px 0;
-    padding-left: 18px;
+    padding-left: 0;
+    list-style-position: inside;
 }
 
 .markdown ul {
@@ -47,7 +48,6 @@
 
 .markdown :global(ul.contains-task-list) {
     list-style: none;
-    padding-left: 0;
 }
 
 .markdown :global(li.task-list-item) {
@@ -106,7 +106,7 @@
 }
 
 .markdown strong {
-    font-weight: 600;
+    font-weight: inherit;
 }
 
 .markdown input[type='checkbox'] {
