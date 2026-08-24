@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest';
 import {
     appendStreamEvents,
     applyNewStreamEvents,
+    catchUpCompletedTurnEvents,
     consumeUntilTurnBoundary,
     continuationTokenFromEvents,
+    eventsAfterPrefix,
     foldChatEvents,
+    readLatestStreamEvent,
     shouldResumeInFlightTurn,
     withResumedEvents,
 } from '#/lib/resumeInFlightTurn.js';
@@ -171,5 +174,46 @@ describe('consumeUntilTurnBoundary', () => {
 
         const result = await consumeUntilTurnBoundary(stream(), () => undefined);
         expect(result).toBe('ended');
+    });
+});
+
+describe('readLatestStreamEvent', () => {
+    it('returns the first event and stops', async () => {
+        async function* stream() {
+            yield waiting('evt-1');
+            yield appended('evt-2', 'ignored');
+        }
+
+        await expect(readLatestStreamEvent(stream())).resolves.toEqual(waiting('evt-1'));
+    });
+
+    it('returns undefined when the stream is empty', async () => {
+        async function* stream(): AsyncGenerator<MessageStreamEvent> {}
+
+        await expect(readLatestStreamEvent(stream())).resolves.toBeUndefined();
+    });
+});
+
+describe('eventsAfterPrefix', () => {
+    it('drops events whose meta.id is already in the prefix', () => {
+        const prefix = [appended('evt-1', 'Hel')];
+        const next = [appended('evt-1', 'Hel'), appended('evt-2', 'lo'), waiting('evt-3')];
+        expect(eventsAfterPrefix(prefix, next)).toEqual([appended('evt-2', 'lo'), waiting('evt-3')]);
+    });
+});
+
+describe('catchUpCompletedTurnEvents', () => {
+    it('keeps a probed boundary that a stale history read omitted', () => {
+        const prefix = [appended('evt-1', 'Hi')];
+        expect(catchUpCompletedTurnEvents(prefix, prefix, waiting('evt-2'))).toEqual([waiting('evt-2')]);
+    });
+
+    it('does not duplicate a boundary already in the fresh suffix', () => {
+        const prefix = [appended('evt-1', 'Hi')];
+        const fresh = [appended('evt-1', 'Hi'), appended('evt-2', '!'), waiting('evt-3')];
+        expect(catchUpCompletedTurnEvents(prefix, fresh, waiting('evt-3'))).toEqual([
+            appended('evt-2', '!'),
+            waiting('evt-3'),
+        ]);
     });
 });

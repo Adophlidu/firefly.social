@@ -114,3 +114,51 @@ export async function consumeUntilTurnBoundary(
 
     return 'ended';
 }
+
+/**
+ * One event from a tail-relative `startIndex: -1` stream. Callers must break
+ * (this helper returns) — those attachments do not advance the stored cursor.
+ */
+export async function readLatestStreamEvent(
+    stream: AsyncIterable<MessageStreamEvent>,
+): Promise<MessageStreamEvent | undefined> {
+    const iterator = stream[Symbol.asyncIterator]();
+    try {
+        const first = await iterator.next();
+        return first.done === true ? undefined : first.value;
+    } finally {
+        await iterator.return?.();
+    }
+}
+
+export function eventsAfterPrefix(
+    prefix: readonly MessageStreamEvent[],
+    next: readonly MessageStreamEvent[],
+): MessageStreamEvent[] {
+    const seen = new Set<string>();
+    for (const event of prefix) {
+        const id = eventId(event);
+        if (id) seen.add(id);
+    }
+
+    return next.filter((event) => {
+        const id = eventId(event);
+        return !id || !seen.has(id);
+    });
+}
+
+/**
+ * Suffix to apply when a tail probe found a turn boundary the history prefix
+ * does not yet include. Prefer the server-side bounded history read; always
+ * keep the probed boundary so a lagging read-model still settles the turn.
+ */
+export function catchUpCompletedTurnEvents(
+    prefix: readonly MessageStreamEvent[],
+    fresh: readonly MessageStreamEvent[],
+    latest: MessageStreamEvent,
+): MessageStreamEvent[] {
+    const extra = eventsAfterPrefix(prefix, fresh);
+    const latestId = eventId(latest);
+    if (!latestId || extra.some((event) => eventId(event) === latestId)) return extra;
+    return [...extra, latest];
+}

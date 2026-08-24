@@ -1,9 +1,15 @@
-import { Client, type MessageStreamEvent } from 'eve/client';
+import { Client, isCurrentTurnBoundaryEvent, type MessageStreamEvent } from 'eve/client';
 import { useEffect, useRef, useState } from 'react';
 
 import { EVE_HOST } from '#/constants.js';
+import { getSessionHistory } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
-import { consumeUntilTurnBoundary, shouldResumeInFlightTurn } from '#/lib/resumeInFlightTurn.js';
+import {
+    catchUpCompletedTurnEvents,
+    consumeUntilTurnBoundary,
+    readLatestStreamEvent,
+    shouldResumeInFlightTurn,
+} from '#/lib/resumeInFlightTurn.js';
 
 interface UseResumeInFlightTurnOptions {
     readonly continuationToken: string | undefined;
@@ -87,41 +93,54 @@ export function useResumeInFlightTurn({
             setOverlayEvents([...extra]);
         };
 
-        // `follow: false` is a bounded read: one round trip to whatever's
-        // already durable, instead of a live connection that has nothing left
-        // to push if the turn already finished before this reattach opened.
-        // The server durably records completion before a client can ever see
-        // silence, so a boundary here means the turn is truly done, and its
-        // absence means it's truly still running — no timeout guesswork.
-        void consumeUntilTurnBoundary(
-            session.stream({ signal: controller.signal, startIndex: prefix.length, follow: false }),
-            onEvent,
-        )
-            .then((outcome) => {
+        // Do not use `stream({ follow: false })` from the browser: that
+        // bounded read needs `x-eve-stream-tail-index`, and the eve channel's
+        // CORS config does not expose it, so the probe throws (or the client
+        // falls through to a live follow that sits open after history already
+        // returned). `startIndex: -1` is a one-event tail lookup that does
+        // not need that header. A boundary there means the turn is already
+        // durable — catch up via the history route (the server-side bounded
+        // read) instead of waiting on a live connection. No boundary means
+        // the backend is still generating, so follow from the prefix.
+        void (async () => {
+            try {
+                const latest = await readLatestStreamEvent(
+                    session.stream({
+                        signal: controller.signal,
+                        startIndex: -1,
+                        streamReconnectPolicy: { reconnect: false },
+                    }),
+                );
                 if (settled) return;
-                if (outcome === 'settled') {
+
+                if (latest && isCurrentTurnBoundaryEvent(latest)) {
+                    let freshEvents: readonly MessageStreamEvent[] = prefix;
+                    try {
+                        freshEvents = (await getSessionHistory(sessionId)).events;
+                    } catch {
+                        // The tail probe already proved the turn is durable.
+                        // A lagging read-model must not leave the spinner up.
+                    }
+
+                    if (settled) return;
+                    finish(catchUpCompletedTurnEvents(prefix, freshEvents, latest));
+                    return;
+                }
+
+                const liveOutcome = await consumeUntilTurnBoundary(
+                    session.stream({ signal: controller.signal, startIndex: prefix.length }),
+                    onEvent,
+                );
+                if (settled) return;
+                if (liveOutcome === 'settled') {
                     finish(extra);
                     return;
                 }
-                // No boundary in the durable tail: genuinely still generating.
-                // Follow the live stream from where the bounded read left off.
-                void consumeUntilTurnBoundary(
-                    session.stream({ signal: controller.signal, startIndex: prefix.length + extra.length }),
-                    onEvent,
-                )
-                    .then((liveOutcome) => {
-                        if (settled) return;
-                        if (liveOutcome === 'settled') {
-                            finish(extra);
-                            return;
-                        }
-                        // The live follower's reconnect budget ran out without a
-                        // boundary event — do not silently treat the turn as done.
-                        fail(new Error('Resume stream ended without a turn boundary.'));
-                    })
-                    .catch(fail);
-            })
-            .catch(fail);
+                fail(new Error('Resume stream ended without a turn boundary.'));
+            } catch (error) {
+                fail(error);
+            }
+        })();
 
         return () => {
             settled = true;

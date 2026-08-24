@@ -51,6 +51,26 @@ function workedCount(items: readonly WorkedItem[]): number {
     return count;
 }
 
+function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: AssistantMessageProps): boolean {
+    if (
+        prev.message !== next.message ||
+        prev.interactive !== next.interactive ||
+        prev.sessionId !== next.sessionId ||
+        prev.onRespond !== next.onRespond ||
+        prev.onShare !== next.onShare ||
+        prev.onReload !== next.onReload ||
+        prev.onSendFollowup !== next.onSendFollowup
+    ) {
+        return false;
+    }
+    // Settled turns keep a stable projection. Rebuilding their timeline on
+    // every live token (new `events` / `thread` identities) is wasted work.
+    if (next.message.metadata?.status === 'streaming') {
+        return prev.events === next.events && prev.thread === next.thread;
+    }
+    return true;
+}
+
 /**
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
@@ -280,4 +300,4 @@ export const AssistantMessage = memo(function AssistantMessage({
             ) : null}
         </div>
     );
-});
+}, assistantMessagePropsAreEqual);

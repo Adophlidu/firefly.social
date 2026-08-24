@@ -281,7 +281,12 @@ function ChatSessionView({
         () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
         [clearedMessageIds, messages],
     );
-    const displayMessages = useRafCoalescedValue(visibleMessages, isBusy);
+    const liveThread = useMemo(
+        () => ({ events: streamEvents, messages: visibleMessages }),
+        [streamEvents, visibleMessages],
+    );
+    const displayThread = useRafCoalescedValue(liveThread, isBusy);
+    const displayMessages = displayThread.messages;
     const hasMessages = visibleMessages.length > 0;
     const availableCommands = hasMessages ? COMMANDS : [];
     const visibleCommands = isCommandMenuOpen
@@ -658,7 +663,7 @@ function ChatSessionView({
                         <MessageList
                             ref={messageListRef}
                             messages={displayMessages}
-                            events={streamEvents}
+                            events={displayThread.events}
                             status={status}
                             error={displayError}
                             onRespond={handleRespond}
