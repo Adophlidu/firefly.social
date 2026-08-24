@@ -34,3 +34,16 @@ export const ToolFeedbackWindowSettledDemo = memo(function ToolFeedbackWindowSet
         </div>
     );
 });
+
+export const ToolFeedbackWindowThinkingDemo = memo(function ToolFeedbackWindowThinkingDemo() {
+    return (
+        <div className="w-full">
+            <ToolFeedbackWindow
+                part={{ type: 'reasoning', state: 'streaming', text: 'Need another lookup.' }}
+                interactive={false}
+                isStreaming
+                onRespond={noopRespond}
+            />
+        </div>
+    );
+});

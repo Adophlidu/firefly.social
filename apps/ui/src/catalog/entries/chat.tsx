@@ -34,6 +34,7 @@ import {
 import {
     ToolFeedbackWindowRunningDemo,
     ToolFeedbackWindowSettledDemo,
+    ToolFeedbackWindowThinkingDemo,
 } from '#/components/catalog/ToolFeedbackWindowDemo.js';
 import {
     TurnActivityExploreRunningDemo,
@@ -233,7 +234,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'tool-feedback-window',
             title: 'Tool Feedback Window',
             description:
-                'Live @dimensiondev/ui/ToolFeedbackWindow — the one-line live Tool window. It always renders ToolCallCard with summaryOnly, so bash / file / todo bodies stay hidden until the window closes into Worked.',
+                'Live @dimensiondev/ui/ToolFeedbackWindow — the one-line live Tool window. Featured tools render ToolCallCard with summaryOnly; streaming reasoning replaces that row with Thinking… until the next call joins. Bash / file / todo bodies stay hidden until the window closes into Worked.',
             examples: [
                 {
                     label: 'running',
@@ -257,6 +258,19 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
   part={part}
   interactive={false}
   isStreaming={false}
+  onRespond={onRespond}
+/>`,
+                },
+                {
+                    label: 'thinking',
+                    description: 'Streaming reasoning features Thinking… on the live window until the next tool joins.',
+                    render: <ToolFeedbackWindowThinkingDemo />,
+                    usage: `import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
+
+<ToolFeedbackWindow
+  part={{ type: 'reasoning', state: 'streaming', text: 'Need another lookup.' }}
+  interactive={false}
+  isStreaming
   onRespond={onRespond}
 />`,
                 },

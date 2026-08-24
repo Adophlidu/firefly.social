@@ -60,7 +60,8 @@ function workedCount(items: readonly WorkedItem[]): number {
  * it. Worked is that closed window — a HITL card splits two windows, and
  * non-tool content (the summary reply, or a completed turn) closes the
  * current one. The open window is one line and features the newest
- * incomplete tool so later calls can still join. Under Worked, a
+ * incomplete tool, or Thinking… when reasoning is the live activity,
+ * so later calls can still join. Under Worked, a
  * secondary group is only created when it merges two or more consecutive
  * calls of the same tool — a single tool row stays unwrapped so the nest
  * stays shallow. The same unwrap applies at the top level: one write is

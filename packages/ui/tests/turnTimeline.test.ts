@@ -181,7 +181,7 @@ describe('featuredToolPart', () => {
             { index: 0, part: tool('grep', 'input-available', { toolCallId: 'g1' }) },
             { index: 1, part: tool('read_file', 'output-available', { toolCallId: 'r1' }) },
         ]);
-        expect(featured?.part.toolCallId).toBe('g1');
+        expect(featured?.part.type === 'dynamic-tool' ? featured.part.toolCallId : undefined).toBe('g1');
     });
 
     it('prefers the later incomplete call', () => {
@@ -189,7 +189,7 @@ describe('featuredToolPart', () => {
             { index: 0, part: tool('grep', 'input-available', { toolCallId: 'g1' }) },
             { index: 1, part: tool('read_file', 'input-available', { toolCallId: 'r1' }) },
         ]);
-        expect(featured?.part.toolCallId).toBe('r1');
+        expect(featured?.part.type === 'dynamic-tool' ? featured.part.toolCallId : undefined).toBe('r1');
     });
 
     it('falls back to the later completed call when none are running', () => {
@@ -197,7 +197,31 @@ describe('featuredToolPart', () => {
             { index: 0, part: tool('grep', 'output-available', { toolCallId: 'g1' }) },
             { index: 1, part: tool('read_file', 'output-available', { toolCallId: 'r1' }) },
         ]);
-        expect(featured?.part.toolCallId).toBe('r1');
+        expect(featured?.part.type === 'dynamic-tool' ? featured.part.toolCallId : undefined).toBe('r1');
+    });
+
+    it('features streaming reasoning over settled tools', () => {
+        const featured = featuredToolPart([
+            { index: 0, part: tool('grep', 'output-available', { toolCallId: 'g1' }) },
+            { index: 1, part: { type: 'reasoning', state: 'streaming', text: 'Need another lookup.' } },
+        ]);
+        expect(featured?.part).toMatchObject({ type: 'reasoning', state: 'streaming' });
+    });
+
+    it('features an incomplete tool over streaming reasoning', () => {
+        const featured = featuredToolPart([
+            { index: 0, part: { type: 'reasoning', state: 'streaming', text: 'Need a lookup.' } },
+            { index: 1, part: tool('grep', 'input-available', { toolCallId: 'g1' }) },
+        ]);
+        expect(featured?.part.type === 'dynamic-tool' ? featured.part.toolCallId : undefined).toBe('g1');
+    });
+
+    it('does not feature settled reasoning', () => {
+        const featured = featuredToolPart([
+            { index: 0, part: tool('grep', 'output-available', { toolCallId: 'g1' }) },
+            { index: 1, part: { type: 'reasoning', state: 'done', text: 'Looked it up.' } },
+        ]);
+        expect(featured?.part.type === 'dynamic-tool' ? featured.part.toolCallId : undefined).toBe('g1');
     });
 });
 
@@ -536,6 +560,33 @@ describe('buildTurnTimeline', () => {
         });
         if (nodes[0]?.type !== 'tool-window') return;
         expect(nodes[0].parts).toHaveLength(2);
+    });
+
+    it('features streaming reasoning on the live window after tools settle', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                { type: 'reasoning', state: 'streaming', text: 'Need a write next.' },
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window']);
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { type: 'reasoning', state: 'streaming' } },
+        });
+    });
+
+    it('includes empty streaming reasoning so the window can switch to Thinking', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                { type: 'reasoning', state: 'streaming', text: '' },
+            ]),
+        );
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { type: 'reasoning', state: 'streaming' } },
+        });
     });
 
     it('keeps a settled same-kind run in the open window until the turn completes', () => {

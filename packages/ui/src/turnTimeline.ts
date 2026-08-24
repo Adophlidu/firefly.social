@@ -1,6 +1,7 @@
 import {
     type ChatMessage,
     type ChatMessagePart,
+    type ChatReasoningPart,
     type ChatStreamEvent,
     type ChatToolPart,
     hasVisibleText,
@@ -32,7 +33,7 @@ export interface TimelinePart {
 
 export interface FeaturedToolPart {
     readonly index: number;
-    readonly part: ChatToolPart;
+    readonly part: ChatToolPart | ChatReasoningPart;
 }
 
 export interface ActivityGroup {
@@ -148,7 +149,10 @@ export function classifyActivity(part: ChatMessagePart): ActivityKind | 'standal
     if (part.type === 'step-start') return null;
     if (part.type === 'text') return hasVisibleText(part.text) ? 'standalone' : null;
     if (part.type === 'authorization') return 'standalone';
-    if (part.type === 'reasoning') return hasVisibleText(part.text) ? 'think' : null;
+    if (part.type === 'reasoning') {
+        if (part.state === 'streaming' || hasVisibleText(part.text)) return 'think';
+        return null;
+    }
     if (part.type !== 'dynamic-tool') return null;
     if (isInteractiveTool(part)) return 'standalone';
     return classifyToolActivity(part.toolName);
@@ -262,11 +266,15 @@ export function isToolIncomplete(part: ChatMessagePart): boolean {
     return part.type === 'dynamic-tool' && (part.state === 'input-streaming' || part.state === 'input-available');
 }
 
-/** Incomplete first; among equals, later parts-index wins. */
+function isStreamingReasoning(part: ChatMessagePart): part is ChatReasoningPart {
+    return part.type === 'reasoning' && part.state === 'streaming';
+}
+
+/** Incomplete tools, then streaming reasoning; among equals, later parts-index wins. */
 export function featuredToolPart(parts: readonly TimelinePart[]): FeaturedToolPart | undefined {
     let featured: FeaturedToolPart | undefined;
     for (const { index, part } of parts) {
-        if (part.type !== 'dynamic-tool') continue;
+        if (part.type !== 'dynamic-tool' && !isStreamingReasoning(part)) continue;
         const candidate = { index, part };
         if (!featured || compareFeatured(candidate, featured) < 0) featured = candidate;
     }
@@ -274,10 +282,15 @@ export function featuredToolPart(parts: readonly TimelinePart[]): FeaturedToolPa
     return featured;
 }
 
+function featuredRank(part: FeaturedToolPart['part']): number {
+    if (part.type === 'dynamic-tool' && isToolIncomplete(part)) return 0;
+    if (isStreamingReasoning(part)) return 1;
+    return 2;
+}
+
 function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
-    const aOpen = isToolIncomplete(a.part);
-    const bOpen = isToolIncomplete(b.part);
-    if (aOpen !== bOpen) return aOpen ? -1 : 1;
+    const rankDiff = featuredRank(a.part) - featuredRank(b.part);
+    if (rankDiff !== 0) return rankDiff;
     return b.index - a.index;
 }
 
@@ -285,7 +298,9 @@ function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
  * Keep the open window as one node. Reasoning counts as a call, same as
  * a tool, so two or more calls collapse to a one-line featured window
  * and later tools can still join; a single call stays its activity row.
- * Worked is not emitted here — the window is still open.
+ * The featured line is the newest incomplete tool, or Thinking… when
+ * reasoning is the live activity. Worked is not emitted here — the
+ * window is still open.
  */
 function partitionLiveRun(
     run: readonly ActivityGroup[],

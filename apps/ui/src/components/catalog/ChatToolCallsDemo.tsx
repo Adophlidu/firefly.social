@@ -215,7 +215,11 @@ const DemoTimeline = memo(function DemoTimeline({
                                 part={node.featured.part}
                                 interactive={interactive}
                                 isStreaming={isStreaming}
-                                previousFileContent={previousFileFor(node.featured.part, calls)}
+                                previousFileContent={
+                                    node.featured.part.type === 'dynamic-tool'
+                                        ? previousFileFor(node.featured.part, calls)
+                                        : null
+                                }
                                 onRespond={onRespond}
                             />
                         );
