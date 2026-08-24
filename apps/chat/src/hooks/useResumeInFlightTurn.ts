@@ -59,32 +59,74 @@ export function useResumeInFlightTurn({
         });
         const controller = new AbortController();
         const extra: MessageStreamEvent[] = [];
+        let settled = false;
         setOverlayEvents([]);
         setIsResuming(true);
 
+        const finish = (result: readonly MessageStreamEvent[]) => {
+            if (settled) return;
+            settled = true;
+            controller.abort();
+            if (result.length > 0) {
+                onSettledRef.current(result);
+                return;
+            }
+            setIsResuming(false);
+        };
+
+        const fail = (error: unknown) => {
+            if (settled) return;
+            settled = true;
+            setIsResuming(false);
+            if (error instanceof Error && error.name === 'AbortError') return;
+            onErrorRef.current(error instanceof Error ? error : new Error(String(error)));
+        };
+
+        const onEvent = (event: MessageStreamEvent) => {
+            extra.push(event);
+            setOverlayEvents([...extra]);
+        };
+
+        // `follow: false` is a bounded read: one round trip to whatever's
+        // already durable, instead of a live connection that has nothing left
+        // to push if the turn already finished before this reattach opened.
+        // The server durably records completion before a client can ever see
+        // silence, so a boundary here means the turn is truly done, and its
+        // absence means it's truly still running — no timeout guesswork.
         void consumeUntilTurnBoundary(
-            session.stream({ signal: controller.signal, startIndex: prefix.length }),
-            (event) => {
-                extra.push(event);
-                setOverlayEvents([...extra]);
-            },
+            session.stream({ signal: controller.signal, startIndex: prefix.length, follow: false }),
+            onEvent,
         )
-            .then(() => {
-                if (controller.signal.aborted) return;
-                if (extra.length > 0) {
-                    onSettledRef.current(extra);
+            .then((outcome) => {
+                if (settled) return;
+                if (outcome === 'settled') {
+                    finish(extra);
                     return;
                 }
-                setIsResuming(false);
+                // No boundary in the durable tail: genuinely still generating.
+                // Follow the live stream from where the bounded read left off.
+                void consumeUntilTurnBoundary(
+                    session.stream({ signal: controller.signal, startIndex: prefix.length + extra.length }),
+                    onEvent,
+                )
+                    .then((liveOutcome) => {
+                        if (settled) return;
+                        if (liveOutcome === 'settled') {
+                            finish(extra);
+                            return;
+                        }
+                        // The live follower's reconnect budget ran out without a
+                        // boundary event — do not silently treat the turn as done.
+                        fail(new Error('Resume stream ended without a turn boundary.'));
+                    })
+                    .catch(fail);
             })
-            .catch((error: unknown) => {
-                if (controller.signal.aborted) return;
-                setIsResuming(false);
-                if (error instanceof Error && error.name === 'AbortError') return;
-                onErrorRef.current(error instanceof Error ? error : new Error(String(error)));
-            });
+            .catch(fail);
 
-        return () => controller.abort();
+        return () => {
+            settled = true;
+            controller.abort();
+        };
     }, [enabled, sessionId]);
 
     return { isResuming, overlayEvents };
