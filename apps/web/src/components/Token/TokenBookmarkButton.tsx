@@ -1,6 +1,5 @@
 'use client';
 
-import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { ClickableArea, type ClickableAreaProps } from '@dimensiondev/ui/ClickableArea';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -52,13 +51,7 @@ export const TokenBookmarkButton = memo<Props>(function TokenBookmarkButton({
                     aria-label="Bookmark"
                     onClick={toggleBookmark}
                 >
-                    {isPending ? (
-                        <LoadingIcon width={20} height={20} />
-                    ) : bookmarked ? (
-                        <BookmarkActiveIcon width={20} height={20} className="text-warn" />
-                    ) : (
-                        <BookmarkIcon width={20} height={20} />
-                    )}
+                    {isPending ? <LoadingIcon width={20} height={20} /> : <BookmarkIcon width={20} height={20} />}
                 </motion.button>
             </Tooltip>
         </ClickableArea>

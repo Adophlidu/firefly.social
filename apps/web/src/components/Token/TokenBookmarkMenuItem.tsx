@@ -1,6 +1,5 @@
 'use client';
 
-import BookmarkActiveIcon from '@dimensiondev/assets/bookmark.selected.svg';
 import BookmarkIcon from '@dimensiondev/assets/bookmark.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
@@ -31,13 +30,7 @@ export const TokenBookmarkMenuItem = memo<TokenBookmarkMenuItemProps>(function T
                 onClick?.();
             }}
         >
-            {isPending ? (
-                <LoadingIcon size={18} />
-            ) : bookmarked ? (
-                <BookmarkActiveIcon width={18} height={18} className="text-warn" />
-            ) : (
-                <BookmarkIcon width={18} height={18} />
-            )}
+            {isPending ? <LoadingIcon size={18} /> : <BookmarkIcon width={18} height={18} />}
             <span className="font-bold leading-[22px] text-main">
                 {bookmarked ? <Trans>Remove from Bookmarks</Trans> : <Trans>Bookmark</Trans>}
             </span>

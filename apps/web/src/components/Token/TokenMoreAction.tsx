@@ -1,6 +1,6 @@
 'use client';
 
-import EyeCloseIcon from '@dimensiondev/assets/eye-close.svg';
+import EyeIcon from '@dimensiondev/assets/eye.svg';
 import EyeSlashIcon from '@dimensiondev/assets/eye-slash.svg';
 import MoreIcon from '@dimensiondev/assets/more.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -93,9 +93,9 @@ export const TokenMoreAction = memo<TokenMoreActionProps>(function TokenMoreActi
                                 {isPending ? (
                                     <LoadingIcon size={18} />
                                 ) : isHidden ? (
-                                    <EyeCloseIcon width={18} height={18} />
-                                ) : (
                                     <EyeSlashIcon width={18} height={18} />
+                                ) : (
+                                    <EyeIcon width={18} height={18} />
                                 )}
                                 <span className="font-bold leading-[22px] text-main">
                                     {isHidden ? <Trans>Unhide token</Trans> : <Trans>Hide token</Trans>}
