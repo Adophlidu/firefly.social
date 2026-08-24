@@ -325,6 +325,16 @@ function ChatSessionView({
         setToast({ type: 'info', message: t`Reload is coming soon.` });
     }, [t]);
 
+    const handleSendFollowup = useCallback(
+        (text: string) => {
+            if (isBusy) return;
+            setToast(null);
+            setStreamError(null);
+            void send({ message: text, headers: { 'x-firefly-model': selectedModelId } });
+        },
+        [isBusy, send, selectedModelId],
+    );
+
     const handleAttach = useCallback(() => {
         setToast({ type: 'info', message: t`Attachments are not supported yet.` });
     }, [t]);
@@ -654,6 +664,8 @@ function ChatSessionView({
                             onRespond={handleRespond}
                             onShare={handleShareMessage}
                             onReload={handleReloadMessage}
+                            sessionId={effectiveSessionId}
+                            onSendFollowup={isArchived ? undefined : handleSendFollowup}
                             onFollowingChange={setIsFollowingBottom}
                             className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                         />

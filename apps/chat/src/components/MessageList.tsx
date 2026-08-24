@@ -49,6 +49,10 @@ interface MessageListProps {
     onRespond: (response: { requestId: string; optionId?: string; text?: string }) => void;
     onShare: () => void;
     onReload: () => void;
+    /** eve's session id, threaded down for follow-up suggestions. Null before the first reply names it. */
+    sessionId?: string | null;
+    /** Sends a follow-up chip as the next user message; omit to hide suggestions entirely (e.g. an archived thread). */
+    onSendFollowup?: (text: string) => void;
     onFollowingChange?: (following: boolean) => void;
     className?: string;
     ref?: Ref<MessageListHandle>;
@@ -62,6 +66,8 @@ export const MessageList = memo(function MessageList({
     onRespond,
     onShare,
     onReload,
+    sessionId = null,
+    onSendFollowup,
     onFollowingChange,
     className,
     ref,
@@ -296,6 +302,8 @@ export const MessageList = memo(function MessageList({
                                 onRespond={onRespond}
                                 onShare={onShare}
                                 onReload={isLatest ? onReload : undefined}
+                                sessionId={sessionId}
+                                onSendFollowup={isLatest ? onSendFollowup : undefined}
                             />
                         );
                     })}

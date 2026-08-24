@@ -10,6 +10,7 @@ import {
     FileToolResultUpdateDemo,
     TodoToolResultDemo,
 } from '#/components/catalog/ChatToolResultDemos.js';
+import { FollowupSuggestionsDemo, FollowupSuggestionsEmptyDemo } from '#/components/catalog/FollowupSuggestionsDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/QuestionOptionListDemo.js';
 import {
     ReasoningMarkdownBlocksDemo,
@@ -643,6 +644,31 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
 <WalletToolResult view={view}>
   <WalletToolResultStatus denied={false} label="Approve" />
 </WalletToolResult>`,
+                },
+            ],
+        },
+        {
+            slug: 'followup-suggestions',
+            title: 'Followup Suggestions',
+            description:
+                'Live @dimensiondev/ui/FollowupSuggestions — chips offering what the user could say next, rendered under a settled reply, below MessageActions. Renders nothing for an empty list — apps/chat hides the row entirely when the agent has nothing to suggest, or while the reply is still streaming.',
+            examples: [
+                {
+                    label: 'default',
+                    render: <FollowupSuggestionsDemo />,
+                    usage: `import { FollowupSuggestions } from '@dimensiondev/ui/FollowupSuggestions';
+
+<FollowupSuggestions
+  suggestions={suggestions}
+  onSelect={(suggestion) => sendFollowup(suggestion)}
+/>`,
+                },
+                {
+                    label: 'empty',
+                    description: 'No suggestions for this reply — the component renders nothing.',
+                    render: <FollowupSuggestionsEmptyDemo />,
+                    usage: `<FollowupSuggestions suggestions={[]} onSelect={onSelect} />
+// -> null`,
                 },
             ],
         },

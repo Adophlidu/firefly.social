@@ -1,6 +1,7 @@
 'use client';
 
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
+import { FollowupSuggestions } from '@dimensiondev/ui/FollowupSuggestions';
 import { MessageActions } from '@dimensiondev/ui/MessageActions';
 import { previousFileContent, writeTargetPath } from '@dimensiondev/ui/parseFileWrite';
 import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
@@ -16,6 +17,7 @@ import { memo, type ReactNode, useMemo } from 'react';
 
 import { Markdown } from '#/components/Markdown.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
+import { useFollowupSuggestions } from '#/hooks/useFollowupSuggestions.js';
 import { extractSandboxPreview, latestSandboxPreview } from '#/lib/sandboxPreview.js';
 import { hasVisibleText } from '#/lib/turnActivity.js';
 
@@ -30,6 +32,10 @@ interface AssistantMessageProps {
     onShare: () => void;
     /** Reload is only wired on the latest thread message. */
     onReload?: () => void;
+    /** eve's session id, for fetching follow-up suggestions. Null before the first reply names it. */
+    sessionId?: string | null;
+    /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
+    onSendFollowup?: (text: string) => void;
 }
 
 function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
@@ -68,9 +74,18 @@ export const AssistantMessage = memo(function AssistantMessage({
     onRespond,
     onShare,
     onReload,
+    sessionId = null,
+    onSendFollowup,
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
+    // Only the latest, settled reply asks for suggestions — an older message
+    // is never the thread's tail, and the server would just answer "pending".
+    const followupSuggestions = useFollowupSuggestions(
+        sessionId,
+        message.id,
+        interactive && !isStreaming && !!onSendFollowup,
+    );
     const copyText = message.parts
         .filter((part) => part.type === 'text')
         .map((part) => part.text)
@@ -258,6 +273,9 @@ export const AssistantMessage = memo(function AssistantMessage({
                     onReload={onReload}
                     className="-ml-1.5 mt-4"
                 />
+            ) : null}
+            {!isStreaming && onSendFollowup ? (
+                <FollowupSuggestions suggestions={followupSuggestions} onSelect={onSendFollowup} className="mt-3" />
             ) : null}
         </div>
     );

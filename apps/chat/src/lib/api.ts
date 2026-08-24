@@ -56,6 +56,19 @@ export function deleteSession(sessionId: string): Promise<Record<string, never>>
     return apiFetch(`/api/sessions/${sessionId}`, { method: 'DELETE' });
 }
 
+export interface FollowupSuggestionsResult {
+    readonly turnId: string | null;
+    readonly sequence: number | null;
+    readonly suggestions: readonly string[];
+    /** `"pending"`: the tail of the thread is not a finished reply yet — nothing was generated. */
+    readonly source: 'generated' | 'cache' | 'pending';
+}
+
+/** Up to three things the user could say next, for the chips under the last reply. */
+export function fetchFollowupSuggestions(sessionId: string): Promise<FollowupSuggestionsResult> {
+    return apiFetch(`/api/sessions/${sessionId}/suggestions`, { method: 'POST' });
+}
+
 type SessionControl = 'clear' | 'compact' | 'reset';
 
 /**
