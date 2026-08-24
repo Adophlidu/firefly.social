@@ -1,16 +1,14 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
+import { readCookieValue } from '@dimensiondev/utils/readCookie';
 
 export function resolveLocale(locale: string): Locale {
     return isValidEnumValue(locale, Locale) ? (locale as Locale) : resolveLanguageLocale(bom.navigator?.language);
 }
 
 export function getClientCookies(name: SiteCookies) {
-    const pair = bom.document?.cookie.split('; ').find((x) => x.startsWith(`${name}=`));
-    if (!pair) return '';
-    const [, value] = pair.split('=');
-    return value;
+    return readCookieValue(bom.document?.cookie ?? '', name);
 }
 
 export async function getCookie(name: SiteCookies) {

@@ -1,14 +1,12 @@
 import { Locale, SiteCookies } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
+import { readCookieValue } from '@dimensiondev/utils/readCookie';
 import { cookies, headers } from 'next/headers.js';
 
 import { resolveLanguageLocale, resolveLocale } from '#/helpers/resolveLocale.js';
 
 export function getClientCookies(name: SiteCookies) {
-    const pair = bom.document?.cookie.split('; ').find((x) => x.startsWith(`${name}=`));
-    if (!pair) return '';
-    const [, value] = pair.split('=');
-    return value;
+    return readCookieValue(bom.document?.cookie ?? '', name);
 }
 
 export async function getCookie(name: SiteCookies) {

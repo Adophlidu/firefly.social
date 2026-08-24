@@ -1,6 +1,7 @@
 'use client';
 
-import { Locale, SiteCookies } from '@dimensiondev/enums';
+import { Locale } from '@dimensiondev/enums';
+import { normalizeLocale, readLocaleFromCookie } from '@dimensiondev/utils/readCookie';
 import type { I18n, Messages } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { type PropsWithChildren, use } from 'react';
@@ -31,10 +32,7 @@ function loadI18nInstance(locale: Locale): Promise<I18n> {
 }
 
 function getLocaleFromClientCookie(): Locale | null {
-    const pair = document.cookie.split('; ').find((x) => x.startsWith(`${SiteCookies.Locale}=`));
-    if (!pair) return null;
-    const value = pair.split('=')[1];
-    return Object.values(Locale).includes(value as Locale) ? (value as Locale) : null;
+    return normalizeLocale(readLocaleFromCookie(document.cookie)) ?? null;
 }
 
 /**

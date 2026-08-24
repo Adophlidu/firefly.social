@@ -1,7 +1,8 @@
 'use client';
 
-import { Locale, SiteCookies } from '@dimensiondev/enums';
+import { Locale } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
+import { normalizeLocale, readLocaleFromCookie } from '@dimensiondev/utils/readCookie';
 import type { I18n, Messages } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { isServer } from '@tanstack/react-query';
@@ -33,15 +34,11 @@ function loadI18nInstance(locale: Locale): Promise<I18n> {
 }
 
 function getLocaleFromClientCookie(): Locale | null {
-    const pair = bom.document?.cookie.split('; ').find((x) => x.startsWith(`${SiteCookies.Locale}=`));
-    if (!pair) return null;
-    const value = pair.split('=')[1];
-    return Object.values(Locale).includes(value as Locale) ? (value as Locale) : null;
+    return normalizeLocale(readLocaleFromCookie(bom.document?.cookie ?? '')) ?? null;
 }
 
 function resolveLocale(locale?: string): Locale {
-    if (locale && Object.values(Locale).includes(locale as Locale)) return locale as Locale;
-    return Locale.en;
+    return normalizeLocale(locale) ?? Locale.en;
 }
 
 export function LinguiClientProvider({ locale, children }: LinguiClientProviderProps) {

@@ -2,6 +2,7 @@ import '#/app/globals.css';
 
 import { SiteCookies } from '@dimensiondev/enums';
 import { LangSetter } from '@dimensiondev/ui/LangSetter';
+import { normalizeLocale } from '@dimensiondev/utils/readCookie';
 import { EMBEDDED_THEME_INIT_SCRIPT, normalizeRootClass } from '@dimensiondev/utils/resolveIsDarkMode';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers.js';
@@ -20,7 +21,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     // Same-origin cookies apps/web writes, readable here through the
     // /chat-iframe reverse proxy. Locale matches the language switcher;
     // FireflyRootClass is the host theme cookie wallet's useIsDarkMode reads.
-    const localeCookie = cookieStore.get(SiteCookies.Locale)?.value ?? 'en';
+    const localeCookie = normalizeLocale(cookieStore.get(SiteCookies.Locale)?.value) ?? 'en';
     const themeClass = normalizeRootClass(cookieStore.get(SiteCookies.FireflyRootClass)?.value);
     setupAndActiveI18n(localeCookie);
 
