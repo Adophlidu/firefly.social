@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
     formatStreamErrorDetail,
-    hasActiveProgress,
     hasVisibleContent,
     hasVisibleText,
     resolveStreamFailure,
@@ -64,8 +63,9 @@ describe('shouldShowThinking', () => {
         expect(shouldShowThinking('streaming', { id: 'u1', role: 'user', parts: [] })).toBe(true);
     });
 
-    it('hides once a tool is in flight or tokens are arriving', () => {
+    it('hides once the assistant has anything visible, including settled tools', () => {
         expect(shouldShowThinking('streaming', assistant([tool('input-available')]))).toBe(false);
+        expect(shouldShowThinking('streaming', assistant([tool('output-available')]))).toBe(false);
         expect(shouldShowThinking('streaming', assistant([{ type: 'text', state: 'streaming', text: 'Hello' }]))).toBe(
             false,
         );
@@ -77,34 +77,9 @@ describe('shouldShowThinking', () => {
         ).toBe(false);
     });
 
-    it('shows again after tools settle and the model has not started the next part', () => {
-        expect(shouldShowThinking('streaming', assistant([tool('output-available')]))).toBe(true);
-        expect(
-            shouldShowThinking(
-                'streaming',
-                assistant([tool('output-available'), { type: 'reasoning', state: 'streaming', text: '' }]),
-            ),
-        ).toBe(false);
-        expect(
-            shouldShowThinking(
-                'streaming',
-                assistant([tool('output-available'), { type: 'text', state: 'streaming', text: '' }]),
-            ),
-        ).toBe(false);
-    });
-
     it('hides when the store is idle or in error', () => {
         expect(shouldShowThinking('ready', assistant([tool('output-available')], 'complete'))).toBe(false);
         expect(shouldShowThinking('error', assistant([tool('output-available')]))).toBe(false);
-    });
-
-    it('hides after the written reply is done, even while the store is still streaming', () => {
-        expect(
-            shouldShowThinking(
-                'streaming',
-                assistant([tool('output-available'), { type: 'text', state: 'done', text: 'Done.' }]),
-            ),
-        ).toBe(false);
     });
 });
 
@@ -117,83 +92,36 @@ describe('resolveThinkingActivity', () => {
         expect(resolveThinkingActivity('streaming', assistant([{ type: 'step-start' }]))).toEqual({
             kind: 'thinking',
         });
-    });
-
-    it('hides while a tool is in flight or tokens are arriving', () => {
-        expect(resolveThinkingActivity('streaming', assistant([tool('input-available')]))).toBe(null);
         expect(
-            resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: 'Hello' }])),
-        ).toBe(null);
+            resolveThinkingActivity('streaming', assistant([{ type: 'reasoning', state: 'streaming', text: '' }])),
+        ).toEqual({ kind: 'thinking' });
+        expect(resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: '' }]))).toEqual(
+            { kind: 'thinking' },
+        );
     });
 
-    it('labels settled tools as thinking while waiting for the next part', () => {
-        expect(resolveThinkingActivity('streaming', assistant([tool('output-available')]))).toEqual({
-            kind: 'thinking',
-        });
+    it('hides once the assistant has visible content, including the gap after tools settle', () => {
+        expect(resolveThinkingActivity('streaming', assistant([tool('input-available')]))).toBe(null);
+        expect(resolveThinkingActivity('streaming', assistant([tool('output-available')]))).toBe(null);
         expect(
             resolveThinkingActivity(
                 'streaming',
                 assistant([tool('output-available'), { ...tool('output-available'), toolCallId: 'call-2' }]),
             ),
-        ).toEqual({ kind: 'thinking' });
-    });
-
-    it('hides as soon as a reasoning or text stream starts, even before the first token', () => {
+        ).toBe(null);
         expect(
-            resolveThinkingActivity(
-                'streaming',
-                assistant([tool('output-available'), { type: 'reasoning', state: 'streaming', text: '' }]),
-            ),
+            resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: 'Hello' }])),
         ).toBe(null);
         expect(
             resolveThinkingActivity(
                 'streaming',
-                assistant([tool('output-available'), { type: 'text', state: 'streaming', text: '' }]),
-            ),
-        ).toBe(null);
-    });
-
-    it('hides once the reply after the last tool has finished, even if the store is still streaming', () => {
-        expect(
-            resolveThinkingActivity(
-                'streaming',
-                assistant([
-                    tool('output-available'),
-                    { ...tool('output-available'), toolCallId: 'call-2' },
-                    { type: 'text', state: 'done', text: 'Here is what I found.' },
-                ]),
-            ),
-        ).toBe(null);
-        expect(
-            resolveThinkingActivity(
-                'streaming',
-                assistant([tool('output-available'), { type: 'reasoning', state: 'done', text: 'Looked it up.' }]),
+                assistant([{ type: 'reasoning', state: 'streaming', text: 'Considering options' }]),
             ),
         ).toBe(null);
     });
 
     it('hides when the assistant message itself has already completed', () => {
         expect(resolveThinkingActivity('streaming', assistant([tool('output-available')], 'complete'))).toBe(null);
-    });
-});
-
-describe('hasActiveProgress', () => {
-    it('treats a required authorization as in-progress', () => {
-        expect(
-            hasActiveProgress(
-                assistant([
-                    {
-                        type: 'authorization',
-                        state: 'required',
-                        description: 'Sign in',
-                        displayName: 'GitHub',
-                        name: 'github',
-                        stepIndex: 0,
-                        turnId: 'turn-1',
-                    },
-                ]),
-            ),
-        ).toBe(true);
     });
 });
 
