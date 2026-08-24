@@ -31,9 +31,17 @@ interface SwapParams {
 export interface SwapButtonProps extends ClickableButtonProps {
     swapProps?: SwapParams;
     loginRequired?: boolean;
+    /** Fired first on click, before the login guard / wallet opens. */
+    onBeforeOpen?: () => void;
 }
 
-export function SwapButton({ className, swapProps: swapFromProps, loginRequired = false, ...rest }: SwapButtonProps) {
+export function SwapButton({
+    className,
+    swapProps: swapFromProps,
+    loginRequired = false,
+    onBeforeOpen,
+    ...rest
+}: SwapButtonProps) {
     const isLogin = useIsLoginFirefly();
     const openFireflyWallet = useOpenFireflyWallet();
     const { ethereum, solana } = useWalletAccountAll();
@@ -41,6 +49,8 @@ export function SwapButton({ className, swapProps: swapFromProps, loginRequired 
     const { data: evmEnsName } = useEnsName(ethereum.address, !!ethereum.address);
 
     const [{ loading }, handleClick] = useAsyncFn(async () => {
+        onBeforeOpen?.();
+
         if (loginRequired && !isLogin) {
             openLoginModalWithGuard();
             return;
@@ -81,6 +91,7 @@ export function SwapButton({ className, swapProps: swapFromProps, loginRequired 
         loginRequired,
         isLogin,
         swapFromProps,
+        onBeforeOpen,
         openFireflyWallet,
         ethereum.address,
         evmConnection.connector,

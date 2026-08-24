@@ -13,6 +13,7 @@ import { SearchPostList } from '#/components/Search/SearchPostList.js';
 import { Link } from '#/esm/Link.js';
 import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
+import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     chainId: number | undefined;
@@ -31,6 +32,7 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
     const params = useSearchParams();
     const paramSource = params.get('source') as SocialSource | null;
     const pathname = usePathname();
+    const { onClickCapture } = useTokenDetailProfileClickCapture();
 
     const [isPending, startTransition] = useTransition();
     const [pendingSource, setPendingSource] = useState<Source>();
@@ -53,7 +55,11 @@ export const Feeds = memo<Props>(function Feeds({ address, symbol, name, ...prop
     const router = useRouter();
 
     return (
-        <div {...props} className={classNames('flex grow flex-col gap-2', props.className)}>
+        <div
+            {...props}
+            onClickCapture={onClickCapture}
+            className={classNames('flex grow flex-col gap-2', props.className)}
+        >
             <div className="flex shrink-0 gap-2">
                 {sources.map((x) => (
                     <Link

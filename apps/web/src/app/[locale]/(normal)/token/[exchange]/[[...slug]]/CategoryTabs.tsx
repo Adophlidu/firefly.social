@@ -1,28 +1,28 @@
 'use client';
 
-import { TOKEN_CATEGORIES } from '@dimensiondev/constants/computed';
-import { NO_TRACING_COINS } from '@dimensiondev/constants/static';
 import { TokenCategory } from '@dimensiondev/enums';
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { isTrackedChain } from '@dimensiondev/web3/chains';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { compact } from 'lodash-es';
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 import urlcat from 'urlcat';
 
 import { SourceTabs } from '#/components/SourceTabs/index.js';
 import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
+import { formatHolderCount } from '#/helpers/formatHolderMetrics.js';
+import { useTokenHolders } from '#/hooks/useTokenHolders.js';
+import { useTokenHoldersTarget, useTokenPageCategories } from '#/hooks/useTokenPageCategories.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
+import { EventId } from '#/providers/types/Telemetry.js';
 
 interface Props extends HTMLProps<HTMLDivElement> {
     token: CoinGeckoToken;
 }
 
-const labels: Record<TokenCategory, ReactNode> = {
-    [TokenCategory.Transactions]: <Trans>Transactions</Trans>,
-    [TokenCategory.Feeds]: <Trans>Feeds</Trans>,
-    [TokenCategory.About]: <Trans>About</Trans>,
+const TAB_EVENT_IDS: Partial<Record<TokenCategory, EventId>> = {
+    [TokenCategory.Transactions]: EventId.TOKEN_DETAIL_TRANSACTIONS_CLICK,
+    [TokenCategory.Feeds]: EventId.TOKEN_DETAIL_POSTS_CLICK,
+    [TokenCategory.Holders]: EventId.TOKEN_DETAIL_HOLDERS_CLICK,
 };
 
 function resolveTab(pathname: string, category: TokenCategory, params: ReadonlyURLSearchParams) {
@@ -32,20 +32,22 @@ function resolveTab(pathname: string, category: TokenCategory, params: ReadonlyU
 export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }) {
     const search = useSearchParams();
     const pathname = usePathname();
-    const isMedium = useIsMedium();
 
-    const tokenId = token.id;
-    const isTracingChain = token?.chainId ? isTrackedChain(token.chainId) : true;
-    const isTracingPlatform = Array.isArray(token?.platform_info)
-        ? token.platform_info.some((x) => isTrackedChain(x.chain_id))
-        : true;
+    const categories = useTokenPageCategories(token);
+    const holdersTarget = useTokenHoldersTarget(token);
+    const { data: holders } = useTokenHolders(holdersTarget);
 
-    const categories = compact([
-        ...(tokenId && (NO_TRACING_COINS.includes(tokenId) || !isTracingChain || !isTracingPlatform)
-            ? [TokenCategory.Feeds]
-            : TOKEN_CATEGORIES),
-        isMedium ? null : TokenCategory.About,
-    ]);
+    const labels: Record<TokenCategory, ReactNode> = {
+        [TokenCategory.Transactions]: <Trans>Transactions</Trans>,
+        [TokenCategory.Feeds]: <Trans>Posts</Trans>,
+        [TokenCategory.About]: <Trans>About</Trans>,
+        [TokenCategory.Holders]: holders?.holders_count ? (
+            t`Holders (${formatHolderCount(holders.holders_count)})`
+        ) : (
+            <Trans>Holders</Trans>
+        ),
+    };
+
     const current = search.get('category');
     const category = current && categories.includes(current as TokenCategory) ? current : categories[0];
 
@@ -60,6 +62,7 @@ export const CategoryTabs = memo<Props>(function CategoryTabs({ token, ...rest }
                     replace
                     prefetch={false}
                     shallow
+                    telemetryEventId={TAB_EVENT_IDS[x]}
                 >
                     {labels[x]}
                 </SourceTab>

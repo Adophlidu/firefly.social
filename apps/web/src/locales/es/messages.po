@@ -175,6 +175,9 @@ msgstr "Por favor, cambie la cartera que desea conectar"
 msgid "Be the first one to comment!"
 msgstr "¡Sé el primero en comentar!"
 
+msgid "Top 10"
+msgstr ""
+
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "Selecciona a qué cadena conectar tu billetera multicadena"
 
@@ -455,9 +458,6 @@ msgstr "No se encontró ningún mezclador de criptomonedas."
 msgid "Not sent"
 msgstr "No enviado"
 
-msgid "Feeds"
-msgstr "Noticias"
-
 msgid "Market removed from your favorites"
 msgstr "Mercado eliminado de tus marcadores"
 
@@ -650,6 +650,10 @@ msgstr "El token se puede comprar."
 
 msgid "Failed to like swap."
 msgstr "No se pudo dar Me gusta al intercambio."
+
+#. placeholder {0}: formatHolderCount(holders.holders_count)
+msgid "Holders ({0})"
+msgstr ""
 
 msgid "Minimize"
 msgstr "Minimizar"
@@ -863,6 +867,9 @@ msgstr "Tus publicaciones se han publicado con éxito."
 msgid "Retry"
 msgstr "Reintentar"
 
+msgid "Following on"
+msgstr ""
+
 msgid "Report post"
 msgstr "Denunciar publicación"
 
@@ -875,6 +882,12 @@ msgstr "Resultado del segundo tiempo"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
+
+#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
+msgid "Traded by # person you follow"
+msgid_plural "Traded by # people you follow"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Show less"
 msgstr "Mostrar menos"
@@ -960,6 +973,10 @@ msgstr "Menos"
 msgid "×{0} shares"
 msgstr "×{0} acciones"
 
+#. placeholder {0}: formatTopHoldingPercentage(percentage)
+msgid "Top {bucket} holding %: {0}"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
 msgstr "No se pudo denunciar a @{0}"
@@ -972,6 +989,9 @@ msgstr "Este código QR ya no es válido. Por favor escanee uno nuevo para conti
 
 msgid "Failed to login profile by orb"
 msgstr "No se pudo iniciar sesión en el perfil con orb"
+
+msgid "This token cannot be hidden."
+msgstr ""
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1162,6 +1182,9 @@ msgstr "Reintentar Transmisión"
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "Este evento ha terminado. ¡Mantente atento a lo que sigue!"
 
+msgid "Top 11-20"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
 msgstr "No se pudo seguir a @{0} en {sourceName}."
@@ -1207,6 +1230,9 @@ msgstr "No se pudo cargar la imagen."
 
 msgid "Failed to reset password."
 msgstr "No se pudo restablecer la contraseña."
+
+msgid "Unhide token"
+msgstr ""
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -2484,6 +2510,9 @@ msgstr "Límite de Tiempo"
 msgid "Post removed from your Bookmarks"
 msgstr "Publicación eliminada de tus Marcadores"
 
+msgid "My Trades"
+msgstr ""
+
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Por favor inténtalo de nuevo."
 
@@ -2607,6 +2636,9 @@ msgstr "Descartar Publicación"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "La nueva contraseña no puede ser igual a la anterior. Por favor, inténtelo de nuevo."
+
+msgid "Failed to hide token. {message}"
+msgstr ""
 
 msgid "Schedule"
 msgstr "Programar"
@@ -3895,6 +3927,9 @@ msgstr "Conecta el perfil social requerido para seleccionar."
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "Puedes retirar cualquier importe no reclamado 24 horas después de crear este lucky drop."
 
+msgid "Hide token"
+msgstr ""
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "no menos de {0}"
@@ -4102,6 +4137,9 @@ msgstr "No se pudo cambiar el monedero. Por favor, inténtelo de nuevo."
 msgid "Exact Score"
 msgstr "Resultado exacto"
 
+msgid "No holders"
+msgstr ""
+
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
 msgstr "Grupo {0}"
@@ -4176,9 +4214,6 @@ msgstr "Ahora mismo"
 msgid "Game {0}"
 msgstr "Juego {0}"
 
-msgid "Mine"
-msgstr "Mis"
-
 msgid "The external reference price reported to Hyperliquid."
 msgstr "El precio de referencia externo reportado a Hyperliquid."
 
@@ -4201,6 +4236,9 @@ msgstr "Buscar conversaciones"
 
 msgid "Map Handicap"
 msgstr "Hándicap de mapas"
+
+msgid "Top 31-50"
+msgstr ""
 
 msgid "Create a Post"
 msgstr "Crear una publicación"
@@ -4740,6 +4778,9 @@ msgstr "Dejar de silenciar"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
+msgid "Failed to hide token."
+msgstr ""
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "El propietario del contrato no tiene restricciones sobre medidas anti-ballena."
 
@@ -4751,6 +4792,9 @@ msgstr "Short"
 
 msgid "Final review"
 msgstr "Revisión final"
+
+msgid "Failed to unhide token."
+msgstr ""
 
 msgid "Exclusive Events"
 msgstr "Eventos Exclusivos"
@@ -5009,6 +5053,9 @@ msgstr "Total de rondas par/impar"
 
 msgid "Sign in to view messages"
 msgstr "Inicia sesión para ver los mensajes"
+
+msgid "Failed to unhide token. {message}"
+msgstr ""
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"
@@ -5421,6 +5468,9 @@ msgstr "Comentarios"
 msgid "Unsupported Chain"
 msgstr "Cadena no compatible"
 
+msgid "Token unhidden."
+msgstr ""
+
 msgid "Password updated successfully."
 msgstr "Contraseña actualizada correctamente."
 
@@ -5805,6 +5855,9 @@ msgstr "<0>{0}</0> republicó"
 msgid "Graph"
 msgstr "Gráfico"
 
+msgid "Failed to load holders"
+msgstr ""
+
 msgid "Sign in with Farcaster"
 msgstr "Iniciar sesión con Farcaster"
 
@@ -5884,6 +5937,9 @@ msgstr "Código de un solo uso"
 msgid "Message @{0}"
 msgstr "Mensaje a @{0}"
 
+msgid "Top 11-30"
+msgstr ""
+
 msgid "Chain"
 msgstr "Cadena"
 
@@ -5907,6 +5963,9 @@ msgstr "Pantalla"
 
 msgid "Sell"
 msgstr "Vender"
+
+msgid "Top 21-40"
+msgstr ""
 
 msgid "Terms of Service"
 msgstr "Términos de Servicio"
@@ -5967,6 +6026,9 @@ msgstr "Límite de imágenes alcanzado"
 
 msgid "No trading cooldown function."
 msgstr "Sin función de periodo de espera de operaciones."
+
+msgid "Token hidden."
+msgstr ""
 
 msgid "No dispute"
 msgstr "Sin disputa"
@@ -6075,12 +6137,6 @@ msgstr "Comentarios"
 
 msgid "Mirror disabled"
 msgstr "Espejo desactivado"
-
-#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7B%23+person+I+follow+has+traded%7D+other+%7B%23+people+I+follow+have+traded%7D%7D&pluralize_on=traderCount
-msgid "# person I follow has traded"
-msgid_plural "# people I follow have traded"
-msgstr[0] "# persona que sigo ha negociado"
-msgstr[1] "# personas que sigo han negociado"
 
 msgid "Show more comments"
 msgstr "Mostrar más comentarios"

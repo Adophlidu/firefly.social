@@ -8,13 +8,18 @@ import { memo } from 'react';
 import { AsideTokensSkeleton } from '#/components/Token/AsideTokensSkeleton.js';
 import { TokenTrendingListItem } from '#/components/TokenTrendingListItem.js';
 import { Link } from '#/esm/Link.js';
+import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
+import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 import { getTopTrendingCoins } from '#/providers/coingecko/getTopTrendingCoins.js';
 
 export default memo(function AsideTrendingTokens() {
+    const { hiddenKeys } = useHiddenTokens();
     const { data, isFetching } = useQuery({
         queryKey: ['side-trending-tokens'],
         queryFn: () => getTopTrendingCoins(),
-        select: (data) => data.slice(0, 5),
+        // Hidden tokens are dropped before slicing so the widget still shows 5 rows.
+        select: (data) =>
+            data.filter((x) => !(x.address && hiddenKeys.has(getHiddenTokenKey(x.chainId, x.address)))).slice(0, 5),
     });
 
     if (isFetching) return <AsideTokensSkeleton />;

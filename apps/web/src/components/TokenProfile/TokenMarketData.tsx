@@ -23,12 +23,11 @@ import { type HTMLProps, memo, type ReactNode, useCallback, useMemo, useState } 
 import urlcat from 'urlcat';
 import { mainnet } from 'viem/chains';
 
-import { ShareAction } from '#/components/Actions/ShareAction.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { Link } from '#/components/Link.js';
 import { PriceChart } from '#/components/PriceChart/index.js';
 import { useWithinRangeRecords } from '#/components/PriceChart/useWithinRangeRecords.js';
-import { TokenBookmarkButton } from '#/components/Token/TokenBookmarkButton.js';
+import { TokenMoreAction } from '#/components/Token/TokenMoreAction.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { TokenSecurityBar } from '#/components/TokenProfile/TokenSecurityBar.js';
 import { TradeFilter } from '#/components/TokenProfile/TradeFilter.js';
@@ -48,6 +47,7 @@ import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useSingleCoin } from '#/hooks/useSingleCoin.js';
 import { useTokenPrice } from '#/hooks/useTokenPrice.js';
 import { useTokenSecurity } from '#/hooks/useTokenSecurity.js';
+import { captureTokenDetailKlineClickEvent } from '#/providers/telemetry/captureTokenDetailEvent.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 import type { Contract, Runtime } from '#/providers/types/Trending.js';
 import type { PriceRecord, TradeRecord } from '#/types/token.js';
@@ -301,15 +301,20 @@ export const TokenMarketData = memo(function TokenMarketData({
                                 <div className="text-sm leading-[14px] text-second">
                                     <Plural
                                         value={traderCount}
-                                        one="# person I follow has traded"
-                                        other="# people I follow have traded"
+                                        one="Traded by # person you follow"
+                                        other="Traded by # people you follow"
                                     />
                                 </div>
                             ) : null}
                         </div>
                         <div className="ml-auto flex shrink-0 items-center gap-2 empty:hidden">
-                            <TokenBookmarkButton coinId={token.id} chainId={chainId || mainnet.id} address={address} />
-                            <ShareAction cellType="Token" link={tokenShareLongUrl} register={registerTokenShareLink} />
+                            <TokenMoreAction
+                                token={token}
+                                chainId={chainId || mainnet.id}
+                                address={address}
+                                link={tokenShareLongUrl}
+                                register={registerTokenShareLink}
+                            />
                         </div>
                     </div>
                     <div className="mt-[18px] flex flex-col gap-2 leading-[22px]">
@@ -360,6 +365,7 @@ export const TokenMarketData = memo(function TokenMarketData({
                         onHover={setActiveRecord}
                         onMouseLeave={handleChartMouseLeave}
                         onDotClick={handleDotClick}
+                        onPricePointClick={captureTokenDetailKlineClickEvent}
                     />
                 )}
             </div>

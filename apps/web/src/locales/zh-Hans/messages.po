@@ -173,6 +173,9 @@ msgstr "请切换你要连接的钱包"
 msgid "Be the first one to comment!"
 msgstr "还没有人评论哦～快来抢沙发！"
 
+msgid "Top 10"
+msgstr "前 10"
+
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "请选择要连接到多链钱包的链"
 
@@ -452,9 +455,6 @@ msgstr "未涉及加密货币混合器。"
 msgid "Not sent"
 msgstr "未发送"
 
-msgid "Feeds"
-msgstr "社交帖子"
-
 msgid "Market removed from your favorites"
 msgstr "已将市场从收藏夹移除"
 
@@ -646,6 +646,10 @@ msgstr "该代币可购买。"
 
 msgid "Failed to like swap."
 msgstr "点赞失败。"
+
+#. placeholder {0}: formatHolderCount(holders.holders_count)
+msgid "Holders ({0})"
+msgstr "持有者 ({0})"
 
 msgid "Minimize"
 msgstr "最小化"
@@ -859,6 +863,9 @@ msgstr "您的帖子已成功发布。"
 msgid "Retry"
 msgstr "重试"
 
+msgid "Following on"
+msgstr "关注于"
+
 msgid "Report post"
 msgstr "举报帖子"
 
@@ -871,6 +878,11 @@ msgstr "下半场结果"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
+
+#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
+msgid "Traded by # person you follow"
+msgid_plural "Traded by # people you follow"
+msgstr[0] "你关注的人中有 # 人交易过"
 
 msgid "Show less"
 msgstr "收起"
@@ -955,6 +967,10 @@ msgstr "小"
 msgid "×{0} shares"
 msgstr "×{0} 份"
 
+#. placeholder {0}: formatTopHoldingPercentage(percentage)
+msgid "Top {bucket} holding %: {0}"
+msgstr "前 {bucket} 名持有占比：{0}"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
 msgstr "举报 @{0} 失败"
@@ -967,6 +983,9 @@ msgstr "该二维码已失效，请刷新后重试。"
 
 msgid "Failed to login profile by orb"
 msgstr "Orb 登录失败"
+
+msgid "This token cannot be hidden."
+msgstr "无法隐藏该代币。"
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1156,6 +1175,9 @@ msgstr "重试"
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "本次活动已结束，敬请期待下一场！"
 
+msgid "Top 11-20"
+msgstr "前 11-20"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
 msgstr "在 {sourceName} 上关注 @{0} 失败。"
@@ -1201,6 +1223,9 @@ msgstr "图片加载失败，请重试。"
 
 msgid "Failed to reset password."
 msgstr "密码重置失败。"
+
+msgid "Unhide token"
+msgstr "取消隐藏代币"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -2473,6 +2498,9 @@ msgstr "时间限制"
 msgid "Post removed from your Bookmarks"
 msgstr "帖子已从收藏夹移除"
 
+msgid "My Trades"
+msgstr "我的交易"
+
 msgid "Something went wrong. Please try again."
 msgstr "出现错误，请重试。"
 
@@ -2595,6 +2623,9 @@ msgstr "放弃发布"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新密码不能与旧密码相同。请重试。"
+
+msgid "Failed to hide token. {message}"
+msgstr "隐藏代币失败。{message}"
 
 msgid "Schedule"
 msgstr "定时发布"
@@ -3876,6 +3907,9 @@ msgstr "连接所需的社交账号以进行选择"
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "发送红包 24 小时后可提取未领取数额。"
 
+msgid "Hide token"
+msgstr "隐藏代币"
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "不少于 {0}"
@@ -4081,6 +4115,9 @@ msgstr "切换钱包失败，请重试"
 msgid "Exact Score"
 msgstr "精确比分"
 
+msgid "No holders"
+msgstr "暂无持有者"
+
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
 msgstr "{0} 组"
@@ -4155,9 +4192,6 @@ msgstr "刚刚"
 msgid "Game {0}"
 msgstr "第 {0} 局"
 
-msgid "Mine"
-msgstr "我的交易"
-
 msgid "The external reference price reported to Hyperliquid."
 msgstr "报告给 Hyperliquid 的外部参考价格。"
 
@@ -4180,6 +4214,9 @@ msgstr "搜索会话"
 
 msgid "Map Handicap"
 msgstr "地图让分"
+
+msgid "Top 31-50"
+msgstr "前 31-50"
 
 msgid "Create a Post"
 msgstr "创建帖子"
@@ -4716,6 +4753,9 @@ msgstr "取消隐藏"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
 
+msgid "Failed to hide token."
+msgstr "隐藏代币失败。"
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "合约所有者对反鲸鱼机制没有限制。"
 
@@ -4727,6 +4767,9 @@ msgstr "做空"
 
 msgid "Final review"
 msgstr "最终审核"
+
+msgid "Failed to unhide token."
+msgstr "取消隐藏代币失败。"
 
 msgid "Exclusive Events"
 msgstr "独家活动"
@@ -4984,6 +5027,9 @@ msgstr "总回合单双"
 
 msgid "Sign in to view messages"
 msgstr "登录后查看消息"
+
+msgid "Failed to unhide token. {message}"
+msgstr "取消隐藏代币失败。{message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "网站不可以超过 {maxWebsiteSize} 个字符"
@@ -5395,6 +5441,9 @@ msgstr "评论"
 msgid "Unsupported Chain"
 msgstr "未支持的链"
 
+msgid "Token unhidden."
+msgstr "已取消隐藏代币。"
+
 msgid "Password updated successfully."
 msgstr "密码修改成功。"
 
@@ -5777,6 +5826,9 @@ msgstr "<0>{0}</0> 转发了"
 msgid "Graph"
 msgstr "图表"
 
+msgid "Failed to load holders"
+msgstr "加载持有者失败"
+
 msgid "Sign in with Farcaster"
 msgstr "使用 Farcaster 登录"
 
@@ -5856,6 +5908,9 @@ msgstr "一次性验证码"
 msgid "Message @{0}"
 msgstr "给 @{0} 发消息"
 
+msgid "Top 11-30"
+msgstr "前 11-30"
+
 msgid "Chain"
 msgstr "链"
 
@@ -5879,6 +5934,9 @@ msgstr "显示"
 
 msgid "Sell"
 msgstr "卖出"
+
+msgid "Top 21-40"
+msgstr "前 21-40"
 
 msgid "Terms of Service"
 msgstr "服务条款"
@@ -5939,6 +5997,9 @@ msgstr "达到图片数量上限"
 
 msgid "No trading cooldown function."
 msgstr "没有交易冷却功能。"
+
+msgid "Token hidden."
+msgstr "代币已隐藏。"
 
 msgid "No dispute"
 msgstr "无争议"
@@ -6047,11 +6108,6 @@ msgstr "反馈"
 
 msgid "Mirror disabled"
 msgstr "无法转发"
-
-#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7B%23+person+I+follow+has+traded%7D+other+%7B%23+people+I+follow+have+traded%7D%7D&pluralize_on=traderCount
-msgid "# person I follow has traded"
-msgid_plural "# people I follow have traded"
-msgstr[0] "我关注的 # 人已交易"
 
 msgid "Show more comments"
 msgstr "展示更多评论"

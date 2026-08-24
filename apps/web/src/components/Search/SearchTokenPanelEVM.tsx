@@ -13,8 +13,10 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { SearchContentPanel } from '#/components/Search/SearchContentPanel.js';
 import { TokenItem } from '#/components/Tips/TokenItem.js';
+import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
 import type { Token } from '#/hooks/useCustomFungibleTokens.js';
 import { useEvmTokens } from '#/hooks/useEvmTokens.js';
+import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 
 interface SearchTokenPanelProps {
     address: string;
@@ -35,7 +37,14 @@ export const SearchTokenPanelEVM = memo<SearchTokenPanelProps>(function SearchTo
 }) {
     const [showSmall, setShowSmall] = useState(false);
     const isMedium = useIsMedium('max');
-    const { tokens, isLoading } = useEvmTokens(address, validChainIds);
+    const { tokens: allTokens, isLoading } = useEvmTokens(address, validChainIds);
+    const { hiddenKeys } = useHiddenTokens();
+    // Hidden tokens are filtered at render time — the shared multi-chain cache stays
+    // untouched, and chains left with no visible token drop out of the chain filter.
+    const tokens = useMemo(
+        () => allTokens.filter((token) => !hiddenKeys.has(getHiddenTokenKey(token.chainId, token.id))),
+        [allTokens, hiddenKeys],
+    );
     const chainIds = useMemo(() => {
         return orderBy(uniq(tokens.map((token) => token.chainId)), (chainId) => {
             const index = validChainIds.findIndex((id) => id === chainId);

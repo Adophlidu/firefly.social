@@ -175,6 +175,9 @@ msgstr "Please switch the wallet you want to connect"
 msgid "Be the first one to comment!"
 msgstr "Be the first one to comment!"
 
+msgid "Top 10"
+msgstr "Top 10"
+
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "Select which chain to connect to your multi chain wallet"
 
@@ -455,9 +458,6 @@ msgstr "No cryptocurrency mixer found."
 msgid "Not sent"
 msgstr "Not sent"
 
-msgid "Feeds"
-msgstr "Feeds"
-
 msgid "Market removed from your favorites"
 msgstr "Market removed from your favorites"
 
@@ -650,6 +650,10 @@ msgstr "The token can be bought."
 
 msgid "Failed to like swap."
 msgstr "Failed to like swap."
+
+#. placeholder {0}: formatHolderCount(holders.holders_count)
+msgid "Holders ({0})"
+msgstr "Holders ({0})"
 
 msgid "Minimize"
 msgstr "Minimize"
@@ -863,6 +867,9 @@ msgstr "Your posts have published successfully."
 msgid "Retry"
 msgstr "Retry"
 
+msgid "Following on"
+msgstr "Following on"
+
 msgid "Report post"
 msgstr "Report post"
 
@@ -875,6 +882,12 @@ msgstr "2nd Half Result"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
+
+#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
+msgid "Traded by # person you follow"
+msgid_plural "Traded by # people you follow"
+msgstr[0] "Traded by # person you follow"
+msgstr[1] "Traded by # people you follow"
 
 msgid "Show less"
 msgstr "Show less"
@@ -960,6 +973,10 @@ msgstr "Under"
 msgid "×{0} shares"
 msgstr "×{0} shares"
 
+#. placeholder {0}: formatTopHoldingPercentage(percentage)
+msgid "Top {bucket} holding %: {0}"
+msgstr "Top {bucket} holding %: {0}"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
 msgstr "Failed to report @{0}"
@@ -972,6 +989,9 @@ msgstr "This QR code is no longer valid. Please scan a new one to continue."
 
 msgid "Failed to login profile by orb"
 msgstr "Failed to login profile by orb"
+
+msgid "This token cannot be hidden."
+msgstr "This token cannot be hidden."
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1162,6 +1182,9 @@ msgstr "Retry Stream"
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "This event has ended. Stay tuned for what's next!"
 
+msgid "Top 11-20"
+msgstr "Top 11-20"
+
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
 msgstr "Failed to follow @{0} on {sourceName}."
@@ -1207,6 +1230,9 @@ msgstr "Failed to load image."
 
 msgid "Failed to reset password."
 msgstr "Failed to reset password."
+
+msgid "Unhide token"
+msgstr "Unhide token"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -2484,6 +2510,9 @@ msgstr "Time Limit"
 msgid "Post removed from your Bookmarks"
 msgstr "Post removed from your Bookmarks"
 
+msgid "My Trades"
+msgstr "My Trades"
+
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
 
@@ -2607,6 +2636,9 @@ msgstr "Discard Post"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "New password cannot be the same as the old one. Please try again."
+
+msgid "Failed to hide token. {message}"
+msgstr "Failed to hide token. {message}"
 
 msgid "Schedule"
 msgstr "Schedule"
@@ -3895,6 +3927,9 @@ msgstr "Connect the required social profile to select."
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 
+msgid "Hide token"
+msgstr "Hide token"
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "no less than {0}"
@@ -4102,6 +4137,9 @@ msgstr "Failed to switch wallet. Please try again"
 msgid "Exact Score"
 msgstr "Exact Score"
 
+msgid "No holders"
+msgstr "No holders"
+
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
 msgstr "Group {0}"
@@ -4176,9 +4214,6 @@ msgstr "Just now"
 msgid "Game {0}"
 msgstr "Game {0}"
 
-msgid "Mine"
-msgstr "Mine"
-
 msgid "The external reference price reported to Hyperliquid."
 msgstr "The external reference price reported to Hyperliquid."
 
@@ -4201,6 +4236,9 @@ msgstr "Search conversations"
 
 msgid "Map Handicap"
 msgstr "Map Handicap"
+
+msgid "Top 31-50"
+msgstr "Top 31-50"
 
 msgid "Create a Post"
 msgstr "Create a Post"
@@ -4740,6 +4778,9 @@ msgstr "Unmute"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
 
+msgid "Failed to hide token."
+msgstr "Failed to hide token."
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "The contract owner has no restrictions on anti whale."
 
@@ -4751,6 +4792,9 @@ msgstr "Short"
 
 msgid "Final review"
 msgstr "Final review"
+
+msgid "Failed to unhide token."
+msgstr "Failed to unhide token."
 
 msgid "Exclusive Events"
 msgstr "Exclusive Events"
@@ -5009,6 +5053,9 @@ msgstr "Odd/Even Total Rounds"
 
 msgid "Sign in to view messages"
 msgstr "Sign in to view messages"
+
+msgid "Failed to unhide token. {message}"
+msgstr "Failed to unhide token. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "Website should not exceed {maxWebsiteSize} characters"
@@ -5421,6 +5468,9 @@ msgstr "Comments"
 msgid "Unsupported Chain"
 msgstr "Unsupported Chain"
 
+msgid "Token unhidden."
+msgstr "Token unhidden."
+
 msgid "Password updated successfully."
 msgstr "Password updated successfully."
 
@@ -5805,6 +5855,9 @@ msgstr "<0>{0}</0> retruthed"
 msgid "Graph"
 msgstr "Graph"
 
+msgid "Failed to load holders"
+msgstr "Failed to load holders"
+
 msgid "Sign in with Farcaster"
 msgstr "Sign in with Farcaster"
 
@@ -5884,6 +5937,9 @@ msgstr "One-time passcode"
 msgid "Message @{0}"
 msgstr "Message @{0}"
 
+msgid "Top 11-30"
+msgstr "Top 11-30"
+
 msgid "Chain"
 msgstr "Chain"
 
@@ -5907,6 +5963,9 @@ msgstr "Display"
 
 msgid "Sell"
 msgstr "Sell"
+
+msgid "Top 21-40"
+msgstr "Top 21-40"
 
 msgid "Terms of Service"
 msgstr "Terms of Service"
@@ -5967,6 +6026,9 @@ msgstr "Image count limit reached"
 
 msgid "No trading cooldown function."
 msgstr "No trading cooldown function."
+
+msgid "Token hidden."
+msgstr "Token hidden."
 
 msgid "No dispute"
 msgstr "No dispute"
@@ -6075,12 +6137,6 @@ msgstr "Feedback"
 
 msgid "Mirror disabled"
 msgstr "Mirror disabled"
-
-#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7B%23+person+I+follow+has+traded%7D+other+%7B%23+people+I+follow+have+traded%7D%7D&pluralize_on=traderCount
-msgid "# person I follow has traded"
-msgid_plural "# people I follow have traded"
-msgstr[0] "# person I follow has traded"
-msgstr[1] "# people I follow have traded"
 
 msgid "Show more comments"
 msgstr "Show more comments"

@@ -1,22 +1,20 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { TOKEN_CATEGORIES } from '@dimensiondev/constants/computed';
-import { COINGECKO_SOL_COIN_ID, NO_TRACING_COINS } from '@dimensiondev/constants/static';
-import { TokenCategory } from '@dimensiondev/enums';
-import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { isTrackedChain, solana } from '@dimensiondev/web3/chains';
+import { COINGECKO_SOL_COIN_ID } from '@dimensiondev/constants/static';
+import type { TokenCategory } from '@dimensiondev/enums';
+import { solana } from '@dimensiondev/web3/chains';
 import { ETH_NATIVE_TOKEN_ADDRESS, SOL_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isValidAddress, isValidAddressEthereum, isValidAddressSolana } from '@dimensiondev/web3/utils';
-import { compact, first, sortBy } from 'lodash-es';
+import { first, sortBy } from 'lodash-es';
 import { use } from 'react';
 
 import type { TokenPageProps } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/types.js';
 import { resolveCoinGeckoCoinChainId } from '#/helpers/resolveCoingeckoCoinChainId.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useTokenInfo } from '#/hooks/useTokenInfo.js';
+import { useTokenPageCategories } from '#/hooks/useTokenPageCategories.js';
 
 export function useTokenPageParams({ params, searchParams }: TokenPageProps) {
     const { exchange, slug = EMPTY_LIST } = use(params);
-    const isMedium = useIsMedium();
 
     const isCex = exchange === 'cex';
     const isDex = exchange === 'dex';
@@ -45,16 +43,7 @@ export function useTokenPageParams({ params, searchParams }: TokenPageProps) {
 
     const updatedChainId =
         token?.chainId ?? chainId ?? trending?.coin.chainId ?? (coinChainId ? coinChainId : firstContract?.chainId);
-    const isTracingChain = updatedChainId ? isTrackedChain(updatedChainId) : true;
-    const isTracingPlatform = Array.isArray(token?.platform_info)
-        ? token.platform_info.some((x) => isTrackedChain(x.chain_id))
-        : true;
-    const categories = compact([
-        ...(tokenId && (NO_TRACING_COINS.includes(tokenId) || !isTracingChain || !isTracingPlatform)
-            ? [TokenCategory.Feeds]
-            : TOKEN_CATEGORIES),
-        isMedium ? null : TokenCategory.About,
-    ]);
+    const categories = useTokenPageCategories(token);
 
     const category = current && categories.includes(current as TokenCategory) ? current : categories[0];
 

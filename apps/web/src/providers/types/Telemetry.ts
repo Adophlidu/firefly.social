@@ -288,6 +288,12 @@ export enum EventId {
     // token
     TOKEN_BOOKMARK_CLICK = 'token_bookmark_click',
     BOOKMARK_TOKEN_VIEW = 'token_bookmark_view',
+    TOKEN_DETAIL_KLINE_CLICK = 'token_detail_kline_click',
+    TOKEN_DETAIL_SWAP_CLICK = 'token_detail_swap_click',
+    TOKEN_DETAIL_HOLDERS_CLICK = 'token_detail_holders_click',
+    TOKEN_DETAIL_TRANSACTIONS_CLICK = 'token_detail_transactions_click',
+    TOKEN_DETAIL_PROFILE_CLICK = 'token_detail_profile_click',
+    TOKEN_DETAIL_POSTS_CLICK = 'token_detail_posts_click',
 
     // channel
     FARCASTER_CHANNEL_JOIN_SUCCESS = 'farcaster_channel_join_success',
@@ -1692,6 +1698,42 @@ export interface Events extends Record<EventId, Event> {
         parameters: {
             firefly_account_id: string;
             source: 'direct' | 'toast_view' | 'sidebar_more';
+        };
+    };
+    [EventId.TOKEN_DETAIL_KLINE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.TOKEN_DETAIL_SWAP_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.TOKEN_DETAIL_HOLDERS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.TOKEN_DETAIL_TRANSACTIONS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.TOKEN_DETAIL_PROFILE_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
+        };
+    };
+    [EventId.TOKEN_DETAIL_POSTS_CLICK]: {
+        type: EventType.Interact;
+        parameters: {
+            firefly_account_id: string;
         };
     };
 

@@ -10,6 +10,8 @@ import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { ListInPage } from '#/components/ListInPage.js';
 import { type TokenTrendingData, TokenTrendingListItem } from '#/components/TokenTrendingListItem.js';
 import { resolveCoinGeckoNetwork } from '#/helpers/resolveCoinGeckoNetwork.js';
+import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
+import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 import { getNewestTokens } from '#/providers/firefly/endpoint/getNewestTokens.js';
 import { getStockTokens } from '#/providers/firefly/endpoint/getStockTokens.js';
 import { getTopSearchTokens } from '#/providers/firefly/endpoint/getTopSearchTokens.js';
@@ -26,6 +28,7 @@ function getTokenTrendingItemContent(_: number, data: TokenTrendingData) {
 
 export function TokenTrendingList(props: Props) {
     const { selectedChainId, selectedTimeRange } = useExploreTrendingFilterStore();
+    const { hiddenKeys } = useHiddenTokens();
 
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['explore-trending', props.type, selectedChainId, selectedTimeRange],
@@ -64,7 +67,12 @@ export function TokenTrendingList(props: Props) {
             if (lastPage?.data.length === 0) return undefined;
             return lastPage?.nextIndicator?.id;
         },
-        select: (data) => data.pages.flatMap((x) => x?.data || []),
+        select: (data) =>
+            // Hidden tokens are filtered at select time — the shared trending cache stays untouched.
+            // CEX rows without an on-chain address are never in the hidden set and stay visible.
+            data.pages
+                .flatMap((x) => x?.data || [])
+                .filter((x) => !(x.address && hiddenKeys.has(getHiddenTokenKey(x.chainId, x.address)))),
         networkMode: 'always',
         staleTime: 0,
         gcTime: 0,

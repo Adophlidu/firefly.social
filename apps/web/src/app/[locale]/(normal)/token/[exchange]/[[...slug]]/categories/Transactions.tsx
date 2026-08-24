@@ -25,6 +25,7 @@ import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { swapActivityToTradeRecord } from '#/helpers/swapActivityToTradeRecord.js';
 import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 
 function resolveTab(pathname: string, params: ReadonlyURLSearchParams, category: string) {
@@ -47,10 +48,11 @@ export const Transactions = memo<Props>(function Transactions({
 }) {
     const { ethereum, solana: solanaWallet } = useWalletAccountAll();
     const isMyOwnWallet = isSameAddress(trader, ethereum.address) || isSameAddress(trader, solanaWallet.address);
+    const { onClickCapture } = useTokenDetailProfileClickCapture();
     const subcategories = useMemo(() => {
         const list = [
             { value: 'following', label: <Trans>Following</Trans> },
-            { value: 'mine', label: <Trans>Mine</Trans> },
+            { value: 'mine', label: <Trans>My Trades</Trans> },
         ];
         if (!trader || isMyOwnWallet) return list;
         return [
@@ -94,7 +96,11 @@ export const Transactions = memo<Props>(function Transactions({
     };
 
     return (
-        <div {...props} className={classNames('flex grow flex-col gap-2', props.className)}>
+        <div
+            {...props}
+            onClickCapture={onClickCapture}
+            className={classNames('flex grow flex-col gap-2', props.className)}
+        >
             <div className="flex shrink-0 gap-2">
                 {subcategories.map((x) => {
                     const selected = x.value === subcategory;

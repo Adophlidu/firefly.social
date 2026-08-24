@@ -12,6 +12,8 @@ import { Link } from '#/components/Link.js';
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
+import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
 
 interface SuggestTokenListProps {
@@ -20,6 +22,7 @@ interface SuggestTokenListProps {
 }
 
 export const SuggestTokenList = memo<SuggestTokenListProps>(function SuggestTokenList({ query, onSelect }) {
+    const { hiddenKeys } = useHiddenTokens();
     const { data: tokens = EMPTY_LIST, isLoading } = useQuery({
         queryKey: ['search-tokens', query],
         staleTime: STALE_TIMES.MINUTE_5,
@@ -38,7 +41,12 @@ export const SuggestTokenList = memo<SuggestTokenListProps>(function SuggestToke
         enabled: !!query,
     });
 
-    if (!isLoading && !tokens.length) return null;
+    // Hidden tokens are filtered at render time — the shared ['search-tokens'] cache stays untouched.
+    const visibleTokens = tokens.filter(
+        (x) => !(x.chainId && x.address && hiddenKeys.has(getHiddenTokenKey(x.chainId, x.address))),
+    );
+
+    if (!isLoading && !visibleTokens.length) return null;
 
     return (
         <div>
@@ -52,9 +60,9 @@ export const SuggestTokenList = memo<SuggestTokenListProps>(function SuggestToke
                         <Trans>Searching tokens</Trans>
                     </div>
                 </div>
-            ) : tokens.length ? (
+            ) : visibleTokens.length ? (
                 <div>
-                    {tokens.slice(0, 5).map((token) => (
+                    {visibleTokens.slice(0, 5).map((token) => (
                         <SearchableTokenItem
                             className="!border-0 !py-2"
                             showChange={false}
@@ -71,7 +79,7 @@ export const SuggestTokenList = memo<SuggestTokenListProps>(function SuggestToke
                     </div>
                 </div>
             )}
-            {tokens.length > 5 ? (
+            {visibleTokens.length > 5 ? (
                 <div className="px-3 pb-4 pt-2">
                     <Link
                         className="text-sm leading-[18px] text-secondary"

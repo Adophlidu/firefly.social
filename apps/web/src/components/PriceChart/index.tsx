@@ -47,6 +47,8 @@ interface PriceChartProps extends HTMLProps<HTMLDivElement> {
     onHover?: (payload: PriceRecord) => void;
     onMouseLeave?: () => void;
     onDotClick?: TraderLayerOptions['onDotClick'];
+    /** Fired when a chart point is clicked (activePayload present). */
+    onPricePointClick?: (record: PriceRecord) => void;
 }
 
 const YAxisDomain: AxisDomain = ([dataMin, dataMax]) => {
@@ -61,6 +63,7 @@ export const PriceChart = memo<PriceChartProps>(function PriceChart({
     onHover,
     onMouseLeave,
     onDotClick,
+    onPricePointClick,
     ...props
 }) {
     const { isUp } = useIsPriceUp(records);
@@ -128,6 +131,10 @@ export const PriceChart = memo<PriceChartProps>(function PriceChart({
                             const record = e.activePayload[0].payload;
                             onHover?.(record);
                             setActiveRecord(record);
+                        }}
+                        onClick={(e) => {
+                            if (!e.activePayload?.length) return;
+                            onPricePointClick?.(e.activePayload[0].payload);
                         }}
                         onMouseLeave={() => {
                             onMouseLeave?.();

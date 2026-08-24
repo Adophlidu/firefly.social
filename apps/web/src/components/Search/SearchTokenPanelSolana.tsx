@@ -9,6 +9,8 @@ import { memo, useMemo, useState } from 'react';
 
 import { SearchContentPanel } from '#/components/Search/SearchContentPanel.js';
 import { TokenItem } from '#/components/Tips/TokenItem.js';
+import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
+import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 import { useSolanaTokens } from '#/hooks/useSolanaTokens.js';
 import type { Token } from '#/providers/types/Transfer.js';
 
@@ -31,11 +33,17 @@ export const SearchTokenPanelSolana = memo<SearchSolanaTokenPanelProps>(function
     const [showMore, setShowMore] = useState(false);
 
     const { data: tokens, isLoading } = useSolanaTokens(address);
+    const { hiddenKeys } = useHiddenTokens();
 
     const [keyword, setKeyword] = useState('');
     const filteredTokens = useMemo(() => {
-        const result = (tokens || []).filter((token) =>
-            [token.name, token.symbol, token.id].some((value) => value.toLowerCase().includes(keyword.toLowerCase())),
+        const result = (tokens || []).filter(
+            (token) =>
+                [token.name, token.symbol, token.id].some((value) =>
+                    value.toLowerCase().includes(keyword.toLowerCase()),
+                ) &&
+                // Hidden tokens are filtered at render time — the shared token cache stays untouched.
+                !hiddenKeys.has(getHiddenTokenKey(token.chainId, token.id)),
         );
         const canExpand =
             result.some((token) => isGreaterThan(token.usdValue, 1)) &&
@@ -43,7 +51,7 @@ export const SearchTokenPanelSolana = memo<SearchSolanaTokenPanelProps>(function
         setShowMore(canExpand);
 
         return showSmall || !canExpand ? result : result.filter((token) => isGreaterThan(token.usdValue, 1));
-    }, [tokens, showSmall, keyword]);
+    }, [tokens, showSmall, keyword, hiddenKeys]);
 
     return (
         <SearchContentPanel<Token, unknown>

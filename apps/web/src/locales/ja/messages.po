@@ -173,6 +173,9 @@ msgstr "接続するウォレットを切り替えてください"
 msgid "Be the first one to comment!"
 msgstr "最初のコメントを投稿しましょう！"
 
+msgid "Top 10"
+msgstr ""
+
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "マルチチェーンウォレットに接続するチェーンを選択してください"
 
@@ -452,9 +455,6 @@ msgstr "暗号資産ミキサーは検出されませんでした。"
 msgid "Not sent"
 msgstr "未送信"
 
-msgid "Feeds"
-msgstr "フィード"
-
 msgid "Market removed from your favorites"
 msgstr "マーケットをブックマークから削除しました"
 
@@ -646,6 +646,10 @@ msgstr "このトークンは購入可能です。"
 
 msgid "Failed to like swap."
 msgstr "スワップへのいいねに失敗しました。"
+
+#. placeholder {0}: formatHolderCount(holders.holders_count)
+msgid "Holders ({0})"
+msgstr ""
 
 msgid "Minimize"
 msgstr "最小化"
@@ -859,6 +863,9 @@ msgstr "投稿が正常に公開されました。"
 msgid "Retry"
 msgstr "再試行"
 
+msgid "Following on"
+msgstr ""
+
 msgid "Report post"
 msgstr "投稿を報告"
 
@@ -871,6 +878,11 @@ msgstr "後半の結果"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
+
+#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
+msgid "Traded by # person you follow"
+msgid_plural "Traded by # people you follow"
+msgstr[0] ""
 
 msgid "Show less"
 msgstr "表示を減らす"
@@ -955,6 +967,10 @@ msgstr "アンダー"
 msgid "×{0} shares"
 msgstr "×{0} 口"
 
+#. placeholder {0}: formatTopHoldingPercentage(percentage)
+msgid "Top {bucket} holding %: {0}"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
 msgstr "@{0} の報告に失敗しました"
@@ -967,6 +983,9 @@ msgstr "この QR コードは無効です。新しい QR コードをスキャ�
 
 msgid "Failed to login profile by orb"
 msgstr "Orb によるログインに失敗しました"
+
+msgid "This token cannot be hidden."
+msgstr ""
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1156,6 +1175,9 @@ msgstr "ストリームを再試行"
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "このイベントは終了しました。次のイベントをお楽しみに！"
 
+msgid "Top 11-20"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
 msgstr "{sourceName} で @{0} のフォローに失敗しました。"
@@ -1201,6 +1223,9 @@ msgstr "画像の読み込みに失敗しました。"
 
 msgid "Failed to reset password."
 msgstr "パスワードのリセットに失敗しました。"
+
+msgid "Unhide token"
+msgstr ""
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -2473,6 +2498,9 @@ msgstr "時間制限"
 msgid "Post removed from your Bookmarks"
 msgstr "投稿がブックマークから削除されました"
 
+msgid "My Trades"
+msgstr ""
+
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
@@ -2595,6 +2623,9 @@ msgstr "投稿を破棄"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新しいパスワードは古いパスワードと同じにできません。もう一度お試しください。"
+
+msgid "Failed to hide token. {message}"
+msgstr ""
 
 msgid "Schedule"
 msgstr "予約"
@@ -3876,6 +3907,9 @@ msgstr "選択するには必要なソーシャルプロフィールを接続し
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "このラッキードロップを作成して 24 時間後、未受け取りの金額を引き出せます。"
 
+msgid "Hide token"
+msgstr ""
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "{0} 以上"
@@ -4081,6 +4115,9 @@ msgstr "ウォレットの切り替えに失敗しました。もう一度お試
 msgid "Exact Score"
 msgstr "正確なスコア"
 
+msgid "No holders"
+msgstr ""
+
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
 msgstr "グループ {0}"
@@ -4155,9 +4192,6 @@ msgstr "たった今"
 msgid "Game {0}"
 msgstr "ゲーム {0}"
 
-msgid "Mine"
-msgstr "マイ"
-
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquidに報告される外部参照価格です。"
 
@@ -4180,6 +4214,9 @@ msgstr "会話を検索"
 
 msgid "Map Handicap"
 msgstr "マップハンディキャップ"
+
+msgid "Top 31-50"
+msgstr ""
 
 msgid "Create a Post"
 msgstr "投稿を作成"
@@ -4716,6 +4753,9 @@ msgstr "ミュート解除"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
 
+msgid "Failed to hide token."
+msgstr ""
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けていません。"
 
@@ -4727,6 +4767,9 @@ msgstr "ショート"
 
 msgid "Final review"
 msgstr "最終レビュー"
+
+msgid "Failed to unhide token."
+msgstr ""
 
 msgid "Exclusive Events"
 msgstr "限定イベント"
@@ -4984,6 +5027,9 @@ msgstr "合計ラウンド 奇数/偶数"
 
 msgid "Sign in to view messages"
 msgstr "ログインしてメッセージを表示"
+
+msgid "Failed to unhide token. {message}"
+msgstr ""
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください"
@@ -5395,6 +5441,9 @@ msgstr "コメント"
 msgid "Unsupported Chain"
 msgstr "サポートされていないチェーン"
 
+msgid "Token unhidden."
+msgstr ""
+
 msgid "Password updated successfully."
 msgstr "パスワードが正常に更新されました。"
 
@@ -5777,6 +5826,9 @@ msgstr "<0>{0}</0>がリツイートしました"
 msgid "Graph"
 msgstr "グラフ"
 
+msgid "Failed to load holders"
+msgstr ""
+
 msgid "Sign in with Farcaster"
 msgstr "Farcaster でサインイン"
 
@@ -5856,6 +5908,9 @@ msgstr "ワンタイムパスコード"
 msgid "Message @{0}"
 msgstr "@{0} にメッセージ"
 
+msgid "Top 11-30"
+msgstr ""
+
 msgid "Chain"
 msgstr "チェーン"
 
@@ -5879,6 +5934,9 @@ msgstr "表示"
 
 msgid "Sell"
 msgstr "売却"
+
+msgid "Top 21-40"
+msgstr ""
 
 msgid "Terms of Service"
 msgstr "利用規約"
@@ -5939,6 +5997,9 @@ msgstr "画像数の上限に達しました"
 
 msgid "No trading cooldown function."
 msgstr "取引クールダウン機能はありません。"
+
+msgid "Token hidden."
+msgstr ""
 
 msgid "No dispute"
 msgstr "異議なし"
@@ -6047,11 +6108,6 @@ msgstr "フィードバック"
 
 msgid "Mirror disabled"
 msgstr "ミラー無効"
-
-#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7B%23+person+I+follow+has+traded%7D+other+%7B%23+people+I+follow+have+traded%7D%7D&pluralize_on=traderCount
-msgid "# person I follow has traded"
-msgid_plural "# people I follow have traded"
-msgstr[0] "フォロー中の{0}人がトレードしました"
 
 msgid "Show more comments"
 msgstr "コメントをもっと表示"

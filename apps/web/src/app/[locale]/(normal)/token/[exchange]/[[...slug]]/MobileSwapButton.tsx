@@ -6,6 +6,7 @@ import { SwapButton, type SwapButtonProps } from '#/components/TokenProfile/Swap
 import { useTradeInfo } from '#/components/TokenProfile/useTradeInfo.js';
 import { useGeoblock } from '#/hooks/useGeoblock.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { captureTokenDetailSwapClickEvent } from '#/providers/telemetry/captureTokenDetailEvent.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 interface Props extends Omit<SwapButtonProps, 'swapProps'> {
@@ -22,6 +23,7 @@ export const MobileSwapButton = memo(function MobileSwapButton({ token, ...props
     return (
         <SwapButton
             {...props}
+            onBeforeOpen={captureTokenDetailSwapClickEvent}
             swapProps={
                 tradeChainId
                     ? {

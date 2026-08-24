@@ -173,6 +173,9 @@ msgstr "연결하려는 지갑으로 전환하세요"
 msgid "Be the first one to comment!"
 msgstr "첫 번째 댓글을 남겨보세요!"
 
+msgid "Top 10"
+msgstr ""
+
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "멀티체인 지갑에 연결할 체인을 선택하세요"
 
@@ -452,9 +455,6 @@ msgstr "암호화폐 믹서가 발견되지 않았습니다."
 msgid "Not sent"
 msgstr "전송되지 않음"
 
-msgid "Feeds"
-msgstr "피드"
-
 msgid "Market removed from your favorites"
 msgstr "마켓이 북마크에서 삭제되었습니다"
 
@@ -646,6 +646,10 @@ msgstr "이 토큰은 구매할 수 있습니다."
 
 msgid "Failed to like swap."
 msgstr "스왑 좋아요에 실패했습니다."
+
+#. placeholder {0}: formatHolderCount(holders.holders_count)
+msgid "Holders ({0})"
+msgstr ""
 
 msgid "Minimize"
 msgstr "최소화"
@@ -859,6 +863,9 @@ msgstr "게시물이 성공적으로 게시되었습니다."
 msgid "Retry"
 msgstr "다시 시도"
 
+msgid "Following on"
+msgstr ""
+
 msgid "Report post"
 msgstr "게시물 신고"
 
@@ -871,6 +878,11 @@ msgstr "후반 결과"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
+
+#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
+msgid "Traded by # person you follow"
+msgid_plural "Traded by # people you follow"
+msgstr[0] ""
 
 msgid "Show less"
 msgstr "접기"
@@ -955,6 +967,10 @@ msgstr "언더"
 msgid "×{0} shares"
 msgstr "×{0} 지분"
 
+#. placeholder {0}: formatTopHoldingPercentage(percentage)
+msgid "Top {bucket} holding %: {0}"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
 msgstr "@{0} 신고에 실패했습니다"
@@ -967,6 +983,9 @@ msgstr "이 QR 코드는 더 이상 유효하지 않습니다. 계속하려면 �
 
 msgid "Failed to login profile by orb"
 msgstr "Orb로 프로필 로그인에 실패했습니다"
+
+msgid "This token cannot be hidden."
+msgstr ""
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1156,6 +1175,9 @@ msgstr "스트림 재시도"
 msgid "This event has ended. Stay tuned for what's next!"
 msgstr "이 이벤트가 종료되었습니다. 다음 이벤트를 기대해 주세요!"
 
+msgid "Top 11-20"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
 msgstr "{sourceName}에서 @{0} 팔로우에 실패했습니다."
@@ -1201,6 +1223,9 @@ msgstr "이미지를 불러오는 데 실패했습니다."
 
 msgid "Failed to reset password."
 msgstr "비밀번호 재설정에 실패했습니다."
+
+msgid "Unhide token"
+msgstr ""
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -2473,6 +2498,9 @@ msgstr "시간 제한"
 msgid "Post removed from your Bookmarks"
 msgstr "게시물이 북마크에서 제거되었습니다"
 
+msgid "My Trades"
+msgstr ""
+
 msgid "Something went wrong. Please try again."
 msgstr "문제가 발생했습니다. 다시 시도해 주세요."
 
@@ -2595,6 +2623,9 @@ msgstr "게시물 삭제"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "새 비밀번호는 이전 비밀번호와 같을 수 없습니다. 다시 시도해 주세요."
+
+msgid "Failed to hide token. {message}"
+msgstr ""
 
 msgid "Schedule"
 msgstr "예약"
@@ -3876,6 +3907,9 @@ msgstr "선택하려면 필요한 소셜 프로필을 연결하세요."
 msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky drop."
 msgstr "럭키 드롭 생성 24시간 후 미수령 금액을 출금할 수 있습니다."
 
+msgid "Hide token"
+msgstr ""
+
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
 msgstr "{0} 이상"
@@ -4081,6 +4115,9 @@ msgstr "지갑 전환에 실패했습니다. 다시 시도해 주세요"
 msgid "Exact Score"
 msgstr "정확한 스코어"
 
+msgid "No holders"
+msgstr ""
+
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
 msgstr "{0} 그룹"
@@ -4155,9 +4192,6 @@ msgstr "방금"
 msgid "Game {0}"
 msgstr "{0} 게임"
 
-msgid "Mine"
-msgstr "내 거래"
-
 msgid "The external reference price reported to Hyperliquid."
 msgstr "Hyperliquid에 보고되는 외부 참조 가격입니다."
 
@@ -4180,6 +4214,9 @@ msgstr "대화 검색"
 
 msgid "Map Handicap"
 msgstr "맵 핸디캡"
+
+msgid "Top 31-50"
+msgstr ""
 
 msgid "Create a Post"
 msgstr "게시물 작성"
@@ -4716,6 +4753,9 @@ msgstr "숨김 해제"
 msgid "Final outcome: {outcomeLabel}"
 msgstr "최종 결과: {outcomeLabel}"
 
+msgid "Failed to hide token."
+msgstr ""
+
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "컨트랙트 소유자에게 반고래 제한이 없습니다."
 
@@ -4727,6 +4767,9 @@ msgstr "숏"
 
 msgid "Final review"
 msgstr "최종 검토"
+
+msgid "Failed to unhide token."
+msgstr ""
 
 msgid "Exclusive Events"
 msgstr "독점 이벤트"
@@ -4984,6 +5027,9 @@ msgstr "총 라운드 홀짝"
 
 msgid "Sign in to view messages"
 msgstr "로그인하여 메시지 보기"
+
+msgid "Failed to unhide token. {message}"
+msgstr ""
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"
@@ -5395,6 +5441,9 @@ msgstr "댓글"
 msgid "Unsupported Chain"
 msgstr "지원하지 않는 체인"
 
+msgid "Token unhidden."
+msgstr ""
+
 msgid "Password updated successfully."
 msgstr "비밀번호가 업데이트되었습니다."
 
@@ -5777,6 +5826,9 @@ msgstr "<0>{0}</0>이(가) 리트루스함"
 msgid "Graph"
 msgstr "그래프"
 
+msgid "Failed to load holders"
+msgstr ""
+
 msgid "Sign in with Farcaster"
 msgstr "Farcaster로 로그인"
 
@@ -5856,6 +5908,9 @@ msgstr "일회용 인증 코드"
 msgid "Message @{0}"
 msgstr "@{0}님에게 메시지"
 
+msgid "Top 11-30"
+msgstr ""
+
 msgid "Chain"
 msgstr "체인"
 
@@ -5879,6 +5934,9 @@ msgstr "표시"
 
 msgid "Sell"
 msgstr "판매"
+
+msgid "Top 21-40"
+msgstr ""
 
 msgid "Terms of Service"
 msgstr "서비스 약관"
@@ -5939,6 +5997,9 @@ msgstr "이미지 개수 한도에 도달했습니다"
 
 msgid "No trading cooldown function."
 msgstr "거래 쿨다운 기능이 없습니다."
+
+msgid "Token hidden."
+msgstr ""
 
 msgid "No dispute"
 msgstr "분쟁 없음"
@@ -6047,11 +6108,6 @@ msgstr "피드백"
 
 msgid "Mirror disabled"
 msgstr "미러 비활성화됨"
-
-#. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7B%23+person+I+follow+has+traded%7D+other+%7B%23+people+I+follow+have+traded%7D%7D&pluralize_on=traderCount
-msgid "# person I follow has traded"
-msgid_plural "# people I follow have traded"
-msgstr[0] "내가 팔로우하는 사람이 거래했습니다"
 
 msgid "Show more comments"
 msgstr "댓글 더 보기"

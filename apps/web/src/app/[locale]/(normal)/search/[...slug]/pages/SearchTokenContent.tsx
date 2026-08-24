@@ -10,11 +10,14 @@ import { redirect } from 'next/navigation.js';
 import { useState } from 'react';
 
 import { SearchableTokenItem } from '#/components/Search/SearchableTokenItem.js';
+import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
+import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
 import { searchTokensBulk } from '#/providers/firefly/worker/searchTokensBulk.js';
 import { useSearchStateStore } from '#/store/useSearchStore.js';
 
 export function SearchTokenContent() {
     const { searchKeyword } = useSearchStateStore();
+    const { hiddenKeys } = useHiddenTokens();
     const [expandMap, setExpandMap] = useState<Partial<Record<TokenPlatformType | 'unknown', boolean>>>({});
 
     const { data: groups } = useSuspenseQuery({
@@ -60,14 +63,25 @@ export function SearchTokenContent() {
         },
     });
 
-    if (!groups.length) {
+    // Hidden tokens are filtered at render time — the shared ['search-tokens'] cache stays untouched.
+    // CEX rows carry no chainId/address pair and are never hidden.
+    const visibleGroups = groups
+        .map(({ group, tokens }) => ({
+            group,
+            tokens: tokens.filter(
+                (x) => !(x.chainId && x.address && hiddenKeys.has(getHiddenTokenKey(x.chainId, x.address))),
+            ),
+        }))
+        .filter((x) => x.tokens.length);
+
+    if (!visibleGroups.length) {
         if (!searchKeyword) redirect('/explore/tokens/trending');
         return <NoResultsFallback message={<Empty keyword={searchKeyword} />} />;
     }
 
     return (
         <>
-            {groups.map(({ group, tokens }) => {
+            {visibleGroups.map(({ group, tokens }) => {
                 return (
                     <div key={group}>
                         {group !== 'unknown' ? (

@@ -3,10 +3,12 @@
 import { TokenCategory } from '@dimensiondev/enums';
 
 import { Feeds } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Feeds.js';
+import { Holders } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Holders.js';
 import { Transactions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Transactions.js';
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
 import type { TokenPageProps } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/types.js';
 import { TokenOverview } from '#/components/TokenProfile/TokenOverview/index.js';
+import { useTokenHoldersTarget } from '#/hooks/useTokenPageCategories.js';
 import { useTokenPageParams } from '#/hooks/useTokenPageParams.js';
 
 export function TokenCategoryPage(props: TokenPageProps) {
@@ -26,8 +28,12 @@ export function TokenCategoryPage(props: TokenPageProps) {
         traderName,
         updatedChainId,
     } = useTokenPageParams(props);
+    const holdersTarget = useTokenHoldersTarget(token);
 
     switch (category) {
+        case TokenCategory.Holders:
+            if (!holdersTarget) return <TokenPageLoading />;
+            return <Holders chainId={holdersTarget.chainId} address={holdersTarget.address} />;
         case TokenCategory.Feeds:
             if (isTokenPending && !tokenAddress) return <TokenPageLoading />;
             return (
