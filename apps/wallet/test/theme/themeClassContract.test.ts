@@ -14,8 +14,8 @@ describe('wallet theme class contract', () => {
     });
 
     it('falls back to the host theme before hydration', () => {
-        expect(rootRoute).toContain("localStorage.getItem('global-theme-state')");
-        expect(rootRoute).toContain('firefly_root_class=');
+        expect(rootRoute).toContain('THEME_INIT_SCRIPT');
+        expect(rootRoute).toContain('@dimensiondev/utils/resolveIsDarkMode');
     });
 
     it('keeps the resolved theme class during route renders', () => {

@@ -6,6 +6,7 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { applyDocumentThemeClass, readThemeSources, resolveIsDarkMode } from '@dimensiondev/utils/resolveIsDarkMode';
 import { isServer } from '@tanstack/react-query';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 
@@ -40,15 +41,16 @@ export const InitialProviders = memo(function Providers(props: { children: React
     useEffect(() => clearChunkReloadGuard(), []);
 
     useLayoutEffect(() => {
-        document.documentElement.classList.toggle('dark', isDarkMode);
-
-        if (themeMode === 'light') {
-            document.documentElement.classList.toggle('light', true);
-        }
+        // The hook still holds the default `themeMode` on the first client
+        // pass. Prefer the persist payload so we never strip `.dark` or rewrite
+        // the theme cookie to `light` before the same-origin chat iframe boots.
+        const sources = readThemeSources();
+        const dark = resolveIsDarkMode(sources.themeMode ?? themeMode, sources.rootClass, sources.isDarkOS);
+        applyDocumentThemeClass(dark);
         const meta = document.querySelector('meta[name="theme-color"]');
-        meta?.setAttribute('content', isDarkMode ? '#030303' : '#ffffff');
+        meta?.setAttribute('content', dark ? '#030303' : '#ffffff');
 
-        if (!isServer) recordUserThemeMode(isDarkMode ? 'dark' : 'light');
+        if (!isServer) recordUserThemeMode(dark ? 'dark' : 'light');
     }, [isDarkMode, themeMode]);
 
     const viewerId = useLeafwatchPersistStore.use.viewerId();

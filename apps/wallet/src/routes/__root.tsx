@@ -1,6 +1,7 @@
 import '#/globals.css';
 
 import { APP_BASE_PATH } from '@dimensiondev/envs/wallet';
+import { THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import {
     createRootRoute,
     HeadContent,
@@ -79,25 +80,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         >
             <head>
                 <HeadContent />
-                <ScriptOnce>
-                    {`
-                        (function() {
-                            var t;
-                            try {
-                                var s = localStorage.getItem('global-theme-state');
-                                var m = s ? JSON.parse(s) : null;
-                                t = m && m.state && m.state.themeMode;
-                            } catch (e) {
-                                console.error('Error getting theme mode from localStorage', e.message);
-                            }
-                            var c = document.cookie.match(/(?:^|; )firefly_root_class=([^;]*)/);
-                            var r = c ? decodeURIComponent(c[1]) : '';
-                            var o = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                            var d = t === 'dark' || (t === 'default' && o) || (!t && (r ? r === 'dark' : o));
-                            document.documentElement.classList.remove(d ? 'light' : 'dark');
-                            document.documentElement.classList.add(d ? 'dark' : 'light');
-                        })()`}
-                </ScriptOnce>
+                <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
             </head>
             <body
                 className={cn(

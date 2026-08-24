@@ -1,4 +1,5 @@
 import type { ThemeMode } from '@dimensiondev/enums';
+import { THEME_STORAGE_KEY } from '@dimensiondev/utils/resolveIsDarkMode';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
@@ -21,7 +22,7 @@ const useThemeModeStateBase = create<ThemeModeState, [['zustand/persist', unknow
             },
         })),
         {
-            name: 'global-theme-state',
+            name: THEME_STORAGE_KEY,
         },
     ),
 );
