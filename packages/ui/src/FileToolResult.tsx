@@ -7,12 +7,35 @@ import { memo, type ReactNode, useMemo, useState } from 'react';
 
 import css from '#/BashToolResult.module.css';
 import { type HighlightNode, highlightSourceLines, highlightSourceTree } from '#/highlightCommand.js';
-import type { FileDiffLine, FileDiffLineKind, FileWriteView } from '#/parseFileWrite.js';
+import type { FileDiffStat as FileDiffStatView } from '#/parseFileDiff.js';
+import {
+    type FileDiffLine,
+    type FileDiffLineKind,
+    fileDiffStatFromLines,
+    type FileWriteView,
+} from '#/parseFileWrite.js';
 import { ToolResultWrapModes } from '#/ToolResultWrapModes.js';
 
 interface FileToolResultProps {
     view: FileWriteView;
+    /** Explicit counts from the tool output; omitted callers count from `view.lines`. */
+    stat?: FileDiffStatView | null;
 }
+
+export const FileDiffStat = memo(function FileDiffStat({
+    stat,
+    className,
+}: {
+    stat: FileDiffStatView;
+    className?: string;
+}) {
+    return (
+        <span className={classNames(css.diffStat, className)}>
+            {stat.additions > 0 ? <span className={css.diffStatAdd}>+{stat.additions}</span> : null}
+            {stat.deletions > 0 ? <span className={css.diffStatDelete}>-{stat.deletions}</span> : null}
+        </span>
+    );
+});
 
 function renderHighlightNodes(nodes: readonly HighlightNode[]): ReactNode {
     return nodes.map((node, index) => {
@@ -49,12 +72,13 @@ function highlightDiffLines(lines: readonly FileDiffLine[], language: string): H
 
 /**
  * Compact card for a `write_file` tool call: same chrome as CodeBlock
- * (title bar, wrap toggle, then a code body), with add/delete rows colored
- * like a diff and syntax highlighting from the file extension.
+ * (title bar, +N/−N and wrap toggle, then a code body), with add/delete
+ * rows colored like a diff and syntax highlighting from the file extension.
  */
-export const FileToolResult = memo(function FileToolResult({ view }: FileToolResultProps) {
+export const FileToolResult = memo(function FileToolResult({ view, stat }: FileToolResultProps) {
     const [wrap, setWrap] = useState(true);
     const highlighted = useMemo(() => highlightDiffLines(view.lines, view.language), [view.language, view.lines]);
+    const diffStat = stat === undefined ? fileDiffStatFromLines(view.lines) : stat;
 
     return (
         <div className={css.terminal}>
@@ -63,7 +87,10 @@ export const FileToolResult = memo(function FileToolResult({ view }: FileToolRes
                     <p className={css.title}>{view.title}</p>
                     {view.reason ? <p className={css.reason}>{view.reason}</p> : null}
                 </div>
-                <ToolResultWrapModes wrap={wrap} onWrapChange={setWrap} />
+                <div className={css.headerTools}>
+                    {diffStat ? <FileDiffStat stat={diffStat} /> : null}
+                    <ToolResultWrapModes wrap={wrap} onWrapChange={setWrap} />
+                </div>
             </div>
             <pre className={classNames(css.body, css.diffBody, wrap ? css.diffWrap : css.diffNoWrap)}>
                 {view.lines.map((line, index) =>

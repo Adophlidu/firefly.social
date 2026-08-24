@@ -13,6 +13,10 @@
     color: rgb(var(--color-main));
 }
 
+.terminal:first-child {
+    margin-top: 0;
+}
+
 .header {
     display: flex;
     flex-direction: column;
@@ -34,6 +38,30 @@
     flex: 1;
     flex-direction: column;
     gap: 2px;
+}
+
+.headerTools {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.diffStat {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.diffStatAdd {
+    color: rgb(var(--color-success));
+}
+
+.diffStatDelete {
+    color: rgb(var(--color-danger));
 }
 
 .wrapModes {

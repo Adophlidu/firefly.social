@@ -46,10 +46,10 @@ import { memo, type ReactNode, useState } from 'react';
 
 import { BashToolResult } from '#/BashToolResult.js';
 import type { ChatToolPart } from '#/chatToolTypes.js';
-import { FileToolResult } from '#/FileToolResult.js';
+import { FileDiffStat, FileToolResult } from '#/FileToolResult.js';
 import { getStoredInputResponse } from '#/inputResponseStore.js';
 import { parseBashResult } from '#/parseBashResult.js';
-import { type FileDiffStat as FileDiffStatView, parseFileDiff } from '#/parseFileDiff.js';
+import { parseFileDiff } from '#/parseFileDiff.js';
 import { fileDiffStatFromLines, parseFileWrite } from '#/parseFileWrite.js';
 import { areTodosFinished, parseTodoResult } from '#/parseTodoResult.js';
 import { QuestionOptionList } from '#/QuestionOptionList.js';
@@ -211,15 +211,6 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
     skill: <PuzzlePieceIcon width={14} height={14} />,
 };
 
-const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatView }) {
-    return (
-        <span className="ml-1.5 flex shrink-0 items-center gap-1 text-xs tabular-nums">
-            {stat.additions > 0 ? <span className="text-success">+{stat.additions}</span> : null}
-            {stat.deletions > 0 ? <span className="text-danger">-{stat.deletions}</span> : null}
-        </span>
-    );
-});
-
 /** Phrase after the tool name. In-flight keeps the separator dot; settled rows drop it and mute the detail. */
 function ToolRowPhrase({
     running,
@@ -264,13 +255,12 @@ function ToolRowPhrase({
  * a single collapsed line — variant icon, tool name, then a
  * one-line schema-aware phrase. The detail tracks live status: a short
  * phrase while the call is in flight, a result sentence once it arrives,
- * or the error message (in the error color) if it fails. `write_file` shows
- * green `+N` / red `-N` next to the phrase when a diff is present, and a
- * compact card (same chrome as bash) with a syntax-highlighted diff body.
- * `bash` also renders a compact terminal with the command and shell output. `todo`
- * renders each step with a status icon and strikes through finished items. A
- * finished list (every step completed or cancelled) starts collapsed; click
- * the row to expand every item.
+ * or the error message (in the error color) if it fails. `write_file` and
+ * `bash` hide this summary row once their code panel is visible; `write_file`
+ * shows green `+N` / red `-N` on that panel's toolbar. `todo` renders each
+ * step with a status icon and strikes through finished items. A finished
+ * list (every step completed or cancelled) starts collapsed; click the row
+ * to expand every item.
  * A running call keeps its icon and pulses the whole summary row left-to-right
  * instead of a spinner.
  *
@@ -650,32 +640,36 @@ export const ToolCallCard = memo(function ToolCallCard({
                     {summaryText}
                 </ToolRowPhrase>
             ) : null}
-            {fileDiff ? <FileDiffStat stat={fileDiff} /> : null}
+            {!fileView && fileDiff ? <FileDiffStat className="ml-1.5" stat={fileDiff} /> : null}
         </span>
     );
 
+    const hideSummaryRow = !isError && (bashView !== null || fileView !== null);
+
     return (
         <div className="flex flex-col" data-state={isRunning ? 'running' : undefined}>
-            <div className="flex h-6 w-full items-center gap-2">
-                <div className="flex h-6 min-w-0 flex-1 items-center">
-                    {todosFinished ? (
-                        <button
-                            type="button"
-                            className="group flex h-6 w-full min-w-0 items-center text-left"
-                            aria-expanded={todosExpanded}
-                            onClick={() => setTodosExpanded((current) => !current)}
-                        >
-                            {summaryInner}
-                        </button>
-                    ) : (
-                        summaryInner
-                    )}
+            {hideSummaryRow ? null : (
+                <div className="flex h-6 w-full items-center gap-2">
+                    <div className="flex h-6 min-w-0 flex-1 items-center">
+                        {todosFinished ? (
+                            <button
+                                type="button"
+                                className="group flex h-6 w-full min-w-0 items-center text-left"
+                                aria-expanded={todosExpanded}
+                                onClick={() => setTodosExpanded((current) => !current)}
+                            >
+                                {summaryInner}
+                            </button>
+                        ) : (
+                            summaryInner
+                        )}
+                    </div>
+                    {showPreviewButton ? previewButton : null}
                 </div>
-                {showPreviewButton ? previewButton : null}
-            </div>
+            )}
 
             {bashView ? <BashToolResult view={bashView} /> : null}
-            {fileView ? <FileToolResult view={fileView} /> : null}
+            {fileView ? <FileToolResult view={fileView} stat={fileDiff} /> : null}
             {showTodoList && todoItems ? <TodoToolResult items={todoItems} /> : null}
         </div>
     );
