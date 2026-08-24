@@ -26,3 +26,15 @@ export interface CatalogCategory {
     description: string;
     entries: CatalogEntry[];
 }
+
+/** Serializable nav slice — safe to pass from the server layout into client Sidebar. */
+export interface CatalogNavEntry {
+    slug: string;
+    title: string;
+}
+
+export interface CatalogNavCategory {
+    slug: string;
+    label: string;
+    entries: CatalogNavEntry[];
+}

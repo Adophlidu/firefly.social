@@ -9,7 +9,8 @@
     position: relative;
     margin: 16px 0;
     color: rgb(var(--color-main));
-    background: var(--color-light-bg);
+    background: rgb(var(--color-bottom));
+    border: 1px solid var(--color-line2, var(--color-line));
     border-radius: var(--md-code-block-radius);
 }
 
@@ -34,6 +35,7 @@
     align-items: center;
     gap: 12px;
     font: 13px/20px inherit;
+    border-bottom: 1px solid var(--color-line2, var(--color-line));
     border-top-left-radius: var(--md-code-block-radius);
     border-top-right-radius: var(--md-code-block-radius);
 }
@@ -80,7 +82,7 @@
     overflow-x: auto;
     white-space: pre-wrap;
     word-break: break-all;
-    background: var(--color-light-bg);
+    background: rgb(var(--color-bottom));
     /* Bottom radii live on <pre>: overflow:hidden on .code-block would kill the
        sticky banner, and this opaque fill otherwise squares off the wrapper. */
     border-bottom-left-radius: var(--md-code-block-radius);

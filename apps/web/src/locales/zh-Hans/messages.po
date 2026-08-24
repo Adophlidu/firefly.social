@@ -29,7 +29,7 @@ msgid "DRAW"
 msgstr "平局"
 
 msgid "Checking 1 market"
-msgstr ""
+msgstr "正在查看 1 个市场"
 
 #. placeholder {0}: index + 1
 msgid "Source {0}"
@@ -47,7 +47,7 @@ msgid_plural "Reposts or Quotes"
 msgstr[0] "转发或引用"
 
 msgid "Updated todos"
-msgstr ""
+msgstr "已更新待办"
 
 msgid "Content is not suitable for all audiences"
 msgstr "内容并非老少皆宜"
@@ -90,7 +90,7 @@ msgid "Other"
 msgstr "其他"
 
 msgid "To"
-msgstr ""
+msgstr "至"
 
 msgid "Template"
 msgstr "模板"
@@ -105,10 +105,10 @@ msgid "<0>Fully Diluted Valuation (FDV) = Current Price x Total Supply</0><1>Ful
 msgstr "<0>完全摊薄估值 (FDV) = 当前价格 x 总供应量</0><1>完全摊薄估值 (FDV) 是某种货币的全流通时基于当前市场价格的理论市值。FDV 值是理论上的，因为增加货币的流通量可能会影响其市场价格。此外，根据代币经济学、发行计划或货币供应量的锁定期，可能需要相当长的时间才能将其全部供应量释放到流通中。</1>"
 
 msgid "In progress"
-msgstr ""
+msgstr "进行中"
 
 msgid "Explored {count} sources"
-msgstr ""
+msgstr "已探索 {count} 个来源"
 
 msgid "Verified by Firefly"
 msgstr "由 Firefly 验证"
@@ -202,7 +202,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> 引用了你的 <1>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {帖子}}</1>"
 
 msgid "Making 1 Etherscan request"
-msgstr ""
+msgstr "正在发起 1 次 Etherscan 请求"
 
 msgid "Thu"
 msgstr "四"
@@ -240,7 +240,7 @@ msgid "No frame found."
 msgstr "未找到 frame。"
 
 msgid "Made {count} wallet lookups"
-msgstr ""
+msgstr "已查询 {count} 个钱包"
 
 #. placeholder {0}: percentageToNumber(info.sell_tax)
 msgid "Sell Tax: {0}%"
@@ -271,7 +271,7 @@ msgid "Connecting wallets"
 msgstr "连接中钱包"
 
 msgid "Thinking…"
-msgstr ""
+msgstr "思考中…"
 
 msgid "Repost or quote"
 msgstr "转发或引用"
@@ -379,11 +379,15 @@ msgstr "任务仍在进行中，您可稍后在<0>此页面</0>查看"
 msgid "Functions that can suspend trading"
 msgstr "可以暂停交易的功能"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+msgstr "授权 {0} 无限额使用地址 {tokenAt} 的代币"
+
 msgid "{count}s"
 msgstr "{count}秒"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
-msgstr ""
+msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
 
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
@@ -456,7 +460,7 @@ msgid "FDV"
 msgstr "FDV"
 
 msgid "Crypto Quotes"
-msgstr ""
+msgstr "加密行情"
 
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
@@ -518,7 +522,7 @@ msgid "Your {0} login token has expired. Please sign in again."
 msgstr "您的 {0} 登录令牌已过期。请重新登录。"
 
 msgid "Made {count} on-chain lookups"
-msgstr ""
+msgstr "已查询 {count} 次链上数据"
 
 msgid "Free"
 msgstr "免费"
@@ -565,7 +569,7 @@ msgid "Airdrop Scam"
 msgstr "空投骗局"
 
 msgid "Querying 1 social network"
-msgstr ""
+msgstr "正在查询 1 个社交网络"
 
 msgid "Sorry, the username or password you entered is incorrect"
 msgstr "抱歉，你输入的用户名或密码不正确"
@@ -581,7 +585,7 @@ msgid "Posted via {0} <0>{platformName}</0>"
 msgstr "通过 {0}<0>{platformName}</0> 发布"
 
 msgid "{head} among {total} identities"
-msgstr ""
+msgstr "{head} 等 {total} 个身份"
 
 msgid "Finals"
 msgstr "决赛"
@@ -630,16 +634,16 @@ msgid "Post engagements"
 msgstr "帖子互动"
 
 msgid "Ran {count} commands"
-msgstr ""
+msgstr "运行了 {count} 条命令"
 
 msgid "Search Casts"
-msgstr ""
+msgstr "搜索 Cast"
 
 msgid "Stream unavailable."
 msgstr "视频流不可用。"
 
 msgid "native token"
-msgstr ""
+msgstr "原生代币"
 
 msgid "No financial crime found."
 msgstr "未识别到金融犯罪。"
@@ -692,7 +696,7 @@ msgstr "年"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
-msgstr[0] ""
+msgstr[0] "# 条 Cast"
 
 msgid "The token can be bought."
 msgstr "该代币可购买。"
@@ -729,7 +733,7 @@ msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "你领取的 {amount} {symbol} 已转入你的 <0>Firefly 钱包</0>。"
 
 msgid "Get Tweet"
-msgstr ""
+msgstr "获取推文"
 
 msgid "Nickname"
 msgstr "昵称"
@@ -846,17 +850,12 @@ msgid "Market Cap"
 msgstr "市值"
 
 msgid "Search Users"
-msgstr ""
+msgstr "搜索用户"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
 #. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "${0} 交易量"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-msgstr ""
 
 msgid "No closed positions found in this wallet"
 msgstr "此钱包中未发现已平仓位"
@@ -931,7 +930,7 @@ msgid "Following on"
 msgstr "关注于"
 
 msgid "Get Post"
-msgstr ""
+msgstr "获取帖子"
 
 msgid "Report post"
 msgstr "举报帖子"
@@ -959,6 +958,11 @@ msgstr "收起"
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "你正在通过 {0} 账户 <0>@{1}</0> 登录到另一个 Firefly 账户。继续操作将 <1>退出</1> 当前 Firefly 账户。"
 
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} of the token at {0} to {1}"
+msgstr "向 {1} 转账 {formatted} 枚地址 {0} 的代币"
+
 msgid "Scan and Get Firefly Mobile App"
 msgstr "扫描二维码下载 Firefly 移动端应用"
 
@@ -983,9 +987,9 @@ msgid_plural "# unread messages"
 msgstr[0] "# 条未读消息"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
-#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
-msgstr ""
+msgstr "向 {1} 发送 {0} {symbol}"
 
 msgid "Search {id}"
 msgstr "搜索 {id}"
@@ -1000,7 +1004,7 @@ msgid "Copied"
 msgstr "已复制"
 
 msgid "Sign this structured data with your Firefly wallet?"
-msgstr ""
+msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 
 msgid "Liquidity"
 msgstr "流动性"
@@ -1028,10 +1032,10 @@ msgstr "真实代币"
 
 #. placeholder {0}: summary.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "通过 {0} 上的 Firefly 钱包发送此交易？"
 
 msgid "Failed"
-msgstr ""
+msgstr "失败"
 
 msgid "These posts are protected"
 msgstr "这些帖子受保护"
@@ -1054,7 +1058,7 @@ msgid "Top {bucket} holding %: {0}"
 msgstr "前 {bucket} 名持有占比：{0}"
 
 msgid "Search Identity"
-msgstr ""
+msgstr "搜索身份"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
@@ -1110,7 +1114,7 @@ msgid "{0} muted channels"
 msgstr "{0} 已隐藏圈子"
 
 msgid "Search Tweets"
-msgstr ""
+msgstr "搜索推文"
 
 msgid "[Video]"
 msgstr "[视频]"
@@ -1197,7 +1201,7 @@ msgid "Type something here..."
 msgstr "从这里开始..."
 
 msgid "Made 1 Etherscan request"
-msgstr ""
+msgstr "已发起 1 次 Etherscan 请求"
 
 msgid "Save Post?"
 msgstr "保存草稿？"
@@ -1239,7 +1243,7 @@ msgid "Failed to delete"
 msgstr "删除失败"
 
 msgid "Making {count} on-chain lookups"
-msgstr ""
+msgstr "正在查询 {count} 次链上数据"
 
 msgid "Follow to Collect"
 msgstr "关注以铸造收集"
@@ -1248,7 +1252,7 @@ msgid "Scan this QR code and confirm on your Farcaster mobile app to register au
 msgstr "扫描此二维码，并在 Farcaster 移动端应用中确认注册认证钱包。"
 
 msgid "Made 1 wallet lookup"
-msgstr ""
+msgstr "已查询 1 个钱包"
 
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
@@ -1289,7 +1293,7 @@ msgid "No predictions found"
 msgstr "未找到预测结果"
 
 msgid "Made {count} trade lookups"
-msgstr ""
+msgstr "已查询 {count} 次交易数据"
 
 msgid "Unrecoverable player error."
 msgstr "播放器发生无法恢复的错误。"
@@ -1416,13 +1420,18 @@ msgid "Remove Address"
 msgstr "删除地址"
 
 msgid "Grep"
-msgstr ""
+msgstr "Grep"
 
 msgid "Funding Rate"
 msgstr "资金费率"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "热门前 200 榜单｜数据来源：<0> Rootdata </0>"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend UNLIMITED {1}"
+msgstr "授权 {0} 无限额使用 {1}"
 
 msgid "Failed to bookmark post."
 msgstr "收藏帖子失败。"
@@ -1441,7 +1450,7 @@ msgid "action-unlike"
 msgstr "取消点赞"
 
 msgid "Get Profile"
-msgstr ""
+msgstr "获取资料"
 
 msgid "Conversation with {panelTitle}"
 msgstr "与 {panelTitle} 的对话"
@@ -1515,12 +1524,6 @@ msgstr "或从您<0>当前钱包</0>中选择账户"
 msgid "Sign in Confirmation"
 msgstr "登录确认"
 
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: amount.toString()
-#. placeholder {2}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr ""
-
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
 msgid "# day"
@@ -1546,7 +1549,7 @@ msgid "Muted {walletHandle}."
 msgstr "已隐藏 {walletHandle}。"
 
 msgid "Used {count} tools"
-msgstr ""
+msgstr "已使用 {count} 个工具"
 
 msgid "Confirm Lucky Drop"
 msgstr "确认你的红包"
@@ -1632,7 +1635,7 @@ msgid "Archive"
 msgstr "归档"
 
 msgid "Get Cast"
-msgstr ""
+msgstr "获取 Cast"
 
 msgid "Mark"
 msgstr "标记"
@@ -1650,7 +1653,7 @@ msgid "Visit mask.io"
 msgstr "访问 mask.io"
 
 msgid "Queried 1 social network"
-msgstr ""
+msgstr "已查询 1 个社交网络"
 
 #. placeholder {0}: isCrossChain ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
 #. placeholder {0}: isCrossChainSwap(activity) ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
@@ -1724,7 +1727,7 @@ msgid "No opinion profile found."
 msgstr "未找到 Opinion 个人资料。"
 
 msgid "Wallet Transactions"
-msgstr ""
+msgstr "钱包交易"
 
 msgid "Unsupported message"
 msgstr "不支持的消息"
@@ -1733,7 +1736,7 @@ msgid "Transaction Hash"
 msgstr "交易哈希"
 
 msgid "Suggested answers"
-msgstr ""
+msgstr "建议回答"
 
 msgid "My Wallets"
 msgstr "我的钱包"
@@ -1742,7 +1745,7 @@ msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密码不能是连续或重复的数字。请重试。"
 
 msgid "{completed} of {total} done"
-msgstr ""
+msgstr "{completed}/{total} 已完成"
 
 msgid "Follow Pending"
 msgstr "等待关注请求通过"
@@ -1804,22 +1807,22 @@ msgid "Failed to add bookmark."
 msgstr "添加收藏失败。"
 
 msgid "Preview Site"
-msgstr ""
+msgstr "预览站点"
 
 msgid "Disputed"
 msgstr "争议中"
 
 msgid "Empty list"
-msgstr ""
+msgstr "列表为空"
 
 msgid "Action"
-msgstr ""
+msgstr "操作"
 
 msgid "No Airdrop Scam"
 msgstr "没有空投骗局"
 
 msgid "Editing 1 file"
-msgstr ""
+msgstr "正在编辑 1 个文件"
 
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
@@ -1850,7 +1853,7 @@ msgid "Failed to upload. More than {maxImageCount} images."
 msgstr "上传失败。超过了最大 {maxImageCount} 的图片数量限制。"
 
 msgid "Making {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "No open positions"
 msgstr "暂无持仓"
@@ -1919,7 +1922,7 @@ msgid "Bracket"
 msgstr "淘汰赛"
 
 msgid "Making 1 wallet lookup"
-msgstr ""
+msgstr "正在查询 1 个钱包"
 
 msgid "Event detail"
 msgstr "市场明细"
@@ -1961,7 +1964,7 @@ msgid "Mute all"
 msgstr "全部隐藏"
 
 msgid "Querying {networks} social networks"
-msgstr ""
+msgstr "正在查询 {networks} 个社交网络"
 
 msgid "Swap unliked."
 msgstr "已取消点赞。"
@@ -1970,7 +1973,7 @@ msgid "Bio should not exceed {extra} characters"
 msgstr "个人简介不可以超过 {extra} 个字符"
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
-msgstr ""
+msgstr "「{primaryType}」是一项支出授权，不是普通消息。签名后，持有者可以在无需进一步确认的情况下转移你的代币。请确认代币、授权对象和额度。"
 
 msgid "Failed to generate signature packet with source = {source}."
 msgstr "未能生成签名包 = {source}"
@@ -2080,10 +2083,14 @@ msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {rep
 msgstr "<0/> {0, select, Lens {转发了你的} Farcaster {转发了你的} Bsky {转发了你的} other {转发了你的}} <1>{1, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {内容}}</1>"
 
 msgid "Making {count} wallet lookups"
-msgstr ""
+msgstr "正在查询 {count} 个钱包"
 
 msgid "Port {port}"
-msgstr ""
+msgstr "端口 {port}"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
+msgstr "授权 {0} 使用地址 {tokenAt} 的代币 {formatted}"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "移动端二维码登录已中断。请重试。"
@@ -2092,7 +2099,7 @@ msgid "Wallet added successfully"
 msgstr "添加钱包成功"
 
 msgid "Send Transaction"
-msgstr ""
+msgstr "发送交易"
 
 msgid "Total Treasury Holding"
 msgstr "国库持有总量"
@@ -2168,7 +2175,7 @@ msgid "Post on"
 msgstr "发布于"
 
 msgid "Bash"
-msgstr ""
+msgstr "Bash"
 
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "抱歉，今天的免费铸造收集额度已用完。"
@@ -2204,7 +2211,7 @@ msgid "Recasts"
 msgstr "转发"
 
 msgid "Live site"
-msgstr ""
+msgstr "线上站点"
 
 #. placeholder {0}: dayjs(task.schedule_at).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(task.schedule_at).format('hh:mm A')
@@ -2278,7 +2285,7 @@ msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} from @{0} 
 msgstr "🤑 刚刚通过 @{0} 在 {postUrl} 领取了一个 #FireflyLuckyDrop 🧧💰✨ ！"
 
 msgid "Ports {list} · {path}"
-msgstr ""
+msgstr "端口 {list} · {path}"
 
 msgid "Open livestream"
 msgstr "打开直播"
@@ -2324,7 +2331,7 @@ msgid "This does not appear to be a honeypot."
 msgstr "未检测到欺诈风险。"
 
 msgid "Loading {count} skills"
-msgstr ""
+msgstr "正在加载 {count} 个技能"
 
 msgid "No fake KYC involved."
 msgstr "不涉及虚假 KYC。"
@@ -2347,7 +2354,7 @@ msgstr "旧版 Firefly 钱包"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
-msgstr[0] ""
+msgstr[0] "# 个身份"
 
 msgid "Follow System"
 msgstr "跟随系统"
@@ -2410,6 +2417,9 @@ msgstr "未找到用户"
 msgid "New connection via Farcaster"
 msgstr "使用 Farcaster 新连接"
 
+msgid "From"
+msgstr "从"
+
 msgid "Rejected"
 msgstr "已拒绝"
 
@@ -2429,7 +2439,7 @@ msgid "More Details"
 msgstr "详细信息"
 
 msgid "Sign Transaction"
-msgstr ""
+msgstr "签名交易"
 
 #. placeholder {0}: toFixedTrimmed(+trade.size, 2)
 #. placeholder {1}: trade.outcome
@@ -2452,13 +2462,13 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "2FA 验证码无效。请重试。"
 
 msgid "Domain"
-msgstr ""
+msgstr "域"
 
 msgid "Using {count} tools"
-msgstr ""
+msgstr "正在使用 {count} 个工具"
 
 msgid "Making 1 on-chain lookup"
-msgstr ""
+msgstr "正在查询 1 次链上数据"
 
 msgid "View More"
 msgstr "查看更多"
@@ -2562,10 +2572,10 @@ msgid "Active"
 msgstr "进行中"
 
 msgid "Needs your approval"
-msgstr ""
+msgstr "需要你的批准"
 
 msgid "Thought"
-msgstr ""
+msgstr "思考过程"
 
 msgid "Translated from {contentLanguage}"
 msgstr "翻译自{contentLanguage}"
@@ -2643,7 +2653,7 @@ msgid "Show more"
 msgstr "显示更多"
 
 msgid "Sign Typed Data"
-msgstr ""
+msgstr "签名类型化数据"
 
 msgid "Set as primary wallet"
 msgstr "设置为主钱包"
@@ -2727,7 +2737,7 @@ msgid "Received"
 msgstr "收到"
 
 msgid "Web Fetch"
-msgstr ""
+msgstr "抓取网页"
 
 msgid "Privacy and security"
 msgstr "隐私和安全"
@@ -2753,7 +2763,7 @@ msgid "Adv"
 msgstr "晋级"
 
 msgid "Exploring 1 source"
-msgstr ""
+msgstr "正在探索 1 个来源"
 
 msgid "Full"
 msgstr "完整的"
@@ -2777,7 +2787,7 @@ msgid "Perpetuals account"
 msgstr "永续合约账户"
 
 msgid "Worked"
-msgstr ""
+msgstr "已完成工作"
 
 msgid "1st Set Winner"
 msgstr "首盘胜者"
@@ -2792,7 +2802,7 @@ msgid "Post could not be found."
 msgstr "未找到相关帖子。"
 
 msgid "Update File"
-msgstr ""
+msgstr "更新文件"
 
 msgid "For you"
 msgstr "为你推荐"
@@ -2837,7 +2847,7 @@ msgstr "放弃发布"
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
-msgstr[0] ""
+msgstr[0] "# 个文件匹配 {pattern}"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新密码不能与旧密码相同。请重试。"
@@ -2857,6 +2867,11 @@ msgstr "涨或跌"
 msgid "Upload photo"
 msgstr "上传照片"
 
+#. placeholder {0}: token.symbol
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} {0} to {1}"
+msgstr "向 {1} 转账 {formatted} {0}"
+
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "此代币合约包含不可出售条款，可能是有欺诈风险。"
 
@@ -2864,7 +2879,7 @@ msgid "Change password"
 msgstr "修改密码"
 
 msgid "Search Posts"
-msgstr ""
+msgstr "搜索帖子"
 
 msgid "Verified by {provider}"
 msgstr "由 {provider} 校验"
@@ -2890,7 +2905,7 @@ msgid "Failed to verify address: {0}"
 msgstr "移除地址失败：{0}"
 
 msgid "Checked 1 market"
-msgstr ""
+msgstr "已查看 1 个市场"
 
 msgid "Cross at handles"
 msgstr "跨平台用户名"
@@ -2945,7 +2960,7 @@ msgstr "删除你的账户将永久断开您关联的社交账号绑定并移除
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
-msgstr[0] ""
+msgstr[0] "# 条 Cast：{label}"
 
 msgid "Try searching for something else."
 msgstr "试试搜索其他东西。"
@@ -2971,7 +2986,7 @@ msgid "No trades found in this wallet"
 msgstr "当前钱包未找到任何交易"
 
 msgid "Ran command"
-msgstr ""
+msgstr "已运行命令"
 
 msgid "Month"
 msgstr "月"
@@ -2995,10 +3010,10 @@ msgid "Enter Amount Each"
 msgstr "输入每个数额"
 
 msgid "Port {port} · {path}"
-msgstr ""
+msgstr "端口 {port} · {path}"
 
 msgid "Wrap"
-msgstr ""
+msgstr "换行"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth 点赞了你的交易"
@@ -3047,7 +3062,7 @@ msgstr "连接失败。{0}"
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
-msgstr[0] ""
+msgstr[0] "# 条结果：{query}"
 
 msgid "View Source"
 msgstr "查看原文"
@@ -3060,7 +3075,7 @@ msgid "Financial crime found."
 msgstr "识别为金融犯罪。"
 
 msgid "High effort"
-msgstr ""
+msgstr "深度思考"
 
 msgid "Failed to like tip."
 msgstr "点赞失败。"
@@ -3159,7 +3174,7 @@ msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "最多可选择 {MAX_MARKETS_COUNT_SELECTABLE} 个选项"
 
 msgid "Output truncated"
-msgstr ""
+msgstr "输出已截断"
 
 msgid "Goals"
 msgstr "进球"
@@ -3174,7 +3189,7 @@ msgid "Home"
 msgstr "首页"
 
 msgid "Used 1 tool"
-msgstr ""
+msgstr "已使用 1 个工具"
 
 msgid "Sign in with recovery phrase"
 msgstr "使用助记词登录"
@@ -3221,7 +3236,7 @@ msgstr "<0>该 Firefly 钱包中的所有资产将永久丢失，无法恢复。
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
-msgstr[0] ""
+msgstr[0] "# 处匹配 {pattern}"
 
 msgid "Oracle"
 msgstr "预言机"
@@ -3249,7 +3264,7 @@ msgid "Select Market"
 msgstr "选择市场"
 
 msgid "Thought briefly"
-msgstr ""
+msgstr "短暂思考"
 
 msgid "Back"
 msgstr "返回"
@@ -3284,7 +3299,7 @@ msgstr "16强"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
-msgstr[0] ""
+msgstr[0] "# 条结果：{label}"
 
 msgid "Failed to update notification settings"
 msgstr "更新通知设置失败"
@@ -3309,7 +3324,7 @@ msgstr "发帖中..."
 
 #. placeholder {0}: summary.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
-msgstr ""
+msgstr "在 {0} 上签署此交易？现在不会广播，但持有该签名的任何人之后都可以广播。"
 
 msgid "Order update submitted."
 msgstr "订单更新已提交。"
@@ -3432,7 +3447,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "取消收藏{marketDisplayName}"
 
 msgid "Etherscan Request"
-msgstr ""
+msgstr "Etherscan 请求"
 
 msgid "Trade"
 msgstr "交易"
@@ -3510,7 +3525,7 @@ msgid "Updating…"
 msgstr "更新中…"
 
 msgid "Denied"
-msgstr ""
+msgstr "已拒绝"
 
 msgid "Trading History"
 msgstr "交易记录"
@@ -3525,14 +3540,14 @@ msgid "Copy link to profile"
 msgstr "复制账户分享链接"
 
 msgid "Updated todos {count} times"
-msgstr ""
+msgstr "已更新待办 {count} 次"
 
 msgid "Crypto Metadata"
-msgstr ""
+msgstr "加密元数据"
 
-#. placeholder {0}: input.chain_id
+#. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
-msgstr ""
+msgstr "链 {0}"
 
 msgid "Oops... Something went wrong. Please try again"
 msgstr "哎呀！出错了。 请再试一次"
@@ -3568,7 +3583,7 @@ msgid "View detail"
 msgstr "查看详情"
 
 msgid "Queried {networks} social networks"
-msgstr ""
+msgstr "已查询 {networks} 个社交网络"
 
 #. placeholder {0}: post.reporter.displayName
 msgid "<0>{0}</0> <1>reposted</1>"
@@ -3591,13 +3606,13 @@ msgid "Sorry, we are not able to find this token"
 msgstr "对不起，我们未找到此代币"
 
 msgid "Updated {name}"
-msgstr ""
+msgstr "已更新 {name}"
 
 msgid "Muting..."
 msgstr "隐藏中..."
 
 msgid "Exchange Info"
-msgstr ""
+msgstr "交易所信息"
 
 msgid "Reset Password"
 msgstr "重置密码"
@@ -3616,7 +3631,7 @@ msgid "Added to bookmarks"
 msgstr "已添加书签"
 
 msgid "Nonce"
-msgstr ""
+msgstr "Nonce"
 
 msgid "Try again"
 msgstr "请重试"
@@ -3625,7 +3640,7 @@ msgid "Sign Decoded"
 msgstr "卦象解读"
 
 msgid "Write File"
-msgstr ""
+msgstr "写入文件"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -3655,7 +3670,7 @@ msgid_plural "# years"
 msgstr[0] "# 年"
 
 msgid "Get Followers"
-msgstr ""
+msgstr "获取关注者"
 
 msgid "Deposit"
 msgstr "充值"
@@ -3679,7 +3694,7 @@ msgid "Most Towers"
 msgstr "最多防御塔"
 
 msgid "OKX Request"
-msgstr ""
+msgstr "OKX 请求"
 
 msgid "We've detected logins available for sync."
 msgstr "我们检测到有可同步的登录账户。"
@@ -3703,10 +3718,10 @@ msgid "Failed to remove bookmark."
 msgstr "移除收藏失败。"
 
 msgid "Explored 1 source"
-msgstr ""
+msgstr "已探索 1 个来源"
 
 msgid "Wallet List"
-msgstr ""
+msgstr "钱包列表"
 
 msgid "Significant movements in token prices"
 msgstr "代币价格重大波动"
@@ -3730,7 +3745,7 @@ msgid "Market"
 msgstr "市场"
 
 msgid "ERC-20 Allowance"
-msgstr ""
+msgstr "ERC-20 授权额度"
 
 msgid "Executed"
 msgstr "已执行"
@@ -3739,7 +3754,7 @@ msgid "EVM"
 msgstr "EVM"
 
 msgid "exit {exitCode}"
-msgstr ""
+msgstr "退出 {exitCode}"
 
 msgid "This Email is already linked"
 msgstr "此邮箱已绑定"
@@ -3878,7 +3893,7 @@ msgid "Reconnect if you’ve used Farcaster to sign in before.<0/>First time? Ne
 msgstr "如果你之前使用 Farcaster 登录过，请重新连接。<0/>首次使用？请开启新的连接。"
 
 msgid "Web Search"
-msgstr ""
+msgstr "网页搜索"
 
 msgid "Scan QR code to access your account"
 msgstr "扫码登录账户"
@@ -3906,13 +3921,13 @@ msgid "Vote"
 msgstr "投票"
 
 msgid "EVM Transaction Rescue"
-msgstr ""
+msgstr "EVM 交易救援"
 
 msgid "Verify and Claim"
 msgstr "校验并且领取"
 
 msgid "Sign this message with your Firefly {chain} wallet?"
-msgstr ""
+msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
 
 msgid "Hide resolved"
 msgstr "隐藏已结算"
@@ -3926,13 +3941,13 @@ msgstr "结束时间 {0}"
 
 #. placeholder {0}: summary.chainName
 msgid "{0} (testnet — no real value)"
-msgstr ""
+msgstr "{0}（测试网 — 无实际价值）"
 
 msgid "App Store"
 msgstr "Apple Store"
 
 msgid "Created {name}"
-msgstr ""
+msgstr "已创建 {name}"
 
 msgid "Collect Article"
 msgstr "铸造收集文章"
@@ -3998,7 +4013,7 @@ msgstr[0] "# 小时"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
-msgstr[0] ""
+msgstr[0] "# 篇帖子：{label}"
 
 msgid "Nickname must not contain restricted symbols"
 msgstr "昵称不可包含违禁字符"
@@ -4019,7 +4034,7 @@ msgid "Drafts"
 msgstr "草稿"
 
 msgid "Sign Message"
-msgstr ""
+msgstr "签名消息"
 
 msgid "Go to live market"
 msgstr "前往实时市场"
@@ -4055,7 +4070,7 @@ msgid "Sold Out"
 msgstr "已售罄"
 
 msgid "Exploring {count} sources"
-msgstr ""
+msgstr "正在探索 {count} 个来源"
 
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-recast-or-quote"
@@ -4119,7 +4134,7 @@ msgid "Failed to reply on {0}."
 msgstr "在 {0} 上回复失败。"
 
 msgid "Opening 1 site preview"
-msgstr ""
+msgstr "正在打开 1 个站点预览"
 
 msgid "Your gateway to a personalized social experience."
 msgstr "通往个性化社交体验的入口。"
@@ -4250,7 +4265,7 @@ msgid "Solana wallets"
 msgstr "Solana 钱包"
 
 msgid "Chain ID"
-msgstr ""
+msgstr "链 ID"
 
 msgid "Connect the required social profile to select."
 msgstr "连接所需的社交账号以进行选择"
@@ -4297,14 +4312,14 @@ msgid "1M"
 msgstr "1月"
 
 msgid "Opened 1 site preview"
-msgstr ""
+msgstr "已打开 1 个站点预览"
 
 #. placeholder {0}: fromAccountInfo?.link ? ( <Link onClick={stopPropagation} className="font-bold hover:underline" href={fromAccountInfo.link} > {fromAccountInfo?.displayName || '-'} </Link> ) : ( <span className="font-bold">{fromAccountInfo?.displayName || '-'}</span> )
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} 赞了你的 <0>打赏</0>"
 
 msgid "Wallet Balance"
-msgstr ""
+msgstr "钱包余额"
 
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
@@ -4450,7 +4465,7 @@ msgid "This token can self destruct."
 msgstr "该代币可以自我销毁。"
 
 msgid "Image Context"
-msgstr ""
+msgstr "图像上下文"
 
 #. js-lingui:icu=%7BattentionFactors%2C+plural%2C+one+%7B%23+Attention+item%7D+other+%7B%23+Attention+items%7D%7D&pluralize_on=attentionFactors
 msgid "# Attention item"
@@ -4498,7 +4513,7 @@ msgstr "热门频道"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
-msgstr[0] ""
+msgstr[0] "# 条结果"
 
 #. placeholder {0}: percentageToNumber(info.buy_tax)
 msgid "Buy Tax: {0}%"
@@ -4508,7 +4523,7 @@ msgid "Post was deleted"
 msgstr "帖子已被删除"
 
 msgid "Expand all"
-msgstr ""
+msgstr "全部展开"
 
 msgid "Please confirm login in the app"
 msgstr "请在移动端应用确认登录"
@@ -4642,7 +4657,7 @@ msgid "Not Found"
 msgstr "未发现内容"
 
 msgid "Edit {files} files"
-msgstr ""
+msgstr "编辑了 {files} 个文件"
 
 msgid "Inhibitor Handicap"
 msgstr "抑制器让分"
@@ -4720,7 +4735,7 @@ msgstr "小龙让分"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
-msgstr[0] ""
+msgstr[0] "# 笔交易"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "关闭多设备登录将导致定时帖子发布失败。为确保帖子按计划发送，请务必保持多设备登录处于开启状态。"
@@ -4744,7 +4759,7 @@ msgid "Failed to switch."
 msgstr "切换失败。"
 
 msgid "↑↓ to choose · Enter to confirm"
-msgstr ""
+msgstr "↑↓ 选择 · Enter 确认"
 
 msgid "Fee"
 msgstr "手续费"
@@ -4756,7 +4771,7 @@ msgid_plural "# minutes"
 msgstr[0] "# 分钟"
 
 msgid "{head} among {total} wallets"
-msgstr ""
+msgstr "{head} 等 {total} 个钱包"
 
 msgid "<0/> and <1/>"
 msgstr "<0/> 和 <1/>"
@@ -4827,7 +4842,7 @@ msgid "Ends in Daytime"
 msgstr "在白天结束"
 
 msgid "Making 1 trade lookup"
-msgstr ""
+msgstr "正在查询 1 次交易数据"
 
 #. placeholder {0}: Math.floor(span / MONTH_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+month%7D+other+%7B%23+months%7D%7D&pluralize_on=0
@@ -4842,7 +4857,7 @@ msgid "This token is issued by its declared team. Some scams will create a well-
 msgstr "此代币由其宣称的团队发行。一些骗局会创建同名的知名代币来骗取用户的资产。"
 
 msgid "Gas at most"
-msgstr ""
+msgstr "最高 Gas"
 
 #. placeholder {0}: activeConnector.name
 msgid "Select Chain for {0}"
@@ -4855,7 +4870,7 @@ msgid "If a suspendable code is included, the token maybe neither be bought nor 
 msgstr "若包含可中止的代码，代币可能无法买卖（欺诈风险）。"
 
 msgid "Deploy a new contract"
-msgstr ""
+msgstr "部署新合约"
 
 msgid "All chains"
 msgstr "所有链"
@@ -4895,9 +4910,9 @@ msgstr "此代币需要自定义数额"
 msgid "Market added to your favorites"
 msgstr "已将市场添加到收藏夹"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
-msgstr ""
+msgstr "向 {0} 发送一笔金额为零的交易"
 
 msgid "Previous 30 Days"
 msgstr "过去 30 天"
@@ -5016,10 +5031,10 @@ msgid "Failed to send tip. Please try again later."
 msgstr "发送打赏失败，请稍后重试。"
 
 msgid "Loading 1 skill"
-msgstr ""
+msgstr "正在加载 1 个技能"
 
 msgid "Completed"
-msgstr ""
+msgstr "已完成"
 
 msgid "Failed to unlike prediction."
 msgstr "取消点赞失败。"
@@ -5066,7 +5081,7 @@ msgid "Maximum leverage"
 msgstr "最大杠杆"
 
 msgid "Collapse all"
-msgstr ""
+msgstr "全部收起"
 
 msgid "Hide tokens with small balances"
 msgstr "隐藏小额代币"
@@ -5075,7 +5090,7 @@ msgid "Welcome back to Firefly!"
 msgstr "欢迎回到 Firefly！"
 
 msgid "Read File"
-msgstr ""
+msgstr "读取文件"
 
 msgid "Failed to download image."
 msgstr "图片下载失败。"
@@ -5110,7 +5125,7 @@ msgid "Both Teams Slay Baron"
 msgstr "双方都击杀男爵"
 
 msgid "Unwrap"
-msgstr ""
+msgstr "不换行"
 
 msgid "Failed to unlike the comment."
 msgstr "评论取消点赞失败。"
@@ -5128,7 +5143,7 @@ msgid "Liq. Price"
 msgstr "强平价格"
 
 msgid "Checking {count} markets"
-msgstr ""
+msgstr "正在查看 {count} 个市场"
 
 msgid "A measure of a cryptocurrency trading volume across all tracked platforms in the last 24 hours. This is tracked on a rolling 24-hour basis with no open/closing times."
 msgstr "衡量过去 24 小时内所有平台上加密货币交易量的指标。该指标以 24 小时为单位进行连续跟踪，没有开盘/收盘时间。"
@@ -5158,7 +5173,7 @@ msgid "Reposts"
 msgstr "转发"
 
 msgid "Edit 1 file"
-msgstr ""
+msgstr "编辑了 1 个文件"
 
 msgid "Tip"
 msgstr "打赏"
@@ -5170,7 +5185,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
 
 msgid "Todo"
-msgstr ""
+msgstr "待办"
 
 msgid "Failed to hide token."
 msgstr "隐藏代币失败。"
@@ -5194,10 +5209,10 @@ msgid "Exclusive Events"
 msgstr "独家活动"
 
 msgid "unknown"
-msgstr ""
+msgstr "未知"
 
 msgid "Line wrap"
-msgstr ""
+msgstr "自动换行"
 
 msgid "Display Name should not be blank"
 msgstr "全名不可以为空"
@@ -5206,7 +5221,7 @@ msgid "Clear All"
 msgstr "全部清除"
 
 msgid "Get Following"
-msgstr ""
+msgstr "获取关注中"
 
 msgid "Failed to download image. Please try again later."
 msgstr "图片下载失败，请重试。"
@@ -5255,7 +5270,7 @@ msgid "Follow Back"
 msgstr "回关"
 
 msgid "Updating todos {count} times"
-msgstr ""
+msgstr "正在更新待办 {count} 次"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "该钱包已被标记为存在安全风险。请不要信任或与其进行任何交互。避免任何交易或分享敏感信息。请保持警惕！"
@@ -5291,7 +5306,7 @@ msgid "Size/Value"
 msgstr "数量/金额"
 
 msgid "Glob"
-msgstr ""
+msgstr "Glob"
 
 msgid "Topics"
 msgstr "主题"
@@ -5395,11 +5410,11 @@ msgid "Push notifications"
 msgstr "推送通知"
 
 msgid "Using 1 tool"
-msgstr ""
+msgstr "正在使用 1 个工具"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
-msgstr ""
+msgstr "该调用数据不是普通的转账或授权，因此无法从交易中直接读出其作用。只有在你知道其来源时才应发送（{0}…）。"
 
 msgid "Your post was sent"
 msgstr "你的帖文已发布"
@@ -5424,7 +5439,7 @@ msgid "by {0}"
 msgstr "来自 {0}"
 
 msgid "Ports {list}"
-msgstr ""
+msgstr "端口 {list}"
 
 msgid "2nd Half Corners"
 msgstr "下半场角球"
@@ -5464,19 +5479,19 @@ msgid "The connection has timed out. Please try again later."
 msgstr "连接已经超时。请稍后重试。"
 
 msgid "Updating todos"
-msgstr ""
+msgstr "正在更新待办"
 
 msgid "Failed to disconnect"
 msgstr "断开绑定失败"
 
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
-msgstr ""
+msgstr "这会部署一个合约，而不是调用现有合约。此处无法看出该合约的功能。"
 
 msgid "Search Markets"
-msgstr ""
+msgstr "搜索市场"
 
 msgid "Load Skill"
-msgstr ""
+msgstr "加载技能"
 
 msgid "Odd/Even Total Rounds"
 msgstr "总回合单双"
@@ -5551,7 +5566,7 @@ msgid "Video duration limit reached"
 msgstr "达到视频时长上限"
 
 msgid "Account Connection"
-msgstr ""
+msgstr "账户连接"
 
 msgid "Your messages follow the currently active Lens account."
 msgstr "消息将跟随当前使用的 Lens 账号。"
@@ -5696,7 +5711,7 @@ msgid "All Chains"
 msgstr "所有链"
 
 msgid "Made 1 trade lookup"
-msgstr ""
+msgstr "已查询 1 次交易数据"
 
 msgid "Advances"
 msgstr "晋级"
@@ -5821,7 +5836,7 @@ msgid "Cannot send tip to yourself"
 msgstr "不能打赏给自己"
 
 msgid "Made 1 on-chain lookup"
-msgstr ""
+msgstr "已查询 1 次链上数据"
 
 msgid "Adult content"
 msgstr "成人内容"
@@ -5859,9 +5874,9 @@ msgstr "{0}时: {1}分: {2}秒"
 msgid "Take Profit / Stop Loss"
 msgstr "止盈 / 止损"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
-msgstr ""
+msgstr "调用 {0} 处的合约"
 
 msgid "Prediction unliked."
 msgstr "已取消点赞。"
@@ -5902,7 +5917,7 @@ msgid "No opinion event found."
 msgstr "未找到 Opinion 市场。"
 
 msgid "Fear and Greed"
-msgstr ""
+msgstr "恐惧贪婪指数"
 
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Firefly 通知未开启！"
@@ -6054,7 +6069,7 @@ msgstr "设置为主账号"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
-msgstr ""
+msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
 
 msgid "Firefly Mobile"
 msgstr "Firefly 移动端"
@@ -6144,7 +6159,7 @@ msgid "Contract Address"
 msgstr "合约地址"
 
 msgid "Get Feed"
-msgstr ""
+msgstr "获取动态"
 
 msgid "Bridged"
 msgstr "已桥接"
@@ -6225,6 +6240,9 @@ msgstr "1 小时"
 
 msgid "Verify Address"
 msgstr "验证地址"
+
+msgid "tokens"
+msgstr "代币"
 
 msgid "Failed to disconnect."
 msgstr "断开绑定失败。"
@@ -6328,7 +6346,7 @@ msgstr "关注者"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
-msgstr ""
+msgstr "这将授予 {0} 在无需再次确认的情况下将此代币转出钱包的权限。该授权在使用完毕或被撤销前一直有效。"
 
 msgid "Search channel"
 msgstr "搜索圈子"
@@ -6364,7 +6382,7 @@ msgid "Message"
 msgstr "信息"
 
 msgid "Running command"
-msgstr ""
+msgstr "正在运行命令"
 
 msgid "Any Player Ultra Kill"
 msgstr "任意玩家六杀"
@@ -6410,7 +6428,7 @@ msgid "Sell/Short"
 msgstr "卖出/做空"
 
 msgid "Working…"
-msgstr ""
+msgstr "工作中…"
 
 msgid "This token can not self destruct."
 msgstr "该代币无法自我销毁。"
@@ -6419,7 +6437,7 @@ msgid "Cybercrime."
 msgstr "网络犯罪。"
 
 msgid "Editing {files} files"
-msgstr ""
+msgstr "正在编辑 {files} 个文件"
 
 msgid "Display"
 msgstr "显示"
@@ -6458,7 +6476,7 @@ msgid "[Quote]"
 msgstr "[引用]"
 
 msgid "Making {count} trade lookups"
-msgstr ""
+msgstr "正在查询 {count} 次交易数据"
 
 msgid "Account data is unavailable."
 msgstr "账户数据暂不可用。"
@@ -6484,12 +6502,6 @@ msgstr "未找到与 \"{keyword}\" 相关的结果"
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果该功能存在，项目方即使放弃所有权后仍可能重新获得控制权"
 
-#. placeholder {0}: amount.toString()
-#. placeholder {1}: shortAddress(input.to ?? '')
-#. placeholder {2}: shortAddress(recipient)
-msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr ""
-
 msgid "Refund successfully."
 msgstr "退款成功。"
 
@@ -6511,13 +6523,13 @@ msgstr "媒体"
 msgid "Are you sure you want to continue?"
 msgstr "你确定要继续吗？"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
 msgid "Call the contract at {0} with {1} {symbol}"
-msgstr ""
+msgstr "使用 {1} {symbol} 调用 {0} 处的合约"
 
 msgid "Checked {count} markets"
-msgstr ""
+msgstr "已查看 {count} 个市场"
 
 msgid "Yesterday"
 msgstr "昨天"
@@ -6532,7 +6544,7 @@ msgid "Search <0>posts</0>, <1>users</1>, <2>predictions</2> and <3>tokens</3> b
 msgstr "通过关键词或链接搜索 <0>帖子</0>、<1>用户</1>、<2>预测市场</2> 及 <3>代币</3>"
 
 msgid "Opening {count} site previews"
-msgstr ""
+msgstr "正在打开 {count} 个站点预览"
 
 msgid "Choose a token to send"
 msgstr "选择要发送的代币"
@@ -6581,7 +6593,7 @@ msgid "Post decrypted successfully!"
 msgstr "帖子解密成功！"
 
 msgid "Loaded {count} skills"
-msgstr ""
+msgstr "已加载 {count} 个技能"
 
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "确认移除此 Lucky drop 吗？您可以在 24 小时后在历史记录中申请退款。"
@@ -6610,10 +6622,10 @@ msgid "No darkweb transactions involved."
 msgstr "未发现暗网交易。"
 
 msgid "Opened {count} site previews"
-msgstr ""
+msgstr "已打开 {count} 个站点预览"
 
 msgid "Loaded 1 skill"
-msgstr ""
+msgstr "已加载 1 个技能"
 
 msgid "Show More"
 msgstr "显示更多"
@@ -6679,7 +6691,7 @@ msgid "Loading"
 msgstr "正在加载"
 
 msgid "Uniswap V3 Liquidity"
-msgstr ""
+msgstr "Uniswap V3 流动性"
 
 msgid "Transaction completed!"
 msgstr "交易完成！"
@@ -6725,10 +6737,10 @@ msgstr "关闭"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
-msgstr[0] ""
+msgstr[0] "# 篇帖子"
 
 msgid "Running {count} commands"
-msgstr ""
+msgstr "正在运行 {count} 条命令"
 
 msgid "Login"
 msgstr "登录"
@@ -6812,6 +6824,11 @@ msgstr "剩余"
 msgid "Cancel recast successfully"
 msgstr "成功取消转发"
 
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend {formatted} {1}"
+msgstr "授权 {0} 使用 {formatted} {1}"
+
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0
 msgid "like"
@@ -6842,7 +6859,7 @@ msgid "Multi-device login"
 msgstr "多设备登录"
 
 msgid "Made {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "This token link is not supported."
 msgstr "不支持此代币链接。"
@@ -6875,7 +6892,7 @@ msgstr "你确定要举报这个用户么？"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"
 msgid_plural "# wallets"
-msgstr[0] ""
+msgstr[0] "# 个钱包"
 
 msgid "Success"
 msgstr "成功"

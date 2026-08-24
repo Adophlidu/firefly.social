@@ -11,6 +11,11 @@ export interface TodoItemView {
     readonly status: TodoItemStatus;
 }
 
+/** True when every item is completed or cancelled — no remaining work. */
+export function areTodosFinished(items: readonly TodoItemView[]): boolean {
+    return items.length > 0 && items.every((item) => item.status === 'completed' || item.status === 'cancelled');
+}
+
 const STATUSES = new Set<TodoItemStatus>(['pending', 'in_progress', 'completed', 'cancelled']);
 
 function asRecord(value: unknown): Record<string, unknown> | null {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseTodoResult } from '#/parseTodoResult.js';
+import { areTodosFinished, parseTodoResult } from '#/parseTodoResult.js';
 
 describe('parseTodoResult', () => {
     it('returns null when there are no items', () => {
@@ -46,5 +46,35 @@ describe('parseTodoResult', () => {
             { content: 'Skip', status: 'cancelled' },
             { content: 'Odd', status: 'pending' },
         ]);
+    });
+});
+
+describe('areTodosFinished', () => {
+    it('is false for an empty list', () => {
+        expect(areTodosFinished([])).toBe(false);
+    });
+
+    it('is false while any item is still open', () => {
+        expect(
+            areTodosFinished([
+                { content: 'Search', status: 'completed' },
+                { content: 'Write', status: 'in_progress' },
+            ]),
+        ).toBe(false);
+        expect(
+            areTodosFinished([
+                { content: 'Search', status: 'completed' },
+                { content: 'Write', status: 'pending' },
+            ]),
+        ).toBe(false);
+    });
+
+    it('is true when every item is completed or cancelled', () => {
+        expect(
+            areTodosFinished([
+                { content: 'Search', status: 'completed' },
+                { content: 'Skip', status: 'cancelled' },
+            ]),
+        ).toBe(true);
     });
 });

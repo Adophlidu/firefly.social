@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: \n"
 
 msgid "Checking 1 market"
-msgstr ""
+msgstr "1 件のマーケットを確認中"
 
 msgid "Updated todos"
 msgstr "To-do を更新しました"
@@ -26,16 +26,16 @@ msgid "To"
 msgstr "宛先"
 
 msgid "In progress"
-msgstr ""
+msgstr "進行中"
 
 msgid "Explored {count} sources"
-msgstr ""
+msgstr "{count} 件のソースを探索しました"
 
 msgid "Making 1 Etherscan request"
-msgstr ""
+msgstr "Etherscan リクエストを 1 件実行中"
 
 msgid "Thu"
-msgstr ""
+msgstr "木"
 
 msgid "Compact failed."
 msgstr "圧縮に失敗しました。"
@@ -44,10 +44,10 @@ msgid "New conversation"
 msgstr "新しい会話"
 
 msgid "Muted"
-msgstr ""
+msgstr "ミュート済み"
 
 msgid "Made {count} wallet lookups"
-msgstr ""
+msgstr "ウォレット照会を {count} 件実行しました"
 
 msgid "Thinking…"
 msgstr "考え中…"
@@ -59,10 +59,14 @@ msgid "History"
 msgstr "履歴"
 
 msgid "Wed"
-msgstr ""
+msgstr "水"
 
 msgid "Join"
-msgstr ""
+msgstr "参加"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+msgstr "{0} に {tokenAt} のトークンの無制限使用を許可"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
@@ -74,99 +78,98 @@ msgid "Dismiss"
 msgstr "閉じる"
 
 msgid "Crypto Quotes"
-msgstr ""
+msgstr "暗号資産相場"
 
 msgid "Ended"
-msgstr ""
+msgstr "終了"
 
 msgid "Joined"
-msgstr ""
+msgstr "参加済み"
 
 msgid "Made {count} on-chain lookups"
-msgstr ""
+msgstr "オンチェーン照会を {count} 件実行しました"
 
 msgid "Opinion"
-msgstr ""
+msgstr "意見"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
-msgstr ""
+msgstr "ユーザー名は小文字、数字、ハイフン（-）のみ使用できます。ハイフンで始めることはできません"
 
 msgid "Rename"
 msgstr "名前を変更"
 
 msgid "Querying 1 social network"
-msgstr ""
+msgstr "ソーシャルネットワークを 1 件照会中"
 
 msgid "{head} among {total} identities"
-msgstr ""
+msgstr "{head} ほか全 {total} 件のアイデンティティ"
 
 msgid "Conversation compacted."
 msgstr "会話を圧縮しました。"
 
 msgid "Blocked"
-msgstr ""
+msgstr "ブロック済み"
 
 msgid "Ran {count} commands"
 msgstr "{count} 件のコマンドを実行しました"
 
 msgid "Search Casts"
-msgstr ""
+msgstr "Cast を検索"
 
 msgid "Stream unavailable."
-msgstr ""
+msgstr "ストリームを再生できません。"
 
 msgid "native token"
 msgstr "ネイティブトークン"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
-msgstr ""
+msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 件の Cast"
 
 msgid "Commands"
 msgstr "コマンド"
 
 msgid "Get Tweet"
-msgstr ""
+msgstr "ツイートを取得"
 
 msgid "Hack / Phish"
-msgstr ""
+msgstr "不審なアドレス"
 
 msgid "Jump to question"
 msgstr "質問へ移動"
 
 msgid "Sticker"
-msgstr ""
+msgstr "ステッカー"
 
 msgid "Sign in"
-msgstr ""
+msgstr "ログイン"
 
 msgid "Search Users"
-msgstr ""
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-msgstr "{0} が {1} のトークンを無制限に使用することを承認"
+msgstr "ユーザーを検索"
 
 msgid "Made with AI"
-msgstr ""
+msgstr "AIで作成"
 
 msgid "Get Post"
-msgstr ""
+msgstr "投稿を取得"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr ""
+msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} of the token at {0} to {1}"
+msgstr "{0} のトークン {formatted} を {1} に送金"
 
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
-#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
 msgstr "{1} に {0} {symbol} を送信"
 
@@ -187,67 +190,66 @@ msgid "Clear conversation history"
 msgstr "会話履歴を消去"
 
 msgid "These posts are protected"
-msgstr ""
+msgstr "これらの投稿は保護されています"
 
 msgid "The author is muted by you."
-msgstr ""
+msgstr "この投稿者をミュートしています。"
 
 msgid "Search Identity"
-msgstr ""
+msgstr "アイデンティティ検索"
 
 msgid "Only people who follow you"
-msgstr ""
+msgstr "あなたをフォローしている人のみ"
 
 msgid "Search Tweets"
-msgstr ""
+msgstr "ツイートを検索"
 
 msgid "Outcome proposed: {outcomeLabel}"
-msgstr ""
+msgstr "提案された結果: {outcomeLabel}"
 
 msgid "Made 1 Etherscan request"
-msgstr ""
+msgstr "Etherscan リクエストを 1 件実行しました"
 
 msgid "Making {count} on-chain lookups"
-msgstr ""
+msgstr "オンチェーン照会を {count} 件実行中"
 
 msgid "Made 1 wallet lookup"
-msgstr ""
+msgstr "ウォレット照会を 1 件実行しました"
 
 msgid "Retry Stream"
-msgstr ""
+msgstr "ストリームを再試行"
 
 msgid "Made {count} trade lookups"
-msgstr ""
+msgstr "取引照会を {count} 件実行しました"
 
 msgid "Unrecoverable player error."
-msgstr ""
+msgstr "回復できないプレーヤーエラーです。"
 
 msgid "Reset failed."
 msgstr "リセットに失敗しました。"
 
 msgid "Grep"
-msgstr ""
-
-msgid "Get Profile"
-msgstr ""
-
-msgid "This feature is currently unavailable in your region."
-msgstr ""
+msgstr "Grep"
 
 #. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: amount.toString()
-#. placeholder {2}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr "{0} が {2} のトークンを {1} 単位使うことを承認"
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend UNLIMITED {1}"
+msgstr "{0} に無制限の {1} 使用を許可"
+
+msgid "Get Profile"
+msgstr "プロフィールを取得"
+
+msgid "This feature is currently unavailable in your region."
+msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
 
 msgid "Open Preview"
 msgstr "プレビューを開く"
 
 msgid "Used {count} tools"
-msgstr ""
+msgstr "ツールを {count} 件使用しました"
 
 msgid "User Name is not available"
-msgstr ""
+msgstr "ユーザー名は使用できません"
 
 msgid "Ask anything"
 msgstr "何でも聞いてください"
@@ -259,19 +261,19 @@ msgid "Archive"
 msgstr "アーカイブ"
 
 msgid "Get Cast"
-msgstr ""
+msgstr "Cast を取得"
 
 msgid "Queried 1 social network"
-msgstr ""
+msgstr "ソーシャルネットワークを 1 件照会しました"
 
 msgid "FINAL"
-msgstr ""
+msgstr "FINAL"
 
 msgid "Wallet Transactions"
-msgstr ""
+msgstr "ウォレット取引"
 
 msgid "Unsupported message"
-msgstr ""
+msgstr "サポートされていないメッセージ"
 
 msgid "Suggested answers"
 msgstr "おすすめの回答"
@@ -280,19 +282,19 @@ msgid "Conversation cleared."
 msgstr "会話を消去しました。"
 
 msgid "{completed} of {total} done"
-msgstr ""
+msgstr "{completed}/{total} 完了"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "明日"
 
 msgid "Preview Site"
-msgstr ""
+msgstr "サイトをプレビュー"
 
 msgid "Disputed"
-msgstr ""
+msgstr "異議申し立て中"
 
 msgid "Empty list"
-msgstr ""
+msgstr "リストは空です"
 
 msgid "Action"
 msgstr "操作"
@@ -301,22 +303,22 @@ msgid "Editing 1 file"
 msgstr "1 件のファイルを編集中"
 
 msgid "Making {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
 msgid "Link copied."
 msgstr "リンクをコピーしました。"
 
 msgid "DeFiUnited Supporter"
-msgstr ""
+msgstr "DeFiUnited サポーター"
 
 msgid "Making 1 wallet lookup"
-msgstr ""
+msgstr "ウォレット照会を 1 件実行中"
 
 msgid "Querying {networks} social networks"
-msgstr ""
+msgstr "ソーシャルネットワークを {networks} 件照会中"
 
 msgid "Bio should not exceed {extra} characters"
-msgstr ""
+msgstr "自己紹介は {extra} 文字以内にしてください"
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
 msgstr "「{primaryType}」は通常のメッセージではなく、支出の承認です。署名すると、保有者は追加の確認なしにあなたのトークンを移動できます。トークン、支出者、金額を必ず確認してください。"
@@ -325,49 +327,53 @@ msgid "Delete"
 msgstr "削除"
 
 msgid "Final Outcome"
-msgstr ""
+msgstr "最終結果"
 
 msgid "Making {count} wallet lookups"
-msgstr ""
+msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
-msgstr ""
+msgstr "ポート {port}"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
+msgstr "{0} に {tokenAt} のトークン {formatted} の使用を許可"
 
 msgid "Send Transaction"
-msgstr ""
+msgstr "トランザクションを送信"
 
 msgid "Closed"
-msgstr ""
+msgstr "終了"
 
 msgid "Sun"
-msgstr ""
+msgstr "日"
 
 msgid "There is no data available for display."
 msgstr "表示できるデータがありません。"
 
 msgid "Feed"
-msgstr ""
+msgstr "フィード"
 
 msgid "User Name should not be blank"
-msgstr ""
+msgstr "ユーザー名を空にすることはできません"
 
 msgid "Bash"
-msgstr ""
+msgstr "Bash"
 
 msgid "Live site"
-msgstr ""
+msgstr "公開サイト"
 
 msgid "Compact older conversation history"
 msgstr "過去の会話履歴を圧縮"
 
 msgid "User Name should not exceed {extra} characters"
-msgstr ""
+msgstr "ユーザー名は {extra} 文字以内にしてください"
 
 msgid "Ports {list} · {path}"
-msgstr ""
+msgstr "ポート {list} · {path}"
 
 msgid "Loading {count} skills"
-msgstr ""
+msgstr "スキルを {count} 件読み込み中"
 
 msgid "Sign in to continue."
 msgstr "続けるにはサインインしてください。"
@@ -375,32 +381,34 @@ msgstr "続けるにはサインインしてください。"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 件のアイデンティティ"
 
 msgid "Today"
 msgstr "今日"
 
+msgid "From"
+msgstr "送信元"
+
 msgid "Rejected"
-msgstr ""
+msgstr "拒否済み"
 
 msgid "Sign Transaction"
-msgstr ""
+msgstr "トランザクションに署名"
 
 msgid "Draft"
-msgstr ""
+msgstr "下書き"
 
 msgid "Domain"
 msgstr "ドメイン"
 
 msgid "Using {count} tools"
-msgstr ""
+msgstr "ツールを {count} 件使用中"
 
 msgid "Making 1 on-chain lookup"
-msgstr ""
+msgstr "オンチェーン照会を 1 件実行中"
 
 msgid "Active"
-msgstr ""
+msgstr "アクティブ"
 
 msgid "Needs your approval"
 msgstr "承認が必要です"
@@ -409,31 +417,31 @@ msgid "Thought"
 msgstr "思考"
 
 msgid "Preview sticker"
-msgstr ""
+msgstr "ステッカーをプレビュー"
 
 msgid "Sign Typed Data"
-msgstr ""
+msgstr "型付きデータに署名"
 
 msgid "Mon"
-msgstr ""
+msgstr "月"
 
 msgid "LIVE"
-msgstr ""
+msgstr "LIVE"
 
 msgid "Unmuting..."
-msgstr ""
+msgstr "ミュート解除中..."
 
 msgid "User Name should be at least {extra} characters"
-msgstr ""
+msgstr "ユーザー名は {extra} 文字以上にしてください"
 
 msgid "Web Fetch"
-msgstr ""
+msgstr "ページを取得"
 
 msgid "Streaming…"
-msgstr ""
+msgstr "応答中…"
 
 msgid "Exploring 1 source"
-msgstr ""
+msgstr "1 件のソースを探索中"
 
 msgid "Conversation not found."
 msgstr "会話が見つかりません。"
@@ -442,7 +450,7 @@ msgid "Worked"
 msgstr "作業済み"
 
 msgid "Update File"
-msgstr ""
+msgstr "ファイルを更新"
 
 msgid "Failed to load history."
 msgstr "履歴の読み込みに失敗しました。"
@@ -450,26 +458,29 @@ msgstr "履歴の読み込みに失敗しました。"
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{pattern} に # 件のファイル"
 
 msgid "This conversation is archived."
 msgstr "この会話はアーカイブされています。"
 
+#. placeholder {0}: token.symbol
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} {0} to {1}"
+msgstr "{formatted} {0} を {1} に送金"
+
 msgid "Search Posts"
-msgstr ""
+msgstr "投稿を検索"
 
 msgid "Checked 1 market"
-msgstr ""
+msgstr "1 件のマーケットを確認しました"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{label} の Cast # 件"
 
 msgid "Try searching for something else."
-msgstr ""
+msgstr "別のキーワードで検索してみてください。"
 
 msgid "Ran command"
 msgstr "コマンドを実行しました"
@@ -477,11 +488,14 @@ msgstr "コマンドを実行しました"
 msgid "Copy"
 msgstr "コピー"
 
+msgid "Amount"
+msgstr "数量"
+
 msgid "Port {port} · {path}"
-msgstr ""
+msgstr "ポート {port} · {path}"
 
 msgid "Wrap"
-msgstr ""
+msgstr "折り返す"
 
 msgid "New chat"
 msgstr "新規チャット"
@@ -489,14 +503,13 @@ msgstr "新規チャット"
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{query} の結果 # 件"
 
 msgid "High effort"
 msgstr "じっくり思考"
 
 msgid "Added"
-msgstr ""
+msgstr "追加済み"
 
 msgid "Reload"
 msgstr "再生成"
@@ -505,19 +518,18 @@ msgid "Still thinking…"
 msgstr "まだ考えています…"
 
 msgid "Output truncated"
-msgstr ""
+msgstr "出力が切り詰められました"
 
 msgid "Used 1 tool"
-msgstr ""
+msgstr "ツールを 1 件使用しました"
 
 msgid "Upcoming"
-msgstr ""
+msgstr "近日公開"
 
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{pattern} に # 件の一致"
 
 msgid "Thought briefly"
 msgstr "短く思考"
@@ -526,13 +538,12 @@ msgid "Attach"
 msgstr "添付"
 
 msgid "Back"
-msgstr ""
+msgstr "戻る"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{label} の結果 # 件"
 
 msgid "Reply"
 msgstr "返信"
@@ -548,10 +559,10 @@ msgid "Select model"
 msgstr "モデルを選択"
 
 msgid "Etherscan Request"
-msgstr ""
+msgstr "Etherscan リクエスト"
 
 msgid "Everyone can reply"
-msgstr ""
+msgstr "全員が返信可能"
 
 msgid "Send"
 msgstr "送信"
@@ -560,44 +571,44 @@ msgid "Most capable"
 msgstr "最も高性能"
 
 msgid "You've hit rock bottom."
-msgstr ""
+msgstr "最下部に到達しました。"
 
 msgid "Denied"
 msgstr "拒否されました"
 
 msgid "Updated todos {count} times"
-msgstr ""
+msgstr "To-do を {count} 回更新しました"
 
 msgid "Crypto Metadata"
-msgstr ""
+msgstr "暗号資産メタデータ"
 
-#. placeholder {0}: input.chain_id
+#. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "チェーン {0}"
 
 msgid "Queried {networks} social networks"
-msgstr ""
+msgstr "ソーシャルネットワークを {networks} 件照会しました"
 
 msgid "Updated {name}"
-msgstr ""
+msgstr "{name} を更新しました"
 
 msgid "Muting..."
-msgstr ""
+msgstr "ミュート中..."
 
 msgid "Exchange Info"
-msgstr ""
+msgstr "取引所情報"
 
 msgid "Nonce"
 msgstr "ノンス"
 
 msgid "Write File"
-msgstr ""
+msgstr "ファイルを書き込み"
 
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
 
 msgid "Get Followers"
-msgstr ""
+msgstr "フォロワーを取得"
 
 msgid "Balanced"
 msgstr "バランス"
@@ -609,25 +620,25 @@ msgid "Pinned"
 msgstr "ピン留め"
 
 msgid "OKX Request"
-msgstr ""
+msgstr "OKX リクエスト"
 
 msgid "Contract"
 msgstr "コントラクト"
 
 msgid "Explored 1 source"
-msgstr ""
+msgstr "1 件のソースを探索しました"
 
 msgid "Wallet List"
-msgstr ""
+msgstr "ウォレット一覧"
 
 msgid "ERC-20 Allowance"
-msgstr ""
+msgstr "ERC-20 許可額"
 
 msgid "Executed"
-msgstr ""
+msgstr "実行済み"
 
 msgid "exit {exitCode}"
-msgstr ""
+msgstr "終了 {exitCode}"
 
 msgid "Fastest responses"
 msgstr "最速の応答"
@@ -636,10 +647,10 @@ msgid "Session options"
 msgstr "会話のオプション"
 
 msgid "Web Search"
-msgstr ""
+msgstr "ウェブ検索"
 
 msgid "EVM Transaction Rescue"
-msgstr ""
+msgstr "EVM トランザクション救援"
 
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "Firefly の {chain} ウォレットでこのメッセージに署名しますか？"
@@ -649,34 +660,33 @@ msgid "{0} (testnet — no real value)"
 msgstr "{0}（テストネット — 実価値なし）"
 
 msgid "Created {name}"
-msgstr ""
+msgstr "{name} を作成しました"
 
 msgid "Add"
-msgstr ""
+msgstr "追加"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{label} の投稿 # 件"
 
 msgid "Sign Message"
-msgstr ""
+msgstr "メッセージに署名"
 
 msgid "Exploring {count} sources"
-msgstr ""
+msgstr "{count} 件のソースを探索中"
 
 msgid "Follow"
-msgstr ""
+msgstr "フォロー"
 
 msgid "The reply was interrupted."
 msgstr "返信が中断されました。"
 
 msgid "Opening 1 site preview"
-msgstr ""
+msgstr "サイトプレビューを 1 件開いています"
 
 msgid "Leave"
-msgstr ""
+msgstr "退出"
 
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
@@ -685,46 +695,48 @@ msgid "Chain ID"
 msgstr "チェーン ID"
 
 msgid "Only people you mention"
-msgstr ""
+msgstr "メンションした人のみ"
 
 msgid "Opened 1 site preview"
-msgstr ""
+msgstr "サイトプレビューを 1 件開きました"
 
 msgid "Wallet Balance"
-msgstr ""
+msgstr "ウォレット残高"
 
 msgid "Passed"
-msgstr ""
+msgstr "可決"
 
 msgid "Only people you follow"
-msgstr ""
+msgstr "フォローしている人のみ"
 
 msgid "Unpin"
 msgstr "ピン留め解除"
 
 msgid "Image Context"
-msgstr ""
+msgstr "画像コンテキスト"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 件の結果"
 
 msgid "Expand all"
-msgstr ""
+msgstr "すべて展開"
 
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
+msgid "Network"
+msgstr "ネットワーク"
+
 msgid "Unfollow"
-msgstr ""
+msgstr "フォロー解除"
 
 msgid "No one can reply"
-msgstr ""
+msgstr "誰も返信できません"
 
 msgid "Media error. Attempting recovery..."
-msgstr ""
+msgstr "メディアエラー。復旧を試みています..."
 
 msgid "Edit {files} files"
 msgstr "{files} 件のファイルを編集"
@@ -732,11 +744,10 @@ msgstr "{files} 件のファイルを編集"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 件のトランザクション"
 
 msgid "Sat"
-msgstr ""
+msgstr "土"
 
 msgid "Opening..."
 msgstr "開いています..."
@@ -745,13 +756,13 @@ msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ で選択 · Enter で確定"
 
 msgid "{head} among {total} wallets"
-msgstr ""
+msgstr "{head} ほか全 {total} 件のウォレット"
 
 msgid "Post has been deleted"
-msgstr ""
+msgstr "投稿は削除されました"
 
 msgid "Making 1 trade lookup"
-msgstr ""
+msgstr "取引照会を 1 件実行中"
 
 msgid "Gas at most"
 msgstr "ガス上限"
@@ -760,9 +771,9 @@ msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
 
 msgid "{formattedVol} Vol."
-msgstr ""
+msgstr "{formattedVol} 取引量"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "{0} に金額 0 のトランザクションを送信"
 
@@ -770,86 +781,86 @@ msgid "Previous 30 Days"
 msgstr "過去30日間"
 
 msgid "Restricted Region"
-msgstr ""
+msgstr "制限地域"
 
 msgid "Loading 1 skill"
-msgstr ""
+msgstr "スキルを 1 件読み込み中"
 
 msgid "Completed"
-msgstr ""
+msgstr "完了"
 
 msgid "Pin"
 msgstr "ピン留め"
 
 msgid "Collapse all"
-msgstr ""
+msgstr "すべて折りたたむ"
 
 msgid "Read File"
-msgstr ""
+msgstr "ファイルを読み取り"
 
 msgid "Unwrap"
-msgstr ""
+msgstr "折り返さない"
 
 msgid "Mute"
-msgstr ""
+msgstr "ミュート"
 
 msgid "Checking {count} markets"
-msgstr ""
+msgstr "{count} 件のマーケットを確認中"
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"
 
 msgid "Unmute"
-msgstr ""
+msgstr "ミュート解除"
 
 msgid "Final outcome: {outcomeLabel}"
-msgstr ""
+msgstr "最終結果: {outcomeLabel}"
 
 msgid "Todo"
-msgstr ""
+msgstr "To-do"
 
 msgid "Final review"
-msgstr ""
+msgstr "最終レビュー"
 
 msgid "unknown"
 msgstr "不明"
 
 msgid "Line wrap"
-msgstr ""
+msgstr "折り返し"
 
 msgid "Display Name should not be blank"
-msgstr ""
+msgstr "表示名を空にすることはできません"
 
 msgid "Get Following"
-msgstr ""
+msgstr "フォロー中を取得"
 
 msgid "Web3, answered."
 msgstr "Web3、解決。"
 
 msgid "Updating todos {count} times"
-msgstr ""
+msgstr "To-do を {count} 回更新中"
 
 msgid "Glob"
-msgstr ""
+msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
 
 msgid "View on explorer"
-msgstr ""
+msgstr "エクスプローラーで表示"
 
 msgid "Using 1 tool"
-msgstr ""
+msgstr "ツールを 1 件使用中"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "このコールデータは単純な送金や承認ではないため、トランザクションから内容を読み取れません。出所を把握している場合にのみ送信してください（{0}…）。"
 
 msgid "Remove"
-msgstr ""
+msgstr "削除"
 
 msgid "Ports {list}"
-msgstr ""
+msgstr "ポート {list}"
 
 msgid "Updating todos"
 msgstr "To-do を更新中"
@@ -858,88 +869,94 @@ msgid "This deploys a contract rather than calling one. Nothing here says what t
 msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
 
 msgid "Search Markets"
-msgstr ""
+msgstr "マーケットを検索"
 
 msgid "Load Skill"
-msgstr ""
+msgstr "スキルを読み込み"
 
 msgid "Polymarket"
-msgstr ""
+msgstr "Polymarket"
 
 msgid "Account Connection"
-msgstr ""
+msgstr "アカウント接続"
 
 msgid "Attachments are not supported yet."
 msgstr "添付ファイルはまだサポートされていません。"
 
 msgid "Sorry, there is no wallet address available for tipping."
-msgstr ""
+msgstr "申し訳ありません。チップ用のウォレットアドレスがありません。"
 
 msgid "Flash"
 msgstr "高速"
 
 msgid "Made 1 trade lookup"
-msgstr ""
+msgstr "取引照会を 1 件実行しました"
 
 msgid "Pending"
-msgstr ""
+msgstr "保留中"
 
 msgid "Made 1 on-chain lookup"
-msgstr ""
+msgstr "オンチェーン照会を 1 件実行しました"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "{0} のコントラクトを呼び出し"
 
 msgid "Bio should be at least {extra} characters"
-msgstr ""
+msgstr "自己紹介は {extra} 文字以上にしてください"
 
 msgid "Fear and Greed"
-msgstr ""
+msgstr "恐怖と貪欲指数"
 
 msgid "Swap"
-msgstr ""
+msgstr "スワップ"
 
 msgid "Start a new chat"
 msgstr "新しいチャットを開始"
 
 msgid "Tue"
-msgstr ""
+msgstr "火"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "キャンセル済み"
 
 msgid "Streaming Error"
-msgstr ""
+msgstr "ストリーミングエラー"
 
 msgid "Could not copy the link."
 msgstr "リンクをコピーできませんでした。"
 
 msgid "Get Feed"
-msgstr ""
+msgstr "フィードを取得"
 
 msgid "Members"
-msgstr ""
+msgstr "メンバー"
+
+msgid "Value"
+msgstr "価値"
+
+msgid "tokens"
+msgstr "トークン"
 
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
-msgstr ""
+msgstr "動画ソースを読み込めませんでした。形式がサポートされていない可能性があります。"
 
 msgid "Followers"
-msgstr ""
+msgstr "フォロワー"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"
 
 msgid "Clear"
-msgstr ""
+msgstr "クリア"
 
 msgid "Running command"
 msgstr "コマンドを実行中"
@@ -957,60 +974,54 @@ msgid "Editing {files} files"
 msgstr "{files} 件のファイルを編集中"
 
 msgid "Making {count} trade lookups"
-msgstr ""
+msgstr "取引照会を {count} 件実行中"
 
 msgid "Type filter"
-msgstr ""
+msgstr "タイプフィルター"
 
 msgid "Fri"
-msgstr ""
+msgstr "金"
 
 msgid "No results for \"{keyword}\""
-msgstr ""
-
-#. placeholder {0}: amount.toString()
-#. placeholder {1}: shortAddress(input.to ?? '')
-#. placeholder {2}: shortAddress(recipient)
-msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr "{1} のトークン {0} 単位を {2} に送金"
+msgstr "\"{keyword}\" の検索結果がありません"
 
 msgid "No dispute"
-msgstr ""
+msgstr "異議なし"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
 msgid "Call the contract at {0} with {1} {symbol}"
 msgstr "{1} {symbol} で {0} のコントラクトを呼び出し"
 
 msgid "Checked {count} markets"
-msgstr ""
+msgstr "{count} 件のマーケットを確認しました"
 
 msgid "Yesterday"
 msgstr "昨日"
 
 msgid "Opening {count} site previews"
-msgstr ""
+msgstr "サイトプレビューを {count} 件開いています"
 
 msgid "Following"
-msgstr ""
+msgstr "フォロー中"
 
 msgid "Loaded {count} skills"
-msgstr ""
+msgstr "スキルを {count} 件読み込みました"
 
 msgid "Display Name should not exceed {extra} characters"
-msgstr ""
+msgstr "表示名は {extra} 文字を超えてはいけません"
 
 msgid "Stop"
 msgstr "停止"
 
 msgid "Opened {count} site previews"
-msgstr ""
+msgstr "サイトプレビューを {count} 件開きました"
 
 msgid "Loaded 1 skill"
-msgstr ""
+msgstr "スキルを 1 件読み込みました"
 
 msgid "Uniswap V3 Liquidity"
-msgstr ""
+msgstr "Uniswap V3 流動性"
 
 msgid "Close"
 msgstr "閉じる"
@@ -1018,20 +1029,24 @@ msgstr "閉じる"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 件の投稿"
 
 msgid "Running {count} commands"
 msgstr "{count} 件のコマンドを実行中"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
-msgstr ""
+msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
 
 msgid "Share"
 msgstr "共有"
 
 msgid "Smart"
 msgstr "スマート"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend {formatted} {1}"
+msgstr "{0} に {formatted} {1} の使用を許可"
 
 msgid "Retire this conversation and start fresh"
 msgstr "この会話を終了して新しく始める"
@@ -1040,10 +1055,9 @@ msgid "Reload is coming soon."
 msgstr "再生成機能は近日公開予定です。"
 
 msgid "Made {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"
 msgid_plural "# wallets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 件のウォレット"

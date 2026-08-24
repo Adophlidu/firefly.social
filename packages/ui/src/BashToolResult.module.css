@@ -1,30 +1,31 @@
 .terminal {
+    --md-code-block-radius: 12px;
     --md-font-code:
         'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
         'Microsoft YaHei';
 
-    margin-left: 21px;
     margin-top: 4px;
     margin-bottom: 8px;
     overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: 12px;
-    background: var(--color-light-bg);
-    color: var(--color-second);
+    border: 1px solid var(--color-line2, var(--color-line));
+    border-radius: var(--md-code-block-radius);
+    background: rgb(var(--color-bottom));
+    color: rgb(var(--color-main));
 }
 
 .header {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    border-bottom: 1px solid var(--color-line);
-    padding: 8px 12px;
+    border-bottom: 1px solid var(--color-line2, var(--color-line));
+    padding: 9px 14px;
+    background: var(--color-light-bg);
 }
 
 .fileHeader {
     flex-direction: row;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
 }
 
 .headerCopy {
@@ -39,7 +40,7 @@
     display: flex;
     flex-shrink: 0;
     overflow: hidden;
-    border: 1px solid var(--color-line);
+    border: 1px solid rgb(var(--color-main) / 0.08);
     border-radius: 6px;
 }
 
@@ -53,6 +54,7 @@
     border: 0;
     padding: 0;
     background: transparent;
+    background-clip: padding-box;
     color: var(--color-third);
     cursor: pointer;
 }
@@ -62,21 +64,22 @@
 }
 
 .wrapModes > * + * {
-    border-left: 1px solid var(--color-line);
+    border-left: 1px solid rgb(var(--color-main) / 0.08);
 }
 
 .wrapModeActive {
-    background: rgb(var(--color-main) / 0.08);
+    background-color: rgb(var(--color-main) / 0.08);
     color: rgb(var(--color-main));
 }
 
 .title {
     margin: 0;
     overflow: hidden;
+    font-family: var(--md-font-code);
     font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
-    color: var(--color-second);
+    font-weight: 400;
+    line-height: 18px;
+    color: rgb(var(--color-main));
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -92,60 +95,37 @@
 }
 
 .body {
-    max-height: 9rem;
+    max-height: 16rem;
     margin: 0;
     overflow: auto;
-    padding: 10px 12px;
-    font: 12px/20px var(--md-font-code);
-    color: var(--color-second);
+    padding: 16px;
+    font: 13px/22px var(--md-font-code);
+    color: rgb(var(--color-main));
     white-space: pre-wrap;
     word-break: break-all;
+    background: rgb(var(--color-bottom));
 }
 
-.commandLine {
-    display: block;
-    margin: 0 -6px;
-    padding: 4px 6px;
-    border-radius: 6px;
-    background: rgb(var(--color-main) / 0.08);
+.lineStderr {
+    color: rgb(var(--color-danger));
 }
 
-.prompt {
-    color: var(--color-third);
-}
-
-.command {
-    font: inherit;
-    color: rgb(var(--color-main));
-    background: transparent;
-}
-
-.output,
-.stderr,
-.failed {
-    display: block;
-    margin-top: 6px;
-}
-
-.output {
-    color: var(--color-second);
-}
-
-.stderr,
-.failed {
+.lineStderr .gutter {
     color: rgb(var(--color-danger));
 }
 
 .truncated {
     margin: 0;
-    border-top: 1px solid var(--color-line);
-    padding: 6px 12px;
+    border-top: 1px solid var(--color-line2, var(--color-line));
+    padding: 6px 14px;
     font-size: 11px;
     line-height: 16px;
     color: var(--color-second);
+    background: var(--color-light-bg);
 }
 
-/* File-write body: same chrome as the bash terminal, GitHub-style diff rows. */
+/* Code body for file diffs and bash output. File rows color add/delete;
+   bash reuses the same gutter + code columns. */
 
 .diffBody {
     display: flex;
@@ -187,8 +167,8 @@
     flex-shrink: 0;
     align-items: flex-start;
     column-gap: 8px;
-    padding: 0 12px;
-    min-height: 20px;
+    padding: 0 14px;
+    min-height: 22px;
 }
 
 .lineAdd {
@@ -231,7 +211,7 @@
     min-width: 0;
     flex: 1;
     font: inherit;
-    line-height: 20px;
+    line-height: 22px;
     color: inherit;
     background: transparent;
 }

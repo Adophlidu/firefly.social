@@ -13,6 +13,7 @@
             "import": "./src/*.tsx"
         },
         "./CodeBlock.css": "./src/CodeBlock.css",
+        "./Highlight.css": "./src/Highlight.css",
         "./Tooltip.css": "./src/Tooltip.css",
         "./FootballLoading.css": "./src/FootballLoading.css",
         "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css",

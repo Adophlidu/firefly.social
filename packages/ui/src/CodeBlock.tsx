@@ -1,6 +1,7 @@
 'use client';
 
 import '#/CodeBlock.css';
+import '#/Highlight.css';
 
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import CopyIcon from '@dimensiondev/assets/copy.svg';

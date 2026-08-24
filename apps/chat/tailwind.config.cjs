@@ -20,6 +20,7 @@ module.exports = {
                 primary: 'hsl(var(--primary))',
                 third: 'var(--color-third)',
                 line: 'var(--color-line)',
+                secondaryLine: 'var(--color-line2)',
                 lightMain: 'var(--color-light-main)',
                 lightBg: 'var(--color-light-bg)',
                 success: 'rgb(var(--color-success) / <alpha-value>)',

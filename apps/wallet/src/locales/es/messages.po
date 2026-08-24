@@ -120,7 +120,7 @@ msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "¿Saldo insuficiente? Su Firefly Wallet puede cubrir el resto automáticamente."
 
 msgid "Expires {dayEtDateText} ET"
-msgstr ""
+msgstr "Caduca el {dayEtDateText} ET"
 
 msgid "Failed to create predict wallet. {message}"
 msgstr "No se pudo crear la billetera de predicciones. {message}"
@@ -627,7 +627,7 @@ msgid "Rate"
 msgstr "Tasa"
 
 msgid "Fill immediately; any unfilled amount is canceled."
-msgstr ""
+msgstr "Se ejecuta de inmediato; cualquier cantidad no cubierta se cancela."
 
 msgid "No more orders"
 msgstr "No hay más órdenes"
@@ -865,7 +865,7 @@ msgid "Current Price"
 msgstr "Precio actual"
 
 msgid "Order expires at the next 12:00 AM ET."
-msgstr ""
+msgstr "La orden caduca a la próxima medianoche ET."
 
 msgid "Wallet is unavailable."
 msgstr "La cartera no está disponible."
@@ -901,7 +901,7 @@ msgid "Market"
 msgstr "Mercado"
 
 msgid "12am ET"
-msgstr ""
+msgstr "12 a. m. ET"
 
 msgid "EVM"
 msgstr "EVM"
@@ -968,7 +968,7 @@ msgid "Adjust Leverage"
 msgstr "Ajustar apalancamiento"
 
 msgid "Expiration"
-msgstr ""
+msgstr "Vencimiento"
 
 msgid "Stop Loss"
 msgstr "Stop Loss"
@@ -1050,7 +1050,7 @@ msgid "Margin mode cannot be changed while a position is open."
 msgstr "El modo de margen no se puede cambiar mientras haya una posición abierta."
 
 msgid "Failed to calculate expiration time. Please retry."
-msgstr ""
+msgstr "No se pudo calcular la hora de vencimiento. Inténtalo de nuevo."
 
 msgid "Order submitted."
 msgstr "Orden enviada."
@@ -1208,7 +1208,7 @@ msgid "PIN is too weak. Avoid sequential digits."
 msgstr "El PIN es demasiado débil. Evite dígitos secuenciales."
 
 msgid "Selected expiration rule is no longer available. Please select again."
-msgstr ""
+msgstr "La regla de vencimiento seleccionada ya no está disponible. Selecciónala de nuevo."
 
 msgid "Amount exceeds the available margin"
 msgstr "El importe supera el margen disponible"
@@ -1441,10 +1441,10 @@ msgid "New Total"
 msgstr "Nuevo total"
 
 msgid "Good Till Canceled"
-msgstr ""
+msgstr "Válido hasta cancelar"
 
 msgid "Order remains open until filled or canceled."
-msgstr ""
+msgstr "La orden permanece abierta hasta ejecutarse o cancelarse."
 
 msgid "Bridged"
 msgstr "Transferido por puente"
@@ -1533,7 +1533,7 @@ msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> 
 msgstr "No se aceptan transferencias directas desde <0>CEX</0>; mínimo <1>${minDepositUsd}</1> requerido."
 
 msgid "Immediate or Cancel"
-msgstr ""
+msgstr "Inmediato o cancelar"
 
 msgid "The market is marked as closed."
 msgstr "El mercado está marcado como cerrado."

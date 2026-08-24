@@ -90,7 +90,7 @@ export const QuestionOptionList = memo(function QuestionOptionList({
     if (options.length === 0) return null;
 
     return (
-        <div className="ml-[21px] flex flex-col gap-1">
+        <div className="flex flex-col gap-1">
             <div
                 role="listbox"
                 aria-label={t`Suggested answers`}
@@ -117,14 +117,18 @@ export const QuestionOptionList = memo(function QuestionOptionList({
                             <span
                                 className={classNames(
                                     'flex size-4 shrink-0 items-center justify-center rounded-full border',
-                                    highlighted ? 'border-main' : 'border-line',
+                                    highlighted ? 'border-main' : 'border-second',
                                 )}
                                 aria-hidden
                             />
                             <span
                                 className={classNames(
                                     'min-w-0 flex-1 leading-5 whitespace-pre-wrap',
-                                    option.style === 'danger' ? 'text-danger' : 'text-main',
+                                    highlighted
+                                        ? option.style === 'danger'
+                                            ? 'text-danger'
+                                            : 'text-main'
+                                        : 'text-second',
                                 )}
                             >
                                 {option.label}

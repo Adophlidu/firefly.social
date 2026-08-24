@@ -19,7 +19,9 @@ export function ExampleCard({ label, description, render, usageCode, usageHtml }
                     {description ? <p className="text-sm text-second">{description}</p> : null}
                 </div>
             ) : null}
-            <div className="flex flex-wrap items-start gap-4 rounded-2xl border border-line bg-bg p-8">{render}</div>
+            <div className="flex flex-wrap items-start gap-4 rounded-2xl border border-secondaryLine bg-transparent p-8">
+                {render}
+            </div>
             <h4 className="mb-3 mt-6 text-xs font-semibold uppercase tracking-wide text-third">Usage</h4>
             <UsageCode code={usageCode} html={usageHtml} />
         </div>

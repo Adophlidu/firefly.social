@@ -32,6 +32,7 @@ import {
     countSocialNetworks,
     countToolCalls,
     formatVisibleDuration,
+    isSingleToolGroup,
     type ThinkEffort,
 } from '#/turnTimeline.js';
 
@@ -226,15 +227,18 @@ const ActivityExpandAllButton = memo(function ActivityExpandAllButton({
     );
 });
 
-function MetaBits({ durationMs }: { durationMs: number | undefined }) {
+function MetaBits({ durationMs, running }: { durationMs: number | undefined; running: boolean }) {
     const duration = formatVisibleDuration(durationMs);
     if (!duration) return null;
-    return (
-        <>
-            <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
-            <span className="text-second shrink-0 text-xs">{duration}</span>
-        </>
-    );
+    if (running) {
+        return (
+            <>
+                <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
+                <span className="text-second shrink-0 text-xs">{duration}</span>
+            </>
+        );
+    }
+    return <span className="text-third ml-1.5 shrink-0 text-xs">{duration}</span>;
 }
 
 interface TurnActivityRowProps {
@@ -354,7 +358,7 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                                     etherscanCount={etherscanCount}
                                 />
                             </span>
-                            <MetaBits durationMs={durationToShow} />
+                            <MetaBits durationMs={durationToShow} running={running} />
                         </span>
                     </button>
                     {expandAll && expandable ? (
@@ -400,6 +404,7 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
     children?: ReactNode;
 }) {
     const { networkCount, etherscanCount } = groupLabelCounts(group);
+    if (isSingleToolGroup(group)) return children ?? null;
     return (
         <TurnActivityRow
             kind={group.kind}

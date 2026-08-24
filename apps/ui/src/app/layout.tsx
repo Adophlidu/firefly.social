@@ -4,6 +4,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import { getCatalogNav } from '#/catalog/registry.js';
 import { Header } from '#/components/catalog/Header.js';
 import { Sidebar } from '#/components/catalog/Sidebar.js';
 import { LinguiProvider } from '#/components/LinguiProvider.js';
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+    const catalogNav = getCatalogNav();
+
     return (
         <html lang="en" suppressHydrationWarning>
             <head>
@@ -33,10 +36,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <LinguiProvider>
                     <div className="mx-auto flex size-full max-w-[1440px] flex-col">
                         <div className="shrink-0">
-                            <Header />
+                            <Header catalogNav={catalogNav} />
                         </div>
                         <div className="flex min-h-0 flex-1">
-                            <Sidebar autoFocus className="hidden w-64 shrink-0 border-r border-line md:flex" />
+                            <Sidebar
+                                catalogNav={catalogNav}
+                                autoFocus
+                                className="hidden w-64 shrink-0 border-r border-line md:flex"
+                            />
                             <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
                         </div>
                     </div>

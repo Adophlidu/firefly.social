@@ -432,7 +432,7 @@ function ChatSessionView({
 
     const composer = (
         <div className="w-full max-w-2xl">
-            <div className="relative flex w-full flex-col gap-3 rounded-3xl border border-line bg-lightBg p-5">
+            <div className="relative flex w-full flex-col gap-3 rounded-3xl border border-secondaryLine bg-lightBg p-5">
                 {toast ? (
                     <div className="absolute inset-x-0 bottom-full z-20 mb-2">
                         <ChatToast
@@ -671,7 +671,7 @@ function ChatSessionView({
                                 </Tooltip>
                             ) : null}
                             {isArchived ? (
-                                <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-line bg-lightBg px-5 py-6 text-center">
+                                <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
                                     <ArchiveBoxIcon width={20} height={20} className="text-second" />
                                     <p className="text-sm text-second">
                                         <Trans>This conversation is archived.</Trans>

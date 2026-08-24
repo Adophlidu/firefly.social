@@ -29,7 +29,7 @@ msgid "DRAW"
 msgstr "引き分け"
 
 msgid "Checking 1 market"
-msgstr ""
+msgstr "1 件のマーケットを確認中"
 
 #. placeholder {0}: index + 1
 msgid "Source {0}"
@@ -47,7 +47,7 @@ msgid_plural "Reposts or Quotes"
 msgstr[0] "リポストまたは引用"
 
 msgid "Updated todos"
-msgstr ""
+msgstr "To-do を更新しました"
 
 msgid "Content is not suitable for all audiences"
 msgstr "このコンテンツは全ての方に適切ではありません"
@@ -90,7 +90,7 @@ msgid "Other"
 msgstr "その他"
 
 msgid "To"
-msgstr ""
+msgstr "宛先"
 
 msgid "Template"
 msgstr "テンプレート"
@@ -105,10 +105,10 @@ msgid "<0>Fully Diluted Valuation (FDV) = Current Price x Total Supply</0><1>Ful
 msgstr "<0>完全希薄化時価総額 (FDV) = 現在価格 × 総供給量</0><1>完全希薄化時価総額 (FDV) は、現在の市場価格を基に、全供給量が流通した場合の理論上の時価総額です。FDV は理論値であり、流通供給量の増加はコインの市場価格に影響を与える可能性があります。また、トークノミクスや発行スケジュール、ロック期間によっては、全供給量が流通するまでに長い時間がかかる場合があります。</1>"
 
 msgid "In progress"
-msgstr ""
+msgstr "進行中"
 
 msgid "Explored {count} sources"
-msgstr ""
+msgstr "{count} 件のソースを探索しました"
 
 msgid "Verified by Firefly"
 msgstr "Firefly による認証済み"
@@ -189,7 +189,7 @@ msgid "Be the first one to comment!"
 msgstr "最初のコメントを投稿しましょう！"
 
 msgid "Top 10"
-msgstr ""
+msgstr "トップ 10"
 
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "マルチチェーンウォレットに接続するチェーンを選択してください"
@@ -202,7 +202,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
 
 msgid "Making 1 Etherscan request"
-msgstr ""
+msgstr "Etherscan リクエストを 1 件実行中"
 
 msgid "Thu"
 msgstr "木"
@@ -240,7 +240,7 @@ msgid "No frame found."
 msgstr "フレームが見つかりませんでした。"
 
 msgid "Made {count} wallet lookups"
-msgstr ""
+msgstr "ウォレット照会を {count} 件実行しました"
 
 #. placeholder {0}: percentageToNumber(info.sell_tax)
 msgid "Sell Tax: {0}%"
@@ -271,7 +271,7 @@ msgid "Connecting wallets"
 msgstr "ウォレット接続中"
 
 msgid "Thinking…"
-msgstr ""
+msgstr "考え中…"
 
 msgid "Repost or quote"
 msgstr "リポストまたは引用"
@@ -379,11 +379,15 @@ msgstr "タスクはまだ進行中です。後で<0>このページ</0>で確�
 msgid "Functions that can suspend trading"
 msgstr "取引を停止できる機能"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+msgstr "{0} に {tokenAt} のトークンの無制限使用を許可"
+
 msgid "{count}s"
 msgstr "{count}秒"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
-msgstr ""
+msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
@@ -456,7 +460,7 @@ msgid "FDV"
 msgstr "FDV"
 
 msgid "Crypto Quotes"
-msgstr ""
+msgstr "暗号資産相場"
 
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
@@ -518,7 +522,7 @@ msgid "Your {0} login token has expired. Please sign in again."
 msgstr "{0} のログイントークンが期限切れです。再度ログインしてください。"
 
 msgid "Made {count} on-chain lookups"
-msgstr ""
+msgstr "オンチェーン照会を {count} 件実行しました"
 
 msgid "Free"
 msgstr "無料"
@@ -565,7 +569,7 @@ msgid "Airdrop Scam"
 msgstr "エアドロップ詐欺"
 
 msgid "Querying 1 social network"
-msgstr ""
+msgstr "ソーシャルネットワークを 1 件照会中"
 
 msgid "Sorry, the username or password you entered is incorrect"
 msgstr "入力したユーザー名またはパスワードが正しくありません"
@@ -581,7 +585,7 @@ msgid "Posted via {0} <0>{platformName}</0>"
 msgstr "{0} <0>{platformName}</0> 経由で投稿"
 
 msgid "{head} among {total} identities"
-msgstr ""
+msgstr "{head} ほか全 {total} 件のアイデンティティ"
 
 msgid "Finals"
 msgstr "決勝"
@@ -630,16 +634,16 @@ msgid "Post engagements"
 msgstr "投稿のエンゲージメント"
 
 msgid "Ran {count} commands"
-msgstr ""
+msgstr "{count} 件のコマンドを実行しました"
 
 msgid "Search Casts"
-msgstr ""
+msgstr "Cast を検索"
 
 msgid "Stream unavailable."
 msgstr "ストリームを再生できません。"
 
 msgid "native token"
-msgstr ""
+msgstr "ネイティブトークン"
 
 msgid "No financial crime found."
 msgstr "金融犯罪は検出されませんでした。"
@@ -692,7 +696,7 @@ msgstr "年"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
-msgstr[0] ""
+msgstr[0] "# 件の Cast"
 
 msgid "The token can be bought."
 msgstr "このトークンは購入可能です。"
@@ -702,7 +706,7 @@ msgstr "スワップへのいいねに失敗しました。"
 
 #. placeholder {0}: formatHolderCount(holders.holders_count)
 msgid "Holders ({0})"
-msgstr ""
+msgstr "ホルダー ({0})"
 
 msgid "Minimize"
 msgstr "最小化"
@@ -729,7 +733,7 @@ msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "{amount} {symbol} を <0>Firefly ウォレット</0> に受け取りました。"
 
 msgid "Get Tweet"
-msgstr ""
+msgstr "ツイートを取得"
 
 msgid "Nickname"
 msgstr "ニックネーム"
@@ -846,17 +850,12 @@ msgid "Market Cap"
 msgstr "時価総額"
 
 msgid "Search Users"
-msgstr ""
+msgstr "ユーザーを検索"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
 #. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "${0} 取引量"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-msgstr ""
 
 msgid "No closed positions found in this wallet"
 msgstr "このウォレットにはクローズドポジションが見つかりません"
@@ -928,10 +927,10 @@ msgid "Retry"
 msgstr "再試行"
 
 msgid "Following on"
-msgstr ""
+msgstr "フォロー元"
 
 msgid "Get Post"
-msgstr ""
+msgstr "投稿を取得"
 
 msgid "Report post"
 msgstr "投稿を報告"
@@ -949,7 +948,7 @@ msgstr "承認されたフォロワーのみがこれらの投稿を見ること
 #. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
 msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
-msgstr[0] ""
+msgstr[0] "フォロー中のユーザーのうち # 人が取引"
 
 msgid "Show less"
 msgstr "表示を減らす"
@@ -958,6 +957,11 @@ msgstr "表示を減らす"
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "{0} アカウント <0>@{1}</0> で別の Firefly アカウントにログインしようとしています。続行すると現在の Firefly アカウントが <1>ログアウト</1> されます。"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} of the token at {0} to {1}"
+msgstr "{0} のトークン {formatted} を {1} に送金"
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "QR コードをスキャンして Firefly モバイルアプリをダウンロード"
@@ -983,9 +987,9 @@ msgid_plural "# unread messages"
 msgstr[0] "# 通の未読メッセージ"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
-#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
-msgstr ""
+msgstr "{1} に {0} {symbol} を送信"
 
 msgid "Search {id}"
 msgstr "{id} を検索"
@@ -1000,7 +1004,7 @@ msgid "Copied"
 msgstr "コピーしました"
 
 msgid "Sign this structured data with your Firefly wallet?"
-msgstr ""
+msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
 msgid "Liquidity"
 msgstr "流動性"
@@ -1028,10 +1032,10 @@ msgstr "正規トークン"
 
 #. placeholder {0}: summary.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "{0} 上の Firefly ウォレットからこのトランザクションを送信しますか？"
 
 msgid "Failed"
-msgstr ""
+msgstr "失敗"
 
 msgid "These posts are protected"
 msgstr "これらの投稿は保護されています"
@@ -1051,10 +1055,10 @@ msgstr "×{0} 口"
 
 #. placeholder {0}: formatTopHoldingPercentage(percentage)
 msgid "Top {bucket} holding %: {0}"
-msgstr ""
+msgstr "上位 {bucket} の保有比率: {0}"
 
 msgid "Search Identity"
-msgstr ""
+msgstr "アイデンティティ検索"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
@@ -1070,7 +1074,7 @@ msgid "Failed to login profile by orb"
 msgstr "Orb によるログインに失敗しました"
 
 msgid "This token cannot be hidden."
-msgstr ""
+msgstr "このトークンは非表示にできません。"
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1110,7 +1114,7 @@ msgid "{0} muted channels"
 msgstr "{0} のチャンネルをミュートしました"
 
 msgid "Search Tweets"
-msgstr ""
+msgstr "ツイートを検索"
 
 msgid "[Video]"
 msgstr "[動画]"
@@ -1197,7 +1201,7 @@ msgid "Type something here..."
 msgstr "ここに入力してください..."
 
 msgid "Made 1 Etherscan request"
-msgstr ""
+msgstr "Etherscan リクエストを 1 件実行しました"
 
 msgid "Save Post?"
 msgstr "下書きを保存しますか？"
@@ -1239,7 +1243,7 @@ msgid "Failed to delete"
 msgstr "削除に失敗しました"
 
 msgid "Making {count} on-chain lookups"
-msgstr ""
+msgstr "オンチェーン照会を {count} 件実行中"
 
 msgid "Follow to Collect"
 msgstr "フォローして収集"
@@ -1248,7 +1252,7 @@ msgid "Scan this QR code and confirm on your Farcaster mobile app to register au
 msgstr "この QR コードをスキャンし、Farcaster モバイルアプリで確認して認証ウォレットを登録してください。"
 
 msgid "Made 1 wallet lookup"
-msgstr ""
+msgstr "ウォレット照会を 1 件実行しました"
 
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
@@ -1273,7 +1277,7 @@ msgid "This event has ended. Stay tuned for what's next!"
 msgstr "このイベントは終了しました。次のイベントをお楽しみに！"
 
 msgid "Top 11-20"
-msgstr ""
+msgstr "11〜20 位"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
@@ -1289,7 +1293,7 @@ msgid "No predictions found"
 msgstr "予測が見つかりません"
 
 msgid "Made {count} trade lookups"
-msgstr ""
+msgstr "取引照会を {count} 件実行しました"
 
 msgid "Unrecoverable player error."
 msgstr "回復できないプレーヤーエラーです。"
@@ -1325,7 +1329,7 @@ msgid "Failed to reset password."
 msgstr "パスワードのリセットに失敗しました。"
 
 msgid "Unhide token"
-msgstr ""
+msgstr "トークンの非表示を解除"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -1416,13 +1420,18 @@ msgid "Remove Address"
 msgstr "アドレスを削除"
 
 msgid "Grep"
-msgstr ""
+msgstr "Grep"
 
 msgid "Funding Rate"
 msgstr "資金調達率"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "<0>Rootdata</0> が提供するトップ 200 Web3 プロフィール"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend UNLIMITED {1}"
+msgstr "{0} に無制限の {1} 使用を許可"
 
 msgid "Failed to bookmark post."
 msgstr "投稿のブックマークに失敗しました。"
@@ -1441,7 +1450,7 @@ msgid "action-unlike"
 msgstr "いいね取り消し"
 
 msgid "Get Profile"
-msgstr ""
+msgstr "プロフィールを取得"
 
 msgid "Conversation with {panelTitle}"
 msgstr "{panelTitle}との会話"
@@ -1515,12 +1524,6 @@ msgstr "または<0>現在のウォレット</0>からアカウントを選択�
 msgid "Sign in Confirmation"
 msgstr "ログイン確認"
 
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: amount.toString()
-#. placeholder {2}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr ""
-
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
 msgid "# day"
@@ -1546,7 +1549,7 @@ msgid "Muted {walletHandle}."
 msgstr "{walletHandle} をミュートしました。"
 
 msgid "Used {count} tools"
-msgstr ""
+msgstr "ツールを {count} 件使用しました"
 
 msgid "Confirm Lucky Drop"
 msgstr "ラッキードロップを確認"
@@ -1632,7 +1635,7 @@ msgid "Archive"
 msgstr "アーカイブ"
 
 msgid "Get Cast"
-msgstr ""
+msgstr "Cast を取得"
 
 msgid "Mark"
 msgstr "マーク"
@@ -1650,7 +1653,7 @@ msgid "Visit mask.io"
 msgstr "mask.io を開く"
 
 msgid "Queried 1 social network"
-msgstr ""
+msgstr "ソーシャルネットワークを 1 件照会しました"
 
 #. placeholder {0}: isCrossChain ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
 #. placeholder {0}: isCrossChainSwap(activity) ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
@@ -1724,7 +1727,7 @@ msgid "No opinion profile found."
 msgstr "Opinion プロフィールが見つかりません。"
 
 msgid "Wallet Transactions"
-msgstr ""
+msgstr "ウォレット取引"
 
 msgid "Unsupported message"
 msgstr "サポートされていないメッセージ"
@@ -1733,7 +1736,7 @@ msgid "Transaction Hash"
 msgstr "トランザクションハッシュ"
 
 msgid "Suggested answers"
-msgstr ""
+msgstr "おすすめの回答"
 
 msgid "My Wallets"
 msgstr "マイウォレット"
@@ -1742,7 +1745,7 @@ msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "パスワードは連続または繰り返しの数字にできません。もう一度お試しください。"
 
 msgid "{completed} of {total} done"
-msgstr ""
+msgstr "{completed}/{total} 完了"
 
 msgid "Follow Pending"
 msgstr "フォロー承認待ち"
@@ -1804,22 +1807,22 @@ msgid "Failed to add bookmark."
 msgstr "ブックマークの追加に失敗しました。"
 
 msgid "Preview Site"
-msgstr ""
+msgstr "サイトをプレビュー"
 
 msgid "Disputed"
 msgstr "異議申し立て中"
 
 msgid "Empty list"
-msgstr ""
+msgstr "リストは空です"
 
 msgid "Action"
-msgstr ""
+msgstr "操作"
 
 msgid "No Airdrop Scam"
 msgstr "エアドロップ詐欺なし"
 
 msgid "Editing 1 file"
-msgstr ""
+msgstr "1 件のファイルを編集中"
 
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
@@ -1850,7 +1853,7 @@ msgid "Failed to upload. More than {maxImageCount} images."
 msgstr "アップロードに失敗しました。画像は {maxImageCount} 枚までです。"
 
 msgid "Making {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
 msgid "No open positions"
 msgstr "保有ポジションはありません"
@@ -1919,7 +1922,7 @@ msgid "Bracket"
 msgstr "トーナメント"
 
 msgid "Making 1 wallet lookup"
-msgstr ""
+msgstr "ウォレット照会を 1 件実行中"
 
 msgid "Event detail"
 msgstr "イベント詳細"
@@ -1961,7 +1964,7 @@ msgid "Mute all"
 msgstr "すべてミュート"
 
 msgid "Querying {networks} social networks"
-msgstr ""
+msgstr "ソーシャルネットワークを {networks} 件照会中"
 
 msgid "Swap unliked."
 msgstr "いいねを取り消しました。"
@@ -1970,7 +1973,7 @@ msgid "Bio should not exceed {extra} characters"
 msgstr "自己紹介は {extra} 文字以内にしてください"
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
-msgstr ""
+msgstr "「{primaryType}」は通常のメッセージではなく、支出の承認です。署名すると、保有者は追加の確認なしにあなたのトークンを移動できます。トークン、支出者、金額を必ず確認してください。"
 
 msgid "Failed to generate signature packet with source = {source}."
 msgstr "source = {source} の署名パケットの生成に失敗しました。"
@@ -2080,10 +2083,14 @@ msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {rep
 msgstr "<0/> {0, select, Lens {があなたの} Farcaster {があなたの} Bsky {があなたの} other {があなたの}} <1>{1, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> をリポストしました"
 
 msgid "Making {count} wallet lookups"
-msgstr ""
+msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
-msgstr ""
+msgstr "ポート {port}"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
+msgstr "{0} に {tokenAt} のトークン {formatted} の使用を許可"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "モバイル QR ログインが中断されました。もう一度お試しください。"
@@ -2092,7 +2099,7 @@ msgid "Wallet added successfully"
 msgstr "ウォレットが正常に追加されました"
 
 msgid "Send Transaction"
-msgstr ""
+msgstr "トランザクションを送信"
 
 msgid "Total Treasury Holding"
 msgstr "トレジャリー総保有量"
@@ -2168,7 +2175,7 @@ msgid "Post on"
 msgstr "投稿先"
 
 msgid "Bash"
-msgstr ""
+msgstr "Bash"
 
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "申し訳ありません。本日の無料コレクト枠は上限に達しました。"
@@ -2204,7 +2211,7 @@ msgid "Recasts"
 msgstr "リキャスト"
 
 msgid "Live site"
-msgstr ""
+msgstr "公開サイト"
 
 #. placeholder {0}: dayjs(task.schedule_at).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(task.schedule_at).format('hh:mm A')
@@ -2278,7 +2285,7 @@ msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} from @{0} 
 msgstr "🤑 {postUrl} で @{0} から #FireflyLuckyDrop 🧧💰✨ を受け取りました！"
 
 msgid "Ports {list} · {path}"
-msgstr ""
+msgstr "ポート {list} · {path}"
 
 msgid "Open livestream"
 msgstr "ライブ配信を開く"
@@ -2324,7 +2331,7 @@ msgid "This does not appear to be a honeypot."
 msgstr "ハニーポットではないようです。"
 
 msgid "Loading {count} skills"
-msgstr ""
+msgstr "スキルを {count} 件読み込み中"
 
 msgid "No fake KYC involved."
 msgstr "偽の KYC は関与していません。"
@@ -2347,7 +2354,7 @@ msgstr "レガシー Firefly ウォレット"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
-msgstr[0] ""
+msgstr[0] "# 件のアイデンティティ"
 
 msgid "Follow System"
 msgstr "システムに従う"
@@ -2410,6 +2417,9 @@ msgstr "ユーザーが見つかりません"
 msgid "New connection via Farcaster"
 msgstr "Farcaster で新規接続"
 
+msgid "From"
+msgstr "送信元"
+
 msgid "Rejected"
 msgstr "拒否済み"
 
@@ -2429,7 +2439,7 @@ msgid "More Details"
 msgstr "詳細"
 
 msgid "Sign Transaction"
-msgstr ""
+msgstr "トランザクションに署名"
 
 #. placeholder {0}: toFixedTrimmed(+trade.size, 2)
 #. placeholder {1}: trade.outcome
@@ -2452,13 +2462,13 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "2FA コードが無効です。もう一度お試しください。"
 
 msgid "Domain"
-msgstr ""
+msgstr "ドメイン"
 
 msgid "Using {count} tools"
-msgstr ""
+msgstr "ツールを {count} 件使用中"
 
 msgid "Making 1 on-chain lookup"
-msgstr ""
+msgstr "オンチェーン照会を 1 件実行中"
 
 msgid "View More"
 msgstr "もっと見る"
@@ -2562,10 +2572,10 @@ msgid "Active"
 msgstr "アクティブ"
 
 msgid "Needs your approval"
-msgstr ""
+msgstr "承認が必要です"
 
 msgid "Thought"
-msgstr ""
+msgstr "思考"
 
 msgid "Translated from {contentLanguage}"
 msgstr "{contentLanguage} から翻訳"
@@ -2643,7 +2653,7 @@ msgid "Show more"
 msgstr "もっと見る"
 
 msgid "Sign Typed Data"
-msgstr ""
+msgstr "型付きデータに署名"
 
 msgid "Set as primary wallet"
 msgstr "プライマリウォレットに設定"
@@ -2700,7 +2710,7 @@ msgid "Post removed from your Bookmarks"
 msgstr "投稿がブックマークから削除されました"
 
 msgid "My Trades"
-msgstr ""
+msgstr "自分の取引"
 
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
@@ -2727,7 +2737,7 @@ msgid "Received"
 msgstr "受信済み"
 
 msgid "Web Fetch"
-msgstr ""
+msgstr "ページを取得"
 
 msgid "Privacy and security"
 msgstr "プライバシーとセキュリティ"
@@ -2753,7 +2763,7 @@ msgid "Adv"
 msgstr "勝上"
 
 msgid "Exploring 1 source"
-msgstr ""
+msgstr "1 件のソースを探索中"
 
 msgid "Full"
 msgstr "フル"
@@ -2777,7 +2787,7 @@ msgid "Perpetuals account"
 msgstr "無期限契約アカウント"
 
 msgid "Worked"
-msgstr ""
+msgstr "作業済み"
 
 msgid "1st Set Winner"
 msgstr "第1セットの勝者"
@@ -2792,7 +2802,7 @@ msgid "Post could not be found."
 msgstr "投稿が見つかりませんでした。"
 
 msgid "Update File"
-msgstr ""
+msgstr "ファイルを更新"
 
 msgid "For you"
 msgstr "おすすめ"
@@ -2837,13 +2847,13 @@ msgstr "投稿を破棄"
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
-msgstr[0] ""
+msgstr[0] "{pattern} に # 件のファイル"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "新しいパスワードは古いパスワードと同じにできません。もう一度お試しください。"
 
 msgid "Failed to hide token. {message}"
-msgstr ""
+msgstr "トークンを非表示にできませんでした。{message}"
 
 msgid "Schedule"
 msgstr "予約"
@@ -2857,6 +2867,11 @@ msgstr "アップかダウンか"
 msgid "Upload photo"
 msgstr "写真をアップロード"
 
+#. placeholder {0}: token.symbol
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} {0} to {1}"
+msgstr "{formatted} {0} を {1} に送金"
+
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "このトークンコントラクトには売却できない旨のコードがあります。ハニーポットの可能性があります。"
 
@@ -2864,7 +2879,7 @@ msgid "Change password"
 msgstr "パスワードを変更"
 
 msgid "Search Posts"
-msgstr ""
+msgstr "投稿を検索"
 
 msgid "Verified by {provider}"
 msgstr "{provider} による認証済み"
@@ -2890,7 +2905,7 @@ msgid "Failed to verify address: {0}"
 msgstr "アドレスの検証に失敗しました: {0}"
 
 msgid "Checked 1 market"
-msgstr ""
+msgstr "1 件のマーケットを確認しました"
 
 msgid "Cross at handles"
 msgstr "クロスプラットフォームのハンドル"
@@ -2945,7 +2960,7 @@ msgstr "アカウントを削除すると、リンクされたソーシャルア
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
-msgstr[0] ""
+msgstr[0] "{label} の Cast # 件"
 
 msgid "Try searching for something else."
 msgstr "別のキーワードで検索してみてください。"
@@ -2971,7 +2986,7 @@ msgid "No trades found in this wallet"
 msgstr "このウォレットに取引は見つかりません"
 
 msgid "Ran command"
-msgstr ""
+msgstr "コマンドを実行しました"
 
 msgid "Month"
 msgstr "月"
@@ -2995,10 +3010,10 @@ msgid "Enter Amount Each"
 msgstr "各金額を入力"
 
 msgid "Port {port} · {path}"
-msgstr ""
+msgstr "ポート {port} · {path}"
 
 msgid "Wrap"
-msgstr ""
+msgstr "折り返す"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth があなたの取引にいいねしました"
@@ -3047,7 +3062,7 @@ msgstr "接続に失敗しました。{0}"
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
-msgstr[0] ""
+msgstr[0] "{query} の結果 # 件"
 
 msgid "View Source"
 msgstr "ソースを表示"
@@ -3060,7 +3075,7 @@ msgid "Financial crime found."
 msgstr "金融犯罪が検出されました。"
 
 msgid "High effort"
-msgstr ""
+msgstr "じっくり思考"
 
 msgid "Failed to like tip."
 msgstr "チップへのいいねに失敗しました。"
@@ -3159,7 +3174,7 @@ msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "最大 {MAX_MARKETS_COUNT_SELECTABLE} 個のオプションを選択"
 
 msgid "Output truncated"
-msgstr ""
+msgstr "出力が切り詰められました"
 
 msgid "Goals"
 msgstr "ゴール"
@@ -3174,7 +3189,7 @@ msgid "Home"
 msgstr "ホーム"
 
 msgid "Used 1 tool"
-msgstr ""
+msgstr "ツールを 1 件使用しました"
 
 msgid "Sign in with recovery phrase"
 msgstr "リカバリーフレーズでログイン"
@@ -3221,7 +3236,7 @@ msgstr "<0>この Firefly ウォレット内の資産は永久に失われ、復
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
-msgstr[0] ""
+msgstr[0] "{pattern} に # 件の一致"
 
 msgid "Oracle"
 msgstr "オラクル"
@@ -3249,7 +3264,7 @@ msgid "Select Market"
 msgstr "市場を選択"
 
 msgid "Thought briefly"
-msgstr ""
+msgstr "短く思考"
 
 msgid "Back"
 msgstr "戻る"
@@ -3284,7 +3299,7 @@ msgstr "ベスト16"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
-msgstr[0] ""
+msgstr[0] "{label} の結果 # 件"
 
 msgid "Failed to update notification settings"
 msgstr "通知設定の更新に失敗しました"
@@ -3309,7 +3324,7 @@ msgstr "投稿中..."
 
 #. placeholder {0}: summary.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
-msgstr ""
+msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
 msgid "Order update submitted."
 msgstr "注文の更新を送信しました。"
@@ -3432,7 +3447,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "{marketDisplayName}をお気に入りから削除"
 
 msgid "Etherscan Request"
-msgstr ""
+msgstr "Etherscan リクエスト"
 
 msgid "Trade"
 msgstr "取引"
@@ -3510,7 +3525,7 @@ msgid "Updating…"
 msgstr "更新中…"
 
 msgid "Denied"
-msgstr ""
+msgstr "拒否されました"
 
 msgid "Trading History"
 msgstr "取引履歴"
@@ -3525,14 +3540,14 @@ msgid "Copy link to profile"
 msgstr "プロフィールリンクをコピー"
 
 msgid "Updated todos {count} times"
-msgstr ""
+msgstr "To-do を {count} 回更新しました"
 
 msgid "Crypto Metadata"
-msgstr ""
+msgstr "暗号資産メタデータ"
 
-#. placeholder {0}: input.chain_id
+#. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
-msgstr ""
+msgstr "チェーン {0}"
 
 msgid "Oops... Something went wrong. Please try again"
 msgstr "おっと... 問題が発生しました。もう一度お試しください"
@@ -3568,7 +3583,7 @@ msgid "View detail"
 msgstr "詳細を表示"
 
 msgid "Queried {networks} social networks"
-msgstr ""
+msgstr "ソーシャルネットワークを {networks} 件照会しました"
 
 #. placeholder {0}: post.reporter.displayName
 msgid "<0>{0}</0> <1>reposted</1>"
@@ -3591,13 +3606,13 @@ msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
 
 msgid "Updated {name}"
-msgstr ""
+msgstr "{name} を更新しました"
 
 msgid "Muting..."
 msgstr "ミュート中..."
 
 msgid "Exchange Info"
-msgstr ""
+msgstr "取引所情報"
 
 msgid "Reset Password"
 msgstr "パスワードをリセット"
@@ -3616,7 +3631,7 @@ msgid "Added to bookmarks"
 msgstr "ブックマークに追加しました"
 
 msgid "Nonce"
-msgstr ""
+msgstr "ノンス"
 
 msgid "Try again"
 msgstr "もう一度お試しください"
@@ -3625,7 +3640,7 @@ msgid "Sign Decoded"
 msgstr "サイン解読"
 
 msgid "Write File"
-msgstr ""
+msgstr "ファイルを書き込み"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -3655,7 +3670,7 @@ msgid_plural "# years"
 msgstr[0] "# 年"
 
 msgid "Get Followers"
-msgstr ""
+msgstr "フォロワーを取得"
 
 msgid "Deposit"
 msgstr "入金"
@@ -3679,7 +3694,7 @@ msgid "Most Towers"
 msgstr "タワー最多"
 
 msgid "OKX Request"
-msgstr ""
+msgstr "OKX リクエスト"
 
 msgid "We've detected logins available for sync."
 msgstr "同期可能なログインが検出されました。"
@@ -3703,10 +3718,10 @@ msgid "Failed to remove bookmark."
 msgstr "ブックマークの削除に失敗しました。"
 
 msgid "Explored 1 source"
-msgstr ""
+msgstr "1 件のソースを探索しました"
 
 msgid "Wallet List"
-msgstr ""
+msgstr "ウォレット一覧"
 
 msgid "Significant movements in token prices"
 msgstr "トークン価格の大幅な変動"
@@ -3730,7 +3745,7 @@ msgid "Market"
 msgstr "マーケット"
 
 msgid "ERC-20 Allowance"
-msgstr ""
+msgstr "ERC-20 許可額"
 
 msgid "Executed"
 msgstr "実行済み"
@@ -3739,7 +3754,7 @@ msgid "EVM"
 msgstr "EVM"
 
 msgid "exit {exitCode}"
-msgstr ""
+msgstr "終了 {exitCode}"
 
 msgid "This Email is already linked"
 msgstr "このメールは既にリンクされています"
@@ -3878,7 +3893,7 @@ msgid "Reconnect if you’ve used Farcaster to sign in before.<0/>First time? Ne
 msgstr "以前 Farcaster でログインしたことがある場合は再接続してください。<0/>初めてですか？新規接続で始めてください。"
 
 msgid "Web Search"
-msgstr ""
+msgstr "ウェブ検索"
 
 msgid "Scan QR code to access your account"
 msgstr "QR コードをスキャンしてアカウントにアクセス"
@@ -3906,13 +3921,13 @@ msgid "Vote"
 msgstr "投票"
 
 msgid "EVM Transaction Rescue"
-msgstr ""
+msgstr "EVM トランザクション救援"
 
 msgid "Verify and Claim"
 msgstr "検証して受け取る"
 
 msgid "Sign this message with your Firefly {chain} wallet?"
-msgstr ""
+msgstr "Firefly の {chain} ウォレットでこのメッセージに署名しますか？"
 
 msgid "Hide resolved"
 msgstr "決議済みを非表示"
@@ -3926,13 +3941,13 @@ msgstr "{0} に終了"
 
 #. placeholder {0}: summary.chainName
 msgid "{0} (testnet — no real value)"
-msgstr ""
+msgstr "{0}（テストネット — 実価値なし）"
 
 msgid "App Store"
 msgstr "App Store"
 
 msgid "Created {name}"
-msgstr ""
+msgstr "{name} を作成しました"
 
 msgid "Collect Article"
 msgstr "記事をコレクト"
@@ -3998,7 +4013,7 @@ msgstr[0] "# 時間"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
-msgstr[0] ""
+msgstr[0] "{label} の投稿 # 件"
 
 msgid "Nickname must not contain restricted symbols"
 msgstr "ニックネームに制限された記号を含めることはできません"
@@ -4019,7 +4034,7 @@ msgid "Drafts"
 msgstr "下書き"
 
 msgid "Sign Message"
-msgstr ""
+msgstr "メッセージに署名"
 
 msgid "Go to live market"
 msgstr "ライブマーケットへ移動"
@@ -4055,7 +4070,7 @@ msgid "Sold Out"
 msgstr "売り切れ"
 
 msgid "Exploring {count} sources"
-msgstr ""
+msgstr "{count} 件のソースを探索中"
 
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-recast-or-quote"
@@ -4119,7 +4134,7 @@ msgid "Failed to reply on {0}."
 msgstr "{0} への返信に失敗しました。"
 
 msgid "Opening 1 site preview"
-msgstr ""
+msgstr "サイトプレビューを 1 件開いています"
 
 msgid "Your gateway to a personalized social experience."
 msgstr "パーソナライズされたソーシャル体験へのゲートウェイ。"
@@ -4250,7 +4265,7 @@ msgid "Solana wallets"
 msgstr "Solana ウォレット"
 
 msgid "Chain ID"
-msgstr ""
+msgstr "チェーン ID"
 
 msgid "Connect the required social profile to select."
 msgstr "選択するには必要なソーシャルプロフィールを接続してください。"
@@ -4259,7 +4274,7 @@ msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky 
 msgstr "このラッキードロップを作成して 24 時間後、未受け取りの金額を引き出せます。"
 
 msgid "Hide token"
-msgstr ""
+msgstr "トークンを非表示"
 
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
@@ -4297,14 +4312,14 @@ msgid "1M"
 msgstr "1ヶ月"
 
 msgid "Opened 1 site preview"
-msgstr ""
+msgstr "サイトプレビューを 1 件開きました"
 
 #. placeholder {0}: fromAccountInfo?.link ? ( <Link onClick={stopPropagation} className="font-bold hover:underline" href={fromAccountInfo.link} > {fromAccountInfo?.displayName || '-'} </Link> ) : ( <span className="font-bold">{fromAccountInfo?.displayName || '-'}</span> )
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} があなたの <0>チップ</0> にいいねしました"
 
 msgid "Wallet Balance"
-msgstr ""
+msgstr "ウォレット残高"
 
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
@@ -4450,7 +4465,7 @@ msgid "This token can self destruct."
 msgstr "このトークンは自己破壊できます。"
 
 msgid "Image Context"
-msgstr ""
+msgstr "画像コンテキスト"
 
 #. js-lingui:icu=%7BattentionFactors%2C+plural%2C+one+%7B%23+Attention+item%7D+other+%7B%23+Attention+items%7D%7D&pluralize_on=attentionFactors
 msgid "# Attention item"
@@ -4476,7 +4491,7 @@ msgid "Exact Score"
 msgstr "正確なスコア"
 
 msgid "No holders"
-msgstr ""
+msgstr "ホルダーはいません"
 
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
@@ -4498,7 +4513,7 @@ msgstr "トレンドクラブ"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
-msgstr[0] ""
+msgstr[0] "# 件の結果"
 
 #. placeholder {0}: percentageToNumber(info.buy_tax)
 msgid "Buy Tax: {0}%"
@@ -4508,7 +4523,7 @@ msgid "Post was deleted"
 msgstr "投稿は削除されました"
 
 msgid "Expand all"
-msgstr ""
+msgstr "すべて展開"
 
 msgid "Please confirm login in the app"
 msgstr "アプリでログインを確認してください"
@@ -4584,7 +4599,7 @@ msgid "Map Handicap"
 msgstr "マップハンディキャップ"
 
 msgid "Top 31-50"
-msgstr ""
+msgstr "31〜50 位"
 
 msgid "Create a Post"
 msgstr "投稿を作成"
@@ -4642,7 +4657,7 @@ msgid "Not Found"
 msgstr "見つかりません"
 
 msgid "Edit {files} files"
-msgstr ""
+msgstr "{files} 件のファイルを編集"
 
 msgid "Inhibitor Handicap"
 msgstr "インヒビターハンディキャップ"
@@ -4720,7 +4735,7 @@ msgstr "ドラゴンハンディキャップ"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
-msgstr[0] ""
+msgstr[0] "# 件のトランザクション"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "マルチデバイスログインをオフにすると、予約投稿が失敗します。予定どおりに投稿を送信するには、マルチデバイスログインをオンにしたままにしてください。"
@@ -4744,7 +4759,7 @@ msgid "Failed to switch."
 msgstr "切り替えに失敗しました。"
 
 msgid "↑↓ to choose · Enter to confirm"
-msgstr ""
+msgstr "↑↓ で選択 · Enter で確定"
 
 msgid "Fee"
 msgstr "手数料"
@@ -4756,7 +4771,7 @@ msgid_plural "# minutes"
 msgstr[0] "# 分"
 
 msgid "{head} among {total} wallets"
-msgstr ""
+msgstr "{head} ほか全 {total} 件のウォレット"
 
 msgid "<0/> and <1/>"
 msgstr "<0/> と <1/>"
@@ -4827,7 +4842,7 @@ msgid "Ends in Daytime"
 msgstr "昼に終了"
 
 msgid "Making 1 trade lookup"
-msgstr ""
+msgstr "取引照会を 1 件実行中"
 
 #. placeholder {0}: Math.floor(span / MONTH_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+month%7D+other+%7B%23+months%7D%7D&pluralize_on=0
@@ -4842,7 +4857,7 @@ msgid "This token is issued by its declared team. Some scams will create a well-
 msgstr "このトークンは宣言されたチームによって発行されています。詐欺では同名の有名トークンを作成してユーザーの資産を詐取することがあります。"
 
 msgid "Gas at most"
-msgstr ""
+msgstr "ガス上限"
 
 #. placeholder {0}: activeConnector.name
 msgid "Select Chain for {0}"
@@ -4855,7 +4870,7 @@ msgid "If a suspendable code is included, the token maybe neither be bought nor 
 msgstr "停止可能なコードが含まれている場合、トークンは売買できない可能性があります（ハニーポットのリスク）。"
 
 msgid "Deploy a new contract"
-msgstr ""
+msgstr "新しいコントラクトをデプロイ"
 
 msgid "All chains"
 msgstr "すべてのチェーン"
@@ -4895,9 +4910,9 @@ msgstr "このトークンにはカスタム金額が必要です"
 msgid "Market added to your favorites"
 msgstr "マーケットをブックマークに追加しました"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
-msgstr ""
+msgstr "{0} に金額 0 のトランザクションを送信"
 
 msgid "Previous 30 Days"
 msgstr "過去30日間"
@@ -5016,10 +5031,10 @@ msgid "Failed to send tip. Please try again later."
 msgstr "チップの送信に失敗しました。後でもう一度お試しください。"
 
 msgid "Loading 1 skill"
-msgstr ""
+msgstr "スキルを 1 件読み込み中"
 
 msgid "Completed"
-msgstr ""
+msgstr "完了"
 
 msgid "Failed to unlike prediction."
 msgstr "予測のいいね取り消しに失敗しました。"
@@ -5066,7 +5081,7 @@ msgid "Maximum leverage"
 msgstr "最大レバレッジ"
 
 msgid "Collapse all"
-msgstr ""
+msgstr "すべて折りたたむ"
 
 msgid "Hide tokens with small balances"
 msgstr "少額残高のトークンを非表示"
@@ -5075,7 +5090,7 @@ msgid "Welcome back to Firefly!"
 msgstr "Firefly へようこそ！"
 
 msgid "Read File"
-msgstr ""
+msgstr "ファイルを読み取り"
 
 msgid "Failed to download image."
 msgstr "画像のダウンロードに失敗しました。"
@@ -5110,7 +5125,7 @@ msgid "Both Teams Slay Baron"
 msgstr "両チームがバロンを討伐"
 
 msgid "Unwrap"
-msgstr ""
+msgstr "折り返さない"
 
 msgid "Failed to unlike the comment."
 msgstr "コメントのいいね取り消しに失敗しました。"
@@ -5128,7 +5143,7 @@ msgid "Liq. Price"
 msgstr "強制決済価格"
 
 msgid "Checking {count} markets"
-msgstr ""
+msgstr "{count} 件のマーケットを確認中"
 
 msgid "A measure of a cryptocurrency trading volume across all tracked platforms in the last 24 hours. This is tracked on a rolling 24-hour basis with no open/closing times."
 msgstr "過去 24 時間にすべての追跡プラットフォームで取引された暗号資産の取引量の指標です。24 時間のローリングベースで追跡され、始値/終値の時間はありません。"
@@ -5158,7 +5173,7 @@ msgid "Reposts"
 msgstr "リポスト"
 
 msgid "Edit 1 file"
-msgstr ""
+msgstr "1 件のファイルを編集"
 
 msgid "Tip"
 msgstr "チップ"
@@ -5170,10 +5185,10 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
 
 msgid "Todo"
-msgstr ""
+msgstr "To-do"
 
 msgid "Failed to hide token."
-msgstr ""
+msgstr "トークンを非表示にできませんでした。"
 
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "コントラクトオーナーは反クジラに制限を設けていません。"
@@ -5188,16 +5203,16 @@ msgid "Final review"
 msgstr "最終レビュー"
 
 msgid "Failed to unhide token."
-msgstr ""
+msgstr "トークンの非表示を解除できませんでした。"
 
 msgid "Exclusive Events"
 msgstr "限定イベント"
 
 msgid "unknown"
-msgstr ""
+msgstr "不明"
 
 msgid "Line wrap"
-msgstr ""
+msgstr "折り返し"
 
 msgid "Display Name should not be blank"
 msgstr "表示名を空にすることはできません"
@@ -5206,7 +5221,7 @@ msgid "Clear All"
 msgstr "すべてクリア"
 
 msgid "Get Following"
-msgstr ""
+msgstr "フォロー中を取得"
 
 msgid "Failed to download image. Please try again later."
 msgstr "画像のダウンロードに失敗しました。後でもう一度お試しください。"
@@ -5255,7 +5270,7 @@ msgid "Follow Back"
 msgstr "フォローバック"
 
 msgid "Updating todos {count} times"
-msgstr ""
+msgstr "To-do を {count} 回更新中"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "このウォレットは侵害されたとフラグが付けられています。信頼したり操作したりしないでください。取引や機密情報の共有を避けてください。安全に！"
@@ -5291,7 +5306,7 @@ msgid "Size/Value"
 msgstr "数量/金額"
 
 msgid "Glob"
-msgstr ""
+msgstr "Glob"
 
 msgid "Topics"
 msgstr "トピック"
@@ -5395,11 +5410,11 @@ msgid "Push notifications"
 msgstr "プッシュ通知"
 
 msgid "Using 1 tool"
-msgstr ""
+msgstr "ツールを 1 件使用中"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
-msgstr ""
+msgstr "このコールデータは単純な送金や承認ではないため、トランザクションから内容を読み取れません。出所を把握している場合にのみ送信してください（{0}…）。"
 
 msgid "Your post was sent"
 msgstr "あなたの投稿が送信されました"
@@ -5424,7 +5439,7 @@ msgid "by {0}"
 msgstr "{0} より"
 
 msgid "Ports {list}"
-msgstr ""
+msgstr "ポート {list}"
 
 msgid "2nd Half Corners"
 msgstr "後半コーナーキック"
@@ -5464,19 +5479,19 @@ msgid "The connection has timed out. Please try again later."
 msgstr "接続がタイムアウトしました。後でもう一度お試しください。"
 
 msgid "Updating todos"
-msgstr ""
+msgstr "To-do を更新中"
 
 msgid "Failed to disconnect"
 msgstr "切断に失敗しました"
 
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
-msgstr ""
+msgstr "これは既存のコントラクトを呼び出すのではなく、新しいコントラクトをデプロイします。コントラクトの機能はここに示されていません。"
 
 msgid "Search Markets"
-msgstr ""
+msgstr "マーケットを検索"
 
 msgid "Load Skill"
-msgstr ""
+msgstr "スキルを読み込み"
 
 msgid "Odd/Even Total Rounds"
 msgstr "合計ラウンド 奇数/偶数"
@@ -5485,7 +5500,7 @@ msgid "Sign in to view messages"
 msgstr "ログインしてメッセージを表示"
 
 msgid "Failed to unhide token. {message}"
-msgstr ""
+msgstr "トークンの非表示を解除できませんでした。{message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください"
@@ -5551,7 +5566,7 @@ msgid "Video duration limit reached"
 msgstr "動画の長さ上限に達しました"
 
 msgid "Account Connection"
-msgstr ""
+msgstr "アカウント接続"
 
 msgid "Your messages follow the currently active Lens account."
 msgstr "メッセージは現在有効な Lens アカウントに従います。"
@@ -5696,7 +5711,7 @@ msgid "All Chains"
 msgstr "すべてのチェーン"
 
 msgid "Made 1 trade lookup"
-msgstr ""
+msgstr "取引照会を 1 件実行しました"
 
 msgid "Advances"
 msgstr "勝ち上がり"
@@ -5821,7 +5836,7 @@ msgid "Cannot send tip to yourself"
 msgstr "自分自身にチップを送ることはできません"
 
 msgid "Made 1 on-chain lookup"
-msgstr ""
+msgstr "オンチェーン照会を 1 件実行しました"
 
 msgid "Adult content"
 msgstr "アダルトコンテンツ"
@@ -5859,9 +5874,9 @@ msgstr "{0}時: {1}分: {2}秒"
 msgid "Take Profit / Stop Loss"
 msgstr "利確 / 損切り"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
-msgstr ""
+msgstr "{0} のコントラクトを呼び出し"
 
 msgid "Prediction unliked."
 msgstr "いいねを取り消しました。"
@@ -5902,7 +5917,7 @@ msgid "No opinion event found."
 msgstr "Opinion イベントが見つかりません。"
 
 msgid "Fear and Greed"
-msgstr ""
+msgstr "恐怖と貪欲指数"
 
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Firefly の通知がオフです。 "
@@ -5914,7 +5929,7 @@ msgid "Unsupported Chain"
 msgstr "サポートされていないチェーン"
 
 msgid "Token unhidden."
-msgstr ""
+msgstr "トークンの非表示を解除しました。"
 
 msgid "Password updated successfully."
 msgstr "パスワードが正常に更新されました。"
@@ -6054,7 +6069,7 @@ msgstr "プライマリアカウントに設定"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
-msgstr ""
+msgstr "これは無制限の承認です。取り消されるまで、{0} はこのトークンをいつでもウォレットから移動でき、追加の確認はありません。"
 
 msgid "Firefly Mobile"
 msgstr "Firefly モバイル"
@@ -6144,7 +6159,7 @@ msgid "Contract Address"
 msgstr "コントラクトアドレス"
 
 msgid "Get Feed"
-msgstr ""
+msgstr "フィードを取得"
 
 msgid "Bridged"
 msgstr "ブリッジ済み"
@@ -6226,6 +6241,9 @@ msgstr "1時間"
 msgid "Verify Address"
 msgstr "アドレスを認証"
 
+msgid "tokens"
+msgstr "トークン"
+
 msgid "Failed to disconnect."
 msgstr "切断に失敗しました。"
 
@@ -6306,7 +6324,7 @@ msgid "Graph"
 msgstr "グラフ"
 
 msgid "Failed to load holders"
-msgstr ""
+msgstr "ホルダーを読み込めませんでした"
 
 msgid "Sign in with Farcaster"
 msgstr "Farcaster でサインイン"
@@ -6328,7 +6346,7 @@ msgstr "フォロワー"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
-msgstr ""
+msgstr "これにより {0} は追加の確認なしにこのトークンをウォレットから移動できます。使用または取り消しまで有効です。"
 
 msgid "Search channel"
 msgstr "チャンネルを検索"
@@ -6364,7 +6382,7 @@ msgid "Message"
 msgstr "メッセージ"
 
 msgid "Running command"
-msgstr ""
+msgstr "コマンドを実行中"
 
 msgid "Any Player Ultra Kill"
 msgstr "いずれかの選手がウルトラキル"
@@ -6395,7 +6413,7 @@ msgid "Message @{0}"
 msgstr "@{0} にメッセージ"
 
 msgid "Top 11-30"
-msgstr ""
+msgstr "11〜30 位"
 
 msgid "Chain"
 msgstr "チェーン"
@@ -6410,7 +6428,7 @@ msgid "Sell/Short"
 msgstr "売り/ショート"
 
 msgid "Working…"
-msgstr ""
+msgstr "作業中…"
 
 msgid "This token can not self destruct."
 msgstr "このトークンは自己破壊できません。"
@@ -6419,7 +6437,7 @@ msgid "Cybercrime."
 msgstr "サイバー犯罪。"
 
 msgid "Editing {files} files"
-msgstr ""
+msgstr "{files} 件のファイルを編集中"
 
 msgid "Display"
 msgstr "表示"
@@ -6428,7 +6446,7 @@ msgid "Sell"
 msgstr "売却"
 
 msgid "Top 21-40"
-msgstr ""
+msgstr "21〜40 位"
 
 msgid "Terms of Service"
 msgstr "利用規約"
@@ -6458,7 +6476,7 @@ msgid "[Quote]"
 msgstr "[引用]"
 
 msgid "Making {count} trade lookups"
-msgstr ""
+msgstr "取引照会を {count} 件実行中"
 
 msgid "Account data is unavailable."
 msgstr "アカウントデータを利用できません。"
@@ -6484,12 +6502,6 @@ msgstr "\"{keyword}\" の検索結果がありません"
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "この機能が存在する場合、プロジェクトオーナーは所有権を放棄した後でも所有権を取り戻す可能性があります"
 
-#. placeholder {0}: amount.toString()
-#. placeholder {1}: shortAddress(input.to ?? '')
-#. placeholder {2}: shortAddress(recipient)
-msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr ""
-
 msgid "Refund successfully."
 msgstr "返金に成功しました。"
 
@@ -6500,7 +6512,7 @@ msgid "No trading cooldown function."
 msgstr "取引クールダウン機能はありません。"
 
 msgid "Token hidden."
-msgstr ""
+msgstr "トークンを非表示にしました。"
 
 msgid "No dispute"
 msgstr "異議なし"
@@ -6511,13 +6523,13 @@ msgstr "メディア"
 msgid "Are you sure you want to continue?"
 msgstr "続行してもよろしいですか？"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
 msgid "Call the contract at {0} with {1} {symbol}"
-msgstr ""
+msgstr "{1} {symbol} で {0} のコントラクトを呼び出し"
 
 msgid "Checked {count} markets"
-msgstr ""
+msgstr "{count} 件のマーケットを確認しました"
 
 msgid "Yesterday"
 msgstr "昨日"
@@ -6532,7 +6544,7 @@ msgid "Search <0>posts</0>, <1>users</1>, <2>predictions</2> and <3>tokens</3> b
 msgstr "キーワードまたはリンクで <0>投稿</0>、<1>ユーザー</1>、<2>予測</2>、<3>トークン</3> を検索"
 
 msgid "Opening {count} site previews"
-msgstr ""
+msgstr "サイトプレビューを {count} 件開いています"
 
 msgid "Choose a token to send"
 msgstr "送信するトークンを選択"
@@ -6581,7 +6593,7 @@ msgid "Post decrypted successfully!"
 msgstr "投稿の復号に成功しました！"
 
 msgid "Loaded {count} skills"
-msgstr ""
+msgstr "スキルを {count} 件読み込みました"
 
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "この Lucky drop を削除しますか？24時間後に履歴から返金をリクエストできます。"
@@ -6610,10 +6622,10 @@ msgid "No darkweb transactions involved."
 msgstr "ダークウェブ取引は関与していません。"
 
 msgid "Opened {count} site previews"
-msgstr ""
+msgstr "サイトプレビューを {count} 件開きました"
 
 msgid "Loaded 1 skill"
-msgstr ""
+msgstr "スキルを 1 件読み込みました"
 
 msgid "Show More"
 msgstr "もっと見る"
@@ -6679,7 +6691,7 @@ msgid "Loading"
 msgstr "読み込み中"
 
 msgid "Uniswap V3 Liquidity"
-msgstr ""
+msgstr "Uniswap V3 流動性"
 
 msgid "Transaction completed!"
 msgstr "取引が完了しました！"
@@ -6725,10 +6737,10 @@ msgstr "閉じる"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
-msgstr[0] ""
+msgstr[0] "# 件の投稿"
 
 msgid "Running {count} commands"
-msgstr ""
+msgstr "{count} 件のコマンドを実行中"
 
 msgid "Login"
 msgstr "ログイン"
@@ -6812,6 +6824,11 @@ msgstr "残り"
 msgid "Cancel recast successfully"
 msgstr "リキャストを正常にキャンセルしました"
 
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend {formatted} {1}"
+msgstr "{0} に {formatted} {1} の使用を許可"
+
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0
 msgid "like"
@@ -6842,7 +6859,7 @@ msgid "Multi-device login"
 msgstr "マルチデバイスログイン"
 
 msgid "Made {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
 
 msgid "This token link is not supported."
 msgstr "このトークンリンクはサポートされていません。"
@@ -6875,7 +6892,7 @@ msgstr "このユーザーを報告してもよろしいですか？"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"
 msgid_plural "# wallets"
-msgstr[0] ""
+msgstr[0] "# 件のウォレット"
 
 msgid "Success"
 msgstr "成功"

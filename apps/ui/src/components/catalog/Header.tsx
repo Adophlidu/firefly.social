@@ -1,8 +1,9 @@
+import type { CatalogNavCategory } from '#/catalog/types.js';
 import { MobileNav } from '#/components/catalog/MobileNav.js';
 import { ThemeToggle } from '#/components/ThemeToggle.js';
 import { Link } from '#/esm/Link.js';
 
-export function Header() {
+export function Header({ catalogNav }: { catalogNav: readonly CatalogNavCategory[] }) {
     return (
         <header className="border-b border-line">
             <div className="flex items-center justify-between px-6 py-5">
@@ -12,7 +13,7 @@ export function Header() {
                 </Link>
                 <div className="flex items-center gap-3">
                     <ThemeToggle />
-                    <MobileNav />
+                    <MobileNav catalogNav={catalogNav} />
                 </div>
             </div>
         </header>

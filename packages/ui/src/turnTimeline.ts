@@ -186,8 +186,11 @@ export function buildTurnTimeline(
             bufferKind = null;
         }
         if (groups.length === 0) return;
-        if (wrap && shouldWrapAsWorked(groups) && groups.every((group) => group.settled)) {
+        const closed = wrap && groups.every((group) => group.settled);
+        if (closed && shouldWrapAsWorked(groups)) {
             nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId));
+        } else if (closed) {
+            for (const group of groups) nodes.push(toGroupOrPart(group));
         } else {
             nodes.push(...toLiveActivityNodes(groups, times, nowMs, turnId));
         }
@@ -198,11 +201,7 @@ export function buildTurnTimeline(
         const classified = classifyActivity(part);
         if (classified === null) continue;
         if (classified === 'standalone') {
-            // HITL / text / auth split the stream. Fold already-settled
-            // tools into Worked so a later reply does not dump them out of
-            // the live window as individual rows.
-            const wrap = part.type === 'text' || part.type === 'dynamic-tool' || isTurnSettled(message);
-            flushGroups(wrap);
+            flushGroups(closesToolWindow(part) || isTurnSettled(message));
             nodes.push({ type: 'standalone', index, part });
             continue;
         }
@@ -216,6 +215,19 @@ export function buildTurnTimeline(
 
     flushGroups(isTurnSettled(message));
     return nodes;
+}
+
+/**
+ * A tool-call window closes when every call inside has settled and no
+ * further call will join. That happens when HITL splits the stream, the
+ * turn is done, or the agent starts non-tool content (the summary reply,
+ * or an authorization card).
+ */
+function closesToolWindow(part: ChatMessagePart): boolean {
+    if (part.type === 'text') return hasVisibleText(part.text);
+    if (part.type === 'authorization') return true;
+    if (part.type === 'dynamic-tool') return isInteractiveTool(part);
+    return false;
 }
 
 function isInteractiveTool(part: ChatToolPart): boolean {
@@ -265,9 +277,9 @@ function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
 }
 
 /**
- * Finished tools leave the live window as they settle (Worked when the
- * tail qualifies, otherwise their activity rows). In-flight calls stay in
- * one one-line window. Think rows stay in stream order and split the run.
+ * An open tool-call window: every call in this run stays together until
+ * HITL or the summary reply closes it. Think rows stay in stream order
+ * and split the run.
  */
 function toLiveActivityNodes(
     groups: readonly ActivityGroup[],
@@ -298,9 +310,10 @@ function toLiveActivityNodes(
 }
 
 /**
- * Keep completed calls and in-flight calls on separate nodes so Approve /
- * Deny (or the last running tool settling) cannot explode the window into
- * every prior ToolCallCard.
+ * Keep the open window as one node. Two or more calls collapse to a
+ * one-line featured window so later tools can still join; a single call
+ * stays its activity row. Worked is not emitted here — the window is
+ * still open.
  */
 function partitionLiveRun(
     run: readonly ActivityGroup[],
@@ -308,34 +321,35 @@ function partitionLiveRun(
     nowMs: number | undefined,
     turnId: string | undefined,
 ): TimelineNode[] {
-    const settledParts: TimelinePart[] = [];
-    const runningParts: TimelinePart[] = [];
+    const parts: TimelinePart[] = [];
     for (const group of run) {
-        for (const item of group.parts) {
-            if (isPartRunning(item.part)) runningParts.push(item);
-            else settledParts.push(item);
-        }
+        for (const item of group.parts) parts.push(item);
     }
 
-    const nodes: TimelineNode[] = [];
-    const settledGroups = regroupParts(settledParts, times, nowMs, turnId);
-    if (shouldWrapAsWorked(settledGroups)) {
-        nodes.push(toWorkedNode(settledGroups, times, nowMs, turnId));
-    } else {
-        for (const group of settledGroups) nodes.push({ type: 'group', group });
-    }
-
-    const featured = runningParts.length >= 2 ? featuredToolPart(runningParts) : undefined;
+    const featured = parts.length >= 2 ? featuredToolPart(parts) : undefined;
     if (featured) {
-        nodes.push({ type: 'tool-window', parts: runningParts, featured });
-        return nodes;
+        return [{ type: 'tool-window', parts, featured }];
     }
 
-    for (const group of regroupParts(runningParts, times, nowMs, turnId)) {
-        nodes.push({ type: 'group', group });
-    }
+    return regroupParts(parts, times, nowMs, turnId).map(toGroupOrPart);
+}
 
-    return nodes;
+/**
+ * A one-tool group is the ToolCallCard itself. Wrapping it as Edit /
+ * Explore / … adds a collapse row with no extra information. Think
+ * stays a group even when it has a single reasoning part — that row is
+ * the only header the body has.
+ */
+export function isSingleToolGroup(group: ActivityGroup): boolean {
+    return group.parts.length === 1 && countToolCalls(group.parts) === 1;
+}
+
+function toGroupOrPart(group: ActivityGroup): Extract<TimelineNode, { type: 'group' | 'standalone' }> {
+    if (isSingleToolGroup(group)) {
+        const only = group.parts[0]!;
+        return { type: 'standalone', index: only.index, part: only.part };
+    }
+    return { type: 'group', group };
 }
 
 function regroupParts(

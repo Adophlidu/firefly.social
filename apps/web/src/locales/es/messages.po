@@ -29,7 +29,7 @@ msgid "DRAW"
 msgstr "DIBUJAR"
 
 msgid "Checking 1 market"
-msgstr ""
+msgstr "Consultando 1 mercado"
 
 #. placeholder {0}: index + 1
 msgid "Source {0}"
@@ -48,7 +48,7 @@ msgstr[0] "Reenvío o Cita"
 msgstr[1] "Reenvíos o Citas"
 
 msgid "Updated todos"
-msgstr ""
+msgstr "Tareas actualizadas"
 
 msgid "Content is not suitable for all audiences"
 msgstr "Contenido no apto para todo el público"
@@ -91,7 +91,7 @@ msgid "Other"
 msgstr "Otro"
 
 msgid "To"
-msgstr ""
+msgstr "Para"
 
 msgid "Template"
 msgstr "Plantilla"
@@ -106,10 +106,10 @@ msgid "<0>Fully Diluted Valuation (FDV) = Current Price x Total Supply</0><1>Ful
 msgstr "<0>Valoración totalmente diluida (FDV) = Precio actual x Oferta total</0><1>La valoración totalmente diluida (FDV) es la capitalización de mercado teórica de una moneda si la totalidad de su suministro estuviera en circulación, basada en su precio de mercado actual. El valor de la FDV es teórico, ya que aumentar la oferta en circulación de una moneda puede afectar su precio de mercado. Además, dependiendo de la tokenómica, el calendario de emisión o el periodo de bloqueo del suministro de una moneda, puede pasar un tiempo significativo antes de que la totalidad de su suministro se libere en circulación.</1>"
 
 msgid "In progress"
-msgstr ""
+msgstr "En curso"
 
 msgid "Explored {count} sources"
-msgstr ""
+msgstr "Exploró {count} fuentes"
 
 msgid "Verified by Firefly"
 msgstr "Verificado por Firefly"
@@ -191,7 +191,7 @@ msgid "Be the first one to comment!"
 msgstr "¡Sé el primero en comentar!"
 
 msgid "Top 10"
-msgstr ""
+msgstr "Top 10"
 
 msgid "Select which chain to connect to your multi chain wallet"
 msgstr "Selecciona a qué cadena conectar tu billetera multicadena"
@@ -204,7 +204,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
 msgid "Making 1 Etherscan request"
-msgstr ""
+msgstr "Haciendo 1 solicitud a Etherscan"
 
 msgid "Thu"
 msgstr "Jue"
@@ -242,7 +242,7 @@ msgid "No frame found."
 msgstr "No se encontró ningún marco."
 
 msgid "Made {count} wallet lookups"
-msgstr ""
+msgstr "Consultó {count} wallets"
 
 #. placeholder {0}: percentageToNumber(info.sell_tax)
 msgid "Sell Tax: {0}%"
@@ -273,7 +273,7 @@ msgid "Connecting wallets"
 msgstr "Conectando billeteras"
 
 msgid "Thinking…"
-msgstr ""
+msgstr "Pensando…"
 
 msgid "Repost or quote"
 msgstr "Recompartir o citar"
@@ -381,11 +381,15 @@ msgstr "La tarea aún está en curso, puedes consultar <0>esta página</0> más 
 msgid "Functions that can suspend trading"
 msgstr "Funciones que pueden suspender la negociación"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+msgstr "Autorizar a {0} a gastar una cantidad ILIMITADA del token en {tokenAt}"
+
 msgid "{count}s"
 msgstr "{count}s"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
-msgstr ""
+msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
 
 #. placeholder {0}: token.market_cap_rank
 msgid "Rank #{0}"
@@ -458,7 +462,7 @@ msgid "FDV"
 msgstr "FDV"
 
 msgid "Crypto Quotes"
-msgstr ""
+msgstr "Cotizaciones cripto"
 
 #. js-lingui:icu=%7Bhours%2C+plural%2C+one+%7B%23+hour+left%7D+other+%7B%23+hours+left%7D%7D&pluralize_on=hours
 msgid "# hour left"
@@ -521,7 +525,7 @@ msgid "Your {0} login token has expired. Please sign in again."
 msgstr "Su token de inicio de sesión de {0} ha caducado. Por favor, vuelva a iniciar sesión."
 
 msgid "Made {count} on-chain lookups"
-msgstr ""
+msgstr "Consultó {count} datos on-chain"
 
 msgid "Free"
 msgstr "Gratis"
@@ -568,7 +572,7 @@ msgid "Airdrop Scam"
 msgstr "Estafa de Airdrop"
 
 msgid "Querying 1 social network"
-msgstr ""
+msgstr "Consultando 1 red social"
 
 msgid "Sorry, the username or password you entered is incorrect"
 msgstr "Lo sentimos, el nombre de usuario o la contraseña que ingresaste es incorrecto"
@@ -584,7 +588,7 @@ msgid "Posted via {0} <0>{platformName}</0>"
 msgstr "Publicado vía {0} <0>{platformName}</0>"
 
 msgid "{head} among {total} identities"
-msgstr ""
+msgstr "{head} entre {total} identidades"
 
 msgid "Finals"
 msgstr "Finales"
@@ -634,16 +638,16 @@ msgid "Post engagements"
 msgstr "Interacciones de publicaciones"
 
 msgid "Ran {count} commands"
-msgstr ""
+msgstr "Ejecutó {count} comandos"
 
 msgid "Search Casts"
-msgstr ""
+msgstr "Buscar Casts"
 
 msgid "Stream unavailable."
 msgstr "Transmisión no disponible."
 
 msgid "native token"
-msgstr ""
+msgstr "token nativo"
 
 msgid "No financial crime found."
 msgstr "No se detectó delito financiero."
@@ -696,8 +700,8 @@ msgstr "Año"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# Cast"
+msgstr[1] "# Casts"
 
 msgid "The token can be bought."
 msgstr "El token se puede comprar."
@@ -707,7 +711,7 @@ msgstr "No se pudo dar Me gusta al intercambio."
 
 #. placeholder {0}: formatHolderCount(holders.holders_count)
 msgid "Holders ({0})"
-msgstr ""
+msgstr "Titulares ({0})"
 
 msgid "Minimize"
 msgstr "Minimizar"
@@ -734,7 +738,7 @@ msgid "You claimed {amount} {symbol} to your <0>Firefly Wallet</0>."
 msgstr "Has reclamado {amount} {symbol} a tu <0>Firefly Wallet</0>."
 
 msgid "Get Tweet"
-msgstr ""
+msgstr "Obtener tweet"
 
 msgid "Nickname"
 msgstr "Apodo"
@@ -851,17 +855,12 @@ msgid "Market Cap"
 msgstr "Capitalización de mercado"
 
 msgid "Search Users"
-msgstr ""
+msgstr "Buscar usuarios"
 
 #. placeholder {0}: nFormatter(+market.volume, 2)
 #. placeholder {0}: nFormatter(eventVolume, 2, true)
 msgid "${0} Vol."
 msgstr "Vol. ${0}"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-msgstr ""
 
 msgid "No closed positions found in this wallet"
 msgstr "No se encontraron posiciones cerradas en esta cartera"
@@ -933,10 +932,10 @@ msgid "Retry"
 msgstr "Reintentar"
 
 msgid "Following on"
-msgstr ""
+msgstr "Siguiendo en"
 
 msgid "Get Post"
-msgstr ""
+msgstr "Obtener publicación"
 
 msgid "Report post"
 msgstr "Denunciar publicación"
@@ -954,8 +953,8 @@ msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para so
 #. js-lingui:icu=%7BtraderCount%2C+plural%2C+one+%7BTraded+by+%23+person+you+follow%7D+other+%7BTraded+by+%23+people+you+follow%7D%7D&pluralize_on=traderCount
 msgid "Traded by # person you follow"
 msgid_plural "Traded by # people you follow"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Operado por # persona que sigues"
+msgstr[1] "Operado por # personas que sigues"
 
 msgid "Show less"
 msgstr "Mostrar menos"
@@ -964,6 +963,11 @@ msgstr "Mostrar menos"
 #. placeholder {1}: account.profile.handle
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "Está iniciando sesión en una cuenta diferente de Firefly con la cuenta {0} <0>@{1}</0>. Continuar <1>cerrará la sesión</1> de su cuenta actual de Firefly."
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} of the token at {0} to {1}"
+msgstr "Transferir {formatted} del token en {0} a {1}"
 
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Escanea y Obtén la App Móvil de Firefly"
@@ -990,9 +994,9 @@ msgstr[0] "# mensaje sin leer"
 msgstr[1] "# mensajes sin leer"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
-#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
-msgstr ""
+msgstr "Enviar {0} {symbol} a {1}"
 
 msgid "Search {id}"
 msgstr "Buscar {id}"
@@ -1007,7 +1011,7 @@ msgid "Copied"
 msgstr "Copiado"
 
 msgid "Sign this structured data with your Firefly wallet?"
-msgstr ""
+msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
 msgid "Liquidity"
 msgstr "Liquidez"
@@ -1035,10 +1039,10 @@ msgstr "Token Verdadero"
 
 #. placeholder {0}: summary.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
-msgstr ""
+msgstr "¿Enviar esta transacción desde tu cartera Firefly en {0}?"
 
 msgid "Failed"
-msgstr ""
+msgstr "Fallido"
 
 msgid "These posts are protected"
 msgstr "Estas publicaciones están protegidas"
@@ -1058,10 +1062,10 @@ msgstr "×{0} acciones"
 
 #. placeholder {0}: formatTopHoldingPercentage(percentage)
 msgid "Top {bucket} holding %: {0}"
-msgstr ""
+msgstr "% de tenencia del top {bucket}: {0}"
 
 msgid "Search Identity"
-msgstr ""
+msgstr "Buscar identidad"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to report @{0}"
@@ -1077,7 +1081,7 @@ msgid "Failed to login profile by orb"
 msgstr "No se pudo iniciar sesión en el perfil con orb"
 
 msgid "This token cannot be hidden."
-msgstr ""
+msgstr "Este token no se puede ocultar."
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -1118,7 +1122,7 @@ msgid "{0} muted channels"
 msgstr "{0} canales silenciados"
 
 msgid "Search Tweets"
-msgstr ""
+msgstr "Buscar tweets"
 
 msgid "[Video]"
 msgstr "[Vídeo]"
@@ -1205,7 +1209,7 @@ msgid "Type something here..."
 msgstr "Escribe algo aquí..."
 
 msgid "Made 1 Etherscan request"
-msgstr ""
+msgstr "Hizo 1 solicitud a Etherscan"
 
 msgid "Save Post?"
 msgstr "¿Guardar publicación?"
@@ -1247,7 +1251,7 @@ msgid "Failed to delete"
 msgstr "No se pudo eliminar"
 
 msgid "Making {count} on-chain lookups"
-msgstr ""
+msgstr "Consultando {count} datos on-chain"
 
 msgid "Follow to Collect"
 msgstr "Seguir para Coleccionar"
@@ -1256,7 +1260,7 @@ msgid "Scan this QR code and confirm on your Farcaster mobile app to register au
 msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster para registrar la wallet de autenticación."
 
 msgid "Made 1 wallet lookup"
-msgstr ""
+msgstr "Consultó 1 wallet"
 
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
@@ -1281,7 +1285,7 @@ msgid "This event has ended. Stay tuned for what's next!"
 msgstr "Este evento ha terminado. ¡Mantente atento a lo que sigue!"
 
 msgid "Top 11-20"
-msgstr ""
+msgstr "Top 11-20"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to follow @{0} on {sourceName}."
@@ -1297,7 +1301,7 @@ msgid "No predictions found"
 msgstr "No se encontraron predicciones"
 
 msgid "Made {count} trade lookups"
-msgstr ""
+msgstr "Consultó {count} datos de trading"
 
 msgid "Unrecoverable player error."
 msgstr "Error irrecuperable del reproductor."
@@ -1333,7 +1337,7 @@ msgid "Failed to reset password."
 msgstr "No se pudo restablecer la contraseña."
 
 msgid "Unhide token"
-msgstr ""
+msgstr "Mostrar token"
 
 #. placeholder {0}: space.name
 #. placeholder {1}: ensHandle.data || formatAddressEthereum(snapshot.author, 4)
@@ -1424,13 +1428,18 @@ msgid "Remove Address"
 msgstr "Eliminar Dirección"
 
 msgid "Grep"
-msgstr ""
+msgstr "Grep"
 
 msgid "Funding Rate"
 msgstr "Tasa de financiación"
 
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 perfiles Web3 impulsados por <0>Rootdata</0>"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend UNLIMITED {1}"
+msgstr "Autorizar a {0} a gastar {1} ILIMITADO"
 
 msgid "Failed to bookmark post."
 msgstr "No se pudo marcar la publicación como favorita."
@@ -1449,7 +1458,7 @@ msgid "action-unlike"
 msgstr "Quitar Me gusta"
 
 msgid "Get Profile"
-msgstr ""
+msgstr "Obtener perfil"
 
 msgid "Conversation with {panelTitle}"
 msgstr "Conversación con {panelTitle}"
@@ -1523,12 +1532,6 @@ msgstr "O selecciona una cuenta de tu<0>billetera actual</0>"
 msgid "Sign in Confirmation"
 msgstr "Confirmación de Inicio de Sesión"
 
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: amount.toString()
-#. placeholder {2}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr ""
-
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
 msgid "# day"
@@ -1555,7 +1558,7 @@ msgid "Muted {walletHandle}."
 msgstr "Silenciado {walletHandle}."
 
 msgid "Used {count} tools"
-msgstr ""
+msgstr "Usó {count} herramientas"
 
 msgid "Confirm Lucky Drop"
 msgstr "Confirmar Lucky Drop"
@@ -1641,7 +1644,7 @@ msgid "Archive"
 msgstr "Archivar"
 
 msgid "Get Cast"
-msgstr ""
+msgstr "Obtener Cast"
 
 msgid "Mark"
 msgstr "Marca"
@@ -1659,7 +1662,7 @@ msgid "Visit mask.io"
 msgstr "Visitar mask.io"
 
 msgid "Queried 1 social network"
-msgstr ""
+msgstr "Consultó 1 red social"
 
 #. placeholder {0}: isCrossChain ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
 #. placeholder {0}: isCrossChainSwap(activity) ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
@@ -1733,7 +1736,7 @@ msgid "No opinion profile found."
 msgstr "No se encontró perfil de opinión."
 
 msgid "Wallet Transactions"
-msgstr ""
+msgstr "Transacciones de wallet"
 
 msgid "Unsupported message"
 msgstr "Mensaje no compatible"
@@ -1742,7 +1745,7 @@ msgid "Transaction Hash"
 msgstr "Hash de Transacción"
 
 msgid "Suggested answers"
-msgstr ""
+msgstr "Respuestas sugeridas"
 
 msgid "My Wallets"
 msgstr "Mis billeteras"
@@ -1751,7 +1754,7 @@ msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favor, inténtelo de nuevo."
 
 msgid "{completed} of {total} done"
-msgstr ""
+msgstr "{completed} de {total} hechas"
 
 msgid "Follow Pending"
 msgstr "Solicitud de seguimiento pendiente"
@@ -1814,22 +1817,22 @@ msgid "Failed to add bookmark."
 msgstr "No se pudo añadir el marcador."
 
 msgid "Preview Site"
-msgstr ""
+msgstr "Vista previa del sitio"
 
 msgid "Disputed"
 msgstr "En disputa"
 
 msgid "Empty list"
-msgstr ""
+msgstr "Lista vacía"
 
 msgid "Action"
-msgstr ""
+msgstr "Acción"
 
 msgid "No Airdrop Scam"
 msgstr "No Estafa de Airdrop"
 
 msgid "Editing 1 file"
-msgstr ""
+msgstr "Editando 1 archivo"
 
 #. placeholder {0}: profile.ownedBy?.address ? `(${formatAddressEthereum(profile.ownedBy?.address, 4)})` : ''
 msgid "Connect the wallet{0} that owns this account and sign to enable auto login."
@@ -1860,7 +1863,7 @@ msgid "Failed to upload. More than {maxImageCount} images."
 msgstr "Error al cargar. Más de {maxImageCount} imágenes."
 
 msgid "Making {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
 
 msgid "No open positions"
 msgstr "Sin posiciones abiertas"
@@ -1929,7 +1932,7 @@ msgid "Bracket"
 msgstr "Cuadro"
 
 msgid "Making 1 wallet lookup"
-msgstr ""
+msgstr "Consultando 1 wallet"
 
 msgid "Event detail"
 msgstr "Detalle del evento"
@@ -1971,7 +1974,7 @@ msgid "Mute all"
 msgstr "Silenciar a todos"
 
 msgid "Querying {networks} social networks"
-msgstr ""
+msgstr "Consultando {networks} redes sociales"
 
 msgid "Swap unliked."
 msgstr "Ya no me gusta el intercambio."
@@ -1980,7 +1983,7 @@ msgid "Bio should not exceed {extra} characters"
 msgstr "La biografía no debe exceder {extra} caracteres"
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
-msgstr ""
+msgstr "\"{primaryType}\" es una autorización de gasto, no un mensaje simple. Firmarla permite al titular mover tus tokens sin más confirmación. Asegúrate de saber qué token, quién gasta y cuánto."
 
 msgid "Failed to generate signature packet with source = {source}."
 msgstr "No se pudo generar el paquete de firma con origen = {source}."
@@ -2091,10 +2094,14 @@ msgid "<0/> {0, select, Lens {reposted your} Farcaster {recasted your} Bsky {rep
 msgstr "<0/> {0, select, Lens {republicó tu} Farcaster {republicó tu} Bsky {republicó tu} other {republicó tu}} <1>{1, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
 msgid "Making {count} wallet lookups"
-msgstr ""
+msgstr "Consultando {count} wallets"
 
 msgid "Port {port}"
-msgstr ""
+msgstr "Puerto {port}"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
+msgstr "Autorizar a {0} a gastar {formatted} del token en {tokenAt}"
 
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "El inicio de sesión con QR móvil se ha interrumpido. Por favor inténtelo de nuevo."
@@ -2103,7 +2110,7 @@ msgid "Wallet added successfully"
 msgstr "Cartera añadida correctamente"
 
 msgid "Send Transaction"
-msgstr ""
+msgstr "Enviar transacción"
 
 msgid "Total Treasury Holding"
 msgstr "Tenencia Total de la Tesorería"
@@ -2179,7 +2186,7 @@ msgid "Post on"
 msgstr "Publicar en"
 
 msgid "Bash"
-msgstr ""
+msgstr "Bash"
 
 msgid "Sorry, today's free collect quota has been reached."
 msgstr "Lo sentimos, la cuota gratuita de collect de hoy se ha agotado."
@@ -2215,7 +2222,7 @@ msgid "Recasts"
 msgstr "Republicaciones"
 
 msgid "Live site"
-msgstr ""
+msgstr "Sitio en vivo"
 
 #. placeholder {0}: dayjs(task.schedule_at).format('ddd, MMM DD, YYYY')
 #. placeholder {1}: dayjs(task.schedule_at).format('hh:mm A')
@@ -2289,7 +2296,7 @@ msgid "🤑 Just claimed a #FireflyLuckyDrop 🧧💰✨ on {postUrl} from @{0} 
 msgstr "🤑 ¡Acabo de reclamar un #FireflyLuckyDrop 🧧💰✨ en {postUrl} de @{0}!"
 
 msgid "Ports {list} · {path}"
-msgstr ""
+msgstr "Puertos {list} · {path}"
 
 msgid "Open livestream"
 msgstr "Abrir transmisión en vivo"
@@ -2336,7 +2343,7 @@ msgid "This does not appear to be a honeypot."
 msgstr "Esto no parece ser un honeypot."
 
 msgid "Loading {count} skills"
-msgstr ""
+msgstr "Cargando {count} habilidades"
 
 msgid "No fake KYC involved."
 msgstr "No hay KYC falso involucrado."
@@ -2359,8 +2366,8 @@ msgstr "Cartera Firefly heredada"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# identidad"
+msgstr[1] "# identidades"
 
 msgid "Follow System"
 msgstr "Usar la configuración del sistema"
@@ -2424,6 +2431,9 @@ msgstr "No se encontraron personas"
 msgid "New connection via Farcaster"
 msgstr "Nueva conexión vía Farcaster"
 
+msgid "From"
+msgstr "De"
+
 msgid "Rejected"
 msgstr "Rechazado"
 
@@ -2443,7 +2453,7 @@ msgid "More Details"
 msgstr "Más Detalles"
 
 msgid "Sign Transaction"
-msgstr ""
+msgstr "Firmar transacción"
 
 #. placeholder {0}: toFixedTrimmed(+trade.size, 2)
 #. placeholder {1}: trade.outcome
@@ -2466,13 +2476,13 @@ msgid "Invalid 2FA code. Please try again."
 msgstr "Código 2FA inválido. Inténtalo de nuevo."
 
 msgid "Domain"
-msgstr ""
+msgstr "Dominio"
 
 msgid "Using {count} tools"
-msgstr ""
+msgstr "Usando {count} herramientas"
 
 msgid "Making 1 on-chain lookup"
-msgstr ""
+msgstr "Consultando 1 dato on-chain"
 
 msgid "View More"
 msgstr "Ver Más"
@@ -2576,10 +2586,10 @@ msgid "Active"
 msgstr "Activo"
 
 msgid "Needs your approval"
-msgstr ""
+msgstr "Requiere tu aprobación"
 
 msgid "Thought"
-msgstr ""
+msgstr "Pensamiento"
 
 msgid "Translated from {contentLanguage}"
 msgstr "Traducido de {contentLanguage}"
@@ -2657,7 +2667,7 @@ msgid "Show more"
 msgstr "Mostrar más"
 
 msgid "Sign Typed Data"
-msgstr ""
+msgstr "Firmar datos tipados"
 
 msgid "Set as primary wallet"
 msgstr "Establecer como cartera principal"
@@ -2714,7 +2724,7 @@ msgid "Post removed from your Bookmarks"
 msgstr "Publicación eliminada de tus Marcadores"
 
 msgid "My Trades"
-msgstr ""
+msgstr "Mis operaciones"
 
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Por favor inténtalo de nuevo."
@@ -2741,7 +2751,7 @@ msgid "Received"
 msgstr "Recibido"
 
 msgid "Web Fetch"
-msgstr ""
+msgstr "Obtener página"
 
 msgid "Privacy and security"
 msgstr "Privacidad y seguridad"
@@ -2768,7 +2778,7 @@ msgid "Adv"
 msgstr "Av."
 
 msgid "Exploring 1 source"
-msgstr ""
+msgstr "Explorando 1 fuente"
 
 msgid "Full"
 msgstr "Completo"
@@ -2792,7 +2802,7 @@ msgid "Perpetuals account"
 msgstr "Cuenta de perpetuos"
 
 msgid "Worked"
-msgstr ""
+msgstr "Trabajó"
 
 msgid "1st Set Winner"
 msgstr "Ganador del 1.er set"
@@ -2807,7 +2817,7 @@ msgid "Post could not be found."
 msgstr "Publicación no encontrada."
 
 msgid "Update File"
-msgstr ""
+msgstr "Actualizar archivo"
 
 msgid "For you"
 msgstr "Para ti"
@@ -2852,14 +2862,14 @@ msgstr "Descartar Publicación"
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# archivo para {pattern}"
+msgstr[1] "# archivos para {pattern}"
 
 msgid "New password cannot be the same as the old one. Please try again."
 msgstr "La nueva contraseña no puede ser igual a la anterior. Por favor, inténtelo de nuevo."
 
 msgid "Failed to hide token. {message}"
-msgstr ""
+msgstr "No se pudo ocultar el token. {message}"
 
 msgid "Schedule"
 msgstr "Programar"
@@ -2873,6 +2883,11 @@ msgstr "Sube o baja"
 msgid "Upload photo"
 msgstr "Subir foto"
 
+#. placeholder {0}: token.symbol
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} {0} to {1}"
+msgstr "Transferir {formatted} {0} a {1}"
+
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "Este contrato de token tiene un código que indica que no se puede vender. Podría ser un honeypot."
 
@@ -2880,7 +2895,7 @@ msgid "Change password"
 msgstr "Cambiar contraseña"
 
 msgid "Search Posts"
-msgstr ""
+msgstr "Buscar publicaciones"
 
 msgid "Verified by {provider}"
 msgstr "Verificado por {provider}"
@@ -2906,7 +2921,7 @@ msgid "Failed to verify address: {0}"
 msgstr "No se pudo verificar la dirección: {0}"
 
 msgid "Checked 1 market"
-msgstr ""
+msgstr "Consultó 1 mercado"
 
 msgid "Cross at handles"
 msgstr "Cruz en manejadores"
@@ -2962,8 +2977,8 @@ msgstr "Eliminar tu cuenta desconectará permanentemente tus cuentas sociales vi
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# Cast de {label}"
+msgstr[1] "# Casts de {label}"
 
 msgid "Try searching for something else."
 msgstr "Prueba a buscar otra cosa."
@@ -2989,7 +3004,7 @@ msgid "No trades found in this wallet"
 msgstr "No se encontraron operaciones en esta cartera"
 
 msgid "Ran command"
-msgstr ""
+msgstr "Ejecutó un comando"
 
 msgid "Month"
 msgstr "Mes"
@@ -3013,10 +3028,10 @@ msgid "Enter Amount Each"
 msgstr "Ingrese Monto Por Cada"
 
 msgid "Port {port} · {path}"
-msgstr ""
+msgstr "Puerto {port} · {path}"
 
 msgid "Wrap"
-msgstr ""
+msgstr "Ajustar"
 
 msgid "firefly.eth liked your transaction"
 msgstr "firefly.eth le gustó tu transacción"
@@ -3065,8 +3080,8 @@ msgstr "Conexión fallida. {0}"
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# resultado de {query}"
+msgstr[1] "# resultados de {query}"
 
 msgid "View Source"
 msgstr "Ver código fuente"
@@ -3079,7 +3094,7 @@ msgid "Financial crime found."
 msgstr "Delito financiero detectado."
 
 msgid "High effort"
-msgstr ""
+msgstr "Alto esfuerzo"
 
 msgid "Failed to like tip."
 msgstr "No se pudo dar Me gusta."
@@ -3179,7 +3194,7 @@ msgid "Select up to {MAX_MARKETS_COUNT_SELECTABLE} options"
 msgstr "Selecciona hasta {MAX_MARKETS_COUNT_SELECTABLE} opciones"
 
 msgid "Output truncated"
-msgstr ""
+msgstr "Salida truncada"
 
 msgid "Goals"
 msgstr "Goles"
@@ -3194,7 +3209,7 @@ msgid "Home"
 msgstr "Inicio"
 
 msgid "Used 1 tool"
-msgstr ""
+msgstr "Usó 1 herramienta"
 
 msgid "Sign in with recovery phrase"
 msgstr "Iniciar sesión con frase de recuperación"
@@ -3241,8 +3256,8 @@ msgstr "<0>Todos los activos en esta billetera Firefly se perderán permanenteme
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# coincidencia de {pattern}"
+msgstr[1] "# coincidencias de {pattern}"
 
 msgid "Oracle"
 msgstr "Oráculo"
@@ -3270,7 +3285,7 @@ msgid "Select Market"
 msgstr "Seleccionar mercado"
 
 msgid "Thought briefly"
-msgstr ""
+msgstr "Pensó brevemente"
 
 msgid "Back"
 msgstr "Atrás"
@@ -3305,8 +3320,8 @@ msgstr "Octavos de final"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# resultado de {label}"
+msgstr[1] "# resultados de {label}"
 
 msgid "Failed to update notification settings"
 msgstr "No se pudo actualizar la configuración de notificaciones"
@@ -3331,7 +3346,7 @@ msgstr "Publicando..."
 
 #. placeholder {0}: summary.chainName
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
-msgstr ""
+msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
 msgid "Order update submitted."
 msgstr "Actualización de la orden enviada."
@@ -3454,7 +3469,7 @@ msgid "Remove {marketDisplayName} favorite"
 msgstr "Quitar {marketDisplayName} de favoritos"
 
 msgid "Etherscan Request"
-msgstr ""
+msgstr "Solicitud de Etherscan"
 
 msgid "Trade"
 msgstr "Operar"
@@ -3533,7 +3548,7 @@ msgid "Updating…"
 msgstr "Actualizando…"
 
 msgid "Denied"
-msgstr ""
+msgstr "Denegado"
 
 msgid "Trading History"
 msgstr "Historial de operaciones"
@@ -3548,14 +3563,14 @@ msgid "Copy link to profile"
 msgstr "Copiar enlace al perfil"
 
 msgid "Updated todos {count} times"
-msgstr ""
+msgstr "Actualizó las tareas {count} veces"
 
 msgid "Crypto Metadata"
-msgstr ""
+msgstr "Metadatos cripto"
 
-#. placeholder {0}: input.chain_id
+#. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
-msgstr ""
+msgstr "cadena {0}"
 
 msgid "Oops... Something went wrong. Please try again"
 msgstr "Ups... Algo salió mal. Por favor inténtalo de nuevo"
@@ -3591,7 +3606,7 @@ msgid "View detail"
 msgstr "Ver detalle"
 
 msgid "Queried {networks} social networks"
-msgstr ""
+msgstr "Consultó {networks} redes sociales"
 
 #. placeholder {0}: post.reporter.displayName
 msgid "<0>{0}</0> <1>reposted</1>"
@@ -3614,13 +3629,13 @@ msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
 
 msgid "Updated {name}"
-msgstr ""
+msgstr "Se actualizó {name}"
 
 msgid "Muting..."
 msgstr "Silenciando..."
 
 msgid "Exchange Info"
-msgstr ""
+msgstr "Info de exchange"
 
 msgid "Reset Password"
 msgstr "Restablecer Contraseña"
@@ -3639,7 +3654,7 @@ msgid "Added to bookmarks"
 msgstr "Añadido a marcadores"
 
 msgid "Nonce"
-msgstr ""
+msgstr "Nonce"
 
 msgid "Try again"
 msgstr "Reintentar"
@@ -3648,7 +3663,7 @@ msgid "Sign Decoded"
 msgstr "Signo revelado"
 
 msgid "Write File"
-msgstr ""
+msgstr "Escribir archivo"
 
 #. placeholder {0}: post.stats.comments
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bcomment%7D+other+%7Bcomments%7D%7D&pluralize_on=0
@@ -3680,7 +3695,7 @@ msgstr[0] "# año"
 msgstr[1] "# años"
 
 msgid "Get Followers"
-msgstr ""
+msgstr "Obtener seguidores"
 
 msgid "Deposit"
 msgstr "Depositar"
@@ -3704,7 +3719,7 @@ msgid "Most Towers"
 msgstr "Más torres"
 
 msgid "OKX Request"
-msgstr ""
+msgstr "Solicitud de OKX"
 
 msgid "We've detected logins available for sync."
 msgstr "Hemos detectado inicios de sesión disponibles para sincronizar."
@@ -3728,10 +3743,10 @@ msgid "Failed to remove bookmark."
 msgstr "No se pudo eliminar el marcador."
 
 msgid "Explored 1 source"
-msgstr ""
+msgstr "Exploró 1 fuente"
 
 msgid "Wallet List"
-msgstr ""
+msgstr "Lista de wallets"
 
 msgid "Significant movements in token prices"
 msgstr "Movimientos significativos en los precios de los tokens"
@@ -3755,7 +3770,7 @@ msgid "Market"
 msgstr "Mercado"
 
 msgid "ERC-20 Allowance"
-msgstr ""
+msgstr "Allowance ERC-20"
 
 msgid "Executed"
 msgstr "Ejecutado"
@@ -3764,7 +3779,7 @@ msgid "EVM"
 msgstr "EVM"
 
 msgid "exit {exitCode}"
-msgstr ""
+msgstr "salida {exitCode}"
 
 msgid "This Email is already linked"
 msgstr "Este correo electrónico ya está vinculado"
@@ -3904,7 +3919,7 @@ msgid "Reconnect if you’ve used Farcaster to sign in before.<0/>First time? Ne
 msgstr "Reconéctate si ya has usado Farcaster para iniciar sesión antes.<0/>¿Primera vez? Conéctate para empezar."
 
 msgid "Web Search"
-msgstr ""
+msgstr "Búsqueda web"
 
 msgid "Scan QR code to access your account"
 msgstr "Escanea el código QR para acceder a tu cuenta"
@@ -3932,13 +3947,13 @@ msgid "Vote"
 msgstr "Votar"
 
 msgid "EVM Transaction Rescue"
-msgstr ""
+msgstr "Rescate de transacción EVM"
 
 msgid "Verify and Claim"
 msgstr "Verificar y Reclamar"
 
 msgid "Sign this message with your Firefly {chain} wallet?"
-msgstr ""
+msgstr "¿Firmar este mensaje con tu cartera Firefly de {chain}?"
 
 msgid "Hide resolved"
 msgstr "Ocultar resueltos"
@@ -3952,13 +3967,13 @@ msgstr "Finalizado el {0}"
 
 #. placeholder {0}: summary.chainName
 msgid "{0} (testnet — no real value)"
-msgstr ""
+msgstr "{0} (testnet — sin valor real)"
 
 msgid "App Store"
 msgstr "Tienda de Aplicaciones"
 
 msgid "Created {name}"
-msgstr ""
+msgstr "Se creó {name}"
 
 msgid "Collect Article"
 msgstr "Coleccionar artículo"
@@ -4025,8 +4040,8 @@ msgstr[1] "# horas"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# publicación de {label}"
+msgstr[1] "# publicaciones de {label}"
 
 msgid "Nickname must not contain restricted symbols"
 msgstr "El apodo no debe contener símbolos restringidos"
@@ -4047,7 +4062,7 @@ msgid "Drafts"
 msgstr "Borradores"
 
 msgid "Sign Message"
-msgstr ""
+msgstr "Firmar mensaje"
 
 msgid "Go to live market"
 msgstr "Ir al mercado en vivo"
@@ -4083,7 +4098,7 @@ msgid "Sold Out"
 msgstr "Agotado"
 
 msgid "Exploring {count} sources"
-msgstr ""
+msgstr "Explorando {count} fuentes"
 
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-recast-or-quote"
@@ -4147,7 +4162,7 @@ msgid "Failed to reply on {0}."
 msgstr "No se pudo responder en {0}."
 
 msgid "Opening 1 site preview"
-msgstr ""
+msgstr "Abriendo 1 vista previa"
 
 msgid "Your gateway to a personalized social experience."
 msgstr "Tu puerta de entrada a una experiencia social personalizada."
@@ -4278,7 +4293,7 @@ msgid "Solana wallets"
 msgstr "Carteras de Solana"
 
 msgid "Chain ID"
-msgstr ""
+msgstr "ID de cadena"
 
 msgid "Connect the required social profile to select."
 msgstr "Conecta el perfil social requerido para seleccionar."
@@ -4287,7 +4302,7 @@ msgid "You can withdraw any unclaimed amount 24 hours after creating this lucky 
 msgstr "Puedes retirar cualquier importe no reclamado 24 horas después de crear este lucky drop."
 
 msgid "Hide token"
-msgstr ""
+msgstr "Ocultar token"
 
 #. placeholder {0}: formatBalance(x.amount, x.decimals)
 msgid "no less than {0}"
@@ -4325,14 +4340,14 @@ msgid "1M"
 msgstr "1M"
 
 msgid "Opened 1 site preview"
-msgstr ""
+msgstr "Abrió 1 vista previa"
 
 #. placeholder {0}: fromAccountInfo?.link ? ( <Link onClick={stopPropagation} className="font-bold hover:underline" href={fromAccountInfo.link} > {fromAccountInfo?.displayName || '-'} </Link> ) : ( <span className="font-bold">{fromAccountInfo?.displayName || '-'}</span> )
 msgid "{0} liked your <0>tip</0>"
 msgstr "{0} marcó tu <0>consejo</0> como me gusta"
 
 msgid "Wallet Balance"
-msgstr ""
+msgstr "Saldo de wallet"
 
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
@@ -4479,7 +4494,7 @@ msgid "This token can self destruct."
 msgstr "Este token puede autodestruirse."
 
 msgid "Image Context"
-msgstr ""
+msgstr "Contexto de imagen"
 
 #. js-lingui:icu=%7BattentionFactors%2C+plural%2C+one+%7B%23+Attention+item%7D+other+%7B%23+Attention+items%7D%7D&pluralize_on=attentionFactors
 msgid "# Attention item"
@@ -4506,7 +4521,7 @@ msgid "Exact Score"
 msgstr "Resultado exacto"
 
 msgid "No holders"
-msgstr ""
+msgstr "Sin titulares"
 
 #. placeholder {0}: group.group_letter
 msgid "Group {0}"
@@ -4528,8 +4543,8 @@ msgstr "Clubes Populares"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# resultado"
+msgstr[1] "# resultados"
 
 #. placeholder {0}: percentageToNumber(info.buy_tax)
 msgid "Buy Tax: {0}%"
@@ -4539,7 +4554,7 @@ msgid "Post was deleted"
 msgstr "La publicación fue eliminada"
 
 msgid "Expand all"
-msgstr ""
+msgstr "Expandir todo"
 
 msgid "Please confirm login in the app"
 msgstr "Por favor confirma el inicio de sesión en la app"
@@ -4615,7 +4630,7 @@ msgid "Map Handicap"
 msgstr "Hándicap de mapas"
 
 msgid "Top 31-50"
-msgstr ""
+msgstr "Top 31-50"
 
 msgid "Create a Post"
 msgstr "Crear una publicación"
@@ -4673,7 +4688,7 @@ msgid "Not Found"
 msgstr "No Encontrado"
 
 msgid "Edit {files} files"
-msgstr ""
+msgstr "Editar {files} archivos"
 
 msgid "Inhibitor Handicap"
 msgstr "Hándicap de inhibidores"
@@ -4751,8 +4766,8 @@ msgstr "Hándicap de dragones"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# transacción"
+msgstr[1] "# transacciones"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publicaciones programadas fallen. Para asegurar que las publicaciones se envíen según lo programado, asegúrate de que el inicio de sesión multidispositivo permanezca activado."
@@ -4776,7 +4791,7 @@ msgid "Failed to switch."
 msgstr "No se pudo cambiar."
 
 msgid "↑↓ to choose · Enter to confirm"
-msgstr ""
+msgstr "↑↓ para elegir · Enter para confirmar"
 
 msgid "Fee"
 msgstr "Comisión"
@@ -4789,7 +4804,7 @@ msgstr[0] "# minuto"
 msgstr[1] "# minutos"
 
 msgid "{head} among {total} wallets"
-msgstr ""
+msgstr "{head} entre {total} wallets"
 
 msgid "<0/> and <1/>"
 msgstr "<0/> y <1/>"
@@ -4860,7 +4875,7 @@ msgid "Ends in Daytime"
 msgstr "Termina de día"
 
 msgid "Making 1 trade lookup"
-msgstr ""
+msgstr "Consultando 1 dato de trading"
 
 #. placeholder {0}: Math.floor(span / MONTH_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+month%7D+other+%7B%23+months%7D%7D&pluralize_on=0
@@ -4876,7 +4891,7 @@ msgid "This token is issued by its declared team. Some scams will create a well-
 msgstr "Este token es emitido por su equipo declarado. Algunas estafas crearán un token conocido con el mismo nombre para defraudar a sus usuarios de sus activos."
 
 msgid "Gas at most"
-msgstr ""
+msgstr "Gas máximo"
 
 #. placeholder {0}: activeConnector.name
 msgid "Select Chain for {0}"
@@ -4889,7 +4904,7 @@ msgid "If a suspendable code is included, the token maybe neither be bought nor 
 msgstr "Si se incluye un código suspendible, el token quizá no pueda comprarse ni venderse (riesgo de honeypot)."
 
 msgid "Deploy a new contract"
-msgstr ""
+msgstr "Implementar un contrato nuevo"
 
 msgid "All chains"
 msgstr "Todas las cadenas"
@@ -4929,9 +4944,9 @@ msgstr "Se requiere una cantidad personalizada para este token"
 msgid "Market added to your favorites"
 msgstr "Mercado añadido a tus marcadores"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
-msgstr ""
+msgstr "Enviar una transacción de valor cero a {0}"
 
 msgid "Previous 30 Days"
 msgstr "Últimos 30 días"
@@ -5050,10 +5065,10 @@ msgid "Failed to send tip. Please try again later."
 msgstr "No se pudo enviar la propina. Vuelva a intentarlo más tarde."
 
 msgid "Loading 1 skill"
-msgstr ""
+msgstr "Cargando 1 habilidad"
 
 msgid "Completed"
-msgstr ""
+msgstr "Completado"
 
 msgid "Failed to unlike prediction."
 msgstr "No se pudo quitar Me gusta de la predicción."
@@ -5100,7 +5115,7 @@ msgid "Maximum leverage"
 msgstr "Apalancamiento máximo"
 
 msgid "Collapse all"
-msgstr ""
+msgstr "Contraer todo"
 
 msgid "Hide tokens with small balances"
 msgstr "Ocultar tokens con saldos pequeños"
@@ -5109,7 +5124,7 @@ msgid "Welcome back to Firefly!"
 msgstr "¡Bienvenido de nuevo a Firefly!"
 
 msgid "Read File"
-msgstr ""
+msgstr "Leer archivo"
 
 msgid "Failed to download image."
 msgstr "No se pudo descargar la imagen."
@@ -5145,7 +5160,7 @@ msgid "Both Teams Slay Baron"
 msgstr "Ambos equipos matan a Barón"
 
 msgid "Unwrap"
-msgstr ""
+msgstr "No ajustar"
 
 msgid "Failed to unlike the comment."
 msgstr "No se pudo quitar el me gusta del comentario."
@@ -5163,7 +5178,7 @@ msgid "Liq. Price"
 msgstr "Precio Liq."
 
 msgid "Checking {count} markets"
-msgstr ""
+msgstr "Consultando {count} mercados"
 
 msgid "A measure of a cryptocurrency trading volume across all tracked platforms in the last 24 hours. This is tracked on a rolling 24-hour basis with no open/closing times."
 msgstr "Una medida del volumen de negociación de una criptomoneda en todas las plataformas rastreadas en las últimas 24 horas. Se realiza un seguimiento en una ventana móvil de 24 horas sin horarios de apertura/cierre."
@@ -5193,7 +5208,7 @@ msgid "Reposts"
 msgstr "Republicaciones"
 
 msgid "Edit 1 file"
-msgstr ""
+msgstr "Editar 1 archivo"
 
 msgid "Tip"
 msgstr "Propina"
@@ -5205,10 +5220,10 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
 msgid "Todo"
-msgstr ""
+msgstr "Tareas"
 
 msgid "Failed to hide token."
-msgstr ""
+msgstr "No se pudo ocultar el token."
 
 msgid "The contract owner has no restrictions on anti whale."
 msgstr "El propietario del contrato no tiene restricciones sobre medidas anti-ballena."
@@ -5223,16 +5238,16 @@ msgid "Final review"
 msgstr "Revisión final"
 
 msgid "Failed to unhide token."
-msgstr ""
+msgstr "No se pudo mostrar el token."
 
 msgid "Exclusive Events"
 msgstr "Eventos Exclusivos"
 
 msgid "unknown"
-msgstr ""
+msgstr "desconocido"
 
 msgid "Line wrap"
-msgstr ""
+msgstr "Ajuste de línea"
 
 msgid "Display Name should not be blank"
 msgstr "Nombre para mostrar no debe estar vacío"
@@ -5241,7 +5256,7 @@ msgid "Clear All"
 msgstr "Borrar Todo"
 
 msgid "Get Following"
-msgstr ""
+msgstr "Obtener seguidos"
 
 msgid "Failed to download image. Please try again later."
 msgstr "No se pudo descargar la imagen. Vuelva a intentarlo más tarde."
@@ -5290,7 +5305,7 @@ msgid "Follow Back"
 msgstr "Seguir de vuelta"
 
 msgid "Updating todos {count} times"
-msgstr ""
+msgstr "Actualizando tareas {count} veces"
 
 msgid "This wallet has been flagged as compromised. Please do not trust or interact with it. Avoid any transactions or sharing of sensitive information. Stay safe!"
 msgstr "Esta cartera ha sido marcada como comprometida. Por favor, no confíes ni interactúes con ella. Evita realizar cualquier transacción o compartir información sensible. ¡Mantente a salvo!"
@@ -5326,7 +5341,7 @@ msgid "Size/Value"
 msgstr "Tamaño/Valor"
 
 msgid "Glob"
-msgstr ""
+msgstr "Glob"
 
 msgid "Topics"
 msgstr "Temas"
@@ -5431,11 +5446,11 @@ msgid "Push notifications"
 msgstr "Notificaciones push"
 
 msgid "Using 1 tool"
-msgstr ""
+msgstr "Usando 1 herramienta"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
-msgstr ""
+msgstr "Los calldata no son una transferencia o aprobación simple, por lo que no se puede leer qué hace esta llamada en la transacción. Envíala solo si sabes qué la produjo ({0}…)."
 
 msgid "Your post was sent"
 msgstr "Tu publicación fue enviada"
@@ -5460,7 +5475,7 @@ msgid "by {0}"
 msgstr "por {0}"
 
 msgid "Ports {list}"
-msgstr ""
+msgstr "Puertos {list}"
 
 msgid "2nd Half Corners"
 msgstr "Córners 2.ª parte"
@@ -5500,19 +5515,19 @@ msgid "The connection has timed out. Please try again later."
 msgstr "La conexión ha caducado. Vuelva a intentarlo más tarde."
 
 msgid "Updating todos"
-msgstr ""
+msgstr "Actualizando tareas"
 
 msgid "Failed to disconnect"
 msgstr "Error al desconectar"
 
 msgid "This deploys a contract rather than calling one. Nothing here says what the contract does."
-msgstr ""
+msgstr "Esto implementa un contrato en lugar de llamar a uno. Nada aquí indica qué hace el contrato."
 
 msgid "Search Markets"
-msgstr ""
+msgstr "Buscar mercados"
 
 msgid "Load Skill"
-msgstr ""
+msgstr "Cargar habilidad"
 
 msgid "Odd/Even Total Rounds"
 msgstr "Total de rondas par/impar"
@@ -5521,7 +5536,7 @@ msgid "Sign in to view messages"
 msgstr "Inicia sesión para ver los mensajes"
 
 msgid "Failed to unhide token. {message}"
-msgstr ""
+msgstr "No se pudo mostrar el token. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"
@@ -5588,7 +5603,7 @@ msgid "Video duration limit reached"
 msgstr "Límite de duración del video alcanzado"
 
 msgid "Account Connection"
-msgstr ""
+msgstr "Conexión de cuenta"
 
 msgid "Your messages follow the currently active Lens account."
 msgstr "Tus mensajes siguen la cuenta de Lens activa en este momento."
@@ -5733,7 +5748,7 @@ msgid "All Chains"
 msgstr "Todas las Cadenas"
 
 msgid "Made 1 trade lookup"
-msgstr ""
+msgstr "Consultó 1 dato de trading"
 
 msgid "Advances"
 msgstr "Avanza"
@@ -5858,7 +5873,7 @@ msgid "Cannot send tip to yourself"
 msgstr "No puedes enviarte una propina"
 
 msgid "Made 1 on-chain lookup"
-msgstr ""
+msgstr "Consultó 1 dato on-chain"
 
 msgid "Adult content"
 msgstr "Contenido para adultos"
@@ -5896,9 +5911,9 @@ msgstr "{0}h: {1}m: {2}s"
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
-msgstr ""
+msgstr "Llamar al contrato en {0}"
 
 msgid "Prediction unliked."
 msgstr "Se quitó Me gusta de la predicción."
@@ -5939,7 +5954,7 @@ msgid "No opinion event found."
 msgstr "No se encontró evento de opinión."
 
 msgid "Fear and Greed"
-msgstr ""
+msgstr "Miedo y avaricia"
 
 msgid "👀 Firefly notifications are off. "
 msgstr "👀 Las notificaciones de Firefly están desactivadas."
@@ -5951,7 +5966,7 @@ msgid "Unsupported Chain"
 msgstr "Cadena no compatible"
 
 msgid "Token unhidden."
-msgstr ""
+msgstr "Token visible de nuevo."
 
 msgid "Password updated successfully."
 msgstr "Contraseña actualizada correctamente."
@@ -6092,7 +6107,7 @@ msgstr "Establecer como cuenta principal"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
-msgstr ""
+msgstr "Esta es una aprobación ilimitada. {0} puede retirar este token de la cartera en cualquier momento, sin más confirmación, hasta que se revoque la aprobación."
 
 msgid "Firefly Mobile"
 msgstr "Firefly Móvil"
@@ -6182,7 +6197,7 @@ msgid "Contract Address"
 msgstr "Dirección del contrato"
 
 msgid "Get Feed"
-msgstr ""
+msgstr "Obtener feed"
 
 msgid "Bridged"
 msgstr "En modo puente"
@@ -6263,6 +6278,9 @@ msgstr "1h"
 
 msgid "Verify Address"
 msgstr "Verificar dirección"
+
+msgid "tokens"
+msgstr "tokens"
 
 msgid "Failed to disconnect."
 msgstr "Error al desconectar."
@@ -6345,7 +6363,7 @@ msgid "Graph"
 msgstr "Gráfico"
 
 msgid "Failed to load holders"
-msgstr ""
+msgstr "No se pudieron cargar los titulares"
 
 msgid "Sign in with Farcaster"
 msgstr "Iniciar sesión con Farcaster"
@@ -6367,7 +6385,7 @@ msgstr "Seguidores"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
-msgstr ""
+msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otra confirmación. Permanece vigente hasta que se gaste o se revoque."
 
 msgid "Search channel"
 msgstr "Buscar canal"
@@ -6403,7 +6421,7 @@ msgid "Message"
 msgstr "Mensaje"
 
 msgid "Running command"
-msgstr ""
+msgstr "Ejecutando comando"
 
 msgid "Any Player Ultra Kill"
 msgstr "Cualquier jugador hace Ultra Kill"
@@ -6434,7 +6452,7 @@ msgid "Message @{0}"
 msgstr "Mensaje a @{0}"
 
 msgid "Top 11-30"
-msgstr ""
+msgstr "Top 11-30"
 
 msgid "Chain"
 msgstr "Cadena"
@@ -6449,7 +6467,7 @@ msgid "Sell/Short"
 msgstr "Vender/Short"
 
 msgid "Working…"
-msgstr ""
+msgstr "Trabajando…"
 
 msgid "This token can not self destruct."
 msgstr "Este token no puede autodestruirse."
@@ -6458,7 +6476,7 @@ msgid "Cybercrime."
 msgstr "Ciberdelito."
 
 msgid "Editing {files} files"
-msgstr ""
+msgstr "Editando {files} archivos"
 
 msgid "Display"
 msgstr "Pantalla"
@@ -6467,7 +6485,7 @@ msgid "Sell"
 msgstr "Vender"
 
 msgid "Top 21-40"
-msgstr ""
+msgstr "Top 21-40"
 
 msgid "Terms of Service"
 msgstr "Términos de Servicio"
@@ -6497,7 +6515,7 @@ msgid "[Quote]"
 msgstr "Cotización"
 
 msgid "Making {count} trade lookups"
-msgstr ""
+msgstr "Consultando {count} datos de trading"
 
 msgid "Account data is unavailable."
 msgstr "Los datos de la cuenta no están disponibles."
@@ -6523,12 +6541,6 @@ msgstr "No hay resultados para \"{keyword}\""
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "Si esta función existe, es posible que el propietario del proyecto recupere la propiedad incluso después de haberla cedido"
 
-#. placeholder {0}: amount.toString()
-#. placeholder {1}: shortAddress(input.to ?? '')
-#. placeholder {2}: shortAddress(recipient)
-msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr ""
-
 msgid "Refund successfully."
 msgstr "Reembolso realizado con éxito."
 
@@ -6539,7 +6551,7 @@ msgid "No trading cooldown function."
 msgstr "Sin función de periodo de espera de operaciones."
 
 msgid "Token hidden."
-msgstr ""
+msgstr "Token ocultado."
 
 msgid "No dispute"
 msgstr "Sin disputa"
@@ -6550,13 +6562,13 @@ msgstr "Medios"
 msgid "Are you sure you want to continue?"
 msgstr "¿Está seguro de que desea continuar?"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
 msgid "Call the contract at {0} with {1} {symbol}"
-msgstr ""
+msgstr "Llamar al contrato en {0} con {1} {symbol}"
 
 msgid "Checked {count} markets"
-msgstr ""
+msgstr "Consultó {count} mercados"
 
 msgid "Yesterday"
 msgstr "Ayer"
@@ -6571,7 +6583,7 @@ msgid "Search <0>posts</0>, <1>users</1>, <2>predictions</2> and <3>tokens</3> b
 msgstr "Buscar <0>publicaciones</0>, <1>usuarios</1>, <2>predicciones</2> y <3>tokens</3> por palabra clave o enlace"
 
 msgid "Opening {count} site previews"
-msgstr ""
+msgstr "Abriendo {count} vistas previas"
 
 msgid "Choose a token to send"
 msgstr "Elige un token para enviar"
@@ -6620,7 +6632,7 @@ msgid "Post decrypted successfully!"
 msgstr "¡Publicación descifrada con éxito!"
 
 msgid "Loaded {count} skills"
-msgstr ""
+msgstr "Cargó {count} habilidades"
 
 msgid "Confirm to remove this Lucky drop? You can request a refund from your history after 24 hours."
 msgstr "¿Confirmar la eliminación de este Lucky drop? Puedes solicitar un reembolso desde tu historial después de 24 horas."
@@ -6649,10 +6661,10 @@ msgid "No darkweb transactions involved."
 msgstr "No hay transacciones darkweb involucradas."
 
 msgid "Opened {count} site previews"
-msgstr ""
+msgstr "Abrió {count} vistas previas"
 
 msgid "Loaded 1 skill"
-msgstr ""
+msgstr "Cargó 1 habilidad"
 
 msgid "Show More"
 msgstr "Mostrar más"
@@ -6718,7 +6730,7 @@ msgid "Loading"
 msgstr "Cargando"
 
 msgid "Uniswap V3 Liquidity"
-msgstr ""
+msgstr "Liquidez Uniswap V3"
 
 msgid "Transaction completed!"
 msgstr "Transacción completada!"
@@ -6764,11 +6776,11 @@ msgstr "Cerrar"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# publicación"
+msgstr[1] "# publicaciones"
 
 msgid "Running {count} commands"
-msgstr ""
+msgstr "Ejecutando {count} comandos"
 
 msgid "Login"
 msgstr "Iniciar sesión"
@@ -6852,6 +6864,11 @@ msgstr "Restante"
 msgid "Cancel recast successfully"
 msgstr "Recast cancelado correctamente"
 
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend {formatted} {1}"
+msgstr "Autorizar a {0} a gastar {formatted} {1}"
+
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0
 msgid "like"
@@ -6883,7 +6900,7 @@ msgid "Multi-device login"
 msgstr "Inicio de sesión multi-dispositivo"
 
 msgid "Made {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
 
 msgid "This token link is not supported."
 msgstr "Este enlace de token no es compatible."
@@ -6916,8 +6933,8 @@ msgstr "¿Está seguro de que desea denunciar a este usuario?"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"
 msgid_plural "# wallets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# wallet"
+msgstr[1] "# wallets"
 
 msgid "Success"
 msgstr "Éxito"

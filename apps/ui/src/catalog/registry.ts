@@ -1,4 +1,5 @@
 import { buttonsCategory } from '#/catalog/entries/buttons.js';
+import { chatCategory } from '#/catalog/entries/chat.js';
 import { dataDisplayCategory } from '#/catalog/entries/data-display.js';
 import { feedbackCategory } from '#/catalog/entries/feedback.js';
 import { formControlsCategory } from '#/catalog/entries/form-controls.js';
@@ -8,13 +9,14 @@ import { mediaIconsCategory } from '#/catalog/entries/media-icons.js';
 import { navigationCategory } from '#/catalog/entries/navigation.js';
 import { overlaysCategory } from '#/catalog/entries/overlays.js';
 import { predictionSportsCategory } from '#/catalog/entries/prediction-sports.js';
-import type { CatalogCategory, CatalogEntry } from '#/catalog/types.js';
+import type { CatalogCategory, CatalogEntry, CatalogNavCategory } from '#/catalog/types.js';
 
 export const CATALOG: CatalogCategory[] = [
     buttonsCategory,
     overlaysCategory,
     feedbackCategory,
     mediaIconsCategory,
+    chatCategory,
     formControlsCategory,
     dataDisplayCategory,
     predictionSportsCategory,
@@ -34,6 +36,14 @@ export const FLAT_CATALOG: FlatCatalogEntry[] = CATALOG.flatMap((category) =>
 
 export function getCategory(categorySlug: string): CatalogCategory | undefined {
     return CATALOG.find((category) => category.slug === categorySlug);
+}
+
+export function getCatalogNav(): CatalogNavCategory[] {
+    return CATALOG.map((category) => ({
+        slug: category.slug,
+        label: category.label,
+        entries: category.entries.map((entry) => ({ slug: entry.slug, title: entry.title })),
+    }));
 }
 
 export function getEntry(categorySlug: string, entrySlug: string): CatalogEntry | undefined {

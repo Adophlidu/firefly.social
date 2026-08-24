@@ -381,6 +381,10 @@ msgstr "The task is still in progress, you can check on <0>this page</0> later"
 msgid "Functions that can suspend trading"
 msgstr "Functions that can suspend trading"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+msgstr "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+
 msgid "{count}s"
 msgstr "{count}s"
 
@@ -858,11 +862,6 @@ msgstr "Search Users"
 msgid "${0} Vol."
 msgstr "${0} Vol."
 
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-msgstr "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-
 msgid "No closed positions found in this wallet"
 msgstr "No closed positions found in this wallet"
 
@@ -965,6 +964,11 @@ msgstr "Show less"
 msgid "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 msgstr "You are logging into a different Firefly account by {0} account <0>@{1}</0>. Continuing will <1>log out</1> your current Firefly account."
 
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} of the token at {0} to {1}"
+msgstr "Transfer {formatted} of the token at {0} to {1}"
+
 msgid "Scan and Get Firefly Mobile App"
 msgstr "Scan and Get Firefly Mobile App"
 
@@ -990,7 +994,7 @@ msgstr[0] "# unread message"
 msgstr[1] "# unread messages"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
-#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
 msgstr "Send {0} {symbol} to {1}"
 
@@ -1432,6 +1436,11 @@ msgstr "Funding Rate"
 msgid "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 msgstr "Top 200 Web3 profiles powered by <0>Rootdata</0>"
 
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend UNLIMITED {1}"
+msgstr "Approve {0} to spend UNLIMITED {1}"
+
 msgid "Failed to bookmark post."
 msgstr "Failed to bookmark post."
 
@@ -1522,12 +1531,6 @@ msgstr "Or select an account from your<0>current wallet</0>"
 
 msgid "Sign in Confirmation"
 msgstr "Sign in Confirmation"
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: amount.toString()
-#. placeholder {2}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr "Approve {0} to spend {1} units of the token at {2}"
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -2096,6 +2099,10 @@ msgstr "Making {count} wallet lookups"
 msgid "Port {port}"
 msgstr "Port {port}"
 
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
+msgstr "Approve {0} to spend {formatted} of the token at {tokenAt}"
+
 msgid "Mobile QR login is interrupted. Please try again."
 msgstr "Mobile QR login is interrupted. Please try again."
 
@@ -2423,6 +2430,9 @@ msgstr "No people found"
 
 msgid "New connection via Farcaster"
 msgstr "New connection via Farcaster"
+
+msgid "From"
+msgstr "From"
 
 msgid "Rejected"
 msgstr "Rejected"
@@ -2872,6 +2882,11 @@ msgstr "Up or Down"
 
 msgid "Upload photo"
 msgstr "Upload photo"
+
+#. placeholder {0}: token.symbol
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} {0} to {1}"
+msgstr "Transfer {formatted} {0} to {1}"
 
 msgid "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
 msgstr "This token contract has a code that states that it cannot be sold. Maybe this is a honeypot."
@@ -3553,7 +3568,7 @@ msgstr "Updated todos {count} times"
 msgid "Crypto Metadata"
 msgstr "Crypto Metadata"
 
-#. placeholder {0}: input.chain_id
+#. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "chain {0}"
 
@@ -4929,7 +4944,7 @@ msgstr "Custom amount is required for this token"
 msgid "Market added to your favorites"
 msgstr "Market added to your favorites"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Send a zero-value transaction to {0}"
 
@@ -5896,7 +5911,7 @@ msgstr "{0}h: {1}m: {2}s"
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "Call the contract at {0}"
 
@@ -6264,6 +6279,9 @@ msgstr "1h"
 msgid "Verify Address"
 msgstr "Verify Address"
 
+msgid "tokens"
+msgstr "tokens"
+
 msgid "Failed to disconnect."
 msgstr "Failed to disconnect."
 
@@ -6523,12 +6541,6 @@ msgstr "No results for \"{keyword}\""
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 
-#. placeholder {0}: amount.toString()
-#. placeholder {1}: shortAddress(input.to ?? '')
-#. placeholder {2}: shortAddress(recipient)
-msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr "Transfer {0} units of the token at {1} to {2}"
-
 msgid "Refund successfully."
 msgstr "Refund successfully."
 
@@ -6550,7 +6562,7 @@ msgstr "Media"
 msgid "Are you sure you want to continue?"
 msgstr "Are you sure you want to continue?"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
 msgid "Call the contract at {0} with {1} {symbol}"
 msgstr "Call the contract at {0} with {1} {symbol}"
@@ -6851,6 +6863,11 @@ msgstr "Remaining"
 
 msgid "Cancel recast successfully"
 msgstr "Cancel recast successfully"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend {formatted} {1}"
+msgstr "Approve {0} to spend {formatted} {1}"
 
 #. placeholder {0}: post.stats.reactions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7Blike%7D+other+%7Blikes%7D%7D&pluralize_on=0

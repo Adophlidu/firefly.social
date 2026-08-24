@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: \n"
 
 msgid "Checking 1 market"
-msgstr ""
+msgstr "正在查看 1 个市场"
 
 msgid "Updated todos"
 msgstr "已更新待办"
@@ -26,16 +26,16 @@ msgid "To"
 msgstr "至"
 
 msgid "In progress"
-msgstr ""
+msgstr "进行中"
 
 msgid "Explored {count} sources"
-msgstr ""
+msgstr "已探索 {count} 个来源"
 
 msgid "Making 1 Etherscan request"
-msgstr ""
+msgstr "正在发起 1 次 Etherscan 请求"
 
 msgid "Thu"
-msgstr ""
+msgstr "四"
 
 msgid "Compact failed."
 msgstr "压缩失败。"
@@ -44,10 +44,10 @@ msgid "New conversation"
 msgstr "新对话"
 
 msgid "Muted"
-msgstr ""
+msgstr "已隐藏"
 
 msgid "Made {count} wallet lookups"
-msgstr ""
+msgstr "已查询 {count} 个钱包"
 
 msgid "Thinking…"
 msgstr "思考中…"
@@ -59,10 +59,14 @@ msgid "History"
 msgstr "历史记录"
 
 msgid "Wed"
-msgstr ""
+msgstr "三"
 
 msgid "Join"
-msgstr ""
+msgstr "加入"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend an UNLIMITED amount of the token at {tokenAt}"
+msgstr "授权 {0} 无限额使用地址 {tokenAt} 的代币"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "这是一个无法阅读的 32 字节哈希，不是可读文本。无法判断它授权的内容——可能是一笔交易或一笔授权额度。只有在你确切知道其来源时才应签名。"
@@ -74,99 +78,98 @@ msgid "Dismiss"
 msgstr "关闭"
 
 msgid "Crypto Quotes"
-msgstr ""
+msgstr "加密行情"
 
 msgid "Ended"
-msgstr ""
+msgstr "已结束"
 
 msgid "Joined"
-msgstr ""
+msgstr "已加入"
 
 msgid "Made {count} on-chain lookups"
-msgstr ""
+msgstr "已查询 {count} 次链上数据"
 
 msgid "Opinion"
-msgstr ""
+msgstr "Opinion"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
-msgstr ""
+msgstr "用户名只能包含小写字母、数字和短横线（-），且不能以短横线（-）开头"
 
 msgid "Rename"
 msgstr "重命名"
 
 msgid "Querying 1 social network"
-msgstr ""
+msgstr "正在查询 1 个社交网络"
 
 msgid "{head} among {total} identities"
-msgstr ""
+msgstr "{head} 等 {total} 个身份"
 
 msgid "Conversation compacted."
 msgstr "对话已压缩。"
 
 msgid "Blocked"
-msgstr ""
+msgstr "被屏蔽"
 
 msgid "Ran {count} commands"
 msgstr "运行了 {count} 条命令"
 
 msgid "Search Casts"
-msgstr ""
+msgstr "搜索 Cast"
 
 msgid "Stream unavailable."
-msgstr ""
+msgstr "视频流不可用。"
 
 msgid "native token"
 msgstr "原生代币"
 
 msgid "User Name must start with a letter/number, only _ allowed in between"
-msgstr ""
+msgstr "用户名必须以字母或数字开头，中间只能包含下划线 (_)"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast%7D+other+%7B%23+casts%7D%7D&pluralize_on=n
 msgid "# cast"
 msgid_plural "# casts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 条 Cast"
 
 msgid "Commands"
 msgstr "命令"
 
 msgid "Get Tweet"
-msgstr ""
+msgstr "获取推文"
 
 msgid "Hack / Phish"
-msgstr ""
+msgstr "可疑地址"
 
 msgid "Jump to question"
 msgstr "跳转到问题"
 
 msgid "Sticker"
-msgstr ""
+msgstr "贴纸"
 
 msgid "Sign in"
-msgstr ""
+msgstr "登录"
 
 msgid "Search Users"
-msgstr ""
-
-#. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend an UNLIMITED amount of the token at {1}"
-msgstr "批准 {0} 无限额花费 {1} 处的代币"
+msgstr "搜索用户"
 
 msgid "Made with AI"
-msgstr ""
+msgstr "AI 创作"
 
 msgid "Get Post"
-msgstr ""
+msgstr "获取帖子"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
-msgstr ""
+msgstr "只有获得批准的关注者才能看到这些动态。<0/>如需申请访问权限，请点击关注。"
+
+#. placeholder {0}: shortAddress(transaction.to ?? '')
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} of the token at {0} to {1}"
+msgstr "向 {1} 转账 {formatted} 枚地址 {0} 的代币"
 
 msgid "The connection closed before the agent finished."
 msgstr "连接在助手完成之前已断开。"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
-#. placeholder {1}: shortAddress(input.to ?? '')
+#. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
 msgstr "向 {1} 发送 {0} {symbol}"
 
@@ -187,67 +190,66 @@ msgid "Clear conversation history"
 msgstr "清除对话历史记录"
 
 msgid "These posts are protected"
-msgstr ""
+msgstr "这些帖子受保护"
 
 msgid "The author is muted by you."
-msgstr ""
+msgstr "您已隐藏此作者。"
 
 msgid "Search Identity"
-msgstr ""
+msgstr "搜索身份"
 
 msgid "Only people who follow you"
-msgstr ""
+msgstr "仅限关注您的人"
 
 msgid "Search Tweets"
-msgstr ""
+msgstr "搜索推文"
 
 msgid "Outcome proposed: {outcomeLabel}"
-msgstr ""
+msgstr "已提议结果：{outcomeLabel}"
 
 msgid "Made 1 Etherscan request"
-msgstr ""
+msgstr "已发起 1 次 Etherscan 请求"
 
 msgid "Making {count} on-chain lookups"
-msgstr ""
+msgstr "正在查询 {count} 次链上数据"
 
 msgid "Made 1 wallet lookup"
-msgstr ""
+msgstr "已查询 1 个钱包"
 
 msgid "Retry Stream"
-msgstr ""
+msgstr "重试"
 
 msgid "Made {count} trade lookups"
-msgstr ""
+msgstr "已查询 {count} 次交易数据"
 
 msgid "Unrecoverable player error."
-msgstr ""
+msgstr "播放器发生无法恢复的错误。"
 
 msgid "Reset failed."
 msgstr "重置失败。"
 
 msgid "Grep"
-msgstr ""
-
-msgid "Get Profile"
-msgstr ""
-
-msgid "This feature is currently unavailable in your region."
-msgstr ""
+msgstr "Grep"
 
 #. placeholder {0}: shortAddress(spender)
-#. placeholder {1}: amount.toString()
-#. placeholder {2}: shortAddress(input.to ?? '')
-msgid "Approve {0} to spend {1} units of the token at {2}"
-msgstr "批准 {0} 花费代币 {2} 的 {1} 单位"
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend UNLIMITED {1}"
+msgstr "授权 {0} 无限额使用 {1}"
+
+msgid "Get Profile"
+msgstr "获取资料"
+
+msgid "This feature is currently unavailable in your region."
+msgstr "此功能目前在您所在的地区不可用。"
 
 msgid "Open Preview"
 msgstr "打开预览"
 
 msgid "Used {count} tools"
-msgstr ""
+msgstr "已使用 {count} 个工具"
 
 msgid "User Name is not available"
-msgstr ""
+msgstr "用户名不可用"
 
 msgid "Ask anything"
 msgstr "问点什么"
@@ -259,19 +261,19 @@ msgid "Archive"
 msgstr "归档"
 
 msgid "Get Cast"
-msgstr ""
+msgstr "获取 Cast"
 
 msgid "Queried 1 social network"
-msgstr ""
+msgstr "已查询 1 个社交网络"
 
 msgid "FINAL"
-msgstr ""
+msgstr "已结束"
 
 msgid "Wallet Transactions"
-msgstr ""
+msgstr "钱包交易"
 
 msgid "Unsupported message"
-msgstr ""
+msgstr "不支持的消息"
 
 msgid "Suggested answers"
 msgstr "建议回答"
@@ -280,19 +282,19 @@ msgid "Conversation cleared."
 msgstr "对话已清除。"
 
 msgid "{completed} of {total} done"
-msgstr ""
+msgstr "{completed}/{total} 已完成"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "明天"
 
 msgid "Preview Site"
-msgstr ""
+msgstr "预览站点"
 
 msgid "Disputed"
-msgstr ""
+msgstr "争议中"
 
 msgid "Empty list"
-msgstr ""
+msgstr "列表为空"
 
 msgid "Action"
 msgstr "操作"
@@ -301,22 +303,22 @@ msgid "Editing 1 file"
 msgstr "正在编辑 1 个文件"
 
 msgid "Making {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "正在发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "Link copied."
 msgstr "链接已复制。"
 
 msgid "DeFiUnited Supporter"
-msgstr ""
+msgstr "DeFiUnited 支持者"
 
 msgid "Making 1 wallet lookup"
-msgstr ""
+msgstr "正在查询 1 个钱包"
 
 msgid "Querying {networks} social networks"
-msgstr ""
+msgstr "正在查询 {networks} 个社交网络"
 
 msgid "Bio should not exceed {extra} characters"
-msgstr ""
+msgstr "个人简介不可以超过 {extra} 个字符"
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
 msgstr "「{primaryType}」是一项支出授权，不是普通消息。签名后，持有者可以在无需进一步确认的情况下转移你的代币。请确认代币、授权对象和额度。"
@@ -325,49 +327,53 @@ msgid "Delete"
 msgstr "删除"
 
 msgid "Final Outcome"
-msgstr ""
+msgstr "最终结果"
 
 msgid "Making {count} wallet lookups"
-msgstr ""
+msgstr "正在查询 {count} 个钱包"
 
 msgid "Port {port}"
-msgstr ""
+msgstr "端口 {port}"
+
+#. placeholder {0}: shortAddress(spender)
+msgid "Approve {0} to spend {formatted} of the token at {tokenAt}"
+msgstr "授权 {0} 使用地址 {tokenAt} 的代币 {formatted}"
 
 msgid "Send Transaction"
-msgstr ""
+msgstr "发送交易"
 
 msgid "Closed"
-msgstr ""
+msgstr "已关闭"
 
 msgid "Sun"
-msgstr ""
+msgstr "日"
 
 msgid "There is no data available for display."
 msgstr "暂无可显示的数据。"
 
 msgid "Feed"
-msgstr ""
+msgstr "帖子"
 
 msgid "User Name should not be blank"
-msgstr ""
+msgstr "名称不可以为空"
 
 msgid "Bash"
-msgstr ""
+msgstr "Bash"
 
 msgid "Live site"
-msgstr ""
+msgstr "线上站点"
 
 msgid "Compact older conversation history"
 msgstr "压缩较早的对话历史记录"
 
 msgid "User Name should not exceed {extra} characters"
-msgstr ""
+msgstr "用户名长度不能超过 {extra} 个字符"
 
 msgid "Ports {list} · {path}"
-msgstr ""
+msgstr "端口 {list} · {path}"
 
 msgid "Loading {count} skills"
-msgstr ""
+msgstr "正在加载 {count} 个技能"
 
 msgid "Sign in to continue."
 msgstr "请登录后继续。"
@@ -375,32 +381,34 @@ msgstr "请登录后继续。"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 个身份"
 
 msgid "Today"
 msgstr "今天"
 
+msgid "From"
+msgstr "从"
+
 msgid "Rejected"
-msgstr ""
+msgstr "已拒绝"
 
 msgid "Sign Transaction"
-msgstr ""
+msgstr "签名交易"
 
 msgid "Draft"
-msgstr ""
+msgstr "草稿"
 
 msgid "Domain"
 msgstr "域"
 
 msgid "Using {count} tools"
-msgstr ""
+msgstr "正在使用 {count} 个工具"
 
 msgid "Making 1 on-chain lookup"
-msgstr ""
+msgstr "正在查询 1 次链上数据"
 
 msgid "Active"
-msgstr ""
+msgstr "进行中"
 
 msgid "Needs your approval"
 msgstr "需要你的批准"
@@ -409,31 +417,31 @@ msgid "Thought"
 msgstr "思考过程"
 
 msgid "Preview sticker"
-msgstr ""
+msgstr "预览贴纸"
 
 msgid "Sign Typed Data"
-msgstr ""
+msgstr "签名类型化数据"
 
 msgid "Mon"
-msgstr ""
+msgstr "一"
 
 msgid "LIVE"
-msgstr ""
+msgstr "进行中"
 
 msgid "Unmuting..."
-msgstr ""
+msgstr "正在取消隐藏…"
 
 msgid "User Name should be at least {extra} characters"
-msgstr ""
+msgstr "用户名长度至少需要 {extra} 个字符"
 
 msgid "Web Fetch"
-msgstr ""
+msgstr "抓取网页"
 
 msgid "Streaming…"
-msgstr ""
+msgstr "正在回复…"
 
 msgid "Exploring 1 source"
-msgstr ""
+msgstr "正在探索 1 个来源"
 
 msgid "Conversation not found."
 msgstr "未找到该对话。"
@@ -442,7 +450,7 @@ msgid "Worked"
 msgstr "已完成工作"
 
 msgid "Update File"
-msgstr ""
+msgstr "更新文件"
 
 msgid "Failed to load history."
 msgstr "加载历史记录失败。"
@@ -450,26 +458,29 @@ msgstr "加载历史记录失败。"
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
 msgid_plural "# files for {pattern}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 个文件匹配 {pattern}"
 
 msgid "This conversation is archived."
 msgstr "此对话已归档。"
 
+#. placeholder {0}: token.symbol
+#. placeholder {1}: shortAddress(recipient)
+msgid "Transfer {formatted} {0} to {1}"
+msgstr "向 {1} 转账 {formatted} {0}"
+
 msgid "Search Posts"
-msgstr ""
+msgstr "搜索帖子"
 
 msgid "Checked 1 market"
-msgstr ""
+msgstr "已查看 1 个市场"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
 msgid_plural "# casts for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 条 Cast：{label}"
 
 msgid "Try searching for something else."
-msgstr ""
+msgstr "试试搜索其他东西。"
 
 msgid "Ran command"
 msgstr "已运行命令"
@@ -477,11 +488,14 @@ msgstr "已运行命令"
 msgid "Copy"
 msgstr "复制"
 
+msgid "Amount"
+msgstr "数量"
+
 msgid "Port {port} · {path}"
-msgstr ""
+msgstr "端口 {port} · {path}"
 
 msgid "Wrap"
-msgstr ""
+msgstr "换行"
 
 msgid "New chat"
 msgstr "新对话"
@@ -489,14 +503,13 @@ msgstr "新对话"
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 条结果：{query}"
 
 msgid "High effort"
 msgstr "深度思考"
 
 msgid "Added"
-msgstr ""
+msgstr "已添加"
 
 msgid "Reload"
 msgstr "重新生成"
@@ -505,19 +518,18 @@ msgid "Still thinking…"
 msgstr "仍在思考…"
 
 msgid "Output truncated"
-msgstr ""
+msgstr "输出已截断"
 
 msgid "Used 1 tool"
-msgstr ""
+msgstr "已使用 1 个工具"
 
 msgid "Upcoming"
-msgstr ""
+msgstr "即将推出"
 
 #. js-lingui:icu=%7BmatchCount%2C+plural%2C+one+%7B%23+match+for+%7Bpattern%7D%7D+other+%7B%23+matches+for+%7Bpattern%7D%7D%7D&pluralize_on=matchCount
 msgid "# match for {pattern}"
 msgid_plural "# matches for {pattern}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 处匹配 {pattern}"
 
 msgid "Thought briefly"
 msgstr "短暂思考"
@@ -526,13 +538,12 @@ msgid "Attach"
 msgstr "添加附件"
 
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result+for+%7Blabel%7D%7D+other+%7B%23+results+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# result for {label}"
 msgid_plural "# results for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 条结果：{label}"
 
 msgid "Reply"
 msgstr "回复"
@@ -548,10 +559,10 @@ msgid "Select model"
 msgstr "选择模型"
 
 msgid "Etherscan Request"
-msgstr ""
+msgstr "Etherscan 请求"
 
 msgid "Everyone can reply"
-msgstr ""
+msgstr "所有人可评论"
 
 msgid "Send"
 msgstr "发送"
@@ -560,44 +571,44 @@ msgid "Most capable"
 msgstr "能力最强"
 
 msgid "You've hit rock bottom."
-msgstr ""
+msgstr "你已经滑到底部啦～"
 
 msgid "Denied"
 msgstr "已拒绝"
 
 msgid "Updated todos {count} times"
-msgstr ""
+msgstr "已更新待办 {count} 次"
 
 msgid "Crypto Metadata"
-msgstr ""
+msgstr "加密元数据"
 
-#. placeholder {0}: input.chain_id
+#. placeholder {0}: transaction.chain_id
 msgid "chain {0}"
 msgstr "链 {0}"
 
 msgid "Queried {networks} social networks"
-msgstr ""
+msgstr "已查询 {networks} 个社交网络"
 
 msgid "Updated {name}"
-msgstr ""
+msgstr "已更新 {name}"
 
 msgid "Muting..."
-msgstr ""
+msgstr "隐藏中..."
 
 msgid "Exchange Info"
-msgstr ""
+msgstr "交易所信息"
 
 msgid "Nonce"
 msgstr "Nonce"
 
 msgid "Write File"
-msgstr ""
+msgstr "写入文件"
 
 msgid "Something went wrong."
 msgstr "出了点问题。"
 
 msgid "Get Followers"
-msgstr ""
+msgstr "获取关注者"
 
 msgid "Balanced"
 msgstr "均衡"
@@ -609,25 +620,25 @@ msgid "Pinned"
 msgstr "已置顶"
 
 msgid "OKX Request"
-msgstr ""
+msgstr "OKX 请求"
 
 msgid "Contract"
 msgstr "合约"
 
 msgid "Explored 1 source"
-msgstr ""
+msgstr "已探索 1 个来源"
 
 msgid "Wallet List"
-msgstr ""
+msgstr "钱包列表"
 
 msgid "ERC-20 Allowance"
-msgstr ""
+msgstr "ERC-20 授权额度"
 
 msgid "Executed"
-msgstr ""
+msgstr "已执行"
 
 msgid "exit {exitCode}"
-msgstr ""
+msgstr "退出 {exitCode}"
 
 msgid "Fastest responses"
 msgstr "响应最快"
@@ -636,10 +647,10 @@ msgid "Session options"
 msgstr "对话选项"
 
 msgid "Web Search"
-msgstr ""
+msgstr "网页搜索"
 
 msgid "EVM Transaction Rescue"
-msgstr ""
+msgstr "EVM 交易救援"
 
 msgid "Sign this message with your Firefly {chain} wallet?"
 msgstr "使用你的 Firefly {chain} 钱包签署此消息？"
@@ -649,34 +660,33 @@ msgid "{0} (testnet — no real value)"
 msgstr "{0}（测试网 — 无实际价值）"
 
 msgid "Created {name}"
-msgstr ""
+msgstr "已创建 {name}"
 
 msgid "Add"
-msgstr ""
+msgstr "添加"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 篇帖子：{label}"
 
 msgid "Sign Message"
-msgstr ""
+msgstr "签名消息"
 
 msgid "Exploring {count} sources"
-msgstr ""
+msgstr "正在探索 {count} 个来源"
 
 msgid "Follow"
-msgstr ""
+msgstr "关注"
 
 msgid "The reply was interrupted."
 msgstr "回复已中断。"
 
 msgid "Opening 1 site preview"
-msgstr ""
+msgstr "正在打开 1 个站点预览"
 
 msgid "Leave"
-msgstr ""
+msgstr "退出"
 
 msgid "This preview has expired"
 msgstr "此预览已过期"
@@ -685,46 +695,48 @@ msgid "Chain ID"
 msgstr "链 ID"
 
 msgid "Only people you mention"
-msgstr ""
+msgstr "只有你提及的人"
 
 msgid "Opened 1 site preview"
-msgstr ""
+msgstr "已打开 1 个站点预览"
 
 msgid "Wallet Balance"
-msgstr ""
+msgstr "钱包余额"
 
 msgid "Passed"
-msgstr ""
+msgstr "已通过"
 
 msgid "Only people you follow"
-msgstr ""
+msgstr "只有你关注的人"
 
 msgid "Unpin"
 msgstr "取消置顶"
 
 msgid "Image Context"
-msgstr ""
+msgstr "图像上下文"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=n
 msgid "# result"
 msgid_plural "# results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 条结果"
 
 msgid "Expand all"
-msgstr ""
+msgstr "全部展开"
 
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
+msgid "Network"
+msgstr "网络"
+
 msgid "Unfollow"
-msgstr ""
+msgstr "取消关注"
 
 msgid "No one can reply"
-msgstr ""
+msgstr "禁止评论"
 
 msgid "Media error. Attempting recovery..."
-msgstr ""
+msgstr "媒体出错，正在尝试恢复…"
 
 msgid "Edit {files} files"
 msgstr "编辑了 {files} 个文件"
@@ -732,11 +744,10 @@ msgstr "编辑了 {files} 个文件"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
 msgid_plural "# transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 笔交易"
 
 msgid "Sat"
-msgstr ""
+msgstr "六"
 
 msgid "Opening..."
 msgstr "正在打开…"
@@ -745,13 +756,13 @@ msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 选择 · Enter 确认"
 
 msgid "{head} among {total} wallets"
-msgstr ""
+msgstr "{head} 等 {total} 个钱包"
 
 msgid "Post has been deleted"
-msgstr ""
+msgstr "帖子已被删除"
 
 msgid "Making 1 trade lookup"
-msgstr ""
+msgstr "正在查询 1 次交易数据"
 
 msgid "Gas at most"
 msgstr "最高 Gas"
@@ -760,9 +771,9 @@ msgid "Deploy a new contract"
 msgstr "部署新合约"
 
 msgid "{formattedVol} Vol."
-msgstr ""
+msgstr "{formattedVol} 交易量"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "向 {0} 发送一笔金额为零的交易"
 
@@ -770,86 +781,86 @@ msgid "Previous 30 Days"
 msgstr "过去 30 天"
 
 msgid "Restricted Region"
-msgstr ""
+msgstr "受限地区"
 
 msgid "Loading 1 skill"
-msgstr ""
+msgstr "正在加载 1 个技能"
 
 msgid "Completed"
-msgstr ""
+msgstr "已完成"
 
 msgid "Pin"
 msgstr "置顶"
 
 msgid "Collapse all"
-msgstr ""
+msgstr "全部收起"
 
 msgid "Read File"
-msgstr ""
+msgstr "读取文件"
 
 msgid "Unwrap"
-msgstr ""
+msgstr "不换行"
 
 msgid "Mute"
-msgstr ""
+msgstr "隐藏"
 
 msgid "Checking {count} markets"
-msgstr ""
+msgstr "正在查看 {count} 个市场"
 
 msgid "Edit 1 file"
 msgstr "编辑了 1 个文件"
 
 msgid "Unmute"
-msgstr ""
+msgstr "取消隐藏"
 
 msgid "Final outcome: {outcomeLabel}"
-msgstr ""
+msgstr "最终结果：{outcomeLabel}"
 
 msgid "Todo"
-msgstr ""
+msgstr "待办"
 
 msgid "Final review"
-msgstr ""
+msgstr "最终审核"
 
 msgid "unknown"
 msgstr "未知"
 
 msgid "Line wrap"
-msgstr ""
+msgstr "自动换行"
 
 msgid "Display Name should not be blank"
-msgstr ""
+msgstr "全名不可以为空"
 
 msgid "Get Following"
-msgstr ""
+msgstr "获取关注中"
 
 msgid "Web3, answered."
 msgstr "Web3，有问必答。"
 
 msgid "Updating todos {count} times"
-msgstr ""
+msgstr "正在更新待办 {count} 次"
 
 msgid "Glob"
-msgstr ""
+msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "分享功能即将推出。"
 
 msgid "View on explorer"
-msgstr ""
+msgstr "在区块链浏览器查看"
 
 msgid "Using 1 tool"
-msgstr ""
+msgstr "正在使用 1 个工具"
 
 #. placeholder {0}: data.slice(0, 10)
 msgid "The calldata is not a plain transfer or approval, so what this call does cannot be read off the transaction. Only send it if you know what produced it ({0}…)."
 msgstr "该调用数据不是普通的转账或授权，因此无法从交易中直接读出其作用。只有在你知道其来源时才应发送（{0}…）。"
 
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 msgid "Ports {list}"
-msgstr ""
+msgstr "端口 {list}"
 
 msgid "Updating todos"
 msgstr "正在更新待办"
@@ -858,88 +869,94 @@ msgid "This deploys a contract rather than calling one. Nothing here says what t
 msgstr "这会部署一个合约，而不是调用现有合约。此处无法看出该合约的功能。"
 
 msgid "Search Markets"
-msgstr ""
+msgstr "搜索市场"
 
 msgid "Load Skill"
-msgstr ""
+msgstr "加载技能"
 
 msgid "Polymarket"
-msgstr ""
+msgstr "Polymarket"
 
 msgid "Account Connection"
-msgstr ""
+msgstr "账户连接"
 
 msgid "Attachments are not supported yet."
 msgstr "暂不支持附件。"
 
 msgid "Sorry, there is no wallet address available for tipping."
-msgstr ""
+msgstr "对不起，未找到合适的地址用来打赏。"
 
 msgid "Flash"
 msgstr "极速"
 
 msgid "Made 1 trade lookup"
-msgstr ""
+msgstr "已查询 1 次交易数据"
 
 msgid "Pending"
-msgstr ""
+msgstr "确认中"
 
 msgid "Made 1 on-chain lookup"
-msgstr ""
+msgstr "已查询 1 次链上数据"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
 msgstr "调用 {0} 处的合约"
 
 msgid "Bio should be at least {extra} characters"
-msgstr ""
+msgstr "个人简介应至少包含 {extra} 个字符"
 
 msgid "Fear and Greed"
-msgstr ""
+msgstr "恐惧贪婪指数"
 
 msgid "Swap"
-msgstr ""
+msgstr "兑换"
 
 msgid "Start a new chat"
 msgstr "开始新对话"
 
 msgid "Tue"
-msgstr ""
+msgstr "二"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
 msgstr "这是无限额授权。在撤销之前，{0} 可以随时将此代币转出钱包，无需进一步确认。"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "已取消"
 
 msgid "Streaming Error"
-msgstr ""
+msgstr "推流错误"
 
 msgid "Could not copy the link."
 msgstr "无法复制链接。"
 
 msgid "Get Feed"
-msgstr ""
+msgstr "获取动态"
 
 msgid "Members"
-msgstr ""
+msgstr "成员"
+
+msgid "Value"
+msgstr "价值"
+
+msgid "tokens"
+msgstr "代币"
 
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 msgid "Failed to load video source. Format may be unsupported."
-msgstr ""
+msgstr "无法加载视频源。可能不支持该格式。"
 
 msgid "Followers"
-msgstr ""
+msgstr "关注者"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This grants {0} the right to move this token out of the wallet without another confirmation. It stays in force until it is spent or revoked."
 msgstr "这将授予 {0} 在无需再次确认的情况下将此代币转出钱包的权限。该授权在使用完毕或被撤销前一直有效。"
 
 msgid "Clear"
-msgstr ""
+msgstr "清空"
 
 msgid "Running command"
 msgstr "正在运行命令"
@@ -957,60 +974,54 @@ msgid "Editing {files} files"
 msgstr "正在编辑 {files} 个文件"
 
 msgid "Making {count} trade lookups"
-msgstr ""
+msgstr "正在查询 {count} 次交易数据"
 
 msgid "Type filter"
-msgstr ""
+msgstr "类型筛选"
 
 msgid "Fri"
-msgstr ""
+msgstr "五"
 
 msgid "No results for \"{keyword}\""
-msgstr ""
-
-#. placeholder {0}: amount.toString()
-#. placeholder {1}: shortAddress(input.to ?? '')
-#. placeholder {2}: shortAddress(recipient)
-msgid "Transfer {0} units of the token at {1} to {2}"
-msgstr "将代币 {1} 的 {0} 单位转给 {2}"
+msgstr "未找到与 \"{keyword}\" 相关的结果"
 
 msgid "No dispute"
-msgstr ""
+msgstr "无争议"
 
-#. placeholder {0}: shortAddress(input.to ?? '')
+#. placeholder {0}: shortAddress(transaction.to ?? '')
 #. placeholder {1}: formatUnits(value.toString(), 18)
 msgid "Call the contract at {0} with {1} {symbol}"
 msgstr "使用 {1} {symbol} 调用 {0} 处的合约"
 
 msgid "Checked {count} markets"
-msgstr ""
+msgstr "已查看 {count} 个市场"
 
 msgid "Yesterday"
 msgstr "昨天"
 
 msgid "Opening {count} site previews"
-msgstr ""
+msgstr "正在打开 {count} 个站点预览"
 
 msgid "Following"
-msgstr ""
+msgstr "正在关注"
 
 msgid "Loaded {count} skills"
-msgstr ""
+msgstr "已加载 {count} 个技能"
 
 msgid "Display Name should not exceed {extra} characters"
-msgstr ""
+msgstr "全名不可以超过 {extra} 个字"
 
 msgid "Stop"
 msgstr "停止"
 
 msgid "Opened {count} site previews"
-msgstr ""
+msgstr "已打开 {count} 个站点预览"
 
 msgid "Loaded 1 skill"
-msgstr ""
+msgstr "已加载 1 个技能"
 
 msgid "Uniswap V3 Liquidity"
-msgstr ""
+msgstr "Uniswap V3 流动性"
 
 msgid "Close"
 msgstr "关闭"
@@ -1018,20 +1029,24 @@ msgstr "关闭"
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post%7D+other+%7B%23+posts%7D%7D&pluralize_on=n
 msgid "# post"
 msgid_plural "# posts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 篇帖子"
 
 msgid "Running {count} commands"
 msgstr "正在运行 {count} 条命令"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
-msgstr ""
+msgstr "向 DeFiUnited 捐赠了 {formattedAmount} {symbol}"
 
 msgid "Share"
 msgstr "分享"
 
 msgid "Smart"
 msgstr "智能"
+
+#. placeholder {0}: shortAddress(spender)
+#. placeholder {1}: token.symbol
+msgid "Approve {0} to spend {formatted} {1}"
+msgstr "授权 {0} 使用 {formatted} {1}"
 
 msgid "Retire this conversation and start fresh"
 msgstr "结束此对话并重新开始"
@@ -1040,10 +1055,9 @@ msgid "Reload is coming soon."
 msgstr "重新生成功能即将推出。"
 
 msgid "Made {etherscanCount} Etherscan requests"
-msgstr ""
+msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"
 msgid_plural "# wallets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "# 个钱包"

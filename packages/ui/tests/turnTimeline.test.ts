@@ -9,6 +9,7 @@ import {
     featuredToolPart,
     formatDuration,
     formatVisibleDuration,
+    isSingleToolGroup,
     isToolIncomplete,
     resolveThinkEffort,
     type TimelineNode,
@@ -63,6 +64,56 @@ describe('classifyToolActivity', () => {
         expect(classifyToolActivity('todo')).toBe('todo');
         expect(classifyToolActivity('sandbox_preview')).toBe('preview');
         expect(classifyToolActivity('firefly_wallet_list')).toBe('wallet');
+    });
+});
+
+describe('isSingleToolGroup', () => {
+    it('is true for one dynamic-tool part', () => {
+        expect(
+            isSingleToolGroup({
+                kind: 'edit',
+                parts: [{ index: 0, part: tool('write_file', 'output-available') }],
+                running: false,
+                settled: true,
+                count: 1,
+                fileCount: 1,
+                thinkEffort: null,
+                durationMs: 1_100,
+                startMs: undefined,
+            }),
+        ).toBe(true);
+    });
+
+    it('is false for two tools or a think row', () => {
+        expect(
+            isSingleToolGroup({
+                kind: 'explore',
+                parts: [
+                    { index: 0, part: tool('grep', 'output-available', { toolCallId: 'g1' }) },
+                    { index: 1, part: tool('read_file', 'output-available', { toolCallId: 'r1' }) },
+                ],
+                running: false,
+                settled: true,
+                count: 2,
+                fileCount: 0,
+                thinkEffort: null,
+                durationMs: 8_000,
+                startMs: undefined,
+            }),
+        ).toBe(false);
+        expect(
+            isSingleToolGroup({
+                kind: 'think',
+                parts: [{ index: 0, part: { type: 'reasoning', state: 'done', text: 'Need a write.' } }],
+                running: false,
+                settled: true,
+                count: 1,
+                fileCount: 0,
+                thinkEffort: 'brief',
+                durationMs: 800,
+                startMs: undefined,
+            }),
+        ).toBe(false);
     });
 });
 
@@ -282,6 +333,20 @@ describe('buildTurnTimeline', () => {
         expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', count: 2 } });
     });
 
+    it('does not wrap a single edit as a group', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } })],
+                'complete',
+            ),
+        );
+        expect(nodes).toHaveLength(1);
+        expect(nodes[0]).toMatchObject({
+            type: 'standalone',
+            part: { type: 'dynamic-tool', toolName: 'write_file' },
+        });
+    });
+
     it('does not wrap a single tool call as Worked', () => {
         const nodes = buildTurnTimeline(
             assistant(
@@ -293,8 +358,8 @@ describe('buildTurnTimeline', () => {
                 'complete',
             ),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['group', 'group', 'standalone']);
-        expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'explore', count: 1 } });
+        expect(nodes.map((node) => node.type)).toEqual(['group', 'standalone', 'standalone']);
+        expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'dynamic-tool', toolName: 'grep' } });
     });
 
     it('does not wrap a single activity kind as Worked, even with several tools', () => {
@@ -328,7 +393,7 @@ describe('buildTurnTimeline', () => {
         expect(nodes[0].parts).toHaveLength(2);
     });
 
-    it('folds settled tools into Worked and keeps the live window to in-flight calls', () => {
+    it('keeps settled tools in the open window so later calls can still join', () => {
         const nodes = buildTurnTimeline(
             assistant([
                 tool('grep', 'output-available', { toolCallId: 'g1' }),
@@ -337,17 +402,78 @@ describe('buildTurnTimeline', () => {
                 tool('bash', 'input-available', { toolCallId: 'b1' }),
             ]),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['worked', 'tool-window']);
-        expect(nodes[1]).toMatchObject({
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window']);
+        expect(nodes[0]).toMatchObject({
             type: 'tool-window',
             featured: { part: { toolCallId: 'b1' } },
         });
-        if (nodes[0]?.type !== 'worked' || nodes[1]?.type !== 'tool-window') return;
+        if (nodes[0]?.type !== 'tool-window') return;
+        expect(nodes[0].parts.map((item) => item.part.toolCallId)).toEqual(['g1', 'w1', 'r1', 'b1']);
+    });
+
+    it('does not fold a settled mixed run into Worked while the turn is still streaming', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window']);
+        if (nodes[0]?.type !== 'tool-window') return;
+        expect(nodes[0].parts.map((item) => item.part.toolCallId)).toEqual(['g1', 'w1']);
+    });
+
+    it('closes the open window as Worked when the agent starts a text reply', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                { type: 'text', state: 'streaming', text: 'Patched the file.' },
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone']);
+        if (nodes[0]?.type !== 'worked') return;
         expect(describeWorked(nodes[0])).toEqual([
             { type: 'part', toolName: 'grep' },
             { type: 'part', toolName: 'write_file' },
         ]);
-        expect(nodes[1].parts.map((item) => item.part.toolCallId)).toEqual(['r1', 'b1']);
+        expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'text' } });
+    });
+
+    it('closes the open window as Worked when an authorization card starts', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                {
+                    type: 'authorization',
+                    displayName: 'Connect GitHub',
+                    description: 'Authorize to continue.',
+                    state: 'required',
+                    authorization: { url: 'https://example.com/auth' },
+                },
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone']);
+        expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'authorization' } });
+    });
+
+    it('closes the open window as Worked once the turn completes', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked']);
+        if (nodes[0]?.type !== 'worked') return;
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'part', toolName: 'grep' },
+            { type: 'part', toolName: 'write_file' },
+        ]);
     });
 
     it('features the later incomplete tool across kinds', () => {
@@ -363,10 +489,13 @@ describe('buildTurnTimeline', () => {
         });
     });
 
-    it('keeps a single in-flight tool as a group', () => {
+    it('keeps a single in-flight tool as the tool row', () => {
         const nodes = buildTurnTimeline(assistant([tool('grep', 'input-available', { toolCallId: 'g1' })]));
         expect(nodes).toHaveLength(1);
-        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', running: true, count: 1 } });
+        expect(nodes[0]).toMatchObject({
+            type: 'standalone',
+            part: { type: 'dynamic-tool', toolName: 'grep', state: 'input-available' },
+        });
     });
 
     it('splits the live window around a think row', () => {
@@ -378,16 +507,19 @@ describe('buildTurnTimeline', () => {
                 tool('write_file', 'input-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
             ]),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['tool-window', 'group', 'group']);
+        expect(nodes.map((node) => node.type)).toEqual(['tool-window', 'group', 'standalone']);
         expect(nodes[0]).toMatchObject({
             type: 'tool-window',
             featured: { part: { toolCallId: 'r1' } },
         });
         expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'think' } });
-        expect(nodes[2]).toMatchObject({ type: 'group', group: { kind: 'edit', running: true, count: 1 } });
+        expect(nodes[2]).toMatchObject({
+            type: 'standalone',
+            part: { type: 'dynamic-tool', toolName: 'write_file', state: 'input-available' },
+        });
     });
 
-    it('returns settled groups once every tool in the run has finished', () => {
+    it('keeps a settled same-kind run in the open window until the turn completes', () => {
         const nodes = buildTurnTimeline(
             assistant([
                 tool('grep', 'output-available', { toolCallId: 'g1' }),
@@ -395,7 +527,10 @@ describe('buildTurnTimeline', () => {
             ]),
         );
         expect(nodes).toHaveLength(1);
-        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', running: false, count: 2 } });
+        expect(nodes[0]).toMatchObject({
+            type: 'tool-window',
+            featured: { part: { toolCallId: 'r1' } },
+        });
     });
 
     it('keeps HITL cards outside the Worked collapse', () => {
@@ -416,7 +551,7 @@ describe('buildTurnTimeline', () => {
                 'complete',
             ),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['group', 'standalone', 'standalone']);
+        expect(nodes.map((node) => node.type)).toEqual(['standalone', 'standalone', 'standalone']);
         expect(nodes[1]).toMatchObject({
             type: 'standalone',
             part: { type: 'dynamic-tool', toolName: 'ask_question' },
@@ -454,7 +589,7 @@ describe('buildTurnTimeline', () => {
         });
     });
 
-    it('keeps later settled tools in Worked after a HITL reply', () => {
+    it('opens a new tool window after a HITL reply until that window also closes', () => {
         const nodes = buildTurnTimeline(
             assistant([
                 tool('grep', 'output-available', { toolCallId: 'g1' }),
@@ -480,6 +615,41 @@ describe('buildTurnTimeline', () => {
                 tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'b.ts' } }),
                 tool('bash', 'output-available', { toolCallId: 'b1' }),
             ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone', 'tool-window']);
+        if (nodes[2]?.type !== 'tool-window') return;
+        expect(nodes[2].parts.map((item) => item.part.toolCallId)).toEqual(['r1', 'b1']);
+    });
+
+    it('closes the window after HITL once the later run settles and the turn completes', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                    {
+                        type: 'dynamic-tool',
+                        toolCallId: 'approve-1',
+                        toolName: 'signTx',
+                        state: 'approval-responded',
+                        input: {},
+                        approval: { id: 'a' },
+                        toolMetadata: {
+                            eve: {
+                                inputRequest: {
+                                    kind: 'tool-approval',
+                                    prompt: 'Approve tool call: signTx',
+                                    requestId: 'a',
+                                },
+                                inputResponse: { optionId: 'approve' },
+                            },
+                        },
+                    },
+                    tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'b.ts' } }),
+                    tool('bash', 'output-available', { toolCallId: 'b1' }),
+                ],
+                'complete',
+            ),
         );
         expect(nodes.map((node) => node.type)).toEqual(['worked', 'standalone', 'worked']);
         if (nodes[2]?.type !== 'worked') return;
@@ -546,14 +716,39 @@ describe('buildTurnTimeline', () => {
                 },
                 meta: { at: '2026-01-01T00:00:08.000Z', id: 'e2' },
             },
+            {
+                type: 'actions.requested',
+                data: {
+                    actions: [{ kind: 'tool-call', callId: 'r1', toolName: 'read_file', input: {} }],
+                    sequence: 3,
+                    stepIndex: 0,
+                    turnId: 'turn-1',
+                },
+                meta: { at: '2026-01-01T00:00:08.000Z', id: 'e3' },
+            },
+            {
+                type: 'action.result',
+                data: {
+                    result: { kind: 'tool-result', callId: 'r1', toolName: 'read_file', output: {} },
+                    sequence: 4,
+                    status: 'completed',
+                    stepIndex: 0,
+                    turnId: 'turn-1',
+                },
+                meta: { at: '2026-01-01T00:00:12.000Z', id: 'e4' },
+            },
         ];
         const nodes = buildTurnTimeline(
             assistant(
-                [tool('grep', 'output-available', { toolCallId: 'g1' }), { type: 'text', state: 'done', text: 'ok' }],
+                [
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+                    { type: 'text', state: 'done', text: 'ok' },
+                ],
                 'complete',
             ),
             { events },
         );
-        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', durationMs: 8_000 } });
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', durationMs: 12_000 } });
     });
 });

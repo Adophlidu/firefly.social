@@ -1,0 +1,111 @@
+/* GitHub Prettylights — the colors github.com uses on fenced code, not
+   product UI tokens. Keywords, strings, names, and numbers need distinct
+   hues; mapping them onto brand/success/warn made them collapse. Loaded
+   by FileToolResult, BashToolResult, and CodeBlock so catalog + chat
+   both see highlight.js spans. */
+
+:root,
+.light {
+    --md-syntax-comment: #656d76;
+    --md-syntax-keyword: #cf222e;
+    --md-syntax-entity: #8250df;
+    --md-syntax-constant: #0550ae;
+    --md-syntax-string: #0a3069;
+    --md-syntax-variable: #953800;
+    --md-syntax-tag: #116329;
+}
+
+.dark {
+    --md-syntax-comment: #8b949e;
+    --md-syntax-keyword: #ff7b72;
+    --md-syntax-entity: #d2a8ff;
+    --md-syntax-constant: #79c0ff;
+    --md-syntax-string: #a5d6ff;
+    --md-syntax-variable: #ffa657;
+    --md-syntax-tag: #7ee787;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        --md-syntax-comment: #8b949e;
+        --md-syntax-keyword: #ff7b72;
+        --md-syntax-entity: #d2a8ff;
+        --md-syntax-constant: #79c0ff;
+        --md-syntax-string: #a5d6ff;
+        --md-syntax-variable: #ffa657;
+        --md-syntax-tag: #7ee787;
+    }
+}
+
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+    color: var(--md-syntax-comment);
+}
+
+.hljs-quote {
+    color: var(--md-syntax-tag);
+}
+
+.hljs-keyword,
+.hljs-doctag,
+.hljs-type,
+.hljs-template-tag,
+.hljs-variable.language_ {
+    color: var(--md-syntax-keyword);
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_,
+.hljs-section {
+    color: var(--md-syntax-entity);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+    color: var(--md-syntax-constant);
+}
+
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+    color: var(--md-syntax-string);
+}
+
+.hljs-built_in,
+.hljs-symbol {
+    color: var(--md-syntax-variable);
+}
+
+.hljs-name,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+    color: var(--md-syntax-tag);
+}
+
+.hljs-addition {
+    color: var(--md-syntax-tag);
+}
+
+.hljs-deletion {
+    color: var(--md-syntax-keyword);
+}
+
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: 700;
+}

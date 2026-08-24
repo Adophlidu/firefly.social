@@ -120,7 +120,7 @@ msgid "Low on balance? Your Firefly Wallet can automatically cover the rest."
 msgstr "残高不足ですか？Firefly ウォレットが不足分を自動補填できます。"
 
 msgid "Expires {dayEtDateText} ET"
-msgstr ""
+msgstr "東部時間 {dayEtDateText} に期限切れ"
 
 msgid "Failed to create predict wallet. {message}"
 msgstr "予測ウォレットの作成に失敗しました。{message}"
@@ -627,7 +627,7 @@ msgid "Rate"
 msgstr "レート"
 
 msgid "Fill immediately; any unfilled amount is canceled."
-msgstr ""
+msgstr "直ちに約定。未約定分はキャンセルされます。"
 
 msgid "No more orders"
 msgstr "これ以上の注文はありません"
@@ -865,7 +865,7 @@ msgid "Current Price"
 msgstr "現在価格"
 
 msgid "Order expires at the next 12:00 AM ET."
-msgstr ""
+msgstr "次の東部時間午前 0 時に期限切れになります。"
 
 msgid "Wallet is unavailable."
 msgstr "ウォレットを利用できません。"
@@ -901,7 +901,7 @@ msgid "Market"
 msgstr "マーケット"
 
 msgid "12am ET"
-msgstr ""
+msgstr "東部時間午前 0 時"
 
 msgid "EVM"
 msgstr "EVM"
@@ -968,7 +968,7 @@ msgid "Adjust Leverage"
 msgstr "レバレッジを調整"
 
 msgid "Expiration"
-msgstr ""
+msgstr "有効期限"
 
 msgid "Stop Loss"
 msgstr "ストップロス"
@@ -1050,7 +1050,7 @@ msgid "Margin mode cannot be changed while a position is open."
 msgstr "ポジション保有中は証拠金モードを変更できません。"
 
 msgid "Failed to calculate expiration time. Please retry."
-msgstr ""
+msgstr "有効期限の計算に失敗しました。もう一度お試しください。"
 
 msgid "Order submitted."
 msgstr "注文を送信しました。"
@@ -1208,7 +1208,7 @@ msgid "PIN is too weak. Avoid sequential digits."
 msgstr "PIN が弱すぎます。連続した数字は避けてください。"
 
 msgid "Selected expiration rule is no longer available. Please select again."
-msgstr ""
+msgstr "選択した有効期限ルールは利用できなくなりました。もう一度選択してください。"
 
 msgid "Amount exceeds the available margin"
 msgstr "金額が利用可能な証拠金を超えています"
@@ -1441,10 +1441,10 @@ msgid "New Total"
 msgstr "新しい合計"
 
 msgid "Good Till Canceled"
-msgstr ""
+msgstr "キャンセルまで有効"
 
 msgid "Order remains open until filled or canceled."
-msgstr ""
+msgstr "約定またはキャンセルまで注文は有効です。"
 
 msgid "Bridged"
 msgstr "ブリッジ済み"
@@ -1533,7 +1533,7 @@ msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> 
 msgstr "<0>CEX</0>からの直接送金には対応しておらず、最低 <1>${minDepositUsd}</1> が必要です。"
 
 msgid "Immediate or Cancel"
-msgstr ""
+msgstr "即時約定またはキャンセル"
 
 msgid "The market is marked as closed."
 msgstr "このマーケットはクローズ済みとしてマークされています。"

@@ -1,5 +1,6 @@
 'use client';
 
+import EthereumChainIcon from '@dimensiondev/assets/chains/ethereum.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArrowsRightLeftIcon,
@@ -9,6 +10,8 @@ import {
     ChartBarIcon,
     ChatBubbleBottomCenterTextIcon,
     ChatBubbleLeftRightIcon,
+    ChevronDownIcon,
+    ChevronUpIcon,
     CircleStackIcon,
     ClipboardDocumentListIcon,
     ClockIcon,
@@ -49,7 +52,7 @@ import { getStoredInputResponse } from '#/inputResponseStore.js';
 import { parseBashResult } from '#/parseBashResult.js';
 import { type FileDiffStat as FileDiffStatView, parseFileDiff } from '#/parseFileDiff.js';
 import { fileDiffStatFromLines, parseFileWrite } from '#/parseFileWrite.js';
-import { parseTodoResult } from '#/parseTodoResult.js';
+import { areTodosFinished, parseTodoResult } from '#/parseTodoResult.js';
 import { QuestionOptionList } from '#/QuestionOptionList.js';
 import { inputRequestId, isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/resolveInputAnswer.js';
 import { TodoToolResult } from '#/TodoToolResult.js';
@@ -206,30 +209,68 @@ const TOOL_ICONS: Record<ToolRowIcon, ReactNode> = {
  * Rendered above the Approve / Deny buttons so the payload can be read
  * before the call is authorized.
  */
-const WalletApprovalBody = memo(function WalletApprovalBody({ view }: { view: WalletApprovalView }) {
+function isAmountRow(label: string): boolean {
+    return label === 'Value' || label === 'Amount';
+}
+
+function isNetworkRow(label: string): boolean {
+    return label === 'Network' || label === 'Chain';
+}
+
+function showEthereumMark(label: string, value: string): boolean {
+    return isNetworkRow(label) && !value.toLowerCase().includes('solana');
+}
+
+const WalletApprovalBody = memo(function WalletApprovalBody({
+    view,
+    children,
+}: {
+    view: WalletApprovalView;
+    children?: ReactNode;
+}) {
+    const amount = view.rows.find((row) => isAmountRow(row.label));
+    const detailRows = amount ? view.rows.filter((row) => !isAmountRow(row.label)) : view.rows;
+
     return (
-        <div className="ml-[21px] flex flex-col gap-2">
+        <div className="border-secondaryLine bg-lightBg w-full max-w-80 overflow-hidden rounded-2xl border">
             {view.warnings.map((warning) => (
-                <p key={warning} className="text-warn text-sm leading-5 whitespace-pre-wrap">
+                <p key={warning} className="border-line text-warn border-b px-3 py-2 text-xs leading-4">
                     {warning}
                 </p>
             ))}
-            <p className="text-main text-sm leading-5 whitespace-pre-wrap">{view.headline}</p>
-            {view.rows.length > 0 ? (
-                <dl className="flex flex-col gap-1 text-sm leading-5">
-                    {view.rows.map((row) => (
-                        <div key={row.label} className="flex gap-2">
-                            <dt className="text-second shrink-0">{row.label}</dt>
-                            <dd className="text-main min-w-0 break-all">{row.value}</dd>
+            {amount ? (
+                <div className="border-line border-b p-3 text-center">
+                    <p className="text-main text-xl font-semibold tracking-tight">{amount.value}</p>
+                </div>
+            ) : !view.payload ? (
+                <p className="border-line text-main border-b px-3 py-2.5 text-sm leading-5">{view.headline}</p>
+            ) : null}
+            {view.payload ? (
+                <div className="border-line border-b px-3 py-2.5">
+                    <p className="bg-primaryBottom text-main max-h-24 overflow-y-auto rounded-xl px-2.5 py-2 text-sm leading-5 break-words whitespace-pre-wrap">
+                        {view.payload}
+                    </p>
+                </div>
+            ) : null}
+            {detailRows.length > 0 ? (
+                <dl className="divide-line divide-y">
+                    {detailRows.map((row) => (
+                        <div key={row.label} className="flex items-center justify-between gap-3 px-3 py-2">
+                            <dt className="text-second shrink-0 text-xs">{row.label}</dt>
+                            <dd
+                                className="text-main flex min-w-0 items-center justify-end gap-1 text-right text-xs font-medium"
+                                title={row.value}
+                            >
+                                {showEthereumMark(row.label, row.value) ? (
+                                    <EthereumChainIcon className="size-3.5 shrink-0" width={14} height={14} />
+                                ) : null}
+                                <span className="truncate">{row.value}</span>
+                            </dd>
                         </div>
                     ))}
                 </dl>
             ) : null}
-            {view.payload ? (
-                <p className="text-second max-h-36 overflow-y-auto text-xs break-all whitespace-pre-wrap">
-                    {view.payload}
-                </p>
-            ) : null}
+            {children ? <div className="border-line border-t p-3">{children}</div> : null}
         </div>
     );
 });
@@ -243,17 +284,57 @@ const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatVi
     );
 });
 
+/** Phrase after the tool name. In-flight keeps the separator dot; settled rows drop it and mute the detail. */
+function ToolRowPhrase({
+    running,
+    href,
+    danger,
+    children,
+}: {
+    running: boolean;
+    href?: string | null;
+    danger?: boolean;
+    children: ReactNode;
+}) {
+    const color = danger ? 'text-danger' : running ? 'text-second' : 'text-third';
+    const detail = href ? (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={classNames('min-w-0 truncate text-xs hover:underline', color)}
+        >
+            {children}
+        </a>
+    ) : (
+        <span className={classNames('min-w-0 truncate text-xs', color)}>{children}</span>
+    );
+
+    if (running) {
+        return (
+            <>
+                <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
+                {detail}
+            </>
+        );
+    }
+
+    return <span className="ml-1.5 flex min-w-0">{detail}</span>;
+}
+
 /**
  * One tool-call summary row, adapted from eve's own reference chat UI
  * (deepseek-harness's packages/client/ui-tool/src/client/tool/components/ToolRow.tsx):
- * a single collapsed line — variant icon, tool name, a separator dot, a
+ * a single collapsed line — variant icon, tool name, then a
  * one-line schema-aware phrase. The detail tracks live status: a short
  * phrase while the call is in flight, a result sentence once it arrives,
  * or the error message (in the error color) if it fails. `write_file` shows
  * green `+N` / red `-N` next to the phrase when a diff is present, and a
  * compact card (same chrome as bash) with a syntax-highlighted diff body.
  * `bash` also renders a compact terminal with the command and shell output. `todo`
- * renders each step with a status icon and strikes through finished items.
+ * renders each step with a status icon and strikes through finished items. A
+ * finished list (every step completed or cancelled) starts collapsed; click
+ * the row to expand every item.
  * A running call keeps its icon and pulses the whole summary row left-to-right
  * instead of a spinner.
  *
@@ -266,9 +347,8 @@ const FileDiffStat = memo(function FileDiffStat({ stat }: { stat: FileDiffStatVi
  * tool-approval cards skip the generic "Approve tool call: X" string and
  * only show the option buttons. Question cards render a radio list instead
  * of chips; arrow keys move the highlight even while the composer is
- * focused. Once the user has replied, or the card is
- * no longer on the latest message, the selected answer is shown and the
- * reply controls are not.
+ * focused. Once the user has replied, the card collapses to a one-line
+ * summary of the answer; expand it to read the question and the choice.
  */
 export const ToolCallCard = memo(function ToolCallCard({
     part,
@@ -282,13 +362,18 @@ export const ToolCallCard = memo(function ToolCallCard({
 }: ToolCallCardProps) {
     const { t } = useLingui();
     const [freeformText, setFreeformText] = useState('');
+    const [walletExpanded, setWalletExpanded] = useState(false);
+    const [questionExpanded, setQuestionExpanded] = useState(false);
+    const [todosExpanded, setTodosExpanded] = useState(false);
 
     const requestId = inputRequestId(part);
     const inputAnswer = resolveInputAnswer(part, requestId ? getStoredInputResponse(requestId) : undefined);
     const isQuestion = isQuestionInputPart(part);
+    const walletApproval = isQuestion ? null : describeWalletApprovalFromPart(part);
+    const isWalletHitl = Boolean(walletApproval && part.toolMetadata?.eve?.inputRequest);
     const isInputCard =
         part.state === 'approval-requested' ||
-        (isQuestion &&
+        ((isQuestion || isWalletHitl) &&
             (part.state === 'approval-responded' || part.state === 'output-available' || Boolean(inputAnswer)));
 
     if (isInputCard) {
@@ -296,8 +381,133 @@ export const ToolCallCard = memo(function ToolCallCard({
         const model = toolRowModel(part.toolName, part.input, undefined, undefined);
         const pending = part.state === 'approval-requested' && interactive && !inputAnswer;
         const questionPrompt = isQuestion ? resolveInputPrompt(part) : undefined;
-        const walletApproval = isQuestion ? null : describeWalletApprovalFromPart(part);
         const options = inputRequest?.options ?? [];
+        const walletSettledDetail =
+            inputAnswer ?? (part.state === 'output-denied' ? part.approval?.reason?.trim() || t`Denied` : undefined);
+        const walletDenied = part.state === 'output-denied' || inputAnswer === 'Deny';
+
+        if (isQuestion && !pending && inputAnswer) {
+            return (
+                <div className="flex flex-col gap-2">
+                    <button
+                        type="button"
+                        className="group flex h-6 w-full min-w-0 items-center text-left"
+                        aria-expanded={questionExpanded}
+                        onClick={() => setQuestionExpanded((current) => !current)}
+                    >
+                        <span className="flex max-w-full min-w-0 items-center">
+                            <span
+                                className="text-second relative flex size-3.5 shrink-0 items-center justify-center"
+                                aria-hidden
+                            >
+                                <span
+                                    className={classNames(
+                                        'inline-flex transition-opacity',
+                                        questionExpanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
+                                    )}
+                                >
+                                    <ChatBubbleLeftRightIcon width={14} height={14} />
+                                </span>
+                                {questionExpanded ? (
+                                    <ChevronUpIcon
+                                        width={14}
+                                        height={14}
+                                        className="text-second absolute inset-0 m-auto"
+                                    />
+                                ) : (
+                                    <ChevronDownIcon
+                                        width={14}
+                                        height={14}
+                                        className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
+                                    />
+                                )}
+                            </span>
+                            <span className="text-second ml-1.5 shrink-0 text-xs">{model.title}</span>
+                            <ToolRowPhrase running={false}>{inputAnswer}</ToolRowPhrase>
+                        </span>
+                    </button>
+                    {questionExpanded ? (
+                        <>
+                            {questionPrompt ? (
+                                <p className="text-main text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
+                            ) : null}
+                            <div className="text-main flex items-center gap-2.5 px-2 py-1.5 text-sm">
+                                <span
+                                    className="border-main flex size-4 shrink-0 items-center justify-center rounded-full border"
+                                    aria-hidden
+                                >
+                                    <span className="bg-main size-1.5 rounded-full" />
+                                </span>
+                                <span className="leading-5 whitespace-pre-wrap">{inputAnswer}</span>
+                            </div>
+                        </>
+                    ) : null}
+                </div>
+            );
+        }
+
+        if (walletApproval && !pending) {
+            const summary = walletApproval.summary;
+            return (
+                <div className="flex flex-col gap-2">
+                    <button
+                        type="button"
+                        className="group flex h-6 w-full min-w-0 items-center text-left"
+                        aria-expanded={walletExpanded}
+                        onClick={() => setWalletExpanded((current) => !current)}
+                    >
+                        <span className="flex max-w-full min-w-0 items-center">
+                            <span
+                                className="text-second relative flex size-3.5 shrink-0 items-center justify-center"
+                                aria-hidden
+                            >
+                                <span
+                                    className={classNames(
+                                        'inline-flex transition-opacity',
+                                        walletExpanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
+                                    )}
+                                >
+                                    {walletDenied ? <XCircleIcon width={14} height={14} /> : TOOL_ICONS[model.icon]}
+                                </span>
+                                {walletExpanded ? (
+                                    <ChevronUpIcon
+                                        width={14}
+                                        height={14}
+                                        className="text-second absolute inset-0 m-auto"
+                                    />
+                                ) : (
+                                    <ChevronDownIcon
+                                        width={14}
+                                        height={14}
+                                        className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
+                                    />
+                                )}
+                            </span>
+                            <span className="text-second ml-1.5 shrink-0 text-xs">{model.title}</span>
+                            {summary ? (
+                                <ToolRowPhrase running={false} danger={walletDenied}>
+                                    {summary}
+                                </ToolRowPhrase>
+                            ) : null}
+                        </span>
+                    </button>
+                    {walletExpanded ? (
+                        <WalletApprovalBody view={walletApproval}>
+                            {walletSettledDetail ? (
+                                <span
+                                    className={classNames(
+                                        'inline-block rounded-full px-3 py-1 text-xs font-bold',
+                                        walletDenied ? 'bg-danger text-primaryBottom' : 'bg-primaryBottom text-main',
+                                    )}
+                                >
+                                    {walletSettledDetail}
+                                </span>
+                            ) : null}
+                        </WalletApprovalBody>
+                    ) : null}
+                </div>
+            );
+        }
 
         return (
             <div className="flex flex-col gap-2">
@@ -317,9 +527,32 @@ export const ToolCallCard = memo(function ToolCallCard({
                     {pending ? <span className="text-second text-xs">· {t`Needs your approval`}</span> : null}
                 </div>
                 {questionPrompt ? (
-                    <p className="text-main ml-[21px] text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
+                    <p className="text-main text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
                 ) : null}
-                {walletApproval ? <WalletApprovalBody view={walletApproval} /> : null}
+                {walletApproval ? (
+                    <WalletApprovalBody view={walletApproval}>
+                        {options.length > 0 ? (
+                            <div className="grid grid-cols-2 gap-2">
+                                {options.map((option) => (
+                                    <button
+                                        key={option.id}
+                                        type="button"
+                                        className={classNames('rounded-xl px-3 py-2 text-sm font-bold', {
+                                            'bg-danger text-primaryBottom': option.style === 'danger',
+                                            'bg-main text-primaryBottom': option.style !== 'danger',
+                                        })}
+                                        onClick={() =>
+                                            inputRequest &&
+                                            onRespond({ requestId: inputRequest.requestId, optionId: option.id })
+                                        }
+                                    >
+                                        {option.label}
+                                    </button>
+                                ))}
+                            </div>
+                        ) : null}
+                    </WalletApprovalBody>
+                ) : null}
                 {pending ? (
                     <>
                         {isQuestion && inputRequest && options.length > 0 ? (
@@ -328,8 +561,8 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 options={options}
                                 onSelect={(optionId) => onRespond({ requestId: inputRequest.requestId, optionId })}
                             />
-                        ) : options.length > 0 ? (
-                            <div className="ml-[21px] flex flex-wrap gap-2">
+                        ) : !walletApproval && options.length > 0 ? (
+                            <div className="flex flex-wrap gap-2">
                                 {options.map((option) => (
                                     <button
                                         key={option.id}
@@ -350,7 +583,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                         ) : null}
                         {inputRequest?.allowFreeform ? (
                             <form
-                                className="ml-[21px] flex gap-2"
+                                className={classNames('flex gap-2', { 'ml-[21px]': !isQuestion })}
                                 onSubmit={(event) => {
                                     event.preventDefault();
                                     if (!inputRequest || !freeformText.trim()) return;
@@ -377,9 +610,9 @@ export const ToolCallCard = memo(function ToolCallCard({
                             </form>
                         ) : null}
                     </>
-                ) : inputAnswer ? (
+                ) : inputAnswer && !walletApproval ? (
                     isQuestion ? (
-                        <div className="text-main ml-[21px] flex items-center gap-2.5 px-2 py-1.5 text-sm">
+                        <div className="text-main flex items-center gap-2.5 px-2 py-1.5 text-sm">
                             <span
                                 className="border-main flex size-4 shrink-0 items-center justify-center rounded-full border"
                                 aria-hidden
@@ -389,11 +622,9 @@ export const ToolCallCard = memo(function ToolCallCard({
                             <span className="leading-5 whitespace-pre-wrap">{inputAnswer}</span>
                         </div>
                     ) : (
-                        <div className="ml-[21px]">
-                            <span className="bg-lightBg text-main inline-block rounded-full px-4 py-1.5 text-sm font-bold">
-                                {inputAnswer}
-                            </span>
-                        </div>
+                        <span className="bg-lightBg text-main inline-block rounded-full px-4 py-1.5 text-sm font-bold">
+                            {inputAnswer}
+                        </span>
                     )
                 ) : null}
             </div>
@@ -438,53 +669,75 @@ export const ToolCallCard = memo(function ToolCallCard({
             ? (parseFileDiff(part.input, part.output) ?? (fileView ? fileDiffStatFromLines(fileView.lines) : null))
             : null;
 
+    const todosFinished = todoItems !== null && areTodosFinished(todoItems);
+    const showTodoList = todoItems !== null && (!todosFinished || todosExpanded);
+    const rowIcon = isError ? <XCircleIcon width={14} height={14} /> : TOOL_ICONS[model.icon];
+    const summaryInner = (
+        <span className={classNames('flex max-w-full min-w-0 items-center', isRunning ? css.pulse : undefined)}>
+            <span
+                className={classNames(
+                    'text-second flex size-3.5 shrink-0 items-center justify-center',
+                    todosFinished ? 'relative' : undefined,
+                )}
+                aria-hidden
+            >
+                {todosFinished ? (
+                    <>
+                        <span
+                            className={classNames(
+                                'inline-flex transition-opacity',
+                                todosExpanded ? 'opacity-0' : 'opacity-100 group-hover:opacity-0',
+                            )}
+                        >
+                            {rowIcon}
+                        </span>
+                        {todosExpanded ? (
+                            <ChevronUpIcon width={14} height={14} className="text-second absolute inset-0 m-auto" />
+                        ) : (
+                            <ChevronDownIcon
+                                width={14}
+                                height={14}
+                                className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
+                            />
+                        )}
+                    </>
+                ) : (
+                    rowIcon
+                )}
+            </span>
+            <span className="text-second ml-1.5 shrink-0 text-xs">{model.title}</span>
+            {summaryText ? (
+                <ToolRowPhrase running={isRunning} href={summaryHref} danger={isError}>
+                    {summaryText}
+                </ToolRowPhrase>
+            ) : null}
+            {fileDiff ? <FileDiffStat stat={fileDiff} /> : null}
+        </span>
+    );
+
     return (
         <div className="flex flex-col" data-state={isRunning ? 'running' : undefined}>
             <div className="flex h-6 w-full items-center gap-2">
                 <div className="flex h-6 min-w-0 flex-1 items-center">
-                    <span
-                        className={classNames(
-                            'flex max-w-full min-w-0 items-center',
-                            isRunning ? css.pulse : undefined,
-                        )}
-                    >
-                        <span className="text-second flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
-                            {isError ? <XCircleIcon width={14} height={14} /> : TOOL_ICONS[model.icon]}
-                        </span>
-                        <span className="text-second ml-1.5 shrink-0 text-xs">{model.title}</span>
-                        {summaryText ? (
-                            <>
-                                <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
-                                {summaryHref ? (
-                                    <a
-                                        href={summaryHref}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-second min-w-0 truncate text-xs hover:underline"
-                                    >
-                                        {summaryText}
-                                    </a>
-                                ) : (
-                                    <span
-                                        className={classNames(
-                                            'min-w-0 truncate text-xs',
-                                            isError ? 'text-danger' : 'text-second',
-                                        )}
-                                    >
-                                        {summaryText}
-                                    </span>
-                                )}
-                            </>
-                        ) : null}
-                        {fileDiff ? <FileDiffStat stat={fileDiff} /> : null}
-                    </span>
+                    {todosFinished ? (
+                        <button
+                            type="button"
+                            className="group flex h-6 w-full min-w-0 items-center text-left"
+                            aria-expanded={todosExpanded}
+                            onClick={() => setTodosExpanded((current) => !current)}
+                        >
+                            {summaryInner}
+                        </button>
+                    ) : (
+                        summaryInner
+                    )}
                 </div>
                 {showPreviewButton ? previewButton : null}
             </div>
 
             {bashView ? <BashToolResult view={bashView} /> : null}
             {fileView ? <FileToolResult view={fileView} /> : null}
-            {todoItems ? <TodoToolResult items={todoItems} /> : null}
+            {showTodoList && todoItems ? <TodoToolResult items={todoItems} /> : null}
         </div>
     );
 });

@@ -454,6 +454,22 @@ export function createChatToolCallDeck(): ChatToolCallScenario[] {
     ];
 }
 
+export function isConfirmScenario(scenario: ChatToolCallScenario): boolean {
+    return scenario.outcome === 'approval' || scenario.outcome === 'question';
+}
+
+/** Auto-played fixtures: never includes cards that wait for the user. */
+export function createAutoChatToolCallDeck(): ChatToolCallScenario[] {
+    return createChatToolCallDeck().filter(
+        (scenario) => scenario.outcome === 'success' || scenario.outcome === 'error',
+    );
+}
+
+/** Confirmation fixtures the catalog user picks by hand. */
+export function createConfirmChatToolCallDeck(): ChatToolCallScenario[] {
+    return createChatToolCallDeck().filter(isConfirmScenario);
+}
+
 export function shuffleDeck<T>(items: readonly T[], random = Math.random): T[] {
     const next = items.slice();
     for (let index = next.length - 1; index > 0; index -= 1) {

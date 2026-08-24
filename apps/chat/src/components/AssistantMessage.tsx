@@ -46,7 +46,7 @@ function workedCount(items: readonly WorkedItem[]): number {
 
 function ReasoningBody({ text }: { text: string }) {
     return (
-        <div className="ml-[21px] mt-1 whitespace-pre-wrap rounded-xl border border-line bg-lightBg px-3 py-2.5 text-xs leading-5 text-second">
+        <div className="ml-[21px] mt-1 whitespace-pre-wrap rounded-xl border border-secondaryLine bg-lightBg px-3 py-2.5 text-xs leading-5 text-second">
             {text}
         </div>
     );
@@ -55,14 +55,17 @@ function ReasoningBody({ text }: { text: string }) {
 /**
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
- * into Explore / Think / Edit rows, and settled mixed-kind tails collapse
- * into Worked (when the reply starts, the turn completes, or a HITL card
- * splits the stream). In-flight calls stay in a one-line window that only
- * shows the newest incomplete call; finished calls leave that window so
- * Approve / Deny cannot dump every prior row. Under Worked, a secondary
- * group is only created when it merges two or more consecutive calls of
- * the same tool — a single tool row stays unwrapped so the nest stays
- * shallow. HITL and text stay outside the fold.
+ * into Explore / Think / Edit rows, and a tool-call window stays open until
+ * every call inside has settled and no further call will join. Worked is
+ * that closed window — a HITL card splits two windows, and non-tool
+ * content (the summary reply, or a completed turn) closes the current
+ * one. The open window is
+ * one line and features the newest incomplete call so later tools can
+ * still join. Under Worked, a secondary group is only created when it
+ * merges two or more consecutive calls of the same tool — a single tool
+ * row stays unwrapped so the nest stays shallow. The same unwrap applies
+ * at the top level: one write is the file card, not "Edit 1 file" around
+ * it. HITL and text stay outside the fold.
  */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
@@ -207,7 +210,6 @@ export const AssistantMessage = memo(function AssistantMessage({
                                 <TurnActivityGroupRow
                                     key={`group:${nodeIndex}`}
                                     group={node.group}
-                                    expandAll
                                     trailing={previewTrailing(node.group.parts.map(({ part }) => part))}
                                 >
                                     {renderGroupParts(node.group)}
@@ -235,7 +237,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                                     thinkEffort={null}
                                     durationMs={node.durationMs}
                                     startMs={node.startMs}
-                                    expandAll
+                                    expandAll={node.items.some((item) => item.type === 'group')}
                                     trailing={previewTrailing(workedParts(node.items))}
                                 >
                                     {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}

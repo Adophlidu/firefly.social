@@ -92,7 +92,9 @@ describe('describeWalletApproval', () => {
         const view = describeWalletApproval(messageAction({ chain: 'evm', message: 'Sign in to example.com' }));
 
         expect(view?.headline).toContain('Firefly EVM wallet');
+        expect(view?.summary).toBe('Sign in to example.com');
         expect(view?.payload).toBe('Sign in to example.com');
+        expect(view?.rows).toEqual([{ label: 'Network', value: 'EVM' }]);
         expect(view?.warnings).toEqual([]);
     });
 
@@ -123,6 +125,7 @@ describe('describeWalletApproval', () => {
             { label: 'Contract', value: '0xCcCc' },
         ]);
         expect(view?.payload).toContain('Hello, Bob!');
+        expect(view?.summary).toBe('Mail · Ether Mail');
         expect(view?.warnings).toEqual([]);
     });
 
@@ -148,11 +151,14 @@ describe('describeWalletApproval — transactions', () => {
         const view = describeWalletApproval(txAction('firefly_wallet_send_transaction', SEPOLIA_SEND));
 
         expect(view?.headline).toContain('Send this transaction from your Firefly wallet on Sepolia?');
+        expect(view?.summary).toBe('Send 0.05 ETH to 0x1111…1111');
         expect(view?.rows).toEqual(
             expect.arrayContaining([
+                { label: 'Value', value: '0.05 ETH' },
                 { label: 'Action', value: 'Send 0.05 ETH to 0x1111…1111' },
                 { label: 'Chain', value: 'Sepolia (testnet — no real value)' },
-                { label: 'To', value: SEPOLIA_SEND.to },
+                { label: 'From', value: '0xf178…F162' },
+                { label: 'To', value: '0x1111…1111' },
                 { label: 'Nonce', value: '3' },
                 { label: 'Gas at most', value: '0.0000315 ETH' },
             ]),
@@ -163,6 +169,49 @@ describe('describeWalletApproval — transactions', () => {
         const view = describeWalletApproval(txAction('firefly_wallet_sign_transaction', SEPOLIA_SEND));
         expect(view?.headline).toContain('not broadcast now');
         expect(view?.headline).toContain('can broadcast it later');
+    });
+
+    it('formats an ERC-20 transfer with 18 decimals when the token is unknown', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                ...SEPOLIA_SEND,
+                value: '0x0',
+                data: '0xa9059cbb000000000000000000000000111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000b1a2bc2ec50000',
+            }),
+        );
+
+        expect(view?.summary).toBe('Transfer 0.05 of the token at 0x1111…1111 to 0x1111…1111');
+        expect(view?.rows.find((row) => row.label === 'Amount')?.value).toBe('0.05 tokens');
+        expect(JSON.stringify(view)).not.toContain('50000000000000000');
+    });
+
+    it('uses well-known token decimals and symbol for USDC', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                ...SEPOLIA_SEND,
+                chain_id: 1,
+                to: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
+                value: '0x0',
+                data: `0xa9059cbb${'0'.repeat(24)}${'11'.repeat(20)}${'0'.repeat(58)}0f4240`,
+            }),
+        );
+
+        expect(view?.summary).toBe('Transfer 1 USDC to 0x1111…1111');
+        expect(view?.rows.find((row) => row.label === 'Amount')?.value).toBe('1 USDC');
+    });
+
+    it('prefers token metadata from the tool input over the well-known table', () => {
+        const view = describeWalletApproval(
+            txAction('firefly_wallet_send_transaction', {
+                ...SEPOLIA_SEND,
+                value: '0x0',
+                symbol: 'MOCK',
+                decimals: 8,
+                data: '0xa9059cbb00000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000005f5e100',
+            }),
+        );
+
+        expect(view?.summary).toBe('Transfer 1 MOCK to 0x1111…1111');
     });
 
     it('leads with the warning when the transaction is an unlimited approval', () => {

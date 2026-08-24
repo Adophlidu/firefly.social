@@ -4,6 +4,7 @@ import type { ChatMessage, ChatMessagePart, ChatStreamEvent, ChatToolPart } from
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
+import { toolRowModel } from '@dimensiondev/ui/toolRowModel';
 import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 import {
     type ActivityGroup,
@@ -18,7 +19,8 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     CHAT_TOOL_CALL_FIXTURE_COUNT,
     type ChatToolCallScenario,
-    createChatToolCallDeck,
+    createAutoChatToolCallDeck,
+    createConfirmChatToolCallDeck,
     type DemoCallAnswer,
     type DemoCallState,
     demoCallToPart,
@@ -43,6 +45,7 @@ interface DemoCall {
 const MAX_CONCURRENT = 2;
 const START_GAP_MS: readonly [number, number] = [700, 1600];
 const NEAR_BOTTOM_PX = 48;
+const CONFIRM_SCENARIOS = createConfirmChatToolCallDeck();
 
 function nextId(): string {
     return `tool-${Math.random().toString(36).slice(2, 10)}`;
@@ -51,8 +54,8 @@ function nextId(): string {
 function takeNextScenario(deck: ChatToolCallScenario[]): ChatToolCallScenario {
     const next = deck.shift();
     if (next) return next;
-    deck.push(...shuffleDeck(createChatToolCallDeck()));
-    return deck.shift() ?? createChatToolCallDeck()[0]!;
+    deck.push(...shuffleDeck(createAutoChatToolCallDeck()));
+    return deck.shift() ?? createAutoChatToolCallDeck()[0]!;
 }
 
 function startCall(scenario: ChatToolCallScenario, now: number): DemoCall {
@@ -91,12 +94,19 @@ function abortRunningCalls(calls: readonly DemoCall[], now: number): DemoCall[] 
     );
 }
 
-function callsToMessage(calls: readonly DemoCall[], settled: boolean): ChatMessage {
+const DEMO_SUMMARY = 'Here is a short summary of what those tools found.';
+
+function callsToMessage(calls: readonly DemoCall[], settled: boolean, summary?: string): ChatMessage {
+    const parts: ChatMessagePart[] = calls.map(demoCallToPart);
+    if (summary) {
+        parts.push({ type: 'text', state: settled ? 'done' : 'streaming', text: summary });
+    }
+
     return {
         id: 'demo-turn',
         role: 'assistant',
         metadata: { status: settled ? 'complete' : 'streaming', turnId: 'demo' },
-        parts: calls.map(demoCallToPart),
+        parts,
     };
 }
 
@@ -181,10 +191,20 @@ const DemoTimeline = memo(function DemoTimeline({
             {timeline.map((node, nodeIndex) => {
                 switch (node.type) {
                     case 'standalone':
+                        if (node.part.type === 'text') {
+                            return (
+                                <p
+                                    key={`text:${nodeIndex}`}
+                                    className="whitespace-pre-wrap text-sm leading-5 text-main"
+                                >
+                                    {node.part.text}
+                                </p>
+                            );
+                        }
                         return renderTool(node.part);
                     case 'group':
                         return (
-                            <TurnActivityGroupRow key={`group:${nodeIndex}`} group={node.group} expandAll>
+                            <TurnActivityGroupRow key={`group:${nodeIndex}`} group={node.group}>
                                 {renderGroupParts(node.group)}
                             </TurnActivityGroupRow>
                         );
@@ -210,7 +230,7 @@ const DemoTimeline = memo(function DemoTimeline({
                                 thinkEffort={null}
                                 durationMs={node.durationMs}
                                 startMs={node.startMs}
-                                expandAll
+                                expandAll={node.items.some((item) => item.type === 'group')}
                             >
                                 {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
                             </TurnActivityRow>
@@ -235,19 +255,25 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const [calls, setCalls] = useState<DemoCall[]>([]);
     const [phase, setPhase] = useState<DemoPhase>('adding');
     const addingRef = useRef(true);
-    const deckRef = useRef<ChatToolCallScenario[]>(shuffleDeck(createChatToolCallDeck()));
+    const callsRef = useRef<DemoCall[]>([]);
+    const deckRef = useRef<ChatToolCallScenario[]>(shuffleDeck(createAutoChatToolCallDeck()));
     const nextStartAtRef = useRef(0);
     const scrollerRef = useRef<HTMLDivElement>(null);
     const stickToBottomRef = useRef(true);
 
     addingRef.current = phase === 'adding';
 
+    const commitCalls = (next: DemoCall[]) => {
+        callsRef.current = next;
+        setCalls(next);
+    };
+
     const handleRespond = useCallback((response: { requestId: string; optionId?: string; text?: string }) => {
         const callId = response.requestId.startsWith('req-') ? response.requestId.slice(4) : response.requestId;
         const resolvedAt = Date.now();
         nextStartAtRef.current = resolvedAt + 400;
-        setCalls((current) =>
-            current.map((call) => {
+        commitCalls(
+            callsRef.current.map((call) => {
                 if (call.id !== callId) return call;
                 const denied = response.optionId === 'deny';
                 return {
@@ -270,15 +296,24 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
 
     const handleAbort = useCallback(() => {
         if (phase === 'worked') return;
-        setCalls((current) => abortRunningCalls(current, Date.now()));
+        commitCalls(abortRunningCalls(callsRef.current, Date.now()));
     }, [phase]);
 
     const handleComplete = useCallback(() => {
         setPhase((current) => (current === 'adding' || current === 'paused' ? 'completing' : current));
     }, []);
 
+    const handleAddConfirm = useCallback(
+        (scenario: ChatToolCallScenario) => {
+            if (phase === 'completing' || phase === 'worked') return;
+            if (callsRef.current.some(isPendingHitl)) return;
+            commitCalls([...callsRef.current, startCall(scenario, Date.now())]);
+        },
+        [phase],
+    );
+
     const handleClear = useCallback(() => {
-        setCalls([]);
+        commitCalls([]);
         setPhase((current) => (current === 'completing' || current === 'worked' ? 'adding' : current));
         nextStartAtRef.current = Date.now() + 400;
     }, []);
@@ -287,26 +322,22 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
         nextStartAtRef.current = Date.now() + 400;
         const timer = window.setInterval(() => {
             const now = Date.now();
-            setCalls((current) => {
-                let next = current.map((call) => {
-                    if (call.state !== 'running' || call.resolveAt > now) return call;
-                    return settleCall(call, now);
-                });
-
-                const runningCount = next.filter((call) => call.state === 'running').length;
-                const awaitingConfirm = next.some(isPendingHitl);
-                const canStart =
-                    addingRef.current &&
-                    !awaitingConfirm &&
-                    runningCount < MAX_CONCURRENT &&
-                    now >= nextStartAtRef.current;
-                if (canStart) {
-                    const scenario = takeNextScenario(deckRef.current);
-                    next = [...next, startCall(scenario, now)];
-                    nextStartAtRef.current = now + pickDuration(START_GAP_MS);
-                }
-                return next;
+            const current = callsRef.current;
+            let next = current.map((call) => {
+                if (call.state !== 'running' || call.resolveAt > now) return call;
+                return settleCall(call, now);
             });
+
+            const runningCount = next.filter((call) => call.state === 'running').length;
+            const awaitingConfirm = next.some(isPendingHitl);
+            const canStart =
+                addingRef.current && !awaitingConfirm && runningCount < MAX_CONCURRENT && now >= nextStartAtRef.current;
+            if (canStart) {
+                next = [...next, startCall(takeNextScenario(deckRef.current), now)];
+                nextStartAtRef.current = now + pickDuration(START_GAP_MS);
+            }
+            if (next.length === current.length && next.every((call, index) => call === current[index])) return;
+            commitCalls(next);
         }, 200);
         return () => window.clearInterval(timer);
     }, []);
@@ -329,8 +360,9 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const openCount = useMemo(() => calls.filter(isOpenCall).length, [calls]);
     const seen = useMemo(() => new Set(calls.map((call) => call.scenario.toolName)).size, [calls]);
     const settled = calls.length > 0 && openCount === 0;
-    const foldTail = phase === 'worked' || (phase === 'paused' && settled);
-    const message = useMemo(() => callsToMessage(calls, foldTail), [calls, foldTail]);
+    const turnComplete = phase === 'worked' || (phase === 'completing' && settled);
+    const summary = turnComplete ? DEMO_SUMMARY : undefined;
+    const message = useMemo(() => callsToMessage(calls, turnComplete, summary), [calls, turnComplete, summary]);
     const events = useMemo(() => callsToEvents(calls), [calls]);
     const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
     const windowActive = timeline.some((node) => node.type === 'tool-window');
@@ -339,6 +371,7 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const canAbort = phase !== 'worked' && runningCount > 0;
     const canComplete = (phase === 'adding' || phase === 'paused') && calls.length > 0;
     const canClear = calls.length > 0;
+    const canAddConfirm = phase !== 'completing' && phase !== 'worked' && !calls.some(isPendingHitl);
     const statusLabel =
         phase === 'worked' || onlyWorked
             ? 'Worked'
@@ -396,11 +429,33 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                     </IconButton>
                 </div>
             </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs text-third">Ask to confirm</span>
+                {CONFIRM_SCENARIOS.map((scenario) => {
+                    const title = toolRowModel(scenario.toolName, scenario.input, undefined, undefined).title;
+                    return (
+                        <button
+                            key={`${scenario.toolName}:${scenario.outcome}`}
+                            type="button"
+                            disabled={!canAddConfirm}
+                            className={classNames(
+                                'rounded-full border px-2.5 py-1 text-xs font-medium',
+                                canAddConfirm
+                                    ? 'border-line text-main hover:bg-lightBg'
+                                    : 'cursor-not-allowed border-line text-third opacity-50',
+                            )}
+                            onClick={() => handleAddConfirm(scenario)}
+                        >
+                            {title}
+                        </button>
+                    );
+                })}
+            </div>
             <div
                 ref={scrollerRef}
                 className={classNames(
                     css.scroller,
-                    'flex max-h-[32rem] w-full flex-col overflow-y-auto rounded-xl border border-line bg-primaryBottom p-4',
+                    'flex max-h-[32rem] w-full flex-col overflow-y-auto rounded-xl border border-secondaryLine bg-primaryBottom p-4',
                 )}
                 onScroll={() => {
                     const el = scrollerRef.current;
@@ -414,7 +469,7 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                     <DemoTimeline
                         timeline={timeline}
                         interactive
-                        isStreaming={!foldTail}
+                        isStreaming={!turnComplete}
                         calls={calls}
                         onRespond={handleRespond}
                     />
@@ -423,10 +478,11 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
             <p className="text-xs text-third">
                 Renders the same ToolCallCard, ToolFeedbackWindow, and TurnActivityRow that /chat uses, driven by
                 {` ${CHAT_TOOL_CALL_FIXTURE_COUNT} `}
-                Eve-shaped fixtures. Grouping comes from buildTurnTimeline: in-flight tools stay in a one-line Tool
-                window; finished calls fold into Worked so Approve / Deny cannot dump every prior row. Complete /
-                Pause-once-settled marks the turn complete. A pending approval or question parks new calls until you
-                reply. Abort fails in-flight rows; Clear drops every part.
+                Eve-shaped fixtures. Auto-play never inserts a confirmation card — pick Sign / Ask above when you want
+                one. Grouping comes from buildTurnTimeline: the live Tool window stays open while calls can still join.
+                Worked is that window after it closes — a pending approval or question splits two windows; Complete
+                waits for in-flight rows, then starts a summary (the same close as the agent beginning non-tool
+                content). Pause only stops scheduling. Abort fails in-flight rows; Clear drops every part.
             </p>
         </div>
     );

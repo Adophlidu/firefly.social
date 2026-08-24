@@ -4,6 +4,7 @@ import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { memo, useState } from 'react';
 
+import type { CatalogNavCategory } from '#/catalog/types.js';
 import { Sidebar } from '#/components/catalog/Sidebar.js';
 
 /**
@@ -11,7 +12,7 @@ import { Sidebar } from '#/components/catalog/Sidebar.js';
  * the catalog tree below that breakpoint, so it renders the same Sidebar
  * inside a slide-over Dialog instead of duplicating the nav markup.
  */
-export const MobileNav = memo(function MobileNav() {
+export const MobileNav = memo(function MobileNav({ catalogNav }: { catalogNav: readonly CatalogNavCategory[] }) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -29,7 +30,7 @@ export const MobileNav = memo(function MobileNav() {
                 <div className="fixed inset-0 flex">
                     <DialogPanel className="flex h-full w-72 max-w-[80vw] flex-col bg-primaryBottom shadow-xl duration-150 data-[closed]:-translate-x-full">
                         <div className="flex shrink-0 items-center justify-between border-b border-line p-4">
-                            <span className="text-sm font-semibold text-second">Catalog</span>
+                            <span className="text-sm font-semibold text-main">Catalog</span>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
@@ -39,7 +40,7 @@ export const MobileNav = memo(function MobileNav() {
                                 <XMarkIcon className="size-5" aria-hidden />
                             </button>
                         </div>
-                        <Sidebar className="min-h-0 flex-1" onNavigate={() => setOpen(false)} />
+                        <Sidebar catalogNav={catalogNav} className="min-h-0 flex-1" onNavigate={() => setOpen(false)} />
                     </DialogPanel>
                 </div>
             </Dialog>

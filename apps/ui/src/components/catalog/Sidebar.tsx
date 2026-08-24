@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import { CATALOG } from '#/catalog/registry.js';
+import type { CatalogNavCategory } from '#/catalog/types.js';
 import { Link } from '#/esm/Link.js';
 import { usePathname } from '#/esm/navigation.js';
 
@@ -31,6 +31,7 @@ const NavLink = memo(function NavLink({ href, active, children, onNavigate }: Na
 });
 
 export interface SidebarProps {
+    catalogNav: readonly CatalogNavCategory[];
     /** Called after a link is clicked — lets the mobile drawer close itself. */
     onNavigate?: () => void;
     /** Autofocus the filter input (desktop catalog only — avoid competing with the mobile drawer). */
@@ -38,7 +39,7 @@ export interface SidebarProps {
     className?: string;
 }
 
-export const Sidebar = memo(function Sidebar({ onNavigate, autoFocus = false, className }: SidebarProps) {
+export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus = false, className }: SidebarProps) {
     const pathname = usePathname();
     const [query, setQuery] = useState('');
     const searchRef = useRef<HTMLInputElement>(null);
@@ -50,9 +51,9 @@ export const Sidebar = memo(function Sidebar({ onNavigate, autoFocus = false, cl
 
     const activeCategorySlug = useMemo(
         () =>
-            CATALOG.find((category) => pathname === `/${category.slug}` || pathname.startsWith(`/${category.slug}/`))
+            catalogNav.find((category) => pathname === `/${category.slug}` || pathname.startsWith(`/${category.slug}/`))
                 ?.slug,
-        [pathname],
+        [catalogNav, pathname],
     );
     const [expanded, setExpanded] = useState<Set<string>>(
         () => new Set(activeCategorySlug ? [activeCategorySlug] : []),
@@ -70,12 +71,14 @@ export const Sidebar = memo(function Sidebar({ onNavigate, autoFocus = false, cl
     const normalizedQuery = query.trim().toLowerCase();
     const isFiltering = normalizedQuery.length > 0;
     const visibleCategories = useMemo(() => {
-        if (!isFiltering) return CATALOG;
-        return CATALOG.map((category) => ({
-            ...category,
-            entries: category.entries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery)),
-        })).filter((category) => category.entries.length > 0);
-    }, [isFiltering, normalizedQuery]);
+        if (!isFiltering) return catalogNav;
+        return catalogNav
+            .map((category) => ({
+                ...category,
+                entries: category.entries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery)),
+            }))
+            .filter((category) => category.entries.length > 0);
+    }, [catalogNav, isFiltering, normalizedQuery]);
 
     const toggleCategory = (slug: string) => {
         setExpanded((prev) => {
@@ -128,7 +131,7 @@ export const Sidebar = memo(function Sidebar({ onNavigate, autoFocus = false, cl
                                 type="button"
                                 onClick={() => toggleCategory(category.slug)}
                                 aria-expanded={isOpen}
-                                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-third hover:text-second"
+                                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-main"
                             >
                                 <span className="truncate">{category.label}</span>
                                 <ChevronRightIcon

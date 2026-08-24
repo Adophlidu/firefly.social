@@ -75,16 +75,19 @@ export const ReasoningRow = memo(function ReasoningRow({ text, running, runningL
                     />
                 </span>
                 <span className="text-second ml-1.5 shrink-0 text-sm">{running ? runningLabel : idleLabel}</span>
-                <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden />
+                {running ? <span className="bg-second mx-2 size-0.5 shrink-0 rounded-full" aria-hidden /> : null}
                 <span
                     ref={summaryRef}
-                    className="text-second min-w-0 flex-1 truncate overflow-hidden text-sm whitespace-nowrap"
+                    className={classNames(
+                        'min-w-0 flex-1 truncate overflow-hidden text-sm whitespace-nowrap',
+                        running ? 'text-second' : 'text-third ml-1.5',
+                    )}
                 >
                     {summary}
                 </span>
             </button>
             {expanded ? (
-                <div className="border-line bg-lightBg text-second mt-1 ml-[21px] rounded-xl border px-3 py-2.5 text-xs leading-5 whitespace-pre-wrap">
+                <div className="border-secondaryLine bg-lightBg text-second mt-1 ml-[21px] rounded-xl border px-3 py-2.5 text-xs leading-5 whitespace-pre-wrap">
                     {text}
                 </div>
             ) : null}
