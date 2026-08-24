@@ -9,8 +9,21 @@ import {
     formatDuration,
     formatVisibleDuration,
     resolveThinkEffort,
+    type TimelineNode,
     uniqueSocialNetworks,
 } from '#/lib/turnTimeline.js';
+
+function describeWorked(node: Extract<TimelineNode, { type: 'worked' }>) {
+    return node.items.map((item) => {
+        if (item.type === 'group') {
+            return { type: 'group' as const, kind: item.group.kind, count: item.group.count };
+        }
+        return {
+            type: 'part' as const,
+            toolName: item.part.type === 'dynamic-tool' ? item.part.toolName : item.part.type,
+        };
+    });
+}
 
 function assistant(
     parts: EveMessage['parts'],
@@ -142,10 +155,80 @@ describe('buildTurnTimeline', () => {
         expect(nodes).toHaveLength(2);
         expect(nodes[0]?.type).toBe('worked');
         if (nodes[0]?.type !== 'worked') return;
-        expect(nodes[0].groups.map((group) => group.kind)).toEqual(['think', 'explore', 'edit']);
-        expect(nodes[0].groups[1]?.count).toBe(3);
-        expect(nodes[0].groups[2]?.fileCount).toBe(2);
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'group', kind: 'think', count: 1 },
+            { type: 'part', toolName: 'grep' },
+            { type: 'group', kind: 'explore', count: 2 },
+            { type: 'group', kind: 'edit', count: 2 },
+        ]);
+        expect(nodes[0].items[3]).toMatchObject({ type: 'group', group: { kind: 'edit', fileCount: 2 } });
         expect(nodes[1]).toMatchObject({ type: 'standalone', part: { type: 'text' } });
+    });
+
+    it('does not wrap a single tool as a secondary group under Worked', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'Look up both.' },
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                    { type: 'text', state: 'done', text: 'Done.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes[0]?.type).toBe('worked');
+        if (nodes[0]?.type !== 'worked') return;
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'group', kind: 'think', count: 1 },
+            { type: 'part', toolName: 'grep' },
+            { type: 'part', toolName: 'write_file' },
+        ]);
+    });
+
+    it('does not merge consecutive different tools under Worked', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'Search then read.' },
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+                    tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                    { type: 'text', state: 'done', text: 'Patched.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes[0]?.type).toBe('worked');
+        if (nodes[0]?.type !== 'worked') return;
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'group', kind: 'think', count: 1 },
+            { type: 'part', toolName: 'grep' },
+            { type: 'part', toolName: 'read_file' },
+            { type: 'part', toolName: 'write_file' },
+        ]);
+    });
+
+    it('wraps two or more consecutive same-tool calls under Worked', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    { type: 'reasoning', state: 'done', text: 'Read both, then patch.' },
+                    tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+                    tool('read_file', 'output-available', { toolCallId: 'r2', input: { path: 'b.ts' } }),
+                    tool('write_file', 'output-available', { toolCallId: 'w1', input: { path: 'a.ts' } }),
+                    { type: 'text', state: 'done', text: 'Patched.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes[0]?.type).toBe('worked');
+        if (nodes[0]?.type !== 'worked') return;
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'group', kind: 'think', count: 1 },
+            { type: 'group', kind: 'explore', count: 2 },
+            { type: 'part', toolName: 'write_file' },
+        ]);
     });
 
     it('skips whitespace-only text so adjacent explore tools stay in one group', () => {

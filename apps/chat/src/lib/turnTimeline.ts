@@ -38,10 +38,15 @@ export interface ActivityGroup {
     readonly startMs: number | undefined;
 }
 
+/** A child of the Worked summary: a merged tool group, or one unwrapped part. */
+export type WorkedItem =
+    | { readonly type: 'group'; readonly group: ActivityGroup }
+    | { readonly type: 'part'; readonly index: number; readonly part: EveMessagePart };
+
 export type TimelineNode =
     | {
           readonly type: 'worked';
-          readonly groups: readonly ActivityGroup[];
+          readonly items: readonly WorkedItem[];
           readonly running: boolean;
           readonly durationMs: number | undefined;
           readonly startMs: number | undefined;
@@ -168,7 +173,7 @@ export function buildTurnTimeline(
         }
         if (groups.length === 0) return;
         if (wrap && shouldWrapAsWorked(groups) && groups.every((group) => group.settled)) {
-            nodes.push(toWorkedNode(groups.slice()));
+            nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId));
         } else {
             for (const group of groups) nodes.push({ type: 'group', group });
         }
@@ -375,7 +380,12 @@ function toActivityGroup(
     };
 }
 
-function toWorkedNode(groups: readonly ActivityGroup[]): Extract<TimelineNode, { type: 'worked' }> {
+function toWorkedNode(
+    groups: readonly ActivityGroup[],
+    times: ActivityTimes,
+    nowMs: number | undefined,
+    turnId: string | undefined,
+): Extract<TimelineNode, { type: 'worked' }> {
     const running = groups.some((group) => group.running);
     let startMs: number | undefined;
     let endMs: number | undefined;
@@ -390,5 +400,62 @@ function toWorkedNode(groups: readonly ActivityGroup[]): Extract<TimelineNode, {
     }
 
     const durationMs = startMs !== undefined && endMs !== undefined ? Math.max(0, endMs - startMs) : undefined;
-    return { type: 'worked', groups, running, durationMs, startMs };
+    return {
+        type: 'worked',
+        items: flattenWorkedItems(groups, times, nowMs, turnId),
+        running,
+        durationMs,
+        startMs,
+    };
+}
+
+/**
+ * Under Worked, a secondary group is only worth the extra nest when it
+ * merges two or more consecutive calls of the same tool. A single tool
+ * row already has its own label, so wrapping it as Explore / Edit / …
+ * just adds a useless layer.
+ */
+function flattenWorkedItems(
+    groups: readonly ActivityGroup[],
+    times: ActivityTimes,
+    nowMs: number | undefined,
+    turnId: string | undefined,
+): WorkedItem[] {
+    const items: WorkedItem[] = [];
+    for (const group of groups) {
+        if (countToolCalls(group.parts) === 0) {
+            items.push({ type: 'group', group });
+            continue;
+        }
+
+        let run: TimelinePart[] = [];
+        let runToolName: string | null = null;
+        const flushRun = () => {
+            if (run.length === 0) return;
+            if (run.length === 1) {
+                const only = run[0]!;
+                items.push({ type: 'part', index: only.index, part: only.part });
+            } else {
+                items.push({ type: 'group', group: toActivityGroup(group.kind, run, times, nowMs, turnId) });
+            }
+            run = [];
+            runToolName = null;
+        };
+
+        for (const item of group.parts) {
+            const toolName = item.part.type === 'dynamic-tool' ? item.part.toolName : null;
+            if (toolName === null) {
+                flushRun();
+                items.push({ type: 'part', index: item.index, part: item.part });
+                continue;
+            }
+            if (runToolName !== null && toolName !== runToolName) flushRun();
+            runToolName = toolName;
+            run.push(item);
+        }
+
+        flushRun();
+    }
+
+    return items;
 }
