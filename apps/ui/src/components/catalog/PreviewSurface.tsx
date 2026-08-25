@@ -50,6 +50,36 @@ function syncIframeDocument(target: Document) {
     }
 }
 
+const StatusBar = memo(function StatusBar() {
+    return (
+        <>
+            <span className="justify-self-start text-[15px] font-semibold tabular-nums leading-none text-main">
+                9:41
+            </span>
+            <span className="h-[22px] w-[90px] rounded-full bg-black" />
+            <span className="flex items-center justify-end gap-[5px] text-main">
+                <svg viewBox="0 0 17 12" className="h-3 w-[17px]" aria-hidden>
+                    <rect x="0" y="7.5" width="3" height="4.5" rx="0.6" fill="currentColor" />
+                    <rect x="4.5" y="5" width="3" height="7" rx="0.6" fill="currentColor" />
+                    <rect x="9" y="2.5" width="3" height="9.5" rx="0.6" fill="currentColor" />
+                    <rect x="13.5" y="0" width="3" height="12" rx="0.6" fill="currentColor" />
+                </svg>
+                <svg viewBox="0 0 16 12" className="h-3 w-4" aria-hidden>
+                    <path
+                        fill="currentColor"
+                        d="M8 2.6c2.2 0 4.2.8 5.8 2.2l-1.3 1.3A6.6 6.6 0 0 0 8 4.6c-1.6 0-3.1.6-4.3 1.5L2.4 4.8A8.9 8.9 0 0 1 8 2.6Zm0 3.3c1.3 0 2.5.5 3.4 1.3L10 8.5A3.3 3.3 0 0 0 8 7.7c-.8 0-1.5.3-2 .8L4.6 7.2A5.1 5.1 0 0 1 8 5.9Zm0 3.3c.5 0 1 .2 1.3.5L8 11.2 6.7 9.7c.4-.3.8-.5 1.3-.5Z"
+                    />
+                </svg>
+                <svg viewBox="0 0 25 12" className="h-3 w-[25px]" aria-hidden>
+                    <rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="currentColor" fill="none" />
+                    <rect x="2" y="2" width="16" height="8" rx="1.2" fill="currentColor" />
+                    <rect x="22.5" y="3.5" width="2" height="5" rx="0.8" fill="currentColor" />
+                </svg>
+            </span>
+        </>
+    );
+});
+
 const IframePreview = memo(function IframePreview({ className, children }: PreviewSurfaceProps) {
     const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
     const targetDoc = iframe?.contentDocument ?? null;
@@ -75,7 +105,9 @@ const IframePreview = memo(function IframePreview({ className, children }: Previ
             />
             {targetDoc
                 ? createPortal(
-                      <div className={classNames('min-h-full min-w-0', className)}>{children}</div>,
+                      <div className={classNames('box-border min-h-full min-w-0 w-full p-4', className)}>
+                          {children}
+                      </div>,
                       targetDoc.body,
                   )
                 : null}
@@ -91,17 +123,21 @@ const IframePreview = memo(function IframePreview({ className, children }: Previ
 export const PreviewSurface = memo(function PreviewSurface({ className, children }: PreviewSurfaceProps) {
     const mobile = usePreviewMobile();
 
-    if (mobile) {
-        return (
-            <div data-preview-surface>
-                <IframePreview className={className}>{children}</IframePreview>
-            </div>
-        );
-    }
-
     return (
-        <div data-preview-surface className={className}>
-            {children}
+        <div data-preview-surface>
+            <div data-preview-status aria-hidden="true">
+                <StatusBar />
+            </div>
+            <div data-preview-screen>
+                {mobile ? (
+                    <IframePreview className={className}>{children}</IframePreview>
+                ) : (
+                    <div className={className}>{children}</div>
+                )}
+            </div>
+            <div data-preview-home aria-hidden="true">
+                <span data-preview-home-bar />
+            </div>
         </div>
     );
 });
