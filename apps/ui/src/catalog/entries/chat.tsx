@@ -8,6 +8,7 @@ import {
     BashToolResultSuccessDemo,
     BashToolResultTruncatedDemo,
     CodeToolResultGapDemo,
+    CodeToolResultLanguageIconsDemo,
     CodeToolResultNewDemo,
     CodeToolResultOneLineDemo,
     CodeToolResultUpdateDemo,
@@ -665,6 +666,17 @@ if (view) return <CodeToolResult view={view} />;`,
     ],
   }}
 />`,
+                },
+                {
+                    label: 'languages',
+                    description:
+                        'Every highlight.js language CodeToolResult maps, at catalog size (24px) and in the live 14px panel chrome. Unknown types use the text glyph.',
+                    render: <CodeToolResultLanguageIconsDemo />,
+                    usage: `import { LanguageIcon } from '@dimensiondev/ui/LanguageIcon';
+
+<LanguageIcon language="typescript" />
+<LanguageIcon language="python" />
+<LanguageIcon language="plaintext" />`,
                 },
             ],
         },

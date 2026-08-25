@@ -2,8 +2,15 @@
 
 import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
 import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
+import {
+    LANGUAGE_ICON_LANGUAGES,
+    LanguageIcon,
+    type LanguageIconLanguage,
+} from '@dimensiondev/ui/LanguageIcon';
 import { TodoToolResult } from '@dimensiondev/ui/TodoToolResult';
 import { memo } from 'react';
+
+import { Swatch } from '#/components/catalog/Swatch.js';
 
 export const BashToolResultRunningDemo = memo(function BashToolResultRunningDemo() {
     return (
@@ -217,6 +224,55 @@ export const CodeToolResultGapDemo = memo(function CodeToolResultGapDemo() {
                     ],
                 }}
             />
+        </div>
+    );
+});
+
+const LANGUAGE_SAMPLES: Record<LanguageIconLanguage, { file: string; line: string }> = {
+    typescript: { file: 'QuoteCard.tsx', line: 'export const n = 1;' },
+    javascript: { file: 'index.js', line: 'export const n = 1;' },
+    python: { file: 'main.py', line: 'def greet(name): return name' },
+    rust: { file: 'main.rs', line: 'fn main() {}' },
+    go: { file: 'main.go', line: 'package main' },
+    css: { file: 'styles.css', line: '.root { display: flex; }' },
+    scss: { file: 'styles.scss', line: '$gap: 8px;' },
+    html: { file: 'index.html', line: '<main>Hello</main>' },
+    xml: { file: 'config.xml', line: '<root />' },
+    json: { file: 'package.json', line: '{ "name": "firefly" }' },
+    markdown: { file: 'README.md', line: '# Firefly' },
+    bash: { file: 'setup.sh', line: 'echo hello' },
+    sql: { file: 'schema.sql', line: 'SELECT 1;' },
+    yaml: { file: 'config.yaml', line: 'name: firefly' },
+    plaintext: { file: 'VERSION', line: '1.4.0' },
+};
+
+export const CodeToolResultLanguageIconsDemo = memo(function CodeToolResultLanguageIconsDemo() {
+    return (
+        <div className="flex w-full flex-col gap-8">
+            <div className="flex flex-wrap items-start gap-4">
+                {LANGUAGE_ICON_LANGUAGES.map((language) => (
+                    <Swatch key={language} label={language}>
+                        <LanguageIcon language={language} size={24} />
+                    </Swatch>
+                ))}
+            </div>
+            <div className="w-full">
+                {LANGUAGE_ICON_LANGUAGES.map((language) => {
+                    const sample = LANGUAGE_SAMPLES[language];
+                    return (
+                        <CodeToolResult
+                            key={language}
+                            view={{
+                                title: sample.file,
+                                path: `/workspace/${sample.file}`,
+                                language,
+                                reason: language,
+                                lines: [{ kind: 'add', text: sample.line }],
+                            }}
+                        />
+                    );
+                })}
+            </div>
         </div>
     );
 });
