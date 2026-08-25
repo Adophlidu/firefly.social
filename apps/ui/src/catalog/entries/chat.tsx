@@ -110,7 +110,7 @@ import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from
                 {
                     label: 'thinking / text / authorization',
                     description:
-                        'Eight part states: empty vs live vs done reasoning and text, plus OAuth required vs completed.',
+                        'Nine part states: empty vs live vs done reasoning and text, search-citation footnotes, plus OAuth required vs completed.',
                     render: <ChatContentStateDemo />,
                     usage: `part.type === 'reasoning'  // streaming empty | streaming text | done
 part.type === 'text'       // empty | streaming | done

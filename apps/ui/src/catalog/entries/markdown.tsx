@@ -152,18 +152,18 @@ export const markdownCategory: CatalogCategory = {
                 'GFM footnotes and DeepSeek search citations. GFM uses [^id] with definitions at the bottom. Search tokens (turn0search0) become numbered marks that hover-preview and link to the web_search hit; used sources collect in the same footnotes section.',
             examples: [
                 {
-                    label: 'gfm',
-                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.footnotes} />,
-                    usage: USAGE,
-                },
-                {
                     label: 'search citations',
                     description:
-                        'Pass citationTurns from the message web_search results. Unresolved tokens are stripped.',
+                        'The small numbered pills after the sentence are the footnotes. Hover for the source; the list under the rule is the same hits. Chat fills citationTurns from web_search automatically.',
                     render: (
                         <MarkdownDemo source={MARKDOWN_SAMPLES.searchCitations} citationTurns={SEARCH_CITATION_TURNS} />
                     ),
                     usage: `<Markdown citationTurns={turns}>{text}</Markdown>`,
+                },
+                {
+                    label: 'gfm',
+                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.footnotes} />,
+                    usage: USAGE,
                 },
             ],
         },

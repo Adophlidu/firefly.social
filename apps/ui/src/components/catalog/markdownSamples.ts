@@ -178,7 +178,7 @@ I would wait for a close back above $3,280.[^close]
 [^close]: A close, not a wick, through the level.
 `,
 
-    searchCitations: `Air quality reads Good; today's UV peaks around **5**, a moderate level.\uE200cite\uE202turn0search0\uE202turn0search1\uE201`,
+    searchCitations: `温州空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。\uE200cite\uE202turn0search0\uE202turn0search1\uE201`,
 
     horizontalRule: `Above the rule.
 
