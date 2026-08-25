@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { markdownLinkView } from '#/lib/markdownLink.js';
+import { markdownLinkView } from '#/markdownLinkView.js';
 
 describe('markdownLinkView', () => {
     it('returns null for mailto and unparsable hrefs', () => {

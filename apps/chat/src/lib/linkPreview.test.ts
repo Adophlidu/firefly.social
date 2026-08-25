@@ -1,3 +1,4 @@
+import { markdownLinkView } from '@dimensiondev/ui/markdownLinkView';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -6,7 +7,6 @@ import {
     parseLinkPreviewResponse,
     resetLinkPreviewCache,
 } from '#/lib/linkPreview.js';
-import { markdownLinkView } from '#/lib/markdownLink.js';
 
 afterEach(() => {
     resetLinkPreviewCache();

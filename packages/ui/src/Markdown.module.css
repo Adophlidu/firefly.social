@@ -221,6 +221,33 @@
     margin-bottom: 0 !important;
 }
 
+.markdown :global(section.footnotes) {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgb(var(--color-main) / 0.1);
+}
+
+.markdown :global(section.footnotes) > :where(h2, h3) {
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+/* react-markdown/GFM marks the footnotes heading sr-only; keep it out of layout
+   even when Tailwind has not emitted that utility for this HTML. */
+.markdown :global(.sr-only) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
 .imageAlt {
     color: var(--color-third);
     font-style: italic;

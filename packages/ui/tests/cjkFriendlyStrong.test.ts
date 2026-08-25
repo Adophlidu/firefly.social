@@ -3,7 +3,7 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { describe, expect, it } from 'vitest';
 
-import { cjkFriendlyStrong, remarkCjkFriendlyStrong } from '#/lib/cjkFriendlyStrong.js';
+import { cjkFriendlyStrong, remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 
 interface MdNode {
     type?: string;

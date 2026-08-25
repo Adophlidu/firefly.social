@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { IncrementalMarkdownParser, parseGfm } from '#/lib/incrementalMarkdown.js';
+import { IncrementalMarkdownParser, parseGfm } from '#/incrementalMarkdown.js';
 
 describe('IncrementalMarkdownParser', () => {
     it('re-parses only the source tail once blocks freeze', () => {

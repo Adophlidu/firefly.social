@@ -1,6 +1,5 @@
 import { FIREFLY_WORKER_HOST } from '@dimensiondev/constants/static';
-
-import type { MarkdownLinkView } from '#/lib/markdownLink.js';
+import type { MarkdownLinkView } from '@dimensiondev/ui/markdownLinkView';
 
 export interface LinkPreview {
     url: string;

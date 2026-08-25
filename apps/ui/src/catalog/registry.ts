@@ -5,6 +5,7 @@ import { feedbackCategory } from '#/catalog/entries/feedback.js';
 import { formControlsCategory } from '#/catalog/entries/form-controls.js';
 import { layoutCategory } from '#/catalog/entries/layout.js';
 import { listsCategory } from '#/catalog/entries/lists.js';
+import { markdownCategory } from '#/catalog/entries/markdown.js';
 import { mediaIconsCategory } from '#/catalog/entries/media-icons.js';
 import { navigationCategory } from '#/catalog/entries/navigation.js';
 import { overlaysCategory } from '#/catalog/entries/overlays.js';
@@ -17,6 +18,7 @@ export const CATALOG: CatalogCategory[] = [
     feedbackCategory,
     mediaIconsCategory,
     chatCategory,
+    markdownCategory,
     formControlsCategory,
     dataDisplayCategory,
     predictionSportsCategory,

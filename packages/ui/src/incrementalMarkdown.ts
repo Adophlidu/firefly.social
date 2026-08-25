@@ -2,7 +2,7 @@ import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 
-import { remarkCjkFriendlyStrong } from '#/lib/cjkFriendlyStrong.js';
+import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 
 /**
  * Trailing blocks kept unstable. Appended text reshapes at most the last

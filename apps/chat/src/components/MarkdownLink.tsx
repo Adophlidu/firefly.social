@@ -1,16 +1,13 @@
 'use client';
 
-import { classNames } from '@dimensiondev/utils/classNames';
+import { MarkdownLink as UiMarkdownLink } from '@dimensiondev/ui/MarkdownLink';
+import { markdownLinkView } from '@dimensiondev/ui/markdownLinkView';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
-import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import { type ComponentPropsWithoutRef, type ForwardRefExoticComponent, memo, type ReactNode } from 'react';
+import { type ComponentPropsWithoutRef, memo, type ReactNode } from 'react';
 
-import css from '#/components/MarkdownLink.module.css';
 import { useLinkPreview } from '#/hooks/useLinkPreview.js';
 import { overlayLinkPreview } from '#/lib/linkPreview.js';
-import { markdownLinkView } from '#/lib/markdownLink.js';
 
-const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
 const IS_MOBILE_DEVICE = getMobileDevice() !== 'unknown';
 
 interface MarkdownLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href' | 'title'> {
@@ -20,65 +17,13 @@ interface MarkdownLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href' |
     label: string;
 }
 
-const hideOnScroll: NonNullable<TippyProps['onShow']> = (instance) => {
-    const hide = () => instance.hide();
-    document.addEventListener('scroll', hide, true);
-    instance.setProps({
-        onHidden: () => document.removeEventListener('scroll', hide, true),
-    });
-};
-
-export const MarkdownLink = memo(function MarkdownLink({
-    href,
-    title,
-    children,
-    label,
-    className,
-    ...props
-}: MarkdownLinkProps) {
-    const view = markdownLinkView(href, label, title);
-    const fetched = useLinkPreview(href, view !== null && !IS_MOBILE_DEVICE);
-    const preview = view ? overlayLinkPreview(view, fetched) : null;
-    const external = href.startsWith('http:') || href.startsWith('https:');
-    const anchor = (
-        <a
-            {...props}
-            className={classNames(preview?.chip ? css.chip : css.link, className)}
-            href={href}
-            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            {...(preview?.chip ? { 'aria-label': `${preview.previewTitle} (${preview.previewHost})` } : {})}
-        >
-            {preview?.chip ? preview.chipLabel : children}
-        </a>
-    );
-
-    if (!preview || IS_MOBILE_DEVICE) return anchor;
-
+export const MarkdownLink = memo(function MarkdownLink({ href, title, children, label, ...props }: MarkdownLinkProps) {
+    const local = markdownLinkView(href, label, title);
+    const fetched = useLinkPreview(href, local !== null && !IS_MOBILE_DEVICE);
+    const view = local ? overlayLinkPreview(local, fetched) : null;
     return (
-        <Tippy
-            placement="top"
-            duration={0}
-            delay={[120, 0]}
-            arrow={false}
-            appendTo={() => document.body}
-            popperOptions={{ strategy: 'fixed' }}
-            maxWidth={320}
-            onShow={hideOnScroll}
-            content={
-                <span className={css.preview}>
-                    <span className={css.previewTitle}>{preview.previewTitle}</span>
-                    {preview.previewDescription ? (
-                        <span className={css.previewDescription}>{preview.previewDescription}</span>
-                    ) : null}
-                    {preview.previewHost !== preview.previewTitle ? (
-                        <span className={css.previewHost}>{preview.previewHost}</span>
-                    ) : null}
-                </span>
-            }
-            trigger="mouseenter"
-            className={css.previewBox}
-        >
-            {anchor}
-        </Tippy>
+        <UiMarkdownLink href={href} title={title} label={label} view={view} {...props}>
+            {children}
+        </UiMarkdownLink>
     );
 });

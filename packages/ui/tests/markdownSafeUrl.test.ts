@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/lib/markdownSafeUrl.js';
+import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
 
 describe('sanitizeUrl', () => {
     it('allows http, https, and mailto', () => {
