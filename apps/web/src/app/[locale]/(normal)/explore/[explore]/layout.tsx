@@ -1,13 +1,8 @@
-import { ExploreType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { msg } from '@lingui/core/macro';
 
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
-
-export function generateStaticParams() {
-    return Object.values(ExploreType).map((explore) => ({ explore }));
-}
 
 interface Props extends LayoutProps<{ explore: string }> {}
 
@@ -19,6 +14,6 @@ export async function generateMetadata(props: Props) {
     });
 }
 
-export default async function Layout(props: Props) {
+export default function Layout(props: Props) {
     return <>{props.children}</>;
 }

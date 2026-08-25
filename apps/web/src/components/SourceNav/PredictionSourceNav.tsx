@@ -111,7 +111,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
         });
     }, []);
 
-    if (!data || !tags?.length) return null;
+    if (!tags.length) return null;
 
     return (
         <div className="mb-2 mt-3 flex w-full items-center gap-3 px-4">
@@ -131,6 +131,7 @@ export const PredictionSourceNav = memo<Props>(function PredictionSourceNav({ cl
                             <Link
                                 ref={isActive ? activeTabRef : undefined}
                                 href={href}
+                                prefetch={slug.slug === 'trending' || slug.slug === 'new'}
                                 key={slug.slug}
                                 className={classNames(
                                     'flex h-[30px] shrink-0 cursor-pointer list-none items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs lg:flex-initial lg:justify-start',

@@ -1,14 +1,16 @@
 import { classNames } from '@dimensiondev/utils/classNames';
-import type { ReactNode } from 'react';
+import { type ReactNode, Suspense } from 'react';
 
 import { ComposeWatcher } from '#/components/Compose/ComposeWatcher.js';
 import { ComposeButton } from '#/components/ComposeButton/index.js';
 import { DefaultRightSidebarContent } from '#/components/DefaultRightSidebarContent.js';
+import { ExploreSubnav } from '#/components/Explores/ExploreSubnav.js';
 import { IfPathname } from '#/components/IfPathname.js';
 import { LinkCloud } from '#/components/LinkCloud.js';
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 import { AsideSearchBar, HeaderSearchBar } from '#/components/Search/SearchBar.js';
 import { SearchPredictionFilterSidebar } from '#/components/Search/SearchPredictionFilterSidebar.js';
+import { SubnavSkeleton } from '#/components/SubnavSkeleton.js';
 import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAccountBanner.js';
 
 // Left offset that clears the fixed navigation sidebar; shared by every main content column.
@@ -79,7 +81,14 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
 
                         <IfPathname isOneOf={['/search', '/explore']}>
                             <HeaderSearchBar />
-                            {subnav}
+                            <IfPathname isOneOf={['/search']}>
+                                <Suspense fallback={<SubnavSkeleton />}>{subnav}</Suspense>
+                            </IfPathname>
+                            <IfPathname isOneOf={['/explore']}>
+                                <Suspense fallback={<SubnavSkeleton />}>
+                                    <ExploreSubnav />
+                                </Suspense>
+                            </IfPathname>
                         </IfPathname>
                     </div>
                     {children}
@@ -112,7 +121,9 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
             <IfPathname isNotOneOf={['/token', '/messages', '/chat', '/perpetuals']}>
                 <ComposeButton />
             </IfPathname>
-            <ComposeWatcher />
+            <Suspense fallback={null}>
+                <ComposeWatcher />
+            </Suspense>
         </>
     );
 }

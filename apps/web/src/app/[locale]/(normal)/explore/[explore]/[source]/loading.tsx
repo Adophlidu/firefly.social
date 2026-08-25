@@ -1,5 +1,5 @@
-import { Loading } from '@dimensiondev/ui/Loading';
+import { ExploreListSkeleton } from '#/components/Explores/ExploreListSkeleton.js';
 
 export default function LoadingPage() {
-    return <Loading />;
+    return <ExploreListSkeleton />;
 }

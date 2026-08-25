@@ -30,6 +30,7 @@ interface Props {
      * title with its specific time range.
      */
     collapsedTitle?: boolean;
+    prefetch?: boolean;
 }
 
 /**
@@ -49,6 +50,7 @@ export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({
     className,
     onLinkClick,
     collapsedTitle = true,
+    prefetch,
 }) {
     const isMulti = model.body.variant === 'multi';
     const eventHref = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, model.eventSlug, {
@@ -62,6 +64,7 @@ export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({
                 className,
             )}
             href={eventHref}
+            prefetch={prefetch}
             onClick={onLinkClick}
         >
             <CryptoCellHeader model={model} collapsedTitle={collapsedTitle} />

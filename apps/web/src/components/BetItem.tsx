@@ -93,6 +93,7 @@ interface BetItemProps {
     className?: string;
     openLinkInNewTab?: boolean;
     onLinkClick?: () => void;
+    prefetch?: boolean;
 }
 
 interface PredictionOutcomeButtonProps {
@@ -132,6 +133,7 @@ export const BetItem = memo(function BetItem({
     platform,
     openLinkInNewTab = true,
     onLinkClick,
+    prefetch,
 }: BetItemProps) {
     const endTime = event.endTime;
     const eventSlug = event.slug || event.id;
@@ -237,6 +239,7 @@ export const BetItem = memo(function BetItem({
                 className={className}
                 openLinkInNewTab={openLinkInNewTab}
                 onLinkClick={onLinkClick}
+                prefetch={prefetch}
             />
         );
     }
@@ -249,6 +252,7 @@ export const BetItem = memo(function BetItem({
                     className,
                 )}
                 href={RouteResolver.betsEventDetail(platform, eventSlug, { multiple: isMultiMarket })}
+                prefetch={prefetch}
                 target={openLinkInNewTab ? '_blank' : '_self'}
                 onClick={onLinkClick}
             >

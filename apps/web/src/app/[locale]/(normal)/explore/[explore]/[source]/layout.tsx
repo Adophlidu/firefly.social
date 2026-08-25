@@ -2,8 +2,6 @@ import { ExploreType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { msg } from '@lingui/core/macro';
 
-import { getExploreChannelsPageData } from '#/app/[locale]/(normal)/explore/[explore]/[source]/getExploreChannelsPageData.js';
-import { ExploreChannelsProvider } from '#/components/Explores/ExploreChannelsContext.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
@@ -30,19 +28,6 @@ export async function generateMetadata(props: Props) {
     });
 }
 
-export default async function Layout(props: Props) {
-    const { explore, source } = await props.params;
-
-    // Only TopChannels is server-rendered. Other [source] types (CryptoTrends, Prediction,
-    // TopProfiles) keep their original client-only rendering — pre-rendering them here exposed
-    // item-level hydration mismatches (token row attributes, prediction countdowns). Returning
-    // children untouched preserves their exact prior behaviour; SSR them once those item
-    // components are hydration-safe.
-    if (explore !== ExploreType.TopChannels) return <>{props.children}</>;
-
-    const initialChannelsPage = await getExploreChannelsPageData(source);
-
-    return (
-        <ExploreChannelsProvider initialChannelsPage={initialChannelsPage}>{props.children}</ExploreChannelsProvider>
-    );
+export default function Layout(props: Props) {
+    return <>{props.children}</>;
 }

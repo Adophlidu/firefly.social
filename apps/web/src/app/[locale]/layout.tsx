@@ -34,9 +34,9 @@ export default async function LocaleLayout({
                 useSyncExternalStore and never suspends). It stays as the shared
                 SSG/CSR-bailout boundary for descendant pages that call
                 useSearchParams() without their own boundary (e.g. explore/[explore],
-                login/desktop) — removing it breaks their builds. With AgentProvider no
-                longer suspending, nothing in the layout segment suspends during client
-                navigation, so this boundary is dormant on nav and the shell persists. */}
+                login/desktop) — removing it breaks their builds. Navigation-time
+                suspenders need a closer boundary; reaching this null fallback hides the
+                entire app shell. */}
             <Suspense>
                 <AgentProvider>
                     <LayoutBody locale={resolved}>

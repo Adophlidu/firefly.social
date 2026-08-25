@@ -36,9 +36,15 @@ interface Props {
     model: PredictionSportsCellViewModel;
     className?: string;
     onLinkClick?: () => void;
+    prefetch?: boolean;
 }
 
-export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({ model, className, onLinkClick }) {
+export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({
+    model,
+    className,
+    onLinkClick,
+    prefetch,
+}) {
     const eventHref = RouteResolver.betsEventDetail(PredictionPlatform.Polymarket, model.eventSlug, {
         appendRoot: false,
     });
@@ -53,6 +59,7 @@ export const PredictionSportsCell = memo<Props>(function PredictionSportsCell({ 
         >
             <Link
                 href={eventHref}
+                prefetch={prefetch}
                 className="absolute inset-0 z-0 rounded-2xl"
                 onClick={onLinkClick}
                 aria-label={t`View ${resolveTeamName(model.homeTeam.name)} vs ${resolveTeamName(model.awayTeam.name)}`}

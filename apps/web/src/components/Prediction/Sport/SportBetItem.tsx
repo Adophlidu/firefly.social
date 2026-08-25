@@ -16,6 +16,7 @@ interface SportBetItemProps {
     className?: string;
     openLinkInNewTab?: boolean;
     onLinkClick?: () => void;
+    prefetch?: boolean;
 }
 
 export const SportBetItem = memo(function SportBetItem({
@@ -24,6 +25,7 @@ export const SportBetItem = memo(function SportBetItem({
     className,
     openLinkInNewTab = true,
     onLinkClick,
+    prefetch,
 }: SportBetItemProps) {
     const eventSlug = event.slug || event.id;
     const isMultiMarket = event.markets.length > 1;
@@ -35,6 +37,7 @@ export const SportBetItem = memo(function SportBetItem({
                 className,
             )}
             href={RouteResolver.betsEventDetail(platform, eventSlug, { multiple: isMultiMarket })}
+            prefetch={prefetch}
             target={openLinkInNewTab ? '_blank' : '_self'}
             onClick={onLinkClick}
         >

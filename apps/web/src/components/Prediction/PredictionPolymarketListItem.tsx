@@ -19,6 +19,8 @@ interface Props {
     onLinkClick?: () => void;
     /** See {@link PredictionCryptoCell}. Defaults to `true`; bookmarks opt out. */
     collapsedTitle?: boolean;
+    /** Dense lists can disable viewport prefetching for every event-detail route. */
+    prefetch?: boolean;
 }
 
 export const PredictionPolymarketListItem = memo<Props>(function PredictionPolymarketListItem({
@@ -27,6 +29,7 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
     sportsCellClassName,
     onLinkClick,
     collapsedTitle = true,
+    prefetch,
 }) {
     const sportsEvent = data as PolymarketSportsEvent;
     const model = formatPolymarketSportsEventForUI(sportsEvent);
@@ -37,6 +40,7 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
                 className={sportsCellClassName}
                 onLinkClick={onLinkClick}
                 model={applySportsMarketPriceOverrides(model, liveMarketPrices)}
+                prefetch={prefetch}
             />
         );
     }
@@ -51,6 +55,7 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
                 className={sportsCellClassName}
                 onLinkClick={onLinkClick}
                 collapsedTitle={collapsedTitle}
+                prefetch={prefetch}
             />
         );
     }
@@ -61,6 +66,7 @@ export const PredictionPolymarketListItem = memo<Props>(function PredictionPolym
             openLinkInNewTab={false}
             platform={PredictionPlatform.Polymarket}
             onLinkClick={onLinkClick}
+            prefetch={prefetch}
         />
     );
 });

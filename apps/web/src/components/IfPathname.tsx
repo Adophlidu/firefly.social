@@ -30,21 +30,26 @@ export const IfPathname = memo(function IfPathname({
 }: IfPathname) {
     // normalize away the locale prefix so /en/signup matches the same routes as /signup
     const pathname = stripLocalePathname(usePathname());
-    const [lastPathname, setLastPathname] = useState(
-        !isRoutePathname(pathname, '/post/:source/:id/photos/:index', true) ? pathname : '',
-    );
+    const isPhotoPreview = isRoutePathname(pathname, '/post/:source/:id/photos/:index', true);
+    const [lastPathname, setLastPathname] = useState(!isPhotoPreview ? pathname : '');
 
     useUpdateEffect(() => {
-        if (isRoutePathname(pathname, '/post/:source/:id/photos/:index', true)) return;
+        if (isPhotoPreview) return;
 
         setLastPathname(pathname);
-    }, [pathname]);
+    }, [isPhotoPreview, pathname]);
+
+    // Normal navigations must match the new route in the same render. Delaying them
+    // until the effect above can reveal a parallel route outside its transition and
+    // make an unresolved slot suspend the whole app shell. Only photo previews retain
+    // the previous pathname so opening the modal does not switch the underlying tabs.
+    const pathnameToMatch = isPhotoPreview ? lastPathname : pathname;
 
     if (
         isOneOf?.some((includedPath) =>
             typeof includedPath === 'string'
-                ? isRoutePathname(lastPathname, includedPath, exact)
-                : new RegExp(includedPath.r, includedPath.flags).test(lastPathname),
+                ? isRoutePathname(pathnameToMatch, includedPath, exact)
+                : new RegExp(includedPath.r, includedPath.flags).test(pathnameToMatch),
         )
     ) {
         return <>{children}</>;
@@ -54,8 +59,8 @@ export const IfPathname = memo(function IfPathname({
         isNotOneOf &&
         !isNotOneOf.some((excludedPath) =>
             typeof excludedPath === 'string'
-                ? isRoutePathname(lastPathname, excludedPath, exact)
-                : new RegExp(excludedPath.r, excludedPath.flags).test(lastPathname),
+                ? isRoutePathname(pathnameToMatch, excludedPath, exact)
+                : new RegExp(excludedPath.r, excludedPath.flags).test(pathnameToMatch),
         )
     ) {
         return <>{children}</>;

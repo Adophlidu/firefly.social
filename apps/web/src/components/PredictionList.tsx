@@ -59,6 +59,7 @@ export function PredictionList({ source }: Props) {
                     data={data}
                     liveMarketPrices={liveMarketPrices}
                     sportsCellClassName="hover:!bg-bg"
+                    prefetch={false}
                 />
             </div>
         ),

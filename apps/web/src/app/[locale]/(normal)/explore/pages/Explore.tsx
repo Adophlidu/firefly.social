@@ -3,8 +3,10 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { ExploreType, TrendingType } from '@dimensiondev/enums';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
+import { Suspense } from 'react';
 
 import { ChannelList } from '#/components/Channel/ChannelList.js';
+import { ExploreListSkeleton } from '#/components/Explores/ExploreListSkeleton.js';
 import { PredictionList } from '#/components/PredictionList.js';
 import { SuggestedFollowUsersList } from '#/components/SuggestedFollows/SuggestedFollowUsersList.js';
 import { TokenTrendingList } from '#/components/TokenTrendingList.js';
@@ -39,7 +41,11 @@ export function ExplorePage({ source, type }: Props) {
         case ExploreType.TruthSocial:
             return null;
         case ExploreType.Prediction:
-            return <PredictionList source={source} />;
+            return (
+                <Suspense fallback={<ExploreListSkeleton />}>
+                    <PredictionList source={source} />
+                </Suspense>
+            );
         default:
             safeUnreachable(type);
             return null;

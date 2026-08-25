@@ -12,6 +12,10 @@ import { getEventSlugList } from '#/providers/firefly/prediction/getEventSlugLis
 
 interface Props extends LayoutProps<{ explore: ExploreType }> {}
 
+export function generateStaticParams() {
+    return Object.values(ExploreType).map((explore) => ({ explore }));
+}
+
 async function getCachedEventSlugList() {
     'use cache';
     cacheLife({ revalidate: 60 });
