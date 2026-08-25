@@ -7,13 +7,12 @@ describe('toolRowModel', () => {
         const model = toolRowModel('search_identity', { query: 'sujiyan' }, undefined, undefined);
         expect(model.title).toBe('Search Identity');
         expect(model.variant).toBe('social');
-        expect(model.icon).toBe('identity');
     });
 
-    it('uses the etherscan icon for etherscan_request', () => {
+    it('titles etherscan_request as Etherscan Request', () => {
         const model = toolRowModel('etherscan_request', undefined, undefined, undefined);
         expect(model.title).toBe('Etherscan Request');
-        expect(model.icon).toBe('etherscan');
+        expect(model.variant).toBe('chain');
     });
 
     it('links etherscan_request to the public explorer page', () => {
@@ -27,27 +26,20 @@ describe('toolRowModel', () => {
         expect(model.summaryHref).toBe('https://etherscan.io/address/0xabc');
     });
 
-    it('uses the command-line icon for bash', () => {
+    it('titles bash as Bash', () => {
         const model = toolRowModel('bash', undefined, undefined, undefined);
         expect(model.title).toBe('Bash');
-        expect(model.icon).toBe('cli');
+        expect(model.variant).toBe('others');
     });
 
-    it('uses the sandbox icon for sandbox_preview', () => {
+    it('titles sandbox_preview as Preview Site', () => {
         const model = toolRowModel('sandbox_preview', undefined, undefined, undefined);
         expect(model.title).toBe('Preview Site');
-        expect(model.icon).toBe('sandbox');
         expect(model.variant).toBe('read');
     });
 
-    it('uses the document icon for read_file', () => {
-        const model = toolRowModel('read_file', undefined, undefined, undefined);
-        expect(model.icon).toBe('readFile');
-    });
-
-    it('uses the pencil icon for write_file', () => {
+    it('titles write_file as Write File', () => {
         const model = toolRowModel('write_file', undefined, undefined, undefined);
-        expect(model.icon).toBe('writeFile');
         expect(model.title).toBe('Write File');
     });
 
@@ -71,60 +63,25 @@ describe('toolRowModel', () => {
         expect(model.title).toBe('Write File');
     });
 
-    it('uses the clipboard-list icon for todo', () => {
-        const model = toolRowModel('todo', undefined, undefined, undefined);
-        expect(model.icon).toBe('todo');
-    });
-
-    it('uses the OKX icon and title for okx_request', () => {
+    it('uses the OKX title for okx_request', () => {
         const model = toolRowModel('okx_request', undefined, undefined, undefined);
         expect(model.title).toBe('OKX Request');
-        expect(model.icon).toBe('okx');
-    });
-
-    it('uses the Farcaster icon for farcaster_ prefixed tools', () => {
-        const model = toolRowModel('farcaster_get_profile', undefined, undefined, undefined);
-        expect(model.icon).toBe('farcaster');
-        expect(model.variant).toBe('social');
-    });
-
-    it('uses the Lens icon for lens_ prefixed tools', () => {
-        const model = toolRowModel('lens_get_profile', undefined, undefined, undefined);
-        expect(model.icon).toBe('lens');
-        expect(model.variant).toBe('social');
-    });
-
-    it('uses the OKX icon for any okx_ prefix', () => {
-        const model = toolRowModel('okx_swap', undefined, undefined, undefined);
-        expect(model.icon).toBe('okx');
         expect(model.variant).toBe('trade');
     });
 
-    it.each([
-        ['crypto_quotes_latest', 'quotes'],
-        ['get_crypto_metadata', 'metadata'],
-        ['exchange_info', 'exchange'],
-        ['fear_and_greed_latest', 'sentiment'],
-        ['search_markets', 'markets'],
-        ['erc20_allowance', 'allowance'],
-        ['evm_transaction_rescue', 'rescue'],
-        ['uniswap_v3_liquidity', 'liquidity'],
-        ['firefly_get_account_connection', 'connection'],
-        ['firefly_wallet_list', 'walletList'],
-        ['firefly_wallet_balance', 'wallet'],
-        ['firefly_wallet_transactions', 'walletTx'],
-        ['firefly_wallet_sign_message', 'signMessage'],
-        ['firefly_wallet_sign_typed_data', 'signTypedData'],
-        ['firefly_wallet_sign_transaction', 'signTx'],
-        ['firefly_wallet_send_transaction', 'sendTx'],
-        ['grep', 'grep'],
-        ['glob', 'glob'],
-        ['image_context', 'image'],
-        ['load_skill', 'skill'],
-        ['web_search', 'search'],
-        ['web_fetch', 'read'],
-    ] as const)('%s → %s', (toolName, icon) => {
-        expect(toolRowModel(toolName, undefined, undefined, undefined).icon).toBe(icon);
+    it('classifies farcaster_ prefixed tools as social', () => {
+        const model = toolRowModel('farcaster_get_profile', undefined, undefined, undefined);
+        expect(model.variant).toBe('social');
+    });
+
+    it('classifies lens_ prefixed tools as social', () => {
+        const model = toolRowModel('lens_get_profile', undefined, undefined, undefined);
+        expect(model.variant).toBe('social');
+    });
+
+    it('classifies any okx_ prefix as trade', () => {
+        const model = toolRowModel('okx_swap', undefined, undefined, undefined);
+        expect(model.variant).toBe('trade');
     });
 
     it('strips the firefly_ prefix from the title', () => {

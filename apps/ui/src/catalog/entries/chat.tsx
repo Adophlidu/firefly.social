@@ -1,6 +1,5 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
-import { ChatToolIconsDemo } from '#/components/catalog/ChatToolIconsDemo.js';
 import {
     BashToolResultErrorDemo,
     BashToolResultMultilineDemo,
@@ -95,21 +94,6 @@ import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 import { TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 // apps/chat AssistantMessage.tsx uses these same imports.`,
-                },
-            ],
-        },
-        {
-            slug: 'chat-tool-icons',
-            title: 'Chat Tool Icons',
-            referenceOnly: true,
-            description:
-                'Style reference for the live ToolCallCard glyphs in @dimensiondev/ui. Brand rows already have dedicated marks; generic rows still share a variant glyph — review those for per-tool replacements. Icons render at 24px here; chat uses 14px.',
-            examples: [
-                {
-                    render: <ChatToolIconsDemo />,
-                    usage: `// Per-tool glyphs: packages/ui/src/toolRowModel.ts TOOL_ICON_OVERRIDES
-// Prefixes: farcaster_* / lens_* / twitter_* / okx_*
-// Fallback variants: market, chain, trade, social, wallet, search, read, others`,
                 },
             ],
         },

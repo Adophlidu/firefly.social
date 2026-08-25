@@ -12,70 +12,6 @@ import { summarizeToolResult, toolResultHref } from '#/toolResultSummary.js';
 
 export type ToolRowVariant = 'market' | 'chain' | 'trade' | 'social' | 'wallet' | 'search' | 'read' | 'others';
 
-/** Per-tool glyph when the variant icon is not specific enough. */
-export type ToolRowIcon =
-    | ToolRowVariant
-    | 'etherscan'
-    | 'okx'
-    | 'cli'
-    | 'farcaster'
-    | 'lens'
-    | 'x'
-    | 'sandbox'
-    | 'readFile'
-    | 'writeFile'
-    | 'todo'
-    | 'quotes'
-    | 'metadata'
-    | 'exchange'
-    | 'sentiment'
-    | 'markets'
-    | 'allowance'
-    | 'rescue'
-    | 'liquidity'
-    | 'identity'
-    | 'connection'
-    | 'walletList'
-    | 'walletTx'
-    | 'signMessage'
-    | 'signTypedData'
-    | 'signTx'
-    | 'sendTx'
-    | 'grep'
-    | 'glob'
-    | 'image'
-    | 'skill';
-
-const TOOL_ICON_OVERRIDES: Record<string, ToolRowIcon> = {
-    etherscan_request: 'etherscan',
-    okx_request: 'okx',
-    bash: 'cli',
-    sandbox_preview: 'sandbox',
-    read_file: 'readFile',
-    write_file: 'writeFile',
-    todo: 'todo',
-    crypto_quotes_latest: 'quotes',
-    get_crypto_metadata: 'metadata',
-    exchange_info: 'exchange',
-    fear_and_greed_latest: 'sentiment',
-    search_markets: 'markets',
-    erc20_allowance: 'allowance',
-    evm_transaction_rescue: 'rescue',
-    uniswap_v3_liquidity: 'liquidity',
-    search_identity: 'identity',
-    firefly_get_account_connection: 'connection',
-    firefly_wallet_list: 'walletList',
-    firefly_wallet_transactions: 'walletTx',
-    firefly_wallet_sign_message: 'signMessage',
-    firefly_wallet_sign_typed_data: 'signTypedData',
-    firefly_wallet_sign_transaction: 'signTx',
-    firefly_wallet_send_transaction: 'sendTx',
-    grep: 'grep',
-    glob: 'glob',
-    image_context: 'image',
-    load_skill: 'skill',
-};
-
 /**
  * Display titles. Callers must invoke these at render time so `t` sees the
  * active locale (same constraint as `getChatModelOptions`).
@@ -174,16 +110,6 @@ export function classifyTool(toolName: string): ToolRowVariant {
     return 'others';
 }
 
-export function resolveToolIcon(toolName: string): ToolRowIcon {
-    const override = TOOL_ICON_OVERRIDES[toolName];
-    if (override) return override;
-    if (toolName.startsWith('farcaster_')) return 'farcaster';
-    if (toolName.startsWith('lens_')) return 'lens';
-    if (toolName.startsWith('twitter_')) return 'x';
-    if (toolName.startsWith('okx_')) return 'okx';
-    return classifyTool(toolName);
-}
-
 function firstLine(text: string): string {
     const nl = text.indexOf('\n');
     return (nl === -1 ? text : text.slice(0, nl)).trim();
@@ -236,7 +162,6 @@ function translateToolTitle(name: string, output: unknown): string {
 
 export interface ToolRowModel {
     variant: ToolRowVariant;
-    icon: ToolRowIcon;
     title: string;
     summary: string | null;
     summaryHref: string | null;
@@ -251,7 +176,6 @@ export function toolRowModel(
 ): ToolRowModel {
     return {
         variant: classifyTool(toolName),
-        icon: resolveToolIcon(toolName),
         title: translateToolTitle(toolName, output),
         summary: summarizeToolResult(toolName, input, output),
         summaryHref: toolResultHref(toolName, input),
