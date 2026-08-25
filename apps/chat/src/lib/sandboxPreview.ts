@@ -87,3 +87,22 @@ export function latestSandboxPreview<T extends PreviewPart>(parts: Iterable<T>):
 
     return found;
 }
+
+/** Thread-order unique sandbox previews, first occurrence kept. */
+export function collectSandboxPreviews<T extends PreviewPart>(
+    messages: Iterable<{ readonly parts: Iterable<T> }>,
+): SandboxPreview[] {
+    const found: SandboxPreview[] = [];
+    const seen = new Set<string>();
+    for (const message of messages) {
+        for (const part of message.parts) {
+            if (part.type !== 'dynamic-tool' || part.state !== 'output-available' || !part.toolName) continue;
+            const preview = extractSandboxPreview(part.toolName, part.output);
+            if (!preview || seen.has(preview.url)) continue;
+            seen.add(preview.url);
+            found.push(preview);
+        }
+    }
+
+    return found;
+}

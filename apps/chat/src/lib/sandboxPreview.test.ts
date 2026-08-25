@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    collectSandboxPreviews,
     extractSandboxPreview,
     extractSandboxPreviewUrl,
     isAllowedSandboxPreviewUrl,
@@ -41,6 +42,50 @@ describe('extractSandboxPreviewUrl', () => {
         expect(extractSandboxPreviewUrl('sandbox_preview', { stdout: 'ok' })).toBeNull();
         expect(extractSandboxPreviewUrl('sandbox_preview', 'not a url')).toBeNull();
         expect(extractSandboxPreviewUrl('sandbox_preview', { url: 42 })).toBeNull();
+    });
+});
+
+describe('collectSandboxPreviews', () => {
+    it('collects unique preview urls in thread order', () => {
+        const messages = [
+            {
+                parts: [
+                    { type: 'text', state: 'done' },
+                    {
+                        type: 'dynamic-tool',
+                        toolCallId: 'p1',
+                        toolName: 'sandbox_preview',
+                        state: 'output-available',
+                        input: {},
+                        output: { url: 'https://sb-old.vercel.run' },
+                    },
+                ],
+            },
+            {
+                parts: [
+                    {
+                        type: 'dynamic-tool',
+                        toolCallId: 'p2',
+                        toolName: 'sandbox_preview',
+                        state: 'output-available',
+                        input: {},
+                        output: { url: 'https://sb-new.vercel.run' },
+                    },
+                    {
+                        type: 'dynamic-tool',
+                        toolCallId: 'p3',
+                        toolName: 'sandbox_preview',
+                        state: 'output-available',
+                        input: {},
+                        output: { url: 'https://sb-old.vercel.run' },
+                    },
+                ],
+            },
+        ];
+        expect(collectSandboxPreviews(messages)).toEqual([
+            { url: 'https://sb-old.vercel.run', expiresAt: null },
+            { url: 'https://sb-new.vercel.run', expiresAt: null },
+        ]);
     });
 });
 

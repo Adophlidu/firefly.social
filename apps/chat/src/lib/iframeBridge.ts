@@ -127,6 +127,11 @@ export function requestHostStreamingStatus(sessionId: string, streaming: boolean
     );
 }
 
+export interface MediaViewerEntryPayload {
+    url: string;
+    title: string;
+}
+
 /**
  * Ask the host wrapper to open its Media Viewer panel next to the chat,
  * previewing a URL the agent produced (e.g. a sandbox-hosted page). Rendered
@@ -137,6 +142,19 @@ export function requestHostOpenMediaViewer(url: string, title?: string) {
     if (!isEmbedded()) return;
     window.parent.postMessage(
         { source: 'firefly-chat', type: 'open-media-viewer', url, title },
+        window.location.origin,
+    );
+}
+
+/**
+ * Keep the host viewer's version list in sync with this thread's sandbox
+ * previews, even while the panel is closed, so History is complete the
+ * moment the user opens it.
+ */
+export function requestHostSyncMediaViewerEntries(entries: readonly MediaViewerEntryPayload[]) {
+    if (!isEmbedded()) return;
+    window.parent.postMessage(
+        { source: 'firefly-chat', type: 'sync-media-viewer-entries', entries },
         window.location.origin,
     );
 }

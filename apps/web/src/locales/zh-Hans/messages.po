@@ -4992,6 +4992,9 @@ msgstr "新闻"
 msgid "Truth Social"
 msgstr "Truth Social"
 
+msgid "Version {versionNumber}"
+msgstr ""
+
 msgid "Associated wallets"
 msgstr "关联钱包"
 
@@ -6260,6 +6263,9 @@ msgstr "选择代币"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0} 份"
+
+msgid "Latest"
+msgstr ""
 
 msgid "Members"
 msgstr "成员"

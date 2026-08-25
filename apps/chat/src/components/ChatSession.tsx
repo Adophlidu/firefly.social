@@ -40,15 +40,18 @@ import {
     isEmbedded,
     isHostFocusComposerMessage,
     isHostSessionArchivedMessage,
+    requestHostCloseMediaViewer,
     requestHostLogin,
     requestHostNewChat,
     requestHostOpenHistory,
     requestHostSessionSync,
     requestHostStreamingStatus,
+    requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
+import { collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -295,6 +298,19 @@ function ChatSessionView({
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
     const displayMessages = displayThread.messages;
     const hasMessages = visibleMessages.length > 0;
+
+    const lastSyncedPreviewUrls = useRef('');
+    useEffect(() => {
+        if (!embedded) return;
+        const entries = collectSandboxPreviews(displayMessages).map((preview) => ({
+            url: preview.url,
+            title: preview.url,
+        }));
+        const key = entries.map((entry) => entry.url).join('\n');
+        if (key === lastSyncedPreviewUrls.current) return;
+        lastSyncedPreviewUrls.current = key;
+        requestHostSyncMediaViewerEntries(entries);
+    }, [displayMessages, embedded]);
     const availableCommands = hasMessages ? COMMANDS : [];
     const visibleCommands = isCommandMenuOpen
         ? commandQuery !== null
@@ -383,6 +399,7 @@ function ChatSessionView({
     const handleNewSession = () => {
         // Already a blank new chat — remounting just flashes the empty page.
         if (sessionId === null && !effectiveSessionId) return;
+        requestHostCloseMediaViewer();
         requestHostNewChat();
         // Session id was mirrored with replaceState, so Next still considers
         // this the `/` route — push('/') is a no-op and would keep the live

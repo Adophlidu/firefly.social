@@ -105,7 +105,7 @@ const IframePreview = memo(function IframePreview({ className, children }: Previ
             />
             {targetDoc
                 ? createPortal(
-                      <div className={classNames('box-border min-h-full min-w-0 w-full p-4', className)}>
+                      <div className={classNames('box-border min-h-full w-full min-w-0 p-4', className)}>
                           {children}
                       </div>,
                       targetDoc.body,

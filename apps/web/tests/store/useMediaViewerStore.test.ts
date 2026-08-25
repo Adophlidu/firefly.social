@@ -1,11 +1,28 @@
 /// @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
+import { mergeMediaViewerEntries, useMediaViewerStore } from '#/store/useMediaViewerStore.js';
+
+describe('mergeMediaViewerEntries', () => {
+    it('appends unseen urls and updates titles of existing ones', () => {
+        expect(
+            mergeMediaViewerEntries(
+                [{ url: 'https://sb-1.vercel.run', title: 'One' }],
+                [
+                    { url: 'https://sb-1.vercel.run', title: 'One renamed' },
+                    { url: 'https://sb-2.vercel.run', title: 'Two' },
+                ],
+            ),
+        ).toEqual([
+            { url: 'https://sb-1.vercel.run', title: 'One renamed' },
+            { url: 'https://sb-2.vercel.run', title: 'Two' },
+        ]);
+    });
+});
 
 describe('useMediaViewerStore', () => {
     beforeEach(() => {
-        useMediaViewerStore.setState({ isOpen: false, url: '', title: '', width: 40, refreshKey: 0 });
+        useMediaViewerStore.setState({ isOpen: false, url: '', title: '', entries: [], width: 40, refreshKey: 0 });
     });
 
     it('opens with the given url, falling back to the url as title', () => {
@@ -14,27 +31,33 @@ describe('useMediaViewerStore', () => {
             isOpen: true,
             url: 'https://sb-1uw01wtihd93.vercel.run',
             title: 'https://sb-1uw01wtihd93.vercel.run',
+            entries: [{ url: 'https://sb-1uw01wtihd93.vercel.run', title: 'https://sb-1uw01wtihd93.vercel.run' }],
         });
 
         useMediaViewerStore.getState().open({ url: 'https://sb-2.vercel.run', title: 'Landing page' });
         expect(useMediaViewerStore.getState().title).toBe('Landing page');
+        expect(useMediaViewerStore.getState().entries).toEqual([
+            { url: 'https://sb-1uw01wtihd93.vercel.run', title: 'https://sb-1uw01wtihd93.vercel.run' },
+            { url: 'https://sb-2.vercel.run', title: 'Landing page' },
+        ]);
     });
 
-    it('keeps url and title on close so the panel can animate out', () => {
+    it('keeps url, title, and entries on close so the panel can animate out', () => {
         useMediaViewerStore.getState().open({ url: 'https://sb-1uw01wtihd93.vercel.run' });
         useMediaViewerStore.getState().close();
         expect(useMediaViewerStore.getState()).toMatchObject({
             isOpen: false,
             url: 'https://sb-1uw01wtihd93.vercel.run',
             title: 'https://sb-1uw01wtihd93.vercel.run',
+            entries: [{ url: 'https://sb-1uw01wtihd93.vercel.run', title: 'https://sb-1uw01wtihd93.vercel.run' }],
         });
     });
 
-    it('clears url and title after leave, unless already reopened', () => {
+    it('clears url, title, and entries after leave, unless already reopened', () => {
         useMediaViewerStore.getState().open({ url: 'https://sb-1uw01wtihd93.vercel.run' });
         useMediaViewerStore.getState().close();
         useMediaViewerStore.getState().clear();
-        expect(useMediaViewerStore.getState()).toMatchObject({ isOpen: false, url: '', title: '' });
+        expect(useMediaViewerStore.getState()).toMatchObject({ isOpen: false, url: '', title: '', entries: [] });
 
         useMediaViewerStore.getState().open({ url: 'https://sb-2.vercel.run', title: 'Landing page' });
         useMediaViewerStore.getState().clear();
@@ -43,6 +66,39 @@ describe('useMediaViewerStore', () => {
             url: 'https://sb-2.vercel.run',
             title: 'Landing page',
         });
+    });
+
+    it('selects a previous version without dropping the rest of the list', () => {
+        useMediaViewerStore.getState().open({ url: 'https://sb-1.vercel.run', title: 'v1' });
+        useMediaViewerStore.getState().open({ url: 'https://sb-2.vercel.run', title: 'v2' });
+        useMediaViewerStore.getState().select('https://sb-1.vercel.run');
+        expect(useMediaViewerStore.getState()).toMatchObject({
+            isOpen: true,
+            url: 'https://sb-1.vercel.run',
+            title: 'v1',
+            entries: [
+                { url: 'https://sb-1.vercel.run', title: 'v1' },
+                { url: 'https://sb-2.vercel.run', title: 'v2' },
+            ],
+        });
+    });
+
+    it('replaces the version list from the thread and closes when it becomes empty', () => {
+        useMediaViewerStore.getState().open({ url: 'https://sb-1.vercel.run', title: 'v1' });
+        useMediaViewerStore.getState().setEntries([
+            { url: 'https://sb-1.vercel.run', title: 'v1' },
+            { url: 'https://sb-2.vercel.run', title: 'v2' },
+        ]);
+        expect(useMediaViewerStore.getState().entries).toHaveLength(2);
+
+        useMediaViewerStore.getState().setEntries([]);
+        expect(useMediaViewerStore.getState()).toMatchObject({ isOpen: false, entries: [] });
+    });
+
+    it('reset clears the viewer immediately', () => {
+        useMediaViewerStore.getState().open({ url: 'https://sb-1.vercel.run', title: 'v1' });
+        useMediaViewerStore.getState().reset();
+        expect(useMediaViewerStore.getState()).toMatchObject({ isOpen: false, url: '', title: '', entries: [] });
     });
 
     it('clamps width to the [20, 70] percent range', () => {

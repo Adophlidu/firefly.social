@@ -4992,6 +4992,9 @@ msgstr "뉴스"
 msgid "Truth Social"
 msgstr "Truth Social"
 
+msgid "Version {versionNumber}"
+msgstr ""
+
 msgid "Associated wallets"
 msgstr "연결된 지갑"
 
@@ -6260,6 +6263,9 @@ msgstr "토큰 선택"
 #. placeholder {0}: formatPolymarketNumber(totalBought, { symbol: null })
 msgid "{0} shares"
 msgstr "{0}주"
+
+msgid "Latest"
+msgstr ""
 
 msgid "Members"
 msgstr "멤버"

@@ -7,17 +7,45 @@ const DEFAULT_WIDTH_PERCENT = 40;
 const MIN_WIDTH_PERCENT = 20;
 const MAX_WIDTH_PERCENT = 70;
 
+export interface MediaViewerEntry {
+    url: string;
+    title: string;
+}
+
 interface MediaViewerState {
     isOpen: boolean;
     url: string;
     title: string;
+    entries: MediaViewerEntry[];
     width: number;
     refreshKey: number;
-    open: (options: { url: string; title?: string }) => void;
+    open: (options: { url: string; title?: string; entries?: readonly MediaViewerEntry[] }) => void;
+    select: (url: string) => void;
+    setEntries: (entries: readonly MediaViewerEntry[]) => void;
     close: () => void;
     clear: () => void;
+    reset: () => void;
     setWidth: (width: number) => void;
     refresh: () => void;
+}
+
+export function mergeMediaViewerEntries(
+    current: readonly MediaViewerEntry[],
+    incoming: readonly MediaViewerEntry[],
+): MediaViewerEntry[] {
+    const result: MediaViewerEntry[] = [];
+    const indexByUrl = new Map<string, number>();
+    for (const entry of [...current, ...incoming]) {
+        const existing = indexByUrl.get(entry.url);
+        if (existing === undefined) {
+            indexByUrl.set(entry.url, result.length);
+            result.push(entry);
+            continue;
+        }
+        result[existing] = entry;
+    }
+
+    return result;
 }
 
 const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
@@ -26,17 +54,43 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
             isOpen: false,
             url: '',
             title: '',
+            entries: [],
             width: DEFAULT_WIDTH_PERCENT,
             refreshKey: 0,
 
-            open: ({ url, title }) => set({ isOpen: true, url, title: title ?? url }),
+            open: ({ url, title, entries }) =>
+                set((state) => {
+                    const nextTitle = title ?? url;
+                    const current = { url, title: nextTitle };
+                    return {
+                        isOpen: true,
+                        url,
+                        title: nextTitle,
+                        entries: mergeMediaViewerEntries(entries ?? state.entries, [current]),
+                    };
+                }),
 
-            // url/title stay until afterLeave so the iframe remains painted
-            // through the close animation.
+            select: (url) =>
+                set((state) => {
+                    const entry = state.entries.find((item) => item.url === url);
+                    if (!entry || entry.url === state.url) return state;
+                    return { url: entry.url, title: entry.title };
+                }),
+
+            setEntries: (entries) =>
+                set((state) => ({
+                    entries: [...entries],
+                    ...(entries.length === 0 && state.isOpen ? { isOpen: false } : {}),
+                })),
+
+            // url/title/entries stay until the close animation finishes so
+            // the iframe remains painted while the pane collapses.
             close: () => set({ isOpen: false }),
 
             // Skip if a new open raced the leave animation.
-            clear: () => set((state) => (state.isOpen ? state : { url: '', title: '' })),
+            clear: () => set((state) => (state.isOpen ? state : { url: '', title: '', entries: [] })),
+
+            reset: () => set({ isOpen: false, url: '', title: '', entries: [] }),
 
             setWidth: (width) => set({ width: Math.max(MIN_WIDTH_PERCENT, Math.min(MAX_WIDTH_PERCENT, width)) }),
 

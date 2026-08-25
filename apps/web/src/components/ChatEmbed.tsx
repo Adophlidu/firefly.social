@@ -1,5 +1,6 @@
 'use client';
 
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
@@ -17,22 +18,44 @@ function replaceChatUrl(path: string) {
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
-// requestHostCloseMediaViewer / inbound focus-composer / inbound
-// session-archived). Not part of @dimensiondev/iframe-bridge: that package's
-// request/response RPC is shared by every iframe host, including the wallet,
-// which has no stake in this — these are fire-and-forget signals specific to
-// this one wrapper.
+// requestHostSyncMediaViewerEntries / requestHostCloseMediaViewer /
+// inbound focus-composer / inbound session-archived). Not part of
+// @dimensiondev/iframe-bridge: that package's request/response RPC is shared
+// by every iframe host, including the wallet, which has no stake in this —
+// these are fire-and-forget signals specific to this one wrapper.
 interface ChatBridgeMessage {
     source: 'firefly-chat';
-    type: 'session' | 'new-chat' | 'open-history' | 'streaming' | 'open-media-viewer' | 'close-media-viewer';
+    type:
+        | 'session'
+        | 'new-chat'
+        | 'open-history'
+        | 'streaming'
+        | 'open-media-viewer'
+        | 'close-media-viewer'
+        | 'sync-media-viewer-entries';
     sessionId?: string;
     streaming?: boolean;
     url?: string;
     title?: string;
+    entries?: Array<{ url: string; title?: string }>;
 }
 
 function isChatBridgeMessage(data: unknown): data is ChatBridgeMessage {
     return typeof data === 'object' && data !== null && (data as { source?: unknown }).source === 'firefly-chat';
+}
+
+function asMediaViewerEntries(value: unknown): Array<{ url: string; title: string }> {
+    if (!Array.isArray(value)) return [];
+    const entries: Array<{ url: string; title: string }> = [];
+    for (const item of value) {
+        if (typeof item !== 'object' || item === null) continue;
+        const url = (item as { url?: unknown }).url;
+        if (typeof url !== 'string' || url.trim() === '') continue;
+        const title = (item as { title?: unknown }).title;
+        entries.push({ url, title: typeof title === 'string' && title.trim() !== '' ? title : url });
+    }
+
+    return entries;
 }
 
 interface ChatEmbedProps {
@@ -77,6 +100,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
 
     const openMediaViewer = useMediaViewerStore.use.open();
     const closeMediaViewer = useMediaViewerStore.use.close();
+    const resetMediaViewer = useMediaViewerStore.use.reset();
+    const setMediaViewerEntries = useMediaViewerStore.use.setEntries();
+    const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
+    const iframeKey = sessionId ?? `new-${blankChatNonce}`;
 
     // pendingComposerFocus is deliberately NOT set here: it exists only to
     // survive the history drawer's close transition (see onExited below), and
@@ -140,6 +167,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 openMediaViewer({ url: event.data.url, title: event.data.title });
                 return;
             }
+            if (event.data.type === 'sync-media-viewer-entries') {
+                setMediaViewerEntries(asMediaViewerEntries(event.data.entries));
+                return;
+            }
             if (event.data.type === 'close-media-viewer') {
                 closeMediaViewer();
                 return;
@@ -156,46 +187,56 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 setStreamingSessionId(null);
                 invalidateChatSessions();
                 replaceChatUrl('/chat');
+                resetMediaViewer();
             }
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
-    }, [openMediaViewer, closeMediaViewer]);
+    }, [openMediaViewer, closeMediaViewer, resetMediaViewer, setMediaViewerEntries]);
 
     useEffect(() => {
         setStreamingSessionId(null);
     }, [sessionId, blankChatNonce]);
 
+    const previousIframeKey = useRef(iframeKey);
+    useEffect(() => {
+        if (previousIframeKey.current === iframeKey) return;
+        previousIframeKey.current = iframeKey;
+        resetMediaViewer();
+    }, [iframeKey, resetMediaViewer]);
+
     return (
         <>
-            <div className="relative h-dvh w-full md:border-r md:border-line">
-                <iframe
-                    ref={iframeRef}
-                    key={sessionId ?? `new-${blankChatNonce}`}
-                    title="Firefly Chat"
-                    src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}
-                    className="chat-embed-frame size-full border-0 bg-transparent"
-                    onLoad={() => {
-                        // History-drawer close pings after its leave transition
-                        // — Headless UI's trap still holds focus until then.
-                        if (pendingComposerFocus.current) return;
-                        // Move keyboard focus into the iframe so the child's
-                        // mount-time composer focus actually takes — browsers
-                        // otherwise keep focus on the host document after a
-                        // refresh. Also ping `focus-composer` in case React
-                        // mounted before this load event.
-                        const frame = iframeRef.current;
-                        if (!frame) return;
-                        frame.focus();
-                        frame.contentWindow?.postMessage(
-                            { source: 'firefly-web', type: 'focus-composer' },
-                            window.location.origin,
-                        );
-                    }}
-                />
-            </div>
+            <div className="flex h-dvh w-full overflow-hidden md:border-r md:border-line">
+                <div className={classNames('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
+                    <iframe
+                        ref={iframeRef}
+                        key={iframeKey}
+                        title="Firefly Chat"
+                        src={sessionId ? `/chat-iframe/${sessionId}` : '/chat-iframe'}
+                        className="chat-embed-frame size-full border-0 bg-transparent"
+                        onLoad={() => {
+                            // History-drawer close pings after its leave transition
+                            // — Headless UI's trap still holds focus until then.
+                            if (pendingComposerFocus.current) return;
+                            // Move keyboard focus into the iframe so the child's
+                            // mount-time composer focus actually takes — browsers
+                            // otherwise keep focus on the host document after a
+                            // refresh. Also ping `focus-composer` in case React
+                            // mounted before this load event.
+                            const frame = iframeRef.current;
+                            if (!frame) return;
+                            frame.focus();
+                            frame.contentWindow?.postMessage(
+                                { source: 'firefly-web', type: 'focus-composer' },
+                                window.location.origin,
+                            );
+                        }}
+                    />
+                </div>
 
-            <MediaViewerPanel />
+                <MediaViewerPanel />
+            </div>
 
             <ChatHistoryDrawer
                 open={isHistoryOpen}
