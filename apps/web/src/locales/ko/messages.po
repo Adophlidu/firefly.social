@@ -4547,9 +4547,6 @@ msgstr "매수세: {0}%"
 msgid "Post was deleted"
 msgstr "게시물이 삭제되었습니다"
 
-msgid "Expand all"
-msgstr "모두 펼치기"
-
 msgid "Please confirm login in the app"
 msgstr "앱에서 로그인을 확인해 주세요"
 
@@ -5107,9 +5104,6 @@ msgstr "고정"
 
 msgid "Maximum leverage"
 msgstr "최대 레버리지"
-
-msgid "Collapse all"
-msgstr "모두 접기"
 
 msgid "Hide tokens with small balances"
 msgstr "소액 잔액 토큰 숨기기"

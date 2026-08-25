@@ -736,9 +736,6 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 条结果"
 
-msgid "Expand all"
-msgstr "全部展开"
-
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
@@ -807,9 +804,6 @@ msgstr "已完成"
 
 msgid "Pin"
 msgstr "置顶"
-
-msgid "Collapse all"
-msgstr "全部收起"
 
 msgid "Read File"
 msgstr "读取文件"

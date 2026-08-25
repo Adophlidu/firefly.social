@@ -736,9 +736,6 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "# 件の結果"
 
-msgid "Expand all"
-msgstr "すべて展開"
-
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
@@ -807,9 +804,6 @@ msgstr "完了"
 
 msgid "Pin"
 msgstr "ピン留め"
-
-msgid "Collapse all"
-msgstr "すべて折りたたむ"
 
 msgid "Read File"
 msgstr "ファイルを読み取り"

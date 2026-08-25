@@ -4547,9 +4547,6 @@ msgstr "購入税: {0}%"
 msgid "Post was deleted"
 msgstr "投稿は削除されました"
 
-msgid "Expand all"
-msgstr "すべて展開"
-
 msgid "Please confirm login in the app"
 msgstr "アプリでログインを確認してください"
 
@@ -5107,9 +5104,6 @@ msgstr "ピン留め"
 
 msgid "Maximum leverage"
 msgstr "最大レバレッジ"
-
-msgid "Collapse all"
-msgstr "すべて折りたたむ"
 
 msgid "Hide tokens with small balances"
 msgstr "少額残高のトークンを非表示"

@@ -4578,9 +4578,6 @@ msgstr "Impuesto de compra: {0}%"
 msgid "Post was deleted"
 msgstr "La publicación fue eliminada"
 
-msgid "Expand all"
-msgstr "Expandir todo"
-
 msgid "Please confirm login in the app"
 msgstr "Por favor confirma el inicio de sesión en la app"
 
@@ -5141,9 +5138,6 @@ msgstr "Anclar"
 
 msgid "Maximum leverage"
 msgstr "Apalancamiento máximo"
-
-msgid "Collapse all"
-msgstr "Contraer todo"
 
 msgid "Hide tokens with small balances"
 msgstr "Ocultar tokens con saldos pequeños"

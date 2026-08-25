@@ -22,7 +22,7 @@
     flex-direction: column;
     gap: 2px;
     border-bottom: 1px solid var(--color-line2, var(--color-line));
-    padding: 4px 8px;
+    padding: 2px 6px;
     background: var(--color-light-bg);
 }
 
@@ -65,40 +65,69 @@
     color: rgb(var(--color-danger));
 }
 
-.wrapModes {
+.wrapMenuButton {
     display: flex;
     flex-shrink: 0;
-    overflow: hidden;
-    border: 1px solid rgb(var(--color-main) / 0.08);
-    border-radius: 6px;
-}
-
-.wrapMode {
-    display: flex;
     align-items: center;
     justify-content: center;
     width: 22px;
     height: 22px;
     margin: 0;
     border: 0;
+    border-radius: 6px;
     padding: 0;
     background: transparent;
-    background-clip: padding-box;
     color: var(--color-third);
     cursor: pointer;
 }
 
-.wrapMode:hover {
-    color: rgb(var(--color-main));
-}
-
-.wrapModes > * + * {
-    border-left: 1px solid rgb(var(--color-main) / 0.08);
-}
-
-.wrapModeActive {
+.wrapMenuButton:hover,
+.wrapMenuButton[data-open],
+.wrapMenuButton[data-active] {
     background-color: rgb(var(--color-main) / 0.08);
     color: rgb(var(--color-main));
+}
+
+.wrapMenu {
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 8rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line2, var(--color-line));
+    border-radius: 12px;
+    padding: 4px;
+    background: rgb(var(--color-bottom));
+    box-shadow: 0 8px 20px rgb(0 0 0 / 8%);
+    outline: none;
+    --anchor-gap: 4px;
+}
+
+.wrapMenuItem {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    border: 0;
+    border-radius: 8px;
+    padding: 6px 8px;
+    background: transparent;
+    font-size: 12px;
+    line-height: 18px;
+    color: rgb(var(--color-main));
+    cursor: pointer;
+    text-align: left;
+}
+
+.wrapMenuItem:hover,
+.wrapMenuItem[data-focus] {
+    background: rgb(var(--color-main) / 0.08);
+}
+
+.wrapMenuItemActive {
+    background: rgb(var(--color-main) / 0.08);
 }
 
 .title {
@@ -131,7 +160,7 @@
     margin: 0;
     overflow: auto;
     padding: 16px;
-    font: 13px/22px var(--md-font-code);
+    font: 12px/18px var(--md-font-code);
     color: rgb(var(--color-main));
     white-space: pre-wrap;
     word-break: break-all;
@@ -200,7 +229,7 @@
     align-items: flex-start;
     column-gap: 8px;
     padding: 0 8px;
-    min-height: 22px;
+    min-height: 18px;
 }
 
 .lineAdd {
@@ -243,7 +272,7 @@
     min-width: 0;
     flex: 1;
     font: inherit;
-    line-height: 22px;
+    line-height: 18px;
     color: inherit;
     background: transparent;
 }

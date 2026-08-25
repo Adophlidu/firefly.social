@@ -95,9 +95,9 @@ describe('resolveThinkingActivity', () => {
         expect(
             resolveThinkingActivity('streaming', assistant([{ type: 'reasoning', state: 'streaming', text: '' }])),
         ).toEqual({ kind: 'thinking' });
-        expect(resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: '' }]))).toEqual(
-            { kind: 'thinking' },
-        );
+        expect(
+            resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: '' }])),
+        ).toEqual({ kind: 'thinking' });
     });
 
     it('hides once the assistant has visible content, including the gap after tools settle', () => {

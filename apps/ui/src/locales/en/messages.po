@@ -619,9 +619,6 @@ msgid_plural "# results"
 msgstr[0] "# result"
 msgstr[1] "# results"
 
-msgid "Expand all"
-msgstr "Expand all"
-
 msgid "Unfollow"
 msgstr "Unfollow"
 
@@ -679,9 +676,6 @@ msgstr "Loading 1 skill"
 
 msgid "Completed"
 msgstr "Completed"
-
-msgid "Collapse all"
-msgstr "Collapse all"
 
 msgid "Read File"
 msgstr "Read File"

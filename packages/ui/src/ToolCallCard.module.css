@@ -1,6 +1,6 @@
-/* Left-to-right pulse across the whole in-flight tool/skill row (icon +
-   title + detail). A moving mask brightens a band while the rest stay dim,
-   so existing text-second / text-danger / icon colors are preserved. */
+/* Left-to-right pulse across the whole in-flight tool/skill row (title +
+   detail). A moving mask brightens a band while the rest stay dim, so
+   existing text-second / text-danger colors are preserved. */
 .pulse {
     -webkit-mask-image: linear-gradient(
         90deg,

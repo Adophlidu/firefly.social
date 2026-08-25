@@ -745,9 +745,6 @@ msgid_plural "# results"
 msgstr[0] "# resultado"
 msgstr[1] "# resultados"
 
-msgid "Expand all"
-msgstr "Expandir todo"
-
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
@@ -817,9 +814,6 @@ msgstr "Completado"
 
 msgid "Pin"
 msgstr "Fijar"
-
-msgid "Collapse all"
-msgstr "Contraer todo"
 
 msgid "Read File"
 msgstr "Leer archivo"

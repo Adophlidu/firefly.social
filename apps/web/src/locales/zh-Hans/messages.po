@@ -4547,9 +4547,6 @@ msgstr "购买税率: {0}%"
 msgid "Post was deleted"
 msgstr "帖子已被删除"
 
-msgid "Expand all"
-msgstr "全部展开"
-
 msgid "Please confirm login in the app"
 msgstr "请在移动端应用确认登录"
 
@@ -5107,9 +5104,6 @@ msgstr "置顶"
 
 msgid "Maximum leverage"
 msgstr "最大杠杆"
-
-msgid "Collapse all"
-msgstr "全部收起"
 
 msgid "Hide tokens with small balances"
 msgstr "隐藏小额代币"

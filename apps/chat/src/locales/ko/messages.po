@@ -736,9 +736,6 @@ msgid "# result"
 msgid_plural "# results"
 msgstr[0] "결과 #개"
 
-msgid "Expand all"
-msgstr "모두 펼치기"
-
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
@@ -807,9 +804,6 @@ msgstr "완료됨"
 
 msgid "Pin"
 msgstr "고정"
-
-msgid "Collapse all"
-msgstr "모두 접기"
 
 msgid "Read File"
 msgstr "파일 읽기"

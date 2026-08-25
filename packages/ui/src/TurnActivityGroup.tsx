@@ -1,22 +1,7 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
-import {
-    ArrowsRightLeftIcon,
-    ArrowTrendingUpIcon,
-    BanknotesIcon,
-    CheckCircleIcon,
-    ChevronDownIcon,
-    ChevronUpIcon,
-    CircleStackIcon,
-    ClipboardDocumentListIcon,
-    CommandLineIcon,
-    CubeTransparentIcon,
-    MagnifyingGlassIcon,
-    PencilSquareIcon,
-    SparklesIcon,
-    UserIcon,
-} from '@heroicons/react/24/outline';
+import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
@@ -30,23 +15,6 @@ import {
     isSingleToolGroup,
     type ThinkEffort,
 } from '#/turnTimeline.js';
-
-const ACTIVITY_ICONS: Record<ActivityKind | 'worked', ReactNode> = {
-    think: null,
-    explore: <MagnifyingGlassIcon width={14} height={14} />,
-    edit: <PencilSquareIcon width={14} height={14} />,
-    run: <CommandLineIcon width={14} height={14} />,
-    preview: <CubeTransparentIcon width={14} height={14} />,
-    market: <ArrowTrendingUpIcon width={14} height={14} />,
-    chain: <CircleStackIcon width={14} height={14} />,
-    trade: <ArrowsRightLeftIcon width={14} height={14} />,
-    social: <UserIcon width={14} height={14} />,
-    wallet: <BanknotesIcon width={14} height={14} />,
-    skill: null,
-    todo: <ClipboardDocumentListIcon width={14} height={14} />,
-    other: <SparklesIcon width={14} height={14} />,
-    worked: <CheckCircleIcon width={14} height={14} />,
-};
 
 function useDisplayedDurationMs(
     startMs: number | undefined,
@@ -201,6 +169,22 @@ function MetaBits({ durationMs, running }: { durationMs: number | undefined; run
     return <span className="text-third ml-1.5 shrink-0 text-xs">{duration}</span>;
 }
 
+function ActivityExpandChevron({ expanded }: { expanded: boolean }) {
+    return (
+        <ChevronRightIcon
+            width={14}
+            height={14}
+            className={classNames(
+                'text-second ml-1.5 size-3.5 shrink-0 transition',
+                expanded
+                    ? 'rotate-90 opacity-100'
+                    : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
+            )}
+            aria-hidden
+        />
+    );
+}
+
 interface TurnActivityRowProps {
     kind: ActivityKind | 'worked';
     running: boolean;
@@ -241,13 +225,12 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     if (displayedDurationMs !== undefined) frozenDurationRef.current = displayedDurationMs;
     const durationToShow = displayedDurationMs ?? frozenDurationRef.current;
     const expandable = Boolean(children);
-    const kindIcon = ACTIVITY_ICONS[kind];
-    const showIconSlot = Boolean(kindIcon) || expandable;
 
-    // Worked is the closed tool window; keep an 8px gap between items.
+    // Worked is the closed tool window: 8px between the header and the first
+    // row, and the same 8px between nested items.
     const body =
         expanded && expandable ? (
-            <div className={classNames('flex flex-col', { 'gap-2': kind === 'worked' })}>{children}</div>
+            <div className={classNames('flex flex-col', { 'mt-2 gap-2': kind === 'worked' })}>{children}</div>
         ) : null;
 
     return (
@@ -261,53 +244,8 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                         })}
                         onClick={() => expandable && setExpanded((current) => !current)}
                     >
-                        <span
-                            className={classNames(
-                                'flex max-w-full min-w-0 items-center',
-                                running ? css.pulse : undefined,
-                            )}
-                        >
-                            {showIconSlot ? (
-                                <span
-                                    className="text-second relative flex size-3.5 shrink-0 items-center justify-center"
-                                    aria-hidden
-                                >
-                                    {kindIcon ? (
-                                        <span
-                                            className={classNames(
-                                                'inline-flex transition-opacity',
-                                                expandable
-                                                    ? expanded
-                                                        ? 'opacity-0'
-                                                        : 'opacity-100 group-hover:opacity-0'
-                                                    : '',
-                                            )}
-                                        >
-                                            {kindIcon}
-                                        </span>
-                                    ) : null}
-                                    {expandable ? (
-                                        expanded ? (
-                                            <ChevronUpIcon
-                                                width={14}
-                                                height={14}
-                                                className="text-second absolute inset-0 m-auto"
-                                            />
-                                        ) : (
-                                            <ChevronDownIcon
-                                                width={14}
-                                                height={14}
-                                                className="text-second absolute inset-0 m-auto opacity-0 transition-opacity group-hover:opacity-100"
-                                            />
-                                        )
-                                    ) : null}
-                                </span>
-                            ) : null}
-                            <span
-                                className={classNames('text-second shrink-0 text-xs', {
-                                    'ml-1.5': showIconSlot,
-                                })}
-                            >
+                        <span className={classNames('flex min-w-0 items-center', running ? css.pulse : undefined)}>
+                            <span className="text-second shrink-0 text-xs">
                                 <ActivityLabel
                                     kind={kind}
                                     running={running}
@@ -320,6 +258,7 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                             </span>
                             <MetaBits durationMs={durationToShow} running={running} />
                         </span>
+                        {expandable ? <ActivityExpandChevron expanded={expanded} /> : null}
                     </button>
                 </div>
                 {trailing}

@@ -1,12 +1,12 @@
 'use client';
 
 import { classNames } from '@dimensiondev/utils/classNames';
-import { Bars3Icon } from '@heroicons/react/24/outline';
-import { useLingui } from '@lingui/react/macro';
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { Bars3Icon, EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import css from '#/BashToolResult.module.css';
-import { Tooltip } from '#/Tooltip.js';
 
 interface ToolResultWrapModesProps {
     wrap: boolean;
@@ -35,29 +35,32 @@ export const ToolResultWrapModes = memo(function ToolResultWrapModes({ wrap, onW
     const { t } = useLingui();
 
     return (
-        <div className={css.wrapModes} role="group" aria-label={t`Line wrap`}>
-            <Tooltip content={t`Wrap`} placement="top">
-                <button
-                    type="button"
-                    className={classNames(css.wrapMode, { [css.wrapModeActive]: wrap })}
-                    aria-label={t`Wrap`}
-                    aria-pressed={wrap}
-                    onClick={() => onWrapChange(true)}
-                >
-                    <WrapTextIcon />
-                </button>
-            </Tooltip>
-            <Tooltip content={t`Unwrap`} placement="top">
-                <button
-                    type="button"
-                    className={classNames(css.wrapMode, { [css.wrapModeActive]: !wrap })}
-                    aria-label={t`Unwrap`}
-                    aria-pressed={!wrap}
-                    onClick={() => onWrapChange(false)}
-                >
-                    <Bars3Icon width={14} height={14} aria-hidden />
-                </button>
-            </Tooltip>
-        </div>
+        <Menu>
+            <MenuButton className={css.wrapMenuButton} aria-label={t`Line wrap`}>
+                <EllipsisHorizontalIcon width={14} height={14} aria-hidden />
+            </MenuButton>
+            <MenuItems anchor="bottom end" className={css.wrapMenu}>
+                <MenuItem>
+                    <button
+                        type="button"
+                        className={classNames(css.wrapMenuItem, wrap ? css.wrapMenuItemActive : undefined)}
+                        onClick={() => onWrapChange(true)}
+                    >
+                        <WrapTextIcon />
+                        <Trans>Wrap</Trans>
+                    </button>
+                </MenuItem>
+                <MenuItem>
+                    <button
+                        type="button"
+                        className={classNames(css.wrapMenuItem, !wrap ? css.wrapMenuItemActive : undefined)}
+                        onClick={() => onWrapChange(false)}
+                    >
+                        <Bars3Icon width={14} height={14} aria-hidden />
+                        <Trans>Unwrap</Trans>
+                    </button>
+                </MenuItem>
+            </MenuItems>
+        </Menu>
     );
 });

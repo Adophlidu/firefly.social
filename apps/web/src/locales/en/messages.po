@@ -4578,9 +4578,6 @@ msgstr "Buy Tax: {0}%"
 msgid "Post was deleted"
 msgstr "Post was deleted"
 
-msgid "Expand all"
-msgstr "Expand all"
-
 msgid "Please confirm login in the app"
 msgstr "Please confirm login in the app"
 
@@ -5141,9 +5138,6 @@ msgstr "Pin"
 
 msgid "Maximum leverage"
 msgstr "Maximum leverage"
-
-msgid "Collapse all"
-msgstr "Collapse all"
 
 msgid "Hide tokens with small balances"
 msgstr "Hide tokens with small balances"

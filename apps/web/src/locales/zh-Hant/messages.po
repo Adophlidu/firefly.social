@@ -4547,9 +4547,6 @@ msgstr "買入稅：{0}%"
 msgid "Post was deleted"
 msgstr "貼文已刪除"
 
-msgid "Expand all"
-msgstr "全部展開"
-
 msgid "Please confirm login in the app"
 msgstr "請在行動版應用確認登入"
 
@@ -5107,9 +5104,6 @@ msgstr "釘選"
 
 msgid "Maximum leverage"
 msgstr "最大槓桿"
-
-msgid "Collapse all"
-msgstr "全部收合"
 
 msgid "Hide tokens with small balances"
 msgstr "隱藏小額代幣"

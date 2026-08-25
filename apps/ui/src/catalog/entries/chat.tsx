@@ -470,7 +470,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'file-tool-result',
             title: 'File Tool Result',
             description:
-                'Live @dimensiondev/ui/FileToolResult — compact diff card for write_file. Wrap / unwrap lives in the header. ToolCallCard builds this view with parseFileWrite.',
+                'Live @dimensiondev/ui/FileToolResult — compact diff card for write_file. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite.',
             examples: [
                 {
                     label: 'new file',
