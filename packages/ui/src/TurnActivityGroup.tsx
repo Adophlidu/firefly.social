@@ -5,6 +5,7 @@ import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { resolveActivityRowExpanded, resolveAutoExpanded } from '#/activityRowExpanded.js';
 import css from '#/ToolCallCard.module.css';
 import {
     type ActivityGroup,
@@ -198,18 +199,12 @@ interface TurnActivityRowProps {
     networkCount?: number;
     /** `etherscan_request` calls in this group; used by the chain label. */
     etherscanCount?: number;
-    /** Force the nested list open. Worked and live think also auto-expand. */
+    /**
+     * Force the nested list open. Live think auto-expands while `running` and
+     * collapses when it settles, unless the user has toggled the row.
+     */
     defaultExpanded?: boolean;
     children?: ReactNode;
-}
-
-function resolveAutoExpanded(
-    defaultExpanded: boolean | undefined,
-    kind: ActivityKind | 'worked',
-    running: boolean,
-): boolean {
-    if (defaultExpanded !== undefined) return defaultExpanded;
-    return kind === 'worked' || (kind === 'think' && running);
 }
 
 export const TurnActivityRow = memo(function TurnActivityRow({
@@ -226,9 +221,12 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     defaultExpanded,
     children,
 }: TurnActivityRowProps) {
+    // `null` follows auto-expand (think opens while running, closes when
+    // settled). A click latches the user's choice so a later settle cannot
+    // collapse a row they re-opened, or re-open one they closed.
     const [userExpanded, setUserExpanded] = useState<boolean | null>(null);
     const autoExpanded = resolveAutoExpanded(defaultExpanded, kind, running);
-    const expanded = userExpanded ?? autoExpanded;
+    const expanded = resolveActivityRowExpanded(userExpanded, defaultExpanded, kind, running);
     const [fallbackStartMs] = useState(() => Date.now());
     const effectiveStartMs = startMs ?? (running ? fallbackStartMs : undefined);
     const displayedDurationMs = useDisplayedDurationMs(effectiveStartMs, durationMs, running);

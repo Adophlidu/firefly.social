@@ -40,10 +40,21 @@
 }
 
 .code-block__infostring {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
     color: rgb(var(--color-main));
     font-family: var(--md-font-code);
     font-size: 12px;
     line-height: 18px;
+}
+
+.code-block__infostring svg {
+    flex-shrink: 0;
+}
+
+.code-block__infostring span {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;

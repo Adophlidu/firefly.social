@@ -19,7 +19,7 @@ interface ToolResultPanelProps {
     canCollapse?: boolean;
     /** Pulse the title while a call is still in flight. */
     running?: boolean;
-    /** Extra header chrome on the right, inside the toggle hit target (`+N/−N`). */
+    /** Extra header chrome after the title, inside the toggle hit target (`+N/−N`). */
     trailing?: ReactNode;
     footer?: ReactNode;
     /** Tighter vertical rhythm and an 8rem body cap (bash stacks). */
@@ -77,6 +77,7 @@ export const ToolResultPanel = memo(function ToolResultPanel({
                 )}
                 <span className={css.title}>{title}</span>
             </span>
+            {trailing ? <span className={css.headerTools}>{trailing}</span> : null}
             {reason ? <span className={css.reason}>{reason}</span> : null}
         </span>
     );
@@ -102,15 +103,9 @@ export const ToolResultPanel = memo(function ToolResultPanel({
                         onClick={() => setExpanded((current) => !current)}
                     >
                         {titleBlock}
-                        {trailing}
                     </button>
                 ) : (
-                    <>
-                        <div className={classNames(css.headerMain, running ? pulseCss.pulse : undefined)}>
-                            {titleBlock}
-                        </div>
-                        {trailing ? <div className={css.headerTools}>{trailing}</div> : null}
-                    </>
+                    <div className={classNames(css.headerMain, running ? pulseCss.pulse : undefined)}>{titleBlock}</div>
                 )}
                 <span className={classNames(css.wrapSlot, showBody ? undefined : css.wrapSlotHidden)}>
                     <ToolResultWrapModes wrap={wrap} onWrapChange={setWrap} />

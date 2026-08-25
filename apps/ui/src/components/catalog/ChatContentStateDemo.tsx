@@ -1,0 +1,136 @@
+'use client';
+
+import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
+import { memo } from 'react';
+
+import {
+    type ChatSnapshot,
+    ChatStateSnapshotDemo,
+    SNAPSHOT_USER_MESSAGE,
+} from '#/components/catalog/ChatStateSnapshot.js';
+
+const REASONING_TEXT = 'Looking up the latest ETH quote and related markets.';
+
+const REPLY_MARKDOWN = `ETH is currently **$3,412**.
+
+\`\`\`json
+{ "symbol": "ETH", "price": 3412.2 }
+\`\`\`
+`;
+
+const T0 = '2026-08-25T06:00:00.000Z';
+const T1 = '2026-08-25T06:00:08.000Z';
+
+const REASONING_DONE_EVENTS: readonly ChatStreamEvent[] = [
+    { type: 'reasoning.appended', meta: { at: T0 }, data: { turnId: 'demo', stepIndex: 0 } },
+    { type: 'reasoning.completed', meta: { at: T1 }, data: { turnId: 'demo', stepIndex: 0 } },
+];
+
+function assistant(parts: ChatMessage['parts'], status: 'complete' | 'streaming'): ChatMessage {
+    return {
+        id: 'assistant-1',
+        role: 'assistant',
+        metadata: { status, turnId: 'demo' },
+        parts,
+    };
+}
+
+const AUTH_REQUIRED: ChatMessagePart = {
+    type: 'authorization',
+    displayName: 'OKX',
+    description: 'Connect OKX to look up this account.',
+    state: 'required',
+    authorization: { url: 'https://example.com/oauth' },
+};
+
+const AUTH_COMPLETED: ChatMessagePart = {
+    type: 'authorization',
+    displayName: 'OKX',
+    description: 'Connect OKX to look up this account.',
+    state: 'completed',
+};
+
+const SWITCHES: readonly ChatSnapshot[] = [
+    {
+        id: 'reasoning-empty',
+        label: 'reasoning · empty',
+        caption: 'Streaming reasoning with no text yet. The assistant row is skipped — only the thinking dot.',
+        status: 'streaming',
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant([{ type: 'reasoning', state: 'streaming', text: '', stepIndex: 0 }], 'streaming'),
+        ],
+    },
+    {
+        id: 'reasoning-streaming',
+        label: 'reasoning · streaming',
+        caption: 'Thinking… row, expanded, follows the tail while the source grows.',
+        status: 'streaming',
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant([{ type: 'reasoning', state: 'streaming', text: REASONING_TEXT, stepIndex: 0 }], 'streaming'),
+        ],
+    },
+    {
+        id: 'reasoning-done',
+        label: 'reasoning · done',
+        caption: 'Collapsed Thought row with duration. Default closed after the block settles.',
+        status: 'ready',
+        events: REASONING_DONE_EVENTS,
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant([{ type: 'reasoning', state: 'done', text: REASONING_TEXT, stepIndex: 0 }], 'complete'),
+        ],
+    },
+    {
+        id: 'text-empty',
+        label: 'text · empty',
+        caption: 'Empty text part is skipped. Same thinking dot as empty reasoning.',
+        status: 'streaming',
+        messages: [SNAPSHOT_USER_MESSAGE, assistant([{ type: 'text', state: 'streaming', text: '' }], 'streaming')],
+    },
+    {
+        id: 'text-streaming',
+        label: 'text · streaming',
+        caption: 'Markdown while tokens arrive. Fenced code skips highlight until the part is done.',
+        status: 'streaming',
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant([{ type: 'text', state: 'streaming', text: REPLY_MARKDOWN }], 'streaming'),
+        ],
+    },
+    {
+        id: 'text-done',
+        label: 'text · done',
+        caption: 'Settled Markdown with highlighting. Copy / share / reload appear under the reply.',
+        status: 'ready',
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant([{ type: 'text', state: 'done', text: REPLY_MARKDOWN }], 'complete'),
+        ],
+    },
+    {
+        id: 'auth-required',
+        label: 'auth · required',
+        caption: 'Warning dot, name, description, and Continue. HITL parks the turn — composer is Send.',
+        status: 'ready',
+        messages: [SNAPSHOT_USER_MESSAGE, assistant([AUTH_REQUIRED], 'complete')],
+    },
+    {
+        id: 'auth-completed',
+        label: 'auth · completed',
+        caption: 'Same title and description, no Continue. Outcome is not drawn separately.',
+        status: 'ready',
+        messages: [SNAPSHOT_USER_MESSAGE, assistant([AUTH_COMPLETED], 'complete')],
+    },
+];
+
+export const ChatContentStateDemo = memo(function ChatContentStateDemo() {
+    return (
+        <ChatStateSnapshotDemo
+            switches={SWITCHES}
+            defaultId="reasoning-streaming"
+            groupLabel="Thinking, text, and authorization"
+        />
+    );
+});

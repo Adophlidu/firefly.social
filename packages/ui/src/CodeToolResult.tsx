@@ -3,10 +3,10 @@
 import '#/Highlight.css';
 
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CodeBracketIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode, useMemo } from 'react';
 
 import { type HighlightNode, highlightSourceLines, highlightSourceTree } from '#/highlightCommand.js';
-import { LanguageIcon } from '#/LanguageIcon.js';
 import type { FileDiffStat as FileDiffStatView } from '#/parseFileDiff.js';
 import {
     type FileDiffLine,
@@ -82,7 +82,7 @@ export const CodeToolResult = memo(function CodeToolResult({ view, stat }: CodeT
     return (
         <ToolResultPanel
             canCollapse={view.lines.length === 1}
-            icon={<LanguageIcon language={view.language} />}
+            icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
             title={view.title}
             reason={view.reason}
             trailing={diffStat ? <FileDiffStat stat={diffStat} /> : null}

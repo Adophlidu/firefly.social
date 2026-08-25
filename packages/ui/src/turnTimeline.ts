@@ -61,11 +61,6 @@ export type TimelineNode =
           readonly durationMs: number | undefined;
           readonly startMs: number | undefined;
       }
-    | {
-          readonly type: 'tool-window';
-          readonly parts: readonly TimelinePart[];
-          readonly featured: FeaturedToolPart;
-      }
     | { readonly type: 'group'; readonly group: ActivityGroup }
     | { readonly type: 'standalone'; readonly index: number; readonly part: ChatMessagePart };
 
@@ -171,20 +166,12 @@ export function classifyToolActivity(toolName: string): ActivityKind {
     return variant;
 }
 
-/**
- * Temporary kill switch for the one-line live Tool window. Production
- * call sites pass this so live runs expand as activity groups instead.
- * Tests omit it and keep the window path covered.
- */
-export const LIVE_TOOL_WINDOW_ENABLED = false;
-
 export function buildTurnTimeline(
     message: ChatMessage,
-    options: { events?: readonly ChatStreamEvent[]; nowMs?: number; liveToolWindow?: boolean } = {},
+    options: { events?: readonly ChatStreamEvent[]; nowMs?: number } = {},
 ): TimelineNode[] {
     const times = indexActivityTimes(options.events);
     const nowMs = options.nowMs;
-    const liveToolWindow = options.liveToolWindow ?? true;
     const turnId = message.metadata?.turnId;
     const groups: ActivityGroup[] = [];
     const nodes: TimelineNode[] = [];
@@ -201,10 +188,8 @@ export function buildTurnTimeline(
         const closed = wrap && groups.every((group) => group.settled);
         if (closed && shouldWrapAsWorked(groups)) {
             nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId));
-        } else if (closed) {
-            for (const group of groups) nodes.push(toGroupOrPart(group));
         } else {
-            nodes.push(...partitionLiveRun(groups, times, nowMs, turnId, liveToolWindow));
+            for (const group of groups) nodes.push(...toGroupOrParts(group));
         }
         groups.length = 0;
     };
@@ -213,7 +198,7 @@ export function buildTurnTimeline(
         const classified = classifyActivity(part);
         if (classified === null) continue;
         if (classified === 'standalone') {
-            flushGroups(closesToolWindow(part) || isTurnSettled(message));
+            flushGroups(closesActivityRun(part) || isTurnSettled(message));
             nodes.push({ type: 'standalone', index, part });
             continue;
         }
@@ -230,13 +215,12 @@ export function buildTurnTimeline(
 }
 
 /**
- * A tool-call window closes when every call inside has settled and no
- * further call will join. Reasoning counts as a call, so it stays in the
- * window. The window closes when HITL splits the stream, the turn is
- * done, or the agent starts non-tool content (the summary reply, or an
- * authorization card).
+ * An activity run closes when HITL splits the stream, the turn is done, or
+ * the agent starts non-tool content (the summary reply, or an authorization
+ * card). Closed mixed runs wrap as Worked; a same-tool cluster of two or
+ * more calls is a subgroup and is presented with the Tool window.
  */
-function closesToolWindow(part: ChatMessagePart): boolean {
+function closesActivityRun(part: ChatMessagePart): boolean {
     if (part.type === 'text') return hasVisibleText(part.text);
     if (part.type === 'authorization') return true;
     if (part.type === 'dynamic-tool') return isInteractiveTool(part);
@@ -303,81 +287,45 @@ function compareFeatured(a: FeaturedToolPart, b: FeaturedToolPart): number {
 }
 
 /**
- * Keep the open window as one node. Reasoning counts as a call, same as
- * a tool, so two or more calls collapse to a one-line featured window
- * and later tools can still join; a single call stays its activity row.
- * The featured line is the newest incomplete tool, or Thinking… when
- * reasoning is the live activity. Worked is not emitted here — the
- * window is still open.
- */
-function partitionLiveRun(
-    run: readonly ActivityGroup[],
-    times: ActivityTimes,
-    nowMs: number | undefined,
-    turnId: string | undefined,
-    liveToolWindow: boolean,
-): TimelineNode[] {
-    const parts: TimelinePart[] = [];
-    for (const group of run) {
-        for (const item of group.parts) parts.push(item);
-    }
-
-    const featured = liveToolWindow && parts.length >= 2 ? featuredToolPart(parts) : undefined;
-    if (featured) {
-        return [{ type: 'tool-window', parts, featured }];
-    }
-
-    return regroupParts(parts, times, nowMs, turnId).map(toGroupOrPart);
-}
-
-/**
- * A one-tool group is the ToolCallCard itself. Wrapping it as Edit /
- * Explore / … adds a collapse row with no extra information. Think
- * stays a group even when it has a single reasoning part — that row is
- * the only header the body has.
+ * A one-tool group is the ToolCallCard itself. Wrapping it as Explore /
+ * … adds a collapse row with no extra information. Think stays a group
+ * even when it has a single reasoning part — that row is the only header
+ * the body has. File writes and bash always unwrap: each call already
+ * has a card, so N edits or commands stay N rows rather than
+ * "Edit N files" / "Ran N commands".
  */
 export function isSingleToolGroup(group: ActivityGroup): boolean {
     return group.parts.length === 1 && countToolCalls(group.parts) === 1;
 }
 
-function toGroupOrPart(group: ActivityGroup): Extract<TimelineNode, { type: 'group' | 'standalone' }> {
-    if (isSingleToolGroup(group)) {
-        const only = group.parts[0]!;
-        return { type: 'standalone', index: only.index, part: only.part };
+/**
+ * A subgroup is two or more consecutive calls of the same tool, nested under
+ * Worked or as a top-level kind group. File writes, bash, think, and todo
+ * never use the Tool window — they already have their own cards.
+ */
+export function isToolSubgroup(group: ActivityGroup): boolean {
+    if (group.kind === 'think' || group.kind === 'todo' || shouldUnwrapKind(group.kind)) return false;
+    let toolName: string | null = null;
+    let count = 0;
+    for (const { part } of group.parts) {
+        if (part.type !== 'dynamic-tool') return false;
+        if (toolName === null) toolName = part.toolName;
+        else if (part.toolName !== toolName) return false;
+        count += 1;
     }
-    return { type: 'group', group };
+
+    return count >= 2;
 }
 
-function regroupParts(
-    parts: readonly TimelinePart[],
-    times: ActivityTimes,
-    nowMs: number | undefined,
-    turnId: string | undefined,
-): ActivityGroup[] {
-    const groups: ActivityGroup[] = [];
-    let buffer: TimelinePart[] = [];
-    let bufferKind: ActivityKind | null = null;
+function shouldUnwrapKind(kind: ActivityKind): boolean {
+    return kind === 'edit' || kind === 'run';
+}
 
-    const flush = () => {
-        if (!bufferKind || buffer.length === 0) return;
-        groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId));
-        buffer = [];
-        bufferKind = null;
-    };
-
-    for (const item of parts) {
-        const classified = classifyActivity(item.part);
-        if (classified === null || classified === 'standalone') {
-            flush();
-            continue;
-        }
-        if (bufferKind && classified !== bufferKind) flush();
-        bufferKind = classified;
-        buffer.push(item);
+function toGroupOrParts(group: ActivityGroup): Array<Extract<TimelineNode, { type: 'group' | 'standalone' }>> {
+    if (shouldUnwrapKind(group.kind) || isSingleToolGroup(group)) {
+        return group.parts.map((item) => ({ type: 'standalone' as const, index: item.index, part: item.part }));
     }
-
-    flush();
-    return groups;
+    return [{ type: 'group', group }];
 }
 
 function isPartRunning(part: ChatMessagePart): boolean {
@@ -572,10 +520,11 @@ function toWorkedNode(
 }
 
 /**
- * Under Worked, a secondary group is only worth the extra nest when it
- * merges two or more consecutive calls of the same tool. A single tool
- * row already has its own label, so wrapping it as Explore / Edit / …
- * just adds a useless layer.
+ * Under Worked, a subgroup is only worth the extra nest when it merges two
+ * or more consecutive calls of the same tool — that subgroup is presented
+ * with the Tool window. A single tool row already has its own label, so
+ * wrapping it as Explore / … just adds a useless layer. File writes and
+ * bash never nest — each call already has a card.
  */
 function flattenWorkedItems(
     groups: readonly ActivityGroup[],
@@ -585,6 +534,11 @@ function flattenWorkedItems(
 ): WorkedItem[] {
     const items: WorkedItem[] = [];
     for (const group of groups) {
+        if (shouldUnwrapKind(group.kind)) {
+            for (const item of group.parts) items.push({ type: 'part', index: item.index, part: item.part });
+
+            continue;
+        }
         if (countToolCalls(group.parts) === 0) {
             items.push({ type: 'group', group });
             continue;

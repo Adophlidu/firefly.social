@@ -9,7 +9,8 @@ import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActi
 import {
     type ActivityGroup,
     buildTurnTimeline,
-    LIVE_TOOL_WINDOW_ENABLED,
+    featuredToolPart,
+    isToolSubgroup,
     type TimelineNode,
     type WorkedItem,
 } from '@dimensiondev/ui/turnTimeline';
@@ -44,6 +45,7 @@ interface DemoCall {
 }
 
 const MAX_CONCURRENT = 2;
+const MAX_CALLS = 20;
 const START_GAP_MS: readonly [number, number] = [700, 1600];
 const NEAR_BOTTOM_PX = 48;
 const CONFIRM_SCENARIOS = createConfirmChatToolCallDeck();
@@ -178,13 +180,28 @@ const DemoTimeline = memo(function DemoTimeline({
     const renderGroupParts = (group: ActivityGroup) =>
         group.parts.map(({ part }) => renderTool(part, { showPreviewButton: false }));
 
-    const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
-        if (item.type === 'part') return renderTool(item.part, { showPreviewButton: false });
+    const renderGrouped = (group: ActivityGroup, key: string, defaultExpanded?: boolean) => {
+        const featured = isToolSubgroup(group) ? featuredToolPart(group.parts) : undefined;
         return (
-            <TurnActivityGroupRow key={`worked-group:${itemIndex}`} group={item.group} defaultExpanded>
-                {renderGroupParts(item.group)}
+            <TurnActivityGroupRow key={key} group={group} defaultExpanded={featured ? true : defaultExpanded}>
+                {featured?.part.type === 'dynamic-tool' ? (
+                    <ToolFeedbackWindow
+                        part={featured.part}
+                        interactive={interactive}
+                        isStreaming={isStreaming}
+                        previousFileContent={previousFileFor(featured.part, calls)}
+                        onRespond={onRespond}
+                    />
+                ) : (
+                    renderGroupParts(group)
+                )}
             </TurnActivityGroupRow>
         );
+    };
+
+    const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
+        if (item.type === 'part') return renderTool(item.part, { showPreviewButton: false });
+        return renderGrouped(item.group, `worked-group:${itemIndex}`, item.group.kind === 'think' ? undefined : true);
     };
 
     return (
@@ -204,30 +221,7 @@ const DemoTimeline = memo(function DemoTimeline({
                         }
                         return renderTool(node.part);
                     case 'group':
-                        return (
-                            <TurnActivityGroupRow
-                                key={`group:${nodeIndex}`}
-                                group={node.group}
-                                defaultExpanded={node.group.kind === 'think' ? isStreaming : undefined}
-                            >
-                                {renderGroupParts(node.group)}
-                            </TurnActivityGroupRow>
-                        );
-                    case 'tool-window':
-                        return (
-                            <ToolFeedbackWindow
-                                key={`tool-window:${node.parts[0]?.index ?? nodeIndex}`}
-                                part={node.featured.part}
-                                interactive={interactive}
-                                isStreaming={isStreaming}
-                                previousFileContent={
-                                    node.featured.part.type === 'dynamic-tool'
-                                        ? previousFileFor(node.featured.part, calls)
-                                        : null
-                                }
-                                onRespond={onRespond}
-                            />
-                        );
+                        return renderGrouped(node.group, `group:${nodeIndex}`);
                     case 'worked':
                         return (
                             <TurnActivityRow
@@ -314,8 +308,14 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const handleAddConfirm = useCallback(
         (scenario: ChatToolCallScenario) => {
             if (phase === 'completing' || phase === 'worked') return;
+            if (callsRef.current.length >= MAX_CALLS) return;
             if (callsRef.current.some(isPendingHitl)) return;
-            commitCalls([...callsRef.current, startCall(scenario, Date.now())]);
+            const next = [...callsRef.current, startCall(scenario, Date.now())];
+            commitCalls(next);
+            if (next.length >= MAX_CALLS && addingRef.current) {
+                addingRef.current = false;
+                setPhase((current) => (current === 'adding' ? 'completing' : current));
+            }
         },
         [phase],
     );
@@ -339,10 +339,18 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
             const runningCount = next.filter((call) => call.state === 'running').length;
             const awaitingConfirm = next.some(isPendingHitl);
             const canStart =
-                addingRef.current && !awaitingConfirm && runningCount < MAX_CONCURRENT && now >= nextStartAtRef.current;
+                addingRef.current &&
+                !awaitingConfirm &&
+                runningCount < MAX_CONCURRENT &&
+                next.length < MAX_CALLS &&
+                now >= nextStartAtRef.current;
             if (canStart) {
                 next = [...next, startCall(takeNextScenario(deckRef.current), now)];
                 nextStartAtRef.current = now + pickDuration(START_GAP_MS);
+            }
+            if (next.length >= MAX_CALLS && addingRef.current) {
+                addingRef.current = false;
+                setPhase((current) => (current === 'adding' ? 'completing' : current));
             }
             if (next.length === current.length && next.every((call, index) => call === current[index])) return;
             commitCalls(next);
@@ -372,17 +380,28 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const summary = turnComplete ? DEMO_SUMMARY : undefined;
     const message = useMemo(() => callsToMessage(calls, turnComplete, summary), [calls, turnComplete, summary]);
     const events = useMemo(() => callsToEvents(calls), [calls]);
-    const timeline = useMemo(
-        () => buildTurnTimeline(message, { events, liveToolWindow: LIVE_TOOL_WINDOW_ENABLED }),
-        [message, events],
-    );
-    const windowActive = timeline.some((node) => node.type === 'tool-window');
+    const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
+    const windowActive = useMemo(() => {
+        for (const node of timeline) {
+            if (node.type === 'group' && isToolSubgroup(node.group)) return true;
+            if (
+                node.type === 'worked' &&
+                node.items.some((item) => item.type === 'group' && isToolSubgroup(item.group))
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }, [timeline]);
+
     const onlyWorked = timeline.length > 0 && timeline.every((node) => node.type === 'worked');
     const canPauseOrResume = phase === 'adding' || phase === 'paused';
     const canAbort = phase !== 'worked' && runningCount > 0;
     const canComplete = (phase === 'adding' || phase === 'paused') && calls.length > 0;
     const canClear = calls.length > 0;
-    const canAddConfirm = phase !== 'completing' && phase !== 'worked' && !calls.some(isPendingHitl);
+    const canAddConfirm =
+        phase !== 'completing' && phase !== 'worked' && calls.length < MAX_CALLS && !calls.some(isPendingHitl);
     const statusLabel =
         phase === 'worked' || onlyWorked
             ? 'Worked'
@@ -400,7 +419,7 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                 <p className="text-xs text-second">
                     {statusLabel}
                     {' · '}
-                    {calls.length} calls
+                    {calls.length}/{MAX_CALLS} calls
                     {' · '}
                     {phase === 'completing' ? `${openCount} remaining` : `${runningCount} running`}
                     {' · '}
@@ -490,10 +509,11 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                 Renders the same ToolCallCard, ToolFeedbackWindow, and TurnActivityRow that /chat uses, driven by
                 {` ${CHAT_TOOL_CALL_FIXTURE_COUNT} `}
                 Eve-shaped fixtures. Auto-play never inserts a confirmation card — pick Sign / Ask above when you want
-                one. Grouping comes from buildTurnTimeline: the live Tool window stays open while calls can still join.
-                Worked is that window after it closes — a pending approval or question splits two windows; Complete
-                waits for in-flight rows, then starts a summary (the same close as the agent beginning non-tool
-                content). Pause only stops scheduling. Abort fails in-flight rows; Clear drops every part.
+                one. It stops at {MAX_CALLS} calls, then completes the turn. Grouping comes from buildTurnTimeline: two
+                or more consecutive calls of the same tool become a subgroup and use the Tool window. Worked wraps a
+                closed mixed run — a pending approval or question splits two runs; Complete waits for in-flight rows,
+                then starts a summary (the same close as the agent beginning non-tool content). Pause only stops
+                scheduling. Abort fails in-flight rows; Clear drops every part.
             </p>
         </div>
     );

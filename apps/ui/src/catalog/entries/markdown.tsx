@@ -88,7 +88,7 @@ export const markdownCategory: CatalogCategory = {
             slug: 'code',
             title: 'Code',
             description:
-                'Inline code uses the light chip. An inline-code value that is exactly an HTTP(S) URL becomes a link. Settled fences render @dimensiondev/ui/CodeBlock with a language banner, copy, and highlight.js spans. Streaming fences skip highlighting.',
+                'Inline code uses the light chip. An inline-code value that is exactly an HTTP(S) URL becomes a link. Settled fences render @dimensiondev/ui/CodeBlock with a code-bracket icon, language banner, copy, and highlight.js spans. Streaming fences skip highlighting.',
             examples: [
                 {
                     label: 'inline',
@@ -97,7 +97,7 @@ export const markdownCategory: CatalogCategory = {
                 },
                 {
                     label: 'fenced',
-                    description: 'Settled — language id on the banner, syntax color in the body.',
+                    description: 'Settled — code-bracket icon and language id on the banner, syntax color in the body.',
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.fencedCode} />,
                     usage: USAGE,
                 },

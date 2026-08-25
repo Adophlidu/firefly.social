@@ -1,4 +1,5 @@
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChatContentStateDemo } from '#/components/catalog/ChatContentStateDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
 import {
     BashToolResultErrorDemo,
@@ -8,12 +9,13 @@ import {
     BashToolResultSuccessDemo,
     BashToolResultTruncatedDemo,
     CodeToolResultGapDemo,
-    CodeToolResultLanguageIconsDemo,
     CodeToolResultNewDemo,
     CodeToolResultOneLineDemo,
     CodeToolResultUpdateDemo,
     TodoToolResultDemo,
 } from '#/components/catalog/ChatToolResultDemos.js';
+import { ChatToolStateDemo } from '#/components/catalog/ChatToolStateDemo.js';
+import { ChatTurnStateDemo } from '#/components/catalog/ChatTurnStateDemo.js';
 import { FollowupSuggestionsDemo, FollowupSuggestionsEmptyDemo } from '#/components/catalog/FollowupSuggestionsDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/QuestionOptionListDemo.js';
 import {
@@ -82,11 +84,50 @@ export const chatCategory: CatalogCategory = {
     description: 'Assistant turn chrome extracted from apps/chat into @dimensiondev/ui.',
     entries: [
         {
+            slug: 'chat-turn-states',
+            title: 'Chat Turn States',
+            referenceOnly: true,
+            description:
+                'Snapshots of the apps/chat thread + composer. Same chrome as MessageList / AssistantMessage: empty parts are skipped, the thinking dot only shows before visible content, and HITL authorization or tool approval parks the turn.',
+            examples: [
+                {
+                    label: 'turn switch',
+                    description: 'The six composer/thread snapshots for an in-flight turn.',
+                    render: <ChatTurnStateDemo />,
+                    usage: `status: 'submitted' | 'streaming' | 'ready' | 'error'
+messages: EveMessage[]
+
+// submitted / streaming with empty parts → ThinkingIndicator
+// streaming with visible parts → timeline
+// ready → Worked + Markdown + MessageActions
+// error / interrupted → TurnFailureNotice`,
+                },
+                {
+                    label: 'thinking / text / authorization',
+                    description:
+                        'Eight part states: empty vs live vs done reasoning and text, plus OAuth required vs completed.',
+                    render: <ChatContentStateDemo />,
+                    usage: `part.type === 'reasoning'  // streaming empty | streaming text | done
+part.type === 'text'       // empty | streaming | done
+part.type === 'authorization'  // required | completed`,
+                },
+                {
+                    label: 'tools',
+                    description: 'Seven dynamic-tool states on one web_search call.',
+                    render: <ChatToolStateDemo />,
+                    usage: `part.state:
+  'input-streaming' | 'input-available'
+  | 'approval-requested' | 'approval-responded'
+  | 'output-available' | 'output-error' | 'output-denied'`,
+                },
+            ],
+        },
+        {
             slug: 'chat-tool-calls',
             title: 'Chat Tool Calls',
             referenceOnly: true,
             description:
-                'Live @dimensiondev/ui ToolCallCard / ToolFeedbackWindow / TurnActivityRow — the same imports apps/chat AssistantMessage uses. Isolated pages for those components are listed below. The catalog only feeds Eve-shaped parts; grouping comes from buildTurnTimeline. Remote tools stay in flight for a few seconds. Auto-play never inserts a confirmation card — pick Sign / Ask when you want one. The live Tool window stays open while calls can still join; Worked is that window after it closes. A pending approval or question splits two windows and parks new calls until you reply. Pause only stops scheduling. Complete waits for in-flight rows, then starts a summary — the same close as the agent beginning non-tool content. Abort fails in-flight rows; Clear drops every part.',
+                'Live @dimensiondev/ui ToolCallCard / ToolFeedbackWindow / TurnActivityRow — the same imports apps/chat AssistantMessage uses. Isolated pages for those components are listed below. The catalog only feeds Eve-shaped parts; grouping comes from buildTurnTimeline. Remote tools stay in flight for a few seconds. Auto-play never inserts a confirmation card — pick Sign / Ask when you want one. Auto-play stops at 20 calls, then completes the turn. Two or more consecutive calls of the same tool become a subgroup and use the Tool window; mixed tools stay as activity rows. Worked wraps a closed mixed run. A pending approval or question splits two runs and parks new calls until you reply. Pause only stops scheduling. Complete waits for in-flight rows, then starts a summary — the same close as the agent beginning non-tool content. Abort fails in-flight rows; Clear drops every part.',
             examples: [
                 {
                     render: <ChatToolCallsDemo />,
@@ -274,7 +315,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'tool-feedback-window',
             title: 'Tool Feedback Window',
             description:
-                'Live @dimensiondev/ui/ToolFeedbackWindow — the one-line live Tool window. Featured tools render ToolCallCard with summaryOnly; streaming reasoning replaces that row with Thinking… until the next call joins. Bash / file / todo bodies stay hidden until the window closes into Worked.',
+                'Live @dimensiondev/ui/ToolFeedbackWindow — the one-line Tool window used inside a same-tool subgroup. Featured tools render ToolCallCard with summaryOnly; streaming reasoning replaces that row with Thinking… until the next call joins. Bash / file / todo never form a subgroup, so their bodies stay on the card.',
             examples: [
                 {
                     label: 'switching',
@@ -303,7 +344,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'settled',
-                    description: 'A finished call still sits in the open window until it closes.',
+                    description: 'A finished call still sits in the subgroup window.',
                     render: <ToolFeedbackWindowSettledDemo />,
                     usage: `import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 
@@ -333,12 +374,12 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'turn-activity-group',
             title: 'Turn Activity Group',
             description:
-                'Live @dimensiondev/ui/TurnActivityGroup — Worked and secondary groups (explore / run / todo). A group of one tool is the card itself, not Edit 1 file / Ran command around it.',
+                'Live @dimensiondev/ui/TurnActivityGroup — Worked and subgroups (two or more consecutive calls of the same tool). A same-tool subgroup is presented with the Tool window. File writes and bash never nest as Edit N files / Ran N commands. A group of one other tool is the card itself.',
             examples: [
                 {
                     label: 'worked',
                     description:
-                        'Explore group of two calls, plus a single write unwrapped — not "Edit 1 file". Nested groups stay collapsed until you expand them.',
+                        'Explore group of two calls, plus writes unwrapped — not "Edit N files". Nested groups stay collapsed until you expand them.',
                     render: <TurnActivityWorkedDemo />,
                     usage: `import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 
@@ -369,14 +410,13 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'run',
-                    description: 'Two bash calls fold under Ran 2 commands. The panels stack with a 4px gap.',
+                    description:
+                        'Consecutive bash calls stay unwrapped — not "Ran N commands". The panels stack with a 4px gap.',
                     render: <TurnActivityRunDemo />,
-                    usage: `import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 
-<TurnActivityGroupRow group={runGroup} defaultExpanded>
-  <ToolCallCard part={gitStatusPart} interactive={false} isStreaming={false} onRespond={onRespond} />
-  <ToolCallCard part={pnpmTestPart} interactive={false} isStreaming={false} onRespond={onRespond} />
-</TurnActivityGroupRow>`,
+<ToolCallCard part={gitStatusPart} interactive={false} isStreaming={false} onRespond={onRespond} />
+<ToolCallCard part={pnpmTestPart} interactive={false} isStreaming={false} onRespond={onRespond} />`,
                 },
                 {
                     label: 'todo',
@@ -488,7 +528,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 {
                     label: 'open',
                     description:
-                        'Without canCollapse the body stays open. trailing is extra header chrome such as +N/−N.',
+                        'Without canCollapse the body stays open. trailing sits after the title (for example +N/−N).',
                     render: <ToolResultPanelOpenDemo />,
                     usage: `import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
 
@@ -606,7 +646,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'code-tool-result',
             title: 'Code Tool Result',
             description:
-                'Live @dimensiondev/ui/CodeToolResult — compact diff card for write_file, composed on ToolResultPanel. The lead icon is the VS Code file-type mark for the language; unknown types use the text glyph. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite. A one-line body starts collapsed; hover the panel and click the toolbar to expand. Multiline diffs stay open.',
+                'Live @dimensiondev/ui/CodeToolResult — compact diff card for write_file, composed on ToolResultPanel. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite. A one-line body starts collapsed; hover the panel and click the toolbar to expand. Multiline diffs stay open.',
             examples: [
                 {
                     label: 'one-line',
@@ -666,17 +706,6 @@ if (view) return <CodeToolResult view={view} />;`,
     ],
   }}
 />`,
-                },
-                {
-                    label: 'languages',
-                    description:
-                        'Every highlight.js language CodeToolResult maps, at catalog size (24px) and in the live 14px panel chrome. Unknown types use the text glyph.',
-                    render: <CodeToolResultLanguageIconsDemo />,
-                    usage: `import { LanguageIcon } from '@dimensiondev/ui/LanguageIcon';
-
-<LanguageIcon language="typescript" />
-<LanguageIcon language="python" />
-<LanguageIcon language="plaintext" />`,
                 },
             ],
         },

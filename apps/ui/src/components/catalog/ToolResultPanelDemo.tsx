@@ -1,11 +1,10 @@
 'use client';
 
 import { FileDiffStat } from '@dimensiondev/ui/CodeToolResult';
-import { LanguageIcon } from '@dimensiondev/ui/LanguageIcon';
 import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
 import css from '@dimensiondev/ui/ToolResultPanel.module.css';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { CommandLineIcon } from '@heroicons/react/24/outline';
+import { CodeBracketIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode } from 'react';
 
 function PanelLine({ gutter, children, className }: { gutter: string; children: ReactNode; className?: string }) {
@@ -43,7 +42,7 @@ export const ToolResultPanelOpenDemo = memo(function ToolResultPanelOpenDemo() {
     return (
         <div className="w-full">
             <ToolResultPanel
-                icon={<LanguageIcon language="markdown" />}
+                icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
                 title="notes.md"
                 reason="Stays open when canCollapse is off"
                 trailing={<FileDiffStat stat={{ additions: 2, deletions: 0 }} />}
@@ -90,7 +89,7 @@ export const ToolResultPanelOverflowDemo = memo(function ToolResultPanelOverflow
     return (
         <div className="w-full">
             <ToolResultPanel
-                icon={<LanguageIcon language="typescript" />}
+                icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
                 title="constants.ts"
                 reason="Body starts at half height; hover and click the fade to expand"
             >

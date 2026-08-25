@@ -6,6 +6,7 @@ import '#/Highlight.css';
 import CheckIcon from '@dimensiondev/assets/check.svg';
 import CopyIcon from '@dimensiondev/assets/copy.svg';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { CodeBracketIcon } from '@heroicons/react/24/outline';
 import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 export interface CodeBlockProps {
@@ -46,7 +47,14 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, copyLabel, copied
         <div ref={rootRef} className="code-block md-code-block">
             <div className="code-block__banner-wrap">
                 <div className="code-block__banner">
-                    <div className="code-block__infostring">{lang ?? ''}</div>
+                    <div className="code-block__infostring">
+                        {lang ? (
+                            <>
+                                <CodeBracketIcon width={14} height={14} aria-hidden />
+                                <span>{lang}</span>
+                            </>
+                        ) : null}
+                    </div>
                     <div className="code-block__action">
                         <Tooltip content={statusLabel} placement="bottom">
                             <button

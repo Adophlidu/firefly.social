@@ -13,7 +13,8 @@ import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActi
 import {
     type ActivityGroup,
     buildTurnTimeline,
-    LIVE_TOOL_WINDOW_ENABLED,
+    featuredToolPart,
+    isToolSubgroup,
     type WorkedItem,
 } from '@dimensiondev/ui/turnTimeline';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -79,19 +80,13 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
 /**
  * Renders one assistant turn as a collapsed activity timeline: reasoning and
  * tool calls stay in stream order, consecutive calls of the same kind fold
- * into Explore / Think / Edit rows, and a tool-call window stays open until
- * every call inside has settled and no further call will join. Reasoning
- * counts as a call, so it stays inside the window rather than splitting
- * it. Worked is that closed window — a HITL card splits two windows, and
- * non-tool content (the summary reply, or a completed turn) closes the
- * current one. The open window is one line and features the newest
- * incomplete tool, or Thinking… when reasoning is the live activity,
- * so later calls can still join. Under Worked, a
- * secondary group is only created when it merges two or more consecutive
- * calls of the same tool — a single tool row stays unwrapped so the nest
- * stays shallow. The same unwrap applies at the top level: one write is
- * the file card, not "Edit 1 file" around it. HITL and text stay outside
- * the fold.
+ * into Explore / Think / Edit rows. Worked wraps a closed mixed run. Under
+ * Worked, a subgroup is only created when it merges two or more consecutive
+ * calls of the same tool — that subgroup is presented with the one-line Tool
+ * window. A single tool row stays unwrapped so the nest stays shallow. File
+ * writes and bash never nest: each write is the file card and each bash is
+ * the command card, not "Edit N files" / "Ran N commands" around them. HITL
+ * and text stay outside the fold.
  */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
@@ -122,7 +117,6 @@ export const AssistantMessage = memo(function AssistantMessage({
         () =>
             buildTurnTimeline(message as ChatMessage, {
                 events: events as readonly ChatStreamEvent[] | undefined,
-                liveToolWindow: LIVE_TOOL_WINDOW_ENABLED,
             }),
         [message, events],
     );
@@ -220,13 +214,43 @@ export const AssistantMessage = memo(function AssistantMessage({
     const renderGroupParts = (group: ActivityGroup) =>
         group.parts.map(({ part, index }) => renderActivityPart(part, index));
 
-    const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
-        if (item.type === 'part') return renderActivityPart(item.part, item.index);
+    const renderGrouped = (
+        group: ActivityGroup,
+        key: string,
+        options?: { defaultExpanded?: boolean; trailing?: ReactNode },
+    ) => {
+        const featured = isToolSubgroup(group) ? featuredToolPart(group.parts) : undefined;
         return (
-            <TurnActivityGroupRow key={`worked-group:${itemIndex}`} group={item.group} defaultExpanded>
-                {renderGroupParts(item.group)}
+            <TurnActivityGroupRow
+                key={key}
+                group={group}
+                defaultExpanded={featured ? true : options?.defaultExpanded}
+                trailing={options?.trailing}
+            >
+                {featured ? (
+                    <ToolFeedbackWindow
+                        part={featured.part}
+                        interactive={interactive}
+                        isStreaming={isStreaming}
+                        previousFileContent={
+                            featured.part.type === 'dynamic-tool'
+                                ? priorFileContent(featured.part, featured.index)
+                                : null
+                        }
+                        onRespond={onRespond}
+                    />
+                ) : (
+                    renderGroupParts(group)
+                )}
             </TurnActivityGroupRow>
         );
+    };
+
+    const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
+        if (item.type === 'part') return renderActivityPart(item.part, item.index);
+        return renderGrouped(item.group, `worked-group:${itemIndex}`, {
+            defaultExpanded: item.group.kind === 'think' ? undefined : true,
+        });
     };
 
     const previewTrailing = (parts: Iterable<ChatMessagePart>) => {
@@ -249,27 +273,10 @@ export const AssistantMessage = memo(function AssistantMessage({
                         case 'standalone':
                             return renderStandalone(node.part, node.index);
                         case 'group':
-                            return (
-                                <TurnActivityGroupRow
-                                    key={`group:${nodeIndex}`}
-                                    group={node.group}
-                                    defaultExpanded={node.group.kind === 'think' ? isStreaming : undefined}
-                                    trailing={previewTrailing(node.group.parts.map(({ part }) => part))}
-                                >
-                                    {renderGroupParts(node.group)}
-                                </TurnActivityGroupRow>
-                            );
-                        case 'tool-window':
-                            return (
-                                <ToolFeedbackWindow
-                                    key={`tool-window:${node.parts[0]?.index ?? nodeIndex}`}
-                                    part={node.featured.part}
-                                    interactive={interactive}
-                                    isStreaming={isStreaming}
-                                    previousFileContent={priorFileContent(node.featured.part, node.featured.index)}
-                                    onRespond={onRespond}
-                                />
-                            );
+                            return renderGrouped(node.group, `group:${nodeIndex}`, {
+                                defaultExpanded: node.group.kind === 'think' ? isStreaming : undefined,
+                                trailing: previewTrailing(node.group.parts.map(({ part }) => part)),
+                            });
                         case 'worked':
                             return (
                                 <TurnActivityRow

@@ -57,21 +57,6 @@ const EXPLORE_RUNNING: ActivityGroup = {
     startMs: undefined,
 };
 
-const RUN_SETTLED: ActivityGroup = {
-    kind: 'run',
-    parts: [
-        { index: 0, part: BASH },
-        { index: 1, part: BASH_TEST },
-    ],
-    running: false,
-    settled: true,
-    count: 2,
-    fileCount: 0,
-    thinkEffort: null,
-    durationMs: 2_400,
-    startMs: undefined,
-};
-
 export const TurnActivityWorkedDemo = memo(function TurnActivityWorkedDemo() {
     return (
         <div className="w-full">
@@ -126,10 +111,8 @@ export const TurnActivityExploreSettledDemo = memo(function TurnActivityExploreS
 export const TurnActivityRunDemo = memo(function TurnActivityRunDemo() {
     return (
         <div className="w-full">
-            <TurnActivityGroupRow group={RUN_SETTLED} defaultExpanded>
-                <ToolCallCard part={BASH} interactive={false} isStreaming={false} onRespond={noopRespond} />
-                <ToolCallCard part={BASH_TEST} interactive={false} isStreaming={false} onRespond={noopRespond} />
-            </TurnActivityGroupRow>
+            <ToolCallCard part={BASH} interactive={false} isStreaming={false} onRespond={noopRespond} />
+            <ToolCallCard part={BASH_TEST} interactive={false} isStreaming={false} onRespond={noopRespond} />
         </div>
     );
 });

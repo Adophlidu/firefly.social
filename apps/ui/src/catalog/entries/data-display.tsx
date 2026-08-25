@@ -508,7 +508,7 @@ import ReactMarkdown from 'react-markdown';
             slug: 'code-block',
             title: 'Code Block',
             description:
-                'Live @dimensiondev/ui/CodeBlock — fenced markdown code with a sticky language banner and copy button. Hover the copy icon for the tooltip.',
+                'Live @dimensiondev/ui/CodeBlock — fenced markdown code with a sticky language banner, code-bracket icon, and copy button. Hover the copy icon for the tooltip.',
             examples: [
                 {
                     render: <CodeBlockDemo />,

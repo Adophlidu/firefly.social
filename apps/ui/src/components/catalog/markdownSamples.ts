@@ -119,6 +119,12 @@ function invalidation(entry: number, risk: number) {
 }
 \`\`\`
 
+\`\`\`css
+.overlay[hidden] {
+  display: none;
+}
+\`\`\`
+
 Unlabeled fence:
 
 \`\`\`
