@@ -520,9 +520,6 @@ msgstr "Añadido"
 msgid "Reload"
 msgstr "Regenerar"
 
-msgid "Still thinking…"
-msgstr "Sigue pensando…"
-
 msgid "Output truncated"
 msgstr "Salida truncada"
 

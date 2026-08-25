@@ -198,9 +198,18 @@ interface TurnActivityRowProps {
     networkCount?: number;
     /** `etherscan_request` calls in this group; used by the chain label. */
     etherscanCount?: number;
-    /** Open the nested tool list on mount. Todo groups default to expanded. */
+    /** Force the nested list open. Worked and live think also auto-expand. */
     defaultExpanded?: boolean;
     children?: ReactNode;
+}
+
+function resolveAutoExpanded(
+    defaultExpanded: boolean | undefined,
+    kind: ActivityKind | 'worked',
+    running: boolean,
+): boolean {
+    if (defaultExpanded !== undefined) return defaultExpanded;
+    return kind === 'worked' || (kind === 'think' && running);
 }
 
 export const TurnActivityRow = memo(function TurnActivityRow({
@@ -214,10 +223,12 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     trailing,
     networkCount = 0,
     etherscanCount = 0,
-    defaultExpanded = false,
+    defaultExpanded,
     children,
 }: TurnActivityRowProps) {
-    const [expanded, setExpanded] = useState(defaultExpanded);
+    const [userExpanded, setUserExpanded] = useState<boolean | null>(null);
+    const autoExpanded = resolveAutoExpanded(defaultExpanded, kind, running);
+    const expanded = userExpanded ?? autoExpanded;
     const [fallbackStartMs] = useState(() => Date.now());
     const effectiveStartMs = startMs ?? (running ? fallbackStartMs : undefined);
     const displayedDurationMs = useDisplayedDurationMs(effectiveStartMs, durationMs, running);
@@ -226,11 +237,18 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     const durationToShow = displayedDurationMs ?? frozenDurationRef.current;
     const expandable = Boolean(children);
 
-    // Worked is the closed tool window: 8px between the header and the first
-    // row, and the same 8px between nested items.
+    // Worked: 8px after the header and between nested items. Run: 4px after
+    // the subgroup title; adjacent bash cards supply the 4px stack themselves.
     const body =
         expanded && expandable ? (
-            <div className={classNames('flex flex-col', { 'mt-2 gap-2': kind === 'worked' })}>{children}</div>
+            <div
+                className={classNames('flex flex-col', {
+                    'mt-2 gap-2': kind === 'worked',
+                    'mt-1': kind === 'run',
+                })}
+            >
+                {children}
+            </div>
         ) : null;
 
     return (
@@ -242,7 +260,9 @@ export const TurnActivityRow = memo(function TurnActivityRow({
                         className={classNames('group flex h-6 min-w-0 items-center text-left', {
                             'cursor-default': !expandable,
                         })}
-                        onClick={() => expandable && setExpanded((current) => !current)}
+                        aria-expanded={expandable ? expanded : undefined}
+                        data-expand-toggle={expandable ? '' : undefined}
+                        onClick={() => expandable && setUserExpanded((current) => !(current ?? autoExpanded))}
                     >
                         <span className={classNames('flex min-w-0 items-center', running ? css.pulse : undefined)}>
                             <span className="text-second shrink-0 text-xs">
@@ -300,7 +320,7 @@ export const TurnActivityGroupRow = memo(function TurnActivityGroupRow({
             trailing={trailing}
             networkCount={networkCount}
             etherscanCount={etherscanCount}
-            defaultExpanded={defaultExpanded ?? group.kind === 'todo'}
+            defaultExpanded={group.kind === 'todo' ? (defaultExpanded ?? true) : defaultExpanded}
         >
             {children}
         </TurnActivityRow>

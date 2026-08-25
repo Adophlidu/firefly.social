@@ -9,6 +9,7 @@ import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActi
 import {
     type ActivityGroup,
     buildTurnTimeline,
+    LIVE_TOOL_WINDOW_ENABLED,
     type TimelineNode,
     type WorkedItem,
 } from '@dimensiondev/ui/turnTimeline';
@@ -180,7 +181,7 @@ const DemoTimeline = memo(function DemoTimeline({
     const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
         if (item.type === 'part') return renderTool(item.part, { showPreviewButton: false });
         return (
-            <TurnActivityGroupRow key={`worked-group:${itemIndex}`} group={item.group}>
+            <TurnActivityGroupRow key={`worked-group:${itemIndex}`} group={item.group} defaultExpanded>
                 {renderGroupParts(item.group)}
             </TurnActivityGroupRow>
         );
@@ -204,7 +205,11 @@ const DemoTimeline = memo(function DemoTimeline({
                         return renderTool(node.part);
                     case 'group':
                         return (
-                            <TurnActivityGroupRow key={`group:${nodeIndex}`} group={node.group}>
+                            <TurnActivityGroupRow
+                                key={`group:${nodeIndex}`}
+                                group={node.group}
+                                defaultExpanded={node.group.kind === 'think' ? isStreaming : undefined}
+                            >
                                 {renderGroupParts(node.group)}
                             </TurnActivityGroupRow>
                         );
@@ -367,7 +372,10 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const summary = turnComplete ? DEMO_SUMMARY : undefined;
     const message = useMemo(() => callsToMessage(calls, turnComplete, summary), [calls, turnComplete, summary]);
     const events = useMemo(() => callsToEvents(calls), [calls]);
-    const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
+    const timeline = useMemo(
+        () => buildTurnTimeline(message, { events, liveToolWindow: LIVE_TOOL_WINDOW_ENABLED }),
+        [message, events],
+    );
     const windowActive = timeline.some((node) => node.type === 'tool-window');
     const onlyWorked = timeline.length > 0 && timeline.every((node) => node.type === 'worked');
     const canPauseOrResume = phase === 'adding' || phase === 'paused';

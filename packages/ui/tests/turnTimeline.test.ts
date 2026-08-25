@@ -421,6 +421,18 @@ describe('buildTurnTimeline', () => {
         expect(nodes[0].parts).toHaveLength(2);
     });
 
+    it('expands live runs as activity groups when the live Tool window is off', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'input-available', { toolCallId: 'g1' }),
+                tool('read_file', 'input-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
+            ]),
+            { liveToolWindow: false },
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['group']);
+        expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', count: 2, running: true } });
+    });
+
     it('keeps settled tools in the open window so later calls can still join', () => {
         const nodes = buildTurnTimeline(
             assistant([

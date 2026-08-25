@@ -515,9 +515,6 @@ msgstr "추가됨"
 msgid "Reload"
 msgstr "다시 생성"
 
-msgid "Still thinking…"
-msgstr "계속 생각 중…"
-
 msgid "Output truncated"
 msgstr "출력이 잘림"
 

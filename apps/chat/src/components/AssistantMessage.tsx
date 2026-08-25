@@ -10,7 +10,12 @@ import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 import { toolRowModel } from '@dimensiondev/ui/toolRowModel';
 import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
-import { type ActivityGroup, buildTurnTimeline, type WorkedItem } from '@dimensiondev/ui/turnTimeline';
+import {
+    type ActivityGroup,
+    buildTurnTimeline,
+    LIVE_TOOL_WINDOW_ENABLED,
+    type WorkedItem,
+} from '@dimensiondev/ui/turnTimeline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useMemo } from 'react';
@@ -114,7 +119,11 @@ export const AssistantMessage = memo(function AssistantMessage({
         .join('\n\n');
     const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(
-        () => buildTurnTimeline(message as ChatMessage, { events: events as readonly ChatStreamEvent[] | undefined }),
+        () =>
+            buildTurnTimeline(message as ChatMessage, {
+                events: events as readonly ChatStreamEvent[] | undefined,
+                liveToolWindow: LIVE_TOOL_WINDOW_ENABLED,
+            }),
         [message, events],
     );
     const fileThread = thread ?? [message];
@@ -214,7 +223,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
         if (item.type === 'part') return renderActivityPart(item.part, item.index);
         return (
-            <TurnActivityGroupRow key={`worked-group:${itemIndex}`} group={item.group}>
+            <TurnActivityGroupRow key={`worked-group:${itemIndex}`} group={item.group} defaultExpanded>
                 {renderGroupParts(item.group)}
             </TurnActivityGroupRow>
         );
@@ -244,6 +253,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                                 <TurnActivityGroupRow
                                     key={`group:${nodeIndex}`}
                                     group={node.group}
+                                    defaultExpanded={node.group.kind === 'think' ? isStreaming : undefined}
                                     trailing={previewTrailing(node.group.parts.map(({ part }) => part))}
                                 >
                                     {renderGroupParts(node.group)}

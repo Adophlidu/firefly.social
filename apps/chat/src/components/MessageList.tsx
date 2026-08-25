@@ -21,7 +21,6 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { MessageQuickNav } from '#/components/MessageQuickNav.js';
-import { ThinkingStatusLabel } from '#/components/ThinkingStatusLabel.js';
 import { TurnFailureNotice } from '#/components/TurnFailureNotice.js';
 import { UserMessage } from '#/components/UserMessage.js';
 import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '#/lib/turnActivity.js';
@@ -88,6 +87,10 @@ export const MessageList = memo(function MessageList({
     const showQuickNav = shouldShowQuickNav(userMessageCount, threadSize.contentHeight, threadSize.viewportHeight);
     const [activeTurnIndex, setActiveTurnIndex] = useState(0);
     const jumpingRef = useRef(false);
+    // Expand/collapse (Worked, tool rows) grows content in place. Skip the
+    // follow-pin for that resize so the row opens downward instead of the tail
+    // pulling the header up — especially after a reload when follow starts on.
+    const skipPinRef = useRef(false);
     const userTurnsRef = useRef(userTurns);
     userTurnsRef.current = userTurns;
 
@@ -196,13 +199,27 @@ export const MessageList = memo(function MessageList({
             programmaticScrollRef.current = false;
             jumpingRef.current = false;
         };
+        const onExpandToggle = (event: Event) => {
+            const target = event.target;
+            if (!(target instanceof Element) || !target.closest('[data-expand-toggle]')) return;
+            skipPinRef.current = true;
+            requestAnimationFrame(() => {
+                skipPinRef.current = false;
+            });
+        };
         const onScrollEnd = () => {
             programmaticScrollRef.current = false;
             jumpingRef.current = false;
             syncActiveTurn();
         };
         const observer = new ResizeObserver(() => {
-            pinToBottom();
+            if (skipPinRef.current) {
+                skipPinRef.current = false;
+                const distance = container.scrollHeight - container.scrollTop - container.clientHeight;
+                syncFollowing(distance <= FOLLOW_THRESHOLD_PX);
+            } else {
+                pinToBottom();
+            }
             syncActiveTurn();
             syncThreadSize();
         });
@@ -212,12 +229,14 @@ export const MessageList = memo(function MessageList({
         container.addEventListener('scrollend', onScrollEnd, { passive: true });
         container.addEventListener('wheel', onUserScrollIntent, { passive: true });
         container.addEventListener('touchmove', onUserScrollIntent, { passive: true });
+        container.addEventListener('click', onExpandToggle, true);
         return () => {
             observer.disconnect();
             container.removeEventListener('scroll', onScroll);
             container.removeEventListener('scrollend', onScrollEnd);
             container.removeEventListener('wheel', onUserScrollIntent);
             container.removeEventListener('touchmove', onUserScrollIntent);
+            container.removeEventListener('click', onExpandToggle, true);
             syncActiveTurn.cancel();
             syncThreadSize.cancel();
         };
@@ -308,7 +327,7 @@ export const MessageList = memo(function MessageList({
                         );
                     })}
                     {thinkingActivity ? (
-                        <ThinkingIndicator label={<ThinkingStatusLabel activity={thinkingActivity} />} />
+                        <ThinkingIndicator />
                     ) : streamFailure ? (
                         <TurnFailureNotice failure={streamFailure} />
                     ) : null}

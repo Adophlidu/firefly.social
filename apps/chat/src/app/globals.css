@@ -102,6 +102,11 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
+    /* Tailwind does not emit this utility; MessageList relies on it so expanding
+       a Worked group cannot overflow-anchor the tail and open upward. */
+    .overflow-anchor-none {
+        overflow-anchor: none;
+    }
 }
 
 html,

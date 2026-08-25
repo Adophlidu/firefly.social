@@ -515,9 +515,6 @@ msgstr "追加済み"
 msgid "Reload"
 msgstr "再生成"
 
-msgid "Still thinking…"
-msgstr "まだ考えています…"
-
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
 

@@ -171,12 +171,20 @@ export function classifyToolActivity(toolName: string): ActivityKind {
     return variant;
 }
 
+/**
+ * Temporary kill switch for the one-line live Tool window. Production
+ * call sites pass this so live runs expand as activity groups instead.
+ * Tests omit it and keep the window path covered.
+ */
+export const LIVE_TOOL_WINDOW_ENABLED = false;
+
 export function buildTurnTimeline(
     message: ChatMessage,
-    options: { events?: readonly ChatStreamEvent[]; nowMs?: number } = {},
+    options: { events?: readonly ChatStreamEvent[]; nowMs?: number; liveToolWindow?: boolean } = {},
 ): TimelineNode[] {
     const times = indexActivityTimes(options.events);
     const nowMs = options.nowMs;
+    const liveToolWindow = options.liveToolWindow ?? true;
     const turnId = message.metadata?.turnId;
     const groups: ActivityGroup[] = [];
     const nodes: TimelineNode[] = [];
@@ -196,7 +204,7 @@ export function buildTurnTimeline(
         } else if (closed) {
             for (const group of groups) nodes.push(toGroupOrPart(group));
         } else {
-            nodes.push(...partitionLiveRun(groups, times, nowMs, turnId));
+            nodes.push(...partitionLiveRun(groups, times, nowMs, turnId, liveToolWindow));
         }
         groups.length = 0;
     };
@@ -307,13 +315,14 @@ function partitionLiveRun(
     times: ActivityTimes,
     nowMs: number | undefined,
     turnId: string | undefined,
+    liveToolWindow: boolean,
 ): TimelineNode[] {
     const parts: TimelinePart[] = [];
     for (const group of run) {
         for (const item of group.parts) parts.push(item);
     }
 
-    const featured = parts.length >= 2 ? featuredToolPart(parts) : undefined;
+    const featured = liveToolWindow && parts.length >= 2 ? featuredToolPart(parts) : undefined;
     if (featured) {
         return [{ type: 'tool-window', parts, featured }];
     }

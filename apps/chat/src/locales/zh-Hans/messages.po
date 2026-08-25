@@ -515,9 +515,6 @@ msgstr "已添加"
 msgid "Reload"
 msgstr "重新生成"
 
-msgid "Still thinking…"
-msgstr "仍在思考…"
-
 msgid "Output truncated"
 msgstr "输出已截断"
 
