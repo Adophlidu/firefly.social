@@ -1,6 +1,7 @@
 import type { CatalogNavCategory } from '#/catalog/types.js';
 import { MobileNav } from '#/components/catalog/MobileNav.js';
 import { ThemeToggle } from '#/components/ThemeToggle.js';
+import { ViewportToggle } from '#/components/ViewportToggle.js';
 import { Link } from '#/esm/Link.js';
 
 export function Header({ catalogNav }: { catalogNav: readonly CatalogNavCategory[] }) {
@@ -12,6 +13,7 @@ export function Header({ catalogNav }: { catalogNav: readonly CatalogNavCategory
                     <img src="/ui/logo.svg" alt="Firefly" height={28} className="h-7 w-auto" />
                 </Link>
                 <div className="flex items-center gap-3">
+                    <ViewportToggle />
                     <ThemeToggle />
                     <MobileNav catalogNav={catalogNav} />
                 </div>

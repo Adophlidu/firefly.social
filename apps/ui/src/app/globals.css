@@ -85,6 +85,29 @@ body {
     color: rgb(var(--color-main));
 }
 
+/*
+ * Mobile preview: live example cards become an iPhone 14/15 CSS viewport
+ * (390×844), which sits below Firefly's `md` breakpoint (619px). The iframe
+ * inside [data-preview-surface] is what actually shrinks the media-query
+ * viewport; this rule sizes the chrome so the first paint already looks like
+ * a phone.
+ */
+html.preview-mobile [data-preview-frame] {
+    display: flex;
+    justify-content: center;
+}
+
+html.preview-mobile [data-preview-surface] {
+    width: 390px;
+    max-width: 100%;
+    height: 844px;
+    overflow: hidden;
+    border: 10px solid var(--color-line);
+    border-radius: 2rem;
+    background-color: rgb(var(--color-bottom));
+    box-shadow: 0 12px 40px rgb(0 0 0 / 12%);
+}
+
 /* shiki dual-theme: light theme colors apply by default, dark theme colors
    kick in via the --shiki-dark custom properties under .dark. */
 .shiki,

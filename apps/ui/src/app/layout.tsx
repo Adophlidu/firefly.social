@@ -23,11 +23,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <html lang="en" suppressHydrationWarning>
             <head>
                 {/* Same theme cookie as apps/web (firefly_root_class), so this catalog matches
-                    the visitor's site-wide preference when served at firefly.social/ui. */}
+                    the visitor's site-wide preference when served at firefly.social/ui.
+                    firefly_catalog_viewport is catalog-only (mobile preview frames). */}
                 {/* eslint-disable react/no-danger */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `(function(){var c=document.cookie.match(/(?:^|;\\s*)firefly_root_class=([^;]*)/);var t=c?decodeURIComponent(c[1]):'light';if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.add('light')}})();`,
+                        __html: `(function(){var c=document.cookie.match(/(?:^|;\\s*)firefly_root_class=([^;]*)/);var t=c?decodeURIComponent(c[1]):'light';document.documentElement.classList.add(t==='dark'?'dark':'light');var v=document.cookie.match(/(?:^|;\\s*)firefly_catalog_viewport=([^;]*)/);if(v&&decodeURIComponent(v[1])==='mobile'){document.documentElement.classList.add('preview-mobile')}})();`,
                     }}
                 />
                 {/* eslint-enable react/no-danger */}

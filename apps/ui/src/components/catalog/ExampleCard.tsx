@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { PreviewSurface } from '#/components/catalog/PreviewSurface.js';
 import { UsageCode } from '#/components/catalog/UsageCode.js';
 
 export interface ExampleCardProps {
@@ -19,8 +20,8 @@ export function ExampleCard({ label, description, render, usageCode, usageHtml }
                     {description ? <p className="text-sm text-second">{description}</p> : null}
                 </div>
             ) : null}
-            <div className="flex flex-wrap items-start gap-4 rounded-2xl border border-secondaryLine bg-transparent p-8">
-                {render}
+            <div data-preview-frame className="rounded-2xl border border-secondaryLine bg-transparent p-8">
+                <PreviewSurface className="flex flex-wrap items-start gap-4">{render}</PreviewSurface>
             </div>
             <h4 className="mb-3 mt-6 text-xs font-semibold uppercase tracking-wide text-third">Usage</h4>
             <UsageCode code={usageCode} html={usageHtml} />
