@@ -2,11 +2,7 @@
 
 import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
 import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
-import {
-    LANGUAGE_ICON_LANGUAGES,
-    LanguageIcon,
-    type LanguageIconLanguage,
-} from '@dimensiondev/ui/LanguageIcon';
+import { LANGUAGE_ICON_LANGUAGES, LanguageIcon, type LanguageIconLanguage } from '@dimensiondev/ui/LanguageIcon';
 import { TodoToolResult } from '@dimensiondev/ui/TodoToolResult';
 import { memo } from 'react';
 

@@ -48,6 +48,7 @@ import {
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
+import { isComposerSendBlocked } from '#/lib/turnActivity.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;
@@ -137,6 +138,9 @@ function ChatSessionView({
     const modelButtonRef = useRef<HTMLDivElement>(null);
     const messageListRef = useRef<MessageListHandle>(null);
     const isComposingRef = useRef(false);
+    // Stop (or a settled turn) releases a last-row that stayed `streaming`
+    // after the client store went idle, so the composer does not stay locked.
+    const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
 
     const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
 
@@ -264,9 +268,12 @@ function ChatSessionView({
         () => (overlayEvents.length === 0 ? agent.events : appendStreamEvents(agent.events, overlayEvents)),
         [agent.events, overlayEvents],
     );
-    const isBusy = isResuming || agent.status === 'submitted' || agent.status === 'streaming';
+    const lastMessage = messages.at(-1);
+    const isBusy = isComposerSendBlocked(agent.status, lastMessage, isResuming, releasedStreamingMessageId);
     const status = isResuming ? 'streaming' : agent.status;
     const streamingSessionId = isBusy ? effectiveSessionId : null;
+    const isBusyRef = useRef(isBusy);
+    isBusyRef.current = isBusy;
 
     useEffect(() => {
         if (!embedded || !effectiveSessionId) return;
@@ -305,12 +312,16 @@ function ChatSessionView({
 
     const handleSend = () => {
         const message = value.trim();
-        if (!message || isBusy) return;
+        if (!message || isBusyRef.current) return;
+        isBusyRef.current = true;
         setValue('');
         setIsCommandMenuOpen(false);
         setToast(null);
         setStreamError(null);
-        void send({ message, headers: { 'x-firefly-model': selectedModelId } });
+        void send({ message, headers: { 'x-firefly-model': selectedModelId } }).catch(() => {
+            isBusyRef.current = false;
+            setValue(message);
+        });
     };
 
     const handleRespond = useCallback(
@@ -332,12 +343,15 @@ function ChatSessionView({
 
     const handleSendFollowup = useCallback(
         (text: string) => {
-            if (isBusy) return;
+            if (isBusyRef.current) return;
+            isBusyRef.current = true;
             setToast(null);
             setStreamError(null);
-            void send({ message: text, headers: { 'x-firefly-model': selectedModelId } });
+            void send({ message: text, headers: { 'x-firefly-model': selectedModelId } }).catch(() => {
+                isBusyRef.current = false;
+            });
         },
-        [isBusy, send, selectedModelId],
+        [send, selectedModelId],
     );
 
     const handleAttach = useCallback(() => {
@@ -422,6 +436,9 @@ function ChatSessionView({
     };
 
     const handleStop = () => {
+        if (lastMessage?.role === 'assistant' && lastMessage.metadata?.status === 'streaming') {
+            setReleasedStreamingMessageId(lastMessage.id);
+        }
         const liveSessionId = agent.session.sessionId;
         if (!liveSessionId) {
             agent.stop();
@@ -513,6 +530,7 @@ function ChatSessionView({
                         if (event.key !== 'Enter' || event.shiftKey) return;
                         if (isComposingRef.current || event.nativeEvent.isComposing) return;
                         event.preventDefault();
+                        if (isBusyRef.current) return;
                         handleSend();
                     }}
                 />

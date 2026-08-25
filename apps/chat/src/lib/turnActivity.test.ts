@@ -5,6 +5,7 @@ import {
     formatStreamErrorDetail,
     hasVisibleContent,
     hasVisibleText,
+    isComposerSendBlocked,
     resolveStreamFailure,
     resolveThinkingActivity,
     shouldShowThinking,
@@ -143,6 +144,25 @@ describe('resolveStreamFailure', () => {
             kind: 'interrupted',
         });
         expect(resolveStreamFailure('ready', undefined, assistant([tool('output-available')], 'complete'))).toBe(null);
+    });
+});
+
+describe('isComposerSendBlocked', () => {
+    it('blocks while the agent is submitting, streaming, or resuming', () => {
+        expect(isComposerSendBlocked('submitted', undefined)).toBe(true);
+        expect(isComposerSendBlocked('streaming', assistant([{ type: 'step-start' }]))).toBe(true);
+        expect(isComposerSendBlocked('ready', undefined, true)).toBe(true);
+    });
+
+    it('blocks when the last assistant row is still live after the store goes idle', () => {
+        expect(isComposerSendBlocked('ready', assistant([tool('output-available')]))).toBe(true);
+        expect(isComposerSendBlocked('error', assistant([tool('output-available')]))).toBe(true);
+    });
+
+    it('unblocks after the user stops that live row, or the turn settles', () => {
+        expect(isComposerSendBlocked('ready', assistant([tool('output-available')]), false, 'a1')).toBe(false);
+        expect(isComposerSendBlocked('ready', assistant([tool('output-available')], 'complete'))).toBe(false);
+        expect(isComposerSendBlocked('ready', { id: 'u1', role: 'user', parts: [] })).toBe(false);
     });
 });
 

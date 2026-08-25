@@ -29,6 +29,22 @@ function isTurnSettled(message: EveMessage): boolean {
 }
 
 /**
+ * Composer send is locked while a turn is in flight. `releasedMessageId` is
+ * the last assistant row the user stopped — needed when that row stays
+ * `streaming` after the client store has already gone idle.
+ */
+export function isComposerSendBlocked(
+    status: AgentTurnStatus,
+    lastMessage: EveMessage | undefined,
+    isResuming = false,
+    releasedMessageId?: string | null,
+): boolean {
+    if (isResuming || status === 'submitted' || status === 'streaming') return true;
+    if (lastMessage?.role !== 'assistant' || lastMessage.metadata?.status !== 'streaming') return false;
+    return lastMessage.id !== releasedMessageId;
+}
+
+/**
  * What the thinking row should say. Only the pre-content wait — submitted, or
  * streaming with an empty assistant row. Once a tool, reasoning, or reply is
  * on screen the row stays hidden, including the gap between tool rounds.
