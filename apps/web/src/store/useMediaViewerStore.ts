@@ -15,6 +15,7 @@ interface MediaViewerState {
     refreshKey: number;
     open: (options: { url: string; title?: string }) => void;
     close: () => void;
+    clear: () => void;
     setWidth: (width: number) => void;
     refresh: () => void;
 }
@@ -30,7 +31,12 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
 
             open: ({ url, title }) => set({ isOpen: true, url, title: title ?? url }),
 
-            close: () => set({ isOpen: false, url: '', title: '' }),
+            // url/title stay until afterLeave so the iframe remains painted
+            // through the close animation.
+            close: () => set({ isOpen: false }),
+
+            // Skip if a new open raced the leave animation.
+            clear: () => set((state) => (state.isOpen ? state : { url: '', title: '' })),
 
             setWidth: (width) => set({ width: Math.max(MIN_WIDTH_PERCENT, Math.min(MAX_WIDTH_PERCENT, width)) }),
 

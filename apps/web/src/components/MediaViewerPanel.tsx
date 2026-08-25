@@ -30,6 +30,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const width = useMediaViewerStore.use.width();
     const refreshKey = useMediaViewerStore.use.refreshKey();
     const close = useMediaViewerStore.use.close();
+    const clear = useMediaViewerStore.use.clear();
     const refresh = useMediaViewerStore.use.refresh();
     const setWidth = useMediaViewerStore.use.setWidth();
 
@@ -53,7 +54,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     );
 
     return (
-        <Transition.Root show={isOpen} as={Fragment}>
+        <Transition.Root show={isOpen} as={Fragment} afterLeave={clear}>
             <Dialog as="div" className="relative z-modal" onClose={close}>
                 <Transition.Child
                     as={Fragment}
