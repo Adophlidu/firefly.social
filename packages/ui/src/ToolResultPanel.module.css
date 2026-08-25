@@ -75,7 +75,9 @@
 
 .iconSlot {
     position: relative;
-    display: block;
+    /* Absolute lead/caret SVGs do not contribute min-content, so the slot
+       would otherwise shrink under a long title and paint over it. */
+    flex: none;
     width: 14px;
     height: 14px;
 }
@@ -139,6 +141,7 @@
     flex-shrink: 1;
     align-items: center;
     gap: 4px;
+    overflow: hidden;
 }
 
 .leadIcon {
@@ -238,6 +241,7 @@
 .title {
     margin: 0;
     min-width: 0;
+    flex: 1;
     overflow: hidden;
     font-family: var(--md-font-code);
     font-size: 12px;
