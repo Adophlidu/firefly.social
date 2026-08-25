@@ -59,7 +59,7 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
     return (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-line p-3 md:flex-row">
             <div
-                className={classNames('flex w-full flex-1 flex-col gap-1', {
+                className={classNames('flex w-full min-w-0 flex-1 flex-col gap-1', {
                     'opacity-60': isExpired,
                 })}
             >
