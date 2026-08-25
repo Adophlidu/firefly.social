@@ -11,6 +11,7 @@ import {
     CodeToolResultGapDemo,
     CodeToolResultNewDemo,
     CodeToolResultOneLineDemo,
+    CodeToolResultRunningDemo,
     CodeToolResultUpdateDemo,
     TodoToolResultDemo,
 } from '#/components/catalog/ChatToolResultDemos.js';
@@ -26,12 +27,15 @@ import {
 import {
     ToolCallCardAskDemo,
     ToolCallCardBashDemo,
+    ToolCallCardBashErrorDemo,
     ToolCallCardBashRunningDemo,
     ToolCallCardBashStackDemo,
+    ToolCallCardDeniedDemo,
     ToolCallCardErrorDemo,
     ToolCallCardEtherscanRunningDemo,
     ToolCallCardFileDemo,
     ToolCallCardFileOneLineDemo,
+    ToolCallCardFileRunningDemo,
     ToolCallCardRunningDemo,
     ToolCallCardSettledDemo,
     ToolCallCardTodoCompleteDemo,
@@ -58,6 +62,8 @@ import {
     TurnActivityExploreSettledDemo,
     TurnActivityLabelsDemo,
     TurnActivityRunDemo,
+    TurnActivitySubgroupRunningDemo,
+    TurnActivitySubgroupSettledDemo,
     TurnActivityTodoCompleteDemo,
     TurnActivityTodoDemo,
     TurnActivityWorkedDemo,
@@ -88,19 +94,18 @@ export const chatCategory: CatalogCategory = {
             title: 'Chat Turn States',
             referenceOnly: true,
             description:
-                'Snapshots of the apps/chat thread + composer. Same chrome as MessageList / AssistantMessage: empty parts are skipped, the thinking dot only shows before visible content, and HITL authorization or tool approval parks the turn.',
+                'Live AssistantMessage / UserMessage / TurnFailureNotice / ThinkingIndicator from @dimensiondev/ui — the same components apps/chat MessageList renders. Empty parts are skipped, the thinking dot shows before visible content and in the wait after tools settle, and HITL authorization or tool approval parks the turn. Two or more consecutive calls of the same tool become a subgroup; expanding it lists every call.',
             examples: [
                 {
                     label: 'turn switch',
-                    description: 'The six composer/thread snapshots for an in-flight turn.',
+                    description:
+                        'The six composer/thread snapshots for an in-flight turn. streaming · content expands a live same-tool subgroup; ready collapses Worked so the reply sits below a one-line summary.',
                     render: <ChatTurnStateDemo />,
-                    usage: `status: 'submitted' | 'streaming' | 'ready' | 'error'
-messages: EveMessage[]
-
-// submitted / streaming with empty parts → ThinkingIndicator
-// streaming with visible parts → timeline
-// ready → Worked + Markdown + MessageActions
-// error / interrupted → TurnFailureNotice`,
+                    usage: `import { AssistantMessage } from '@dimensiondev/ui/AssistantMessage';
+import { UserMessage } from '@dimensiondev/ui/UserMessage';
+import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
+import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
+import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '@dimensiondev/ui/turnActivity';`,
                 },
                 {
                     label: 'thinking / text / authorization',
@@ -127,12 +132,11 @@ part.type === 'authorization'  // required | completed`,
             title: 'Chat Tool Calls',
             referenceOnly: true,
             description:
-                'Live @dimensiondev/ui ToolCallCard / ToolFeedbackWindow / TurnActivityRow — the same imports apps/chat AssistantMessage uses. Isolated pages for those components are listed below. The catalog only feeds Eve-shaped parts; grouping comes from buildTurnTimeline. Remote tools stay in flight for a few seconds. Auto-play never inserts a confirmation card — pick Sign / Ask when you want one. Auto-play stops at 20 calls, then completes the turn. Two or more consecutive calls of the same tool become a subgroup and use the Tool window; mixed tools stay as activity rows. Worked wraps a closed mixed run. A pending approval or question splits two runs and parks new calls until you reply. Pause only stops scheduling. Complete waits for in-flight rows, then starts a summary — the same close as the agent beginning non-tool content. Abort fails in-flight rows; Clear drops every part.',
+                'Live @dimensiondev/ui ToolCallCard / TurnActivityRow — the same imports apps/chat AssistantMessage uses. Isolated pages for those components are listed below. The catalog only feeds Eve-shaped parts; grouping comes from buildTurnTimeline. Remote tools stay in flight for a few seconds. Auto-play never inserts a confirmation card — pick Sign / Ask when you want one. Auto-play stops at 20 calls, then completes the turn. Two or more consecutive calls of the same tool become a subgroup; expanding it lists every call. Mixed tools stay as activity rows. Worked wraps a closed mixed run. A pending approval or question splits two runs and parks new calls until you reply. Pause only stops scheduling. Complete waits for in-flight rows, then starts a summary — the same close as the agent beginning non-tool content. Abort fails in-flight rows; Clear drops every part.',
             examples: [
                 {
                     render: <ChatToolCallsDemo />,
                     usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
-import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 import { TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 // apps/chat AssistantMessage.tsx uses these same imports.`,
@@ -143,7 +147,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'tool-call-card',
             title: 'Tool Call Card',
             description:
-                'Live @dimensiondev/ui/ToolCallCard — one tool row. Running rows pulse; settled rows mute the phrase after the name. Bash / file / todo expand a result body unless a parent window passes summaryOnly. A one-line bash command or one-line file body starts collapsed; hover the panel and click the toolbar to expand. A running bash call pulses the terminal title. A finished todo list collapses until you click the row. Ask and wallet cards stay interactive until you reply, then collapse to a one-line summary.',
+                'Live @dimensiondev/ui/ToolCallCard — one tool row. Running rows pulse; settled rows mute the phrase after the name. Failed rows show Failed plus a short reason in red; denied rows show Denied without the error color. Click a failed row to open the result panel (invocation + full error). Bash / file / todo expand a result body unless a parent window passes summaryOnly. A settled one-line bash command or one-line file body starts collapsed; hover the panel and click the toolbar to expand. A running bash or write_file call pulses the panel title and keeps the body open. A finished todo list collapses until you click the row. Ask and wallet cards stay interactive until you reply, then collapse to a one-line summary.',
             examples: [
                 {
                     label: 'running',
@@ -171,11 +175,26 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'error',
+                    description:
+                        'Failed web_fetch — Failed · Timed out in red. Click the row to inspect the URL and full error.',
                     render: <ToolCallCardErrorDemo />,
                     usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 
 <ToolCallCard
   part={{ ...part, state: 'output-error', errorText: 'Timed out' }}
+  interactive={false}
+  isStreaming={false}
+  onRespond={onRespond}
+/>`,
+                },
+                {
+                    label: 'denied',
+                    description: 'User refused the call. Denied stays muted; click the row to inspect.',
+                    render: <ToolCallCardDeniedDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard
+  part={{ ...part, state: 'output-denied', approval: { id, reason: 'Denied' } }}
   interactive={false}
   isStreaming={false}
   onRespond={onRespond}
@@ -192,11 +211,20 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 {
                     label: 'bash running',
                     description:
-                        'In-flight one-line bash — the title pulses and starts collapsed. Hover the panel and click the toolbar to expand.',
+                        'In-flight one-line bash — the title pulses and the body stays open so output can append.',
                     render: <ToolCallCardBashRunningDemo />,
                     usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 
 <ToolCallCard part={bashPart} interactive isStreaming onRespond={onRespond} />`,
+                },
+                {
+                    label: 'file running',
+                    description:
+                        'In-flight write_file — the title pulses and the diff body stays open so new lines can append.',
+                    render: <ToolCallCardFileRunningDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard part={writeFilePart} interactive isStreaming onRespond={onRespond} />`,
                 },
                 {
                     label: 'bash',
@@ -206,6 +234,20 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                     usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 
 <ToolCallCard part={bashPart} interactive={false} isStreaming={false} onRespond={onRespond} />`,
+                },
+                {
+                    label: 'bash error',
+                    description:
+                        'Failed bash — same terminal as success, starts collapsed, Failed in the toolbar. Expand to read stderr.',
+                    render: <ToolCallCardBashErrorDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard
+  part={{ ...part, state: 'output-error', errorText: 'curl: (6) Could not resolve host' }}
+  interactive={false}
+  isStreaming={false}
+  onRespond={onRespond}
+/>`,
                 },
                 {
                     label: 'bash stack',
@@ -315,11 +357,12 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'tool-feedback-window',
             title: 'Tool Feedback Window',
             description:
-                'Live @dimensiondev/ui/ToolFeedbackWindow — the one-line Tool window used inside a same-tool subgroup. Featured tools render ToolCallCard with summaryOnly; streaming reasoning replaces that row with Thinking… until the next call joins. Bash / file / todo never form a subgroup, so their bodies stay on the card.',
+                'Live @dimensiondev/ui/ToolFeedbackWindow — a one-line sliding slot for a featured tool or Thinking…. Isolated from turn grouping; same-tool subgroups expand to list every call instead.',
             examples: [
                 {
                     label: 'switching',
-                    description: 'A new featured call pushes the previous line up until it leaves the window.',
+                    description:
+                        'A new featured call of the same tool pushes the previous line up until it leaves the window.',
                     render: <ToolFeedbackWindowSwitchingDemo />,
                     usage: `import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 
@@ -374,22 +417,51 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'turn-activity-group',
             title: 'Turn Activity Group',
             description:
-                'Live @dimensiondev/ui/TurnActivityGroup — Worked and subgroups (two or more consecutive calls of the same tool). A same-tool subgroup is presented with the Tool window. File writes and bash never nest as Edit N files / Ran N commands. A group of one other tool is the card itself.',
+                'Live @dimensiondev/ui/TurnActivityGroup — Worked and subgroups (two or more consecutive calls of the same tool). Expanding a same-tool subgroup lists every call. Mixed-kind groups stay as activity rows. File writes and bash never nest as Edit N files / Ran N commands. A group of one other tool is the card itself.',
             examples: [
                 {
                     label: 'worked',
                     description:
-                        'Explore group of two calls, plus writes unwrapped — not "Edit N files". Nested groups stay collapsed until you expand them.',
+                        'Same-tool subgroup under Worked lists both searches after settle. Writes stay unwrapped — not "Edit N files".',
                     render: <TurnActivityWorkedDemo />,
                     usage: `import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 
 <TurnActivityRow kind="worked" running={false} count={3} fileCount={1} thinkEffort={null} durationMs={12400} startMs={undefined} defaultExpanded>
-  <TurnActivityGroupRow group={exploreGroup}>{children}</TurnActivityGroupRow>
+  <TurnActivityGroupRow group={subgroup} defaultExpanded>
+    <ToolCallCard part={searchA} interactive={false} isStreaming={false} onRespond={onRespond} />
+    <ToolCallCard part={searchB} interactive={false} isStreaming={false} onRespond={onRespond} />
+  </TurnActivityGroupRow>
   <ToolCallCard part={writeFilePart} interactive={false} isStreaming={false} previousFileContent={previous} onRespond={onRespond} />
 </TurnActivityRow>`,
                 },
                 {
+                    label: 'subgroup running',
+                    description:
+                        'Two consecutive web_search calls. Expanding the subgroup lists every call, including the one still in flight.',
+                    render: <TurnActivitySubgroupRunningDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
+
+<TurnActivityGroupRow group={runningSubgroup} defaultExpanded>
+  <ToolCallCard part={searchA} interactive isStreaming onRespond={onRespond} />
+  <ToolCallCard part={searchB} interactive isStreaming onRespond={onRespond} />
+</TurnActivityGroupRow>`,
+                },
+                {
+                    label: 'subgroup settled',
+                    description: 'The same cluster after both calls finish — expanding still lists every call.',
+                    render: <TurnActivitySubgroupSettledDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
+
+<TurnActivityGroupRow group={settledSubgroup} defaultExpanded>
+  <ToolCallCard part={searchA} interactive={false} isStreaming={false} onRespond={onRespond} />
+  <ToolCallCard part={searchB} interactive={false} isStreaming={false} onRespond={onRespond} />
+</TurnActivityGroupRow>`,
+                },
+                {
                     label: 'explore running',
+                    description: 'Mixed tools in one explore group stay as cards — not a subgroup, so no Tool window.',
                     render: <TurnActivityExploreRunningDemo />,
                     usage: `import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
 
@@ -400,7 +472,8 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'explore settled',
-                    description: 'Settled groups drop the separator dot and mute the duration.',
+                    description:
+                        'Mixed tools stay as cards. Settled groups drop the separator dot and mute the duration.',
                     render: <TurnActivityExploreSettledDemo />,
                     usage: `import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
 
@@ -538,7 +611,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'running',
-                    description: 'compact + running — tighter stack spacing and a pulsing title.',
+                    description: 'compact + running — tighter stack spacing, pulsing title, body stays open.',
                     render: <ToolResultPanelRunningDemo />,
                     usage: `import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
 
@@ -563,12 +636,12 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'bash-tool-result',
             title: 'Bash Tool Result',
             description:
-                'Live @dimensiondev/ui/BashToolResult — compact terminal for a bash tool call, composed on ToolResultPanel. ToolCallCard builds this view from the Eve bash input/output; the catalog feeds the view directly. Pass running to pulse the title while the command is in flight. A one-line command starts collapsed; hover the panel and click the toolbar to expand. Multiline commands stay open.',
+                'Live @dimensiondev/ui/BashToolResult — compact terminal for a bash tool call, composed on ToolResultPanel. ToolCallCard builds this view from the Eve bash input/output; the catalog feeds the view directly. Pass running to pulse the title and keep the body open while the command is in flight. A settled one-line command starts collapsed; hover the panel and click the toolbar to expand. Multiline commands stay open.',
             examples: [
                 {
                     label: 'running',
                     description:
-                        'One-line command starts collapsed. Hover the panel and click the toolbar to expand; the title pulses while running.',
+                        'The title pulses and the body stays open so stdout can append. A settled one-line command starts collapsed.',
                     render: <BashToolResultRunningDemo />,
                     usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
 
@@ -646,8 +719,16 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'code-tool-result',
             title: 'Code Tool Result',
             description:
-                'Live @dimensiondev/ui/CodeToolResult — compact diff card for write_file, composed on ToolResultPanel. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite. A one-line body starts collapsed; hover the panel and click the toolbar to expand. Multiline diffs stay open.',
+                'Live @dimensiondev/ui/CodeToolResult — compact diff card for write_file, composed on ToolResultPanel. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite. Pass running to pulse the title and keep the body open while lines append. A settled one-line body starts collapsed; hover the panel and click the toolbar to expand. Multiline diffs stay open.',
             examples: [
+                {
+                    label: 'running',
+                    description: 'The title pulses and the body stays open so new lines can append.',
+                    render: <CodeToolResultRunningDemo />,
+                    usage: `import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
+
+<CodeToolResult running view={view} />`,
+                },
                 {
                     label: 'one-line',
                     description:

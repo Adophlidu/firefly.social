@@ -1,5 +1,5 @@
 import type { CatalogCategory } from '#/catalog/types.js';
-import { MarkdownDemo, MarkdownStreamingDemo } from '#/components/catalog/MarkdownDemo.js';
+import { MarkdownDemo, MarkdownStreamingDemo, SEARCH_CITATION_TURNS } from '#/components/catalog/MarkdownDemo.js';
 import { MARKDOWN_SAMPLES } from '#/components/catalog/markdownSamples.js';
 
 const USAGE = `import { Markdown } from '@dimensiondev/ui/Markdown';
@@ -149,11 +149,21 @@ export const markdownCategory: CatalogCategory = {
             slug: 'footnotes',
             title: 'Footnotes',
             description:
-                'GFM footnotes. The reference is a superscript; definitions collect at the bottom of the document.',
+                'GFM footnotes and DeepSeek search citations. GFM uses [^id] with definitions at the bottom. Search tokens (turn0search0) become numbered marks that hover-preview and link to the web_search hit; used sources collect in the same footnotes section.',
             examples: [
                 {
+                    label: 'gfm',
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.footnotes} />,
                     usage: USAGE,
+                },
+                {
+                    label: 'search citations',
+                    description:
+                        'Pass citationTurns from the message web_search results. Unresolved tokens are stripped.',
+                    render: (
+                        <MarkdownDemo source={MARKDOWN_SAMPLES.searchCitations} citationTurns={SEARCH_CITATION_TURNS} />
+                    ),
+                    usage: `<Markdown citationTurns={turns}>{text}</Markdown>`,
                 },
             ],
         },

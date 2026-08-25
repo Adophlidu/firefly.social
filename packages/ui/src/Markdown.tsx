@@ -24,6 +24,9 @@ import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import css from '#/Markdown.module.css';
 import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
+import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
+
+export type { SearchCitationSource } from '#/searchCitations.js';
 
 export interface MarkdownProps {
     children: string;
@@ -31,6 +34,11 @@ export interface MarkdownProps {
     streaming?: boolean;
     /** Override the default chip/preview link. Chat passes a worker-backed preview. */
     LinkComponent?: ComponentType<MarkdownLinkProps>;
+    /**
+     * Per-`web_search` result lists, in call order. Turns DeepSeek
+     * `turn0search0` cite tokens into numbered footnote marks.
+     */
+    citationTurns?: ReadonlyArray<readonly SearchCitationSource[]>;
 }
 
 const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong];
@@ -153,6 +161,30 @@ function createComponents(pre: NonNullable<Components['pre']>): Components {
 
 const STREAMING_COMPONENTS = createComponents(StreamingPre);
 const SETTLED_COMPONENTS = createComponents(SettledPre);
+const EMPTY_TURNS: ReadonlyArray<readonly SearchCitationSource[]> = [];
+
+const SearchCitationFootnotes = memo(function SearchCitationFootnotes({
+    citations,
+}: {
+    citations: readonly SearchCitationSource[];
+}) {
+    const { t } = useLingui();
+    const LinkComponent = useContext(LinkComponentContext);
+    return (
+        <section className="footnotes">
+            <h2 className="sr-only">{t`Sources`}</h2>
+            <ol>
+                {citations.map((source) => (
+                    <li key={source.url}>
+                        <LinkComponent href={source.url} label={source.title} title={source.title}>
+                            {source.title}
+                        </LinkComponent>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    );
+});
 
 function MarkdownDocument({ source }: { source: string }) {
     return (
@@ -221,20 +253,28 @@ export const Markdown = memo(function Markdown({
     children,
     streaming = false,
     LinkComponent = MarkdownLink,
+    citationTurns,
 }: MarkdownProps) {
+    const { text, citations } = useMemo(
+        () => rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS),
+        [children, citationTurns],
+    );
     const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
     const content = useMemo(() => {
         if (!streaming) {
             streamRef.current = null;
-            return <SettledMarkdownDocument source={children} />;
+            return <SettledMarkdownDocument source={text} />;
         }
         streamRef.current ??= new StreamingMarkdownRenderer();
-        return streamRef.current.render(children);
-    }, [children, streaming]);
+        return streamRef.current.render(text);
+    }, [text, streaming]);
 
     return (
         <LinkComponentContext.Provider value={LinkComponent}>
-            <div className={css.markdown}>{content}</div>
+            <div className={css.markdown}>
+                {content}
+                {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
+            </div>
         </LinkComponentContext.Provider>
     );
 });

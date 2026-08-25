@@ -10,8 +10,8 @@ function noopRespond() {
 }
 
 const SWITCHING_PARTS = [
-    catalogPart('catalog-window-switch-a', 'web_search', 'running'),
-    catalogPart('catalog-window-switch-b', 'crypto_quotes_latest', 'running'),
+    catalogPart('catalog-window-switch-a', 'web_search', 'success'),
+    catalogPart('catalog-window-switch-b', 'web_search', 'running'),
     { type: 'reasoning' as const, state: 'streaming', text: 'Need another lookup.' },
 ];
 

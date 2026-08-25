@@ -234,6 +234,18 @@
     margin: 0 0 8px;
 }
 
+.markdown :global(section.footnotes) ol {
+    margin: 0;
+    padding-left: 1.25em;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--color-second);
+}
+
+.markdown :global(section.footnotes) li:not(:first-child) {
+    margin-top: 6px;
+}
+
 /* react-markdown/GFM marks the footnotes heading sr-only; keep it out of layout
    even when Tailwind has not emitted that utility for this HTML. */
 .markdown :global(.sr-only) {

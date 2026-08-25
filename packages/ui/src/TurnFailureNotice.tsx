@@ -4,7 +4,7 @@ import { XCircleIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import type { StreamFailure } from '#/lib/turnActivity.js';
+import type { StreamFailure } from '#/turnActivity.js';
 
 interface TurnFailureNoticeProps {
     failure: StreamFailure;
@@ -18,13 +18,13 @@ export const TurnFailureNotice = memo(function TurnFailureNotice({ failure }: Tu
     return (
         <div className="flex flex-col gap-1 py-2" role="alert">
             <div className="flex h-6 items-center gap-1.5">
-                <span className="relative flex size-3.5 shrink-0 items-center justify-center text-second" aria-hidden>
+                <span className="text-second relative flex size-3.5 shrink-0 items-center justify-center" aria-hidden>
                     <XCircleIcon width={16} height={16} className="absolute" />
                 </span>
-                <span className="text-xs text-second">{title}</span>
+                <span className="text-second text-xs">{title}</span>
             </div>
             {detail ? (
-                <p className="ml-[21px] whitespace-pre-wrap break-words text-xs leading-5 text-second [overflow-wrap:anywhere]">
+                <p className="text-second ml-[21px] text-xs leading-5 [overflow-wrap:anywhere] break-words whitespace-pre-wrap">
                     {detail}
                 </p>
             ) : null}

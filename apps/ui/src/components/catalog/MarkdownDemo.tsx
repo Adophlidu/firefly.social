@@ -1,20 +1,37 @@
 'use client';
 
-import { Markdown } from '@dimensiondev/ui/Markdown';
+import { Markdown, type SearchCitationSource } from '@dimensiondev/ui/Markdown';
 import { memo, useEffect, useState } from 'react';
 
 import { MARKDOWN_SAMPLES } from '#/components/catalog/markdownSamples.js';
 
+export const SEARCH_CITATION_TURNS: ReadonlyArray<readonly SearchCitationSource[]> = [
+    [
+        {
+            url: 'https://airnow.gov/aqi',
+            title: 'Air quality index',
+        },
+        {
+            url: 'https://www.epa.gov/sunsafety/uv-index-scale-0',
+            title: 'UV index scale',
+        },
+    ],
+];
+
 export const MarkdownDemo = memo(function MarkdownDemo({
     source,
     streaming = false,
+    citationTurns,
 }: {
     source: string;
     streaming?: boolean;
+    citationTurns?: ReadonlyArray<readonly SearchCitationSource[]>;
 }) {
     return (
         <div className="w-full min-w-0">
-            <Markdown streaming={streaming}>{source}</Markdown>
+            <Markdown streaming={streaming} citationTurns={citationTurns}>
+                {source}
+            </Markdown>
         </div>
     );
 });

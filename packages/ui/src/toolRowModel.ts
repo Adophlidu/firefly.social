@@ -7,7 +7,8 @@ import { summarizeToolResult, toolResultHref } from '#/toolResultSummary.js';
  * belongs to, a one-line schema-aware summary, and a one-line error.
  * The collapsed row shows the humanized tool name on the left and a live
  * detail on the right — a short phrase while the call is in flight, a
- * result sentence once it arrives, or the error message if it fails.
+ * result sentence once it arrives, or Failed / Denied plus a one-line
+ * reason if it fails.
  */
 
 export type ToolRowVariant = 'market' | 'chain' | 'trade' | 'social' | 'wallet' | 'search' | 'read' | 'others';
@@ -19,6 +20,7 @@ export type ToolRowVariant = 'market' | 'chain' | 'trade' | 'social' | 'wallet' 
 const TOOL_TITLES: Record<string, () => string> = {
     search_identity: () => t`Search Identity`,
     load_skill: () => t`Load Skill`,
+    ask_question: () => t`Ask Question`,
     etherscan_request: () => t`Etherscan Request`,
     okx_request: () => t`OKX Request`,
     bash: () => t`Bash`,
@@ -186,4 +188,13 @@ export function toolRowModel(
 /** Collapsed-row detail: result sentence once it returns, error if it failed. */
 export function toolRowDetail(model: ToolRowModel): string | null {
     return model.errorSummary ?? model.summary;
+}
+
+/**
+ * Extra collapsed-row copy after Failed / Denied. Drops the status word when
+ * that is the entire error so the row does not read "Failed · Failed".
+ */
+export function toolRowFailureReason(errorSummary: string | null, statusLabel: string): string | null {
+    if (!errorSummary || errorSummary === statusLabel) return null;
+    return errorSummary;
 }

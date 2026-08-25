@@ -16,6 +16,10 @@ interface BashToolResultProps {
     view: BashResultView;
     /** Pulse the header title while the call is still in flight. */
     running?: boolean;
+    /** Override collapse. Failed calls always start as a one-line toolbar. */
+    canCollapse?: boolean;
+    /** Failed tool rows paint the reason in the error color. */
+    reasonTone?: 'danger';
 }
 
 function isSingleLineCommand(command: string): boolean {
@@ -48,7 +52,12 @@ function renderPlainLines(text: string, keyPrefix: string, className: string): R
  * Compact terminal for a `bash` tool call. Chrome lives in ToolResultPanel;
  * this file renders the `$` command row plus stdout / stderr.
  */
-export const BashToolResult = memo(function BashToolResult({ view, running = false }: BashToolResultProps) {
+export const BashToolResult = memo(function BashToolResult({
+    view,
+    running = false,
+    canCollapse,
+    reasonTone,
+}: BashToolResultProps) {
     const failed = view.exitCode !== null && view.exitCode !== 0;
     const stderr = view.stderr.trimEnd();
     const stdout = view.stdout.trimEnd();
@@ -59,7 +68,8 @@ export const BashToolResult = memo(function BashToolResult({ view, running = fal
         <ToolResultPanel
             compact
             running={running}
-            canCollapse={isSingleLineCommand(view.command)}
+            canCollapse={canCollapse ?? isSingleLineCommand(view.command)}
+            reasonTone={reasonTone}
             icon={<CommandLineIcon width={14} height={14} aria-hidden />}
             title={view.title}
             reason={view.reason}
@@ -72,7 +82,7 @@ export const BashToolResult = memo(function BashToolResult({ view, running = fal
             }
         >
             {(wrap) => (
-                <ToolResultPanelBody wrap={wrap}>
+                <ToolResultPanelBody wrap={wrap} follow={running}>
                     <span className={css.line}>
                         <span className={css.gutter} aria-hidden>
                             $

@@ -3,27 +3,30 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
-import { memo, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { memo, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import pulseCss from '#/ToolCallCard.module.css';
 import css from '#/ToolResultPanel.module.css';
 import { ToolResultWrapModes } from '#/ToolResultWrapModes.js';
 
 const OVERFLOW_SLACK_PX = 1;
+const NEAR_BOTTOM_PX = 32;
 
 interface ToolResultPanelProps {
     icon: ReactNode;
     title: ReactNode;
     reason?: ReactNode;
-    /** One-line content starts collapsed; click the toolbar to expand. */
+    /** One-line content starts collapsed; click the toolbar to expand. Ignored while `running`. */
     canCollapse?: boolean;
-    /** Pulse the title while a call is still in flight. */
+    /** Pulse the title while a call is still in flight. Keeps the body open so new lines can append. */
     running?: boolean;
     /** Extra header chrome after the title, inside the toggle hit target (`+N/−N`). */
     trailing?: ReactNode;
     footer?: ReactNode;
     /** Tighter vertical rhythm and an 8rem body cap (bash stacks). */
     compact?: boolean;
+    /** Failed tool rows paint the reason in the error color. */
+    reasonTone?: 'danger';
     className?: string;
     children: (wrap: boolean) => ReactNode;
 }
@@ -48,7 +51,8 @@ function LeadCaret({ expanded, children }: { expanded: boolean; children: ReactN
  * bottom fade and down arrow, and a click grows it to twice the cap (or the
  * content height when shorter). Hover swaps the lead icon for a caret; the
  * whole toolbar toggles. Wrap stays in layout when collapsed so the bar
- * height does not jump.
+ * height does not jump. While `running`, collapse is disabled so the body
+ * stays visible as output appends, and the title pulses.
  */
 export const ToolResultPanel = memo(function ToolResultPanel({
     icon,
@@ -59,18 +63,20 @@ export const ToolResultPanel = memo(function ToolResultPanel({
     trailing,
     footer,
     compact = false,
+    reasonTone,
     className,
     children,
 }: ToolResultPanelProps) {
     const { t } = useLingui();
     const [wrap, setWrap] = useState(true);
     const [expanded, setExpanded] = useState(!canCollapse);
-    const showBody = !canCollapse || expanded;
+    const collapsible = canCollapse && !running;
+    const showBody = !collapsible || expanded;
 
     const titleBlock = (
         <span className={css.headerCopy}>
             <span className={css.titleLead}>
-                {canCollapse ? (
+                {collapsible ? (
                     <LeadCaret expanded={expanded}>{icon}</LeadCaret>
                 ) : (
                     <span className={css.leadIcon}>{icon}</span>
@@ -78,7 +84,11 @@ export const ToolResultPanel = memo(function ToolResultPanel({
                 <span className={css.title}>{title}</span>
             </span>
             {trailing ? <span className={css.headerTools}>{trailing}</span> : null}
-            {reason ? <span className={css.reason}>{reason}</span> : null}
+            {reason ? (
+                <span className={classNames(css.reason, reasonTone === 'danger' ? css.reasonDanger : undefined)}>
+                    {reason}
+                </span>
+            ) : null}
         </span>
     );
 
@@ -87,14 +97,14 @@ export const ToolResultPanel = memo(function ToolResultPanel({
             className={classNames(
                 css.terminal,
                 compact ? css.compact : undefined,
-                canCollapse ? css.resultCollapsible : undefined,
+                collapsible ? css.resultCollapsible : undefined,
                 showBody ? undefined : css.resultCollapsed,
                 className,
             )}
             data-state={running ? 'running' : undefined}
         >
             <div className={classNames(css.header, css.fileHeader)}>
-                {canCollapse ? (
+                {collapsible ? (
                     <button
                         type="button"
                         className={classNames(css.headerToggle, running ? pulseCss.pulse : undefined)}
@@ -119,24 +129,39 @@ export const ToolResultPanel = memo(function ToolResultPanel({
 
 export const ToolResultPanelBody = memo(function ToolResultPanelBody({
     wrap,
+    follow = false,
     children,
 }: {
     wrap: boolean;
+    /** Pin to the newest line while the tool body is still growing. */
+    follow?: boolean;
     children: ReactNode;
 }) {
     const { t } = useLingui();
     const scrollerRef = useRef<HTMLPreElement>(null);
     const expandedRef = useRef(false);
+    const pinRef = useRef(true);
     const [expanded, setExpanded] = useState(false);
     const [canExpand, setCanExpand] = useState(false);
 
     expandedRef.current = expanded;
+
+    const handleScroll = useCallback(() => {
+        const scroller = scrollerRef.current;
+        if (!scroller) return;
+        pinRef.current = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <= NEAR_BOTTOM_PX;
+    }, []);
+
+    useLayoutEffect(() => {
+        if (follow) pinRef.current = true;
+    }, [follow]);
 
     useLayoutEffect(() => {
         const scroller = scrollerRef.current;
         if (!scroller) return;
 
         const update = () => {
+            if (follow && pinRef.current) scroller.scrollTop = scroller.scrollHeight;
             if (expandedRef.current) return;
             setCanExpand(scroller.scrollHeight > scroller.clientHeight + OVERFLOW_SLACK_PX);
         };
@@ -155,7 +180,7 @@ export const ToolResultPanelBody = memo(function ToolResultPanelBody({
             observer.disconnect();
             mutations.disconnect();
         };
-    }, [children, wrap]);
+    }, [children, wrap, follow]);
 
     return (
         <div className={css.bodyFrame}>
@@ -167,6 +192,7 @@ export const ToolResultPanelBody = memo(function ToolResultPanelBody({
                     wrap ? css.diffWrap : css.diffNoWrap,
                     expanded ? css.bodyExpanded : undefined,
                 )}
+                onScroll={follow ? handleScroll : undefined}
             >
                 {children}
             </pre>

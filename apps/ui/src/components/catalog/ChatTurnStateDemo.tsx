@@ -12,6 +12,8 @@ import {
 
 const SEARCH_RUNNING = catalogPart('turn-search', 'web_search', 'running');
 const SEARCH_SETTLED = catalogPart('turn-search', 'web_search', 'success');
+const SEARCH_B_SETTLED = catalogPart('turn-search-b', 'web_search', 'success');
+const SEARCH_B_RUNNING = catalogPart('turn-search-b', 'web_search', 'running');
 const QUOTE_SETTLED = catalogPart('turn-quote', 'crypto_quotes_latest', 'success');
 
 const REASONING_LIVE: ChatMessagePart = {
@@ -44,15 +46,18 @@ const T0 = '2026-08-25T06:00:00.000Z';
 const T1 = '2026-08-25T06:00:03.200Z';
 const T2 = '2026-08-25T06:00:04.100Z';
 const T3 = '2026-08-25T06:00:08.400Z';
-const T4 = '2026-08-25T06:00:12.000Z';
+const T4 = '2026-08-25T06:00:11.200Z';
+const T5 = '2026-08-25T06:00:14.800Z';
 
 const SETTLED_EVENTS: readonly ChatStreamEvent[] = [
     { type: 'reasoning.appended', meta: { at: T0 }, data: { turnId: 'demo', stepIndex: 0 } },
     { type: 'reasoning.completed', meta: { at: T1 }, data: { turnId: 'demo', stepIndex: 0 } },
     { type: 'actions.requested', meta: { at: T2 }, data: { actions: [{ callId: 'turn-search' }] } },
     { type: 'action.result', meta: { at: T3 }, data: { result: { callId: 'turn-search' } } },
-    { type: 'actions.requested', meta: { at: T3 }, data: { actions: [{ callId: 'turn-quote' }] } },
-    { type: 'action.result', meta: { at: T4 }, data: { result: { callId: 'turn-quote' } } },
+    { type: 'actions.requested', meta: { at: T3 }, data: { actions: [{ callId: 'turn-search-b' }] } },
+    { type: 'action.result', meta: { at: T4 }, data: { result: { callId: 'turn-search-b' } } },
+    { type: 'actions.requested', meta: { at: T4 }, data: { actions: [{ callId: 'turn-quote' }] } },
+    { type: 'action.result', meta: { at: T5 }, data: { result: { callId: 'turn-quote' } } },
 ];
 
 function assistant(parts: ChatMessage['parts'], status: 'complete' | 'streaming'): ChatMessage {
@@ -93,20 +98,21 @@ const SWITCHES: readonly ChatSnapshot[] = [
         id: 'streaming-content',
         label: 'streaming · content',
         caption:
-            'Visible thinking and an in-flight tool. The dot is gone. Copy / follow-ups stay hidden. Composer is Stop.',
+            'Visible thinking and two consecutive web_search calls. Expanding that subgroup lists every call. Copy / follow-ups stay hidden. Composer is Stop.',
         status: 'streaming',
-        messages: [SNAPSHOT_USER_MESSAGE, assistant([REASONING_LIVE, SEARCH_RUNNING, REPLY_STREAMING], 'streaming')],
+        messages: [SNAPSHOT_USER_MESSAGE, assistant([REASONING_LIVE, SEARCH_SETTLED, SEARCH_B_RUNNING], 'streaming')],
     },
     {
         id: 'ready',
         label: 'ready',
-        caption: 'Turn settled. Worked fold, finished reply, actions, and follow-up chips. Composer is Send.',
+        caption:
+            'Turn settled. Worked is collapsed; the reply, actions, and follow-ups sit below it. Composer is Send.',
         status: 'ready',
         events: SETTLED_EVENTS,
         showFollowups: true,
         messages: [
             SNAPSHOT_USER_MESSAGE,
-            assistant([REASONING_DONE, SEARCH_SETTLED, QUOTE_SETTLED, REPLY_SETTLED], 'complete'),
+            assistant([REASONING_DONE, SEARCH_SETTLED, SEARCH_B_SETTLED, QUOTE_SETTLED, REPLY_SETTLED], 'complete'),
         ],
     },
     {
@@ -122,7 +128,7 @@ const SWITCHES: readonly ChatSnapshot[] = [
         id: 'interrupted',
         label: 'interrupted',
         caption:
-            'Store is idle but the last assistant row is still marked streaming. Interrupted notice; composer unlocked; actions stay hidden.',
+            'Store is idle but the last assistant row is still marked streaming. Interrupted notice; composer stays Stop until that row is released; actions stay hidden.',
         status: 'ready',
         messages: [SNAPSHOT_USER_MESSAGE, assistant([REASONING_DONE, SEARCH_RUNNING, REPLY_STREAMING], 'streaming')],
     },

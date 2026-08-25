@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { toolRowDetail, toolRowModel } from '#/toolRowModel.js';
+import { toolRowDetail, toolRowFailureReason, toolRowModel } from '#/toolRowModel.js';
 
 describe('toolRowModel', () => {
     it('uses the humanized tool name, not the variant category', () => {
@@ -93,6 +93,10 @@ describe('toolRowModel', () => {
         expect(toolRowModel('load_skill', undefined, undefined, undefined).title).toBe('Load Skill');
     });
 
+    it('uses a translated title for ask_question', () => {
+        expect(toolRowModel('ask_question', undefined, undefined, undefined).title).toBe('Ask Question');
+    });
+
     it('keeps the platform brand and translates the action', () => {
         expect(toolRowModel('farcaster_get_profile', undefined, undefined, undefined).title).toBe(
             'Farcaster Get Profile',
@@ -114,7 +118,16 @@ describe('toolRowModel', () => {
 
     it('prefers the error message over the summary', () => {
         const model = toolRowModel('web_fetch', { url: 'https://example.com' }, undefined, 'Timed out\nretry later');
+        expect(model.errorSummary).toBe('Timed out');
+        expect(model.summary).toBe('example.com');
         expect(toolRowDetail(model)).toBe('Timed out');
+    });
+
+    it('omits a failure reason that only repeats Failed or Denied', () => {
+        expect(toolRowFailureReason('Timed out', 'Failed')).toBe('Timed out');
+        expect(toolRowFailureReason('Failed', 'Failed')).toBeNull();
+        expect(toolRowFailureReason('Denied', 'Denied')).toBeNull();
+        expect(toolRowFailureReason(null, 'Failed')).toBeNull();
     });
 
     it('keeps showing a useful phrase when the return value is empty', () => {

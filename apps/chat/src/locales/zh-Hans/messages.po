@@ -859,6 +859,9 @@ msgstr "正在更新待办 {count} 次"
 msgid "Wallet"
 msgstr ""
 
+msgid "Sources"
+msgstr ""
+
 msgid "Glob"
 msgstr "Glob"
 
@@ -919,6 +922,9 @@ msgstr "确认中"
 
 msgid "Made 1 on-chain lookup"
 msgstr "已查询 1 次链上数据"
+
+msgid "Ask Question"
+msgstr ""
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"

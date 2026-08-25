@@ -5,6 +5,7 @@ import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandM
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
 import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArchiveBoxIcon,
@@ -48,7 +49,6 @@ import {
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
-import { isComposerSendBlocked } from '#/lib/turnActivity.js';
 
 const MIN_INPUT_HEIGHT_PX = 24;
 const MAX_INPUT_HEIGHT_PX = 200;

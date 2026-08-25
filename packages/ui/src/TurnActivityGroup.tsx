@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useEffect, useRef, useState } from 'react';
+import { Children, memo, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { resolveActivityRowExpanded, resolveAutoExpanded } from '#/activityRowExpanded.js';
 import css from '#/ToolCallCard.module.css';
@@ -200,8 +200,9 @@ interface TurnActivityRowProps {
     /** `etherscan_request` calls in this group; used by the chain label. */
     etherscanCount?: number;
     /**
-     * Force the nested list open. Live think auto-expands while `running` and
-     * collapses when it settles, unless the user has toggled the row.
+     * Force the nested list open. Live think and Worked auto-expand while
+     * `running` and collapse when they settle, unless the user has toggled
+     * the row.
      */
     defaultExpanded?: boolean;
     children?: ReactNode;
@@ -221,9 +222,9 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     defaultExpanded,
     children,
 }: TurnActivityRowProps) {
-    // `null` follows auto-expand (think opens while running, closes when
-    // settled). A click latches the user's choice so a later settle cannot
-    // collapse a row they re-opened, or re-open one they closed.
+    // `null` follows auto-expand (think / Worked open while running, close
+    // when settled). A click latches the user's choice so a later settle
+    // cannot collapse a row they re-opened, or re-open one they closed.
     const [userExpanded, setUserExpanded] = useState<boolean | null>(null);
     const autoExpanded = resolveAutoExpanded(defaultExpanded, kind, running);
     const expanded = resolveActivityRowExpanded(userExpanded, defaultExpanded, kind, running);
@@ -233,7 +234,7 @@ export const TurnActivityRow = memo(function TurnActivityRow({
     const frozenDurationRef = useRef(displayedDurationMs);
     if (displayedDurationMs !== undefined) frozenDurationRef.current = displayedDurationMs;
     const durationToShow = displayedDurationMs ?? frozenDurationRef.current;
-    const expandable = Boolean(children);
+    const expandable = Children.count(children) > 0;
 
     // Worked: 8px after the header and between nested items. Run: 4px after
     // the subgroup title; adjacent bash cards supply the 4px stack themselves.

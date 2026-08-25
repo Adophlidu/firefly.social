@@ -62,6 +62,10 @@ export function isOneLineWrite(scenario: ChatToolCallScenario): boolean {
     return typeof content === 'string' && !content.trimEnd().includes('\n');
 }
 
+export function isMultilineNewWrite(scenario: ChatToolCallScenario): boolean {
+    return scenario.toolName === 'write_file' && !isFileUpdate(scenario) && !isOneLineWrite(scenario);
+}
+
 const COMPLETED_TODOS = [
     { content: 'Look up ETH quote', status: 'completed' },
     { content: 'Check wallet allowance', status: 'completed' },

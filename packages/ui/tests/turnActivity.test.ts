@@ -1,4 +1,4 @@
-import { ClientError, type EveDynamicToolPart, type EveMessage } from 'eve/client';
+import type { ChatMessage, ChatToolPart } from '#/chatToolTypes.js';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -9,33 +9,30 @@ import {
     resolveStreamFailure,
     resolveThinkingActivity,
     shouldShowThinking,
-} from '#/lib/turnActivity.js';
+} from '#/turnActivity.js';
 
 function assistant(
-    parts: EveMessage['parts'],
-    status: NonNullable<EveMessage['metadata']>['status'] = 'streaming',
-): EveMessage {
+    parts: ChatMessage['parts'],
+    status: NonNullable<ChatMessage['metadata']>['status'] = 'streaming',
+): ChatMessage {
     return { id: 'a1', role: 'assistant', metadata: { status }, parts };
 }
 
-function tool(state: EveDynamicToolPart['state']): EveDynamicToolPart {
+function tool(state: ChatToolPart['state']): ChatToolPart {
     if (state === 'input-streaming') {
         return { type: 'dynamic-tool', toolCallId: 'call-1', toolName: 'web_search', state, input: undefined };
     }
     if (state === 'input-available') {
         return { type: 'dynamic-tool', toolCallId: 'call-1', toolName: 'web_search', state, input: {} };
     }
-    if (state === 'output-available') {
-        return {
-            type: 'dynamic-tool',
-            toolCallId: 'call-1',
-            toolName: 'web_search',
-            state,
-            input: {},
-            output: { ok: true },
-        };
-    }
-    throw new Error(`unused tool state ${state}`);
+    return {
+        type: 'dynamic-tool',
+        toolCallId: 'call-1',
+        toolName: 'web_search',
+        state: 'output-available',
+        input: {},
+        output: { ok: true },
+    };
 }
 
 describe('hasVisibleText', () => {
@@ -64,9 +61,8 @@ describe('shouldShowThinking', () => {
         expect(shouldShowThinking('streaming', { id: 'u1', role: 'user', parts: [] })).toBe(true);
     });
 
-    it('hides once the assistant has anything visible, including settled tools', () => {
+    it('hides while a tool is still running or reasoning / text is already on screen', () => {
         expect(shouldShowThinking('streaming', assistant([tool('input-available')]))).toBe(false);
-        expect(shouldShowThinking('streaming', assistant([tool('output-available')]))).toBe(false);
         expect(shouldShowThinking('streaming', assistant([{ type: 'text', state: 'streaming', text: 'Hello' }]))).toBe(
             false,
         );
@@ -78,8 +74,31 @@ describe('shouldShowThinking', () => {
         ).toBe(false);
     });
 
+    it('shows again after tools settle, until the next step starts', () => {
+        expect(shouldShowThinking('streaming', assistant([tool('output-available')]))).toBe(true);
+        expect(
+            shouldShowThinking(
+                'streaming',
+                assistant([tool('output-available'), { ...tool('output-available'), toolCallId: 'call-2' }]),
+            ),
+        ).toBe(true);
+        expect(
+            shouldShowThinking(
+                'streaming',
+                assistant([tool('output-available'), { type: 'reasoning', state: 'streaming', text: '' }]),
+            ),
+        ).toBe(true);
+        expect(
+            shouldShowThinking(
+                'streaming',
+                assistant([tool('output-available'), { type: 'text', state: 'done', text: 'Here is the answer.' }]),
+            ),
+        ).toBe(false);
+    });
+
     it('hides when the store is idle or in error', () => {
         expect(shouldShowThinking('ready', assistant([tool('output-available')], 'complete'))).toBe(false);
+        expect(shouldShowThinking('ready', assistant([tool('output-available')]))).toBe(false);
         expect(shouldShowThinking('error', assistant([tool('output-available')]))).toBe(false);
     });
 });
@@ -101,15 +120,17 @@ describe('resolveThinkingActivity', () => {
         ).toEqual({ kind: 'thinking' });
     });
 
-    it('hides once the assistant has visible content, including the gap after tools settle', () => {
+    it('hides once the assistant has visible content, except the gap after tools settle', () => {
         expect(resolveThinkingActivity('streaming', assistant([tool('input-available')]))).toBe(null);
-        expect(resolveThinkingActivity('streaming', assistant([tool('output-available')]))).toBe(null);
+        expect(resolveThinkingActivity('streaming', assistant([tool('output-available')]))).toEqual({
+            kind: 'thinking',
+        });
         expect(
             resolveThinkingActivity(
                 'streaming',
                 assistant([tool('output-available'), { ...tool('output-available'), toolCallId: 'call-2' }]),
             ),
-        ).toBe(null);
+        ).toEqual({ kind: 'thinking' });
         expect(
             resolveThinkingActivity('streaming', assistant([{ type: 'text', state: 'streaming', text: 'Hello' }])),
         ).toBe(null);
@@ -117,6 +138,12 @@ describe('resolveThinkingActivity', () => {
             resolveThinkingActivity(
                 'streaming',
                 assistant([{ type: 'reasoning', state: 'streaming', text: 'Considering options' }]),
+            ),
+        ).toBe(null);
+        expect(
+            resolveThinkingActivity(
+                'streaming',
+                assistant([tool('output-available'), { type: 'text', state: 'done', text: 'Here is the answer.' }]),
             ),
         ).toBe(null);
     });
@@ -167,8 +194,9 @@ describe('isComposerSendBlocked', () => {
 });
 
 describe('formatStreamErrorDetail', () => {
-    it('includes the HTTP status and body for ClientError', () => {
-        expect(formatStreamErrorDetail(new ClientError(502, 'upstream timeout'))).toBe('HTTP 502: upstream timeout');
+    it('includes the HTTP status and body when the error carries them', () => {
+        const error = Object.assign(new Error('upstream timeout'), { status: 502, body: 'upstream timeout' });
+        expect(formatStreamErrorDetail(error)).toBe('HTTP 502: upstream timeout');
     });
 
     it('keeps a named code from session.failed', () => {

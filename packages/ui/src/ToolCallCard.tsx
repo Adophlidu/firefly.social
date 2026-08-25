@@ -1,5 +1,6 @@
 'use client';
 
+import CheckIcon from '@dimensiondev/assets/check.svg';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -17,7 +18,8 @@ import { QuestionOptionList } from '#/QuestionOptionList.js';
 import { inputRequestId, isQuestionInputPart, resolveInputAnswer, resolveInputPrompt } from '#/resolveInputAnswer.js';
 import { TodoToolResult } from '#/TodoToolResult.js';
 import css from '#/ToolCallCard.module.css';
-import { toolRowDetail, toolRowModel } from '#/toolRowModel.js';
+import { ToolErrorResult } from '#/ToolErrorResult.js';
+import { toolRowDetail, toolRowFailureReason, toolRowModel } from '#/toolRowModel.js';
 import {
     describeWalletApprovalFromPart,
     type WalletRiskRequest,
@@ -104,16 +106,48 @@ function ToolRowExpandChevron({ expanded }: { expanded: boolean }) {
     );
 }
 
+/** Check inherits `currentColor` so it matches the answer text. */
+function ChosenAnswer({ answer, layout }: { answer: string; layout: 'summary' | 'choice' | 'chip' }) {
+    if (layout === 'summary') {
+        return (
+            <span className="text-third ml-1.5 flex min-w-0 items-center gap-1">
+                <CheckIcon width={12} height={12} className="shrink-0" aria-hidden />
+                <span className="min-w-0 truncate text-xs">{answer}</span>
+            </span>
+        );
+    }
+
+    if (layout === 'chip') {
+        return (
+            <span className="bg-lightBg text-main inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold">
+                <CheckIcon width={12} height={12} className="shrink-0" aria-hidden />
+                {answer}
+            </span>
+        );
+    }
+
+    return (
+        <div className="text-main flex items-center gap-2.5 px-2 py-1.5 text-sm">
+            <CheckIcon width={14} height={14} className="shrink-0" aria-hidden />
+            <span className="leading-5 whitespace-pre-wrap">{answer}</span>
+        </div>
+    );
+}
+
 /**
  * One tool-call summary row, adapted from eve's own reference chat UI
  * (deepseek-harness's packages/client/ui-tool/src/client/tool/components/ToolRow.tsx):
  * a single collapsed line — tool name, then a one-line schema-aware phrase.
  * The detail tracks live status: a short phrase while the call is in flight,
- * a result sentence once it arrives, or the error message (in the error
- * color) if it fails. `write_file` and `bash` hide this summary row once
- * their code panel is visible; `write_file` shows green `+N` / red `-N` on
- * that panel's toolbar. A running `bash` call pulses the panel title
- * instead. `todo` renders each step with a status icon and
+ * a result sentence once it arrives. Failed calls collapse to Failed plus
+ * a one-line reason (red); denied calls use Denied without the error color.
+ * Click the row to open the same result panel as success — invocation plus
+ * the full error. `bash` failures reuse the terminal and start collapsed.
+ * `write_file` and successful `bash` hide this summary row once their code
+ * panel is visible; `write_file` shows green `+N` / red `-N` on that
+ * panel's toolbar. A running `bash` or `write_file` call pulses the panel
+ * title and keeps the body open so command output / file lines can append.
+ * `todo` renders each step with a status icon and
  * strikes through finished items. A finished list (every step completed or
  * cancelled) starts collapsed; click the row to expand every item.
  * A running call pulses the whole summary row left-to-right instead of a
@@ -149,6 +183,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     const [walletExpanded, setWalletExpanded] = useState(false);
     const [questionExpanded, setQuestionExpanded] = useState(false);
     const [todosExpanded, setTodosExpanded] = useState(false);
+    const [failureExpanded, setFailureExpanded] = useState(false);
 
     const requestId = inputRequestId(part);
     const inputAnswer = resolveInputAnswer(part, requestId ? getStoredInputResponse(requestId) : undefined);
@@ -182,7 +217,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                     >
                         <span className="flex min-w-0 items-center">
                             <span className="text-second shrink-0 text-xs">{model.title}</span>
-                            <ToolRowPhrase running={false}>{inputAnswer}</ToolRowPhrase>
+                            <ChosenAnswer layout="summary" answer={inputAnswer} />
                         </span>
                         <ToolRowExpandChevron expanded={questionExpanded} />
                     </button>
@@ -191,15 +226,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                             {questionPrompt ? (
                                 <p className="text-main text-sm leading-5 whitespace-pre-wrap">{questionPrompt}</p>
                             ) : null}
-                            <div className="text-main flex items-center gap-2.5 px-2 py-1.5 text-sm">
-                                <span
-                                    className="border-main flex size-4 shrink-0 items-center justify-center rounded-full border"
-                                    aria-hidden
-                                >
-                                    <span className="bg-main size-1.5 rounded-full" />
-                                </span>
-                                <span className="leading-5 whitespace-pre-wrap">{inputAnswer}</span>
-                            </div>
+                            <ChosenAnswer layout="choice" answer={inputAnswer} />
                         </>
                     ) : null}
                 </div>
@@ -219,11 +246,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                     >
                         <span className="flex min-w-0 items-center">
                             <span className="text-second shrink-0 text-xs">{model.title}</span>
-                            {summary ? (
-                                <ToolRowPhrase running={false} danger={walletDenied}>
-                                    {summary}
-                                </ToolRowPhrase>
-                            ) : null}
+                            {summary ? <ToolRowPhrase running={false}>{summary}</ToolRowPhrase> : null}
                         </span>
                         <ToolRowExpandChevron expanded={walletExpanded} />
                     </button>
@@ -337,53 +360,51 @@ export const ToolCallCard = memo(function ToolCallCard({
                         ) : null}
                     </>
                 ) : inputAnswer && !walletApproval ? (
-                    isQuestion ? (
-                        <div className="text-main flex items-center gap-2.5 px-2 py-1.5 text-sm">
-                            <span
-                                className="border-main flex size-4 shrink-0 items-center justify-center rounded-full border"
-                                aria-hidden
-                            >
-                                <span className="bg-main size-1.5 rounded-full" />
-                            </span>
-                            <span className="leading-5 whitespace-pre-wrap">{inputAnswer}</span>
-                        </div>
-                    ) : (
-                        <span className="bg-lightBg text-main inline-block rounded-full px-4 py-1.5 text-sm font-bold">
-                            {inputAnswer}
-                        </span>
-                    )
+                    <ChosenAnswer layout={isQuestion ? 'choice' : 'chip'} answer={inputAnswer} />
                 ) : null}
             </div>
         );
     }
 
     const isRunning = part.state === 'input-streaming' || part.state === 'input-available';
-    const isError = part.state === 'output-error' || part.state === 'output-denied';
-    const errorText =
-        part.state === 'output-error'
-            ? part.errorText?.trim() || t`Failed`
-            : part.state === 'output-denied'
-              ? part.approval?.reason?.trim() || t`Denied`
-              : undefined;
+    const isFailed = part.state === 'output-error';
+    const isDenied = part.state === 'output-denied';
+    const isSettledFailure = isFailed || isDenied;
+    const errorText = isFailed
+        ? part.errorText?.trim() || undefined
+        : isDenied
+          ? part.approval?.reason?.trim() || undefined
+          : undefined;
+    const statusLabel = isFailed ? t`Failed` : isDenied ? t`Denied` : null;
     const model = toolRowModel(
         part.toolName,
         part.input,
         part.state === 'output-available' ? part.output : undefined,
         errorText,
     );
+    const failureReason = statusLabel ? toolRowFailureReason(model.errorSummary, statusLabel) : null;
+    const failurePhrase = statusLabel ? (failureReason ? `${statusLabel} · ${failureReason}` : statusLabel) : null;
 
-    const summaryText = toolRowDetail(model);
-    const summaryHref = !isRunning && !isError && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
+    const summaryText = failurePhrase ?? toolRowDetail(model);
+    const summaryHref =
+        !isRunning && !isSettledFailure && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
     const bashView =
         !summaryOnly && part.toolName === 'bash'
-            ? parseBashResult(part.input, part.state === 'output-available' ? part.output : undefined)
+            ? parseBashResult(
+                  part.input,
+                  part.state === 'output-available' || isRunning
+                      ? part.output
+                      : isSettledFailure
+                        ? { stderr: errorText ?? statusLabel ?? '', exitCode: 1 }
+                        : undefined,
+              )
             : null;
     const todoItems =
         !summaryOnly && part.toolName === 'todo'
             ? parseTodoResult(part.input, part.state === 'output-available' ? part.output : undefined)
             : null;
     const fileView =
-        !summaryOnly && part.toolName === 'write_file'
+        !summaryOnly && part.toolName === 'write_file' && !isSettledFailure
             ? parseFileWrite(
                   part.input,
                   part.state === 'output-available' ? part.output : undefined,
@@ -396,12 +417,14 @@ export const ToolCallCard = memo(function ToolCallCard({
             : null;
 
     const todosFinished = todoItems !== null && areTodosFinished(todoItems);
-    const showTodoList = todoItems !== null && (!todosFinished || todosExpanded);
+    const inspectFailure = !summaryOnly && isSettledFailure && bashView === null;
+    const showTodoList = !inspectFailure && todoItems !== null && (!todosFinished || todosExpanded);
+    const failureDetail = errorText ?? statusLabel ?? '';
     const summaryInner = (
         <span className={classNames('flex max-w-full min-w-0 items-center', isRunning ? css.pulse : undefined)}>
             <span className="text-second shrink-0 text-xs">{model.title}</span>
             {summaryText ? (
-                <ToolRowPhrase running={isRunning} href={summaryHref} danger={isError}>
+                <ToolRowPhrase running={isRunning} href={summaryHref} danger={isFailed}>
                     {summaryText}
                 </ToolRowPhrase>
             ) : null}
@@ -409,7 +432,8 @@ export const ToolCallCard = memo(function ToolCallCard({
         </span>
     );
 
-    const hideSummaryRow = !isError && (bashView !== null || fileView !== null);
+    const hideSummaryRow = bashView !== null || (!isSettledFailure && fileView !== null);
+    const expandSummary = todosFinished || inspectFailure;
 
     return (
         <div
@@ -419,16 +443,20 @@ export const ToolCallCard = memo(function ToolCallCard({
             {hideSummaryRow ? null : (
                 <div className="flex h-6 w-full items-center gap-2">
                     <div className="flex h-6 min-w-0 flex-1 items-center">
-                        {todosFinished ? (
+                        {expandSummary ? (
                             <button
                                 type="button"
                                 className="group flex h-6 w-full min-w-0 items-center text-left"
-                                aria-expanded={todosExpanded}
+                                aria-expanded={inspectFailure ? failureExpanded : todosExpanded}
                                 data-expand-toggle=""
-                                onClick={() => setTodosExpanded((current) => !current)}
+                                onClick={() =>
+                                    inspectFailure
+                                        ? setFailureExpanded((current) => !current)
+                                        : setTodosExpanded((current) => !current)
+                                }
                             >
                                 {summaryInner}
-                                <ToolRowExpandChevron expanded={todosExpanded} />
+                                <ToolRowExpandChevron expanded={inspectFailure ? failureExpanded : todosExpanded} />
                             </button>
                         ) : (
                             summaryInner
@@ -438,9 +466,24 @@ export const ToolCallCard = memo(function ToolCallCard({
                 </div>
             )}
 
-            {bashView ? <BashToolResult view={bashView} running={isRunning} /> : null}
-            {fileView ? <CodeToolResult view={fileView} stat={fileDiff} /> : null}
+            {bashView ? (
+                <BashToolResult
+                    view={isSettledFailure && failurePhrase ? { ...bashView, reason: failurePhrase } : bashView}
+                    running={isRunning}
+                    canCollapse={isSettledFailure ? true : undefined}
+                    reasonTone={isFailed ? 'danger' : undefined}
+                />
+            ) : null}
+            {fileView ? <CodeToolResult view={fileView} stat={fileDiff ?? undefined} running={isRunning} /> : null}
             {showTodoList && todoItems ? <TodoToolResult items={todoItems} /> : null}
+            {inspectFailure && failureExpanded && failureDetail ? (
+                <ToolErrorResult
+                    title={model.title}
+                    invocation={model.summary}
+                    detail={failureDetail}
+                    denied={isDenied}
+                />
+            ) : null}
         </div>
     );
 });

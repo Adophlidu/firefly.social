@@ -326,7 +326,7 @@ export function createChatToolCallDeck(): ChatToolCallScenario[] {
             durationMs: FETCH_TIMEOUT,
             outcome: 'error',
             input: { url: 'https://example.com' },
-            errorText: 'Timed out',
+            errorText: 'Timed out\nThe origin did not respond within 30s.',
         },
         {
             toolName: 'image_context',

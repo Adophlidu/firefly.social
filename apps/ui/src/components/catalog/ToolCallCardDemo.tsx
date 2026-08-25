@@ -10,6 +10,7 @@ import {
     isFileUpdate,
     isGitStatusBash,
     isLsMissingBash,
+    isMultilineNewWrite,
     isOneLineWrite,
     isPnpmTestBash,
 } from '#/components/catalog/chatCatalogFixtures.js';
@@ -64,11 +65,63 @@ export const ToolCallCardErrorDemo = memo(function ToolCallCardErrorDemo() {
     );
 });
 
+export const ToolCallCardDeniedDemo = memo(function ToolCallCardDeniedDemo() {
+    const part = catalogPart('catalog-search-denied', 'web_search', 'success');
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={{
+                    ...part,
+                    state: 'output-denied',
+                    output: undefined,
+                    approval: { id: 'req-search', reason: 'Denied' },
+                }}
+                interactive={false}
+                isStreaming={false}
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
+export const ToolCallCardBashErrorDemo = memo(function ToolCallCardBashErrorDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={{
+                    type: 'dynamic-tool',
+                    toolCallId: 'catalog-bash-error',
+                    toolName: 'bash',
+                    state: 'output-error',
+                    input: { command: 'curl -f https://example.invalid' },
+                    errorText: 'curl: (6) Could not resolve host: example.invalid',
+                }}
+                interactive={false}
+                isStreaming={false}
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
 export const ToolCallCardBashRunningDemo = memo(function ToolCallCardBashRunningDemo() {
     return (
         <CardFrame>
             <ToolCallCard
                 part={catalogPart('catalog-bash-running', 'bash', 'running', { match: isGitStatusBash })}
+                interactive
+                isStreaming
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
+export const ToolCallCardFileRunningDemo = memo(function ToolCallCardFileRunningDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={catalogPart('catalog-write-running', 'write_file', 'running', { match: isMultilineNewWrite })}
                 interactive
                 isStreaming
                 onRespond={noopRespond}

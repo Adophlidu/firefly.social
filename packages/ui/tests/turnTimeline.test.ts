@@ -779,15 +779,57 @@ describe('buildTurnTimeline', () => {
         expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'think', running: true } });
     });
 
-    it('includes empty streaming reasoning as a think row', () => {
+    it('settles leftover streaming reasoning once the turn completes', () => {
+        const nodes = buildTurnTimeline(
+            assistant(
+                [
+                    tool('grep', 'output-available', { toolCallId: 'g1' }),
+                    { type: 'reasoning', state: 'streaming', text: 'Need a write next.' },
+                ],
+                'complete',
+            ),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['worked']);
+        if (nodes[0]?.type !== 'worked') return;
+        expect(nodes[0].running).toBe(false);
+        expect(describeWorked(nodes[0])).toEqual([
+            { type: 'part', toolName: 'grep' },
+            { type: 'group', kind: 'think', count: 1 },
+        ]);
+        const think = nodes[0].items[1];
+        expect(think).toMatchObject({ type: 'group', group: { kind: 'think', running: false } });
+    });
+
+    it('skips empty streaming reasoning so the wait is not a timeline row', () => {
         const nodes = buildTurnTimeline(
             assistant([
                 tool('grep', 'output-available', { toolCallId: 'g1' }),
                 { type: 'reasoning', state: 'streaming', text: '' },
             ]),
         );
-        expect(nodes.map((node) => node.type)).toEqual(['standalone', 'group']);
-        expect(nodes[1]).toMatchObject({ type: 'group', group: { kind: 'think', running: true } });
+        expect(nodes.map((node) => node.type)).toEqual(['standalone']);
+    });
+
+    it('does not append a Think row after settled tools while the next step has not started', () => {
+        const nodes = buildTurnTimeline(assistant([tool('grep', 'output-available', { toolCallId: 'g1' })]));
+        expect(nodes.map((node) => node.type)).toEqual(['standalone']);
+    });
+
+    it('does not append a Think row once a finished reply follows the last tool', () => {
+        const nodes = buildTurnTimeline(
+            assistant([
+                tool('grep', 'output-available', { toolCallId: 'g1' }),
+                { type: 'text', state: 'done', text: 'Here is the answer.' },
+            ]),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['standalone', 'standalone']);
+    });
+
+    it('does not append a Think row after a completed turn', () => {
+        const nodes = buildTurnTimeline(
+            assistant([tool('grep', 'output-available', { toolCallId: 'g1' })], 'complete'),
+        );
+        expect(nodes.map((node) => node.type)).toEqual(['standalone']);
     });
 
     it('keeps a settled same-kind run as a group until the turn completes', () => {
@@ -797,7 +839,7 @@ describe('buildTurnTimeline', () => {
                 tool('read_file', 'output-available', { toolCallId: 'r1', input: { path: 'a.ts' } }),
             ]),
         );
-        expect(nodes).toHaveLength(1);
+        expect(nodes.map((node) => node.type)).toEqual(['group']);
         expect(nodes[0]).toMatchObject({ type: 'group', group: { kind: 'explore', count: 2 } });
         if (nodes[0]?.type !== 'group') return;
         expect(isToolSubgroup(nodes[0].group)).toBe(false);

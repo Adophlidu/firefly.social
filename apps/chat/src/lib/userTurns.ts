@@ -1,4 +1,7 @@
+import { getMessageText, userMessageElementId } from '@dimensiondev/ui/UserMessage';
 import type { EveMessage } from 'eve/client';
+
+export { getMessageText, userMessageElementId };
 
 /** Jump nav needs several questions — a handful of short turns can still fit on one screen. */
 export const MIN_USER_TURNS_FOR_QUICK_NAV = 5;
@@ -27,17 +30,6 @@ export function shouldShowQuickNav(userTurnCount: number, contentHeight: number,
 export interface UserTurn {
     id: string;
     text: string;
-}
-
-export function getMessageText(message: EveMessage): string {
-    return message.parts
-        .filter((part) => part.type === 'text')
-        .map((part) => part.text)
-        .join('\n');
-}
-
-export function userMessageElementId(messageId: string): string {
-    return `user-message-${messageId}`;
 }
 
 export function getUserTurns(messages: readonly EveMessage[]): UserTurn[] {

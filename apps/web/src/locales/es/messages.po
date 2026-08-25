@@ -993,6 +993,9 @@ msgid_plural "# unread messages"
 msgstr[0] "# mensaje sin leer"
 msgstr[1] "# mensajes sin leer"
 
+msgid "The connection closed before the agent finished."
+msgstr ""
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -3138,6 +3141,9 @@ msgstr "Unirse ahora"
 msgid "Share From"
 msgstr "Compartir Desde"
 
+msgid "Reload"
+msgstr ""
+
 msgid "Try another name or start a new conversation."
 msgstr "Prueba con otro nombre o inicia una nueva conversación."
 
@@ -4162,6 +4168,9 @@ msgstr "Contrato proxy"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "Lo sentimos, esta cartera ya está vinculada a otra cuenta de Firefly. Por favor, prueba con otra."
+
+msgid "The reply was interrupted."
+msgstr ""
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "Este contrato de token es de código abierto. Puede consultar el código del contrato para más detalles. Los contratos de tokens sin código fuente probablemente tengan funciones maliciosas para defraudar a sus usuarios de sus activos."
@@ -5350,6 +5359,9 @@ msgstr "Vendido"
 msgid "Wallet"
 msgstr "Billetera"
 
+msgid "Sources"
+msgstr ""
+
 msgid "Failed to read avatar file, please try again."
 msgstr "No se pudo leer el archivo del avatar. Vuelva a intentarlo."
 
@@ -5917,6 +5929,9 @@ msgstr "{remainTryTimes} intentos de contraseña incorrectos más eliminarán to
 
 msgid "Predictions"
 msgstr "Predicciones"
+
+msgid "Ask Question"
+msgstr ""
 
 msgid "About"
 msgstr "Acerca de"

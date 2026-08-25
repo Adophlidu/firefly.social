@@ -45,7 +45,7 @@ export const MarkdownLink = memo(function MarkdownLink({
     const anchor = (
         <a
             {...props}
-            className={classNames(preview?.chip ? css.chip : css.link, className)}
+            className={classNames(preview?.cite ? css.cite : preview?.chip ? css.chip : css.link, className)}
             href={href}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             {...(preview?.chip ? { 'aria-label': `${preview.previewTitle} (${preview.previewHost})` } : {})}

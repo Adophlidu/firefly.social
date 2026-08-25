@@ -869,6 +869,9 @@ msgstr "Updating todos {count} times"
 msgid "Wallet"
 msgstr "Wallet"
 
+msgid "Sources"
+msgstr "Sources"
+
 msgid "Glob"
 msgstr "Glob"
 
@@ -929,6 +932,9 @@ msgstr "Pending"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"
+
+msgid "Ask Question"
+msgstr "Ask Question"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"

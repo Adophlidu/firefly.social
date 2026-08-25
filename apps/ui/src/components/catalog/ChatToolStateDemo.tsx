@@ -74,17 +74,21 @@ const SWITCHES: readonly ChatSnapshot[] = [
     {
         id: 'output-error',
         label: 'output-error',
-        caption: 'Failed in red: tool name plus Failed / errorText.',
+        caption:
+            'Failed in red: tool name plus Failed · short reason. Click the row to inspect the call and full error.',
         status: 'ready',
         messages: [
             SNAPSHOT_USER_MESSAGE,
-            assistant(searchCall('output-error', { errorText: 'Timed out' }), 'complete'),
+            assistant(
+                searchCall('output-error', { errorText: 'Timed out\nThe origin did not respond within 30s.' }),
+                'complete',
+            ),
         ],
     },
     {
         id: 'output-denied',
         label: 'output-denied',
-        caption: 'Approval was refused. The row reads Denied.',
+        caption: 'Approval was refused. The row reads Denied, not in the error color. Click to inspect.',
         status: 'ready',
         messages: [
             SNAPSHOT_USER_MESSAGE,

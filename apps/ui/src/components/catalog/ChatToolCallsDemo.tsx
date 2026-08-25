@@ -3,13 +3,12 @@
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent, ChatToolPart } from '@dimensiondev/ui/chatToolTypes';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
-import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 import { toolRowModel } from '@dimensiondev/ui/toolRowModel';
 import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 import {
     type ActivityGroup,
     buildTurnTimeline,
-    featuredToolPart,
+    classifyToolActivity,
     isToolSubgroup,
     type TimelineNode,
     type WorkedItem,
@@ -48,13 +47,29 @@ const MAX_CONCURRENT = 2;
 const MAX_CALLS = 20;
 const START_GAP_MS: readonly [number, number] = [700, 1600];
 const NEAR_BOTTOM_PX = 48;
+const REPEAT_SAME_TOOL_CHANCE = 0.45;
 const CONFIRM_SCENARIOS = createConfirmChatToolCallDeck();
 
 function nextId(): string {
     return `tool-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function takeNextScenario(deck: ChatToolCallScenario[]): ChatToolCallScenario {
+function canRepeatForSubgroup(toolName: string): boolean {
+    const kind = classifyToolActivity(toolName);
+    return kind !== 'edit' && kind !== 'run' && kind !== 'todo';
+}
+
+function takeNextScenario(deck: ChatToolCallScenario[], lastToolName: string | null): ChatToolCallScenario {
+    if (lastToolName && canRepeatForSubgroup(lastToolName) && Math.random() < REPEAT_SAME_TOOL_CHANCE) {
+        const fromDeck = deck.filter((scenario) => scenario.toolName === lastToolName);
+        const pool =
+            fromDeck.length > 0
+                ? fromDeck
+                : createAutoChatToolCallDeck().filter((scenario) => scenario.toolName === lastToolName);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick) return pick;
+    }
+
     const next = deck.shift();
     if (next) return next;
     deck.push(...shuffleDeck(createAutoChatToolCallDeck()));
@@ -181,20 +196,10 @@ const DemoTimeline = memo(function DemoTimeline({
         group.parts.map(({ part }) => renderTool(part, { showPreviewButton: false }));
 
     const renderGrouped = (group: ActivityGroup, key: string, defaultExpanded?: boolean) => {
-        const featured = isToolSubgroup(group) ? featuredToolPart(group.parts) : undefined;
+        const liveSubgroup = isToolSubgroup(group) && group.running;
         return (
-            <TurnActivityGroupRow key={key} group={group} defaultExpanded={featured ? true : defaultExpanded}>
-                {featured?.part.type === 'dynamic-tool' ? (
-                    <ToolFeedbackWindow
-                        part={featured.part}
-                        interactive={interactive}
-                        isStreaming={isStreaming}
-                        previousFileContent={previousFileFor(featured.part, calls)}
-                        onRespond={onRespond}
-                    />
-                ) : (
-                    renderGroupParts(group)
-                )}
+            <TurnActivityGroupRow key={key} group={group} defaultExpanded={liveSubgroup ? true : defaultExpanded}>
+                {renderGroupParts(group)}
             </TurnActivityGroupRow>
         );
     };
@@ -251,7 +256,7 @@ const DemoTimeline = memo(function DemoTimeline({
  * Catalog driver for the live @dimensiondev/ui tool-call components that
  * apps/chat AssistantMessage also renders. The scheduler only builds an
  * Eve-shaped parts stream; grouping, cards, and HITL chrome come from
- * buildTurnTimeline / ToolCallCard / ToolFeedbackWindow / TurnActivityRow.
+ * buildTurnTimeline / ToolCallCard / TurnActivityRow.
  */
 export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const [calls, setCalls] = useState<DemoCall[]>([]);
@@ -345,7 +350,10 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                 next.length < MAX_CALLS &&
                 now >= nextStartAtRef.current;
             if (canStart) {
-                next = [...next, startCall(takeNextScenario(deckRef.current), now)];
+                next = [
+                    ...next,
+                    startCall(takeNextScenario(deckRef.current, next.at(-1)?.scenario.toolName ?? null), now),
+                ];
                 nextStartAtRef.current = now + pickDuration(START_GAP_MS);
             }
             if (next.length >= MAX_CALLS && addingRef.current) {
@@ -381,20 +389,6 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const message = useMemo(() => callsToMessage(calls, turnComplete, summary), [calls, turnComplete, summary]);
     const events = useMemo(() => callsToEvents(calls), [calls]);
     const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
-    const windowActive = useMemo(() => {
-        for (const node of timeline) {
-            if (node.type === 'group' && isToolSubgroup(node.group)) return true;
-            if (
-                node.type === 'worked' &&
-                node.items.some((item) => item.type === 'group' && isToolSubgroup(item.group))
-            ) {
-                return true;
-            }
-        }
-
-        return false;
-    }, [timeline]);
-
     const onlyWorked = timeline.length > 0 && timeline.every((node) => node.type === 'worked');
     const canPauseOrResume = phase === 'adding' || phase === 'paused';
     const canAbort = phase !== 'worked' && runningCount > 0;
@@ -405,13 +399,11 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
     const statusLabel =
         phase === 'worked' || onlyWorked
             ? 'Worked'
-            : windowActive
-              ? 'Tool window'
-              : phase === 'adding'
-                ? 'Adding tools'
-                : phase === 'paused'
-                  ? 'Paused'
-                  : 'Completing';
+            : phase === 'adding'
+              ? 'Adding tools'
+              : phase === 'paused'
+                ? 'Paused'
+                : 'Completing';
 
     return (
         <div className="flex w-full flex-col gap-3">
@@ -506,13 +498,13 @@ export const ChatToolCallsDemo = memo(function ChatToolCallsDemo() {
                 )}
             </div>
             <p className="text-xs text-third">
-                Renders the same ToolCallCard, ToolFeedbackWindow, and TurnActivityRow that /chat uses, driven by
+                Renders the same ToolCallCard and TurnActivityRow that /chat uses, driven by
                 {` ${CHAT_TOOL_CALL_FIXTURE_COUNT} `}
                 Eve-shaped fixtures. Auto-play never inserts a confirmation card — pick Sign / Ask above when you want
                 one. It stops at {MAX_CALLS} calls, then completes the turn. Grouping comes from buildTurnTimeline: two
-                or more consecutive calls of the same tool become a subgroup and use the Tool window. Worked wraps a
-                closed mixed run — a pending approval or question splits two runs; Complete waits for in-flight rows,
-                then starts a summary (the same close as the agent beginning non-tool content). Pause only stops
+                or more consecutive calls of the same tool become a subgroup; expanding it lists every call. Worked
+                wraps a closed mixed run — a pending approval or question splits two runs; Complete waits for in-flight
+                rows, then starts a summary (the same close as the agent beginning non-tool content). Pause only stops
                 scheduling. Abort fails in-flight rows; Clear drops every part.
             </p>
         </div>

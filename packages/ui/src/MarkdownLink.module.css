@@ -29,6 +29,38 @@
     box-shadow: 0 0 0 2px rgb(var(--color-link));
 }
 
+.cite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.12em 0 0.18em;
+    padding: 0 0.28em;
+    border: none;
+    border-radius: 4px;
+    background: var(--color-light-bg);
+    color: var(--color-second);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: super;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cite:hover,
+.cite:focus {
+    outline: none;
+    text-decoration: none;
+    background: rgb(var(--color-main) / 0.12);
+    color: rgb(var(--color-main));
+}
+
+.cite:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-link));
+}
+
 .link {
     color: rgb(var(--color-link));
     text-decoration: none;

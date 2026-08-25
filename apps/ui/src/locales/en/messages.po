@@ -130,6 +130,9 @@ msgstr "Get Post"
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Only approved followers can see these posts.<0/>To request access, click Follow."
 
+msgid "The connection closed before the agent finished."
+msgstr "The connection closed before the agent finished."
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -436,6 +439,9 @@ msgstr "High effort"
 msgid "Added"
 msgstr "Added"
 
+msgid "Reload"
+msgstr "Reload"
+
 msgid "Output truncated"
 msgstr "Output truncated"
 
@@ -516,6 +522,9 @@ msgstr "Nonce"
 msgid "Write File"
 msgstr "Write File"
 
+msgid "Something went wrong."
+msgstr "Something went wrong."
+
 msgid "Get Followers"
 msgstr "Get Followers"
 
@@ -584,6 +593,9 @@ msgstr "Exploring {count} sources"
 
 msgid "Follow"
 msgstr "Follow"
+
+msgid "The reply was interrupted."
+msgstr "The reply was interrupted."
 
 msgid "Opening 1 site preview"
 msgstr "Opening 1 site preview"
@@ -731,6 +743,9 @@ msgstr "Updating todos {count} times"
 msgid "Wallet"
 msgstr "Wallet"
 
+msgid "Sources"
+msgstr "Sources"
+
 msgid "Glob"
 msgstr "Glob"
 
@@ -782,6 +797,9 @@ msgstr "Pending"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Made 1 on-chain lookup"
+
+msgid "Ask Question"
+msgstr "Ask Question"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -842,6 +860,9 @@ msgstr "Clear"
 
 msgid "Running command"
 msgstr "Running command"
+
+msgid "Continue"
+msgstr "Continue"
 
 msgid "Chain"
 msgstr "Chain"
@@ -920,6 +941,9 @@ msgstr "Running {count} commands"
 
 msgid "Donated {formattedAmount} {symbol} to DeFiUnited"
 msgstr "Donated {formattedAmount} {symbol} to DeFiUnited"
+
+msgid "Share"
+msgstr "Share"
 
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Made {etherscanCount} Etherscan requests"

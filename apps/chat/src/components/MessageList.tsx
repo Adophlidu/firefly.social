@@ -4,6 +4,9 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
+import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '@dimensiondev/ui/turnActivity';
+import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
+import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
@@ -21,9 +24,6 @@ import {
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
 import { MessageQuickNav } from '#/components/MessageQuickNav.js';
-import { TurnFailureNotice } from '#/components/TurnFailureNotice.js';
-import { UserMessage } from '#/components/UserMessage.js';
-import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '#/lib/turnActivity.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,

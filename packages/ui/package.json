@@ -27,6 +27,10 @@
             "types": "./src/chatToolTypes.ts",
             "import": "./src/chatToolTypes.ts"
         },
+        "./turnActivity": {
+            "types": "./src/turnActivity.ts",
+            "import": "./src/turnActivity.ts"
+        },
         "./turnTimeline": {
             "types": "./src/turnTimeline.ts",
             "import": "./src/turnTimeline.ts"
@@ -54,6 +58,10 @@
         "./markdownLinkView": {
             "types": "./src/markdownLinkView.ts",
             "import": "./src/markdownLinkView.ts"
+        },
+        "./searchCitations": {
+            "types": "./src/searchCitations.ts",
+            "import": "./src/searchCitations.ts"
         }
     },
     "files": [

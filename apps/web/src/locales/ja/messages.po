@@ -986,6 +986,9 @@ msgid "# unread message"
 msgid_plural "# unread messages"
 msgstr[0] "# 通の未読メッセージ"
 
+msgid "The connection closed before the agent finished."
+msgstr ""
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -3119,6 +3122,9 @@ msgstr "今すぐ参加"
 msgid "Share From"
 msgstr "共有元"
 
+msgid "Reload"
+msgstr ""
+
 msgid "Try another name or start a new conversation."
 msgstr "別の名前を試すか、新しい会話を開始してください。"
 
@@ -4134,6 +4140,9 @@ msgstr "プロキシコントラクト"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "申し訳ありません。このウォレットは既に別の Firefly アカウントにリンクされています。別のウォレットをお試しください。"
+
+msgid "The reply was interrupted."
+msgstr ""
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "このトークンコントラクトはオープンソースです。詳細はコントラクトコードを確認してください。ソース不明のトークンコントラクトには、ユーザーの資産を詐取する悪意のある機能がある可能性があります。"
@@ -5315,6 +5324,9 @@ msgstr "売却済み"
 msgid "Wallet"
 msgstr "ウォレット"
 
+msgid "Sources"
+msgstr ""
+
 msgid "Failed to read avatar file, please try again."
 msgstr "アバターファイルの読み込みに失敗しました。もう一度お試しください。"
 
@@ -5880,6 +5892,9 @@ msgstr "あと {remainTryTimes} 回パスワードを間違えると、暗号化
 
 msgid "Predictions"
 msgstr "予測"
+
+msgid "Ask Question"
+msgstr ""
 
 msgid "About"
 msgstr "について"

@@ -144,10 +144,7 @@ export function classifyActivity(part: ChatMessagePart): ActivityKind | 'standal
     if (part.type === 'step-start') return null;
     if (part.type === 'text') return hasVisibleText(part.text) ? 'standalone' : null;
     if (part.type === 'authorization') return 'standalone';
-    if (part.type === 'reasoning') {
-        if (part.state === 'streaming' || hasVisibleText(part.text)) return 'think';
-        return null;
-    }
+    if (part.type === 'reasoning') return hasVisibleText(part.text) ? 'think' : null;
     if (part.type !== 'dynamic-tool') return null;
     if (isInteractiveTool(part)) return 'standalone';
     return classifyToolActivity(part.toolName);
@@ -178,16 +175,17 @@ export function buildTurnTimeline(
     let buffer: TimelinePart[] = [];
     let bufferKind: ActivityKind | null = null;
 
+    const turnSettled = isTurnSettled(message);
     const flushGroups = (wrap: boolean) => {
         if (bufferKind && buffer.length > 0) {
-            groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId));
+            groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId, turnSettled));
             buffer = [];
             bufferKind = null;
         }
         if (groups.length === 0) return;
         const closed = wrap && groups.every((group) => group.settled);
         if (closed && shouldWrapAsWorked(groups)) {
-            nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId));
+            nodes.push(toWorkedNode(groups.slice(), times, nowMs, turnId, turnSettled));
         } else {
             for (const group of groups) nodes.push(...toGroupOrParts(group));
         }
@@ -203,14 +201,14 @@ export function buildTurnTimeline(
             continue;
         }
         if (bufferKind && classified !== bufferKind) {
-            groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId));
+            groups.push(toActivityGroup(bufferKind, buffer, times, nowMs, turnId, turnSettled));
             buffer = [];
         }
         bufferKind = classified;
         buffer.push({ index, part });
     }
 
-    flushGroups(isTurnSettled(message));
+    flushGroups(turnSettled);
     return nodes;
 }
 
@@ -218,7 +216,7 @@ export function buildTurnTimeline(
  * An activity run closes when HITL splits the stream, the turn is done, or
  * the agent starts non-tool content (the summary reply, or an authorization
  * card). Closed mixed runs wrap as Worked; a same-tool cluster of two or
- * more calls is a subgroup and is presented with the Tool window.
+ * more calls is a subgroup; expanding it lists every call.
  */
 function closesActivityRun(part: ChatMessagePart): boolean {
     if (part.type === 'text') return hasVisibleText(part.text);
@@ -300,8 +298,9 @@ export function isSingleToolGroup(group: ActivityGroup): boolean {
 
 /**
  * A subgroup is two or more consecutive calls of the same tool, nested under
- * Worked or as a top-level kind group. File writes, bash, think, and todo
- * never use the Tool window — they already have their own cards.
+ * Worked or as a top-level kind group. Expanding it lists every call. File
+ * writes, bash, think, and todo never nest this way — they already have
+ * their own cards.
  */
 export function isToolSubgroup(group: ActivityGroup): boolean {
     if (group.kind === 'think' || group.kind === 'todo' || shouldUnwrapKind(group.kind)) return false;
@@ -473,8 +472,9 @@ function toActivityGroup(
     times: ActivityTimes,
     nowMs: number | undefined,
     turnId: string | undefined,
+    turnSettled: boolean,
 ): ActivityGroup {
-    const running = parts.some(({ part }) => isPartRunning(part));
+    const running = !turnSettled && parts.some(({ part }) => isPartRunning(part));
     const { startMs, durationMs } = groupSpan(parts, turnId, times, running, nowMs);
     const fileCount = uniqueFileCount(parts);
     return {
@@ -495,6 +495,7 @@ function toWorkedNode(
     times: ActivityTimes,
     nowMs: number | undefined,
     turnId: string | undefined,
+    turnSettled: boolean,
 ): Extract<TimelineNode, { type: 'worked' }> {
     const running = groups.some((group) => group.running);
     let startMs: number | undefined;
@@ -512,7 +513,7 @@ function toWorkedNode(
     const durationMs = startMs !== undefined && endMs !== undefined ? Math.max(0, endMs - startMs) : undefined;
     return {
         type: 'worked',
-        items: flattenWorkedItems(groups, times, nowMs, turnId),
+        items: flattenWorkedItems(groups, times, nowMs, turnId, turnSettled),
         running,
         durationMs,
         startMs,
@@ -521,8 +522,8 @@ function toWorkedNode(
 
 /**
  * Under Worked, a subgroup is only worth the extra nest when it merges two
- * or more consecutive calls of the same tool — that subgroup is presented
- * with the Tool window. A single tool row already has its own label, so
+ * or more consecutive calls of the same tool. Expanding that subgroup lists
+ * every call. A single tool row already has its own label, so
  * wrapping it as Explore / … just adds a useless layer. File writes and
  * bash never nest — each call already has a card.
  */
@@ -531,6 +532,7 @@ function flattenWorkedItems(
     times: ActivityTimes,
     nowMs: number | undefined,
     turnId: string | undefined,
+    turnSettled: boolean,
 ): WorkedItem[] {
     const items: WorkedItem[] = [];
     for (const group of groups) {
@@ -552,7 +554,10 @@ function flattenWorkedItems(
                 const only = run[0]!;
                 items.push({ type: 'part', index: only.index, part: only.part });
             } else {
-                items.push({ type: 'group', group: toActivityGroup(group.kind, run, times, nowMs, turnId) });
+                items.push({
+                    type: 'group',
+                    group: toActivityGroup(group.kind, run, times, nowMs, turnId, turnSettled),
+                });
             }
             run = [];
             runToolName = null;

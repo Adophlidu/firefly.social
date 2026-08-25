@@ -19,8 +19,10 @@ function noopRespond() {
 }
 
 const SEARCH = catalogPart('catalog-group-search', 'web_search', 'success');
+const SEARCH_B = catalogPart('catalog-group-search-b', 'web_search', 'success');
 const QUOTE = catalogPart('catalog-group-quote', 'crypto_quotes_latest', 'success');
 const SEARCH_RUNNING = catalogPart('catalog-group-search-running', 'web_search', 'running');
+const SEARCH_B_RUNNING = catalogPart('catalog-group-search-b-running', 'web_search', 'running');
 const QUOTE_RUNNING = catalogPart('catalog-group-quote-running', 'crypto_quotes_latest', 'running');
 const FILE = catalogPart('catalog-group-write', 'write_file', 'success', { match: isFileUpdate });
 const BASH = catalogPart('catalog-group-bash', 'bash', 'success', { match: isGitStatusBash });
@@ -28,6 +30,24 @@ const BASH_TEST = catalogPart('catalog-group-bash-test', 'bash', 'success', { ma
 const TODO = catalogPart('catalog-group-todo', 'todo', 'success');
 const TODO_COMPLETE = catalogCompletedTodoPart('catalog-group-todo-complete');
 const FILE_PREVIOUS = catalogScenario('write_file', isFileUpdate).previousFileContent;
+
+function subgroupCards(group: ActivityGroup, streaming: boolean) {
+    return (
+        <TurnActivityGroupRow group={group} defaultExpanded>
+            {group.parts.map(({ part }) =>
+                part.type === 'dynamic-tool' ? (
+                    <ToolCallCard
+                        key={part.toolCallId}
+                        part={part}
+                        interactive={streaming}
+                        isStreaming={streaming}
+                        onRespond={noopRespond}
+                    />
+                ) : null,
+            )}
+        </TurnActivityGroupRow>
+    );
+}
 
 const EXPLORE_SETTLED: ActivityGroup = {
     kind: 'explore',
@@ -57,6 +77,32 @@ const EXPLORE_RUNNING: ActivityGroup = {
     startMs: undefined,
 };
 
+const SUBGROUP_SETTLED: ActivityGroup = {
+    kind: 'explore',
+    parts: [
+        { index: 0, part: SEARCH },
+        { index: 1, part: SEARCH_B },
+    ],
+    running: false,
+    settled: true,
+    count: 2,
+    fileCount: 0,
+    thinkEffort: null,
+    durationMs: 8_400,
+    startMs: undefined,
+};
+
+const SUBGROUP_RUNNING: ActivityGroup = {
+    ...SUBGROUP_SETTLED,
+    parts: [
+        { index: 0, part: SEARCH },
+        { index: 1, part: SEARCH_B_RUNNING },
+    ],
+    running: true,
+    settled: false,
+    durationMs: undefined,
+};
+
 export const TurnActivityWorkedDemo = memo(function TurnActivityWorkedDemo() {
     return (
         <div className="w-full">
@@ -70,10 +116,7 @@ export const TurnActivityWorkedDemo = memo(function TurnActivityWorkedDemo() {
                 startMs={undefined}
                 defaultExpanded
             >
-                <TurnActivityGroupRow group={EXPLORE_SETTLED}>
-                    <ToolCallCard part={SEARCH} interactive={false} isStreaming={false} onRespond={noopRespond} />
-                    <ToolCallCard part={QUOTE} interactive={false} isStreaming={false} onRespond={noopRespond} />
-                </TurnActivityGroupRow>
+                {subgroupCards(SUBGROUP_SETTLED, false)}
                 <ToolCallCard
                     part={FILE}
                     interactive={false}
@@ -84,6 +127,14 @@ export const TurnActivityWorkedDemo = memo(function TurnActivityWorkedDemo() {
             </TurnActivityRow>
         </div>
     );
+});
+
+export const TurnActivitySubgroupRunningDemo = memo(function TurnActivitySubgroupRunningDemo() {
+    return <div className="w-full">{subgroupCards(SUBGROUP_RUNNING, true)}</div>;
+});
+
+export const TurnActivitySubgroupSettledDemo = memo(function TurnActivitySubgroupSettledDemo() {
+    return <div className="w-full">{subgroupCards(SUBGROUP_SETTLED, false)}</div>;
 });
 
 export const TurnActivityExploreRunningDemo = memo(function TurnActivityExploreRunningDemo() {

@@ -1,31 +1,15 @@
 'use client';
 
+import { AssistantMessage as UiAssistantMessage } from '@dimensiondev/ui/AssistantMessage';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
-import { FollowupSuggestions } from '@dimensiondev/ui/FollowupSuggestions';
-import { MessageActions } from '@dimensiondev/ui/MessageActions';
-import { previousFileContent, writeTargetPath } from '@dimensiondev/ui/parseFileWrite';
-import { ReasoningMarkdown } from '@dimensiondev/ui/ReasoningMarkdown';
-import { isQuestionInputPart } from '@dimensiondev/ui/resolveInputAnswer';
-import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
-import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
 import { toolRowModel } from '@dimensiondev/ui/toolRowModel';
-import { TurnActivityGroupRow, TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
-import {
-    type ActivityGroup,
-    buildTurnTimeline,
-    featuredToolPart,
-    isToolSubgroup,
-    type WorkedItem,
-} from '@dimensiondev/ui/turnTimeline';
-import { Trans, useLingui } from '@lingui/react/macro';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
-import { memo, type ReactNode, useMemo } from 'react';
+import { memo, type ReactNode, useCallback } from 'react';
 
-import { Markdown } from '#/components/Markdown.js';
+import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
 import { useFollowupSuggestions } from '#/hooks/useFollowupSuggestions.js';
 import { extractSandboxPreview, latestSandboxPreview } from '#/lib/sandboxPreview.js';
-import { hasVisibleText } from '#/lib/turnActivity.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
@@ -44,19 +28,6 @@ interface AssistantMessageProps {
     onSendFollowup?: (text: string) => void;
 }
 
-function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
-    return items.flatMap((item) => (item.type === 'group' ? item.group.parts.map(({ part }) => part) : [item.part]));
-}
-
-function workedCount(items: readonly WorkedItem[]): number {
-    let count = 0;
-    for (const item of items) {
-        count += item.type === 'group' ? item.group.count : 1;
-    }
-
-    return count;
-}
-
 function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: AssistantMessageProps): boolean {
     if (
         prev.message !== next.message ||
@@ -69,25 +40,13 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
     ) {
         return false;
     }
-    // Settled turns keep a stable projection. Rebuilding their timeline on
-    // every live token (new `events` / `thread` identities) is wasted work.
     if (next.message.metadata?.status === 'streaming') {
         return prev.events === next.events && prev.thread === next.thread;
     }
     return true;
 }
 
-/**
- * Renders one assistant turn as a collapsed activity timeline: reasoning and
- * tool calls stay in stream order, consecutive calls of the same kind fold
- * into Explore / Think / Edit rows. Worked wraps a closed mixed run. Under
- * Worked, a subgroup is only created when it merges two or more consecutive
- * calls of the same tool — that subgroup is presented with the one-line Tool
- * window. A single tool row stays unwrapped so the nest stays shallow. File
- * writes and bash never nest: each write is the file card and each bash is
- * the command card, not "Edit N files" / "Ran N commands" around them. HITL
- * and text stay outside the fold.
- */
+/** Wires sandbox preview buttons and follow-up fetching onto the shared assistant turn. */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
     events,
@@ -99,222 +58,58 @@ export const AssistantMessage = memo(function AssistantMessage({
     sessionId = null,
     onSendFollowup,
 }: AssistantMessageProps) {
-    const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
-    // Only the latest, settled reply asks for suggestions — an older message
-    // is never the thread's tail, and the server would just answer "pending".
     const followupSuggestions = useFollowupSuggestions(
         sessionId,
         message.id,
         interactive && !isStreaming && !!onSendFollowup,
     );
-    const copyText = message.parts
-        .filter((part) => part.type === 'text')
-        .map((part) => part.text)
-        .join('\n\n');
-    const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
-    const timeline = useMemo(
-        () =>
-            buildTurnTimeline(message as ChatMessage, {
-                events: events as readonly ChatStreamEvent[] | undefined,
-            }),
-        [message, events],
-    );
-    const fileThread = thread ?? [message];
 
-    const priorFileContent = (part: ChatMessagePart, index: number) => {
-        if (part.type !== 'dynamic-tool' || part.toolName !== 'write_file') return null;
-        const path = writeTargetPath(part.input, part.state === 'output-available' ? part.output : undefined);
-        if (!path) return null;
-        return previousFileContent(fileThread, message.id, index, path);
-    };
-
-    const previewButtonFor = (part: ChatMessagePart): ReactNode => {
-        if (part.type !== 'dynamic-tool' || part.state !== 'output-available') return undefined;
-        const preview = extractSandboxPreview(part.toolName, part.output);
-        if (!preview) return undefined;
-        return (
-            <SandboxPreviewButton
-                preview={preview}
-                title={toolRowModel(part.toolName, part.input, undefined, undefined).title}
-                autoOpen={isStreaming}
-            />
-        );
-    };
-
-    const renderStandalone = (part: ChatMessagePart, index: number) => {
-        switch (part.type) {
-            case 'text':
-                return part.text ? (
-                    <Markdown key={index} streaming={part.state === 'streaming'}>
-                        {part.text}
-                    </Markdown>
-                ) : null;
-            case 'dynamic-tool':
-                return (
-                    <ToolCallCard
-                        key={part.toolCallId}
-                        part={part}
-                        interactive={interactive}
-                        isStreaming={isStreaming}
-                        previousFileContent={priorFileContent(part, index)}
-                        previewButton={previewButtonFor(part)}
-                        onRespond={onRespond}
-                    />
-                );
-            case 'authorization':
-                return (
-                    <div key={index} className="flex flex-col gap-1.5">
-                        <div className="flex h-6 items-center gap-1.5">
-                            <span className="block size-2.5 shrink-0 rounded-full bg-warn" aria-hidden />
-                            <span className="text-xs text-second">{part.displayName}</span>
-                        </div>
-                        <p className="ml-[21px] text-xs text-second">{part.description}</p>
-                        {part.state === 'required' && part.authorization?.url ? (
-                            <a
-                                href={part.authorization.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="ml-[21px] inline-block w-fit rounded-full bg-main px-4 py-1.5 text-sm font-bold text-primaryBottom"
-                            >
-                                <Trans>Continue</Trans>
-                            </a>
-                        ) : null}
-                    </div>
-                );
-            default:
-                return null;
-        }
-    };
-
-    const renderActivityPart = (part: ChatMessagePart, index: number) => {
-        if (part.type === 'reasoning') {
-            return hasVisibleText(part.text) ? (
-                <ReasoningMarkdown key={index} className="mt-1" follow={part.state === 'streaming'}>
-                    {part.text}
-                </ReasoningMarkdown>
-            ) : null;
-        }
-        if (part.type === 'dynamic-tool') {
+    const renderPreviewButton = useCallback(
+        (part: ChatMessagePart): ReactNode => {
+            if (part.type !== 'dynamic-tool' || part.state !== 'output-available') return undefined;
+            const preview = extractSandboxPreview(part.toolName, part.output);
+            if (!preview) return undefined;
             return (
-                <ToolCallCard
-                    key={part.toolCallId}
-                    part={part}
-                    interactive={interactive}
-                    isStreaming={isStreaming}
-                    showPreviewButton={false}
-                    previousFileContent={priorFileContent(part, index)}
-                    onRespond={onRespond}
+                <SandboxPreviewButton
+                    preview={preview}
+                    title={toolRowModel(part.toolName, part.input, undefined, undefined).title}
+                    autoOpen={isStreaming}
                 />
             );
-        }
-        return null;
-    };
+        },
+        [isStreaming],
+    );
 
-    const renderGroupParts = (group: ActivityGroup) =>
-        group.parts.map(({ part, index }) => renderActivityPart(part, index));
-
-    const renderGrouped = (
-        group: ActivityGroup,
-        key: string,
-        options?: { defaultExpanded?: boolean; trailing?: ReactNode },
-    ) => {
-        const featured = isToolSubgroup(group) ? featuredToolPart(group.parts) : undefined;
-        return (
-            <TurnActivityGroupRow
-                key={key}
-                group={group}
-                defaultExpanded={featured ? true : options?.defaultExpanded}
-                trailing={options?.trailing}
-            >
-                {featured ? (
-                    <ToolFeedbackWindow
-                        part={featured.part}
-                        interactive={interactive}
-                        isStreaming={isStreaming}
-                        previousFileContent={
-                            featured.part.type === 'dynamic-tool'
-                                ? priorFileContent(featured.part, featured.index)
-                                : null
-                        }
-                        onRespond={onRespond}
-                    />
-                ) : (
-                    renderGroupParts(group)
-                )}
-            </TurnActivityGroupRow>
-        );
-    };
-
-    const renderWorkedItem = (item: WorkedItem, itemIndex: number) => {
-        if (item.type === 'part') return renderActivityPart(item.part, item.index);
-        return renderGrouped(item.group, `worked-group:${itemIndex}`, {
-            defaultExpanded: item.group.kind === 'think' ? undefined : true,
-        });
-    };
-
-    const previewTrailing = (parts: Iterable<ChatMessagePart>) => {
-        const preview = latestSandboxPreview(parts);
-        if (!preview) return undefined;
-        return (
-            <SandboxPreviewButton
-                preview={preview}
-                title={toolRowModel('sandbox_preview', undefined, undefined, undefined).title}
-                autoOpen={isStreaming}
-            />
-        );
-    };
+    const renderPreviewTrailing = useCallback(
+        (parts: Iterable<ChatMessagePart>): ReactNode => {
+            const preview = latestSandboxPreview(parts);
+            if (!preview) return undefined;
+            return (
+                <SandboxPreviewButton
+                    preview={preview}
+                    title={toolRowModel('sandbox_preview', undefined, undefined, undefined).title}
+                    autoOpen={isStreaming}
+                />
+            );
+        },
+        [isStreaming],
+    );
 
     return (
-        <div className="flex w-full min-w-0 flex-col text-base leading-7 text-main">
-            <div className="flex flex-col gap-4">
-                {timeline.map((node, nodeIndex) => {
-                    switch (node.type) {
-                        case 'standalone':
-                            return renderStandalone(node.part, node.index);
-                        case 'group':
-                            return renderGrouped(node.group, `group:${nodeIndex}`, {
-                                defaultExpanded: node.group.kind === 'think' ? isStreaming : undefined,
-                                trailing: previewTrailing(node.group.parts.map(({ part }) => part)),
-                            });
-                        case 'worked':
-                            return (
-                                <TurnActivityRow
-                                    key={`worked:${nodeIndex}`}
-                                    kind="worked"
-                                    running={node.running}
-                                    count={workedCount(node.items)}
-                                    fileCount={0}
-                                    thinkEffort={null}
-                                    durationMs={node.durationMs}
-                                    startMs={node.startMs}
-                                    trailing={previewTrailing(workedParts(node.items))}
-                                >
-                                    {node.items.map((item, itemIndex) => renderWorkedItem(item, itemIndex))}
-                                </TurnActivityRow>
-                            );
-                        default: {
-                            const _exhaustive: never = node;
-                            return _exhaustive;
-                        }
-                    }
-                })}
-            </div>
-            {!isStreaming ? (
-                <MessageActions
-                    text={copyText}
-                    copyLabel={t`Copy`}
-                    copiedLabel={t`Copied`}
-                    shareLabel={hasQuestion ? undefined : t`Share`}
-                    reloadLabel={onReload ? t`Reload` : undefined}
-                    onShare={hasQuestion ? undefined : onShare}
-                    onReload={onReload}
-                    className="-ml-1.5 mt-4"
-                />
-            ) : null}
-            {!isStreaming && onSendFollowup ? (
-                <FollowupSuggestions suggestions={followupSuggestions} onSelect={onSendFollowup} className="mt-3" />
-            ) : null}
-        </div>
+        <UiAssistantMessage
+            message={message as ChatMessage}
+            events={events as readonly ChatStreamEvent[] | undefined}
+            thread={thread as readonly ChatMessage[] | undefined}
+            interactive={interactive}
+            onRespond={onRespond}
+            onShare={onShare}
+            onReload={onReload}
+            onSendFollowup={onSendFollowup}
+            followupSuggestions={followupSuggestions}
+            LinkComponent={MarkdownLink}
+            renderPreviewButton={renderPreviewButton}
+            renderPreviewTrailing={renderPreviewTrailing}
+        />
     );
 }, assistantMessagePropsAreEqual);

@@ -21,6 +21,8 @@ interface CodeToolResultProps {
     view: FileWriteView;
     /** Explicit counts from the tool output; omitted callers count from `view.lines`. */
     stat?: FileDiffStatView | null;
+    /** Pulse the header title while the write is still in flight. */
+    running?: boolean;
 }
 
 export const FileDiffStat = memo(function FileDiffStat({
@@ -75,20 +77,21 @@ function highlightDiffLines(lines: readonly FileDiffLine[], language: string): H
  * Compact card for a `write_file` tool call. Chrome lives in ToolResultPanel;
  * this file renders the add / delete / gap body.
  */
-export const CodeToolResult = memo(function CodeToolResult({ view, stat }: CodeToolResultProps) {
+export const CodeToolResult = memo(function CodeToolResult({ view, stat, running = false }: CodeToolResultProps) {
     const highlighted = useMemo(() => highlightDiffLines(view.lines, view.language), [view.language, view.lines]);
     const diffStat = stat === undefined ? fileDiffStatFromLines(view.lines) : stat;
 
     return (
         <ToolResultPanel
             canCollapse={view.lines.length === 1}
+            running={running}
             icon={<CodeBracketIcon width={14} height={14} aria-hidden />}
             title={view.title}
             reason={view.reason}
             trailing={diffStat ? <FileDiffStat stat={diffStat} /> : null}
         >
             {(wrap) => (
-                <ToolResultPanelBody wrap={wrap}>
+                <ToolResultPanelBody wrap={wrap} follow={running}>
                     {view.lines.map((line, index) =>
                         line.kind === 'gap' ? (
                             <span key={index} className={css.lineGap} aria-hidden>

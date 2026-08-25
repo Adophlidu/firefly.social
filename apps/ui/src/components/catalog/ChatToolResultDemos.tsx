@@ -144,6 +144,27 @@ export const BashToolResultStackedDemo = memo(function BashToolResultStackedDemo
     );
 });
 
+export const CodeToolResultRunningDemo = memo(function CodeToolResultRunningDemo() {
+    return (
+        <div className="w-full">
+            <CodeToolResult
+                running
+                view={{
+                    title: 'QuoteCard.tsx',
+                    path: '/workspace/apps/chat/src/components/QuoteCard.tsx',
+                    language: 'typescript',
+                    reason: 'New quote row',
+                    lines: [
+                        { kind: 'add', text: 'export function QuoteCard({ symbol }: { symbol: string }) {' },
+                        { kind: 'add', text: '    return <p className="text-sm text-second">{symbol}</p>;' },
+                        { kind: 'add', text: '}' },
+                    ],
+                }}
+            />
+        </div>
+    );
+});
+
 export const CodeToolResultOneLineDemo = memo(function CodeToolResultOneLineDemo() {
     return (
         <div className="w-full">

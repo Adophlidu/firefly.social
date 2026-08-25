@@ -39,6 +39,17 @@ describe('markdownLinkView', () => {
         expect(view?.previewDescription).toBeUndefined();
     });
 
+    it('uses a numbered footnote mark when a numeric label has a title', () => {
+        const view = markdownLinkView('https://aqi.example/wenzhou', '1', 'Wenzhou air quality');
+        expect(view).toMatchObject({
+            cite: true,
+            chip: true,
+            chipLabel: '1',
+            previewTitle: 'Wenzhou air quality',
+            previewHost: 'aqi.example',
+        });
+    });
+
     it('uses the markdown title attribute when present', () => {
         const view = markdownLinkView('https://example.com/a-long-enough-slug-here', 'example.com', 'Official page');
         expect(view?.previewTitle).toBe('Official page');

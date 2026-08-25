@@ -6,6 +6,11 @@ export interface MarkdownLinkView {
     hostname: string;
     /** Compact hostname pill when the authored label is itself a URL/host/citation. */
     chip: boolean;
+    /**
+     * Numbered footnote mark. A numeric label plus a title (search citations)
+     * shows the number, not the hostname.
+     */
+    cite?: boolean;
     chipLabel: string;
     previewTitle: string;
     previewDescription?: string;
@@ -67,8 +72,19 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
     if (hostname === '') return null;
 
     const trimmed = label.trim();
-    const chip = isChipLabel(trimmed, href, hostname);
     const attrTitle = title.trim();
+    if (NUMERIC_CITE.test(trimmed) && attrTitle !== '') {
+        return {
+            hostname,
+            chip: true,
+            cite: true,
+            chipLabel: trimmed.replace(/[[\]]/g, ''),
+            previewTitle: attrTitle,
+            previewHost: hostname,
+        };
+    }
+
+    const chip = isChipLabel(trimmed, href, hostname);
     const slugTitle = titleFromPath(url.pathname);
     const previewTitle = attrTitle || (!chip && trimmed ? trimmed : '') || slugTitle || hostname;
 

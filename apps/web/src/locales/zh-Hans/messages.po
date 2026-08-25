@@ -986,6 +986,9 @@ msgid "# unread message"
 msgid_plural "# unread messages"
 msgstr[0] "# 条未读消息"
 
+msgid "The connection closed before the agent finished."
+msgstr ""
+
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
 msgid "Send {0} {symbol} to {1}"
@@ -3119,6 +3122,9 @@ msgstr "立即加入"
 msgid "Share From"
 msgstr "分享自"
 
+msgid "Reload"
+msgstr ""
+
 msgid "Try another name or start a new conversation."
 msgstr "请尝试其他名称或发起新会话。"
 
@@ -4134,6 +4140,9 @@ msgstr "代理合约"
 
 msgid "Sorry, this wallet is already linked to another Firefly account. Please try a different one."
 msgstr "抱歉，此钱包已绑定到另一个 Firefly 账户。请尝试使用其他钱包。"
+
+msgid "The reply was interrupted."
+msgstr ""
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "此代币合约是开源代码。你可以检查合约代码了解详情。 未知来源的代币合约很可能带有恶意的功能来欺诈其用户的资产。"
@@ -5315,6 +5324,9 @@ msgstr "已售出"
 msgid "Wallet"
 msgstr "钱包"
 
+msgid "Sources"
+msgstr ""
+
 msgid "Failed to read avatar file, please try again."
 msgstr "头像读取失败，请重试"
 
@@ -5880,6 +5892,9 @@ msgstr "剩余{remainTryTimes}次尝试机会，失败将触发安全重置。"
 
 msgid "Predictions"
 msgstr "预测"
+
+msgid "Ask Question"
+msgstr ""
 
 msgid "About"
 msgstr "关于"
