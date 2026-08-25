@@ -652,17 +652,15 @@
     }
 
     .pageHeader {
-        position: absolute;
-        top: 0;
-        right: 1rem;
-        z-index: 10;
-        height: 4.5rem;
-        min-height: 4.5rem;
-        padding: 0 0 0 0.75rem;
+        height: 3.75rem;
+        min-height: 3.75rem;
+        padding: 0.625rem 1rem 0;
     }
 
     .pageTitle {
-        display: none;
+        display: block;
+        font-size: 1.25rem;
+        line-height: 1.5rem;
     }
 
     .desktopAccountSummary {
@@ -676,26 +674,27 @@
     }
 
     .marketBar {
-        display: grid;
-        grid-template-rows: auto auto;
-        height: auto;
-        min-height: 6.5rem;
-        align-content: center;
+        display: flex;
+        height: 3.5625rem;
+        min-height: 3.5625rem;
         align-items: center;
-        row-gap: 0.25rem;
-        overflow: visible;
-        padding: 0.5rem 1rem 0.5rem 0.75rem;
+        justify-content: space-between;
+        gap: 0.5rem;
+        overflow: hidden;
+        padding: 0.5rem 0.75rem;
     }
 
     .marketPrimary {
+        min-width: 0;
         max-width: 100%;
-        gap: 0.75rem;
-        padding: 0 15.75rem 0 0;
+        flex: 0 1 auto;
+        gap: 0;
+        padding: 0;
     }
 
     .marketSelectorRow {
         width: auto;
-        gap: 0.5rem;
+        gap: 0.25rem;
     }
 
     .marketFavorite {
@@ -718,6 +717,10 @@
         margin-top: 0;
     }
 
+    .marketIcon {
+        display: none;
+    }
+
     .mobilePriceSummary {
         display: none;
     }
@@ -728,9 +731,10 @@
 
     .metricRail {
         display: flex;
-        width: 100%;
+        width: auto;
+        flex: 0 0 auto;
         flex-wrap: nowrap;
-        column-gap: 0.125rem;
+        column-gap: 0.5rem;
         overflow: visible;
         padding: 0;
     }
@@ -740,13 +744,7 @@
     }
 
     .markMetric {
-        padding-left: 0.25rem;
-    }
-
-    .markMetricValue {
-        min-width: 4.5rem;
-        font-size: 1.125rem;
-        line-height: 1.5rem;
+        padding-left: 0;
     }
 
     .workspaceTabs {
@@ -796,12 +794,6 @@
         justify-content: space-between;
         padding-inline: 1rem;
         font-size: 1rem;
-    }
-
-    .orderBook {
-        height: 100%;
-        width: 100%;
-        border-top-width: 1px;
     }
 
     .orderBookAsks > :nth-child(-n + 2),

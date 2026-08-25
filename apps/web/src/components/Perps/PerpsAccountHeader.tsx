@@ -22,7 +22,7 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                 <button
                     type="button"
                     aria-label={t`Portfolio account value`}
-                    className="rounded-lg px-2 py-1 text-left outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
                     <span className="block text-xs leading-[14px] text-third">
@@ -35,7 +35,7 @@ function AuthenticatedSummary({ address, onIntent }: Required<Props>) {
                 <button
                     type="button"
                     aria-label={t`Withdrawable cash`}
-                    className="rounded-lg px-2 py-1 text-left outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
                     <span className="block text-xs leading-[14px] text-third">
@@ -87,7 +87,7 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                 <button
                     type="button"
                     aria-label={t`Portfolio account value`}
-                    className="rounded-lg px-2 py-1 text-left outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
                     <span className="block text-xs leading-[14px] text-third">
@@ -98,7 +98,7 @@ export const PerpsAccountHeader = memo(function PerpsAccountHeader({ address, on
                 <button
                     type="button"
                     aria-label={t`Withdrawable cash`}
-                    className="rounded-lg px-2 py-1 text-left outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
+                    className="rounded-xl px-2 py-1 text-center outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-highlight"
                     onClick={() => onIntent({ kind: 'account' })}
                 >
                     <span className="block text-xs leading-[14px] text-third">

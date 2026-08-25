@@ -262,7 +262,7 @@ export const PerpsMarketSelector = memo(function PerpsMarketSelector({
                 const marketIcon = (
                     <TokenIcon
                         aria-hidden
-                        className="mr-1 shrink-0"
+                        className={classNames(styles.marketIcon, 'mr-1 shrink-0')}
                         name={selectedCoinDisplayName}
                         icon={resolvePerpsMarketIconUrl(selectedCoin)}
                         size={isMobile ? 32 : 28}

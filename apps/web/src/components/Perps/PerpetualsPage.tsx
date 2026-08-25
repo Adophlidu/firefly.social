@@ -317,7 +317,7 @@ export const PerpetualsPage = memo(function PerpetualsPage({ coin: selectedCoin 
         const szDecimals = coinInfo?.szDecimals;
         const formattedChangeAmount =
             changeAmount && szDecimals !== undefined
-                ? `${changeAmount.gte(0) ? '+' : '-'}${formatPerpsPrice(changeAmount.abs(), szDecimals)} / `
+                ? `${changeAmount.gte(0) ? '+' : '-'}${formatPerpsPrice(changeAmount.abs(), szDecimals)}/`
                 : '';
         const openInterest =
             coinInfo?.assetCtx?.openInterest && coinInfo.assetCtx.markPx
