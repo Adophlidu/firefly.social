@@ -19,7 +19,9 @@ interface MarkdownLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href' |
 
 export const MarkdownLink = memo(function MarkdownLink({ href, title, children, label, ...props }: MarkdownLinkProps) {
     const local = markdownLinkView(href, label, title);
-    const fetched = useLinkPreview(href, local !== null && !IS_MOBILE_DEVICE);
+    const canPreview =
+        local !== null && !local.cite && !IS_MOBILE_DEVICE && (href.startsWith('http:') || href.startsWith('https:'));
+    const fetched = useLinkPreview(href, canPreview);
     const view = local ? overlayLinkPreview(local, fetched) : null;
     return (
         <UiMarkdownLink href={href} title={title} label={label} view={view} {...props}>

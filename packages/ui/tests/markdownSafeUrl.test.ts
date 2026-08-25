@@ -15,6 +15,13 @@ describe('sanitizeUrl', () => {
         expect(sanitizeUrl(javascriptUrl)).toBe('');
         expect(sanitizeUrl('data:text/html,hi')).toBe('');
     });
+
+    it('allows same-document footnote fragments', () => {
+        expect(sanitizeUrl('#user-content-fn-1')).toBe('#user-content-fn-1');
+        expect(sanitizeUrl('#user-content-fnref-2')).toBe('#user-content-fnref-2');
+        expect(sanitizeUrl('#')).toBe('');
+        expect(sanitizeUrl('#/javascript:alert(1)')).toBe('');
+    });
 });
 
 describe('remoteImageUrl', () => {

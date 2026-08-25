@@ -56,9 +56,26 @@ function titleFromPath(pathname: string): string | undefined {
 
 /**
  * How one allowlisted HTTP(S) markdown link should render. Mailto and other
- * schemes return null so the caller keeps a plain anchor.
+ * schemes return null so the caller keeps a plain anchor. Same-document
+ * fragments with a numeric label and title are search-citation marks.
  */
 export function markdownLinkView(href: string, label: string, title = ''): MarkdownLinkView | null {
+    const trimmed = label.trim();
+    const attrTitle = title.trim();
+    const citeLabel = NUMERIC_CITE.test(trimmed) && attrTitle !== '';
+    const chipLabel = trimmed.replace(/[[\]]/g, '');
+
+    if (href.startsWith('#') && citeLabel) {
+        return {
+            hostname: '',
+            chip: true,
+            cite: true,
+            chipLabel,
+            previewTitle: attrTitle,
+            previewHost: '',
+        };
+    }
+
     let url: URL;
     try {
         url = new URL(href);
@@ -71,14 +88,12 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
     const hostname = stripWww(url.hostname);
     if (hostname === '') return null;
 
-    const trimmed = label.trim();
-    const attrTitle = title.trim();
-    if (NUMERIC_CITE.test(trimmed) && attrTitle !== '') {
+    if (citeLabel) {
         return {
             hostname,
             chip: true,
             cite: true,
-            chipLabel: trimmed.replace(/[[\]]/g, ''),
+            chipLabel,
             previewTitle: attrTitle,
             previewHost: hostname,
         };

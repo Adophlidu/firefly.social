@@ -42,13 +42,18 @@ export const MarkdownLink = memo(function MarkdownLink({
 }: MarkdownLinkProps) {
     const preview = viewProp === undefined ? markdownLinkView(href, label, title) : viewProp;
     const external = href.startsWith('http:') || href.startsWith('https:');
+    const ariaLabel = preview?.chip
+        ? preview.previewHost
+            ? `${preview.previewTitle} (${preview.previewHost})`
+            : preview.previewTitle
+        : undefined;
     const anchor = (
         <a
             {...props}
             className={classNames(preview?.cite ? css.cite : preview?.chip ? css.chip : css.link, className)}
             href={href}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            {...(preview?.chip ? { 'aria-label': `${preview.previewTitle} (${preview.previewHost})` } : {})}
+            {...(ariaLabel ? { 'aria-label': ariaLabel } : {})}
         >
             {preview?.chip ? preview.chipLabel : children}
         </a>
@@ -72,7 +77,7 @@ export const MarkdownLink = memo(function MarkdownLink({
                     {preview.previewDescription ? (
                         <span className={css.previewDescription}>{preview.previewDescription}</span>
                     ) : null}
-                    {preview.previewHost !== preview.previewTitle ? (
+                    {preview.previewHost && preview.previewHost !== preview.previewTitle ? (
                         <span className={css.previewHost}>{preview.previewHost}</span>
                     ) : null}
                 </span>

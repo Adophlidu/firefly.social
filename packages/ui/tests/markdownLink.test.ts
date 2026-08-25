@@ -48,6 +48,13 @@ describe('markdownLinkView', () => {
             previewTitle: 'Wenzhou air quality',
             previewHost: 'aqi.example',
         });
+        expect(markdownLinkView('#cite-1', '1', 'Wenzhou air quality')).toMatchObject({
+            cite: true,
+            chip: true,
+            chipLabel: '1',
+            previewTitle: 'Wenzhou air quality',
+            previewHost: '',
+        });
     });
 
     it('uses the markdown title attribute when present', () => {

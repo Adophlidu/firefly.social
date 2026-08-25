@@ -246,6 +246,39 @@
     margin-top: 6px;
 }
 
+.sourceHost {
+    display: block;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-third);
+}
+
+/* GFM footnote marks: keep them clickable pills after the sentence. */
+.markdown :global(a[data-footnote-ref]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    margin: 0 1px 0 3px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: rgb(var(--color-main) / 0.08);
+    color: rgb(var(--color-main) / 0.72);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: 0.35em;
+    text-decoration: none;
+}
+
+.markdown :global(a[data-footnote-ref]:hover),
+.markdown :global(a[data-footnote-ref]:focus) {
+    outline: none;
+    background: rgb(var(--color-main) / 0.12);
+    color: rgb(var(--color-main));
+}
+
 /* react-markdown/GFM marks the footnotes heading sr-only; keep it out of layout
    even when Tailwind has not emitted that utility for this HTML. */
 .markdown :global(.sr-only) {

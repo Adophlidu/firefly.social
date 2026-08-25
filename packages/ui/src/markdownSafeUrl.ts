@@ -1,14 +1,21 @@
+/** Same-document footnote / heading jumps (`#user-content-fn-1`). */
+const FRAGMENT_URL = /^#[\w.:-]+$/;
+
 /**
  * Allowlist for assistant-authored link/image destinations. Relative URLs and
  * non-http(s)/mailto schemes are rejected so they never become live anchors.
+ * Same-document fragments stay so GFM footnote marks remain clickable.
  */
 export function sanitizeUrl(url: string): string {
+    const trimmed = url.trim();
+    if (FRAGMENT_URL.test(trimmed)) return trimmed;
+
     try {
-        switch (new URL(url).protocol) {
+        switch (new URL(trimmed).protocol) {
             case 'http:':
             case 'https:':
             case 'mailto:':
-                return url;
+                return trimmed;
             default:
                 return '';
         }

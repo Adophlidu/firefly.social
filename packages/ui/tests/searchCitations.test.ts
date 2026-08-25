@@ -37,14 +37,54 @@ describe('parseSearchSources', () => {
         ).toEqual([{ url: 'https://aqi.example/wenzhou', title: 'Wenzhou air quality', description: 'AQI 优' }, UV]);
     });
 
-    it('skips non-http items and unwraps a JSON string payload', () => {
+    it('reads nested web.results and markdown payloads', () => {
         expect(
-            parseSearchSources(
-                JSON.stringify({
-                    items: ['https://example.com', { href: 'ftp://x.example' }, { url: 'not-a-url' }],
-                }),
-            ),
-        ).toEqual([{ url: 'https://example.com', title: 'example.com' }]);
+            parseSearchSources({
+                web: { results: [{ formattedUrl: 'https://aqi.example/wenzhou', title: 'Wenzhou air quality' }] },
+            }),
+        ).toEqual([AQI]);
+        expect(parseSearchSources('See [AQI](https://aqi.example/wenzhou) and https://uv.example/forecast')).toEqual([
+            { url: 'https://aqi.example/wenzhou', title: 'aqi.example' },
+            { url: 'https://uv.example/forecast', title: 'uv.example' },
+        ]);
+    });
+
+    it('unwraps MCP text content that embeds JSON results', () => {
+        expect(
+            parseSearchSources({
+                content: [{ type: 'text', text: JSON.stringify({ results: [AQI] }) }],
+            }),
+        ).toEqual([AQI]);
+    });
+
+    it('reads OpenAI sources[] and Anthropic web_search_result arrays', () => {
+        expect(
+            parseSearchSources({
+                action: { type: 'search', query: 'wenzhou aqi' },
+                sources: [
+                    { type: 'url', url: 'https://aqi.example/wenzhou' },
+                    { type: 'api', name: 'weather' },
+                    { type: 'url', url: 'https://uv.example/forecast' },
+                ],
+            }),
+        ).toEqual([
+            { url: 'https://aqi.example/wenzhou', title: 'aqi.example' },
+            { url: 'https://uv.example/forecast', title: 'uv.example' },
+        ]);
+        expect(
+            parseSearchSources([
+                {
+                    type: 'web_search_result',
+                    url: 'https://aqi.example/wenzhou',
+                    title: 'Wenzhou air quality',
+                    pageAge: null,
+                    encryptedContent: 'x',
+                },
+            ]),
+        ).toEqual([AQI]);
+        expect(parseSearchSources({ type: 'json', value: { sources: [{ type: 'url', url: AQI.url }] } })).toEqual([
+            { url: AQI.url, title: 'aqi.example' },
+        ]);
     });
 });
 
@@ -69,6 +109,48 @@ describe('citationTurnsFromParts', () => {
             },
         ];
         expect(citationTurnsFromParts(parts)).toEqual([[], [UV]]);
+    });
+
+    it('uses web_fetch urls when there was no search turn', () => {
+        const parts: ChatMessagePart[] = [
+            {
+                type: 'dynamic-tool',
+                toolCallId: 'f0',
+                toolName: 'web_fetch',
+                state: 'output-available',
+                input: { url: AQI.url },
+                output: { url: AQI.url, title: AQI.title },
+            },
+        ];
+        expect(citationTurnsFromParts(parts)).toEqual([[AQI]]);
+    });
+
+    it('reads eve.logical names and source-shaped output when the tool name is not web_search', () => {
+        expect(
+            citationTurnsFromParts([
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 's0',
+                    toolName: 'provider_managed_search',
+                    state: 'output-available',
+                    input: { query: 'aqi' },
+                    output: { results: [AQI] },
+                    toolMetadata: { eve: { kind: 'tool-call', name: 'web_search' } },
+                },
+            ]),
+        ).toEqual([[AQI]]);
+        expect(
+            citationTurnsFromParts([
+                {
+                    type: 'dynamic-tool',
+                    toolCallId: 's1',
+                    toolName: 'provider-search',
+                    state: 'output-available',
+                    input: {},
+                    output: { sources: [{ url: UV.url, title: UV.title }] },
+                },
+            ]),
+        ).toEqual([[UV]]);
     });
 });
 
@@ -104,10 +186,54 @@ describe('rewriteSearchCitations', () => {
         );
     });
 
-    it('strips unresolved tokens and leaves fenced code alone', () => {
+    it('falls back to a flat result index when the turn is missing', () => {
+        expect(rewriteSearchCitations(cite('turn9search1'), [[AQI, UV]]).text).toBe(
+            '[1](https://uv.example/forecast "UV forecast")',
+        );
+    });
+
+    it('resolves live OpenAI web_search sources into titled links instead of empty GFM footnotes', () => {
+        const text = `属于中等强度。${cite('turn1search0', 'turn1search1')}`;
+        const parts: ChatMessagePart[] = [
+            {
+                type: 'dynamic-tool',
+                toolCallId: 's0',
+                toolName: 'web_search',
+                state: 'output-available',
+                input: { query: 'wenzhou aqi uv' },
+                output: {
+                    action: { type: 'search', query: 'wenzhou aqi uv' },
+                    sources: [
+                        { type: 'url', url: AQI.url },
+                        { type: 'url', url: UV.url },
+                    ],
+                },
+            },
+            { type: 'text', text },
+        ];
+        const result = rewriteSearchCitations(text, citationTurnsFromParts(parts));
+        expect(result.text).toContain(`[1](${AQI.url} "aqi.example")`);
+        expect(result.text).toContain(`[2](${UV.url} "uv.example")`);
+        expect(result.text).not.toContain('[^1]: Source 1');
+        expect(result.citations).toEqual([
+            { url: AQI.url, title: 'aqi.example' },
+            { url: UV.url, title: 'uv.example' },
+        ]);
+    });
+
+    it('strips unresolved tokens instead of drawing empty marks', () => {
         const token = cite('turn0search0');
         const source = `Prose ${token}\n\n\`\`\`\n${token}\n\`\`\`\n`;
-        expect(rewriteSearchCitations(source, []).text).toBe(`Prose \n\n\`\`\`\n${token}\n\`\`\`\n`);
+        const result = rewriteSearchCitations(source, []);
+        expect(result.text).toBe(`Prose \n\n\`\`\`\n${token}\n\`\`\`\n`);
+        expect(result.citations).toEqual([]);
+    });
+
+    it('numbers only the refs that resolve when a cluster is mixed', () => {
+        expect(rewriteSearchCitations(`优。${cite('turn0search9', 'turn0search0')}`, [[AQI]])).toEqual({
+            text: '优。[1](https://aqi.example/wenzhou "Wenzhou air quality")',
+            citations: [AQI],
+        });
     });
 
     it('hides a trailing incomplete token so streaming does not flash glyphs', () => {

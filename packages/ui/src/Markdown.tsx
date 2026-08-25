@@ -69,6 +69,14 @@ function Table({ children, node: _node, ...props }: MarkdownElement<'table'>) {
     );
 }
 
+function hostnameOf(url: string): string {
+    try {
+        return new URL(url).hostname.replace(/^www\./i, '');
+    } catch {
+        return '';
+    }
+}
+
 function Anchor({ href, children, node: _node, title, ...props }: MarkdownElement<'a'>) {
     const LinkComponent = useContext(LinkComponentContext);
     const safeHref = sanitizeUrl(href ?? '');
@@ -172,15 +180,19 @@ const SearchCitationFootnotes = memo(function SearchCitationFootnotes({
     const LinkComponent = useContext(LinkComponentContext);
     return (
         <section className="footnotes">
-            <h2 className="sr-only">{t`Sources`}</h2>
+            <h2>{t`Sources`}</h2>
             <ol>
-                {citations.map((source) => (
-                    <li key={source.url}>
-                        <LinkComponent href={source.url} label={source.title} title={source.title}>
-                            {source.title}
-                        </LinkComponent>
-                    </li>
-                ))}
+                {citations.map((source) => {
+                    const host = hostnameOf(source.url);
+                    return (
+                        <li key={source.url}>
+                            <LinkComponent href={source.url} label={source.title} title={source.title}>
+                                {source.title}
+                            </LinkComponent>
+                            {host && host !== source.title ? <span className={css.sourceHost}>{host}</span> : null}
+                        </li>
+                    );
+                })}
             </ol>
         </section>
     );
