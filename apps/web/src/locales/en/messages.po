@@ -375,6 +375,9 @@ msgstr "{0} listening"
 msgid "No trades found"
 msgstr "No trades found"
 
+msgid "Expand"
+msgstr "Expand"
+
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "The task is still in progress, you can check on <0>this page</0> later"
 
@@ -3000,6 +3003,9 @@ msgstr "Unmute /{0}"
 
 msgid "Sent"
 msgstr "Sent"
+
+msgid "Collapse"
+msgstr "Collapse"
 
 msgid "No open orders found."
 msgstr "No open orders found."

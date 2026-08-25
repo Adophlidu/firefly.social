@@ -1,7 +1,7 @@
 /* GitHub Prettylights — the colors github.com uses on fenced code, not
    product UI tokens. Keywords, strings, names, and numbers need distinct
    hues; mapping them onto brand/success/warn made them collapse. Loaded
-   by FileToolResult, BashToolResult, CodeBlock, and WalletToolResult so
+   by CodeToolResult, BashToolResult, CodeBlock, and WalletToolResult so
    catalog + chat both see highlight.js spans. */
 
 :root,

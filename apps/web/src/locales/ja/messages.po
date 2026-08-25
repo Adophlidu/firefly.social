@@ -373,6 +373,9 @@ msgstr "{0} 人が聴いています"
 msgid "No trades found"
 msgstr "取引が見つかりません"
 
+msgid "Expand"
+msgstr ""
+
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "タスクはまだ進行中です。後で<0>このページ</0>で確認できます"
 
@@ -2982,6 +2985,9 @@ msgstr "/{0} のミュートを解除"
 
 msgid "Sent"
 msgstr "送信済み"
+
+msgid "Collapse"
+msgstr ""
 
 msgid "No open orders found."
 msgstr "未約定注文が見つかりません。"

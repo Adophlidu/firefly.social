@@ -19,7 +19,7 @@
         "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css",
         "./ThinkingIndicator.css": "./src/ThinkingIndicator.css",
         "./ToolCallCard.module.css": "./src/ToolCallCard.module.css",
-        "./BashToolResult.module.css": "./src/BashToolResult.module.css",
+        "./ToolResultPanel.module.css": "./src/ToolResultPanel.module.css",
         "./ReasoningMarkdown.module.css": "./src/ReasoningMarkdown.module.css",
         "./chatToolTypes": {
             "types": "./src/chatToolTypes.ts",

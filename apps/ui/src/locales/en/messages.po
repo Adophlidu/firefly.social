@@ -52,6 +52,9 @@ msgstr "Wed"
 msgid "Join"
 msgstr "Join"
 
+msgid "Expand"
+msgstr "Expand"
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 
@@ -402,6 +405,9 @@ msgstr[1] "# casts for {label}"
 
 msgid "Try searching for something else."
 msgstr "Try searching for something else."
+
+msgid "Collapse"
+msgstr "Collapse"
 
 msgid "Ran command"
 msgstr "Ran command"

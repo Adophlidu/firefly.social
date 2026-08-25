@@ -81,6 +81,84 @@ describe('parseFileWrite', () => {
         });
     });
 
+    it('interleaves a replacement instead of dumping all deletes then all adds', () => {
+        expect(
+            parseFileWrite(
+                { filePath: 'a.html', content: 'one\ntwo\nthree\n' },
+                { existed: true, path: 'a.html' },
+                'ONE\nTWO\nTHREE\n',
+            ),
+        ).toMatchObject({
+            lines: [
+                { kind: 'delete', text: 'ONE' },
+                { kind: 'add', text: 'one' },
+                { kind: 'delete', text: 'TWO' },
+                { kind: 'add', text: 'two' },
+                { kind: 'delete', text: 'THREE' },
+                { kind: 'add', text: 'three' },
+            ],
+        });
+    });
+
+    it('uses indent-only lines as anchors so a rewrite does not become a whole-file replace', () => {
+        expect(
+            parseFileWrite(
+                {
+                    filePath: 'a.html',
+                    content: [
+                        '<!doctype html>',
+                        '<html lang="zh-CN">',
+                        '<head>',
+                        '  <title>new</title>',
+                        '</head>',
+                        '<body>',
+                        '  <h1>new title</h1>',
+                        '</body>',
+                        '</html>',
+                    ].join('\n'),
+                },
+                { existed: true, path: 'a.html' },
+                [
+                    ' <!doctype html>',
+                    ' <html lang="zh-CN">',
+                    ' <head>',
+                    '   <title>old</title>',
+                    ' </head>',
+                    ' <body>',
+                    '   <h1>old title</h1>',
+                    ' </body>',
+                    ' </html>',
+                ].join('\n'),
+            ),
+        ).toMatchObject({
+            lines: [
+                { kind: 'delete', text: '   <title>old</title>' },
+                { kind: 'add', text: '  <title>new</title>' },
+                { kind: 'gap', text: '···' },
+                { kind: 'delete', text: '   <h1>old title</h1>' },
+                { kind: 'add', text: '  <h1>new title</h1>' },
+            ],
+        });
+    });
+
+    it('pairs similar replaced rows and leaves unmatched deletes grouped', () => {
+        expect(
+            parseFileWrite(
+                { filePath: 'a.ts', content: 'keep\nconst foo = 2;\nconst baz = 2;\nkeep2\n' },
+                { existed: true, path: 'a.ts' },
+                'keep\nconst foo = 1;\nbar\nconst baz = 1;\nkeep2\n',
+            ),
+        ).toMatchObject({
+            lines: [
+                { kind: 'delete', text: 'const foo = 1;' },
+                { kind: 'add', text: 'const foo = 2;' },
+                { kind: 'delete', text: 'bar' },
+                { kind: 'delete', text: 'const baz = 1;' },
+                { kind: 'add', text: 'const baz = 2;' },
+            ],
+        });
+    });
+
     it('parses a unified diff into add and delete lines, dropping unchanged context', () => {
         expect(
             parseFileWrite(
@@ -100,6 +178,38 @@ describe('parseFileWrite', () => {
                 { kind: 'delete', text: 'old' },
                 { kind: 'add', text: 'new' },
                 { kind: 'add', text: 'extra' },
+            ],
+        });
+    });
+
+    it('interleaves a unified-diff replacement hunk', () => {
+        expect(
+            parseFileWrite(
+                { filePath: 'a.ts' },
+                {
+                    path: 'a.ts',
+                    existed: true,
+                    patch: [
+                        '--- a/a.ts',
+                        '+++ b/a.ts',
+                        '@@ -1,3 +1,3 @@',
+                        '-one',
+                        '-two',
+                        '-three',
+                        '+ONE',
+                        '+TWO',
+                        '+THREE',
+                    ].join('\n'),
+                },
+            ),
+        ).toMatchObject({
+            lines: [
+                { kind: 'delete', text: 'one' },
+                { kind: 'add', text: 'ONE' },
+                { kind: 'delete', text: 'two' },
+                { kind: 'add', text: 'TWO' },
+                { kind: 'delete', text: 'three' },
+                { kind: 'add', text: 'THREE' },
             ],
         });
     });

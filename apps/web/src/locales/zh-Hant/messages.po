@@ -373,6 +373,9 @@ msgstr "{0} 位正在收聽"
 msgid "No trades found"
 msgstr "未找到交易紀錄"
 
+msgid "Expand"
+msgstr ""
+
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "任務仍在進行中，您可稍後在<0>此頁面</0>查看"
 
@@ -2982,6 +2985,9 @@ msgstr "取消隱藏 /{0}"
 
 msgid "Sent"
 msgstr "已傳送"
+
+msgid "Collapse"
+msgstr ""
 
 msgid "No open orders found."
 msgstr "未發現掛單"

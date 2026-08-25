@@ -43,3 +43,8 @@
         mask-image: none;
     }
 }
+
+/* Consecutive bash panels share a 4px stack, independent of the parent gap. */
+.bashCard + .bashCard {
+    margin-top: 4px;
+}

@@ -382,6 +382,17 @@ export function createChatToolCallDeck(): ChatToolCallScenario[] {
             durationMs: BASH_QUICK,
             outcome: 'success',
             input: {
+                filePath: '/workspace/VERSION',
+                content: '1.4.0',
+                description: 'Bump version',
+            },
+            output: { existed: false, path: '/workspace/VERSION' },
+        },
+        {
+            toolName: 'write_file',
+            durationMs: BASH_QUICK,
+            outcome: 'success',
+            input: {
                 filePath: '/workspace/apps/chat/src/components/QuoteCard.tsx',
                 content: QUOTE_CARD,
                 description: 'New quote row',

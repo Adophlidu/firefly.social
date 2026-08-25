@@ -1,5 +1,5 @@
 .terminal {
-    --md-code-block-radius: 12px;
+    --md-code-block-radius: 6px;
     --md-font-code:
         'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier, 'PingFang SC',
         'Microsoft YaHei';
@@ -11,10 +11,101 @@
     border-radius: var(--md-code-block-radius);
     background: rgb(var(--color-bottom));
     color: rgb(var(--color-main));
+    /* Body starts at half of the designed cap and expands to twice that cap.
+       max-height does not stretch: shorter content keeps its own height. */
+    --body-cap: 16rem;
+    --body-collapsed: calc(var(--body-cap) / 2);
+    --body-expanded: calc(var(--body-cap) * 2);
 }
 
 .terminal:first-child {
     margin-top: 0;
+}
+
+.compact {
+    margin-top: 0;
+    margin-bottom: 0;
+    --body-cap: 8rem;
+}
+
+.compact + .compact {
+    margin-top: 4px;
+}
+
+.bodyFrame {
+    position: relative;
+}
+
+.resultCollapsed .header {
+    border-bottom-color: transparent;
+}
+
+.wrapSlot {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.wrapSlotHidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.headerMain {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+}
+
+.headerToggle {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.iconSlot {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+.iconSlot svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
+}
+
+.expandCaret {
+    color: var(--color-third);
+    opacity: 0;
+}
+
+.expandCaretExpanded {
+    transform: rotate(90deg);
+}
+
+.resultCollapsible:hover .leadIcon,
+.headerToggle:focus-visible .leadIcon {
+    opacity: 0;
+}
+
+.resultCollapsible:hover .expandCaret,
+.headerToggle:focus-visible .expandCaret {
+    opacity: 1;
 }
 
 .header {
@@ -30,6 +121,7 @@
     flex-direction: row;
     align-items: center;
     gap: 12px;
+    min-height: 22px;
 }
 
 .headerCopy {
@@ -39,6 +131,19 @@
     flex-flow: row nowrap;
     align-items: center;
     gap: 8px;
+}
+
+.titleLead {
+    display: flex;
+    min-width: 0;
+    flex-shrink: 1;
+    align-items: center;
+    gap: 4px;
+}
+
+.leadIcon {
+    flex-shrink: 0;
+    color: var(--color-third);
 }
 
 .headerTools {
@@ -156,15 +261,66 @@
 }
 
 .body {
-    max-height: 16rem;
+    max-height: var(--body-collapsed);
     margin: 0;
-    overflow: auto;
+    overflow: hidden;
     padding: 16px;
     font: 12px/18px var(--md-font-code);
     color: rgb(var(--color-main));
     white-space: pre-wrap;
     word-break: break-all;
     background: rgb(var(--color-bottom));
+}
+
+.body.bodyExpanded {
+    max-height: var(--body-expanded);
+    overflow: auto;
+}
+
+.expandHint {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 3.5rem;
+    margin: 0;
+    border: 0;
+    padding: 0 0 4px;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+@media (hover: hover) {
+    .expandHint {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .bodyFrame:hover .expandHint,
+    .expandHint:focus-visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.expandHintFade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0));
+    pointer-events: none;
+}
+
+.expandHintCaret {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    color: #fff;
 }
 
 .lineStderr {
@@ -191,9 +347,7 @@
 .diffBody {
     display: flex;
     flex-direction: column;
-    max-height: 16rem;
     padding: 0;
-    overflow: auto;
     /* Cancel `.body`'s pre-wrap: a wrapping <pre> plus flex rows stacks
        two line boxes on the same pixels, so wrapped tokens overlap. */
     white-space: normal;

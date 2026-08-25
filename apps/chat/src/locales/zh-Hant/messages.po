@@ -64,6 +64,9 @@ msgstr "三"
 msgid "Join"
 msgstr "加入"
 
+msgid "Expand"
+msgstr ""
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。無法判斷它授權的內容——可能是一筆交易或一筆授權額度。只有在你確切知道其來源時才應簽署。"
 
@@ -476,6 +479,9 @@ msgstr[0] "# 則 Cast：{label}"
 
 msgid "Try searching for something else."
 msgstr "請嘗試搜尋其他關鍵字。"
+
+msgid "Collapse"
+msgstr ""
 
 msgid "Ran command"
 msgstr "已執行命令"

@@ -375,6 +375,9 @@ msgstr "{0} oyentes"
 msgid "No trades found"
 msgstr "No se encontraron operaciones"
 
+msgid "Expand"
+msgstr ""
+
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "La tarea aún está en curso, puedes consultar <0>esta página</0> más tarde"
 
@@ -3000,6 +3003,9 @@ msgstr "Dejar de silenciar /{0}"
 
 msgid "Sent"
 msgstr "Enviado"
+
+msgid "Collapse"
+msgstr ""
 
 msgid "No open orders found."
 msgstr "No se encontraron órdenes abiertas."

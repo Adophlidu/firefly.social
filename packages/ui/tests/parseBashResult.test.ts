@@ -33,7 +33,7 @@ describe('parseBashResult', () => {
     it('keeps the command while the call is still running', () => {
         expect(parseBashResult({ command: 'ls -la' }, undefined)).toEqual({
             command: 'ls -la',
-            title: 'ls',
+            title: 'ls -la',
             language: 'bash',
             reason: null,
             stdout: '',
@@ -43,20 +43,31 @@ describe('parseBashResult', () => {
         });
     });
 
-    it('titles a python heredoc as Python', () => {
+    it('titles a python heredoc with the full command and highlights as Python', () => {
         expect(parseBashResult({ command: "python3 - <<'PY'\nprint(1)\nPY" }, undefined)).toMatchObject({
-            title: 'Python',
+            title: "python3 - <<'PY'\nprint(1)\nPY",
             language: 'python',
             reason: null,
         });
     });
 
-    it('keeps a model-supplied description as the reason, not the title', () => {
+    it('uses a model-supplied description as the subtitle', () => {
         expect(
             parseBashResult({ command: "python3 - <<'PY'", description: 'Convert hex strings to decimals' }, undefined),
         ).toMatchObject({
-            title: 'Python',
+            title: "python3 - <<'PY'",
+            language: 'python',
             reason: 'Convert hex strings to decimals',
+        });
+    });
+
+    it('keeps the full command as the title and description as the subtitle', () => {
+        expect(
+            parseBashResult({ command: 'git status', title: 'Git status', description: 'See dirty files' }, undefined),
+        ).toMatchObject({
+            title: 'git status',
+            language: 'bash',
+            reason: 'See dirty files',
         });
     });
 
@@ -78,7 +89,7 @@ describe('parseBashResult', () => {
     it('treats a bare string output as stdout', () => {
         expect(parseBashResult({ command: 'echo hi' }, 'hi\n')).toEqual({
             command: 'echo hi',
-            title: 'echo',
+            title: 'echo hi',
             language: 'bash',
             reason: null,
             stdout: 'hi\n',

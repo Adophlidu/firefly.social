@@ -46,8 +46,20 @@ export function isPnpmTestBash(scenario: ChatToolCallScenario): boolean {
     return scenario.toolName === 'bash' && commandOf(scenario).includes('pnpm test');
 }
 
+export function isLsMissingBash(scenario: ChatToolCallScenario): boolean {
+    return scenario.toolName === 'bash' && commandOf(scenario).includes('ls /missing');
+}
+
 export function isFileUpdate(scenario: ChatToolCallScenario): boolean {
     return scenario.toolName === 'write_file' && typeof scenario.previousFileContent === 'string';
+}
+
+export function isOneLineWrite(scenario: ChatToolCallScenario): boolean {
+    if (scenario.toolName !== 'write_file') return false;
+    const { input } = scenario;
+    if (input === null || typeof input !== 'object' || Array.isArray(input)) return false;
+    const content = 'content' in input ? input.content : undefined;
+    return typeof content === 'string' && !content.trimEnd().includes('\n');
 }
 
 const COMPLETED_TODOS = [

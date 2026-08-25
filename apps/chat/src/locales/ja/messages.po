@@ -64,6 +64,9 @@ msgstr "水"
 msgid "Join"
 msgstr "参加"
 
+msgid "Expand"
+msgstr ""
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "これは読み取り可能なテキストではなく、生の 32 バイトハッシュです。何を承認するかは誰にも分かりません。トランザクションまたはアローワンスの可能性があります。出所を正確に把握している場合にのみ署名してください。"
 
@@ -476,6 +479,9 @@ msgstr[0] "{label} の Cast # 件"
 
 msgid "Try searching for something else."
 msgstr "別のキーワードで検索してみてください。"
+
+msgid "Collapse"
+msgstr ""
 
 msgid "Ran command"
 msgstr "コマンドを実行しました"

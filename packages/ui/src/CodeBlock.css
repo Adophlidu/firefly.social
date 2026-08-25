@@ -28,7 +28,6 @@
 }
 
 .code-block__banner {
-    background: var(--color-light-bg);
     padding: 9px 14px;
     display: flex;
     justify-content: space-between;

@@ -6,7 +6,7 @@ import { Bars3Icon, EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import css from '#/BashToolResult.module.css';
+import css from '#/ToolResultPanel.module.css';
 
 interface ToolResultWrapModesProps {
     wrap: boolean;

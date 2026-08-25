@@ -3,11 +3,15 @@ import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
 import { ChatToolIconsDemo } from '#/components/catalog/ChatToolIconsDemo.js';
 import {
     BashToolResultErrorDemo,
+    BashToolResultMultilineDemo,
+    BashToolResultRunningDemo,
+    BashToolResultStackedDemo,
     BashToolResultSuccessDemo,
     BashToolResultTruncatedDemo,
-    FileToolResultGapDemo,
-    FileToolResultNewDemo,
-    FileToolResultUpdateDemo,
+    CodeToolResultGapDemo,
+    CodeToolResultNewDemo,
+    CodeToolResultOneLineDemo,
+    CodeToolResultUpdateDemo,
     TodoToolResultDemo,
 } from '#/components/catalog/ChatToolResultDemos.js';
 import { FollowupSuggestionsDemo, FollowupSuggestionsEmptyDemo } from '#/components/catalog/FollowupSuggestionsDemo.js';
@@ -20,8 +24,12 @@ import {
 import {
     ToolCallCardAskDemo,
     ToolCallCardBashDemo,
+    ToolCallCardBashRunningDemo,
+    ToolCallCardBashStackDemo,
     ToolCallCardErrorDemo,
+    ToolCallCardEtherscanRunningDemo,
     ToolCallCardFileDemo,
+    ToolCallCardFileOneLineDemo,
     ToolCallCardRunningDemo,
     ToolCallCardSettledDemo,
     ToolCallCardTodoCompleteDemo,
@@ -34,8 +42,15 @@ import {
 import {
     ToolFeedbackWindowRunningDemo,
     ToolFeedbackWindowSettledDemo,
+    ToolFeedbackWindowSwitchingDemo,
     ToolFeedbackWindowThinkingDemo,
 } from '#/components/catalog/ToolFeedbackWindowDemo.js';
+import {
+    ToolResultPanelCollapsedDemo,
+    ToolResultPanelOpenDemo,
+    ToolResultPanelOverflowDemo,
+    ToolResultPanelRunningDemo,
+} from '#/components/catalog/ToolResultPanelDemo.js';
 import {
     TurnActivityExploreRunningDemo,
     TurnActivityExploreSettledDemo,
@@ -102,7 +117,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'tool-call-card',
             title: 'Tool Call Card',
             description:
-                'Live @dimensiondev/ui/ToolCallCard — one tool row. Running rows pulse; settled rows mute the phrase after the name. Bash / file / todo expand a result body unless a parent window passes summaryOnly. A finished todo list collapses until you click the row. Ask and wallet cards stay interactive until you reply, then collapse to a one-line summary.',
+                'Live @dimensiondev/ui/ToolCallCard — one tool row. Running rows pulse; settled rows mute the phrase after the name. Bash / file / todo expand a result body unless a parent window passes summaryOnly. A one-line bash command or one-line file body starts collapsed; hover the panel and click the toolbar to expand. A running bash call pulses the terminal title. A finished todo list collapses until you click the row. Ask and wallet cards stay interactive until you reply, then collapse to a one-line summary.',
             examples: [
                 {
                     label: 'running',
@@ -141,16 +156,47 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 />`,
                 },
                 {
+                    label: 'etherscan running',
+                    description: 'In-flight etherscan_request — the explorer phrase pulses as plain text.',
+                    render: <ToolCallCardEtherscanRunningDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard part={etherscanPart} interactive isStreaming onRespond={onRespond} />`,
+                },
+                {
+                    label: 'bash running',
+                    description:
+                        'In-flight one-line bash — the title pulses and starts collapsed. Hover the panel and click the toolbar to expand.',
+                    render: <ToolCallCardBashRunningDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard part={bashPart} interactive isStreaming onRespond={onRespond} />`,
+                },
+                {
                     label: 'bash',
-                    description: 'Settled bash call with the compact terminal body.',
+                    description:
+                        'Settled one-line bash — starts collapsed. Hover the panel and click the toolbar to expand the terminal body.',
                     render: <ToolCallCardBashDemo />,
                     usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 
 <ToolCallCard part={bashPart} interactive={false} isStreaming={false} onRespond={onRespond} />`,
                 },
                 {
+                    label: 'bash stack',
+                    description: 'Consecutive bash cards sit 4px apart.',
+                    render: <ToolCallCardBashStackDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<>
+  <ToolCallCard part={gitStatusPart} interactive={false} isStreaming={false} onRespond={onRespond} />
+  <ToolCallCard part={pnpmTestPart} interactive={false} isStreaming={false} onRespond={onRespond} />
+  <ToolCallCard part={lsPart} interactive={false} isStreaming={false} onRespond={onRespond} />
+</>`,
+                },
+                {
                     label: 'file',
-                    description: 'write_file update — only the changed lines, with previousFileContent.',
+                    description:
+                        'write_file update with more than one diff line — the body stays open. +N/−N stay on the title bar.',
                     render: <ToolCallCardFileDemo />,
                     usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
 
@@ -161,6 +207,15 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
   previousFileContent={previous}
   onRespond={onRespond}
 />`,
+                },
+                {
+                    label: 'file one-line',
+                    description:
+                        'A one-line write starts collapsed. Hover the panel and click the toolbar to expand the diff.',
+                    render: <ToolCallCardFileOneLineDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard part={oneLineWritePart} interactive={false} isStreaming={false} onRespond={onRespond} />`,
                 },
                 {
                     label: 'todo',
@@ -236,6 +291,19 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             description:
                 'Live @dimensiondev/ui/ToolFeedbackWindow — the one-line live Tool window. Featured tools render ToolCallCard with summaryOnly; streaming reasoning replaces that row with Thinking… until the next call joins. Bash / file / todo bodies stay hidden until the window closes into Worked.',
             examples: [
+                {
+                    label: 'switching',
+                    description: 'A new featured call pushes the previous line up until it leaves the window.',
+                    render: <ToolFeedbackWindowSwitchingDemo />,
+                    usage: `import { ToolFeedbackWindow } from '@dimensiondev/ui/ToolFeedbackWindow';
+
+<ToolFeedbackWindow
+  part={part}
+  interactive
+  isStreaming
+  onRespond={onRespond}
+/>`,
+                },
                 {
                     label: 'running',
                     render: <ToolFeedbackWindowRunningDemo />,
@@ -316,6 +384,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'run',
+                    description: 'Two bash calls fold under Ran 2 commands. The panels stack with a 4px gap.',
                     render: <TurnActivityRunDemo />,
                     usage: `import { TurnActivityGroupRow } from '@dimensiondev/ui/TurnActivityGroup';
 
@@ -416,20 +485,80 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             ],
         },
         {
+            slug: 'tool-result-panel',
+            title: 'Tool Result Panel',
+            description:
+                'Live @dimensiondev/ui/ToolResultPanel — shared chrome for bash and code tool results. Title toolbar, wrap menu, and a collapsible body. The body starts at half of its cap; hover the body for a bottom fade and down arrow, then click to grow to twice the cap (or the content height when shorter). Hover swaps the lead icon for a caret; click the toolbar to expand a one-line start. Wrap stays in layout when collapsed so the bar height does not jump. BashToolResult and CodeToolResult compose this panel.',
+            examples: [
+                {
+                    label: 'collapsed',
+                    description: 'canCollapse — starts on the title. Hover and click the toolbar to expand.',
+                    render: <ToolResultPanelCollapsedDemo />,
+                    usage: `import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
+
+<ToolResultPanel canCollapse icon={icon} title="echo hello" reason="Shared panel chrome">
+  {(wrap) => <ToolResultPanelBody wrap={wrap}>{lines}</ToolResultPanelBody>}
+</ToolResultPanel>`,
+                },
+                {
+                    label: 'open',
+                    description:
+                        'Without canCollapse the body stays open. trailing is extra header chrome such as +N/−N.',
+                    render: <ToolResultPanelOpenDemo />,
+                    usage: `import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
+
+<ToolResultPanel icon={icon} title="notes.md" reason="Stays open" trailing={stat}>
+  {(wrap) => <ToolResultPanelBody wrap={wrap}>{lines}</ToolResultPanelBody>}
+</ToolResultPanel>`,
+                },
+                {
+                    label: 'running',
+                    description: 'compact + running — tighter stack spacing and a pulsing title.',
+                    render: <ToolResultPanelRunningDemo />,
+                    usage: `import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
+
+<ToolResultPanel compact running canCollapse icon={icon} title="pnpm test">
+  {(wrap) => <ToolResultPanelBody wrap={wrap}>{lines}</ToolResultPanelBody>}
+</ToolResultPanel>`,
+                },
+                {
+                    label: 'overflow',
+                    description:
+                        'Tall body starts at half cap. Hover the body for the fade and arrow; click to expand to 2× (or content height).',
+                    render: <ToolResultPanelOverflowDemo />,
+                    usage: `import { ToolResultPanel, ToolResultPanelBody } from '@dimensiondev/ui/ToolResultPanel';
+
+<ToolResultPanel icon={icon} title="constants.ts">
+  {(wrap) => <ToolResultPanelBody wrap={wrap}>{lines}</ToolResultPanelBody>}
+</ToolResultPanel>`,
+                },
+            ],
+        },
+        {
             slug: 'bash-tool-result',
             title: 'Bash Tool Result',
             description:
-                'Live @dimensiondev/ui/BashToolResult — compact terminal for a bash tool call. ToolCallCard builds this view from the Eve bash input/output; the catalog feeds the view directly.',
+                'Live @dimensiondev/ui/BashToolResult — compact terminal for a bash tool call, composed on ToolResultPanel. ToolCallCard builds this view from the Eve bash input/output; the catalog feeds the view directly. Pass running to pulse the title while the command is in flight. A one-line command starts collapsed; hover the panel and click the toolbar to expand. Multiline commands stay open.',
             examples: [
                 {
+                    label: 'running',
+                    description:
+                        'One-line command starts collapsed. Hover the panel and click the toolbar to expand; the title pulses while running.',
+                    render: <BashToolResultRunningDemo />,
+                    usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
+
+<BashToolResult running view={{ command, title, language: 'bash', reason: null, stdout: '', stderr: '', exitCode: null, truncated: false }} />`,
+                },
+                {
                     label: 'success',
+                    description: 'One-line command starts collapsed. Hover the panel and click the toolbar to expand.',
                     render: <BashToolResultSuccessDemo />,
                     usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
 
 <BashToolResult
   view={{
     command: 'git status --short',
-    title: 'Git',
+    title: 'git status --short',
     language: 'bash',
     reason: 'See dirty files',
     stdout,
@@ -441,13 +570,14 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'failed',
+                    description: 'One-line command starts collapsed. Hover the panel and click the toolbar to expand.',
                     render: <BashToolResultErrorDemo />,
                     usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
 
 <BashToolResult
   view={{
     command: 'ls /missing',
-    title: 'ls',
+    title: 'ls /missing',
     language: 'bash',
     reason: null,
     stdout: '',
@@ -459,45 +589,84 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
                 },
                 {
                     label: 'truncated',
+                    description: 'One-line command starts collapsed. Expand to see the truncated output footer.',
                     render: <BashToolResultTruncatedDemo />,
                     usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
 
 <BashToolResult view={{ ...view, truncated: true }} />`,
                 },
+                {
+                    label: 'multiline',
+                    description: 'A heredoc stays expanded — only one-line commands start collapsed.',
+                    render: <BashToolResultMultilineDemo />,
+                    usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
+
+<BashToolResult view={{ command: "python3 - <<'PY'\\nprint(1)\\nPY", title, language: 'python', reason, stdout, stderr: '', exitCode: 0, truncated: false }} />`,
+                },
+                {
+                    label: 'stacked',
+                    description: 'Consecutive bash panels sit 4px apart.',
+                    render: <BashToolResultStackedDemo />,
+                    usage: `import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
+
+<>
+  <BashToolResult view={gitStatusView} />
+  <BashToolResult view={pnpmTestView} />
+  <BashToolResult view={lsMissingView} />
+</>`,
+                },
             ],
         },
         {
-            slug: 'file-tool-result',
-            title: 'File Tool Result',
+            slug: 'code-tool-result',
+            title: 'Code Tool Result',
             description:
-                'Live @dimensiondev/ui/FileToolResult — compact diff card for write_file. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite.',
+                'Live @dimensiondev/ui/CodeToolResult — compact diff card for write_file, composed on ToolResultPanel. The lead icon is the VS Code file-type mark for the language; unknown types use the text glyph. Wrap / unwrap is in a header overflow menu. ToolCallCard builds this view with parseFileWrite. A one-line body starts collapsed; hover the panel and click the toolbar to expand. Multiline diffs stay open.',
             examples: [
                 {
+                    label: 'one-line',
+                    description:
+                        'A single-line write starts collapsed. Hover the panel and click the toolbar to expand.',
+                    render: <CodeToolResultOneLineDemo />,
+                    usage: `import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
+
+<CodeToolResult
+  view={{
+    title: 'VERSION',
+    path: '/workspace/VERSION',
+    language: 'plaintext',
+    reason: 'Bump version',
+    lines: [{ kind: 'add', text: '1.4.0' }],
+  }}
+/>`,
+                },
+                {
                     label: 'new file',
-                    render: <FileToolResultNewDemo />,
-                    usage: `import { FileToolResult } from '@dimensiondev/ui/FileToolResult';
+                    description: 'More than one line stays expanded.',
+                    render: <CodeToolResultNewDemo />,
+                    usage: `import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
 import { parseFileWrite } from '@dimensiondev/ui/parseFileWrite';
 
 const view = parseFileWrite({ filePath, content }, { existed: false, path: filePath });
-if (view) return <FileToolResult view={view} />;`,
+if (view) return <CodeToolResult view={view} />;`,
                 },
                 {
                     label: 'update',
                     description: 'Only the changed lines, colored as a diff.',
-                    render: <FileToolResultUpdateDemo />,
-                    usage: `import { FileToolResult } from '@dimensiondev/ui/FileToolResult';
+                    render: <CodeToolResultUpdateDemo />,
+                    usage: `import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
 import { parseFileWrite } from '@dimensiondev/ui/parseFileWrite';
 
 const view = parseFileWrite(input, output, previousFileContent);
-if (view) return <FileToolResult view={view} />;`,
+if (view) return <CodeToolResult view={view} />;`,
                 },
                 {
                     label: 'gap',
                     description: 'Disconnected hunks insert a ··· marker.',
-                    render: <FileToolResultGapDemo />,
-                    usage: `import { FileToolResult } from '@dimensiondev/ui/FileToolResult';
+                    render: <CodeToolResultGapDemo />,
+                    usage: `import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
 
-<FileToolResult
+<CodeToolResult
   view={{
     title: 'toolRowModel.ts',
     path,

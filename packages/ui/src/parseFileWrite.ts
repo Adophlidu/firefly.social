@@ -132,25 +132,26 @@ function isDiffHeader(line: string): boolean {
 }
 
 function parseUnifiedDiffLines(text: string): FileDiffLine[] | null {
-    const lines: FileDiffLine[] = [];
+    const ops: FileDiffLine[] = [];
     let pendingGap = false;
 
     for (const line of text.split('\n')) {
         if (isDiffHeader(line) || line.startsWith(' ')) {
-            if (lines.length > 0) pendingGap = true;
+            if (ops.length > 0) pendingGap = true;
             continue;
         }
 
         if (line.startsWith('+') || line.startsWith('-')) {
             if (pendingGap) {
-                lines.push({ kind: 'gap', text: '···' });
+                ops.push({ kind: 'gap', text: '···' });
                 pendingGap = false;
             }
-            lines.push({ kind: line.startsWith('+') ? 'add' : 'delete', text: line.slice(1) });
+            ops.push({ kind: line.startsWith('+') ? 'add' : 'delete', text: line.slice(1) });
         }
     }
 
-    return lines.length > 0 ? lines : null;
+    if (ops.length === 0) return null;
+    return compactChangedLines(ops);
 }
 
 function splitContentLines(text: string): string[] {
@@ -165,10 +166,201 @@ function contentLines(text: string, kind: FileDiffLineKind): FileDiffLine[] {
 }
 
 const DIFF_MAX_CELLS = 1_000_000;
+const RESEMBLE_PREFIX = 240;
+const RESEMBLE_DICE = 0.6;
+const RESEMBLE_SUBSTRING = 8;
+
+/** Trimmed equality so indent-only changes still anchor the same row. */
+function lineAnchorEqual(left: string, right: string): boolean {
+    return left === right || left.trim() === right.trim();
+}
+
+function diceOverlap(left: string, right: string): number {
+    if (left === right) return 1;
+    if (left.length < 2 || right.length < 2) return 0;
+
+    const count = (text: string): Map<string, number> => {
+        const grams = new Map<string, number>();
+        for (let index = 0; index < text.length - 1; index += 1) {
+            const gram = text.slice(index, index + 2);
+            grams.set(gram, (grams.get(gram) ?? 0) + 1);
+        }
+
+        return grams;
+    };
+
+    const leftGrams = count(left);
+    const rightGrams = count(right);
+    let overlap = 0;
+    let leftSize = 0;
+    let rightSize = 0;
+    for (const size of leftGrams.values()) leftSize += size;
+
+    for (const size of rightGrams.values()) rightSize += size;
+
+    for (const [gram, size] of leftGrams) {
+        overlap += Math.min(size, rightGrams.get(gram) ?? 0);
+    }
+
+    return (2 * overlap) / (leftSize + rightSize);
+}
+
+/** True when two changed rows are still the same logical line (edit / wrap / minify). */
+function linesResemble(left: string, right: string): boolean {
+    const a = left.trim();
+    const b = right.trim();
+    if (a === b) return true;
+    if (a.length === 0 || b.length === 0) return false;
+
+    const shorter = a.length <= b.length ? a : b;
+    const longer = a.length <= b.length ? b : a;
+    if (shorter.length >= RESEMBLE_SUBSTRING && longer.includes(shorter)) return true;
+    return diceOverlap(a.slice(0, RESEMBLE_PREFIX), b.slice(0, RESEMBLE_PREFIX)) >= RESEMBLE_DICE;
+}
+
+function lcsTable(
+    oldLines: readonly string[],
+    newLines: readonly string[],
+    equal: (left: string, right: string) => boolean,
+): number[][] {
+    const n = oldLines.length;
+    const m = newLines.length;
+    const dp: number[][] = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(0));
+    for (let i = 1; i <= n; i += 1) {
+        const oldLine = oldLines[i - 1] ?? '';
+        const row = dp[i];
+        const prev = dp[i - 1];
+        if (!row || !prev) continue;
+
+        for (let j = 1; j <= m; j += 1) {
+            row[j] = equal(oldLine, newLines[j - 1] ?? '')
+                ? (prev[j - 1] ?? 0) + 1
+                : Math.max(prev[j] ?? 0, row[j - 1] ?? 0);
+        }
+    }
+
+    return dp;
+}
+
+function zipReplacement(deletes: readonly string[], adds: readonly string[]): FileDiffLine[] {
+    const lines: FileDiffLine[] = [];
+    const shared = Math.min(deletes.length, adds.length);
+    for (let index = 0; index < shared; index += 1) {
+        lines.push({ kind: 'delete', text: deletes[index] ?? '' }, { kind: 'add', text: adds[index] ?? '' });
+    }
+
+    for (let index = shared; index < deletes.length; index += 1) {
+        lines.push({ kind: 'delete', text: deletes[index] ?? '' });
+    }
+
+    for (let index = shared; index < adds.length; index += 1) {
+        lines.push({ kind: 'add', text: adds[index] ?? '' });
+    }
+
+    return lines;
+}
+
+/**
+ * Pair a delete-run with the following add-run. Similar rows become adjacent
+ * -/+ lines; leftover rows zip so a rewrite isn't all minuses then all pluses.
+ */
+function alignReplacement(oldLines: readonly string[], newLines: readonly string[]): FileDiffLine[] {
+    const n = oldLines.length;
+    const m = newLines.length;
+    if (n === 0) return newLines.map((text) => ({ kind: 'add' as const, text }));
+    if (m === 0) return oldLines.map((text) => ({ kind: 'delete' as const, text }));
+    if (n * m > DIFF_MAX_CELLS) return zipReplacement(oldLines, newLines);
+
+    const dp = lcsTable(oldLines, newLines, linesResemble);
+    const steps: Array<{ kind: 'pair' | 'delete' | 'add'; oldText: string; newText: string }> = [];
+    let i = n;
+    let j = m;
+    while (i > 0 || j > 0) {
+        const oldText = oldLines[i - 1] ?? '';
+        const newText = newLines[j - 1] ?? '';
+        if (i > 0 && j > 0 && linesResemble(oldText, newText)) {
+            steps.push({ kind: 'pair', oldText, newText });
+            i -= 1;
+            j -= 1;
+            continue;
+        }
+        const up = i > 0 ? (dp[i - 1]?.[j] ?? 0) : -1;
+        const left = j > 0 ? (dp[i]?.[j - 1] ?? 0) : -1;
+        if (j > 0 && (i === 0 || left >= up)) {
+            steps.push({ kind: 'add', oldText: '', newText });
+            j -= 1;
+        } else {
+            steps.push({ kind: 'delete', oldText, newText: '' });
+            i -= 1;
+        }
+    }
+
+    steps.reverse();
+
+    const lines: FileDiffLine[] = [];
+    let pendingDeletes: string[] = [];
+    let pendingAdds: string[] = [];
+    const flushPending = () => {
+        if (pendingDeletes.length === 0 && pendingAdds.length === 0) return;
+        lines.push(...zipReplacement(pendingDeletes, pendingAdds));
+        pendingDeletes = [];
+        pendingAdds = [];
+    };
+
+    for (const step of steps) {
+        if (step.kind === 'pair') {
+            flushPending();
+            if (step.oldText === step.newText) continue;
+            lines.push({ kind: 'delete', text: step.oldText }, { kind: 'add', text: step.newText });
+            continue;
+        }
+        if (step.kind === 'delete') pendingDeletes.push(step.oldText);
+        else pendingAdds.push(step.newText);
+    }
+
+    flushPending();
+    return lines;
+}
+
+function compactChangedLines(ops: readonly FileDiffLine[]): FileDiffLine[] {
+    const lines: FileDiffLine[] = [];
+    let pendingGap = false;
+    let hunkDeletes: string[] = [];
+    let hunkAdds: string[] = [];
+
+    const flushHunk = () => {
+        if (hunkDeletes.length === 0 && hunkAdds.length === 0) return;
+        if (pendingGap && lines.length > 0) {
+            lines.push({ kind: 'gap', text: '···' });
+            pendingGap = false;
+        }
+        lines.push(...alignReplacement(hunkDeletes, hunkAdds));
+        hunkDeletes = [];
+        hunkAdds = [];
+    };
+
+    for (const op of ops) {
+        if (op.kind === 'gap' || op.kind === 'context') {
+            flushHunk();
+            if (lines.length > 0) pendingGap = true;
+            continue;
+        }
+        if (op.kind === 'add') {
+            hunkAdds.push(op.text);
+            continue;
+        }
+        if (hunkAdds.length > 0) flushHunk();
+        hunkDeletes.push(op.text);
+    }
+
+    flushHunk();
+    return lines;
+}
 
 /**
  * Line-level LCS diff that keeps only added and deleted lines. Unchanged
  * runs become a single gap marker so two distant edits stay visually separate.
+ * Replacement hunks are interleaved (- then +) instead of all deletes then all adds.
  */
 export function diffChangedLines(before: string, after: string): FileDiffLine[] {
     const oldLines = splitContentLines(before);
@@ -178,24 +370,15 @@ export function diffChangedLines(before: string, after: string): FileDiffLine[] 
     if (n === 0 && m === 0) return [];
     if (n * m > DIFF_MAX_CELLS) return [];
 
-    const dp: number[][] = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(0));
-    for (let i = 1; i <= n; i += 1) {
-        const oldLine = oldLines[i - 1];
-        const row = dp[i];
-        const prev = dp[i - 1];
-        if (!row || !prev) continue;
-
-        for (let j = 1; j <= m; j += 1) {
-            row[j] = oldLine === newLines[j - 1] ? (prev[j - 1] ?? 0) + 1 : Math.max(prev[j] ?? 0, row[j - 1] ?? 0);
-        }
-    }
-
+    const dp = lcsTable(oldLines, newLines, lineAnchorEqual);
     const ops: FileDiffLine[] = [];
     let i = n;
     let j = m;
     while (i > 0 || j > 0) {
-        if (i > 0 && j > 0 && oldLines[i - 1] === newLines[j - 1]) {
-            ops.push({ kind: 'context', text: oldLines[i - 1] ?? '' });
+        const oldText = oldLines[i - 1] ?? '';
+        const newText = newLines[j - 1] ?? '';
+        if (i > 0 && j > 0 && lineAnchorEqual(oldText, newText)) {
+            ops.push({ kind: 'context', text: oldText });
             i -= 1;
             j -= 1;
             continue;
@@ -203,31 +386,16 @@ export function diffChangedLines(before: string, after: string): FileDiffLine[] 
         const up = i > 0 ? (dp[i - 1]?.[j] ?? 0) : -1;
         const left = j > 0 ? (dp[i]?.[j - 1] ?? 0) : -1;
         if (j > 0 && (i === 0 || left >= up)) {
-            ops.push({ kind: 'add', text: newLines[j - 1] ?? '' });
+            ops.push({ kind: 'add', text: newText });
             j -= 1;
         } else {
-            ops.push({ kind: 'delete', text: oldLines[i - 1] ?? '' });
+            ops.push({ kind: 'delete', text: oldText });
             i -= 1;
         }
     }
 
     ops.reverse();
-
-    const lines: FileDiffLine[] = [];
-    let pendingGap = false;
-    for (const op of ops) {
-        if (op.kind === 'context') {
-            if (lines.length > 0) pendingGap = true;
-            continue;
-        }
-        if (pendingGap) {
-            lines.push({ kind: 'gap', text: '···' });
-            pendingGap = false;
-        }
-        lines.push(op);
-    }
-
-    return lines;
+    return compactChangedLines(ops);
 }
 
 function samePath(left: string, right: string): boolean {

@@ -64,6 +64,9 @@ msgstr "수"
 msgid "Join"
 msgstr "참여"
 
+msgid "Expand"
+msgstr ""
+
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "이것은 읽을 수 있는 텍스트가 아니라 32바이트 해시입니다. 무엇을 승인하는지 알 수 없으며, 트랜잭션이거나 허용량일 수 있습니다. 출처를 정확히 아는 경우에만 서명하세요."
 
@@ -476,6 +479,9 @@ msgstr[0] "{label}의 Cast #개"
 
 msgid "Try searching for something else."
 msgstr "다른 항목을 검색해 보세요."
+
+msgid "Collapse"
+msgstr ""
 
 msgid "Ran command"
 msgstr "명령을 실행함"

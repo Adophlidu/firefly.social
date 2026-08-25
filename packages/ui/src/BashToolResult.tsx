@@ -3,16 +3,23 @@
 import '#/Highlight.css';
 
 import { classNames } from '@dimensiondev/utils/classNames';
+import { CommandLineIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useMemo, useState } from 'react';
+import { memo, type ReactNode, useMemo } from 'react';
 
-import css from '#/BashToolResult.module.css';
 import { highlightCommandTree, type HighlightNode } from '#/highlightCommand.js';
 import type { BashResultView } from '#/parseBashResult.js';
-import { ToolResultWrapModes } from '#/ToolResultWrapModes.js';
+import { ToolResultPanel, ToolResultPanelBody } from '#/ToolResultPanel.js';
+import css from '#/ToolResultPanel.module.css';
 
 interface BashToolResultProps {
     view: BashResultView;
+    /** Pulse the header title while the call is still in flight. */
+    running?: boolean;
+}
+
+function isSingleLineCommand(command: string): boolean {
+    return !command.trimEnd().includes('\n');
 }
 
 function renderHighlightNodes(nodes: readonly HighlightNode[]): ReactNode {
@@ -38,12 +45,10 @@ function renderPlainLines(text: string, keyPrefix: string, className: string): R
 }
 
 /**
- * Compact terminal for a `bash` tool call: same chrome as FileToolResult /
- * CodeBlock (title bar, wrap toggle, then a code body). The command is a
- * `$` gutter row; stdout and stderr follow as code rows.
+ * Compact terminal for a `bash` tool call. Chrome lives in ToolResultPanel;
+ * this file renders the `$` command row plus stdout / stderr.
  */
-export const BashToolResult = memo(function BashToolResult({ view }: BashToolResultProps) {
-    const [wrap, setWrap] = useState(true);
+export const BashToolResult = memo(function BashToolResult({ view, running = false }: BashToolResultProps) {
     const failed = view.exitCode !== null && view.exitCode !== 0;
     const stderr = view.stderr.trimEnd();
     const stdout = view.stdout.trimEnd();
@@ -51,39 +56,43 @@ export const BashToolResult = memo(function BashToolResult({ view }: BashToolRes
     const highlighted = useMemo(() => highlightCommandTree(view.command, view.language), [view.command, view.language]);
 
     return (
-        <div className={css.terminal}>
-            <div className={classNames(css.header, css.fileHeader)}>
-                <div className={css.headerCopy}>
-                    <span className={css.title}>{view.title}</span>
-                    {view.reason ? <span className={css.reason}>{view.reason}</span> : null}
-                </div>
-                <ToolResultWrapModes wrap={wrap} onWrapChange={setWrap} />
-            </div>
-            <pre className={classNames(css.body, css.diffBody, wrap ? css.diffWrap : css.diffNoWrap)}>
-                <span className={css.line}>
-                    <span className={css.gutter} aria-hidden>
-                        $
-                    </span>
-                    <code className={css.lineCode}>{renderHighlightNodes(highlighted)}</code>
-                </span>
-                {stdout ? renderPlainLines(stdout, 'out', css.line) : null}
-                {stderr ? renderPlainLines(stderr, 'err', classNames(css.line, css.lineStderr)) : null}
-                {!stdout && !stderr && failed ? (
-                    <span className={classNames(css.line, css.lineStderr)}>
+        <ToolResultPanel
+            compact
+            running={running}
+            canCollapse={isSingleLineCommand(view.command)}
+            icon={<CommandLineIcon width={14} height={14} aria-hidden />}
+            title={view.title}
+            reason={view.reason}
+            footer={
+                view.truncated ? (
+                    <p className={css.truncated}>
+                        <Trans>Output truncated</Trans>
+                    </p>
+                ) : null
+            }
+        >
+            {(wrap) => (
+                <ToolResultPanelBody wrap={wrap}>
+                    <span className={css.line}>
                         <span className={css.gutter} aria-hidden>
-                            {' '}
+                            $
                         </span>
-                        <code className={css.lineCode}>
-                            <Trans>exit {exitCode}</Trans>
-                        </code>
+                        <code className={css.lineCode}>{renderHighlightNodes(highlighted)}</code>
                     </span>
-                ) : null}
-            </pre>
-            {view.truncated ? (
-                <p className={css.truncated}>
-                    <Trans>Output truncated</Trans>
-                </p>
-            ) : null}
-        </div>
+                    {stdout ? renderPlainLines(stdout, 'out', css.line) : null}
+                    {stderr ? renderPlainLines(stderr, 'err', classNames(css.line, css.lineStderr)) : null}
+                    {!stdout && !stderr && failed ? (
+                        <span className={classNames(css.line, css.lineStderr)}>
+                            <span className={css.gutter} aria-hidden>
+                                {' '}
+                            </span>
+                            <code className={css.lineCode}>
+                                <Trans>exit {exitCode}</Trans>
+                            </code>
+                        </span>
+                    ) : null}
+                </ToolResultPanelBody>
+            )}
+        </ToolResultPanel>
     );
 });

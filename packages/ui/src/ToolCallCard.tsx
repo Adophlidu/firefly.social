@@ -7,7 +7,7 @@ import { memo, type ReactNode, useState } from 'react';
 
 import { BashToolResult } from '#/BashToolResult.js';
 import type { ChatToolPart } from '#/chatToolTypes.js';
-import { FileDiffStat, FileToolResult } from '#/FileToolResult.js';
+import { CodeToolResult, FileDiffStat } from '#/CodeToolResult.js';
 import { getStoredInputResponse } from '#/inputResponseStore.js';
 import { parseBashResult } from '#/parseBashResult.js';
 import { parseFileDiff } from '#/parseFileDiff.js';
@@ -112,11 +112,13 @@ function ToolRowExpandChevron({ expanded }: { expanded: boolean }) {
  * a result sentence once it arrives, or the error message (in the error
  * color) if it fails. `write_file` and `bash` hide this summary row once
  * their code panel is visible; `write_file` shows green `+N` / red `-N` on
- * that panel's toolbar. `todo` renders each step with a status icon and
+ * that panel's toolbar. A running `bash` call pulses the panel title
+ * instead. `todo` renders each step with a status icon and
  * strikes through finished items. A finished list (every step completed or
  * cancelled) starts collapsed; click the row to expand every item.
  * A running call pulses the whole summary row left-to-right instead of a
- * spinner.
+ * spinner. Explorer links stay plain text until the call settles so the
+ * mask can sweep the phrase.
  *
  * When the turn is parked on `approval-requested` (firefly_agent's HITL
  * pause, doc/api.md §6), this renders an approval card instead. Question
@@ -175,6 +177,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                         type="button"
                         className="group flex h-6 w-full min-w-0 items-center text-left"
                         aria-expanded={questionExpanded}
+                        data-expand-toggle=""
                         onClick={() => setQuestionExpanded((current) => !current)}
                     >
                         <span className="flex min-w-0 items-center">
@@ -211,6 +214,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                         type="button"
                         className="group flex h-6 w-full min-w-0 items-center text-left"
                         aria-expanded={walletExpanded}
+                        data-expand-toggle=""
                         onClick={() => setWalletExpanded((current) => !current)}
                     >
                         <span className="flex min-w-0 items-center">
@@ -369,7 +373,7 @@ export const ToolCallCard = memo(function ToolCallCard({
     );
 
     const summaryText = toolRowDetail(model);
-    const summaryHref = !isError && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
+    const summaryHref = !isRunning && !isError && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
     const bashView =
         !summaryOnly && part.toolName === 'bash'
             ? parseBashResult(part.input, part.state === 'output-available' ? part.output : undefined)
@@ -408,7 +412,10 @@ export const ToolCallCard = memo(function ToolCallCard({
     const hideSummaryRow = !isError && (bashView !== null || fileView !== null);
 
     return (
-        <div className="flex flex-col" data-state={isRunning ? 'running' : undefined}>
+        <div
+            className={classNames('flex flex-col', bashView ? css.bashCard : undefined)}
+            data-state={isRunning ? 'running' : undefined}
+        >
             {hideSummaryRow ? null : (
                 <div className="flex h-6 w-full items-center gap-2">
                     <div className="flex h-6 min-w-0 flex-1 items-center">
@@ -417,6 +424,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                                 type="button"
                                 className="group flex h-6 w-full min-w-0 items-center text-left"
                                 aria-expanded={todosExpanded}
+                                data-expand-toggle=""
                                 onClick={() => setTodosExpanded((current) => !current)}
                             >
                                 {summaryInner}
@@ -430,8 +438,8 @@ export const ToolCallCard = memo(function ToolCallCard({
                 </div>
             )}
 
-            {bashView ? <BashToolResult view={bashView} /> : null}
-            {fileView ? <FileToolResult view={fileView} stat={fileDiff} /> : null}
+            {bashView ? <BashToolResult view={bashView} running={isRunning} /> : null}
+            {fileView ? <CodeToolResult view={fileView} stat={fileDiff} /> : null}
             {showTodoList && todoItems ? <TodoToolResult items={todoItems} /> : null}
         </div>
     );

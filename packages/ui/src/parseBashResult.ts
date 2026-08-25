@@ -2,18 +2,19 @@
  * Eve's framework `bash` tool (BASH_INPUT_SCHEMA / BASH_OUTPUT_SCHEMA):
  * `{ command }` in, `{ exitCode, stderr, stdout, truncated }` out.
  * The client also sees a bare stdout string when a projection unwraps the object.
- * Extra `description` / `reason` keys are shown under the title when present.
+ * Extra `title` / `description` / `reason` keys become the subtitle when present;
+ * the panel title is the full command.
  */
 
 export type BashHighlightLanguage = 'bash' | 'python' | 'javascript';
 
 export interface BashResultView {
     readonly command: string;
-    /** Display name of the program being run (`python3` → `Python`). */
+    /** Panel title: the full command. */
     readonly title: string;
     /** Syntax highlighter to use for the invoked statement. */
     readonly language: BashHighlightLanguage;
-    /** Optional human reason when the tool sent `description` / `reason`. */
+    /** Extra blurb when the tool sent both a `title` and a distinct `description`. */
     readonly reason: string | null;
     readonly stdout: string;
     readonly stderr: string;
@@ -92,6 +93,10 @@ function readDescription(input: unknown): string | null {
     const record = inputRecord(input);
     if (!record) return null;
     return asString(record.description) ?? asString(record.reason);
+}
+
+function readInputTitle(input: unknown): string | null {
+    return asString(inputRecord(input)?.title);
 }
 
 function displayCommandName(bin: string): string {
@@ -178,15 +183,16 @@ export function parseBashResult(input: unknown, output: unknown): BashResultView
     const command = readCommand(input);
     if (!command) return null;
 
+    const programName = bashCommandTitle(command);
+    const inputTitle = readInputTitle(input);
     const description = readDescription(input);
-    const title = bashCommandTitle(command);
-    const reason = description ? firstLine(description) : null;
+    const reason = firstLine(description ?? inputTitle ?? '');
 
     return {
         command,
-        title,
-        language: bashCommandLanguage(title),
-        reason: reason && reason !== title ? reason : null,
+        title: command,
+        language: bashCommandLanguage(programName),
+        reason: reason && reason !== command ? reason : null,
         ...readOutputFields(output),
     };
 }

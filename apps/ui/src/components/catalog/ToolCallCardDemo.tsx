@@ -9,6 +9,9 @@ import {
     catalogScenario,
     isFileUpdate,
     isGitStatusBash,
+    isLsMissingBash,
+    isOneLineWrite,
+    isPnpmTestBash,
 } from '#/components/catalog/chatCatalogFixtures.js';
 import { type DemoCallAnswer, demoCallToPart } from '#/components/catalog/chatToolCallScenarios.js';
 
@@ -61,11 +64,62 @@ export const ToolCallCardErrorDemo = memo(function ToolCallCardErrorDemo() {
     );
 });
 
+export const ToolCallCardBashRunningDemo = memo(function ToolCallCardBashRunningDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={catalogPart('catalog-bash-running', 'bash', 'running', { match: isGitStatusBash })}
+                interactive
+                isStreaming
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
+export const ToolCallCardEtherscanRunningDemo = memo(function ToolCallCardEtherscanRunningDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={catalogPart('catalog-etherscan-running', 'etherscan_request', 'running')}
+                interactive
+                isStreaming
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
 export const ToolCallCardBashDemo = memo(function ToolCallCardBashDemo() {
     return (
         <CardFrame>
             <ToolCallCard
                 part={catalogPart('catalog-bash-settled', 'bash', 'success', { match: isGitStatusBash })}
+                interactive={false}
+                isStreaming={false}
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
+export const ToolCallCardBashStackDemo = memo(function ToolCallCardBashStackDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={catalogPart('catalog-bash-stack-status', 'bash', 'success', { match: isGitStatusBash })}
+                interactive={false}
+                isStreaming={false}
+                onRespond={noopRespond}
+            />
+            <ToolCallCard
+                part={catalogPart('catalog-bash-stack-test', 'bash', 'success', { match: isPnpmTestBash })}
+                interactive={false}
+                isStreaming={false}
+                onRespond={noopRespond}
+            />
+            <ToolCallCard
+                part={catalogPart('catalog-bash-stack-ls', 'bash', 'success', { match: isLsMissingBash })}
                 interactive={false}
                 isStreaming={false}
                 onRespond={noopRespond}
@@ -83,6 +137,19 @@ export const ToolCallCardFileDemo = memo(function ToolCallCardFileDemo() {
                 interactive={false}
                 isStreaming={false}
                 previousFileContent={scenario.previousFileContent}
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
+export const ToolCallCardFileOneLineDemo = memo(function ToolCallCardFileOneLineDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={catalogPart('catalog-write-oneline', 'write_file', 'success', { match: isOneLineWrite })}
+                interactive={false}
+                isStreaming={false}
                 onRespond={noopRespond}
             />
         </CardFrame>

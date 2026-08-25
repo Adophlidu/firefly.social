@@ -1,9 +1,29 @@
 'use client';
 
 import { BashToolResult } from '@dimensiondev/ui/BashToolResult';
-import { FileToolResult } from '@dimensiondev/ui/FileToolResult';
+import { CodeToolResult } from '@dimensiondev/ui/CodeToolResult';
 import { TodoToolResult } from '@dimensiondev/ui/TodoToolResult';
 import { memo } from 'react';
+
+export const BashToolResultRunningDemo = memo(function BashToolResultRunningDemo() {
+    return (
+        <div className="w-full">
+            <BashToolResult
+                running
+                view={{
+                    command: 'git status --short',
+                    title: 'git status --short',
+                    language: 'bash',
+                    reason: 'See dirty files',
+                    stdout: '',
+                    stderr: '',
+                    exitCode: null,
+                    truncated: false,
+                }}
+            />
+        </div>
+    );
+});
 
 export const BashToolResultSuccessDemo = memo(function BashToolResultSuccessDemo() {
     return (
@@ -11,7 +31,7 @@ export const BashToolResultSuccessDemo = memo(function BashToolResultSuccessDemo
             <BashToolResult
                 view={{
                     command: 'git status --short',
-                    title: 'Git',
+                    title: 'git status --short',
                     language: 'bash',
                     reason: 'See dirty files',
                     stdout: ' M apps/chat/src/components/AssistantMessage.tsx\n?? apps/ui/src/components/catalog/ChatToolCallsDemo.tsx',
@@ -30,12 +50,31 @@ export const BashToolResultErrorDemo = memo(function BashToolResultErrorDemo() {
             <BashToolResult
                 view={{
                     command: 'ls /missing',
-                    title: 'ls',
+                    title: 'ls /missing',
                     language: 'bash',
                     reason: null,
                     stdout: '',
                     stderr: 'ls: /missing: No such file or directory',
                     exitCode: 1,
+                    truncated: false,
+                }}
+            />
+        </div>
+    );
+});
+
+export const BashToolResultMultilineDemo = memo(function BashToolResultMultilineDemo() {
+    return (
+        <div className="w-full">
+            <BashToolResult
+                view={{
+                    command: "python3 - <<'PY'\nprint(1)\nPY",
+                    title: "python3 - <<'PY'\nprint(1)\nPY",
+                    language: 'python',
+                    reason: 'Convert hex strings to decimals',
+                    stdout: '1',
+                    stderr: '',
+                    exitCode: 0,
                     truncated: false,
                 }}
             />
@@ -49,7 +88,7 @@ export const BashToolResultTruncatedDemo = memo(function BashToolResultTruncated
             <BashToolResult
                 view={{
                     command: 'pnpm test --filter=@dimensiondev/firefly-chat',
-                    title: 'pnpm',
+                    title: 'pnpm test --filter=@dimensiondev/firefly-chat',
                     language: 'bash',
                     reason: 'Run chat unit tests',
                     stdout: '✓ tests/toolRowModel.test.ts (18)\n✓ tests/turnTimeline.test.ts (16)',
@@ -62,10 +101,69 @@ export const BashToolResultTruncatedDemo = memo(function BashToolResultTruncated
     );
 });
 
-export const FileToolResultNewDemo = memo(function FileToolResultNewDemo() {
+export const BashToolResultStackedDemo = memo(function BashToolResultStackedDemo() {
     return (
         <div className="w-full">
-            <FileToolResult
+            <BashToolResult
+                view={{
+                    command: 'git status --short',
+                    title: 'git status --short',
+                    language: 'bash',
+                    reason: 'See dirty files',
+                    stdout: ' M apps/chat/src/components/AssistantMessage.tsx\n?? apps/ui/src/components/catalog/ChatToolCallsDemo.tsx',
+                    stderr: '',
+                    exitCode: 0,
+                    truncated: false,
+                }}
+            />
+            <BashToolResult
+                view={{
+                    command: 'pnpm test --filter=@dimensiondev/firefly-chat',
+                    title: 'pnpm test --filter=@dimensiondev/firefly-chat',
+                    language: 'bash',
+                    reason: 'Run chat unit tests',
+                    stdout: '✓ tests/toolRowModel.test.ts (18)\n✓ tests/turnTimeline.test.ts (16)',
+                    stderr: 'warning: extra peer dependency',
+                    exitCode: 0,
+                    truncated: true,
+                }}
+            />
+            <BashToolResult
+                view={{
+                    command: 'ls /missing',
+                    title: 'ls /missing',
+                    language: 'bash',
+                    reason: null,
+                    stdout: '',
+                    stderr: 'ls: /missing: No such file or directory',
+                    exitCode: 1,
+                    truncated: false,
+                }}
+            />
+        </div>
+    );
+});
+
+export const CodeToolResultOneLineDemo = memo(function CodeToolResultOneLineDemo() {
+    return (
+        <div className="w-full">
+            <CodeToolResult
+                view={{
+                    title: 'VERSION',
+                    path: '/workspace/VERSION',
+                    language: 'plaintext',
+                    reason: 'Bump version',
+                    lines: [{ kind: 'add', text: '1.4.0' }],
+                }}
+            />
+        </div>
+    );
+});
+
+export const CodeToolResultNewDemo = memo(function CodeToolResultNewDemo() {
+    return (
+        <div className="w-full">
+            <CodeToolResult
                 view={{
                     title: 'QuoteCard.tsx',
                     path: '/workspace/apps/chat/src/components/QuoteCard.tsx',
@@ -82,10 +180,10 @@ export const FileToolResultNewDemo = memo(function FileToolResultNewDemo() {
     );
 });
 
-export const FileToolResultUpdateDemo = memo(function FileToolResultUpdateDemo() {
+export const CodeToolResultUpdateDemo = memo(function CodeToolResultUpdateDemo() {
     return (
         <div className="w-full">
-            <FileToolResult
+            <CodeToolResult
                 view={{
                     title: 'toolRowModel.ts',
                     path: '/workspace/packages/ui/src/toolRowModel.ts',
@@ -101,10 +199,10 @@ export const FileToolResultUpdateDemo = memo(function FileToolResultUpdateDemo()
     );
 });
 
-export const FileToolResultGapDemo = memo(function FileToolResultGapDemo() {
+export const CodeToolResultGapDemo = memo(function CodeToolResultGapDemo() {
     return (
         <div className="w-full">
-            <FileToolResult
+            <CodeToolResult
                 view={{
                     title: 'toolRowModel.ts',
                     path: '/workspace/packages/ui/src/toolRowModel.ts',

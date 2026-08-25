@@ -373,6 +373,9 @@ msgstr "{0}명이 듣는 중"
 msgid "No trades found"
 msgstr "거래 내역 없음"
 
+msgid "Expand"
+msgstr ""
+
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "작업이 아직 진행 중입니다. 나중에 <0>이 페이지</0>에서 확인하세요"
 
@@ -2982,6 +2985,9 @@ msgstr "/{0} 숨김 해제"
 
 msgid "Sent"
 msgstr "전송됨"
+
+msgid "Collapse"
+msgstr ""
 
 msgid "No open orders found."
 msgstr "미체결 주문이 없습니다."
