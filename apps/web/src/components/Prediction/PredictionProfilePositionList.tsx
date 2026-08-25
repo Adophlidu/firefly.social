@@ -131,13 +131,14 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
 
     // Active (current) positions query
     const activeQueryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'positions', address.toLowerCase(), 'current'],
+        queryKey: ['bets', 'positions', address.toLowerCase(), 'current', platform],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             try {
                 return await getPredictionPositionList(platform, {
                     address: fetchAddress,
                     isProxyAddress: !!proxyAddress,
+                    includeClaimable: platform === PredictionPlatform.Polymarket,
                     indicator,
                     positionType: 'current',
                     locale,
@@ -153,7 +154,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
 
     // Closed positions query
     const closedQueryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'positions', address.toLowerCase(), 'closed'],
+        queryKey: ['bets', 'positions', address.toLowerCase(), 'closed', platform],
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             try {

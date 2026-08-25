@@ -24,6 +24,8 @@ interface Options {
     positionType?: 'current' | 'closed';
     sortBy?: PolymarketV2PositionSortBy;
     sortDirection?: PolymarketV2PositionSortDirection;
+    /** Merge unclaimed (redeemable) resolved positions into the current list, polymarket.com-style. */
+    includeClaimable?: boolean;
 }
 
 export function mapV2ToUI(position: PolymarketPositionV2Data, isClosed: boolean): PredictionPositionDataForUI {
@@ -54,6 +56,12 @@ export function mapV2ToUI(position: PolymarketPositionV2Data, isClosed: boolean)
         is_closed: isClosed,
         isClaimable: position.redeemable ?? false,
         isWin: pnl > 0,
+        // Claim-deep-link payload parity with apps/wallet's mapPolymarketV2ToLegacy:
+        // the wallet claim flow branches on negRisk (contract choice), offset (amount
+        // tuple index) and tokenId (optimistic cache removal).
+        negRisk: position.negativeRisk ?? false,
+        offset: position.outcomeIndex ?? 0,
+        tokenId: position.asset ?? '',
         marketSlug: position.slug ?? '',
         outcomeIndex: position.outcomeIndex,
         pnl,
@@ -81,57 +89,54 @@ export async function getPredictionPositionList(
                 sortBy,
                 sortDirection,
                 locale,
+                includeClaimable,
             } = options;
             const isClosed = positionType === 'closed';
 
             if (isClosed) {
-                const isFirstPage = !indicator?.id;
-                const [redeemableResult, closedResult] = await Promise.all([
-                    isFirstPage ? getRedeemablePositions({ address, eventId, locale }) : Promise.resolve([]),
-                    getClosedPositions({ address, indicator, limit, eventId, sortBy, sortDirection, locale }),
-                ]);
-
-                const redeemableUI = redeemableResult.map((p) => mapV2ToUI(p, true));
-                const closedUI = closedResult.data.map((p) => mapV2ToUI(p, true));
-
-                // Deduplicate by conditionId (redeemable positions take priority)
-                const seen = new Set<string>();
-                const merged = [...redeemableUI, ...closedUI].filter((p) => {
-                    if (seen.has(p.conditionId)) return false;
-                    seen.add(p.conditionId);
-                    return p.shares > 0;
+                // Redeemable (unclaimed) positions are surfaced in the current list instead —
+                // see the includeClaimable branch below.
+                const closedResult = await getClosedPositions({
+                    address,
+                    indicator,
+                    limit,
+                    eventId,
+                    sortBy,
+                    sortDirection,
+                    locale,
                 });
-
-                // Client-side sort: align with wallet — TIMESTAMP DESC
-                // For redeemable positions without closed_time, synthesize a timestamp
-                // from endDate (end of that day) so they interleave with closed positions.
-                const getTimestamp = (p: PredictionPositionDataForUI): number => {
-                    if (p.closed_time) return p.closed_time;
-                    if (p.endTime) {
-                        const date = new Date(p.endTime);
-                        if (!isNaN(date.getTime())) return Math.floor(date.getTime() / 1000);
-                    }
-                    if (p.endDate) {
-                        const date = new Date(p.endDate);
-                        if (!isNaN(date.getTime())) {
-                            date.setHours(23, 59, 59, 0);
-                            return Math.floor(date.getTime() / 1000);
-                        }
-                    }
-                    return 0;
-                };
-                merged.sort((a, b) => getTimestamp(b) - getTimestamp(a));
 
                 return {
                     ...closedResult,
-                    data: merged,
+                    data: closedResult.data.map((p) => mapV2ToUI(p, true)).filter((p) => p.shares > 0),
                 };
             }
 
-            const result = await getCurrentPositions({ address, indicator, limit, eventId, locale });
+            const isFirstPage = !indicator?.id;
+            const [currentResult, redeemableResult] = await Promise.all([
+                getCurrentPositions({ address, indicator, limit, eventId, locale }),
+                // Unclaimed positions ride along on the first page only; later pages fetch open
+                // positions only, so no duplicates across pages (the two sets are disjoint by
+                // the redeemable flag).
+                includeClaimable && isFirstPage
+                    ? // Supplementary rows — degrade to "no claimable rows shown" instead of
+                      // blanking the whole active list when this fetch fails.
+                      getRedeemablePositions({ address, eventId, locale }).catch(() => [])
+                    : Promise.resolve([]),
+            ]);
+
+            const currentUI = currentResult.data.map((position) => mapV2ToUI(position, false));
+            const redeemableUI = redeemableResult.map((position) => mapV2ToUI(position, false));
+
+            // Both sources are CURRENT-sorted; merge them into one stable current_value DESC order.
+            const merged = [...currentUI, ...redeemableUI].sort(
+                (a, b) => (b.current_value ?? 0) - (a.current_value ?? 0),
+            );
+
+            // Pagination keeps following the open-positions cursor.
             return {
-                ...result,
-                data: result.data.map((position) => mapV2ToUI(position, false)),
+                ...currentResult,
+                data: merged,
             };
         }
         case PredictionPlatform.Opinion: {

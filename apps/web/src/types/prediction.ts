@@ -59,6 +59,10 @@ export interface PredictionPositionDataForUI {
     is_mutil?: number;
     isClaimable?: boolean;
     isWin?: boolean;
+    /** Polymarket claim payload parity with apps/wallet's legacy PolymarketPosition. */
+    negRisk?: boolean;
+    offset?: number;
+    tokenId?: string;
     conditionId: string;
     resolvedResult?: string;
     outcomeIndex?: number;

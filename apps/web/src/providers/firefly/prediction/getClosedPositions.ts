@@ -20,7 +20,8 @@ import type {
 import { settings } from '#/settings/index.js';
 
 // Polymarket API does not support these sortBy values; they are handled by client-side sorting.
-const CLIENT_SIDE_ONLY_SORT_BY: readonly string[] = ['TIMESTAMP', 'REALIZEDPNL'];
+// (TIMESTAMP is server-supported and sent through — verified against data-api.)
+const CLIENT_SIDE_ONLY_SORT_BY: readonly string[] = ['REALIZEDPNL'];
 
 export async function getClosedPositions({
     address,
