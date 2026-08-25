@@ -14,7 +14,9 @@ import { BigNumber } from 'bignumber.js';
 import { memo } from 'react';
 import urlcat from 'urlcat';
 
+import { formatOrderExpirationEt, resolveOpenOrderExpiresAt } from '#/helpers/prediction/formatOrderExpirationEt.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
+import { useLocale } from '#/hooks/useLocale.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { PredictionOpenOrder } from '#/types/prediction.js';
@@ -25,6 +27,7 @@ interface OpenOrderItemProps {
 }
 
 export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ order }) {
+    const locale = useLocale();
     const filled = safe(order.size_matched, 0).toString();
     const size = safe(order.original_size, 0).toString();
     const sharesText = `${formatTokenItemAmount(filled, 0)} / ${formatTokenItemAmount(size, 0, BigNumber.ROUND_CEIL)}`;
@@ -32,6 +35,13 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
     const lowerSide = order.side.toLowerCase();
     const orderSide =
         lowerSide === 'buy' ? <Trans>Buy</Trans> : lowerSide === 'sell' ? <Trans>Sell</Trans> : order.side;
+
+    // DAY_ET orders expire; GTC ('0') has no expiry. Expired-but-uncleaned orders
+    // stay listed (matching the official site) but are dimmed and marked Expired.
+    const expiresAt = resolveOpenOrderExpiresAt(order);
+    const isExpired = expiresAt !== undefined && expiresAt * 1000 <= Date.now();
+    // Named to match the wallet picker's placeholder so lingui msgids stay identical.
+    const dayEtDateText = expiresAt === undefined || isExpired ? null : formatOrderExpirationEt(expiresAt, locale);
 
     const [{ loading }, cancelOrder] = useAsyncFn(async () => {
         if (!useFireflyWalletStore.getState().isAuthorized) {
@@ -48,38 +58,58 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
 
     return (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-line p-3 md:flex-row">
-            <div className="flex w-full flex-1 items-center gap-1">
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span
-                        className={classNames(
-                            'w-full truncate text-sm font-semibold',
-                            order.outcome_index === 1 ? 'text-danger' : 'text-success',
+            <div
+                className={classNames('flex w-full flex-1 flex-col gap-1', {
+                    'opacity-60': isExpired,
+                })}
+            >
+                {order.title ? (
+                    <span className="w-full truncate text-sm font-semibold text-main">{order.title}</span>
+                ) : null}
+                <div className="flex w-full items-center gap-1">
+                    <div className="flex min-w-0 flex-1 flex-col">
+                        <span
+                            className={classNames(
+                                'w-full truncate text-sm font-semibold',
+                                order.outcome_index === 1 ? 'text-danger' : 'text-success',
+                            )}
+                        >
+                            {order.outcome}
+                        </span>
+                        <span className="text-xs text-second">{orderSide}</span>
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="w-full truncate text-sm font-semibold text-main">
+                            {formatPriceToCents(order.price)}
+                        </span>
+                        <span className="text-xs text-second">
+                            <Trans>Price</Trans>
+                        </span>
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="w-full truncate text-sm font-semibold text-main">{sharesText}</span>
+                        <span className="text-xs text-second">
+                            <Trans>Shares</Trans>
+                        </span>
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col items-end md:items-start">
+                        <span className="w-full truncate text-sm font-semibold text-main">
+                            {formatTokenUSD(totalUsd)}
+                        </span>
+                        <span className="text-xs text-second">
+                            <Trans>Total</Trans>
+                        </span>
+                    </div>
+                </div>
+                {expiresAt !== undefined ? (
+                    <span className="text-left text-xs text-second">
+                        {isExpired ? (
+                            <Trans>Expired</Trans>
+                        ) : (
+                            dayEtDateText && <Trans>Expires {dayEtDateText} ET</Trans>
                         )}
-                    >
-                        {order.outcome}
                     </span>
-                    <span className="text-xs text-second">{orderSide}</span>
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="w-full truncate text-sm font-semibold text-main">
-                        {formatPriceToCents(order.price)}
-                    </span>
-                    <span className="text-xs text-second">
-                        <Trans>Price</Trans>
-                    </span>
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="w-full truncate text-sm font-semibold text-main">{sharesText}</span>
-                    <span className="text-xs text-second">
-                        <Trans>Shares</Trans>
-                    </span>
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col items-end md:items-start">
-                    <span className="w-full truncate text-sm font-semibold text-main">{formatTokenUSD(totalUsd)}</span>
-                    <span className="text-xs text-second">
-                        <Trans>Total</Trans>
-                    </span>
-                </div>
+                ) : null}
             </div>
             <ClickableButton
                 className="h-8 w-full shrink-0 rounded-lg bg-bg px-4 text-xs font-semibold text-main md:w-auto md:min-w-20"

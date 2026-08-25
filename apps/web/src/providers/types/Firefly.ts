@@ -3198,6 +3198,11 @@ export interface PolymarketOpenOrderDetail {
     order_type: 'GTC' | 'FOK' | 'IOC' | string;
     associate_trades: string[];
     created_at: number;
+    /** Unix seconds expiration, enriched by the backend for DAY_ET orders. */
+    expires_at?: number;
+    expires_at_et?: string;
+    /** DAY_ET timezone, e.g. "America/New_York". */
+    timezone?: string;
 }
 
 /** Post Article API types */

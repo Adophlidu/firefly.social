@@ -927,9 +927,6 @@ msgstr "確認のため、設定した PIN を再入力してください。"
 msgid "Market"
 msgstr "マーケット"
 
-msgid "12am ET"
-msgstr "東部時間午前 0 時"
-
 msgid "EVM"
 msgstr "EVM"
 
@@ -1008,6 +1005,9 @@ msgstr "ストップロス"
 
 msgid "Add"
 msgstr "追加"
+
+msgid "Expired"
+msgstr ""
 
 msgid "Choose a network"
 msgstr "ネットワークを選択"
@@ -1404,6 +1404,9 @@ msgstr "注文をキャンセル"
 msgid "Deposit via QR code"
 msgstr ""
 
+msgid "Currently unavailable"
+msgstr ""
+
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
 
@@ -1592,6 +1595,9 @@ msgstr "スワップを成功させるための最適なルートを見つけま
 
 msgid "Sell"
 msgstr "売り"
+
+msgid "12AM ET"
+msgstr ""
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "<0>CEX</0>からの直接送金には対応しておらず、最低 <1>${minDepositUsd}</1> が必要です。"

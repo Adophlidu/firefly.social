@@ -491,6 +491,9 @@ msgstr "마켓이 북마크에서 삭제되었습니다"
 msgid "An unknown error occurred."
 msgstr "알 수 없는 오류가 발생했습니다."
 
+msgid "Expires {dayEtDateText} ET"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
 msgstr "@{0}에게 팔로우 요청이 전송되었으며 승인 대기 중입니다."

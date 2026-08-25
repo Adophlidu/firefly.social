@@ -491,6 +491,9 @@ msgstr "已將市場從書籤移除"
 msgid "An unknown error occurred."
 msgstr "抱歉，系統出了點問題。"
 
+msgid "Expires {dayEtDateText} ET"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
 msgstr "已向 @{0} 傳送追蹤請求，正在等待對方批准。"

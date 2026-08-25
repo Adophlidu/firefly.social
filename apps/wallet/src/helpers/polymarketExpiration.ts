@@ -7,7 +7,11 @@ export enum BetLimitExpirationRule {
     DAY_ET = 'DAY_ET',
 }
 
-/** Order lifetime sent to `createLimitOrder`; mirrors the backend DTO. */
+/**
+ * Order lifetime sent to `createLimitOrder`. The backend currently accepts
+ * GTC | DAY_ET (Mask-X-Backend d566538b); IOC is kept type-complete until the
+ * backend ships it (FW-8119).
+ */
 export type PolymarketLimitOrderType = 'GTC' | 'IOC' | 'DAY_ET';
 
 /** Ordered as displayed in the expiration picker. */
@@ -16,6 +20,15 @@ export const BET_LIMIT_EXPIRATION_RULES: BetLimitExpirationRule[] = [
     BetLimitExpirationRule.IOC,
     BetLimitExpirationRule.DAY_ET,
 ];
+
+/**
+ * Rules the backend createLimitOrder currently rejects, so the picker grays
+ * them out and deep links fall back to GTC. Remove IOC from here when the
+ * backend whitelist accepts it (FW-8119).
+ */
+export const PENDING_BACKEND_EXPIRATION_RULES: ReadonlySet<BetLimitExpirationRule> = new Set([
+    BetLimitExpirationRule.IOC,
+]);
 
 const EXPIRATION_ET_TIME_ZONE = 'America/New_York';
 /**
@@ -140,4 +153,18 @@ export function expirationRuleToAnalyticsValue(rule: BetLimitExpirationRule) {
         case BetLimitExpirationRule.GTC:
             return 'Good Till Cancel';
     }
+}
+
+/**
+ * When an open order expires, in unix seconds. Prefers the backend's enriched
+ * `expires_at`; falls back to the CLOB `expiration` field ('0' means the order
+ * never expires, e.g. GTC). Returns undefined when the order has no expiry.
+ */
+export function resolveOpenOrderExpiresAt(order: {
+    expires_at?: number;
+    expiration?: string | number;
+}): number | undefined {
+    if (typeof order.expires_at === 'number' && order.expires_at > 0) return order.expires_at;
+    const expiration = Number(order.expiration);
+    return Number.isFinite(expiration) && expiration > 0 ? expiration : undefined;
 }

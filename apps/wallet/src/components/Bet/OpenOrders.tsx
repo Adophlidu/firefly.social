@@ -32,6 +32,7 @@ import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { Button } from '#/components/ui/button.js';
 import { useLocale } from '#/helpers/getCookies.js';
+import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { cn } from '#/lib/utils.js';
 import { polymarketGammaEndpoint } from '#/providers/polymarket/gamma.js';
@@ -86,6 +87,7 @@ function getItemContent(_index: number, item: PolymarketOpenOrderDetail) {
 }
 
 function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
+    const locale = useLocale();
     const proxyAddress = item.maker_address;
     const marketLabel = item.title || '-';
     const sideRaw = String(item.side || '').toLowerCase();
@@ -93,6 +95,13 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
     const isBuy = sideRaw.includes('buy');
     const sideLabel = isSell ? <Trans>Sell</Trans> : isBuy ? <Trans>Buy</Trans> : sideRaw ? sideRaw : '-';
     const outcome = item.outcome || '-';
+
+    // DAY_ET orders expire; GTC ('0') has no expiry. Expired-but-uncleaned orders
+    // stay listed (matching the official site) but are dimmed and marked Expired.
+    const expiresAt = resolveOpenOrderExpiresAt(item);
+    const isExpired = expiresAt !== undefined && expiresAt * 1000 <= Date.now();
+    // Named to match the picker's placeholder so lingui reuses its catalog entry.
+    const dayEtDateText = expiresAt === undefined || isExpired ? null : formatExpirationEtDate(expiresAt, locale);
 
     const totalUsd = multipliedBy(safe(item.price, 0), safe(item.original_size, 0)).toNumber();
     const priceText = formatPriceToCents(item.price);
@@ -114,7 +123,11 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
 
     return (
         <div className="w-full space-y-3 p-4">
-            <button type="button" className="w-full space-y-3 text-left" onClick={navigateToDetail}>
+            <button
+                type="button"
+                className={cn('w-full space-y-3 text-left', isExpired && 'opacity-60')}
+                onClick={navigateToDetail}
+            >
                 <div className="flex w-full items-center gap-2">
                     <div className="size-6 min-w-0 shrink-0 overflow-hidden rounded-md bg-lightBg">
                         <Image
@@ -163,6 +176,15 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                             </div>
                         </div>
                     </div>
+                    {expiresAt !== undefined ? (
+                        <div className="text-xs leading-4 text-second">
+                            {isExpired ? (
+                                <Trans>Expired</Trans>
+                            ) : (
+                                dayEtDateText && <Trans>Expires {dayEtDateText} ET</Trans>
+                            )}
+                        </div>
+                    ) : null}
                 </div>
             </button>
 

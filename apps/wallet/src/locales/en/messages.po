@@ -927,9 +927,6 @@ msgstr "Please re-enter the PIN you just set to confirm."
 msgid "Market"
 msgstr "Market"
 
-msgid "12am ET"
-msgstr "12am ET"
-
 msgid "EVM"
 msgstr "EVM"
 
@@ -1008,6 +1005,9 @@ msgstr "Stop Loss"
 
 msgid "Add"
 msgstr "Add"
+
+msgid "Expired"
+msgstr "Expired"
 
 msgid "Choose a network"
 msgstr "Choose a network"
@@ -1404,6 +1404,9 @@ msgstr "Cancel order"
 msgid "Deposit via QR code"
 msgstr "Deposit via QR code"
 
+msgid "Currently unavailable"
+msgstr "Currently unavailable"
+
 msgid "into your perps account"
 msgstr "into your perps account"
 
@@ -1592,6 +1595,9 @@ msgstr "We will find the lowest slippage for a successful swap"
 
 msgid "Sell"
 msgstr "Sell"
+
+msgid "12AM ET"
+msgstr "12AM ET"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."

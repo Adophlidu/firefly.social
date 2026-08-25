@@ -32,6 +32,7 @@ import {
     BET_LIMIT_EXPIRATION_RULES,
     BetLimitExpirationRule,
     nextMidnightEtUnixSeconds,
+    PENDING_BACKEND_EXPIRATION_RULES,
     type PolymarketLimitOrderType,
 } from '#/helpers/polymarketExpiration.js';
 import { computePolymarketAvgFillPrice } from '#/helpers/polymarketFillPrice.js';
@@ -85,9 +86,12 @@ function useBetEventQueryParams() {
         return Number.isFinite(n) && n >= 0 ? n : 0;
     };
     const parseExpiration = (v: string | null | undefined): BetLimitExpirationRule => {
-        if (v?.toLowerCase() === 'ioc') return BetLimitExpirationRule.IOC;
-        if (v?.toLowerCase() === 'day_et') return BetLimitExpirationRule.DAY_ET;
-        return BetLimitExpirationRule.GTC;
+        let rule = BetLimitExpirationRule.GTC;
+        if (v?.toLowerCase() === 'ioc') rule = BetLimitExpirationRule.IOC;
+        else if (v?.toLowerCase() === 'day_et') rule = BetLimitExpirationRule.DAY_ET;
+        // Backend rejects IOC until its whitelist accepts FAK (FW-8119) — deep
+        // links fall back to GTC instead of pre-selecting an unplaceable rule.
+        return PENDING_BACKEND_EXPIRATION_RULES.has(rule) ? BetLimitExpirationRule.GTC : rule;
     };
 
     const [side, setSide] = useState<Side>(() => parseSide(searchParams?.side));

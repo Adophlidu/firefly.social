@@ -18,6 +18,7 @@ import {
     SportAccountTabContext,
 } from '#/components/Prediction/PredictionMarketsAccountTab/SportAccountTabContext.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { collectMarketConditionIds } from '#/helpers/prediction/collectMarketConditionIds.js';
 import { getAccountMarketPositions } from '#/providers/firefly/prediction/getAccountMarketPositions.js';
 import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';
 import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
@@ -44,7 +45,7 @@ export const PredictionMarketsAccountTab = memo<PredictionMarketsAccountTabProps
     const { currentProfileSession } = useFireflyProfileStore();
 
     const markets = event?.markets || EMPTY_LIST;
-    const marketIds = markets.map((x) => x.conditionId);
+    const marketIds = collectMarketConditionIds(markets);
     const enabled = !!currentProfileSession && platform === PredictionPlatform.Polymarket && marketIds.length > 0;
     const { data: positionAccounts } = useQuery({
         queryKey: [

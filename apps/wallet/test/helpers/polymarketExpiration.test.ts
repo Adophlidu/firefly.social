@@ -6,6 +6,8 @@ import {
     expirationRuleToAnalyticsValue,
     formatExpirationEtDate,
     nextMidnightEtUnixSeconds,
+    PENDING_BACKEND_EXPIRATION_RULES,
+    resolveOpenOrderExpiresAt,
     zonedTimeToUtcMs,
 } from '#/helpers/polymarketExpiration.js';
 
@@ -116,6 +118,25 @@ describe('formatExpirationEtDate', () => {
     });
 });
 
+describe('resolveOpenOrderExpiresAt', () => {
+    it('prefers the backend-enriched expires_at', () => {
+        expect(resolveOpenOrderExpiresAt({ expires_at: 1_755_086_400, expiration: '0' })).toBe(1_755_086_400);
+    });
+
+    it('falls back to a positive CLOB expiration', () => {
+        expect(resolveOpenOrderExpiresAt({ expiration: '1755086400' })).toBe(1_755_086_400);
+    });
+
+    it('treats GTC expiration 0 as no expiry', () => {
+        expect(resolveOpenOrderExpiresAt({ expiration: '0' })).toBeUndefined();
+    });
+
+    it('ignores a non-numeric CLOB expiration', () => {
+        expect(resolveOpenOrderExpiresAt({ expiration: '' })).toBeUndefined();
+        expect(resolveOpenOrderExpiresAt({})).toBeUndefined();
+    });
+});
+
 describe('expirationRuleToAnalyticsValue', () => {
     it('maps every rule to its analytics literal', () => {
         expect(expirationRuleToAnalyticsValue(BetLimitExpirationRule.GTC)).toBe('Good Till Cancel');
@@ -128,5 +149,16 @@ describe('expirationRuleToAnalyticsValue', () => {
         for (const rule of BET_LIMIT_EXPIRATION_RULES) {
             expect(expirationRuleToAnalyticsValue(rule)).toBeTruthy();
         }
+    });
+});
+
+describe('PENDING_BACKEND_EXPIRATION_RULES', () => {
+    it('grays out IOC until the backend createLimitOrder whitelist accepts it (FW-8119)', () => {
+        expect(PENDING_BACKEND_EXPIRATION_RULES.has(BetLimitExpirationRule.IOC)).toBe(true);
+    });
+
+    it('keeps the backend-supported rules selectable', () => {
+        expect(PENDING_BACKEND_EXPIRATION_RULES.has(BetLimitExpirationRule.GTC)).toBe(false);
+        expect(PENDING_BACKEND_EXPIRATION_RULES.has(BetLimitExpirationRule.DAY_ET)).toBe(false);
     });
 });

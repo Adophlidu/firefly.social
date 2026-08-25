@@ -494,6 +494,9 @@ msgstr "Mercado eliminado de tus marcadores"
 msgid "An unknown error occurred."
 msgstr "Ocurrió un error desconocido."
 
+msgid "Expires {dayEtDateText} ET"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
 msgstr "Se ha enviado una solicitud de seguimiento a @{0} y está pendiente de su aprobación."

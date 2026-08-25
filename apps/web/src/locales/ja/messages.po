@@ -491,6 +491,9 @@ msgstr "マーケットをブックマークから削除しました"
 msgid "An unknown error occurred."
 msgstr "不明なエラーが発生しました。"
 
+msgid "Expires {dayEtDateText} ET"
+msgstr ""
+
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
 msgstr "@{0} にフォローリクエストを送信しました。承認待ちです。"

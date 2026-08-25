@@ -10,6 +10,7 @@ import { memo } from 'react';
 
 import { OpenOrderItem } from '#/components/Prediction/PredictionMarketsAccountTab/OpenOrderItem.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { collectMarketConditionIds } from '#/helpers/prediction/collectMarketConditionIds.js';
 import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import type { BetsMarketDataForUI } from '#/types/prediction.js';
@@ -25,7 +26,7 @@ export const PredictionOpenOrders = memo<PredictionOpenOrdersProps>(function Pre
 }) {
     const { currentProfileSession } = useFireflyProfileStore();
 
-    const marketIds = markets.map((x) => x.conditionId);
+    const marketIds = collectMarketConditionIds(markets);
     const { data, isLoading } = useQuery({
         queryKey: [Source.Prediction, 'open-orders', platform, 'all', currentProfileSession?.profileId],
         staleTime: STALE_TIMES.MINUTE_5,

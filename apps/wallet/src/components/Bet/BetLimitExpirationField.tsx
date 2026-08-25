@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { Check, ChevronDown } from 'lucide-react';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
@@ -10,6 +10,7 @@ import {
     BetLimitExpirationRule,
     formatExpirationEtDate,
     nextMidnightEtUnixSeconds,
+    PENDING_BACKEND_EXPIRATION_RULES,
 } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { cn } from '#/lib/utils.js';
@@ -36,7 +37,7 @@ function ruleTitle(rule: BetLimitExpirationRule) {
         case BetLimitExpirationRule.IOC:
             return <Trans>Immediate or Cancel</Trans>;
         case BetLimitExpirationRule.DAY_ET:
-            return <Trans>12am ET</Trans>;
+            return <Trans>12AM ET</Trans>;
     }
 }
 
@@ -55,8 +56,8 @@ export interface BetLimitExpirationFieldProps {
     value: BetLimitExpirationRule;
     onChange: (rule: BetLimitExpirationRule) => void;
     proxyWalletAddress: string;
-    /** Per-rule disable reasons (tooltip text); empty today, reserved for per-market restrictions. */
-    disabledOptions?: Partial<Record<BetLimitExpirationRule, string>>;
+    /** Per-rule disable reasons (tooltip content); empty today, reserved for per-market restrictions. */
+    disabledOptions?: Partial<Record<BetLimitExpirationRule, ReactNode>>;
 }
 
 export const BetLimitExpirationField = memo(function BetLimitExpirationField({
@@ -106,7 +107,13 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                             <Trans>Expiration</Trans>
                         </DialogOrDrawerTitle>
                         {BET_LIMIT_EXPIRATION_RULES.map((rule) => {
-                            const disabledReason = disabledOptions?.[rule];
+                            // Backend rejects IOC until its whitelist accepts FAK (FW-8119) —
+                            // gray it out per the spec's unsupported-rule state. A per-market
+                            // reason from `disabledOptions` wins over the generic one.
+                            const pendingBackendReason = PENDING_BACKEND_EXPIRATION_RULES.has(rule) ? (
+                                <Trans>Currently unavailable</Trans>
+                            ) : undefined;
+                            const disabledReason = disabledOptions?.[rule] ?? pendingBackendReason;
                             const isSelected = rule === value;
                             const optionBody = (
                                 <div className="flex min-h-[68px] w-full items-center justify-between gap-3">

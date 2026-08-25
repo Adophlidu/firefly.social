@@ -927,9 +927,6 @@ msgstr "請重新輸入您剛剛設定的 PIN 碼以確認。"
 msgid "Market"
 msgstr "市場"
 
-msgid "12am ET"
-msgstr "美東時間午夜 12 點"
-
 msgid "EVM"
 msgstr "EVM"
 
@@ -1008,6 +1005,9 @@ msgstr "止損"
 
 msgid "Add"
 msgstr "新增"
+
+msgid "Expired"
+msgstr ""
 
 msgid "Choose a network"
 msgstr "選擇網路"
@@ -1404,6 +1404,9 @@ msgstr "取消訂單"
 msgid "Deposit via QR code"
 msgstr ""
 
+msgid "Currently unavailable"
+msgstr ""
+
 msgid "into your perps account"
 msgstr "到您的永續合約帳戶"
 
@@ -1592,6 +1595,9 @@ msgstr "我們將尋找最優路徑以確保兌換成功"
 
 msgid "Sell"
 msgstr "賣出"
+
+msgid "12AM ET"
+msgstr "美東時間午夜 12 點"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "不支援從 <0>CEX</0> 直接轉入，最低需 <1>${minDepositUsd}</1>。"
