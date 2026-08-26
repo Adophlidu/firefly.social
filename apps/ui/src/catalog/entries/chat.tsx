@@ -36,6 +36,7 @@ import {
     ToolCallCardFileDemo,
     ToolCallCardFileOneLineDemo,
     ToolCallCardFileRunningDemo,
+    ToolCallCardRedirectDemo,
     ToolCallCardRunningDemo,
     ToolCallCardSettledDemo,
     ToolCallCardTodoCompleteDemo,
@@ -147,7 +148,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'tool-call-card',
             title: 'Tool Call Card',
             description:
-                'Live @dimensiondev/ui/ToolCallCard — one tool row. Running rows pulse; settled rows mute the phrase after the name. Failed rows show Failed plus a short reason in red; denied rows show Denied without the error color. Click a failed row to open the result panel (invocation + full error). Bash / file / todo expand a result body unless a parent window passes summaryOnly. A settled one-line bash command or one-line file body starts collapsed; hover the panel and click the toolbar to expand. A running bash or write_file call pulses the panel title and keeps the body open. A finished todo list collapses until you click the row. Ask and wallet cards stay interactive until you reply, then collapse to a one-line summary.',
+                'Live @dimensiondev/ui/ToolCallCard — one tool row. Running rows pulse; settled rows mute the phrase after the name. Failed rows show Failed plus a short reason in red; denied rows show Denied without the error color. Redirect / call-again errors stay muted like a settled call (no Failed, no error panel). Click a failed row to open the result panel (invocation + full error). Bash / file / todo expand a result body unless a parent window passes summaryOnly. A settled one-line bash command or one-line file body starts collapsed; hover the panel and click the toolbar to expand. A running bash or write_file call pulses the panel title and keeps the body open. A finished todo list collapses until you click the row. Ask and wallet cards stay interactive until you reply, then collapse to a one-line summary.',
             examples: [
                 {
                     label: 'running',
@@ -182,6 +183,24 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 
 <ToolCallCard
   part={{ ...part, state: 'output-error', errorText: 'Timed out' }}
+  interactive={false}
+  isStreaming={false}
+  onRespond={onRespond}
+/>`,
+                },
+                {
+                    label: 'redirect',
+                    description:
+                        'web_fetch redirect / call-again is model-only. The row stays muted like a settled fetch — no Failed, no error panel.',
+                    render: <ToolCallCardRedirectDemo />,
+                    usage: `import { ToolCallCard } from '@dimensiondev/ui/ToolCallCard';
+
+<ToolCallCard
+  part={{
+    ...part,
+    state: 'output-error',
+    errorText: 'Request redirected to https://app.ens.domains/suji.eth. Call web_fetch again with that URL.',
+  }}
   interactive={false}
   isStreaming={false}
   onRespond={onRespond}

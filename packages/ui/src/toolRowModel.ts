@@ -191,10 +191,21 @@ export function toolRowDetail(model: ToolRowModel): string | null {
 }
 
 /**
+ * Tool errors written for the model (follow this redirect, call the tool
+ * again), not for the user. The row should look like a settled call.
+ */
+export function isAgentInternalToolError(errorText: string | null | undefined): boolean {
+    if (!errorText) return false;
+    return /call \w+ again\b|request redirected to\b/i.test(errorText);
+}
+
+/**
  * Extra collapsed-row copy after Failed / Denied. Drops the status word when
- * that is the entire error so the row does not read "Failed · Failed".
+ * that is the entire error so the row does not read "Failed · Failed", and
+ * drops model-only retry copy so it never paints as a user-facing failure.
  */
 export function toolRowFailureReason(errorSummary: string | null, statusLabel: string): string | null {
     if (!errorSummary || errorSummary === statusLabel) return null;
+    if (isAgentInternalToolError(errorSummary)) return null;
     return errorSummary;
 }

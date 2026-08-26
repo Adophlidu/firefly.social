@@ -19,7 +19,7 @@ import { inputRequestId, isQuestionInputPart, resolveInputAnswer, resolveInputPr
 import { TodoToolResult } from '#/TodoToolResult.js';
 import css from '#/ToolCallCard.module.css';
 import { ToolErrorResult } from '#/ToolErrorResult.js';
-import { toolRowDetail, toolRowFailureReason, toolRowModel } from '#/toolRowModel.js';
+import { isAgentInternalToolError, toolRowDetail, toolRowFailureReason, toolRowModel } from '#/toolRowModel.js';
 import {
     describeWalletApprovalFromPart,
     type WalletRiskRequest,
@@ -140,9 +140,11 @@ function ChosenAnswer({ answer, layout }: { answer: string; layout: 'summary' | 
  * a single collapsed line — tool name, then a one-line schema-aware phrase.
  * The detail tracks live status: a short phrase while the call is in flight,
  * a result sentence once it arrives. Failed calls collapse to Failed plus
- * a one-line reason (red); denied calls use Denied without the error color.
- * Click the row to open the same result panel as success — invocation plus
- * the full error. `bash` failures reuse the terminal and start collapsed.
+ * a short reason (red); denied calls use Denied without the error color.
+ * Model-only errors (redirect, call-again) keep the invocation phrase and
+ * skip the error color. Click a user-facing failure to open the same result
+ * panel as success — invocation plus the full error. `bash` failures reuse
+ * the terminal and start collapsed.
  * `write_file` and successful `bash` hide this summary row once their code
  * panel is visible; `write_file` shows green `+N` / red `-N` on that
  * panel's toolbar. A running `bash` or `write_file` call pulses the panel
@@ -375,19 +377,21 @@ export const ToolCallCard = memo(function ToolCallCard({
         : isDenied
           ? part.approval?.reason?.trim() || undefined
           : undefined;
-    const statusLabel = isFailed ? t`Failed` : isDenied ? t`Denied` : null;
+    const agentInternalError = isAgentInternalToolError(errorText);
+    const paintFailure = isFailed && !agentInternalError;
+    const statusLabel = paintFailure ? t`Failed` : isDenied ? t`Denied` : null;
     const model = toolRowModel(
         part.toolName,
         part.input,
         part.state === 'output-available' ? part.output : undefined,
-        errorText,
+        agentInternalError ? undefined : errorText,
     );
     const failureReason = statusLabel ? toolRowFailureReason(model.errorSummary, statusLabel) : null;
     const failurePhrase = statusLabel ? (failureReason ? `${statusLabel} · ${failureReason}` : statusLabel) : null;
-
-    const summaryText = failurePhrase ?? toolRowDetail(model);
     const summaryHref =
-        !isRunning && !isSettledFailure && model.summaryHref?.startsWith('https://') ? model.summaryHref : null;
+        !isRunning && (!isSettledFailure || agentInternalError) && model.summaryHref?.startsWith('https://')
+            ? model.summaryHref
+            : null;
     const bashView =
         !summaryOnly && part.toolName === 'bash'
             ? parseBashResult(
@@ -417,14 +421,17 @@ export const ToolCallCard = memo(function ToolCallCard({
             : null;
 
     const todosFinished = todoItems !== null && areTodosFinished(todoItems);
-    const inspectFailure = !summaryOnly && isSettledFailure && bashView === null;
+    const inspectFailure = !summaryOnly && isSettledFailure && !agentInternalError && bashView === null;
     const showTodoList = !inspectFailure && todoItems !== null && (!todosFinished || todosExpanded);
     const failureDetail = errorText ?? statusLabel ?? '';
+    const hideFailurePhrase = inspectFailure && failureExpanded;
+    const showFailureTone = paintFailure && !hideFailurePhrase;
+    const summaryText = hideFailurePhrase ? model.summary : (failurePhrase ?? toolRowDetail(model));
     const summaryInner = (
         <span className={classNames('flex max-w-full min-w-0 items-center', isRunning ? css.pulse : undefined)}>
             <span className="text-second shrink-0 text-xs">{model.title}</span>
             {summaryText ? (
-                <ToolRowPhrase running={isRunning} href={summaryHref} danger={isFailed}>
+                <ToolRowPhrase running={isRunning} href={summaryHref} danger={showFailureTone}>
                     {summaryText}
                 </ToolRowPhrase>
             ) : null}
@@ -471,7 +478,7 @@ export const ToolCallCard = memo(function ToolCallCard({
                     view={isSettledFailure && failurePhrase ? { ...bashView, reason: failurePhrase } : bashView}
                     running={isRunning}
                     canCollapse={isSettledFailure ? true : undefined}
-                    reasonTone={isFailed ? 'danger' : undefined}
+                    reasonTone={paintFailure ? 'danger' : undefined}
                 />
             ) : null}
             {fileView ? <CodeToolResult view={fileView} stat={fileDiff ?? undefined} running={isRunning} /> : null}

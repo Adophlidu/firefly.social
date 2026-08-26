@@ -65,6 +65,27 @@ export const ToolCallCardErrorDemo = memo(function ToolCallCardErrorDemo() {
     );
 });
 
+export const ToolCallCardRedirectDemo = memo(function ToolCallCardRedirectDemo() {
+    return (
+        <CardFrame>
+            <ToolCallCard
+                part={{
+                    type: 'dynamic-tool',
+                    toolCallId: 'catalog-fetch-redirect',
+                    toolName: 'web_fetch',
+                    state: 'output-error',
+                    input: { url: 'https://app.ens.domains/suji.eth' },
+                    errorText:
+                        'Request redirected to https://app.ens.domains/suji.eth. Call web_fetch again with that URL.',
+                }}
+                interactive={false}
+                isStreaming={false}
+                onRespond={noopRespond}
+            />
+        </CardFrame>
+    );
+});
+
 export const ToolCallCardDeniedDemo = memo(function ToolCallCardDeniedDemo() {
     const part = catalogPart('catalog-search-denied', 'web_search', 'success');
     return (

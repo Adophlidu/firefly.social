@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { toolRowDetail, toolRowFailureReason, toolRowModel } from '#/toolRowModel.js';
+import { isAgentInternalToolError, toolRowDetail, toolRowFailureReason, toolRowModel } from '#/toolRowModel.js';
 
 describe('toolRowModel', () => {
     it('uses the humanized tool name, not the variant category', () => {
@@ -128,6 +128,17 @@ describe('toolRowModel', () => {
         expect(toolRowFailureReason('Failed', 'Failed')).toBeNull();
         expect(toolRowFailureReason('Denied', 'Denied')).toBeNull();
         expect(toolRowFailureReason(null, 'Failed')).toBeNull();
+    });
+
+    it('treats redirect / call-again copy as model-only, not a user-facing failure', () => {
+        const redirect = 'Request redirected to https://app.ens.domains/suji.eth. Call web_fetch again with that URL.';
+        expect(isAgentInternalToolError(redirect)).toBe(true);
+        expect(isAgentInternalToolError('Timed out')).toBe(false);
+        expect(toolRowFailureReason(redirect, 'Failed')).toBeNull();
+
+        const model = toolRowModel('web_fetch', { url: 'https://ens.domains/suji.eth' }, undefined, undefined);
+        expect(model.summary).toBe('ens.domains');
+        expect(toolRowDetail(model)).toBe('ens.domains');
     });
 
     it('keeps showing a useful phrase when the return value is empty', () => {
