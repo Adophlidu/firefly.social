@@ -324,7 +324,7 @@
 .expandHintFade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0));
+    background: linear-gradient(to top, rgb(var(--color-bottom) / 0.72), rgb(var(--color-bottom) / 0));
     pointer-events: none;
 }
 
@@ -332,7 +332,7 @@
     position: relative;
     z-index: 1;
     flex-shrink: 0;
-    color: #fff;
+    color: rgb(var(--color-main));
 }
 
 .lineStderr {
