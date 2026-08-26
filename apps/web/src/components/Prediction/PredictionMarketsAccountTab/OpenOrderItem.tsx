@@ -2,7 +2,6 @@
 
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPriceToCents } from '@dimensiondev/utils/formatPriceToCents';
@@ -17,8 +16,8 @@ import urlcat from 'urlcat';
 import { formatOrderExpirationEt, resolveOpenOrderExpiresAt } from '#/helpers/prediction/formatOrderExpirationEt.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useLocale } from '#/hooks/useLocale.js';
+import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { PredictionOpenOrder } from '#/types/prediction.js';
 
 interface OpenOrderItemProps {
@@ -28,6 +27,7 @@ interface OpenOrderItemProps {
 
 export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ order }) {
     const locale = useLocale();
+    const openFireflyWallet = useOpenFireflyWallet();
     const filled = safe(order.size_matched, 0).toString();
     const size = safe(order.original_size, 0).toString();
     const sharesText = `${formatTokenItemAmount(filled, 0)} / ${formatTokenItemAmount(size, 0, BigNumber.ROUND_CEIL)}`;
@@ -45,16 +45,14 @@ export const OpenOrderItem = memo<OpenOrderItemProps>(function OpenOrderItem({ o
 
     const [{ loading }, cancelOrder] = useAsyncFn(async () => {
         if (!useFireflyWalletStore.getState().isAuthorized) {
+            // Cold start: wait for the wallet iframe boot; AUTHORIZED is a 1s/10s heartbeat,
+            // so an authorized store implies the bridge listener is ready.
             await waitForAuthorization();
         }
-        iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-            path: urlcat('/bet/order/open', {
-                orderId: order.id,
-                proxyAddress: order.maker_address,
-            }),
-        });
-        useGlobalState.getState().updateFireflyWalletIsOpen(true);
-    }, [order.id, order.maker_address]);
+        // Deep link into the wallet's Open orders tab; the wallet side auto-opens the
+        // cancel confirmation for this order (see OpenOrders.tsx).
+        openFireflyWallet({ path: urlcat('/bet/order/open', { orderId: order.id }) });
+    }, [order.id, openFireflyWallet]);
 
     return (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-line p-3 md:flex-row">

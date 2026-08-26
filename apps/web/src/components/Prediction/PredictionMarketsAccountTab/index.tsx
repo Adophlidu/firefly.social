@@ -19,6 +19,7 @@ import {
 } from '#/components/Prediction/PredictionMarketsAccountTab/SportAccountTabContext.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { collectMarketConditionIds } from '#/helpers/prediction/collectMarketConditionIds.js';
+import { usePolymarketOrderCancelledSubscriber } from '#/hooks/usePolymarketOrderCancelledSubscriber.js';
 import { getAccountMarketPositions } from '#/providers/firefly/prediction/getAccountMarketPositions.js';
 import { getPredictionOpenOrders } from '#/providers/prediction/getPredictionOpenOrders.js';
 import { MarketsAccountTabType } from '#/providers/prediction/polymarket/constants.js';
@@ -40,6 +41,9 @@ export const PredictionMarketsAccountTab = memo<PredictionMarketsAccountTabProps
     platform,
 }) {
     const { event } = use(PredictionContext);
+
+    // Refresh the open-orders list when the wallet confirms a cancel (inline or deep link).
+    usePolymarketOrderCancelledSubscriber();
 
     const [currentTab, setCurrentTab] = useState(MarketsAccountTabType.Markets);
     const { currentProfileSession } = useFireflyProfileStore();

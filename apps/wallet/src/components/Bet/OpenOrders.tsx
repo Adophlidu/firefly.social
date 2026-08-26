@@ -14,8 +14,9 @@ import {
     useSuspenseInfiniteQuery,
     useSuspenseQuery,
 } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import { BigNumber } from 'bignumber.js';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { BetEmptyState } from '#/components/Bet/BetEmptyState.js';
@@ -31,6 +32,7 @@ import {
 import { Image } from '#/components/Image.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { Button } from '#/components/ui/button.js';
+import { closeFireflyWallet } from '#/helpers/closeFireflyWallet.js';
 import { useLocale } from '#/helpers/getCookies.js';
 import { formatExpirationEtDate, resolveOpenOrderExpiresAt } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
@@ -42,6 +44,8 @@ import { getFireflyEndpoint } from '#/store/fireflyEndpoint.js';
 
 export function OpenOrders() {
     const locale = useLocale();
+    const navigate = useNavigate();
+    const { orderId } = useSearch({ from: '/bet/_home/order/open' });
     const { data: account } = useSuspenseQuery(getPolymarketAccountQueryOptions());
     const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['polymarket-open-orders', account.proxyAddress.toLowerCase()],
@@ -58,27 +62,86 @@ export function OpenOrders() {
             return data.pages.flatMap((p) => p.list ?? EMPTY_LIST);
         },
     });
+    const orders = queryResult.data;
+    const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = queryResult;
 
-    if (queryResult.isFetching && !queryResult.data.length) return <OpenOrdersSkeleton />;
+    // Deep link from the web event page (?orderId=...): the target order is snapshotted into
+    // state (NOT derived from the query) because the cancel mutation's optimistic removal
+    // would otherwise unmount the confirmation while it is open.
+    const [deeplinkedOrder, setDeeplinkedOrder] = useState<PolymarketOpenOrderDetail | null>(null);
+
+    useEffect(() => {
+        if (!orderId) return;
+        // A second deep link for a different order replaces the open confirmation;
+        // clearing the snapshot lets the effect re-run for the new id.
+        if (deeplinkedOrder) {
+            if (orderId !== deeplinkedOrder.id) setDeeplinkedOrder(null);
+            return;
+        }
+        const target = orders.find((item) => item.id === orderId);
+        const clearOrderIdParam = () => navigate({ to: '/bet/order/open', search: {}, replace: true });
+        if (target) {
+            setDeeplinkedOrder(target);
+            // Strip the param so back/forward or a re-render doesn't re-trigger; a fresh
+            // NAVIGATE carrying the param again still re-opens the confirmation.
+            clearOrderIdParam();
+        } else if (hasNextPage) {
+            // The order may live on a later page; walk pages until found or exhausted
+            // (getNextPageParam returns undefined on an empty page, bounding the walk).
+            if (!isFetchingNextPage && !isFetchNextPageError) void fetchNextPage().catch(() => undefined);
+        } else {
+            // No longer open (filled or already cancelled): silently show the list.
+            clearOrderIdParam();
+        }
+    }, [
+        orderId,
+        deeplinkedOrder,
+        orders,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+        navigate,
+    ]);
+
+    // Keep the auto-opened confirmation mounted across a concurrent refetch that
+    // temporarily empties the list (e.g. after the optimistic removal of the last order).
+    if (queryResult.isFetching && !orders.length && !deeplinkedOrder) return <OpenOrdersSkeleton />;
 
     return (
-        <ListInPage<PolymarketOpenOrderDetail>
-            className="pt-4"
-            queryResult={queryResult}
-            VirtualListProps={{
-                listKey: `polymarket-open-orders`,
-                computeItemKey: (index, item) => `${item.id}-${index}`,
-                itemContent: getItemContent,
-                context: {
-                    footerText: <Trans>No more orders</Trans>,
-                },
-            }}
-            NoResultsFallbackProps={{
-                className: 'px-4',
-                icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
-                message: <BetEmptyState message={<Trans>No open orders</Trans>} proxyAddress={account.proxyAddress} />,
-            }}
-        />
+        <>
+            <ListInPage<PolymarketOpenOrderDetail>
+                className="pt-4"
+                queryResult={queryResult}
+                VirtualListProps={{
+                    listKey: `polymarket-open-orders`,
+                    computeItemKey: (index, item) => `${item.id}-${index}`,
+                    itemContent: getItemContent,
+                    context: {
+                        footerText: <Trans>No more orders</Trans>,
+                    },
+                }}
+                NoResultsFallbackProps={{
+                    className: 'px-4',
+                    icon: <BetHistoryEmptyIcon className="h-[128px] w-[160px] text-third" />,
+                    message: (
+                        <BetEmptyState message={<Trans>No open orders</Trans>} proxyAddress={account.proxyAddress} />
+                    ),
+                }}
+            />
+            {deeplinkedOrder ? (
+                // Rendered at page level (outside the virtual list) so virtua recycling
+                // off-screen rows cannot unmount the confirmation.
+                <CancelPolymarketOrderModal
+                    {...toCancelModalProps(deeplinkedOrder)}
+                    open
+                    onOpenChange={(next) => {
+                        if (!next) setDeeplinkedOrder(null);
+                    }}
+                    onCancelled={() => void closeFireflyWallet().catch(() => undefined)}
+                />
+            ) : null}
+        </>
     );
 }
 
@@ -86,15 +149,44 @@ function getItemContent(_index: number, item: PolymarketOpenOrderDetail) {
     return <OpenOrderItem item={item} />;
 }
 
+// Presentation values shared by the row body and every cancel-confirmation call site
+// (inline row trigger + deep-link auto-open), so both render identical numbers.
+function resolveOrderDisplay(item: PolymarketOpenOrderDetail) {
+    const filled = safe(item.size_matched, 0).toString();
+    const size = safe(item.original_size, 0).toString();
+    return {
+        marketLabel: item.title || '-',
+        outcome: item.outcome || '-',
+        filled,
+        size,
+        sharesText: `${formatTokenItemAmount(filled, 0)} / ${formatTokenItemAmount(size, 0, BigNumber.ROUND_CEIL)}`,
+        priceText: formatPriceToCents(item.price),
+        totalUsd: multipliedBy(safe(item.price, 0), safe(item.original_size, 0)).toNumber(),
+    };
+}
+
+function toCancelModalProps(item: PolymarketOpenOrderDetail) {
+    const { marketLabel, outcome, filled, size, priceText, totalUsd } = resolveOrderDisplay(item);
+    return {
+        proxyAddress: item.maker_address,
+        orderId: item.id,
+        marketTitle: marketLabel,
+        marketOutcome: outcome,
+        amountShares: size,
+        matchedShares: filled,
+        avgPrice: priceText,
+        amountUsd: String(totalUsd),
+    };
+}
+
 function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
     const locale = useLocale();
     const proxyAddress = item.maker_address;
-    const marketLabel = item.title || '-';
+    const { marketLabel, outcome, sharesText, priceText, totalUsd } = resolveOrderDisplay(item);
     const sideRaw = String(item.side || '').toLowerCase();
     const isSell = sideRaw.includes('sell');
     const isBuy = sideRaw.includes('buy');
     const sideLabel = isSell ? <Trans>Sell</Trans> : isBuy ? <Trans>Buy</Trans> : sideRaw ? sideRaw : '-';
-    const outcome = item.outcome || '-';
 
     // DAY_ET orders expire; GTC ('0') has no expiry. Expired-but-uncleaned orders
     // stay listed (matching the official site) but are dimmed and marked Expired.
@@ -102,12 +194,6 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
     const isExpired = expiresAt !== undefined && expiresAt * 1000 <= Date.now();
     // Named to match the picker's placeholder so lingui reuses its catalog entry.
     const dayEtDateText = expiresAt === undefined || isExpired ? null : formatExpirationEtDate(expiresAt, locale);
-
-    const totalUsd = multipliedBy(safe(item.price, 0), safe(item.original_size, 0)).toNumber();
-    const priceText = formatPriceToCents(item.price);
-    const filled = safe(item.size_matched, 0).toString();
-    const size = safe(item.original_size, 0).toString();
-    const sharesText = `${formatTokenItemAmount(filled, 0)} / ${formatTokenItemAmount(size, 0, BigNumber.ROUND_CEIL)}`;
 
     const navigateToDetail = async () => {
         const result = await polymarketGammaEndpoint.getMarketByConditionId(item.market);
@@ -188,16 +274,7 @@ function OpenOrderItem({ item }: { item: PolymarketOpenOrderDetail }) {
                 </div>
             </button>
 
-            <CancelPolymarketOrderModal
-                proxyAddress={proxyAddress}
-                orderId={item.id}
-                marketTitle={marketLabel}
-                marketOutcome={outcome}
-                amountShares={size}
-                matchedShares={filled}
-                avgPrice={priceText}
-                amountUsd={String(totalUsd)}
-            >
+            <CancelPolymarketOrderModal {...toCancelModalProps(item)}>
                 <Button
                     type="button"
                     variant="outline"
@@ -228,6 +305,9 @@ function CancelPolymarketOrderModal({
     avgPrice,
     amountUsd,
     children,
+    open: openProp,
+    onOpenChange,
+    onCancelled,
 }: {
     proxyAddress: string;
     orderId: string;
@@ -237,10 +317,24 @@ function CancelPolymarketOrderModal({
     matchedShares: string;
     avgPrice: string;
     amountUsd: string;
-    children: ReactNode;
+    children?: ReactNode;
+    /** Controlled mode (deep-link auto-open): render open without a trigger. */
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    /** Fires only after a successful cancel — used to auto-collapse the wallet drawer. */
+    onCancelled?: () => void;
 }) {
     const queryClient = useQueryClient();
-    const [open, setOpen] = useState(false);
+    const [internalOpen, setInternalOpen] = useState(false);
+
+    const open = openProp ?? internalOpen;
+    const handleOpenChange = useCallback(
+        (next: boolean) => {
+            if (openProp === undefined) setInternalOpen(next);
+            else onOpenChange?.(next);
+        },
+        [openProp, onOpenChange],
+    );
 
     interface OpenOrdersPage {
         list: PolymarketOpenOrderDetail[];
@@ -270,6 +364,14 @@ function CancelPolymarketOrderModal({
         onSuccess() {
             toast.dismiss('cancel-order');
             toast.success(<Trans>Order cancelled</Trans>);
+            // Tell the host page to refresh its open-orders list. Applies to both the
+            // inline row trigger and the deep-link auto-opened confirmation.
+            iframeBridgeProvider
+                .request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
+                    type: 'POLYMARKET_ORDER_CANCELLED',
+                    data: { orderId },
+                })
+                .catch(() => undefined);
         },
         onError(error) {
             toast.dismiss('cancel-order');
@@ -278,8 +380,8 @@ function CancelPolymarketOrderModal({
     });
 
     return (
-        <DialogOrDrawer open={open} onOpenChange={setOpen}>
-            <DialogOrDrawerTrigger asChild>{children}</DialogOrDrawerTrigger>
+        <DialogOrDrawer open={open} onOpenChange={handleOpenChange}>
+            {children ? <DialogOrDrawerTrigger asChild>{children}</DialogOrDrawerTrigger> : null}
             <DialogOrDrawerContent>
                 <div className="flex w-full items-center justify-between py-6">
                     <DialogOrDrawerTitle className="text-left text-xl font-semibold leading-6 text-main">
@@ -322,7 +424,8 @@ function CancelPolymarketOrderModal({
                                 amount_usd: amountUsd,
                             });
                             await mutateAsync();
-                            setOpen(false);
+                            onCancelled?.();
+                            handleOpenChange(false);
                         }}
                     >
                         <Trans>Confirm</Trans>
