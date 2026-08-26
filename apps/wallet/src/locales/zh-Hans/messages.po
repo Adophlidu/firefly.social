@@ -644,9 +644,6 @@ msgstr "授权失败"
 msgid "Rate"
 msgstr "汇率"
 
-msgid "Fill immediately; any unfilled amount is canceled."
-msgstr "立即成交，未成交部分将被取消。"
-
 msgid "No more orders"
 msgstr "没有更多订单"
 
@@ -1404,9 +1401,6 @@ msgstr "取消订单"
 msgid "Deposit via QR code"
 msgstr ""
 
-msgid "Currently unavailable"
-msgstr ""
-
 msgid "into your perps account"
 msgstr "到您的永续合约账户"
 
@@ -1601,9 +1595,6 @@ msgstr "美东时间午夜 12 点"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "不支持从 <0>CEX</0> 直接转入，最低需 <1>${minDepositUsd}</1>。"
-
-msgid "Immediate or Cancel"
-msgstr "立即成交否则取消"
 
 msgid "The market is marked as closed."
 msgstr "该市场已关闭。"

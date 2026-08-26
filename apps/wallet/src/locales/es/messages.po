@@ -644,9 +644,6 @@ msgstr "Error al aprobar"
 msgid "Rate"
 msgstr "Tasa"
 
-msgid "Fill immediately; any unfilled amount is canceled."
-msgstr "Se ejecuta de inmediato; cualquier cantidad no cubierta se cancela."
-
 msgid "No more orders"
 msgstr "No hay más órdenes"
 
@@ -1404,9 +1401,6 @@ msgstr "Cancelar orden"
 msgid "Deposit via QR code"
 msgstr ""
 
-msgid "Currently unavailable"
-msgstr ""
-
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
 
@@ -1601,9 +1595,6 @@ msgstr ""
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "No se aceptan transferencias directas desde <0>CEX</0>; mínimo <1>${minDepositUsd}</1> requerido."
-
-msgid "Immediate or Cancel"
-msgstr "Inmediato o cancelar"
 
 msgid "The market is marked as closed."
 msgstr "El mercado está marcado como cerrado."

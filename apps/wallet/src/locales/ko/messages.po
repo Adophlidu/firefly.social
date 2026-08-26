@@ -644,9 +644,6 @@ msgstr "승인 실패"
 msgid "Rate"
 msgstr "환율"
 
-msgid "Fill immediately; any unfilled amount is canceled."
-msgstr "즉시 체결되며, 미체결 수량은 취소됩니다."
-
 msgid "No more orders"
 msgstr "더 이상 주문이 없습니다"
 
@@ -1404,9 +1401,6 @@ msgstr "주문 취소"
 msgid "Deposit via QR code"
 msgstr ""
 
-msgid "Currently unavailable"
-msgstr ""
-
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
 
@@ -1601,9 +1595,6 @@ msgstr ""
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "<0>CEX</0>에서 직접 전송할 수 없으며 최소 <1>${minDepositUsd}</1>이 필요합니다."
-
-msgid "Immediate or Cancel"
-msgstr "즉시체결 또는 취소"
 
 msgid "The market is marked as closed."
 msgstr "이 마켓은 종료된 것으로 표시되어 있습니다."

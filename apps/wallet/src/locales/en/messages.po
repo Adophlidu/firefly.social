@@ -644,9 +644,6 @@ msgstr "Approved Failed"
 msgid "Rate"
 msgstr "Rate"
 
-msgid "Fill immediately; any unfilled amount is canceled."
-msgstr "Fill immediately; any unfilled amount is canceled."
-
 msgid "No more orders"
 msgstr "No more orders"
 
@@ -1404,9 +1401,6 @@ msgstr "Cancel order"
 msgid "Deposit via QR code"
 msgstr "Deposit via QR code"
 
-msgid "Currently unavailable"
-msgstr "Currently unavailable"
-
 msgid "into your perps account"
 msgstr "into your perps account"
 
@@ -1601,9 +1595,6 @@ msgstr "12AM ET"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
-
-msgid "Immediate or Cancel"
-msgstr "Immediate or Cancel"
 
 msgid "The market is marked as closed."
 msgstr "The market is marked as closed."

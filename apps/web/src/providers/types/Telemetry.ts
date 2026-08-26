@@ -2466,7 +2466,7 @@ export interface Events extends Record<EventId, Event> {
             shares: string;
             avg_price: string;
             amount_usd: string;
-            expiration?: 'Good Till Cancel' | 'Immediate or Cancel' | '12am ET';
+            expiration?: 'Good Till Cancel' | '12am ET';
         };
     };
     [EventId.BETS_MARKET_ORDER_TYPE_CHANGE_CLICK]: {
@@ -2547,7 +2547,7 @@ export interface Events extends Record<EventId, Event> {
             shares: string;
             avg_price: string;
             amount_usd: string;
-            expiration?: 'Good Till Cancel' | 'Immediate or Cancel' | '12am ET';
+            expiration?: 'Good Till Cancel' | '12am ET';
         };
     };
     [EventId.BETS_LEADERBOARD_OPEN_SUCCESS]: {

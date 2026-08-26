@@ -644,9 +644,6 @@ msgstr "承認に失敗しました"
 msgid "Rate"
 msgstr "レート"
 
-msgid "Fill immediately; any unfilled amount is canceled."
-msgstr "直ちに約定。未約定分はキャンセルされます。"
-
 msgid "No more orders"
 msgstr "これ以上の注文はありません"
 
@@ -1404,9 +1401,6 @@ msgstr "注文をキャンセル"
 msgid "Deposit via QR code"
 msgstr ""
 
-msgid "Currently unavailable"
-msgstr ""
-
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
 
@@ -1601,9 +1595,6 @@ msgstr ""
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "<0>CEX</0>からの直接送金には対応しておらず、最低 <1>${minDepositUsd}</1> が必要です。"
-
-msgid "Immediate or Cancel"
-msgstr "即時約定またはキャンセル"
 
 msgid "The market is marked as closed."
 msgstr "このマーケットはクローズ済みとしてマークされています。"

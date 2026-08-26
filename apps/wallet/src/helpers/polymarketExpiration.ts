@@ -1,34 +1,18 @@
 export enum BetLimitExpirationRule {
     /** Good Till Cancel — order remains open until filled or canceled. */
     GTC = 'GTC',
-    /** Immediate or Cancel — any unfilled amount is canceled. */
-    IOC = 'IOC',
     /** Order expires at the next 12:00 AM America/New_York. */
     DAY_ET = 'DAY_ET',
 }
 
-/**
- * Order lifetime sent to `createLimitOrder`. The backend currently accepts
- * GTC | DAY_ET (Mask-X-Backend d566538b); IOC is kept type-complete until the
- * backend ships it (FW-8119).
- */
-export type PolymarketLimitOrderType = 'GTC' | 'IOC' | 'DAY_ET';
+/** Order lifetime sent to `createLimitOrder`; the backend accepts GTC | DAY_ET. */
+export type PolymarketLimitOrderType = 'GTC' | 'DAY_ET';
 
 /** Ordered as displayed in the expiration picker. */
 export const BET_LIMIT_EXPIRATION_RULES: BetLimitExpirationRule[] = [
     BetLimitExpirationRule.GTC,
-    BetLimitExpirationRule.IOC,
     BetLimitExpirationRule.DAY_ET,
 ];
-
-/**
- * Rules the backend createLimitOrder currently rejects, so the picker grays
- * them out and deep links fall back to GTC. Remove IOC from here when the
- * backend whitelist accepts it (FW-8119).
- */
-export const PENDING_BACKEND_EXPIRATION_RULES: ReadonlySet<BetLimitExpirationRule> = new Set([
-    BetLimitExpirationRule.IOC,
-]);
 
 const EXPIRATION_ET_TIME_ZONE = 'America/New_York';
 /**
@@ -146,8 +130,6 @@ export function formatExpirationEtDate(unixSeconds: number, locale: string) {
 /** Exact analytics literals (single source for the buy/sell click payloads). */
 export function expirationRuleToAnalyticsValue(rule: BetLimitExpirationRule) {
     switch (rule) {
-        case BetLimitExpirationRule.IOC:
-            return 'Immediate or Cancel';
         case BetLimitExpirationRule.DAY_ET:
             return '12am ET';
         case BetLimitExpirationRule.GTC:

@@ -1,16 +1,14 @@
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { Check, ChevronDown } from 'lucide-react';
-import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import { DialogOrDrawer, DialogOrDrawerContent, DialogOrDrawerTitle } from '#/components/DialogOrDrawer.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
 import {
     BET_LIMIT_EXPIRATION_RULES,
     BetLimitExpirationRule,
     formatExpirationEtDate,
     nextMidnightEtUnixSeconds,
-    PENDING_BACKEND_EXPIRATION_RULES,
 } from '#/helpers/polymarketExpiration.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { cn } from '#/lib/utils.js';
@@ -34,8 +32,6 @@ function ruleTitle(rule: BetLimitExpirationRule) {
     switch (rule) {
         case BetLimitExpirationRule.GTC:
             return <Trans>Good Till Canceled</Trans>;
-        case BetLimitExpirationRule.IOC:
-            return <Trans>Immediate or Cancel</Trans>;
         case BetLimitExpirationRule.DAY_ET:
             return <Trans>12AM ET</Trans>;
     }
@@ -45,8 +41,6 @@ function ruleDescription(rule: BetLimitExpirationRule) {
     switch (rule) {
         case BetLimitExpirationRule.GTC:
             return <Trans>Order remains open until filled or canceled.</Trans>;
-        case BetLimitExpirationRule.IOC:
-            return <Trans>Fill immediately; any unfilled amount is canceled.</Trans>;
         case BetLimitExpirationRule.DAY_ET:
             return <Trans>Order expires at the next 12:00 AM ET.</Trans>;
     }
@@ -56,15 +50,12 @@ export interface BetLimitExpirationFieldProps {
     value: BetLimitExpirationRule;
     onChange: (rule: BetLimitExpirationRule) => void;
     proxyWalletAddress: string;
-    /** Per-rule disable reasons (tooltip content); empty today, reserved for per-market restrictions. */
-    disabledOptions?: Partial<Record<BetLimitExpirationRule, ReactNode>>;
 }
 
 export const BetLimitExpirationField = memo(function BetLimitExpirationField({
     value,
     onChange,
     proxyWalletAddress,
-    disabledOptions,
 }: BetLimitExpirationFieldProps) {
     const { i18n } = useLingui();
     const [open, setOpen] = useState(false);
@@ -107,13 +98,6 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                             <Trans>Expiration</Trans>
                         </DialogOrDrawerTitle>
                         {BET_LIMIT_EXPIRATION_RULES.map((rule) => {
-                            // Backend rejects IOC until its whitelist accepts FAK (FW-8119) —
-                            // gray it out per the spec's unsupported-rule state. A per-market
-                            // reason from `disabledOptions` wins over the generic one.
-                            const pendingBackendReason = PENDING_BACKEND_EXPIRATION_RULES.has(rule) ? (
-                                <Trans>Currently unavailable</Trans>
-                            ) : undefined;
-                            const disabledReason = disabledOptions?.[rule] ?? pendingBackendReason;
                             const isSelected = rule === value;
                             const optionBody = (
                                 <div className="flex min-h-[68px] w-full items-center justify-between gap-3">
@@ -143,20 +127,6 @@ export const BetLimitExpirationField = memo(function BetLimitExpirationField({
                                     </span>
                                 </div>
                             );
-
-                            if (disabledReason) {
-                                return (
-                                    <Tooltip key={rule}>
-                                        <TooltipTrigger asChild>
-                                            {/* span: disabled buttons swallow hover events */}
-                                            <span className="block w-full cursor-not-allowed opacity-40">
-                                                {optionBody}
-                                            </span>
-                                        </TooltipTrigger>
-                                        <TooltipContent>{disabledReason}</TooltipContent>
-                                    </Tooltip>
-                                );
-                            }
 
                             return (
                                 <button

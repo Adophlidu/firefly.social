@@ -6,7 +6,6 @@ import {
     expirationRuleToAnalyticsValue,
     formatExpirationEtDate,
     nextMidnightEtUnixSeconds,
-    PENDING_BACKEND_EXPIRATION_RULES,
     resolveOpenOrderExpiresAt,
     zonedTimeToUtcMs,
 } from '#/helpers/polymarketExpiration.js';
@@ -140,25 +139,13 @@ describe('resolveOpenOrderExpiresAt', () => {
 describe('expirationRuleToAnalyticsValue', () => {
     it('maps every rule to its analytics literal', () => {
         expect(expirationRuleToAnalyticsValue(BetLimitExpirationRule.GTC)).toBe('Good Till Cancel');
-        expect(expirationRuleToAnalyticsValue(BetLimitExpirationRule.IOC)).toBe('Immediate or Cancel');
         expect(expirationRuleToAnalyticsValue(BetLimitExpirationRule.DAY_ET)).toBe('12am ET');
     });
 
     it('covers every rule in the ordered list', () => {
-        expect(BET_LIMIT_EXPIRATION_RULES).toHaveLength(3);
+        expect(BET_LIMIT_EXPIRATION_RULES).toHaveLength(2);
         for (const rule of BET_LIMIT_EXPIRATION_RULES) {
             expect(expirationRuleToAnalyticsValue(rule)).toBeTruthy();
         }
-    });
-});
-
-describe('PENDING_BACKEND_EXPIRATION_RULES', () => {
-    it('grays out IOC until the backend createLimitOrder whitelist accepts it (FW-8119)', () => {
-        expect(PENDING_BACKEND_EXPIRATION_RULES.has(BetLimitExpirationRule.IOC)).toBe(true);
-    });
-
-    it('keeps the backend-supported rules selectable', () => {
-        expect(PENDING_BACKEND_EXPIRATION_RULES.has(BetLimitExpirationRule.GTC)).toBe(false);
-        expect(PENDING_BACKEND_EXPIRATION_RULES.has(BetLimitExpirationRule.DAY_ET)).toBe(false);
     });
 });

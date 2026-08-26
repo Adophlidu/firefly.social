@@ -3197,7 +3197,7 @@ export interface PolymarketOpenOrderDetail {
     price: string;
     outcome: string;
     expiration: string;
-    order_type: 'GTC' | 'FOK' | 'IOC' | string;
+    order_type: 'GTC' | 'FOK' | string;
     associate_trades: string[];
     created_at: number;
     /** Unix seconds expiration, enriched by the backend for DAY_ET orders. */
