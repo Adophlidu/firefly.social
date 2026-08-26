@@ -246,6 +246,9 @@ msgstr "Used {count} tools"
 msgid "User Name is not available"
 msgstr "User Name is not available"
 
+msgid "Ask anything"
+msgstr "Ask anything"
+
 msgid "JSON"
 msgstr "JSON"
 
@@ -977,6 +980,9 @@ msgstr "Loaded {count} skills"
 
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
+
+msgid "Stop"
+msgstr "Stop"
 
 msgid "Opened {count} site previews"
 msgstr "Opened {count} site previews"
