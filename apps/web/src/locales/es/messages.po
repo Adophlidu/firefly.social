@@ -1,17 +1,18 @@
+#
 msgid ""
 msgstr ""
-"Language: es\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"X-Generator: Tolgee\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"X-Generator: Tolgee\n"
 
 msgid "Group {id} could not be found."
 msgstr "Grupo {id} no encontrado."
@@ -376,7 +377,7 @@ msgid "No trades found"
 msgstr "No se encontraron operaciones"
 
 msgid "Expand"
-msgstr ""
+msgstr "Expandir"
 
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "La tarea aún está en curso, puedes consultar <0>esta página</0> más tarde"
@@ -498,7 +499,7 @@ msgid "An unknown error occurred."
 msgstr "Ocurrió un error desconocido."
 
 msgid "Expires {dayEtDateText} ET"
-msgstr ""
+msgstr "Expira el {dayEtDateText} ET"
 
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
@@ -773,7 +774,7 @@ msgid "Casts"
 msgstr "Publicaciones"
 
 msgid "Search results could not be loaded."
-msgstr ""
+msgstr "No se pudieron cargar los resultados de la búsqueda."
 
 msgid "Club details"
 msgstr "Detalles del club"
@@ -994,7 +995,7 @@ msgstr[0] "# mensaje sin leer"
 msgstr[1] "# mensajes sin leer"
 
 msgid "The connection closed before the agent finished."
-msgstr ""
+msgstr "La conexión se cerró antes de que el agente terminara."
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
@@ -1020,7 +1021,7 @@ msgid "Liquidity"
 msgstr "Liquidez"
 
 msgid "Checking risk"
-msgstr ""
+msgstr "Comprobando riesgo"
 
 msgid "Total"
 msgstr "Total"
@@ -1134,7 +1135,7 @@ msgid "[Video]"
 msgstr "[Vídeo]"
 
 msgid "Loading token details"
-msgstr ""
+msgstr "Cargando detalles del token"
 
 #. placeholder {0}: trade.displayInfo?.ensHandle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
@@ -1158,7 +1159,7 @@ msgstr "Mantén Tu Frase de Recuperación Segura"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
 msgid "Hope this sparks a smile."
 msgstr "Espero que esto provoque una sonrisa."
@@ -1327,7 +1328,7 @@ msgstr "Ganado"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste {formatted} {0}"
 
 msgid "Edit profile"
 msgstr "Editar perfil"
@@ -1641,7 +1642,7 @@ msgid "Bio should be at least {minBioSize} characters"
 msgstr "La biografía debe tener al menos {minBioSize} caracteres"
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "The contract owner may not contain the authority to modify the transaction tax. If the transaction tax is increased to more than 49%, the tokens will not be able to be traded (honeypot risk)."
 msgstr "El propietario del contrato puede no tener la autoridad para modificar el impuesto por transacción. Si el impuesto por transacción se incrementa a más del 49%, los tokens no podrán negociarse (riesgo de honeypot)."
@@ -2286,7 +2287,7 @@ msgstr "No se pudo dejar de seguir a {handleOrEnsOrAddress} en Firefly."
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
 
 msgid "Sign in to modify this order"
 msgstr "Inicia sesión para modificar esta orden"
@@ -2976,7 +2977,7 @@ msgid "Internal Server Error. Please try again later."
 msgstr "Error interno del servidor. Por favor, inténtelo de nuevo más tarde."
 
 msgid "Some search results could not be loaded."
-msgstr ""
+msgstr "Algunos resultados de la búsqueda no se pudieron cargar."
 
 msgid "No cybercrime involved."
 msgstr "No hay ciberdelitos involucrados."
@@ -3008,7 +3009,7 @@ msgid "Sent"
 msgstr "Enviado"
 
 msgid "Collapse"
-msgstr ""
+msgstr "Contraer"
 
 msgid "No open orders found."
 msgstr "No se encontraron órdenes abiertas."
@@ -3142,7 +3143,7 @@ msgid "Share From"
 msgstr "Compartir Desde"
 
 msgid "Reload"
-msgstr ""
+msgstr "Recargar"
 
 msgid "Try another name or start a new conversation."
 msgstr "Prueba con otro nombre o inicia una nueva conversación."
@@ -3231,7 +3232,7 @@ msgid "Sign in with recovery phrase"
 msgstr "Iniciar sesión con frase de recuperación"
 
 msgid "Recipient"
-msgstr ""
+msgstr "Destinatario"
 
 msgid "Mint price"
 msgstr "Precio de acuñación"
@@ -3865,11 +3866,11 @@ msgstr "<0>Revisado</0><1>un artículo sobre <2/></1>"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
-msgstr ""
+msgstr "Transferir {formatted} del token en {0} a {who}"
 
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
-msgstr ""
+msgstr "{0} bytes"
 
 msgid "Failed to create anonymous post"
 msgstr "No se pudo crear la publicación anónima"
@@ -3924,7 +3925,7 @@ msgid "Something went wrong. Please try again later."
 msgstr "Algo salió mal. Por favor inténtalo de nuevo más tarde."
 
 msgid "Deploy contract"
-msgstr ""
+msgstr "Implementar contrato"
 
 msgid "Messages are tied to your active Lens account."
 msgstr "Los mensajes están vinculados a tu cuenta de Lens activa."
@@ -4170,7 +4171,7 @@ msgid "Sorry, this wallet is already linked to another Firefly account. Please t
 msgstr "Lo sentimos, esta cartera ya está vinculada a otra cuenta de Firefly. Por favor, prueba con otra."
 
 msgid "The reply was interrupted."
-msgstr ""
+msgstr "La respuesta se interrumpió."
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "Este contrato de token es de código abierto. Puede consultar el código del contrato para más detalles. Los contratos de tokens sin código fuente probablemente tengan funciones maliciosas para defraudar a sus usuarios de sus activos."
@@ -4370,7 +4371,7 @@ msgid "[Poll]"
 msgstr "Encuesta"
 
 msgid "Unlimited"
-msgstr ""
+msgstr "Ilimitado"
 
 msgid "Only people you mention"
 msgstr "Solo las personas que mencionas"
@@ -4501,7 +4502,7 @@ msgstr "Todas las billeteras y cuentas están silenciadas."
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
-msgstr ""
+msgstr "Transferir {formatted} {0} a {who}"
 
 msgid "Email"
 msgstr "Correo electrónico"
@@ -4731,7 +4732,7 @@ msgid "Edit {files} files"
 msgstr "Editar {files} archivos"
 
 msgid "Bytecode"
-msgstr ""
+msgstr "Bytecode"
 
 msgid "Inhibitor Handicap"
 msgstr "Hándicap de inhibidores"
@@ -5027,7 +5028,7 @@ msgid "Truth Social"
 msgstr "Truth Social"
 
 msgid "Version {versionNumber}"
-msgstr ""
+msgstr "Versión {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "Carteras asociadas"
@@ -5263,7 +5264,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
 msgid "{bytecodeBytes} bytes"
-msgstr ""
+msgstr "{bytecodeBytes} bytes"
 
 msgid "Todo"
 msgstr "Tareas"
@@ -5363,7 +5364,7 @@ msgid "Wallet"
 msgstr "Billetera"
 
 msgid "Sources"
-msgstr ""
+msgstr "Fuentes"
 
 msgid "Failed to read avatar file, please try again."
 msgstr "No se pudo leer el archivo del avatar. Vuelva a intentarlo."
@@ -5934,7 +5935,7 @@ msgid "Predictions"
 msgstr "Predicciones"
 
 msgid "Ask Question"
-msgstr ""
+msgstr "Hacer una pregunta"
 
 msgid "About"
 msgstr "Acerca de"
@@ -6303,7 +6304,7 @@ msgid "{0} shares"
 msgstr "{0} acciones"
 
 msgid "Latest"
-msgstr ""
+msgstr "Más reciente"
 
 msgid "Members"
 msgstr "Miembros"
@@ -6384,7 +6385,7 @@ msgid "Translating..."
 msgstr "Traduciendo..."
 
 msgid "Spender"
-msgstr ""
+msgstr "Gastador"
 
 msgid "Export recovery phrase"
 msgstr "Exportar frase de recuperación"
@@ -6595,7 +6596,7 @@ msgstr "No hay actividades de minería maliciosas involucradas."
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste una cantidad ILIMITADA del token en {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No hay resultados para \"{keyword}\""

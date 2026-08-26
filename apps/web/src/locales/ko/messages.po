@@ -374,7 +374,7 @@ msgid "No trades found"
 msgstr "거래 내역 없음"
 
 msgid "Expand"
-msgstr ""
+msgstr "펼치기"
 
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "작업이 아직 진행 중입니다. 나중에 <0>이 페이지</0>에서 확인하세요"
@@ -495,7 +495,7 @@ msgid "An unknown error occurred."
 msgstr "알 수 없는 오류가 발생했습니다."
 
 msgid "Expires {dayEtDateText} ET"
-msgstr ""
+msgstr "{dayEtDateText} ET에 만료"
 
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
@@ -768,7 +768,7 @@ msgid "Casts"
 msgstr "게시물"
 
 msgid "Search results could not be loaded."
-msgstr ""
+msgstr "검색 결과를 불러올 수 없습니다."
 
 msgid "Club details"
 msgstr "클럽 상세"
@@ -987,7 +987,7 @@ msgid_plural "# unread messages"
 msgstr[0] "# 읽지 않은 메시지"
 
 msgid "The connection closed before the agent finished."
-msgstr ""
+msgstr "에이전트가 작업을 마치기 전에 연결이 종료되었습니다."
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
@@ -1013,7 +1013,7 @@ msgid "Liquidity"
 msgstr "유동성"
 
 msgid "Checking risk"
-msgstr ""
+msgstr "위험 확인 중"
 
 msgid "Total"
 msgstr "합계"
@@ -1126,7 +1126,7 @@ msgid "[Video]"
 msgstr "[동영상]"
 
 msgid "Loading token details"
-msgstr ""
+msgstr "토큰 정보 불러오는 중"
 
 #. placeholder {0}: trade.displayInfo?.ensHandle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
@@ -1150,7 +1150,7 @@ msgstr "복구 구문을 안전하게 보관하세요"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
-msgstr ""
+msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
 
 msgid "Hope this sparks a smile."
 msgstr "이것이 미소를 가져다주길 바랍니다."
@@ -1319,7 +1319,7 @@ msgstr "승리"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
-msgstr ""
+msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 
 msgid "Edit profile"
 msgstr "프로필 편집"
@@ -1632,7 +1632,7 @@ msgid "Bio should be at least {minBioSize} characters"
 msgstr "소개는 최소 {minBioSize}자 이상이어야 합니다"
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "The contract owner may not contain the authority to modify the transaction tax. If the transaction tax is increased to more than 49%, the tokens will not be able to be traded (honeypot risk)."
 msgstr "컨트랙트 소유자가 거래 세금을 수정할 권한이 없을 수 있습니다. 거래 세금이 49%를 초과하면 토큰을 거래할 수 없게 될 수 있습니다(허니팟 위험)."
@@ -2275,7 +2275,7 @@ msgstr "Firefly에서 {handleOrEnsOrAddress} 팔로우 취소에 실패했습니
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
-msgstr ""
+msgstr "{who}이(가) {0}을(를) 무제한으로 사용하도록 승인"
 
 msgid "Sign in to modify this order"
 msgstr "이 주문을 수정하려면 로그인하세요"
@@ -2959,7 +2959,7 @@ msgid "Internal Server Error. Please try again later."
 msgstr "내부 서버 오류입니다. 나중에 다시 시도해 주세요."
 
 msgid "Some search results could not be loaded."
-msgstr ""
+msgstr "일부 검색 결과를 불러올 수 없습니다."
 
 msgid "No cybercrime involved."
 msgstr "사이버 범죄가 관련되어 있지 않습니다."
@@ -2990,7 +2990,7 @@ msgid "Sent"
 msgstr "전송됨"
 
 msgid "Collapse"
-msgstr ""
+msgstr "접기"
 
 msgid "No open orders found."
 msgstr "미체결 주문이 없습니다."
@@ -3123,7 +3123,7 @@ msgid "Share From"
 msgstr "공유 출처"
 
 msgid "Reload"
-msgstr ""
+msgstr "새로고침"
 
 msgid "Try another name or start a new conversation."
 msgstr "다른 이름을 시도하거나 새 대화를 시작하세요."
@@ -3211,7 +3211,7 @@ msgid "Sign in with recovery phrase"
 msgstr "복구 구문으로 로그인"
 
 msgid "Recipient"
-msgstr ""
+msgstr "받는 사람"
 
 msgid "Mint price"
 msgstr "민팅 가격"
@@ -3839,11 +3839,11 @@ msgstr "<2/>에서 <1>아티클을</1> <0>수정함</0>"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
-msgstr ""
+msgstr "{0} 주소의 토큰 중 {formatted}을(를) {who}에게 전송"
 
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
-msgstr ""
+msgstr "{0}바이트"
 
 msgid "Failed to create anonymous post"
 msgstr "익명 게시물 생성에 실패했습니다"
@@ -3898,7 +3898,7 @@ msgid "Something went wrong. Please try again later."
 msgstr "문제가 발생했습니다. 나중에 다시 시도해 주세요."
 
 msgid "Deploy contract"
-msgstr ""
+msgstr "컨트랙트 배포"
 
 msgid "Messages are tied to your active Lens account."
 msgstr "메시지는 현재 사용 중인 Lens 계정에 연결되어 있습니다."
@@ -4142,7 +4142,7 @@ msgid "Sorry, this wallet is already linked to another Firefly account. Please t
 msgstr "죄송합니다. 이 지갑은 이미 다른 Firefly 계정에 연결되어 있습니다. 다른 지갑을 사용해 보세요."
 
 msgid "The reply was interrupted."
-msgstr ""
+msgstr "응답이 중단되었습니다."
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "이 토큰 컨트랙트는 오픈 소스입니다. 컨트랙트 코드에서 자세한 내용을 확인할 수 있습니다. 출처가 불분명한 토큰 컨트랙트는 사용자 자산을 사취하는 악성 기능이 있을 수 있습니다."
@@ -4342,7 +4342,7 @@ msgid "[Poll]"
 msgstr "[투표]"
 
 msgid "Unlimited"
-msgstr ""
+msgstr "무제한"
 
 msgid "Only people you mention"
 msgstr "멘션한 사람만"
@@ -4472,7 +4472,7 @@ msgstr "모든 지갑과 계정이 숨겨졌습니다."
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
-msgstr ""
+msgstr "{formatted} {0}을(를) {who}에게 전송"
 
 msgid "Email"
 msgstr "이메일"
@@ -4700,7 +4700,7 @@ msgid "Edit {files} files"
 msgstr "파일 {files}개 편집"
 
 msgid "Bytecode"
-msgstr ""
+msgstr "바이트코드"
 
 msgid "Inhibitor Handicap"
 msgstr "억제기 핸디캡"
@@ -4993,7 +4993,7 @@ msgid "Truth Social"
 msgstr "Truth Social"
 
 msgid "Version {versionNumber}"
-msgstr ""
+msgstr "버전 {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "연결된 지갑"
@@ -5228,7 +5228,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "최종 결과: {outcomeLabel}"
 
 msgid "{bytecodeBytes} bytes"
-msgstr ""
+msgstr "{bytecodeBytes}바이트"
 
 msgid "Todo"
 msgstr "할 일"
@@ -5328,7 +5328,7 @@ msgid "Wallet"
 msgstr "지갑"
 
 msgid "Sources"
-msgstr ""
+msgstr "출처"
 
 msgid "Failed to read avatar file, please try again."
 msgstr "아바타 파일을 읽지 못했습니다. 다시 시도해 주세요."
@@ -5897,7 +5897,7 @@ msgid "Predictions"
 msgstr "예측"
 
 msgid "Ask Question"
-msgstr ""
+msgstr "질문하기"
 
 msgid "About"
 msgstr "정보"
@@ -6265,7 +6265,7 @@ msgid "{0} shares"
 msgstr "{0}주"
 
 msgid "Latest"
-msgstr ""
+msgstr "최신"
 
 msgid "Members"
 msgstr "멤버"
@@ -6345,7 +6345,7 @@ msgid "Translating..."
 msgstr "번역 중..."
 
 msgid "Spender"
-msgstr ""
+msgstr "지출자"
 
 msgid "Export recovery phrase"
 msgstr "복구 문구보내기"
@@ -6556,7 +6556,7 @@ msgstr "악의적인 채굴 활동이 관련되지 않았습니다."
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-msgstr ""
+msgstr "{who}이(가) {0} 주소의 토큰을 무제한으로 사용하도록 승인"
 
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\"에 대한 결과가 없습니다"

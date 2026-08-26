@@ -1,17 +1,18 @@
+#
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-08-21 14:35+0800\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: es\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-21 14:35+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: \n"
+"X-Generator: @lingui/cli\n"
 
 msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
@@ -65,7 +66,7 @@ msgid "Join"
 msgstr "Unirse"
 
 msgid "Expand"
-msgstr ""
+msgstr "Expandir"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "Esto es un hash de 32 bytes sin formato, no texto legible. Nadie puede saber qué autoriza: puede ser una transacción o una autorización de gasto. Fírmalo solo si sabes exactamente de dónde proviene."
@@ -175,7 +176,7 @@ msgid "Sign this structured data with your Firefly wallet?"
 msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
 msgid "Checking risk"
-msgstr ""
+msgstr "Comprobando riesgo"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -203,14 +204,14 @@ msgid "Search Tweets"
 msgstr "Buscar tweets"
 
 msgid "Loading token details"
-msgstr ""
+msgstr "Cargando detalles del token"
 
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Resultado propuesto: {outcomeLabel}"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
@@ -232,7 +233,7 @@ msgstr "Error irrecuperable del reproductor."
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste {formatted} {0}"
 
 msgid "Reset failed."
 msgstr "Error al reiniciar."
@@ -262,7 +263,7 @@ msgid "Speed and quality"
 msgstr "Velocidad y calidad"
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "Archive"
 msgstr "Archivar"
@@ -371,7 +372,7 @@ msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste una cantidad ILIMITADA de {0}"
 
 msgid "Ports {list} · {path}"
 msgstr "Puertos {list} · {path}"
@@ -485,7 +486,7 @@ msgid "Try searching for something else."
 msgstr "Prueba a buscar otra cosa."
 
 msgid "Collapse"
-msgstr ""
+msgstr "Contraer"
 
 msgid "Ran command"
 msgstr "Ejecutó un comando"
@@ -527,7 +528,7 @@ msgid "Used 1 tool"
 msgstr "Usó 1 herramienta"
 
 msgid "Recipient"
-msgstr ""
+msgstr "Destinatario"
 
 msgid "Upcoming"
 msgstr "Próximos"
@@ -650,17 +651,17 @@ msgstr "salida {exitCode}"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
-msgstr ""
+msgstr "Transferir {formatted} del token en {0} a {who}"
 
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
-msgstr ""
+msgstr "{0} bytes"
 
 msgid "Fastest responses"
 msgstr "Respuestas más rápidas"
 
 msgid "Deploy contract"
-msgstr ""
+msgstr "Implementar contrato"
 
 msgid "Session options"
 msgstr "Opciones de la conversación"
@@ -715,7 +716,7 @@ msgid "Chain ID"
 msgstr "ID de cadena"
 
 msgid "Unlimited"
-msgstr ""
+msgstr "Ilimitado"
 
 msgid "Only people you mention"
 msgstr "Solo las personas que mencionas"
@@ -737,7 +738,7 @@ msgstr "Desfijar"
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
-msgstr ""
+msgstr "Transferir {formatted} {0} a {who}"
 
 msgid "Image Context"
 msgstr "Contexto de imagen"
@@ -764,7 +765,7 @@ msgid "Edit {files} files"
 msgstr "Editar {files} archivos"
 
 msgid "Bytecode"
-msgstr ""
+msgstr "Bytecode"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -840,7 +841,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
 
 msgid "{bytecodeBytes} bytes"
-msgstr ""
+msgstr "{bytecodeBytes} bytes"
 
 msgid "Todo"
 msgstr "Tareas"
@@ -867,10 +868,10 @@ msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
 
 msgid "Wallet"
-msgstr ""
+msgstr "Billetera"
 
 msgid "Sources"
-msgstr ""
+msgstr "Fuentes"
 
 msgid "Glob"
 msgstr "Glob"
@@ -913,7 +914,7 @@ msgid "Account Connection"
 msgstr "Conexión de cuenta"
 
 msgid "Token"
-msgstr ""
+msgstr "Token"
 
 msgid "Attachments are not supported yet."
 msgstr "Los archivos adjuntos aún no son compatibles."
@@ -934,7 +935,7 @@ msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
 
 msgid "Ask Question"
-msgstr ""
+msgstr "Hacer una pregunta"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -987,7 +988,7 @@ msgid "Failed to load video source. Format may be unsupported."
 msgstr "No se pudo cargar la fuente de vídeo. Es posible que el formato no sea compatible."
 
 msgid "Spender"
-msgstr ""
+msgstr "Gastador"
 
 msgid "Followers"
 msgstr "Seguidores"
@@ -1025,7 +1026,7 @@ msgstr "Vie"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-msgstr ""
+msgstr "Aprobar que {who} gaste una cantidad ILIMITADA del token en {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No hay resultados para \"{keyword}\""
@@ -1066,7 +1067,7 @@ msgid "Loaded 1 skill"
 msgstr "Cargó 1 habilidad"
 
 msgid "Loading"
-msgstr ""
+msgstr "Cargando"
 
 msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"

@@ -374,7 +374,7 @@ msgid "No trades found"
 msgstr "暂无成交"
 
 msgid "Expand"
-msgstr ""
+msgstr "展开"
 
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "任务仍在进行中，您可稍后在<0>此页面</0>查看"
@@ -495,7 +495,7 @@ msgid "An unknown error occurred."
 msgstr "抱歉，系统出了点问题。"
 
 msgid "Expires {dayEtDateText} ET"
-msgstr ""
+msgstr "{dayEtDateText}（美东时间）到期"
 
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
@@ -768,7 +768,7 @@ msgid "Casts"
 msgstr "帖子"
 
 msgid "Search results could not be loaded."
-msgstr ""
+msgstr "搜索结果无法加载。"
 
 msgid "Club details"
 msgstr "圈子详情"
@@ -987,7 +987,7 @@ msgid_plural "# unread messages"
 msgstr[0] "# 条未读消息"
 
 msgid "The connection closed before the agent finished."
-msgstr ""
+msgstr "连接在助手完成之前已断开。"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
@@ -1013,7 +1013,7 @@ msgid "Liquidity"
 msgstr "流动性"
 
 msgid "Checking risk"
-msgstr ""
+msgstr "正在检查风险"
 
 msgid "Total"
 msgstr "总额"
@@ -1126,7 +1126,7 @@ msgid "[Video]"
 msgstr "[视频]"
 
 msgid "Loading token details"
-msgstr ""
+msgstr "正在加载代币详情"
 
 #. placeholder {0}: trade.displayInfo?.ensHandle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
@@ -1150,7 +1150,7 @@ msgstr "请妥善保管，切勿分享"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
-msgstr ""
+msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
 
 msgid "Hope this sparks a smile."
 msgstr "希望这能让你会心一笑。"
@@ -1319,7 +1319,7 @@ msgstr "获胜"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
-msgstr ""
+msgstr "授权 {who} 支出 {formatted} {0}"
 
 msgid "Edit profile"
 msgstr "编辑个人资料"
@@ -1632,7 +1632,7 @@ msgid "Bio should be at least {minBioSize} characters"
 msgstr "个人简介应至少包含 {minBioSize} 个字符"
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "The contract owner may not contain the authority to modify the transaction tax. If the transaction tax is increased to more than 49%, the tokens will not be able to be traded (honeypot risk)."
 msgstr "合约所有人也许没有拥有修改交易费用的权力。如果交易费用增加到超过49%，代币将无法交易（欺诈风险）。"
@@ -2275,7 +2275,7 @@ msgstr "未能在 Firefly 上取消关注 @{handleOrEnsOrAddress}。"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
-msgstr ""
+msgstr "授权 {who} 支出无限量的 {0}"
 
 msgid "Sign in to modify this order"
 msgstr "登录以修改此订单"
@@ -2959,7 +2959,7 @@ msgid "Internal Server Error. Please try again later."
 msgstr "内部服务错误。请稍后重试。"
 
 msgid "Some search results could not be loaded."
-msgstr ""
+msgstr "部分搜索结果无法加载。"
 
 msgid "No cybercrime involved."
 msgstr "不涉及网络犯罪。"
@@ -2990,7 +2990,7 @@ msgid "Sent"
 msgstr "已发送"
 
 msgid "Collapse"
-msgstr ""
+msgstr "收起"
 
 msgid "No open orders found."
 msgstr "未发现挂单"
@@ -3123,7 +3123,7 @@ msgid "Share From"
 msgstr "分享自"
 
 msgid "Reload"
-msgstr ""
+msgstr "重新生成"
 
 msgid "Try another name or start a new conversation."
 msgstr "请尝试其他名称或发起新会话。"
@@ -3211,7 +3211,7 @@ msgid "Sign in with recovery phrase"
 msgstr "使用助记词登录"
 
 msgid "Recipient"
-msgstr ""
+msgstr "接收方"
 
 msgid "Mint price"
 msgstr "铸造价格"
@@ -3839,11 +3839,11 @@ msgstr "<0>更新</0><1>一篇文章于 <2/></1>"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
-msgstr ""
+msgstr "将位于 {0} 的代币 {formatted} 转给 {who}"
 
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
-msgstr ""
+msgstr "{0} 字节"
 
 msgid "Failed to create anonymous post"
 msgstr "创建匿名帖子失败"
@@ -3898,7 +3898,7 @@ msgid "Something went wrong. Please try again later."
 msgstr "哎呀！出错了。 请再试一次。"
 
 msgid "Deploy contract"
-msgstr ""
+msgstr "部署合约"
 
 msgid "Messages are tied to your active Lens account."
 msgstr "消息与当前使用的 Lens 账号关联。"
@@ -4142,7 +4142,7 @@ msgid "Sorry, this wallet is already linked to another Firefly account. Please t
 msgstr "抱歉，此钱包已绑定到另一个 Firefly 账户。请尝试使用其他钱包。"
 
 msgid "The reply was interrupted."
-msgstr ""
+msgstr "回复已中断。"
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "此代币合约是开源代码。你可以检查合约代码了解详情。 未知来源的代币合约很可能带有恶意的功能来欺诈其用户的资产。"
@@ -4342,7 +4342,7 @@ msgid "[Poll]"
 msgstr "[投票]"
 
 msgid "Unlimited"
-msgstr ""
+msgstr "无限"
 
 msgid "Only people you mention"
 msgstr "只有你提及的人"
@@ -4472,7 +4472,7 @@ msgstr "已隐藏所有的钱包和账号。"
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
-msgstr ""
+msgstr "将 {formatted} {0} 转给 {who}"
 
 msgid "Email"
 msgstr "Email"
@@ -4700,7 +4700,7 @@ msgid "Edit {files} files"
 msgstr "编辑了 {files} 个文件"
 
 msgid "Bytecode"
-msgstr ""
+msgstr "字节码"
 
 msgid "Inhibitor Handicap"
 msgstr "抑制器让分"
@@ -4993,7 +4993,7 @@ msgid "Truth Social"
 msgstr "Truth Social"
 
 msgid "Version {versionNumber}"
-msgstr ""
+msgstr "版本 {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "关联钱包"
@@ -5228,7 +5228,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最终结果：{outcomeLabel}"
 
 msgid "{bytecodeBytes} bytes"
-msgstr ""
+msgstr "{bytecodeBytes} 字节"
 
 msgid "Todo"
 msgstr "待办"
@@ -5328,7 +5328,7 @@ msgid "Wallet"
 msgstr "钱包"
 
 msgid "Sources"
-msgstr ""
+msgstr "来源"
 
 msgid "Failed to read avatar file, please try again."
 msgstr "头像读取失败，请重试"
@@ -5897,7 +5897,7 @@ msgid "Predictions"
 msgstr "预测"
 
 msgid "Ask Question"
-msgstr ""
+msgstr "提问"
 
 msgid "About"
 msgstr "关于"
@@ -6265,7 +6265,7 @@ msgid "{0} shares"
 msgstr "{0} 份"
 
 msgid "Latest"
-msgstr ""
+msgstr "最新"
 
 msgid "Members"
 msgstr "成员"
@@ -6345,7 +6345,7 @@ msgid "Translating..."
 msgstr "翻译中..."
 
 msgid "Spender"
-msgstr ""
+msgstr "授权对象"
 
 msgid "Export recovery phrase"
 msgstr "导出助记词"
@@ -6556,7 +6556,7 @@ msgstr "未发现恶意挖矿活动。"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-msgstr ""
+msgstr "授权 {who} 支出位于 {0} 的代币的无限额度"
 
 msgid "No results for \"{keyword}\""
 msgstr "未找到与 \"{keyword}\" 相关的结果"

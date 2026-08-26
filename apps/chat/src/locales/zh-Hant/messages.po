@@ -65,7 +65,7 @@ msgid "Join"
 msgstr "加入"
 
 msgid "Expand"
-msgstr ""
+msgstr "展開"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "這是一個無法閱讀的 32 位元組雜湊，不是可讀文字。無法判斷它授權的內容——可能是一筆交易或一筆授權額度。只有在你確切知道其來源時才應簽署。"
@@ -174,7 +174,7 @@ msgid "Sign this structured data with your Firefly wallet?"
 msgstr "使用你的 Firefly 錢包簽署此結構化資料？"
 
 msgid "Checking risk"
-msgstr ""
+msgstr "正在檢查風險"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -202,14 +202,14 @@ msgid "Search Tweets"
 msgstr "搜尋推文"
 
 msgid "Loading token details"
-msgstr ""
+msgstr "正在載入代幣詳情"
 
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "建議結果：{outcomeLabel}"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
-msgstr ""
+msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
 
 msgid "Made 1 Etherscan request"
 msgstr "已發起 1 次 Etherscan 請求"
@@ -231,7 +231,7 @@ msgstr "播放器發生無法復原的錯誤。"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
-msgstr ""
+msgstr "核准 {who} 支出 {formatted} {0}"
 
 msgid "Reset failed."
 msgstr "重設失敗。"
@@ -261,7 +261,7 @@ msgid "Speed and quality"
 msgstr "速度與品質兼顧"
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "Archive"
 msgstr "封存"
@@ -370,7 +370,7 @@ msgstr "用戶名稱不應超過 {extra} 個字元"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
-msgstr ""
+msgstr "核准 {who} 無限量支出 {0}"
 
 msgid "Ports {list} · {path}"
 msgstr "連接埠 {list} · {path}"
@@ -481,7 +481,7 @@ msgid "Try searching for something else."
 msgstr "請嘗試搜尋其他關鍵字。"
 
 msgid "Collapse"
-msgstr ""
+msgstr "收合"
 
 msgid "Ran command"
 msgstr "已執行命令"
@@ -522,7 +522,7 @@ msgid "Used 1 tool"
 msgstr "已使用 1 個工具"
 
 msgid "Recipient"
-msgstr ""
+msgstr "收款人"
 
 msgid "Upcoming"
 msgstr "即將到來"
@@ -643,17 +643,17 @@ msgstr "結束 {exitCode}"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
-msgstr ""
+msgstr "將位於 {0} 代幣中的 {formatted} 轉帳給 {who}"
 
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
-msgstr ""
+msgstr "{0} 位元組"
 
 msgid "Fastest responses"
 msgstr "回應最快"
 
 msgid "Deploy contract"
-msgstr ""
+msgstr "部署合約"
 
 msgid "Session options"
 msgstr "對話選項"
@@ -707,7 +707,7 @@ msgid "Chain ID"
 msgstr "鏈 ID"
 
 msgid "Unlimited"
-msgstr ""
+msgstr "無限"
 
 msgid "Only people you mention"
 msgstr "僅您提及的人"
@@ -729,7 +729,7 @@ msgstr "取消置頂"
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
-msgstr ""
+msgstr "將 {formatted} {0} 轉帳給 {who}"
 
 msgid "Image Context"
 msgstr "圖像上下文"
@@ -755,7 +755,7 @@ msgid "Edit {files} files"
 msgstr "編輯了 {files} 個檔案"
 
 msgid "Bytecode"
-msgstr ""
+msgstr "位元組碼"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+transaction%7D+other+%7B%23+transactions%7D%7D&pluralize_on=n
 msgid "# transaction"
@@ -830,7 +830,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果：{outcomeLabel}"
 
 msgid "{bytecodeBytes} bytes"
-msgstr ""
+msgstr "{bytecodeBytes} 位元組"
 
 msgid "Todo"
 msgstr "待辦"
@@ -857,10 +857,10 @@ msgid "Updating todos {count} times"
 msgstr "正在更新待辦 {count} 次"
 
 msgid "Wallet"
-msgstr ""
+msgstr "錢包"
 
 msgid "Sources"
-msgstr ""
+msgstr "來源"
 
 msgid "Glob"
 msgstr "Glob"
@@ -903,7 +903,7 @@ msgid "Account Connection"
 msgstr "帳戶連線"
 
 msgid "Token"
-msgstr ""
+msgstr "代幣"
 
 msgid "Attachments are not supported yet."
 msgstr "暫不支援附件。"
@@ -924,7 +924,7 @@ msgid "Made 1 on-chain lookup"
 msgstr "已查詢 1 次鏈上資料"
 
 msgid "Ask Question"
-msgstr ""
+msgstr "提問"
 
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Call the contract at {0}"
@@ -977,7 +977,7 @@ msgid "Failed to load video source. Format may be unsupported."
 msgstr "無法載入影片來源。可能不支援該格式。"
 
 msgid "Spender"
-msgstr ""
+msgstr "授權對象"
 
 msgid "Followers"
 msgstr "追蹤者"
@@ -1015,7 +1015,7 @@ msgstr "五"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-msgstr ""
+msgstr "核准 {who} 無限量支出位於 {0} 的代幣"
 
 msgid "No results for \"{keyword}\""
 msgstr "未找到與 \"{keyword}\" 相關的結果"
@@ -1056,7 +1056,7 @@ msgid "Loaded 1 skill"
 msgstr "已載入 1 個技能"
 
 msgid "Loading"
-msgstr ""
+msgstr "正在載入"
 
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"

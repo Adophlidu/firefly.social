@@ -374,7 +374,7 @@ msgid "No trades found"
 msgstr "取引が見つかりません"
 
 msgid "Expand"
-msgstr ""
+msgstr "展開"
 
 msgid "The task is still in progress, you can check on <0>this page</0> later"
 msgstr "タスクはまだ進行中です。後で<0>このページ</0>で確認できます"
@@ -495,7 +495,7 @@ msgid "An unknown error occurred."
 msgstr "不明なエラーが発生しました。"
 
 msgid "Expires {dayEtDateText} ET"
-msgstr ""
+msgstr "有効期限: {dayEtDateText} ET"
 
 #. placeholder {0}: profile.handle
 msgid "A follow request has been sent to @{0} and is pending their approval."
@@ -768,7 +768,7 @@ msgid "Casts"
 msgstr "投稿"
 
 msgid "Search results could not be loaded."
-msgstr ""
+msgstr "検索結果を読み込めませんでした。"
 
 msgid "Club details"
 msgstr "クラブの詳細"
@@ -987,7 +987,7 @@ msgid_plural "# unread messages"
 msgstr[0] "# 通の未読メッセージ"
 
 msgid "The connection closed before the agent finished."
-msgstr ""
+msgstr "エージェントの処理が完了する前に接続が閉じられました。"
 
 #. placeholder {0}: formatUnits(value.toString(), 18)
 #. placeholder {1}: shortAddress(transaction.to ?? '')
@@ -1013,7 +1013,7 @@ msgid "Liquidity"
 msgstr "流動性"
 
 msgid "Checking risk"
-msgstr ""
+msgstr "リスクを確認中"
 
 msgid "Total"
 msgstr "合計"
@@ -1126,7 +1126,7 @@ msgid "[Video]"
 msgstr "[動画]"
 
 msgid "Loading token details"
-msgstr ""
+msgstr "トークンの詳細を読み込み中"
 
 #. placeholder {0}: trade.displayInfo?.ensHandle || addressName
 #. placeholder {1}: toFixedTrimmed(+trade.size, 2)
@@ -1150,7 +1150,7 @@ msgstr "リカバリーフレーズを安全に保管してください"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
-msgstr ""
+msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
 
 msgid "Hope this sparks a smile."
 msgstr "笑顔になれることを願っています。"
@@ -1319,7 +1319,7 @@ msgstr "勝利"
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend {formatted} {0}"
-msgstr ""
+msgstr "{who} が {formatted} {0} を使用することを承認"
 
 msgid "Edit profile"
 msgstr "プロフィールを編集"
@@ -1632,7 +1632,7 @@ msgid "Bio should be at least {minBioSize} characters"
 msgstr "自己紹介は {minBioSize} 文字以上にしてください"
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "The contract owner may not contain the authority to modify the transaction tax. If the transaction tax is increased to more than 49%, the tokens will not be able to be traded (honeypot risk)."
 msgstr "コントラクトオーナーは取引税を変更する権限を持っていない可能性があります。取引税が 49% を超えると、トークンは取引できなくなる可能性があります（ハニーポットのリスク）。"
@@ -2275,7 +2275,7 @@ msgstr "Firefly で {handleOrEnsOrAddress} のフォロー解除に失敗しま�
 
 #. placeholder {0}: token.symbol
 msgid "Approve {who} to spend UNLIMITED {0}"
-msgstr ""
+msgstr "{who} が無制限の {0} を使用することを承認"
 
 msgid "Sign in to modify this order"
 msgstr "この注文を変更するにはログインしてください"
@@ -2959,7 +2959,7 @@ msgid "Internal Server Error. Please try again later."
 msgstr "内部サーバーエラー。後でもう一度お試しください。"
 
 msgid "Some search results could not be loaded."
-msgstr ""
+msgstr "一部の検索結果を読み込めませんでした。"
 
 msgid "No cybercrime involved."
 msgstr "サイバー犯罪は関与していません。"
@@ -2990,7 +2990,7 @@ msgid "Sent"
 msgstr "送信済み"
 
 msgid "Collapse"
-msgstr ""
+msgstr "折りたたむ"
 
 msgid "No open orders found."
 msgstr "未約定注文が見つかりません。"
@@ -3123,7 +3123,7 @@ msgid "Share From"
 msgstr "共有元"
 
 msgid "Reload"
-msgstr ""
+msgstr "再読み込み"
 
 msgid "Try another name or start a new conversation."
 msgstr "別の名前を試すか、新しい会話を開始してください。"
@@ -3211,7 +3211,7 @@ msgid "Sign in with recovery phrase"
 msgstr "リカバリーフレーズでログイン"
 
 msgid "Recipient"
-msgstr ""
+msgstr "受取人"
 
 msgid "Mint price"
 msgstr "ミント価格"
@@ -3839,11 +3839,11 @@ msgstr "<0>更新</0><1><2/> で記事を更新しました</1>"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Transfer {formatted} of the token at {0} to {who}"
-msgstr ""
+msgstr "{0} のトークンを {formatted} {who} に送金"
 
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
-msgstr ""
+msgstr "{0} バイト"
 
 msgid "Failed to create anonymous post"
 msgstr "匿名投稿の作成に失敗しました"
@@ -3898,7 +3898,7 @@ msgid "Something went wrong. Please try again later."
 msgstr "問題が発生しました。後でもう一度お試しください。"
 
 msgid "Deploy contract"
-msgstr ""
+msgstr "コントラクトをデプロイ"
 
 msgid "Messages are tied to your active Lens account."
 msgstr "メッセージは現在有効な Lens アカウントに紐づいています。"
@@ -4142,7 +4142,7 @@ msgid "Sorry, this wallet is already linked to another Firefly account. Please t
 msgstr "申し訳ありません。このウォレットは既に別の Firefly アカウントにリンクされています。別のウォレットをお試しください。"
 
 msgid "The reply was interrupted."
-msgstr ""
+msgstr "返信が中断されました。"
 
 msgid "This token contract is open source. You can check the contract code for details. Unsourced token contracts are likely to have malicious functions to defraud their users of their assets."
 msgstr "このトークンコントラクトはオープンソースです。詳細はコントラクトコードを確認してください。ソース不明のトークンコントラクトには、ユーザーの資産を詐取する悪意のある機能がある可能性があります。"
@@ -4342,7 +4342,7 @@ msgid "[Poll]"
 msgstr "[アンケート]"
 
 msgid "Unlimited"
-msgstr ""
+msgstr "無制限"
 
 msgid "Only people you mention"
 msgstr "メンションした人のみ"
@@ -4472,7 +4472,7 @@ msgstr "すべてのウォレットとアカウントがミュートされてい
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
-msgstr ""
+msgstr "{formatted} {0} を {who} に送金"
 
 msgid "Email"
 msgstr "Email"
@@ -4700,7 +4700,7 @@ msgid "Edit {files} files"
 msgstr "{files} 件のファイルを編集"
 
 msgid "Bytecode"
-msgstr ""
+msgstr "バイトコード"
 
 msgid "Inhibitor Handicap"
 msgstr "インヒビターハンディキャップ"
@@ -4993,7 +4993,7 @@ msgid "Truth Social"
 msgstr "Truth Social"
 
 msgid "Version {versionNumber}"
-msgstr ""
+msgstr "バージョン {versionNumber}"
 
 msgid "Associated wallets"
 msgstr "関連ウォレット"
@@ -5228,7 +5228,7 @@ msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
 
 msgid "{bytecodeBytes} bytes"
-msgstr ""
+msgstr "{bytecodeBytes} バイト"
 
 msgid "Todo"
 msgstr "To-do"
@@ -5328,7 +5328,7 @@ msgid "Wallet"
 msgstr "ウォレット"
 
 msgid "Sources"
-msgstr ""
+msgstr "出典"
 
 msgid "Failed to read avatar file, please try again."
 msgstr "アバターファイルの読み込みに失敗しました。もう一度お試しください。"
@@ -5897,7 +5897,7 @@ msgid "Predictions"
 msgstr "予測"
 
 msgid "Ask Question"
-msgstr ""
+msgstr "質問する"
 
 msgid "About"
 msgstr "について"
@@ -6265,7 +6265,7 @@ msgid "{0} shares"
 msgstr "{0} シェア"
 
 msgid "Latest"
-msgstr ""
+msgstr "最新"
 
 msgid "Members"
 msgstr "メンバー"
@@ -6345,7 +6345,7 @@ msgid "Translating..."
 msgstr "翻訳中..."
 
 msgid "Spender"
-msgstr ""
+msgstr "支出者"
 
 msgid "Export recovery phrase"
 msgstr "リカバリーフレーズをエクスポート"
@@ -6556,7 +6556,7 @@ msgstr "悪意のあるマイニング活動は関与していません。"
 
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend an UNLIMITED amount of the token at {0}"
-msgstr ""
+msgstr "{who} が {0} のトークンを無制限に使用することを承認"
 
 msgid "No results for \"{keyword}\""
 msgstr "\"{keyword}\" の検索結果がありません"
