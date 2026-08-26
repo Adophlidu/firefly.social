@@ -8,18 +8,21 @@ const INITIAL_SESSIONS: ChatHistorySession[] = [
         sessionId: '1',
         title: 'What is Firefly?',
         isPinned: true,
+        pinnedAt: new Date(Date.now() - 60_000).toISOString(),
         updatedAt: new Date(Date.now() - 5 * 60_000).toISOString(),
     },
     {
         sessionId: '2',
         title: 'Explain prediction markets',
         isPinned: false,
+        pinnedAt: null,
         updatedAt: new Date(Date.now() - 2 * 60 * 60_000).toISOString(),
     },
     {
         sessionId: '3',
         title: null,
         isPinned: false,
+        pinnedAt: null,
         updatedAt: new Date(Date.now() - 26 * 60 * 60_000).toISOString(),
     },
 ];
@@ -44,7 +47,15 @@ export const ChatHistorySessionRowDemo = memo(function ChatHistorySessionRowDemo
                     }}
                     onPin={(sessionId, isPinned) => {
                         setSessions((current) =>
-                            current.map((row) => (row.sessionId === sessionId ? { ...row, isPinned } : row)),
+                            current.map((row) =>
+                                row.sessionId === sessionId
+                                    ? {
+                                          ...row,
+                                          isPinned,
+                                          pinnedAt: isPinned ? new Date().toISOString() : null,
+                                      }
+                                    : row,
+                            ),
                         );
                     }}
                     onArchive={(sessionId) => {

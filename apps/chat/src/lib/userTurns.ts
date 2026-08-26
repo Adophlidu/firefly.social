@@ -6,23 +6,6 @@ export { getMessageText, userMessageElementId };
 /** Jump nav needs several questions — a handful of short turns can still fit on one screen. */
 export const MIN_USER_TURNS_FOR_QUICK_NAV = 5;
 
-/** Collapsed ticks match questions 1:1 until this many, then represent scroll position. */
-export const MAX_QUICK_NAV_TICKS = 10;
-
-export function getQuickNavTickCount(turnCount: number): number {
-    if (turnCount <= 0) return 0;
-    return Math.min(turnCount, MAX_QUICK_NAV_TICKS);
-}
-
-/** Maps the active question onto the collapsed tick rail (1:1 below the cap, percentage after). */
-export function resolveQuickNavTickIndex(activeIndex: number, turnCount: number): number {
-    const tickCount = getQuickNavTickCount(turnCount);
-    if (tickCount <= 1) return 0;
-    const clampedActive = Math.min(Math.max(activeIndex, 0), turnCount - 1);
-    if (turnCount <= MAX_QUICK_NAV_TICKS) return clampedActive;
-    return Math.round((clampedActive / (turnCount - 1)) * (tickCount - 1));
-}
-
 export function shouldShowQuickNav(userTurnCount: number, contentHeight: number, viewportHeight: number): boolean {
     return userTurnCount >= MIN_USER_TURNS_FOR_QUICK_NAV && contentHeight > viewportHeight;
 }

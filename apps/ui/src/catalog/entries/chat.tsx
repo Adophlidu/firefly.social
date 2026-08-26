@@ -1,7 +1,9 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ChatContentStateDemo } from '#/components/catalog/ChatContentStateDemo.js';
+import { ChatHistoryDrawerDemo } from '#/components/catalog/ChatHistoryDrawerDemo.js';
 import { ChatHistoryDropdownDemo } from '#/components/catalog/ChatHistoryDropdownDemo.js';
 import { ChatHistorySessionRowDemo } from '#/components/catalog/ChatHistorySessionRowDemo.js';
+import { ChatModelMenuDemo } from '#/components/catalog/ChatModelMenuDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
 import {
     BashToolResultErrorDemo,
@@ -20,6 +22,7 @@ import {
 import { ChatToolStateDemo } from '#/components/catalog/ChatToolStateDemo.js';
 import { ChatTurnStateDemo } from '#/components/catalog/ChatTurnStateDemo.js';
 import { FollowupSuggestionsDemo, FollowupSuggestionsEmptyDemo } from '#/components/catalog/FollowupSuggestionsDemo.js';
+import { MessageQuickNavDemo } from '#/components/catalog/MessageQuickNavDemo.js';
 import { QuestionOptionListDemo } from '#/components/catalog/QuestionOptionListDemo.js';
 import {
     ReasoningMarkdownBlocksDemo,
@@ -983,6 +986,31 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             ],
         },
         {
+            slug: 'chat-history-drawer',
+            title: 'Chat History Drawer',
+            description:
+                'Live @dimensiondev/ui/ChatHistoryDrawer — right-side history panel used by apps/web and apps/chat. Click Open history; rows group by pin/recency. Data fetching stays in each app.',
+            examples: [
+                {
+                    render: <ChatHistoryDrawerDemo />,
+                    usage: `import { ChatHistoryDrawer } from '@dimensiondev/ui/ChatHistoryDrawer';
+
+<ChatHistoryDrawer
+  open={open}
+  onClose={onClose}
+  onNewChat={onNewChat}
+  sessions={sessions}
+  activeSessionId={activeId}
+  onSelect={onSelect}
+  onRename={onRename}
+  onPin={onPin}
+  onArchive={onArchive}
+  onDelete={onDelete}
+/>`,
+                },
+            ],
+        },
+        {
             slug: 'chat-history-session-row',
             title: 'Chat History Session Row',
             description:
@@ -1015,6 +1043,38 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     usage: `import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 
 <ChatHistoryDropdown onRename={onRename} onArchive={onArchive} onDelete={onDelete} />`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-model-menu',
+            title: 'Chat Model Menu',
+            description:
+                'Live @dimensiondev/ui/ChatModelMenu — model picker used by apps/chat. Options (label, description, icon) are injected by the caller.',
+            examples: [
+                {
+                    render: <ChatModelMenuDemo />,
+                    usage: `import { ChatModelMenu } from '@dimensiondev/ui/ChatModelMenu';
+
+<ChatModelMenu
+  options={options}
+  selectedId={selectedId}
+  onSelect={onSelect}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'message-quick-nav',
+            title: 'Message Quick Nav',
+            description:
+                'Live @dimensiondev/ui/MessageQuickNav — desktop tick rail that expands into a jump list of user questions. Hover the rail (viewport ≥ md) to expand.',
+            examples: [
+                {
+                    render: <MessageQuickNavDemo />,
+                    usage: `import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
+
+<MessageQuickNav turns={turns} activeIndex={activeIndex} onJump={onJump} />`,
                 },
             ],
         },

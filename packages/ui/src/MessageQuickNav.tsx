@@ -4,15 +4,39 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
-import { getQuickNavTickCount, resolveQuickNavTickIndex, type UserTurn } from '#/lib/userTurns.js';
+/** Collapsed ticks match questions 1:1 until this many, then represent scroll position. */
+export const MAX_QUICK_NAV_TICKS = 10;
 
-interface MessageQuickNavProps {
-    turns: readonly UserTurn[];
+export function getQuickNavTickCount(turnCount: number): number {
+    if (turnCount <= 0) return 0;
+    return Math.min(turnCount, MAX_QUICK_NAV_TICKS);
+}
+
+/** Maps the active question onto the collapsed tick rail (1:1 below the cap, percentage after). */
+export function resolveQuickNavTickIndex(activeIndex: number, turnCount: number): number {
+    const tickCount = getQuickNavTickCount(turnCount);
+    if (tickCount <= 1) return 0;
+    const clampedActive = Math.min(Math.max(activeIndex, 0), turnCount - 1);
+    if (turnCount <= MAX_QUICK_NAV_TICKS) return clampedActive;
+    return Math.round((clampedActive / (turnCount - 1)) * (tickCount - 1));
+}
+
+export interface MessageQuickNavTurn {
+    id: string;
+    text: string;
+}
+
+export interface MessageQuickNavProps {
+    turns: readonly MessageQuickNavTurn[];
     activeIndex: number;
     onJump: (index: number) => void;
 }
 
-export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeIndex, onJump }: MessageQuickNavProps) {
+export const MessageQuickNav = memo(function MessageQuickNav({
+    turns,
+    activeIndex,
+    onJump,
+}: MessageQuickNavProps) {
     const { t } = useLingui();
     const [expanded, setExpanded] = useState(false);
     const activeButtonRef = useRef<HTMLButtonElement>(null);
@@ -30,10 +54,10 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
             aria-label={t`Jump to question`}
             aria-expanded={expanded}
             className={classNames(
-                'absolute right-1 top-1/2 z-10 hidden max-h-[calc(100%-2rem)] -translate-y-1/2 flex-col outline-none md:right-2 md:flex',
+                'absolute top-1/2 right-1 z-10 hidden max-h-[calc(100%-2rem)] -translate-y-1/2 flex-col outline-none md:right-2 md:flex',
                 {
                     'cursor-pointer': !expanded,
-                    'w-72 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-primaryBottom/95 p-1.5 shadow-popover backdrop-blur-md':
+                    'border-line bg-primaryBottom/95 shadow-popover w-72 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl border p-1.5 backdrop-blur-md':
                         expanded,
                 },
             )}
@@ -54,7 +78,7 @@ export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeInde
                         type="button"
                         aria-current={index === activeIndex ? 'true' : undefined}
                         className={classNames(
-                            'w-full shrink-0 truncate rounded-xl px-3 py-2.5 text-left text-sm leading-5 text-main',
+                            'text-main w-full shrink-0 truncate rounded-xl px-3 py-2.5 text-left text-sm leading-5',
                             {
                                 'bg-line': index === activeIndex,
                                 'hover:bg-lightBg': index !== activeIndex,

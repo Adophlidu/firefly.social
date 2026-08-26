@@ -3,6 +3,7 @@
 import '@dimensiondev/ui/ThinkingIndicator.css';
 
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
+import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
@@ -23,7 +24,6 @@ import {
 } from 'react';
 
 import { AssistantMessage } from '#/components/AssistantMessage.js';
-import { MessageQuickNav } from '#/components/MessageQuickNav.js';
 import {
     getUserTurns,
     MIN_USER_TURNS_FOR_QUICK_NAV,

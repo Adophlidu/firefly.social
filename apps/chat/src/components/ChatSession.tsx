@@ -2,6 +2,7 @@
 
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
+import { ChatModelMenu } from '@dimensiondev/ui/ChatModelMenu';
 import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -28,7 +29,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
-import { ChatModelMenu } from '#/components/ChatModelMenu.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -49,7 +49,13 @@ import {
     requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
-import { type ChatModelId, DEFAULT_CHAT_MODEL_ID, getChatModelOption } from '#/lib/models.js';
+import {
+    type ChatModelId,
+    DEFAULT_CHAT_MODEL_ID,
+    getChatModelOption,
+    getChatModelOptions,
+    parseChatModelId,
+} from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
 import { collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 
@@ -320,6 +326,12 @@ function ChatSessionView({
     const showCommandMenu = visibleCommands.length > 0;
     const showCommandEntry = availableCommands.length > 0;
     const selectedModelOption = getChatModelOption(selectedModelId);
+    const modelMenuOptions = getChatModelOptions().map((option) => ({
+        id: option.id,
+        label: option.label,
+        description: option.description,
+        icon: <ChatModelIcon modelId={option.id} className="text-main shrink-0" />,
+    }));
     // Embedded defers to the host's own drawer (rendered outside the iframe
     // so it can truly slide in from the screen edge — see
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
@@ -604,8 +616,12 @@ function ChatSessionView({
                             {isModelMenuOpen ? (
                                 <ChatModelMenu
                                     ref={modelMenuRef}
-                                    selectedModelId={selectedModelId}
-                                    onSelect={handleSelectModel}
+                                    options={modelMenuOptions}
+                                    selectedId={selectedModelId}
+                                    onSelect={(id) => {
+                                        const parsed = parseChatModelId(id);
+                                        if (parsed) handleSelectModel(parsed);
+                                    }}
                                 />
                             ) : null}
                         </div>

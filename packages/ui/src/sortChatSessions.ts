@@ -26,7 +26,7 @@ const MS_PER_DAY = 86_400_000;
  * one row, not the rest of the list.
  */
 export function sortChatSessions<T extends PinnableSession>(sessions: readonly T[]): T[] {
-    return sessions.toSorted((a, b) => {
+    return [...sessions].sort((a, b) => {
         if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
         if (!a.isPinned) return 0;
         return (b.pinnedAt ?? '').localeCompare(a.pinnedAt ?? '');

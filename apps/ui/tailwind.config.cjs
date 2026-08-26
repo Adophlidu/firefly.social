@@ -58,6 +58,12 @@ module.exports = {
             fontSize: {
                 medium: '0.9375rem',
             },
+            boxShadow: {
+                popover: '0px 0px 16px 0px #65778633',
+            },
+            zIndex: {
+                modal: '40',
+            },
         },
     },
     plugins: [],

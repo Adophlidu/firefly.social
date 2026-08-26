@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupChatSessions, resolveChatHistoryTimeGroup, sortChatSessions } from '#/lib/sortChatSessions.js';
+import { groupChatSessions, resolveChatHistoryTimeGroup, sortChatSessions } from '#/sortChatSessions.js';
 
 function row(sessionId: string, over: { isPinned?: boolean; pinnedAt?: string | null; updatedAt?: string } = {}) {
     return {

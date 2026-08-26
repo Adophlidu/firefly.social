@@ -15,6 +15,7 @@ export interface ChatHistorySession {
     sessionId: string;
     title: string | null;
     isPinned: boolean;
+    pinnedAt: string | null;
     updatedAt: string;
 }
 
