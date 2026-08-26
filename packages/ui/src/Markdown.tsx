@@ -2,6 +2,7 @@
 
 import { CodeBlock } from '@dimensiondev/ui/CodeBlock';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { ArrowTurnDownLeftIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import {
     Children,
@@ -21,7 +22,9 @@ import remarkGfm from 'remark-gfm';
 
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
+import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
 import css from '#/Markdown.module.css';
+import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
 import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
@@ -77,12 +80,44 @@ function hostnameOf(url: string): string {
     }
 }
 
-function Anchor({ href, children, node: _node, title, ...props }: MarkdownElement<'a'>) {
+function isFootnoteBackref(props: object): boolean {
+    return 'data-footnote-backref' in props;
+}
+
+function isFootnoteRef(props: object): boolean {
+    return 'data-footnote-ref' in props;
+}
+
+function Anchor({ href, children, node: _node, title, className, ...props }: MarkdownElement<'a'>) {
     const LinkComponent = useContext(LinkComponentContext);
     const safeHref = sanitizeUrl(href ?? '');
     if (safeHref === '') return children;
+    if (isFootnoteBackref(props)) {
+        return (
+            <a
+                {...props}
+                className={classNames(css.footnoteBackref, className)}
+                href={safeHref}
+                onClick={(event) => handleMarkdownFragmentClick(event, safeHref)}
+            >
+                <ArrowTurnDownLeftIcon width={14} height={14} aria-hidden />
+            </a>
+        );
+    }
+    if (isFootnoteRef(props)) {
+        return (
+            <a
+                {...props}
+                className={className}
+                href={safeHref}
+                onClick={(event) => handleMarkdownFragmentClick(event, safeHref)}
+            >
+                {children}
+            </a>
+        );
+    }
     return (
-        <LinkComponent href={safeHref} label={nodeText(children)} title={title} {...props}>
+        <LinkComponent href={safeHref} label={nodeText(children)} title={title} className={className} {...props}>
             {children}
         </LinkComponent>
     );
@@ -267,10 +302,10 @@ export const Markdown = memo(function Markdown({
     LinkComponent = MarkdownLink,
     citationTurns,
 }: MarkdownProps) {
-    const { text, citations } = useMemo(
-        () => rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS),
-        [children, citationTurns],
-    );
+    const { text, citations } = useMemo(() => {
+        const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
+        return { text: rewriteInlineFootnotes(rewritten.text), citations: rewritten.citations };
+    }, [children, citationTurns]);
     const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
     const content = useMemo(() => {
         if (!streaming) {

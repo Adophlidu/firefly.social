@@ -174,6 +174,8 @@ Local and non-http sources render the alt text instead:
 
 I would wait for a close back above $3,280.[^close]
 
+今日紫外线强度为 **中等**。^[来源：中国天气网「紫外线指数-温州」页，今日与未来几天均为中等]
+
 [^4h]: Four-hour candle, UTC.
 [^close]: A close, not a wick, through the level.
 `,

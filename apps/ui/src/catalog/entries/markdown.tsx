@@ -149,7 +149,7 @@ export const markdownCategory: CatalogCategory = {
             slug: 'footnotes',
             title: 'Footnotes',
             description:
-                'GFM footnotes and DeepSeek search citations. GFM uses [^id] with definitions at the bottom. Search tokens (turn0search0) become numbered marks that hover-preview and link to the web_search hit; used sources collect in the same footnotes section.',
+                'GFM footnotes ([^id] plus a definition list), Pandoc inline notes (^[source text]), and DeepSeek search citations. Inline notes are rewritten to GFM so the source text lands in the footnotes section instead of the sentence. Search tokens (turn0search0) become numbered marks that hover-preview and link to the web_search hit; used sources collect in the same footnotes section.',
             examples: [
                 {
                     label: 'search citations',

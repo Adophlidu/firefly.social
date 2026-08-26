@@ -3,8 +3,15 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getMobileDevice } from '@dimensiondev/utils/getMobileDevice';
 import TippyComponent, { type TippyProps } from '@tippyjs/react';
-import { type ComponentPropsWithoutRef, type ForwardRefExoticComponent, memo, type ReactNode } from 'react';
+import {
+    type ComponentPropsWithoutRef,
+    type ForwardRefExoticComponent,
+    memo,
+    type MouseEvent,
+    type ReactNode,
+} from 'react';
 
+import { handleMarkdownFragmentClick } from '#/markdownFragmentScroll.js';
 import css from '#/MarkdownLink.module.css';
 import { type MarkdownLinkView, markdownLinkView } from '#/markdownLinkView.js';
 
@@ -38,6 +45,7 @@ export const MarkdownLink = memo(function MarkdownLink({
     label,
     className,
     view: viewProp,
+    onClick,
     ...props
 }: MarkdownLinkProps) {
     const preview = viewProp === undefined ? markdownLinkView(href, label, title) : viewProp;
@@ -47,11 +55,17 @@ export const MarkdownLink = memo(function MarkdownLink({
             ? `${preview.previewTitle} (${preview.previewHost})`
             : preview.previewTitle
         : undefined;
+    const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        handleMarkdownFragmentClick(event, href);
+    };
     const anchor = (
         <a
             {...props}
             className={classNames(preview?.cite ? css.cite : preview?.chip ? css.chip : css.link, className)}
             href={href}
+            onClick={handleClick}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             {...(ariaLabel ? { 'aria-label': ariaLabel } : {})}
         >

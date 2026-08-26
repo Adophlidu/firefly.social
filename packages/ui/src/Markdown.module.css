@@ -253,6 +253,26 @@
     color: var(--color-third);
 }
 
+.footnoteBackref {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    color: var(--color-third);
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+.footnoteBackref:hover,
+.footnoteBackref:focus {
+    outline: none;
+    color: rgb(var(--color-main));
+}
+
+.footnoteBackref:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--color-link));
+    border-radius: 2px;
+}
+
 /* GFM footnote marks: keep them clickable pills after the sentence. */
 .markdown :global(a[data-footnote-ref]) {
     display: inline-flex;

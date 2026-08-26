@@ -50,6 +50,22 @@ const AUTH_COMPLETED: ChatMessagePart = {
     state: 'completed',
 };
 
+const SEARCH_CITE = `\uE200cite\uE202turn0search0\uE202turn0search1\uE201`;
+
+const SEARCH_CITATION_PART: ChatMessagePart = {
+    type: 'dynamic-tool',
+    toolCallId: 'cite-search',
+    toolName: 'web_search',
+    state: 'output-available',
+    input: { query: 'Wenzhou air quality UV' },
+    output: {
+        results: [
+            { url: 'https://airnow.gov/aqi', title: 'Air quality index' },
+            { url: 'https://www.epa.gov/sunsafety/uv-index-scale-0', title: 'UV index scale' },
+        ],
+    },
+};
+
 const SWITCHES: readonly ChatSnapshot[] = [
     {
         id: 'reasoning-empty',
@@ -110,6 +126,31 @@ const SWITCHES: readonly ChatSnapshot[] = [
         ],
     },
     {
+        id: 'text-citations',
+        label: 'text · citations',
+        caption:
+            'A web_search call plus DeepSeek cite tokens. Numbered pills sit on the sentence; Sources lists the hits under the reply.',
+        status: 'ready',
+        messages: [
+            {
+                id: 'user-1',
+                role: 'user',
+                parts: [{ type: 'text', text: '温州今天空气质量和紫外线怎么样？' }],
+            },
+            assistant(
+                [
+                    SEARCH_CITATION_PART,
+                    {
+                        type: 'text',
+                        state: 'done',
+                        text: `温州空气质量页面显示为“优”；紫外线预报显示今日最高约为 **5**，属于中等强度。${SEARCH_CITE}`,
+                    },
+                ],
+                'complete',
+            ),
+        ],
+    },
+    {
         id: 'auth-required',
         label: 'auth · required',
         caption: 'Warning dot, name, description, and Continue. HITL parks the turn — composer is Send.',
@@ -129,7 +170,7 @@ export const ChatContentStateDemo = memo(function ChatContentStateDemo() {
     return (
         <ChatStateSnapshotDemo
             switches={SWITCHES}
-            defaultId="reasoning-streaming"
+            defaultId="text-citations"
             groupLabel="Thinking, text, and authorization"
         />
     );
