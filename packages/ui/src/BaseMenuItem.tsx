@@ -4,6 +4,8 @@ import type { ComponentType, HTMLProps, ReactElement, ReactNode } from 'react';
 
 export interface BaseMenuItemLinkProps extends Omit<HTMLProps<HTMLAnchorElement>, 'href'> {
     href: string;
+    /** Forwarded to next/link's `prefetch` prop when `LinkComponent` supports it. */
+    prefetch?: boolean | null;
 }
 
 export interface BaseMenuItemProps extends HTMLProps<HTMLAnchorElement> {
@@ -12,6 +14,8 @@ export interface BaseMenuItemProps extends HTMLProps<HTMLAnchorElement> {
     menuName: ReactNode;
     icon: ReactElement;
     LinkComponent: ComponentType<BaseMenuItemLinkProps>;
+    /** Forwarded to next/link's `prefetch` prop when `LinkComponent` supports it. */
+    prefetch?: boolean | null;
 }
 
 export function BaseMenuItem({
@@ -21,11 +25,13 @@ export function BaseMenuItem({
     icon,
     menuName,
     LinkComponent,
+    prefetch,
     ...rest
 }: BaseMenuItemProps) {
     return href ? (
         <LinkComponent
             {...rest}
+            prefetch={prefetch}
             href={href}
             aria-current={isSelected ? 'page' : undefined}
             className={classNames('sidebar-nav-link group flex w-full text-lg leading-6 outline-none', {

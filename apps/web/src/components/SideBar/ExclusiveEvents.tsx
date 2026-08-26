@@ -86,6 +86,7 @@ export const ExclusiveEvents = memo<ExclusiveEventsProps>(function ExclusiveEven
             icon={<ActivityIconVideo loop={isHovering} registerPlay={playActiveVideoRef} />}
             onMouseEnter={() => playActiveVideoRef.current()}
             LinkComponent={Link}
+            prefetch={false}
         />
     );
 });
