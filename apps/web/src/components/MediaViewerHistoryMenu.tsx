@@ -4,7 +4,7 @@ import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { CheckIcon, ClockIcon } from '@heroicons/react/24/outline';
-import { Trans } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import type { MediaViewerEntry } from '#/store/useMediaViewerStore.js';
@@ -30,6 +30,7 @@ export const MediaViewerHistoryMenu = memo(function MediaViewerHistoryMenu({
     selectedUrl,
     onSelect,
 }: MediaViewerHistoryMenuProps) {
+    const { t } = useLingui();
     const items: Array<{ entry: MediaViewerEntry; versionNumber: number; isLatest: boolean }> = [];
     for (let index = entries.length - 1; index >= 0; index -= 1) {
         const entry = entries[index];
@@ -44,7 +45,7 @@ export const MediaViewerHistoryMenu = memo(function MediaViewerHistoryMenu({
     return (
         <Menu>
             <Tooltip content={<Trans>History</Trans>} placement="top">
-                <MenuButton aria-label="History" className="rounded p-1 hover:bg-lightBg">
+                <MenuButton aria-label={t`History`} className="rounded p-1 hover:bg-lightBg">
                     <ClockIcon width={18} height={18} className="text-second" />
                 </MenuButton>
             </Tooltip>
