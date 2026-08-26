@@ -82,6 +82,9 @@ msgstr "加密行情"
 msgid "Ended"
 msgstr "已結束"
 
+msgid "More"
+msgstr "更多"
+
 msgid "Joined"
 msgstr "已加入"
 

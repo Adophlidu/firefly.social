@@ -1,6 +1,7 @@
 'use client';
 
 import { useDisableScrollPassive } from '@dimensiondev/hooks/useDisableScrollPassive';
+import { ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -10,7 +11,6 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation.js';
 import { Fragment, memo, useEffect, useState } from 'react';
 
-import { ChatHistorySessionRow } from '#/components/ChatHistorySessionRow.js';
 import { type ChatSessionRow, deleteSession, listSessions, updateSession } from '#/lib/api.js';
 import { type ChatHistoryTimeGroup, groupChatSessions } from '#/lib/sortChatSessions.js';
 

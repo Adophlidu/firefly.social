@@ -4,17 +4,13 @@ import { ArchiveBoxIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outli
 import { Trans } from '@lingui/react/macro';
 import { memo, type Ref } from 'react';
 
-interface ChatHistoryDropdownProps {
+export interface ChatHistoryDropdownProps {
     onRename: () => void;
     onArchive: () => void;
     onDelete: () => void;
     ref?: Ref<HTMLDivElement>;
 }
 
-/**
- * Rename/Archive/Delete popup for one history row. Ported from apps/chat's own
- * ChatHistoryDropdown.tsx now that the history drawer renders host-side in apps/web.
- */
 export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
     onRename,
     onArchive,
@@ -24,11 +20,11 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
     return (
         <div
             ref={ref}
-            className="absolute right-0 top-full z-10 mt-1 w-36 overflow-hidden rounded-xl border border-line bg-primaryBottom shadow-popover"
+            className="border-line bg-primaryBottom shadow-popover absolute top-full right-0 z-10 mt-1 w-36 overflow-hidden rounded-xl border"
         >
             <button
                 type="button"
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-main hover:bg-lightBg"
+                className="text-main hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
                 onClick={onRename}
             >
                 <PencilIcon width={15} height={15} />
@@ -36,7 +32,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
             </button>
             <button
                 type="button"
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-main hover:bg-lightBg"
+                className="text-main hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
                 onClick={onArchive}
             >
                 <ArchiveBoxIcon width={15} height={15} />
@@ -44,7 +40,7 @@ export const ChatHistoryDropdown = memo(function ChatHistoryDropdown({
             </button>
             <button
                 type="button"
-                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-danger hover:bg-lightBg"
+                className="text-danger hover:bg-lightBg flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm"
                 onClick={onDelete}
             >
                 <TrashIcon width={15} height={15} />

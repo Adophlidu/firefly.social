@@ -34,6 +34,9 @@ msgstr "Making 1 Etherscan request"
 msgid "Thu"
 msgstr "Thu"
 
+msgid "New conversation"
+msgstr "New conversation"
+
 msgid "Muted"
 msgstr "Muted"
 
@@ -64,6 +67,9 @@ msgstr "Crypto Quotes"
 msgid "Ended"
 msgstr "Ended"
 
+msgid "More"
+msgstr "More"
+
 msgid "Joined"
 msgstr "Joined"
 
@@ -75,6 +81,9 @@ msgstr "Opinion"
 
 msgid "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
 msgstr "User Name can only contain lowercase letters, numbers, and -, and should not start with -"
+
+msgid "Rename"
+msgstr "Rename"
 
 msgid "Querying 1 social network"
 msgstr "Querying 1 social network"
@@ -219,6 +228,9 @@ msgstr "User Name is not available"
 msgid "JSON"
 msgstr "JSON"
 
+msgid "Archive"
+msgstr "Archive"
+
 msgid "Get Cast"
 msgstr "Get Cast"
 
@@ -272,6 +284,9 @@ msgstr "Bio should not exceed {extra} characters"
 
 msgid "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
 msgstr "\"{primaryType}\" is a spending authorization, not a plain message. Signing it lets the holder move your tokens without any further confirmation. Make sure you know which token, which spender, and how much."
+
+msgid "Delete"
+msgstr "Delete"
 
 msgid "Final Outcome"
 msgstr "Final Outcome"
@@ -378,6 +393,9 @@ msgstr "User Name should be at least {extra} characters"
 
 msgid "Web Fetch"
 msgstr "Web Fetch"
+
+msgid "Streaming…"
+msgstr "Streaming…"
 
 msgid "Exploring 1 source"
 msgstr "Exploring 1 source"
@@ -560,6 +578,9 @@ msgstr "{0} bytes"
 msgid "Deploy contract"
 msgstr "Deploy contract"
 
+msgid "Session options"
+msgstr "Session options"
+
 msgid "Web Search"
 msgstr "Web Search"
 
@@ -623,6 +644,9 @@ msgstr "Passed"
 
 msgid "Only people you follow"
 msgstr "Only people you follow"
+
+msgid "Unpin"
+msgstr "Unpin"
 
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
@@ -694,6 +718,9 @@ msgstr "Loading 1 skill"
 
 msgid "Completed"
 msgstr "Completed"
+
+msgid "Pin"
+msgstr "Pin"
 
 msgid "Read File"
 msgstr "Read File"

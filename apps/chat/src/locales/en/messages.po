@@ -82,6 +82,9 @@ msgstr "Crypto Quotes"
 msgid "Ended"
 msgstr "Ended"
 
+msgid "More"
+msgstr "More"
+
 msgid "Joined"
 msgstr "Joined"
 

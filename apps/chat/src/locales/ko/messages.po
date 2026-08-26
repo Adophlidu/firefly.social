@@ -82,6 +82,9 @@ msgstr "암호화폐 시세"
 msgid "Ended"
 msgstr "종료됨"
 
+msgid "More"
+msgstr "더 보기"
+
 msgid "Joined"
 msgstr "참여됨"
 

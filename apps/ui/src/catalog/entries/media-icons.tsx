@@ -3,6 +3,7 @@ import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Indicator } from '@dimensiondev/ui/Indicator';
 import { Player } from '@dimensiondev/ui/Player';
 import { PredictionPlatformIcon } from '@dimensiondev/ui/PredictionPlatformIcon';
+import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
 import { RelatedSourceIcon } from '@dimensiondev/ui/RelatedSourceIcon';
 import { ScannableQRCode } from '@dimensiondev/ui/ScannableQRCode';
 import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
@@ -152,6 +153,46 @@ import { SocialSourceIcon } from '@dimensiondev/ui/SocialSourceIcon';
 <SocialSourceIcon source={Source.Farcaster} size={24} />
 <SocialSourceIcon source={Source.Twitter} size={24} />
 <SocialSourceIcon source={Source.Bsky} size={24} />`,
+                },
+            ],
+        },
+        {
+            slug: 'profile-source-icon',
+            title: 'Profile Source Icon',
+            description:
+                'Live @dimensiondev/ui/ProfileSourceIcon — social sources plus Firefly / Google / Apple / Email / Telegram. Apple and Email swap assets via isDark; apps/web still wraps this with useIsDarkMode so callers can omit isDark.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="Firefly">
+                                <ProfileSourceIcon source={Source.Firefly} size={24} />
+                            </Swatch>
+                            <Swatch label="Google">
+                                <ProfileSourceIcon source={Source.Google} size={24} />
+                            </Swatch>
+                            <Swatch label="Apple · light">
+                                <ProfileSourceIcon source={Source.Apple} size={24} />
+                            </Swatch>
+                            <Swatch label="Apple · dark">
+                                <ProfileSourceIcon source={Source.Apple} size={24} isDark />
+                            </Swatch>
+                            <Swatch label="Email">
+                                <ProfileSourceIcon source={Source.Email} size={24} />
+                            </Swatch>
+                            <Swatch label="Telegram">
+                                <ProfileSourceIcon source={Source.Telegram} size={24} />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { Source } from '@dimensiondev/enums';
+import { ProfileSourceIcon } from '@dimensiondev/ui/ProfileSourceIcon';
+
+<ProfileSourceIcon source={Source.Firefly} size={24} />
+<ProfileSourceIcon source={Source.Google} size={24} />
+<ProfileSourceIcon source={Source.Apple} size={24} isDark />
+<ProfileSourceIcon source={Source.Email} size={24} />
+<ProfileSourceIcon source={Source.Telegram} size={24} />`,
                 },
             ],
         },

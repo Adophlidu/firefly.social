@@ -226,6 +226,9 @@ msgstr "No se pudo cargar. El tipo de archivo no es compatible con X."
 msgid "Open Orders"
 msgstr "Órdenes abiertas"
 
+msgid "New conversation"
+msgstr "Nueva conversación"
+
 #. placeholder {0}: profile.handle
 msgid "Report @{0}"
 msgstr "Denunciar a @{0}"
@@ -3945,6 +3948,9 @@ msgstr "Sigue a @masknetwork en X"
 
 msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
 msgstr "Por favor seleccione una billetera EVM y una billetera Solana para las funciones on-chain en Firefly."
+
+msgid "Session options"
+msgstr "Opciones de la conversación"
 
 msgid "Token added to your Bookmarks. <0>View</0>"
 msgstr "Token añadido a tus Marcadores. <0>Ver</0>"

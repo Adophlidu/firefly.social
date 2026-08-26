@@ -223,6 +223,9 @@ msgstr "업로드에 실패했습니다. X에서 지원하지 않는 파일 형�
 msgid "Open Orders"
 msgstr "미체결 주문"
 
+msgid "New conversation"
+msgstr "새 대화"
+
 #. placeholder {0}: profile.handle
 msgid "Report @{0}"
 msgstr "@{0} 신고"
@@ -3918,6 +3921,9 @@ msgstr "X에서 @masknetwork 팔로우"
 
 msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
 msgstr "Firefly 온체인 기능을 사용하려면 EVM 지갑 1개와 Solana 지갑 1개를 선택하세요."
+
+msgid "Session options"
+msgstr "대화 옵션"
 
 msgid "Token added to your Bookmarks. <0>View</0>"
 msgstr "토큰이 북마크에 추가되었습니다. <0>보기</0>"

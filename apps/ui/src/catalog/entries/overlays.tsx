@@ -10,6 +10,7 @@ import { ChatCommandMenuDemo } from '#/components/catalog/ChatCommandMenuDemo.js
 import { InteractiveTippyDemo } from '#/components/catalog/InteractiveTippyDemo.js';
 import { ModalDemo } from '#/components/catalog/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
+import { MoreActionMenuDemo } from '#/components/catalog/MoreActionMenuDemo.js';
 import { PopoverDemo } from '#/components/catalog/PopoverDemo.js';
 import { Swatch } from '#/components/catalog/Swatch.js';
 import { TextOverflowTooltipDemo } from '#/components/catalog/TextOverflowTooltipDemo.js';
@@ -220,6 +221,26 @@ import { Menu, MenuItem } from '@headlessui/react';
     </MenuItem>
   </MenuGroup>
 </Menu>`,
+                },
+            ],
+        },
+        {
+            slug: 'more-action-menu',
+            title: 'More Action Menu',
+            description:
+                'Live @dimensiondev/ui/MoreActionMenu — Headless UI Menu wrapper with the standard trigger scale and panel transition. apps/web still wraps this to inject login-modal and hacked-wallet gating.',
+            examples: [
+                {
+                    render: <MoreActionMenuDemo />,
+                    usage: `import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
+import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
+
+<MoreActionMenu button={<MoreIcon />}>
+  <MenuGroup>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Delete</MenuItem>
+  </MenuGroup>
+</MoreActionMenu>`,
                 },
             ],
         },

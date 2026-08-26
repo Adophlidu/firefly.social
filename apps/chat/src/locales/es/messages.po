@@ -83,6 +83,9 @@ msgstr "Cotizaciones cripto"
 msgid "Ended"
 msgstr "Finalizado"
 
+msgid "More"
+msgstr "Más"
+
 msgid "Joined"
 msgstr "Unido"
 

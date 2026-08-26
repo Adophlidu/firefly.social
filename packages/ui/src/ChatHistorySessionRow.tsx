@@ -1,6 +1,8 @@
 'use client';
 
+import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -9,12 +11,15 @@ import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, useEffect, useRef, useState } from 'react';
 
-import { ChatHistoryDropdown } from '#/components/ChatHistoryDropdown.js';
-import { PinnedIcon } from '#/components/PinnedIcon.js';
-import type { ChatSessionRow } from '#/lib/api.js';
+export interface ChatHistorySession {
+    sessionId: string;
+    title: string | null;
+    isPinned: boolean;
+    updatedAt: string;
+}
 
-interface ChatHistorySessionRowProps {
-    session: ChatSessionRow;
+export interface ChatHistorySessionRowProps {
+    session: ChatHistorySession;
     isActive: boolean;
     isStreaming?: boolean;
     onSelect: (sessionId: string) => void;
@@ -24,14 +29,6 @@ interface ChatHistorySessionRowProps {
     onDelete: (sessionId: string) => void;
 }
 
-/**
- * One history row, adapted from firefly-chatbot's ChatInList + ChatDropdown: hover
- * reveals a pin button (sibling of the ellipsis) and an ellipsis whose dropdown
- * offers Rename, Archive, and Delete. Pinned rows live in their own group, so the
- * pin icon stays hover-only there too. Rename swaps the row into an inline text
- * input — Enter/blur commits, Escape cancels — with the same validation
- * firefly-chatbot's own handleSave applies: trim, and reject an empty or unchanged result.
- */
 export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
     session,
     isActive,
@@ -42,7 +39,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
     onArchive,
     onDelete,
 }: ChatHistorySessionRowProps) {
-    const { t } = useLingui();
+    const { t, i18n } = useLingui();
     const [menuOpen, setMenuOpen] = useState(false);
     const [editing, setEditing] = useState(false);
     const [draftTitle, setDraftTitle] = useState('');
@@ -81,13 +78,13 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
             <li>
                 {/* min-h-12 matches the title row (py-2.5 + 28px ellipsis button)
                     so swapping in the input does not shrink the list. */}
-                <div className="flex min-h-12 w-full items-center rounded-xl bg-lightBg px-3 py-2.5">
+                <div className="bg-lightBg flex min-h-12 w-full items-center rounded-xl px-3 py-2.5">
                     <input
                         ref={inputRef}
                         type="text"
                         value={draftTitle}
                         maxLength={100}
-                        className="h-5 min-w-0 flex-1 border-0 bg-transparent p-0 text-sm leading-5 text-main outline-none focus:ring-0"
+                        className="text-main h-5 min-w-0 flex-1 border-0 bg-transparent p-0 text-sm leading-5 outline-none focus:ring-0"
                         onChange={(event) => setDraftTitle(event.target.value)}
                         onBlur={commitRename}
                         onKeyDown={(event) => {
@@ -124,11 +121,11 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                     onSelect(session.sessionId);
                 }}
             >
-                <span className="h-5 min-w-0 flex-1 truncate text-sm leading-5 text-main">{displayTitle}</span>
+                <span className="text-main h-5 min-w-0 flex-1 truncate text-sm leading-5">{displayTitle}</span>
                 <div className="grid shrink-0 grid-cols-1 grid-rows-1 items-center justify-items-end">
                     <span
                         className={classNames(
-                            'col-start-1 row-start-1 flex items-center gap-1 whitespace-nowrap text-xs text-second',
+                            'text-second col-start-1 row-start-1 flex items-center gap-1 text-xs whitespace-nowrap',
                             {
                                 invisible: menuOpen || (isActive && !isStreaming),
                                 'group-hover:invisible': !isActive && !menuOpen,
@@ -143,7 +140,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                                 <Trans>Streaming…</Trans>
                             </>
                         ) : (
-                            formatRelativeTime(session.updatedAt)
+                            formatRelativeTime(session.updatedAt, { locale: i18n.locale })
                         )}
                     </span>
                     <div
@@ -158,7 +155,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                             <button
                                 type="button"
                                 aria-label={session.isPinned ? t`Unpin` : t`Pin`}
-                                className="shrink-0 rounded-full p-1 hover:bg-line"
+                                className="hover:bg-line shrink-0 rounded-full p-1"
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     setMenuOpen(false);
@@ -173,7 +170,7 @@ export const ChatHistorySessionRow = memo(function ChatHistorySessionRow({
                             type="button"
                             aria-label={t`Session options`}
                             aria-expanded={menuOpen}
-                            className={classNames('shrink-0 rounded-full p-1 hover:bg-line', {
+                            className={classNames('hover:bg-line shrink-0 rounded-full p-1', {
                                 'bg-line': menuOpen,
                             })}
                             onClick={(event) => {

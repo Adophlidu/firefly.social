@@ -223,6 +223,9 @@ msgstr "アップロードに失敗しました。このファイル形式は X 
 msgid "Open Orders"
 msgstr "未約定注文"
 
+msgid "New conversation"
+msgstr "新しい会話"
+
 #. placeholder {0}: profile.handle
 msgid "Report @{0}"
 msgstr "@{0} を報告"
@@ -3918,6 +3921,9 @@ msgstr "X で @masknetwork をフォロー"
 
 msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
 msgstr "Firefly のオンチェーン機能には、EVM ウォレット 1 つと Solana ウォレット 1 つを選択してください。"
+
+msgid "Session options"
+msgstr "会話のオプション"
 
 msgid "Token added to your Bookmarks. <0>View</0>"
 msgstr "トークンがブックマークに追加されました。<0>表示</0>"

@@ -223,6 +223,9 @@ msgstr "上傳失敗。X 暫不支持該文件類型。"
 msgid "Open Orders"
 msgstr "當前委託"
 
+msgid "New conversation"
+msgstr "新對話"
+
 #. placeholder {0}: profile.handle
 msgid "Report @{0}"
 msgstr "檢舉 @{0}"
@@ -3918,6 +3921,9 @@ msgstr "在 X 上追蹤 @masknetwork"
 
 msgid "Please select one EVM wallet and one Solana wallet for onchain features in Firefly."
 msgstr "請選擇一個 EVM 錢包與一個 Solana 錢包以使用 Firefly 鏈上功能。"
+
+msgid "Session options"
+msgstr "對話選項"
 
 msgid "Token added to your Bookmarks. <0>View</0>"
 msgstr "代幣已加入書籤。<0>查看</0>"

@@ -1,5 +1,7 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ChatContentStateDemo } from '#/components/catalog/ChatContentStateDemo.js';
+import { ChatHistoryDropdownDemo } from '#/components/catalog/ChatHistoryDropdownDemo.js';
+import { ChatHistorySessionRowDemo } from '#/components/catalog/ChatHistorySessionRowDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
 import {
     BashToolResultErrorDemo,
@@ -977,6 +979,42 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     render: <FollowupSuggestionsEmptyDemo />,
                     usage: `<FollowupSuggestions suggestions={[]} onSelect={onSelect} />
 // -> null`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-history-session-row',
+            title: 'Chat History Session Row',
+            description:
+                'Live @dimensiondev/ui/ChatHistorySessionRow — one history row with hover pin/ellipsis, inline rename, and a streaming state. Click a row to select it; hover a non-active row for Pin / Rename / Archive / Delete.',
+            examples: [
+                {
+                    render: <ChatHistorySessionRowDemo />,
+                    usage: `import { ChatHistorySessionRow } from '@dimensiondev/ui/ChatHistorySessionRow';
+
+<ChatHistorySessionRow
+  session={session}
+  isActive={session.sessionId === activeId}
+  onSelect={onSelect}
+  onRename={onRename}
+  onPin={onPin}
+  onArchive={onArchive}
+  onDelete={onDelete}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-history-dropdown',
+            title: 'Chat History Dropdown',
+            description:
+                'Live @dimensiondev/ui/ChatHistoryDropdown — Rename / Archive / Delete menu used by ChatHistorySessionRow.',
+            examples: [
+                {
+                    render: <ChatHistoryDropdownDemo />,
+                    usage: `import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
+
+<ChatHistoryDropdown onRename={onRename} onArchive={onArchive} onDelete={onDelete} />`,
                 },
             ],
         },

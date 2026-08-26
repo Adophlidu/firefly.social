@@ -82,6 +82,9 @@ msgstr "暗号資産相場"
 msgid "Ended"
 msgstr "終了"
 
+msgid "More"
+msgstr "もっと見る"
+
 msgid "Joined"
 msgstr "参加済み"
 
