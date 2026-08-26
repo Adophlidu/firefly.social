@@ -39,10 +39,21 @@ export function getMultiInfiniteQueryPageableFetchOptions<D, T extends Pageable<
         async queryFn({ pageParam }: { pageParam: string }) {
             const parsePageParam = parseJson<PageParams>(pageParam) ?? {};
             const queryFns = queries.map(async (query) => {
-                const signal = query.timeout ? AbortSignal.timeout(query.timeout) : undefined;
-                const timeout = query.timeout ? delay(query.timeout).then(() => null) : null;
                 const indicator = parsePageParam[query.key];
                 if (!indicator) return null;
+                const signal = query.timeout ? AbortSignal.timeout(query.timeout) : undefined;
+                // On timeout, resolve with the *same* indicator as the next one instead of
+                // omitting the key. An omitted key JSON.stringifies away and reads back as
+                // "this source has no more pages" (see getNextPageParam below), which would
+                // permanently amputate a source that merely timed out once. Reusing the
+                // current indicator makes the next page retry it instead of dropping it for
+                // the rest of the session (this hook's timeout was previously removed
+                // entirely for this exact reason, see PR #5604).
+                const timeout = query.timeout
+                    ? delay(query.timeout).then(() => [
+                          { key: query.key, result: createPageable<unknown>([], indicator, indicator) as T },
+                      ])
+                    : null;
                 const indicatorId = indicator.id === INITIAL_PAGEABLE_PARAM ? undefined : indicator.id;
                 return Promise.race(
                     compact([

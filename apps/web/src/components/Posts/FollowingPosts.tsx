@@ -30,6 +30,8 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline() {
         ['posts', Source.Posts, 'following', ...extraKeys],
         sources.map((source) => ({
             key: source,
+            // Lens has been flaky/slow lately; drop it after 3s instead of stalling the whole feed.
+            timeout: source === Source.Lens ? 3 * 1000 : undefined,
             async queryFn({ pageParam, signal }) {
                 const indicator = createIndicator(undefined, pageParam);
                 const profile = profilesAll[source];
