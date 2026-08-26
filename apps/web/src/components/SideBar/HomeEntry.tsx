@@ -5,6 +5,7 @@ import HomeIcon from '@dimensiondev/assets/home.svg';
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { PageRoute, SourceInURL } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
 
 import { Link } from '#/components/Link.js';
@@ -24,7 +25,7 @@ function isDiscoverPath(pathname: string) {
 }
 
 export function HomeEntry({ collapsed }: HomeEntryProps) {
-    const pathname = usePathname();
+    const pathname = stripLocalePathname(usePathname());
     const isLogin = useIsLoginDiscoverSource();
     const { updateSidebarOpen } = useNavigatorState();
 

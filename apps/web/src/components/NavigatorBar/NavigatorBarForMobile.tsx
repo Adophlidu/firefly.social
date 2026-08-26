@@ -8,6 +8,7 @@ import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { first } from 'lodash-es';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -45,7 +46,7 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
 }: NavigatorBarForMobileProps) {
     const router = useRouter();
 
-    const pathname = usePathname();
+    const pathname = stripLocalePathname(usePathname());
     const isSearchPage = isRoutePathname(pathname, PageRoute.Search);
     const isHomePage = !!parseFollowingPageUrl(pathname) || !!parseDiscoverPageUrl(pathname);
     const [searchMode, setSearchMode] = useState(isSearchPage);

@@ -5,6 +5,7 @@ import { HomeTab, NetworkType, Source } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { useMemo, useRef } from 'react';
@@ -22,7 +23,6 @@ import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveHomeUrl } from '#/helpers/resolveHomeUrl.js';
 import { resolveSourceUIName } from '#/helpers/resolveSourceName.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
-import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { ActivitiesFilterNamespace } from '#/store/useActivitiesFilterStore.js';
@@ -77,7 +77,7 @@ export function HomeTabs({
     buttonClass?: string;
     containerClass?: string;
 }) {
-    const pathname = usePathname();
+    const pathname = stripLocalePathname(usePathname());
     const stablePathnameRef = useRef(
         !isRoutePathname(pathname, '/post/:source/:id/photos/:index', true) ? pathname : '',
     );
@@ -107,77 +107,62 @@ export function HomeTabs({
             source: Source.Posts,
         } as const;
     }, [stablePathname]);
-    const isLogin = useIsLoginFirefly();
-
     const isFollowingTab = currentTab === HomeTab.Following;
 
     return (
         <div className="sticky top-[54px] z-30 flex w-full flex-col bg-primaryBottom md:top-0">
             <div className={!onlyFilter ? 'max-md:hidden' : ''}>
-                {!isLogin && currentTab === HomeTab.Discover ? (
-                    <div className={classNames('flex h-[60px] flex-col px-4 pt-2.5', containerClass)}>
-                        <div className="h-[50px] text-xl font-bold leading-[50px]">
-                            <Trans>Home</Trans>
-                        </div>
-                    </div>
-                ) : (
-                    <div
-                        className={classNames(
-                            'flex h-[60px] flex-col px-4 max-md:items-center md:pt-2.5',
-                            containerClass,
-                        )}
-                    >
-                        <MoreActionMenu
-                            loginRequired={false}
-                            menuOnClick={stopPropagation}
-                            renderMenu={({ close }) => (
-                                <div>
-                                    <MenuButton
-                                        className={classNames(
-                                            'mr-auto inline-flex h-full items-center text-xl font-bold',
-                                            buttonClass,
-                                        )}
-                                        onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) =>
-                                            e.currentTarget.click()
-                                        }
-                                    >
-                                        {tabLabels[currentTab]}
-                                        <ArrowDownCircleIcon width={24} height={24} className="ml-2 size-6 shrink-0" />
-                                    </MenuButton>
-                                    <MenuItems
-                                        onMouseLeave={() => close()}
-                                        transition
-                                        anchor="bottom start"
-                                        className="z-50 w-[128px] origin-top-left !overflow-visible text-xl font-bold outline-none transition data-[closed]:scale-95 data-[closed]:opacity-0"
-                                    >
-                                        <div className="w-full translate-y-[-50px] pt-[50px]">
-                                            <div className="flex w-full flex-col gap-2 overflow-y-auto rounded-[8px] bg-primaryBottom py-3 shadow-messageShadow">
-                                                {getEnumAsArray(HomeTab).map(({ value: tab }) => {
-                                                    const type =
-                                                        types[tab].includes(source) && tab !== currentTab
-                                                            ? source
-                                                            : types[tab][0];
-                                                    return (
-                                                        <MenuItem key={tab}>
-                                                            <Link
-                                                                href={resolveHomeUrl(tab, type)}
-                                                                className={classNames('px-3 py-1 hover:opacity-100', {
-                                                                    'opacity-60': currentTab !== tab,
-                                                                })}
-                                                            >
-                                                                {tabLabels[tab]}
-                                                            </Link>
-                                                        </MenuItem>
-                                                    );
-                                                })}
-                                            </div>
+                <div
+                    className={classNames('flex h-[60px] flex-col px-4 max-md:items-center md:pt-2.5', containerClass)}
+                >
+                    <MoreActionMenu
+                        loginRequired={false}
+                        menuOnClick={stopPropagation}
+                        renderMenu={({ close }) => (
+                            <div>
+                                <MenuButton
+                                    className={classNames(
+                                        'mr-auto inline-flex h-full items-center text-xl font-bold',
+                                        buttonClass,
+                                    )}
+                                    onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => e.currentTarget.click()}
+                                >
+                                    {tabLabels[currentTab]}
+                                    <ArrowDownCircleIcon width={24} height={24} className="ml-2 size-6 shrink-0" />
+                                </MenuButton>
+                                <MenuItems
+                                    onMouseLeave={() => close()}
+                                    transition
+                                    anchor="bottom start"
+                                    className="z-50 w-[128px] origin-top-left !overflow-visible text-xl font-bold outline-none transition data-[closed]:scale-95 data-[closed]:opacity-0"
+                                >
+                                    <div className="w-full translate-y-[-50px] pt-[50px]">
+                                        <div className="flex w-full flex-col gap-2 overflow-y-auto rounded-[8px] bg-primaryBottom py-3 shadow-messageShadow">
+                                            {getEnumAsArray(HomeTab).map(({ value: tab }) => {
+                                                const type =
+                                                    types[tab].includes(source) && tab !== currentTab
+                                                        ? source
+                                                        : types[tab][0];
+                                                return (
+                                                    <MenuItem key={tab}>
+                                                        <Link
+                                                            href={resolveHomeUrl(tab, type)}
+                                                            className={classNames('px-3 py-1 hover:opacity-100', {
+                                                                'opacity-60': currentTab !== tab,
+                                                            })}
+                                                        >
+                                                            {tabLabels[tab]}
+                                                        </Link>
+                                                    </MenuItem>
+                                                );
+                                            })}
                                         </div>
-                                    </MenuItems>
-                                </div>
-                            )}
-                        />
-                    </div>
-                )}
+                                    </div>
+                                </MenuItems>
+                            </div>
+                        )}
+                    />
+                </div>
             </div>
 
             {!onlyFilter ? (
