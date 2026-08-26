@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { markdownLinkView } from '#/markdownLinkView.js';
+import { chipFaviconUrl, markdownLinkView } from '#/markdownLinkView.js';
 
 describe('markdownLinkView', () => {
     it('returns null for mailto and unparsable hrefs', () => {
@@ -67,5 +67,17 @@ describe('markdownLinkView', () => {
         const view = markdownLinkView(href, 'example.com');
         expect(view?.previewTitle).toBe('example.com');
         expect(view?.previewDescription).toBe(href);
+    });
+});
+
+describe('chipFaviconUrl', () => {
+    it('builds a Google favicon URL for a hostname', () => {
+        expect(chipFaviconUrl('journalism.berkeley.edu')).toBe(
+            'https://www.google.com/s2/favicons?domain=journalism.berkeley.edu&sz=32',
+        );
+    });
+
+    it('returns undefined for an empty host', () => {
+        expect(chipFaviconUrl('')).toBeUndefined();
     });
 });

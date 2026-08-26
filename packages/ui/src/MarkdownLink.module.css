@@ -1,6 +1,7 @@
 .chip {
     display: inline-flex;
     align-items: center;
+    gap: 4px;
     max-width: min(100%, 16em);
     height: 20px;
     margin: 0 0.1em 0 0.2em;
@@ -14,8 +15,30 @@
     vertical-align: middle;
     text-decoration: none;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.chip:has(.favicon:not([hidden])) {
+    padding-left: 4px;
+}
+
+.favicon {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.favicon[hidden] {
+    display: none;
+}
+
+.chipLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .chip:hover,

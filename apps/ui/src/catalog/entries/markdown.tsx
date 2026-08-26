@@ -125,7 +125,7 @@ export const markdownCategory: CatalogCategory = {
             slug: 'links',
             title: 'Links',
             description:
-                'Descriptive labels stay underlined text links. A label that is the URL, a host, or a numeric citation becomes a hostname chip with a hover preview. Autolinks and mailto work; data: URLs and relative hrefs are stripped to plain text.',
+                'Descriptive labels stay underlined text links. A label that is the URL, a host, or a numeric citation becomes a hostname chip with a favicon and hover preview. Autolinks and mailto work; data: URLs and relative hrefs are stripped to plain text.',
             examples: [
                 {
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.links} />,

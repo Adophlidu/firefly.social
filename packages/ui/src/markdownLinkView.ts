@@ -118,3 +118,9 @@ export function markdownLinkView(href: string, label: string, title = ''): Markd
         previewHost: hostname,
     };
 }
+
+/** Google's favicon CDN keyed by hostname. Empty host (fragment cites) has none. */
+export function chipFaviconUrl(hostname: string): string | undefined {
+    if (hostname === '') return undefined;
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`;
+}
