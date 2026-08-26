@@ -55,10 +55,19 @@ const state = createProfileState(
 
             try {
                 state.__setStatus__(AsyncStatus.Pending);
-                await ensureProfileSessionInStore(Source.Lens, state);
+                // Lens has been flaky/slow lately; cap the session bootstrap at 3s so a
+                // stuck Lens API doesn't hold the whole app on the loading screen (see
+                // useAsyncStatusAll, which every page's login gate reads from).
+                await ensureProfileSessionInStore(Source.Lens, state, 3 * 1000);
 
                 const currentSession = state.currentProfileSession as LensSession | null;
                 if (currentSession) {
+                    // The Lens SDK's resumeSession() has no signal/cancellation support, so it
+                    // can't be capped the way the check above is. Racing it against a timeout
+                    // was tried and reverted: AsyncStatus.Idle would flip before
+                    // lensSessionClientHolder's session client is actually set, so any Lens
+                    // action (follow/like/comment/...) triggered in that window throws
+                    // AuthenticationError instead of just being slow to become available.
                     await lensSessionHolder.resumeSession(currentSession);
                 }
             } finally {

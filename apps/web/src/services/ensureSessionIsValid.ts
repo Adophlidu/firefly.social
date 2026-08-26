@@ -9,12 +9,12 @@ import { ensureLensSessionIsValid } from '#/providers/lens/ensureLensSessionIsVa
 import type { LensSession } from '#/providers/lens/Session.js';
 import type { Session } from '#/providers/types/Session.js';
 
-export async function ensureSessionIsValid(session: Session) {
+export async function ensureSessionIsValid(session: Session, signal?: AbortSignal) {
     switch (session.type) {
         case SessionType.Bsky:
-            return ensureBskySessionIsValid(session as BskySession);
+            return ensureBskySessionIsValid(session as BskySession, signal);
         case SessionType.Lens:
-            return ensureLensSessionIsValid(session as LensSession);
+            return ensureLensSessionIsValid(session as LensSession, signal);
         case SessionType.FireflyLens:
             return ensureFireflyLensSessionIsValid(session as FireflyLensSession);
         case SessionType.Farcaster:

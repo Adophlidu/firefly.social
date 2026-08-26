@@ -10,7 +10,15 @@ import type { Account } from '#/providers/types/Account.js';
 import { ensureSessionIsValid } from '#/services/ensureSessionIsValid.js';
 import type { ProfileState } from '#/store/useProfileStore/createProfileState.js';
 
-export async function ensureProfileSessionInStore(source: SocialSource, state: ProfileState) {
+// AbortSignal.timeout() rejects with a DOMException named "TimeoutError" (some engines/paths
+// use "AbortError" for the same case). That's not evidence the session is actually invalid —
+// just a slow response we gave up waiting on — so it shouldn't be reported to the user the
+// same way as a genuine failure.
+function isTimeoutError(err: unknown): boolean {
+    return err instanceof DOMException && (err.name === 'TimeoutError' || err.name === 'AbortError');
+}
+
+export async function ensureProfileSessionInStore(source: SocialSource, state: ProfileState, timeout?: number) {
     if (!state.currentProfile || !state.currentProfileSession) {
         state.clear();
         return;
@@ -33,7 +41,8 @@ export async function ensureProfileSessionInStore(source: SocialSource, state: P
 
     for (const account of sortedAccounts) {
         try {
-            const validSession = await ensureSessionIsValid(account.session);
+            const signal = timeout ? AbortSignal.timeout(timeout) : undefined;
+            const validSession = await ensureSessionIsValid(account.session, signal);
             state.addAccount(
                 {
                     ...account,
@@ -53,12 +62,14 @@ export async function ensureProfileSessionInStore(source: SocialSource, state: P
                 state.updateCurrentAccount(account);
             }
 
-            enqueueWarningMessage(
-                <Trans>
-                    Failed to resume session for @{account.profile.handle} on {resolveSourceName(source)}, you can
-                    refresh the page to try again.
-                </Trans>,
-            );
+            if (!isTimeoutError(checkErr)) {
+                enqueueWarningMessage(
+                    <Trans>
+                        Failed to resume session for @{account.profile.handle} on {resolveSourceName(source)}, you can
+                        refresh the page to try again.
+                    </Trans>,
+                );
+            }
 
             /**
              * Stop checking other accounts if an unexpected error occurs,

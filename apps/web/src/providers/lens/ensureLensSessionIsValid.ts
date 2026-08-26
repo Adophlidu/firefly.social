@@ -32,7 +32,7 @@ const LENS_ME_QUERY = `
     }
 ${LENS_ACCOUNT_FRAGMENTS}`;
 
-async function fetchMe(session: LensSession) {
+async function fetchMe(session: LensSession, signal?: AbortSignal) {
     const response = await fetchJson<{
         data: {
             me: {
@@ -52,15 +52,16 @@ async function fetchMe(session: LensSession) {
             variables: {},
             query: LENS_ME_QUERY,
         }),
+        signal,
     });
     if ((response.errors?.length || 0) > 0) {
         throw new SessionExpiredError(Source.Lens, response.errors?.map((e) => e.message).join(', '));
     }
 }
 
-export async function ensureLensSessionIsValid(session: LensSession): Promise<LensSession> {
+export async function ensureLensSessionIsValid(session: LensSession, signal?: AbortSignal): Promise<LensSession> {
     try {
-        await fetchMe(session);
+        await fetchMe(session, signal);
 
         return session;
     } catch (err) {
