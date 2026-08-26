@@ -275,7 +275,7 @@ const label = t`Failed to load posts`;
 
 Files must live in one of Lingui's scanned directories (`app`, `configs`, `components`, `constants`, `connectors`, `helpers`, `hooks`, `providers`, `modals`, `store`, `services`, `mask`). Otherwise strings won't be extracted.
 
-See `/i18n` for the full workflow including plurals and Tolgee sync.
+See `/i18n` for the full workflow including plurals and catalog translation.
 
 ### 7. Data pass
 

@@ -40,7 +40,7 @@ Determine the module from the PR title prefix and content. Firefly's conventiona
 | RN-UI           | `rn-ui`, `tamagui`                                                            |
 | Web app         | `web`, `compose`, `feed`, `post`, `profile`, `notification`                   |
 | Search          | `search`, `discover`                                                          |
-| i18n / Tolgee   | `i18n`, `tolgee`, `lingui`, `translation`, `locale`                           |
+| i18n            | `i18n`, `lingui`, `translation`, `locale`                                     |
 | CI / Tooling    | `ci`, `workflow`, `eslint`, `typecheck`, `turbo`, `vite`, `next`              |
 | Dependencies    | `bump`, `upgrade`, `dep`, `renovate`, `dependabot`                            |
 | Docs            | `docs`, `readme`                                                              |

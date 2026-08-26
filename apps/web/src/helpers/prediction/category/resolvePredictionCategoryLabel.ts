@@ -8,7 +8,7 @@ import { Locale } from '@dimensiondev/enums';
  * the English label. When a translation exists for the active locale it is used,
  * otherwise we fall back to the raw label returned by the backend.
  *
- * Kept self-contained (instead of going through Lingui/Tolgee) so the tabs are
+ * Kept self-contained (instead of going through Lingui) so the tabs are
  * translated immediately and a generic word like "New" does not inherit an unrelated
  * translation from the shared message catalog.
  *
