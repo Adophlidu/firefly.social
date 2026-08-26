@@ -201,6 +201,9 @@ msgstr "無法隱藏所有錢包和帳號。"
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> 引用了您的<1>{0, select, Post {貼文} Comment {評論} Quote {引用} Mirror {轉發} other {貼文}}</1>"
 
+msgid "{displayName} authorization failed."
+msgstr ""
+
 msgid "Making 1 Etherscan request"
 msgstr "正在發起 1 次 Etherscan 請求"
 
@@ -626,6 +629,9 @@ msgstr "活動"
 msgid "{0} profile created."
 msgstr "已建立 {0} 個人檔案。"
 
+msgid "{displayName} authorization completed."
+msgstr ""
+
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "超過 10% 可能視為高稅率，50% 以上可能導致無法交易。"
 
@@ -788,6 +794,9 @@ msgstr "取消收藏文章失敗。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您發送了 100 USDC 打賞"
+
+msgid "{displayName} authorization declined."
+msgstr ""
 
 msgid "Poll"
 msgstr "投票"
@@ -6265,6 +6274,9 @@ msgstr "<0>您</0>轉發了"
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名單功能未啟用。如果存在白名單，某些地址可能無法正常交易（詐騙風險）。"
 
+msgid "{displayName} authorization timed out."
+msgstr ""
+
 msgid "No markets found"
 msgstr "未找到市場"
 
@@ -6656,6 +6668,9 @@ msgstr "正在追蹤"
 
 msgid "Trending Token"
 msgstr "熱門代幣"
+
+msgid "{displayName} connected."
+msgstr ""
 
 msgid "Both Teams To Score"
 msgstr "雙方球隊均得分"

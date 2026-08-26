@@ -41,7 +41,7 @@ const AUTH_REQUIRED: ChatMessagePart = {
     displayName: 'OKX',
     description: 'Connect OKX to look up this account.',
     state: 'required',
-    authorization: { url: 'https://example.com/oauth' },
+    authorization: { url: 'https://example.com/oauth', userCode: 'WD4K-9Q2P' },
 };
 
 const AUTH_COMPLETED: ChatMessagePart = {
@@ -49,6 +49,7 @@ const AUTH_COMPLETED: ChatMessagePart = {
     displayName: 'OKX',
     description: 'Connect OKX to look up this account.',
     state: 'completed',
+    outcome: 'authorized',
 };
 
 const SEARCH_CITE = `\uE200cite\uE202turn0search0\uE202turn0search1\uE201`;
@@ -167,14 +168,14 @@ const SWITCHES: readonly ChatSnapshot[] = [
     {
         id: 'auth-required',
         label: 'auth · required',
-        caption: 'Warning dot, name, description, and Continue. HITL parks the turn — composer is Send.',
+        caption: 'Warning dot, name, description, device code, and Continue. HITL parks the turn — composer is Send.',
         status: 'ready',
         messages: [SNAPSHOT_USER_MESSAGE, assistant([AUTH_REQUIRED], 'complete')],
     },
     {
         id: 'auth-completed',
         label: 'auth · completed',
-        caption: 'Same title and description, no Continue. Outcome is not drawn separately.',
+        caption: 'Title plus outcome sentence (OKX connected.). Continue is gone.',
         status: 'ready',
         messages: [SNAPSHOT_USER_MESSAGE, assistant([AUTH_COMPLETED], 'complete')],
     },

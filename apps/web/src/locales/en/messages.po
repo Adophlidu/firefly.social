@@ -203,6 +203,9 @@ msgstr "Failed to mute all wallets and accounts."
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 
+msgid "{displayName} authorization failed."
+msgstr "{displayName} authorization failed."
+
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
 
@@ -630,6 +633,9 @@ msgstr "Activities"
 msgid "{0} profile created."
 msgstr "{0} profile created."
 
+msgid "{displayName} authorization completed."
+msgstr "{displayName} authorization completed."
+
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 
@@ -793,6 +799,9 @@ msgstr "Failed to un-bookmark article."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth tipped you 100 USDC"
+
+msgid "{displayName} authorization declined."
+msgstr "{displayName} authorization declined."
 
 msgid "Poll"
 msgstr "Poll"
@@ -6303,6 +6312,9 @@ msgstr "<0>You</0> recasted"
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 
+msgid "{displayName} authorization timed out."
+msgstr "{displayName} authorization timed out."
+
 msgid "No markets found"
 msgstr "No markets found"
 
@@ -6695,6 +6707,9 @@ msgstr "Following"
 
 msgid "Trending Token"
 msgstr "Trending Token"
+
+msgid "{displayName} connected."
+msgstr "{displayName} connected."
 
 msgid "Both Teams To Score"
 msgstr "Both Teams To Score"

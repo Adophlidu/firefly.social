@@ -1,8 +1,9 @@
 'use client';
 
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode, useMemo } from 'react';
 
+import { AuthorizationCard } from '#/AuthorizationCard.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
 import { hasVisibleText } from '#/chatToolTypes.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
@@ -145,25 +146,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                     />
                 );
             case 'authorization':
-                return (
-                    <div key={index} className="flex flex-col gap-1.5">
-                        <div className="flex h-6 items-center gap-1.5">
-                            <span className="bg-warn block size-2.5 shrink-0 rounded-full" aria-hidden />
-                            <span className="text-second text-xs">{part.displayName}</span>
-                        </div>
-                        <p className="text-second ml-[21px] text-xs">{part.description}</p>
-                        {part.state === 'required' && part.authorization?.url ? (
-                            <a
-                                href={part.authorization.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="bg-main text-primaryBottom ml-[21px] inline-block w-fit rounded-full px-4 py-1.5 text-sm font-bold"
-                            >
-                                <Trans>Continue</Trans>
-                            </a>
-                        ) : null}
-                    </div>
-                );
+                return <AuthorizationCard key={index} part={part} />;
             default:
                 return null;
         }

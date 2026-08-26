@@ -201,6 +201,9 @@ msgstr "未能隐藏所有的钱包和账号。"
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> 引用了你的 <1>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {帖子}}</1>"
 
+msgid "{displayName} authorization failed."
+msgstr ""
+
 msgid "Making 1 Etherscan request"
 msgstr "正在发起 1 次 Etherscan 请求"
 
@@ -626,6 +629,9 @@ msgstr "活动"
 msgid "{0} profile created."
 msgstr "已创建 {0} 个人账号。"
 
+msgid "{displayName} authorization completed."
+msgstr ""
+
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "10% 以上的税率可能被认为是高的税率。超过 50% 的税率可能无法交易。"
 
@@ -788,6 +794,9 @@ msgstr "取消收藏文章失败。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth 向您发送了打赏 100 USDC"
+
+msgid "{displayName} authorization declined."
+msgstr ""
 
 msgid "Poll"
 msgstr "投票"
@@ -6265,6 +6274,9 @@ msgstr "<0>你</0> 转发了"
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "白名单功能未启用。如果存在白名单，某些地址可能无法正常交易（欺诈风险）。"
 
+msgid "{displayName} authorization timed out."
+msgstr ""
+
 msgid "No markets found"
 msgstr "未找到市场"
 
@@ -6656,6 +6668,9 @@ msgstr "正在关注"
 
 msgid "Trending Token"
 msgstr "热门币"
+
+msgid "{displayName} connected."
+msgstr ""
 
 msgid "Both Teams To Score"
 msgstr "双方球队均得分"

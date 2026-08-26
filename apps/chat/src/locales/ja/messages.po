@@ -34,6 +34,9 @@ msgstr "進行中"
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
 
+msgid "{displayName} authorization failed."
+msgstr ""
+
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
 
@@ -115,6 +118,9 @@ msgstr "会話を圧縮しました。"
 msgid "Blocked"
 msgstr "ブロック済み"
 
+msgid "{displayName} authorization completed."
+msgstr ""
+
 msgid "Ran {count} commands"
 msgstr "{count} 件のコマンドを実行しました"
 
@@ -143,6 +149,9 @@ msgstr "コマンド"
 
 msgid "Get Tweet"
 msgstr "ツイートを取得"
+
+msgid "{displayName} authorization declined."
+msgstr ""
 
 msgid "Hack / Phish"
 msgstr "不審なアドレス"
@@ -979,6 +988,9 @@ msgstr "リンクをコピーできませんでした。"
 msgid "Get Feed"
 msgstr "フィードを取得"
 
+msgid "{displayName} authorization timed out."
+msgstr ""
+
 msgid "Members"
 msgstr "メンバー"
 
@@ -1057,6 +1069,9 @@ msgstr "サイトプレビューを {count} 件開いています"
 
 msgid "Following"
 msgstr "フォロー中"
+
+msgid "{displayName} connected."
+msgstr ""
 
 msgid "Loaded {count} skills"
 msgstr "スキルを {count} 件読み込みました"

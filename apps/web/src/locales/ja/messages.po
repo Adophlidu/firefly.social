@@ -201,6 +201,9 @@ msgstr "全てのウォレットとアカウントのミュートに失敗しま
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
 
+msgid "{displayName} authorization failed."
+msgstr ""
+
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
 
@@ -626,6 +629,9 @@ msgstr "アクティビティ"
 msgid "{0} profile created."
 msgstr "{0} のプロフィールが作成されました。"
 
+msgid "{displayName} authorization completed."
+msgstr ""
+
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "10% 以上は高税率とみなされる可能性があります。50% 以上の税率は取引不可能な場合があります。"
 
@@ -788,6 +794,9 @@ msgstr "記事のブックマーク解除に失敗しました。"
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
+
+msgid "{displayName} authorization declined."
+msgstr ""
 
 msgid "Poll"
 msgstr "アンケート"
@@ -6265,6 +6274,9 @@ msgstr "<0>あなた</0>がリキャストしました"
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "ホワイトリスト機能は含まれていません。ホワイトリストがある場合、一部のアドレスは正常に取引できない可能性があります（ハニーポットリスク）。"
 
+msgid "{displayName} authorization timed out."
+msgstr ""
+
 msgid "No markets found"
 msgstr "マーケットが見つかりません"
 
@@ -6656,6 +6668,9 @@ msgstr "フォロー中"
 
 msgid "Trending Token"
 msgstr "トレンドトークン"
+
+msgid "{displayName} connected."
+msgstr ""
 
 msgid "Both Teams To Score"
 msgstr "両チーム得点"

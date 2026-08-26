@@ -204,6 +204,9 @@ msgstr "No se pudo silenciar todas las billeteras y cuentas."
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
+msgid "{displayName} authorization failed."
+msgstr ""
+
 msgid "Making 1 Etherscan request"
 msgstr "Haciendo 1 solicitud a Etherscan"
 
@@ -631,6 +634,9 @@ msgstr "Actividades"
 msgid "{0} profile created."
 msgstr "Perfil de {0} creado."
 
+msgid "{displayName} authorization completed."
+msgstr ""
+
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "Por encima del 10% puede considerarse una tasa impositiva alta. Una tasa impositiva superior al 50% puede significar que no sea negociable."
 
@@ -794,6 +800,9 @@ msgstr "No se pudo desmarcar el artículo como favorito."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
+
+msgid "{displayName} authorization declined."
+msgstr ""
 
 msgid "Poll"
 msgstr "Encuesta"
@@ -6304,6 +6313,9 @@ msgstr "<0>Tú</0> recompartiste"
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista blanca no está incluida. Si existe una lista blanca, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
 
+msgid "{displayName} authorization timed out."
+msgstr ""
+
 msgid "No markets found"
 msgstr "No se encontraron mercados"
 
@@ -6696,6 +6708,9 @@ msgstr "Siguiendo"
 
 msgid "Trending Token"
 msgstr "Token de Tendencia"
+
+msgid "{displayName} connected."
+msgstr ""
 
 msgid "Both Teams To Score"
 msgstr "Ambos equipos marcan"

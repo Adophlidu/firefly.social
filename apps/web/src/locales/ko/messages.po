@@ -201,6 +201,9 @@ msgstr "모든 지갑 및 계정 숨기기에 실패했습니다."
 msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</1>"
 msgstr "<0/>님이 회원님의 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 인용했습니다"
 
+msgid "{displayName} authorization failed."
+msgstr ""
+
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan 요청 1회 진행 중"
 
@@ -626,6 +629,9 @@ msgstr "활동"
 msgid "{0} profile created."
 msgstr "{0} 프로필이 생성되었습니다."
 
+msgid "{displayName} authorization completed."
+msgstr ""
+
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "10% 이상은 높은 세율로 간주될 수 있습니다. 세율이 50% 이상이면 거래가 불가능할 수 있습니다."
 
@@ -788,6 +794,9 @@ msgstr "아티클 북마크 해제에 실패했습니다."
 
 msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
+
+msgid "{displayName} authorization declined."
+msgstr ""
 
 msgid "Poll"
 msgstr "투표"
@@ -6265,6 +6274,9 @@ msgstr "<0>회원님</0>이 리캐스트함"
 msgid "The whitelist function is not included. If there is a whitelist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
 
+msgid "{displayName} authorization timed out."
+msgstr ""
+
 msgid "No markets found"
 msgstr "마켓을 찾을 수 없습니다"
 
@@ -6656,6 +6668,9 @@ msgstr "팔로잉"
 
 msgid "Trending Token"
 msgstr "인기 토큰"
+
+msgid "{displayName} connected."
+msgstr ""
 
 msgid "Both Teams To Score"
 msgstr "양 팀 득점"

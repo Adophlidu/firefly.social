@@ -73,12 +73,22 @@ export interface ChatReasoningPart {
     readonly stepIndex?: number;
 }
 
+export type ChatAuthorizationOutcome = 'authorized' | 'declined' | 'failed' | 'timed-out';
+
 export interface ChatAuthorizationPart {
     readonly type: 'authorization';
     readonly displayName: string;
     readonly description: string;
     readonly state?: string;
-    readonly authorization?: { readonly url?: string };
+    readonly outcome?: ChatAuthorizationOutcome;
+    readonly reason?: string;
+    readonly authorization?: {
+        readonly url?: string;
+        readonly userCode?: string;
+        readonly instructions?: string;
+        readonly expiresAt?: string;
+        readonly displayName?: string;
+    };
 }
 
 export interface ChatStepStartPart {

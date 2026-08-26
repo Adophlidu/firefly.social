@@ -34,6 +34,9 @@ msgstr "In progress"
 msgid "Explored {count} sources"
 msgstr "Explored {count} sources"
 
+msgid "{displayName} authorization failed."
+msgstr "{displayName} authorization failed."
+
 msgid "Making 1 Etherscan request"
 msgstr "Making 1 Etherscan request"
 
@@ -115,6 +118,9 @@ msgstr "Conversation compacted."
 msgid "Blocked"
 msgstr "Blocked"
 
+msgid "{displayName} authorization completed."
+msgstr "{displayName} authorization completed."
+
 msgid "Ran {count} commands"
 msgstr "Ran {count} commands"
 
@@ -144,6 +150,9 @@ msgstr "Commands"
 
 msgid "Get Tweet"
 msgstr "Get Tweet"
+
+msgid "{displayName} authorization declined."
+msgstr "{displayName} authorization declined."
 
 msgid "Hack / Phish"
 msgstr "Hack / Phish"
@@ -989,6 +998,9 @@ msgstr "Could not copy the link."
 msgid "Get Feed"
 msgstr "Get Feed"
 
+msgid "{displayName} authorization timed out."
+msgstr "{displayName} authorization timed out."
+
 msgid "Members"
 msgstr "Members"
 
@@ -1067,6 +1079,9 @@ msgstr "Opening {count} site previews"
 
 msgid "Following"
 msgstr "Following"
+
+msgid "{displayName} connected."
+msgstr "{displayName} connected."
 
 msgid "Loaded {count} skills"
 msgstr "Loaded {count} skills"
