@@ -6,6 +6,7 @@ import { memo } from 'react';
 import {
     type ChatSnapshot,
     ChatStateSnapshotDemo,
+    SNAPSHOT_USER_IMAGE_MESSAGE,
     SNAPSHOT_USER_MESSAGE,
 } from '#/components/catalog/ChatStateSnapshot.js';
 
@@ -67,6 +68,19 @@ const SEARCH_CITATION_PART: ChatMessagePart = {
 };
 
 const SWITCHES: readonly ChatSnapshot[] = [
+    {
+        id: 'user-image',
+        label: 'user · image',
+        caption: 'User turn with an attached image above the text bubble.',
+        status: 'ready',
+        messages: [
+            SNAPSHOT_USER_IMAGE_MESSAGE,
+            assistant(
+                [{ type: 'text', state: 'done', text: 'The chart is trending up over the last 24 hours.' }],
+                'complete',
+            ),
+        ],
+    },
     {
         id: 'reasoning-empty',
         label: 'reasoning · empty',

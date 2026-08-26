@@ -823,6 +823,9 @@ msgstr "각 지분의 최소 금액은 {0} {1}입니다"
 msgid "ACTIVITY"
 msgstr "활동"
 
+msgid "Jump to question"
+msgstr ""
+
 msgid "Adding..."
 msgstr "추가 중..."
 
@@ -2831,6 +2834,9 @@ msgstr "악성 행위가 의심되지 않습니다."
 msgid "Open in Messages"
 msgstr "메시지에서 열기"
 
+msgid "Failed to load history."
+msgstr ""
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "브라우저가 Firefly Bridge를 지원하지 않습니다."
 
@@ -3048,6 +3054,9 @@ msgstr "게시물 삭제에 실패했습니다."
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "숨겨진 소유자 기능이 포함되어 있지 않습니다. 숨겨진 소유자가 있으면 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
+
+msgid "New chat"
+msgstr ""
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Firefly에서 스마트 스왑을 발견했습니다! 원탭 카피 트레이딩이 제공됩니다. #OnChainSocial"

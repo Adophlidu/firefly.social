@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
-import { createChatReducer } from '#/lib/chatReducer.js';
+import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 
 const meta = { at: '2026-01-01T00:00:00.000Z', id: 'evt-1' };
+
+afterEach(() => {
+    setPendingOptimisticUserTurn(null);
+});
 
 describe('createChatReducer', () => {
     it('drops projected messages when the session history is cleared', () => {
@@ -36,5 +40,61 @@ describe('createChatReducer', () => {
         });
         expect(next.messages).toHaveLength(1);
         expect(next.messages[0]?.parts).toEqual([{ state: 'done', text: 'again', type: 'text' }]);
+    });
+
+    it('keeps file parts on the optimistic user row instead of the [file] summary', () => {
+        setPendingOptimisticUserTurn({
+            text: 'what is this?',
+            files: [{ mediaType: 'image/png', url: 'blob:preview', filename: 'shot.png', size: 12 }],
+        });
+        const reducer = createChatReducer();
+        const submitted = reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: {
+                createdAt: 1,
+                message: 'what is this?\n[file: shot.png]',
+                submissionId: 'sub-1',
+            },
+        });
+
+        expect(submitted.messages[0]?.parts).toEqual([
+            { type: 'text', text: 'what is this?' },
+            { type: 'file', mediaType: 'image/png', url: 'blob:preview', filename: 'shot.png', size: 12 },
+        ]);
+    });
+
+    it('clears stashed file parts after the server confirms the user turn', () => {
+        setPendingOptimisticUserTurn({
+            text: 'what is this?',
+            files: [{ mediaType: 'image/png', url: 'blob:preview', filename: 'shot.png' }],
+        });
+        const reducer = createChatReducer();
+        const submitted = reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: {
+                createdAt: 1,
+                message: 'what is this?\n[file: shot.png]',
+                submissionId: 'sub-1',
+            },
+        });
+        reducer.reduce(submitted, {
+            type: 'message.received',
+            data: {
+                message: 'what is this?',
+                sequence: 0,
+                turnId: 'turn-1',
+                parts: [
+                    { type: 'text', text: 'what is this?' },
+                    { type: 'file', mediaType: 'image/png', url: 'https://cdn.example/shot.png', filename: 'shot.png' },
+                ],
+            },
+            meta,
+        });
+
+        const next = reducer.reduce(reducer.initial(), {
+            type: 'client.message.submitted',
+            data: { createdAt: 2, message: 'plain text', submissionId: 'sub-2' },
+        });
+        expect(next.messages[0]?.parts).toEqual([{ type: 'text', text: 'plain text' }]);
     });
 });

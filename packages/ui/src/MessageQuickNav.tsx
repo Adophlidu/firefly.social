@@ -32,11 +32,7 @@ export interface MessageQuickNavProps {
     onJump: (index: number) => void;
 }
 
-export const MessageQuickNav = memo(function MessageQuickNav({
-    turns,
-    activeIndex,
-    onJump,
-}: MessageQuickNavProps) {
+export const MessageQuickNav = memo(function MessageQuickNav({ turns, activeIndex, onJump }: MessageQuickNavProps) {
     const { t } = useLingui();
     const [expanded, setExpanded] = useState(false);
     const activeButtonRef = useRef<HTMLButtonElement>(null);

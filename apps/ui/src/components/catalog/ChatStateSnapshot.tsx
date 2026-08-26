@@ -40,6 +40,23 @@ export const SNAPSHOT_USER_MESSAGE: ChatMessage = {
     parts: [{ type: 'text', text: SNAPSHOT_USER_TEXT }],
 };
 
+const CATALOG_USER_IMAGE =
+    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><rect width="100%" height="100%" fill="%23d4d4d8"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2371717a" font-size="16" font-family="sans-serif">chart.png</text></svg>';
+
+export const SNAPSHOT_USER_IMAGE_MESSAGE: ChatMessage = {
+    id: 'user-image-1',
+    role: 'user',
+    parts: [
+        {
+            type: 'file',
+            mediaType: 'image/svg+xml',
+            url: CATALOG_USER_IMAGE,
+            filename: 'chart.png',
+        },
+        { type: 'text', text: 'What does this chart show?' },
+    ],
+};
+
 const FOLLOWUPS = [
     'Break down the last 24h move',
     'Compare ETH to BTC today',

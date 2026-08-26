@@ -85,12 +85,21 @@ export interface ChatStepStartPart {
     readonly type: 'step-start';
 }
 
+export interface ChatFilePart {
+    readonly type: 'file';
+    readonly mediaType: string;
+    readonly url?: string;
+    readonly filename?: string;
+    readonly size?: number;
+}
+
 export type ChatMessagePart =
     | ChatToolPart
     | ChatTextPart
     | ChatReasoningPart
     | ChatAuthorizationPart
-    | ChatStepStartPart;
+    | ChatStepStartPart
+    | ChatFilePart;
 
 export interface ChatMessage {
     readonly id: string;

@@ -19,6 +19,9 @@ msgstr "Checking 1 market"
 msgid "Updated todos"
 msgstr "Updated todos"
 
+msgid "Older"
+msgstr "Older"
+
 msgid "To"
 msgstr "To"
 
@@ -49,6 +52,9 @@ msgstr "Thinking…"
 msgid "Type"
 msgstr "Type"
 
+msgid "History"
+msgstr "History"
+
 msgid "Wed"
 msgstr "Wed"
 
@@ -60,6 +66,9 @@ msgstr "Expand"
 
 msgid "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
 msgstr "This is a bare 32-byte hash, not readable text. Nobody can tell what it authorizes — it may be a transaction or an allowance. Only sign it if you know exactly what produced it."
+
+msgid "Previous 7 Days"
+msgstr "Previous 7 Days"
 
 msgid "Crypto Quotes"
 msgstr "Crypto Quotes"
@@ -120,6 +129,9 @@ msgstr "Get Tweet"
 
 msgid "Hack / Phish"
 msgstr "Hack / Phish"
+
+msgid "Jump to question"
+msgstr "Jump to question"
 
 msgid "Sticker"
 msgstr "Sticker"
@@ -445,6 +457,9 @@ msgstr "Port {port} · {path}"
 msgid "Wrap"
 msgstr "Wrap"
 
+msgid "New chat"
+msgstr "New chat"
+
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
@@ -545,6 +560,9 @@ msgstr "Something went wrong."
 
 msgid "Get Followers"
 msgstr "Get Followers"
+
+msgid "Pinned"
+msgstr "Pinned"
 
 msgid "OKX Request"
 msgstr "OKX Request"
@@ -709,6 +727,9 @@ msgstr "{formattedVol} Vol."
 #. placeholder {0}: shortAddress(transaction.to ?? '')
 msgid "Send a zero-value transaction to {0}"
 msgstr "Send a zero-value transaction to {0}"
+
+msgid "Previous 30 Days"
+msgstr "Previous 30 Days"
 
 msgid "Restricted Region"
 msgstr "Restricted Region"

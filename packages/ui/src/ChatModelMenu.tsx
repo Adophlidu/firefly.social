@@ -17,12 +17,7 @@ export interface ChatModelMenuProps {
     ref?: Ref<HTMLDivElement>;
 }
 
-export const ChatModelMenu = memo(function ChatModelMenu({
-    options,
-    selectedId,
-    onSelect,
-    ref,
-}: ChatModelMenuProps) {
+export const ChatModelMenu = memo(function ChatModelMenu({ options, selectedId, onSelect, ref }: ChatModelMenuProps) {
     return (
         <div
             ref={ref}

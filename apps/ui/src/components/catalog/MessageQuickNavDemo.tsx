@@ -17,7 +17,7 @@ export const MessageQuickNavDemo = memo(function MessageQuickNavDemo() {
 
     return (
         <div className="relative h-72 w-full min-w-[620px]">
-            <p className="text-second pr-12 text-sm">Hover the tick rail on the right to expand the jump list.</p>
+            <p className="pr-12 text-sm text-second">Hover the tick rail on the right to expand the jump list.</p>
             <MessageQuickNav turns={TURNS} activeIndex={activeIndex} onJump={setActiveIndex} />
         </div>
     );

@@ -22,6 +22,9 @@ msgstr "Updated todos"
 msgid "Older"
 msgstr "Older"
 
+msgid "That file type is not supported."
+msgstr "That file type is not supported."
+
 msgid "To"
 msgstr "To"
 
@@ -124,6 +127,9 @@ msgstr "Stream unavailable."
 msgid "native token"
 msgstr "native token"
 
+msgid "Attach images"
+msgstr "Attach images"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "User Name must start with a letter/number, only _ allowed in between"
 
@@ -153,6 +159,9 @@ msgstr "Sign in"
 
 msgid "Search Users"
 msgstr "Search Users"
+
+msgid "Remove image"
+msgstr "Remove image"
 
 msgid "Made with AI"
 msgstr "Made with AI"
@@ -341,6 +350,9 @@ msgstr "Making {count} wallet lookups"
 
 msgid "Port {port}"
 msgstr "Port {port}"
+
+msgid "You can attach up to 4 images."
+msgstr "You can attach up to 4 images."
 
 msgid "Send Transaction"
 msgstr "Send Transaction"
@@ -630,6 +642,9 @@ msgstr "Clear failed."
 msgid "Pinned"
 msgstr "Pinned"
 
+msgid "Image is too large."
+msgstr "Image is too large."
+
 msgid "OKX Request"
 msgstr "OKX Request"
 
@@ -918,8 +933,8 @@ msgstr "Account Connection"
 msgid "Token"
 msgstr "Token"
 
-msgid "Attachments are not supported yet."
-msgstr "Attachments are not supported yet."
+msgid "Could not attach that image."
+msgstr "Could not attach that image."
 
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "Sorry, there is no wallet address available for tipping."

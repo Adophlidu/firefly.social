@@ -22,6 +22,9 @@ msgstr "已更新待办"
 msgid "Older"
 msgstr "更早"
 
+msgid "That file type is not supported."
+msgstr "不支持该文件类型。"
+
 msgid "To"
 msgstr "至"
 
@@ -124,6 +127,9 @@ msgstr "视频流不可用。"
 msgid "native token"
 msgstr "原生代币"
 
+msgid "Attach images"
+msgstr "添加图片"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "用户名必须以字母或数字开头，中间只能包含下划线 (_)"
 
@@ -152,6 +158,9 @@ msgstr "登录"
 
 msgid "Search Users"
 msgstr "搜索用户"
+
+msgid "Remove image"
+msgstr "移除图片"
 
 msgid "Made with AI"
 msgstr "AI 创作"
@@ -340,6 +349,9 @@ msgstr "正在查询 {count} 个钱包"
 
 msgid "Port {port}"
 msgstr "端口 {port}"
+
+msgid "You can attach up to 4 images."
+msgstr "最多可以添加 4 张图片。"
 
 msgid "Send Transaction"
 msgstr "发送交易"
@@ -622,6 +634,9 @@ msgstr "清除失败。"
 
 msgid "Pinned"
 msgstr "已置顶"
+
+msgid "Image is too large."
+msgstr "图片过大。"
 
 msgid "OKX Request"
 msgstr "OKX 请求"
@@ -908,8 +923,8 @@ msgstr "账户连接"
 msgid "Token"
 msgstr "代币"
 
-msgid "Attachments are not supported yet."
-msgstr "暂不支持附件。"
+msgid "Could not attach that image."
+msgstr "无法添加该图片。"
 
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "对不起，未找到合适的地址用来打赏。"

@@ -29,6 +29,17 @@ describe('getUserTurns', () => {
         const turns = getUserTurns([message('blank', 'user', '   \n  '), message('q1', 'user', '  Hello\n\nworld  ')]);
         expect(turns).toEqual([{ id: 'q1', text: 'Hello world' }]);
     });
+
+    it('keeps image-only user turns using the filename', () => {
+        const turns = getUserTurns([
+            {
+                id: 'img-1',
+                role: 'user',
+                parts: [{ type: 'file', mediaType: 'image/png', url: 'blob:preview', filename: 'shot.png' }],
+            },
+        ]);
+        expect(turns).toEqual([{ id: 'img-1', text: 'shot.png' }]);
+    });
 });
 
 describe('resolveActiveTurnIndex', () => {

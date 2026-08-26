@@ -823,6 +823,9 @@ msgstr "每份最低数额为 {0} {1}"
 msgid "ACTIVITY"
 msgstr "活动"
 
+msgid "Jump to question"
+msgstr ""
+
 msgid "Adding..."
 msgstr "添加中..."
 
@@ -2831,6 +2834,9 @@ msgstr "未发现疑似恶意行为。"
 msgid "Open in Messages"
 msgstr "在消息中打开"
 
+msgid "Failed to load history."
+msgstr ""
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "您的浏览器不支持 Firefly Bridge。"
 
@@ -3048,6 +3054,9 @@ msgstr "删除帖子失败。"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "未包含隐藏所有者功能。如果存在隐藏所有者，项目所有者可能有能力控制合约。"
+
+msgid "New chat"
+msgstr ""
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 在 Firefly 上探索聪明交易！一键跟单现已上线。#OnChainSocial"

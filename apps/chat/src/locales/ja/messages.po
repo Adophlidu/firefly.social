@@ -22,6 +22,9 @@ msgstr "To-do を更新しました"
 msgid "Older"
 msgstr "それ以前"
 
+msgid "That file type is not supported."
+msgstr "このファイル形式には対応していません。"
+
 msgid "To"
 msgstr "宛先"
 
@@ -124,6 +127,9 @@ msgstr "ストリームを再生できません。"
 msgid "native token"
 msgstr "ネイティブトークン"
 
+msgid "Attach images"
+msgstr "画像を添付"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "ユーザー名は文字または数字で始まる必要があり、中間にはアンダースコア（_）のみ使用できます"
 
@@ -152,6 +158,9 @@ msgstr "ログイン"
 
 msgid "Search Users"
 msgstr "ユーザーを検索"
+
+msgid "Remove image"
+msgstr "画像を削除"
 
 msgid "Made with AI"
 msgstr "AIで作成"
@@ -340,6 +349,9 @@ msgstr "ウォレット照会を {count} 件実行中"
 
 msgid "Port {port}"
 msgstr "ポート {port}"
+
+msgid "You can attach up to 4 images."
+msgstr "画像は最大4枚まで添付できます。"
 
 msgid "Send Transaction"
 msgstr "トランザクションを送信"
@@ -622,6 +634,9 @@ msgstr "消去に失敗しました。"
 
 msgid "Pinned"
 msgstr "ピン留め"
+
+msgid "Image is too large."
+msgstr "画像が大きすぎます。"
 
 msgid "OKX Request"
 msgstr "OKX リクエスト"
@@ -908,8 +923,8 @@ msgstr "アカウント接続"
 msgid "Token"
 msgstr "トークン"
 
-msgid "Attachments are not supported yet."
-msgstr "添付ファイルはまだサポートされていません。"
+msgid "Could not attach that image."
+msgstr "画像を添付できませんでした。"
 
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "申し訳ありません。チップ用のウォレットアドレスがありません。"

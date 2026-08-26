@@ -22,6 +22,9 @@ msgstr "已更新待辦"
 msgid "Older"
 msgstr "更早"
 
+msgid "That file type is not supported."
+msgstr "不支援該檔案類型。"
+
 msgid "To"
 msgstr "至"
 
@@ -124,6 +127,9 @@ msgstr "影片串流無法使用。"
 msgid "native token"
 msgstr "原生代幣"
 
+msgid "Attach images"
+msgstr "新增圖片"
+
 msgid "User Name must start with a letter/number, only _ allowed in between"
 msgstr "使用者名稱必須以字母或數字開頭，中間僅允許使用下劃線 (_)"
 
@@ -152,6 +158,9 @@ msgstr "登入"
 
 msgid "Search Users"
 msgstr "搜尋使用者"
+
+msgid "Remove image"
+msgstr "移除圖片"
 
 msgid "Made with AI"
 msgstr "AI 創作"
@@ -340,6 +349,9 @@ msgstr "正在查詢 {count} 個錢包"
 
 msgid "Port {port}"
 msgstr "連接埠 {port}"
+
+msgid "You can attach up to 4 images."
+msgstr "最多可以新增 4 張圖片。"
 
 msgid "Send Transaction"
 msgstr "發送交易"
@@ -622,6 +634,9 @@ msgstr "清除失敗。"
 
 msgid "Pinned"
 msgstr "已置頂"
+
+msgid "Image is too large."
+msgstr "圖片過大。"
 
 msgid "OKX Request"
 msgstr "OKX 請求"
@@ -908,8 +923,8 @@ msgstr "帳戶連線"
 msgid "Token"
 msgstr "代幣"
 
-msgid "Attachments are not supported yet."
-msgstr "暫不支援附件。"
+msgid "Could not attach that image."
+msgstr "無法新增該圖片。"
 
 msgid "Sorry, there is no wallet address available for tipping."
 msgstr "抱歉，未找到相關地址用於發送打賞。"

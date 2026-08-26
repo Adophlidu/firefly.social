@@ -829,6 +829,9 @@ msgstr "La cantidad mínima por participación es {0} {1}"
 msgid "ACTIVITY"
 msgstr "ACTIVIDAD"
 
+msgid "Jump to question"
+msgstr ""
+
 msgid "Adding..."
 msgstr "Agregando..."
 
@@ -2847,6 +2850,9 @@ msgstr "No se ha detectado comportamiento posiblemente malicioso."
 msgid "Open in Messages"
 msgstr "Abrir en Mensajes"
 
+msgid "Failed to load history."
+msgstr ""
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Su navegador no es compatible con Firefly Bridge."
 
@@ -3067,6 +3073,9 @@ msgstr "No se pudo eliminar la publicación."
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "La función de propietario oculto no está incluida. Si existe un propietario oculto, el propietario del proyecto puede tener la capacidad de controlar el contrato."
+
+msgid "New chat"
+msgstr ""
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Detectado un intercambio inteligente en Firefly! Trading de copia con un toque ahora disponible. #OnChainSocial"

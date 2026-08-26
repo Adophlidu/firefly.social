@@ -823,6 +823,9 @@ msgstr "1 口あたりの最低金額は {0} {1} です"
 msgid "ACTIVITY"
 msgstr "アクティビティ"
 
+msgid "Jump to question"
+msgstr ""
+
 msgid "Adding..."
 msgstr "追加中..."
 
@@ -2831,6 +2834,9 @@ msgstr "疑わしい悪意のある行為は検出されませんでした。"
 msgid "Open in Messages"
 msgstr "メッセージで開く"
 
+msgid "Failed to load history."
+msgstr ""
+
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "お使いのブラウザは Firefly Bridge をサポートしていません。"
 
@@ -3048,6 +3054,9 @@ msgstr "投稿の削除に失敗しました。"
 
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "隠しオーナー機能は含まれていません。隠しオーナーがいる場合、プロジェクトオーナーがコントラクトを制御できる可能性があります。"
+
+msgid "New chat"
+msgstr ""
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Firefly でスマートスワップを発見！ワンタップのコピートレードが利用可能になりました。#OnChainSocial"

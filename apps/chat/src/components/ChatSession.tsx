@@ -29,13 +29,14 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
+import { ComposerImageStrip } from '#/components/ComposerImageStrip.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useResumeInFlightTurn } from '#/hooks/useResumeInFlightTurn.js';
 import { cancelSession, type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
-import { createChatReducer } from '#/lib/chatReducer.js';
+import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
 import {
     isEmbedded,
     isHostFocusComposerMessage,
@@ -48,6 +49,15 @@ import {
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
 } from '#/lib/iframeBridge.js';
+import {
+    buildImageUserContent,
+    CHAT_IMAGE_ACCEPT,
+    filesFromDataTransfer,
+    type ImageAttachmentDraft,
+    isAcceptedImageType,
+    MAX_CHAT_IMAGES,
+    prepareImageAttachment,
+} from '#/lib/imageAttachments.js';
 import { getStoredModelId, setStoredModelId } from '#/lib/modelPreference.js';
 import {
     type ChatModelId,
@@ -122,6 +132,8 @@ function ChatSessionView({
     const [embedded, setEmbedded] = useState(false);
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
+    const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
+    const [isDraggingOver, setIsDraggingOver] = useState(false);
     const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
     const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
     const [toast, setToast] = useState<ChatToastState | null>(null);
@@ -141,12 +153,16 @@ function ChatSessionView({
     );
     const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
     const commandMenuRef = useRef<HTMLDivElement>(null);
     const commandButtonRef = useRef<HTMLDivElement>(null);
     const modelMenuRef = useRef<HTMLDivElement>(null);
     const modelButtonRef = useRef<HTMLDivElement>(null);
     const messageListRef = useRef<MessageListHandle>(null);
     const isComposingRef = useRef(false);
+    const attachmentsRef = useRef(attachments);
+    attachmentsRef.current = attachments;
+    const createdUrlsRef = useRef(new Set<string>());
     // Stop (or a settled turn) releases a last-row that stayed `streaming`
     // after the client store went idle, so the composer does not stay locked.
     const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
@@ -165,6 +181,13 @@ function ChatSessionView({
         const timer = setTimeout(() => setToast(null), TOAST_DURATION_MS);
         return () => clearTimeout(timer);
     }, [toast]);
+
+    useEffect(
+        () => () => {
+            for (const url of createdUrlsRef.current) URL.revokeObjectURL(url);
+        },
+        [],
+    );
 
     useLayoutEffect(() => {
         const textarea = textareaRef.current;
@@ -330,7 +353,7 @@ function ChatSessionView({
         id: option.id,
         label: option.label,
         description: option.description,
-        icon: <ChatModelIcon modelId={option.id} className="text-main shrink-0" />,
+        icon: <ChatModelIcon modelId={option.id} className="shrink-0 text-main" />,
     }));
     // Embedded defers to the host's own drawer (rendered outside the iframe
     // so it can truly slide in from the screen edge — see
@@ -338,17 +361,74 @@ function ChatSessionView({
     // has no host to ask, so it keeps this app's own ChatHistoryPanel.
     const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
 
+    const canSend = Boolean(value.trim() || attachments.length);
+
+    const handleAddFiles = useCallback(
+        async (incoming: readonly File[]) => {
+            for (const file of incoming) {
+                if (attachmentsRef.current.length >= MAX_CHAT_IMAGES) {
+                    setToast({ type: 'info', message: t`You can attach up to 4 images.` });
+                    break;
+                }
+                const result = await prepareImageAttachment(file);
+                if (!result.ok) {
+                    let message = t`Could not attach that image.`;
+                    if (result.error.kind === 'unsupported-type') message = t`That file type is not supported.`;
+                    else if (result.error.kind === 'too-large') message = t`Image is too large.`;
+                    setToast({ type: 'error', message });
+                    continue;
+                }
+                createdUrlsRef.current.add(result.draft.previewUrl);
+                const next = [...attachmentsRef.current, result.draft];
+                attachmentsRef.current = next;
+                setAttachments(next);
+            }
+        },
+        [t],
+    );
+
+    const handleRemoveAttachment = useCallback((id: string) => {
+        const next = attachmentsRef.current.filter((attachment) => attachment.id !== id);
+        const removed = attachmentsRef.current.find((attachment) => attachment.id === id);
+        if (removed) {
+            createdUrlsRef.current.delete(removed.previewUrl);
+            URL.revokeObjectURL(removed.previewUrl);
+        }
+        attachmentsRef.current = next;
+        setAttachments(next);
+    }, []);
+
     const handleSend = () => {
         const message = value.trim();
-        if (!message || isBusyRef.current) return;
+        const images = attachmentsRef.current;
+        if ((!message && images.length === 0) || isBusyRef.current) return;
         isBusyRef.current = true;
         setValue('');
+        setAttachments([]);
+        attachmentsRef.current = [];
         setIsCommandMenuOpen(false);
         setToast(null);
         setStreamError(null);
-        void send({ message, headers: { 'x-firefly-model': selectedModelId } }).catch(() => {
+        setPendingOptimisticUserTurn(
+            images.length
+                ? {
+                      text: message,
+                      files: images.map((image) => ({
+                          mediaType: image.mediaType,
+                          url: image.previewUrl,
+                          filename: image.filename,
+                          size: image.size,
+                      })),
+                  }
+                : null,
+        );
+        const payload = images.length ? buildImageUserContent(message, images) : message;
+        void send({ message: payload, headers: { 'x-firefly-model': selectedModelId } }).catch(() => {
             isBusyRef.current = false;
+            setPendingOptimisticUserTurn(null);
             setValue(message);
+            attachmentsRef.current = images;
+            setAttachments(images);
         });
     };
 
@@ -383,8 +463,8 @@ function ChatSessionView({
     );
 
     const handleAttach = useCallback(() => {
-        setToast({ type: 'info', message: t`Attachments are not supported yet.` });
-    }, [t]);
+        fileInputRef.current?.click();
+    }, []);
 
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
@@ -493,7 +573,44 @@ function ChatSessionView({
 
     const composer = (
         <div className="w-full max-w-2xl">
-            <div className="relative flex w-full flex-col gap-3 rounded-3xl border border-secondaryLine bg-lightBg p-5">
+            <div
+                className={classNames(
+                    'relative flex w-full flex-col gap-3 rounded-3xl border bg-lightBg p-5',
+                    isDraggingOver ? 'border-main' : 'border-secondaryLine',
+                )}
+                onDragEnter={(event) => {
+                    if (!Array.from(event.dataTransfer.types).includes('Files')) return;
+                    event.preventDefault();
+                    setIsDraggingOver(true);
+                }}
+                onDragOver={(event) => {
+                    if (!Array.from(event.dataTransfer.types).includes('Files')) return;
+                    event.preventDefault();
+                    setIsDraggingOver(true);
+                }}
+                onDragLeave={(event) => {
+                    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+                    setIsDraggingOver(false);
+                }}
+                onDrop={(event) => {
+                    event.preventDefault();
+                    setIsDraggingOver(false);
+                    void handleAddFiles(filesFromDataTransfer(event.dataTransfer));
+                }}
+            >
+                <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept={CHAT_IMAGE_ACCEPT}
+                    multiple
+                    className="hidden"
+                    aria-label={t`Attach images`}
+                    onChange={(event) => {
+                        const files = Array.from(event.target.files ?? []);
+                        event.target.value = '';
+                        void handleAddFiles(files);
+                    }}
+                />
                 {toast ? (
                     <div className="absolute inset-x-0 bottom-full z-20 mb-2">
                         <ChatToast
@@ -515,6 +632,8 @@ function ChatSessionView({
                     />
                 ) : null}
 
+                <ComposerImageStrip attachments={attachments} onRemove={handleRemoveAttachment} />
+
                 <textarea
                     ref={textareaRef}
                     autoFocus
@@ -523,6 +642,14 @@ function ChatSessionView({
                     placeholder={t`Ask anything`}
                     value={value}
                     onChange={(event) => setValue(event.target.value)}
+                    onPaste={(event) => {
+                        const files = filesFromDataTransfer(event.clipboardData).filter((file) =>
+                            isAcceptedImageType(file.type),
+                        );
+                        if (!files.length) return;
+                        event.preventDefault();
+                        void handleAddFiles(files);
+                    }}
                     onCompositionStart={() => {
                         isComposingRef.current = true;
                     }}
@@ -570,7 +697,8 @@ function ChatSessionView({
                             <button
                                 type="button"
                                 aria-label={t`Attach`}
-                                className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
+                                disabled={attachments.length >= MAX_CHAT_IMAGES}
+                                className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line disabled:opacity-40"
                                 onClick={handleAttach}
                             >
                                 <PaperClipIcon width={16} height={16} className="text-main" />
@@ -641,7 +769,7 @@ function ChatSessionView({
                             <Tooltip content={t`Send`} placement="top">
                                 <button
                                     type="button"
-                                    disabled={!value.trim()}
+                                    disabled={!canSend}
                                     aria-label={t`Send`}
                                     className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom disabled:opacity-40"
                                     onClick={handleSend}

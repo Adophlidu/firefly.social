@@ -20,11 +20,21 @@ export function getUserTurns(messages: readonly EveMessage[]): UserTurn[] {
     for (const message of messages) {
         if (message.role !== 'user') continue;
         const text = getMessageText(message).replace(/\s+/g, ' ').trim();
-        if (!text) continue;
-        turns.push({ id: message.id, text });
+        if (text) {
+            turns.push({ id: message.id, text });
+            continue;
+        }
+        const imageLabel = imageTurnLabel(message);
+        if (imageLabel) turns.push({ id: message.id, text: imageLabel });
     }
 
     return turns;
+}
+
+function imageTurnLabel(message: EveMessage): string | null {
+    const file = message.parts.find((part) => part.type === 'file');
+    if (file?.type !== 'file') return null;
+    return file.filename || 'Image';
 }
 
 /**
