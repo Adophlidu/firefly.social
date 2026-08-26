@@ -1,4 +1,4 @@
-import { ONE_DAY, ONE_YEAR } from '@dimensiondev/workers-shared/constants/duration.js';
+import { FIVE_MINUTES, ONE_DAY } from '@dimensiondev/workers-shared/constants/duration.js';
 import { withCache } from '@dimensiondev/workers-shared/middlewares/withCache.js';
 import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
@@ -8,7 +8,10 @@ import { searchToken } from '#/searchToken.js';
 import { searchTokens } from '#/searchTokens.js';
 
 // cache version
-const SINGLE_VERSION = 2;
+// v3: /search responses carry live market data (price, 24h change) — they were
+// previously pinned in KV for a year, serving months-old prices. Bump to abandon
+// every stale entry, and keep the TTL short enough that prices stay near-live.
+const SINGLE_VERSION = 3;
 const BULK_VERSION = 3;
 
 const coerceBoolean = z.coerce.boolean();
@@ -55,7 +58,7 @@ const TokenRoute = new Hono<{ Bindings: { TOKEN_CACHE: KVNamespace; KV: KVNamesp
             const cacheKey = getSearchCacheKey(queries);
             const token = await withCache({
                 context: c,
-                ttl: ONE_YEAR,
+                ttl: FIVE_MINUTES,
                 getKey: () => cacheKey,
                 getCache: () => c.env.TOKEN_CACHE,
                 isValidCache: (result) => result !== null,
