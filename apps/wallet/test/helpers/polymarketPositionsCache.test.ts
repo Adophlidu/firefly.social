@@ -7,6 +7,7 @@ import {
     filterSoldPositions,
     getPositionsQueryKey,
     getSoldPositionsQueryKey,
+    hasConfirmingPosition,
     hasUnsettledPosition,
     markSoldPosition,
     optimisticAddPosition,
@@ -158,6 +159,45 @@ describe('hasUnsettledPosition', () => {
             pageParams: [undefined, undefined],
         };
         expect(hasUnsettledPosition(data)).toBe(true);
+    });
+});
+
+describe('hasConfirmingPosition (FW-8116)', () => {
+    function pagesOf(positions: PolymarketPosition[]): PositionsInfiniteData {
+        return { pages: [{ data: positions }], pageParams: [undefined] };
+    }
+
+    it('returns false when there is no data', () => {
+        expect(hasConfirmingPosition(undefined)).toBe(false);
+    });
+
+    it('returns false when no position is confirming', () => {
+        const settled = createMockPosition({ isConfirming: false });
+        expect(hasConfirmingPosition(pagesOf([settled]))).toBe(false);
+    });
+
+    it('returns true when a position is awaiting its settlement', () => {
+        const confirming = createMockPosition({ isConfirming: true });
+        expect(hasConfirmingPosition(pagesOf([confirming]))).toBe(true);
+    });
+
+    it('returns true when at least one of several positions is confirming', () => {
+        const settled = createMockPosition({ isConfirming: false });
+        const confirming = createMockPosition({ isConfirming: true });
+        expect(hasConfirmingPosition(pagesOf([settled, confirming]))).toBe(true);
+    });
+
+    it('checks across multiple pages', () => {
+        const data: PositionsInfiniteData = {
+            pages: [{ data: [createMockPosition({ isConfirming: false })] }, { data: [createMockPosition()] }],
+            pageParams: [undefined, undefined],
+        };
+        expect(hasConfirmingPosition(data)).toBe(false);
+        const withConfirming: PositionsInfiniteData = {
+            ...data,
+            pages: [...data.pages, { data: [createMockPosition({ isConfirming: true })] }],
+        };
+        expect(hasConfirmingPosition(withConfirming)).toBe(true);
     });
 });
 

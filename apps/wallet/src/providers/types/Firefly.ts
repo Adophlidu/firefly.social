@@ -500,6 +500,8 @@ export interface PolymarketPosition {
     negRisk: boolean;
     isClaimable: boolean;
     isWin: boolean;
+    /** true while the settlement (Won/Lost + PnL) is not yet computed. */
+    isConfirming?: boolean;
     event_slugs: string[];
     cur_price: number;
     title: string;
@@ -538,9 +540,11 @@ export interface PolymarketPositionV2 {
     cashPnl?: number;
     percentPnl?: number;
     totalBought?: number;
-    realizedPnl?: number;
+    /** null while the settlement (deal price → realized PnL) is not yet computed by data-api. */
+    realizedPnl?: number | null;
     percentRealizedPnl?: number;
-    curPrice?: number;
+    /** null until resolution; a resolved market snaps it to exactly 0 or 1. */
+    curPrice?: number | null;
     redeemable?: boolean;
     mergeable?: boolean;
     title?: string;
@@ -578,12 +582,21 @@ export function mapPolymarketV2ToLegacy(pos: PolymarketPositionV2, isClosed: boo
     const totalTrade = totalBought * avgPrice;
     const pnlRate =
         isCurrent && pos.percentPnl ? pos.percentPnl / 100 : totalTrade > 0 ? Math.max(pnl / totalTrade, -1) : 0;
+    // Settlement not yet computed by data-api: closed rows keep realizedPnl null until settled
+    // (0 is a settled breakeven); redeemable rows keep curPrice a mid price until it snaps to
+    // 0/1. Gated on `redeemable === true` — the key is present on every current-endpoint row,
+    // so ordinary open positions would otherwise always match.
+    const isConfirming = isClosed
+        ? pos.realizedPnl === null || pos.realizedPnl === undefined
+        : pos.redeemable === true &&
+          (pos.curPrice === null || pos.curPrice === undefined || (pos.curPrice > 0 && pos.curPrice < 1));
 
     return {
         is_closed: isClosed,
         negRisk: pos.negativeRisk ?? false,
         isClaimable: pos.redeemable ?? false,
         isWin: pnl > 0,
+        isConfirming,
         event_slugs: pos.eventSlug ? [pos.eventSlug] : [],
         cur_price: curPrice,
         current_value: isClosed ? totalTrade + pnl : (pos.currentValue ?? curPrice * size),

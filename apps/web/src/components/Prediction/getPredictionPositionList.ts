@@ -28,6 +28,22 @@ interface Options {
     includeClaimable?: boolean;
 }
 
+/**
+ * Settlement (deal price → realized PnL) not yet computed by data-api.
+ * Closed rows: realizedPnl stays null until settled (0 is a settled breakeven, not pending).
+ * Redeemable rows: curPrice stays a live mid price until it snaps to exactly 0 or 1.
+ * Gated on `redeemable === true` — the key is present on every current-endpoint row, so
+ * ordinary open positions would otherwise always match.
+ */
+export function computePositionConfirming(position: PolymarketPositionV2Data, isClosed: boolean): boolean {
+    return isClosed
+        ? position.realizedPnl === null || position.realizedPnl === undefined
+        : position.redeemable === true &&
+              (position.curPrice === null ||
+                  position.curPrice === undefined ||
+                  (position.curPrice > 0 && position.curPrice < 1));
+}
+
 export function mapV2ToUI(position: PolymarketPositionV2Data, isClosed: boolean): PredictionPositionDataForUI {
     // current position
     const isCurrent = 'redeemable' in position;
@@ -40,6 +56,7 @@ export function mapV2ToUI(position: PolymarketPositionV2Data, isClosed: boolean)
         -1,
         isCurrent && position.percentPnl ? position.percentPnl / 100 : avgPrice ? pnl / (totalBought * avgPrice) : 0,
     );
+    const isConfirming = computePositionConfirming(position, isClosed);
 
     return {
         Id: position.conditionId ?? '',
@@ -56,6 +73,7 @@ export function mapV2ToUI(position: PolymarketPositionV2Data, isClosed: boolean)
         is_closed: isClosed,
         isClaimable: position.redeemable ?? false,
         isWin: pnl > 0,
+        isConfirming,
         // Claim-deep-link payload parity with apps/wallet's mapPolymarketV2ToLegacy:
         // the wallet claim flow branches on negRisk (contract choice), offset (amount
         // tuple index) and tokenId (optimistic cache removal).

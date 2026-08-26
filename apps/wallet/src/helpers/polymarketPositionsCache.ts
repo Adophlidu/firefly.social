@@ -46,10 +46,16 @@ export function getPositionsQueryKeys(proxyAddress: Address) {
 }
 
 export const POSITION_POLL_INTERVAL_MS = 5_000;
+export const CONFIRMING_POSITION_POLL_INTERVAL_MS = 15_000;
 
 /** true while any current position is still missing its avg price (backend not yet settled). */
 export function hasUnsettledPosition(data: PositionsInfiniteData | undefined): boolean {
     return (data?.pages ?? []).some((page) => (page?.data ?? []).some((p) => p.shares > 0 && p.avg_price <= 0));
+}
+
+/** true while any closed/redeemable position is still waiting for its settlement. */
+export function hasConfirmingPosition(data: PositionsInfiniteData | undefined): boolean {
+    return (data?.pages ?? []).some((page) => (page?.data ?? []).some((p) => p.isConfirming === true));
 }
 
 /**

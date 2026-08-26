@@ -21,6 +21,8 @@ import { useLocale } from '#/hooks/useLocale.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { PredictionPositionDataForUI, PredictionProfileDataForUI } from '#/types/prediction.js';
 
+const CONFIRMING_POSITION_REFETCH_MS = 15_000;
+
 interface Props {
     predictionProfile: PredictionProfileDataForUI;
     platform: PredictionPlatform;
@@ -173,6 +175,12 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
+        // Poll until every closed settlement (realizedPnl) is computed, then stop.
+        // `query.state.data` is the raw pre-`select` InfiniteData.
+        refetchInterval: (query) =>
+            (query.state.data?.pages ?? []).some((page) => (page?.data ?? []).some((p) => p.isConfirming === true))
+                ? CONFIRMING_POSITION_REFETCH_MS
+                : false,
         select: (data) => data.pages.flatMap((x) => x.data),
     });
 

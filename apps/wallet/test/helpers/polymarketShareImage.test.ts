@@ -74,6 +74,23 @@ describe('getPositionShareImagePayload', () => {
             }),
         ).toBeNull();
     });
+
+    it('returns null while the settlement is confirming (FW-8116)', () => {
+        expect(
+            getPositionShareImagePayload(createPosition({ is_closed: true, isConfirming: true }), {
+                displayName: 'tester',
+            }),
+        ).toBeNull();
+    });
+
+    it('still shares an active position while it is confirming (no verdict on that card)', () => {
+        const payload = getPositionShareImagePayload(createPosition({ isConfirming: true }), {
+            displayName: 'tester',
+        });
+        expect(payload).not.toBeNull();
+        if (payload?.params.type !== 'position') throw new Error('expected position params');
+        expect(payload.params.status).toBe('active');
+    });
 });
 
 describe('getWinningsShareImagePayload', () => {

@@ -44,7 +44,11 @@ import { formatDate } from '#/helpers/formatDate.js';
 import { formatPnlUSD } from '#/helpers/formatPnlUSD.js';
 import { useLocale } from '#/helpers/getCookies.js';
 import { computeClaimAmount } from '#/helpers/polymarketClaim.js';
-import { getPositionsQueryKeys } from '#/helpers/polymarketPositionsCache.js';
+import {
+    CONFIRMING_POSITION_POLL_INTERVAL_MS,
+    getPositionsQueryKeys,
+    hasConfirmingPosition,
+} from '#/helpers/polymarketPositionsCache.js';
 import { getPositionShareImagePayload } from '#/helpers/polymarketShareImage.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { usePolymarketShareIdentity } from '#/hooks/usePolymarketShareIdentity.js';
@@ -153,6 +157,11 @@ function ClosedPositionsHistory() {
             return positions.map((p) => mapPolymarketV2ToLegacy(p, false)).filter((x) => x.shares > 0);
         },
         staleTime: 30_000,
+        // Poll until every redemption settles (curPrice snaps to 0/1), then stop.
+        refetchInterval: (query) =>
+            (query.state.data ?? []).some((position) => position.isConfirming === true)
+                ? CONFIRMING_POSITION_POLL_INTERVAL_MS
+                : false,
     });
 
     const queryResult = useSuspenseInfiniteQuery({
@@ -174,6 +183,9 @@ function ClosedPositionsHistory() {
             };
         },
         getNextPageParam: (lastPage) => lastPage.nextOffset,
+        // Poll until every settlement (realizedPnl) is computed, then stop.
+        refetchInterval: (query) =>
+            hasConfirmingPosition(query.state.data) ? CONFIRMING_POSITION_POLL_INTERVAL_MS : false,
         select: (data) => data.pages.flatMap((p) => p.data || []),
     });
 
@@ -185,7 +197,11 @@ function ClosedPositionsHistory() {
     const closeableLosses = useMemo(
         () =>
             sortClosedPositions(
-                positions.filter((position) => position.isClaimable && !position.isWin && !position.is_closed),
+                // Never close an unfinalized settlement — its PnL/claim amount is unknown.
+                positions.filter(
+                    (position) =>
+                        position.isClaimable && !position.isWin && !position.is_closed && !position.isConfirming,
+                ),
                 'TIMESTAMP',
             ),
         [positions],
@@ -360,6 +376,7 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
         ? Math.max(BigNumber(position.pnl).div(totalTrade).toNumber(), -1)
         : position.pnl_rate;
     const isWon = position.pnl > 0;
+    const isConfirming = position.isConfirming ?? false;
 
     const [shareSheetOpen, setShareSheetOpen] = useState(false);
     const shareIdentity = usePolymarketShareIdentity(position.wallet || '');
@@ -404,15 +421,22 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
             </button>
             <div className="mt-3 flex items-center justify-between gap-6">
                 <div className="flex min-w-0 items-center gap-1">
-                    <span
-                        className={cn(
-                            'flex shrink-0 items-center gap-0.5 rounded-[10px] py-1 pl-1 pr-1.5 text-xs font-medium leading-[14px]',
-                            isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
-                        )}
-                    >
-                        {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
-                        <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
-                    </span>
+                    {isConfirming ? (
+                        // Gray plain label (no pill/icon) until Won/Lost is known.
+                        <span className="text-xs font-medium leading-[14px] text-second">
+                            <Trans>Confirming...</Trans>
+                        </span>
+                    ) : (
+                        <span
+                            className={cn(
+                                'flex shrink-0 items-center gap-0.5 rounded-[10px] py-1 pl-1 pr-1.5 text-xs font-medium leading-[14px]',
+                                isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
+                            )}
+                        >
+                            {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
+                            <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
+                        </span>
+                    )}
                     <span className="truncate text-xs leading-[14px] text-main">{position.vote_status || '-'}</span>
                 </div>
                 <div className="flex shrink-0 flex-col items-end justify-center">
@@ -425,19 +449,24 @@ function ClosedPositionCard({ position }: { position: PolymarketPosition }) {
                 </div>
             </div>
             <div className="mt-2 flex items-center justify-between gap-6">
-                <div className="flex min-w-0 flex-col">
-                    <div
-                        className={cn(
-                            'truncate text-sm font-semibold leading-5',
-                            isWon ? 'text-success' : 'text-danger',
-                        )}
-                    >
-                        {formatSignedUSD(position.pnl)}({formatSignedPercent(pnlRate)})
+                {isConfirming ? (
+                    // Empty placeholder keeps "Total traded" right-aligned.
+                    <div className="flex min-w-0 flex-col" aria-hidden="true" />
+                ) : (
+                    <div className="flex min-w-0 flex-col">
+                        <div
+                            className={cn(
+                                'truncate text-sm font-semibold leading-5',
+                                isWon ? 'text-success' : 'text-danger',
+                            )}
+                        >
+                            {formatSignedUSD(position.pnl)}({formatSignedPercent(pnlRate)})
+                        </div>
+                        <div className="truncate text-xs leading-[14px] text-second">
+                            {formatTokenUSD(settlementValue.toString(), { minDisplay: 0.01 })}
+                        </div>
                     </div>
-                    <div className="truncate text-xs leading-[14px] text-second">
-                        {formatTokenUSD(settlementValue.toString(), { minDisplay: 0.01 })}
-                    </div>
-                </div>
+                )}
                 <div className="flex min-w-0 flex-col items-end">
                     <div className="text-sm font-semibold leading-5 text-main">
                         {formatTokenUSD(totalTrade.toString())}

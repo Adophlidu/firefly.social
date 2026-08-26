@@ -59,6 +59,8 @@ export interface PredictionPositionDataForUI {
     is_mutil?: number;
     isClaimable?: boolean;
     isWin?: boolean;
+    /** true while the settlement (Won/Lost + PnL) is not yet computed. */
+    isConfirming?: boolean;
     /** Polymarket claim payload parity with apps/wallet's legacy PolymarketPosition. */
     negRisk?: boolean;
     offset?: number;

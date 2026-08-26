@@ -4909,6 +4909,9 @@ msgstr "為{0}選擇鏈"
 msgid "Search ${symbol}"
 msgstr "搜尋 ${symbol}"
 
+msgid "Confirming..."
+msgstr ""
+
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "若包含可暫停代碼，代幣可能無法買賣（詐騙風險）。"
 

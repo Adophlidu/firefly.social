@@ -136,6 +136,9 @@ export function getPositionShareImagePayload(
     position: PolymarketPosition,
     identity: PolymarketShareIdentity,
 ): PolymarketShareImagePayload | null {
+    // No verdict yet — suppress the share image. Closed rows only: an active row's share
+    // shows the 'active' card, not a verdict.
+    if (position.isConfirming && position.is_closed) return null;
     const eventSlug = position.event_slugs?.[0] || position.marketSlug;
     if (!eventSlug || !position.title || !identity.displayName) return null;
 

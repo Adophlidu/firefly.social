@@ -4909,6 +4909,9 @@ msgstr "{0} のチェーンを選択"
 msgid "Search ${symbol}"
 msgstr "${symbol} を検索"
 
+msgid "Confirming..."
+msgstr ""
+
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "停止可能なコードが含まれている場合、トークンは売買できない可能性があります（ハニーポットのリスク）。"
 

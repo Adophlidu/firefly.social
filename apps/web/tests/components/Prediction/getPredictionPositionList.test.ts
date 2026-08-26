@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 
-import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
+import { getPredictionPositionList, mapV2ToUI } from '#/components/Prediction/getPredictionPositionList.js';
 import type { PolymarketPositionV2Data } from '#/providers/types/Firefly.js';
 
 const { getCurrentPositionsMock, getRedeemablePositionsMock, getClosedPositionsMock, getHistoryListMock } = vi.hoisted(
@@ -205,5 +205,52 @@ describe('getPredictionPositionList — Polymarket closed list', () => {
         );
         expect(result.data.map((x) => x.conditionId)).toEqual(['cond-closed']);
         expect(result.data[0]).toMatchObject({ is_closed: true, isClaimable: false, shares: 3 });
+    });
+});
+
+describe('mapV2ToUI — FW-8116 settlement confirming state', () => {
+    const closedBase: PolymarketPositionV2Data = {
+        conditionId: 'cond-closed-fw8116',
+        title: 'Just ended market',
+        slug: 'just-ended',
+        outcome: 'Yes',
+        outcomeIndex: 0,
+        totalBought: 3,
+        avgPrice: 0.4,
+        timestamp: 1754000000,
+    };
+
+    test('closed row with realizedPnl null is confirming (no premature Lost pill)', () => {
+        const ui = mapV2ToUI({ ...closedBase, realizedPnl: null, curPrice: null }, true);
+        expect(ui.isConfirming).toBe(true);
+        expect(ui.pnl).toBe(0);
+        expect(ui.isWin).toBe(false);
+    });
+
+    test('closed row with realizedPnl 0 (settled breakeven) is NOT confirming', () => {
+        const ui = mapV2ToUI({ ...closedBase, realizedPnl: 0, curPrice: 0 }, true);
+        expect(ui.isConfirming).toBe(false);
+    });
+
+    test('closed row with a computed realizedPnl is NOT confirming', () => {
+        const ui = mapV2ToUI({ ...closedBase, realizedPnl: 1.2, curPrice: 1 }, true);
+        expect(ui.isConfirming).toBe(false);
+    });
+
+    test('ordinary open position with a mid curPrice is NOT confirming (isCurrent misfire guard)', () => {
+        // Every current-endpoint row carries the redeemable key; only redeemable === true may
+        // enter the confirming branch, or all open positions would be flagged.
+        const ui = mapV2ToUI({ ...openHigh, redeemable: false, curPrice: 0.6 }, false);
+        expect(ui.isConfirming).toBe(false);
+    });
+
+    test('redeemable row with a mid curPrice is confirming until it snaps to 0/1', () => {
+        const ui = mapV2ToUI({ ...wonClaimable, curPrice: 0.42 }, false);
+        expect(ui.isConfirming).toBe(true);
+    });
+
+    test('redeemable row whose curPrice snapped to exactly 0 or 1 is NOT confirming', () => {
+        expect(mapV2ToUI({ ...wonClaimable, curPrice: 0 }, false).isConfirming).toBe(false);
+        expect(mapV2ToUI({ ...wonClaimable, curPrice: 1 }, false).isConfirming).toBe(false);
     });
 });

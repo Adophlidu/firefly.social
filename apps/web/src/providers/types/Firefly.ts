@@ -2977,9 +2977,11 @@ export interface PolymarketPositionV2Data {
     cashPnl?: number;
     percentPnl?: number;
     totalBought?: number;
-    realizedPnl?: number;
+    /** null while the settlement (deal price → realized PnL) is not yet computed by data-api. */
+    realizedPnl?: number | null;
     percentRealizedPnl?: number;
-    curPrice?: number;
+    /** null until resolution; a resolved market snaps it to exactly 0 or 1. */
+    curPrice?: number | null;
     redeemable?: boolean;
     mergeable?: boolean;
     title?: string;

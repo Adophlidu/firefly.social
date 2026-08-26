@@ -4943,6 +4943,9 @@ msgstr "Select Chain for {0}"
 msgid "Search ${symbol}"
 msgstr "Search ${symbol}"
 
+msgid "Confirming..."
+msgstr "Confirming..."
+
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 

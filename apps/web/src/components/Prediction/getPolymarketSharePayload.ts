@@ -3,7 +3,7 @@ import { formatAddress, formatAddressEthereum } from '@dimensiondev/web3/utils';
 import { first } from 'lodash-es';
 
 import { extractFallbackInfo } from '#/components/Prediction/extractFallbackInfo.js';
-import { mapV2ToUI } from '#/components/Prediction/getPredictionPositionList.js';
+import { computePositionConfirming, mapV2ToUI } from '#/components/Prediction/getPredictionPositionList.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import {
@@ -161,6 +161,9 @@ export function getPositionShareImagePayload(
     sharerUid: string | undefined,
     ownerAddress?: string,
 ): PolymarketShareImagePayload | null {
+    // No verdict yet — suppress the share image. Closed rows only: an active row's share
+    // shows the 'active' card, not a verdict.
+    if (position.isConfirming && position.is_closed) return null;
     const eventSlug = first(position.event_slugs) || position.marketSlug;
     const resolvedIdentity = identity ?? fallbackIdentity(ownerAddress);
     if (!eventSlug || !position.title || !resolvedIdentity) return null;
@@ -279,7 +282,16 @@ function resolveActivityPosition(input: {
             getRedeemablePositions({ address: input.proxyAddress }),
             getClosedPositions({ address: input.proxyAddress, limit: POSITION_SCAN_LIMIT }),
         ]);
-        const closedUI = [...redeemable, ...closed.data].map((position) => mapV2ToUI(position, true));
+        // Redeemable rows are closed-mapped for the share metrics, but their settlement is
+        // confirmed by the curPrice 0/1 snap, not realizedPnl — keep their own semantics so an
+        // unclaimed position isn't stuck "confirming" (which would drop the status override).
+        const closedUI = [
+            ...redeemable.map((position) => ({
+                ...mapV2ToUI(position, true),
+                isConfirming: computePositionConfirming(position, false),
+            })),
+            ...closed.data.map((position) => mapV2ToUI(position, true)),
+        ];
         return findMatchingPosition(closedUI, input.conditionId, input.outcomeIndex);
     });
 }
@@ -328,8 +340,8 @@ async function resolveActivityShareOverrides(
         overrides.currentPnl = metrics.currentPnl;
         // Only a definitively closed position carries an authoritative won/lost; an open position is
         // always 'active', so keep the timeline's status there rather than downgrading a bet whose
-        // market has already resolved.
-        if (position.is_closed) overrides.status = metrics.status;
+        // market has already resolved. A confirming closed position has no verdict yet either.
+        if (position.is_closed && !position.isConfirming) overrides.status = metrics.status;
     }
 
     return Object.keys(overrides).length ? overrides : undefined;

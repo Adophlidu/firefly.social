@@ -145,6 +145,7 @@ export function PredictionPositionItem({
     };
 
     if (position.is_closed) {
+        const isConfirming = position.isConfirming ?? false;
         const isWon = position.pnl > 0;
         const totalBought = position.total_buy || position.shares;
         const totalTrade = position.avg_price * totalBought;
@@ -189,15 +190,22 @@ export function PredictionPositionItem({
                             {shareEntry}
                         </div>
                         <div className="flex min-w-0 items-center gap-1">
-                            <span
-                                className={classNames(
-                                    'flex h-5 shrink-0 items-center gap-0.5 rounded-[10px] pl-1 pr-1.5 text-xs font-medium leading-[14px]',
-                                    isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
-                                )}
-                            >
-                                {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
-                                <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
-                            </span>
+                            {isConfirming ? (
+                                // Gray plain label (no pill/icon) until Won/Lost is known.
+                                <span className="text-xs font-medium leading-[14px] text-second">
+                                    <Trans>Confirming...</Trans>
+                                </span>
+                            ) : (
+                                <span
+                                    className={classNames(
+                                        'flex h-5 shrink-0 items-center gap-0.5 rounded-[10px] pl-1 pr-1.5 text-xs font-medium leading-[14px]',
+                                        isWon ? 'bg-[#DCF1D9] text-[#48AD3C]' : 'bg-[#FFE6E4] text-[#FF564D]',
+                                    )}
+                                >
+                                    {isWon ? <WonIcon className="size-3.5" /> : <LostIcon className="size-3.5" />}
+                                    <span>{isWon ? <Trans>Won</Trans> : <Trans>Lost</Trans>}</span>
+                                </span>
+                            )}
                             <span className="truncate text-xs leading-[14px] text-main">
                                 {position.vote_status || '-'}
                             </span>
@@ -213,19 +221,24 @@ export function PredictionPositionItem({
                             <Trans>Avg</Trans> {formatBetsPrice(position.avg_price)}
                         </div>
                     </div>
-                    <div className="flex min-w-0 flex-1 flex-col">
-                        <div
-                            className={classNames(
-                                'truncate text-sm font-semibold leading-5',
-                                isWon ? 'text-success' : 'text-danger',
-                            )}
-                        >
-                            {formatPolymarketNumber(position.pnl, { sign: true })}({formatSignedPercent(pnlRate)})
+                    {isConfirming ? (
+                        // Empty placeholder keeps the 3-column row aligned.
+                        <div className="flex min-w-0 flex-1 flex-col" aria-hidden="true" />
+                    ) : (
+                        <div className="flex min-w-0 flex-1 flex-col">
+                            <div
+                                className={classNames(
+                                    'truncate text-sm font-semibold leading-5',
+                                    isWon ? 'text-success' : 'text-danger',
+                                )}
+                            >
+                                {formatPolymarketNumber(position.pnl, { sign: true })}({formatSignedPercent(pnlRate)})
+                            </div>
+                            <div className="truncate text-xs leading-[14px] text-second">
+                                {formatPolymarketNumber(settlementValue)}
+                            </div>
                         </div>
-                        <div className="truncate text-xs leading-[14px] text-second">
-                            {formatPolymarketNumber(settlementValue)}
-                        </div>
-                    </div>
+                    )}
                     <div className="flex min-w-0 flex-1 flex-col">
                         <div className="truncate text-sm font-semibold leading-5 text-main">
                             {formatPolymarketNumber(totalTrade)}
