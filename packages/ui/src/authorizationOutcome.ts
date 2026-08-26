@@ -3,10 +3,7 @@ import { t } from '@lingui/core/macro';
 import type { ChatAuthorizationOutcome } from '#/chatToolTypes.js';
 
 /** User-facing copy for a completed authorization part, matching eve's frontend guide. */
-export function authorizationOutcomeCopy(
-    displayName: string,
-    outcome: ChatAuthorizationOutcome | undefined,
-): string {
+export function authorizationOutcomeCopy(displayName: string, outcome: ChatAuthorizationOutcome | undefined): string {
     switch (outcome) {
         case 'authorized':
             return t`${displayName} connected.`;

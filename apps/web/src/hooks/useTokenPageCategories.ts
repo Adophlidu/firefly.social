@@ -8,21 +8,26 @@ import { useMemo } from 'react';
 
 import { useSearchParams } from '#/esm/navigation.js';
 import { resolveTokenHoldersTarget } from '#/helpers/resolveTokenHoldersTarget.js';
+import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';
 import type { CoinGeckoToken } from '#/providers/types/CoinGecko.js';
 
 /**
  * Resolve the `{chainId, address}` the holders endpoint should be queried with,
  * honouring the `?chainId=&address=` search params set by the contract switcher.
+ * Tokens without a resolvable pair of their own (cex coins) fall back to the
+ * trending contracts.
  */
 export function useTokenHoldersTarget(token?: CoinGeckoToken | null) {
     const search = useSearchParams();
     const paramChainId = search.get('chainId');
     const paramAddress = search.get('address');
+    const { data: trending } = useCoinTrending(token?.id ?? null);
     return resolveTokenHoldersTarget({
         token,
         chainId: paramChainId ? Number(paramChainId) : undefined,
         address: paramAddress || undefined,
+        contracts: trending?.contracts,
     });
 }
 

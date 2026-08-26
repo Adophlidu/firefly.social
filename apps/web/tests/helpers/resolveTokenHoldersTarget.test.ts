@@ -9,6 +9,7 @@ import {
 } from '#/helpers/resolveTokenHoldersTarget.js';
 
 const USDT = '0xdAC17F958D2ee523a2206206994597C13D831ec7';
+const MASK = '0x69af880b3f6f38fcd2b2b0f66560b5c1e0e03074';
 
 describe('isTokenHolderSupportedChain', () => {
     test('accepts the backend allow-listed chains', () => {
@@ -60,6 +61,47 @@ describe('resolveTokenHoldersTarget', () => {
     test('requires both chain and address', () => {
         expect(resolveTokenHoldersTarget({ chainId: 1 })).toBeNull();
         expect(resolveTokenHoldersTarget({ address: USDT })).toBeNull();
+    });
+
+    test('resolves null for a cex token with no contracts', () => {
+        // cex payloads carry an address but no chainId
+        expect(resolveTokenHoldersTarget({ token: { id: 'mask-network', address: MASK } })).toBeNull();
+    });
+
+    test('falls back to the first contract on a holder-supported chain', () => {
+        expect(
+            resolveTokenHoldersTarget({
+                token: { id: 'mask-network', address: MASK },
+                contracts: [
+                    { chainId: 43114, address: USDT }, // unsupported chain — skipped
+                    { chainId: 1, address: 'not-an-address' }, // invalid address — sorted last
+                    { chainId: 56, address: MASK },
+                ],
+            }),
+        ).toEqual({ chainId: 56, address: MASK });
+    });
+
+    test('prefers the contract matching the explicit chainId param', () => {
+        expect(
+            resolveTokenHoldersTarget({
+                token: { id: 'tether' },
+                chainId: 137,
+                contracts: [
+                    { chainId: 1, address: USDT },
+                    { chainId: 137, address: MASK },
+                ],
+            }),
+        ).toEqual({ chainId: 137, address: MASK });
+    });
+
+    test('keeps the Solana contract when it is the only supported one', () => {
+        const solanaContract = { chainId: 101, address: 'So11111111111111111111111111111111111111112' };
+        expect(
+            resolveTokenHoldersTarget({
+                token: { id: 'mask-network', address: MASK },
+                contracts: [{ chainId: 43114, address: USDT }, solanaContract],
+            }),
+        ).toEqual(solanaContract);
     });
 });
 
