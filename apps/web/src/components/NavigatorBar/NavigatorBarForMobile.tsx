@@ -20,6 +20,7 @@ import { IS_FIREFOX } from '#/constants/browser.js';
 import { usePathname, useRouter } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
+import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
@@ -157,7 +158,12 @@ export const NavigatorBarForMobile = memo(function NavigatorBarForMobile({
                             className="flex flex-1 items-center rounded-md bg-lightBg px-3"
                             onSubmit={(ev) => {
                                 ev.preventDefault();
-                                handleInputSubmit({ q: inputText });
+                                handleInputSubmit({
+                                    q: inputText,
+                                    // Resolve the query type on non-search pages (e.g. "$mask" -> tokens);
+                                    // keep the current tab on the search page.
+                                    type: isSearchPage ? undefined : resolveSearchTypeFromQuery(inputText),
+                                });
                             }}
                         >
                             <MagnifierIcon width={18} height={18} />

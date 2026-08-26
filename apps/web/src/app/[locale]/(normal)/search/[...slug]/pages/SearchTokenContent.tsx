@@ -7,7 +7,6 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 
 import { SearchTokenResults } from '#/components/Search/SearchTokenResults.js';
-import { redirect } from '#/esm/navigation.js';
 import { getHiddenTokenKey } from '#/helpers/resolveTokenHoldersTarget.js';
 import { normalizeTokenSearchKeyword, resolveTokenSearchGroups } from '#/helpers/resolveTokenSearchGroups.js';
 import { useHiddenTokens } from '#/hooks/useHiddenTokens.js';
@@ -93,7 +92,10 @@ export const SearchTokenContent = memo(function SearchTokenContent() {
     ) : null;
 
     if (!hasResults) {
-        if (!searchKeyword) redirect('/explore/tokens/trending');
+        // NOTE: no redirect here. During a client-side navigation the page can
+        // render once with the previous (empty) search params before the new
+        // query arrives; a redirect in that render would bounce the user back
+        // to the explore page (FW-8127). The empty state below is transient.
         if (errorNotice) return errorNotice;
         return <NoResultsFallback message={<Empty keyword={searchKeyword} />} />;
     }

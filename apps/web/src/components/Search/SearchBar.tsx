@@ -7,7 +7,7 @@ import { BackButton } from '@dimensiondev/ui/BackButton';
 import { Section } from '@dimensiondev/ui/Section';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
-import { isValidAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
+import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { type HTMLProps, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
@@ -26,7 +26,6 @@ import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js
 
 interface SearchBarProps extends HTMLProps<HTMLDivElement> {
     slot: 'header' | 'secondary';
-    autoSearchType?: boolean;
 }
 
 const SEARCH_TYPE_TO_EXPLORE: Partial<Record<SearchType, ExploreType>> = {
@@ -54,7 +53,7 @@ function useDetectAddress(address?: string) {
     });
 }
 
-export function SearchBar({ slot, autoSearchType = false, className, ...rest }: SearchBarProps) {
+export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
     const [showRecommendation, setShowRecommendation] = useState(false);
     const keepOriginalInputRef = useRef(false);
 
@@ -154,19 +153,14 @@ export function SearchBar({ slot, autoSearchType = false, className, ...rest }: 
                         ev.preventDefault();
 
                         const urlResult = resolveSearchUrlType(inputText);
-                        const autoRouting = autoSearchType || isValidAddress(inputText);
                         const resolvedSearchType =
                             urlResult?.searchType ??
                             (isProfile
                                 ? SearchType.Profiles
                                 : isTokenAddress
                                   ? SearchType.Tokens
-                                  : autoRouting
-                                    ? resolveSearchTypeFromQuery(
-                                          inputText,
-                                          isTokenAddress,
-                                          isSearchPage ? searchType : undefined,
-                                      )
+                                  : !isSearchPage
+                                    ? resolveSearchTypeFromQuery(inputText, isTokenAddress)
                                     : undefined);
 
                         handleInputSubmit({
@@ -206,7 +200,6 @@ export function SearchBar({ slot, autoSearchType = false, className, ...rest }: 
                 </form>
                 {showRecommendation ? (
                     <SearchRecommendation
-                        autoSearchType
                         keyword={inputText}
                         onSearch={handleInputSubmit}
                         onSelect={closeRecommendation}
@@ -227,7 +220,7 @@ export function AsideSearchBar() {
     const isSearchPage = !isRoutePathname(pathname, PageRoute.Search);
     return isSearchPage ? (
         <Section title="Search Bar">
-            <SearchBar slot="secondary" autoSearchType />
+            <SearchBar slot="secondary" />
         </Section>
     ) : null;
 }

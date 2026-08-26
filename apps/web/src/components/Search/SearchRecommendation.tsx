@@ -28,7 +28,6 @@ import { type SearchState, useSearchStateStore } from '#/store/useSearchStore.js
 interface SearchRecommendationProps {
     keyword: string;
     fullScreen?: boolean;
-    autoSearchType?: boolean;
     onSearch?: (state: SearchState) => void;
     onSelect?: () => void;
     onClear?: () => void;
@@ -61,7 +60,6 @@ function fixSearchUrl(
 
 function getSearchUrlForRecord(
     record: string,
-    autoSearchType: boolean,
     isSearchPage: boolean,
     searchType: SearchType,
     source: Source,
@@ -79,8 +77,10 @@ function getSearchUrlForRecord(
         return resolveSearchUrl(record, searchType, source, undefined, { eventsStatus });
     }
 
-    // If not a URL, use the original logic
-    if (autoSearchType && !isSearchPage) {
+    // Resolve the record type from the query itself (e.g. "$mask" -> tokens) so
+    // the suggestion always lands on the expected search tab regardless of the
+    // current search type in the store.
+    if (!isSearchPage) {
         return resolveSearchUrl(record, resolveSearchTypeFromQuery(record));
     }
 
@@ -88,7 +88,7 @@ function getSearchUrlForRecord(
 }
 
 export function SearchRecommendation(props: SearchRecommendationProps) {
-    const { keyword, fullScreen = false, autoSearchType, onSearch, onSelect, onClear } = props;
+    const { keyword, fullScreen = false, onSearch, onSelect, onClear } = props;
     const pathname = usePathname();
     const isSearchPage = isRoutePathname(pathname, PageRoute.Search);
     const { searchType, source } = useSearchStateStore();
@@ -119,7 +119,7 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
                     onClick={() =>
                         onSearch?.({
                             q: keyword,
-                            type: SearchType.Posts,
+                            type: resolveSearchTypeFromQuery(keyword),
                         })
                     }
                 >
@@ -247,15 +247,17 @@ export function SearchRecommendation(props: SearchRecommendationProps) {
                                 className="flex min-w-0 flex-1 items-center truncate"
                                 href={getSearchUrlForRecord(
                                     record,
-                                    autoSearchType || false,
                                     isSearchPage,
                                     searchType,
                                     source,
                                     predictionEventsStatus,
                                 )}
                                 onClick={() => {
+                                    // The Link already navigates to the resolved record URL.
+                                    // Only re-add the record and close the dropdown here to avoid
+                                    // a second, racing router.push via onSearch.
                                     addRecord(record);
-                                    onSearch?.({ q: record });
+                                    onSelect?.();
                                 }}
                             >
                                 <SearchIcon width={18} height={18} className="shrink-0" />
