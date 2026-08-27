@@ -10,6 +10,7 @@ import { envs } from '@dimensiondev/envs/web';
 import { useIsLarge } from '@dimensiondev/hooks/useMediaQuery';
 import { useMounted } from '@dimensiondev/hooks/useMounted';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
@@ -55,7 +56,12 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
         <nav className="relative flex min-h-[658px] flex-1 flex-col">
             <menu role="list" className="flex flex-1 flex-col gap-y-7">
                 <li className="flex overflow-hidden">
-                    <menu role="list" className="w-full overflow-hidden">
+                    <menu
+                        role="list"
+                        className={classNames('w-full overflow-hidden', {
+                            'flex flex-col gap-y-2': collapsed,
+                        })}
+                    >
                         <HomeEntry collapsed={collapsed} />
                         {compact([
                             {
