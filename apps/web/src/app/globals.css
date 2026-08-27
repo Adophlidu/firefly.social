@@ -497,8 +497,7 @@ html[data-agent='firefly_app'] [data-sidebar] {
     color: #0000 !important;
 }
 
-.preview-actions,
-.link-preview {
+.preview-actions {
     --foreground-rgb: 0 0 0; /* #000000 */
     --background-start-rgb: 214, 219, 220; /* #d6dbdc */
     --background-end-rgb: 255, 255, 255; /* #ffffff */
