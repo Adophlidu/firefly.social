@@ -1,4 +1,4 @@
-import type { AppRouterProgressInstance } from '@bprogress/next';
+import { type AppRouterProgressInstance, useRouter } from '@bprogress/next';
 import { SITE_NAME } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -13,7 +13,6 @@ import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { closeFrameViewerModal, openFrameViewerModal } from '#/controllers/openFrameViewerModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';

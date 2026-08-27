@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation.js';
 
 import { FLAT_CATALOG, getAdjacentEntries, getCategory, getEntry } from '#/catalog/registry.js';
 import { Breadcrumb } from '#/components/chrome/Breadcrumb.js';
 import { ComponentFooterNav } from '#/components/chrome/ComponentFooterNav.js';
 import { ExampleCard } from '#/components/chrome/ExampleCard.js';
-import { notFound } from '#/esm/navigation.js';
 import { highlightCode } from '#/helpers/highlightCode.js';
 
 interface Props {

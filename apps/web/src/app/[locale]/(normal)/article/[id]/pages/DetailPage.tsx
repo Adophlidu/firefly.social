@@ -1,8 +1,9 @@
 import '#/styles/limo.css';
 import '#/styles/paragraph.css';
 
+import { notFound } from 'next/navigation.js';
+
 import { ArticleDetailContent } from '#/components/Article/ArticleDetailContent.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { getArticleCoverUrl } from '#/providers/firefly/metadata/getArticleCoverUrl.js';
 import { getArticleDetailPageData } from '#/providers/firefly/metadata/getArticleDetailPageData.js';
 

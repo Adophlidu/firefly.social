@@ -1,11 +1,11 @@
 import { EXPLORE_SOURCES } from '@dimensiondev/constants/computed';
 import { type ExploreSource, type ExploreSourceInURL, ExploreType, type TrendingType } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { notFound } from 'next/navigation.js';
 
 import { getExploreChannelsPageData } from '#/app/[locale]/(normal)/explore/[explore]/[source]/getExploreChannelsPageData.js';
 import { ExplorePage } from '#/app/[locale]/(normal)/explore/pages/Explore.js';
 import { ExploreChannelsProvider } from '#/components/Explores/ExploreChannelsContext.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';
 
 interface Props extends LayoutProps<{ source: string; explore: ExploreType }> {}

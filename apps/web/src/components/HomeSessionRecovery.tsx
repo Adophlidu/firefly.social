@@ -1,11 +1,12 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { PageRoute } from '@dimensiondev/enums';
 import { hasLocalePrefix } from '@dimensiondev/utils/stripLocalePathname';
+import { usePathname } from 'next/navigation.js';
 import { memo, useEffect } from 'react';
 
 import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
-import { usePathname, useRouter } from '#/esm/navigation.js';
 import { writeHomeSessionHint } from '#/helpers/homeSessionHint.js';
 
 /** Final signed-out transition after HomeAccessReadyBoundary has restored and validated the real store. */

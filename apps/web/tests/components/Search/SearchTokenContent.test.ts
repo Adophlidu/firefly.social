@@ -20,7 +20,7 @@ vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({
     NoResultsFallback: ({ message }: { message: ReactNode }) => createElement('div', null, message),
 }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
-vi.mock('#/esm/navigation.js', () => ({ redirect: vi.fn() }));
+vi.mock('next/navigation.js', () => ({ redirect: vi.fn() }));
 vi.mock('#/components/Search/SearchTokenResults.js', () => ({
     SearchTokenResults: ({ groups }: { groups: { rwa: unknown[]; coins: unknown[]; dex: unknown[] } }) =>
         createElement(

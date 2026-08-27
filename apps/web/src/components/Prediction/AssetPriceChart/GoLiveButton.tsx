@@ -1,3 +1,4 @@
+import { useRouter } from '@bprogress/next';
 import type { PredictionPlatform } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -10,7 +11,6 @@ import { memo } from 'react';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { useRouter } from '#/esm/navigation.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { resolvePredictionEventUrl } from '#/helpers/resolvePredictionEventUrl.js';
 import { logger } from '#/libs/Logger.js';

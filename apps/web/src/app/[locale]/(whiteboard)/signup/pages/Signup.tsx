@@ -2,12 +2,14 @@
 
 import '#/styles/signup.css';
 
+import { useRouter } from '@bprogress/next';
 import { SIGNUP_AUDIO_ID } from '@dimensiondev/constants/static';
 import { PageRoute, SignupStep } from '@dimensiondev/enums';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { delay } from '@dimensiondev/utils/delay';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { AnimatePresence } from 'framer-motion';
+import { useSearchParams } from 'next/navigation.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { AccountForm } from '#/app/[locale]/(whiteboard)/signup/pages/AccountForm.js';
@@ -19,7 +21,6 @@ import { SuccessPage } from '#/app/[locale]/(whiteboard)/signup/pages/SuccessPag
 import { queryClient } from '#/configs/queryClient.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { closeSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
-import { useRouter, useSearchParams } from '#/esm/navigation.js';
 import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';

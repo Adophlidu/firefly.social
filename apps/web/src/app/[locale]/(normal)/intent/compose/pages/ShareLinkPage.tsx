@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { CharTag, FireflyPlatform } from '@dimensiondev/enums';
@@ -9,7 +10,6 @@ import { useEffect, useRef } from 'react';
 
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { formatSearchProfile } from '#/helpers/formatSearchProfile.js';
 import { getCurrentAvailableSources } from '#/helpers/getCurrentAvailableSources.js';
 import { resolveSocialSourceFromFireflyPlatform } from '#/helpers/resolveSource.js';

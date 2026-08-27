@@ -2,9 +2,9 @@
 
 import { SearchType } from '@dimensiondev/enums';
 import { Trans } from '@lingui/react/macro';
+import { useParams } from 'next/navigation.js';
 
 import { NotFound } from '#/components/NotFound.js';
-import { useParams } from '#/esm/navigation.js';
 
 export default function NotFoundToken() {
     const params = useParams<{ exchange: string; slug?: string[] }>();

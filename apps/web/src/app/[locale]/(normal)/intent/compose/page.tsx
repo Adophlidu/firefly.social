@@ -1,12 +1,12 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { useSearchParams } from 'next/navigation.js';
 import { useEffect } from 'react';
 
 import { ShareLinkPage } from '#/app/[locale]/(normal)/intent/compose/pages/ShareLinkPage.js';
-import { useRouter } from '#/esm/navigation.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 
 export default function Page() {

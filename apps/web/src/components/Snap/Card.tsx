@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
 import { snapWorker } from '@dimensiondev/workers-client';
@@ -23,7 +24,6 @@ import { getSnapViewTokenPath } from '#/components/Snap/snapViewToken.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openAndWaitForCloseConfirmLeavingModal } from '#/controllers/openConfirmLeavingModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { createDummyChannel } from '#/helpers/createDummyChannel.js';
 import { enqueueErrorMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { fetchJson } from '#/helpers/fetchJson.js';

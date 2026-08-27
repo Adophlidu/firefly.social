@@ -5,8 +5,8 @@ import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { last } from 'lodash-es';
+import { notFound, redirect } from 'next/navigation.js';
 
-import { notFound, redirect } from '#/esm/navigation/server.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';

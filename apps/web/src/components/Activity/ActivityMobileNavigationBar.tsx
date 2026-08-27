@@ -5,12 +5,12 @@ import ShareIcon from '@dimensiondev/assets/share-navbar.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { nativeBridgeProvider, SupportedMethod } from '@dimensiondev/native-bridge';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, useContext } from 'react';
 
 import { ActivityContext } from '#/components/Activity/ActivityContext.js';
 import { useActivityShareUrl } from '#/components/Activity/hooks/useActivityShareUrl.js';
 import { IS_ANDROID } from '#/constants/browser.js';
-import { usePathname } from '#/esm/navigation.js';
 import { useComeBack } from '#/hooks/useComeback.js';
 import { captureActivityEvent } from '#/providers/telemetry/captureActivityEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';

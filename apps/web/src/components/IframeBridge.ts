@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import {
     type EvmRpcResult,
@@ -21,7 +22,6 @@ import { FIREFLY_MENTION } from '#/constants/mentions.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openDownloadMobileAppModal } from '#/controllers/openDownloadMobileAppModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { confettiWithRealistic } from '#/helpers/confetti.js';
 import {
     enqueueErrorMessage,

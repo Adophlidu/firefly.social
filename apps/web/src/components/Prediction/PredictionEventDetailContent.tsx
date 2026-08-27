@@ -2,6 +2,7 @@ import { EMPTY_LIST } from '@dimensiondev/constants';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
+import { notFound } from 'next/navigation.js';
 
 import { EventSeriesPills } from '#/components/Prediction/EventSeriesPills/index.js';
 import { PolymarketEventTracker } from '#/components/Prediction/PolymarketEventTracker.js';
@@ -17,7 +18,6 @@ import { PredictionSingleChart } from '#/components/Prediction/PredictionSingleC
 import { SportEventDetailContent } from '#/components/Prediction/Sport/SportEventDetailContent.js';
 import { SportEventPageTitle } from '#/components/Prediction/Sport/SportEventPageTitle.js';
 import { SuperfortuneEntry } from '#/components/Prediction/Superfortune/SuperfortuneEntry.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { shouldShowSuperfortuneEntry } from '#/helpers/prediction/superfortune.js';
 import { resolveLocale } from '#/helpers/resolveLocale.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';

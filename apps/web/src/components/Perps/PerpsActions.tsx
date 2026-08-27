@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import LightningIcon from '@dimensiondev/assets/lightning-sharp.svg';
 import MirrorIcon from '@dimensiondev/assets/mirror.svg';
 import { Source, TxReactionType } from '@dimensiondev/enums';
@@ -22,7 +23,6 @@ import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { toPerpsCoinDisplayName, toPerpsMarketPath } from '#/components/Perps/marketSelection.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';

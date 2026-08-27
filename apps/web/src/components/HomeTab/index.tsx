@@ -8,6 +8,7 @@ import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 import { Suspense, useMemo, useRef } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
@@ -17,7 +18,6 @@ import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { ChainFilter } from '#/components/Swap/ChainFilter.js';
 import { SolidTabs } from '#/components/Tabs/SolidTabs.js';
 import { TradesTypeFilter } from '#/components/Transactions/TradesTypeFilter.js';
-import { usePathname } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveHomeUrl } from '#/helpers/resolveHomeUrl.js';

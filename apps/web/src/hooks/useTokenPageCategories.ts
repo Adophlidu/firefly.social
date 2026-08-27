@@ -4,9 +4,9 @@ import { TokenCategory } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { isTrackedChain } from '@dimensiondev/web3/chains';
 import { compact } from 'lodash-es';
+import { useSearchParams } from 'next/navigation.js';
 import { useMemo } from 'react';
 
-import { useSearchParams } from '#/esm/navigation.js';
 import { resolveTokenHoldersTarget } from '#/helpers/resolveTokenHoldersTarget.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';

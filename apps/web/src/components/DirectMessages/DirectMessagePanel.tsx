@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import CloseIcon from '@dimensiondev/assets/close.svg';
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import MinusIcon from '@dimensiondev/assets/minus.svg';
@@ -17,7 +18,6 @@ import { MessageThread } from '#/components/DirectMessages/MessageThread.js';
 import type { DirectMessageConversation } from '#/components/DirectMessages/types.js';
 import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePanel.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { useAuthenticatedDmAccount, useDmTargetChannel } from '#/hooks/useDirectMessages.js';
 import { useDmRealtime } from '#/hooks/useDmRealtime.js';
 import type { ChatChannel } from '#/providers/orb/chat/types.js';

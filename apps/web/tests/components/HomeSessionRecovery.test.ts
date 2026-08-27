@@ -13,9 +13,11 @@ const { replace, state, writeHomeSessionHint } = vi.hoisted(() => ({
 }));
 
 vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: () => null }));
-vi.mock('#/esm/navigation.js', () => ({
-    usePathname: () => state.pathname,
+vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ replace }),
+}));
+vi.mock('next/navigation.js', () => ({
+    usePathname: () => state.pathname,
 }));
 vi.mock('#/helpers/homeSessionHint.js', () => ({ writeHomeSessionHint }));
 

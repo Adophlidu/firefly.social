@@ -4,10 +4,10 @@ import FullLogo from '@dimensiondev/assets/logo-full.svg';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { bom } from '@dimensiondev/utils/bom';
 import { Trans } from '@lingui/react/macro';
+import { useSearchParams } from 'next/navigation.js';
 import { Suspense, useMemo } from 'react';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
-import { useSearchParams } from '#/esm/navigation.js';
 import { DeviceType } from '#/types/device.js';
 
 function DesktopLoginPage() {

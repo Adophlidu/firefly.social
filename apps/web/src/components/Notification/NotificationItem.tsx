@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { NotificationType, Source } from '@dimensiondev/enums';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
@@ -18,7 +19,6 @@ import { ProfileLink } from '#/components/Notification/ProfileLink.js';
 import { Quote } from '#/components/Posts/Quote.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { toProfileId } from '#/helpers/isSameProfile.js';

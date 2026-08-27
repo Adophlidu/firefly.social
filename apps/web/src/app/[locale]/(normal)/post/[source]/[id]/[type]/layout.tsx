@@ -1,7 +1,7 @@
 import type { LayoutProps } from '@dimensiondev/types';
+import { notFound } from 'next/navigation.js';
 
 import { EngagementLayout } from '#/app/[locale]/(normal)/post/[source]/[id]/pages/EngagementLayout.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { isEngagementType } from '#/helpers/parseEngagementUrl.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';

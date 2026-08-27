@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
@@ -9,6 +10,7 @@ import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 import { isUndefined } from 'lodash-es';
+import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode, useMemo, useRef } from 'react';
 import urlcat from 'urlcat';
 
@@ -18,7 +20,6 @@ import { FeedActionType } from '#/components/Posts/ActionType.js';
 import { PostBody } from '#/components/Posts/PostBody.js';
 import { PostHeader } from '#/components/Posts/PostHeader.js';
 import { queryClient } from '#/configs/queryClient.js';
-import { usePathname, useRouter } from '#/esm/navigation.js';
 import { isFireflyPostUrl } from '#/helpers/fireflyPostUrl.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';
 import { matchUrls } from '#/helpers/matchUrls.js';

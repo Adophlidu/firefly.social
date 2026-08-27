@@ -1,11 +1,11 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useRef, useState } from 'react';
 
 import { ChatHistoryDrawer } from '#/components/ChatHistoryDrawer.js';
 import { MediaViewerPanel } from '#/components/MediaViewerPanel.js';
-import { useRouter } from '#/esm/navigation.js';
 import { invalidateChatSessions } from '#/hooks/useChatSessions.js';
 import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 

@@ -9,6 +9,7 @@ import { multipliedBy } from '@dimensiondev/web3/numbers';
 import { formatTokenAmount } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
+import { notFound } from 'next/navigation.js';
 import { memo } from 'react';
 import type { Address } from 'viem';
 
@@ -22,7 +23,6 @@ import { NoSSR } from '#/components/NoSSR.js';
 import { TipsTransactionActions } from '#/components/Tips/TipsTransactionActions.js';
 import { WalletEnsName } from '#/components/Tips/WalletEnsName.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
-import { notFound } from '#/esm/navigation.js';
 import { getMaintainAccountInfo } from '#/helpers/getMaintainAccountInfo.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import type { TipsDetail as TipsDetailType } from '#/providers/types/Firefly.js';

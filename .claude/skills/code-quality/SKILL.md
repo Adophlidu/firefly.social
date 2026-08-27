@@ -46,7 +46,7 @@ The `/commit` slash command runs `pnpm typecheck` + `pnpm lint` before producing
 Don't duplicate the rules here — read the authoritative docs and use ESLint to enforce them:
 
 - **Layer hierarchy** (in-app and workspace package layers, SingletonModal pattern, common violations) → `/architecture`
-- **Import paths** (`#/` alias with `.js` extension, no relative `../`, no `next/image`/`next/link`/`next/navigation` direct) → `CLAUDE.md` + `/architecture`
+- **Import paths** (`#/` alias with `.js` extension, no relative `../`, no `next/image`/`next/link`/`next/dynamic` direct, `useRouter` only from `@bprogress/next`) → `CLAUDE.md` + `/architecture`
 - **Class names** (`classNames` from `@dimensiondev/utils/classNames` in apps/web, `cn` from `#/lib/utils.js` in apps/wallet; no `clsx`, no template literals) → `CLAUDE.md`
 - **Client/server components** (`'use client'` as the first line + blank line, then imports) → `CLAUDE.md`
 - **i18n** (Lingui macros from `@lingui/react/macro` and `@lingui/core/macro` — NOT `@lingui/macro`) → `/i18n`
@@ -236,7 +236,7 @@ Before opening a PR:
 - [ ] No commented-out code
 - [ ] No relative `../` imports; `#/` imports include `.js` extension
 - [ ] No `clsx` / template-literal class names (apps/web uses `classNames`, apps/wallet uses `cn`)
-- [ ] No direct `next/image` / `next/link` / `next/navigation` / `next/dynamic` imports
+- [ ] No direct `next/image` / `next/link` / `next/dynamic` imports; `useRouter` only from `@bprogress/next` (other `next/navigation` exports go direct)
 - [ ] User-visible strings wrapped with Lingui macros (`<Trans>` / ` t` ``)
 - [ ] Non-trivial components wrapped with `memo(function Name() { ... })`
 - [ ] `'use client'` is the first line of the file (apps/web client components only)

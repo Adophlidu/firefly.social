@@ -1,3 +1,4 @@
+import { useRouter } from '@bprogress/next';
 import type { SocialSource } from '@dimensiondev/enums';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
@@ -9,7 +10,6 @@ import { memo, useEffect, useMemo, useState } from 'react';
 
 import { ChannelCard } from '#/components/Channel/ChannelCard.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { useRouter } from '#/esm/navigation.js';
 import { isChannelNotFoundError } from '#/helpers/isChannelNotFoundError.js';
 import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

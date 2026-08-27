@@ -12,6 +12,7 @@ import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWit
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { last } from 'lodash-es';
+import { notFound, useSearchParams } from 'next/navigation.js';
 import { memo, Suspense, useEffect, useRef, useState } from 'react';
 
 import { getPostDetailQuery, getPostThreadQuery } from '#/app/[locale]/(normal)/post/[source]/[id]/(detail)/query.js';
@@ -28,7 +29,6 @@ import { PostDetailPost } from '#/components/Posts/PostDetailPost.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { TweetUnavailableError } from '#/constants/error.js';
-import { notFound, useSearchParams } from '#/esm/navigation.js';
 import { enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { mergePostDetailCache } from '#/helpers/mergePostDetailCache.js';
 import { clearPostNavigationSnapshot } from '#/helpers/postNavigationSnapshot.js';

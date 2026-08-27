@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useCountdown } from '@dimensiondev/hooks/useCountdown';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
@@ -8,7 +9,6 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useEffect } from 'react';
 
 import { closeConfirmModal, openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { deleteAccount } from '#/providers/firefly/auth/deleteAccount.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';

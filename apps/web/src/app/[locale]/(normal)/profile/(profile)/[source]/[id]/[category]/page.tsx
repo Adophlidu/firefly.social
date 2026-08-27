@@ -2,9 +2,9 @@ import type { ProfileCategory, ProfilePageSourceInURL } from '@dimensiondev/enum
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { notFound } from 'next/navigation.js';
 
 import { ProfileCategoryPage } from '#/app/[locale]/(normal)/profile/(profile)/[source]/[id]/[category]/ProfileCategoryPage.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';

@@ -1,8 +1,7 @@
 'use client';
 
+import { useSelectedLayoutSegments } from 'next/navigation.js';
 import type { PropsWithChildren, ReactNode } from 'react';
-
-import { useSelectedLayoutSegments } from '#/esm/navigation.js';
 
 interface Props extends PropsWithChildren {
     otherwise?: ReactNode;

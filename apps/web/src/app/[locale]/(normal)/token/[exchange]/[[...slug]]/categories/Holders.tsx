@@ -1,17 +1,17 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { solana as solanaMainnetChain } from '@dimensiondev/web3/chains';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import type { ReadonlyURLSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, type ReactNode, useMemo, useState, useTransition } from 'react';
 
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
 import { TokenHolderRow } from '#/components/TokenProfile/Holders/TokenHolderRow.js';
 import { Link } from '#/esm/Link.js';
-import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
 import { formatTopHoldingPercentage } from '#/helpers/formatHolderMetrics.js';
 import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 import { useTokenHolders } from '#/hooks/useTokenHolders.js';

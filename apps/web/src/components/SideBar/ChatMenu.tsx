@@ -6,10 +6,10 @@ import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { SparklesIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { usePathname } from '#/esm/navigation.js';
 
 interface ChatMenuProps {
     isSelected: boolean;

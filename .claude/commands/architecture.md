@@ -119,7 +119,8 @@ FooModalRef.open({ id: 'xyz' });
 
 - ✅ Use `#/` alias with `.js` extension: `import { x } from '#/helpers/foo.js'`
 - ❌ No relative paths: `import { x } from '../../helpers/foo'`
-- ❌ No `next/image`, `next/link`, `next/navigation` — use ESM shims in `#/esm/`
+- ❌ No `next/image`, `next/link`, `next/dynamic` — use ESM shims in `#/esm/`
+- ✅ `next/navigation.js` direct, EXCEPT `useRouter` → `@bprogress/next` (progress-bar-aware router; ESLint-enforced)
 
 ## Enforcing
 

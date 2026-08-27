@@ -1,10 +1,11 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import type { ActivitiesPlatform, SocialDiscoverSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
+import { usePathname, useSearchParams } from 'next/navigation.js';
 import { useCallback, useEffect, useMemo } from 'react';
 
-import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
 import {
     normalizeHomeActivityPlatformSearchParams,
     normalizeHomeFollowingPostSourceSearchParams,

@@ -2,10 +2,10 @@
 
 import RightArrowIcon from '@dimensiondev/assets/right-arrow.svg';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { usePathname } from 'next/navigation.js';
 import type { ReactNode } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { usePathname } from '#/esm/navigation.js';
 
 interface TextLinkProps {
     name: ReactNode;

@@ -1,9 +1,9 @@
 import { SocialProfileCategory, type SocialSource, WalletProfileCategory } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation.js';
 
 import { ProfileCategoryTabs } from '#/app/[locale]/(normal)/profile/pages/ProfileCategoryTabs.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isFollowCategory } from '#/helpers/isFollowCategory.js';
 import { isProfilePageSource, isSocialSource } from '#/helpers/isSource.js';

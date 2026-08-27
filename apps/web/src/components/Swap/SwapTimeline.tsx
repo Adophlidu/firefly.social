@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import SwapEmptyIcon from '@dimensiondev/assets/swap-empty.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { ExploreType, ScrollListKey, Source } from '@dimensiondev/enums';
@@ -13,7 +14,6 @@ import { useLayoutEffect } from 'react';
 import { ListInPage, type ListInPageProps } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapActivityItem } from '#/components/Swap/SwapActivityItem.js';
-import { useRouter } from '#/esm/navigation.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';

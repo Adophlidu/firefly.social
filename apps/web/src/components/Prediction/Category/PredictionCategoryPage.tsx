@@ -2,6 +2,7 @@
 
 import '@dimensiondev/ui/FootballLoading.css';
 
+import { useRouter } from '@bprogress/next';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -25,7 +26,6 @@ import { PredictionCategorySecondaryNav } from '#/components/Prediction/Category
 import { PredictionCategoryToolbar } from '#/components/Prediction/Category/PredictionCategoryToolbar.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { useRouter } from '#/esm/navigation.js';
 import type { PredictionCategoryPropsInitialData } from '#/helpers/buildPredictionCategoryPropsInitialData.js';
 import { buildPredictionCategoryHref } from '#/helpers/prediction/category/buildPredictionCategoryHref.js';
 import {

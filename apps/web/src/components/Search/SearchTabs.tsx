@@ -5,10 +5,10 @@ import { type ClubType, SearchType, type SocialSource, Source } from '@dimension
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 import { type JSX, memo, useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { usePathname } from '#/esm/navigation.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 import { captureSearchPredictionsClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import {

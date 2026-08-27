@@ -1,4 +1,4 @@
-import { notFound } from '#/esm/navigation/server.js';
+import { notFound } from 'next/navigation.js';
 
 // Without this, /:locale/event has no matching leaf under this route group and
 // falls through to the [locale] dynamic segment, which treats "event" as a

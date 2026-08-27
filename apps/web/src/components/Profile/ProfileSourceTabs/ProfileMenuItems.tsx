@@ -8,12 +8,12 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { MenuItem } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 import { useState } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
 import { SourceIcon } from '#/components/Profile/ProfileSourceTabs/SourceIcon.js';
-import { usePathname } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByFireflyProfile } from '#/helpers/getStampAvatarByProfileId.js';
 import { isMPCWallet } from '#/helpers/isMPCWallet.js';

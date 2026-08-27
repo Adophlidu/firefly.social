@@ -1,10 +1,10 @@
 import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NotFoundError } from '@dimensiondev/utils/error';
+import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { ProfilePageLayout } from '#/components/Profile/ProfilePageLayout.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { createProfileJsonLd, serializeJsonLd } from '#/helpers/createProfileJsonLd.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';

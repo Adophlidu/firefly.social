@@ -2,9 +2,8 @@
 
 import { Agent } from '@dimensiondev/enums';
 import { isValidEnumValue } from '@dimensiondev/utils/isValidEnumValue';
+import { usePathname } from 'next/navigation.js';
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from 'react';
-
-import { usePathname } from '#/esm/navigation.js';
 
 const AgentContext = createContext<Agent | null>(null);
 

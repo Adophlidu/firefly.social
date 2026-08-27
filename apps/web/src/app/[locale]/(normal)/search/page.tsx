@@ -1,7 +1,7 @@
 import type { SearchType } from '@dimensiondev/enums';
 import type { SearchProps } from '@dimensiondev/types';
+import { redirect, RedirectType } from 'next/navigation.js';
 
-import { redirect, RedirectType } from '#/esm/navigation/server.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
 
 type Props = SearchProps<{ q?: string; type?: SearchType }>;

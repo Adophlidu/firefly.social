@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import {
     encodePerpsIntent,
     IframeBridgeMethod,
@@ -17,6 +18,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
+import { useSearchParams } from 'next/navigation.js';
 import { useQueryState } from 'nuqs';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -40,7 +42,6 @@ import { usePerpsMarketData } from '#/components/Perps/usePerpsMarketData.js';
 import { usePerpsMutationSubscriber } from '#/components/Perps/usePerpsMutationSubscriber.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
-import { useRouter, useSearchParams } from '#/esm/navigation.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { useOpenFireflyWallet } from '#/hooks/useOpenFireflyWallet.js';
 import { usePrivyAddresses } from '#/hooks/usePrivyAddresses.js';

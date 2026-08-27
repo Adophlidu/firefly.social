@@ -15,6 +15,7 @@ import { Select, Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { first } from 'lodash-es';
+import { notFound, useSearchParams } from 'next/navigation.js';
 import { memo } from 'react';
 import type { Address } from 'viem';
 
@@ -27,7 +28,6 @@ import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { SwapActions } from '#/components/Swap/SwapActions.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
-import { notFound, useSearchParams } from '#/esm/navigation.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';

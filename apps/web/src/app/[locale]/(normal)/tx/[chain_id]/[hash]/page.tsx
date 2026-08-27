@@ -1,9 +1,9 @@
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import { isValidTxId } from '@dimensiondev/utils/isValidTxId';
+import { notFound } from 'next/navigation.js';
 
 import { TipsDetailWithView } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/TipsDetailWithView.js';
 import { SwapDetail } from '#/components/Swap/SwapDetail.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { isIntentSwapDetail } from '#/helpers/isIntentSwapDetail.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { getTransactionPageData } from '#/providers/firefly/metadata/getTransactionPageData.js';

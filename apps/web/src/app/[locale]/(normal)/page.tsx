@@ -1,10 +1,10 @@
 'use client';
 
 import { DEFAULT_SOCIAL_SOURCE } from '@dimensiondev/constants/computed';
+import { redirect, RedirectType } from 'next/navigation.js';
 import type { ReactNode } from 'react';
 
 import { NoSSR } from '#/components/NoSSR.js';
-import { redirect, RedirectType } from '#/esm/navigation.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';
 import { useIsLoginDiscoverSource } from '#/hooks/useIsLogin.js';

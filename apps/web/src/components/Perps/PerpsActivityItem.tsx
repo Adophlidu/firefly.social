@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import HypeliquidIcon from '@dimensiondev/assets/brands/hyperliquid.svg';
 import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
@@ -27,7 +28,6 @@ import { PerpsActions } from '#/components/Perps/PerpsActions.js';
 import { isPerpsActivityLong } from '#/components/Perps/perpsDirectionPresentation.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { resolvePerpsActivityTraderInfo } from '#/helpers/resolveTraderInfoForPerpsActivity.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';

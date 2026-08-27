@@ -1,11 +1,11 @@
 import { PredictionPlatform } from '@dimensiondev/enums';
 import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import LoadingPage from '#/app/[locale]/(normal)/polymarket/event/[id]/loading.js';
 import { PredictionEventDetailContent } from '#/components/Prediction/PredictionEventDetailContent.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { getPolymarketEventPageData } from '#/providers/firefly/metadata/getPolymarketEventPageData.js';
 import { getPredictionEventPageMetadata } from '#/providers/firefly/metadata/getPredictionEventPageMetadata.js';
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { PredictionPlatform } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ActiveTag } from '@dimensiondev/ui/ActiveTag';
@@ -18,7 +19,6 @@ import { Link } from '#/components/Link.js';
 import { PredictionBookmarkButton } from '#/components/Prediction/PredictionBookmarkButton.js';
 import { SportTeamAvatar } from '#/components/Prediction/Sport/SportTeamAvatar.js';
 import { FIFA_SLUG } from '#/constants/bets.js';
-import { useRouter } from '#/esm/navigation.js';
 import { openPredictionPage } from '#/helpers/openPredictionPage.js';
 import {
     parseSportsPriceCentsLabel,

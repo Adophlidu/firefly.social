@@ -2,10 +2,10 @@ import { ActivityStatus } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
 import { cacheLife } from 'next/cache.js';
+import { notFound } from 'next/navigation.js';
 
 import { ActivityHeader } from '#/components/Activity/ActivityHeader.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { createEventMetadataFromActivity } from '#/providers/firefly/metadata/createEventMetadataFromActivity.js';
 import { getEventPageData } from '#/providers/firefly/metadata/getEventPageData.js';

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
 import { SessionType, Source } from '@dimensiondev/enums';
 import { useAsync } from '@dimensiondev/hooks/useAsync';
@@ -8,11 +9,11 @@ import { delay } from '@dimensiondev/utils/delay';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
+import { useSearchParams } from 'next/navigation.js';
 import { Suspense, useMemo } from 'react';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
-import { useRouter, useSearchParams } from '#/esm/navigation.js';
 import { createDummyProfileFromThirdPartySession } from '#/helpers/createDummyProfile.js';
 import {
     enqueueForbiddenMessage,

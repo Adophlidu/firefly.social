@@ -12,7 +12,7 @@ const loaders = vi.hoisted(() => ({
 vi.mock('next/cache.js', () => ({ io: vi.fn() }));
 vi.mock('@dimensiondev/ui/LoadingIcon', () => ({ LoadingIcon: () => null }));
 vi.mock('#/helpers/createSiteMetadata.js', () => ({ createSiteMetadata: () => ({}) }));
-vi.mock('#/esm/navigation/server.js', () => ({ unstable_rethrow: vi.fn() }));
+vi.mock('next/navigation.js', () => ({ unstable_rethrow: vi.fn() }));
 vi.mock('#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js', () => ({
     getDiscoverPostsPageData: loaders.posts,
 }));

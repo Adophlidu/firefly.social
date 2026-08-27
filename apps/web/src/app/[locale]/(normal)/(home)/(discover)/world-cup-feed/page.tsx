@@ -1,10 +1,10 @@
 import { io } from 'next/cache.js';
+import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getWorldCupFeedPageData } from '#/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/getWorldCupFeedPageData.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
 import { WorldCupTimeline, WorldCupTimelineFallback } from '#/components/Prediction/WorldCupTimeline.js';
-import { unstable_rethrow } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 
 export const metadata = createSiteMetadata('/world-cup-feed');

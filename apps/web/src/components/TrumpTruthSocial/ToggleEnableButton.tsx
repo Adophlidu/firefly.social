@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import SmallCloseIcon from '@dimensiondev/assets/small-close.svg';
 import { ExploreSwitchType } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
@@ -12,7 +13,6 @@ import { memo, useLayoutEffect, useRef } from 'react';
 import { SourceTab } from '#/components/SourceTabs/SourceTab.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { Link } from '#/esm/Link.js';
-import { useRouter } from '#/esm/navigation.js';
 import { useExploreDataSwitchConfig } from '#/hooks/useExploreDataSwitchConfig.js';
 
 interface ToggleEnableButtonProps {

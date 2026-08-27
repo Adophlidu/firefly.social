@@ -3,11 +3,11 @@
 import type { ProfileCategory, ProfilePageSourceInURL } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
+import { notFound, useSearchParams } from 'next/navigation.js';
 import { memo, Suspense, useContext, useMemo } from 'react';
 
 import { ProfileContext, ProfileFeedInitialDataProvider } from '#/components/Profile/ProfileContext.js';
 import { ProfilePageTimeline } from '#/components/Profile/ProfilePageTimeline.js';
-import { notFound, useSearchParams } from '#/esm/navigation.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';
 import { resolveSpecialProfileIdentity } from '#/helpers/resolveSpecialProfileIdentity.js';

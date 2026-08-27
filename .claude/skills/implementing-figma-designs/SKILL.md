@@ -233,11 +233,11 @@ export const NewScreen = memo(function NewScreen(
 ```
 
 - Imports use the `#/` alias with `.js` extension. Never relative `../`.
-- Never import `next/image`, `next/link`, `next/navigation`, `next/dynamic` directly — use the ESM shims:
+- Never import `next/image`, `next/link`, `next/dynamic` directly — use the ESM shims:
     - `#/esm/Image.js`
     - `#/esm/Link.js`
-    - `#/esm/navigation.js`
     - `#/esm/dynamic.js`
+- `next/navigation.js` is imported directly, EXCEPT `useRouter` → `@bprogress/next` (progress-bar-aware router)
 
 ### 5. Mock data
 

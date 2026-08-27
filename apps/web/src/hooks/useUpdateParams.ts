@@ -1,6 +1,5 @@
+import { useRouter } from '@bprogress/next';
 import { useCallback } from 'react';
-
-import { useRouter } from '#/esm/navigation.js';
 
 export function useUpdateParams() {
     const router = useRouter();

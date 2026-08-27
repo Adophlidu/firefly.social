@@ -14,6 +14,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 import {
     type PointerEvent as ReactPointerEvent,
     type TransitionEvent as ReactTransitionEvent,
@@ -26,7 +27,6 @@ import type { Address } from 'viem';
 
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
-import { usePathname } from '#/esm/navigation.js';
 import { reconnectPrivyWallet } from '#/helpers/reconnectPrivyWallet.js';
 import { useAllConnections } from '#/hooks/useAllConnections.js';
 import { useAppKitAccounts } from '#/hooks/useAppKitAccounts.js';

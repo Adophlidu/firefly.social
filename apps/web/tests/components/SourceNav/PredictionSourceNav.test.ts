@@ -18,7 +18,7 @@ vi.mock('@dimensiondev/assets/arrow-line-down.svg', () => ({
     default: () => createElement('svg'),
 }));
 
-vi.mock('#/esm/navigation.js', () => ({
+vi.mock('next/navigation.js', () => ({
     useParams: () => ({ source: 'trending' }),
 }));
 

@@ -2,9 +2,9 @@
 
 import { PageRoute } from '@dimensiondev/enums';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
+import { usePathname } from 'next/navigation.js';
 import { useEffect } from 'react';
 
-import { usePathname } from '#/esm/navigation.js';
 import { useValueRef } from '#/hooks/useValueRef.js';
 import { ValueRef } from '#/libs/ValueRef.js';
 import type { Post } from '#/providers/types/SocialMedia.js';

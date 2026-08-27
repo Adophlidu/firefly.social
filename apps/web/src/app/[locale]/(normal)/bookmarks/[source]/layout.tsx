@@ -4,9 +4,9 @@ import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import { notFound } from 'next/navigation.js';
 
 import { BookmarkSourceTabs } from '#/app/[locale]/(normal)/bookmarks/[source]/BookmarkSourceTabs.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isBookmarkSource } from '#/helpers/isSource.js';

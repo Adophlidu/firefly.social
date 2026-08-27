@@ -3,10 +3,10 @@
 import { Source } from '@dimensiondev/enums';
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 import { Trans } from '@lingui/react/macro';
+import { redirect, useSearchParams } from 'next/navigation.js';
 
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
-import { redirect, useSearchParams } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrl } from '#/helpers/resolveSource.js';

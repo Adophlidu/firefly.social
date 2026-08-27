@@ -1,9 +1,9 @@
 import { SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { notFound } from 'next/navigation.js';
 
 import { RedirectProfilePage } from '#/app/[locale]/(normal)/profile/pages/RedirectProfilePage.js';
 import { RedirectWithFireflyUID } from '#/app/[locale]/(normal)/profile/pages/RedirectWithFireflyUID.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { isNumericalProfileId as isUID } from '#/helpers/isNumericalProfileId.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';

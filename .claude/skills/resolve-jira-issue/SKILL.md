@@ -249,7 +249,7 @@ Use this exact structure:
 - Layer hierarchy respected (apps/web: components/modals → hooks → services → store → helpers)
 - `#/` imports with `.js` extension; no relative `../`
 - `classNames` (apps/web) or `cn` (apps/wallet) for class strings
-- ESM shims for `next/image` / `next/link` / `next/navigation` / `next/dynamic`
+- ESM shims for `next/image` / `next/link` / `next/dynamic`; `useRouter` only from `@bprogress/next` (other `next/navigation` exports go direct)
 - `'use client'` on first line where needed
 - Lingui macros from `@lingui/react/macro` / `@lingui/core/macro`
 - Non-trivial components wrapped with `memo()`

@@ -1,3 +1,4 @@
+import { useRouter } from '@bprogress/next';
 import { SORTED_TOKEN_FEEDS_SOURCES } from '@dimensiondev/constants/computed';
 import type { SocialSource } from '@dimensiondev/enums';
 import { SearchType, Source } from '@dimensiondev/enums';
@@ -5,13 +6,12 @@ import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollResto
 import { Empty } from '@dimensiondev/ui/Empty';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { compact } from 'lodash-es';
-import type { ReadonlyURLSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useMemo, useState, useTransition } from 'react';
 
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
 import { SearchPostList } from '#/components/Search/SearchPostList.js';
 import { Link } from '#/esm/Link.js';
-import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 

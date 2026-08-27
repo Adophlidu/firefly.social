@@ -25,7 +25,7 @@ vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
 
 vi.mock('#/components/Link.js', () => ({ Link: () => null }));
 
-vi.mock('#/esm/navigation.js', () => ({
+vi.mock('next/navigation.js', () => ({
     usePathname: () => homeState.pathname,
 }));
 

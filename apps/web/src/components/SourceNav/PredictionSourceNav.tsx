@@ -6,12 +6,12 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { first } from 'lodash-es';
+import { useParams } from 'next/navigation.js';
 import { type HTMLProps, memo, useLayoutEffect, useMemo, useRef } from 'react';
 
 import { FIFA_SLUG } from '#/constants/bets.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { Link } from '#/esm/Link.js';
-import { useParams } from '#/esm/navigation.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { getEventSlugListForWeb } from '#/providers/firefly/prediction/getEventSlugList.js';
 import { captureExplorePredictionsCategoryClick } from '#/providers/telemetry/capturePolymarketEvent.js';

@@ -50,7 +50,7 @@ vi.mock('#/components/Tabs/SolidTabs.js', () => ({
         }),
 }));
 
-vi.mock('#/esm/navigation.js', () => ({
+vi.mock('next/navigation.js', () => ({
     usePathname: () => navigationState.pathname,
 }));
 

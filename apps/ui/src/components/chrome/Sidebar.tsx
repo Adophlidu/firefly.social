@@ -2,11 +2,11 @@
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { CatalogNavCategory } from '#/catalog/types.js';
 import { Link } from '#/esm/Link.js';
-import { usePathname } from '#/esm/navigation.js';
 
 interface NavLinkProps {
     href: string;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import FireflyIcon from '@dimensiondev/assets/firefly.svg';
 import MagnifierIcon from '@dimensiondev/assets/magnifier.svg';
 import MenuIcon from '@dimensiondev/assets/menu.svg';
@@ -10,6 +11,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { first } from 'lodash-es';
+import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { HomeTabs } from '#/components/HomeTab/index.js';
@@ -17,7 +19,6 @@ import { ProfileAvatar } from '#/components/ProfileAvatar.js';
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { IS_FIREFOX } from '#/constants/browser.js';
-import { usePathname, useRouter } from '#/esm/navigation.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';

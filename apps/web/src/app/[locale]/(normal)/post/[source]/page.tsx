@@ -4,11 +4,11 @@ import type { LayoutProps, SearchProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import type { Metadata } from 'next';
+import { notFound, redirect } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';
 import { ArticleMarkup } from '#/components/Markup/ArticleMarkup.js';
-import { notFound, redirect } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';

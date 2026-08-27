@@ -10,7 +10,7 @@ const { navigationState } = vi.hoisted(() => ({
     navigationState: { explore: 'prediction', source: 'trending' as string | undefined },
 }));
 
-vi.mock('#/esm/navigation.js', () => ({
+vi.mock('next/navigation.js', () => ({
     useParams: () => navigationState,
 }));
 

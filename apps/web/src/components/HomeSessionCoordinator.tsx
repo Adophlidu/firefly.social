@@ -2,10 +2,10 @@
 
 import { AsyncStatus, PageRoute } from '@dimensiondev/enums';
 import { hasLocalePrefix, stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { useRouter } from 'next/navigation.js';
+// eslint-disable-next-line no-restricted-imports -- this coordinator renders above ProgressProvider (see layout-body.tsx), so @bprogress/next's useRouter would throw "useProgress must be used within a ProgressProvider"
+import { usePathname, useRouter } from 'next/navigation.js';
 import { createContext, memo, type PropsWithChildren, useContext, useEffect, useSyncExternalStore } from 'react';
 
-import { usePathname } from '#/esm/navigation.js';
 import { resolveHomeSessionHint, writeHomeSessionHint } from '#/helpers/homeSessionHint.js';
 import { useWatchAccountChange } from '#/hooks/useWatchAccountChange.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';

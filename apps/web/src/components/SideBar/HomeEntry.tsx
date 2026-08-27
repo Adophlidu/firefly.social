@@ -7,9 +7,9 @@ import { PageRoute, SourceInURL } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 
 import { Link } from '#/components/Link.js';
-import { usePathname } from '#/esm/navigation.js';
 import { parseFollowingPageUrl } from '#/helpers/parseFollowingPageUrl.js';
 import { resolveDiscoverUrl } from '#/helpers/resolveDiscoverUrl.js';
 import { resolveFollowingUrl } from '#/helpers/resolveFollowingUrl.js';

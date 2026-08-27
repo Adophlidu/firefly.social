@@ -3,9 +3,9 @@ import type { SocialSourceInURL } from '@dimensiondev/enums';
 import { ChannelTabType, SourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation.js';
 
 import { ChannelTabs } from '#/components/Channel/ChannelTabs.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { getChannelPageMetadata } from '#/providers/firefly/metadata/getChannelPageMetadata.js';
 

@@ -1,5 +1,6 @@
+import { notFound, redirect } from 'next/navigation.js';
+
 import { CATALOG, getCategory } from '#/catalog/registry.js';
-import { notFound, redirect } from '#/esm/navigation.js';
 
 interface Props {
     params: Promise<{ category: string }>;

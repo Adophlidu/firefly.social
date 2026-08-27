@@ -5,6 +5,7 @@ import type { LayoutProps } from '@dimensiondev/types';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Trans } from '@lingui/react/macro';
 import { cacheLife } from 'next/cache.js';
+import { notFound } from 'next/navigation.js';
 import { type PropsWithChildren, Suspense } from 'react';
 
 import { FollowPageLayout } from '#/app/[locale]/(normal)/profile/pages/FollowPageLayout.js';
@@ -12,7 +13,6 @@ import { ProfileRelationContextProvider } from '#/app/[locale]/(normal)/profile/
 import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { Title } from '#/components/Profile/Title.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { isFollowCategory } from '#/helpers/isFollowCategory.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';

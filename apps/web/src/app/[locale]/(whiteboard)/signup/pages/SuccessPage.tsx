@@ -3,6 +3,7 @@
 import { SITE_URL } from '@dimensiondev/envs/web';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
+import { useSearchParams } from 'next/navigation.js';
 import urlcat from 'urlcat';
 
 import { GamePlayer } from '#/app/[locale]/(whiteboard)/components/Signup/GamePlayer.js';
@@ -12,7 +13,6 @@ import { ShadowInAndOut } from '#/app/[locale]/(whiteboard)/components/Signup/Sh
 import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/SquareButton.js';
 import { FIREFLY_MENTION } from '#/constants/mentions.js';
 import { openComposeModal } from '#/controllers/openComposeModal.js';
-import { useSearchParams } from '#/esm/navigation.js';
 import { bedStead } from '#/fonts/bedStead/index.js';
 import { getSignupRedirectPath } from '#/helpers/getSignupRedirectPath.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';

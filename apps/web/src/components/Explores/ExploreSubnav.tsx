@@ -1,13 +1,13 @@
 'use client';
 
 import { type ExploreSourceInURL, ExploreType } from '@dimensiondev/enums';
+import { useParams } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { ExploreSourceTabs } from '#/components/Explores/ExploreSourceTabs.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ExploreSourceNav } from '#/components/SourceNav/ExploreSourceNav.js';
 import { PredictionSourceNav } from '#/components/SourceNav/PredictionSourceNav.js';
-import { useParams } from '#/esm/navigation.js';
 
 export const ExploreSubnav = memo(function ExploreSubnav() {
     const { explore, source } = useParams<{ explore: ExploreType; source?: string }>();

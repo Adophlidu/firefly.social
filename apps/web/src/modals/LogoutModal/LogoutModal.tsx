@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { PageRoute } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -9,7 +10,6 @@ import { compact } from 'lodash-es';
 
 import { ProfileInList } from '#/components/Login/ProfileInList.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
 import type { LogoutModalRefType } from '#/modals/LogoutModal/refs.js';

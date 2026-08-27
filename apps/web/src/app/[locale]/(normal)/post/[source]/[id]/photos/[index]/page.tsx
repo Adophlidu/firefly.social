@@ -2,6 +2,7 @@
 
 import 'swiper/css';
 
+import { useRouter } from '@bprogress/next';
 import type { SocialSource, SocialSourceInURL } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import type { LayoutProps } from '@dimensiondev/types';
@@ -9,11 +10,11 @@ import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
 import { NotFoundError } from '@dimensiondev/utils/error';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { notFound } from 'next/navigation.js';
 import { Suspense, use, useCallback } from 'react';
 import urlcat from 'urlcat';
 
 import { STALE_TIMES } from '#/constants/query.js';
-import { notFound, useRouter } from '#/esm/navigation.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { PreviewMediaModalContent } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';

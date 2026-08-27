@@ -1,3 +1,4 @@
+import { useRouter } from '@bprogress/next';
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { useMount } from '@dimensiondev/hooks/useMount';
@@ -14,7 +15,6 @@ import { ArticleBody } from '#/components/Article/ArticleBody.js';
 import { SingleArticleHeader } from '#/components/Article/SingleArticleHeader.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { queryClient } from '#/configs/queryClient.js';
-import { useRouter } from '#/esm/navigation.js';
 import { extractFirstImageFromHtml } from '#/helpers/extractFirstImageFromHtml.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';

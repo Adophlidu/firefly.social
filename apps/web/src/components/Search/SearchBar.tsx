@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { ExploreType, PageRoute, SearchType } from '@dimensiondev/enums';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
@@ -9,12 +10,12 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
+import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { usePathname, useRouter } from '#/esm/navigation.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
 import { resolveSearchTypeFromQuery } from '#/helpers/resolveSearchTypeFromQuery.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';

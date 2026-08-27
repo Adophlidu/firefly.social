@@ -1,8 +1,8 @@
 import type { ProfilePageSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import type { Metadata } from 'next';
+import { notFound, redirect, RedirectType } from 'next/navigation.js';
 
-import { notFound, redirect, RedirectType } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';

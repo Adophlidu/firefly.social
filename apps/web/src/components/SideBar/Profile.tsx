@@ -7,10 +7,10 @@ import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { matchPath } from '@dimensiondev/utils/matchPath';
 import { Trans } from '@lingui/react/macro';
+import { usePathname } from 'next/navigation.js';
 import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { usePathname } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { parseProfileUrl } from '#/helpers/parseProfileUrl.js';

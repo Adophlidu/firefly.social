@@ -1,10 +1,10 @@
 import { Locale } from '@dimensiondev/enums';
+import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverActivitiesPageData } from '#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js';
 import { ForYouActivities, ForYouActivitiesFallback } from '#/components/Activities/ForYouActivities.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
-import { unstable_rethrow } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { getHomeActivityPlatforms, parseHomeActivityPlatforms } from '#/helpers/homeFeedParams.js';
 import { resolveLocale } from '#/helpers/resolveLocale.js';

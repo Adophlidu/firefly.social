@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import LikeIcon from '@dimensiondev/assets/like.svg';
 import { ARTICLE_LIKE_NOTIFICATION_TYPES } from '@dimensiondev/constants/computed';
@@ -18,7 +19,6 @@ import { PredictionActivityBody } from '#/components/Prediction/PredictionActivi
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { SnapshotFallbackContent } from '#/components/Snapshot/SnapshotFallbackContent.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
-import { useRouter } from '#/esm/navigation.js';
 import { formatArticleFromNotification } from '#/helpers/formatArticleFromNotification.js';
 import { formatPolymarketFromFirefly } from '#/helpers/formatPolymarketFromFirefly.js';
 import { formatSnapshotChoice } from '#/helpers/formatSnapshotChoice.js';

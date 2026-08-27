@@ -1,10 +1,10 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import FireflyIcon from '@dimensiondev/assets/logo.svg';
 import type { LayoutProps } from '@dimensiondev/types';
 import { use } from 'react';
 
-import { useRouter } from '#/esm/navigation.js';
 import { usePollingAppScanLogin } from '#/hooks/usePollingAppScanLogin.js';
 
 export default function Page({

@@ -13,6 +13,7 @@ import {
 } from './eslint.shared.mjs';
 import { walletEnvsImportRestriction, webEnvsImportRestriction } from './rules/eslint-envs-app-boundaries.mjs';
 import { importArchitecturalLayerZones } from './rules/eslint-import-architecture-zones.mjs';
+import { webNavigationRestrictedPaths } from './rules/eslint-next-navigation-boundary.mjs';
 import { packageBoundaryConfigs, walletUiBoundaryPatterns } from './rules/eslint-package-layer-boundaries.mjs';
 import useClientNewline from './rules/eslint-plugin-use-client-newline.mjs';
 import { walletStackLazyBoundaryConfigs } from './rules/eslint-wallet-stack-lazy-boundary.mjs';
@@ -131,7 +132,13 @@ export default defineConfig([
             // Next.js core-web-vitals rules
             ...nextPlugin.configs['core-web-vitals'].rules,
 
-            'no-restricted-imports': webEnvsImportRestriction,
+            'no-restricted-imports': [
+                'error',
+                {
+                    ...webEnvsImportRestriction[1],
+                    paths: webNavigationRestrictedPaths,
+                },
+            ],
         },
     },
     {

@@ -1,3 +1,4 @@
+import { useRouter } from '@bprogress/next';
 import { PostType } from '@dimensiondev/enums';
 import { Player } from '@dimensiondev/ui/Player';
 import { isLinkMatchingHost } from '@dimensiondev/utils/isLinkMatchingHost';
@@ -16,7 +17,6 @@ import { TweetSpace } from '#/components/Posts/TweetSpace.js';
 import { SnapLayout } from '#/components/Snap/Layout.js';
 import { SnapshotBody } from '#/components/Snapshot/SnapshotBody.js';
 import { TWITTER_ARTICLE_REGEX } from '#/constants/regexp.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
 import { parseFarcasterTokenUrl } from '#/helpers/parseFarcasterTokenUrl.js';
 import type { ClassifyPostLinkResult } from '#/providers/firefly/worker/getClassifyPostLinks.js';

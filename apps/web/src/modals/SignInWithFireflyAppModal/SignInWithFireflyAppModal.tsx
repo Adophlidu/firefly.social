@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import ReloadIcon from '@dimensiondev/assets/reload.svg';
 import { SITE_URL_OFFICIAL } from '@dimensiondev/constants/static';
 import { SITE_URL } from '@dimensiondev/envs/web';
@@ -11,7 +12,6 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useState } from 'react';
 import QRCode from 'react-qr-code';
 import urlcat from 'urlcat';

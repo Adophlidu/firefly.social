@@ -1,11 +1,11 @@
 import { Source } from '@dimensiondev/enums';
 import type { SearchProps } from '@dimensiondev/types';
+import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
 import { DiscoverPostList, DiscoverPostListFallback } from '#/components/Posts/DiscoverPostList.js';
-import { unstable_rethrow } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { parseHomePostSources } from '#/helpers/homeFeedParams.js';
 

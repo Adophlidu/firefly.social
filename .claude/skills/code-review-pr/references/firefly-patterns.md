@@ -114,7 +114,8 @@ FooModalRef.open({ id: 'xyz' });
 | Always include `.js` extension on `#/` imports | `import { x } from '#/helpers/foo'`           | `import { x } from '#/helpers/foo.js'`            |
 | Never import `next/image` directly             | `import Image from 'next/image'`              | `import Image from '#/esm/Image.js'`              |
 | Never import `next/link` directly              | `import Link from 'next/link'`                | `import Link from '#/esm/Link.js'`                |
-| Never import `next/navigation` directly        | `import { useRouter } from 'next/navigation'` | `import { useRouter } from '#/esm/navigation.js'` |
+| `useRouter` only from `@bprogress/next`         | `import { useRouter } from 'next/navigation'` | `import { useRouter } from '@bprogress/next'` |
+| Other `next/navigation` exports go direct       | `import { notFound } from 'next/navigation'`  | `import { notFound } from 'next/navigation.js'` |
 | Never import `next/dynamic` directly           | `import dynamic from 'next/dynamic'`          | `import dynamic from '#/esm/dynamic.js'`          |
 
 ## 4. Class Names
@@ -252,7 +253,7 @@ If a PR changes `.github/workflows/*.yml`, review the change carefully for:
 
 ## 9. Common Anti-Patterns to Flag
 
-- Direct `next/image` / `next/link` / `next/navigation` import → use ESM shim.
+- Direct `next/image` / `next/link` / `next/dynamic` import → use ESM shim. `useRouter` from `next/navigation` → use `@bprogress/next` (other `next/navigation` exports go direct).
 - `clsx` / `cx` / template-literal `className` → use `classNames`.
 - Relative `../` imports → use `#/` alias with `.js`.
 - Missing `'use client'` directive in a file that uses hooks under `app/`.

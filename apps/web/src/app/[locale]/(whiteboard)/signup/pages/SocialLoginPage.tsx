@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import FireflyLogo from '@dimensiondev/assets/firefly-small.svg';
 import ShadowLeftArrow from '@dimensiondev/assets/left-arrow-shadow.svg';
 import OrbLogo from '@dimensiondev/assets/orb.svg';
@@ -22,7 +23,6 @@ import { SquareButton } from '#/app/[locale]/(whiteboard)/components/Signup/Squa
 import { activateWalletStack } from '#/controllers/activateWalletStack.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { openSignInWithFireflyAppModal } from '#/controllers/openSignInWithFireflyAppModal.js';
-import { useRouter } from '#/esm/navigation.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
 import { getAllAccounts } from '#/helpers/getAllProfiles.js';

@@ -2,10 +2,10 @@
 
 import { AsyncStatus } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { useSearchParams } from 'next/navigation.js';
 import { memo, useEffect, useRef } from 'react';
 
 import { openComposeModal } from '#/controllers/openComposeModal.js';
-import { useSearchParams } from '#/esm/navigation.js';
 import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 

@@ -1,7 +1,7 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
+import { notFound, redirect, RedirectType } from 'next/navigation.js';
 
-import { notFound, redirect, RedirectType } from '#/esm/navigation/server.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
 import { resolveSourceFromUrlNoFallback } from '#/helpers/resolveSource.js';

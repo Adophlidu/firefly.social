@@ -1,4 +1,5 @@
 import { io } from 'next/cache.js';
+import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
 import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/prediction/getDiscoverPredictionPageData.js';
@@ -7,7 +8,6 @@ import {
     DiscoverPredictionTimeline,
     DiscoverPredictionTimelineFallback,
 } from '#/components/Prediction/DiscoverPredictionTimeline.js';
-import { unstable_rethrow } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { resolveLocale } from '#/helpers/resolveLocale.js';
 

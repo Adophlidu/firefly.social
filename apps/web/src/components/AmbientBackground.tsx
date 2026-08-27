@@ -3,9 +3,8 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
+import { usePathname } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useState } from 'react';
-
-import { usePathname } from '#/esm/navigation.js';
 
 interface SparkSpec {
     top: string;

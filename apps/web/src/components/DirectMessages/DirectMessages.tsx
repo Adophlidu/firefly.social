@@ -8,6 +8,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
+import { useSearchParams } from 'next/navigation.js';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ConversationList } from '#/components/DirectMessages/ConversationList.js';
@@ -31,7 +32,6 @@ import { NewMessageModal } from '#/components/DirectMessages/NewMessageModal.js'
 import type { DirectMessageContact, DirectMessageConversation, InboxTab } from '#/components/DirectMessages/types.js';
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { openLoginModal } from '#/controllers/openLoginModal.js';
-import { useSearchParams } from '#/esm/navigation.js';
 import { enqueueMessageFromError } from '#/helpers/enqueueMessage.js';
 import {
     mergeDmChannels,

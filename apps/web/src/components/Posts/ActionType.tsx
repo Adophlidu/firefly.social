@@ -8,12 +8,12 @@ import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { first } from 'lodash-es';
+import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
 import { ThreadBody } from '#/components/Posts/ThreadBody.js';
 import { ThreadBodyWithQuery } from '#/components/Posts/ThreadBodyWithQuery.js';
-import { usePathname } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSamePost } from '#/helpers/isSamePost.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';

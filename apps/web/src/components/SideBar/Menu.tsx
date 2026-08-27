@@ -13,6 +13,7 @@ import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
+import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -30,7 +31,6 @@ import { PredictionMenu } from '#/components/SideBar/PredictionMenu.js';
 import { Profile } from '#/components/SideBar/Profile.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
-import { usePathname } from '#/esm/navigation.js';
 import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import FireflyMonochromeIcon from '@dimensiondev/assets/firefly-monochrome.svg';
 import TipIcon from '@dimensiondev/assets/tips.svg';
 import { Source, TipsDetailViewType, TipsNotificationType } from '@dimensiondev/enums';
@@ -17,7 +18,6 @@ import { TipsTransactionActions } from '#/components/Tips/TipsTransactionActions
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { Image } from '#/esm/Image.js';
 import { Link } from '#/esm/Link.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';

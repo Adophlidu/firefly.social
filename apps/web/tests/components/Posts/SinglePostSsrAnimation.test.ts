@@ -42,9 +42,11 @@ vi.mock('#/components/Prediction/PredictionContext.js', async () => {
     return { PredictionContext: createContext({}) };
 });
 vi.mock('#/configs/queryClient.js', () => ({ queryClient: { removeQueries: vi.fn() } }));
-vi.mock('#/esm/navigation.js', () => ({
-    usePathname: () => '/posts',
+vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ push: vi.fn() }),
+}));
+vi.mock('next/navigation.js', () => ({
+    usePathname: () => '/posts',
 }));
 vi.mock('#/helpers/getPostUrl.js', () => ({ getPostUrl: () => '/post/Farcaster/post-1' }));
 vi.mock('#/helpers/lpt1.js', () => ({ buildOrbComposePayload: vi.fn() }));

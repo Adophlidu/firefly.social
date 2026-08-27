@@ -51,8 +51,11 @@ git diff origin/main...HEAD --name-only | grep -E '^packages/(hooks|web3|web3-ut
 # Relative imports (forbidden — use #/ alias)
 git diff origin/main...HEAD | grep -E "^\+.*from ['\"]\.\.?/" | grep -v "node_modules"
 
-# Direct next/image, next/link, next/navigation (forbidden — use #/esm/ shims)
-git diff origin/main...HEAD | grep -E "^\+.*from ['\"]next/(image|link|navigation)['\"]"
+# Direct next/image, next/link, next/dynamic (forbidden — use #/esm/ shims)
+git diff origin/main...HEAD | grep -E "^\+.*from ['\"]next/(image|link|dynamic)['\"]"
+
+# useRouter imported straight from next/navigation (forbidden — use @bprogress/next)
+git diff origin/main...HEAD | grep -E "^\+.*import \{[^}]*useRouter[^}]*\} from ['\"]next/navigation"
 
 # clsx / cx / template-literal class names (forbidden — use classNames)
 git diff origin/main...HEAD | grep -E "^\+.*from ['\"](clsx|classnames)['\"]"

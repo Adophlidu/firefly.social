@@ -4,9 +4,8 @@ import type { PageRoute } from '@dimensiondev/enums';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
+import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useState } from 'react';
-
-import { usePathname } from '#/esm/navigation.js';
 
 interface RE {
     r: string;

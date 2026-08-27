@@ -5,11 +5,11 @@ import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { uniqBy } from 'lodash-es';
+import { useSearchParams } from 'next/navigation.js';
 import { useCallback } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionPolymarketListItem } from '#/components/Prediction/PredictionPolymarketListItem.js';
-import { useSearchParams } from '#/esm/navigation.js';
 import { collapsePeriodicCryptoEvents } from '#/helpers/prediction/category/collapsePeriodicCryptoEvents.js';
 import { usePolymarketListSportsPrices } from '#/hooks/prediction/usePolymarketListSportsPrices.js';
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';

@@ -10,7 +10,7 @@ const { navigationState } = vi.hoisted(() => ({
     navigationState: { pathname: '/' },
 }));
 
-vi.mock('#/esm/navigation.js', () => ({
+vi.mock('next/navigation.js', () => ({
     usePathname: () => navigationState.pathname,
 }));
 

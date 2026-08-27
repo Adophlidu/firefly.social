@@ -1,8 +1,7 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { useEffect } from 'react';
-
-import { useRouter } from '#/esm/navigation.js';
 
 export default function Page() {
     const router = useRouter();

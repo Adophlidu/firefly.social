@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import MoreIcon from '@dimensiondev/assets/more-fill.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { SORTED_SEARCHABLE_POST_BY_PROFILE_SOURCES } from '@dimensiondev/constants/computed';
@@ -19,7 +20,6 @@ import { MuteAllByProfile } from '#/components/Actions/MuteAllProfile.js';
 import { MuteProfileButton } from '#/components/Actions/MuteProfileButton.js';
 import { ReportProfileButton } from '#/components/Actions/ReportProfileButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';

@@ -57,9 +57,11 @@ vi.mock('#/esm/Link.js', () => ({
     Link: ({ children }: { children?: ReactNode }) => createElement('a', null, children),
 }));
 
-vi.mock('#/esm/navigation.js', () => ({
-    usePathname: () => '/token/cex/gho',
+vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ replace: vi.fn() }),
+}));
+vi.mock('next/navigation.js', () => ({
+    usePathname: () => '/token/cex/gho',
     useSearchParams: () => searchParamsMock(),
 }));
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { Source } from '@dimensiondev/enums';
 import { DisableScrollRestoreContext } from '@dimensiondev/ui/DisableScrollRestore';
@@ -9,7 +10,7 @@ import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { formatAddress, isSameAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
 import { compact } from 'lodash-es';
-import type { ReadonlyURLSearchParams } from 'next/navigation.js';
+import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from 'next/navigation.js';
 import { type HTMLProps, memo, Suspense, useCallback, useContext, useMemo, useState, useTransition } from 'react';
 
 import TokenPageLoading from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/loading.js';
@@ -19,7 +20,6 @@ import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapTimeline, type SwapTimelineProps } from '#/components/Swap/SwapTimeline.js';
 import { TokenContext } from '#/components/Token/TokenContext.js';
 import { Link } from '#/esm/Link.js';
-import { usePathname, useRouter, useSearchParams } from '#/esm/navigation.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { swapActivityToTradeRecord } from '#/helpers/swapActivityToTradeRecord.js';

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter as useNextRouter } from '@bprogress/next';
 import CloudIcon from '@dimensiondev/assets/cloud.svg';
 import EditIcon from '@dimensiondev/assets/edit.svg';
 import LogoutIcon from '@dimensiondev/assets/log-out.svg';
@@ -22,7 +23,6 @@ import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { openLogoutModal } from '#/controllers/openLogoutModal.js';
 import { openAndWaitForClosePasswordModal } from '#/controllers/openPasswordModal.js';
 import { openSignInToFireflyAppModal } from '#/controllers/openSignInToFireflyAppModal.js';
-import { useRouter as useNextRouter } from '#/esm/navigation.js';
 import { enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { getAccountsFromStorage } from '#/helpers/getAccountsFromStorage.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';

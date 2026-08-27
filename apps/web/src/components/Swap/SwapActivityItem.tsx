@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
@@ -26,7 +27,6 @@ import { SwapActions } from '#/components/Swap/SwapActions.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
-import { useRouter } from '#/esm/navigation.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';

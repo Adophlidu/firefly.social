@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from '@bprogress/next';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SUPPORTED_MULTIPLE_EMBED_SOURCES } from '@dimensiondev/constants/computed';
 import { MIN_CHAR_LENGTH_TO_TRANSLATE, RP_HASH_TAG } from '@dimensiondev/constants/static';
@@ -18,6 +19,7 @@ import { removeAtEnd } from '@dimensiondev/utils/removeAtEnd';
 import { trimify } from '@dimensiondev/utils/trimify';
 import { Trans } from '@lingui/react/macro';
 import { isUndefined } from 'lodash-es';
+import { usePathname } from 'next/navigation.js';
 import { memo, useMemo, useState } from 'react';
 
 import { TwitterArticleBody } from '#/components/Article/TwitterArticleBody.js';
@@ -37,7 +39,6 @@ import { RedPacketCard } from '#/components/RedPacket/RedPacketCard.js';
 import { TruthSocialPostMarkup } from '#/components/TrumpTruthSocial/TruthSocialPostMarkup.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { IS_APPLE, IS_SAFARI } from '#/constants/browser.js';
-import { usePathname, useRouter } from '#/esm/navigation.js';
 import { getEncryptedPayloadFromText } from '#/helpers/getEncryptedPayloadFromText.js';
 import { getPollIdFromLink } from '#/helpers/getPollIdFromLink.js';
 import { getPostUrl } from '#/helpers/getPostUrl.js';

@@ -8,12 +8,12 @@ import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { Plural, Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
 import { compact, sumBy } from 'lodash-es';
+import { usePathname } from 'next/navigation.js';
 import { Fragment, type HTMLProps, memo, type ReactNode, useMemo } from 'react';
 
 import { PostPublishPlatform } from '#/components/Actions/PostPublishPlatform.js';
 import { Link } from '#/components/Link.js';
 import { ChannelAnchor } from '#/components/Posts/ChannelAnchor.js';
-import { usePathname } from '#/esm/navigation.js';
 import { formatLocalizedDate, formatLocalizedTime, getTimeLeft } from '#/helpers/formatTimestamp.js';
 import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 import { useLocale } from '#/hooks/useLocale.js';

@@ -3,6 +3,7 @@
 import type { LoginFallbackSource, ProfilePageSource, RequestedLoginSource } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { useQuery } from '@tanstack/react-query';
+import { notFound } from 'next/navigation.js';
 import { memo, type ReactNode } from 'react';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -12,7 +13,6 @@ import { ProfileInfoCard } from '#/components/Profile/ProfileInfoCard.js';
 import { ProfileSourceTabs } from '#/components/Profile/ProfileSourceTabs/index.js';
 import { SuspendedAccountFallback } from '#/components/SuspendedAccountFallback.js';
 import { STALE_TIMES } from '#/constants/query.js';
-import { notFound } from '#/esm/navigation.js';
 import { classifyProfileAccessError } from '#/helpers/classifyProfileAccessError.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useAsyncStatus } from '#/hooks/useAsyncStatus.js';

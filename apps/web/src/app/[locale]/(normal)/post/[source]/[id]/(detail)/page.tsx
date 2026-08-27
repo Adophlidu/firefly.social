@@ -1,11 +1,11 @@
 import type { SocialSourceInURL } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { Trans } from '@lingui/react/macro';
+import { notFound } from 'next/navigation.js';
 
 import { PageDetail } from '#/app/[locale]/(normal)/post/[source]/[id]/(detail)/client.js';
 import { Comeback } from '#/components/Comeback.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
-import { notFound } from '#/esm/navigation/server.js';
 import { isRequestedLoginSource } from '#/helpers/isRequestedLoginSource.js';
 import { isSocialSourceInUrl } from '#/helpers/isSource.js';
 import { isValidPostId } from '#/helpers/postId.js';

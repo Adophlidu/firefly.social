@@ -8,9 +8,9 @@ import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { applyDocumentThemeClass, readThemeSources, resolveIsDarkMode } from '@dimensiondev/utils/resolveIsDarkMode';
 import { isServer } from '@tanstack/react-query';
+import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 
-import { usePathname } from '#/esm/navigation.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { persistSharerSession } from '#/helpers/sharerSession.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
