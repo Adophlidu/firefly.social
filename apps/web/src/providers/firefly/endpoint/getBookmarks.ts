@@ -12,6 +12,7 @@ import urlcat from 'urlcat';
 
 import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { normalizeCast } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { BookmarkResponse, Cast } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -31,7 +32,7 @@ export async function getBookmarks(indicator?: PageIndicator): Promise<Pageable<
         const posts = compact(
             response.data?.list.map((x) => {
                 if (!x.post_content || isEmpty(x.post_content)) return null;
-                const formatted = formatFarcasterPostFromFirefly(x.post_content);
+                const formatted = formatFarcasterPostFromFirefly(normalizeCast(x.post_content));
                 if (!formatted) return null;
                 return {
                     ...formatted,

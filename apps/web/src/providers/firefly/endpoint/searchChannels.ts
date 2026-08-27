@@ -10,6 +10,7 @@ import urlcat from 'urlcat';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { formatBriefChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
+import { normalizeChannelBrief } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import type { SearchChannelsResponse } from '#/providers/types/Firefly.js';
 import type { Channel } from '#/providers/types/SocialMedia.js';
 import { settings } from '#/settings/index.js';
@@ -22,7 +23,7 @@ export async function searchChannels(q: string, indicator?: PageIndicator): Prom
     });
     const response = await fetchJson<SearchChannelsResponse>(url);
     const data = resolveFireflyResponseData(response);
-    const channels = data.channels.map((x) => formatBriefChannelFromFirefly(x));
+    const channels = data.channels.map((x) => formatBriefChannelFromFirefly(normalizeChannelBrief(x)));
 
     return createPageable(
         channels,

@@ -12,6 +12,7 @@ import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData
 import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
 import { resolveFidFromAbnormalFarHandle } from '#/providers/farcaster/isAbnormalFarHandle.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
+import { normalizeCasts } from '#/providers/firefly/farcaster-hub-v3/normalizeFarcasterHubV3.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { CastsResponse } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
@@ -37,7 +38,7 @@ export async function getRepliesPostsByProfileId(
         });
 
         const { casts, cursor } = resolveFireflyResponseData(response);
-        const posts = casts.map((cast) => formatFarcasterPostFromFirefly(cast));
+        const posts = normalizeCasts(casts).map((cast) => formatFarcasterPostFromFirefly(cast));
 
         return createPageable(
             posts,

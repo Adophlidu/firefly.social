@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest';
 
+import { formatFarcasterPostFromFirefly } from '#/providers/farcaster/formatFarcasterPostFromFirefly.js';
 import {
     normalizeCast,
+    normalizeChannelBrief,
     normalizeChannelsPage,
     normalizeCommentsPage,
     normalizeDiscoverChannels,
@@ -98,6 +100,31 @@ describe('normalizeCast', () => {
         expect(cast.quotedCast?.hash).toBe('0x2');
         expect(cast.quotedCast?.text).toBe('original');
     });
+
+    test('lets formatFarcasterPostFromFirefly rebuild media from v3 embedded_urls', () => {
+        const post = formatFarcasterPostFromFirefly(
+            normalizeCast({
+                fid: 123,
+                hash: '0xabc',
+                text: 'hello https://example.com/photo.png',
+                embeds: [],
+                mentions: [],
+                mentions_positions: [],
+                created_at: '',
+                deleted_at: null,
+                likeCount: 0,
+                recastCount: 0,
+                quotedCount: 0,
+                replyCount: 0,
+                liked: false,
+                recasted: false,
+                bookmarked: false,
+                embedded_urls: ['https://example.com/photo.png'],
+            }),
+        );
+
+        expect(post.metadata.content?.attachments?.[0]?.uri).toBe('https://example.com/photo.png');
+    });
 });
 
 describe('normalizeUsersPage', () => {
@@ -187,6 +214,21 @@ describe('normalizeChannelsPage', () => {
 
         expect(page.channels[0]?.parent_url).toBe('https://farcaster.xyz/~/channel/dev');
         expect(page.cursor).toBe('c2');
+    });
+});
+
+describe('normalizeChannelBrief', () => {
+    test('fills parent_url from url when v3 omits it', () => {
+        expect(
+            normalizeChannelBrief({
+                description: '',
+                id: 'dev',
+                image_url: '',
+                name: 'Dev',
+                parent_url: undefined as unknown as string,
+                url: 'https://farcaster.xyz/~/channel/dev',
+            }).parent_url,
+        ).toBe('https://farcaster.xyz/~/channel/dev');
     });
 });
 
