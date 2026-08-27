@@ -1,6 +1,7 @@
 import type { SocialSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import { mergeLists } from '@dimensiondev/utils/mergeLists';
+import { timeout } from '@dimensiondev/utils/timeout';
 import { compact } from '@dimensiondev/workers-shared/helpers/compact.js';
 import { fetchFireflyRpc } from '@dimensiondev/workers-shared/helpers/fetchFireflyRpc.js';
 import { resolveSocialSourceInUrl } from '@dimensiondev/workers-shared/helpers/resolveSource.js';
@@ -14,6 +15,9 @@ const suggestedLensGroups = [
     { name: 'defi', id: '0xEB8865c981F345c2F9E7d843b840ea2695cCC648' },
     { name: 'lens', id: '0xb2953F8f18A6E58187F721D10244fdCa12E42415' },
 ];
+// Lens has been flaky/slow lately; don't let it hold up the merged multi-platform list.
+const LENS_REQUEST_TIMEOUT = 3 * 1000;
+
 const fixedChannelConfig: Partial<Record<SocialSource, string[]>> = {
     [Source.Farcaster]: ['firefly-garden'],
     [Source.Lens]: suggestedLensGroups.map((x) => x.id),
@@ -40,6 +44,11 @@ export async function getTrendingChannels(
     count: number,
     c: Context,
 ): Promise<SuggestedChannel[]> {
-    const result = await Promise.allSettled(sources.map((source) => getTrendingChannelsBySource(source, count, c)));
+    const result = await Promise.allSettled(
+        sources.map((source) => {
+            const task = getTrendingChannelsBySource(source, count, c);
+            return source === Source.Lens ? timeout(task, LENS_REQUEST_TIMEOUT, 'Lens channels timeout') : task;
+        }),
+    );
     return mergeLists(...compact(result.map((x) => (x.status === 'fulfilled' ? x.value : null))));
 }
