@@ -3,10 +3,7 @@
 import { AsyncStatus, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
-import { runInSafe } from '@dimensiondev/utils/runInSafe';
-import { jwtDecode } from 'jwt-decode';
 
-import { FetchError } from '#/constants/error.js';
 import { createSelectors } from '#/helpers/createSelector.js';
 import { logger } from '#/libs/Logger.js';
 import { getBskyProfileById } from '#/providers/bsky/getBskyProfileById.js';
@@ -36,18 +33,12 @@ const state = createProfileState(
                     await bskySessionHolder.resumeSession(bskySession);
                 }
             } catch (error) {
-                logger.error(`[bsky store] error occurs when restore profile store ${error}`);
-                if (error instanceof FetchError) return;
-
-                const bskySession = state.currentProfileSession as BskySession | null;
-                if (!bskySession) return;
-
-                captureException(ExceptionId.CUSTOM_ERROR, error, {
-                    type: 'resume_bsky_session',
-                    profileId: bskySession.did,
-                    now: Date.now().toString(),
-                    accessTokenExp: runInSafe(() => jwtDecode(bskySession.sessionPayload.accessJwt)?.exp) || '',
-                    refreshTokenExp: runInSafe(() => jwtDecode(bskySession.sessionPayload.refreshJwt)?.exp) || '',
+                logger.error('[bsky store] failed to restore profile session');
+                state.clear();
+                bskySessionHolder.removeSession();
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'useBskyProfileStore',
+                    op: 'rehydrateSession',
                 });
             } finally {
                 state.__setStatus__(AsyncStatus.Idle);

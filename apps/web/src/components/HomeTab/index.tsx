@@ -8,11 +8,11 @@ import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
-import { useMemo, useRef } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
 
 import { ActivitiesFilter } from '#/components/HomeTab/ActivitiesFilter.js';
 import { DiscoverFilter } from '#/components/HomeTab/DiscoverFilter.js';
-import { Link } from '#/components/Link.js';
+import { IntentPrefetchLink, NoPrefetchLink } from '#/components/HomeTab/IntentPrefetchLink.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { ChainFilter } from '#/components/Swap/ChainFilter.js';
 import { SolidTabs } from '#/components/Tabs/SolidTabs.js';
@@ -98,7 +98,7 @@ export function HomeTabs({
         const parsedHomePageUrl = parseDiscoverPageUrl(stablePathname);
         if (parsedHomePageUrl) {
             return {
-                source: parsedHomePageUrl.source,
+                source: parsedHomePageUrl.source === Source.WorldCup ? Source.Prediction : parsedHomePageUrl.source,
                 tab: HomeTab.Discover,
             } as const;
         }
@@ -143,16 +143,18 @@ export function HomeTabs({
                                                     types[tab].includes(source) && tab !== currentTab
                                                         ? source
                                                         : types[tab][0];
+                                                const TabLink =
+                                                    tab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink;
                                                 return (
                                                     <MenuItem key={tab}>
-                                                        <Link
+                                                        <TabLink
                                                             href={resolveHomeUrl(tab, type)}
                                                             className={classNames('px-3 py-1 hover:opacity-100', {
                                                                 'opacity-60': currentTab !== tab,
                                                             })}
                                                         >
                                                             {tabLabels[tab]}
-                                                        </Link>
+                                                        </TabLink>
                                                     </MenuItem>
                                                 );
                                             })}
@@ -170,6 +172,7 @@ export function HomeTabs({
                     <SolidTabs<Source>
                         data={types[currentTab]}
                         link={(x) => resolveHomeUrl(currentTab, x)}
+                        LinkComponent={currentTab === HomeTab.Discover ? IntentPrefetchLink : NoPrefetchLink}
                         isSelected={(x) => x === source}
                         // eslint-disable-next-line react/no-unstable-nested-components
                         itemRender={(x) => {
@@ -198,7 +201,9 @@ export function HomeTabs({
                         }}
                     />
                     {source === Source.Posts ? (
-                        <DiscoverFilter tab={currentTab} />
+                        <Suspense fallback={<div className="size-10" aria-hidden />}>
+                            <DiscoverFilter tab={currentTab} />
+                        </Suspense>
                     ) : source === Source.Transactions ? (
                         isFollowingTab ? (
                             <TradesTypeFilter namespace={TradesFilterNamespace.Following} pageSource="home" />
@@ -206,7 +211,9 @@ export function HomeTabs({
                             <ChainFilter networkType={NetworkType.Ethereum} />
                         )
                     ) : source === Source.Activities ? (
-                        <ActivitiesFilter namespace={ActivitiesFilterNamespace.Home} hasMatters={!isFollowingTab} />
+                        <Suspense fallback={<div className="size-10" aria-hidden />}>
+                            <ActivitiesFilter namespace={ActivitiesFilterNamespace.Home} hasMatters={!isFollowingTab} />
+                        </Suspense>
                     ) : null}
                 </div>
             ) : null}

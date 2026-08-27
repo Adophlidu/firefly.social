@@ -1,5 +1,5 @@
 import { SEVEN_DAYS } from '@dimensiondev/constants/static';
-import { Source, SourceInURL } from '@dimensiondev/enums';
+import { AsyncStatus, Source, SourceInURL } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { parseJson } from '@dimensiondev/utils/parseJson';
@@ -34,6 +34,13 @@ import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import { setPrivyAsLensManager } from '#/providers/lens/setPrivyAsLensManager.js';
 import { captureAccountLoginEvent } from '#/providers/telemetry/captureAccountEvent.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
+import {
+    assertTwitterAuthTransition,
+    beginTwitterAuthTransition,
+    isTwitterAuthTransitionCurrent,
+    runTwitterAuthTransition,
+    TwitterAuthTransitionSupersededError,
+} from '#/providers/twitter/AuthTransition.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';
 import type { Account } from '#/providers/types/Account.js';
@@ -186,16 +193,33 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                     session,
                     origin: 'sync',
                 } satisfies Account;
-                profileState.addAccount(account, !currentSession);
                 if (!currentSession) {
-                    await lensSessionHolder.resumeSession(session);
-                    await runInSafeAsync(() => setPrivyAsLensManager(account), {
-                        onError: (error) =>
-                            captureException(ExceptionId.RUNTIME_ERROR, error, {
-                                handler: 'metrics',
-                                op: 'setPrivyAsLensManager',
-                            }),
-                    });
+                    profileState.__setStatus__(AsyncStatus.Pending);
+
+                    try {
+                        profileState.addAccount(account, true);
+                        await lensSessionHolder.resumeSession(session);
+                        await runInSafeAsync(() => setPrivyAsLensManager(account), {
+                            onError: (error) =>
+                                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                    handler: 'metrics',
+                                    op: 'setPrivyAsLensManager',
+                                }),
+                        });
+                    } catch (error) {
+                        profileState.removeAccount(account);
+                        profileState.resetCurrentAccount();
+                        lensSessionHolder.removeSession();
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'metrics',
+                            op: 'resumeLensSession',
+                        });
+                        continue;
+                    } finally {
+                        profileState.__setStatus__(AsyncStatus.Idle);
+                    }
+                } else {
+                    profileState.addAccount(account, false);
                 }
 
                 captureAccountLoginEvent(account);
@@ -217,19 +241,34 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                     now,
                     FAKE_SIGNER_REQUEST_TOKEN,
                 );
-                if (!currentSession) sessionHolder.resumeSession(session);
-
                 const account = {
                     profile,
                     session,
                     origin: 'sync',
                 } satisfies Account;
-                profileState.addAccount(account, !currentSession);
-                captureAccountLoginEvent(account);
-
                 if (!currentSession) {
-                    await runInSafeAsync(() => getProfileState(source)?.refreshCurrentAccount(false));
+                    profileState.__setStatus__(AsyncStatus.Pending);
+
+                    try {
+                        profileState.addAccount(account, true);
+                        await sessionHolder.resumeSession(session);
+                        await runInSafeAsync(() => getProfileState(source)?.refreshCurrentAccount(false));
+                    } catch (error) {
+                        profileState.removeAccount(account);
+                        profileState.resetCurrentAccount();
+                        sessionHolder.removeSession();
+                        captureException(ExceptionId.RUNTIME_ERROR, error, {
+                            handler: 'metrics',
+                            op: 'resumeFarcasterSession',
+                        });
+                        continue;
+                    } finally {
+                        profileState.__setStatus__(AsyncStatus.Idle);
+                    }
+                } else {
+                    profileState.addAccount(account, false);
                 }
+                captureAccountLoginEvent(account);
                 newAccounts.push(account);
                 break;
             }
@@ -262,16 +301,44 @@ export async function mergeMetrics(passcode: string, enqueueMessage = true) {
                     continue;
                 }
 
-                if (!currentSession) {
-                    sessionHolder.resumeSession(session);
-                    await TwitterAuthProvider.login();
-                }
                 const account = {
                     profile,
                     session,
                     origin: 'sync',
                 } satisfies Account;
-                profileState.addAccount(account, true);
+                if (!currentSession) {
+                    const transition = beginTwitterAuthTransition();
+                    profileState.__setStatus__(AsyncStatus.Pending);
+
+                    try {
+                        const sessionPayload = await runTwitterAuthTransition(transition, async (signal) => {
+                            profileState.addAccount(account, true);
+                            await sessionHolder.resumeSession(session);
+                            signal.throwIfAborted();
+                            return TwitterAuthProvider.login(false, signal);
+                        });
+                        if (!sessionPayload) throw new Error('Failed to restore Twitter session.');
+                        assertTwitterAuthTransition(transition);
+                    } catch (error) {
+                        if (!(error instanceof TwitterAuthTransitionSupersededError)) {
+                            profileState.removeAccount(account);
+                            profileState.resetCurrentAccount();
+                            sessionHolder.removeSession();
+                            profileState.__setStatus__(AsyncStatus.Idle);
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'metrics',
+                                op: 'resumeTwitterSession',
+                            });
+                        }
+                        continue;
+                    } finally {
+                        if (isTwitterAuthTransitionCurrent(transition)) {
+                            profileState.__setStatus__(AsyncStatus.Idle);
+                        }
+                    }
+                } else {
+                    profileState.addAccount(account, false);
+                }
                 captureAccountLoginEvent(account);
                 newAccounts.push(account);
                 break;

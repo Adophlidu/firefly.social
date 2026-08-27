@@ -8,8 +8,11 @@ interface Props extends PropsWithChildren {
     otherwise?: ReactNode;
 }
 
+export function isWithinDiscover(segments: string[]) {
+    return segments.includes('(discover)') || segments.includes('discover') || segments.includes('explore');
+}
+
 export function WithinDiscover({ children, otherwise }: Props) {
     const segments = useSelectedLayoutSegments();
-    const withinDiscover = segments.includes('discover') || segments.includes('explore');
-    return withinDiscover ? children : otherwise;
+    return isWithinDiscover(segments) ? children : otherwise;
 }

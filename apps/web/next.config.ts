@@ -37,6 +37,18 @@ const linguiReactEntry = resolveLinguiEsmRelative('@lingui/react');
 const config: NextConfig = {
     allowedDevOrigins: ['firefly.social'],
     cacheComponents: true,
+    cacheLife: {
+        homeFeed: {
+            stale: 60,
+            revalidate: 60,
+            expire: 3_600,
+        },
+        homeFeedPartial: {
+            stale: 30,
+            revalidate: 10,
+            expire: 60,
+        },
+    },
     productionBrowserSourceMaps: false,
 
     // Vercel Skew Protection: pins clients to their deployment so RSC router-state

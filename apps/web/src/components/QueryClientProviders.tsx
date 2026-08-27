@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { getQueryClient } from '#/configs/queryClient.js';
+import { shouldDehydrateQuery } from '#/helpers/shouldDehydrateQuery.js';
 import { RefetchOnResume } from '#/hooks/useRefetchOnResume.js';
 
 export function QueryClientProviders({ children }: { children: ReactNode }) {
@@ -15,7 +16,9 @@ export function QueryClientProviders({ children }: { children: ReactNode }) {
     const [client] = useState(getQueryClient);
     return (
         <QueryClientProvider client={client}>
-            <ReactQueryStreamedHydration>{children}</ReactQueryStreamedHydration>
+            <ReactQueryStreamedHydration options={{ dehydrate: { shouldDehydrateQuery } }}>
+                {children}
+            </ReactQueryStreamedHydration>
             <RefetchOnResume />
         </QueryClientProvider>
     );

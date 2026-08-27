@@ -196,9 +196,13 @@ class OfficialSocialMedia implements Provider {
         const url = urlcat(`/api/twitter/followingTimeline`, {
             limit: 25,
             cursor: indicator?.id,
-            signal,
         });
-        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<TweetV2PaginableTimelineResult>>(url);
+        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<TweetV2PaginableTimelineResult>>(
+            url,
+            {
+                signal,
+            },
+        );
         const data = resolveTwitterResponseData(response);
         return formatTweetsPage(data, indicator);
     }

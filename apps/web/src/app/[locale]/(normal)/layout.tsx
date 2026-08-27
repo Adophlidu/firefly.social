@@ -16,6 +16,12 @@ import { TwitterDeveloperAccountBanner } from '#/components/TwitterDeveloperAcco
 // Left offset that clears the fixed navigation sidebar; shared by every main content column.
 const SIDEBAR_OFFSET = 'md:pl-[235px] lg:pl-[289px]';
 
+// This shell resolves pathname-dependent navigation above every normal page.
+// Unknown dynamic params need to block instead of falling back to a Suspense
+// boundary around the whole application, which would hide RSC feed content.
+// Keep this scoped here so the separate Event layout retains its static shell.
+export const instant = false;
+
 const parallelSidebarPatterns: Array<`/${string}`> = [
     '/following/trades',
     '/polymarket/event/:id',
@@ -108,7 +114,11 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
                                     isOneOf={['/search/prediction']}
                                     otherwise={<DefaultRightSidebarContent />}
                                 >
-                                    <SearchPredictionFilterSidebar />
+                                    {/* nuqs reads searchParams here. Keep its URL boundary local so
+                                        it cannot hide the page and both navigation sidebars. */}
+                                    <Suspense fallback={null}>
+                                        <SearchPredictionFilterSidebar />
+                                    </Suspense>
                                 </IfPathname>
                             }
                         >

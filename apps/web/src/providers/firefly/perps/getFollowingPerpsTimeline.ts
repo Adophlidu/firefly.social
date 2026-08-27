@@ -7,10 +7,16 @@ import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { PerpsActivityTimeline } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-export async function getFollowingPerpsTimeline(coin: string | undefined, indicator?: PageIndicator, size = 25) {
+export async function getFollowingPerpsTimeline(
+    coin: string | undefined,
+    indicator?: PageIndicator,
+    size = 25,
+    signal?: AbortSignal,
+) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/timeline/perps');
-    const response = await fireflySessionHolder.fetch<PerpsActivityTimeline>(url, {
+    const response = await fireflySessionHolder.fetchWithSession<PerpsActivityTimeline>(url, {
         method: 'POST',
+        signal,
         body: JSON.stringify({
             platformFollowing: 'all',
             coin,

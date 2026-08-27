@@ -16,6 +16,7 @@ export async function discoverBskyPostsById(
     indicator?: PageIndicator,
     signal?: AbortSignal,
 ): Promise<Pageable<Post, PageIndicator>> {
+    bskySessionHolder.assertSession();
     const response = await bskySessionHolder.agent.getTimeline(
         {
             cursor: indicator?.id,

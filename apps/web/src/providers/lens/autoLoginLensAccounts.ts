@@ -75,7 +75,7 @@ export async function autoLoginLensAccounts({ updateStore = true }: Options = {}
 
     // 7. update profile store
     if (updateStore) {
-        updateLensAccounts(newAccounts);
+        await updateLensAccounts(newAccounts);
     }
 
     return newAccounts;

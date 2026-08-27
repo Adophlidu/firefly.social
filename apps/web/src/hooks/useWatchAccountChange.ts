@@ -2,16 +2,18 @@ import { PageRoute } from '@dimensiondev/enums';
 import { bom } from '@dimensiondev/utils/bom';
 import { delay } from '@dimensiondev/utils/delay';
 import { t } from '@lingui/core/macro';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
     EVENT_FIREFLY_SESSION_EXPIRED,
     EVENT_FIREFLY_SESSION_FORBIDDEN,
     EVENT_FIREFLY_SESSION_REFRESHED,
+    EVENT_FIREFLY_SESSION_SWITCHED,
     EVENT_FIREFLY_SESSION_UNAUTHORIZED,
 } from '#/constants/event.js';
 import { listenCustomEvent } from '#/helpers/dispatchCustomEvents.js';
 import { enqueueForbiddenMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
+import { writeHomeSessionHint } from '#/helpers/homeSessionHint.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { SessionFactory } from '#/providers/base/SessionFactory.js';
 import type { FireflySession } from '#/providers/firefly/Session.js';
@@ -20,7 +22,7 @@ import { removeAccountByProfileId, removeAllAccounts, removeCurrentAccount } fro
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
 export function useWatchAccountChange() {
-    const isForbiddenErrorRef = useRef(false);
+    const [isForbiddenError, setIsForbiddenError] = useState(false);
 
     useEffect(() => {
         const abortController = new AbortController();
@@ -31,10 +33,15 @@ export function useWatchAccountChange() {
                 if (!bom.location) return;
                 if (!fireflySessionHolder.session) return;
 
-                isForbiddenErrorRef.current = true;
+                setIsForbiddenError(true);
                 abortController.abort();
                 enqueueForbiddenMessage();
+                // The server-side hint must fail closed as soon as the session is
+                // known to be invalid. Local account cleanup can involve multiple
+                // persisted stores and must not delay or prevent this write.
+                writeHomeSessionHint('0');
                 await removeAllAccounts();
+
                 await delay(5000);
 
                 bom.location.href = PageRoute.Signup;
@@ -55,7 +62,19 @@ export function useWatchAccountChange() {
                 // Clear every local session so the next visit starts clean. This runs
                 // in-app (signOut + stores live inside the providers); the global-error
                 // signed-out screen only handles the "Go to login" navigation.
+                writeHomeSessionHint('0');
                 await removeAllAccounts();
+            },
+            { signal: abortController.signal },
+        );
+
+        listenCustomEvent(
+            EVENT_FIREFLY_SESSION_SWITCHED,
+            () => {
+                // `firefly-state` is shared across tabs. The other tab already
+                // committed the new account, so reload this tab's in-memory
+                // stores without running global logout cleanup against B.
+                bom.location?.reload();
             },
             { signal: abortController.signal },
         );
@@ -96,5 +115,5 @@ export function useWatchAccountChange() {
         return () => abortController.abort();
     }, []);
 
-    return { isForbiddenError: isForbiddenErrorRef.current };
+    return { isForbiddenError };
 }

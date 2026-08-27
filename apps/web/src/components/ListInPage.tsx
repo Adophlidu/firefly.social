@@ -3,10 +3,10 @@
 import type { LoginFallbackSource } from '@dimensiondev/enums';
 import { Source } from '@dimensiondev/enums';
 import {
+    type InfiniteQueryResultLike,
     ListInPage as GenericListInPage,
     type ListInPageProps as GenericListInPageProps,
 } from '@dimensiondev/ui/ListInPage';
-import type { UseSuspenseInfiniteQueryResult } from '@tanstack/react-query';
 import type { StateSnapshot } from 'react-virtuoso';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
@@ -18,7 +18,7 @@ export interface ListInPageProps<T = unknown, C = unknown> extends Omit<
     GenericListInPageProps<T, C>,
     'queryResult' | 'loginFallback' | 'noResultsMessage' | 'restoreStateFrom' | 'onScrollStateSnapshot'
 > {
-    queryResult: UseSuspenseInfiniteQueryResult<T[]>;
+    queryResult: InfiniteQueryResultLike<T>;
     loginRequired?: boolean;
     source: Source;
 }

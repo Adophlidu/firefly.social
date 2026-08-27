@@ -33,7 +33,7 @@ const LENS_ME_QUERY = `
     }
 ${LENS_ACCOUNT_FRAGMENTS}`;
 
-async function fetchMe(session: FireflyLensSession) {
+async function fetchMe(session: FireflyLensSession, signal?: AbortSignal) {
     const response = await fetchJson<{
         data: {
             me: {
@@ -45,6 +45,7 @@ async function fetchMe(session: FireflyLensSession) {
         errors?: Array<{ message: string }>;
     }>('https://api.lens.xyz/graphql', {
         method: 'POST',
+        signal,
         headers: {
             'X-Access-Token': session.token,
         },
@@ -59,14 +60,19 @@ async function fetchMe(session: FireflyLensSession) {
     }
 }
 
-export async function ensureFireflyLensSessionIsValid(session: FireflyLensSession): Promise<FireflyLensSession> {
+export async function ensureFireflyLensSessionIsValid(
+    session: FireflyLensSession,
+    signal?: AbortSignal,
+): Promise<FireflyLensSession> {
     try {
-        await fetchMe(session);
+        await fetchMe(session, signal);
 
         return session;
     } catch (err) {
         if (err instanceof FireflyLensSessionUnavailableError) {
-            return refreshFireflyLensSession(session);
+            const refreshed = await refreshFireflyLensSession(session);
+            signal?.throwIfAborted();
+            return refreshed;
         }
 
         throw err;

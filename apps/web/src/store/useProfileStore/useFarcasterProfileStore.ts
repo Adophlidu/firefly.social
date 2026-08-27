@@ -1,6 +1,7 @@
 'use client';
 
 import { AsyncStatus } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
 
 import { createSelectors } from '#/helpers/createSelector.js';
@@ -22,13 +23,21 @@ const state = createProfileState(
             state.upgrade();
 
             try {
+                state.__setStatus__(AsyncStatus.Pending);
                 if (state.currentProfileSession) {
                     const farcasterSession = state.currentProfileSession as FarcasterSession;
-                    farcasterSessionHolder.resumeSession(farcasterSession);
+                    await farcasterSessionHolder.resumeSession(farcasterSession);
                 }
                 if (state.currentProfile && state.currentProfile.isProUser === undefined) {
                     await state.refreshCurrentAccount();
                 }
+            } catch (error) {
+                // Profile refresh is best-effort during hydration. A transient
+                // network failure must not delete the persisted account/session.
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'useFarcasterProfileStore',
+                    op: 'rehydrateSession',
+                });
             } finally {
                 state.__setStatus__(AsyncStatus.Idle);
             }

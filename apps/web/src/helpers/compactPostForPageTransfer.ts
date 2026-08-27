@@ -1,5 +1,6 @@
 import { compactProfileForPageTransfer } from '#/helpers/compactProfileForPageTransfer.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
+import type { Poll } from '#/providers/types/Poll.js';
+import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
 
 type ViewerPostState = Pick<
     Post,
@@ -45,6 +46,43 @@ function compactAuthor(author: Post['author'], sharedAuthors?: Map<string, Post[
     return compacted;
 }
 
+function compactOptionalProfile(profile: Profile | undefined, sharedAuthors?: Map<string, Profile>) {
+    return profile ? compactAuthor(profile, sharedAuthors) : undefined;
+}
+
+function compactProfileList(profiles: Profile[] | undefined, sharedAuthors?: Map<string, Profile>) {
+    return profiles?.map((profile) => compactAuthor(profile, sharedAuthors));
+}
+
+function stripViewerChannelState(channel: Channel | undefined, sharedAuthors?: Map<string, Profile>) {
+    if (!channel) return undefined;
+
+    const publicChannel = {
+        ...channel,
+        hosts: compactProfileList(channel.hosts, sharedAuthors),
+        lead: compactOptionalProfile(channel.lead, sharedAuthors),
+    };
+    delete publicChannel.blocked;
+    delete publicChannel.canJoin;
+    delete publicChannel.canLeave;
+    delete publicChannel.isMember;
+    delete publicChannel.membershipStatus;
+    delete publicChannel.mutualFollowerCount;
+    return publicChannel;
+}
+
+function stripViewerPollState(poll: Poll | undefined) {
+    if (!poll) return undefined;
+    return {
+        ...poll,
+        options: poll.options.map((option) => {
+            const publicOption = { ...option };
+            delete publicOption.isVoted;
+            return publicOption;
+        }),
+    };
+}
+
 /**
  * Compact a related post (root/commentOn) down to one level: PostRoot/PostParent render these
  * on comment posts, and getThreads resolves the thread root from them on the client, so they
@@ -62,22 +100,51 @@ function compactRelatedPost(
     const compacted: Post = {
         ...stripViewerPostState(post),
         author: compactAuthor(post.author, sharedAuthors),
+        channel: stripViewerChannelState(post.channel, sharedAuthors),
+        comments: undefined,
         root: undefined,
         commentOn: undefined,
+        embedPosts: undefined,
+        firstComment: undefined,
+        mirrorOn: undefined,
+        mirrors: compactProfileList(post.mirrors, sharedAuthors),
+        moderator: compactOptionalProfile(post.moderator, sharedAuthors),
+        parentAuthor: compactOptionalProfile(post.parentAuthor, sharedAuthors),
+        poll: stripViewerPollState(post.poll),
+        quoteOn: undefined,
+        reactions: compactProfileList(post.reactions, sharedAuthors),
+        reporter: compactOptionalProfile(post.reporter, sharedAuthors),
+        threads: undefined,
     };
     sharedPosts?.set(key, compacted);
     return compacted;
 }
 
 /** Drop nested/heavy fields before passing post data through the RSC client boundary. */
-export function compactPostForPageTransfer(post: Post, shared?: Map<string, Post>): Post {
-    const sharedAuthors = new Map<string, Post['author']>();
+function compactPost(post: Post, sharedPosts: Map<string, Post>, sharedAuthors: Map<string, Post['author']>): Post {
     return {
         ...stripViewerPostState(post),
         author: compactAuthor(post.author, sharedAuthors),
-        root: post.root ? compactRelatedPost(post.root, shared, sharedAuthors) : undefined,
-        commentOn: post.commentOn ? compactRelatedPost(post.commentOn, shared, sharedAuthors) : undefined,
+        channel: stripViewerChannelState(post.channel, sharedAuthors),
+        commentOn: post.commentOn ? compactRelatedPost(post.commentOn, sharedPosts, sharedAuthors) : undefined,
+        comments: post.comments?.map((comment) => compactRelatedPost(comment, sharedPosts, sharedAuthors)),
+        embedPosts: post.embedPosts?.map((embedPost) => compactRelatedPost(embedPost, sharedPosts, sharedAuthors)),
+        firstComment: post.firstComment ? compactRelatedPost(post.firstComment, sharedPosts, sharedAuthors) : undefined,
+        mirrorOn: post.mirrorOn ? compactRelatedPost(post.mirrorOn, sharedPosts, sharedAuthors) : undefined,
+        mirrors: compactProfileList(post.mirrors, sharedAuthors),
+        moderator: compactOptionalProfile(post.moderator, sharedAuthors),
+        parentAuthor: compactOptionalProfile(post.parentAuthor, sharedAuthors),
+        poll: stripViewerPollState(post.poll),
+        quoteOn: post.quoteOn ? compactRelatedPost(post.quoteOn, sharedPosts, sharedAuthors) : undefined,
+        reactions: compactProfileList(post.reactions, sharedAuthors),
+        reporter: compactOptionalProfile(post.reporter, sharedAuthors),
+        root: post.root ? compactRelatedPost(post.root, sharedPosts, sharedAuthors) : undefined,
+        threads: post.threads?.map((thread) => compactRelatedPost(thread, sharedPosts, sharedAuthors)),
     };
+}
+
+export function compactPostForPageTransfer(post: Post, sharedPosts = new Map<string, Post>()): Post {
+    return compactPost(post, sharedPosts, new Map<string, Post['author']>());
 }
 
 export function compactPostsForPageTransfer(posts: Post[]) {
@@ -86,12 +153,5 @@ export function compactPostsForPageTransfer(posts: Post[]) {
     // interned the same way so repeated bylines do not bloat the SSR payload.
     const sharedPosts = new Map<string, Post>();
     const sharedAuthors = new Map<string, Post['author']>();
-    return posts.map((post) => {
-        return {
-            ...stripViewerPostState(post),
-            author: compactAuthor(post.author, sharedAuthors),
-            root: post.root ? compactRelatedPost(post.root, sharedPosts, sharedAuthors) : undefined,
-            commentOn: post.commentOn ? compactRelatedPost(post.commentOn, sharedPosts, sharedAuthors) : undefined,
-        };
-    });
+    return posts.map((post) => compactPost(post, sharedPosts, sharedAuthors));
 }

@@ -1,0 +1,38 @@
+import { createIndicator } from '@dimensiondev/utils/pageable';
+import { PageSize } from '@lens-protocol/client';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+
+const { fetchPosts, getLensClient } = vi.hoisted(() => ({ fetchPosts: vi.fn(), getLensClient: vi.fn(() => ({})) }));
+
+vi.mock('@lens-protocol/client/actions', () => ({ fetchPosts }));
+vi.mock('#/providers/lens/getLensClient.js', () => ({ getLensClient }));
+vi.mock('#/providers/lens/ensureLensResult.js', () => ({ ensureLensResult: (value: unknown) => value }));
+vi.mock('#/providers/lens/filterFeedsV3.js', () => ({}));
+vi.mock('#/providers/lens/formatLensPost.js', () => ({
+    filterFeedsV3: (items: unknown[]) => items,
+    formatLensPostV3: (item: unknown) => item,
+}));
+
+import { discoverLensPosts } from '#/providers/lens/discoverLensPosts.js';
+
+describe('discoverLensPosts', () => {
+    beforeEach(() => {
+        fetchPosts.mockReset();
+        fetchPosts.mockResolvedValue({ items: [], pageInfo: { next: null } });
+    });
+
+    test('uses the Lens ten-item page size for a ten-item request', async () => {
+        await discoverLensPosts(createIndicator(undefined, '', 10));
+
+        expect(fetchPosts).toHaveBeenCalledWith(
+            {},
+            expect.objectContaining({ cursor: undefined, pageSize: PageSize.Ten }),
+        );
+    });
+
+    test('uses the dedicated anonymous client when requested', async () => {
+        await discoverLensPosts(createIndicator(undefined, '', 10), { withSession: false });
+
+        expect(getLensClient).toHaveBeenCalledWith(false);
+    });
+});

@@ -1,41 +1,70 @@
 'use client';
 
-import { EMPTY_LIST } from '@dimensiondev/constants';
-import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
-import { HomeTab, PostType, ScrollListKey, Source } from '@dimensiondev/enums';
+import { AsyncStatus, HomeTab, PostType, ScrollListKey, type SocialDiscoverSource, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { Loading } from '@dimensiondev/ui/Loading';
-import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
 import { memo } from 'react';
 
+import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { getProfileState } from '#/helpers/getProfileState.js';
 import { mergeThreadPostsWithoutSource } from '#/helpers/mergeThreadPosts.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
-import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
-import { useDiscoverSources } from '#/hooks/useDiscoverSources.js';
-import { useIsLoginDiscoverSource } from '#/hooks/useIsLogin.js';
+import { useHomePostSourceParams } from '#/hooks/useHomeFeedParams.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
+import { useSocialDiscoverSourcesWithWhitelist } from '#/hooks/useSocialDiscoverSourcesWithWhitelist.js';
+import type { Session } from '#/providers/types/Session.js';
+import type { Profile } from '#/providers/types/SocialMedia.js';
+import { useBskyProfileStore } from '#/store/useProfileStore/useBskyProfileStore.js';
+import { useFarcasterProfileStore } from '#/store/useProfileStore/useFarcasterProfileStore.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
+import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
+import { useTwitterProfileStore } from '#/store/useProfileStore/useTwitterProfileStore.js';
 
-const FollowingPostsTimeline = memo(function FollowingPostsTimeline() {
-    const { sources } = useDiscoverSources(HomeTab.Following);
-    const profilesAll = useCurrentProfilesAll();
+interface FollowingPostsTimelineProps {
+    profiles: Record<SocialDiscoverSource, Profile | null>;
+    scope: string;
+    sessions: Record<SocialDiscoverSource, Session | null>;
+    sources: SocialDiscoverSource[];
+}
 
-    const extraKeys = SORTED_SOCIAL_SOURCES.map((x) => (sources.includes(x) ? profilesAll[x]?.profileId : null) || '-');
+function sourceRequiresFirefly(source: SocialDiscoverSource) {
+    return source === Source.Farcaster || source === Source.Twitter;
+}
+
+const FollowingPostsTimeline = memo(function FollowingPostsTimeline({
+    profiles,
+    scope,
+    sessions,
+    sources,
+}: FollowingPostsTimelineProps) {
     const queryResult = useMultiInfiniteQueryPageable(
-        ['posts', Source.Posts, 'following', ...extraKeys],
+        followingQueryKeys.posts(scope, sources),
         sources.map((source) => ({
             key: source,
             // Lens has been flaky/slow lately; drop it after 3s instead of stalling the whole feed.
-            timeout: source === Source.Lens ? 3 * 1000 : undefined,
+            timeout: source === Source.Lens ? 3 * 1000 : HOME_PERSONALIZED_FEED_TIMEOUT_MS,
             async queryFn({ pageParam, signal }) {
                 const indicator = createIndicator(undefined, pageParam);
-                const profile = profilesAll[source];
-                if (!profile?.profileId) return createPageable(EMPTY_LIST, indicator);
+                const profile = profiles[source];
+                const session = sessions[source];
+                if (!profile?.profileId || !session) throw new DOMException('The account changed.', 'AbortError');
+
+                const current = getProfileState(source);
+                if (
+                    current.currentProfile?.profileId !== profile.profileId ||
+                    current.currentProfileSession?.profileId !== session.profileId
+                ) {
+                    throw new DOMException('The account changed.', 'AbortError');
+                }
 
                 const provider = resolveSocialMediaProvider(source);
                 return provider.discoverPostsById(profile.profileId, pageParam ? indicator : undefined, signal);
@@ -54,6 +83,7 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline() {
         {
             gcTime: 10 * 60 * 1000,
             staleTime: 5 * 60 * 1000,
+            throwOnAllFailed: true,
         },
     );
 
@@ -63,10 +93,10 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline() {
             key={Source.Posts}
             queryResult={queryResult}
             VirtualListProps={{
-                listKey: `${ScrollListKey.Following}:${Source.Posts}`,
+                listKey: `${ScrollListKey.Following}:${Source.Posts}:${scope}`,
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
                 itemContent: (index, post) =>
-                    getPostItemContent(index, post, `${ScrollListKey.Following}:${Source.Posts}`),
+                    getPostItemContent(index, post, `${ScrollListKey.Following}:${Source.Posts}:${scope}`),
             }}
             NoResultsFallbackProps={{
                 className: 'md:pt-[228px] max-md:py-20',
@@ -81,11 +111,59 @@ const FollowingPostsTimeline = memo(function FollowingPostsTimeline() {
 });
 
 export const FollowingPosts = memo(function FollowingPosts() {
-    const asyncStatusAll = useAsyncStatusAll();
-    const isLogin = useIsLoginDiscoverSource();
+    const profiles = useCurrentProfilesAll();
+    const availableSources = useSocialDiscoverSourcesWithWhitelist(HomeTab.Following);
+    const { sources: requestedSources } = useHomePostSourceParams(HomeTab.Following, availableSources);
 
-    if (asyncStatusAll) return <Loading />;
-    if (!isLogin) return <NotLoginFallback source={Source.Posts} />;
+    const farcasterHydrated = usePersistHydrated(useFarcasterProfileStore);
+    const lensHydrated = usePersistHydrated(useLensProfileStore);
+    const bskyHydrated = usePersistHydrated(useBskyProfileStore);
+    const twitterHydrated = usePersistHydrated(useTwitterProfileStore);
+    const fireflyHydrated = usePersistHydrated(useFireflyProfileStore);
 
-    return <FollowingPostsTimeline />;
+    const statuses: Record<SocialDiscoverSource, AsyncStatus> = {
+        [Source.Farcaster]: useFarcasterProfileStore.use.status(),
+        [Source.Lens]: useLensProfileStore.use.status(),
+        [Source.Bsky]: useBskyProfileStore.use.status(),
+        [Source.Twitter]: useTwitterProfileStore.use.status(),
+    };
+    const fireflyStatus = useFireflyProfileStore.use.status();
+
+    const sessions: Record<SocialDiscoverSource, Session | null> = {
+        [Source.Farcaster]: useFarcasterProfileStore.use.currentProfileSession(),
+        [Source.Lens]: useLensProfileStore.use.currentProfileSession(),
+        [Source.Bsky]: useBskyProfileStore.use.currentProfileSession(),
+        [Source.Twitter]: useTwitterProfileStore.use.currentProfileSession(),
+    };
+    const hydration: Record<SocialDiscoverSource, boolean> = {
+        [Source.Farcaster]: farcasterHydrated,
+        [Source.Lens]: lensHydrated,
+        [Source.Bsky]: bskyHydrated,
+        [Source.Twitter]: twitterHydrated,
+    };
+    const fireflySession = useFireflyProfileStore.use.currentProfileSession();
+    const sources = requestedSources.filter((source) => availableSources.includes(source));
+    const needsFirefly = sources.includes(Source.Farcaster) || sources.includes(Source.Twitter);
+
+    if (
+        sources.some((source) => !hydration[source] || statuses[source] !== AsyncStatus.Idle) ||
+        (needsFirefly && (!fireflyHydrated || fireflyStatus !== AsyncStatus.Idle))
+    ) {
+        return <FollowingFeedSkeleton />;
+    }
+
+    const activeSources = sources.filter((source) => {
+        if (!profiles[source]?.profileId || !sessions[source]) return false;
+        return !sourceRequiresFirefly(source) || !!fireflySession;
+    });
+
+    if (!activeSources.length) return <NotLoginFallback source={Source.Posts} />;
+
+    const identity = [
+        ...activeSources.map((source) => `${source}:${sessions[source]!.profileId}`),
+        ...(activeSources.some(sourceRequiresFirefly) ? [`firefly:${fireflySession!.profileId}`] : []),
+    ].join('|');
+    const scope = resolveFollowingQueryScope(identity);
+
+    return <FollowingPostsTimeline profiles={profiles} scope={scope} sessions={sessions} sources={activeSources} />;
 });

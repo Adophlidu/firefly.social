@@ -1,5 +1,6 @@
 import { logger } from '#/libs/Logger.js';
 import { getLensAccount } from '#/providers/firefly/lens-account/getLensAccount.js';
+import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import { buildFireflyLensSessionFromResponse } from '#/providers/firefly-lens/buildFireflyLensSessionFromResponse.js';
 import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
 
@@ -11,6 +12,10 @@ import type { FireflyLensSession } from '#/providers/firefly-lens/Session.js';
  * this account is invisible to them. Callers should treat `null` as "retry later."
  */
 export async function fetchFireflyLensSession(): Promise<FireflyLensSession | null> {
+    // This endpoint is private even though the generic fetcher can fall back to
+    // an anonymous request. Never probe it until a real Firefly session exists.
+    if (!fireflySessionHolder.session) return null;
+
     try {
         const [record] = await getLensAccount();
         if (!record) return null;

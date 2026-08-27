@@ -24,6 +24,7 @@ export const SnapshotActions = memo<SnapshotActionsProps>(function SnapshotActio
     const handleBookmark = useCallback(() => {
         onBookmarkChange(activity);
     }, [onBookmarkChange, activity]);
+    const handleTipsClick = useCallback(() => window.close(), []);
 
     return (
         <div className="flex items-center justify-end gap-2">
@@ -35,7 +36,7 @@ export const SnapshotActions = memo<SnapshotActionsProps>(function SnapshotActio
                     onClick={handleBookmark}
                 />
             ) : null}
-            <Tips identity={identity} handle={ens} onClick={close} pureWallet />
+            <Tips identity={identity} handle={ens} onClick={handleTipsClick} pureWallet />
             <ShareAction link={link} register={() => Promise.resolve(link)} cellType="Snapshot" />
         </div>
     );

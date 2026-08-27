@@ -9,6 +9,7 @@ import { useAgent } from '#/components/AgentProvider.js';
 import { AmbientBackground } from '#/components/AmbientBackground.js';
 import { DirectMessagePanelHost } from '#/components/DirectMessages/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
+import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
 import { IfPathname } from '#/components/IfPathname.js';
 import { IfWalletStackActive } from '#/components/IfWalletStackActive.js';
 import { Providers } from '#/components/Providers.js';
@@ -54,75 +55,78 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                 straight to app/global-error.tsx, past every segment-level error.tsx. */}
             <SessionUnauthorizedBoundaryTrigger />
             <Providers locale={locale}>
-                <IfPathname isOneOf={['/chat']}>
-                    <AmbientBackground />
-                </IfPathname>
-                <div className="relative z-10">
-                    <RouteProgressBar
-                        height="2px"
-                        color="var(--color-firefly-brand)"
-                        options={{ showSpinner: false }}
-                        shallowRouting
-                        disableDifferentOrigin
-                    >
-                        <IfPathname isOneOf={['/signup']}>{children}</IfPathname>
-                        <IfPathname isNotOneOf={['/signup']}>
-                            <div className="m-auto flex w-full md:min-h-screen lg:w-[1265px]">
-                                {children}
-                                {agent !== Agent.FireflyApp ? (
-                                    <IfPathname isNotOneOf={[...EVENT_ROUTES, ...WHITEBOARD_ROUTES]}>
-                                        <SideBar />
-                                    </IfPathname>
-                                ) : null}
-                            </div>
-                        </IfPathname>
+                <HomeSessionCoordinator>
+                    <IfPathname isOneOf={['/chat']}>
+                        <AmbientBackground />
+                    </IfPathname>
+                    <div className="relative z-10">
+                        <RouteProgressBar
+                            height="2px"
+                            color="var(--color-firefly-brand)"
+                            options={{ showSpinner: false }}
+                            shallowRouting
+                            disableDifferentOrigin
+                        >
+                            <IfPathname isOneOf={['/signup']}>{children}</IfPathname>
+                            <IfPathname isNotOneOf={['/signup']}>
+                                <div className="m-auto flex w-full md:min-h-screen lg:w-[1265px]">
+                                    {children}
+                                    {agent !== Agent.FireflyApp ? (
+                                        <IfPathname isNotOneOf={[...EVENT_ROUTES, ...WHITEBOARD_ROUTES]}>
+                                            <SideBar />
+                                        </IfPathname>
+                                    ) : null}
+                                </div>
+                            </IfPathname>
 
-                        {/* Overlay trees loaded via next/dynamic, isolated in their own boundary:
-                            a chunk-load failure here must fail closed (overlay just doesn't
-                            appear) instead of taking the page content above down with it. */}
-                        <SilentErrorBoundary>
-                            <Modals />
-                        </SilentErrorBoundary>
-                        <DirectMessagePanelHost />
+                            {/* Overlay trees loaded via next/dynamic, isolated in their own boundary:
+                                a chunk-load failure here must fail closed (overlay just doesn't
+                                appear) instead of taking the page content above down with it. */}
+                            <SilentErrorBoundary>
+                                <Modals />
+                            </SilentErrorBoundary>
+                            <DirectMessagePanelHost />
 
-                        {envs.external.NEXT_PUBLIC_IFRAME_BRIDGE === STATUS.Enabled && agent !== Agent.FireflyApp ? (
+                            {envs.external.NEXT_PUBLIC_IFRAME_BRIDGE === STATUS.Enabled &&
+                            agent !== Agent.FireflyApp ? (
+                                <IfPathname isNotOneOf={WHITEBOARD_ROUTES}>
+                                    <SilentErrorBoundary>
+                                        <IframeBridge />
+                                    </SilentErrorBoundary>
+                                </IfPathname>
+                            ) : null}
+
+                            {envs.external.NEXT_PUBLIC_FORCE_SIGNUP === STATUS.Enabled && agent !== Agent.FireflyApp ? (
+                                <IfPathname isNotOneOf={INTERNAL_ROUTES}>
+                                    <SilentErrorBoundary>
+                                        <FireflyAccountChecker />
+                                    </SilentErrorBoundary>
+                                </IfPathname>
+                            ) : null}
+                        </RouteProgressBar>
+
+                        {/* delay render */}
+                        {agent !== Agent.FireflyApp ? (
                             <IfPathname isNotOneOf={WHITEBOARD_ROUTES}>
                                 <SilentErrorBoundary>
-                                    <IframeBridge />
-                                </SilentErrorBoundary>
-                            </IfPathname>
-                        ) : null}
-
-                        {envs.external.NEXT_PUBLIC_FORCE_SIGNUP === STATUS.Enabled && agent !== Agent.FireflyApp ? (
-                            <IfPathname isNotOneOf={INTERNAL_ROUTES}>
-                                <SilentErrorBoundary>
-                                    <FireflyAccountChecker />
-                                </SilentErrorBoundary>
-                            </IfPathname>
-                        ) : null}
-                    </RouteProgressBar>
-
-                    {/* delay render */}
-                    {agent !== Agent.FireflyApp ? (
-                        <IfPathname isNotOneOf={WHITEBOARD_ROUTES}>
-                            <SilentErrorBoundary>
-                                <Suspense>
-                                    <NotificationListener />
-                                </Suspense>
-                            </SilentErrorBoundary>
-                            {/* FireflyWallet requires a Firefly login (which activates the
-                                wallet stack at boot) and pulls AppKit controllers, so keep
-                                it unmounted until the wallet stack is active. */}
-                            <IfWalletStackActive>
-                                <SilentErrorBoundary>
                                     <Suspense>
-                                        <FireflyWallet />
+                                        <NotificationListener />
                                     </Suspense>
                                 </SilentErrorBoundary>
-                            </IfWalletStackActive>
-                        </IfPathname>
-                    ) : null}
-                </div>
+                                {/* FireflyWallet requires a Firefly login (which activates the
+                                    wallet stack at boot) and pulls AppKit controllers, so keep
+                                    it unmounted until the wallet stack is active. */}
+                                <IfWalletStackActive>
+                                    <SilentErrorBoundary>
+                                        <Suspense>
+                                            <FireflyWallet />
+                                        </Suspense>
+                                    </SilentErrorBoundary>
+                                </IfWalletStackActive>
+                            </IfPathname>
+                        ) : null}
+                    </div>
+                </HomeSessionCoordinator>
             </Providers>
             <SilentErrorBoundary>
                 <BeforeUnload />

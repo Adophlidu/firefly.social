@@ -1,0 +1,160 @@
+import { AsyncStatus, Locale } from '@dimensiondev/enums';
+import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+
+const {
+    getDiscoverPredictionList,
+    listInPage,
+    predictionActivityItem,
+    state,
+    useHomeFeedInitialData,
+    usePersonalizedFeedReconciliation,
+    useSuspenseInfiniteQuery,
+} = vi.hoisted(() => ({
+    getDiscoverPredictionList: vi.fn(),
+    listInPage: vi.fn(),
+    predictionActivityItem: vi.fn(),
+    state: {
+        mounted: false,
+        refresh: { isPersonalized: false, isRefreshing: false },
+        session: null as { profileId: string } | null,
+    },
+    useHomeFeedInitialData: vi.fn(({ initialData }) => (initialData ? { initialData, initialDataUpdatedAt: 42 } : {})),
+    usePersonalizedFeedReconciliation: vi.fn(() => state.refresh),
+    useSuspenseInfiniteQuery: vi.fn(() => ({ data: [] })),
+}));
+
+vi.mock('@dimensiondev/hooks/useMounted', () => ({ useMounted: () => state.mounted }));
+vi.mock('@tanstack/react-query', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@tanstack/react-query')>()),
+    useSuspenseInfiniteQuery,
+}));
+vi.mock('#/components/ListInPage.js', () => ({ ListInPage: listInPage }));
+vi.mock('#/components/Prediction/PredictionActivityItem.js', () => ({
+    PredictionActivityItem: predictionActivityItem,
+}));
+vi.mock('#/hooks/useHomeFeedInitialData.js', () => ({ useHomeFeedInitialData }));
+vi.mock('#/hooks/useLocale.js', () => ({ useLocale: () => Locale.en }));
+vi.mock('#/hooks/usePersonalizedFeedReconciliation.js', () => ({ usePersonalizedFeedReconciliation }));
+vi.mock('#/providers/firefly/prediction/getDiscoverPredictionList.js', () => ({ getDiscoverPredictionList }));
+vi.mock('#/store/useProfileStore/useFireflyProfileStore.js', () => ({
+    useFireflyProfileStore: {
+        use: {
+            currentProfileSession: () => state.session,
+            status: () => AsyncStatus.Idle,
+        },
+    },
+}));
+
+import {
+    DiscoverPredictionTimeline,
+    DiscoverPredictionTimelineFallback,
+} from '#/components/Prediction/DiscoverPredictionTimeline.js';
+import type { BetsActivity } from '#/providers/types/Firefly.js';
+
+interface CapturedQueryOptions {
+    initialData?: unknown;
+    initialDataUpdatedAt?: number;
+    meta?: Record<string, unknown>;
+    queryFn: (options: { pageParam: string; signal: AbortSignal }) => Promise<unknown>;
+    queryKey: unknown[];
+    staleTime?: number;
+}
+
+const initialData = {
+    pageParams: [''],
+    pages: [createPageable([], createIndicator())],
+};
+const activity = { slug: 'prediction-1' } as BetsActivity;
+const fallbackInitialData = {
+    pageParams: [''],
+    pages: [createPageable([activity], createIndicator())],
+};
+
+function getQueryOptions() {
+    return (useSuspenseInfiniteQuery.mock.calls as unknown as Array<[CapturedQueryOptions]>)[0]![0];
+}
+
+describe('DiscoverPredictionTimeline', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        state.mounted = false;
+        state.refresh = { isPersonalized: false, isRefreshing: false };
+        state.session = null;
+        getDiscoverPredictionList.mockImplementation((options) =>
+            Promise.resolve(createPageable([], options.indicator)),
+        );
+    });
+
+    test('renders seeded predictions without starting the client query', () => {
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimelineFallback, {
+                initialFeedSeed: { data: fallbackInitialData, status: 'complete' },
+            }),
+        );
+
+        expect(useSuspenseInfiniteQuery).not.toHaveBeenCalled();
+        const props = listInPage.mock.calls[0]?.[0];
+        expect(props.queryResult).toMatchObject({ data: [activity], hasNextPage: false });
+        renderToStaticMarkup(props.VirtualListProps.itemContent(0, activity));
+        expect(predictionActivityItem).toHaveBeenCalledWith(expect.objectContaining({ activity }), undefined);
+    });
+
+    test('uses the RSC seed without making the anonymous query immediately stale', () => {
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimeline, {
+                initialFeedSeed: { data: initialData, status: 'complete' },
+            }),
+        );
+
+        const options = getQueryOptions();
+        expect(options).toMatchObject({
+            initialData,
+            meta: { rscSeededByProp: true },
+            queryKey: ['bets', 'list', 'discover', 'anonymous', Locale.en],
+            staleTime: 60_000,
+        });
+        expect(getDiscoverPredictionList).not.toHaveBeenCalled();
+    });
+
+    test('keeps pagination anonymous until the personalized first page is reconciled', async () => {
+        state.mounted = true;
+        state.session = { profileId: 'private-account-id' };
+        state.refresh = { isPersonalized: false, isRefreshing: true };
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimeline, {
+                initialFeedSeed: { data: initialData, status: 'complete' },
+            }),
+        );
+
+        const options = getQueryOptions();
+        expect(JSON.stringify(options.queryKey)).not.toContain('private-account-id');
+        expect(options.initialDataUpdatedAt).toBe(42);
+        expect(options.meta?.viewerScoped).toBe(true);
+        expect(options.staleTime).toBe(Infinity);
+        expect(listInPage.mock.calls[0]?.[0].queryResult.hasNextPage).toBe(false);
+
+        const signal = new AbortController().signal;
+        await options.queryFn({ pageParam: '', signal });
+        expect(getDiscoverPredictionList).toHaveBeenCalledWith(
+            expect.objectContaining({
+                indicator: expect.objectContaining({ size: 10 }),
+                locale: Locale.en,
+                signal: expect.any(AbortSignal),
+                withSession: false,
+            }),
+        );
+
+        vi.clearAllMocks();
+        state.refresh = { isPersonalized: true, isRefreshing: false };
+        renderToStaticMarkup(
+            createElement(DiscoverPredictionTimeline, {
+                initialFeedSeed: { data: initialData, status: 'complete' },
+            }),
+        );
+        await getQueryOptions().queryFn({ pageParam: 'personalized-cursor', signal });
+        expect(getDiscoverPredictionList).toHaveBeenCalledWith(expect.objectContaining({ withSession: true }));
+    });
+});

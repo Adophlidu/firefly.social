@@ -6,11 +6,7 @@ import type { ActivityListItem } from '#/providers/types/Firefly.js';
 
 export type ActivityListInitialData = InfiniteData<Pageable<ActivityListItem, PageIndicator>, string>;
 
-export function buildActivityListInitialData(
-    page: Pageable<ActivityListItem, PageIndicator>,
-): ActivityListInitialData | undefined {
-    if (!page.data.length) return undefined;
-
+export function buildActivityListInitialData(page: Pageable<ActivityListItem, PageIndicator>): ActivityListInitialData {
     return {
         pages: [
             {

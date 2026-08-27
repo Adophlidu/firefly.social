@@ -7,9 +7,10 @@ import { Trans } from '@lingui/react/macro';
 import { memo, useEffect, useMemo } from 'react';
 
 import { TypeFilter } from '#/components/TypeFilter/index.js';
+import { useHomeActivityPlatformParams } from '#/hooks/useHomeFeedParams.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { captureArticlePlatformFilterTabEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
-import { type ActivitiesFilterNamespace, useActivitiesFilterStore } from '#/store/useActivitiesFilterStore.js';
+import { ActivitiesFilterNamespace, useActivitiesFilterStore } from '#/store/useActivitiesFilterStore.js';
 
 interface ActivitiesFilterProps {
     namespace: ActivitiesFilterNamespace;
@@ -22,13 +23,16 @@ export const ActivitiesFilter = memo<ActivitiesFilterProps>(function ActivitiesF
     hasLimo = false,
     hasMatters = true,
 }) {
-    const locale = useLocale();
-    const { selectedPlatforms, setSelectedPlatforms } = useActivitiesFilterStore(
-        namespace,
-        !hasLimo ? [ActivitiesPlatform.Limo] : undefined,
-    );
+    if (namespace === ActivitiesFilterNamespace.Home) {
+        return <HomeActivitiesFilter hasMatters={hasMatters} />;
+    }
 
-    const validPlatforms = useMemo(() => {
+    return <PersistedActivitiesFilter namespace={namespace} hasLimo={hasLimo} hasMatters={hasMatters} />;
+});
+
+function useValidPlatforms({ hasLimo, hasMatters }: { hasLimo: boolean; hasMatters: boolean }) {
+    const locale = useLocale();
+    return useMemo(() => {
         const isChinese = locale === Locale.zhHans || locale === Locale.zhHant;
 
         return [
@@ -54,6 +58,35 @@ export const ActivitiesFilter = memo<ActivitiesFilterProps>(function ActivitiesF
             return true;
         });
     }, [hasLimo, hasMatters, locale]);
+}
+
+function HomeActivitiesFilter({ hasMatters }: { hasMatters: boolean }) {
+    // Home routes intentionally do not expose Limo; Paragraph represents both
+    // Paragraph and the legacy Mirror article source.
+    const validPlatforms = useValidPlatforms({ hasLimo: false, hasMatters });
+    const availablePlatforms = useMemo(() => validPlatforms.map(({ platform }) => platform), [validPlatforms]);
+    const { selectedPlatforms, setSelectedPlatforms } = useHomeActivityPlatformParams(availablePlatforms);
+
+    return (
+        <ActivitiesFilterPopover
+            namespace={ActivitiesFilterNamespace.Home}
+            selectedPlatforms={selectedPlatforms}
+            setSelectedPlatforms={setSelectedPlatforms}
+            validPlatforms={validPlatforms}
+        />
+    );
+}
+
+function PersistedActivitiesFilter({
+    namespace,
+    hasLimo,
+    hasMatters,
+}: Required<Pick<ActivitiesFilterProps, 'namespace' | 'hasLimo' | 'hasMatters'>>) {
+    const { selectedPlatforms, setSelectedPlatforms } = useActivitiesFilterStore(
+        namespace,
+        !hasLimo ? [ActivitiesPlatform.Limo] : undefined,
+    );
+    const validPlatforms = useValidPlatforms({ hasLimo, hasMatters });
 
     useEffect(() => {
         const validPlatformValues = validPlatforms.map((x) => x.platform);
@@ -67,6 +100,27 @@ export const ActivitiesFilter = memo<ActivitiesFilterProps>(function ActivitiesF
         }
     }, [validPlatforms, selectedPlatforms, setSelectedPlatforms]);
 
+    return (
+        <ActivitiesFilterPopover
+            namespace={namespace}
+            selectedPlatforms={selectedPlatforms}
+            setSelectedPlatforms={setSelectedPlatforms}
+            validPlatforms={validPlatforms}
+        />
+    );
+}
+
+function ActivitiesFilterPopover({
+    namespace,
+    selectedPlatforms,
+    setSelectedPlatforms,
+    validPlatforms,
+}: {
+    namespace: ActivitiesFilterNamespace;
+    selectedPlatforms: ActivitiesPlatform[];
+    setSelectedPlatforms: (platforms: ActivitiesPlatform[]) => void;
+    validPlatforms: Array<{ label: React.ReactNode; platform: ActivitiesPlatform }>;
+}) {
     return (
         <Popover className="relative flex items-center justify-center">
             <PopoverButton className="p-2 outline-none">
@@ -92,4 +146,4 @@ export const ActivitiesFilter = memo<ActivitiesFilterProps>(function ActivitiesF
             </PopoverPanel>
         </Popover>
     );
-});
+}

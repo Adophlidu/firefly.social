@@ -14,14 +14,16 @@ const state = createProfileState(
     {},
     {
         name: 'firefly-state',
-        onRehydrateStorage: () => (state) => {
+        onRehydrateStorage: () => async (state) => {
             if (!bom.window || !state) return;
+
+            state.__setStatus__(AsyncStatus.Pending);
 
             try {
                 const session = state.currentProfileSession;
 
                 if (session) {
-                    fireflySessionHolder.resumeSession(session as FireflySession);
+                    await fireflySessionHolder.resumeSession(session as FireflySession);
 
                     state.updateCurrentAccount({
                         profile: createDummyProfile(Source.Farcaster),
@@ -31,9 +33,10 @@ const state = createProfileState(
                     state.clear();
                 }
             } catch (error) {
-                state.__setStatus__(AsyncStatus.Idle);
                 if (error instanceof FetchError) return;
                 state.clear();
+            } finally {
+                state.__setStatus__(AsyncStatus.Idle);
             }
         },
     },

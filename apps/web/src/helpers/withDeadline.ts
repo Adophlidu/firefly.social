@@ -29,15 +29,41 @@ export const SERVER_PAGE_DATA_DEADLINE_MS = 2_000;
 export async function withDeadline<T>(
     load: (signal: AbortSignal) => Promise<T>,
     deadlineMs: number,
+    parentSignal?: AbortSignal,
 ): Promise<DeadlineResult<T>> {
-    const signal = AbortSignal.timeout(deadlineMs);
+    const controller = new AbortController();
+    if (parentSignal?.aborted) {
+        controller.abort(parentSignal.reason);
+        throw parentSignal.reason;
+    }
 
-    return Promise.race([
-        load(signal).then((value): DeadlineMet<T> => ({ done: true, value })),
-        new Promise<DeadlineMissed>((resolve) => {
-            signal.addEventListener('abort', () => resolve({ done: false }), { once: true });
-        }),
-    ]);
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<DeadlineMissed>((resolve) => {
+        timeoutId = setTimeout(() => {
+            controller.abort(new DOMException('The operation timed out.', 'TimeoutError'));
+            resolve({ done: false });
+        }, deadlineMs);
+    });
+
+    let handleParentAbort: (() => void) | undefined;
+    const parentAborted = parentSignal
+        ? new Promise<never>((_resolve, reject) => {
+              handleParentAbort = () => {
+                  controller.abort(parentSignal.reason);
+                  reject(parentSignal.reason);
+              };
+              if (parentSignal.aborted) handleParentAbort();
+              else parentSignal.addEventListener('abort', handleParentAbort, { once: true });
+          })
+        : undefined;
+
+    try {
+        const loaded = load(controller.signal).then((value): DeadlineMet<T> => ({ done: true, value }));
+        return await Promise.race(parentAborted ? [loaded, deadline, parentAborted] : [loaded, deadline]);
+    } finally {
+        if (timeoutId !== undefined) clearTimeout(timeoutId);
+        if (handleParentAbort) parentSignal?.removeEventListener('abort', handleParentAbort);
+    }
 }
 
 /**

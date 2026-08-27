@@ -13,13 +13,16 @@ import { ensureCursor } from '#/providers/lens/ensureCursor.js';
 import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { filterFeedsV3, formatLensPostV3 } from '#/providers/lens/formatLensPost.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
-import type { Post } from '#/providers/types/SocialMedia.js';
+import type { DiscoverPostsOptions, Post } from '#/providers/types/SocialMedia.js';
 
-export async function discoverLensPosts(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
+export async function discoverLensPosts(
+    indicator?: PageIndicator,
+    options?: DiscoverPostsOptions,
+): Promise<Pageable<Post, PageIndicator>> {
     const result = await ensureLensResult(
-        fetchPosts(getLensClient(), {
+        fetchPosts(getLensClient(options?.withSession !== false), {
             cursor: ensureCursor(indicator),
-            pageSize: PageSize.Fifty,
+            pageSize: indicator?.size && indicator.size <= 10 ? PageSize.Ten : PageSize.Fifty,
             // Align with iOS discover feed: only root posts + quotes from
             // accounts with a Lens account score of at least 9000, which
             // filters out low-quality/spam content from the discover stream.

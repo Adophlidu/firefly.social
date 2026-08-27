@@ -1,15 +1,16 @@
 'use client';
 
 import FullLogo from '@dimensiondev/assets/logo-full.svg';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { bom } from '@dimensiondev/utils/bom';
 import { Trans } from '@lingui/react/macro';
-import { useSearchParams } from 'next/navigation.js';
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
+import { useSearchParams } from '#/esm/navigation.js';
 import { DeviceType } from '#/types/device.js';
 
-export default function Page() {
+function DesktopLoginPage() {
     const searchParams = useSearchParams();
     const session = searchParams.get('session') || '';
     const href = bom.location?.href;
@@ -33,5 +34,22 @@ export default function Page() {
                 </OpenFireflyAppButton>
             </div>
         </div>
+    );
+}
+
+function DesktopLoginFallback() {
+    return (
+        <div className="absolute inset-0 flex flex-col items-center gap-[178px] bg-white pt-20 dark:bg-black md:pt-[124px]">
+            <FullLogo width={240} height={240} className="text-black dark:text-white" />
+            <Loading />
+        </div>
+    );
+}
+
+export default function Page() {
+    return (
+        <Suspense fallback={<DesktopLoginFallback />}>
+            <DesktopLoginPage />
+        </Suspense>
     );
 }

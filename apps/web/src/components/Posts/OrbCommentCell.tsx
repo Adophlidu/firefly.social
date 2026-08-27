@@ -12,6 +12,7 @@ import type { Post } from '#/providers/types/SocialMedia.js';
 import type { SportTeam } from '#/types/prediction.js';
 
 export interface OrbCommentCellProps {
+    disableAnimate?: boolean;
     post: Post;
     /** Optional sport teams [home (index 0), away (index 1)] for the position badge. */
     teams?: [SportTeam?, SportTeam?];
@@ -50,6 +51,7 @@ export interface OrbCommentCellProps {
  * duplicated.
  */
 export const OrbCommentCell = memo(function OrbCommentCell({
+    disableAnimate,
     post,
     teams,
     hideCommentAction = false,
@@ -90,6 +92,7 @@ export const OrbCommentCell = memo(function OrbCommentCell({
 
     return (
         <SinglePost
+            disableAnimate={disableAnimate}
             post={post}
             // Replies are Lens Comments whose `commentOn` is the top-level Orb comment.
             // Render them as comments so SinglePost skips FeedActionType — otherwise

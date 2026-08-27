@@ -5,6 +5,7 @@ import { isHex } from 'viem';
 
 import { isAbnormalFarHandle, resolveFidFromAbnormalFarHandle } from '#/providers/farcaster/isAbnormalFarHandle.js';
 import { getAllRelatedProfileInfo } from '#/providers/firefly/endpoint/getAllRelatedProfileInfo.js';
+import type { FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
 import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 function getQueryKey(identity: FireflyIdentity, forceHandle: boolean) {
@@ -68,6 +69,7 @@ export async function getAllPlatformProfileFromFirefly(
     identity: FireflyIdentity,
     isAuthRequired: boolean,
     forceHandle = false,
+    fetcher?: FireflyFetcher,
 ) {
     const queryKey = getQueryKey(identity, forceHandle);
     const identityId =
@@ -80,5 +82,6 @@ export async function getAllPlatformProfileFromFirefly(
             [queryKey]: identityId,
         },
         isAuthRequired,
+        fetcher,
     );
 }

@@ -8,12 +8,11 @@ import { delay } from '@dimensiondev/utils/delay';
 import { AbortError, ForbiddenError } from '@dimensiondev/utils/error';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
-import { useSearchParams } from 'next/navigation.js';
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 
 import { OpenFireflyAppButton } from '#/components/OpenFireflyAppButton.js';
 import { FireflyAlreadyBoundError } from '#/constants/error.js';
-import { useRouter } from '#/esm/navigation.js';
+import { useRouter, useSearchParams } from '#/esm/navigation.js';
 import { createDummyProfileFromThirdPartySession } from '#/helpers/createDummyProfile.js';
 import {
     enqueueForbiddenMessage,
@@ -28,7 +27,7 @@ import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySess
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 import { DeviceType } from '#/types/device.js';
 
-export default function Page() {
+function TelegramLoginPage() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const os = searchParams.get('os') || undefined;
@@ -118,5 +117,21 @@ export default function Page() {
                 </OpenFireflyAppButton>
             </div>
         </div>
+    );
+}
+
+function TelegramLoginFallback() {
+    return (
+        <div className="absolute inset-0 flex flex-col items-center gap-[178px] bg-white pt-20 dark:bg-black md:pt-[124px]">
+            <Loading />
+        </div>
+    );
+}
+
+export default function Page() {
+    return (
+        <Suspense fallback={<TelegramLoginFallback />}>
+            <TelegramLoginPage />
+        </Suspense>
     );
 }

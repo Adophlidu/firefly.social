@@ -16,6 +16,7 @@ interface Options {
     size?: number;
     locale?: Locale;
     platforms?: PredictionPlatform[];
+    signal?: AbortSignal;
 }
 
 export async function getFollowingPredictionList({
@@ -24,15 +25,17 @@ export async function getFollowingPredictionList({
     platforms,
     size = 20,
     locale,
+    signal,
 }: Options) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/timeline/bets');
-    const response = await fireflySessionHolder.fetch<
+    const response = await fireflySessionHolder.fetchWithSession<
         FireflyResponse<{
             result: BetsActivity[];
             cursor?: string;
         }>
     >(url, {
         method: 'POST',
+        signal,
         body: JSON.stringify({
             platformFollowing,
             size,

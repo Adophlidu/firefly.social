@@ -7,8 +7,10 @@ import {
 
 import { Link } from '#/components/Link.js';
 
-type SolidTabsProps<T> = Omit<GenericSolidTabsProps<T>, 'LinkComponent'>;
+type SolidTabsProps<T> = Omit<GenericSolidTabsProps<T>, 'LinkComponent'> & {
+    LinkComponent?: GenericSolidTabsProps<T>['LinkComponent'];
+};
 
-export function SolidTabs<T = unknown>(props: SolidTabsProps<T>) {
-    return <GenericSolidTabs {...props} LinkComponent={Link} />;
+export function SolidTabs<T = unknown>({ LinkComponent = Link, ...props }: SolidTabsProps<T>) {
+    return <GenericSolidTabs {...props} LinkComponent={LinkComponent} />;
 }

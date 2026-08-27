@@ -33,6 +33,7 @@ export const test = base.extend<{ seed: SeedOptions; context: BrowserContext }>(
         await context.route('**/v1/accountConnection', (route) =>
             route.fulfill({ json: { code: 200, data: { connections: [] } } }),
         );
+        await context.route('**/v2/lens_account/account', (route) => route.fulfill({ json: [] }));
 
         await use(context);
     },

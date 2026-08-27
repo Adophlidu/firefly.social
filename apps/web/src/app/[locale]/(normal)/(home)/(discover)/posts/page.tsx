@@ -1,33 +1,39 @@
 import { Source } from '@dimensiondev/enums';
-import { Loading } from '@dimensiondev/ui/Loading';
-import { connection } from 'next/server.js';
+import type { SearchProps } from '@dimensiondev/types';
 import { Suspense } from 'react';
 
 import { getDiscoverPostsPageData } from '#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageData.js';
-import { DiscoverPostList } from '#/components/Posts/DiscoverPostList.js';
+import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
+import { DiscoverPostList, DiscoverPostListFallback } from '#/components/Posts/DiscoverPostList.js';
+import { unstable_rethrow } from '#/esm/navigation/server.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { parseHomePostSources } from '#/helpers/homeFeedParams.js';
 
 export const metadata = createSiteMetadata('/posts');
+// The data-bearing fallback is part of the initial HTML, so this route
+// deliberately blocks until its URL-specific cached Seed is ready.
+export const instant = false;
+export const prefetch = 'partial';
 
-export default function Posts() {
-    // Stream a fallback while the feed loads instead of blocking this segment's render — the
-    // upstream discover fetch (Lens + Farcaster) can take over a second.
+type Props = SearchProps<{ source?: string | string[] }>;
+
+export default async function Posts({ searchParams }: Props) {
+    const { values } = parseHomePostSources((await searchParams).source);
+    let initialFeedSeed;
+    try {
+        initialFeedSeed = await getDiscoverPostsPageData(values);
+    } catch (error) {
+        unstable_rethrow(error);
+        return <HomeFeedLoadError />;
+    }
+
     return (
-        <Suspense fallback={<Loading className="!min-h-[unset] flex-1 py-2" />}>
-            <DiscoverFeed />
+        <Suspense
+            fallback={
+                <DiscoverPostListFallback source={Source.Posts} initialFeedSeed={initialFeedSeed} sources={values} />
+            }
+        >
+            <DiscoverPostList source={Source.Posts} initialFeedSeed={initialFeedSeed} sources={values} />
         </Suspense>
     );
-}
-
-async function DiscoverFeed() {
-    // Don't prerender this hole: the discover fetch and the list's request-scoped
-    // client state cannot complete inside a build-time cache fill.
-    await connection();
-    // Anonymously prefetch the default (no-filter) discover feed so it ships in the streamed
-    // HTML instead of being a client-only shell. The key must match DiscoverPostList's when
-    // no source filter is selected: ['posts', Source.Posts, 'discover']. Relationship fields
-    // (hasLiked, …) stay empty here; the client fills them in on mount.
-    const initialFeedPage = await getDiscoverPostsPageData();
-
-    return <DiscoverPostList source={Source.Posts} initialFeedPage={initialFeedPage} />;
 }

@@ -122,6 +122,7 @@ export const ThreadBody = memo(
                         >
                             <PostBody
                                 post={post}
+                                disableAnimate={disableAnimate}
                                 disablePadding
                                 showTranslate={showTranslate}
                                 isDetail={isDetail}

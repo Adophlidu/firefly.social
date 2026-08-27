@@ -30,6 +30,7 @@
         "build": "tsdown",
         "dev": "tsdown --watch",
         "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "test": "vitest run",
         "clean": "rm -rf dist"
     },
     "license": "MIT",
@@ -56,6 +57,7 @@
     },
     "devDependencies": {
         "@types/react": "^19.2.18",
-        "tsdown": "^0.21.10"
+        "tsdown": "^0.21.10",
+        "vitest": "^3.2.7"
     }
 }

@@ -1,34 +1,33 @@
 'use client';
 
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 
 import { getFollowingActivities } from '#/components/Activities/getActivities.js';
 import { getActivitiesItemContent } from '#/components/Activities/getActivitiesItemContent.js';
+import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
-import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
-import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
-import { ActivitiesFilterNamespace, useActivitiesFilterStore } from '#/store/useActivitiesFilterStore.js';
+import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { getHomeActivityPlatforms } from '#/helpers/homeFeedParams.js';
+import { useHomeActivityPlatformParams } from '#/hooks/useHomeFeedParams.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 
-export function FollowingActivities() {
-    const isLogin = useIsLoginFirefly();
-    const profileIds = useCurrentProfileIds();
-    const asyncStatusAll = useAsyncStatusAll();
-    const { selectedPlatforms } = useActivitiesFilterStore(ActivitiesFilterNamespace.Home);
+const AVAILABLE_PLATFORMS = getHomeActivityPlatforms(false);
+
+function FollowingActivitiesTimeline({ scope }: { scope: string }) {
+    const { activePlatforms, selectedPlatforms } = useHomeActivityPlatformParams(AVAILABLE_PLATFORMS);
+    const requestPlatforms = selectedPlatforms.length ? activePlatforms : undefined;
 
     const queryResult = useMultiInfiniteQueryPageable(
-        ['activities', 'following', asyncStatusAll, selectedPlatforms, profileIds],
+        followingQueryKeys.activities(scope, activePlatforms, selectedPlatforms),
         ([Source.Article, Source.DAOs] as const).map((source) => ({
             key: source,
-            async queryFn({ pageParam }) {
-                if (!isLogin) return createPageable([], createIndicator(undefined, pageParam));
-
-                const result = await getFollowingActivities(source, selectedPlatforms, pageParam);
-
-                return result;
+            timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+            queryFn({ pageParam, signal }) {
+                return getFollowingActivities(source, requestPlatforms, pageParam, { signal });
             },
         })),
         (data) => {
@@ -36,25 +35,33 @@ export function FollowingActivities() {
                 page.data.concat().sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0)),
             );
         },
+        { throwOnAllFailed: true },
     );
-
-    if (!profileIds.length) {
-        return <NotLoginFallback source={Source.DAOs} />;
-    }
 
     return (
         <ListInPage
             source={Source.Wallet}
             queryResult={queryResult}
             VirtualListProps={{
-                listKey: `${ScrollListKey.Activities}:following`,
+                listKey: `${ScrollListKey.Activities}:following:${scope}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
                 itemContent: (index, item) =>
-                    getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:following`),
+                    getActivitiesItemContent(index, item, `${ScrollListKey.Activities}:following:${scope}`),
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',
             }}
         />
     );
+}
+
+export function FollowingActivities() {
+    const hydrated = usePersistHydrated(useFireflyProfileStore);
+    const status = useFireflyProfileStore.use.status();
+    const session = useFireflyProfileStore.use.currentProfileSession();
+
+    if (!hydrated || status !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!session) return <NotLoginFallback source={Source.DAOs} />;
+
+    return <FollowingActivitiesTimeline scope={resolveFollowingQueryScope(session.profileId)} />;
 }

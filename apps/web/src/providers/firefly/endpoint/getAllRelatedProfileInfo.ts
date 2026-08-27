@@ -3,6 +3,7 @@ import urlcat from 'urlcat';
 
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { convertBskyHandleToDid } from '#/providers/bsky/convertBskyHandleToDid.js';
+import type { FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type {
     PlatformIdentityKey,
@@ -22,9 +23,9 @@ const WALLET_PROFILES_FALLBACK: WalletProfiles = {
     bskyProfiles: [],
 };
 
-async function getWalletsStatus(addresses: string[]) {
+async function getWalletsStatus(addresses: string[], fetcher: FireflyFetcher) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/wallet/status');
-    const response = await fireflySessionHolder.fetch<WalletsStatusResponse>(
+    const response = await fetcher.fetch<WalletsStatusResponse>(
         url,
         {
             method: 'POST',
@@ -39,8 +40,11 @@ async function getWalletsStatus(addresses: string[]) {
     return resolveFireflyResponseData(response);
 }
 
-async function getWalletProfileWithHacked(profiles: WalletProfile[]) {
-    const walletsStatus = await getWalletsStatus(profiles.map((x) => x.address));
+async function getWalletProfileWithHacked(profiles: WalletProfile[], fetcher: FireflyFetcher) {
+    const walletsStatus = await getWalletsStatus(
+        profiles.map((x) => x.address),
+        fetcher,
+    );
     return profiles.map<WalletProfile>((profile) => ({
         ...profile,
         hacked: walletsStatus.some((x) => isSameAddress(x.address, profile.address) && x.is_hack),
@@ -58,10 +62,11 @@ async function resolveRelatedProfileParams(options?: Partial<Record<PlatformIden
 export async function getAllRelatedProfileInfo(
     options?: Partial<Record<PlatformIdentityKey, string>>,
     isAuthRequired?: boolean,
+    fetcher: FireflyFetcher = fireflySessionHolder,
 ) {
     const params = await resolveRelatedProfileParams(options);
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/wallet/profileinfo', params);
-    const response = await fireflySessionHolder.fetch<WalletProfileResponse>(
+    const response = await fetcher.fetch<WalletProfileResponse>(
         url,
         {
             next: {
@@ -73,6 +78,8 @@ export async function getAllRelatedProfileInfo(
         },
     );
     const data = resolveFireflyResponseData(response) || WALLET_PROFILES_FALLBACK;
-    if (data.walletProfiles.length) data.walletProfiles = await getWalletProfileWithHacked(data.walletProfiles);
+    if (data.walletProfiles.length) {
+        data.walletProfiles = await getWalletProfileWithHacked(data.walletProfiles, fetcher);
+    }
     return data;
 }

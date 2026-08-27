@@ -1,5 +1,6 @@
 /// @vitest-environment jsdom
 
+import { Source } from '@dimensiondev/enums';
 import { cleanup, render, screen } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -22,6 +23,12 @@ vi.mock('@headlessui/react', () => ({
 
 vi.mock('#/components/HomeTab/ActivitiesFilter.js', () => ({ ActivitiesFilter: () => null }));
 vi.mock('#/components/HomeTab/DiscoverFilter.js', () => ({ DiscoverFilter: () => null }));
+vi.mock('#/components/HomeTab/IntentPrefetchLink.js', () => ({
+    IntentPrefetchLink: ({ children, href }: { children?: ReactNode; href: string }) =>
+        createElement('a', { href }, children),
+    NoPrefetchLink: ({ children, href }: { children?: ReactNode; href: string }) =>
+        createElement('a', { href }, children),
+}));
 vi.mock('#/components/Swap/ChainFilter.js', () => ({ ChainFilter: () => null }));
 vi.mock('#/components/Transactions/TradesTypeFilter.js', () => ({ TradesTypeFilter: () => null }));
 
@@ -35,10 +42,11 @@ vi.mock('#/components/MoreActionMenu.js', () => ({
 }));
 
 vi.mock('#/components/Tabs/SolidTabs.js', () => ({
-    SolidTabs: ({ data }: { data: unknown[] }) =>
+    SolidTabs: ({ data, isSelected }: { data: Source[]; isSelected: (source: Source) => boolean }) =>
         createElement('div', {
             'data-testid': 'home-sources',
             'data-source-count': String(data.length),
+            'data-selected-source': data.find(isSelected),
         }),
 }));
 
@@ -61,17 +69,51 @@ afterEach(() => {
 
 describe('HomeTabs', () => {
     test.each([
-        { expectedSourceCount: '3', expectedTab: 'For you', pathname: '/posts' },
-        { expectedSourceCount: '3', expectedTab: 'For you', pathname: '/zh-Hans/posts' },
-        { expectedSourceCount: '4', expectedTab: 'Following', pathname: '/following/posts' },
-        { expectedSourceCount: '4', expectedTab: 'Following', pathname: '/zh-Hans/following/posts' },
-    ])('renders the route tab for $pathname', ({ expectedSourceCount, expectedTab, pathname }) => {
+        {
+            expectedSource: Source.Posts,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/posts',
+        },
+        {
+            expectedSource: Source.Posts,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/zh-Hans/posts',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/world-cup-feed',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/zh-Hant/world-cup-feed',
+        },
+        {
+            expectedSource: Source.Posts,
+            expectedSourceCount: '4',
+            expectedTab: 'Following',
+            pathname: '/following/posts',
+        },
+        {
+            expectedSource: Source.Posts,
+            expectedSourceCount: '4',
+            expectedTab: 'Following',
+            pathname: '/zh-Hans/following/posts',
+        },
+    ])('renders the route tab for $pathname', ({ expectedSource, expectedSourceCount, expectedTab, pathname }) => {
         navigationState.pathname = pathname;
 
         render(createElement(HomeTabs));
 
         expect(screen.getByRole('button', { name: expectedTab })).toBeTruthy();
         expect(screen.queryByText('Home')).toBeNull();
-        expect(screen.getByTestId('home-sources').getAttribute('data-source-count')).toBe(expectedSourceCount);
+        const homeSources = screen.getByTestId('home-sources');
+        expect(homeSources.getAttribute('data-source-count')).toBe(expectedSourceCount);
+        expect(homeSources.getAttribute('data-selected-source')).toBe(expectedSource);
     });
 });

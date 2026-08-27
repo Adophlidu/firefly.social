@@ -1,27 +1,25 @@
 'use client';
 
-import { ScrollListKey, Source } from '@dimensiondev/enums';
+import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { useMemo } from 'react';
 
+import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { getFollowingTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
 import { shuffleTransactions } from '#/components/Transactions/shuffleTransactions.js';
-import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
-import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
-import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
+import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
+import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
 import { TradesFilterNamespace, useTradesTypeFilterStore } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
-export function FollowingTransactions() {
-    const isLogin = useIsLoginFirefly();
-    const profileIds = useCurrentProfileIds();
-    const asyncStatusAll = useAsyncStatusAll();
-
+function FollowingTransactionsTimeline({ scope }: { scope: string }) {
     const { selectedChainId } = useTransactionsStateStore();
     const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Following);
 
@@ -36,19 +34,17 @@ export function FollowingTransactions() {
     }, [selectedTypes]);
 
     const queryResult = useMultiInfiniteQueryPageable<TransactionsItem, Pageable<TransactionsItem, PageIndicator>>(
-        ['transactions', 'following', asyncStatusAll, selectedChainId, selectedTypes, profileIds],
+        followingQueryKeys.transactions(scope, selectedChainId || undefined, selectedTypes),
         sources.map((source) => ({
             key: source,
-            async queryFn({ pageParam }) {
-                if (!isLogin) return createPageable([], createIndicator(undefined, pageParam));
-
-                const result = await getFollowingTransactions(
+            timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+            queryFn({ pageParam, signal }) {
+                return getFollowingTransactions(
                     source as TransactionsItem['source'],
                     pageParam,
                     selectedChainId || undefined,
+                    signal,
                 );
-
-                return result;
             },
         })),
         (data) => {
@@ -58,23 +54,30 @@ export function FollowingTransactions() {
         { formatter: shuffleTransactions, gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000 },
     );
 
-    if (!profileIds.length) {
-        return <NotLoginFallback source={Source.Prediction} />;
-    }
-
     return (
         <ListInPage
             source={Source.Wallet}
             queryResult={queryResult}
             VirtualListProps={{
-                listKey: `${ScrollListKey.Transactions}:following`,
+                listKey: `${ScrollListKey.Transactions}:following:${scope}`,
                 computeItemKey: (index, item) => `${item.id}-${index}`,
                 itemContent: (index, item) =>
-                    getTransactionsItemContent(item, index, `${ScrollListKey.Transactions}:following`),
+                    getTransactionsItemContent(item, index, `${ScrollListKey.Transactions}:following:${scope}`),
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',
             }}
         />
     );
+}
+
+export function FollowingTransactions() {
+    const hydrated = usePersistHydrated(useFireflyProfileStore);
+    const status = useFireflyProfileStore.use.status();
+    const session = useFireflyProfileStore.use.currentProfileSession();
+
+    if (!hydrated || status !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!session) return <NotLoginFallback source={Source.Prediction} />;
+
+    return <FollowingTransactionsTimeline scope={resolveFollowingQueryScope(session.profileId)} />;
 }

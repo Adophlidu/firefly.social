@@ -38,7 +38,10 @@ describe('buildActivityListInitialData', () => {
         expect(initial?.pages[0]?.nextIndicator).toEqual(page.nextIndicator);
     });
 
-    it('returns undefined for an empty page', () => {
-        expect(buildActivityListInitialData(createPageable([], createIndicator()))).toBeUndefined();
+    it('returns a stable seed for an empty page', () => {
+        const initial = buildActivityListInitialData(createPageable([], createIndicator()));
+
+        expect(initial.pages[0]?.data).toEqual([]);
+        expect(initial.pageParams).toEqual(['']);
     });
 });

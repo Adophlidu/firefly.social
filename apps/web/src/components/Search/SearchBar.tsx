@@ -9,7 +9,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { isValidAddressEthereum } from '@dimensiondev/web3/utils';
 import { skipToken, useQuery } from '@tanstack/react-query';
-import { type HTMLProps, useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { type HTMLProps, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
@@ -212,10 +212,14 @@ export function SearchBar({ slot, className, ...rest }: SearchBarProps) {
 }
 
 export function HeaderSearchBar() {
-    return <SearchBar slot="header" className="px-4 py-2.5" />;
+    return (
+        <Suspense fallback={null}>
+            <SearchBar slot="header" className="px-4 py-2.5" />
+        </Suspense>
+    );
 }
 
-export function AsideSearchBar() {
+function AsideSearchBarContent() {
     const pathname = usePathname();
     const isSearchPage = !isRoutePathname(pathname, PageRoute.Search);
     return isSearchPage ? (
@@ -223,4 +227,12 @@ export function AsideSearchBar() {
             <SearchBar slot="secondary" />
         </Section>
     ) : null;
+}
+
+export function AsideSearchBar() {
+    return (
+        <Suspense fallback={null}>
+            <AsideSearchBarContent />
+        </Suspense>
+    );
 }

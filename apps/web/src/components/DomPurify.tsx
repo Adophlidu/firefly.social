@@ -1,5 +1,5 @@
+import { useMounted } from '@dimensiondev/hooks/useMounted';
 import DOMPurifyFactory, { type DOMPurify, type WindowLike } from 'dompurify';
-import { noSSR } from 'foxact/no-ssr';
 
 import { logger } from '#/libs/Logger.js';
 
@@ -41,9 +41,18 @@ export function sanitizeHtml(html: string) {
 }
 
 export function SanitizerDiv(props: React.HTMLProps<HTMLDivElement>) {
-    noSSR();
+    const mounted = useMounted();
     if (!props.dangerouslySetInnerHTML) {
         return <div {...props} />;
+    }
+
+    // DOMPurify needs an isolated browser Window in this app. Keep the server
+    // markup deterministic and empty, then insert the sanitized excerpt after
+    // hydration. The article shell, title and actions still render on the
+    // server; third-party HTML is never emitted unsanitized.
+    if (!mounted) {
+        const { dangerouslySetInnerHTML: _, ...rest } = props;
+        return <div {...rest} />;
     }
 
     const html = props.dangerouslySetInnerHTML.__html;

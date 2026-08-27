@@ -1,5 +1,5 @@
-import { Loading } from '@dimensiondev/ui/Loading';
+import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 
 export default function LoadingPage() {
-    return <Loading />;
+    return <FollowingFeedSkeleton />;
 }

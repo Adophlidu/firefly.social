@@ -1,11 +1,13 @@
 'use client';
 
 import { AsyncStatus, Source } from '@dimensiondev/enums';
+import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
 import { bom } from '@dimensiondev/utils/bom';
 
 import type { CustomSelectors } from '#/helpers/createSelector.js';
 import { createSelectors } from '#/helpers/createSelector.js';
 import { isInternalLensHandle } from '#/helpers/isInternalLensHandle.js';
+import { SessionTransitionSupersededError } from '#/providers/base/SessionHolder.js';
 import { getLensProfileByHandle } from '#/providers/lens/getLensProfileByHandle.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
@@ -52,16 +54,20 @@ const state = createProfileState(
 
             state.upgrade();
             purgeInternalLensAccount(state);
+            let expectedTransition = lensSessionHolder.transitionGeneration;
+            const isTransitionCurrent = () => lensSessionHolder.transitionGeneration === expectedTransition;
 
             try {
                 state.__setStatus__(AsyncStatus.Pending);
                 // Lens has been flaky/slow lately; cap the session bootstrap at 3s so a
                 // stuck Lens API doesn't hold the whole app on the loading screen (see
                 // useAsyncStatusAll, which every page's login gate reads from).
-                await ensureProfileSessionInStore(Source.Lens, state, 3 * 1000);
+                await ensureProfileSessionInStore(Source.Lens, state, isTransitionCurrent, 3 * 1000);
+                if (!isTransitionCurrent()) return;
 
                 const currentSession = state.currentProfileSession as LensSession | null;
                 if (currentSession) {
+                    expectedTransition += 1;
                     // The Lens SDK's resumeSession() has no signal/cancellation support, so it
                     // can't be capped the way the check above is. Racing it against a timeout
                     // was tried and reverted: AsyncStatus.Idle would flip before
@@ -70,8 +76,16 @@ const state = createProfileState(
                     // AuthenticationError instead of just being slow to become available.
                     await lensSessionHolder.resumeSession(currentSession);
                 }
+            } catch (error) {
+                if (error instanceof SessionTransitionSupersededError) return;
+                lensSessionHolder.removeSession();
+                expectedTransition = lensSessionHolder.transitionGeneration;
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'useLensProfileStore',
+                    op: 'rehydrateSession',
+                });
             } finally {
-                state.__setStatus__(AsyncStatus.Idle);
+                if (isTransitionCurrent()) state.__setStatus__(AsyncStatus.Idle);
             }
         },
     },

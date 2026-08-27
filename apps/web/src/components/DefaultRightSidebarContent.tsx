@@ -1,29 +1,5 @@
-import { Section } from '@dimensiondev/ui/Section';
-
-import { Advertisement } from '#/components/Advertisement/index.js';
-import { Calendar } from '#/components/Calendar/Calendar.js';
-import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
-import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
-import { WithinDiscover } from '#/components/WithinDiscover.js';
+import { DefaultRightSidebarRecommendations } from '#/components/DefaultRightSidebarRecommendations.js';
 
 export function DefaultRightSidebarContent() {
-    return (
-        <>
-            <Section title="Advertisement" className="first:mt-4">
-                <Advertisement />
-            </Section>
-            <WithinDiscover
-                otherwise={
-                    <>
-                        <SuggestedFollows />
-                        <SuggestedChannels />
-                    </>
-                }
-            >
-                <Section title="Web3 Calendar">
-                    <Calendar />
-                </Section>
-            </WithinDiscover>
-        </>
-    );
+    return <DefaultRightSidebarRecommendations />;
 }

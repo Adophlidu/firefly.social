@@ -1,13 +1,19 @@
 'use client';
 
-import { PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
+import { AsyncStatus, PredictionPlatform, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
+import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
+import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
+import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
+import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
+import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { withDeadline } from '#/helpers/withDeadline.js';
 import { useLocale } from '#/hooks/useLocale.js';
+import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import { getFollowingPredictionList } from '#/providers/firefly/prediction/getFollowingPredictionList.js';
 import { captureFollowingPredictionsClick } from '#/providers/telemetry/capturePolymarketEvent.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
@@ -19,23 +25,26 @@ function getPredictionActivityItem(index: number, activity: BetsActivity, onClic
     return <PredictionActivityItem activity={activity} key={`${activity.slug}-${index}`} onLinkClick={onClick} />;
 }
 
-export function FollowingPredictionTimeline() {
+function FollowingPredictionTimelineContent({ scope }: { scope: string }) {
     const locale = useLocale();
-    const { currentProfileSession } = useFireflyProfileStore();
 
     const queryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'list', 'following', currentProfileSession?.profileId, locale],
-        queryFn: async ({ pageParam }) => {
+        queryKey: followingQueryKeys.prediction(scope, locale),
+        queryFn: async ({ pageParam, signal: parentSignal }) => {
             const indicator = createIndicator(undefined, pageParam);
-            try {
-                return await getFollowingPredictionList({
-                    indicator,
-                    platforms: PLATFORMS,
-                    locale,
-                });
-            } catch {
-                return createPageable([], indicator);
-            }
+            const result = await withDeadline(
+                (signal) =>
+                    getFollowingPredictionList({
+                        indicator,
+                        platforms: PLATFORMS,
+                        locale,
+                        signal,
+                    }),
+                HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+                parentSignal,
+            );
+            if (!result.done) throw new DOMException('The prediction request timed out.', 'TimeoutError');
+            return result.value;
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage.nextIndicator?.id,
@@ -53,7 +62,7 @@ export function FollowingPredictionTimeline() {
             queryResult={queryResult}
             VirtualListProps={{
                 useWindowScroll: true,
-                listKey: `${ScrollListKey.Prediction}:following`,
+                listKey: `${ScrollListKey.Prediction}:following:${scope}`,
                 computeItemKey: (index, activity) => `${activity.slug}-${index}`,
                 itemContent: (index, activity) =>
                     getPredictionActivityItem(index, activity, captureFollowingPredictionsClick),
@@ -63,4 +72,15 @@ export function FollowingPredictionTimeline() {
             }}
         />
     );
+}
+
+export function FollowingPredictionTimeline() {
+    const hydrated = usePersistHydrated(useFireflyProfileStore);
+    const status = useFireflyProfileStore.use.status();
+    const session = useFireflyProfileStore.use.currentProfileSession();
+
+    if (!hydrated || status !== AsyncStatus.Idle) return <FollowingFeedSkeleton />;
+    if (!session) return <NotLoginFallback source={Source.Prediction} />;
+
+    return <FollowingPredictionTimelineContent scope={resolveFollowingQueryScope(session.profileId)} />;
 }

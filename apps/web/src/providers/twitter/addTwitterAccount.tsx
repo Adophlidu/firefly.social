@@ -13,7 +13,9 @@ import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
 
 export async function addTwitterAccount(sessionPayload: SessionPayload, isNew = false, signal?: AbortSignal) {
+    signal?.throwIfAborted();
     const profile = sessionPayload ? await twitterSocialMediaProxy.getProfileById(sessionPayload.clientId) : null;
+    signal?.throwIfAborted();
     if (!profile) throw new Error('Failed to fetch user profile');
 
     // hotfix for the missing verified badge
@@ -21,11 +23,14 @@ export async function addTwitterAccount(sessionPayload: SessionPayload, isNew = 
         if (profile.verified) return;
 
         const badges = await twitterSocialMediaProxy.getProfileBadges(profile);
+        signal?.throwIfAborted();
         if (badges.length > 0) profile.verified = true;
     });
+    signal?.throwIfAborted();
 
     const session = TwitterSession.from(profile.profileId, sessionPayload);
-    const fireflySession = isNew ? await bindOrRestoreFireflySession(session) : undefined;
+    const fireflySession = isNew ? await bindOrRestoreFireflySession(session, signal) : undefined;
+    signal?.throwIfAborted();
 
     await addAccount(
         {
@@ -41,6 +46,7 @@ export async function addTwitterAccount(sessionPayload: SessionPayload, isNew = 
             signal,
         },
     );
+    signal?.throwIfAborted();
 
     if (isNew) {
         enqueueSuccessMessage(<Trans>Your {resolveSourceName(Source.Twitter)} account is now connected.</Trans>);

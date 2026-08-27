@@ -4,20 +4,24 @@ import { createBskyPublicAgent, createBskySessionAgent } from '#/providers/bsky/
 import type { BskySession } from '#/providers/bsky/Session.js';
 
 class BskySessionHolder extends SessionHolder<BskySession> {
-    private _agent = createBskyPublicAgent(PUBLIC_SERVICE_URL);
+    private readonly _publicAgent = createBskyPublicAgent(PUBLIC_SERVICE_URL);
+    private _agent = this._publicAgent;
 
     get agent() {
         return this._agent;
     }
 
-    override async resumeSession(session: BskySession): Promise<void> {
-        this._agent = createBskySessionAgent();
+    get publicAgent() {
+        return this._publicAgent;
+    }
 
-        super.resumeSession(session);
+    override async resumeSession(session: BskySession): Promise<void> {
+        await super.resumeSession(session);
+        this._agent = createBskySessionAgent();
     }
 
     override removeSession(): void {
-        this._agent = createBskyPublicAgent(PUBLIC_SERVICE_URL);
+        this._agent = this._publicAgent;
 
         super.removeSession();
     }

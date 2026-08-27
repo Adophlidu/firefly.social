@@ -27,9 +27,16 @@ interface PostLinkContentProps {
     url: string;
     post: Post;
     isInCompose?: boolean;
+    disableAnimate?: boolean;
 }
 
-export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkContent({ data, url, post, isInCompose }) {
+export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkContent({
+    data,
+    url,
+    post,
+    isInCompose,
+    disableAnimate = false,
+}) {
     const router = useRouter();
 
     const farcasterToken = useMemo(() => parseFarcasterTokenUrl(url), [url]);
@@ -81,7 +88,7 @@ export const PostLinkContent = memo<PostLinkContentProps>(function PostLinkConte
                     }}
                 />
             ) : null}
-            {quote ? <Quote post={quote} /> : null}
+            {quote ? <Quote disableAnimate={disableAnimate} post={quote} /> : null}
             {data.snapshot && !isInCompose ? (
                 <SnapshotBody snapshot={data.snapshot} link={url} postId={post.postId} />
             ) : null}

@@ -15,14 +15,16 @@ import type { ProfileState } from '#/store/useProfileStore/createProfileState.js
  * Never surfaces an error to the user: this account is invisible to them, so any
  * failure here just means "no session yet," retried lazily whenever it's next needed.
  */
-export async function ensureFireflyLensSessionInStore(state: ProfileState) {
+export async function ensureFireflyLensSessionInStore(state: ProfileState, isTransitionCurrent = () => true) {
     if (state.currentProfile && state.currentProfileSession) {
         try {
             const validSession = await ensureFireflyLensSessionIsValid(
                 state.currentProfileSession as FireflyLensSession,
             );
+            if (!isTransitionCurrent()) return;
             state.addAccount({ profile: state.currentProfile, session: validSession }, true);
         } catch (error) {
+            if (!isTransitionCurrent()) return;
             logger.warn('Failed to resume Firefly Lens session, clearing stale state.', error);
             state.clear();
         }
@@ -31,16 +33,19 @@ export async function ensureFireflyLensSessionInStore(state: ProfileState) {
     }
 
     const session = await fetchFireflyLensSession();
+    if (!isTransitionCurrent()) return;
     if (!session) return;
 
     try {
         const profile = await getLensProfileById(session.profileId);
+        if (!isTransitionCurrent()) return;
         const account: Account = {
             profile: { ...profile, profileSource: Source.FireflyLens },
             session,
         };
         state.addAccount(account, true);
     } catch (error) {
+        if (!isTransitionCurrent()) return;
         logger.warn('Failed to hydrate Firefly Lens profile after recovering session.', error);
     }
 }

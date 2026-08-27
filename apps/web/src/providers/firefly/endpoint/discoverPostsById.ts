@@ -22,10 +22,10 @@ export async function discoverPostsById(
     indicator?: PageIndicator,
     signal?: AbortSignal,
 ): Promise<Pageable<Post, PageIndicator>> {
-    return farcasterSessionHolder.withSession(async (session) => {
+    return farcasterSessionHolder.withSession(async (_session) => {
         const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/timeline/farcaster');
         const fid = resolveFidFromAbnormalFarHandle(profileId) || profileId;
-        const response = await fireflySessionHolder.fetch<CastsResponse>(url, {
+        const response = await fireflySessionHolder.fetchWithSession<CastsResponse>(url, {
             method: 'POST',
             body: JSON.stringify({
                 size: 25,

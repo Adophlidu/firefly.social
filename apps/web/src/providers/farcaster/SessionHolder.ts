@@ -7,7 +7,7 @@ import type { FarcasterSession } from '#/providers/farcaster/Session.js';
 
 class FarcasterSessionHolder extends SessionHolder<FarcasterSession> {
     override async resumeSession(session: FarcasterSession) {
-        this.internalSession = session;
+        await super.resumeSession(session);
     }
 
     override async fetchWithSession<T>(url: string, init?: RequestInit, options?: NextFetchersOptions) {

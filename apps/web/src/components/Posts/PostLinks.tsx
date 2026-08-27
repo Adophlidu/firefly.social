@@ -50,11 +50,12 @@ function getResultDedupeKey(result: ClassifyPostLinkResult): string | null {
 interface Props {
     post: Post;
     isInCompose?: boolean;
+    disableAnimate?: boolean;
     hasRpPayload?: boolean;
     hasPoll?: boolean;
 }
 
-function PostLinksSingle({ post, isInCompose = false }: Props) {
+function PostLinksSingle({ post, isInCompose = false, disableAnimate = false }: Props) {
     const url = resolveOembedUrl(post);
     const { isLoading, error, data = null } = useClassifyPostLink(url);
 
@@ -84,10 +85,12 @@ function PostLinksSingle({ post, isInCompose = false }: Props) {
 
     if (!url || isLoading || error) return null;
 
-    return <PostLinkContent data={data} url={url} post={post} isInCompose={isInCompose} />;
+    return (
+        <PostLinkContent data={data} url={url} post={post} isInCompose={isInCompose} disableAnimate={disableAnimate} />
+    );
 }
 
-function PostLinksMultiple({ post, isInCompose = false, hasRpPayload = false }: Props) {
+function PostLinksMultiple({ post, isInCompose = false, disableAnimate = false, hasRpPayload = false }: Props) {
     // Stabilize the URL array so it doesn't thrash memo dependencies on every render.
     const urls = useMemo(() => resolveAllOembedUrls(post), [post]);
     const { isLoading, data: rawData } = useClassifyPostLinks(urls);
@@ -174,19 +177,41 @@ function PostLinksMultiple({ post, isInCompose = false, hasRpPayload = false }: 
         <>
             {frames.length > 1 && frameSwiperFrames ? <FrameSwiper frames={frameSwiperFrames} post={post} /> : null}
             {compact([...otherLinks, lastOpenGraph]).map((x) => (
-                <PostLinkContent key={x.url} data={x.result} url={x.url} post={post} isInCompose={isInCompose} />
+                <PostLinkContent
+                    key={x.url}
+                    data={x.result}
+                    url={x.url}
+                    post={post}
+                    isInCompose={isInCompose}
+                    disableAnimate={disableAnimate}
+                />
             ))}
         </>
     );
 }
 
-export const PostLinks = memo(function PostLinks({ post, isInCompose = false, hasRpPayload, hasPoll }: Props) {
+export const PostLinks = memo(function PostLinks({
+    post,
+    isInCompose = false,
+    disableAnimate = false,
+    hasRpPayload,
+    hasPoll,
+}: Props) {
     const urls = resolveAllOembedUrls(post);
     if (urls.length > 1 && SUPPORTED_MULTIPLE_EMBED_SOURCES.includes(post.source)) {
-        return <PostLinksMultiple post={post} isInCompose={isInCompose} hasRpPayload={hasRpPayload} />;
+        return (
+            <PostLinksMultiple
+                post={post}
+                isInCompose={isInCompose}
+                disableAnimate={disableAnimate}
+                hasRpPayload={hasRpPayload}
+            />
+        );
     }
 
-    return hasRpPayload || hasPoll ? null : <PostLinksSingle post={post} isInCompose={isInCompose} />;
+    return hasRpPayload || hasPoll ? null : (
+        <PostLinksSingle post={post} isInCompose={isInCompose} disableAnimate={disableAnimate} />
+    );
 });
 
 export function PostLinksInCompose({

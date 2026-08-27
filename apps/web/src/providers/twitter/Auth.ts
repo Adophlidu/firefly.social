@@ -7,21 +7,24 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 import type { ResponseJson } from '#/types/utility.js';
 
 class TwitterAuth implements Provider<SessionPayload> {
-    async login(noSession = false): Promise<SessionPayload | null> {
+    async login(noSession = false, signal?: AbortSignal): Promise<SessionPayload | null> {
         const response = noSession
             ? await twitterSessionHolder.fetchWithoutSession<ResponseJson<SessionPayload>>('/api/twitter/login', {
                   method: 'POST',
+                  signal,
               })
             : await twitterSessionHolder.fetch<ResponseJson<SessionPayload>>('/api/twitter/login', {
                   method: 'POST',
+                  signal,
               });
         if (!response.success) return null;
         return response.data;
     }
 
-    async logout(): Promise<void> {
+    async logout(signal?: AbortSignal): Promise<void> {
         await twitterSessionHolder.fetchWithoutSession<ResponseJson<SessionPayload>>('/api/twitter/logout', {
             method: 'POST',
+            signal,
             headers: {
                 'Content-Type': 'application/json',
             },

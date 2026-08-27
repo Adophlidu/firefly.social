@@ -17,16 +17,24 @@ interface QuoteProps {
     post: Post;
     className?: string;
     isInCompose?: boolean;
+    disableAnimate?: boolean;
     listKey?: string;
     index?: number;
 }
 
-export const Quote = memo<QuoteProps>(function Quote({ post, className = '', isInCompose, listKey, index }) {
+export const Quote = memo<QuoteProps>(function Quote({
+    post,
+    className = '',
+    isInCompose,
+    disableAnimate = false,
+    listKey,
+    index,
+}) {
     const router = useRouter();
     const setScrollIndex = useGlobalState.use.setScrollIndex();
     return (
         <motion.article
-            initial={{ opacity: 0 }}
+            initial={!disableAnimate ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={classNames('mt-3 cursor-pointer rounded-2xl border border-secondaryLine p-3', className)}
@@ -49,6 +57,7 @@ export const Quote = memo<QuoteProps>(function Quote({ post, className = '', isI
                 isInCompose={isInCompose}
                 post={post}
                 isQuote
+                disableAnimate={disableAnimate}
                 disablePadding={post.isHidden || post.isEncrypted}
             />
         </motion.article>

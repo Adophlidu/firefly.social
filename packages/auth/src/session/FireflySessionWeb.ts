@@ -94,14 +94,26 @@ export class FireflySessionWeb extends FireflySession {
             }
 
             try {
-                const data = await rotate(fresh ?? before);
+                const rotating = fresh ?? before;
+                const data = await rotate(rotating);
+                const current = readFireflySnapshot(this.ctx);
+                if (current?.profileId !== rotating.profileId || current?.raw !== rotating.raw) {
+                    const currentToken = current?.jwt?.accessToken ?? current?.legacyToken ?? null;
+                    this.notify(currentToken);
+                    return currentToken;
+                }
                 const jwt: JwtPayload = {
                     accessToken: data.access_token_v3,
                     refreshToken: data.refresh_token_v3,
                     sessionId: data.session_id,
                 };
                 const expiresAt = getAccessTokenExpiresAt(data.access_token_v3, this.ctx.config.accessTokenTtlMs);
-                writeRotatedTokens(jwt, expiresAt, this.ctx);
+                if (!writeRotatedTokens(jwt, expiresAt, rotating.profileId, rotating.raw, this.ctx)) {
+                    const fallback = readFireflySnapshot(this.ctx);
+                    const fallbackToken = fallback?.jwt?.accessToken ?? fallback?.legacyToken ?? null;
+                    this.notify(fallbackToken);
+                    return fallbackToken;
+                }
                 this.notify(data.access_token_v3);
                 return data.access_token_v3;
             } catch (error) {

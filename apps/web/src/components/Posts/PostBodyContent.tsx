@@ -60,6 +60,7 @@ export interface PostBodyContentProps {
     hideAttachments?: boolean;
     showTranslate?: boolean;
     fireflyArticleToggle?: boolean;
+    disableAnimate?: boolean;
     listKey?: string;
     index?: number;
     ref?: React.Ref<HTMLDivElement>;
@@ -83,6 +84,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
         showTranslate = false,
         isInCompose = false,
         hideAttachments = false,
+        disableAnimate = false,
         listKey,
         index,
     } = props;
@@ -187,7 +189,12 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
     const supportMultipleEmbeds = SUPPORTED_MULTIPLE_EMBED_SOURCES.includes(post.source);
     const LinksContent =
         !isParsingRedPacket && (supportMultipleEmbeds || (!hasEncryptedPayload && !pollId)) ? (
-            <PostLinks hasRpPayload={!!hasEncryptedPayload} hasPoll={!!pollId} post={post} />
+            <PostLinks
+                disableAnimate={disableAnimate}
+                hasRpPayload={!!hasEncryptedPayload}
+                hasPoll={!!pollId}
+                post={post}
+            />
         ) : null;
 
     if (isQuote) {
@@ -310,7 +317,9 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
 
             {LinksContent}
 
-            {!!post.quoteOn && !isQuote ? <Quote post={post.quoteOn} listKey={listKey} index={index} /> : null}
+            {!!post.quoteOn && !isQuote ? (
+                <Quote disableAnimate={disableAnimate} post={post.quoteOn} listKey={listKey} index={index} />
+            ) : null}
         </article>
     );
 });

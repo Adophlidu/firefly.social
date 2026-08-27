@@ -2,11 +2,13 @@ import { NotImplementedError } from '@dimensiondev/utils/error';
 
 import { queryClient } from '#/configs/queryClient.js';
 import type { NextFetchersOptions } from '#/helpers/fetch.js';
+import { cancelAndRemoveFollowingQueries } from '#/helpers/followingQueryKeys.js';
 import { resolveSourceFromSessionType } from '#/helpers/resolveSource.js';
 import type { Session } from '#/providers/types/Session.js';
 
 export class SessionHolder<T extends Session> {
     protected internalSession: T | null = null;
+    private sessionTransition = 0;
 
     private resetQueries() {
         if (!this.session) return;
@@ -40,11 +42,25 @@ export class SessionHolder<T extends Session> {
     }
 
     async resumeSession(session: T): Promise<void> {
-        this.resetQueries();
+        this.sessionTransition += 1;
+        const transition = this.sessionTransition;
+        const isSwitchingAccount =
+            this.internalSession &&
+            (this.internalSession.type !== session.type || this.internalSession.profileId !== session.profileId);
+        if (isSwitchingAccount) {
+            this.resetQueries();
+            this.internalSession = null;
+            await cancelAndRemoveFollowingQueries(queryClient);
+        } else {
+            this.resetQueries();
+        }
+        if (transition !== this.sessionTransition) throw new SessionTransitionSupersededError();
         this.internalSession = session;
     }
 
     removeSession() {
+        this.sessionTransition += 1;
+        if (this.internalSession) void cancelAndRemoveFollowingQueries(queryClient);
         this.resetQueries();
         this.internalSession = null;
     }
@@ -76,5 +92,12 @@ export class SessionHolder<T extends Session> {
         if (options?.withSession === false) return this.fetchWithoutSession<T>(url, init, options);
         if (this.session) return this.fetchWithSession<T>(url, init, options);
         return this.fetchWithoutSession<T>(url, init, options);
+    }
+}
+
+export class SessionTransitionSupersededError extends Error {
+    constructor() {
+        super('Session transition was superseded by a newer account change.');
+        this.name = 'SessionTransitionSupersededError';
     }
 }

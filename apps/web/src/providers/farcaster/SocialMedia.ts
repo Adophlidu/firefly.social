@@ -73,6 +73,7 @@ import {
 import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
+    DiscoverPostsOptions,
     Friendship,
     Notification,
     Post,
@@ -187,8 +188,12 @@ class FarcasterSocialMedia implements Provider {
         return warpcastSocialMediaProvider.getChannelFollowers(channelId, indicator);
     }
 
-    async discoverPosts(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return discoverPosts(indicator);
+    async discoverPosts(
+        indicator?: PageIndicator,
+        signal?: AbortSignal,
+        options?: DiscoverPostsOptions,
+    ): Promise<Pageable<Post, PageIndicator>> {
+        return discoverPosts(indicator, signal, options);
     }
 
     async discoverPostsById(profileId: string, indicator?: PageIndicator, signal?: AbortSignal) {

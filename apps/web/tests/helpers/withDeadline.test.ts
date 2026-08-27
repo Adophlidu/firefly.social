@@ -14,6 +14,10 @@ vi.mock('@tanstack/react-query', () => ({
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 describe('withDeadline', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     test('resolves with the value when the load finishes before the deadline', async () => {
         const result = await withDeadline(() => Promise.resolve(42), 1_000);
 
@@ -59,6 +63,32 @@ describe('withDeadline', () => {
         await expect(withDeadline(() => Promise.reject(new Error('boom')), 1_000)).rejects.toThrow('boom');
     });
 
+    test('clears the deadline timer when the load settles early', async () => {
+        const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
+
+        await withDeadline(() => Promise.resolve('done'), 1_000);
+
+        expect(clearTimeoutSpy).toHaveBeenCalledOnce();
+    });
+
+    test('rejects promptly when the parent request is cancelled', async () => {
+        const controller = new AbortController();
+        let loadSignal: AbortSignal | undefined;
+        const result = withDeadline(
+            (signal) => {
+                loadSignal = signal;
+                return new Promise(() => undefined);
+            },
+            1_000,
+            controller.signal,
+        );
+
+        controller.abort();
+
+        await expect(result).rejects.toMatchObject({ name: 'AbortError' });
+        expect(loadSignal?.aborted).toBe(true);
+    });
+
     test('does not leave an unhandled rejection when the load fails after the deadline', async () => {
         const onUnhandled = vi.fn();
         const onUnhandledRejection = (event: PromiseRejectionEvent) => {
@@ -89,17 +119,17 @@ describe('withServerDeadline', () => {
     });
 
     test('on the server, caps the load with the page-data deadline', async () => {
-        const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+        const timeoutSpy = vi.spyOn(globalThis, 'setTimeout');
         isServerFlag.value = true;
 
         const result = await withServerDeadline(() => Promise.resolve('value'));
 
         expect(result).toEqual({ done: true, value: 'value' });
-        expect(timeoutSpy).toHaveBeenCalledWith(SERVER_PAGE_DATA_DEADLINE_MS);
+        expect(timeoutSpy).toHaveBeenCalledWith(expect.any(Function), SERVER_PAGE_DATA_DEADLINE_MS);
     });
 
     test('on the client, awaits the load without installing a deadline', async () => {
-        const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+        const timeoutSpy = vi.spyOn(globalThis, 'setTimeout');
         isServerFlag.value = false;
 
         const result = await withServerDeadline(() => Promise.resolve('value'));

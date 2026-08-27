@@ -82,6 +82,7 @@ import type { NotificationSettings } from '#/providers/types/Firefly.js';
 import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
+    DiscoverPostsOptions,
     Friendship,
     Notification,
     Post,
@@ -278,8 +279,12 @@ class LensSocialMedia implements Provider {
         return getLensWorldCupPosts(indicator);
     }
 
-    async discoverPosts(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return discoverLensPosts(indicator);
+    async discoverPosts(
+        indicator?: PageIndicator,
+        _signal?: AbortSignal,
+        options?: DiscoverPostsOptions,
+    ): Promise<Pageable<Post, PageIndicator>> {
+        return discoverLensPosts(indicator, options);
     }
 
     async discoverPostsById(profileId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {

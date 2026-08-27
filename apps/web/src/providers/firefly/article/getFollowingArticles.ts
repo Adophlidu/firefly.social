@@ -9,10 +9,15 @@ import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
 import type { GetFollowingArticlesResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
 
-export async function getFollowingArticles(indicator?: PageIndicator, platforms?: ArticlePlatform[]) {
+export async function getFollowingArticles(
+    indicator?: PageIndicator,
+    platforms?: ArticlePlatform[],
+    signal?: AbortSignal,
+) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/timeline/articles');
-    const response = await fireflySessionHolder.fetch<GetFollowingArticlesResponse>(url, {
+    const response = await fireflySessionHolder.fetchWithSession<GetFollowingArticlesResponse>(url, {
         method: 'POST',
+        signal,
         body: JSON.stringify({
             size: 20,
             platform: platforms ? platforms.join(',') : undefined,

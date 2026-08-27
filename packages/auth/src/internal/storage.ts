@@ -103,36 +103,44 @@ function applyTokensToSessionString(raw: string, jwt: JwtPayload, expiresAt: num
  *
  * Updates `currentProfileSession` and any account entry for the same profile.
  */
-export function writeRotatedTokens(jwt: JwtPayload, expiresAt: number, ctx: AuthContext): void {
+export function writeRotatedTokens(
+    jwt: JwtPayload,
+    expiresAt: number,
+    expectedProfileId: string,
+    expectedRaw: string,
+    ctx: AuthContext,
+): boolean {
     const { storage, storageKey } = ctx.config;
-    if (!storage) return;
+    if (!storage) return false;
 
     let stateStr: string | null;
     try {
         stateStr = storage.getItem(storageKey);
     } catch (error) {
         ctx.logger.error('Failed to read storage before write', error);
-        return;
+        return false;
     }
 
-    if (!stateStr) return;
+    if (!stateStr) return false;
 
     const store = parseJson<ProfileStore>(stateStr);
     const raw = store?.state?.currentProfileSession;
-    if (!store?.state || typeof raw !== 'string') return;
-
-    const updated = applyTokensToSessionString(raw, jwt, expiresAt);
-    if (!updated) return;
+    if (!store?.state || typeof raw !== 'string') return false;
 
     const current = parseSessionString(raw);
+    if (current?.profileId !== expectedProfileId || current?.raw !== expectedRaw) return false;
+
+    const updated = applyTokensToSessionString(raw, jwt, expiresAt);
+    if (!updated) return false;
+
     store.state.currentProfileSession = updated;
 
     // Keep the matching account entry in sync with the rotated session.
-    if (Array.isArray(store.state.accounts) && current) {
+    if (Array.isArray(store.state.accounts)) {
         store.state.accounts = store.state.accounts.map((account) => {
             if (typeof account.session !== 'string') return account;
             const parsed = parseSessionString(account.session);
-            if (parsed && parsed.profileId === current.profileId) {
+            if (parsed?.profileId === current.profileId) {
                 return { ...account, session: updated };
             }
             return account;
@@ -141,7 +149,9 @@ export function writeRotatedTokens(jwt: JwtPayload, expiresAt: number, ctx: Auth
 
     try {
         storage.setItem(storageKey, JSON.stringify(store));
+        return true;
     } catch (error) {
         ctx.logger.error('Failed to write rotated tokens to storage', error);
+        return false;
     }
 }

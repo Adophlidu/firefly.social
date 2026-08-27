@@ -16,13 +16,15 @@ interface Options {
     platforms?: PredictionPlatform[];
     indicator?: PageIndicator;
     locale?: Locale;
+    signal?: AbortSignal;
+    withSession?: boolean;
 }
 
 export async function getDiscoverPredictionList(options: Options) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/discover/bets', {
         platform: options.platforms?.join(',') || undefined,
-        size: options.size || 20,
-        cursor: options.indicator?.id,
+        size: options.indicator?.size ?? options.size ?? 20,
+        cursor: options.indicator?.id ?? options.cursor,
         locale: resolvePolymarketLocale(options.locale),
     });
     const response = await fireflySessionHolder.fetch<
@@ -30,7 +32,7 @@ export async function getDiscoverPredictionList(options: Options) {
             result: BetsActivity[];
             cursor?: string;
         }>
-    >(url);
+    >(url, { signal: options.signal }, { withSession: options.withSession });
 
     const data = resolveFireflyResponseData(response);
     return createPageable(

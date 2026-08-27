@@ -22,11 +22,14 @@ import type { Post } from '#/providers/types/SocialMedia.js';
  * tag `worldcup` for interop) AND Orb's World Cup posts (Orb uses only `worldcup`).
  * Powers the Home "World Cup" tab.
  */
-export async function getLensWorldCupPosts(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
+export async function getLensWorldCupPosts(
+    indicator?: PageIndicator,
+    { withSession = true }: { withSession?: boolean } = {},
+): Promise<Pageable<Post, PageIndicator>> {
     const result = await ensureLensResult(
-        fetchPosts(getLensClient(), {
+        fetchPosts(getLensClient(withSession), {
             cursor: ensureCursor(indicator),
-            pageSize: PageSize.Fifty,
+            pageSize: PageSize.Ten,
             filter: {
                 metadata: {
                     tags: { all: [WORLD_CUP_TAG] },

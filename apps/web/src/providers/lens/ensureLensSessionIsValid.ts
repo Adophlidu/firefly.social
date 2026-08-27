@@ -44,6 +44,7 @@ async function fetchMe(session: LensSession, signal?: AbortSignal) {
         errors?: Array<{ message: string }>;
     }>('https://api.lens.xyz/graphql', {
         method: 'POST',
+        signal,
         headers: {
             'X-Access-Token': session.token,
         },
@@ -52,7 +53,6 @@ async function fetchMe(session: LensSession, signal?: AbortSignal) {
             variables: {},
             query: LENS_ME_QUERY,
         }),
-        signal,
     });
     if ((response.errors?.length || 0) > 0) {
         throw new SessionExpiredError(Source.Lens, response.errors?.map((e) => e.message).join(', '));
@@ -67,6 +67,7 @@ export async function ensureLensSessionIsValid(session: LensSession, signal?: Ab
     } catch (err) {
         if (err instanceof SessionExpiredError) {
             const result = await refreshLensSession(session);
+            signal?.throwIfAborted();
             return result;
         }
 

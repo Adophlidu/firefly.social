@@ -1,7 +1,7 @@
 import { Locale } from '@dimensiondev/enums';
 import { LangSetter } from '@dimensiondev/ui/LangSetter';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
-import { type ReactNode, Suspense } from 'react';
+import type { ReactNode } from 'react';
 
 import { LayoutBody } from '#/app/layout-body.js';
 import { AgentProvider } from '#/components/AgentProvider.js';
@@ -30,20 +30,11 @@ export default async function LocaleLayout({
         <>
             <LangSetter locale={resolved} />
             <VercelRegion />
-            {/* This Suspense is NOT for AgentProvider (which now reads ?agent via
-                useSyncExternalStore and never suspends). It stays as the shared
-                SSG/CSR-bailout boundary for descendant pages that call
-                useSearchParams() without their own boundary (e.g. explore/[explore],
-                login/desktop) — removing it breaks their builds. Navigation-time
-                suspenders need a closer boundary; reaching this null fallback hides the
-                entire app shell. */}
-            <Suspense>
-                <AgentProvider>
-                    <LayoutBody locale={resolved}>
-                        <NuqsAdapter>{children}</NuqsAdapter>
-                    </LayoutBody>
-                </AgentProvider>
-            </Suspense>
+            <AgentProvider>
+                <LayoutBody locale={resolved}>
+                    <NuqsAdapter>{children}</NuqsAdapter>
+                </LayoutBody>
+            </AgentProvider>
         </>
     );
 }

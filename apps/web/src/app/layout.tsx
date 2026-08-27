@@ -50,7 +50,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     }}
                 />
                 {/* eslint-enable react/no-danger */}
-                <Script src="/js/home-redirect.js" strategy="beforeInteractive" />
                 <Script src="/js/polyfills/base.js" strategy="beforeInteractive" />
                 {IS_PRODUCTION || envs.external.NEXT_PUBLIC_TELEMETRY === STATUS.Enabled ? (
                     <GoogleAnalytics gaId="G-61NFDTK6LT" />

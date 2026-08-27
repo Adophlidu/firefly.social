@@ -15,6 +15,13 @@ import { createSelectors } from '#/helpers/createSelector.js';
 import { enqueueForbiddenMessage, enqueueMessageFromError, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';
 import { addTwitterAccount } from '#/providers/twitter/addTwitterAccount.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
+import {
+    beginTwitterAuthTransition,
+    isTwitterAuthTransitionCurrent,
+    runTwitterAuthCleanup,
+    runTwitterAuthTransition,
+    TwitterAuthTransitionSupersededError,
+} from '#/providers/twitter/AuthTransition.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 import { twitterSessionHolder } from '#/providers/twitter/SessionHolder.js';
 import { createProfileState, customSelectors } from '#/store/useProfileStore/createProfileState.js';
@@ -42,6 +49,7 @@ const state = createProfileState(
             if (!bom.window || !state || bom.location?.pathname.includes('/telegram/login')) return;
 
             state.upgrade();
+            const transition = beginTwitterAuthTransition();
 
             try {
                 // show indicator if the session is from the server
@@ -68,20 +76,28 @@ const state = createProfileState(
                     !state.accounts.some((x) => x.session.profileId === idFromSession) &&
                     dayjs().diff(createdAt, 'minute') < 5;
 
-                // resume the session if it exists
-                if (session && !isNewLogin) twitterSessionHolder.resumeSession(session);
+                const sessionPayload = await runTwitterAuthTransition(transition, async (signal) => {
+                    // Resume and publish the account under the same serialized
+                    // mutation as the cookie-setting login, so logout or a newer
+                    // account switch can invalidate the entire sequence.
+                    if (session && !isNewLogin) await twitterSessionHolder.resumeSession(session);
+                    signal.throwIfAborted();
 
-                // no remote session found
-                const sessionPayload = await TwitterAuthProvider.login(isNewLogin);
+                    const payload = await TwitterAuthProvider.login(isNewLogin, signal);
+                    if (!payload) return null;
+
+                    await addTwitterAccount(payload, isNewLogin, signal);
+                    signal.throwIfAborted();
+                    await twitterSessionHolder.resumeSession(TwitterSession.from(payload.clientId, payload));
+                    return payload;
+                });
                 if (!sessionPayload) {
                     state.clear();
                     twitterSessionHolder.removeSession();
                     return;
                 }
-
-                await addTwitterAccount(sessionPayload, isNewLogin);
-                twitterSessionHolder.resumeSession(TwitterSession.from(sessionPayload.clientId, sessionPayload));
             } catch (error) {
+                if (error instanceof TwitterAuthTransitionSupersededError) return;
                 if (error instanceof FetchError) return;
                 if (error instanceof ForbiddenError) {
                     enqueueForbiddenMessage();
@@ -99,9 +115,22 @@ const state = createProfileState(
                 // not an unexpected failure worth alarming the user with a generic error toast;
                 // just sign them out of the stale session quietly.
                 if (error instanceof AuthenticationError) {
-                    await signOut({ redirect: false });
                     state.clear();
-                    twitterSessionHolder.removeSession();
+                    twitterSessionHolder.clearSession();
+                    void runInSafeAsync(() => runTwitterAuthCleanup(() => signOut({ redirect: false })), {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'useTwitterProfileStore',
+                                op: 'signOutExpiredSession',
+                            }),
+                    });
+                    void runInSafeAsync(() => twitterSessionHolder.logoutRemote(), {
+                        onError: (error) =>
+                            captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                handler: 'useTwitterProfileStore',
+                                op: 'logoutExpiredSession',
+                            }),
+                    });
                     return;
                 }
 
@@ -109,7 +138,7 @@ const state = createProfileState(
                 state.clear();
                 twitterSessionHolder.removeSession();
             } finally {
-                state.__setStatus__(AsyncStatus.Idle);
+                if (isTwitterAuthTransitionCurrent(transition)) state.__setStatus__(AsyncStatus.Idle);
             }
         },
     },

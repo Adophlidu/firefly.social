@@ -5,6 +5,7 @@ import { NotAllowedError } from '@dimensiondev/utils/error';
 import { signOut } from 'next-auth/react';
 
 import { BaseSession } from '#/providers/base/Session.js';
+import { runTwitterAuthCleanup } from '#/providers/twitter/AuthTransition.js';
 import type { SessionPayload } from '#/providers/twitter/SessionPayload.js';
 import type { Session } from '#/providers/types/Session.js';
 
@@ -25,7 +26,7 @@ export class TwitterSession extends BaseSession implements Session {
     }
 
     override async destroy(): Promise<void> {
-        await signOut();
+        await runTwitterAuthCleanup(() => signOut());
     }
 
     override serialize(): `${SessionType}:${string}` {

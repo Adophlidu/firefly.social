@@ -7,6 +7,7 @@ import { OrbPostBodyFooter } from '#/components/Posts/OrbPostBodyFooter.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 export interface OrbTimelineCellProps {
+    disableAnimate?: boolean;
     post: Post;
     /** Feed list key — forwarded to SinglePost so the scroll position is saved on navigation. */
     listKey?: string;
@@ -21,8 +22,19 @@ export interface OrbTimelineCellProps {
  * footer (position pill + sport/event card) is shared with the post-detail page
  * via `OrbPostBodyFooter`, so the two surfaces render identically.
  */
-export const OrbTimelineCell = memo(function OrbTimelineCell({ post, listKey, index }: OrbTimelineCellProps) {
+export const OrbTimelineCell = memo(function OrbTimelineCell({
+    disableAnimate,
+    post,
+    listKey,
+    index,
+}: OrbTimelineCellProps) {
     return (
-        <OrbCommentCell post={post} listKey={listKey} index={index} bodyFooter={<OrbPostBodyFooter post={post} />} />
+        <OrbCommentCell
+            disableAnimate={disableAnimate}
+            post={post}
+            listKey={listKey}
+            index={index}
+            bodyFooter={<OrbPostBodyFooter post={post} />}
+        />
     );
 });

@@ -54,6 +54,7 @@ export const ArticleActions = memo<ArticleActionsProps>(function ArticleActions(
     const handleBookmark = useCallback(() => {
         onBookmarkChange(article);
     }, [onBookmarkChange, article]);
+    const handleTipsClick = useCallback(() => window.close(), []);
 
     return (
         <div className="flex items-center justify-end text-second">
@@ -66,7 +67,12 @@ export const ArticleActions = memo<ArticleActionsProps>(function ArticleActions(
                     onClick={handleBookmark}
                 />
                 {isAddress ? (
-                    <Tips identity={identity} handle={article.author.handle || ens} onClick={close} pureWallet />
+                    <Tips
+                        identity={identity}
+                        handle={article.author.handle || ens}
+                        onClick={handleTipsClick}
+                        pureWallet
+                    />
                 ) : null}
                 {longUrl ? (
                     <ShareAction

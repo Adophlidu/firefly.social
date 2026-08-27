@@ -23,6 +23,7 @@ import { resolveSourceFromSessionType } from '#/helpers/resolveSource.js';
 import { logger } from '#/libs/Logger.js';
 import { ThirdPartySession } from '#/providers/third-party/Session.js';
 import { thirdPartySessionHolder } from '#/providers/third-party/SessionHolder.js';
+import { runTwitterAuthCleanup } from '#/providers/twitter/AuthTransition.js';
 import type { ThirdPartySessionType } from '#/providers/types/ThirdParty.js';
 import { addAccount } from '#/services/account.js';
 import { bindOrRestoreFireflySession } from '#/services/bindOrRestoreFireflySession.js';
@@ -116,7 +117,7 @@ const state = createProfileState(
 
                 enqueueMessageFromError(error, t`Oops... Something went wrong. Please try again`);
 
-                await signOut({ redirect: false });
+                await runTwitterAuthCleanup(() => signOut({ redirect: false }));
                 state.clear();
                 thirdPartySessionHolder.removeSession();
             } finally {

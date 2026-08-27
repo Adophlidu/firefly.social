@@ -73,6 +73,7 @@ import type { NotificationSettings, WalletProfile } from '#/providers/types/Fire
 import type { Session } from '#/providers/types/Session.js';
 import type {
     Channel,
+    DiscoverPostsOptions,
     Friendship,
     Notification,
     Post,
@@ -191,8 +192,12 @@ class BskySocialMedia implements Provider {
     async getCommentsById(postId: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         return getBskyCommentsById(postId, indicator);
     }
-    async discoverPosts(indicator?: PageIndicator, signal?: AbortSignal): Promise<Pageable<Post, PageIndicator>> {
-        return discoverBskyPosts(indicator, signal);
+    async discoverPosts(
+        indicator?: PageIndicator,
+        signal?: AbortSignal,
+        options?: DiscoverPostsOptions,
+    ): Promise<Pageable<Post, PageIndicator>> {
+        return discoverBskyPosts(indicator, signal, options);
     }
     async discoverChannels(indicator?: PageIndicator): Promise<Pageable<Channel, PageIndicator>> {
         return discoverBskyChannels(indicator);

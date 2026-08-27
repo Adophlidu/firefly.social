@@ -12,9 +12,22 @@ import { settings } from '#/settings/index.js';
 
 const defaultPlatforms = [ArticlePlatform.Paragraph, ArticlePlatform.Mirror, ArticlePlatform.Matters];
 
-export async function discoverArticles(indicator?: PageIndicator, platforms = defaultPlatforms) {
-    const userLocale = getLocalFromClientCookies();
-    const languageParam = userLocale === Locale.zhHans || userLocale === Locale.zhHant ? 'cn' : 'en';
+export type DiscoverArticleLanguage = 'cn' | 'en';
+
+interface DiscoverArticlesOptions {
+    language?: DiscoverArticleLanguage;
+    withSession?: boolean;
+}
+
+export async function discoverArticles(
+    indicator?: PageIndicator,
+    platforms = defaultPlatforms,
+    signal?: AbortSignal,
+    options?: DiscoverArticlesOptions,
+) {
+    const userLocale = options?.language ? undefined : getLocalFromClientCookies();
+    const languageParam =
+        options?.language ?? (userLocale === Locale.zhHans || userLocale === Locale.zhHant ? 'cn' : 'en');
 
     const platform =
         platforms && platforms.length > 0
@@ -25,13 +38,19 @@ export async function discoverArticles(indicator?: PageIndicator, platforms = de
                   )
                   .join(',');
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v2/discover/articles/timeline_v2', {
-        size: 20,
+        size: indicator?.size ?? 20,
         platform,
         cursor: indicator?.id && !isZero(indicator.id) ? indicator.id : undefined,
         language: languageParam,
     });
 
-    const response = await fireflySessionHolder.fetch<DiscoverArticlesResponse>(url);
+    const response = await fireflySessionHolder.fetch<DiscoverArticlesResponse>(
+        url,
+        { signal },
+        {
+            withSession: options?.withSession,
+        },
+    );
 
     const data = resolveFireflyResponseData(response);
     const articles = data.result.map(formatArticleFromFirefly);

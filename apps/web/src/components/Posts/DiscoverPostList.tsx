@@ -1,38 +1,98 @@
 'use client';
 
-import { HomeTab, PostType, ScrollListKey, type SocialSource, type Source } from '@dimensiondev/enums';
+import {
+    PostType,
+    ScrollListKey,
+    type SocialDiscoverSource,
+    type SocialSource,
+    type Source,
+} from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
-import { useRefetchWhenReady } from '@dimensiondev/hooks/useRefetchWhenReady';
-import { createIndicator } from '@dimensiondev/utils/pageable';
+import { createIndicator, INITIAL_PAGEABLE_PARAM } from '@dimensiondev/utils/pageable';
 import { uniqBy } from 'lodash-es';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
+import { StaticListInPage } from '#/components/StaticListInPage.js';
 import { getPostItemContent } from '#/components/VirtualList/getPostItemContent.js';
+import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { SSR_LIST_LIMIT } from '#/constants/ssr.js';
 import type { DiscoverFeedInitialData } from '#/helpers/buildDiscoverFeedInitialData.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
-import { useAsyncStatusAll } from '#/hooks/useAsyncStatus.js';
-import { useDiscoverSources } from '#/hooks/useDiscoverSources.js';
-import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useHomeFeedInitialData } from '#/hooks/useHomeFeedInitialData.js';
+import { useDiscoverPostViewerState, useRefreshDiscoverPostSources } from '#/hooks/useRefreshDiscoverPostSources.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
+import type { HomeFeedSeed } from '#/types/HomeFeedSeed.js';
 
-export const DiscoverPostList = memo<{
+interface DiscoverPostListProps {
     source: SocialSource | Source.Posts;
-    initialFeedPage?: DiscoverFeedInitialData;
-}>(function DiscoverPostList({ source, initialFeedPage }) {
-    const { sources, selectedSources } = useDiscoverSources(HomeTab.Discover);
-    const isLogin = useIsLogin();
-    const hasSourceFilter = selectedSources.length > 0;
-    // The viewer's sessions resume asynchronously after first paint; true until they finish.
-    const isSyncing = useAsyncStatusAll();
+    initialFeedSeed: HomeFeedSeed<DiscoverFeedInitialData | undefined>;
+    sources: SocialDiscoverSource[];
+}
+
+export function DiscoverPostListFallback({ source, initialFeedSeed, sources }: DiscoverPostListProps) {
+    const posts = initialFeedSeed.data?.pages.flatMap((page) => page.data).slice(0, SSR_LIST_LIMIT) ?? [];
+    const sourcesKey = sources.join(':');
+    const listKey = `${ScrollListKey.Discover}:${source}:${sourcesKey}`;
+
+    return (
+        <StaticListInPage<Post>
+            source={source}
+            data={posts}
+            VirtualListProps={{
+                listKey,
+                initialItemCount: posts.length,
+                computeItemKey: (index, post) => `${post.postId}-${index}`,
+                itemContent: (index, post) =>
+                    getPostItemContent(index, post, listKey, {
+                        disableAnimate: true,
+                    }),
+            }}
+            NoResultsFallbackProps={{
+                className: 'mt-20',
+            }}
+        />
+    );
+}
+
+export const DiscoverPostList = memo<DiscoverPostListProps>(function DiscoverPostList({
+    source,
+    initialFeedSeed,
+    sources,
+}) {
+    const viewerState = useDiscoverPostViewerState(sources);
+    const sourcesKey = sources.join(':');
+    const anonymousIdentityKey = useMemo(() => sources.map((source) => `${source}:anonymous`).join('|'), [sources]);
+    const anonymousQueryKey = useMemo(
+        () => ['posts', source, 'discover', sourcesKey, anonymousIdentityKey],
+        [anonymousIdentityKey, source, sourcesKey],
+    );
+    const queryKey = useMemo(
+        () => ['posts', source, 'discover', sourcesKey, viewerState.identityKey],
+        [source, sourcesKey, viewerState.identityKey],
+    );
+    const initialData = useHomeFeedInitialData({
+        anonymousQueryKey,
+        initialData: initialFeedSeed.data,
+        isAnonymous: viewerState.refreshSources.length === 0,
+    });
+    const viewerRefresh = useRefreshDiscoverPostSources({
+        feedQueryKey: queryKey,
+        sources,
+        viewerState,
+    });
     const queryResult = useMultiInfiniteQueryPageable(
-        ['posts', source, 'discover', ...selectedSources],
+        queryKey,
         sources.map((source) => ({
             key: source,
-            async queryFn({ pageParam }) {
-                const indicator = pageParam ? createIndicator(undefined, pageParam) : undefined;
-                return resolveSocialMediaProvider(source).discoverPosts(indicator);
+            initialPageParam: createIndicator(undefined, INITIAL_PAGEABLE_PARAM, 10),
+            timeout: HOME_PERSONALIZED_FEED_TIMEOUT_MS,
+            async queryFn({ pageParam, indicator, signal }) {
+                return resolveSocialMediaProvider(source).discoverPosts(
+                    indicator ?? (pageParam ? createIndicator(undefined, pageParam) : undefined),
+                    signal,
+                    { withSession: viewerRefresh.refreshedSources.includes(source) },
+                );
             },
         })),
         (data) => {
@@ -46,30 +106,35 @@ export const DiscoverPostList = memo<{
         },
         {
             gcTime: 10 * 60 * 1000,
-            initialData: hasSourceFilter ? undefined : initialFeedPage,
+            ...initialData,
+            meta: { rscSeededByProp: true, viewerScoped: viewerState.refreshSources.length > 0 },
+            staleTime:
+                viewerState.refreshSources.length > 0
+                    ? Infinity
+                    : initialFeedSeed.status === 'partial'
+                      ? 10_000
+                      : 60_000,
+            throwOnAllFailed: true,
         },
     );
 
-    // The first page may be server-rendered anonymously (see getDiscoverPostsPageData): it
-    // carries no viewer relationship (hasLiked, …) and is sliced to SSR_LIST_LIMIT items while
-    // keeping the full page's cursor — paginating from it would skip the items beyond the
-    // slice. Refetch once sessions have finished resuming — for anonymous viewers too when the
-    // list was seeded with the sliced SSR page — to replace it with the complete first page.
-    const seededWithSlicedPage = !hasSourceFilter && !!initialFeedPage;
-    useRefetchWhenReady((isLogin || seededWithSlicedPage) && !isSyncing, queryResult.refetch);
+    const visibleQueryResult = viewerRefresh.isRefreshing ? { ...queryResult, hasNextPage: false } : queryResult;
+
+    const listKey = `${ScrollListKey.Discover}:${source}:${sourcesKey}`;
 
     return (
         <ListInPage<Post>
             source={source}
-            key={source}
-            queryResult={queryResult}
+            key={listKey}
+            queryResult={visibleQueryResult}
             VirtualListProps={{
-                listKey: `${ScrollListKey.Discover}:${source}`,
-                // Render the first screen during SSR; without it react-virtuoso emits an
-                // empty list on the server and the prefetched feed never reaches the HTML.
+                listKey,
                 initialItemCount: Math.min(queryResult.data.length, SSR_LIST_LIMIT),
                 computeItemKey: (index, post) => `${post.postId}-${index}`,
-                itemContent: (index, post) => getPostItemContent(index, post, `${ScrollListKey.Discover}:${source}`),
+                itemContent: (index, post) =>
+                    getPostItemContent(index, post, listKey, {
+                        disableAnimate: !!initialFeedSeed.data && index < SSR_LIST_LIMIT,
+                    }),
             }}
             NoResultsFallbackProps={{
                 className: 'mt-20',

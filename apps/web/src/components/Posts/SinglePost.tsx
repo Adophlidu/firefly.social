@@ -189,6 +189,7 @@ export const SinglePost = memo<SinglePostProps>(function SinglePost({
 
                 <PostBody
                     post={post}
+                    disableAnimate={disableAnimate}
                     showMore={showMore}
                     showTranslate={showTranslate}
                     isDetail={isDetail}

@@ -2,7 +2,7 @@
 
 import FilterIcon from '@dimensiondev/assets/filter.svg';
 import { SOCIAL_DISCOVER_SOURCE_LOGIN_REQUIRED, SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
-import type { SocialSource } from '@dimensiondev/enums';
+import type { SocialDiscoverSource, SocialSource } from '@dimensiondev/enums';
 import { HomeTab } from '@dimensiondev/enums';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
@@ -12,7 +12,7 @@ import { TypeFilter } from '#/components/TypeFilter/index.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { useCurrentProfilesAll } from '#/hooks/useCurrentProfile.js';
-import { useDiscoverStoreWithTab } from '#/hooks/useDiscoverStoreWithTab.js';
+import { useHomePostSourceParams } from '#/hooks/useHomeFeedParams.js';
 import { useSocialDiscoverSourcesWithWhitelist } from '#/hooks/useSocialDiscoverSourcesWithWhitelist.js';
 import { capturePostPlatformFilterTabEvent } from '#/providers/telemetry/captureFilterTabEvent.js';
 
@@ -21,8 +21,8 @@ interface Props {
 }
 
 export function DiscoverFilter({ tab }: Props) {
-    const { selectedSources, setFilteredPlatform } = useDiscoverStoreWithTab(tab);
     const sources = useSocialDiscoverSourcesWithWhitelist(tab);
+    const { selectedSources, setSelectedSources } = useHomePostSourceParams(tab, sources);
     const profilesAll = useCurrentProfilesAll();
 
     return (
@@ -71,8 +71,11 @@ export function DiscoverFilter({ tab }: Props) {
                                 title={<Trans>Platform filter</Trans>}
                                 options={options}
                                 selectedOptions={selectedSources}
-                                onOptionsChange={(platforms: SocialSource[], newSource?: SocialSource) => {
-                                    setFilteredPlatform(platforms);
+                                onOptionsChange={(
+                                    platforms: SocialDiscoverSource[],
+                                    newSource?: SocialDiscoverSource,
+                                ) => {
+                                    setSelectedSources(platforms);
 
                                     if (newSource) {
                                         capturePostPlatformFilterTabEvent('home', newSource);

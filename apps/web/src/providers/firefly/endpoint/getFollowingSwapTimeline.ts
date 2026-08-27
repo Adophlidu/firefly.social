@@ -12,10 +12,12 @@ export async function getFollowingSwapTimeline(
     tokenAddress?: string,
     indicator?: PageIndicator,
     size = 25,
+    signal?: AbortSignal,
 ) {
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v1/timeline/swap');
-    const response = await fireflySessionHolder.fetch<SwapActivityTimeline>(url, {
+    const response = await fireflySessionHolder.fetchWithSession<SwapActivityTimeline>(url, {
         method: 'POST',
+        signal,
         body: JSON.stringify({
             platformFollowing: 'all',
             chains: chains.length ? chains.join(',') : undefined,

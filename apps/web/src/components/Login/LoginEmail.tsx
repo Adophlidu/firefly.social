@@ -45,7 +45,7 @@ async function loginEmail(
             ...options,
             async setAsCurrent({ session }) {
                 setAsyncStatus(Source.Email, AsyncStatus.Pending);
-                thirdPartySessionHolder.resumeSession(session as ThirdPartySession);
+                await thirdPartySessionHolder.resumeSession(session as ThirdPartySession);
                 setAsyncStatus(Source.Email, AsyncStatus.Idle);
             },
         });

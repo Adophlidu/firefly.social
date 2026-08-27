@@ -5,6 +5,7 @@ import { type NextRequest, NextResponse } from 'next/server.js';
 import { handleClubRoutes } from '#/proxy/handlers/clubRoutes.js';
 import { handleCSP } from '#/proxy/handlers/cspHandler.js';
 import { handleDisabledRoutes } from '#/proxy/handlers/disabledRoutes.js';
+import { handleHomeAccess } from '#/proxy/handlers/homeAccess.js';
 import { handleLegacyRedirects } from '#/proxy/handlers/legacyRedirects.js';
 import {
     addPrefixToRewriteResponse,
@@ -64,6 +65,8 @@ export default function proxy(request: NextRequest) {
     if (disabledRouteResponse) return disabledRouteResponse;
     const perpsRouteResponse = handlePerpsRoutes(request);
     if (perpsRouteResponse) return perpsRouteResponse;
+    const homeAccessResponse = handleHomeAccess(request);
+    if (homeAccessResponse) return homeAccessResponse;
 
     // Skip locale rewrite for external app proxies and already-prefixed locale routes.
     if (shouldSkipLocaleRewrite(pathname) || isPublicAssetPath(pathname) || hasLocalePrefix(pathname)) {
@@ -104,9 +107,5 @@ export default function proxy(request: NextRequest) {
 export const config = {
     matcher: [
         '/((?!_next/static|_next/image|api|js(?:/|$)|font(?:/|$)|image(?:/|$)|music(?:/|$)|svg(?:/|$)|webm(?:/|$)|\\.well-known(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp|js|css|map|ico|xml|txt|ttf|otf|woff|woff2|mp3|mp4|webm|webmanifest)$).*)',
-    ],
-    missing: [
-        { type: 'header', key: 'next-router-prefetch' },
-        { type: 'header', key: 'purpose', value: 'prefetch' },
     ],
 };

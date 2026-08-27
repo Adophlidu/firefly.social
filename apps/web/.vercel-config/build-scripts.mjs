@@ -44,11 +44,6 @@ const buildConfigs = [
         outfile: join(webRoot, 'public/firebase-messaging-sw.js'),
         target: 'esnext',
     },
-    {
-        entryPoints: [join(webRoot, 'src/scripts/home-redirect.ts')],
-        outfile: join(webRoot, 'public/js/home-redirect.js'),
-        target: 'es2020',
-    },
 ];
 
 await Promise.all(

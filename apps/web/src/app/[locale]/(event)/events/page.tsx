@@ -1,12 +1,16 @@
-import { cacheLife } from 'next/cache.js';
+import { Suspense } from 'react';
 
-import { EventsList } from '#/app/[locale]/(event)/events/EventsList.js';
+import { EventsList, EventsListFallback, EventsListFrame } from '#/app/[locale]/(event)/events/EventsList.js';
 import { getEventsListPageData } from '#/app/[locale]/(event)/events/getEventsListPageData.js';
 
 export default async function Page() {
-    'use cache';
-    cacheLife({ revalidate: 60 });
     const initialActivityListPage = await getEventsListPageData();
 
-    return <EventsList initialActivityListPage={initialActivityListPage} />;
+    return (
+        <EventsListFrame>
+            <Suspense fallback={<EventsListFallback initialActivityListPage={initialActivityListPage} />}>
+                <EventsList initialActivityListPage={initialActivityListPage} />
+            </Suspense>
+        </EventsListFrame>
+    );
 }

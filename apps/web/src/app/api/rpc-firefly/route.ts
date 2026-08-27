@@ -9,8 +9,7 @@ import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getTruthSocialPostById } from '#/providers/firefly/endpoint/getTruthSocialPostById.js';
 import { getWalletProfileByAddressOrEns } from '#/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
 import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
-import { FireflySession } from '#/providers/firefly/Session.js';
-import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
+import { createFireflyRequestFetcher, type FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
 
 const HeadersSchema = z.object({
     authorization: z.string().min(1, 'Unauthorized').optional(),
@@ -37,13 +36,26 @@ const MethodParamSchemas = {
     }),
 };
 
-const availableMethods = {
-    getPostByShortId,
-    getTruthSocialPostById,
-    getWalletProfileByAddressOrEns,
-};
-
 const availableMethodsList = Object.keys(MethodParamSchemas);
+
+async function invokeMethod(method: string, params: Record<string, unknown>, fetcher: FireflyFetcher) {
+    switch (method) {
+        case 'getPostByShortId': {
+            const parsed = MethodParamSchemas.getPostByShortId.parse(params);
+            return getPostByShortId(parsed.shortId, parsed.handle, parsed.profileId ?? undefined, fetcher);
+        }
+        case 'getTruthSocialPostById': {
+            const parsed = MethodParamSchemas.getTruthSocialPostById.parse(params);
+            return getTruthSocialPostById(parsed.truthId, fetcher);
+        }
+        case 'getWalletProfileByAddressOrEns': {
+            const parsed = MethodParamSchemas.getWalletProfileByAddressOrEns.parse(params);
+            return getWalletProfileByAddressOrEns(parsed.addressOrEns, parsed.isAuthRequired, fetcher);
+        }
+        default:
+            throw new Error(`Unsupported RPC method: ${method}`);
+    }
+}
 
 export const POST = compose(withRequestErrorHandler(), async (request: NextRequest) => {
     const { method, params } = await getJsonBodyWithZodSchema(request, BodySchema);
@@ -55,38 +67,19 @@ export const POST = compose(withRequestErrorHandler(), async (request: NextReque
         );
     }
 
-    // Validate method-specific parameters
-    const methodSchema = MethodParamSchemas[method as keyof typeof MethodParamSchemas];
-    const parsedParams = methodSchema.parse(params);
-
-    // Extract Authorization header and initialize fireflySessionHolder if token exists
     const headers = getHeadersWithZodSchema(request, HeadersSchema);
-    let resumedSession = false;
-    if (headers.authorization) {
-        const token = headers.authorization.replace('Bearer ', '');
-        if (!token) return createErrorResponseJson('Invalid Authorization header', { status: 400 });
-
-        // Create a minimal FireflySession with the provided token
-        // We use a dummy accountId since we only need the token for API calls
-        const session = new FireflySession('dummy-account-id', token, null, null, false, null, null);
-        fireflySessionHolder.resumeSession(session);
-        resumedSession = true;
+    const tokenMatch = headers.authorization ? /^Bearer ([^\s]+)$/i.exec(headers.authorization) : null;
+    if (headers.authorization && !tokenMatch) {
+        return createErrorResponseJson('Invalid Authorization header', { status: 400 });
     }
 
-    try {
-        const result = await (availableMethods[method as keyof typeof availableMethods] as Function)(
-            ...Object.values(parsedParams),
-        );
+    // Auth is immutable request state. Never resume the module-global holder:
+    // concurrent route invocations must not share or clear one another's token.
+    const fetcher = createFireflyRequestFetcher(tokenMatch?.[1]);
+    const result = await invokeMethod(method, params, fetcher);
 
-        return createSuccessResponseJson({
-            method,
-            result,
-        });
-    } finally {
-        // fireflySessionHolder is a module singleton shared with RSC renders in the same warm
-        // serverless instance. Leaving a resumed session on it would let authenticated variants
-        // leak into the shared ISR/data cache, so clear it before the handler returns. (Vercel
-        // runs one invocation per instance at a time, so finally-cleanup is sufficient.)
-        if (resumedSession) fireflySessionHolder.removeSession();
-    }
+    return createSuccessResponseJson({
+        method,
+        result,
+    });
 });

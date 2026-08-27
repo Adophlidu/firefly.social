@@ -349,6 +349,10 @@ export interface Post {
     isAI?: boolean;
 }
 
+export interface DiscoverPostsOptions {
+    withSession?: boolean;
+}
+
 interface Comment {
     commentId: string;
     /** time in milliseconds */
@@ -691,7 +695,11 @@ export interface Provider {
      * @param signal Optional AbortSignal
      * @returns A promise that resolves to a pageable list of Post objects.
      */
-    discoverPosts: (indicator?: PageIndicator, signal?: AbortSignal) => Promise<Pageable<Post>>;
+    discoverPosts: (
+        indicator?: PageIndicator,
+        signal?: AbortSignal,
+        options?: DiscoverPostsOptions,
+    ) => Promise<Pageable<Post>>;
 
     /**
      * Retrieves trending channels.

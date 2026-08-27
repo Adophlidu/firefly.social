@@ -10,14 +10,23 @@ import { getPerpsTimelineByAddress } from '#/providers/firefly/perps/getPerpsTim
 import type { BetsActivity, PerpsActivity, SwapActivity, TransactionsItem } from '#/providers/types/Firefly.js';
 
 function createTransactionsFetcher(
-    fetchSwaps: (indicator: PageIndicator, chainId?: number) => Promise<Pageable<SwapActivity, PageIndicator>>,
-    fetchBets: (indicator: PageIndicator) => Promise<Pageable<BetsActivity, PageIndicator>>,
-    fetchPerps: (indicator: PageIndicator) => Promise<Pageable<PerpsActivity, PageIndicator>>,
+    fetchSwaps: (
+        indicator: PageIndicator,
+        chainId?: number,
+        signal?: AbortSignal,
+    ) => Promise<Pageable<SwapActivity, PageIndicator>>,
+    fetchBets: (indicator: PageIndicator, signal?: AbortSignal) => Promise<Pageable<BetsActivity, PageIndicator>>,
+    fetchPerps: (indicator: PageIndicator, signal?: AbortSignal) => Promise<Pageable<PerpsActivity, PageIndicator>>,
 ) {
-    return async function fetchTransactions(source: TransactionsItem['source'], pageParam?: string, chainId?: number) {
+    return async function fetchTransactions(
+        source: TransactionsItem['source'],
+        pageParam?: string,
+        chainId?: number,
+        signal?: AbortSignal,
+    ) {
         switch (source) {
             case Source.Swap: {
-                const result = await fetchSwaps(createIndicator(undefined, pageParam ?? ''), chainId);
+                const result = await fetchSwaps(createIndicator(undefined, pageParam ?? ''), chainId, signal);
                 return {
                     ...result,
                     data: result.data.map((item) => ({
@@ -33,7 +42,7 @@ function createTransactionsFetcher(
                     return createPageable([], createIndicator(undefined, pageParam));
                 }
 
-                const result = await fetchBets(createIndicator(undefined, pageParam ?? ''));
+                const result = await fetchBets(createIndicator(undefined, pageParam ?? ''), signal);
                 return {
                     ...result,
                     data: result.data.map((item) => ({
@@ -47,7 +56,7 @@ function createTransactionsFetcher(
             case Source.Perps: {
                 // Perps is Hyperliquid-only — there is no chainId concept, so the
                 // selectedChainId filter that swap/prediction apply is intentionally ignored.
-                const result = await fetchPerps(createIndicator(undefined, pageParam ?? ''));
+                const result = await fetchPerps(createIndicator(undefined, pageParam ?? ''), signal);
                 return {
                     ...result,
                     data: result.data.map((item) => ({
@@ -66,9 +75,10 @@ function createTransactionsFetcher(
 }
 
 export const getFollowingTransactions = createTransactionsFetcher(
-    (indicator, chainId) => getFollowingSwapTimeline(chainId ? [chainId] : [], undefined, indicator, 30),
+    (indicator, chainId, signal) =>
+        getFollowingSwapTimeline(chainId ? [chainId] : [], undefined, indicator, 30, signal),
     (indicator) => Promise.resolve(createPageable([] as BetsActivity[], createIndicator(indicator))),
-    (indicator) => getFollowingPerpsTimeline(undefined, indicator, 30),
+    (indicator, signal) => getFollowingPerpsTimeline(undefined, indicator, 30, signal),
 );
 
 export function getProfileTransactions(

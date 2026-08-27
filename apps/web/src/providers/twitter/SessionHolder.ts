@@ -7,6 +7,7 @@ import type { NextFetchersOptions } from '#/helpers/fetch.js';
 import { fetchJson } from '#/helpers/fetchJson.js';
 import { SessionHolder } from '#/providers/base/SessionHolder.js';
 import { TwitterAuthProvider } from '#/providers/twitter/Auth.js';
+import { invalidateTwitterAuthTransitions, runTwitterAuthCleanup } from '#/providers/twitter/AuthTransition.js';
 import { TwitterSession } from '#/providers/twitter/Session.js';
 
 class TwitterSessionHolder extends SessionHolder<TwitterSession> {
@@ -46,12 +47,27 @@ class TwitterSessionHolder extends SessionHolder<TwitterSession> {
     }
 
     override async resumeSession(session: TwitterSession) {
-        this.internalSession = session;
+        await super.resumeSession(session);
     }
 
-    override async removeSession() {
-        if (!isServer) await TwitterAuthProvider.logout();
+    clearSession() {
+        invalidateTwitterAuthTransitions();
         super.removeSession();
+    }
+
+    async logoutRemote(_signal?: AbortSignal) {
+        if (isServer) return;
+
+        await runTwitterAuthCleanup(() =>
+            TwitterAuthProvider.logout(
+                typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(8_000) : undefined,
+            ),
+        );
+    }
+
+    override removeSession(): void {
+        this.clearSession();
+        void this.logoutRemote().catch(() => undefined);
     }
 }
 

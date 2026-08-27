@@ -18,7 +18,12 @@ function isTimeoutError(err: unknown): boolean {
     return err instanceof DOMException && (err.name === 'TimeoutError' || err.name === 'AbortError');
 }
 
-export async function ensureProfileSessionInStore(source: SocialSource, state: ProfileState, timeout?: number) {
+export async function ensureProfileSessionInStore(
+    source: SocialSource,
+    state: ProfileState,
+    isTransitionCurrent = () => true,
+    timeout?: number,
+) {
     if (!state.currentProfile || !state.currentProfileSession) {
         state.clear();
         return;
@@ -40,9 +45,12 @@ export async function ensureProfileSessionInStore(source: SocialSource, state: P
     const expiredAccounts: Account[] = [];
 
     for (const account of sortedAccounts) {
+        if (!isTransitionCurrent()) return;
+
         try {
             const signal = timeout ? AbortSignal.timeout(timeout) : undefined;
             const validSession = await ensureSessionIsValid(account.session, signal);
+            if (!isTransitionCurrent()) return;
             state.addAccount(
                 {
                     ...account,
@@ -52,6 +60,7 @@ export async function ensureProfileSessionInStore(source: SocialSource, state: P
             );
             break;
         } catch (checkErr) {
+            if (!isTransitionCurrent()) return;
             if (checkErr instanceof SessionExpiredError) {
                 state.removeAccount(account);
                 expiredAccounts.push(account);
@@ -89,7 +98,7 @@ export async function ensureProfileSessionInStore(source: SocialSource, state: P
             </Trans>,
         );
     }
-    if (!state.accounts.length || !state.currentProfile) {
+    if (isTransitionCurrent() && (!state.accounts.length || !state.currentProfile)) {
         state.clear();
     }
 }
