@@ -181,7 +181,7 @@ async function PerpsOpenGraphImage({
                 }}
             >
                 <span>worth {notional}</span>
-                <span>at {price ?? '--'}</span>
+                <span>at {price ? `$${price}` : '--'}</span>
             </div>
 
             <div

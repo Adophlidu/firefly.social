@@ -450,7 +450,10 @@ describe('createStockSwapExecution', () => {
         ['sell amount', { fromTokenAmount: '999999' }],
         ['minimum output', { minReturnAmount: '1900000000000000001' }],
         ['expired deadline', { deadline: 1 }],
-        ['excessive deadline', { deadline: Math.floor(Date.now() / 1000) + 7_201 }],
+        // Deadline is captured at test-data construction while the implementation
+        // re-reads Date.now() at check time, so exceed the 2h TTL by minutes, not
+        // seconds — a 1s margin races the clock on slow CI runners.
+        ['excessive deadline', { deadline: Math.floor(Date.now() / 1000) + 7_800 }],
     ])('rejects a classic calldata with a mismatched %s', async (_field, calldataOverrides) => {
         const endpoint = createEndpoint();
         vi.mocked(endpoint.getStockQuote).mockResolvedValue(quote);

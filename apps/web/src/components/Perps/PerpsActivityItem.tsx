@@ -176,7 +176,7 @@ export const PerpsActivityItem = memo<PerpsActivityItemProps>(function PerpsActi
                                 <span className="text-lightMain">{coinName}</span>
                             </span>
                             <span className="text-lightMain">
-                                <Trans>worth</Trans> {formatTokenUSD(activity.notional)} <Trans>at</Trans>{' '}
+                                <Trans>worth</Trans> {formatTokenUSD(activity.notional)} <Trans>at</Trans> $
                                 {formatPrice(activity.avg_px)}
                             </span>
                         </div>
