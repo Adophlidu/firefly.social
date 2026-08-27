@@ -1,7 +1,7 @@
 import { SUFFIX_NAMES } from '@dimensiondev/constants/computed';
 import { memoizePromiseWithTime } from '@dimensiondev/utils/memoizePromise';
 
-import { uploadMediaToken } from '#/providers/firefly/farcaster-hub/uploadMediaToken.js';
+import { uploadMediaToken } from '#/providers/firefly/farcaster-hub-v3/uploadMediaToken.js';
 import { uploadToS3ByBase64 } from '#/providers/firefly/worker/uploadToS3ByBase64.js';
 import { uploadToS3ByChunk } from '#/providers/firefly/worker/uploadToS3ByChunk.js';
 

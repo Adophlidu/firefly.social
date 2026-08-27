@@ -17,7 +17,7 @@ import { resolveSearchUrlType, SearchUrlKind } from '#/helpers/resolveSearchUrlT
 import { resolveProviderOptions, resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { logger } from '#/libs/Logger.js';
-import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
+import { getPostByShortId } from '#/providers/firefly/farcaster-hub-v3/getPostByShortId.js';
 import { getPostById } from '#/services/getPostById.js';
 
 interface Props {

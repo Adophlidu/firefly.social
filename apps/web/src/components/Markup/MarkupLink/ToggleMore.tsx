@@ -8,7 +8,7 @@ import { type HTMLProps, memo, useCallback, useState } from 'react';
 import { queryClient } from '#/configs/queryClient.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { patchPostQueryData } from '#/helpers/patchPostQueryData.js';
-import { getTakoExternalHostedData } from '#/providers/firefly/farcaster-hub/getTakoExternalHostedData.js';
+import { getTakoExternalHostedData } from '#/providers/firefly/farcaster-hub-v3/getTakoExternalHostedData.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 
 interface Props extends HTMLProps<HTMLSpanElement> {

@@ -1,5 +1,5 @@
 import { MessageType, UserDataType } from '#/constants/farcaster.js';
-import { publishMessage } from '#/providers/firefly/farcaster-hub/publishMessage.js';
+import { publishMessage } from '#/providers/firefly/farcaster-hub-v3/publishMessage.js';
 import { encodeMessageData } from '#/providers/neynar/encodeMessageData.js';
 import type { ProfileEditable } from '#/providers/types/SocialMedia.js';
 

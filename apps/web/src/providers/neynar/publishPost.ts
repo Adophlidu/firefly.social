@@ -11,7 +11,7 @@ import { URL_REGEX } from '#/constants/regexp.js';
 import { isYouTubeUrl } from '#/helpers/isYouTubeUrl.js';
 import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
 import { getAllMentionsForFarcaster } from '#/providers/farcaster/getAllMentionsForFarcaster.js';
-import { publishMessage } from '#/providers/firefly/farcaster-hub/publishMessage.js';
+import { publishMessage } from '#/providers/firefly/farcaster-hub-v3/publishMessage.js';
 import { encodeMessageData } from '#/providers/neynar/encodeMessageData.js';
 import type { CastResponse } from '#/providers/types/Neynar.js';
 import type { Notification, Post } from '#/providers/types/SocialMedia.js';

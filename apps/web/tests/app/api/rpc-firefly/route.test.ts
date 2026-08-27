@@ -9,7 +9,7 @@ const { fetchJson, getPostByShortId, getTruthSocialPostById, getWalletProfileByA
 }));
 
 vi.mock('#/helpers/fetchJson.js', () => ({ fetchJson }));
-vi.mock('#/providers/firefly/farcaster-hub/getPostByShortId.js', () => ({ getPostByShortId }));
+vi.mock('#/providers/firefly/farcaster-hub-v3/getPostByShortId.js', () => ({ getPostByShortId }));
 vi.mock('#/providers/firefly/endpoint/getTruthSocialPostById.js', () => ({ getTruthSocialPostById }));
 vi.mock('#/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js', () => ({
     getWalletProfileByAddressOrEns,

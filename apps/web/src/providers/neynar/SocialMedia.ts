@@ -12,7 +12,7 @@ import { resolveNeynarResponseData } from '#/helpers/resolveNeynarResponseData.j
 import { farcasterPostIdToHash } from '#/providers/farcaster/farcasterPostIdToHash.js';
 import { formatChannelFromFirefly } from '#/providers/farcaster/formatFarcasterChannelFromFirefly.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
-import { publishMessage } from '#/providers/firefly/farcaster-hub/publishMessage.js';
+import { publishMessage } from '#/providers/firefly/farcaster-hub-v3/publishMessage.js';
 import { encodeMessageData } from '#/providers/neynar/encodeMessageData.js';
 import { publishPost } from '#/providers/neynar/publishPost.js';
 import { quotePost } from '#/providers/neynar/quotePost.js';

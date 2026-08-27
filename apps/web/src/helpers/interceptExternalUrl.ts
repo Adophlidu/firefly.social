@@ -9,8 +9,8 @@ import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromSto
 import { getSiteTypeFromUrl } from '#/helpers/getSiteTypeFromUrl.js';
 import { openWindow } from '#/helpers/openWindow.js';
 import { logger } from '#/libs/Logger.js';
-import { getChannelById } from '#/providers/firefly/farcaster-hub/getChannelById.js';
-import { getPostById } from '#/providers/firefly/farcaster-hub/getPostById.js';
+import { getChannelById } from '#/providers/firefly/farcaster-hub-v3/getChannelById.js';
+import { getPostById } from '#/providers/firefly/farcaster-hub-v3/getPostById.js';
 
 async function interceptFarcasterUrl(u: URL) {
     switch (u.pathname) {

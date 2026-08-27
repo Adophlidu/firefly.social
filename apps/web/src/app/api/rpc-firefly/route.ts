@@ -8,7 +8,7 @@ import { getJsonBodyWithZodSchema } from '#/helpers/getJsonBodyWithZodSchema.js'
 import { withRequestErrorHandler } from '#/helpers/withRequestErrorHandler.js';
 import { getTruthSocialPostById } from '#/providers/firefly/endpoint/getTruthSocialPostById.js';
 import { getWalletProfileByAddressOrEns } from '#/providers/firefly/endpoint/getWalletProfileByAddressOrEns.js';
-import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
+import { getPostByShortId } from '#/providers/firefly/farcaster-hub-v3/getPostByShortId.js';
 import { createFireflyRequestFetcher, type FireflyFetcher } from '#/providers/firefly/FireflyFetcher.js';
 
 const HeadersSchema = z.object({

@@ -5,7 +5,7 @@ import urlcat from 'urlcat';
 
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { logger } from '#/libs/Logger.js';
-import { getProfileById } from '#/providers/firefly/farcaster-hub/getProfileById.js';
+import { getProfileById } from '#/providers/firefly/farcaster-hub-v3/getProfileById.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
 /**

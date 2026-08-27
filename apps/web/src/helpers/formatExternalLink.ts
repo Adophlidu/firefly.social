@@ -12,8 +12,8 @@ import { resolveChannelUrl } from '#/helpers/resolveChannelUrl.js';
 import { resolvePostUrl } from '#/helpers/resolvePostUrl.js';
 import { getBskyProfileByHandle } from '#/providers/bsky/getBskyProfileByHandle.js';
 import { farcasterSessionHolder } from '#/providers/farcaster/SessionHolder.js';
-import { getPostById } from '#/providers/firefly/farcaster-hub/getPostById.js';
-import { getPostByShortId } from '#/providers/firefly/farcaster-hub/getPostByShortId.js';
+import { getPostById } from '#/providers/firefly/farcaster-hub-v3/getPostById.js';
+import { getPostByShortId } from '#/providers/firefly/farcaster-hub-v3/getPostByShortId.js';
 
 async function captureProfileUrl(url: URL, regex: RegExp, source: SocialSource) {
     const matched = regex.exec(url.pathname);
