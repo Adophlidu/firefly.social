@@ -1,6 +1,10 @@
 import type { CatalogCategory } from '#/catalog/types.js';
-import { MarkdownDemo, MarkdownStreamingDemo, SEARCH_CITATION_TURNS } from '#/components/catalog/MarkdownDemo.js';
-import { MARKDOWN_SAMPLES } from '#/components/catalog/markdownSamples.js';
+import {
+    MarkdownDemo,
+    MarkdownStreamingDemo,
+    SEARCH_CITATION_TURNS,
+} from '#/components/catalog/markdown/MarkdownDemo.js';
+import { MARKDOWN_SAMPLES } from '#/components/catalog/markdown/markdownSamples.js';
 
 const USAGE = `import { Markdown } from '@dimensiondev/ui/Markdown';
 

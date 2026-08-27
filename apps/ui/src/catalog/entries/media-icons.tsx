@@ -12,9 +12,9 @@ import { XIcon } from '@dimensiondev/ui/XIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { HlsPlayerDemo } from '#/components/catalog/HlsPlayerDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
-import { SwiperIndicatorDemo } from '#/components/catalog/SwiperIndicatorDemo.js';
+import { HlsPlayerDemo } from '#/components/catalog/media-icons/HlsPlayerDemo.js';
+import { SwiperIndicatorDemo } from '#/components/catalog/media-icons/SwiperIndicatorDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const mediaIconsCategory: CatalogCategory = {
     slug: 'media-icons',

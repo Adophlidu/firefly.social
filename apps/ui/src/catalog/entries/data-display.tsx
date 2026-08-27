@@ -17,10 +17,10 @@ import { SnapshotStatus } from '@dimensiondev/ui/SnapshotStatus';
 import { Time } from '@dimensiondev/ui/Time';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { CodeBlockDemo } from '#/components/catalog/CodeBlockDemo.js';
-import { VerifyIcon } from '#/components/catalog/real-icons.js';
-import { StickerMessageDemo } from '#/components/catalog/StickerMessageDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
+import { CodeBlockDemo } from '#/components/catalog/data-display/CodeBlockDemo.js';
+import { StickerMessageDemo } from '#/components/catalog/data-display/StickerMessageDemo.js';
+import { VerifyIcon } from '#/components/catalog/shared/real-icons.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const dataDisplayCategory: CatalogCategory = {
     slug: 'data-display',

@@ -1,5 +1,5 @@
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ResizableDividerDemo } from '#/components/catalog/ResizableDividerDemo.js';
+import { ResizableDividerDemo } from '#/components/catalog/layout/ResizableDividerDemo.js';
 
 export const layoutCategory: CatalogCategory = {
     slug: 'layout',

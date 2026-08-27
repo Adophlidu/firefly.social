@@ -1,10 +1,10 @@
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ChatContentStateDemo } from '#/components/catalog/ChatContentStateDemo.js';
-import { ChatHistoryDrawerDemo } from '#/components/catalog/ChatHistoryDrawerDemo.js';
-import { ChatHistoryDropdownDemo } from '#/components/catalog/ChatHistoryDropdownDemo.js';
-import { ChatHistorySessionRowDemo } from '#/components/catalog/ChatHistorySessionRowDemo.js';
-import { ChatModelMenuDemo } from '#/components/catalog/ChatModelMenuDemo.js';
-import { ChatToolCallsDemo } from '#/components/catalog/ChatToolCallsDemo.js';
+import { ChatContentStateDemo } from '#/components/catalog/chat/ChatContentStateDemo.js';
+import { ChatHistoryDrawerDemo } from '#/components/catalog/chat/ChatHistoryDrawerDemo.js';
+import { ChatHistoryDropdownDemo } from '#/components/catalog/chat/ChatHistoryDropdownDemo.js';
+import { ChatHistorySessionRowDemo } from '#/components/catalog/chat/ChatHistorySessionRowDemo.js';
+import { ChatModelMenuDemo } from '#/components/catalog/chat/ChatModelMenuDemo.js';
+import { ChatToolCallsDemo } from '#/components/catalog/chat/ChatToolCallsDemo.js';
 import {
     BashToolResultErrorDemo,
     BashToolResultMultilineDemo,
@@ -18,17 +18,20 @@ import {
     CodeToolResultRunningDemo,
     CodeToolResultUpdateDemo,
     TodoToolResultDemo,
-} from '#/components/catalog/ChatToolResultDemos.js';
-import { ChatToolStateDemo } from '#/components/catalog/ChatToolStateDemo.js';
-import { ChatTurnStateDemo } from '#/components/catalog/ChatTurnStateDemo.js';
-import { FollowupSuggestionsDemo, FollowupSuggestionsEmptyDemo } from '#/components/catalog/FollowupSuggestionsDemo.js';
-import { MessageQuickNavDemo } from '#/components/catalog/MessageQuickNavDemo.js';
-import { QuestionOptionListDemo } from '#/components/catalog/QuestionOptionListDemo.js';
+} from '#/components/catalog/chat/ChatToolResultDemos.js';
+import { ChatToolStateDemo } from '#/components/catalog/chat/ChatToolStateDemo.js';
+import { ChatTurnStateDemo } from '#/components/catalog/chat/ChatTurnStateDemo.js';
+import {
+    FollowupSuggestionsDemo,
+    FollowupSuggestionsEmptyDemo,
+} from '#/components/catalog/chat/FollowupSuggestionsDemo.js';
+import { MessageQuickNavDemo } from '#/components/catalog/chat/MessageQuickNavDemo.js';
+import { QuestionOptionListDemo } from '#/components/catalog/chat/QuestionOptionListDemo.js';
 import {
     ReasoningMarkdownBlocksDemo,
     ReasoningMarkdownFollowDemo,
     ReasoningMarkdownOverflowDemo,
-} from '#/components/catalog/ReasoningMarkdownDemo.js';
+} from '#/components/catalog/chat/ReasoningMarkdownDemo.js';
 import {
     ToolCallCardAskDemo,
     ToolCallCardBashDemo,
@@ -50,19 +53,19 @@ import {
     ToolCallCardWalletDeniedDemo,
     ToolCallCardWalletSendDemo,
     ToolCallCardWalletTypedDemo,
-} from '#/components/catalog/ToolCallCardDemo.js';
+} from '#/components/catalog/chat/ToolCallCardDemo.js';
 import {
     ToolFeedbackWindowRunningDemo,
     ToolFeedbackWindowSettledDemo,
     ToolFeedbackWindowSwitchingDemo,
     ToolFeedbackWindowThinkingDemo,
-} from '#/components/catalog/ToolFeedbackWindowDemo.js';
+} from '#/components/catalog/chat/ToolFeedbackWindowDemo.js';
 import {
     ToolResultPanelCollapsedDemo,
     ToolResultPanelOpenDemo,
     ToolResultPanelOverflowDemo,
     ToolResultPanelRunningDemo,
-} from '#/components/catalog/ToolResultPanelDemo.js';
+} from '#/components/catalog/chat/ToolResultPanelDemo.js';
 import {
     TurnActivityExploreRunningDemo,
     TurnActivityExploreSettledDemo,
@@ -73,7 +76,7 @@ import {
     TurnActivityTodoCompleteDemo,
     TurnActivityTodoDemo,
     TurnActivityWorkedDemo,
-} from '#/components/catalog/TurnActivityGroupDemo.js';
+} from '#/components/catalog/chat/TurnActivityGroupDemo.js';
 import {
     WalletToolResultApproveDemo,
     WalletToolResultDeployDemo,
@@ -88,7 +91,7 @@ import {
     WalletToolResultTokenLookupDemo,
     WalletToolResultTypedDataDemo,
     WalletToolResultUnlimitedApproveDemo,
-} from '#/components/catalog/WalletToolResultDemos.js';
+} from '#/components/catalog/chat/WalletToolResultDemos.js';
 
 export const chatCategory: CatalogCategory = {
     slug: 'chat',

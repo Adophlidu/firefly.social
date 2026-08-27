@@ -19,14 +19,14 @@ import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendati
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ChatToastDemo } from '#/components/catalog/ChatToastDemo.js';
-import { ElementAnchorDemo } from '#/components/catalog/ElementAnchorDemo.js';
-import { EmptyDemo } from '#/components/catalog/EmptyDemo.js';
-import { ErrorBoundaryDemo } from '#/components/catalog/ErrorBoundaryDemo.js';
-import { NotFoundDemo } from '#/components/catalog/NotFoundDemo.js';
-import { SilentErrorBoundaryDemo } from '#/components/catalog/SilentErrorBoundaryDemo.js';
-import { SnackbarDemo } from '#/components/catalog/SnackbarDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
+import { ChatToastDemo } from '#/components/catalog/feedback/ChatToastDemo.js';
+import { ElementAnchorDemo } from '#/components/catalog/feedback/ElementAnchorDemo.js';
+import { EmptyDemo } from '#/components/catalog/feedback/EmptyDemo.js';
+import { ErrorBoundaryDemo } from '#/components/catalog/feedback/ErrorBoundaryDemo.js';
+import { NotFoundDemo } from '#/components/catalog/feedback/NotFoundDemo.js';
+import { SilentErrorBoundaryDemo } from '#/components/catalog/feedback/SilentErrorBoundaryDemo.js';
+import { SnackbarDemo } from '#/components/catalog/feedback/SnackbarDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const feedbackCategory: CatalogCategory = {
     slug: 'feedback',

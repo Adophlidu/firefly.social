@@ -10,17 +10,17 @@ import { TwitterFollowButton } from '@dimensiondev/ui/TwitterFollowButton';
 import { FlagIcon, LinkIcon, SpeakerXMarkIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ClickableAreaDemo } from '#/components/catalog/ClickableAreaDemo.js';
-import { ComposerToolButtonDemo } from '#/components/catalog/ComposerToolButtonDemo.js';
-import { CopyTextButtonDemo } from '#/components/catalog/CopyTextButtonDemo.js';
-import { IconButtonDemo } from '#/components/catalog/IconButtonDemo.js';
-import { IconButtonPresetsDemo } from '#/components/catalog/IconButtonPresetsDemo.js';
-import { MessageActionsDemo } from '#/components/catalog/MessageActionsDemo.js';
-import { RemoveButtonDemo } from '#/components/catalog/RemoveButtonDemo.js';
-import { ShareButtonWithAnimationDemo } from '#/components/catalog/ShareButtonWithAnimationDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
-import { ToggleJoinButtonDemo } from '#/components/catalog/ToggleJoinButtonDemo.js';
-import { ToggleMutedButtonDemo } from '#/components/catalog/ToggleMutedButtonDemo.js';
+import { ClickableAreaDemo } from '#/components/catalog/buttons/ClickableAreaDemo.js';
+import { ComposerToolButtonDemo } from '#/components/catalog/buttons/ComposerToolButtonDemo.js';
+import { CopyTextButtonDemo } from '#/components/catalog/buttons/CopyTextButtonDemo.js';
+import { IconButtonDemo } from '#/components/catalog/buttons/IconButtonDemo.js';
+import { IconButtonPresetsDemo } from '#/components/catalog/buttons/IconButtonPresetsDemo.js';
+import { MessageActionsDemo } from '#/components/catalog/buttons/MessageActionsDemo.js';
+import { RemoveButtonDemo } from '#/components/catalog/buttons/RemoveButtonDemo.js';
+import { ShareButtonWithAnimationDemo } from '#/components/catalog/buttons/ShareButtonWithAnimationDemo.js';
+import { ToggleJoinButtonDemo } from '#/components/catalog/buttons/ToggleJoinButtonDemo.js';
+import { ToggleMutedButtonDemo } from '#/components/catalog/buttons/ToggleMutedButtonDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const buttonsCategory: CatalogCategory = {
     slug: 'buttons',

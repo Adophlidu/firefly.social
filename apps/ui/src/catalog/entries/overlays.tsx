@@ -6,15 +6,15 @@ import { Menu, MenuItem } from '@headlessui/react';
 import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outline';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ChatCommandMenuDemo } from '#/components/catalog/ChatCommandMenuDemo.js';
-import { InteractiveTippyDemo } from '#/components/catalog/InteractiveTippyDemo.js';
-import { ModalDemo } from '#/components/catalog/ModalDemo.js';
-import { ModalTitleDemo } from '#/components/catalog/ModalTitleDemo.js';
-import { MoreActionMenuDemo } from '#/components/catalog/MoreActionMenuDemo.js';
-import { PopoverDemo } from '#/components/catalog/PopoverDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
-import { TextOverflowTooltipDemo } from '#/components/catalog/TextOverflowTooltipDemo.js';
-import { TooltipDemo } from '#/components/catalog/TooltipDemo.js';
+import { ChatCommandMenuDemo } from '#/components/catalog/overlays/ChatCommandMenuDemo.js';
+import { InteractiveTippyDemo } from '#/components/catalog/overlays/InteractiveTippyDemo.js';
+import { ModalDemo } from '#/components/catalog/overlays/ModalDemo.js';
+import { ModalTitleDemo } from '#/components/catalog/overlays/ModalTitleDemo.js';
+import { MoreActionMenuDemo } from '#/components/catalog/overlays/MoreActionMenuDemo.js';
+import { PopoverDemo } from '#/components/catalog/overlays/PopoverDemo.js';
+import { TextOverflowTooltipDemo } from '#/components/catalog/overlays/TextOverflowTooltipDemo.js';
+import { TooltipDemo } from '#/components/catalog/overlays/TooltipDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const overlaysCategory: CatalogCategory = {
     slug: 'overlays',

@@ -14,18 +14,18 @@ import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
 import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { ChartTooltipDemo } from '#/components/catalog/ChartTooltipDemo.js';
-import { CountdownTimerDemo } from '#/components/catalog/CountdownTimerDemo.js';
-import { EventTimeDemo } from '#/components/catalog/EventTimeDemo.js';
-import { PredictionMarketResolutionDemo } from '#/components/catalog/PredictionMarketResolutionDemo.js';
+import { ChartTooltipDemo } from '#/components/catalog/prediction-sports/ChartTooltipDemo.js';
+import { CountdownTimerDemo } from '#/components/catalog/prediction-sports/CountdownTimerDemo.js';
+import { EventTimeDemo } from '#/components/catalog/prediction-sports/EventTimeDemo.js';
+import { PredictionMarketResolutionDemo } from '#/components/catalog/prediction-sports/PredictionMarketResolutionDemo.js';
 import {
     SnapshotApprovalChoicesDemo,
     SnapshotQuadraticChoicesDemo,
     SnapshotRankChoicesDemo,
     SnapshotSingleChoicesDemo,
-} from '#/components/catalog/SnapshotChoicesDemo.js';
-import { SportCellFooterDemo } from '#/components/catalog/SportCellFooterDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
+} from '#/components/catalog/prediction-sports/SnapshotChoicesDemo.js';
+import { SportCellFooterDemo } from '#/components/catalog/prediction-sports/SportCellFooterDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const predictionSportsCategory: CatalogCategory = {
     slug: 'prediction-sports',

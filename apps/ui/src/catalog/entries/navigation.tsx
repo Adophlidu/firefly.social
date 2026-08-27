@@ -1,20 +1,20 @@
 import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { AddressLinkDemo } from '#/components/catalog/AddressLinkDemo.js';
-import { BaseMenuItemDemo } from '#/components/catalog/BaseMenuItemDemo.js';
-import { ChannelTabsDemo } from '#/components/catalog/ChannelTabsDemo.js';
-import { ConditionalLinkDemo } from '#/components/catalog/ConditionalLinkDemo.js';
-import { ExternalLinkDemo } from '#/components/catalog/ExternalLinkDemo.js';
-import { FootnoteLinkDemo } from '#/components/catalog/FootnoteLinkDemo.js';
-import { MentionLinkDemo } from '#/components/catalog/MentionLinkDemo.js';
-import { PureLinkDemo } from '#/components/catalog/PureLinkDemo.js';
-import { SecondTabsDemo } from '#/components/catalog/SecondTabsDemo.js';
-import { SolidSourceTabsDemo } from '#/components/catalog/SolidSourceTabsDemo.js';
-import { SolidTabsDemo } from '#/components/catalog/SolidTabsDemo.js';
-import { SourceNavDemo } from '#/components/catalog/SourceNavDemo.js';
-import { SourceTabsBarDemo } from '#/components/catalog/SourceTabsBarDemo.js';
-import { TabsDemo } from '#/components/catalog/TabsDemo.js';
+import { AddressLinkDemo } from '#/components/catalog/navigation/AddressLinkDemo.js';
+import { BaseMenuItemDemo } from '#/components/catalog/navigation/BaseMenuItemDemo.js';
+import { ChannelTabsDemo } from '#/components/catalog/navigation/ChannelTabsDemo.js';
+import { ConditionalLinkDemo } from '#/components/catalog/navigation/ConditionalLinkDemo.js';
+import { ExternalLinkDemo } from '#/components/catalog/navigation/ExternalLinkDemo.js';
+import { FootnoteLinkDemo } from '#/components/catalog/navigation/FootnoteLinkDemo.js';
+import { MentionLinkDemo } from '#/components/catalog/navigation/MentionLinkDemo.js';
+import { PureLinkDemo } from '#/components/catalog/navigation/PureLinkDemo.js';
+import { SecondTabsDemo } from '#/components/catalog/navigation/SecondTabsDemo.js';
+import { SolidSourceTabsDemo } from '#/components/catalog/navigation/SolidSourceTabsDemo.js';
+import { SolidTabsDemo } from '#/components/catalog/navigation/SolidTabsDemo.js';
+import { SourceNavDemo } from '#/components/catalog/navigation/SourceNavDemo.js';
+import { SourceTabsBarDemo } from '#/components/catalog/navigation/SourceTabsBarDemo.js';
+import { TabsDemo } from '#/components/catalog/navigation/TabsDemo.js';
 
 export const navigationCategory: CatalogCategory = {
     slug: 'navigation',

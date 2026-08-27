@@ -2,16 +2,16 @@ import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 
 import type { CatalogCategory } from '#/catalog/types.js';
-import { DatePickerDemo } from '#/components/catalog/DatePickerDemo.js';
-import { ErrorMessageDemo } from '#/components/catalog/ErrorMessageDemo.js';
-import { FormInputDemo } from '#/components/catalog/FormInputDemo.js';
-import { FormTextareaDemo } from '#/components/catalog/FormTextareaDemo.js';
-import { NumberSelectorDemo } from '#/components/catalog/NumberSelectorDemo.js';
-import { SportLineSelectorDemo } from '#/components/catalog/SportLineSelectorDemo.js';
-import { Swatch } from '#/components/catalog/Swatch.js';
-import { SwitchDemo } from '#/components/catalog/SwitchDemo.js';
-import { TimePickerDemo } from '#/components/catalog/TimePickerDemo.js';
-import { TypeFilterDemo } from '#/components/catalog/TypeFilterDemo.js';
+import { DatePickerDemo } from '#/components/catalog/form-controls/DatePickerDemo.js';
+import { ErrorMessageDemo } from '#/components/catalog/form-controls/ErrorMessageDemo.js';
+import { FormInputDemo } from '#/components/catalog/form-controls/FormInputDemo.js';
+import { FormTextareaDemo } from '#/components/catalog/form-controls/FormTextareaDemo.js';
+import { NumberSelectorDemo } from '#/components/catalog/form-controls/NumberSelectorDemo.js';
+import { SportLineSelectorDemo } from '#/components/catalog/form-controls/SportLineSelectorDemo.js';
+import { SwitchDemo } from '#/components/catalog/form-controls/SwitchDemo.js';
+import { TimePickerDemo } from '#/components/catalog/form-controls/TimePickerDemo.js';
+import { TypeFilterDemo } from '#/components/catalog/form-controls/TypeFilterDemo.js';
+import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const formControlsCategory: CatalogCategory = {
     slug: 'form-controls',

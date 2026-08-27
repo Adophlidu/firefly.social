@@ -5,9 +5,9 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { getCatalogNav } from '#/catalog/registry.js';
-import { Header } from '#/components/catalog/Header.js';
-import { Sidebar } from '#/components/catalog/Sidebar.js';
-import { LinguiProvider } from '#/components/LinguiProvider.js';
+import { Header } from '#/components/chrome/Header.js';
+import { LinguiProvider } from '#/components/chrome/LinguiProvider.js';
+import { Sidebar } from '#/components/chrome/Sidebar.js';
 import { inter } from '#/fonts/inter.js';
 
 export const metadata: Metadata = {

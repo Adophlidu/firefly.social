@@ -1,6 +1,6 @@
 import { ColorSwatch } from '#/app/colors/ColorSwatch.js';
-import { PageHeading } from '#/components/catalog/PageHeading.js';
-import { Section } from '#/components/catalog/Section.js';
+import { PageHeading } from '#/components/chrome/PageHeading.js';
+import { Section } from '#/components/chrome/Section.js';
 
 const SWATCH_GRID = 'grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4';
 

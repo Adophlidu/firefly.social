@@ -1,9 +1,9 @@
 import type { CatalogCategory } from '#/catalog/types.js';
-import { GridListInPageDemo } from '#/components/catalog/GridListInPageDemo.js';
-import { ListInPageDemo } from '#/components/catalog/ListInPageDemo.js';
-import { VirtualGridListDemo } from '#/components/catalog/VirtualGridListDemo.js';
-import { VirtualListDemo } from '#/components/catalog/VirtualListDemo.js';
-import { VirtualListFooterDemo } from '#/components/catalog/VirtualListFooterDemo.js';
+import { GridListInPageDemo } from '#/components/catalog/lists/GridListInPageDemo.js';
+import { ListInPageDemo } from '#/components/catalog/lists/ListInPageDemo.js';
+import { VirtualGridListDemo } from '#/components/catalog/lists/VirtualGridListDemo.js';
+import { VirtualListDemo } from '#/components/catalog/lists/VirtualListDemo.js';
+import { VirtualListFooterDemo } from '#/components/catalog/lists/VirtualListFooterDemo.js';
 
 export const listsCategory: CatalogCategory = {
     slug: 'lists',
