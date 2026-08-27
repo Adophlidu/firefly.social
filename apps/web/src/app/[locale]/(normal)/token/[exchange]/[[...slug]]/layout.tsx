@@ -1,3 +1,4 @@
+import { Source } from '@dimensiondev/enums';
 import type { LayoutProps } from '@dimensiondev/types';
 import { headers } from 'next/headers.js';
 import { notFound, redirect, RedirectType } from 'next/navigation.js';
@@ -10,6 +11,7 @@ import { MobileSwapButton } from '#/app/[locale]/(normal)/token/[exchange]/[[...
 import { resolveTokenDetailQueryOptions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/resolveTokenDetailQueryOptions.js';
 import { WrapTokenMarketData } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/WrapTokenMarketData.js';
 import { Comeback } from '#/components/Comeback.js';
+import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 import { TokenContextProvider } from '#/components/Token/TokenContext.js';
 import { getTokenDetailPageData } from '#/providers/firefly/metadata/getTokenDetailPageData.js';
 import { getTokenDetailPageMetadata } from '#/providers/firefly/metadata/getTokenDetailPageMetadata.js';
@@ -66,9 +68,11 @@ export async function generateMetadata(props: Props) {
  */
 export default function TokenPageLayout(props: PropsWithChildren<Props>) {
     return (
-        <Suspense fallback={<LoadingPage />}>
-            <TokenPageLayoutContent {...props} />
-        </Suspense>
+        <LoginRequiredGuard source={Source.Posts} autoPrompt>
+            <Suspense fallback={<LoadingPage />}>
+                <TokenPageLayoutContent {...props} />
+            </Suspense>
+        </LoginRequiredGuard>
     );
 }
 

@@ -24,7 +24,6 @@ import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.j
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { swapActivityToTradeRecord } from '#/helpers/swapActivityToTradeRecord.js';
 import { useWalletAccountAll } from '#/hooks/useAccountByNetwork.js';
-import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useTokenDetailProfileClickCapture } from '#/hooks/useTokenDetailProfileClickCapture.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 
@@ -74,7 +73,6 @@ export const Transactions = memo<Props>(function Transactions({
         (isPending && pendingCategory) || (isMyOwnWallet ? 'mine' : params.get('tx') || subcategories[0].value);
     const isFollowing = subcategory === 'following';
     const isTrader = subcategory === 'trader';
-    const isLogin = useIsLoginFirefly();
 
     const { setTradeRecords } = useContext(TokenContext);
     const [traderAvatar, setTraderAvatar] = useState<string>();
@@ -133,66 +131,64 @@ export const Transactions = memo<Props>(function Transactions({
                     );
                 })}
             </div>
-            {isFollowing && !isLogin ? (
-                <NotLoginFallback source={Source.Swap} />
-            ) : (
-                // The transactions feed is viewer/login-dependent (Following/Mine) and is never
-                // prefetched by the token layout. SwapTimeline drives a useSuspenseInfiniteQuery
-                // with networkMode: 'always'; letting it suspend on the server would re-run the
-                // swap-timeline fetch, and a rejecting endpoint would crash the Suspense boundary
-                // (React #419). Render client-only so the server never issues the query — same
-                // rationale as the profile feed's Twitter/no-prefetch branch.
-                <NoSSR>
-                    <Suspense
-                        fallback={
-                            <div className="flex grow flex-col">
-                                <TokenPageLoading />
-                            </div>
-                        }
-                    >
-                        <DisableScrollRestoreContext value>
-                            {isFollowing ? (
+            {/*
+                The transactions feed is viewer/login-dependent (Following/Mine) and is never
+                prefetched by the token layout. SwapTimeline drives a useSuspenseInfiniteQuery
+                with networkMode: 'always'; letting it suspend on the server would re-run the
+                swap-timeline fetch, and a rejecting endpoint would crash the Suspense boundary
+                (React #419). Render client-only so the server never issues the query — same
+                rationale as the profile feed's Twitter/no-prefetch branch.
+            */}
+            <NoSSR>
+                <Suspense
+                    fallback={
+                        <div className="flex grow flex-col">
+                            <TokenPageLoading />
+                        </div>
+                    }
+                >
+                    <DisableScrollRestoreContext value>
+                        {isFollowing ? (
+                            <SwapTimeline
+                                isFollowing
+                                {...timelineProps}
+                                listSubScope={`${chainId}-${tokenAddress}-following`}
+                                NoResultsFallbackProps={{
+                                    icon: null,
+                                    message: <Trans>No one you follow has traded this token.</Trans>,
+                                }}
+                            />
+                        ) : subcategory === 'mine' || isMyOwnWallet ? (
+                            account ? (
                                 <SwapTimeline
-                                    isFollowing
+                                    address={account}
                                     {...timelineProps}
-                                    listSubScope={`${chainId}-${tokenAddress}-following`}
+                                    listSubScope={`${chainId}-${tokenAddress}-${account}`}
                                     NoResultsFallbackProps={{
                                         icon: null,
-                                        message: <Trans>No one you follow has traded this token.</Trans>,
+                                        message: <Trans>You haven&apos;t traded this token.</Trans>,
                                     }}
                                 />
-                            ) : subcategory === 'mine' || isMyOwnWallet ? (
-                                account ? (
-                                    <SwapTimeline
-                                        address={account}
-                                        {...timelineProps}
-                                        listSubScope={`${chainId}-${tokenAddress}-${account}`}
-                                        NoResultsFallbackProps={{
-                                            icon: null,
-                                            message: <Trans>You haven&apos;t traded this token.</Trans>,
-                                        }}
-                                    />
-                                ) : (
-                                    <NotLoginFallback
-                                        source={Source.Wallet}
-                                        message={<Trans>Connect your wallet to unlock all features</Trans>}
-                                    />
-                                )
-                            ) : subcategory === 'trader' && trader ? (
-                                <SwapTimeline
-                                    address={trader}
-                                    {...timelineProps}
-                                    listSubScope={`${chainId}-${tokenAddress}-${trader}`}
-                                    NoResultsFallbackProps={{
-                                        icon: null,
-                                        message: <Trans>No trade records</Trans>,
-                                    }}
+                            ) : (
+                                <NotLoginFallback
+                                    source={Source.Wallet}
+                                    message={<Trans>Connect your wallet to unlock all features</Trans>}
                                 />
-                            ) : null}
-                        </DisableScrollRestoreContext>
-                    </Suspense>
-                </NoSSR>
-            )}
+                            )
+                        ) : subcategory === 'trader' && trader ? (
+                            <SwapTimeline
+                                address={trader}
+                                {...timelineProps}
+                                listSubScope={`${chainId}-${tokenAddress}-${trader}`}
+                                NoResultsFallbackProps={{
+                                    icon: null,
+                                    message: <Trans>No trade records</Trans>,
+                                }}
+                            />
+                        ) : null}
+                    </DisableScrollRestoreContext>
+                </Suspense>
+            </NoSSR>
         </div>
     );
 });
