@@ -35,7 +35,11 @@ import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { getLimitPriceCentsInputConfig } from '#/helpers/getLimitPriceCentsInputConfig.js';
 import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
 import { type BetLimitExpirationRule, expirationRuleToAnalyticsValue } from '#/helpers/polymarketExpiration.js';
-import { computePolymarketMarketBuyFeeUsd, parsePolymarketTakerFeeRate } from '#/helpers/polymarketTakerFee.js';
+import {
+    computePolymarketMarketBuyFeeUsd,
+    computePolymarketMarketBuyMaxInputUsd,
+    parsePolymarketTakerFeeRate,
+} from '#/helpers/polymarketTakerFee.js';
 import { switchEvmConnectorChain } from '#/helpers/resolveEvmConnector.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
 import { cn } from '#/lib/utils.js';
@@ -406,9 +410,11 @@ export function BuyMarketForm({
                             )}
                             onClick={() => {
                                 if (price === 'Max') {
-                                    const maxBalance = BigNumber(availableAmount || 0);
-                                    // const fee = computePolymarketMarketBuyFeeUsd(maxBalance, feeRate, avgPriceForFee);
-                                    const next = normalizeBetInput(BigNumber.max(0, maxBalance).toString(), 'usd');
+                                    const next = computePolymarketMarketBuyMaxInputUsd(
+                                        availableAmount || 0,
+                                        feeRate,
+                                        avgPriceForFee,
+                                    );
                                     form.setValue('amount', next, {
                                         shouldDirty: true,
                                         shouldTouch: true,

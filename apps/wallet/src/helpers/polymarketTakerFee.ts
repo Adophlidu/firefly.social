@@ -1,5 +1,7 @@
 import { BigNumber } from 'bignumber.js';
 
+import { normalizeBetInput } from '#/helpers/normalizeBetInput.js';
+
 /** Matches Polymarket Android fee display precision. */
 const FEE_USD_DECIMALS = 5;
 /** Market buy: shares = input / avgPrice with HALF_FLOOR at 18 dp. */
@@ -52,4 +54,24 @@ export function computePolymarketMarketBuyFeeUsd(
     const p = BigNumber(avgPrice);
     const shares = computePolymarketMarketBuyShares(inputUsd, p);
     return computePolymarketTakerFeeUsd({ shares, feeRate: r, price: p });
+}
+
+/**
+ * Max market-buy input (USD string, ≤2dp) for the current bets balance:
+ * balance minus the taker fee a full-balance order would incur (MX-18819 parity).
+ * Fee-free markets (feeRate 0) fall back to the balance itself, truncated to cents.
+ *
+ * The fee is linear in the input, so subtracting fee(balance) under-fills by only
+ * balance·k² (k = feeRate·(1-avgPrice), e.g. $0.01 on a $100 balance at 2%/mid-price)
+ * — the conservative direction: amount + fee never exceeds the balance.
+ */
+export function computePolymarketMarketBuyMaxInputUsd(
+    balanceUsd: BigNumber.Value,
+    feeRate: BigNumber.Value,
+    avgPrice: BigNumber.Value,
+): string {
+    const balance = BigNumber(balanceUsd);
+    if (!balance.isFinite() || balance.lte(0)) return '0';
+    const fee = computePolymarketMarketBuyFeeUsd(balance, feeRate, avgPrice);
+    return normalizeBetInput(BigNumber.max(0, balance.minus(fee)).toString(), 'usd');
 }
