@@ -43,7 +43,6 @@ export function BaseMenuItem({
             <span
                 className={classNames('flex items-center gap-x-3 rounded-lg', {
                     'size-10 justify-center': collapsed,
-                    'bg-bg': collapsed && isSelected,
                     'p-2 md:px-4': !collapsed,
                 })}
             >
