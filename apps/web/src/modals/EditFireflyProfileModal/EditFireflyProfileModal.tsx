@@ -1,6 +1,5 @@
 import { Loading } from '@dimensiondev/ui/Loading';
 import { Modal } from '@dimensiondev/ui/Modal';
-import { delay } from '@dimensiondev/utils/delay';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
@@ -29,14 +28,11 @@ export function EditFireflyProfileModal({ ref }: Props) {
     const [connections, setConnections] = useState<AllConnections | undefined>(undefined);
     const [open, dispatch] = useSingletonModal(ref, {
         name: 'edit-firefly-profile-modal',
+        // Reset on open (not on close) so the form isn't re-rendered with cleared
+        // data mid closing-animation, which briefly flashed validation errors.
         onOpen: (props) => {
-            if (props.profile) setProfile(props.profile ?? undefined);
+            setProfile(props.profile ?? undefined);
             setConnections(props.connections);
-        },
-        onClose: async () => {
-            await delay(200);
-            setConnections(undefined);
-            setProfile(undefined);
         },
     });
 
