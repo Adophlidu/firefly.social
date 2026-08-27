@@ -59,7 +59,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                     <menu
                         role="list"
                         className={classNames('w-full overflow-hidden', {
-                            'flex flex-col gap-y-2': collapsed,
+                            'flex flex-col gap-y-1': collapsed,
                         })}
                     >
                         <HomeEntry collapsed={collapsed} />
