@@ -72,7 +72,6 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                     </div>
                 </div>
                 <div className="p-4">
-                    <div className="h-10 w-full animate-pulse rounded bg-bg" />
                     <Loading />
                 </div>
             </div>
