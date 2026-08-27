@@ -1,10 +1,10 @@
 import { SNAPSHOT_IPFS_GATEWAY_URL } from '@dimensiondev/constants/static';
 import { Code } from '@dimensiondev/ui/Code';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { trimify } from '@dimensiondev/utils/trimify';
-import { type ComponentType, memo } from 'react';
-import ReactMarkdown, { type Options } from 'react-markdown';
+import { type ComponentPropsWithoutRef, type ComponentType, memo } from 'react';
+import ReactMarkdown, { type ExtraProps, type Options } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
+import remarkGfm from 'remark-gfm';
 import linkifyRegex from 'remark-linkify-regex';
 
 import { HashTagLink } from '#/components/Markup/plugins/HashTagLink.js';
@@ -14,6 +14,7 @@ import { sanitizeDStorageUrl } from '#/helpers/sanitizeDStorageUrl.js';
 import type { Pluggable } from '#/types/utility.js';
 
 const PLUGINS: Pluggable[] = [
+    remarkGfm,
     remarkBreaks,
     linkifyRegex(MENTION_REGEX),
     HashTagLink(),
@@ -28,6 +29,14 @@ const img = (props: React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageEle
     return <ImageAsset {...props} src={src} alt={src} width={1000} height={1000} />;
 };
 
+function Table({ children, node: _node, ...props }: ComponentPropsWithoutRef<'table'> & ExtraProps) {
+    return (
+        <div className="max-w-full overflow-x-auto">
+            <table {...props}>{children}</table>
+        </div>
+    );
+}
+
 export const SnapshotMarkup: ComponentType<Options> = memo<Options>(function SnapshotMarkup({ children, ...rest }) {
     return (
         <ReactMarkdown
@@ -37,10 +46,11 @@ export const SnapshotMarkup: ComponentType<Options> = memo<Options>(function Sna
             components={{
                 code: Code,
                 img,
+                table: Table,
                 ...rest.components,
             }}
         >
-            {trimify(children || '')}
+            {(children || '').trim()}
         </ReactMarkdown>
     );
 });

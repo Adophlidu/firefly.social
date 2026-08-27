@@ -130,6 +130,7 @@
         "react-virtuoso": "^4.18.11",
         "recharts": "^2.15.4",
         "remark-breaks": "^4.0.0",
+        "remark-gfm": "^4.0.1",
         "remark-linkify-regex": "^1.2.1",
         "satori": "^0.18.4",
         "strip-markdown": "^6.0.0",
