@@ -78,6 +78,7 @@ profiling-data.*.json
 .claude/settings*
 .claude/worktrees/
 .ff-task/
+.worktrees/
 
 .playwright-mcp/
 test-results/
