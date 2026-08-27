@@ -23,7 +23,7 @@ export function SnapshotFallbackContent({ title, body }: { title: string; body: 
 
     return (
         <div className="link-preview">
-            <ClickableArea className="relative mt-[6px] flex flex-col gap-2 rounded-2xl border border-line bg-bg p-3 text-left text-commonMain">
+            <ClickableArea className="relative mt-[6px] flex flex-col gap-2 rounded-2xl border border-line bg-bg p-3 text-left text-main">
                 <div
                     className={
                         'flex items-center gap-1 self-start rounded-full bg-lightMain px-3 py-[2px] text-sm leading-[18px] text-lightBottom opacity-40'
@@ -35,7 +35,7 @@ export function SnapshotFallbackContent({ title, body }: { title: string; body: 
                     </span>
                 </div>
                 <h3
-                    className={classNames('line-clamp-2 text-left text-[18px] font-bold leading-5', {
+                    className={classNames('line-clamp-2 text-left text-[18px] font-bold leading-5 text-main', {
                         'max-h-[40px]': IS_SAFARI && IS_APPLE,
                     })}
                 >

@@ -49,7 +49,7 @@ export const SnapshotResults = memo<SnapshotResultsProps>(function SnapshotResul
                                     <span>{scoreTotal ? formatPercentage(score / scoreTotal) : '0%'}</span>
                                 </div>
                             </div>
-                            <div className="mt-2 h-2 w-full rounded bg-bg03">
+                            <div className="mt-2 h-2 w-full rounded bg-thirdMain">
                                 <div
                                     className="h-full rounded bg-lightHighlight"
                                     style={{

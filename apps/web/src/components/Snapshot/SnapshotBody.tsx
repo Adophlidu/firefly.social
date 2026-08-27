@@ -81,7 +81,7 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
             : snapshot.state;
     return (
         <div>
-            <ClickableArea className="relative mt-[6px] flex flex-col gap-2 rounded-2xl border border-line bg-bg p-3 text-left text-commonMain">
+            <ClickableArea className="relative mt-[6px] flex flex-col gap-2 rounded-2xl border border-line bg-bg p-3 text-left text-main">
                 <SnapshotStatus status={state} className="self-start" />
                 <h3
                     className={classNames('line-clamp-2 text-left text-[20px] font-bold leading-[22px] text-main', {
