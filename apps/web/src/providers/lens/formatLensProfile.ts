@@ -59,7 +59,8 @@ export function formatLensProfileV3(result: Account): Profile {
         viewerContext: {
             following: result.operations?.isFollowedByMe,
             followedBy: result.operations?.isFollowingMe,
-            blocking: result.operations?.isMutedByMe,
+            muting: result.operations?.isMutedByMe,
+            blocking: result.operations?.isBlockedByMe,
         },
         ...formatAccountOperationAbility(result),
         source: Source.Lens,

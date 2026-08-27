@@ -13,6 +13,7 @@ import { SetQueryDataForFollowProfile } from '#/decorators/SetQueryDataForFollow
 import { SetQueryDataForJoinChannel } from '#/decorators/SetQueryDataForJoinChannel.js';
 import { SetQueryDataForLikePost } from '#/decorators/SetQueryDataForLikePost.js';
 import { SetQueryDataForMirrorPost } from '#/decorators/SetQueryDataForMirrorPost.js';
+import { SetQueryDataForMuteProfile } from '#/decorators/SetQueryDataForMuteProfile.js';
 import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
 import { SetQueryDataForReportPost } from '#/decorators/SetQueryDataForReportPost.js';
 import { WithMutedProfilesQuery } from '#/decorators/WithMutedProfilesQuery.js';
@@ -94,6 +95,7 @@ import { warpcastSocialMediaProvider } from '#/providers/warpcast/SocialMedia.js
 @SetQueryDataForCommentPost(Source.Farcaster)
 @SetQueryDataForDeletePost(Source.Farcaster)
 @SetQueryDataForBlockProfile(Source.Farcaster)
+@SetQueryDataForMuteProfile(Source.Farcaster)
 @SetQueryDataForFollowProfile(Source.Farcaster)
 @SetQueryDataForBlockChannel(Source.Farcaster)
 @SetQueryDataForActPost(Source.Farcaster)
@@ -274,15 +276,15 @@ class FarcasterSocialMedia implements Provider {
         throw new Error('No session found.');
     }
 
-    async upvotePost(postId: string, authorId?: number) {
+    async likePost(postId: string, authorId?: number) {
         const { isGrantByPermission } = getFarcasterSessionType();
-        if (isGrantByPermission) return neynarSocialMediaProvider.upvotePost(postId, authorId);
+        if (isGrantByPermission) return neynarSocialMediaProvider.likePost(postId, authorId);
         throw new Error('No session found.');
     }
 
-    async unvotePost(postId: string, authorId?: number) {
+    async unlikePost(postId: string, authorId?: number) {
         const { isGrantByPermission } = getFarcasterSessionType();
-        if (isGrantByPermission) return neynarSocialMediaProvider.unvotePost(postId, authorId);
+        if (isGrantByPermission) return neynarSocialMediaProvider.unlikePost(postId, authorId);
         throw new Error('No session found.');
     }
 

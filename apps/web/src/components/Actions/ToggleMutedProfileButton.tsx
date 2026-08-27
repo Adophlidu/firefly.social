@@ -16,7 +16,7 @@ interface Props extends Omit<ClickableButtonProps, 'children'> {
 }
 
 export const ToggleMutedProfileButton = memo(function ToggleMutedProfileButton({ profile, muted, ...rest }: Props) {
-    const isMuted = muted ?? profile.viewerContext?.blocking ?? true;
+    const isMuted = muted ?? profile.viewerContext?.muting ?? true;
 
     const [{ loading }, toggleMuted] = useToggleMutedProfile(profile.source);
 

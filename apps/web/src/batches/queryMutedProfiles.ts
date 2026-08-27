@@ -77,7 +77,7 @@ async function fetcher(
         );
         const allProfiles = compact(result.map((res) => (res.status === 'fulfilled' ? res.value : null))).flat();
         allProfiles.forEach(({ profileId, viewerContext, source }) => {
-            const blocked = !!viewerContext?.blocking;
+            const blocked = !!viewerContext?.muting;
             payloads
                 .filter((payload) => payload.source === source && payload.profileId === profileId)
                 .forEach((payload) => {

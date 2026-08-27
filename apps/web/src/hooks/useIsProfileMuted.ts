@@ -14,7 +14,7 @@ import { useIsLogin } from '#/hooks/useIsLogin.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
-export function useIsProfileMuted(source: Source, profileId: string, blocking?: boolean, enabled = true) {
+export function useIsProfileMuted(source: Source, profileId: string, muting?: boolean, enabled = true) {
     const isLogin = useIsLoginFirefly();
     const isLoginBsky = useIsLogin(Source.Bsky);
     const currentProfiles = useCurrentProfilesAll();
@@ -32,7 +32,7 @@ export function useIsProfileMuted(source: Source, profileId: string, blocking?: 
         queryFn: () => queryMutedProfile(source, profileId, viewerProfileId),
     });
 
-    return data ?? blocking ?? false;
+    return data ?? muting ?? false;
 }
 
 export function isProfileMuted(profile: Profile) {
@@ -40,5 +40,5 @@ export function isProfileMuted(profile: Profile) {
     const blocked = queryClient.getQueryData<boolean>(
         createProfileMutedQueryKey(profile.source, profile.profileId, viewerProfile?.profileId),
     );
-    return blocked ?? profile.viewerContext?.blocking;
+    return blocked ?? profile.viewerContext?.muting;
 }

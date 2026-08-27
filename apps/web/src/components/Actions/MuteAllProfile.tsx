@@ -12,7 +12,7 @@ import type { Address } from 'viem';
 
 import { queryClient } from '#/configs/queryClient.js';
 import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
-import { setBlockStatus } from '#/decorators/SetQueryDataForBlockProfile.js';
+import { setProfileActionStatus } from '#/decorators/setProfileActionStatus.js';
 import { setWalletBlockStatus } from '#/decorators/SetQueryDataForBlockWallet.js';
 import { enqueueMessageFromError, enqueueSuccessMessage } from '#/helpers/enqueueMessage.js';
 import { isProfilePageSource } from '#/helpers/isSource.js';
@@ -32,7 +32,7 @@ import { muteAllSocialProfiles } from '#/services/muteAllSocialProfiles.js';
 interface MuteAllProfileBaseProps extends HTMLProps<'button'> {
     identity: FireflyIdentity;
     handleOrEnsOrAddress: string;
-    blocking?: boolean;
+    muting?: boolean;
     onClose?(): void;
 }
 
@@ -72,7 +72,7 @@ function MuteAllProfileBase({ identity, onClose, className }: MuteAllProfileBase
                     if (source === Source.Wallet) {
                         setWalletBlockStatus(snsId, true);
                     } else {
-                        setBlockStatus(narrowToSocialSource(source), platformId, true);
+                        setProfileActionStatus(narrowToSocialSource(source), platformId, true, 'mute');
                     }
                 });
             }
@@ -106,7 +106,7 @@ export const MuteAllByProfile = memo<{
         <MuteAllProfileBase
             identity={identity}
             handleOrEnsOrAddress={`@${profile.handle}`}
-            blocking={profile.viewerContext?.blocking}
+            muting={profile.viewerContext?.muting}
             onClose={onClose}
             className={className}
         />

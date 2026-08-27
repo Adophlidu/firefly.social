@@ -375,11 +375,11 @@ class NitterSocialMedia implements Provider {
         return patchPostsClientToFirefly(posts);
     }
 
-    upvotePost(postId: string): Promise<void> {
+    likePost(postId: string): Promise<void> {
         throw new NotImplementedError();
     }
 
-    unvotePost(postId: string): Promise<void> {
+    unlikePost(postId: string): Promise<void> {
         throw new NotImplementedError();
     }
 
@@ -408,12 +408,6 @@ class NitterSocialMedia implements Provider {
     }
 
     deletePost(tweetId: string): Promise<boolean> {
-        throw new NotImplementedError();
-    }
-    blockProfile(profileId: string): Promise<boolean> {
-        throw new NotImplementedError();
-    }
-    unblockProfile(profileId: string): Promise<boolean> {
         throw new NotImplementedError();
     }
     getBlockedProfiles(indicator?: PageIndicator): Promise<Pageable<Profile, PageIndicator>> {

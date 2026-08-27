@@ -1,6 +1,6 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import type { Locale } from '@dimensiondev/enums';
-import { FireflyPlatform, SessionType, Source } from '@dimensiondev/enums';
+import { FireflyPlatform, type Locale } from '@dimensiondev/enums';
+import { SessionType, Source } from '@dimensiondev/enums';
 import { NotImplementedError } from '@dimensiondev/utils/error';
 import {
     createIndicator,
@@ -16,6 +16,7 @@ import type {
     TweetV2PaginableTimelineResult,
     Tweetv2TimelineResult,
     UserV2,
+    UserV2BlockResult,
     UserV2MuteResult,
     UserV2TimelineResult,
 } from 'twitter-api-v2';
@@ -31,6 +32,7 @@ import { SetQueryDataForDeletePost } from '#/decorators/SetQueryDataForDeletePos
 import { SetQueryDataForFollowProfile } from '#/decorators/SetQueryDataForFollowProfile.js';
 import { SetQueryDataForLikePost } from '#/decorators/SetQueryDataForLikePost.js';
 import { SetQueryDataForMirrorPost } from '#/decorators/SetQueryDataForMirrorPost.js';
+import { SetQueryDataForMuteProfile } from '#/decorators/SetQueryDataForMuteProfile.js';
 import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
 import { Throw } from '#/decorators/Throw.js';
 import { UndoRepostStatusToTwitterPosts } from '#/decorators/UndoRepostStatusToTwitterPosts.js';
@@ -91,6 +93,7 @@ function whenNotV2Cursor(argIndex: number): (...args: unknown[]) => boolean {
 @SetQueryDataForDeletePost(Source.Twitter)
 @SetQueryDataForFollowProfile(Source.Twitter)
 @SetQueryDataForBlockProfile(Source.Twitter)
+@SetQueryDataForMuteProfile(Source.Twitter)
 @SetQueryDataForActPost(Source.Twitter)
 @UndoRepostStatusToTwitterPosts()
 @AddLikeStatusToTwitterPosts()
@@ -468,7 +471,7 @@ class OfficialSocialMedia implements Provider {
         return data;
     }
 
-    async upvotePost(postId: string): Promise<void> {
+    async likePost(postId: string): Promise<void> {
         const response = await twitterSessionHolder.fetch<ResponseJson<void>>(`/api/twitter/like/${postId}`, {
             method: 'POST',
         });
@@ -479,7 +482,7 @@ class OfficialSocialMedia implements Provider {
         }
     }
 
-    async unvotePost(postId: string): Promise<void> {
+    async unlikePost(postId: string): Promise<void> {
         const response = await twitterSessionHolder.fetch<ResponseJson<void>>(`/api/twitter/unlike/${postId}`, {
             method: 'POST',
         });
@@ -589,30 +592,37 @@ class OfficialSocialMedia implements Provider {
         return data.deleted;
     }
     async blockProfile(profileId: string): Promise<boolean> {
-        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<UserV2MuteResult['data']>>(
-            `/api/twitter/mute/${profileId}`,
-            {
-                method: 'POST',
-            },
+        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<UserV2BlockResult['data']>>(
+            `/api/twitter/block/${profileId}`,
+            { method: 'POST' },
         );
         if (!response.success) throw new Error(response.error.message);
-
         await runInSafeAsync(() => blockProfileFor(FireflyPlatform.Twitter, profileId));
-        return response.data?.muting === true;
+        return response.data?.blocking === true;
     }
     async unblockProfile(profileId: string): Promise<boolean> {
-        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<UserV2MuteResult['data']>>(
-            `/api/twitter/mute/${profileId}`,
-            {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            },
+        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<UserV2BlockResult['data']>>(
+            `/api/twitter/block/${profileId}`,
+            { method: 'DELETE' },
         );
         if (!response.success) throw new Error(response.error.message);
-
         await runInSafeAsync(() => unblockProfileFor(FireflyPlatform.Twitter, profileId));
+        return response.data?.blocking === false;
+    }
+    async muteProfile(profileId: string): Promise<boolean> {
+        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<UserV2MuteResult['data']>>(
+            `/api/twitter/mute/${profileId}`,
+            { method: 'POST' },
+        );
+        if (!response.success) throw new Error(response.error.message);
+        return response.data?.muting === true;
+    }
+    async unmuteProfile(profileId: string): Promise<boolean> {
+        const response = await twitterSessionHolder.fetchWithSession<ResponseJson<UserV2MuteResult['data']>>(
+            `/api/twitter/mute/${profileId}`,
+            { method: 'DELETE', headers: { 'Content-Type': 'application/json' } },
+        );
+        if (!response.success) throw new Error(response.error.message);
         return response.data?.muting === false;
     }
     async getBlockedProfiles(indicator?: PageIndicator): Promise<Pageable<Profile, PageIndicator>> {

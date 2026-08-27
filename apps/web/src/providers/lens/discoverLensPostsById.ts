@@ -31,7 +31,7 @@ export async function discoverLensPostsById(
     );
 
     const posts = compact(result.items.map(formatLensPostByFeedV3)).filter(
-        (post) => !post.author.viewerContext?.blocking && !post.hasReported,
+        (post) => !post.author.viewerContext?.muting && !post.hasReported,
     );
     return createPageable(
         posts,

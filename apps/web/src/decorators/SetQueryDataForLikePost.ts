@@ -29,7 +29,7 @@ function toggleLike(source: SocialSource, postId: string, status: boolean) {
     });
 }
 
-const METHODS_BE_OVERRIDDEN = ['upvotePost', 'unvotePost'] as const;
+const METHODS_BE_OVERRIDDEN = ['likePost', 'unlikePost'] as const;
 
 export function SetQueryDataForLikePost(source: SocialSource) {
     return function decorator<T extends ClassType<Provider>>(target: T): T {
@@ -37,7 +37,7 @@ export function SetQueryDataForLikePost(source: SocialSource) {
             overrideProviderMethod(target, key, (method) => {
                 const m = method as (postId: string, ...args: unknown[]) => ReturnType<Provider[typeof key]>;
                 return async (postId: string, ...args: unknown[]) => {
-                    const status = key === 'upvotePost';
+                    const status = key === 'likePost';
                     try {
                         toggleLike(source, postId, status);
                         return await m.call(target.prototype, postId, ...args);

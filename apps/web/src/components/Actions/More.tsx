@@ -31,6 +31,7 @@ import { queryClient } from '#/configs/queryClient.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { openDirectMessagePanel } from '#/controllers/openDirectMessagePanel.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { supportsMuteProfile } from '#/helpers/profileCapabilities.js';
 import { resolvePostEngagementUrl } from '#/helpers/resolveEngagementUrl.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
@@ -193,7 +194,7 @@ export const MoreAction = memo<MoreProps>(function MoreAction({ source, author: 
                                 }
                             </MenuItem>
                         ) : null}
-                        {!isMyProfile ? (
+                        {!isMyProfile && supportsMuteProfile(source) ? (
                             <>
                                 <MenuItem>
                                     {({ close }) => (

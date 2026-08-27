@@ -1,7 +1,7 @@
 import { getBskyPostById } from '#/providers/bsky/getBskyPostById.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
-export async function upvoteBskyPost(postId: string): Promise<void> {
+export async function likeBskyPost(postId: string): Promise<void> {
     const post = await getBskyPostById(postId);
     const uri = post.metadata.contentURI;
     const cid = post.publicationId;

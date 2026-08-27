@@ -23,8 +23,10 @@ import { useRouter } from '#/esm/navigation.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { isSameProfile } from '#/helpers/isSameProfile.js';
+import { supportsMuteProfile } from '#/helpers/profileCapabilities.js';
 import { resolveFireflyProfileId } from '#/helpers/resolveFireflyProfileId.js';
 import { resolveSearchUrl } from '#/helpers/resolveSearchUrl.js';
+import { useBlockProfile } from '#/hooks/useBlockProfile.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useFireflyProfileByIdentity } from '#/hooks/useFireflyProfileByIdentity.js';
@@ -48,6 +50,7 @@ export const ProfileMoreAction = memo<ProfileMoreActionProps>(function ProfileMo
     const currentProfile = useCurrentProfile(profile.source);
     const profiles = useCurrentFireflyProfilesAll();
     const [, toggleMutedProfile] = useToggleMutedProfile(profile.source);
+    const [, blockProfile] = useBlockProfile(profile.source);
     const router = useRouter();
     const profileUrl = useShareUrl(urlcat(SITE_URL, getProfileUrl(profile)));
     const { register: registerProfileLink } = useShortShareUrl(profileUrl);
@@ -96,15 +99,18 @@ export const ProfileMoreAction = memo<ProfileMoreActionProps>(function ProfileMo
                                         {({ close }) => <ReportProfileButton onConfirm={close} profile={profile} />}
                                     </MenuItem>
                                 ) : null}
-                                <MenuItem>
-                                    {({ close }) => (
-                                        <MuteProfileButton
-                                            onConfirm={close}
-                                            profile={profile}
-                                            onToggle={toggleMutedProfile}
-                                        />
-                                    )}
-                                </MenuItem>
+                                {supportsMuteProfile(profile.source) ? (
+                                    <MenuItem>
+                                        {({ close }) => (
+                                            <MuteProfileButton
+                                                onConfirm={close}
+                                                onBlock={blockProfile}
+                                                profile={profile}
+                                                onToggle={toggleMutedProfile}
+                                            />
+                                        )}
+                                    </MenuItem>
+                                ) : null}
                                 <MuteAllByProfileMenuItem profile={profile} identity={identity} />
                             </>
                         ) : null}

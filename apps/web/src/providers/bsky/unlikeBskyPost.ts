@@ -4,7 +4,7 @@ import { AppBskyFeed } from '#/providers/bsky/contentChecker.js';
 import { resolveBskyResponseData } from '#/providers/bsky/resolveBskyResponseData.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 
-export async function unvoteBskyPost(postId: string, signal?: AbortSignal): Promise<void> {
+export async function unlikeBskyPost(postId: string, signal?: AbortSignal): Promise<void> {
     const response = await bskySessionHolder.agent.getPostThread(
         {
             uri: PostAtUri.fromId(postId).toUri(),

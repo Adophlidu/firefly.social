@@ -3994,6 +3994,10 @@ msgstr "Hándicap de sets"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "Seguido por {0}, {1} y {2}"
 
+#. placeholder {0}: profile.handle
+msgid "Failed to unblock @{0} on {sourceName}."
+msgstr ""
+
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
 msgstr "Precio superior a {0}"
@@ -4648,6 +4652,10 @@ msgstr "No hay registros de operaciones"
 
 msgid "(Isolated)"
 msgstr "(Aislado)"
+
+#. placeholder {0}: profile.handle
+msgid "Blocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Failed to login."
 msgstr "No se pudo iniciar sesión."
@@ -5746,6 +5754,9 @@ msgstr "¿Cómo hacerlo?"
 msgid "Failed to follow /{0} on {sourceName}"
 msgstr "No se pudo seguir /{0} en {sourceName}"
 
+msgid "Unblock"
+msgstr ""
+
 msgid "Bad Request. Please check your request."
 msgstr "Solicitud incorrecta. Por favor, compruebe su solicitud."
 
@@ -5927,6 +5938,10 @@ msgstr "Órdenes canceladas."
 
 msgid "Details"
 msgstr "Detalles"
+
+#. placeholder {0}: profile.handle
+msgid "Unblocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Undefined user"
 msgstr "Usuario indefinido"
@@ -6839,6 +6854,10 @@ msgstr "Objetivo"
 
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "Estás intentando conectar una cuenta diferente de la que está actualmente activa en Firefly. Por favor, inténtalo de nuevo."
+
+#. placeholder {0}: profile.handle
+msgid "Failed to block @{0} on {sourceName}."
+msgstr ""
 
 msgid "GIFs"
 msgstr "GIFs"

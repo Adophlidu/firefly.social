@@ -1,8 +1,8 @@
-import { first } from 'lodash-es';
 import { createClient, custom, getAddress, walletActions } from 'viem';
 
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { privyEvmProviderSilent } from '#/connectors/PrivyConnector.js';
+import { getPrivyEvmAddress } from '#/helpers/getPrivyEvmAddress.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 interface Options {
@@ -10,7 +10,7 @@ interface Options {
 }
 
 export async function createPrivyWalletClient({ chainId }: Options) {
-    const privyEvmAddress = first(useFireflyWalletStore.getState().wallets.ethereum)?.address;
+    const privyEvmAddress = await getPrivyEvmAddress();
     if (!privyEvmAddress) throw new Error('No Firefly wallet found for eth.');
 
     if (!useFireflyWalletStore.getState().isAuthorized) throw new Error('Firefly wallet is not authorized.');

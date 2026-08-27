@@ -37,7 +37,7 @@ export function useMirror(post: Post) {
                     }
                     case Source.Lens: {
                         await (unmirror
-                            ? lensSocialMediaProvider.unmirrorPost(post.publicationId)
+                            ? lensSocialMediaProvider.unmirrorPost(post.postId)
                             : lensSocialMediaProvider.mirrorPost(postId));
                         enqueueSuccessMessage(unmirror ? t`Cancel repost successfully` : t`Reposted`);
                         return;

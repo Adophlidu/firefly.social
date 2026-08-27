@@ -48,7 +48,8 @@ function formatProfileViewBasic(profile: AppBskyActorDefs.ProfileViewBasic): Pro
                   following: !!profile.viewer.following,
                   followedBy: !!profile.viewer.followedBy,
                   // .blockedBy will block data request as well.
-                  blocking: profile.viewer.muted,
+                  muting: profile.viewer.muted,
+                  blocking: !!profile.viewer.blocking,
               }
             : undefined,
         __lazy__: true,
@@ -72,7 +73,8 @@ function formatProfileView(profile: AppBskyActorDefs.ProfileView): Profile {
                   following: !!profile.viewer.following,
                   followedBy: !!profile.viewer.followedBy,
                   // .blockedBy will block data request as well.
-                  blocking: profile.viewer.muted,
+                  muting: profile.viewer.muted,
+                  blocking: !!profile.viewer.blocking,
               }
             : undefined,
         __lazy__: true,
@@ -108,7 +110,8 @@ export function formatBskyProfile(profile: AllProfileType): Profile {
                   following: !!profile.viewer.following,
                   followedBy: !!profile.viewer.followedBy,
                   // .blockedBy will block data request as well.
-                  blocking: profile.viewer.muted,
+                  muting: profile.viewer.muted,
+                  blocking: !!profile.viewer.blocking,
               }
             : undefined,
     };

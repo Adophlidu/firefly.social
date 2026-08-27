@@ -38,9 +38,9 @@ export const Like = memo<LikeProps>(function Like({ post, disabled = false, hidd
             const provider = resolveSocialMediaProvider(source);
 
             if (hasLiked) {
-                await provider.unvotePost(postId, Number(author.profileId));
+                await provider.unlikePost(postId, Number(author.profileId));
             } else {
-                await provider.upvotePost(postId, Number(author.profileId));
+                await provider.likePost(postId, Number(author.profileId));
             }
 
             capturePostActionEvent(hasLiked ? 'unlike' : 'like', post);

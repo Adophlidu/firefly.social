@@ -3967,6 +3967,10 @@ msgstr "盤數讓分"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "共同追蹤者包含 {0}、{1} 及 {2}"
 
+#. placeholder {0}: profile.handle
+msgid "Failed to unblock @{0} on {sourceName}."
+msgstr ""
+
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
 msgstr "價格高於 {0}"
@@ -4616,6 +4620,10 @@ msgstr "這裡還沒有交易记录"
 
 msgid "(Isolated)"
 msgstr "（逐倉）"
+
+#. placeholder {0}: profile.handle
+msgid "Blocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Failed to login."
 msgstr "登入失敗"
@@ -5708,6 +5716,9 @@ msgstr "該怎麼做？"
 msgid "Failed to follow /{0} on {sourceName}"
 msgstr "在 {sourceName} 追蹤 /{0} 失敗"
 
+msgid "Unblock"
+msgstr ""
+
 msgid "Bad Request. Please check your request."
 msgstr "錯誤的請求。請檢查您的請求。"
 
@@ -5889,6 +5900,10 @@ msgstr "訂單已取消。"
 
 msgid "Details"
 msgstr "詳細資訊"
+
+#. placeholder {0}: profile.handle
+msgid "Unblocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Undefined user"
 msgstr "未定義用戶"
@@ -6799,6 +6814,10 @@ msgstr "目標"
 
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "你正在嘗試連接與目前在 Firefly 上活躍帳戶不同的其他帳戶。請重試。"
+
+#. placeholder {0}: profile.handle
+msgid "Failed to block @{0} on {sourceName}."
+msgstr ""
 
 msgid "GIFs"
 msgstr "GIF"

@@ -15,8 +15,9 @@ export function formatTwitterProfileStatus(statusList: UserV2['connection_status
             case 'following':
                 return { ...acc, following: true };
             case 'blocking':
+                return { ...acc, muting: true, blocking: true };
             case 'muting':
-                return { ...acc, blocking: true, fullBlocking: status === 'blocking' };
+                return { ...acc, muting: true };
             case 'follow_request_sent':
                 return { ...acc, followPending: true };
             default:

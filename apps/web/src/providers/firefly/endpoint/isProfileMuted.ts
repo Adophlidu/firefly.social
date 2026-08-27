@@ -7,7 +7,7 @@ export async function isProfileMuted(platform: FireflyPlatform, profileId: strin
     // TODO firefly doesn't support bsky
     if (platform === FireflyPlatform.Bsky) {
         const profile = await getBskyProfileById(profileId);
-        return !!profile.viewerContext?.blocking;
+        return !!profile.viewerContext?.muting;
     }
     const blockRelationList = await getBlockRelation([
         {

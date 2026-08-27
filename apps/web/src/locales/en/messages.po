@@ -3993,6 +3993,10 @@ msgstr "Set Handicap"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "Followed by {0} , {1}, and {2}"
 
+#. placeholder {0}: profile.handle
+msgid "Failed to unblock @{0} on {sourceName}."
+msgstr "Failed to unblock @{0} on {sourceName}."
+
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
 msgstr "Price above {0}"
@@ -4647,6 +4651,10 @@ msgstr "No trade records"
 
 msgid "(Isolated)"
 msgstr "(Isolated)"
+
+#. placeholder {0}: profile.handle
+msgid "Blocked @{0} on {sourceName}."
+msgstr "Blocked @{0} on {sourceName}."
 
 msgid "Failed to login."
 msgstr "Failed to login."
@@ -5745,6 +5753,9 @@ msgstr "How to do?"
 msgid "Failed to follow /{0} on {sourceName}"
 msgstr "Failed to follow /{0} on {sourceName}"
 
+msgid "Unblock"
+msgstr "Unblock"
+
 msgid "Bad Request. Please check your request."
 msgstr "Bad Request. Please check your request."
 
@@ -5926,6 +5937,10 @@ msgstr "Orders canceled."
 
 msgid "Details"
 msgstr "Details"
+
+#. placeholder {0}: profile.handle
+msgid "Unblocked @{0} on {sourceName}."
+msgstr "Unblocked @{0} on {sourceName}."
 
 msgid "Undefined user"
 msgstr "Undefined user"
@@ -6838,6 +6853,10 @@ msgstr "Target"
 
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "You're trying to connect a different account than the one currently active on Firefly. Please try again."
+
+#. placeholder {0}: profile.handle
+msgid "Failed to block @{0} on {sourceName}."
+msgstr "Failed to block @{0} on {sourceName}."
 
 msgid "GIFs"
 msgstr "GIFs"

@@ -191,8 +191,8 @@ class NeynarSocialMedia implements Provider {
         return publishPost(post);
     }
 
-    async upvotePost(postId: string, authorId?: number): Promise<void> {
-        if (!authorId) throw new Error('Failed to upvote post.');
+    async likePost(postId: string, authorId?: number): Promise<void> {
+        if (!authorId) throw new Error('Failed to like post.');
 
         const { messageJson } = await encodeMessageData({
             type: MessageType.REACTION_ADD,
@@ -208,8 +208,8 @@ class NeynarSocialMedia implements Provider {
         return;
     }
 
-    async unvotePost(postId: string, authorId?: number): Promise<void> {
-        if (!authorId) throw new Error('Failed to unvote post.');
+    async unlikePost(postId: string, authorId?: number): Promise<void> {
+        if (!authorId) throw new Error('Failed to unlike post.');
 
         const { messageJson } = await encodeMessageData({
             type: MessageType.REACTION_REMOVE,
@@ -326,14 +326,6 @@ class NeynarSocialMedia implements Provider {
     }
 
     getThreadByPostId(postId: string): Promise<Post[]> {
-        throw new NotImplementedError();
-    }
-
-    blockProfile(profileId: string): Promise<boolean> {
-        throw new NotImplementedError();
-    }
-
-    unblockProfile(profileId: string): Promise<boolean> {
         throw new NotImplementedError();
     }
 

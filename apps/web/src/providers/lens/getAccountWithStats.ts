@@ -13,6 +13,10 @@ import { formatLensProfileV3 } from '#/providers/lens/formatLensProfile.js';
 import { getLensClient } from '#/providers/lens/getLensClient.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
+function normalizeLensFollowCount(value: number | null | undefined) {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0;
+}
+
 async function getAccountWithStats(
     accountRequest: AccountRequest,
     accountStatsRequest: AccountStatsRequest,
@@ -67,8 +71,8 @@ async function getAccountWithStats(
 
     return {
         ...formatLensProfileV3(account),
-        followerCount: accountStats?.graphFollowStats.followers ?? 0,
-        followingCount: accountStats?.graphFollowStats.following ?? 0,
+        followerCount: normalizeLensFollowCount(accountStats?.graphFollowStats.followers),
+        followingCount: normalizeLensFollowCount(accountStats?.graphFollowStats.following),
     };
 }
 

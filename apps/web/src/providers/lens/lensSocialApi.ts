@@ -1,7 +1,10 @@
-import type { RestrictionType } from '@dimensiondev/enums';
+import { type RestrictionType, Source } from '@dimensiondev/enums';
 
 import { fetch } from '#/helpers/fetch.js';
+import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
+import { ensureLensSessionIsValid } from '#/providers/lens/ensureLensSessionIsValid.js';
 import { formatLensPostRules } from '#/providers/lens/formatLensPostRules.js';
+import type { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import type { ProfileEditable } from '#/providers/types/SocialMedia.js';
 
@@ -25,16 +28,28 @@ interface LensSocialApiResponse {
         unfollowed?: boolean;
         blocked?: boolean;
         unblocked?: boolean;
+        muted?: boolean;
+        unmuted?: boolean;
         reported?: boolean;
         updated?: boolean;
     };
     error?: { message?: string };
 }
 
-type LensProfileAction = 'follow' | 'block' | 'report';
+type LensProfileAction = 'follow' | 'block' | 'mute' | 'report';
 
 function encodePlatformToken(accessToken: string): string {
     return btoa(JSON.stringify({ accessToken }));
+}
+
+async function getValidLensSession(): Promise<LensSession> {
+    const session = lensSessionHolder.sessionRequired;
+    const validSession = await ensureLensSessionIsValid(session);
+    if (validSession !== session) {
+        updateCurrentSessionToStorage(Source.Lens, validSession);
+        await lensSessionHolder.resumeSession(validSession);
+    }
+    return validSession;
 }
 
 async function createLensPost(
@@ -42,7 +57,7 @@ async function createLensPost(
     content: string,
     options: LensSocialApiPostOptions = {},
 ): Promise<{ postId: string }> {
-    const session = lensSessionHolder.sessionRequired;
+    const session = await getValidLensSession();
     const response = await fetch(
         `${LENS_SOCIAL_API_URL}/v1/posts/lens${path}`,
         {
@@ -69,7 +84,7 @@ async function createLensPost(
 }
 
 async function requestLensPostAction(path: string, method: 'DELETE' | 'POST'): Promise<LensSocialApiResponse['data']> {
-    const session = lensSessionHolder.sessionRequired;
+    const session = await getValidLensSession();
     const response = await fetch(
         `${LENS_SOCIAL_API_URL}/v1/posts/lens${path}`,
         {
@@ -94,7 +109,7 @@ async function requestLensProfileAction(
     action: LensProfileAction,
     method: 'DELETE' | 'POST',
 ): Promise<LensSocialApiResponse['data']> {
-    const session = lensSessionHolder.sessionRequired;
+    const session = await getValidLensSession();
     const response = await fetch(
         `${LENS_SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/${action}`,
         {
@@ -117,7 +132,7 @@ async function requestLensProfileAction(
 async function getLensProfileFriendship(
     profileId: string,
 ): Promise<{ isFollowing: boolean; isFollowedBack: boolean } | null> {
-    const session = lensSessionHolder.sessionRequired;
+    const session = await getValidLensSession();
     const response = await fetch(
         `${LENS_SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/friendship`,
         {
@@ -174,11 +189,11 @@ export function quoteLensPostViaSocialApi(
     });
 }
 
-export async function upvoteLensPostViaSocialApi(postId: string): Promise<void> {
+export async function likeLensPostViaSocialApi(postId: string): Promise<void> {
     await requestLensPostAction(`/${encodeURIComponent(postId)}/like`, 'POST');
 }
 
-export async function unvoteLensPostViaSocialApi(postId: string): Promise<void> {
+export async function unlikeLensPostViaSocialApi(postId: string): Promise<void> {
     await requestLensPostAction(`/${encodeURIComponent(postId)}/like`, 'DELETE');
 }
 
@@ -217,6 +232,11 @@ export async function unfollowLensProfileViaSocialApi(profileId: string): Promis
     return data?.unfollowed ?? true;
 }
 
+export async function muteLensProfileViaSocialApi(profileId: string): Promise<boolean> {
+    const data = await requestLensProfileAction(profileId, 'mute', 'POST');
+    return data?.muted ?? true;
+}
+
 export async function blockLensProfileViaSocialApi(profileId: string): Promise<boolean> {
     const data = await requestLensProfileAction(profileId, 'block', 'POST');
     return data?.blocked ?? true;
@@ -227,13 +247,18 @@ export async function unblockLensProfileViaSocialApi(profileId: string): Promise
     return data?.unblocked ?? true;
 }
 
+export async function unmuteLensProfileViaSocialApi(profileId: string): Promise<boolean> {
+    const data = await requestLensProfileAction(profileId, 'mute', 'DELETE');
+    return data?.unmuted ?? true;
+}
+
 export async function reportLensProfileViaSocialApi(profileId: string): Promise<boolean> {
     const data = await requestLensProfileAction(profileId, 'report', 'POST');
     return data?.reported ?? true;
 }
 
 export async function updateLensProfileViaSocialApi(profile: ProfileEditable): Promise<boolean> {
-    const session = lensSessionHolder.sessionRequired;
+    const session = await getValidLensSession();
     const response = await fetch(
         `${LENS_SOCIAL_API_URL}/v1/profiles/lens/me`,
         {

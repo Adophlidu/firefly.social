@@ -12,6 +12,7 @@ import { SetQueryDataForFollowProfile } from '#/decorators/SetQueryDataForFollow
 import { SetQueryDataForJoinChannel } from '#/decorators/SetQueryDataForJoinChannel.js';
 import { SetQueryDataForLikePost } from '#/decorators/SetQueryDataForLikePost.js';
 import { SetQueryDataForMirrorPost } from '#/decorators/SetQueryDataForMirrorPost.js';
+import { SetQueryDataForMuteProfile } from '#/decorators/SetQueryDataForMuteProfile.js';
 import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
 import { SetQueryDataForReportPost } from '#/decorators/SetQueryDataForReportPost.js';
 import { WithMutedProfilesQuery } from '#/decorators/WithMutedProfilesQuery.js';
@@ -60,7 +61,9 @@ import { isLensFollowedByMe } from '#/providers/lens/isLensFollowedByMe.js';
 import { isLensFollowingMe } from '#/providers/lens/isLensFollowingMe.js';
 import { joinLensChannel } from '#/providers/lens/joinLensChannel.js';
 import { leaveLensChannel } from '#/providers/lens/leaveLensChannel.js';
+import { likeLensPost } from '#/providers/lens/likeLensPost.js';
 import { mirrorLensPost } from '#/providers/lens/mirrorLensPost.js';
+import { muteLensProfile } from '#/providers/lens/muteLensProfile.js';
 import { publishLensPost } from '#/providers/lens/publishLensPost.js';
 import { quoteLensPost } from '#/providers/lens/quoteLensPost.js';
 import { reportLensPost } from '#/providers/lens/reportLensPost.js';
@@ -73,10 +76,10 @@ import { setLensNotificationSettings } from '#/providers/lens/setLensNotificatio
 import { unblockLensProfile } from '#/providers/lens/unblockLensProfile.js';
 import { unbookmarkLensPost } from '#/providers/lens/unbookmarkLensPost.js';
 import { unfollowLensProfile } from '#/providers/lens/unfollowLensProfile.js';
+import { unlikeLensPost } from '#/providers/lens/unlikeLensPost.js';
 import { unmirrorLensPost } from '#/providers/lens/unmirrorLensPost.js';
-import { unvoteLensPost } from '#/providers/lens/unvoteLensPost.js';
+import { unmuteLensProfile } from '#/providers/lens/unmuteLensProfile.js';
 import { updateLensProfile } from '#/providers/lens/updateLensProfile.js';
-import { upvoteLensPost } from '#/providers/lens/upvoteLensPost.js';
 import type { Account as FireflyAccount } from '#/providers/types/Account.js';
 import type { NotificationSettings } from '#/providers/types/Firefly.js';
 import type { Session } from '#/providers/types/Session.js';
@@ -100,6 +103,7 @@ import type {
 @SetQueryDataForCommentPost(Source.Lens)
 @SetQueryDataForDeletePost(Source.Lens)
 @SetQueryDataForBlockProfile(Source.Lens)
+@SetQueryDataForMuteProfile(Source.Lens)
 @SetQueryDataForFollowProfile(Source.Lens)
 @SetQueryDataForActPost(Source.Lens)
 @SetQueryDataForReportPost(Source.Lens)
@@ -230,12 +234,12 @@ class LensSocialMedia implements Provider {
         return commentLensPost(postId, draftPost, signless);
     }
 
-    async upvotePost(postId: string) {
-        await upvoteLensPost(postId);
+    async likePost(postId: string) {
+        await likeLensPost(postId);
     }
 
-    async unvotePost(postId: string): Promise<void> {
-        await unvoteLensPost(postId);
+    async unlikePost(postId: string): Promise<void> {
+        await unlikeLensPost(postId);
     }
 
     async getProfileById(profileId: string, includeGraphStats?: boolean): Promise<Profile> {
@@ -401,6 +405,14 @@ class LensSocialMedia implements Provider {
 
     async unblockProfile(profileId: string) {
         return unblockLensProfile(profileId);
+    }
+
+    async muteProfile(profileId: string) {
+        return muteLensProfile(profileId);
+    }
+
+    async unmuteProfile(profileId: string) {
+        return unmuteLensProfile(profileId);
     }
 
     async getBlockedProfiles(indicator?: PageIndicator): Promise<Pageable<Profile, PageIndicator>> {

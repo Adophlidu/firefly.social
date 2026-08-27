@@ -5,7 +5,7 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { sendCustomEip712Transaction, waitForEthereumTransaction } from '@dimensiondev/web3/actions';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { first, sumBy } from 'lodash-es';
-import { getAddress } from 'viem';
+import { createPublicClient, getAddress, http } from 'viem';
 import { lens } from 'viem/chains';
 import { getAccount } from 'wagmi/actions';
 
@@ -13,6 +13,7 @@ import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { WalletAddressMismatchError } from '#/constants/error.js';
 import { SetQueryDataForVote } from '#/decorators/SetQueryDataForVote.js';
 import { getCurrentProfileFromStorage } from '#/helpers/getCurrentProfileFromStorage.js';
+import { getPrivyEvmAddress } from '#/helpers/getPrivyEvmAddress.js';
 import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { getPollDurationSeconds } from '#/helpers/polls.js';
 import { withSkipWalletAuth } from '#/helpers/withSkipWalletAuth.js';
@@ -20,23 +21,27 @@ import { commitPoll } from '#/providers/firefly/poll/commitPoll.js';
 import { ensureLensResultSync } from '#/providers/lens/ensureLensResultSync.js';
 import { isLensOwnerOrManager } from '#/providers/lens/isLensOwnerOrManager.js';
 import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolder.js';
+import { resolvePollWalletType } from '#/providers/lens/resolvePollWalletType.js';
 import { vote } from '#/providers/orb/vote.js';
 import type { CompositePoll, Poll, PollOption, Provider, VoteResponseData } from '#/providers/types/Poll.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
-import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 
 const getWalletTypeToVote = memoizePromiseWithTime(
-    async (profile: Profile, address: string, privyAddress: string | null) => {
-        const user = ensureLensResultSync(lensSessionClientHolder.sessionClient.getAuthenticatedUser());
-        if (user && privyAddress && isSameEthereumAddress(user.signer, privyAddress)) return 'privy';
-
+    async (profile: Profile, address: string, privyAddress: string | null, lensSigner: string | null) => {
         const currentIsManager = await isLensOwnerOrManager(address, profile);
-        if (currentIsManager) return 'current';
-
-        return;
+        return resolvePollWalletType({
+            currentIsManager: !!currentIsManager,
+            lensSigner,
+            privyAddress,
+        });
     },
-    (profile: Profile, address: string, privyAddress: string | null) =>
-        [profile.profileId, address.toLowerCase(), privyAddress ? privyAddress.toLowerCase() : '-'].join('_'),
+    (profile: Profile, address: string, privyAddress: string | null, lensSigner: string | null) =>
+        [
+            profile.profileId,
+            address.toLowerCase(),
+            privyAddress ? privyAddress.toLowerCase() : '-',
+            lensSigner ? lensSigner.toLowerCase() : '-',
+        ].join('_'),
     { cacheTime: 60 * 5 }, // 5 minutes
 );
 
@@ -77,14 +82,15 @@ class LensPoll implements Provider {
                 import('#/helpers/createPrivyWalletClient.js'),
             ]);
 
-            const privyEvm = first(useFireflyWalletStore.getState().wallets.ethereum)?.address ?? null;
+            const privyEvm = await getPrivyEvmAddress();
             const { connector } = getAccount(wagmiConfig);
             if (!connector) throw new Error('Wallet not connected');
             const [currentAddress] = await connector.getAccounts();
             if (!currentAddress) throw new Error('Wallet not connected');
 
+            const user = ensureLensResultSync(lensSessionClientHolder.sessionClient.getAuthenticatedUser());
             const walletType = await runInSafeAsync(() =>
-                getWalletTypeToVote(currentProfile, currentAddress, privyEvm),
+                getWalletTypeToVote(currentProfile, currentAddress, privyEvm, user?.signer ?? null),
             );
             if (!walletType) {
                 throw new WalletAddressMismatchError();
@@ -101,36 +107,40 @@ class LensPoll implements Provider {
 
             const isPrivy = walletType === 'privy';
             const accountForTx = isPrivy ? privyEvm : currentAddress;
+            if (!accountForTx) throw new Error('Wallet not connected');
+            const transactionAccount = getAddress(accountForTx);
             // Use silent Privy client whenever the signing address is the Firefly wallet
             const useSilentPrivy = !!privyEvm && !!accountForTx && isSameEthereumAddress(accountForTx, privyEvm);
             const txClient = useSilentPrivy
                 ? await createPrivyWalletClient({ chainId: lens.id })
                 : await getWalletClientRequired(wagmiConfig, { chainId: lens.id });
 
-            await Promise.all(
-                result.transactions.map(async (transaction) => {
-                    const options = {
-                        account: accountForTx ? getAddress(accountForTx) : null,
-                        data: transaction.data,
-                        gas: BigInt(transaction.gasLimit),
-                        gasPerPubdata: BigInt(transaction.gasPerPubdata),
-                        maxFeePerGas: BigInt(transaction.maxFeePerGas),
-                        maxPriorityFeePerGas: BigInt(transaction.maxPriorityFeePerGas),
-                        nonce: transaction.nonce,
-                        paymaster: transaction.paymaster,
-                        paymasterInput: transaction.paymasterInput,
-                        to: transaction.to,
-                        value: BigInt(transaction.amount),
-                    };
+            for (const transaction of result.transactions) {
+                const publicClient = createPublicClient({ chain: lens, transport: http(transaction.RPC) });
+                const nonce =
+                    transaction.nonce ??
+                    (await publicClient.getTransactionCount({ address: transactionAccount, blockTag: 'pending' }));
+                const options = {
+                    account: transactionAccount,
+                    data: transaction.data,
+                    gas: BigInt(transaction.gasLimit),
+                    gasPerPubdata: BigInt(transaction.gasPerPubdata),
+                    maxFeePerGas: BigInt(transaction.maxFeePerGas),
+                    maxPriorityFeePerGas: BigInt(transaction.maxPriorityFeePerGas),
+                    nonce,
+                    paymaster: transaction.paymaster,
+                    paymasterInput: transaction.paymasterInput,
+                    to: transaction.to,
+                    value: BigInt(transaction.amount),
+                };
 
-                    const hash = await sendCustomEip712Transaction(wagmiConfig, lens.id, options, {
-                        client: txClient,
-                        rpcUrl: transaction.RPC,
-                        skipPrepare: true,
-                    });
-                    await waitForEthereumTransaction(wagmiConfig, transaction.chainId, hash);
-                }),
-            );
+                const hash = await sendCustomEip712Transaction(wagmiConfig, lens.id, options, {
+                    client: txClient,
+                    rpcUrl: transaction.RPC,
+                    skipPrepare: true,
+                });
+                await waitForEthereumTransaction(wagmiConfig, transaction.chainId, hash);
+            }
 
             if (allOptions?.length) {
                 const selectedIds = options.map((option) => option.id);

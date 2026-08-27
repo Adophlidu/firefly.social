@@ -34,7 +34,7 @@ function filterSuggestedFollowers(profiles: Profile[], source: SocialSource) {
     const session = getSessionFromStorageBySource(source);
 
     return profiles.filter(
-        (x) => !x.viewerContext?.blocking && !x.viewerContext?.following && session?.profileId !== x.profileId,
+        (x) => !x.viewerContext?.muting && !x.viewerContext?.following && session?.profileId !== x.profileId,
     );
 }
 

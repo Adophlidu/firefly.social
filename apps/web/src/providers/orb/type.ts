@@ -49,7 +49,7 @@ interface VoteTransaction {
     gasPerPubdata: string;
     maxFeePerGas: string;
     maxPriorityFeePerGas: string;
-    nonce: number;
+    nonce: number | null;
     paymaster: Address;
     paymasterInput: Hex;
     to: Address;

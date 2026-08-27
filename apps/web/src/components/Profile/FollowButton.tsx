@@ -12,6 +12,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useState } from 'react';
 
+import { ToggleBlockedProfileButton } from '#/components/Actions/ToggleBlockedProfileButton.js';
 import { ToggleMutedProfileButton } from '#/components/Actions/ToggleMutedProfileButton.js';
 import { ToggleFollowButton } from '#/components/Profile/ToggleFollowButton.js';
 import { useIsProfileMuted } from '#/hooks/useIsProfileMuted.js';
@@ -51,8 +52,8 @@ export const FollowButton = memo(function FollowButton({
     const muted = useIsProfileMuted(
         profile.source,
         profile.profileId,
-        profile.viewerContext?.blocking,
-        hasMutedButton && profile.viewerContext?.blocking === undefined && autoQueryMuted,
+        profile.viewerContext?.muting,
+        hasMutedButton && profile.viewerContext?.muting === undefined && autoQueryMuted,
     );
     const isFollowing = useWatchProfileFollowStatus(profile, watching);
 
@@ -78,14 +79,21 @@ export const FollowButton = memo(function FollowButton({
         },
         [hovering, isFollowing, isFollowedBy, variant],
     );
-    if (
-        profile.source === Source.Twitter &&
-        (profile.viewerContext?.fullBlocking || profile.viewerContext?.followPending)
-    ) {
+    if (profile.viewerContext?.blocking) {
+        return (
+            <ToggleBlockedProfileButton
+                variant={variant}
+                profile={profile}
+                className={classNames(className, 'rounded-lg px-5')}
+                {...rest}
+            />
+        );
+    }
+
+    if (profile.source === Source.Twitter && profile.viewerContext?.followPending) {
         return (
             <TwitterFollowButton
-                isBlocked={profile.viewerContext?.fullBlocking}
-                isPending={profile.viewerContext?.followPending}
+                isPending
                 variant={variant}
                 className={classNames(className, 'rounded-lg px-5')}
                 {...rest}

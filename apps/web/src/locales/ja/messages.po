@@ -3967,6 +3967,10 @@ msgstr "セットハンディキャップ"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "{0}、{1}、{2} にフォローされています"
 
+#. placeholder {0}: profile.handle
+msgid "Failed to unblock @{0} on {sourceName}."
+msgstr ""
+
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
 msgstr "価格が{0}を上回る"
@@ -4616,6 +4620,10 @@ msgstr "取引記録がありません"
 
 msgid "(Isolated)"
 msgstr "(分離)"
+
+#. placeholder {0}: profile.handle
+msgid "Blocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Failed to login."
 msgstr "ログインに失敗しました。"
@@ -5708,6 +5716,9 @@ msgstr "どうすればいいですか？"
 msgid "Failed to follow /{0} on {sourceName}"
 msgstr "{sourceName} で /{0} のフォローに失敗しました"
 
+msgid "Unblock"
+msgstr ""
+
 msgid "Bad Request. Please check your request."
 msgstr "不正なリクエストです。リクエストを確認してください。"
 
@@ -5889,6 +5900,10 @@ msgstr "注文をキャンセルしました。"
 
 msgid "Details"
 msgstr "詳細"
+
+#. placeholder {0}: profile.handle
+msgid "Unblocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Undefined user"
 msgstr "未定義のユーザー"
@@ -6799,6 +6814,10 @@ msgstr "ターゲット"
 
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "Firefly で現在アクティブなアカウントとは異なるアカウントを接続しようとしています。もう一度お試しください。"
+
+#. placeholder {0}: profile.handle
+msgid "Failed to block @{0} on {sourceName}."
+msgstr ""
 
 msgid "GIFs"
 msgstr "GIF"

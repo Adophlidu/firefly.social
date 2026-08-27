@@ -13,6 +13,7 @@ import { SetQueryDataForFollowProfile } from '#/decorators/SetQueryDataForFollow
 import { SetQueryDataForJoinChannel } from '#/decorators/SetQueryDataForJoinChannel.js';
 import { SetQueryDataForLikePost } from '#/decorators/SetQueryDataForLikePost.js';
 import { SetQueryDataForMirrorPost } from '#/decorators/SetQueryDataForMirrorPost.js';
+import { SetQueryDataForMuteProfile } from '#/decorators/SetQueryDataForMuteProfile.js';
 import { SetQueryDataForPosts } from '#/decorators/SetQueryDataForPosts.js';
 import { WithMutedProfilesQuery } from '#/decorators/WithMutedProfilesQuery.js';
 import { blockBskyProfile } from '#/providers/bsky/blockBskyProfile.js';
@@ -52,7 +53,9 @@ import { isBskyFollowedByMe } from '#/providers/bsky/isBskyFollowedByMe.js';
 import { isBskyFollowingMe } from '#/providers/bsky/isBskyFollowingMe.js';
 import { joinBskyChannel } from '#/providers/bsky/joinBskyChannel.js';
 import { leaveBskyChannel } from '#/providers/bsky/leaveBskyChannel.js';
+import { likeBskyPost } from '#/providers/bsky/likeBskyPost.js';
 import { mirrorBskyPost } from '#/providers/bsky/mirrorBskyPost.js';
+import { muteBskyProfile } from '#/providers/bsky/muteBskyProfile.js';
 import { publishBskyPost } from '#/providers/bsky/publishBskyPost.js';
 import { quoteBskyPost } from '#/providers/bsky/quoteBskyPost.js';
 import { searchBskyChannels } from '#/providers/bsky/searchBskyChannels.js';
@@ -62,10 +65,10 @@ import type { BskySession } from '#/providers/bsky/Session.js';
 import { setBskyNotificationSettings } from '#/providers/bsky/setBskyNotificationSettings.js';
 import { unblockBskyProfile } from '#/providers/bsky/unblockBskyProfile.js';
 import { unfollowBskyProfile } from '#/providers/bsky/unfollowBskyProfile.js';
+import { unlikeBskyPost } from '#/providers/bsky/unlikeBskyPost.js';
 import { unmirrorBskyPost } from '#/providers/bsky/unmirrorBskyPost.js';
-import { unvoteBskyPost } from '#/providers/bsky/unvoteBskyPost.js';
+import { unmuteBskyProfile } from '#/providers/bsky/unmuteBskyProfile.js';
 import { updateBskyProfile } from '#/providers/bsky/updateBskyProfile.js';
-import { upvoteBskyPost } from '#/providers/bsky/upvoteBskyPost.js';
 import { bookmark } from '#/providers/firefly/endpoint/bookmark.js';
 import { unbookmark } from '#/providers/firefly/endpoint/unbookmark.js';
 import type { Account } from '#/providers/types/Account.js';
@@ -90,6 +93,7 @@ import type {
 @SetQueryDataForCommentPost(Source.Bsky)
 @SetQueryDataForDeletePost(Source.Bsky)
 @SetQueryDataForBlockProfile(Source.Bsky)
+@SetQueryDataForMuteProfile(Source.Bsky)
 @SetQueryDataForFollowProfile(Source.Bsky)
 @SetQueryDataForActPost(Source.Bsky)
 @SetQueryDataForPosts
@@ -141,11 +145,11 @@ class BskySocialMedia implements Provider {
     async actPost(postId: string, options: unknown): Promise<void> {
         throw new NotImplementedError();
     }
-    async upvotePost(postId: string): Promise<void> {
-        await upvoteBskyPost(postId);
+    async likePost(postId: string): Promise<void> {
+        await likeBskyPost(postId);
     }
-    async unvotePost(postId: string): Promise<void> {
-        await unvoteBskyPost(postId);
+    async unlikePost(postId: string): Promise<void> {
+        await unlikeBskyPost(postId);
     }
     async getProfilesByIds(ids: string[]): Promise<Profile[]> {
         return getBskyProfilesByIds(ids);
@@ -355,6 +359,12 @@ class BskySocialMedia implements Provider {
     }
     async unblockProfile(profileId: string): Promise<boolean> {
         return unblockBskyProfile(profileId);
+    }
+    async muteProfile(profileId: string): Promise<boolean> {
+        return muteBskyProfile(profileId);
+    }
+    async unmuteProfile(profileId: string): Promise<boolean> {
+        return unmuteBskyProfile(profileId);
     }
     async getBlockedProfiles(indicator?: PageIndicator): Promise<Pageable<Profile, PageIndicator>> {
         return getBskyBlockedProfiles(indicator);

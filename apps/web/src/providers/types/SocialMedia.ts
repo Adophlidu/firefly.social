@@ -82,9 +82,10 @@ export interface Profile {
     viewerContext?: {
         following?: boolean;
         followedBy?: boolean;
+        /** Whether the viewer is muting this profile. */
+        muting?: boolean;
+        /** Whether the viewer is blocking this profile. */
         blocking?: boolean;
-        /** like Twitter's muted status */
-        fullBlocking?: boolean;
         /** like Twitter's follow request sent */
         followPending?: boolean;
     };
@@ -551,22 +552,22 @@ export interface Provider {
     actPost: (postId: string, options: unknown) => Promise<void>;
 
     /**
-     * Upvotes a post with the specified post ID.
+     * Likes a post with the specified post ID.
      *
-     * @param postId The ID of the post to upvote.
-     * @param authorId The ID of the author of the post to upvote.
+     * @param postId The ID of the post to like.
+     * @param authorId The ID of the author of the post to like.
      * @returns A promise that resolves to a Reaction object.
      */
-    upvotePost: (postId: string, authorId?: number) => Promise<void>;
+    likePost: (postId: string, authorId?: number) => Promise<void>;
 
     /**
-     * Removes an upvote from a post with the specified post ID.
+     * Removes a like from a post with the specified post ID.
      *
-     * @param postId The ID of the post to remove the upvote from.
-     * @param authorId The ID of the author of the post to remove the upvote from.
+     * @param postId The ID of the post to unlike.
+     * @param authorId The ID of the author of the post to unlike.
      * @returns A promise that resolves to void.
      */
-    unvotePost: (postId: string, authorId?: number) => Promise<void>;
+    unlikePost: (postId: string, authorId?: number) => Promise<void>;
 
     /**
      * @params ids Array of profile id
@@ -1028,6 +1029,20 @@ export interface Provider {
      * @returns
      */
     unblockProfile?: (profileId: string) => Promise<boolean>;
+
+    /**
+     * Mute a profile.
+     * @param profileId
+     * @returns
+     */
+    muteProfile?: (profileId: string) => Promise<boolean>;
+
+    /**
+     * Unmute a profile.
+     * @param profileId
+     * @returns
+     */
+    unmuteProfile?: (profileId: string) => Promise<boolean>;
 
     /**
      * Retrieves profiles that the current logged user has blocked.

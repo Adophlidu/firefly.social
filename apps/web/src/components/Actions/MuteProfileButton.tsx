@@ -13,18 +13,37 @@ import type { Profile } from '#/providers/types/SocialMedia.js';
 interface MuteProfileButtonProps extends Omit<ClickableButtonProps, 'children' | 'onToggle'> {
     profile: Profile;
     onConfirm?(): void;
+    onBlock?(profile: Profile): Promise<boolean>;
     onToggle?(profile: Profile): Promise<boolean>;
 }
 
-export function MuteProfileButton({ profile, ref, onConfirm, onToggle, onClick, ...rest }: MuteProfileButtonProps) {
-    const blocking = profile.viewerContext?.blocking;
-    const muted = useIsProfileMuted(profile.source, profile.profileId, blocking, blocking === undefined);
+export function MuteProfileButton({
+    profile,
+    ref,
+    onConfirm,
+    onBlock,
+    onToggle,
+    onClick,
+    ...rest
+}: MuteProfileButtonProps) {
+    const muting = profile.viewerContext?.muting;
+    const muted = useIsProfileMuted(profile.source, profile.profileId, muting, muting === undefined);
 
     return (
         <MenuButton
             {...rest}
             onClick={async (event) => {
                 onClick?.(event);
+                if (
+                    process.env.NODE_ENV === 'development' &&
+                    !muted &&
+                    event.shiftKey &&
+                    confirm('debug: block instead of mute?')
+                ) {
+                    onConfirm?.();
+                    await onBlock?.(profile);
+                    return;
+                }
                 if (!muted) {
                     const confirmed = await openAndWaitForCloseConfirmModal({
                         title: <Trans>Mute @{profile.handle}</Trans>,

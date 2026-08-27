@@ -3967,6 +3967,10 @@ msgstr "세트 핸디캡"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "{0}, {1}, {2}님이 팔로우함"
 
+#. placeholder {0}: profile.handle
+msgid "Failed to unblock @{0} on {sourceName}."
+msgstr ""
+
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
 msgstr "가격이 {0} 초과"
@@ -4616,6 +4620,10 @@ msgstr "거래 기록 없음"
 
 msgid "(Isolated)"
 msgstr "(격리)"
+
+#. placeholder {0}: profile.handle
+msgid "Blocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Failed to login."
 msgstr "로그인에 실패했습니다."
@@ -5708,6 +5716,9 @@ msgstr "어떻게 하나요?"
 msgid "Failed to follow /{0} on {sourceName}"
 msgstr "{sourceName}에서 /{0} 팔로우에 실패했습니다"
 
+msgid "Unblock"
+msgstr ""
+
 msgid "Bad Request. Please check your request."
 msgstr "잘못된 요청입니다. 요청을 확인해 주세요."
 
@@ -5889,6 +5900,10 @@ msgstr "주문이 취소되었습니다."
 
 msgid "Details"
 msgstr "상세"
+
+#. placeholder {0}: profile.handle
+msgid "Unblocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Undefined user"
 msgstr "정의되지 않은 사용자"
@@ -6799,6 +6814,10 @@ msgstr "대상"
 
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "Firefly에서 현재 활성화된 계정과 다른 계정을 연결하려고 합니다. 다시 시도해 주세요."
+
+#. placeholder {0}: profile.handle
+msgid "Failed to block @{0} on {sourceName}."
+msgstr ""
 
 msgid "GIFs"
 msgstr "GIF"

@@ -13,6 +13,7 @@ import { lensSessionClientHolder } from '#/providers/lens/LensSessionClientHolde
 import { lensSocialMediaProvider } from '#/providers/lens/SocialMedia.js';
 import { twitterSocialMediaProxy } from '#/providers/twitter/SocialMedia.js';
 import type { FireflyIdentity } from '#/providers/types/Firefly.js';
+import type { Provider } from '#/providers/types/SocialMedia.js';
 
 export async function muteAllSocialProfiles(identity: FireflyIdentity) {
     const twitterSession = getSessionFromStorage(SessionType.Twitter);
@@ -27,7 +28,7 @@ export async function muteAllSocialProfiles(identity: FireflyIdentity) {
     if (twitterSession) {
         const twitterProfiles = socialProfiles.filter((profile) => profile.identity.source === Source.Twitter);
         await Promise.allSettled(
-            twitterProfiles.map((profile) => twitterSocialMediaProxy.blockProfile(profile.identity.id)),
+            twitterProfiles.map((profile) => twitterSocialMediaProxy.muteProfile(profile.identity.id)),
         );
         results.push(
             ...twitterProfiles.map((profile) => ({
@@ -50,7 +51,7 @@ export async function muteAllSocialProfiles(identity: FireflyIdentity) {
             );
             const unmutedAccounts = lensAccounts.filter((account) => !account.operations?.isMutedByMe);
             await Promise.allSettled(
-                unmutedAccounts.map((account) => lensSocialMediaProvider.blockProfile(account.address)),
+                unmutedAccounts.map((account) => lensSocialMediaProvider.muteProfile(account.address)),
             );
             results.push(
                 ...unmutedAccounts.map((account) => ({
@@ -64,7 +65,7 @@ export async function muteAllSocialProfiles(identity: FireflyIdentity) {
     if (bskySession) {
         const bskyProfiles = socialProfiles.filter((profile) => profile.identity.source === Source.Bsky);
         await Promise.allSettled(
-            bskyProfiles.map((profile) => bskySocialMediaProvider.blockProfile(profile.identity.id)),
+            bskyProfiles.map((profile) => bskySocialMediaProvider.muteProfile(profile.identity.id)),
         );
         results.push(
             ...bskyProfiles.map((profile) => ({
@@ -75,10 +76,10 @@ export async function muteAllSocialProfiles(identity: FireflyIdentity) {
     }
 
     const farcasterProfiles = socialProfiles.filter((profile) => profile.identity.source === Source.Farcaster);
-    if (farcasterProfiles.length) {
-        await Promise.allSettled(
-            farcasterProfiles.map((profile) => farcasterSocialMediaProvider.blockProfile(profile.identity.id)),
-        );
+    const farcasterMuteProvider = farcasterSocialMediaProvider as Provider;
+    const farcasterMuteAction = farcasterMuteProvider.muteProfile ?? farcasterMuteProvider.blockProfile;
+    if (farcasterProfiles.length && farcasterMuteAction) {
+        await Promise.allSettled(farcasterProfiles.map((profile) => farcasterMuteAction(profile.identity.id)));
         results.push(
             ...farcasterProfiles.map((profile) => ({
                 snsId: profile.identity.id,

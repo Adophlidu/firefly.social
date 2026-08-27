@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
     bookmarkLensPostViaSocialApi,
-    blockLensProfileViaSocialApi,
     commentLensPostViaSocialApi,
     followLensProfileViaSocialApi,
     getLensProfileFriendshipViaSocialApi,
@@ -11,12 +10,13 @@ import {
     publishLensPostViaSocialApi,
     quoteLensPostViaSocialApi,
     reportLensProfileViaSocialApi,
-    unblockLensProfileViaSocialApi,
+    muteLensProfileViaSocialApi,
+    unmuteLensProfileViaSocialApi,
     unfollowLensProfileViaSocialApi,
     unbookmarkLensPostViaSocialApi,
     unmirrorLensPostViaSocialApi,
-    unvoteLensPostViaSocialApi,
-    upvoteLensPostViaSocialApi,
+    unlikeLensPostViaSocialApi,
+    likeLensPostViaSocialApi,
     updateLensProfileViaSocialApi,
 } from '#/providers/lens/lensSocialApi.js';
 
@@ -24,6 +24,10 @@ vi.mock('#/providers/lens/SessionHolder.js', () => ({
     lensSessionHolder: {
         sessionRequired: { token: 'lens-access-token' },
     },
+}));
+
+vi.mock('#/providers/lens/ensureLensSessionIsValid.js', () => ({
+    ensureLensSessionIsValid: (session: unknown) => Promise.resolve(session),
 }));
 
 const { fetchMock } = vi.hoisted(() => ({ fetchMock: vi.fn() }));
@@ -93,8 +97,8 @@ describe('lensSocialApi', () => {
                 ),
             );
 
-        await upvoteLensPostViaSocialApi('post/1');
-        await unvoteLensPostViaSocialApi('post/1');
+        await likeLensPostViaSocialApi('post/1');
+        await unlikeLensPostViaSocialApi('post/1');
         await bookmarkLensPostViaSocialApi('post/1');
         await unbookmarkLensPostViaSocialApi('post/1');
 
@@ -149,15 +153,15 @@ describe('lensSocialApi', () => {
 
         await followLensProfileViaSocialApi('0xprofile/1');
         await unfollowLensProfileViaSocialApi('0xprofile/1');
-        await blockLensProfileViaSocialApi('0xprofile/1');
-        await unblockLensProfileViaSocialApi('0xprofile/1');
+        await muteLensProfileViaSocialApi('0xprofile/1');
+        await unmuteLensProfileViaSocialApi('0xprofile/1');
         await reportLensProfileViaSocialApi('0xprofile/1');
 
         expect(fetchMock.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
             ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/follow', 'POST'],
             ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/follow', 'DELETE'],
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/block', 'POST'],
-            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/block', 'DELETE'],
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/mute', 'POST'],
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/mute', 'DELETE'],
             ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/report', 'POST'],
         ]);
     });

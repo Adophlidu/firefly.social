@@ -51,7 +51,7 @@ export const ThreadBody = memo(
         const muted = useIsProfileMuted(
             post.author.source,
             post.author.profileId,
-            post.author.viewerContext?.blocking,
+            post.author.viewerContext?.muting,
             // in following page, we already have post author blocking status on lens
             !isFollowingPage || post.source !== Source.Lens,
         );

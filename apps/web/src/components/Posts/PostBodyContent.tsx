@@ -135,7 +135,7 @@ export const PostBodyContent = memo<PostBodyContentProps>(function PostBodyConte
 
     const attachments = metadata.content?.attachments ?? EMPTY_LIST;
 
-    const muted = useIsProfileMuted(author.source, author.profileId, author.viewerContext?.blocking, isDetail);
+    const muted = useIsProfileMuted(author.source, author.profileId, author.viewerContext?.muting, isDetail);
 
     const isMedium = useIsMedium('max');
 

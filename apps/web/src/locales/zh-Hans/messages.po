@@ -3967,6 +3967,10 @@ msgstr "盘数让分"
 msgid "Followed by {0} , {1}, and {2}"
 msgstr "被 {0} 和 {1} 和 {2} 关注"
 
+#. placeholder {0}: profile.handle
+msgid "Failed to unblock @{0} on {sourceName}."
+msgstr ""
+
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
 msgstr "价格高于 {0}"
@@ -4616,6 +4620,10 @@ msgstr "暂无交易记录"
 
 msgid "(Isolated)"
 msgstr "（逐仓）"
+
+#. placeholder {0}: profile.handle
+msgid "Blocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Failed to login."
 msgstr "登录失败。"
@@ -5708,6 +5716,9 @@ msgstr "该怎么做？"
 msgid "Failed to follow /{0} on {sourceName}"
 msgstr "在 {sourceName} 关注 /{0} 失败"
 
+msgid "Unblock"
+msgstr ""
+
 msgid "Bad Request. Please check your request."
 msgstr "请求错误。请检查你的请求。"
 
@@ -5889,6 +5900,10 @@ msgstr "订单已取消。"
 
 msgid "Details"
 msgstr "详情"
+
+#. placeholder {0}: profile.handle
+msgid "Unblocked @{0} on {sourceName}."
+msgstr ""
 
 msgid "Undefined user"
 msgstr "未定义用户"
@@ -6799,6 +6814,10 @@ msgstr "目标"
 
 msgid "You're trying to connect a different account than the one currently active on Firefly. Please try again."
 msgstr "你正在尝试连接与当前Firefly活跃账户不一致的其他账户。请重试。"
+
+#. placeholder {0}: profile.handle
+msgid "Failed to block @{0} on {sourceName}."
+msgstr ""
 
 msgid "GIFs"
 msgstr "动图"
