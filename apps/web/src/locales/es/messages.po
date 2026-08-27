@@ -6762,6 +6762,9 @@ msgstr "Dirección no relacionada con honeypot."
 msgid "{direction}: {0} at {1}"
 msgstr "{direction}: {0} a {1}"
 
+msgid "Campaign Event"
+msgstr "Evento de campaña"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "El nombre para mostrar no debe exceder {extra} caracteres"
 

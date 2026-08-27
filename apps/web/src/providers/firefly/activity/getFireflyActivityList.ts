@@ -4,6 +4,7 @@ import { isServer } from '@tanstack/react-query';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
+import { normalizeActivityUrl } from '#/helpers/normalizeActivityUrl.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import type { ActivityListResponse } from '#/providers/types/Firefly.js';
 import { settings } from '#/settings/index.js';
@@ -32,7 +33,7 @@ export async function getFireflyActivityList({
     return createPageable(
         data.list.map((item) => ({
             ...item,
-            url: item.url.replace(/^https:\/\/(canary|staging|beta)\.firefly.social\/+/, '/'),
+            url: normalizeActivityUrl(item.url),
         })),
         createIndicator(indicator),
         data.cursor ? createNextIndicator(indicator, `${data.cursor}`) : undefined,

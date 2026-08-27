@@ -4,6 +4,7 @@ import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { Trans } from '@lingui/react/macro';
 import { notFound } from 'next/navigation.js';
 
+import { ActivityCampaignEntry } from '#/components/Activity/ActivityCampaignEntry.js';
 import { EventSeriesPills } from '#/components/Prediction/EventSeriesPills/index.js';
 import { PolymarketEventTracker } from '#/components/Prediction/PolymarketEventTracker.js';
 import { PredictionBaseInfoTabContent } from '#/components/Prediction/PredictionBaseInfoTabContent.js';
@@ -18,6 +19,7 @@ import { PredictionSingleChart } from '#/components/Prediction/PredictionSingleC
 import { SportEventDetailContent } from '#/components/Prediction/Sport/SportEventDetailContent.js';
 import { SportEventPageTitle } from '#/components/Prediction/Sport/SportEventPageTitle.js';
 import { SuperfortuneEntry } from '#/components/Prediction/Superfortune/SuperfortuneEntry.js';
+import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
 import { shouldShowSuperfortuneEntry } from '#/helpers/prediction/superfortune.js';
 import { resolveLocale } from '#/helpers/resolveLocale.js';
 import { setupLocaleFromParams } from '#/i18n/static.js';
@@ -50,6 +52,7 @@ export async function PredictionEventDetailContent({
     const eventSlug = id || event.id;
     const eventTitle = event.title;
     const series = event.series?.[0];
+    const activityIframeSrc = resolveActivityIframeSrc({ iframe: event.activityIframe });
     const sportPageTitle = event.sportData ? (
         <SportEventPageTitle
             homeName={event.sportData.homeTeam.name}
@@ -81,6 +84,7 @@ export async function PredictionEventDetailContent({
                     </div>
                 }
             />
+            {activityIframeSrc ? <ActivityCampaignEntry src={activityIframeSrc} /> : null}
             {event.sportData ? (
                 <SportEventDetailContent event={event} locale={resolvedLocale} />
             ) : (

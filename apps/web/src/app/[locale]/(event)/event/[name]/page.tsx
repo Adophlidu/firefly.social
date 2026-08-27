@@ -5,8 +5,11 @@ import { cacheLife } from 'next/cache.js';
 import { notFound } from 'next/navigation.js';
 
 import { ActivityHeader } from '#/components/Activity/ActivityHeader.js';
+import { RoutedActivityIframeModal } from '#/components/Activity/ActivityIframeModal.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
+import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
+import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
 import { createEventMetadataFromActivity } from '#/providers/firefly/metadata/createEventMetadataFromActivity.js';
 import { getEventPageData } from '#/providers/firefly/metadata/getEventPageData.js';
 
@@ -44,12 +47,21 @@ export default async function Page(props: Props) {
     const data = await getCachedEventPageData(name);
     if (!data) notFound();
 
+    // Campaign activities embed their configured content fullscreen — the
+    // dynamic counterpart of the hardcoded /event/ti2026-style modal pages.
+    // Offline gating wins: past offline_time the ended dialog shows instead.
+    const offlineExpired = data.status === ActivityStatus.Ended && isActivityOfflineExpired(data);
+    const iframeSrc = offlineExpired ? null : resolveActivityIframeSrc(data);
+    if (iframeSrc) return <RoutedActivityIframeModal src={iframeSrc} title={data.title} />;
+
     return (
         <div className="flex min-h-svh w-full flex-1 flex-col">
             <ActivityNavigationBar>{data.title}</ActivityNavigationBar>
             <ActivityHeader data={data} />
             <ActivityTasks data={data} name={name} />
-            {data.status === ActivityStatus.Ended ? <ActivityEndedDialog data={data} /> : null}
+            {data.status === ActivityStatus.Ended && isActivityOfflineExpired(data) ? (
+                <ActivityEndedDialog data={data} />
+            ) : null}
         </div>
     );
 }

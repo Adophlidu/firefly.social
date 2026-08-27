@@ -18,6 +18,7 @@ function createActivity(id: number): ActivityListItem {
         ext: '',
         start_time: '2026-01-01T00:00:00.000Z',
         end_time: '2026-12-31T00:00:00.000Z',
+        offline_time: null,
         status: 1,
         web_banner_url: null,
     };

@@ -6722,6 +6722,9 @@ msgstr "非詐騙相關地址。"
 msgid "{direction}: {0} at {1}"
 msgstr "{direction}：{0}，價格 {1}"
 
+msgid "Campaign Event"
+msgstr "專題活動"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "顯示名稱不能超過 {extra} 個字元"
 

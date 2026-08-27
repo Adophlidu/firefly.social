@@ -6761,6 +6761,9 @@ msgstr "Non-honeypot related address."
 msgid "{direction}: {0} at {1}"
 msgstr "{direction}: {0} at {1}"
 
+msgid "Campaign Event"
+msgstr "Campaign Event"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "Display Name should not exceed {extra} characters"
 

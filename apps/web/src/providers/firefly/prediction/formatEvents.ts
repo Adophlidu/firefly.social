@@ -418,6 +418,7 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
                 recurrence: fixRecurrence(s.recurrence, detail.startTime, detail.endDate),
             })),
         sportData,
+        activityIframe: detail.activity_iframe,
     };
 }
 

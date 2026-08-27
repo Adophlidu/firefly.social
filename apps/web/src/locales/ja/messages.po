@@ -6722,6 +6722,9 @@ msgstr "ハニーポット関連ではないアドレス。"
 msgid "{direction}: {0} at {1}"
 msgstr "{direction}: {0}、価格 {1}"
 
+msgid "Campaign Event"
+msgstr "キャンペーンイベント"
+
 msgid "Display Name should not exceed {extra} characters"
 msgstr "表示名は {extra} 文字を超えてはいけません"
 

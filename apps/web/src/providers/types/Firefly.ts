@@ -1022,6 +1022,10 @@ export interface ActivityListItem {
     ext: string;
     start_time: string;
     end_time: string;
+    /** When the activity stops being enterable; null falls back to end_time. */
+    offline_time: string | null;
+    /** Iframe content path for campaign activities; empty string when unset. */
+    iframe?: string;
     status: ActivityStatus;
     web_banner_url: string | null;
 }
@@ -1237,6 +1241,10 @@ export type ActivityInfoResponse = Response<{
     ext: string;
     start_time: string;
     end_time: string;
+    /** When the activity stops being enterable; null falls back to end_time. */
+    offline_time: string | null;
+    /** Iframe content path for campaign activities; empty string when unset. */
+    iframe?: string;
     open_graph_url: string;
     status: ActivityStatus;
 }>;
@@ -2821,6 +2829,8 @@ export interface PolymarketEventListData {
     deployingTimestamp: string;
     requiresTranslation: boolean;
     is_ff_activity: boolean;
+    /** Campaign iframe content path (e.g. /dota-iframe) when this market belongs to a Firefly campaign. */
+    activity_iframe?: string;
     series?: PolymarketSeriesData[] | null;
     sortBy?: string;
     has_bookmarked?: boolean;

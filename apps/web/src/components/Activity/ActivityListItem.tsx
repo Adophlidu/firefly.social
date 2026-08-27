@@ -6,12 +6,14 @@ import { ActivityStatusTag } from '@dimensiondev/ui/ActivityStatus';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { withLocationParams } from '@dimensiondev/utils/withLocationParams';
 import { Trans } from '@lingui/react/macro';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ActivityEndedDialog } from '#/components/Activity/ActivityEndedDialog.js';
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { formatEventTimestamp } from '#/helpers/formatTimestamp.js';
+import { isActivityOfflineExpired } from '#/helpers/isActivityOfflineExpired.js';
+import { resolveActivityIframeSrc } from '#/helpers/normalizeActivityUrl.js';
 import type { ActivityListItem as TypeActivityListItem } from '#/providers/types/Firefly.js';
 
 // The FIFA Prediction Festival has ended, but its detail page (`/event/fifa`)
@@ -28,7 +30,21 @@ export function getActivityListItem(index: number, data: TypeActivityListItem) {
 
 function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number }) {
     const [openActivityEndedDialog, setOpenActivityEndedDialog] = useState(false);
-    const blockNavigation = data.status === ActivityStatus.Ended && !ALWAYS_ACCESSIBLE_ACTIVITY_NAMES.has(data.name);
+    // Ended activities stay enterable until their offline_time passes (leaderboard
+    // and rewards remain reachable in between); only then does the gate kick in.
+    const isEnded = data.status === ActivityStatus.Ended && !ALWAYS_ACCESSIBLE_ACTIVITY_NAMES.has(data.name);
+    // Reading the clock during render is forbidden in prerendered Client
+    // Components (Next unstable-value error on the statically exported /events),
+    // so resolve offline expiry after mount; clicks re-check it live as a backstop.
+    const [offlineExpired, setOfflineExpired] = useState(false);
+    useEffect(() => {
+        setOfflineExpired(isEnded && isActivityOfflineExpired(data));
+    }, [data, isEnded]);
+    const blockNavigation = isEnded && offlineExpired;
+    // Campaign activities open their content as a fullscreen modal on their own
+    // /event/{name} page, so route the card there instead of the configured url.
+    const iframeSrc = resolveActivityIframeSrc(data);
+    const href = iframeSrc ? `/event/${data.name}` : data.url || `/event/${data.name}`;
     return (
         <>
             {blockNavigation ? (
@@ -40,11 +56,11 @@ function ActivityListItem({ data }: { data: TypeActivityListItem; index?: number
                 />
             ) : null}
             <Link
-                href={withLocationParams(data.url || `/event/${data.name}`, CARRIED_URL_PARAM_KEYS)}
+                href={withLocationParams(href, CARRIED_URL_PARAM_KEYS)}
                 data-disable-progress={blockNavigation}
                 className="relative mb-4 flex w-full flex-col rounded-2xl border border-line bg-bg"
                 onClick={(e) => {
-                    if (blockNavigation) {
+                    if (isEnded && isActivityOfflineExpired(data)) {
                         e.preventDefault();
                         e.stopPropagation();
                         setOpenActivityEndedDialog(true);

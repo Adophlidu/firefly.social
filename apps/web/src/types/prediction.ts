@@ -153,6 +153,8 @@ export interface BetsEventDataForUI {
     };
     sportData?: SportEventData;
     has_bookmarked?: boolean;
+    /** Campaign iframe content path (from Polymarket `activity_iframe`), e.g. /dota-iframe. */
+    activityIframe?: string;
 }
 
 export interface BetsTopHolderForUI {

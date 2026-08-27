@@ -234,6 +234,8 @@ export interface PolymarketEvent {
     leagueId?: string;
     sportId?: string;
     livestream_info?: PolymarketLiveStreamInfo;
+    /** Campaign iframe content path (e.g. /dota-iframe) when this market belongs to a Firefly campaign. */
+    activity_iframe?: string;
 }
 
 export interface PolymarketPriceHistory {
