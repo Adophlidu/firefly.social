@@ -12,6 +12,9 @@ import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
 
+// Wait for the page to settle before auto-showing the guide modal.
+const GUIDE_MODAL_DELAY = 3_000;
+
 export function FireflyAccountChecker() {
     const { hasFireflyAccount, isLoading } = useCheckFireflyAccount();
     const profiles = useCurrentProfiles();
@@ -27,10 +30,11 @@ export function FireflyAccountChecker() {
         if (!isForceRedirect) return;
         if (isForbiddenError) return;
         if (hasLoggedIn) {
-            openCreateFireflyAccountGuideModal();
-            return;
+            const timer = setTimeout(openCreateFireflyAccountGuideModal, GUIDE_MODAL_DELAY);
+            return () => clearTimeout(timer);
         }
         bom.location.href = PageRoute.Signup;
+        return;
     }, [pathname, hasFireflyAccount, isLoading, isForceRedirect, hasLoggedIn, isForbiddenError]);
 
     return null;
