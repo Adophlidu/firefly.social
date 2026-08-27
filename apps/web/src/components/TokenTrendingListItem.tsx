@@ -6,7 +6,7 @@ import { nFormatter } from '@dimensiondev/utils/nFormatter';
 
 import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
-import { TokenIcon } from '#/components/Tips/TokenIcon.js';
+import { TokenIcon } from '#/components/TokenIcon.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 
 export interface TokenTrendingData {
@@ -25,15 +25,6 @@ export interface TokenTrendingData {
 
 export function TokenTrendingListItem({ data, className }: { data: TokenTrendingData; className?: string }) {
     const tokenPageUrl = resolveTokenPageUrl({ identity: data.address, chainId: data.chainId });
-    const token = {
-        id: data.coinId ?? data.address,
-        chainId: data.chainId,
-        address: data.address,
-        symbol: data.symbol,
-        logo: data.logo,
-        name: data.symbol,
-        logo_url: data.logo,
-    };
 
     return (
         <Link
@@ -47,7 +38,7 @@ export function TokenTrendingListItem({ data, className }: { data: TokenTrending
                 chainId={data.chainId}
                 address={data.address}
                 icon={data.logo}
-                token={token}
+                name={data.symbol}
             />
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
