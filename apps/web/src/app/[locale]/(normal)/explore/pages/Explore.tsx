@@ -2,11 +2,11 @@
 
 import type { SocialSource } from '@dimensiondev/enums';
 import { ExploreType, TrendingType } from '@dimensiondev/enums';
+import { Loading } from '@dimensiondev/ui/Loading';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Suspense } from 'react';
 
 import { ChannelList } from '#/components/Channel/ChannelList.js';
-import { ExploreListSkeleton } from '#/components/Explores/ExploreListSkeleton.js';
 import { PredictionList } from '#/components/PredictionList.js';
 import { SuggestedFollowUsersList } from '#/components/SuggestedFollows/SuggestedFollowUsersList.js';
 import { TokenTrendingList } from '#/components/TokenTrendingList.js';
@@ -42,7 +42,7 @@ export function ExplorePage({ source, type }: Props) {
             return null;
         case ExploreType.Prediction:
             return (
-                <Suspense fallback={<ExploreListSkeleton />}>
+                <Suspense fallback={<Loading />}>
                     <PredictionList source={source} />
                 </Suspense>
             );
