@@ -13,7 +13,14 @@ interface LensSocialApiPostOptions {
 
 interface LensSocialApiResponse {
     success: boolean;
-    data?: { postId?: string };
+    data?: {
+        postId?: string;
+        liked?: boolean;
+        unliked?: boolean;
+        bookmarked?: boolean;
+        unbookmarked?: boolean;
+        mirrored?: boolean;
+    };
     error?: { message?: string };
 }
 
@@ -52,6 +59,27 @@ async function createLensPost(
     return { postId: payload.data.postId };
 }
 
+async function requestLensPostAction(path: string, method: 'DELETE' | 'POST'): Promise<LensSocialApiResponse['data']> {
+    const session = lensSessionHolder.sessionRequired;
+    const response = await fetch(
+        `${LENS_SOCIAL_API_URL}/v1/posts/lens${path}`,
+        {
+            method,
+            headers: {
+                'X-Platform-Token': encodePlatformToken(session.token),
+            },
+        },
+        { noStrictOK: true },
+    );
+
+    const payload = (await response.json()) as LensSocialApiResponse;
+    if (!response.ok || !payload.success) {
+        throw new Error(payload.error?.message || `Lens Social API request failed (${response.status})`);
+    }
+
+    return payload.data;
+}
+
 export function publishLensPostViaSocialApi(
     contentUri: string,
     restrictions?: RestrictionType[],
@@ -81,4 +109,27 @@ export function quoteLensPostViaSocialApi(
         feed,
         rules: formatLensPostRules(restrictions),
     });
+}
+
+export async function upvoteLensPostViaSocialApi(postId: string): Promise<void> {
+    await requestLensPostAction(`/${encodeURIComponent(postId)}/like`, 'POST');
+}
+
+export async function unvoteLensPostViaSocialApi(postId: string): Promise<void> {
+    await requestLensPostAction(`/${encodeURIComponent(postId)}/like`, 'DELETE');
+}
+
+export async function bookmarkLensPostViaSocialApi(postId: string): Promise<boolean> {
+    await requestLensPostAction(`/${encodeURIComponent(postId)}/bookmark`, 'POST');
+    return true;
+}
+
+export async function unbookmarkLensPostViaSocialApi(postId: string): Promise<boolean> {
+    await requestLensPostAction(`/${encodeURIComponent(postId)}/bookmark`, 'DELETE');
+    return true;
+}
+
+export async function mirrorLensPostViaSocialApi(postId: string): Promise<string> {
+    const data = await requestLensPostAction(`/${encodeURIComponent(postId)}/mirror`, 'POST');
+    return data?.postId ?? postId;
 }

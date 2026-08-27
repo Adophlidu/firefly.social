@@ -1,7 +1,16 @@
 import { RestrictionType } from '@dimensiondev/enums';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { publishLensPostViaSocialApi, quoteLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
+import {
+    bookmarkLensPostViaSocialApi,
+    commentLensPostViaSocialApi,
+    mirrorLensPostViaSocialApi,
+    publishLensPostViaSocialApi,
+    quoteLensPostViaSocialApi,
+    unbookmarkLensPostViaSocialApi,
+    unvoteLensPostViaSocialApi,
+    upvoteLensPostViaSocialApi,
+} from '#/providers/lens/lensSocialApi.js';
 
 vi.mock('#/providers/lens/SessionHolder.js', () => ({
     lensSessionHolder: {
@@ -65,5 +74,49 @@ describe('lensSocialApi', () => {
         expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/quote');
 
         await expect(quoteLensPostViaSocialApi('post-2', 'intro')).rejects.toThrow('Lens rejected post');
+    });
+
+    it('uses the social-api action routes for like and bookmark toggles', async () => {
+        fetchMock
+            .mockReset()
+            .mockImplementation(() =>
+                Promise.resolve(
+                    new Response(JSON.stringify({ success: true, data: { liked: true } }), { status: 200 }),
+                ),
+            );
+
+        await upvoteLensPostViaSocialApi('post/1');
+        await unvoteLensPostViaSocialApi('post/1');
+        await bookmarkLensPostViaSocialApi('post/1');
+        await unbookmarkLensPostViaSocialApi('post/1');
+
+        expect(fetchMock.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
+            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/like', 'POST'],
+            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/like', 'DELETE'],
+            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/bookmark', 'POST'],
+            ['https://firefly-graph.r2d2.to/v1/posts/lens/post%2F1/bookmark', 'DELETE'],
+        ]);
+    });
+
+    it('uses the mirror route and returns the created repost id', async () => {
+        fetchMock.mockReset().mockResolvedValue(
+            new Response(JSON.stringify({ success: true, data: { mirrored: true, postId: 'repost-1' } }), {
+                status: 200,
+            }),
+        );
+
+        await expect(mirrorLensPostViaSocialApi('post-1')).resolves.toBe('repost-1');
+        expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post-1/mirror');
+    });
+
+    it('uses the comment endpoint', async () => {
+        fetchMock
+            .mockReset()
+            .mockResolvedValue(
+                new Response(JSON.stringify({ success: true, data: { postId: 'comment-1' } }), { status: 200 }),
+            );
+
+        await expect(commentLensPostViaSocialApi('post-1', 'comment')).resolves.toEqual({ postId: 'comment-1' });
+        expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post-1/comment');
     });
 });
