@@ -57,7 +57,7 @@ export const PredictionCategoryTertiaryDropdown = memo<Props>(function Predictio
                         <PopoverPanel
                             portal={false}
                             anchor="bottom start"
-                            className="z-30 mt-2 min-w-[200px] max-w-[min(320px,90vw)] rounded-2xl border border-line bg-lightBottom p-3 shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
+                            className="z-30 mt-2 min-w-[200px] max-w-[min(320px,90vw)] rounded-2xl border border-line bg-lightBottom p-2 shadow-popover dark:border dark:border-line dark:bg-darkBottom dark:shadow-none"
                         >
                             <div className="flex flex-col gap-0.5">
                                 {tertiaryItems.map((tertiary) => {
