@@ -60,7 +60,7 @@ export const PredictionCryptoCell = memo<Props>(function PredictionCryptoCell({
     return (
         <Link
             className={classNames(
-                'flex flex-col gap-3 rounded-2xl border border-secondaryLine bg-primaryBottom p-4 hover:bg-bg',
+                'flex flex-col gap-3 rounded-2xl border border-line bg-primaryBottom p-4 hover:bg-bg',
                 className,
             )}
             href={eventHref}
