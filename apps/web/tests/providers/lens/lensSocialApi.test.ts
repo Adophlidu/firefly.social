@@ -3,13 +3,21 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
     bookmarkLensPostViaSocialApi,
+    blockLensProfileViaSocialApi,
     commentLensPostViaSocialApi,
+    followLensProfileViaSocialApi,
+    getLensProfileFriendshipViaSocialApi,
     mirrorLensPostViaSocialApi,
     publishLensPostViaSocialApi,
     quoteLensPostViaSocialApi,
+    reportLensProfileViaSocialApi,
+    unblockLensProfileViaSocialApi,
+    unfollowLensProfileViaSocialApi,
     unbookmarkLensPostViaSocialApi,
+    unmirrorLensPostViaSocialApi,
     unvoteLensPostViaSocialApi,
     upvoteLensPostViaSocialApi,
+    updateLensProfileViaSocialApi,
 } from '#/providers/lens/lensSocialApi.js';
 
 vi.mock('#/providers/lens/SessionHolder.js', () => ({
@@ -109,6 +117,18 @@ describe('lensSocialApi', () => {
         expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post-1/mirror');
     });
 
+    it('uses the social-api route to remove a repost', async () => {
+        fetchMock
+            .mockReset()
+            .mockResolvedValue(
+                new Response(JSON.stringify({ success: true, data: { unmirrored: true } }), { status: 200 }),
+            );
+
+        await expect(unmirrorLensPostViaSocialApi('post-1')).resolves.toBeUndefined();
+        expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post-1/mirror');
+        expect(fetchMock.mock.calls[0]?.[1].method).toBe('DELETE');
+    });
+
     it('uses the comment endpoint', async () => {
         fetchMock
             .mockReset()
@@ -118,5 +138,63 @@ describe('lensSocialApi', () => {
 
         await expect(commentLensPostViaSocialApi('post-1', 'comment')).resolves.toEqual({ postId: 'comment-1' });
         expect(fetchMock.mock.calls[0]?.[0]).toBe('https://firefly-graph.r2d2.to/v1/posts/lens/post-1/comment');
+    });
+
+    it('uses social-api routes for profile relationship actions', async () => {
+        fetchMock
+            .mockReset()
+            .mockImplementation(() =>
+                Promise.resolve(new Response(JSON.stringify({ success: true, data: {} }), { status: 200 })),
+            );
+
+        await followLensProfileViaSocialApi('0xprofile/1');
+        await unfollowLensProfileViaSocialApi('0xprofile/1');
+        await blockLensProfileViaSocialApi('0xprofile/1');
+        await unblockLensProfileViaSocialApi('0xprofile/1');
+        await reportLensProfileViaSocialApi('0xprofile/1');
+
+        expect(fetchMock.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/follow', 'POST'],
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/follow', 'DELETE'],
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/block', 'POST'],
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/block', 'DELETE'],
+            ['https://firefly-graph.r2d2.to/v1/profiles/lens/0xprofile%2F1/report', 'POST'],
+        ]);
+    });
+
+    it('reads profile friendship through social-api', async () => {
+        fetchMock.mockReset().mockResolvedValue(
+            new Response(
+                JSON.stringify({
+                    success: true,
+                    data: { isFollowing: true, isFollowedBack: false },
+                }),
+                { status: 200 },
+            ),
+        );
+
+        await expect(getLensProfileFriendshipViaSocialApi('profile/1')).resolves.toEqual({
+            isFollowing: true,
+            isFollowedBack: false,
+        });
+        expect(fetchMock.mock.calls[0]?.[0]).toBe(
+            'https://firefly-graph.r2d2.to/v1/profiles/lens/profile%2F1/friendship',
+        );
+        expect(fetchMock.mock.calls[0]?.[1].method).toBeUndefined();
+    });
+
+    it('updates Lens profile metadata through social-api', async () => {
+        fetchMock
+            .mockReset()
+            .mockResolvedValue(
+                new Response(JSON.stringify({ success: true, data: { updated: true } }), { status: 200 }),
+            );
+
+        await expect(updateLensProfileViaSocialApi({ displayName: 'Leif', bio: 'Builder' })).resolves.toBe(true);
+
+        const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+        expect(url).toBe('https://firefly-graph.r2d2.to/v1/profiles/lens/me');
+        expect(init.method).toBe('PUT');
+        expect(JSON.parse(String(init.body))).toEqual({ displayName: 'Leif', bio: 'Builder' });
     });
 });

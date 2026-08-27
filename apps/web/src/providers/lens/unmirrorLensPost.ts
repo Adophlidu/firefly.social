@@ -1,5 +1,5 @@
-import { deleteLensPost } from '#/providers/lens/deleteLensPost.js';
+import { unmirrorLensPostViaSocialApi } from '#/providers/lens/lensSocialApi.js';
 
 export async function unmirrorLensPost(postId: string): Promise<void> {
-    await deleteLensPost(postId);
+    await unmirrorLensPostViaSocialApi(postId);
 }
