@@ -63,7 +63,7 @@ export const TokenIcon = memo(function TokenIcon({
             {!resource.failed ? (
                 <Image
                     unoptimized
-                    className="rounded-full object-cover"
+                    className="rounded-full border bg-secondary object-cover"
                     alt=""
                     src={resource.src!}
                     width={size}
@@ -74,7 +74,7 @@ export const TokenIcon = memo(function TokenIcon({
             ) : (
                 <span
                     className={classNames(
-                        'flex items-center justify-center rounded-full bg-main font-semibold text-primaryBottom',
+                        'flex items-center justify-center rounded-full border bg-main font-semibold text-primaryBottom',
                         size < 30 ? 'text-sm' : 'text-xl',
                     )}
                     style={{

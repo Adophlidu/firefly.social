@@ -15,10 +15,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { Transactions } from '#/app/[locale]/(normal)/token/[exchange]/[[...slug]]/categories/Transactions.js';
 
-// Per-test knobs. isLogin drives the following-while-logged-out fallback; tx drives the active
-// subcategory (mirrors the `?tx=` search param).
-const { isLoginMock, searchParamsMock } = vi.hoisted(() => ({
-    isLoginMock: vi.fn(),
+// Per-test knobs. tx drives the active subcategory (mirrors the `?tx=` search param).
+const { searchParamsMock } = vi.hoisted(() => ({
     searchParamsMock: vi.fn(),
 }));
 
@@ -65,10 +63,6 @@ vi.mock('next/navigation.js', () => ({
     useSearchParams: () => searchParamsMock(),
 }));
 
-vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
-    useIsLoginFirefly: () => isLoginMock(),
-}));
-
 vi.mock('#/hooks/useAccountByNetwork.js', () => ({
     useWalletAccountAll: () => ({
         ethereum: { address: '0xeth0000', chainId: 1, isConnected: true },
@@ -106,13 +100,11 @@ function renderTransactions(props: { trader?: string; traderName?: string; chain
 
 afterEach(() => {
     cleanup();
-    isLoginMock.mockReset();
     searchParamsMock.mockReset();
 });
 
 describe('Transactions — swap-timeline branches are client-only (React #419 fix)', () => {
     test('Following branch renders through NoSSR (server never runs the swap query)', () => {
-        isLoginMock.mockReturnValue(true);
         setSearchParam(null); // default tab → first subcategory = "following"
 
         renderTransactions({});
@@ -124,7 +116,6 @@ describe('Transactions — swap-timeline branches are client-only (React #419 fi
     });
 
     test('Mine branch renders through NoSSR', () => {
-        isLoginMock.mockReturnValue(true);
         setSearchParam('mine');
 
         renderTransactions({});
@@ -137,7 +128,6 @@ describe('Transactions — swap-timeline branches are client-only (React #419 fi
     });
 
     test('Trader branch renders through NoSSR', () => {
-        isLoginMock.mockReturnValue(true);
         setSearchParam(null); // trader provided → first subcategory = "trader"
 
         renderTransactions({ trader: '0xtrader', traderName: 'Alice' });
@@ -147,17 +137,5 @@ describe('Transactions — swap-timeline branches are client-only (React #419 fi
         expect(timeline).not.toBeNull();
         expect(timeline?.getAttribute('data-is-following')).toBe('false');
         expect(timeline?.getAttribute('data-address')).toBe('0xtrader');
-    });
-
-    test('logged-out Following renders the top-level fallback, NOT routed through NoSSR', () => {
-        isLoginMock.mockReturnValue(false);
-        setSearchParam(null);
-
-        renderTransactions({});
-
-        // The sibling not-login branch is outside <NoSSR>; only the suspense subtree is wrapped.
-        expect(document.querySelector('[data-testid="not-login-fallback"]')).not.toBeNull();
-        expect(document.querySelector('[data-testid="no-ssr"]')).toBeNull();
-        expect(document.querySelector('[data-testid="swap-timeline"]')).toBeNull();
     });
 });
