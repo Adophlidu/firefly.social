@@ -2,7 +2,7 @@ import { NEXT_AUTH_SOURCES, SORTED_SOCIAL_SOURCES, SORTED_THIRD_PARTY_SOURCES } 
 import type { ProfileSource, SocialSource } from '@dimensiondev/enums';
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { captureException, ExceptionId } from '@dimensiondev/exception-tracker';
-import { NotAllowedError } from '@dimensiondev/utils/error';
+import { AbortError, NotAllowedError } from '@dimensiondev/utils/error';
 import { runInSafe, runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
@@ -14,7 +14,7 @@ import { SessionExpiredError } from '#/constants/error.js';
 import { EVENT_FIREFLY_SESSION_EXPIRED } from '#/constants/event.js';
 import { openAndWaitForCloseConfirmFireflyModal } from '#/controllers/openConfirmFireflyModal.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
-import { createDummyProfile } from '#/helpers/createDummyProfile.js';
+import { createDummyProfile, createDummyProfileFromFireflySession } from '#/helpers/createDummyProfile.js';
 import { dispatchCustomEvent } from '#/helpers/dispatchCustomEvents.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
 import { cancelAndRemoveFollowingQueries } from '#/helpers/followingQueryKeys.js';
@@ -30,7 +30,7 @@ import { resolveSessionHolder, resolveSessionHolderFromProfileSource } from '#/h
 import { resolveSocialSource } from '#/helpers/resolveSource.js';
 import { resolveSocialSourceInUrl } from '#/helpers/resolveSourceInUrl.js';
 import { logger } from '#/libs/Logger.js';
-import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
+import { getAllConnectionsFormatted } from '#/providers/firefly/endpoint/getAllConnectionsFormatted.js';
 import { reportFarcasterSigner } from '#/providers/firefly/farcaster-account/reportFarcasterSigner.js';
 import { createLensAccount } from '#/providers/firefly/lens-account/createLensAccount.js';
 import { checkAndSyncMetrics } from '#/providers/firefly/metrics/checkAndSyncMetrics.js';
@@ -234,6 +234,39 @@ async function transitionProfileSession(
     }
 }
 
+function requiresIsolatedProfileTransition(
+    account: Account,
+    setAsCurrent: boolean | ((account: Account) => Promise<void>),
+) {
+    const setAsCurrentProfile = typeof setAsCurrent === 'boolean' ? setAsCurrent : true;
+    return (
+        setAsCurrentProfile &&
+        (account.profile.profileSource === Source.Farcaster ||
+            account.profile.profileSource === Source.Lens ||
+            account.profile.profileSource === Source.Bsky)
+    );
+}
+
+async function publishProfileAccount(account: Account, setAsCurrent: boolean | ((account: Account) => Promise<void>)) {
+    const { state, sessionHolder } = getContext(account.profile.profileSource);
+    const setAsCurrentProfile = typeof setAsCurrent === 'boolean' ? setAsCurrent : true;
+
+    if (requiresIsolatedProfileTransition(account, setAsCurrent)) {
+        await transitionProfileSession(
+            account.profile.profileSource,
+            state,
+            sessionHolder,
+            account,
+            typeof setAsCurrent === 'function' ? () => setAsCurrent(account) : undefined,
+        );
+        return;
+    }
+
+    state.addAccount(account, setAsCurrentProfile);
+    if (typeof setAsCurrent === 'function') await setAsCurrent(account);
+    else if (setAsCurrent) await sessionHolder.resumeSession(account.session);
+}
+
 let fireflyTransitionGeneration = 0;
 let activeFireflyTransition: ActiveProfileTransition | null = null;
 
@@ -345,6 +378,7 @@ async function settleRemoteSessionCleanups(cleanups: RemoteSessionCleanup[], ope
 }
 
 interface UpdateStateOptions {
+    preserveFireflySession?: boolean;
     setAsCurrent?: boolean | ((account: Account) => Promise<void>);
     overwrite?: boolean;
 }
@@ -396,7 +430,10 @@ async function restoreProfileAccounts(
 
 let accountOverwriteGeneration = 0;
 
-async function updateState(accounts: Account[], { setAsCurrent = true, overwrite = false }: UpdateStateOptions = {}) {
+async function updateState(
+    accounts: Account[],
+    { preserveFireflySession = false, setAsCurrent = true, overwrite = false }: UpdateStateOptions = {},
+) {
     let replacementId: string | undefined;
     const overwriteGeneration = overwrite ? (accountOverwriteGeneration += 1) : undefined;
 
@@ -449,9 +486,11 @@ async function updateState(accounts: Account[], { setAsCurrent = true, overwrite
             }
 
             revokeFireflyLensAccess();
-            useFireflyProfileStore.getState().clear();
-            fireflySessionHolder.removeSession();
-            writeHomeSessionHint('0');
+            if (!preserveFireflySession) {
+                useFireflyProfileStore.getState().clear();
+                fireflySessionHolder.removeSession();
+                writeHomeSessionHint('0');
+            }
 
             await cancelAndRemoveFollowingQueries(queryClient);
         } catch (error) {
@@ -494,11 +533,16 @@ export async function resumeFireflySession(account: Account, signal?: AbortSigna
             throw new Error('Firefly session transition superseded.');
         }
         const fireflyAccount = {
-            profile: createDummyProfile(Source.Farcaster, Source.Firefly),
+            profile: createDummyProfileFromFireflySession(fireflySession),
             session: fireflySession,
         } satisfies Account;
 
         state.__setStatus__(AsyncStatus.Pending);
+        await queryClient.cancelQueries({ queryKey: queryMyAllConnections.queryKey, exact: true });
+        throwIfAborted(signal);
+        if (activeFireflyTransition?.generation !== transition.generation) {
+            throw new Error('Firefly session transition superseded.');
+        }
         // FireflyAuthClient reads this persisted store to coordinate token refresh
         // across tabs. Stage B before the first B-authenticated request; the Pending
         // selector gate keeps the staged identity out of private feeds.
@@ -506,19 +550,23 @@ export async function resumeFireflySession(account: Account, signal?: AbortSigna
         state.updateCurrentAccount(fireflyAccount);
         await fireflySessionHolder.resumeSession(fireflyAccount.session);
 
-        const allConnection = await getAllConnections(signal);
+        const connections = await getAllConnectionsFormatted(signal);
         throwIfAborted(signal);
         if (activeFireflyTransition?.generation !== transition.generation) {
             throw new Error('Firefly session transition superseded.');
         }
-        const connection = allConnection.account.find((x) => !!x.uid);
+        const connection = connections.fireflyAccount;
+        const expectedUid = fireflySession.payload?.uid;
+        if (connection && expectedUid && String(connection.uid) !== String(expectedUid)) {
+            throw new AbortError('The Firefly connection does not belong to the restored account.');
+        }
 
         if (connection) {
             const updateAccount = {
                 session: fireflySession,
                 profile: {
-                    ...createDummyProfile(Source.Farcaster, Source.Firefly),
-                    profileId: connection.uid ?? '',
+                    ...fireflyAccount.profile,
+                    profileId: connection.uid,
                     pfp: connection.avatar ?? '',
                     displayName: connection.displayName ?? '',
                 },
@@ -533,8 +581,9 @@ export async function resumeFireflySession(account: Account, signal?: AbortSigna
         // Firefly store update. Signup child effects may prefetch/navigate before
         // the root Coordinator's passive reconciliation effect runs.
         writeHomeSessionHint('1');
+        queryClient.setQueryData(queryMyAllConnections.queryKey, connections);
 
-        return allConnection;
+        return connections.__origin__;
     } catch (error) {
         if (activeFireflyTransition?.generation === transition.generation) {
             try {
@@ -627,18 +676,17 @@ export async function addAccount(account: Account, options?: AccountOptions) {
         signal,
     } = options ?? {};
     throwIfAborted(signal);
-
-    const { state, sessionHolder } = getContext(account.profile.profileSource);
+    let transitionSignal = signal;
 
     const fireflySession = getFireflySession(account);
     const currentFireflySession = getProfileState(Source.Firefly).currentProfileSession as FireflySession | null;
-    const setAsCurrentProfile = typeof setAsCurrent === 'boolean' ? setAsCurrent : true;
 
     const belongsTo =
-        skipBelongsToCheck || !fireflySession || !currentFireflySession || !hasAnyProfile()
+        skipBelongsToCheck || !fireflySession || !currentFireflySession
             ? true
             : isSameSession(currentFireflySession, fireflySession);
     let replacementId: string | undefined;
+    let restoreIncomingAfterFirefly = false;
 
     if (!belongsTo) {
         logger.warn('[account] account does not belong to the current firefly session.', {
@@ -654,19 +702,28 @@ export async function addAccount(account: Account, options?: AccountOptions) {
         const confirmed = await openAndWaitForCloseConfirmFireflyModal({
             account,
         });
-        throwIfAborted(signal);
 
         if (currentFireflySession?.profileId) {
             captureAccountConflictEvent(fireflySession.accountIdForEvent, confirmed);
         }
 
         if (confirmed) {
-            replacementId = await updateState([account], {
-                setAsCurrent,
-                overwrite: !belongsTo,
-            });
+            // Closing LoginModal aborts its controller. Continue starts a new,
+            // explicitly confirmed account transition with independent ownership.
+            transitionSignal = undefined;
             if (skipResumeFireflySession) {
+                replacementId = await updateState([account], {
+                    setAsCurrent,
+                    overwrite: !belongsTo,
+                });
                 finishFireflySessionReplacement(replacementId);
+            } else {
+                replacementId = await updateState([], {
+                    preserveFireflySession: true,
+                    setAsCurrent,
+                    overwrite: !belongsTo,
+                });
+                restoreIncomingAfterFirefly = true;
             }
         } else {
             // sign out tw from server if needed
@@ -684,35 +741,27 @@ export async function addAccount(account: Account, options?: AccountOptions) {
 
     // add account to store cause it's from the same firefly session
     if (belongsTo && account.session.type !== SessionType.Firefly) {
-        throwIfAborted(signal);
-        const requiresIsolatedTransition =
-            setAsCurrentProfile &&
-            (account.profile.profileSource === Source.Farcaster ||
-                account.profile.profileSource === Source.Lens ||
-                account.profile.profileSource === Source.Bsky);
-        if (requiresIsolatedTransition) {
-            await transitionProfileSession(
-                account.profile.profileSource,
-                state,
-                sessionHolder,
-                account,
-                typeof setAsCurrent === 'function' ? () => setAsCurrent(account) : undefined,
-            );
-        } else {
-            state.addAccount(account, setAsCurrentProfile);
-            if (typeof setAsCurrent === 'function') await setAsCurrent(account);
-            else if (setAsCurrent) await sessionHolder.resumeSession(account.session);
-            throwIfAborted(signal);
-        }
+        throwIfAborted(transitionSignal);
+        await publishProfileAccount(account, setAsCurrent);
+        throwIfAborted(transitionSignal);
     }
 
     // resume firefly session
     if (!skipResumeFireflySession) {
         try {
-            throwIfAborted(signal);
+            throwIfAborted(transitionSignal);
             logger.warn('[addAccount] resume firefly session');
-            await resumeFireflySession(account, signal, replacementId);
-            throwIfAborted(signal);
+            await resumeFireflySession(account, transitionSignal, replacementId);
+            throwIfAborted(transitionSignal);
+            if (restoreIncomingAfterFirefly && account.session.type !== SessionType.Firefly) {
+                if (requiresIsolatedProfileTransition(account, setAsCurrent)) {
+                    await publishProfileAccount(account, setAsCurrent);
+                } else {
+                    // Preserve Twitter's server-auth restoration and the existing
+                    // semantics for non-isolated profile sources.
+                    await restoreProfileAccounts([account], setAsCurrent);
+                }
+            }
         } finally {
             finishFireflySessionReplacement(replacementId);
         }

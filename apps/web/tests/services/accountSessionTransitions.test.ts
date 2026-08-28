@@ -1,6 +1,9 @@
 import { AsyncStatus, SessionType, Source } from '@dimensiondev/enums';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { queryClient } from '#/configs/queryClient.js';
+import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
+
 const mocks = vi.hoisted(() => ({
     cancelAndRemoveFollowingQueries: vi.fn(),
     captureException: vi.fn(),
@@ -24,7 +27,7 @@ const mocks = vi.hoisted(() => ({
         resumeSession: vi.fn(),
         removeSession: vi.fn(),
     },
-    getAllConnections: vi.fn(),
+    getAllConnectionsFormatted: vi.fn(),
     getOwnedFireflySessionReplacement: vi.fn(),
     getAllProfiles: vi.fn(),
     getProfileState: vi.fn(),
@@ -74,7 +77,9 @@ vi.mock('#/helpers/resolveSessionHolder.js', () => ({
     resolveSessionHolder: () => mocks.socialSessionHolder,
     resolveSessionHolderFromProfileSource: () => mocks.socialSessionHolder,
 }));
-vi.mock('#/providers/firefly/endpoint/getAllConnections.js', () => ({ getAllConnections: mocks.getAllConnections }));
+vi.mock('#/providers/firefly/endpoint/getAllConnectionsFormatted.js', () => ({
+    getAllConnectionsFormatted: mocks.getAllConnectionsFormatted,
+}));
 vi.mock('#/providers/firefly/metrics/deleteMetrics.js', () => ({ deleteMetrics: mocks.deleteMetrics }));
 vi.mock('#/providers/firefly/lens-account/createLensAccount.js', () => ({
     createLensAccount: mocks.createLensAccount,
@@ -133,6 +138,7 @@ function createSession(profileId: string): FireflySession {
         expiresAt: Number.POSITIVE_INFINITY,
         jwtPayload: null,
         parent: null,
+        payload: { uid: profileId },
         profileId,
         serialize: vi.fn(() => profileId),
         token: `token-${profileId}`,
@@ -207,7 +213,10 @@ function createState(initial: Account): ProfileState {
 
 function connection(profileId: string) {
     return {
-        account: [{ uid: profileId, avatar: `${profileId}.png`, displayName: profileId }],
+        fireflyAccount: { uid: profileId, avatar: `${profileId}.png`, displayName: profileId },
+        __origin__: {
+            account: [{ uid: profileId, avatar: `${profileId}.png`, connected: true, displayName: profileId }],
+        },
     };
 }
 
@@ -216,6 +225,7 @@ describe('resumeFireflySession identity transaction', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        queryClient.clear();
         mocks.getOwnedFireflySessionReplacement.mockReturnValue('replacement-1');
         const accountA = {
             ...createAccount('account-a'),
@@ -234,7 +244,7 @@ describe('resumeFireflySession identity transaction', () => {
     });
 
     test('stages the same B identity in storage and holder before the first B request', async () => {
-        mocks.getAllConnections.mockImplementation(async () => {
+        mocks.getAllConnectionsFormatted.mockImplementation(async () => {
             expect(state.status).toBe(AsyncStatus.Pending);
             expect(state.currentProfileSession?.profileId).toBe('account-b');
             expect((mocks.fireflySessionHolder.session as FireflySession).profileId).toBe('account-b');
@@ -247,12 +257,32 @@ describe('resumeFireflySession identity transaction', () => {
         expect(state.currentProfileSession?.profileId).toBe('account-b');
         expect(mocks.writeHomeSessionHint).toHaveBeenLastCalledWith('1');
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledOnce();
+        expect(queryClient.getQueryData(queryMyAllConnections.queryKey)).toEqual(connection('account-b'));
+    });
+
+    test('uses the connected B profile instead of an older disconnected A row', async () => {
+        const connections = {
+            ...connection('account-b'),
+            __origin__: {
+                account: [
+                    { uid: 'account-a', connected: false, displayName: 'Account A' },
+                    { uid: 'account-b', connected: true, displayName: 'Account B' },
+                ],
+            },
+        };
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connections);
+
+        await resumeFireflySession(createAccount('account-b'));
+
+        expect(state.currentProfile?.profileId).toBe('account-b');
+        expect(state.currentProfile?.displayName).toBe('account-b');
+        expect(queryClient.getQueryData(queryMyAllConnections.queryKey)).toBe(connections);
     });
 
     test('does not commit a response that finishes after its transition is aborted', async () => {
         const controller = new AbortController();
         let releaseConnections!: (value: ReturnType<typeof connection>) => void;
-        mocks.getAllConnections.mockImplementation(
+        mocks.getAllConnectionsFormatted.mockImplementation(
             (signal?: AbortSignal) =>
                 new Promise<ReturnType<typeof connection>>((resolve) => {
                     expect(signal).toBe(controller.signal);
@@ -261,7 +291,7 @@ describe('resumeFireflySession identity transaction', () => {
         );
 
         const transition = resumeFireflySession(createAccount('account-b'), controller.signal, 'replacement-1');
-        await vi.waitFor(() => expect(mocks.getAllConnections).toHaveBeenCalledOnce());
+        await vi.waitFor(() => expect(mocks.getAllConnectionsFormatted).toHaveBeenCalledOnce());
         controller.abort(new DOMException('Stopped.', 'AbortError'));
         releaseConnections(connection('account-b'));
 
@@ -273,7 +303,7 @@ describe('resumeFireflySession identity transaction', () => {
 
     test('restores the full A store and holder when B fails', async () => {
         const accountA = state.accounts[0]!;
-        mocks.getAllConnections.mockRejectedValue(new Error('upstream failed'));
+        mocks.getAllConnectionsFormatted.mockRejectedValue(new Error('upstream failed'));
 
         await expect(resumeFireflySession(createAccount('account-b'), undefined, 'replacement-1')).rejects.toThrow(
             'upstream failed',
@@ -295,10 +325,10 @@ describe('resumeFireflySession identity transaction', () => {
         const delayedB = new Promise<ReturnType<typeof connection>>((resolve) => {
             releaseB = resolve;
         });
-        mocks.getAllConnections.mockReturnValueOnce(delayedB).mockResolvedValueOnce(connection('account-c'));
+        mocks.getAllConnectionsFormatted.mockReturnValueOnce(delayedB).mockResolvedValueOnce(connection('account-c'));
 
         const transitionB = resumeFireflySession(createAccount('account-b'), undefined, 'replacement-1');
-        await vi.waitFor(() => expect(mocks.getAllConnections).toHaveBeenCalledOnce());
+        await vi.waitFor(() => expect(mocks.getAllConnectionsFormatted).toHaveBeenCalledOnce());
         await resumeFireflySession(createAccount('account-c'), undefined, 'replacement-1');
         releaseB(connection('account-b'));
 
@@ -322,7 +352,7 @@ describe('resumeFireflySession identity transaction', () => {
         expect(state.status).toBe(AsyncStatus.Idle);
         expect((mocks.fireflySessionHolder.session as FireflySession).profileId).toBe('account-a');
 
-        mocks.getAllConnections.mockResolvedValue(connection('account-c'));
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('account-c'));
         await resumeFireflySession(createAccount('account-c'));
         expect(state.currentProfileSession?.profileId).toBe('account-c');
     });
@@ -335,7 +365,7 @@ describe('resumeFireflySession identity transaction', () => {
             if (updateCount === 2) throw new DOMException('Restore failed.', 'QuotaExceededError');
             updateAccounts(accounts);
         });
-        mocks.getAllConnections.mockRejectedValueOnce(new Error('upstream failed'));
+        mocks.getAllConnectionsFormatted.mockRejectedValueOnce(new Error('upstream failed'));
 
         await expect(resumeFireflySession(createAccount('account-b'), undefined, 'replacement-1')).rejects.toThrow(
             'upstream failed',
@@ -345,7 +375,7 @@ describe('resumeFireflySession identity transaction', () => {
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledOnce();
 
         state.updateAccounts = updateAccounts;
-        mocks.getAllConnections.mockResolvedValue(connection('account-c'));
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('account-c'));
         await resumeFireflySession(createAccount('account-c'));
         expect(state.currentProfileSession?.profileId).toBe('account-c');
     });
@@ -399,6 +429,29 @@ function createFarcasterAccount(profileId: string): Account {
             token: `token-${profileId}`,
             type: SessionType.Farcaster,
         },
+    } as unknown as Account;
+}
+
+function createLensAccount(profileId: string, fireflyProfileId: string): Account {
+    return {
+        profile: {
+            profileId,
+            profileSource: Source.Lens,
+            source: Source.Lens,
+            handle: profileId,
+            displayName: profileId,
+            pfp: '',
+        },
+        session: {
+            createdAt: 0,
+            expiresAt: Number.POSITIVE_INFINITY,
+            parent: null,
+            profileId,
+            serialize: vi.fn(() => profileId),
+            token: `token-${profileId}`,
+            type: SessionType.Lens,
+        },
+        fireflySession: createSession(fireflyProfileId),
     } as unknown as Account;
 }
 
@@ -472,7 +525,7 @@ describe('account switch preflight ordering', () => {
             mocks.fireflySessionHolder.session = session;
         });
         mocks.restoreFireflySession.mockReturnValueOnce(delayedB).mockResolvedValueOnce(fireflyC);
-        mocks.getAllConnections.mockResolvedValue(connection('firefly-c'));
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('firefly-c'));
 
         const switchToB = resumeFireflySession(createFarcasterAccount('social-b'));
         await vi.waitFor(() => expect(mocks.restoreFireflySession).toHaveBeenCalledOnce());
@@ -713,7 +766,7 @@ describe('account overwrite transaction', () => {
         expect(mocks.beginFireflySessionReplacement).not.toHaveBeenCalled();
     });
 
-    test('does not resume an overwritten account when logout interrupts profile restoration', async () => {
+    test('does not repopulate a committed replacement after logout interrupts social restoration', async () => {
         const fireflyState = createState(createAccount('firefly-current'));
         const farcasterState = createState(createFarcasterAccount('social-current'));
         const emptyState = createState(createFarcasterAccount('empty'));
@@ -727,6 +780,7 @@ describe('account overwrite transaction', () => {
         mocks.twitterSessionHolder.session = null;
         mocks.socialSessionHolder.session = null;
         mocks.beginFireflySessionReplacement.mockReturnValue('replacement-restoring');
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('firefly-replacement'));
         let releaseProfileResume!: () => void;
         mocks.socialSessionHolder.resumeSession.mockReturnValueOnce(
             new Promise<void>((resolve) => {
@@ -746,7 +800,8 @@ describe('account overwrite transaction', () => {
         await expect(overwrite).rejects.toThrow('superseded');
         expect(fireflyState.accounts).toEqual([]);
         expect(farcasterState.accounts).toEqual([]);
-        expect(mocks.fireflySessionHolder.resumeSession).not.toHaveBeenCalled();
+        expect(mocks.fireflySessionHolder.resumeSession).toHaveBeenCalledWith(replacement.fireflySession);
+        expect(mocks.fireflySessionHolder.session).toBeNull();
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-restoring');
     });
 
@@ -763,6 +818,7 @@ describe('account overwrite transaction', () => {
         mocks.fireflySessionHolder.session = fireflyState.currentProfileSession;
         mocks.twitterSessionHolder.session = null;
         mocks.beginFireflySessionReplacement.mockReturnValue('replacement-failed');
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('firefly-b'));
         farcasterState.addAccount = vi.fn(() => {
             throw new DOMException('Storage failed.', 'QuotaExceededError');
         });
@@ -776,7 +832,7 @@ describe('account overwrite transaction', () => {
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-failed');
     });
 
-    test('finishes the exact marker when the caller aborts immediately after overwrite', async () => {
+    test('continues a confirmed replacement after LoginModal aborts its signal', async () => {
         const controller = new AbortController();
         const fireflyState = createState(createAccount('firefly-current'));
         const farcasterState = createState(createFarcasterAccount('social-current'));
@@ -788,21 +844,26 @@ describe('account overwrite transaction', () => {
             return emptyState;
         });
         mocks.fireflySessionHolder.session = fireflyState.currentProfileSession;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.fireflySessionHolder.session = session;
+        });
         mocks.twitterSessionHolder.session = null;
         mocks.socialSessionHolder.resumeSession.mockResolvedValue(undefined);
         mocks.beginFireflySessionReplacement.mockReturnValue('replacement-aborted');
-        const addAccountToState = farcasterState.addAccount;
-        farcasterState.addAccount = (account, setAsCurrent) => {
-            addAccountToState(account, setAsCurrent);
+        mocks.closeLoginModal.mockImplementationOnce(() => {
             controller.abort(new DOMException('Stopped.', 'AbortError'));
-        };
+        });
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('firefly-b'));
         const accountB = {
             ...createFarcasterAccount('social-b'),
             fireflySession: createSession('firefly-b'),
         } as Account;
 
-        await expect(addAccount(accountB, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+        await expect(addAccount(accountB, { signal: controller.signal, skipSyncAccounts: true })).resolves.toBe(true);
 
+        expect(fireflyState.currentProfileSession).toBe(accountB.fireflySession);
+        expect(farcasterState.currentProfileSession).toBe(accountB.session);
+        expect(mocks.writeHomeSessionHint).not.toHaveBeenCalledWith('0');
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-aborted');
     });
 
@@ -831,6 +892,182 @@ describe('account overwrite transaction', () => {
         await expect(addAccounts(createSession('firefly-b'), [accountB])).rejects.toThrow('profile scan failed');
 
         expect(mocks.finishFireflySessionReplacement).toHaveBeenCalledWith('replacement-first');
+    });
+});
+
+describe('Lens account replacement ordering', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        queryClient.clear();
+        mocks.cancelAndRemoveFollowingQueries.mockResolvedValue(undefined);
+        mocks.confirmFireflyConflict.mockResolvedValue(true);
+        mocks.twitterSessionHolder.session = null;
+        mocks.socialSessionHolder.session = null;
+        mocks.thirdPartyProfileState.accounts = [];
+        mocks.beginFireflySessionReplacement.mockReturnValue('replacement-lens');
+    });
+
+    test('keeps Firefly present and publishes Lens B only after Firefly B is durable', async () => {
+        const controller = new AbortController();
+        const fireflyA = createAccount('firefly-a');
+        const lensB = createLensAccount('lens-b', 'firefly-b');
+        const bskyASeed = createLensAccount('bsky-a', 'firefly-a');
+        const bskyA = {
+            ...bskyASeed,
+            profile: { ...bskyASeed.profile, profileSource: Source.Bsky, source: Source.Bsky },
+            session: { ...bskyASeed.session, type: SessionType.Bsky },
+        } as Account;
+        const fireflyState = createState(fireflyA);
+        const lensState = createState(createLensAccount('empty', 'firefly-a'));
+        const bskyState = createState(bskyA);
+        const emptyState = createState(createFarcasterAccount('empty'));
+        lensState.clear();
+        emptyState.clear();
+        const states = new Map<Source, ProfileState>([
+            [Source.Firefly, fireflyState],
+            [Source.Lens, lensState],
+            [Source.Bsky, bskyState],
+        ]);
+        mocks.getProfileState.mockImplementation((source: Source) => states.get(source) ?? emptyState);
+        mocks.fireflySessionHolder.session = fireflyA.session;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.fireflySessionHolder.session = session;
+        });
+        mocks.fireflySessionHolder.removeSession.mockImplementation(() => {
+            mocks.fireflySessionHolder.session = null;
+        });
+        mocks.closeLoginModal.mockImplementationOnce(() => {
+            controller.abort(new DOMException('LoginModal closed.', 'AbortError'));
+        });
+        mocks.getAllConnectionsFormatted.mockImplementation(async () => {
+            expect(fireflyState.currentProfileSession).toBe(lensB.fireflySession);
+            expect(mocks.fireflySessionHolder.session).toBe(lensB.fireflySession);
+            expect(lensState.accounts).toEqual([]);
+            expect(bskyState.accounts).toEqual([]);
+            return connection('firefly-b');
+        });
+        mocks.socialSessionHolder.resumeSession.mockImplementation(async (session) => {
+            expect(fireflyState.currentProfileSession).toBe(lensB.fireflySession);
+            expect(mocks.fireflySessionHolder.session).toBe(lensB.fireflySession);
+            mocks.socialSessionHolder.session = session;
+        });
+
+        await expect(addAccount(lensB, { signal: controller.signal, skipSyncAccounts: true })).resolves.toBe(true);
+
+        expect(fireflyState.currentProfileSession).toBe(lensB.fireflySession);
+        expect(lensState.currentProfileSession).toBe(lensB.session);
+        expect(mocks.fireflySessionHolder.removeSession).not.toHaveBeenCalled();
+        expect(mocks.writeHomeSessionHint).not.toHaveBeenCalledWith('0');
+        expect(queryClient.getQueryData(queryMyAllConnections.queryKey)).toEqual(connection('firefly-b'));
+    });
+
+    test('keeps A and never publishes Lens B when persisting Firefly B fails', async () => {
+        const fireflyA = createAccount('firefly-a');
+        const lensB = createLensAccount('lens-b', 'firefly-b');
+        const fireflyState = createState(fireflyA);
+        const lensState = createState(createLensAccount('empty', 'firefly-a'));
+        const emptyState = createState(createFarcasterAccount('empty'));
+        lensState.clear();
+        emptyState.clear();
+        const states = new Map<Source, ProfileState>([
+            [Source.Firefly, fireflyState],
+            [Source.Lens, lensState],
+        ]);
+        mocks.getProfileState.mockImplementation((source: Source) => states.get(source) ?? emptyState);
+        mocks.fireflySessionHolder.session = fireflyA.session;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            if (session.profileId === 'firefly-b') throw new Error('Failed to persist Firefly B.');
+            mocks.fireflySessionHolder.session = session;
+        });
+        mocks.fireflySessionHolder.removeSession.mockImplementation(() => {
+            mocks.fireflySessionHolder.session = null;
+        });
+
+        await expect(addAccount(lensB, { skipSyncAccounts: true })).rejects.toThrow('Failed to persist Firefly B.');
+
+        expect(fireflyState.currentProfileSession).toBe(fireflyA.session);
+        expect(mocks.fireflySessionHolder.session).toBe(fireflyA.session);
+        expect(lensState.accounts).toEqual([]);
+        expect(mocks.socialSessionHolder.resumeSession).not.toHaveBeenCalled();
+        expect(mocks.getAllConnectionsFormatted).not.toHaveBeenCalled();
+        expect(mocks.writeHomeSessionHint).not.toHaveBeenCalledWith('0');
+    });
+
+    test('keeps Firefly B but does not publish Lens B when restoring the Lens session fails', async () => {
+        const fireflyA = createAccount('firefly-a');
+        const lensB = createLensAccount('lens-b', 'firefly-b');
+        const fireflyState = createState(fireflyA);
+        const lensState = createState(createLensAccount('empty', 'firefly-a'));
+        const emptyState = createState(createFarcasterAccount('empty'));
+        lensState.clear();
+        emptyState.clear();
+        const states = new Map<Source, ProfileState>([
+            [Source.Firefly, fireflyState],
+            [Source.Lens, lensState],
+        ]);
+        mocks.getProfileState.mockImplementation((source: Source) => states.get(source) ?? emptyState);
+        mocks.fireflySessionHolder.session = fireflyA.session;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.fireflySessionHolder.session = session;
+        });
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('firefly-b'));
+        mocks.socialSessionHolder.resumeSession.mockRejectedValue(new Error('Failed to restore Lens B.'));
+
+        await expect(addAccount(lensB, { skipSyncAccounts: true })).rejects.toThrow('Failed to restore Lens B.');
+
+        expect(fireflyState.currentProfileSession).toBe(lensB.fireflySession);
+        expect(mocks.fireflySessionHolder.session).toBe(lensB.fireflySession);
+        expect(lensState.accounts).toEqual([]);
+        expect(lensState.currentProfileSession).toBeNull();
+        expect(mocks.socialSessionHolder.session).toBeNull();
+        expect(mocks.writeHomeSessionHint).toHaveBeenCalledWith('1');
+    });
+});
+
+describe('non-isolated account replacement', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        queryClient.clear();
+        mocks.cancelAndRemoveFollowingQueries.mockResolvedValue(undefined);
+        mocks.confirmFireflyConflict.mockResolvedValue(true);
+        mocks.beginFireflySessionReplacement.mockReturnValue('replacement-twitter');
+        mocks.thirdPartyProfileState.accounts = [];
+    });
+
+    test('restores Twitter server auth after replacing the Firefly account', async () => {
+        const fireflyA = createAccount('firefly-a');
+        const twitterA = createTwitterAccount('twitter-a');
+        const twitterB = {
+            ...createTwitterAccount('twitter-b'),
+            fireflySession: createSession('firefly-b'),
+        } as Account;
+        const fireflyState = createState(fireflyA);
+        const twitterState = createState(twitterA);
+        const emptyState = createState(createFarcasterAccount('empty'));
+        emptyState.clear();
+        const states = new Map<Source, ProfileState>([
+            [Source.Firefly, fireflyState],
+            [Source.Twitter, twitterState],
+        ]);
+        mocks.getProfileState.mockImplementation((source: Source) => states.get(source) ?? emptyState);
+        mocks.fireflySessionHolder.session = fireflyA.session;
+        mocks.fireflySessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.fireflySessionHolder.session = session;
+        });
+        mocks.twitterSessionHolder.session = twitterA.session;
+        mocks.twitterSessionHolder.logoutRemote.mockResolvedValue(undefined);
+        mocks.socialSessionHolder.session = null;
+        mocks.socialSessionHolder.resumeSession.mockImplementation(async (session) => {
+            mocks.socialSessionHolder.session = session;
+        });
+        mocks.twitterLogin.mockResolvedValue({ profileId: 'twitter-b' });
+        mocks.getAllConnectionsFormatted.mockResolvedValue(connection('firefly-b'));
+
+        await expect(addAccount(twitterB, { skipSyncAccounts: true })).resolves.toBe(true);
+
+        expect(fireflyState.currentProfileSession).toBe(twitterB.fireflySession);
+        expect(twitterState.currentProfileSession).toBe(twitterB.session);
+        expect(mocks.twitterLogin).toHaveBeenCalledWith(false, expect.any(AbortSignal));
     });
 });
 
