@@ -2,7 +2,6 @@
 
 import { BET_PROFILE_FOLLOW_BUTTON_ID } from '@dimensiondev/constants/static';
 import { PredictionPlatform, Source } from '@dimensiondev/enums';
-import { SITE_URL } from '@dimensiondev/envs/web';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
 import { PredictionPlatformName } from '@dimensiondev/ui/PredictionPlatformName';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
@@ -12,9 +11,7 @@ import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
 import { useMemo } from 'react';
-import urlcat from 'urlcat';
 
-import { ShareAction } from '#/components/Actions/ShareAction.js';
 import { Avatar } from '#/components/Avatar.js';
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
 import { PolymarketVolumeTraded } from '#/components/Polymarket/PolymarketVolumeTraded.js';
@@ -25,10 +22,7 @@ import { Link } from '#/esm/Link.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveProfileUrl } from '#/helpers/resolveProfileUrl.js';
-import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
-import { useShareUrl } from '#/hooks/useShareUrl.js';
-import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { getPolymarketProfileBalance } from '#/providers/firefly/prediction/getPolymarketProfileBalance.js';
 import {
     captureOpinionProfileDetailClick,
@@ -44,10 +38,6 @@ interface PredictionProfileOverviewProps {
 
 export function PredictionProfileOverview({ profile, platform, address }: PredictionProfileOverviewProps) {
     const isOpinion = platform === PredictionPlatform.Opinion;
-
-    const shareBaseUrl = urlcat(SITE_URL, RouteResolver.betsProfile(address, { platform }));
-    const shareLongUrl = useShareUrl(shareBaseUrl);
-    const { register: registerShareLink } = useShortShareUrl(shareLongUrl);
 
     const { name, avatar, source, socialProfile, handle } = usePredictionProfileData({
         platform,
@@ -252,11 +242,8 @@ export function PredictionProfileOverview({ profile, platform, address }: Predic
                 </div>
             ) : null}
             <div className="flex flex-col gap-4 p-4">
-                <div className="flex items-center justify-between">
-                    <div className="text-base font-bold leading-6 text-main">
-                        <Trans>Overview</Trans>
-                    </div>
-                    <ShareAction cellType="Prediction" link={shareLongUrl} register={registerShareLink} />
+                <div className="text-base font-bold leading-6 text-main">
+                    <Trans>Overview</Trans>
                 </div>
                 <div className="grid w-full grid-cols-2 gap-3 md:grid-cols-3">
                     {dataConfig.map((item, i) => (

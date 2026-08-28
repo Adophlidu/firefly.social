@@ -39,7 +39,7 @@ export const CurrentSeriesPills = memo<CurrentSeriesPillsProps>(function Current
                     <Link
                         key={event.id}
                         className={classNames(
-                            'flex h-[30px] items-center gap-1 rounded-full px-3 text-[10px] font-bold',
+                            'flex h-[30px] items-center gap-1 rounded-full px-3 text-xs font-bold',
                             isSelected ? 'bg-main text-primaryBottom' : 'text-main hover:bg-lightBg',
                         )}
                         href={resolvePredictionEventUrl(event)}

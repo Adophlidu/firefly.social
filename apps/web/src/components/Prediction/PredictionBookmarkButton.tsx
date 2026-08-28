@@ -77,7 +77,7 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
             <ClickableButton
                 disabled={disabled || isLoading}
                 className={classNames(
-                    'inline-flex size-7 items-center justify-center rounded-full hover:bg-warn/[.20] hover:text-warn',
+                    'inline-flex size-7 items-center justify-center rounded-full text-second hover:bg-warn/[.20] hover:text-warn',
                     className,
                 )}
                 data-prevent-progress
@@ -89,7 +89,7 @@ export const PredictionBookmarkButton = memo<Props>(function PredictionBookmarkB
                 {bookmarked ? (
                     <BookmarkActiveIcon width={20} height={20} className="text-warn" />
                 ) : (
-                    <BookmarkIcon width={20} height={20} />
+                    <BookmarkIcon width={20} height={20} className="text-second" />
                 )}
             </ClickableButton>
         </Tooltip>

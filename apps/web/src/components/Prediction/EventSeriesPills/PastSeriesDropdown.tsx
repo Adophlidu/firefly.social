@@ -48,7 +48,7 @@ export const PastSeriesDropdown = memo<PastSeriesDropdownProps>(function PastSer
             {({ close }) => (
                 <>
                     <PopoverButton className="flex h-[30px] items-center gap-2 rounded-full border border-secondaryLine px-2.5 focus:outline-none">
-                        <span className="shrink-0 whitespace-nowrap text-[10px] font-bold">
+                        <span className="shrink-0 whitespace-nowrap text-xs font-bold">
                             <Trans>Past</Trans>
                         </span>
                         {previewEvents.map((event) => {

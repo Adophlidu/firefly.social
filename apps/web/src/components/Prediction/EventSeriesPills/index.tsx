@@ -163,7 +163,7 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
                         outcomesBySlug={outcomesBySlug}
                     />
                     {showEnded && endedLabel ? (
-                        <ClickableButton className="flex h-[30px] items-center gap-1 rounded-full bg-main px-3 text-[10px] font-bold text-primaryBottom">
+                        <ClickableButton className="flex h-[30px] items-center gap-1 rounded-full bg-main px-3 text-xs font-bold text-primaryBottom">
                             <Trans>Ended: </Trans>
                             <EventTime event={currentEvent} onlyShowDate />
                         </ClickableButton>
@@ -176,7 +176,7 @@ export const EventSeriesPills = memo<EventSeriesPillsProps>(function EventSeries
                     {moreUi.length ? (
                         <EventsPopover eventSlug={currentSlug} events={moreUi}>
                             <div className="flex items-center gap-1 text-main">
-                                <span className="shrink-0 whitespace-nowrap text-[10px] font-bold">
+                                <span className="shrink-0 whitespace-nowrap text-xs font-bold">
                                     <Trans>More</Trans>
                                 </span>
                                 <ArrowLineDown className="size-[7px] shrink-0" />

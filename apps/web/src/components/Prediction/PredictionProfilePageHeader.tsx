@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 
 import { Comeback } from '#/components/Comeback.js';
 import { PredictionProfileFollowButton } from '#/components/Prediction/PredictionProfileFollowButton.js';
+import { PredictionProfileShareButton } from '#/components/Prediction/PredictionProfileShareButton.js';
 import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
 
 interface PredictionProfilePageHeaderProps {
@@ -49,8 +50,11 @@ export function PredictionProfilePageHeader({
                     <span className="min-w-0 truncate text-xl font-black text-main">{name}</span>
                 ) : null}
             </div>
-            <div className={classNames('ml-auto shrink-0', !showFollowButton ? 'pointer-events-none opacity-0' : '')}>
-                <PredictionProfileFollowButton address={address} platform={platform} />
+            <div className="flex shrink-0 items-center gap-3">
+                <div className={classNames(!showFollowButton ? 'pointer-events-none opacity-0' : '')}>
+                    <PredictionProfileFollowButton address={address} platform={platform} />
+                </div>
+                <PredictionProfileShareButton address={address} platform={platform} />
             </div>
         </div>
     );
