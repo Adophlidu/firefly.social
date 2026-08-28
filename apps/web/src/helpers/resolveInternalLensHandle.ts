@@ -9,3 +9,18 @@
 export function resolveInternalLensHandle(uid?: string | null): string | undefined {
     return uid ? `ff-${uid}`.toLowerCase() : undefined;
 }
+
+/**
+ * True when `handle` refers to the internal `ff-<uid>` Lens account, tolerating
+ * the `lens/` full-handle prefix and the `.lens` namespace suffix — i.e. all of
+ * `ff-<uid>`, `ff-<uid>.lens`, and `lens/ff-<uid>` match.
+ */
+export function matchesInternalLensHandle(handle: string | null | undefined, uid?: string | null): boolean {
+    const internalHandle = resolveInternalLensHandle(uid);
+    if (!internalHandle || !handle) return false;
+    const normalized = handle
+        .toLowerCase()
+        .replace(/^lens\//, '')
+        .replace(/\.lens$/, '');
+    return normalized === internalHandle;
+}

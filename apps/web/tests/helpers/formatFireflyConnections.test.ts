@@ -3,13 +3,13 @@ import { describe, expect, test } from 'vitest';
 import { formatFireflyConnections } from '#/helpers/formatFireflyConnections.js';
 import type { FireflyConnection, GetAllConnectionsResponse, LensConnection } from '#/providers/types/Firefly.js';
 
-function createLensConnection(localName: string): LensConnection {
+function createLensConnection(localName: string, fullHandle = `lens/${localName}`): LensConnection {
     return {
         id: `0x${localName}`,
         ownedBy: '0xowner',
         nameSpace: 'lens',
         localName,
-        fullHandle: `lens/${localName}`,
+        fullHandle,
     };
 }
 
@@ -91,6 +91,18 @@ describe('formatFireflyConnections', () => {
         const handles = result.lens.connected.flatMap((group) => group.lens.map((x) => x.localName));
 
         expect(handles).toEqual(['bob']);
+    });
+
+    test('excludes the auto-registered account when the handle carries the `.lens` namespace suffix', () => {
+        const response = createResponse({
+            account: [createAccount('12345')],
+            connectedLens: [createLensConnection('ff-12345.lens', 'lens/ff-12345.lens'), createLensConnection('erin')],
+        });
+
+        const result = formatFireflyConnections(response);
+        const handles = result.lens.connected.flatMap((group) => group.lens.map((x) => x.localName));
+
+        expect(handles).toEqual(['erin']);
     });
 
     test('also filters the auto-registered account from the unconnected list', () => {
