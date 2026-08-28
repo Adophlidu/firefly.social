@@ -29,6 +29,11 @@ import { meetsPolymarketMarketBuyMinimum } from '#/constants/polymarket.js';
 import { getErrorMessage } from '#/helpers/getErrorMessage.js';
 import { optimisticAddBalance, optimisticSubtractBalance } from '#/helpers/polymarketBalanceCache.js';
 import {
+    applyMarketSellToBalanceData,
+    getPolymarketProfileBalanceQueryKey,
+    type PolymarketBalanceCacheData,
+} from '#/helpers/polymarketBalanceCorrections.js';
+import {
     BET_LIMIT_EXPIRATION_RULES,
     BetLimitExpirationRule,
     nextMidnightEtUnixSeconds,
@@ -425,6 +430,24 @@ export default function BetEventClient({ id }: { id: string }) {
                     <>
                         <Trans>Bought</Trans> {outcome}
                     </>,
+                );
+            }
+
+            // 0. Latch the sold-value correction (FW-8145) before any await below — an
+            // in-flight balance fetch committing mid-yield would get the proceeds
+            // double-added. Rapid multi-sells can clear a sibling correction early —
+            // bounded, self-healing.
+            if (!isLimitOrder && account?.proxyAddress && variables?.side === 'SELL' && conditionId) {
+                const soldShares = BigNumber(variables.amount ?? 0);
+                const sellPrice = variables.overrideLimitPrice ?? outcomePrices?.bestBid ?? 0;
+                queryClient.setQueryData<PolymarketBalanceCacheData>(
+                    getPolymarketProfileBalanceQueryKey(account.proxyAddress),
+                    (old) =>
+                        applyMarketSellToBalanceData(old, {
+                            wallet: account.proxyAddress,
+                            proceedsUsd: soldShares.times(sellPrice).toNumber(),
+                            soldValueUsd: soldShares.times(outcomeAvgPriceForFee).toNumber(),
+                        }),
                 );
             }
 

@@ -1084,13 +1084,6 @@ export interface PolymarketProfileBalance {
     position_balance: number; // position value
 }
 
-export interface PolymarketProfileBalance {
-    wallet: string;
-    balance: number; // total balance
-    cash_balance: number; // available balance for trading
-    position_balance: number; // position value
-}
-
 export interface GeoblockCountryItem {
     country_code: string;
     country_name: string;
