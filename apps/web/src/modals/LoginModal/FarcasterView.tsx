@@ -3,6 +3,7 @@ import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { safeUnreachable } from '@dimensiondev/utils/unreachable';
 import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { dynamic } from '#/esm/dynamic.js';
@@ -40,18 +41,32 @@ function useSignType() {
         signType: FarcasterSignType | null;
         expectedSignType?: FarcasterSignType;
     };
-    const returnSignType = signType || expectedSignType;
+    const explicitSignType = signType ?? expectedSignType;
     const isLogin = useIsLoginFirefly();
+    const [entryWasLoggedIn] = useState(isLogin);
+    const shouldLoadConnections = !IS_MOBILE_DEVICE && entryWasLoggedIn && !explicitSignType;
     const { data, isLoading } = useAllConnections({
-        enabled: isLogin && !returnSignType,
+        enabled: shouldLoadConnections,
     });
-    const defaultSignType = !IS_MOBILE_DEVICE
+    const resolvedDefaultSignType = !IS_MOBILE_DEVICE
         ? resolveFarcasterDefaultSignType(data?.social.Farcaster.connected.length)
         : null;
+    // A relay login stages its Firefly session before the connection request finishes.
+    // Freeze the implicit sign type so shared query updates cannot replace the active flow.
+    const [implicitSignType, setImplicitSignType] = useState<FarcasterSignType | null | undefined>(() => {
+        if (IS_MOBILE_DEVICE) return null;
+        if (!entryWasLoggedIn) return FarcasterSignType.RelayService;
+        return isLoading ? undefined : resolvedDefaultSignType;
+    });
+
+    useEffect(() => {
+        if (!shouldLoadConnections || isLoading || implicitSignType !== undefined) return;
+        setImplicitSignType(resolvedDefaultSignType);
+    }, [implicitSignType, isLoading, resolvedDefaultSignType, shouldLoadConnections]);
 
     return {
-        signType: returnSignType || defaultSignType,
-        isLoading,
+        signType: explicitSignType ?? implicitSignType ?? null,
+        isLoading: !explicitSignType && implicitSignType === undefined,
     };
 }
 
