@@ -1952,7 +1952,7 @@ Packages with Single Version
  regjsparser@0.13.1
  rehype-highlight@7.0.2
 *remark-breaks@4.0.0
- remark-gfm@4.0.1
+*remark-gfm@4.0.1
 *remark-linkify-regex@1.2.1
  remark-parse@11.0.0
  remark-rehype@11.1.2
