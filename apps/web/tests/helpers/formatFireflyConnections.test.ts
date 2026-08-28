@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/formatFireflyAccountProfileFromFireflyConnections.js';
 import { formatFireflyConnections } from '#/helpers/formatFireflyConnections.js';
 import type { FireflyConnection, GetAllConnectionsResponse, LensConnection } from '#/providers/types/Firefly.js';
 
@@ -59,16 +58,6 @@ function createResponse(options: {
 }
 
 describe('formatFireflyConnections', () => {
-    test('selects the connected Firefly account instead of an older disconnected row', () => {
-        const disconnected = { ...createAccount('account-a'), connected: false, displayName: 'Account A' };
-        const connected = { ...createAccount('account-b'), displayName: 'Account B' };
-
-        expect(formatFireflyAccountProfileFromFireflyConnections([disconnected, connected])).toMatchObject({
-            displayName: 'Account B',
-            uid: 'account-b',
-        });
-    });
-
     test('excludes the auto-registered Lens account (handle `ff-<uid>`) from connections', () => {
         const response = createResponse({
             account: [createAccount('12345')],

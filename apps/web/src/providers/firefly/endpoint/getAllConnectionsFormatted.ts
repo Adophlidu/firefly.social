@@ -4,8 +4,8 @@ import { formatFireflyAccountProfileFromFireflyConnections } from '#/helpers/for
 import { formatWalletConnections } from '#/helpers/formatWalletConnection.js';
 import { getAllConnections } from '#/providers/firefly/endpoint/getAllConnections.js';
 
-export async function getAllConnectionsFormatted(signal?: AbortSignal) {
-    const connections = await getAllConnections(signal);
+export async function getAllConnectionsFormatted() {
+    const connections = await getAllConnections();
 
     return {
         fireflyAccount: formatFireflyAccountProfileFromFireflyConnections(connections.account),

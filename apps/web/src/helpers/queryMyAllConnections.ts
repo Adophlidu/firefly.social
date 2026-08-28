@@ -2,7 +2,7 @@ import { getAllConnectionsFormatted } from '#/providers/firefly/endpoint/getAllC
 
 export const queryMyAllConnections = {
     queryKey: ['allConnections'],
-    queryFn({ signal }: { signal?: AbortSignal } = {}) {
-        return getAllConnectionsFormatted(signal);
+    queryFn() {
+        return getAllConnectionsFormatted();
     },
 } as const;
