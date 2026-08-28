@@ -1,17 +1,17 @@
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { type NotificationSource, ScrollListKey, Source } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
-import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
-import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import { memo } from 'react';
+import { createIndicator, createPageable, type Pageable, type PageIndicator } from '@dimensiondev/utils/pageable';
+import { type InfiniteData, useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { memo, useCallback, useEffect } from 'react';
 
 import { getNotificationItemContent } from '#/app/[locale]/(normal)/notifications/[source]/pages/getNotificationItemContent.js';
 import { updateNotificationReadStatus } from '#/app/[locale]/(normal)/notifications/[source]/pages/updateNotificationReadStatus.js';
-import { ErrorHandler } from '#/components/ErrorHandler.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { mergeNotifications } from '#/helpers/mergeNotifications.js';
 import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
+import type { Notification } from '#/providers/types/SocialMedia.js';
 import { listenNotifications } from '#/services/listenNotifications.js';
 import { useNotificationStateStore } from '#/store/useNotificationStore.js';
 
@@ -26,14 +26,24 @@ export const SocialNotifications = memo<SocialNotificationsProps>(function Socia
     const isLogin = !!profile?.profileId;
     const { types, enableQualityFilter } = typesState[source];
 
-    const queryResult = useInfiniteQuery({
+    // Keep this referentially stable: React Query only memoizes `select`'s output
+    // when the function identity is stable, so an inline `select` would hand
+    // `ListInPage` (and Virtuoso) a brand-new array on every render and force a
+    // full reconcile of the virtual list.
+    const select = useCallback(
+        (data: InfiniteData<Pageable<Notification, PageIndicator>>) => {
+            const list = data.pages.flatMap((x) => x.data);
+            const filteredList = types.length ? list.filter((x) => types.includes(x.type)) : list;
+            return source === Source.Twitter ? mergeNotifications(filteredList) : filteredList;
+        },
+        [types, source],
+    );
+
+    const queryResult = useSuspenseInfiniteQuery({
         queryKey: ['notifications', source, profile?.profileId, enableQualityFilter],
         initialPageParam: '',
-        // Retry transient upstream failures (e.g. the Farcaster hub briefly 5xx-ing
-        // or returning a short-lived empty page) before surfacing an error.
+        // Ride out a transient upstream blip before the error surfaces.
         retry: 3,
-        // Keep the current list on screen while a filter change refetches under a new key.
-        placeholderData: keepPreviousData,
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             if (!isLogin) return createPageable(EMPTY_LIST, indicator);
@@ -43,35 +53,21 @@ export const SocialNotifications = memo<SocialNotificationsProps>(function Socia
             } catch (error) {
                 // A later page failing just stops pagination — keep the pages already loaded.
                 if (pageParam) return createPageable(EMPTY_LIST, indicator);
-                // First page: let React Query see the error so it keeps the last good
-                // data on a background refetch instead of silently replacing the list
-                // with an empty one (which read as "notifications vanished on refresh").
+                // Don't hide a first-page failure behind an empty list; let it reach
+                // the error boundary (after the retries above) instead.
                 throw error;
             }
         },
         getNextPageParam: (lastPage) => lastPage?.nextIndicator?.id,
-        select: (data) => {
-            updateNotificationReadStatus();
-            listenNotifications();
-
-            const list = data.pages.flatMap((x) => x.data);
-            const filteredList = types.length ? list.filter((x) => types.includes(x.type)) : list;
-            return source === Source.Twitter ? mergeNotifications(filteredList) : filteredList;
-        },
+        select,
     });
 
-    // Only take over the whole view while there is nothing to show yet; a background
-    // refetch keeps the current list on screen.
-    if (!queryResult.data) {
-        if (queryResult.isError) {
-            return (
-                <ErrorHandler
-                    error={queryResult.error as Error}
-                    reset={() => queryResult.refetch()}
-                    className="h-auto min-h-80"
-                />
-            );
-        }
+    useEffect(() => {
+        updateNotificationReadStatus();
+        listenNotifications();
+    }, []);
+
+    if (!queryResult.isFetchingNextPage && queryResult.isFetching) {
         return <Loading />;
     }
 

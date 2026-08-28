@@ -62,7 +62,7 @@ export function ScheduleNotificationItem({ data }: ScheduleNotificationItemProps
 
     return (
         <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="cursor-pointer border-b border-secondaryLine px-4 py-3 hover:bg-bg dark:border-line"

@@ -63,7 +63,7 @@ function UnifiedNotificationBase({
 }: UnifiedNotificationBaseProps) {
     return (
         <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={classNames('border-b border-secondaryLine px-4 py-3 dark:border-line', {
