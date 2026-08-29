@@ -6,14 +6,10 @@ import { usePathname } from 'next/navigation.js';
 import { useEffect } from 'react';
 
 import { useHomeSessionLifecycle } from '#/components/HomeSessionCoordinator.js';
-import { openCreateFireflyAccountGuideModal } from '#/controllers/openCreateFireflyAccountGuideModal.js';
 import { isPathnameForceRedirect } from '#/helpers/isPathnameForceRedirect.js';
 import { useCheckFireflyAccount } from '#/hooks/useCheckFireflyAccount.js';
 import { useCurrentProfiles } from '#/hooks/useCurrentProfile.js';
 import { useThirdPartyProfileStore } from '#/store/useProfileStore/useThirdPartyProfileStore.js';
-
-// Wait for the page to settle before auto-showing the guide modal.
-const GUIDE_MODAL_DELAY = 3_000;
 
 export function FireflyAccountChecker() {
     const { hasFireflyAccount, isLoading } = useCheckFireflyAccount();
@@ -29,12 +25,10 @@ export function FireflyAccountChecker() {
         if (hasFireflyAccount || isLoading) return;
         if (!isForceRedirect) return;
         if (isForbiddenError) return;
-        if (hasLoggedIn) {
-            const timer = setTimeout(openCreateFireflyAccountGuideModal, GUIDE_MODAL_DELAY);
-            return () => clearTimeout(timer);
-        }
+        // /following/posts is already gated to signup when signed out.
+        // Do not also open the create-profile guide modal on this route.
+        if (hasLoggedIn) return;
         bom.location.href = PageRoute.Signup;
-        return;
     }, [pathname, hasFireflyAccount, isLoading, isForceRedirect, hasLoggedIn, isForbiddenError]);
 
     return null;
