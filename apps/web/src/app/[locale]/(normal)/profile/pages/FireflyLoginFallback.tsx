@@ -1,8 +1,6 @@
 'use client';
 
 import { Source } from '@dimensiondev/enums';
-import { TimelineTitle } from '@dimensiondev/ui/TimelineTitle';
-import { Trans } from '@lingui/react/macro';
 import { redirect, useSearchParams } from 'next/navigation.js';
 
 import { NavigatorBar } from '#/components/NavigatorBar/index.js';
@@ -32,11 +30,8 @@ export function FireflyLoginFallback() {
 
     return (
         <div className="flex w-full flex-col items-center">
-            <div className="sticky top-[54px] z-20 flex w-full flex-col bg-primaryBottom md:top-0">
-                <TimelineTitle title={<Trans>Profile</Trans>} />
-            </div>
             <NavigatorBar />
-            <NotLoginFallback source={Source.Posts} className="!pt-[100px]" />
+            <NotLoginFallback source={Source.Posts} />
         </div>
     );
 }

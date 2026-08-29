@@ -44,16 +44,18 @@ export default async function Layout(props: Props) {
     if (!source || !isBookmarkSource(source)) notFound();
 
     return (
-        <div>
-            <div className="sticky top-[54px] z-20 bg-primaryBottom md:top-0">
-                <TimelineTitle title={<Trans>Bookmarks</Trans>} />
-                <SignedIn>
+        <div className="flex w-full grow flex-col">
+            <SignedIn>
+                <div className="sticky top-[54px] z-20 bg-primaryBottom md:top-0">
+                    <TimelineTitle title={<Trans>Bookmarks</Trans>} />
                     <div className="px-4">
                         <BookmarkSourceTabs source={source} />
                     </div>
-                </SignedIn>
+                </div>
+            </SignedIn>
+            <div className={classNames('flex grow flex-col', source !== Source.Tokens ? 'px-4' : null)}>
+                {props.children}
             </div>
-            <div className={classNames(source !== Source.Tokens ? 'px-4' : null)}>{props.children}</div>
         </div>
     );
 }
