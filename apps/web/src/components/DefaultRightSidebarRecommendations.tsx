@@ -12,9 +12,11 @@ import { HomeAdvertisement } from '#/components/HomeAdvertisement.js';
 import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
 import { WithinDiscover } from '#/components/WithinDiscover.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 export const DefaultRightSidebarRecommendations = memo(function DefaultRightSidebarRecommendations() {
     const isDesktop = useIsLarge();
+    const isLogin = useIsLogin();
     if (!isDesktop)
         return (
             <>
@@ -23,10 +25,12 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
                 </Section>
                 <WithinDiscover
                     otherwise={
-                        <>
-                            <CardSkeleton height={247} />
-                            <CardSkeleton height={160} />
-                        </>
+                        isLogin ? (
+                            <>
+                                <CardSkeleton height={247} />
+                                <CardSkeleton height={160} />
+                            </>
+                        ) : null
                     }
                 >
                     <Section title="Web3 Calendar">
@@ -43,10 +47,12 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
             </Section>
             <WithinDiscover
                 otherwise={
-                    <>
-                        <SuggestedFollows />
-                        <SuggestedChannels />
-                    </>
+                    isLogin ? (
+                        <>
+                            <SuggestedFollows />
+                            <SuggestedChannels />
+                        </>
+                    ) : null
                 }
             >
                 <Section title="Web3 Calendar">

@@ -11,9 +11,11 @@ import { AsideSearchBar, HeaderSearchBar } from '#/components/Search/SearchBar.j
 import { SideBar } from '#/components/SideBar/index.js';
 import { SuggestedChannels } from '#/components/SuggestedChannels/SuggestedChannels.js';
 import { SuggestedFollows } from '#/components/SuggestedFollows/SuggestedFollows.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
 
 export function EventLayoutBody({ children }: { children: ReactNode }) {
     const agent = useAgent();
+    const isLogin = useIsLogin();
 
     if (agent === Agent.FireflyApp) {
         return <>{children}</>;
@@ -38,8 +40,12 @@ export function EventLayoutBody({ children }: { children: ReactNode }) {
             <aside className="sticky top-0 z-1 hidden h-full w-96 flex-col gap-4 px-4 md:min-w-[384px] lg:flex">
                 <div className="no-scrollbar flex flex-1 flex-col gap-4 overflow-auto">
                     <AsideSearchBar />
-                    <SuggestedFollows />
-                    <SuggestedChannels />
+                    {isLogin ? (
+                        <>
+                            <SuggestedFollows />
+                            <SuggestedChannels />
+                        </>
+                    ) : null}
                     <LinkCloud />
                 </div>
             </aside>

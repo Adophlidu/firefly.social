@@ -4,20 +4,32 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement, Fragment, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { advertisement, calendar, isDesktop, isWithinDiscover, suggestedChannels, suggestedFollows, useIsLarge } =
-    vi.hoisted(() => ({
-        advertisement: vi.fn(() => null),
-        calendar: vi.fn(() => null),
-        isDesktop: { value: false },
-        isWithinDiscover: { value: true },
-        suggestedChannels: vi.fn(() => null),
-        suggestedFollows: vi.fn(() => null),
-        useIsLarge: vi.fn(() => false),
-    }));
+const {
+    advertisement,
+    calendar,
+    isDesktop,
+    isLogin,
+    isWithinDiscover,
+    suggestedChannels,
+    suggestedFollows,
+    useIsLarge,
+    useIsLogin,
+} = vi.hoisted(() => ({
+    advertisement: vi.fn(() => null),
+    calendar: vi.fn(() => null),
+    isDesktop: { value: false },
+    isLogin: { value: true },
+    isWithinDiscover: { value: true },
+    suggestedChannels: vi.fn(() => null),
+    suggestedFollows: vi.fn(() => null),
+    useIsLarge: vi.fn(() => false),
+    useIsLogin: vi.fn(() => true),
+}));
 
 vi.mock('#/components/HomeAdvertisement.js', () => ({ HomeAdvertisement: advertisement }));
 
 vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({ useIsLarge }));
+vi.mock('#/hooks/useIsLogin.js', () => ({ useIsLogin }));
 vi.mock('@dimensiondev/ui/Section', () => ({
     Section: ({ children }: { children?: ReactNode }) => createElement(Fragment, null, children),
 }));
@@ -34,9 +46,12 @@ import { DefaultRightSidebarRecommendations } from '#/components/DefaultRightSid
 describe('DefaultRightSidebarRecommendations', () => {
     beforeEach(() => {
         isDesktop.value = false;
+        isLogin.value = true;
         isWithinDiscover.value = true;
         useIsLarge.mockImplementation(() => isDesktop.value);
+        useIsLogin.mockImplementation(() => isLogin.value);
         useIsLarge.mockClear();
+        useIsLogin.mockClear();
         advertisement.mockClear();
         calendar.mockClear();
         suggestedChannels.mockClear();
@@ -74,5 +89,17 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(calendar).not.toHaveBeenCalled();
         expect(suggestedChannels).toHaveBeenCalledOnce();
         expect(suggestedFollows).toHaveBeenCalledOnce();
+    });
+
+    test('does not mount suggestions outside discover routes on desktop when signed out', () => {
+        isDesktop.value = true;
+        isWithinDiscover.value = false;
+        isLogin.value = false;
+        render(createElement(DefaultRightSidebarRecommendations));
+
+        expect(advertisement).toHaveBeenCalledOnce();
+        expect(calendar).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
+        expect(suggestedFollows).not.toHaveBeenCalled();
     });
 });
