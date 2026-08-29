@@ -37,13 +37,13 @@ export function ArticleAuthor({ article, ...props }: Props) {
             : ens || formatAddressEthereum(article.author.id, 4);
     return (
         <div {...props} className={classNames('flex items-center gap-2', props.className)}>
-            <ConditionalLink href={authorUrl} className="z-1" target={target}>
+            <ConditionalLink href={authorUrl} className="relative z-1" target={target}>
                 {avatar}
             </ConditionalLink>
 
             <ConditionalLink
                 href={authorUrl}
-                className="block truncate text-medium leading-5 text-secondary"
+                className="relative z-1 block truncate text-medium leading-5 text-secondary"
                 target={target}
             >
                 {authorName}

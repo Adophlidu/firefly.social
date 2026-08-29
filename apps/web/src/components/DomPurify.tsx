@@ -1,4 +1,5 @@
 import { useMounted } from '@dimensiondev/hooks/useMounted';
+import { parseUrl } from '@dimensiondev/utils/parseUrl';
 import DOMPurifyFactory, { type DOMPurify, type WindowLike } from 'dompurify';
 
 import { logger } from '#/libs/Logger.js';
@@ -8,9 +9,74 @@ import { logger } from '#/libs/Logger.js';
 // phishing via a fake login/submit form embedded in third-party article content.
 const FORBID_TAGS = ['style', 'form', 'input', 'button', 'select', 'option', 'textarea', 'label', 'fieldset'];
 
-const SANITIZE_OPTIONS = { FORBID_TAGS };
+// Matters / Paragraph articles ship YouTube (and privacy-enhanced) players as
+// <iframe>. DOMPurify strips iframe unless we add it back, so keep a tight
+// host allowlist instead of opening every origin.
+const ALLOWED_ARTICLE_EMBED_HOSTS = new Set(['youtube.com', 'youtube-nocookie.com']);
+
+const YOUTUBE_EMBED_ALLOW =
+    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+
+const SANITIZE_OPTIONS = {
+    FORBID_TAGS,
+    ADD_TAGS: ['iframe'],
+    ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'loading', 'referrerpolicy'],
+};
 
 let domPurify: DOMPurify | undefined;
+
+function isAllowedArticleEmbedSrc(src: string | null): boolean {
+    if (!src?.startsWith('https://')) return false;
+
+    const parsed = parseUrl(src, { autoFixProtocol: false });
+    if (parsed?.protocol !== 'https:') return false;
+
+    const hostname = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    return ALLOWED_ARTICLE_EMBED_HOSTS.has(hostname);
+}
+
+function getNodeAttribute(node: Node, name: string): string | null {
+    if (!('getAttribute' in node) || typeof node.getAttribute !== 'function') return null;
+    const value = node.getAttribute(name);
+    return typeof value === 'string' ? value : null;
+}
+
+function setNodeAttribute(node: Node, name: string, value: string) {
+    if (!('setAttribute' in node) || typeof node.setAttribute !== 'function') return;
+    node.setAttribute(name, value);
+}
+
+// The root layout sets <meta name="referrer" content="no-referrer"> so Twitter
+// videos can play. YouTube embeds then get Error 153 unless this iframe sends
+// a Referer. `origin` still works on http://localhost (strict-origin would not).
+function resolveYouTubeEmbedReferrerPolicy() {
+    return typeof location !== 'undefined' && location.protocol === 'https:'
+        ? 'strict-origin-when-cross-origin'
+        : 'origin';
+}
+
+function configureAllowedEmbedIframe(node: Node) {
+    setNodeAttribute(node, 'referrerpolicy', resolveYouTubeEmbedReferrerPolicy());
+    if (!getNodeAttribute(node, 'allow')) {
+        setNodeAttribute(node, 'allow', YOUTUBE_EMBED_ALLOW);
+    }
+}
+
+function createDomPurify(windowLike?: WindowLike): DOMPurify {
+    const instance = windowLike ? DOMPurifyFactory(windowLike) : DOMPurifyFactory;
+    // Isolated-iframe Element is a different realm than this module's Element.
+    instance.addHook('uponSanitizeElement', (node, data) => {
+        if (data.tagName !== 'iframe') return;
+        if (isAllowedArticleEmbedSrc(getNodeAttribute(node, 'src'))) return;
+        node.parentNode?.removeChild(node);
+    });
+    instance.addHook('afterSanitizeAttributes', (node) => {
+        if (node.nodeName !== 'IFRAME') return;
+        if (!isAllowedArticleEmbedSrc(getNodeAttribute(node, 'src'))) return;
+        configureAllowedEmbedIframe(node);
+    });
+    return instance;
+}
 
 /** core-js polyfills in /js/polyfills/base.js break DOMPurify on the main document. */
 function getDomPurify(): DOMPurify {
@@ -27,12 +93,12 @@ function getDomPurify(): DOMPurify {
 
         const isolatedWindow = iframe.contentWindow;
         if (isolatedWindow) {
-            domPurify = DOMPurifyFactory(isolatedWindow as unknown as WindowLike);
+            domPurify = createDomPurify(isolatedWindow as unknown as WindowLike);
             return domPurify;
         }
     }
 
-    domPurify = DOMPurifyFactory;
+    domPurify = createDomPurify();
     return domPurify;
 }
 

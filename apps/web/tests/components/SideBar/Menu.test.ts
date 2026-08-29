@@ -1,7 +1,7 @@
 /// @vitest-environment jsdom
 
 import { cleanup, render, screen } from '@testing-library/react';
-import { createElement } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { Menu } from '#/components/SideBar/Menu.js';
@@ -29,7 +29,7 @@ vi.mock('@dimensiondev/hooks/useMounted', () => ({
 }));
 
 vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
-    BaseMenuItem: ({ menuName }: { menuName: unknown }) => createElement('span', null, menuName),
+    BaseMenuItem: ({ menuName }: { menuName: ReactNode }) => createElement('span', null, menuName),
 }));
 
 vi.mock('next/navigation.js', () => ({
@@ -37,11 +37,11 @@ vi.mock('next/navigation.js', () => ({
 }));
 
 vi.mock('#/components/Link.js', () => ({
-    Link: ({ children }: { children?: unknown }) => createElement('a', null, children),
+    Link: ({ children }: { children?: ReactNode }) => createElement('a', null, children),
 }));
 
 vi.mock('#/components/OpenFireflyAppButton.js', () => ({
-    OpenFireflyAppButton: ({ children }: { children?: unknown }) => createElement('div', null, children),
+    OpenFireflyAppButton: ({ children }: { children?: ReactNode }) => createElement('div', null, children),
 }));
 
 vi.mock('#/components/Perps/marketSelection.js', () => ({

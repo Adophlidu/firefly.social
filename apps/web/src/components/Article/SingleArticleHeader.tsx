@@ -58,7 +58,7 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
 
     return (
         <header className={classNames('flex w-full min-w-0 items-start gap-3', className)}>
-            <Link href={authorUrl} className="z-1" onClick={handleAvatarClick} target={target}>
+            <Link href={authorUrl} className="relative z-1" onClick={handleAvatarClick} target={target}>
                 <Avatar
                     className={avatarProps.className}
                     src={avatarProps.src}

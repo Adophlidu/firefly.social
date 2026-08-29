@@ -22,9 +22,11 @@ export const ArticleHeader = memo<ArticleHeaderProps>(function ArticleHeader({ a
             )}
         >
             <ArticleAuthor className="min-w-0" article={article} />
-            <NoSSR>
-                <ArticleActions article={article} queryDetail />
-            </NoSSR>
+            <div className="h-7 shrink-0">
+                <NoSSR>
+                    <ArticleActions article={article} queryDetail />
+                </NoSSR>
+            </div>
         </div>
     );
 });

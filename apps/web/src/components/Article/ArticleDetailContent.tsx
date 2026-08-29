@@ -40,7 +40,7 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
     const isMuted = useIsProfileMuted(Source.Wallet, article.author.id, article.author.isMuted);
     const articleOrigin = article.origin;
     const identity = useFireflyIdentity(Source.Wallet, article.author.id);
-    const htmlContent = getArticleHtmlContent(article);
+    const htmlContent = getArticleHtmlContent(article, cover);
 
     const handleViewSourceClick = useCallback(() => {
         captureArticleViewSourceClickEvent(article.id, identity.id);
@@ -57,24 +57,26 @@ export function ArticleDetailContent({ article, cover }: ArticleDetailContentPro
 
             <div className="px-4">
                 {cover && !isMuted ? (
-                    <ImageAsset
-                        src={cover}
-                        width={510}
-                        height={260}
-                        priority
-                        className="mb-3 w-full cursor-pointer rounded-lg object-cover"
-                        alt={cover}
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            event.preventDefault();
-                            if (cover)
+                    <div className="mb-3 aspect-[510/260] w-full overflow-hidden rounded-lg bg-lightBg">
+                        <ImageAsset
+                            disableLoadHandler
+                            src={cover}
+                            width={510}
+                            height={260}
+                            priority
+                            className="size-full cursor-pointer object-cover"
+                            alt={article.title}
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                event.preventDefault();
                                 openPreviewMediaModal({
                                     medias: [{ type: AttachmentType.Image, uri: cover }],
                                     index: 0,
                                     source: Source.Article,
                                 });
-                        }}
-                    />
+                            }}
+                        />
+                    </div>
                 ) : null}
                 {!isMuted ? <div className="line-clamp-5 text-2xl font-semibold">{article.title}</div> : null}
                 <div className="my-5 mt-2 border-b border-line">

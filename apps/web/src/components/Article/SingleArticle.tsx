@@ -1,22 +1,20 @@
-import { useRouter } from '@bprogress/next';
 import { ArticlePlatform, Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { useMount } from '@dimensiondev/hooks/useMount';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
-import { classNames } from '@dimensiondev/utils/classNames';
 import { oembedWorker } from '@dimensiondev/workers-client';
 import { useQuery } from '@tanstack/react-query';
 import { first, isUndefined } from 'lodash-es';
-import { memo, useCallback, useRef } from 'react';
+import { memo, type MouseEvent, useCallback, useRef } from 'react';
 
 import { ActivityCellArticleAction } from '#/components/ActivityCell/Article/ActivityCellArticleAction.js';
 import { ArticleBody } from '#/components/Article/ArticleBody.js';
 import { SingleArticleHeader } from '#/components/Article/SingleArticleHeader.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
 import { queryClient } from '#/configs/queryClient.js';
-import { extractFirstImageFromHtml } from '#/helpers/extractFirstImageFromHtml.js';
 import { getArticleUrl } from '#/helpers/getArticleUrl.js';
+import { resolveArticleCoverUrlSync } from '#/helpers/resolveArticleCoverUrl.js';
 import { useFireflyIdentity } from '#/hooks/useFireflyIdentity.js';
 import { captureArticleClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import type { Article } from '#/providers/types/Article.js';
@@ -37,25 +35,21 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
     index,
     isBookmark,
 }) {
-    const router = useRouter();
     const setScrollIndex = useGlobalState.use.setScrollIndex();
     const identity = useFireflyIdentity(Source.Wallet, article.author.id);
     const root = useRef(null!);
     const isHover = useHover(root);
+    const articleUrl = getArticleUrl(article);
 
+    const syncCover = resolveArticleCoverUrlSync(article);
     const cover = useQuery({
         queryKey: ['article', 'cover', article.id],
+        enabled: !syncCover && article.platform === ArticlePlatform.Mirror && !!article.origin,
         queryFn: async () => {
-            if (article.coverUrl) return article.coverUrl;
-            if (article.platform === ArticlePlatform.Mirror && article.origin) {
-                const res = await oembedWorker.oembed.$get({ query: { link: article.origin } });
-                const payload = (await res.json()) as ResponseJson<LinkDigested>;
-                if (payload.success && payload.data.payload?.type === PayloadType.Mirror) {
-                    return payload.data.payload.cover;
-                }
-            }
-            if (article.platform === ArticlePlatform.Matters && article.htmlContent) {
-                return extractFirstImageFromHtml(article.htmlContent);
+            const res = await oembedWorker.oembed.$get({ query: { link: article.origin! } });
+            const payload = (await res.json()) as ResponseJson<LinkDigested>;
+            if (payload.success && payload.data.payload?.type === PayloadType.Mirror) {
+                return payload.data.payload.cover;
             }
             return null;
         },
@@ -68,17 +62,18 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
 
     const isMuted = article.author.isMuted;
 
-    const handleClick = useCallback(() => {
-        if (isMuted) return;
-        const selection = window.getSelection();
-        if (selection && selection.toString().length !== 0) return;
-        if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
-
-        captureArticleClickEvent(article.platform, identity.id);
-
-        router.push(getArticleUrl(article));
-        return;
-    }, [article, index, isMuted, listKey, router, setScrollIndex, identity.id]);
+    const handleArticleLinkClick = useCallback(
+        (event: MouseEvent<HTMLAnchorElement>) => {
+            const selection = window.getSelection();
+            if (selection && selection.toString().length !== 0) {
+                event.preventDefault();
+                return;
+            }
+            if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
+            captureArticleClickEvent(article.platform, identity.id);
+        },
+        [article.platform, index, listKey, setScrollIndex, identity.id],
+    );
 
     const handleLinkClick = useCallback(() => {
         if (listKey && !isUndefined(index)) setScrollIndex(listKey, index);
@@ -87,13 +82,7 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
     return (
         <article
             ref={root}
-            className={classNames(
-                'border-b border-line bg-bottom px-3 py-2 hover:bg-bg max-md:px-4 max-md:py-3 md:px-4 md:py-3',
-                {
-                    'cursor-pointer': !isMuted,
-                },
-            )}
-            onClick={handleClick}
+            className="border-b border-line bg-bottom px-3 py-2 hover:bg-bg max-md:px-4 max-md:py-3 md:px-4 md:py-3"
         >
             <ShareButtonWithAnimationContext value={isHover}>
                 {!isBookmark ? <FeedFollowSource source={first(article.followingSources)} /> : null}
@@ -105,7 +94,12 @@ export const SingleArticle = memo<SingleArticleProps>(function SingleArticleProp
                         {!isBookmark ? (
                             <ActivityCellArticleAction type={article.type} platform={article.platform} />
                         ) : null}
-                        <ArticleBody onClick={handleClick} cover={cover?.data ?? undefined} article={article} />
+                        <ArticleBody
+                            cover={cover.data ?? syncCover ?? undefined}
+                            article={article}
+                            href={articleUrl}
+                            onHrefClick={handleArticleLinkClick}
+                        />
                     </div>
                 )}
             </ShareButtonWithAnimationContext>

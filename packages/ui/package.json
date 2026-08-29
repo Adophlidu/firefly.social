@@ -23,6 +23,10 @@
         "./ReasoningMarkdown.module.css": "./src/ReasoningMarkdown.module.css",
         "./Markdown.module.css": "./src/Markdown.module.css",
         "./MarkdownLink.module.css": "./src/MarkdownLink.module.css",
+        "./cjkFriendlyStrong": {
+            "types": "./src/cjkFriendlyStrong.ts",
+            "import": "./src/cjkFriendlyStrong.ts"
+        },
         "./chatToolTypes": {
             "types": "./src/chatToolTypes.ts",
             "import": "./src/chatToolTypes.ts"

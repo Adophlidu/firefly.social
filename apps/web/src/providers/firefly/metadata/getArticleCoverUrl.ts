@@ -2,6 +2,7 @@ import { ArticlePlatform } from '@dimensiondev/enums';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { cache } from 'react';
 
+import { resolveArticleCoverUrlSync } from '#/helpers/resolveArticleCoverUrl.js';
 import { getMirrorCoverFromArticleUrl } from '#/providers/firefly/metadata/getMirrorCoverFromArticleUrl.js';
 import type { Article } from '#/providers/types/Article.js';
 
@@ -11,7 +12,8 @@ import type { Article } from '#/providers/types/Article.js';
  * both the page content and generateMetadata.
  */
 export const getArticleCoverUrl = cache(async (article: Article): Promise<string | null> => {
-    if (article.coverUrl) return article.coverUrl;
+    const syncCover = resolveArticleCoverUrlSync(article);
+    if (syncCover) return syncCover;
     if (article.platform !== ArticlePlatform.Mirror || !article.origin) return null;
 
     return (await runInSafeAsync(() => getMirrorCoverFromArticleUrl(article.origin!))) ?? null;

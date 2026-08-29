@@ -47,7 +47,7 @@ export function ActivityCellHeader({
             <div className="flex flex-1 grow flex-row items-center truncate text-[15px] leading-6 max-md:max-w-[calc(100%_-_56px)]">
                 <ConditionalLink
                     href={authorUrl}
-                    className="block max-w-full truncate font-bold text-main"
+                    className="relative z-1 block max-w-full truncate font-bold text-main"
                     target={target}
                     onClick={onClickLink}
                 >
@@ -57,7 +57,7 @@ export function ActivityCellHeader({
                 {displayName ? (
                     <ConditionalLink
                         href={authorUrl}
-                        className="ml-2 block min-w-0 max-w-full truncate text-secondary max-md:hidden"
+                        className="relative z-1 ml-2 block min-w-0 max-w-full truncate text-secondary max-md:hidden"
                         target={target}
                         onClick={onClickLink}
                     >
@@ -80,11 +80,10 @@ export function ActivityCellHeader({
                     </Time>
                 ) : null}
 
-                {icon ? <span className="mx-1"> · </span> : null}
                 {icon}
             </div>
 
-            <div className="flex shrink-0 items-center space-x-2">{children}</div>
+            <div className="relative z-1 flex shrink-0 items-center space-x-2">{children}</div>
         </div>
     );
 }

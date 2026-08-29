@@ -18,6 +18,45 @@
     clear: both;
 }
 
+/* Paragraph HTML ships Tailwind margin classes (e.g. !mt-8 !mb-4) that JIT
+   never emits because they only appear in remote article markup. */
+.paragraph-article h1,
+.paragraph-article h2,
+.paragraph-article h3,
+.paragraph-article h4,
+.paragraph-article h5,
+.paragraph-article h6 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.paragraph-article h1 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.paragraph-article h2,
+.paragraph-article h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.paragraph-article h1:first-child,
+.paragraph-article h2:first-child,
+.paragraph-article h3:first-child,
+.paragraph-article h4:first-child,
+.paragraph-article h5:first-child,
+.paragraph-article h6:first-child {
+    margin-top: 0;
+}
+
+.paragraph-article .toc h3,
+.paragraph-article .twitter-summary h2,
+.paragraph-article .twitter-summary-card-text h2 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
 .paragraph-article .embedly-embed {
     @apply mx-auto w-full rounded-md;
 }
@@ -457,100 +496,105 @@
     }
 }
 
-.paragraph-article .tiptap {
-    table {
-        table-layout: fixed;
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
+.paragraph-article table {
+    /* TipTap serializes tables with inline min-width: 50px, which collapses the grid. */
+    table-layout: auto;
+    width: 100%;
+    min-width: 100% !important;
+    max-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 1.25rem 0;
+
+    td,
+    th {
+        min-width: 1em;
+        padding: 0.75rem;
+        text-align: left;
+        vertical-align: top;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        font-size: 0.875rem;
+        line-height: 1.5;
+
+        > * {
+            margin-bottom: 0;
+        }
+    }
+
+    th {
+        font-weight: 600;
+        background-color: var(--color-bg);
+        color: rgb(var(--color-main));
+    }
+
+    tr td,
+    tr th {
+        border-width: 0;
+        border-style: solid;
+        border-color: var(--color-line2);
+    }
+
+    tr:first-child td,
+    tr:first-child th {
+        border-top-width: 1px;
+    }
+
+    tr td,
+    tr th {
+        border-bottom-width: 1px;
+        border-right-width: 1px;
+    }
+
+    td:first-child,
+    th:first-child {
+        border-left-width: 1px;
+    }
+
+    tr:first-child td:first-child,
+    tr:first-child th:first-child {
+        border-top-left-radius: 8px;
+    }
+
+    tr:first-child td:last-child,
+    tr:first-child th:last-child {
+        border-top-right-radius: 8px;
+    }
+
+    tr:last-child td:first-child,
+    tr:last-child th:first-child {
+        border-bottom-left-radius: 8px;
+    }
+
+    tr:last-child td:last-child,
+    tr:last-child th:last-child {
+        border-bottom-right-radius: 8px;
+    }
+
+    .column-resize-handle {
+        background-color: #adf;
+        bottom: -2px;
+        position: absolute;
+        right: -2px;
+        pointer-events: none;
+        top: 0;
+        width: 4px;
+    }
+
+    p {
         margin: 0;
+    }
 
-        td,
-        th {
-            min-width: 1em;
-            @apply px-3 py-3.5 text-sm sm:px-6;
+    a {
+        word-break: break-word;
+    }
+}
 
-            > * {
-                margin-bottom: 0;
-            }
-        }
-
-        tr td,
-        tr th {
-            border-width: 0;
-        }
-
-        /* top */
-        tr:first-child td,
-        tr:first-child th {
-            border-top-width: 2px;
-        }
-
-        /* bottom */
-        tr td,
-        tr th {
-            border-bottom-width: 2px;
-        }
-
-        /* left */
-        td:first-child,
-        th:first-child {
-            border-left-width: 2px;
-        }
-
-        /* right */
-        tr td,
-        tr th {
-            border-right-width: 2px;
-        }
-
-        /* top-left border-radius */
-        tr:first-child td:first-child,
-        tr:first-child th:first-child {
-            border-top-left-radius: 6px;
-        }
-
-        /* top-right border-radius */
-        tr:first-child td:last-child,
-        tr:first-child th:last-child {
-            border-top-right-radius: 6px;
-        }
-
-        /* bottom-left border-radius */
-        tr:last-child td:first-child,
-        tr:last-child th:first-child {
-            border-bottom-left-radius: 6px;
-        }
-
-        /* bottom-right border-radius */
-        tr:last-child td:last-child {
-            border-bottom-right-radius: 6px;
-        }
-
-        tr td {
-            border-style: solid;
-            border-color: var(--text-custom-100, #e7eaed);
-        }
-
-        tr th {
-            border-style: solid;
-            border-color: var(--text-custom-500, #ced4da);
-            font-weight: inherit !important;
-        }
-
-        .column-resize-handle {
-            background-color: #adf;
-            bottom: -2px;
-            position: absolute;
-            right: -2px;
-            pointer-events: none;
-            top: 0;
-            width: 4px;
-        }
-
-        p {
-            margin: 0;
-        }
+@media (min-width: 640px) {
+    .paragraph-article table td,
+    .paragraph-article table th {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
     }
 }
 
@@ -616,9 +660,10 @@
 .paragraph-article pre {
     background: #0d0d0d;
     border-radius: 0.5rem;
-    color: #fff;
-    font-family: 'JetBrainsMono', monospace;
+    color: #e6edf3;
+    font-family: 'JetBrainsMono', ui-monospace, Menlo, Monaco, Consolas, monospace;
     padding: 0.75rem 1rem;
+    margin: 1.25rem 0;
     overflow: auto;
 }
 
@@ -628,10 +673,88 @@
 
 .paragraph-article code {
     border: 0;
-    font-family: 'Menlo';
+    font-family: 'Menlo', ui-monospace, Monaco, Consolas, monospace;
     font-size: 14px;
     font-weight: 400;
     line-height: 25px;
+}
+
+.paragraph-article :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    line-height: inherit;
+    background: rgba(175, 184, 193, 0.2);
+}
+
+.paragraph-article .markdown-body.dark :not(pre) > code {
+    background: rgba(110, 118, 129, 0.32);
+}
+
+.paragraph-article pre code {
+    display: block;
+    background: transparent;
+    color: inherit;
+    line-height: 1.6;
+    white-space: pre;
+    tab-size: 2;
+}
+
+/* Paragraph pre is always dark; token hues match GitHub dark syntax colors. */
+.paragraph-article pre .hljs-comment,
+.paragraph-article pre .hljs-code,
+.paragraph-article pre .hljs-formula {
+    color: #8b949e;
+}
+
+.paragraph-article pre .hljs-quote {
+    color: #7ee787;
+}
+
+.paragraph-article pre .hljs-keyword,
+.paragraph-article pre .hljs-doctag,
+.paragraph-article pre .hljs-type,
+.paragraph-article pre .hljs-template-tag,
+.paragraph-article pre .hljs-variable.language_ {
+    color: #ff7b72;
+}
+
+.paragraph-article pre .hljs-title,
+.paragraph-article pre .hljs-title.class_,
+.paragraph-article pre .hljs-title.class_.inherited__,
+.paragraph-article pre .hljs-title.function_,
+.paragraph-article pre .hljs-section {
+    color: #d2a8ff;
+}
+
+.paragraph-article pre .hljs-attr,
+.paragraph-article pre .hljs-attribute,
+.paragraph-article pre .hljs-literal,
+.paragraph-article pre .hljs-meta,
+.paragraph-article pre .hljs-number,
+.paragraph-article pre .hljs-operator,
+.paragraph-article pre .hljs-variable,
+.paragraph-article pre .hljs-template-variable,
+.paragraph-article pre .hljs-selector-attr,
+.paragraph-article pre .hljs-selector-class,
+.paragraph-article pre .hljs-selector-id {
+    color: #79c0ff;
+}
+
+.paragraph-article pre .hljs-regexp,
+.paragraph-article pre .hljs-string,
+.paragraph-article pre .hljs-meta .hljs-string {
+    color: #a5d6ff;
+}
+
+.paragraph-article pre .hljs-built_in,
+.paragraph-article pre .hljs-symbol {
+    color: #ffa657;
+}
+
+.paragraph-article pre .hljs-name,
+.paragraph-article pre .hljs-selector-tag,
+.paragraph-article pre .hljs-selector-pseudo {
+    color: #7ee787;
 }
 
 .paragraph-article .center-contents {

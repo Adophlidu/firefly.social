@@ -34,6 +34,21 @@ describe('CSP handler', () => {
         expect(policy).toContain('https://firefly-social-ui-canary.firefly.social');
     });
 
+    test('allows YouTube embed origins for article iframes', () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/article/nuq9lqfv4g3d'), () =>
+            NextResponse.next(),
+        );
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+
+        expect(policy).toContain('frame-src');
+        expect(policy).toContain('youtube.com');
+        expect(policy).toContain('*.youtube.com');
+        expect(policy).toContain('youtube-nocookie.com');
+        expect(policy).toContain('*.youtube-nocookie.com');
+    });
+
     test('allows Vercel Sandbox preview origins for the Media Viewer iframe', () => {
         const response = handleCSP(new NextRequest('https://firefly.social/chat'), () => NextResponse.next());
         const policy =

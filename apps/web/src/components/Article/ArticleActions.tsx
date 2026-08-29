@@ -57,7 +57,7 @@ export const ArticleActions = memo<ArticleActionsProps>(function ArticleActions(
     const handleTipsClick = useCallback(() => window.close(), []);
 
     return (
-        <div className="flex items-center justify-end gap-1 text-second">
+        <div className="relative z-1 flex h-7 items-center justify-end gap-1 text-second">
             <LikeButton type={Source.Article} data={article} hiddenCount />
             <Bookmark
                 loading={isLoading || bookmarkMutationLoading}

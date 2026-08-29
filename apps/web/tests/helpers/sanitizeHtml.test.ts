@@ -33,6 +33,34 @@ describe('sanitizeHtml', () => {
         expect(sanitizeHtml(malicious)).toBe('<p>Hello</p>');
     });
 
+    it('keeps Matters YouTube embed iframes', () => {
+        const html =
+            '<figure class="embed embed-video" data-provider="youtube"><div class="iframe-container"><iframe src="https://www.youtube.com/embed/1G0um1Vg6LM?rel=0" loading="lazy" allowfullscreen frameborder="0"></iframe></div></figure>';
+
+        const sanitized = sanitizeHtml(html);
+        expect(sanitized).toContain('src="https://www.youtube.com/embed/1G0um1Vg6LM?rel=0"');
+        expect(sanitized).toContain('<iframe');
+        expect(sanitized).toMatch(/referrerpolicy="(origin|strict-origin-when-cross-origin)"/);
+        expect(sanitized).toContain('accelerometer; autoplay; clipboard-write; encrypted-media');
+    });
+
+    it('keeps privacy-enhanced YouTube embed iframes', () => {
+        const html = '<iframe src="https://www.youtube-nocookie.com/embed/1G0um1Vg6LM"></iframe>';
+        const sanitized = sanitizeHtml(html);
+        expect(sanitized).toContain('src="https://www.youtube-nocookie.com/embed/1G0um1Vg6LM"');
+        expect(sanitized).toMatch(/referrerpolicy="(origin|strict-origin-when-cross-origin)"/);
+    });
+
+    it('strips iframes that are not on the article embed allowlist', () => {
+        const malicious = '<p>Hello</p><iframe src="https://evil.example/embed"></iframe>';
+        expect(sanitizeHtml(malicious)).toBe('<p>Hello</p>');
+    });
+
+    it('strips YouTube-looking iframes that are not https', () => {
+        const malicious = '<iframe src="http://www.youtube.com/embed/1G0um1Vg6LM"></iframe>';
+        expect(sanitizeHtml(malicious)).toBe('');
+    });
+
     it('renders an SSR-safe empty shell before browser sanitization is available', () => {
         const html = renderToStaticMarkup(
             createElement(SanitizerDiv, {

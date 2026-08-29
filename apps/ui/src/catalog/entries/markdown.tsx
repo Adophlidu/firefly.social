@@ -1,5 +1,9 @@
 import type { CatalogCategory } from '#/catalog/types.js';
 import {
+    ARTICLE_EXCERPT_PREVIEW_SAMPLES,
+    ArticleExcerptPreviewDemo,
+} from '#/components/catalog/markdown/ArticleExcerptPreviewDemo.js';
+import {
     MarkdownDemo,
     MarkdownStreamingDemo,
     SEARCH_CITATION_TURNS,
@@ -17,6 +21,28 @@ export const markdownCategory: CatalogCategory = {
     description:
         'Agent streaming reply body. Live @dimensiondev/ui/Markdown — GitHub Flavored Markdown plus CJK-friendly strong, chip links, and fenced CodeBlock highlighting once the reply settles.',
     entries: [
+        {
+            slug: 'article-excerpt-preview',
+            title: 'Article Excerpt Preview',
+            description:
+                'Live @dimensiondev/ui/ArticleExcerptPreview — cover-sized inline preview used on article timeline cards when there is no hero image. Headings and lists flatten into one block; emphasis is parsed but rendered at regular weight.',
+            examples: [
+                {
+                    label: 'timeline',
+                    description: 'CJK article body, same 510×260 frame as a hero image.',
+                    render: <ArticleExcerptPreviewDemo markdown={ARTICLE_EXCERPT_PREVIEW_SAMPLES.timeline} />,
+                    usage: `import { ArticleExcerptPreview } from '@dimensiondev/ui/ArticleExcerptPreview';
+
+<ArticleExcerptPreview markdown={preview} />`,
+                },
+                {
+                    label: 'mixed markdown',
+                    description: 'Headings, lists, and emphasis flatten into regular-weight inline text.',
+                    render: <ArticleExcerptPreviewDemo markdown={ARTICLE_EXCERPT_PREVIEW_SAMPLES.mixed} />,
+                    usage: `<ArticleExcerptPreview markdown={preview} />`,
+                },
+            ],
+        },
         {
             slug: 'all-formats',
             title: 'All Formats',

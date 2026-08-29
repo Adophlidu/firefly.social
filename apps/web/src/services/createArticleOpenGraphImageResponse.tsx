@@ -10,7 +10,7 @@ import { ImageResponse } from 'next/og.js';
 import type { HTMLProps } from 'react';
 
 import { fetchImageAsBase64 } from '#/helpers/fetchAvatarAsBase64.js';
-import { getArticleHtmlContent } from '#/helpers/getArticleHtmlContent.js';
+import { getArticleExcerpt } from '#/helpers/getArticleExcerpt.js';
 import { getImageMetaFromUrl } from '#/helpers/getImageMetaFromUrl.js';
 import { getPublicUrl } from '#/helpers/getPublicUrl.js';
 import type { Article } from '#/providers/types/Article.js';
@@ -55,23 +55,6 @@ function formatAuthorName(article: Article) {
     if (displayName && !isValidAddressEthereum(displayName)) return displayName;
 
     return formatAddress(id, 4);
-}
-
-function getArticlePlainText(article: Article) {
-    return getArticleHtmlContent(article)
-        .replace(/<[^>]*>/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
-function getArticleExcerpt(article: Article) {
-    const plainText = getArticlePlainText(article);
-    if (!plainText) return '';
-
-    const title = article.title.trim();
-    if (plainText === title) return '';
-
-    return plainText.startsWith(title) ? plainText.slice(title.length).trim() : plainText;
 }
 
 async function CoverImage({ src }: { src: string }) {
