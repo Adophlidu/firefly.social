@@ -21,9 +21,13 @@ interface HomeEntryProps {
 }
 
 function isDiscoverPath(pathname: string) {
-    return [SourceInURL.Posts, SourceInURL.Prediction, SourceInURL.Activities, SourceInURL.WorldCup].some(
-        (p) => pathname === `/${p}`,
-    );
+    return [
+        SourceInURL.Posts,
+        SourceInURL.Prediction,
+        SourceInURL.Predictions,
+        SourceInURL.Activities,
+        SourceInURL.WorldCup,
+    ].some((p) => pathname === `/${p}`);
 }
 
 export function HomeEntry({ collapsed }: HomeEntryProps) {

@@ -2,27 +2,40 @@ import { Locale } from '@dimensiondev/enums';
 import { createPageable } from '@dimensiondev/utils/pageable';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { cacheLife, getDiscoverPredictionList, recordHomeFeedServeTrace, traceHomeFeed } = vi.hoisted(() => {
-    const traceHomeFeed = vi.fn(
-        async (
-            _name: string,
-            _attributes: Record<string, unknown>,
-            load: (span: { setAttribute: ReturnType<typeof vi.fn> }) => Promise<unknown>,
-        ) => load({ setAttribute: vi.fn() }),
-    );
-    return {
-        cacheLife: vi.fn(),
-        getDiscoverPredictionList: vi.fn(),
-        recordHomeFeedServeTrace: vi.fn(async (attributes: Record<string, unknown>, failure?: { error: unknown }) => {
-            await traceHomeFeed('home.feed.serve', attributes, async () => {
-                if (failure) throw failure.error;
-            }).catch(() => undefined);
-        }),
-        traceHomeFeed,
-    };
-});
+import type { DeadlineResult } from '#/helpers/withDeadline.js';
+
+const { cacheLife, getDiscoverPredictionList, recordHomeFeedServeTrace, traceHomeFeed, withDeadline } = vi.hoisted(
+    () => {
+        const traceHomeFeed = vi.fn(
+            async (
+                _name: string,
+                _attributes: Record<string, unknown>,
+                load: (span: { setAttribute: ReturnType<typeof vi.fn> }) => Promise<unknown>,
+            ) => load({ setAttribute: vi.fn() }),
+        );
+        return {
+            cacheLife: vi.fn(),
+            getDiscoverPredictionList: vi.fn(),
+            withDeadline: vi.fn(
+                async (load: (signal: AbortSignal) => Promise<unknown>): Promise<DeadlineResult<unknown>> => ({
+                    done: true,
+                    value: await load(new AbortController().signal),
+                }),
+            ),
+            recordHomeFeedServeTrace: vi.fn(
+                async (attributes: Record<string, unknown>, failure?: { error: unknown }) => {
+                    await traceHomeFeed('home.feed.serve', attributes, async () => {
+                        if (failure) throw failure.error;
+                    }).catch(() => undefined);
+                },
+            ),
+            traceHomeFeed,
+        };
+    },
+);
 
 vi.mock('next/cache.js', () => ({ cacheLife }));
+vi.mock('#/helpers/withDeadline.js', () => ({ withDeadline }));
 vi.mock('#/helpers/homeFeedTracing.js', () => ({
     getHomeFeedCacheAge: () => 0,
     getHomeFeedTelemetryTimestamp: () => 0,
@@ -47,6 +60,12 @@ const activity = {
 describe('getDiscoverPredictionPageData', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        withDeadline.mockImplementation(
+            async (load: (signal: AbortSignal) => Promise<unknown>): Promise<DeadlineResult<unknown>> => ({
+                done: true,
+                value: await load(new AbortController().signal),
+            }),
+        );
         getDiscoverPredictionList.mockImplementation((options) =>
             Promise.resolve(createPageable([activity], options.indicator)),
         );
@@ -100,5 +119,21 @@ describe('getDiscoverPredictionPageData', () => {
             { duration_ms: expect.any(Number), route: 'prediction' },
             { error: expect.any(Error) },
         );
+    });
+
+    test('returns a short-cached empty seed when the provider misses the deadline', async () => {
+        withDeadline.mockResolvedValue({ done: false });
+
+        const seed = await getDiscoverPredictionPageData(Locale.en);
+
+        expect(seed).toEqual({
+            data: {
+                pages: [expect.objectContaining({ data: [] })],
+                pageParams: [''],
+            },
+            status: 'partial',
+        });
+        expect(cacheLife).toHaveBeenCalledWith('homeFeedPartial');
+        expect(getDiscoverPredictionList).not.toHaveBeenCalled();
     });
 });

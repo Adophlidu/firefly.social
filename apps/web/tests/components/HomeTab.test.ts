@@ -85,6 +85,36 @@ describe('HomeTabs', () => {
             expectedSource: Source.Prediction,
             expectedSourceCount: '3',
             expectedTab: 'For you',
+            pathname: '/predictions',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/prediction',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/zh-Hans/predictions',
+        },
+        {
+            expectedSource: Source.Activities,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/activities',
+        },
+        {
+            expectedSource: Source.Activities,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
+            pathname: '/zh-Hant/activities',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '3',
+            expectedTab: 'For you',
             pathname: '/world-cup-feed',
         },
         {
@@ -104,6 +134,24 @@ describe('HomeTabs', () => {
             expectedSourceCount: '4',
             expectedTab: 'Following',
             pathname: '/zh-Hans/following/posts',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '4',
+            expectedTab: 'Following',
+            pathname: '/following/predictions',
+        },
+        {
+            expectedSource: Source.Prediction,
+            expectedSourceCount: '4',
+            expectedTab: 'Following',
+            pathname: '/following/prediction',
+        },
+        {
+            expectedSource: Source.Activities,
+            expectedSourceCount: '4',
+            expectedTab: 'Following',
+            pathname: '/following/activities',
         },
     ])('renders the route tab for $pathname', ({ expectedSource, expectedSourceCount, expectedTab, pathname }) => {
         navigationState.pathname = pathname;

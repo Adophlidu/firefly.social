@@ -115,7 +115,9 @@ export enum SourceInURL {
     X = 'x',
     Transactions = 'trades',
     Activities = 'activities',
-    Prediction = 'predictions',
+    /** Legacy slug — permanently redirected to `Predictions`. */
+    Prediction = 'prediction',
+    Predictions = 'predictions',
     Polymarket = 'polymarket',
     WorldCup = 'world-cup-feed',
 }

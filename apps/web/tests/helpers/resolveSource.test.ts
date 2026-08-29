@@ -27,6 +27,7 @@ describe('resolveSource', () => {
     test('maps the polymarket segment onto Source.Prediction', () => {
         expect(resolveSource(SourceInURL.Polymarket)).toBe(Source.Prediction);
         expect(resolveSource(SourceInURL.Prediction)).toBe(Source.Prediction);
+        expect(resolveSource(SourceInURL.Predictions)).toBe(Source.Prediction);
     });
 
     test('throws for a segment with no mapping', () => {
@@ -56,6 +57,13 @@ describe('resolveSourceFromUrlNoFallback', () => {
 
     test('resolves a valid segment', () => {
         expect(resolveSourceFromUrlNoFallback(SourceInURL.Bsky)).toBe(Source.Bsky);
+    });
+
+    test('resolves both the current and legacy prediction segments', () => {
+        expect(resolveSourceFromUrlNoFallback(SourceInURL.Predictions)).toBe(Source.Prediction);
+        expect(resolveSourceFromUrlNoFallback(SourceInURL.Prediction)).toBe(Source.Prediction);
+        expect(resolveSourceFromUrl(SourceInURL.Predictions)).toBe(Source.Prediction);
+        expect(resolveSourceFromUrl(SourceInURL.Prediction)).toBe(Source.Prediction);
     });
 });
 

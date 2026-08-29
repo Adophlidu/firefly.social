@@ -44,7 +44,7 @@ export const resolveSourceInUrlForApi = createLookupTableResolver<Source, Source
         [Source.Tokens]: SourceInURL.Tokens,
         [Source.DAOs]: SourceInURL.DAOs,
         [Source.Polymarket]: SourceInURL.Polymarket,
-        [Source.Prediction]: SourceInURL.Prediction,
+        [Source.Prediction]: SourceInURL.Predictions,
         [Source.WorldCup]: SourceInURL.WorldCup,
         [Source.Telegram]: SourceInURL.Telegram,
         [Source.Google]: SourceInURL.Google,

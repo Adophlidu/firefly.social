@@ -19,7 +19,7 @@ const BOOKMARK_SOURCE_PARAMS: SourceInURL[] = [
     SourceInURL.Farcaster,
     SourceInURL.Bsky,
     SourceInURL.Tokens,
-    SourceInURL.Prediction,
+    SourceInURL.Predictions,
     SourceInURL.Article,
     SourceInURL.DAOs,
 ];

@@ -36,5 +36,6 @@ describe('narrowToSocialSourceInURL', () => {
     test('defaults every non-social segment to the Farcaster segment', () => {
         expect(narrowToSocialSourceInURL(SourceInURL.Wallet)).toBe(SourceInURL.Farcaster);
         expect(narrowToSocialSourceInURL(SourceInURL.Prediction)).toBe(SourceInURL.Farcaster);
+        expect(narrowToSocialSourceInURL(SourceInURL.Predictions)).toBe(SourceInURL.Farcaster);
     });
 });

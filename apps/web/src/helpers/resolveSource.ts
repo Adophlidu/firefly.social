@@ -20,6 +20,7 @@ export const resolveSource = createLookupTableResolver<SourceInURL, Source>(
         [SourceInURL.Tokens]: Source.Tokens,
         [SourceInURL.DAOs]: Source.DAOs,
         [SourceInURL.Prediction]: Source.Prediction,
+        [SourceInURL.Predictions]: Source.Prediction,
         [SourceInURL.Polymarket]: Source.Prediction,
         [SourceInURL.WorldCup]: Source.WorldCup,
         [SourceInURL.Telegram]: Source.Telegram,
@@ -56,6 +57,7 @@ export const resolveSocialSourceFromUrl = (source: SourceInURL | string) => {
 
 export const resolveSourceFromUrlNoFallback = (source?: SourceInURL | string | null) => {
     try {
+        if (!source) return null;
         return resolveSource(source as SourceInURL);
     } catch {
         return null;

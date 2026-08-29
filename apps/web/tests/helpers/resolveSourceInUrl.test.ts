@@ -38,6 +38,11 @@ describe('resolveSourceInUrl', () => {
         expect(resolveSourceInUrl(Source.Lens)).toBe(SourceInURL.Lens);
         expect(resolveSourceInUrl(Source.Bsky)).toBe(SourceInURL.Bsky);
     });
+
+    test('emits the canonical Predictions slug, not the redirected Prediction slug', () => {
+        expect(resolveSourceInUrl(Source.Prediction)).toBe(SourceInURL.Predictions);
+        expect(resolveSourceInUrlForApi(Source.Prediction)).toBe(SourceInURL.Predictions);
+    });
 });
 
 describe('resolveSocialSourceInUrl', () => {
