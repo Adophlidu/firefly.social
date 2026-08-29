@@ -1,4 +1,3 @@
-import { io } from 'next/cache.js';
 import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
@@ -14,7 +13,6 @@ export const instant = false;
 export const prefetch = 'partial';
 
 export default async function WorldCupFeedPage() {
-    await io();
     let initialFeedSeed;
     try {
         initialFeedSeed = await getWorldCupFeedPageData();

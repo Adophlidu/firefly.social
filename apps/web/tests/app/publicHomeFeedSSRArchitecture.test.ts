@@ -36,6 +36,21 @@ describe('public Home feed SSR architecture', () => {
         expect(scanCallbackLayout).toContain('export const instant = false;');
     });
 
+    it('does not mark Home feed pages as request-time before the cached Seed is ready', () => {
+        const homeFeedPages = [
+            'src/app/[locale]/(normal)/(home)/(discover)/posts/page.tsx',
+            'src/app/[locale]/(normal)/(home)/(discover)/activities/page.tsx',
+            'src/app/[locale]/(normal)/(home)/(discover)/predictions/page.tsx',
+            'src/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/page.tsx',
+        ];
+
+        for (const path of homeFeedPages) {
+            const source = readSource(path);
+            expect(source).toContain('export const instant = false;');
+            expect(source).not.toContain('await io()');
+        }
+    });
+
     it('keeps the Events query clock behind a data-bearing boundary', () => {
         const eventsPage = readSource('src/app/[locale]/(event)/events/page.tsx');
         const eventsList = readSource('src/app/[locale]/(event)/events/EventsList.tsx');

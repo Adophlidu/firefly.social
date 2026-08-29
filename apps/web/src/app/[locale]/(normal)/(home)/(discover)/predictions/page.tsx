@@ -1,4 +1,3 @@
-import { io } from 'next/cache.js';
 import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
@@ -18,7 +17,6 @@ export const instant = false;
 export const prefetch = 'partial';
 
 export default async function DiscoverBets({ params }: { params: Promise<{ locale: string }> }) {
-    await io();
     const { locale: localeParam } = await params;
     const locale = resolveLocale(localeParam);
     let initialFeedSeed;
