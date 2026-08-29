@@ -31,6 +31,8 @@ import { PredictionMenu } from '#/components/SideBar/PredictionMenu.js';
 import { Profile } from '#/components/SideBar/Profile.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 import { dynamic } from '#/esm/dynamic.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { capturePerpsEvent } from '#/providers/telemetry/capturePerpsEvent.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useNavigatorState } from '#/store/useNavigatorStore.js';
@@ -47,9 +49,12 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
     const pathname = usePathname();
     const isDesktop = useIsLarge();
     const mounted = useMounted();
+    const isLogin = useIsLogin();
+    const isLoginFirefly = useIsLoginFirefly();
     const { updateSidebarOpen } = useNavigatorState();
 
     const settingsHref = mounted && isDesktop ? '/settings/general' : PageRoute.Settings;
+    const showAccountMenus = mounted && (isLogin || isLoginFirefly);
 
     return (
         <nav className="relative flex min-h-[658px] flex-1 flex-col">
@@ -84,16 +89,20 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       match: () => isRoutePathname(pathname, PageRoute.Messages),
                                   }
                                 : null,
-                            {
-                                href: PageRoute.Notifications,
-                                name: <Trans>Notifications</Trans>,
-                                match: () => pathname.startsWith(PageRoute.Notifications),
-                            },
-                            {
-                                href: PageRoute.Bookmarks,
-                                name: <Trans>Bookmarks</Trans>,
-                                match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
-                            },
+                            showAccountMenus
+                                ? {
+                                      href: PageRoute.Notifications,
+                                      name: <Trans>Notifications</Trans>,
+                                      match: () => pathname.startsWith(PageRoute.Notifications),
+                                  }
+                                : null,
+                            showAccountMenus
+                                ? {
+                                      href: PageRoute.Bookmarks,
+                                      name: <Trans>Bookmarks</Trans>,
+                                      match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
+                                  }
+                                : null,
                             envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled
                                 ? {
                                       href: PageRoute.Chat,
@@ -101,10 +110,12 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       match: () => isRoutePathname(pathname, PageRoute.Chat),
                                   }
                                 : null,
-                            {
-                                href: '/profile',
-                                name: <Trans>Profile</Trans>,
-                            },
+                            showAccountMenus
+                                ? {
+                                      href: '/profile',
+                                      name: <Trans>Profile</Trans>,
+                                  }
+                                : null,
                             {
                                 href: PageRoute.Events,
                                 name: <Trans>Exclusive Events</Trans>,

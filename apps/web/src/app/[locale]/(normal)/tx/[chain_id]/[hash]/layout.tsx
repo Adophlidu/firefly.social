@@ -7,9 +7,5 @@ type Props = LayoutProps<{ hash: string; chain_id: string }>;
 
 // Every /tx/* route requires a signed-in user.
 export default async function TxPageLayout(props: Props) {
-    return (
-        <LoginRequiredGuard source={Source.Posts}>
-            {props.children}
-        </LoginRequiredGuard>
-    );
+    return <LoginRequiredGuard source={Source.Posts}>{props.children}</LoginRequiredGuard>;
 }

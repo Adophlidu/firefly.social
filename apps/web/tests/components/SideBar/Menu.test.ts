@@ -1,0 +1,172 @@
+/// @vitest-environment jsdom
+
+import { cleanup, render, screen } from '@testing-library/react';
+import { createElement } from 'react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { Menu } from '#/components/SideBar/Menu.js';
+
+const { menuState } = vi.hoisted(() => ({
+    menuState: { isLogin: false, isLoginFirefly: false, mounted: true },
+}));
+
+vi.mock('@dimensiondev/assets/circle-share.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/perpetuals.selected.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/perpetuals.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/setting.selected.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/setting.svg', () => ({ default: () => null }));
+
+vi.mock('@lingui/react/macro', () => ({
+    Trans: ({ children }: { children?: unknown }) => children,
+}));
+
+vi.mock('@dimensiondev/hooks/useMediaQuery', () => ({
+    useIsLarge: () => true,
+}));
+
+vi.mock('@dimensiondev/hooks/useMounted', () => ({
+    useMounted: () => menuState.mounted,
+}));
+
+vi.mock('@dimensiondev/ui/BaseMenuItem', () => ({
+    BaseMenuItem: ({ menuName }: { menuName: unknown }) => createElement('span', null, menuName),
+}));
+
+vi.mock('next/navigation.js', () => ({
+    usePathname: () => '/',
+}));
+
+vi.mock('#/components/Link.js', () => ({
+    Link: ({ children }: { children?: unknown }) => createElement('a', null, children),
+}));
+
+vi.mock('#/components/OpenFireflyAppButton.js', () => ({
+    OpenFireflyAppButton: ({ children }: { children?: unknown }) => createElement('div', null, children),
+}));
+
+vi.mock('#/components/Perps/marketSelection.js', () => ({
+    DEFAULT_PERPS_MARKET: 'BTC-USDC',
+    toPerpsMarketPath: (market: string) => `/perpetuals/${market}`,
+}));
+
+vi.mock('#/components/SideBar/BookmarkMenu.js', () => ({
+    BookmarkMenu: () => createElement('span', null, 'Bookmarks'),
+}));
+
+vi.mock('#/components/SideBar/ChatMenu.js', () => ({
+    ChatMenu: () => createElement('span', null, 'Chat'),
+}));
+
+vi.mock('#/components/SideBar/ExclusiveEvents.js', () => ({
+    ExclusiveEvents: () => createElement('span', null, 'Exclusive Events'),
+}));
+
+vi.mock('#/components/SideBar/ExploreEntranceMenu.js', () => ({
+    ExploreEntranceMenu: () => createElement('span', null, 'Explore'),
+}));
+
+vi.mock('#/components/SideBar/HomeEntry.js', () => ({
+    HomeEntry: () => createElement('span', null, 'Home'),
+}));
+
+vi.mock('#/components/SideBar/MessagesMenu.js', () => ({
+    MessagesMenu: () => createElement('span', null, 'Messages'),
+}));
+
+vi.mock('#/components/SideBar/NotificationMenu.js', () => ({
+    NotificationMenu: () => createElement('span', null, 'Notifications'),
+}));
+
+vi.mock('#/components/SideBar/Post.js', () => ({
+    Post: () => null,
+}));
+
+vi.mock('#/components/SideBar/PredictionMenu.js', () => ({
+    PredictionMenu: () => createElement('span', null, 'Predictions'),
+}));
+
+vi.mock('#/components/SideBar/Profile.js', () => ({
+    Profile: () => createElement('span', null, 'Profile'),
+}));
+
+vi.mock('#/components/SideBar/Footer.js', () => ({
+    Footer: () => null,
+}));
+
+vi.mock('#/constants/featureFlags.js', () => ({
+    FEATURE_FLAGS: { messages: false, perpetuals: false },
+}));
+
+vi.mock('#/esm/dynamic.js', () => ({
+    dynamic: () => () => null,
+}));
+
+vi.mock('#/hooks/useIsLogin.js', () => ({
+    useIsLogin: () => menuState.isLogin,
+}));
+
+vi.mock('#/hooks/useIsLoginFirefly.js', () => ({
+    useIsLoginFirefly: () => menuState.isLoginFirefly,
+}));
+
+vi.mock('#/providers/telemetry/capturePerpsEvent.js', () => ({
+    capturePerpsEvent: () => undefined,
+}));
+
+vi.mock('#/store/useNavigatorStore.js', () => ({
+    useNavigatorState: () => ({ updateSidebarOpen: vi.fn() }),
+}));
+
+vi.mock('@dimensiondev/envs/web', () => ({
+    envs: { external: { NEXT_PUBLIC_CHAT: 'disabled' } },
+}));
+
+afterEach(() => {
+    cleanup();
+    menuState.isLogin = false;
+    menuState.isLoginFirefly = false;
+    menuState.mounted = true;
+});
+
+describe('Menu', () => {
+    test('hides notifications, bookmarks, and profile when the user is logged out', () => {
+        render(createElement(Menu));
+
+        expect(screen.queryByText('Notifications')).toBeNull();
+        expect(screen.queryByText('Bookmarks')).toBeNull();
+        expect(screen.queryByText('Profile')).toBeNull();
+        expect(screen.getByText('Explore')).toBeTruthy();
+        expect(screen.getByText('Settings')).toBeTruthy();
+    });
+
+    test('shows notifications, bookmarks, and profile after a social login', () => {
+        menuState.isLogin = true;
+
+        render(createElement(Menu));
+
+        expect(screen.getByText('Notifications')).toBeTruthy();
+        expect(screen.getByText('Bookmarks')).toBeTruthy();
+        expect(screen.getByText('Profile')).toBeTruthy();
+    });
+
+    test('shows notifications, bookmarks, and profile after a Firefly login', () => {
+        menuState.isLoginFirefly = true;
+
+        render(createElement(Menu));
+
+        expect(screen.getByText('Notifications')).toBeTruthy();
+        expect(screen.getByText('Bookmarks')).toBeTruthy();
+        expect(screen.getByText('Profile')).toBeTruthy();
+    });
+
+    test('keeps account menus hidden until the client has mounted', () => {
+        menuState.isLogin = true;
+        menuState.mounted = false;
+
+        render(createElement(Menu));
+
+        expect(screen.queryByText('Notifications')).toBeNull();
+        expect(screen.queryByText('Bookmarks')).toBeNull();
+        expect(screen.queryByText('Profile')).toBeNull();
+    });
+});

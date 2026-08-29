@@ -1,7 +1,7 @@
 'use client';
 
 import type { LoginFallbackSource } from '@dimensiondev/enums';
-import { type HTMLProps, type PropsWithChildren, type ReactNode } from 'react';
+import type { HTMLProps, PropsWithChildren, ReactNode } from 'react';
 
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { isSocialSource } from '#/helpers/isSource.js';

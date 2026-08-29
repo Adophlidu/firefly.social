@@ -16,9 +16,5 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 // Every /polymarket/profile/* route requires a signed-in user.
 export default async function PolymarketProfileLayout(props: Props) {
-    return (
-        <LoginRequiredGuard source={Source.Posts}>
-            {props.children}
-        </LoginRequiredGuard>
-    );
+    return <LoginRequiredGuard source={Source.Posts}>{props.children}</LoginRequiredGuard>;
 }

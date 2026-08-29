@@ -14,9 +14,5 @@ export async function generateMetadata() {
 
 // Every /club/* route requires a signed-in user.
 export default async function DetailLayout({ children }: { children: ReactNode }) {
-    return (
-        <LoginRequiredGuard source={Source.Posts}>
-            {children}
-        </LoginRequiredGuard>
-    );
+    return <LoginRequiredGuard source={Source.Posts}>{children}</LoginRequiredGuard>;
 }
