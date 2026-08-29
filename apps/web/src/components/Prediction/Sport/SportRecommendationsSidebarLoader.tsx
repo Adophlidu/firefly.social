@@ -9,6 +9,8 @@ import { SportRecommendationsSidebar } from '#/components/Prediction/Sport/Sport
 import { STALE_TIMES } from '#/constants/query.js';
 import { formatPolymarketSportsEventForUI } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import { useFireflyAccountId } from '#/hooks/useFireflyAccountId.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { getEventDetail } from '#/providers/firefly/prediction/getEventDetail.js';
 import { getSportRecommendationsResult } from '#/providers/firefly/prediction/getSportRecommendations.js';
 
@@ -23,10 +25,14 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
     advertisement,
     fallback,
 }: SportRecommendationsSidebarLoaderProps) {
+    const isLogin = useIsLogin();
+    const isLoginFirefly = useIsLoginFirefly();
+    const isLoggedIn = isLogin || isLoginFirefly;
     const fireflyAccountId = useFireflyAccountId();
     // fetch event detail to get sport data (league, gameId, tags)
     const { data: detail, isLoading: detailLoading } = useQuery({
         queryKey: ['prediction', 'sidebar-event-detail', id],
+        enabled: isLoggedIn,
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: () => getEventDetail(PredictionPlatform.Polymarket, { id, isMutil: false }),
     });
@@ -47,7 +53,7 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
     // fetch recommendations based on sport data
     const { data: result, isLoading: recommendationsLoading } = useQuery({
         queryKey: ['prediction', 'sidebar-recommendations', id, leagueSlug, fireflyAccountId],
-        enabled: !!sportData?.gameId,
+        enabled: isLoggedIn && !!sportData?.gameId,
         staleTime: STALE_TIMES.MINUTE_5,
         queryFn: sportData?.gameId
             ? () => getSportRecommendationsResult(leagueSlug, sportData.gameId, sportTagSlugs)
@@ -61,6 +67,7 @@ export const SportRecommendationsSidebarLoader = memo(function SportRecommendati
 
     const isLoading = detailLoading || recommendationsLoading;
 
+    if (!isLoggedIn) return <>{fallback ?? null}</>;
     if (!isLoading && (!sportData || !recommendations.length)) return <>{fallback ?? null}</>;
     if (isLoading) return <SportRecommendationsSkeleton />;
 

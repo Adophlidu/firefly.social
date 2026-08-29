@@ -15,6 +15,8 @@ import {
 } from '#/helpers/prediction/category/formatPolymarketSportsEventForUI.js';
 import { RouteResolver } from '#/helpers/RouteResolver.js';
 import { useLocalizedSportsTeamName } from '#/hooks/prediction/useLocalizedSportsTeamName.js';
+import { useIsLogin } from '#/hooks/useIsLogin.js';
+import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import type { PolymarketSportsEvent, PolymarketSportsMarketData } from '#/providers/types/Firefly.js';
 
 interface SportRecommendationsSidebarProps {
@@ -162,6 +164,8 @@ export const SportRecommendationsSidebar = memo(function SportRecommendationsSid
     categorySlug,
     events,
 }: SportRecommendationsSidebarProps) {
+    const isLogin = useIsLogin();
+    const isLoginFirefly = useIsLoginFirefly();
     const items = useMemo(
         () =>
             events.flatMap((event) => {
@@ -171,6 +175,7 @@ export const SportRecommendationsSidebar = memo(function SportRecommendationsSid
         [events],
     );
 
+    if (!isLogin && !isLoginFirefly) return null;
     if (!items.length) return null;
 
     const categoryHref = RouteResolver.predictionCategory({
