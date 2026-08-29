@@ -34,7 +34,7 @@ export const Share = memo<ShareProps>(function Share({ post, disabled = false, c
     return (
         <MoreActionMenu
             className={classNames('z-10', className)}
-            loginRequired={false}
+            source={post.source}
             disabled={disabled}
             buttonClassName="!text-second"
             button={
