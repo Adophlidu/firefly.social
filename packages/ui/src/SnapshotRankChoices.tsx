@@ -38,7 +38,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                             <Reorder.Item key={choice} value={choice}>
                                 <div
                                     className={classNames(
-                                        'border-lightHighlight text-lightHighlight flex w-full items-center justify-between rounded-[10px] border bg-white px-5 py-2',
+                                        'border-lightHighlight text-lightHighlight bg-primaryBottom flex w-full items-center justify-between rounded-[10px] border px-5 py-2',
                                         {
                                             'opacity-40': disabled,
                                         },
@@ -61,7 +61,7 @@ export const SnapshotRankChoices = memo<SnapshotRankChoicesProps>(function Snaps
                         <div
                             key={choice}
                             className={classNames(
-                                'text-commonMain flex w-full items-center justify-between rounded-[10px] border border-transparent bg-white px-5 py-2',
+                                'text-main bg-primaryBottom flex w-full items-center justify-between rounded-[10px] border border-transparent px-5 py-2',
                                 {
                                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,
                                     'opacity-40': disabled,

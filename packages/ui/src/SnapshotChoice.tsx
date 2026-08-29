@@ -19,10 +19,10 @@ export const SnapshotChoice = memo<SnapshotChoiceProps>(function SnapshotChoice(
     return (
         <ClickableArea
             className={classNames(
-                'flex w-full cursor-pointer items-center justify-between rounded-[10px] border bg-white px-5 py-2.5',
+                'bg-primaryBottom flex w-full cursor-pointer items-center justify-between rounded-[10px] border px-5 py-2.5',
                 {
                     'hover:border-lightHighlight hover:text-lightHighlight': !disabled,
-                    'text-commonMain border-transparent': !selected,
+                    'text-main border-transparent': !selected,
                     'border-lightHighlight text-lightHighlight border !py-[7px]': selected,
                     'cursor-default opacity-40': disabled,
                 },

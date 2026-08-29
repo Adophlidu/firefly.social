@@ -40,7 +40,7 @@ export function SnapshotStatus({ status, className }: SnapshotStatusProps) {
                 {
                     '!bg-highlight !text-white !opacity-100': status === SnapshotState.Active,
                     '!bg-highlight !bg-opacity-50 !text-white !opacity-50': status === SnapshotState.Pending,
-                    '!bg-danger !bg-opacity-50 !text-white': status === SnapshotState.Rejected,
+                    '!bg-danger !text-white !opacity-100': status === SnapshotState.Rejected,
                 },
                 className,
             )}

@@ -809,26 +809,27 @@ body {
     list-style: inside;
 }
 
-.snapshot-markup h1 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 2rem;
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: rgb(var(--color-main));
-}
-
+.snapshot-markup h1,
 .snapshot-markup h2,
 .snapshot-markup h3,
 .snapshot-markup h4,
 .snapshot-markup h5,
 .snapshot-markup h6 {
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    line-height: 1.5rem;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+    line-height: 1.4;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
     color: rgb(var(--color-main));
+}
+
+.snapshot-markup h1:first-child,
+.snapshot-markup h2:first-child,
+.snapshot-markup h3:first-child,
+.snapshot-markup h4:first-child,
+.snapshot-markup h5:first-child,
+.snapshot-markup h6:first-child {
+    margin-top: 0;
 }
 
 .snapshot-markup table {
