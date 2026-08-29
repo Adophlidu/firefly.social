@@ -7,6 +7,7 @@ import { Trans } from '@lingui/react/macro';
 import { notFound } from 'next/navigation.js';
 
 import { BookmarkSourceTabs } from '#/app/[locale]/(normal)/bookmarks/[source]/BookmarkSourceTabs.js';
+import { SignedIn } from '#/components/SignedIn.js';
 import { createPageTitleSSR } from '#/helpers/createPageTitle.js';
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { isBookmarkSource } from '#/helpers/isSource.js';
@@ -44,11 +45,13 @@ export default async function Layout(props: Props) {
 
     return (
         <div>
-            <div className="sticky top-[54px] z-20 bg-primaryBottom pb-3 md:top-0">
+            <div className="sticky top-[54px] z-20 bg-primaryBottom md:top-0">
                 <TimelineTitle title={<Trans>Bookmarks</Trans>} />
-                <div className="px-4">
-                    <BookmarkSourceTabs source={source} />
-                </div>
+                <SignedIn>
+                    <div className="px-4">
+                        <BookmarkSourceTabs source={source} />
+                    </div>
+                </SignedIn>
             </div>
             <div className={classNames(source !== Source.Tokens ? 'px-4' : null)}>{props.children}</div>
         </div>
