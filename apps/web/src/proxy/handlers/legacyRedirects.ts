@@ -1,7 +1,9 @@
+import { PageRoute } from '@dimensiondev/enums';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { type NextRequest, NextResponse } from 'next/server.js';
 
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
+import { HOME_SESSION_HINT_COOKIE, parseHomeSessionHint } from '#/helpers/homeSessionHint.js';
 import { parseOldDiscoverUrl } from '#/helpers/parseDiscoverUrl.js';
 import { parseOldEngagementUrl } from '#/helpers/parseEngagementUrl.js';
 import { parseOldBookmarkUrl } from '#/helpers/parseOldBookmarkUrl.js';
@@ -28,7 +30,11 @@ export function handleLegacyRedirects(request: NextRequest, next: () => NextResp
 
     if (pathname === '/' && request.method === 'GET') {
         const destination = request.nextUrl.clone();
-        destination.pathname = '/following/posts';
+        // Signed-in visitors land on their personalized Following feed. Everyone
+        // else (signed out, or hint missing/forged) goes to the public Discover
+        // feed at /posts — never bounce the root straight to /signup.
+        const hint = parseHomeSessionHint(request.cookies.get(HOME_SESSION_HINT_COOKIE)?.value);
+        destination.pathname = hint === '1' ? PageRoute.FollowingPosts : PageRoute.DiscoverPosts;
         return NextResponse.redirect(destination);
     }
 
