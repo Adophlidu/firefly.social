@@ -68,7 +68,7 @@ export async function generateMetadata(props: Props) {
  */
 export default function TokenPageLayout(props: PropsWithChildren<Props>) {
     return (
-        <LoginRequiredGuard source={Source.Posts} autoPrompt>
+        <LoginRequiredGuard source={Source.Posts}>
             <Suspense fallback={<LoadingPage />}>
                 <TokenPageLayoutContent {...props} />
             </Suspense>

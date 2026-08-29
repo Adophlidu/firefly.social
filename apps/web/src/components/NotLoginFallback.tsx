@@ -1,13 +1,13 @@
 'use client';
 
-import { type LoginFallbackSource, type ProfileSource, Source } from '@dimensiondev/enums';
+import { type LoginFallbackSource, PageRoute, Source } from '@dimensiondev/enums';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTableResolver';
 import { Trans } from '@lingui/react/macro';
 import { type HTMLProps, memo, type ReactNode } from 'react';
 
-import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openWalletConnectModal } from '#/controllers/openWalletConnectModal.js';
 import { Image } from '#/esm/Image.js';
 import { resolveFallbackImageUrl } from '#/helpers/resolveFallbackImageUrl.js';
@@ -104,7 +104,7 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
                         openWalletConnectModal();
                         return;
                     }
-                    openLoginModalWithGuard({ source: isNotSocialSource ? undefined : (source as ProfileSource) });
+                    if (bom.location) bom.location.href = PageRoute.Signup;
                 }}
                 aria-label={
                     isWallet

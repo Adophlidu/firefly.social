@@ -6,7 +6,7 @@ import { LoginRequiredGuard } from '#/components/LoginRequiredGuard.js';
 // Every /polymarket/event/* route requires a signed-in user.
 export default function Layout({ children }: { children: ReactNode }) {
     return (
-        <LoginRequiredGuard source={Source.Posts} autoPrompt>
+        <LoginRequiredGuard source={Source.Posts}>
             {children}
         </LoginRequiredGuard>
     );
