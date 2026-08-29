@@ -1,6 +1,7 @@
 import { PageRoute } from '@dimensiondev/enums';
 
 export function isPathnameForceRedirect(pathname: string): boolean {
-    // /posts (Discover) is public — keep it browsable for signed-out visitors.
-    return [PageRoute.Home, PageRoute.FollowingPosts].includes(pathname as PageRoute);
+    // `/` only redirects onward — signed-out visitors land on the public /posts
+    // (Discover) feed, so never force them to /signup from here.
+    return [PageRoute.FollowingPosts].includes(pathname as PageRoute);
 }
