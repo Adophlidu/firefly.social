@@ -409,6 +409,9 @@ import ReactMarkdown from 'react-markdown';
                             <Swatch label="pending">
                                 <SnapshotStatus status={SnapshotState.Pending} />
                             </Swatch>
+                            <Swatch label="passed">
+                                <SnapshotStatus status={SnapshotState.Passed} />
+                            </Swatch>
                             <Swatch label="rejected">
                                 <SnapshotStatus status={SnapshotState.Rejected} />
                             </Swatch>
