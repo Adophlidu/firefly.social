@@ -801,12 +801,45 @@ body {
     white-space: pre-wrap;
 }
 
+.snapshot-markup p,
+.snapshot-markup ul,
+.snapshot-markup ol,
+.snapshot-markup blockquote {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.snapshot-markup > *:first-child {
+    margin-top: 0;
+}
+
+.snapshot-markup > *:last-child {
+    margin-bottom: 0;
+}
+
 .snapshot-markup ol {
-    list-style-type: decimal;
+    list-style: decimal outside;
+    padding-left: 1.5rem;
 }
 
 .snapshot-markup ul {
-    list-style: inside;
+    list-style: disc outside;
+    padding-left: 1.5rem;
+}
+
+/* loose lists wrap each item's text in a <p>; keep it tight to the bullet */
+.snapshot-markup li > p {
+    margin: 0;
+}
+
+.snapshot-markup li + li {
+    margin-top: 0.25rem;
+}
+
+.snapshot-markup li > ul,
+.snapshot-markup li > ol {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
 }
 
 .snapshot-markup h1,
