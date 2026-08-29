@@ -103,7 +103,7 @@ export const Menu = memo(function Menu({ collapsed = false }: MenuProps) {
                                       match: () => isRoutePathname(pathname, PageRoute.Bookmarks),
                                   }
                                 : null,
-                            envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled
+                            showAccountMenus && envs.external.NEXT_PUBLIC_CHAT === STATUS.Enabled
                                 ? {
                                       href: PageRoute.Chat,
                                       name: <Trans>Chat</Trans>,

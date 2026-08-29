@@ -118,7 +118,7 @@ vi.mock('#/store/useNavigatorStore.js', () => ({
 }));
 
 vi.mock('@dimensiondev/envs/web', () => ({
-    envs: { external: { NEXT_PUBLIC_CHAT: 'disabled' } },
+    envs: { external: { NEXT_PUBLIC_CHAT: 'enabled' } },
 }));
 
 afterEach(() => {
@@ -129,33 +129,36 @@ afterEach(() => {
 });
 
 describe('Menu', () => {
-    test('hides notifications, bookmarks, and profile when the user is logged out', () => {
+    test('hides notifications, bookmarks, chat, and profile when the user is logged out', () => {
         render(createElement(Menu));
 
         expect(screen.queryByText('Notifications')).toBeNull();
         expect(screen.queryByText('Bookmarks')).toBeNull();
+        expect(screen.queryByText('Chat')).toBeNull();
         expect(screen.queryByText('Profile')).toBeNull();
         expect(screen.getByText('Explore')).toBeTruthy();
         expect(screen.getByText('Settings')).toBeTruthy();
     });
 
-    test('shows notifications, bookmarks, and profile after a social login', () => {
+    test('shows notifications, bookmarks, chat, and profile after a social login', () => {
         menuState.isLogin = true;
 
         render(createElement(Menu));
 
         expect(screen.getByText('Notifications')).toBeTruthy();
         expect(screen.getByText('Bookmarks')).toBeTruthy();
+        expect(screen.getByText('Chat')).toBeTruthy();
         expect(screen.getByText('Profile')).toBeTruthy();
     });
 
-    test('shows notifications, bookmarks, and profile after a Firefly login', () => {
+    test('shows notifications, bookmarks, chat, and profile after a Firefly login', () => {
         menuState.isLoginFirefly = true;
 
         render(createElement(Menu));
 
         expect(screen.getByText('Notifications')).toBeTruthy();
         expect(screen.getByText('Bookmarks')).toBeTruthy();
+        expect(screen.getByText('Chat')).toBeTruthy();
         expect(screen.getByText('Profile')).toBeTruthy();
     });
 
@@ -167,6 +170,7 @@ describe('Menu', () => {
 
         expect(screen.queryByText('Notifications')).toBeNull();
         expect(screen.queryByText('Bookmarks')).toBeNull();
+        expect(screen.queryByText('Chat')).toBeNull();
         expect(screen.queryByText('Profile')).toBeNull();
     });
 });
