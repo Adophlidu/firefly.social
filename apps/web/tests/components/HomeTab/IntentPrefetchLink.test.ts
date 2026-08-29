@@ -45,7 +45,7 @@ describe('IntentPrefetchLink', () => {
         fireEvent.mouseEnter(view.getByRole('link'));
         expect(prefetchValues.at(-1)).toBe(true);
 
-        view.rerender(createElement(IntentPrefetchLink, { href: '/prediction' }, 'Prediction'));
+        view.rerender(createElement(IntentPrefetchLink, { href: '/predictions' }, 'Prediction'));
         expect(prefetchValues.at(-1)).toBe(false);
 
         fireEvent.mouseEnter(view.getByRole('link'));

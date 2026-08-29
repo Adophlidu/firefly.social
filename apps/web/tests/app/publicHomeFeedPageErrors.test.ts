@@ -19,7 +19,7 @@ vi.mock('#/app/[locale]/(normal)/(home)/(discover)/posts/getDiscoverPostsPageDat
 vi.mock('#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivitiesPageData.js', () => ({
     getDiscoverActivitiesPageData: loaders.activities,
 }));
-vi.mock('#/app/[locale]/(normal)/(home)/(discover)/prediction/getDiscoverPredictionPageData.js', () => ({
+vi.mock('#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js', () => ({
     getDiscoverPredictionPageData: loaders.prediction,
 }));
 vi.mock('#/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/getWorldCupFeedPageData.js', () => ({
@@ -44,7 +44,7 @@ vi.mock('#/components/Prediction/WorldCupTimeline.js', () => ({
 
 import ActivitiesPage from '#/app/[locale]/(normal)/(home)/(discover)/activities/page.js';
 import PostsPage from '#/app/[locale]/(normal)/(home)/(discover)/posts/page.js';
-import PredictionPage from '#/app/[locale]/(normal)/(home)/(discover)/prediction/page.js';
+import PredictionPage from '#/app/[locale]/(normal)/(home)/(discover)/predictions/page.js';
 import WorldCupFeedPage from '#/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/page.js';
 
 function expectFeedLoadError(element: ReactNode) {

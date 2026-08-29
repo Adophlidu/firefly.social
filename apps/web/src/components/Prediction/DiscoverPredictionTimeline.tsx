@@ -6,7 +6,7 @@ import { createIndicator } from '@dimensiondev/utils/pageable';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 
-import type { DiscoverPredictionInitialData } from '#/app/[locale]/(normal)/(home)/(discover)/prediction/getDiscoverPredictionPageData.js';
+import type { DiscoverPredictionInitialData } from '#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
 import { ListInPage } from '#/components/ListInPage.js';
 import { PredictionActivityItem } from '#/components/Prediction/PredictionActivityItem.js';
 import { StaticListInPage } from '#/components/StaticListInPage.js';

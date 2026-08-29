@@ -2,7 +2,7 @@ import { io } from 'next/cache.js';
 import { unstable_rethrow } from 'next/navigation.js';
 import { Suspense } from 'react';
 
-import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/prediction/getDiscoverPredictionPageData.js';
+import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
 import { HomeFeedLoadError } from '#/components/HomeFeedLoadError.js';
 import {
     DiscoverPredictionTimeline,
@@ -11,7 +11,7 @@ import {
 import { createSiteMetadata } from '#/helpers/createSiteMetadata.js';
 import { resolveLocale } from '#/helpers/resolveLocale.js';
 
-export const metadata = createSiteMetadata('/prediction');
+export const metadata = createSiteMetadata('/predictions');
 // The data-bearing fallback is part of the initial HTML, so this route
 // deliberately blocks until its cached Seed is ready.
 export const instant = false;

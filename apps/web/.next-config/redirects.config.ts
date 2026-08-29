@@ -18,8 +18,39 @@ export const redirectsConfig: NonNullable<NextConfig['redirects']> = async () =>
             permanent: true,
         },
         {
+            source: '/predictions/category',
+            destination: '/predictions/category/trending',
+            permanent: true,
+        },
+        // `prediction` (singular) was renamed to `predictions` — keep old links working.
+        {
+            source: '/prediction',
+            destination: '/predictions',
+            permanent: true,
+        },
+        {
+            source: '/prediction/leaderboard',
+            destination: '/predictions/leaderboard',
+            permanent: true,
+        },
+        {
             source: '/prediction/category',
-            destination: '/prediction/category/trending',
+            destination: '/predictions/category/trending',
+            permanent: true,
+        },
+        {
+            source: '/prediction/category/:path*',
+            destination: '/predictions/category/:path*',
+            permanent: true,
+        },
+        {
+            source: '/following/prediction',
+            destination: '/following/predictions',
+            permanent: true,
+        },
+        {
+            source: '/bookmarks/prediction',
+            destination: '/bookmarks/predictions',
             permanent: true,
         },
     ];

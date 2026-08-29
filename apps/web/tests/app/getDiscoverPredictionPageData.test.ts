@@ -32,7 +32,7 @@ vi.mock('#/helpers/homeFeedTracing.js', () => ({
 }));
 vi.mock('#/providers/firefly/prediction/getDiscoverPredictionList.js', () => ({ getDiscoverPredictionList }));
 
-import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/prediction/getDiscoverPredictionPageData.js';
+import { getDiscoverPredictionPageData } from '#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js';
 import type { BetsActivity } from '#/providers/types/Firefly.js';
 
 const activity = {

@@ -1,7 +1,7 @@
 import type { LayoutProps } from '@dimensiondev/types';
 import { cacheLife } from 'next/cache.js';
 
-import { getPredictionCategoryPageData } from '#/app/[locale]/(normal)/prediction/category/[...slugs]/getPredictionCategoryPageData.js';
+import { getPredictionCategoryPageData } from '#/app/[locale]/(normal)/predictions/category/[...slugs]/getPredictionCategoryPageData.js';
 import { PredictionCategoryPage } from '#/components/Prediction/Category/PredictionCategoryPage.js';
 
 interface Props extends LayoutProps<{ slugs: string[]; locale: string }> {}

@@ -24,7 +24,7 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
     const { selectedTypes } = useTradesTypeFilterStore(TradesFilterNamespace.Following);
 
     // Token (Swap) + Hyperliquid (Perps) only — Prediction has its own dedicated
-    // /following/prediction tab. Selecting neither or both means "all".
+    // /following/predictions tab. Selecting neither or both means "all".
     const sources = useMemo<Array<Source.Swap | Source.Perps>>(() => {
         const noneSelected = selectedTypes.length === 0;
         const result: Array<Source.Swap | Source.Perps> = [];

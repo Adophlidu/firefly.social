@@ -95,7 +95,7 @@ export class RouteResolver {
     }) {
         const segments = (Array.isArray(slugs) ? slugs : [slugs]).filter(Boolean);
         const path = segments.join('/') || 'trending';
-        return urlcat(appendRoot ? SITE_URL : '', `/prediction/category/${path}`, {
+        return urlcat(appendRoot ? SITE_URL : '', `/predictions/category/${path}`, {
             tab: tab && tab !== 'games' ? tab : undefined,
         });
     }

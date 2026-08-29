@@ -11,7 +11,7 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
 
     useReportErrorOnce(error, {
         exceptionId: isChunk ? ExceptionId.CHUNK_LOAD_ERROR : ExceptionId.UI_CRASH,
-        tags: { handler: '/following/prediction/error.tsx' },
+        tags: { handler: '/following/predictions/error.tsx' },
     });
 
     return (

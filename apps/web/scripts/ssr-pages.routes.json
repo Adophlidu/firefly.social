@@ -63,7 +63,7 @@
             "/en/club/lens/0xB49d9dBbaC3aCbd5C263f5C204Ad9CF859f54869/members"
         ],
         "token": ["/en/token/cex/bitcoin"],
-        "prediction": ["/en/prediction/leaderboard", "/en/prediction/category/politics"],
+        "prediction": ["/en/predictions/leaderboard", "/en/predictions/category/politics"],
         "markets": [
             "/en/polymarket/event/12345",
             "/en/polymarket/profile/0x0000000000000000000000000000000000000001",

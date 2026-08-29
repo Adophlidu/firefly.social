@@ -115,7 +115,7 @@ export enum SourceInURL {
     X = 'x',
     Transactions = 'trades',
     Activities = 'activities',
-    Prediction = 'prediction',
+    Prediction = 'predictions',
     Polymarket = 'polymarket',
     WorldCup = 'world-cup-feed',
 }
@@ -313,7 +313,7 @@ export enum PageRoute {
     Signup = '/signup',
     WorldCup = '/world-cup',
     WorldCupFeed = '/world-cup-feed',
-    PredictionCategory = '/prediction/category',
+    PredictionCategory = '/predictions/category',
     Perpetuals = '/perpetuals',
 }
 
