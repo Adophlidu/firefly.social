@@ -9,6 +9,7 @@ import { type LikeTarget, useToggleLike } from '#/hooks/useToggleLike.js';
 
 type LikeButtonProps = LikeTarget & {
     disabled?: boolean;
+    hiddenCount?: boolean;
 };
 
 function resolveInitialLikeData({ type, data }: LikeTarget) {
@@ -28,9 +29,14 @@ function resolveInitialLikeData({ type, data }: LikeTarget) {
     }
 }
 
-export const LikeButton = memo<LikeButtonProps>(function LikeButton({ disabled = false, ...baseProps }) {
+export const LikeButton = memo<LikeButtonProps>(function LikeButton({
+    disabled = false,
+    hiddenCount = false,
+    ...baseProps
+}) {
     const likeData = resolveInitialLikeData(baseProps);
     const isLiked = likeData.isLiked ?? false;
+    const likeCount = hiddenCount ? 0 : likeData.likeCount;
 
     const { mutateAsync, isPending } = useToggleLike(baseProps);
 
@@ -46,8 +52,11 @@ export const LikeButton = memo<LikeButtonProps>(function LikeButton({ disabled =
             <LikeButtonUI
                 isLiked={isLiked}
                 disabled={isDisabled}
-                likeCount={likeData?.likeCount}
-                className="inline-flex h-7 items-center justify-center gap-1 rounded-full px-1.5 transition-colors"
+                likeCount={likeCount}
+                className={classNames(
+                    'inline-flex h-7 items-center justify-center rounded-full transition-colors',
+                    likeCount ? 'gap-1 px-1.5' : undefined,
+                )}
                 onToggle={() => mutateAsync(isLiked)}
             />
         </ClickableArea>

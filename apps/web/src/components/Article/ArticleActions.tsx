@@ -57,32 +57,25 @@ export const ArticleActions = memo<ArticleActionsProps>(function ArticleActions(
     const handleTipsClick = useCallback(() => window.close(), []);
 
     return (
-        <div className="flex items-center justify-end text-second">
-            <div className="flex items-center">
-                <LikeButton type={Source.Article} data={article} />
-                <Bookmark
-                    loading={isLoading || bookmarkMutationLoading}
-                    hiddenCount
-                    hasBookmarked={article.hasBookmarked}
-                    onClick={handleBookmark}
+        <div className="flex items-center justify-end gap-1 text-second">
+            <LikeButton type={Source.Article} data={article} hiddenCount />
+            <Bookmark
+                loading={isLoading || bookmarkMutationLoading}
+                hiddenCount
+                hasBookmarked={article.hasBookmarked}
+                onClick={handleBookmark}
+            />
+            {isAddress ? (
+                <Tips identity={identity} handle={article.author.handle || ens} onClick={handleTipsClick} pureWallet />
+            ) : null}
+            {longUrl ? (
+                <ShareAction
+                    cellType="article"
+                    link={longUrl}
+                    register={register}
+                    onIconClick={() => captureArticleShareClickEvent(article.id, identity.id)}
                 />
-                {isAddress ? (
-                    <Tips
-                        identity={identity}
-                        handle={article.author.handle || ens}
-                        onClick={handleTipsClick}
-                        pureWallet
-                    />
-                ) : null}
-                {longUrl ? (
-                    <ShareAction
-                        cellType="article"
-                        link={longUrl}
-                        register={register}
-                        onIconClick={() => captureArticleShareClickEvent(article.id, identity.id)}
-                    />
-                ) : null}
-            </div>
+            ) : null}
         </div>
     );
 });
