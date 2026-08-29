@@ -10,6 +10,7 @@ import { SnapshotMoreAction } from '#/components/Actions/SnapshotMore.js';
 import { ActivityCellHeader } from '#/components/ActivityCell/ActivityCellHeader.js';
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
+import { SignedIn } from '#/components/SignedIn.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { useEnsName } from '#/hooks/useEnsName.js';
 import type { SnapshotActivity } from '#/providers/snapshot/type.js';
@@ -44,7 +45,9 @@ export const SingleSnapshotHeader = memo<SingleSnapshotHeaderProps>(function Sin
                 time={data.timestamp}
                 icon={<SnapshotIcon className="shrink-0" width={16} height={16} />}
             >
-                <SnapshotMoreAction data={data} />
+                <SignedIn>
+                    <SnapshotMoreAction data={data} />
+                </SignedIn>
             </ActivityCellHeader>
         </header>
     );

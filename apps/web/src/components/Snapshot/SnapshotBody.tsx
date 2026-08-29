@@ -26,6 +26,7 @@ import { Avatar } from '#/components/Avatar.js';
 import { ChainGuardButton } from '#/components/ChainGuardButton.js';
 import { Link } from '#/components/Link.js';
 import { SnapshotMarkup } from '#/components/Markup/SnapshotMarkup.js';
+import { SignedIn } from '#/components/SignedIn.js';
 import { SnapshotResults } from '#/components/Snapshot/SnapshotResults.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { queryClient } from '#/configs/queryClient.js';
@@ -183,7 +184,11 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                         </TabPanels>
                     </TabGroup>
                 </div>
-                {showVote ? <SnapshotVote link={link} postId={postId} activity={activity} snapshot={snapshot} /> : null}
+                {showVote ? (
+                    <SignedIn>
+                        <SnapshotVote link={link} postId={postId} activity={activity} snapshot={snapshot} />
+                    </SignedIn>
+                ) : null}
             </ClickableArea>
         </div>
     );

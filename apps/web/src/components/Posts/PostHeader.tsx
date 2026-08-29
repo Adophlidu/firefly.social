@@ -12,6 +12,7 @@ import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { ProfileTippy } from '#/components/Profile/ProfileTippy.js';
 import { ProfileVerifyBadge } from '#/components/ProfileVerifyBadge/index.js';
+import { SignedIn } from '#/components/SignedIn.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { PostMoreAction } from '#/components/TrumpTruthSocial/PostMoreAction.js';
@@ -163,11 +164,13 @@ export const PostHeader = memo<PostHeaderProps>(function PostHeader({
             <div className="ml-auto flex items-center space-x-2 self-baseline">
                 <NoSSR mode="mounted">
                     {!post.isHidden && !isQuote && !hideMoreMenu ? (
-                        post.isTruthSocial ? (
-                            <PostMoreAction post={post} />
-                        ) : (
-                            <MoreAction channel={post.channel} source={post.source} author={author} post={post} />
-                        )
+                        <SignedIn>
+                            {post.isTruthSocial ? (
+                                <PostMoreAction post={post} />
+                            ) : (
+                                <MoreAction channel={post.channel} source={post.source} author={author} post={post} />
+                            )}
+                        </SignedIn>
                     ) : null}
                 </NoSSR>
             </div>

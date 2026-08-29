@@ -9,6 +9,7 @@ import { ArticleMoreAction } from '#/components/Actions/ArticleMore.js';
 import { ActivityCellHeader } from '#/components/ActivityCell/ActivityCellHeader.js';
 import { Avatar } from '#/components/Avatar.js';
 import { Link } from '#/components/Link.js';
+import { SignedIn } from '#/components/SignedIn.js';
 import { getArticleAuthorTarget, getArticleAuthorUrl } from '#/helpers/getArticleAuthorUrl.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import { resolveArticlePlatformIcon } from '#/helpers/resolveArticlePlatformIcon.js';
@@ -76,7 +77,11 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
                 target={target}
                 onClickLink={onClickLink}
             >
-                {!isBookmark ? <ArticleMoreAction article={article} /> : null}
+                {!isBookmark ? (
+                    <SignedIn>
+                        <ArticleMoreAction article={article} />
+                    </SignedIn>
+                ) : null}
             </ActivityCellHeader>
         </header>
     );

@@ -14,6 +14,7 @@ import type { Address } from 'viem';
 import { MuteWalletButton } from '#/components/Actions/MuteWalletButton.js';
 import { WatchWalletButton } from '#/components/Actions/WatchWalletButton.js';
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
+import { SignedIn } from '#/components/SignedIn.js';
 import { Tips } from '#/components/Tips/index.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.js';
@@ -59,53 +60,55 @@ export function WalletBaseMoreAction({
     }
 
     return (
-        <MoreActionMenu
-            button={
-                <Tooltip content={<Trans>More</Trans>} placement="top">
-                    {icon ?? <MoreIcon width={24} height={24} className="text-secondary" />}
-                </Tooltip>
-            }
-        >
-            <MenuGroup>
-                {!isMyProfile ? (
-                    <>
+        <SignedIn>
+            <MoreActionMenu
+                button={
+                    <Tooltip content={<Trans>More</Trans>} placement="top">
+                        {icon ?? <MoreIcon width={24} height={24} className="text-secondary" />}
+                    </Tooltip>
+                }
+            >
+                <MenuGroup>
+                    {!isMyProfile ? (
+                        <>
+                            <MenuItem>
+                                {({ close }) => (
+                                    <WatchWalletButton
+                                        handleOrEnsOrAddress={ensOrAddress}
+                                        address={address}
+                                        onSuccess={close}
+                                    />
+                                )}
+                            </MenuItem>
+                            <MenuItem>
+                                {({ close }) => (
+                                    <MuteWalletButton
+                                        handleOrEnsOrAddress={ensOrAddress}
+                                        address={address}
+                                        isMuted={isMuted}
+                                        onClick={close}
+                                    />
+                                )}
+                            </MenuItem>
+                        </>
+                    ) : null}
+                    {shouldShowTips ? (
                         <MenuItem>
                             {({ close }) => (
-                                <WatchWalletButton
-                                    handleOrEnsOrAddress={ensOrAddress}
-                                    address={address}
-                                    onSuccess={close}
-                                />
-                            )}
-                        </MenuItem>
-                        <MenuItem>
-                            {({ close }) => (
-                                <MuteWalletButton
-                                    handleOrEnsOrAddress={ensOrAddress}
-                                    address={address}
-                                    isMuted={isMuted}
+                                <Tips
+                                    className="px-3 py-1 !text-main hover:bg-bg"
+                                    identity={identity}
+                                    handle={ens}
+                                    tooltipDisabled
+                                    label={t`Send a tip`}
                                     onClick={close}
+                                    pureWallet
                                 />
                             )}
                         </MenuItem>
-                    </>
-                ) : null}
-                {shouldShowTips ? (
-                    <MenuItem>
-                        {({ close }) => (
-                            <Tips
-                                className="px-3 py-1 !text-main hover:bg-bg"
-                                identity={identity}
-                                handle={ens}
-                                tooltipDisabled
-                                label={t`Send a tip`}
-                                onClick={close}
-                                pureWallet
-                            />
-                        )}
-                    </MenuItem>
-                ) : null}
-            </MenuGroup>
-        </MoreActionMenu>
+                    ) : null}
+                </MenuGroup>
+            </MoreActionMenu>
+        </SignedIn>
     );
 }

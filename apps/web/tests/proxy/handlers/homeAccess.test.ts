@@ -11,16 +11,13 @@ function request(pathname: string, hint?: string, method = 'GET') {
 }
 
 describe('home access handler', () => {
-    test.each(['/following/posts', '/zh-Hans/following/posts'])(
-        'redirects a signed-out hint for %s',
-        (pathname) => {
-            const response = handleHomeAccess(request(`${pathname}?source=lens`, '0'));
-            const locale = pathname.startsWith('/en/') ? '/en' : pathname.startsWith('/zh-Hans/') ? '/zh-Hans' : '';
+    test.each(['/following/posts', '/zh-Hans/following/posts'])('redirects a signed-out hint for %s', (pathname) => {
+        const response = handleHomeAccess(request(`${pathname}?source=lens`, '0'));
+        const locale = pathname.startsWith('/en/') ? '/en' : pathname.startsWith('/zh-Hans/') ? '/zh-Hans' : '';
 
-            expect(response?.status).toBe(307);
-            expect(response?.headers.get('location')).toBe(`https://firefly.social${locale}/signup`);
-        },
-    );
+        expect(response?.status).toBe(307);
+        expect(response?.headers.get('location')).toBe(`https://firefly.social${locale}/signup`);
+    });
 
     test.each(['/posts', '/en/posts'])('keeps the public discover feed %s browsable while signed out', (pathname) => {
         expect(handleHomeAccess(request(`${pathname}?source=lens`, '0'))).toBeUndefined();
