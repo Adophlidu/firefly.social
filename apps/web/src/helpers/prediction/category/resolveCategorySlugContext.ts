@@ -53,6 +53,12 @@ export function resolveCategorySlugContext(
     return null;
 }
 
+/** Bookmark is a virtual category and is not present in the API slug tree. */
+export function isKnownPredictionCategory(slugList: PolymarketEventSlugListData[], segments: string[]): boolean {
+    if (segments[0] === 'bookmark') return true;
+    return resolveCategorySlugContext(slugList, segments) !== null;
+}
+
 /** Locate a single slug as a secondary or tertiary anywhere in the tree (legacy leaf fallback). */
 function resolveLeafAnywhere(slugs: PolymarketEventSlugListData[], slug: string): CategorySlugContext | null {
     for (const primary of slugs) {

@@ -1,5 +1,6 @@
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
+import { cacheLife } from 'next/cache.js';
 import { cache } from 'react';
 
 import { FIFA_SLUG } from '#/constants/bets.js';
@@ -29,6 +30,14 @@ export interface PredictionCategoryPageData {
 // slug-list fetch and the event-list fetch concurrently on SSR (saves the slug-list latency).
 const URL_DERIVABLE_PRIMARY_SLUGS = new Set(['trending', 'new']);
 
+export async function getCachedPredictionSlugList() {
+    'use cache';
+    cacheLife({ revalidate: 60 });
+    const slugListRaw = await runInSafeAsync(() => getEventSlugList());
+    // Graft the frontend-defined Crypto tab tree so crypto/quick-buy/1h etc. resolve on SSR.
+    return enrichSlugListWithCryptoTree((slugListRaw ?? []).filter((item) => item.slug !== FIFA_SLUG));
+}
+
 export const getPredictionCategoryPageData = cache(
     async (slugs: string[], locale: string): Promise<PredictionCategoryPageData> => {
         const resolvedLocale = resolveLocale(locale);
@@ -38,7 +47,7 @@ export const getPredictionCategoryPageData = cache(
         // Kick off the slug-list fetch always; start the event-list fetch concurrently for the
         // URL-derivable paths above. The prefetch is only consumed if the resolved category
         // actually matches; otherwise it is discarded (worst case one wasted fetch, never wrong).
-        const slugListPromise = runInSafeAsync(() => getEventSlugList());
+        const slugListPromise = getCachedPredictionSlugList();
         const prefetchPromise = canPrefetchInParallel
             ? runInSafeAsync(() =>
                   getEventList({
@@ -49,9 +58,7 @@ export const getPredictionCategoryPageData = cache(
               )
             : null;
 
-        const slugListRaw = await slugListPromise;
-        // Graft the frontend-defined Crypto tab tree so crypto/quick-buy/1h etc. resolve on SSR.
-        const slugList = enrichSlugListWithCryptoTree((slugListRaw ?? []).filter((item) => item.slug !== FIFA_SLUG));
+        const slugList = await slugListPromise;
 
         const context = resolveCategorySlugContext(slugList, slugs);
         if (!context) {
@@ -94,3 +101,9 @@ export const getPredictionCategoryPageData = cache(
         };
     },
 );
+
+export async function getCachedPredictionCategoryPageData(slugs: string[], locale: string) {
+    'use cache';
+    cacheLife({ revalidate: 60 });
+    return getPredictionCategoryPageData(slugs, locale);
+}

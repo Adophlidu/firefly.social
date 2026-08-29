@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveCategorySlugContext } from '#/helpers/prediction/category/resolveCategorySlugContext.js';
+import {
+    isKnownPredictionCategory,
+    resolveCategorySlugContext,
+} from '#/helpers/prediction/category/resolveCategorySlugContext.js';
 import type { PolymarketEventSlugListData } from '#/providers/types/Firefly.js';
 
 function slugItem(slug: string, sub_slug: PolymarketEventSlugListData[] = []): PolymarketEventSlugListData {
@@ -130,5 +133,19 @@ describe('resolveCategorySlugContext', () => {
 
     it('returns null for an unknown single-segment slug', () => {
         expect(resolveCategorySlugContext([slugItem('sports')], ['nope'])).toBeNull();
+    });
+});
+
+describe('isKnownPredictionCategory', () => {
+    it('treats bookmark as a known virtual category', () => {
+        expect(isKnownPredictionCategory([slugItem('sports')], ['bookmark'])).toBe(true);
+    });
+
+    it('returns false for an unknown primary slug', () => {
+        expect(isKnownPredictionCategory([slugItem('sports')], ['politics2'])).toBe(false);
+    });
+
+    it('returns true for a resolved primary slug', () => {
+        expect(isKnownPredictionCategory([slugItem('trending')], ['trending'])).toBe(true);
     });
 });

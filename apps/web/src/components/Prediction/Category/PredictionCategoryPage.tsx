@@ -7,11 +7,11 @@ import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { useQuery } from '@tanstack/react-query';
+import { notFound } from 'next/navigation.js';
 import { parseAsStringEnum, useQueryState } from 'nuqs';
 import { Suspense, useCallback, useEffect, useMemo } from 'react';
 
 import { ErrorBoundary } from '#/components/ErrorBoundary/index.js';
-import { NotFound } from '#/components/NotFound.js';
 import { PredictionBookmarkContent } from '#/components/Prediction/Category/PredictionBookmarkContent.js';
 import { PredictionCategoryBracketList } from '#/components/Prediction/Category/PredictionCategoryBracketList.js';
 import { PredictionCategoryCryptoPeriodSwitcher } from '#/components/Prediction/Category/PredictionCategoryCryptoPeriodSwitcher.js';
@@ -202,14 +202,7 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
         );
     }
 
-    if (!slugList) {
-        return (
-            <div className="flex flex-col">
-                <PredictionCategoryStickyNav />
-                <NotFound />
-            </div>
-        );
-    }
+    if (!slugList) notFound();
 
     if (isBookmarkPage && effectiveContext) {
         return (
@@ -230,14 +223,7 @@ export function PredictionCategoryPage({ slugs, slugList: initialSlugList, initi
         );
     }
 
-    if (!context) {
-        return (
-            <div className="flex flex-col">
-                <PredictionCategoryStickyNav />
-                <NotFound />
-            </div>
-        );
-    }
+    if (!context) notFound();
 
     const isCryptoPrimary = context.primaryItem.slug === CRYPTO_PRIMARY_SLUG;
     const isCryptoQuickBuy = isCryptoPrimary && context.secondaryItem?.slug === CRYPTO_QUICK_BUY_SLUG;
