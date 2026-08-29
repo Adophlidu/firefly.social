@@ -40,7 +40,9 @@ function useHomeSessionHintSync() {
         writeHomeSessionHint(hint);
 
         const route = stripLocalePathname(pathname);
-        if (hint !== '0' || (route !== PageRoute.DiscoverPosts && route !== PageRoute.FollowingPosts)) return;
+        // The public Discover feed (/posts) stays browsable while signed out;
+        // only the personalized Following feed redirects to signup.
+        if (hint !== '0' || route !== PageRoute.FollowingPosts) return;
 
         const localePrefix = hasLocalePrefix(pathname) ? `/${pathname.split('/')[1]}` : '';
         router.replace(`${localePrefix}${PageRoute.Signup}`);

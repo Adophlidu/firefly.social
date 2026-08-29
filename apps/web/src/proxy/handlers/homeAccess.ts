@@ -4,7 +4,9 @@ import { type NextRequest, NextResponse } from 'next/server.js';
 
 import { HOME_SESSION_HINT_COOKIE, parseHomeSessionHint } from '#/helpers/homeSessionHint.js';
 
-const GATED_HOME_PATHS = new Set<string>([PageRoute.DiscoverPosts, PageRoute.FollowingPosts]);
+// Only the personalized Following feed requires a session. The Discover feed
+// at /posts is public and must stay browsable while signed out.
+const GATED_HOME_PATHS = new Set<string>([PageRoute.FollowingPosts]);
 
 export function handleHomeAccess(request: NextRequest): NextResponse | undefined {
     if (request.method !== 'GET') return;

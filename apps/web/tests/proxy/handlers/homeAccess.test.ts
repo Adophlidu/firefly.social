@@ -11,7 +11,7 @@ function request(pathname: string, hint?: string, method = 'GET') {
 }
 
 describe('home access handler', () => {
-    test.each(['/posts', '/following/posts', '/en/posts', '/zh-Hans/following/posts'])(
+    test.each(['/following/posts', '/zh-Hans/following/posts'])(
         'redirects a signed-out hint for %s',
         (pathname) => {
             const response = handleHomeAccess(request(`${pathname}?source=lens`, '0'));
@@ -21,6 +21,10 @@ describe('home access handler', () => {
             expect(response?.headers.get('location')).toBe(`https://firefly.social${locale}/signup`);
         },
     );
+
+    test.each(['/posts', '/en/posts'])('keeps the public discover feed %s browsable while signed out', (pathname) => {
+        expect(handleHomeAccess(request(`${pathname}?source=lens`, '0'))).toBeUndefined();
+    });
 
     test.each([undefined, '1', 'forged', ''])('lets the client recover hint %s', (hint) => {
         expect(handleHomeAccess(request('/following/posts', hint))).toBeUndefined();
