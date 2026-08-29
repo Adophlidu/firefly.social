@@ -6,7 +6,13 @@ import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { SnackbarProvider } from '@dimensiondev/ui/Snackbar';
 import { bom } from '@dimensiondev/utils/bom';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { applyDocumentThemeClass, readThemeSources, resolveIsDarkMode } from '@dimensiondev/utils/resolveIsDarkMode';
+import {
+    applyDocumentThemeClass,
+    readThemeSources,
+    resolveIsDarkMode,
+    THEME_COLOR_DARK,
+    THEME_COLOR_LIGHT,
+} from '@dimensiondev/utils/resolveIsDarkMode';
 import { isServer } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation.js';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
@@ -48,7 +54,7 @@ export const InitialProviders = memo(function Providers(props: { children: React
         const dark = resolveIsDarkMode(sources.themeMode ?? themeMode, sources.rootClass, sources.isDarkOS);
         applyDocumentThemeClass(dark);
         const meta = document.querySelector('meta[name="theme-color"]');
-        meta?.setAttribute('content', dark ? '#030303' : '#ffffff');
+        meta?.setAttribute('content', dark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
 
         if (!isServer) recordUserThemeMode(dark ? 'dark' : 'light');
     }, [isDarkMode, themeMode]);

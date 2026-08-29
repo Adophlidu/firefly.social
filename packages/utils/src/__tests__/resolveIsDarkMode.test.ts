@@ -12,8 +12,11 @@ import {
     readRootClassFromCookie,
     readThemeSources,
     resolveIsDarkMode,
+    THEME_COLOR_DARK,
+    THEME_COLOR_LIGHT,
     THEME_INIT_SCRIPT,
     THEME_STORAGE_KEY,
+    WEB_THEME_INIT_SCRIPT,
 } from '../resolveIsDarkMode';
 
 class FakeStorage implements Pick<Storage, 'getItem'> {
@@ -149,5 +152,14 @@ describe('createThemeInitScript', () => {
         expect(THEME_INIT_SCRIPT).not.toContain('embedded');
         expect(EMBEDDED_THEME_INIT_SCRIPT).toContain("classList.add('embedded')");
         expect(createThemeInitScript({ markEmbedded: true })).toContain('window.self !== window.top');
+    });
+
+    it('syncs the theme-color meta only when requested', () => {
+        expect(THEME_INIT_SCRIPT).not.toContain('theme-color');
+        expect(WEB_THEME_INIT_SCRIPT).toContain('meta[name="theme-color"]');
+        expect(WEB_THEME_INIT_SCRIPT).toContain(`d ? '${THEME_COLOR_DARK}' : '${THEME_COLOR_LIGHT}'`);
+        // Creates the meta when missing — React metadata hoisting may order it after the script.
+        expect(WEB_THEME_INIT_SCRIPT).toContain("document.createElement('meta')");
+        expect(WEB_THEME_INIT_SCRIPT).not.toContain('embedded');
     });
 });

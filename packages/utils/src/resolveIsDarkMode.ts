@@ -3,6 +3,10 @@ import { SiteCookies, type ThemeMode } from '@dimensiondev/enums';
 export const THEME_STORAGE_KEY = 'global-theme-state';
 export const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
 
+/** `<meta name="theme-color">` values — keep the pre-paint script and the hydrated app in lockstep. */
+export const THEME_COLOR_DARK = '#030303';
+export const THEME_COLOR_LIGHT = '#ffffff';
+
 const ROOT_CLASS_COOKIE_RE = new RegExp(`(?:^|;\\s*)${SiteCookies.FireflyRootClass}=([^;]*)`);
 
 export interface ThemeSources {
@@ -82,9 +86,16 @@ export function applyDocumentThemeClass(
     if (options?.embedded) root.classList.add('embedded');
 }
 
-export function createThemeInitScript(options?: { markEmbedded?: boolean }): string {
+export function createThemeInitScript(options?: { markEmbedded?: boolean; syncThemeColor?: boolean }): string {
     const embeddedLine = options?.markEmbedded
         ? `if (window.self !== window.top) document.documentElement.classList.add('embedded');\n`
+        : '';
+    // Patch <meta name="theme-color"> in the same pre-paint pass so the mobile
+    // browser chrome does not flash the static light color on reload. Create the
+    // tag when it is missing — React metadata hoisting may order it after this
+    // in-place script, so querySelector alone is not reliable.
+    const themeColorLine = options?.syncThemeColor
+        ? `var mc = document.querySelector('meta[name="theme-color"]');\n    if (!mc) { mc = document.createElement('meta'); mc.setAttribute('name', 'theme-color'); document.head.appendChild(mc); }\n    mc.setAttribute('content', d ? '${THEME_COLOR_DARK}' : '${THEME_COLOR_LIGHT}');\n`
         : '';
     return `(function(){
     var t;
@@ -101,8 +112,11 @@ export function createThemeInitScript(options?: { markEmbedded?: boolean }): str
     var d = t === 'dark' || (t === 'default' && o) || (!t && (r ? r === 'dark' : o));
     document.documentElement.classList.remove(d ? 'light' : 'dark');
     document.documentElement.classList.add(d ? 'dark' : 'light');
-    ${embeddedLine}})();`;
+    ${themeColorLine}${embeddedLine}})();`;
 }
 
 export const THEME_INIT_SCRIPT = createThemeInitScript();
 export const EMBEDDED_THEME_INIT_SCRIPT = createThemeInitScript({ markEmbedded: true });
+// apps/web: also syncs <meta name="theme-color"> pre-paint. Keep the CSP hash in
+// apps/web/src/proxy/handlers/cspHandler.ts in sync when this string changes.
+export const WEB_THEME_INIT_SCRIPT = createThemeInitScript({ syncThemeColor: true });

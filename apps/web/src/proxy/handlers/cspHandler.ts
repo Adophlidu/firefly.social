@@ -95,9 +95,9 @@ function buildCSP(): string {
     const scriptSrc = [
         "'self'",
         "'report-sample'",
-        // apps/web/src/app/layout.tsx
+        // Pre-paint theme script (WEB_THEME_INIT_SCRIPT in apps/web/src/app/layout.tsx)
         // enable hash-based script in development will require all scripts to be trusted, which will break dev mode of React and Next.js
-        IS_DEVELOPMENT ? null : "'sha256-L470bX2hxikL0zolJ8AuD4n339IGj2H/dlbuf1rdlpU='",
+        IS_DEVELOPMENT ? null : "'sha256-IoD/NIHBstSh6bn2b6skgzYWAE/UK41u8Khs6lUyB4w='",
         // Pre-paint ?agent=firefly_app sidebar anti-flash script (apps/web/src/app/layout.tsx)
         IS_DEVELOPMENT ? null : "'sha256-t5bFkL7/RWzC+vwXoI+w1EjOGpT27rS2rHd734Sfc18='",
         IS_DEVELOPMENT ? "'unsafe-eval' 'unsafe-inline'" : null,

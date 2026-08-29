@@ -3,6 +3,7 @@ import '#/app/globals.css';
 import { IS_PRODUCTION } from '@dimensiondev/constants';
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
+import { THEME_COLOR_LIGHT, WEB_THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -28,17 +29,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <head>
                 {/* Videos from twitter can not play on firefly, so we add this to fix */}
                 <meta name="referrer" content="no-referrer" />
-                <meta name="theme-color" content="#ffffff" />
+                <meta name="theme-color" content={THEME_COLOR_LIGHT} />
                 <meta name="googlebot" content="notranslate" />
                 {IS_PRODUCTION ? null : <meta name="robots" content="noindex, nofollow" />}
-                {/* Inline theme script — executes synchronously during HTML parsing, before any paint */}
-                {/* Update apps/web/src/proxy/handlers/cspHandler.ts if you edit the script */}
+                {/* Inline theme script — executes synchronously during HTML parsing, before any paint.
+                    Resolves the theme from the same sources as the hydrated app (persisted themeMode,
+                    the firefly_root_class cookie, and prefers-color-scheme) so the first paint matches
+                    post-hydration and never flashes light before switching to dark.
+                    Update the CSP hash in apps/web/src/proxy/handlers/cspHandler.ts if you edit the script. */}
                 {/* eslint-disable react/no-danger */}
-                <script
-                    dangerouslySetInnerHTML={{
-                        __html: `(function(){var c=document.cookie.match(/(?:^|;\\s*)firefly_root_class=([^;]*)/);var t=c?decodeURIComponent(c[1]):'light';if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.add('light')}})();`,
-                    }}
-                />
+                <script dangerouslySetInnerHTML={{ __html: WEB_THEME_INIT_SCRIPT }} />
                 {/* Pre-paint: when ?agent=firefly_app, hide the agent-gated sidebar before first
                     paint so it never flashes before hydration switches it off. SSR can't read
                     ?agent without forcing every ISR route to dynamic, so this stays client-side.
