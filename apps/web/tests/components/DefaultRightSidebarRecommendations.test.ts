@@ -102,4 +102,15 @@ describe('DefaultRightSidebarRecommendations', () => {
         expect(suggestedChannels).not.toHaveBeenCalled();
         expect(suggestedFollows).not.toHaveBeenCalled();
     });
+
+    test('does not mount the calendar on discover routes on desktop when signed out', () => {
+        isDesktop.value = true;
+        isLogin.value = false;
+        render(createElement(DefaultRightSidebarRecommendations));
+
+        expect(advertisement).toHaveBeenCalledOnce();
+        expect(calendar).not.toHaveBeenCalled();
+        expect(suggestedChannels).not.toHaveBeenCalled();
+        expect(suggestedFollows).not.toHaveBeenCalled();
+    });
 });

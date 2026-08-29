@@ -33,9 +33,11 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
                         ) : null
                     }
                 >
-                    <Section title="Web3 Calendar">
-                        <CalendarCardSkeleton />
-                    </Section>
+                    {isLogin ? (
+                        <Section title="Web3 Calendar">
+                            <CalendarCardSkeleton />
+                        </Section>
+                    ) : null}
                 </WithinDiscover>
             </>
         );
@@ -55,9 +57,11 @@ export const DefaultRightSidebarRecommendations = memo(function DefaultRightSide
                     ) : null
                 }
             >
-                <Section title="Web3 Calendar">
-                    <Calendar />
-                </Section>
+                {isLogin ? (
+                    <Section title="Web3 Calendar">
+                        <Calendar />
+                    </Section>
+                ) : null}
             </WithinDiscover>
         </>
     );
