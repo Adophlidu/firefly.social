@@ -14,8 +14,14 @@ import {
 
 type Node = Link | Text;
 
-function splitTextChildren(regex: RegExp, text: string): Node[] {
-    const matches = [...text.matchAll(regex)];
+export function splitTextChildren(regex: RegExp, text: string): Node[] {
+    // A mention must start the text or follow whitespace. Without this guard an "@handle"
+    // embedded in a URL or path (e.g. "paragraph.com/@designchannel") is mis-parsed as a
+    // mention and fires a profile lookup that 404s. Mirrors CHANNEL_REGEX's `(^|\s)` boundary.
+    const matches = [...text.matchAll(regex)].filter((match) => {
+        const prevChar = match.index > 0 ? text[match.index - 1] : undefined;
+        return prevChar === undefined || /\s/.test(prevChar);
+    });
     if (!matches.length) {
         return [{ type: 'text', value: text }];
     }
