@@ -1,7 +1,7 @@
 import GlobeIcon from '@dimensiondev/assets/global.svg';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { memo } from 'react';
+import { memo, useEffect, useRef } from 'react';
 
 import { cn } from '#/lib/utils.js';
 
@@ -40,13 +40,28 @@ export const NetworkFilterBar = memo(function NetworkFilterBar({
     hideAll = false,
     className,
 }: NetworkFilterBarProps) {
+    const scrollRef = useRef<HTMLDivElement>(null);
+
+    // Scroll to selected chain button when selectedChainId changes
+    useEffect(() => {
+        if (!scrollRef.current) return;
+
+        const button = scrollRef.current.querySelector(
+            `button[data-chain-id="${value || 'all'}"]`,
+        ) as HTMLButtonElement | null;
+        if (!button) return;
+
+        button.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    }, [value]);
+
     return (
         <div className={cn('flex h-12 items-center gap-1.5 bg-ui-v2-surface-background px-4', className)}>
             <div className="relative min-w-0 flex-1 overflow-hidden">
-                <div className="no-scrollbar flex gap-2 overflow-x-auto pr-4">
+                <div ref={scrollRef} className="no-scrollbar flex gap-2 overflow-x-auto pr-4">
                     {hideAll ? null : (
                         <button
                             type="button"
+                            data-chain-id="all"
                             aria-pressed={value === null}
                             className={getPillClassName(value === null)}
                             onClick={() => onValueChange(null)}
@@ -62,6 +77,7 @@ export const NetworkFilterBar = memo(function NetworkFilterBar({
                                 type="button"
                                 aria-pressed={selected}
                                 className={getPillClassName(selected)}
+                                data-chain-id={network.id}
                                 onClick={() => onValueChange(network.id)}
                             >
                                 {network.name}

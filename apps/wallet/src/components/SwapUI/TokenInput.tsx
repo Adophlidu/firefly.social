@@ -24,7 +24,7 @@ import { useGoToSelectToken } from '#/hooks/swap/useGoToSelectToken.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useSwapQuote } from '#/hooks/swap/useSwapQuote.js';
 import { useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
-import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
+import { useEmbeddedWalletAddresses, useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { useWalletDomainNames } from '#/hooks/useWalletDomainNames.js';
 import { cn } from '#/lib/utils.js';
 import { getDefaultSwapToken } from '#/providers/swap/defaultTokens.js';
@@ -99,6 +99,7 @@ export const TokenInput = memo(function TokenInput({
     }, [domainNameMap, externalEvmAddress, externalEvmName]);
     const connections = useConnections();
     const appKitSolanaWallets = useAppKitSolanaWallets();
+    const { evmAddress: privyEvmAddress, solanaAddress: privySolanaAddress } = useEmbeddedWalletAddresses();
 
     const displayAmount = type === 'pay' ? fromAmount : toAmount;
     const isEditable = type === 'pay' && !disabled;
@@ -270,9 +271,24 @@ export const TokenInput = memo(function TokenInput({
     }, [walletAddress, chainId, appKitSolanaWallets, isExternalSolanaWallet, connections]);
 
     const displayWalletIcon = useMemo(() => {
+        if (
+            [privyEvmAddress, privySolanaAddress].some(
+                (addr) => addr && addr.toLowerCase() === walletAddress?.toLowerCase(),
+            )
+        )
+            return null;
+
         if (isExternalEvmWallet && !isEmbeddedEvmWallet && externalEvmIcon) return externalEvmIcon;
         return walletIcon;
-    }, [externalEvmIcon, isEmbeddedEvmWallet, isExternalEvmWallet, walletIcon]);
+    }, [
+        externalEvmIcon,
+        isEmbeddedEvmWallet,
+        isExternalEvmWallet,
+        walletIcon,
+        privyEvmAddress,
+        privySolanaAddress,
+        walletAddress,
+    ]);
 
     return (
         <div className={cn('flex flex-col gap-2 rounded-2xl bg-lightBg px-3 pb-5 pt-3', className)}>

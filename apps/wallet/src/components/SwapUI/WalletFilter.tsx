@@ -222,7 +222,7 @@ const WalletMenuItem = memo(function WalletMenuItem({
                         formatAddress(wallet.address, 4)}
                 </span>
             </div>
-            {isSelected ? <SelectedIcon className="size-6 shrink-0 text-lightTextMain" /> : null}
+            {isSelected ? <SelectedIcon className="size-6 shrink-0 text-main" /> : null}
         </button>
     );
 });
