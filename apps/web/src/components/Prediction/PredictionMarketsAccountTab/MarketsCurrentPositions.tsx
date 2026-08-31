@@ -1,6 +1,6 @@
 'use client';
 
-import { PredictionPlatform, Source } from '@dimensiondev/enums';
+import { PredictionPlatform } from '@dimensiondev/enums';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -14,11 +14,16 @@ import { memo, useMemo, useState } from 'react';
 import { formatPolymarketNumber } from '#/components/Polymarket/formatPolymarketNumber.js';
 import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
 import {
+    getEventPositionsQueryKey,
+    getEventPositionsQueryKeyPrefix,
+} from '#/components/Prediction/positionOperationSync.js';
+import {
     type PolymarketWallet,
     WalletsFilter,
 } from '#/components/Prediction/PredictionMarketsAccountTab/WalletsFilter.js';
 import { PredictionPositionAction } from '#/components/Prediction/PredictionPositionAction.js';
 import { PredictionPositionItem } from '#/components/Prediction/PredictionPositionItem.js';
+import { usePolymarketPositionOperationSubscriber } from '#/components/Prediction/usePolymarketPositionOperationSubscriber.js';
 import { useLocale } from '#/hooks/useLocale.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import type { BetsMarketDataForUI, PredictionPositionDataForUI } from '#/types/prediction.js';
@@ -109,8 +114,15 @@ export const MarketsCurrentPositions = memo<Props>(function MarketsCurrentPositi
     const [selectedWallet, setSelectedWallet] = useState(first(betAccounts));
 
     const proxyAddress = selectedWallet?.proxy || '';
+    // Wallet-iframe sells update this list optimistically (FW-8150).
+    usePolymarketPositionOperationSubscriber({
+        enabled: platform === PredictionPlatform.Polymarket && !!proxyAddress,
+        proxyAddress,
+        targets: [{ queryKey: getEventPositionsQueryKey(platform, eventId, proxyAddress), shape: 'pageable' }],
+        fallbackRefetchKeyPrefix: getEventPositionsQueryKeyPrefix(platform, eventId),
+    });
     const { data, isLoading } = useQuery({
-        queryKey: [Source.Prediction, 'user-current-positions', platform, eventId, proxyAddress.toLowerCase()],
+        queryKey: getEventPositionsQueryKey(platform, eventId, proxyAddress),
         enabled: !!proxyAddress,
         queryFn: () =>
             getPredictionPositionList(platform, {

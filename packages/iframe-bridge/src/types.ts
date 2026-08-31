@@ -232,6 +232,27 @@ export interface IframeBridgeRequestArguments {
     };
 }
 
+/**
+ * FIREFLY_WALLET_NOTIFY `type: 'position-operation'` data shapes. `data` stays
+ * `unknown` on the wire (wallet and web deploy independently), but senders must
+ * build these exact shapes and receivers narrow them defensively (FW-8150).
+ */
+export interface FireflyWalletPositionOperationSellData {
+    action: 'sell';
+    /** The seller's Polymarket proxy address. */
+    address: string;
+    conditionId: string;
+    tokenId?: string;
+    outcomeLabel?: string;
+    /** Executed fill size (shares), falling back to the requested amount. */
+    shares: number;
+    fullSell?: boolean;
+}
+export interface FireflyWalletPositionOperationBuyData {
+    action: 'buy';
+    address: string;
+}
+
 export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.COMPOSE]: Record<string, string | null> | void;
     [IframeBridgeMethod.ENQUEUE_MESSAGE]: void;

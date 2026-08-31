@@ -1,3 +1,4 @@
+import { POLYMARKET_POSITION_DUST_THRESHOLD } from '@dimensiondev/constants/static';
 import type { InfiniteData, QueryClient } from '@tanstack/react-query';
 import { BigNumber } from 'bignumber.js';
 import type { Address } from 'viem';
@@ -406,8 +407,8 @@ export function optimisticSubtractPositionShares(
                             const prevShares = BigNumber(pos.shares ?? 0);
                             const nextShares = prevShares.minus(sharesToSubtract);
 
-                            // Remove position if shares <= 0
-                            if (!nextShares.isFinite() || nextShares.lte(0)) {
+                            // Strictly below: an exact-0.1 remainder is still served by the backend.
+                            if (!nextShares.isFinite() || nextShares.lt(POLYMARKET_POSITION_DUST_THRESHOLD)) {
                                 positionRemoved = true;
                                 return null;
                             }

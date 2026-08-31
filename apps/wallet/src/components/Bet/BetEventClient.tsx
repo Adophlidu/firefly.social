@@ -3,7 +3,11 @@ import CloseIcon from '@dimensiondev/assets/close.svg';
 import SwapIcon from '@dimensiondev/assets/doube-arrow.svg';
 import RandomIcon from '@dimensiondev/assets/random-firefly.svg';
 import type { Locale } from '@dimensiondev/enums';
-import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
+import {
+    type FireflyWalletPositionOperationSellData,
+    IframeBridgeMethod,
+    iframeBridgeProvider,
+} from '@dimensiondev/iframe-bridge';
 import { parseJson } from '@dimensiondev/utils/parseJson';
 import { removeTrailingZeros } from '@dimensiondev/utils/removeTrailingZeros';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
@@ -534,10 +538,21 @@ export default function BetEventClient({ id }: { id: string }) {
                 const receivedAmount = soldShares.times(sellPrice);
                 optimisticAddBalance(queryClient, account.proxyAddress, receivedAmount);
 
-                // Notify parent page after SELL so its position lists refetch
+                // Notify parent page after SELL; the identity lets web positions tabs
+                // subtract optimistically while the backend indexes the sell (FW-8150).
+                const notifyData: FireflyWalletPositionOperationSellData = {
+                    action: 'sell',
+                    address: account.proxyAddress,
+                    conditionId,
+                    tokenId: selectedTokenId,
+                    outcomeLabel,
+                    // Executed fill (shares actually sold) over the requested amount.
+                    shares: BigNumber(_data?.makingAmount ?? soldShares).toNumber(),
+                    fullSell: Boolean(variables.fullSell),
+                };
                 iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NOTIFY, {
                     type: 'position-operation',
-                    data: { action: 'sell', address: account.proxyAddress },
+                    data: notifyData,
                 });
             }
 

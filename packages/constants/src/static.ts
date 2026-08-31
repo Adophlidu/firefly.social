@@ -157,3 +157,11 @@ export const SOLANA_RPC_URL =
     'https://twilight-icy-fog.solana-mainnet.quiknode.pro/95201eba4c05903e956afc5bb7f4cb0c0f007b60';
 export const ROBINHOOD_RPC_URL =
     'https://radial-cosmopolitan-isle.robinhood-mainnet.quiknode.pro/e324cbebecb85c3fd6fb9340a714e2cd0097037e/';
+
+/**
+ * The backend drops current-position rows below this share count (sizeThreshold
+ * on /v2/polymarket/current/positions). Clients remove rows whose sell remainder
+ * falls below it too — mirrors of each other in apps/wallet and apps/web — so the
+ * lagging positions refetch cannot resurrect a sold row (FW-8150).
+ */
+export const POLYMARKET_POSITION_DUST_THRESHOLD = 0.1;

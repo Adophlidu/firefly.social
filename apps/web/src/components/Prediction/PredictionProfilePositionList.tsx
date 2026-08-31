@@ -7,18 +7,22 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { createIndicator, createPageable } from '@dimensiondev/utils/pageable';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 import { Trans } from '@lingui/react/macro';
-import { useQueryClient, useSuspenseInfiniteQuery } from '@tanstack/react-query';
-import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { memo, type ReactNode, useMemo, useState } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { getPredictionPositionList } from '#/components/Prediction/getPredictionPositionList.js';
+import {
+    getProfilePositionsQueryKey,
+    getProfilePositionsQueryPrefix,
+} from '#/components/Prediction/positionOperationSync.js';
 import { PredictionPositionItem } from '#/components/Prediction/PredictionPositionItem.js';
+import { usePolymarketPositionOperationSubscriber } from '#/components/Prediction/usePolymarketPositionOperationSubscriber.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import type { PolymarketShareIdentity } from '#/helpers/polymarketShareImage.js';
 import { useAllProxyWallets } from '#/hooks/prediction/useAllProxyWallets.js';
 import { usePredictionProfileData } from '#/hooks/prediction/usePredictionProfileData.js';
 import { useLocale } from '#/hooks/useLocale.js';
-import { useGlobalState } from '#/store/useGlobalStore.js';
 import type { PredictionPositionDataForUI, PredictionProfileDataForUI } from '#/types/prediction.js';
 
 const CONFIRMING_POSITION_REFETCH_MS = 15_000;
@@ -89,21 +93,17 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
         () => allProxyWallets.some((x) => isSameEthereumAddress(x, address)),
         [address, allProxyWallets],
     );
-    const queryClient = useQueryClient();
-    const subscribeToWalletEvents = useGlobalState((state) => state.subscribeToWalletEvents);
     const [showClosed, setShowClosed] = useState(false);
 
-    useEffect(() => {
-        if (platform !== PredictionPlatform.Polymarket) return;
-
-        const unsubscribe = subscribeToWalletEvents('position-operation', () => {
-            queryClient.refetchQueries({
-                queryKey: ['bets', 'positions', address.toLowerCase()],
-            });
-        });
-
-        return unsubscribe;
-    }, [platform, address, queryClient, subscribeToWalletEvents]);
+    // Wallet-iframe sells update the active list optimistically; the closed list gets a one-shot refetch.
+    // No proxy gate: proxy-less profiles still list positions and keep the legacy refetch behavior.
+    usePolymarketPositionOperationSubscriber({
+        enabled: platform === PredictionPlatform.Polymarket,
+        proxyAddress,
+        targets: [{ queryKey: getProfilePositionsQueryKey(address, 'current', platform), shape: 'infinite' }],
+        fallbackRefetchKeyPrefix: getProfilePositionsQueryPrefix(address),
+        secondaryRefetchKeys: [getProfilePositionsQueryKey(address, 'closed', platform)],
+    });
 
     // FW-7696 AC-14 — share with the same identity the profile header (PredictionProfileOverview)
     // shows. Reusing usePredictionProfileData with the same `address` dedupes the request via React
@@ -133,7 +133,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
 
     // Active (current) positions query
     const activeQueryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'positions', address.toLowerCase(), 'current', platform],
+        queryKey: getProfilePositionsQueryKey(address, 'current', platform),
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             try {
@@ -156,7 +156,7 @@ export const PredictionProfilePositionList = memo<Props>(function PredictionProf
 
     // Closed positions query
     const closedQueryResult = useSuspenseInfiniteQuery({
-        queryKey: ['bets', 'positions', address.toLowerCase(), 'closed', platform],
+        queryKey: getProfilePositionsQueryKey(address, 'closed', platform),
         queryFn: async ({ pageParam }) => {
             const indicator = createIndicator(undefined, pageParam);
             try {
