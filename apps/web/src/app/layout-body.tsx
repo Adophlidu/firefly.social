@@ -69,7 +69,11 @@ export function LayoutBody({ locale, children }: LayoutBodyProps) {
                         >
                             <IfPathname isOneOf={['/signup']}>{children}</IfPathname>
                             <IfPathname isNotOneOf={['/signup']}>
-                                <div className="m-auto flex w-full md:min-h-screen lg:w-[1265px]">
+                                {/* 1265px centered column on lg. Chat's media viewer is a
+                                    descendant; when it mounts, grow to the viewport so the
+                                    preview can sit on the right edge instead of eating the
+                                    message list while the side margins stay empty. */}
+                                <div className="m-auto flex w-full md:min-h-screen lg:w-[1265px] lg:transition-[width] lg:duration-300 lg:ease-in-out lg:[&:has([data-media-viewer])]:w-full">
                                     {children}
                                     {agent !== Agent.FireflyApp ? (
                                         <IfPathname isNotOneOf={[...EVENT_ROUTES, ...WHITEBOARD_ROUTES]}>

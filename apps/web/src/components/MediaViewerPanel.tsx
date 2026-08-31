@@ -16,9 +16,10 @@ const CLOSE_ANIMATION_MS = 300;
 /**
  * Host-side pane that previews a sandbox-generated page (e.g. a Vercel
  * Sandbox URL the agent just built) next to the chat. Sits in the ChatEmbed
- * flex row — opening it shrinks the conversation instead of covering it.
- * Version history lives in the header so earlier previews stay reachable
- * after the thread has scrolled on.
+ * flex row. `data-media-viewer` lets the lg page shell grow to the viewport
+ * so this pane can use the empty side margins and sit on the screen's right
+ * edge instead of only shrinking the conversation. Version history lives in
+ * the header so earlier previews stay reachable after the thread has scrolled.
  */
 export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const isOpen = useMediaViewerStore.use.isOpen();
@@ -88,6 +89,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     return (
         <div
             ref={panelRef}
+            data-media-viewer
             className={classNames(
                 'flex h-full shrink-0 overflow-hidden bg-primaryBottom transition-[width] duration-300 ease-in-out data-[resizing]:duration-0',
                 isOpen ? 'border-l border-line max-md:!w-full md:min-w-[320px]' : 'border-l-0',
