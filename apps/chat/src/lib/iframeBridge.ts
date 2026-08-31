@@ -164,3 +164,9 @@ export function requestHostCloseMediaViewer() {
     if (!isEmbedded()) return;
     window.parent.postMessage({ source: 'firefly-chat', type: 'close-media-viewer' }, window.location.origin);
 }
+
+/** Reload the host Media Viewer iframe after the agent writes a file. */
+export function requestHostRefreshMediaViewer() {
+    if (!isEmbedded()) return;
+    window.parent.postMessage({ source: 'firefly-chat', type: 'refresh-media-viewer' }, window.location.origin);
+}

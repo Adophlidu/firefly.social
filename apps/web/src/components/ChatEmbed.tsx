@@ -18,8 +18,9 @@ function replaceChatUrl(path: string) {
 // Message contract with the chat iframe (apps/chat's src/lib/iframeBridge.ts:
 // requestHostSessionSync / requestHostNewChat / requestHostOpenHistory /
 // requestHostStreamingStatus / requestHostOpenMediaViewer /
-// requestHostSyncMediaViewerEntries / requestHostCloseMediaViewer /
-// inbound focus-composer / inbound session-archived). Not part of
+// requestHostSyncMediaViewerEntries / requestHostRefreshMediaViewer /
+// requestHostCloseMediaViewer / inbound focus-composer /
+// inbound session-archived). Not part of
 // @dimensiondev/iframe-bridge: that package's request/response RPC is shared
 // by every iframe host, including the wallet, which has no stake in this —
 // these are fire-and-forget signals specific to this one wrapper.
@@ -32,6 +33,7 @@ interface ChatBridgeMessage {
         | 'streaming'
         | 'open-media-viewer'
         | 'close-media-viewer'
+        | 'refresh-media-viewer'
         | 'sync-media-viewer-entries';
     sessionId?: string;
     streaming?: boolean;
@@ -101,6 +103,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
     const openMediaViewer = useMediaViewerStore.use.open();
     const closeMediaViewer = useMediaViewerStore.use.close();
     const resetMediaViewer = useMediaViewerStore.use.reset();
+    const refreshMediaViewer = useMediaViewerStore.use.refresh();
     const setMediaViewerEntries = useMediaViewerStore.use.setEntries();
     const isMediaViewerOpen = useMediaViewerStore.use.isOpen();
     const iframeKey = sessionId ?? `new-${blankChatNonce}`;
@@ -175,6 +178,10 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
                 closeMediaViewer();
                 return;
             }
+            if (event.data.type === 'refresh-media-viewer') {
+                if (useMediaViewerStore.getState().isOpen) refreshMediaViewer();
+                return;
+            }
             if (event.data.type === 'session' && event.data.sessionId) {
                 if (event.data.sessionId === lastSyncedSessionId.current) return;
                 lastSyncedSessionId.current = event.data.sessionId;
@@ -192,7 +199,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
         };
         window.addEventListener('message', listener);
         return () => window.removeEventListener('message', listener);
-    }, [openMediaViewer, closeMediaViewer, resetMediaViewer, setMediaViewerEntries]);
+    }, [openMediaViewer, closeMediaViewer, resetMediaViewer, refreshMediaViewer, setMediaViewerEntries]);
 
     useEffect(() => {
         setStreamingSessionId(null);

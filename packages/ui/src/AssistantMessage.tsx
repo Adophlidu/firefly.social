@@ -36,6 +36,8 @@ export interface AssistantMessageProps {
     LinkComponent?: MarkdownProps['LinkComponent'];
     renderPreviewButton?: (part: ChatMessagePart) => ReactNode;
     renderPreviewTrailing?: (parts: Iterable<ChatMessagePart>) => ReactNode;
+    /** Card above the first text reply (sandbox HTML preview, etc.). */
+    renderPreviewCard?: (parts: Iterable<ChatMessagePart>) => ReactNode;
 }
 
 function workedParts(items: readonly WorkedItem[]): ChatMessagePart[] {
@@ -62,7 +64,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.followupSuggestions !== next.followupSuggestions ||
         prev.LinkComponent !== next.LinkComponent ||
         prev.renderPreviewButton !== next.renderPreviewButton ||
-        prev.renderPreviewTrailing !== next.renderPreviewTrailing
+        prev.renderPreviewTrailing !== next.renderPreviewTrailing ||
+        prev.renderPreviewCard !== next.renderPreviewCard
     ) {
         return false;
     }
@@ -98,6 +101,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     LinkComponent,
     renderPreviewButton,
     renderPreviewTrailing,
+    renderPreviewCard,
 }: AssistantMessageProps) {
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
@@ -112,6 +116,8 @@ export const AssistantMessage = memo(function AssistantMessage({
     const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
     const fileThread = thread ?? [message];
+    const previewCard = renderPreviewCard?.(message.parts);
+    let previewCardPlaced = false;
 
     const priorFileContent = (part: ChatMessagePart, index: number) => {
         if (part.type !== 'dynamic-tool' || part.toolName !== 'write_file') return null;
@@ -210,6 +216,15 @@ export const AssistantMessage = memo(function AssistantMessage({
                 {timeline.map((node, nodeIndex) => {
                     switch (node.type) {
                         case 'standalone':
+                            if (node.part.type === 'text' && previewCard && !previewCardPlaced) {
+                                previewCardPlaced = true;
+                                return (
+                                    <div key={node.index} className="flex flex-col gap-4">
+                                        {previewCard}
+                                        {renderStandalone(node.part, node.index)}
+                                    </div>
+                                );
+                            }
                             return renderStandalone(node.part, node.index);
                         case 'group':
                             return renderGrouped(node.group, `group:${nodeIndex}`, {
@@ -238,6 +253,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                         }
                     }
                 })}
+                {!previewCardPlaced ? previewCard : null}
             </div>
             {!isStreaming ? (
                 <MessageActions

@@ -34,6 +34,11 @@ import {
     ReasoningMarkdownOverflowDemo,
 } from '#/components/catalog/chat/ReasoningMarkdownDemo.js';
 import {
+    SandboxPreviewCardBusyDemo,
+    SandboxPreviewCardDemo,
+    SandboxPreviewCardExpiredDemo,
+} from '#/components/catalog/chat/SandboxPreviewCardDemo.js';
+import {
     ToolCallCardAskDemo,
     ToolCallCardBashDemo,
     ToolCallCardBashErrorDemo,
@@ -150,6 +155,34 @@ part.type === 'authorization'  // required | completed`,
 import { TurnActivityRow } from '@dimensiondev/ui/TurnActivityGroup';
 import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
 // apps/chat AssistantMessage.tsx uses these same imports.`,
+                },
+            ],
+        },
+        {
+            slug: 'sandbox-preview-card',
+            title: 'Sandbox Preview Card',
+            description:
+                'Live @dimensiondev/ui/SandboxPreviewCard — compact card apps/chat places above the assistant reply to reopen a sandbox HTML preview. The overlay button covers the card; expired cards drop the hit target.',
+            examples: [
+                {
+                    label: 'default',
+                    description: 'Click the card to open the preview. The overlay button is the hit target.',
+                    render: <SandboxPreviewCardDemo />,
+                    usage: `import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
+
+<SandboxPreviewCard title="Index" onClick={onOpen} />`,
+                },
+                {
+                    label: 'opening',
+                    description: 'Busy state while the host pane is opening.',
+                    render: <SandboxPreviewCardBusyDemo />,
+                    usage: `<SandboxPreviewCard title="Index" busy />`,
+                },
+                {
+                    label: 'expired',
+                    description: 'Dead sandbox URL — no overlay button, expired copy in place of Preview.',
+                    render: <SandboxPreviewCardExpiredDemo />,
+                    usage: `<SandboxPreviewCard title="Index" expired />`,
                 },
             ],
         },

@@ -39,6 +39,7 @@ import {
     requestHostLogin,
     requestHostNewChat,
     requestHostOpenHistory,
+    requestHostRefreshMediaViewer,
     requestHostSessionSync,
     requestHostStreamingStatus,
     requestHostSyncMediaViewerEntries,
@@ -60,10 +61,11 @@ import {
     parseChatModelId,
 } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
-import { collectSandboxPreviews } from '#/lib/sandboxPreview.js';
+import { collectFileWriteSignature, collectSandboxPreviews } from '#/lib/sandboxPreview.js';
 import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 
 const TOAST_DURATION_MS = 4000;
+const FILE_WRITE_REFRESH_DEBOUNCE_MS = 400;
 const chatReducer = createChatReducer();
 
 interface ChatSessionProps {
@@ -314,6 +316,21 @@ function ChatSessionView({
         if (key === lastSyncedPreviewUrls.current) return;
         lastSyncedPreviewUrls.current = key;
         requestHostSyncMediaViewerEntries(entries);
+    }, [displayMessages, embedded]);
+
+    const lastFileWriteSignature = useRef<string | null>(null);
+    useEffect(() => {
+        if (!embedded) return;
+        if (collectSandboxPreviews(displayMessages).length === 0) return;
+        const signature = collectFileWriteSignature(displayMessages);
+        if (lastFileWriteSignature.current === null) {
+            lastFileWriteSignature.current = signature;
+            return;
+        }
+        if (signature === lastFileWriteSignature.current) return;
+        lastFileWriteSignature.current = signature;
+        const timer = window.setTimeout(() => requestHostRefreshMediaViewer(), FILE_WRITE_REFRESH_DEBOUNCE_MS);
+        return () => window.clearTimeout(timer);
     }, [displayMessages, embedded]);
     const availableCommands = hasMessages ? COMMANDS : [];
     const selectedModelOption = getChatModelOption(selectedModelId);

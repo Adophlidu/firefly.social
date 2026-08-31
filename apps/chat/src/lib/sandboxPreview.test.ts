@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+    collectFileWriteSignature,
     collectSandboxPreviews,
     extractSandboxPreview,
     extractSandboxPreviewUrl,
@@ -8,6 +9,7 @@ import {
     isSandboxPreviewExpired,
     isSandboxPreviewGone,
     latestSandboxPreview,
+    sandboxPreviewPageName,
 } from '#/lib/sandboxPreview.js';
 import { fetchSandboxPreviewLiveness, resetSandboxPreviewLivenessCache } from '#/lib/sandboxPreviewLiveness.js';
 
@@ -86,6 +88,40 @@ describe('collectSandboxPreviews', () => {
             { url: 'https://sb-old.vercel.run', expiresAt: null },
             { url: 'https://sb-new.vercel.run', expiresAt: null },
         ]);
+    });
+});
+
+describe('sandboxPreviewPageName', () => {
+    it('treats the site root and index.html as unnamed (Index in the UI)', () => {
+        expect(sandboxPreviewPageName('https://sb-1.vercel.run')).toBeNull();
+        expect(sandboxPreviewPageName('https://sb-1.vercel.run/')).toBeNull();
+        expect(sandboxPreviewPageName('https://sb-1.vercel.run/index.html')).toBeNull();
+    });
+
+    it('uses the last path segment otherwise', () => {
+        expect(sandboxPreviewPageName('https://sb-1.vercel.run/about')).toBe('about');
+        expect(sandboxPreviewPageName('https://sb-1.vercel.run/docs/guide.html')).toBe('guide.html');
+    });
+});
+
+describe('collectFileWriteSignature', () => {
+    it('joins settled write_file call ids in thread order', () => {
+        expect(
+            collectFileWriteSignature([
+                {
+                    parts: [
+                        { type: 'dynamic-tool', toolCallId: 'w1', toolName: 'write_file', state: 'output-available' },
+                        { type: 'dynamic-tool', toolCallId: 'w2', toolName: 'write_file', state: 'input-available' },
+                        { type: 'dynamic-tool', toolCallId: 'b1', toolName: 'bash', state: 'output-available' },
+                    ],
+                },
+                {
+                    parts: [
+                        { type: 'dynamic-tool', toolCallId: 'w3', toolName: 'write_file', state: 'output-available' },
+                    ],
+                },
+            ]),
+        ).toBe('w1\nw3');
     });
 });
 

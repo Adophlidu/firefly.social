@@ -2,14 +2,13 @@
 
 import { AssistantMessage as UiAssistantMessage } from '@dimensiondev/ui/AssistantMessage';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
-import { toolRowModel } from '@dimensiondev/ui/toolRowModel';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
-import { SandboxPreviewButton } from '#/components/SandboxPreviewButton.js';
+import { SandboxPreviewCard } from '#/components/SandboxPreviewCard.js';
 import { useFollowupSuggestions } from '#/hooks/useFollowupSuggestions.js';
-import { extractSandboxPreview, latestSandboxPreview } from '#/lib/sandboxPreview.js';
+import { latestSandboxPreview } from '#/lib/sandboxPreview.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
@@ -46,7 +45,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
     return true;
 }
 
-/** Wires sandbox preview buttons and follow-up fetching onto the shared assistant turn. */
+/** Wires sandbox preview cards and follow-up fetching onto the shared assistant turn. */
 export const AssistantMessage = memo(function AssistantMessage({
     message,
     events,
@@ -65,33 +64,11 @@ export const AssistantMessage = memo(function AssistantMessage({
         interactive && !isStreaming && !!onSendFollowup,
     );
 
-    const renderPreviewButton = useCallback(
-        (part: ChatMessagePart): ReactNode => {
-            if (part.type !== 'dynamic-tool' || part.state !== 'output-available') return undefined;
-            const preview = extractSandboxPreview(part.toolName, part.output);
-            if (!preview) return undefined;
-            return (
-                <SandboxPreviewButton
-                    preview={preview}
-                    title={toolRowModel(part.toolName, part.input, undefined, undefined).title}
-                    autoOpen={isStreaming}
-                />
-            );
-        },
-        [isStreaming],
-    );
-
-    const renderPreviewTrailing = useCallback(
+    const renderPreviewCard = useCallback(
         (parts: Iterable<ChatMessagePart>): ReactNode => {
             const preview = latestSandboxPreview(parts);
             if (!preview) return undefined;
-            return (
-                <SandboxPreviewButton
-                    preview={preview}
-                    title={toolRowModel('sandbox_preview', undefined, undefined, undefined).title}
-                    autoOpen={isStreaming}
-                />
-            );
+            return <SandboxPreviewCard preview={preview} autoOpen={isStreaming} />;
         },
         [isStreaming],
     );
@@ -108,8 +85,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             onSendFollowup={onSendFollowup}
             followupSuggestions={followupSuggestions}
             LinkComponent={MarkdownLink}
-            renderPreviewButton={renderPreviewButton}
-            renderPreviewTrailing={renderPreviewTrailing}
+            renderPreviewCard={renderPreviewCard}
         />
     );
 }, assistantMessagePropsAreEqual);

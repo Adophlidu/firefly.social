@@ -2,6 +2,7 @@ interface PreviewPart {
     readonly type: string;
     readonly state?: string;
     readonly toolName?: string;
+    readonly toolCallId?: string;
     readonly output?: unknown;
 }
 
@@ -105,4 +106,35 @@ export function collectSandboxPreviews<T extends PreviewPart>(
     }
 
     return found;
+}
+
+/**
+ * Display name for the preview card. Null at `/` or `index.html` so the UI
+ * can localize "Index".
+ */
+export function sandboxPreviewPageName(url: string): string | null {
+    try {
+        const parsed = new URL(url);
+        const segment = parsed.pathname.replace(/\/+$/, '').split('/').pop() ?? '';
+        if (!segment || /^index\.html?$/i.test(segment)) return null;
+        return decodeURIComponent(segment);
+    } catch {
+        return null;
+    }
+}
+
+/** Settled `write_file` call ids in thread order — changes when the agent saves a file. */
+export function collectFileWriteSignature<T extends PreviewPart>(
+    messages: Iterable<{ readonly parts: Iterable<T> }>,
+): string {
+    const ids: string[] = [];
+    for (const message of messages) {
+        for (const part of message.parts) {
+            if (part.type !== 'dynamic-tool' || part.toolName !== 'write_file') continue;
+            if (part.state !== 'output-available' || !part.toolCallId) continue;
+            ids.push(part.toolCallId);
+        }
+    }
+
+    return ids.join('\n');
 }
