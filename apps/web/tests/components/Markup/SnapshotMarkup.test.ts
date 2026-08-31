@@ -40,4 +40,21 @@ describe('SnapshotMarkup', () => {
         expect(container.textContent).toContain('hello');
         expect(container.textContent).toContain('world');
     });
+
+    test('renders inline code without the chip Code styles', () => {
+        const { container } = render(createElement(SnapshotMarkup, null, 'Use `foo` here'));
+
+        const code = container.querySelector('code');
+        expect(code?.textContent).toBe('foo');
+        expect(code?.className).not.toContain('bg-gray-300');
+        expect(code?.getAttribute('node')).toBeNull();
+    });
+
+    test('renders fenced code as a pre block', () => {
+        const { container } = render(createElement(SnapshotMarkup, null, '```\nconst x = 1;\n```'));
+
+        expect(container.querySelector('pre')).toBeTruthy();
+        expect(container.querySelector('pre code')?.textContent).toContain('const x = 1;');
+        expect(container.querySelector('pre code')?.className).not.toContain('bg-gray-300');
+    });
 });

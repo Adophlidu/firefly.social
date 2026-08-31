@@ -1,5 +1,4 @@
 import { SNAPSHOT_IPFS_GATEWAY_URL } from '@dimensiondev/constants/static';
-import { Code } from '@dimensiondev/ui/Code';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { type ComponentPropsWithoutRef, type ComponentType, memo } from 'react';
 import ReactMarkdown, { type ExtraProps, type Options } from 'react-markdown';
@@ -44,7 +43,6 @@ export const SnapshotMarkup: ComponentType<Options> = memo<Options>(function Sna
             className={classNames('snapshot-markup', rest.className)}
             remarkPlugins={PLUGINS}
             components={{
-                code: Code,
                 img,
                 table: Table,
                 ...rest.components,

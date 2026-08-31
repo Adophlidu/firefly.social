@@ -941,6 +941,38 @@ body {
     font-weight: 600;
 }
 
+.snapshot-markup code {
+    font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+.snapshot-markup :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--color-light-bg);
+    color: rgb(var(--color-main));
+}
+
+.snapshot-markup pre {
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--color-light-bg);
+    font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+.snapshot-markup pre code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    font-size: inherit;
+    white-space: pre;
+    word-break: normal;
+}
+
 /* emoji picker */
 .epr-body {
     -ms-overflow-style: none; /* IE and Edge */
