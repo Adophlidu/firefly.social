@@ -1,6 +1,5 @@
 'use client';
 
-import SnapshotIcon from '@dimensiondev/assets/snapshot.svg';
 import { SnapshotState, SourceInURL } from '@dimensiondev/enums';
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
@@ -113,8 +112,8 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                         </Link>
                     </div>
                     <div className="flex items-center justify-between">
-                        <div className="flex flex-1 items-center gap-2 truncate">
-                            <div className="hidden items-center gap-2 md:flex">
+                        <div className="flex min-w-0 flex-1 items-center gap-2">
+                            <div className="hidden min-w-0 items-center gap-2 md:flex">
                                 <Link href={authorUrl} className="z-1">
                                     <Avatar
                                         className="size-[15px]"
@@ -126,7 +125,7 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                                 <Link
                                     href={authorUrl}
                                     onClick={stopPropagation}
-                                    className="block truncate text-medium leading-5 text-secondary"
+                                    className="block min-w-0 truncate text-medium leading-5 text-secondary"
                                 >
                                     <Trans>
                                         <strong>{space.name}</strong> by{' '}
@@ -136,12 +135,10 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                             </div>
                             <Time
                                 dateTime={snapshot.created * 1000}
-                                className="truncate whitespace-nowrap text-medium leading-4 text-secondary"
+                                className="shrink-0 whitespace-nowrap text-medium leading-5 text-secondary"
                             >
                                 <TimestampFormatter time={snapshot.created * 1000} />
                             </Time>
-                            ·
-                            <SnapshotIcon width={15} height={15} />
                         </div>
                     </div>
                 </div>

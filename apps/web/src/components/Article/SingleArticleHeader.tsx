@@ -72,7 +72,7 @@ export const SingleArticleHeader = memo<SingleArticleHeaderProps>(function Singl
                 address={article.author.id}
                 displayName={ens || article.author.handle}
                 time={!isBookmark ? article.timestamp : undefined}
-                icon={Icon ? <Icon className="shrink-0" width={15} height={15} /> : null}
+                icon={Icon ? <Icon className="shrink-0 text-main" width={15} height={15} /> : null}
                 authorUrl={authorUrl}
                 target={target}
                 onClickLink={onClickLink}

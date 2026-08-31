@@ -43,7 +43,7 @@ export function ArticleAuthor({ article, ...props }: Props) {
 
             <ConditionalLink
                 href={authorUrl}
-                className="relative z-1 block truncate text-medium leading-5 text-secondary"
+                className="relative z-1 block truncate text-xs leading-4 text-secondary"
                 target={target}
             >
                 {authorName}
@@ -53,7 +53,7 @@ export function ArticleAuthor({ article, ...props }: Props) {
                 <TimestampFormatter time={article.timestamp} />
             </Time>
 
-            {Icon ? <Icon className="shrink-0" width={15} height={15} /> : null}
+            {Icon ? <Icon className="shrink-0 text-main" width={15} height={15} /> : null}
         </div>
     );
 }
