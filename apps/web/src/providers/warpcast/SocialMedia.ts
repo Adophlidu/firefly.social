@@ -394,14 +394,15 @@ class WarpcastSocialMedia implements Provider {
         const url = urlcat('/api/warpcast/channel/follow', {
             channelId: channel.id,
         });
-        await farcasterSessionHolder.fetch(url, {
+        const response = await farcasterSessionHolder.fetch<ResponseJson<{ following: boolean }>>(url, {
             method: 'POST',
             headers: {
                 'X-Token': authToken,
             },
         });
+        const data = resolveResponseData(response);
 
-        return true;
+        return data.following;
     }
 
     async leaveChannel(channel: Channel): Promise<boolean> {
@@ -409,14 +410,15 @@ class WarpcastSocialMedia implements Provider {
         const url = urlcat('/api/warpcast/channel/follow', {
             channelId: channel.id,
         });
-        await farcasterSessionHolder.fetch(url, {
+        const response = await farcasterSessionHolder.fetch<ResponseJson<{ following: boolean }>>(url, {
             method: 'DELETE',
             headers: {
                 'X-Token': authToken,
             },
         });
+        const data = resolveResponseData(response);
 
-        return true;
+        return !data.following;
     }
 
     async getPinnedPost(profileId: string): Promise<Post | null> {
