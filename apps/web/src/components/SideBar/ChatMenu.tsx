@@ -4,7 +4,7 @@ import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
-import { SparklesIcon } from '@heroicons/react/24/outline';
+import { ChatBubbleOvalLeftIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
@@ -33,7 +33,7 @@ export const ChatMenu = memo<ChatMenuProps>(function ChatMenu({ isSelected, coll
             menuName={<Trans>Chat</Trans>}
             icon={
                 <span className="flex size-5 items-center justify-center">
-                    <SparklesIcon width={size} height={size} />
+                    <ChatBubbleOvalLeftIcon width={size} height={size} />
                 </span>
             }
             LinkComponent={Link}
