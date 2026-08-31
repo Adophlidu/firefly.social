@@ -7,6 +7,16 @@ const DEFAULT_WIDTH_PERCENT = 40;
 const MIN_WIDTH_PERCENT = 20;
 const MAX_WIDTH_PERCENT = 70;
 
+export function clampMediaViewerWidth(width: number): number {
+    return Math.max(MIN_WIDTH_PERCENT, Math.min(MAX_WIDTH_PERCENT, width));
+}
+
+/** Dragging left grows the right-side pane. `parentWidthPx` is the split row's width. */
+export function mediaViewerWidthAfterDelta(widthPercent: number, deltaPx: number, parentWidthPx: number): number {
+    if (parentWidthPx <= 0) return clampMediaViewerWidth(widthPercent);
+    return clampMediaViewerWidth(widthPercent - (deltaPx / parentWidthPx) * 100);
+}
+
 export interface MediaViewerEntry {
     url: string;
     title: string;
@@ -92,7 +102,7 @@ const useStateStore = create<MediaViewerState, [['zustand/persist', unknown]]>(
 
             reset: () => set({ isOpen: false, url: '', title: '', entries: [] }),
 
-            setWidth: (width) => set({ width: Math.max(MIN_WIDTH_PERCENT, Math.min(MAX_WIDTH_PERCENT, width)) }),
+            setWidth: (width) => set({ width: clampMediaViewerWidth(width) }),
 
             refresh: () => set((state) => ({ refreshKey: state.refreshKey + 1 })),
         }),

@@ -1,7 +1,12 @@
 /// @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { mergeMediaViewerEntries, useMediaViewerStore } from '#/store/useMediaViewerStore.js';
+import {
+    clampMediaViewerWidth,
+    mediaViewerWidthAfterDelta,
+    mergeMediaViewerEntries,
+    useMediaViewerStore,
+} from '#/store/useMediaViewerStore.js';
 
 describe('mergeMediaViewerEntries', () => {
     it('appends unseen urls and updates titles of existing ones', () => {
@@ -116,5 +121,25 @@ describe('useMediaViewerStore', () => {
         expect(useMediaViewerStore.getState().refreshKey).toBe(0);
         useMediaViewerStore.getState().refresh();
         expect(useMediaViewerStore.getState().refreshKey).toBe(1);
+    });
+});
+
+describe('clampMediaViewerWidth', () => {
+    it('clamps width to the [20, 70] percent range', () => {
+        expect(clampMediaViewerWidth(5)).toBe(20);
+        expect(clampMediaViewerWidth(95)).toBe(70);
+        expect(clampMediaViewerWidth(55)).toBe(55);
+    });
+});
+
+describe('mediaViewerWidthAfterDelta', () => {
+    it('grows the right pane when the pointer moves left', () => {
+        expect(mediaViewerWidthAfterDelta(40, -100, 1000)).toBe(50);
+        expect(mediaViewerWidthAfterDelta(40, 100, 1000)).toBe(30);
+    });
+
+    it('ignores a missing parent width and still clamps', () => {
+        expect(mediaViewerWidthAfterDelta(40, -100, 0)).toBe(40);
+        expect(mediaViewerWidthAfterDelta(5, 0, 0)).toBe(20);
     });
 });

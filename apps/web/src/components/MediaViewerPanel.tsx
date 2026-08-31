@@ -9,7 +9,7 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { MediaViewerHistoryMenu } from '#/components/MediaViewerHistoryMenu.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
-import { useMediaViewerStore } from '#/store/useMediaViewerStore.js';
+import { mediaViewerWidthAfterDelta, useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
 const CLOSE_ANIMATION_MS = 300;
 
@@ -36,7 +36,10 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const [copied, handleCopy] = useCopyText(url, { enqueueSuccessMessage: false });
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [isRendered, setIsRendered] = useState(isOpen);
+    const [isResizing, setIsResizing] = useState(false);
     const panelRef = useRef<HTMLDivElement>(null);
+    const widthRef = useRef(width);
+    if (!isResizing) widthRef.current = width;
 
     useEffect(() => {
         if (isOpen) {
@@ -60,15 +63,25 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
         refresh();
     }, [isRefreshing, refresh]);
 
-    // Dragging the divider left grows the (right-side) pane.
-    const handleResize = useCallback(
-        (delta: number) => {
-            const parentWidth = panelRef.current?.parentElement?.clientWidth ?? window.innerWidth;
-            if (parentWidth <= 0) return;
-            setWidth(width - (delta / parentWidth) * 100);
-        },
-        [width, setWidth],
-    );
+    // Drag writes width on the node so React and persist are not on the
+    // pointermove path; the open/close width transition is also suppressed
+    // via data-resizing (set here, not on the next paint).
+    const handleDragStart = useCallback(() => {
+        panelRef.current?.setAttribute('data-resizing', '');
+        setIsResizing(true);
+    }, []);
+
+    const handleResize = useCallback((delta: number) => {
+        const parentWidth = panelRef.current?.parentElement?.clientWidth ?? window.innerWidth;
+        widthRef.current = mediaViewerWidthAfterDelta(widthRef.current, delta, parentWidth);
+        const panel = panelRef.current;
+        if (panel) panel.style.width = `${widthRef.current}%`;
+    }, []);
+
+    const handleDragEnd = useCallback(() => {
+        setWidth(widthRef.current);
+        setIsResizing(false);
+    }, [setWidth]);
 
     if (!isRendered && !isOpen) return null;
 
@@ -76,14 +89,15 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
         <div
             ref={panelRef}
             className={classNames(
-                'flex h-full shrink-0 overflow-hidden bg-primaryBottom transition-[width] duration-300 ease-in-out',
+                'flex h-full shrink-0 overflow-hidden bg-primaryBottom transition-[width] duration-300 ease-in-out data-[resizing]:duration-0',
                 isOpen ? 'border-l border-line max-md:!w-full md:min-w-[320px]' : 'border-l-0',
             )}
-            style={{ width: isOpen ? `${width}%` : 0 }}
+            data-resizing={isResizing ? '' : undefined}
+            style={{ width: isOpen ? `${isResizing ? widthRef.current : width}%` : 0 }}
         >
             <div className="flex size-full min-w-[320px]">
                 <div className="hidden md:contents">
-                    <ResizableDivider onResize={handleResize} />
+                    <ResizableDivider onResize={handleResize} onDragStart={handleDragStart} onDragEnd={handleDragEnd} />
                 </div>
                 <div className="flex h-full min-w-0 flex-1 flex-col">
                     <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3 md:px-4">
