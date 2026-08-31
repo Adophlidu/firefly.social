@@ -86,7 +86,6 @@ export enum Source {
     Activities = 'Activities',
     Prediction = 'Prediction',
     Polymarket = 'Polymarket',
-    WorldCup = 'WorldCup',
     Perps = 'Perps',
 }
 
@@ -119,7 +118,6 @@ export enum SourceInURL {
     Prediction = 'prediction',
     Predictions = 'predictions',
     Polymarket = 'polymarket',
-    WorldCup = 'world-cup-feed',
 }
 
 export type SocialSource = Source.Farcaster | Source.Lens | Source.Twitter | Source.Bsky;
@@ -157,12 +155,7 @@ export type RequestedLoginSource = Source.Twitter;
 
 export type SocialDiscoverSource = Source.Farcaster | Source.Lens | Source.Bsky | Source.Twitter;
 
-export type DiscoverSource =
-    | Source.Posts
-    | Source.Activities
-    | Source.Transactions
-    | Source.Prediction
-    | Source.WorldCup;
+export type DiscoverSource = Source.Posts | Source.Activities | Source.Transactions | Source.Prediction;
 
 export type BookmarkSource =
     | Source.Farcaster
@@ -314,7 +307,6 @@ export enum PageRoute {
     SettingsMutes = '/settings/mutes',
     Signup = '/signup',
     WorldCup = '/world-cup',
-    WorldCupFeed = '/world-cup-feed',
     PredictionCategory = '/predictions/category',
     Perpetuals = '/perpetuals',
 }

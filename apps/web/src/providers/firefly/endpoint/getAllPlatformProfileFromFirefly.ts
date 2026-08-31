@@ -56,7 +56,6 @@ function getQueryKey(identity: FireflyIdentity, forceHandle: boolean) {
         case Source.Activities:
         case Source.Prediction:
         case Source.Polymarket:
-        case Source.WorldCup:
         case Source.Perps:
             return '';
         default:

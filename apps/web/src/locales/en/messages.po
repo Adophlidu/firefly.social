@@ -3599,9 +3599,6 @@ msgstr "Limit close"
 msgid "{0} Shares"
 msgstr "{0} Shares"
 
-msgid "No comments yet. Be the first to post!"
-msgstr "No comments yet. Be the first to post!"
-
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
 

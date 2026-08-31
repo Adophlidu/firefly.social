@@ -513,9 +513,8 @@ export function buildOrbComposePayload({
  * interop tag. A reply is scoped to its event through its parent (`commentOn`)
  * and is nested under that parent by `OrbReplies` (parent-child fetch), so
  * carrying the discovery tags would make it match `getLensPostsByLpt1Item`
- * (event Comments) and `getLensWorldCupPosts` (Home World Cup feed, which
- * queries the bare `worldcup` tag) and render as a standalone root post. The
- * position block alone is all iOS/Orb and web need to render the reply's pill.
+ * (event Comments) and render as a standalone root post. The position block
+ * alone is all iOS/Orb and web need to render the reply's pill.
  */
 export function buildLpt1ReplyTags(position: Lpt1PositionInput): string[] {
     const seen = new Set<string>();

@@ -53,5 +53,19 @@ export const redirectsConfig: NonNullable<NextConfig['redirects']> = async () =>
             destination: '/bookmarks/predictions',
             permanent: true,
         },
+        // The World Cup Discover feed was retired — send its old links to the default
+        // feed. Locale-prefixed URLs need their own entry: `proxy.ts` returns early for
+        // anything matching `hasLocalePrefix`, so the middleware redirect chain never
+        // sees them.
+        {
+            source: '/world-cup-feed',
+            destination: '/posts',
+            permanent: true,
+        },
+        {
+            source: '/:locale(en|es|ja|ko|zh-Hans|zh-Hant)/world-cup-feed',
+            destination: '/:locale/posts',
+            permanent: true,
+        },
     ];
 };

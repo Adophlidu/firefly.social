@@ -98,7 +98,7 @@ export function HomeTabs({
         const parsedHomePageUrl = parseDiscoverPageUrl(stablePathname);
         if (parsedHomePageUrl) {
             return {
-                source: parsedHomePageUrl.source === Source.WorldCup ? Source.Prediction : parsedHomePageUrl.source,
+                source: parsedHomePageUrl.source,
                 tab: HomeTab.Discover,
             } as const;
         }

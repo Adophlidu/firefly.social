@@ -3576,9 +3576,6 @@ msgstr "指値決済"
 msgid "{0} Shares"
 msgstr "{0} シェア"
 
-msgid "No comments yet. Be the first to post!"
-msgstr "まだコメントはありません。最初に投稿してみよう!"
-
 msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
 

@@ -41,7 +41,6 @@ describe('public Home feed SSR architecture', () => {
             'src/app/[locale]/(normal)/(home)/(discover)/posts/page.tsx',
             'src/app/[locale]/(normal)/(home)/(discover)/activities/page.tsx',
             'src/app/[locale]/(normal)/(home)/(discover)/predictions/page.tsx',
-            'src/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/page.tsx',
         ];
 
         for (const path of homeFeedPages) {

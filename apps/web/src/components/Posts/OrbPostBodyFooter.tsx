@@ -25,9 +25,9 @@ export interface OrbPostBodyFooterProps {
 
 /**
  * The Orb (LPT-1) position pill + sport/event card rendered between a post body
- * and its action bar — the same footer the World Cup feed (`OrbTimelineCell`)
- * attaches to its cells, extracted so the feed and the post-detail page render
- * identically and can't drift.
+ * and its action bar — the same footer the Orb timeline cell
+ * (`OrbTimelineCell`) attaches to its cells, extracted so the feed and the
+ * post-detail page render identically and can't drift.
  *
  * The event slug is parsed from the post's own LPT-1 item tag and resolved
  * client-side via `useBetsEventBySlug` (no `PredictionContext` needed); the

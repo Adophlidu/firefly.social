@@ -3576,9 +3576,6 @@ msgstr "지정가 청산"
 msgid "{0} Shares"
 msgstr "{0}지분"
 
-msgid "No comments yet. Be the first to post!"
-msgstr "아직 댓글이 없습니다. 첫 댓글을 남겨보세요!"
-
 msgid "You've hit rock bottom."
 msgstr "더 이상 콘텐츠가 없습니다."
 

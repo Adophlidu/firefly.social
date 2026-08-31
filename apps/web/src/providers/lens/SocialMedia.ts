@@ -56,7 +56,6 @@ import { getLensRepliesPostsByProfileId } from '#/providers/lens/getLensRepliesP
 import { getLensRepostReactors } from '#/providers/lens/getLensRepostReactors.js';
 import { getLensSuggestedFollows } from '#/providers/lens/getLensSuggestedFollows.js';
 import { getLensThreadByPostId } from '#/providers/lens/getLensThreadByPostId.js';
-import { getLensWorldCupPosts } from '#/providers/lens/getLensWorldCupPosts.js';
 import { isLensFollowedByMe } from '#/providers/lens/isLensFollowedByMe.js';
 import { isLensFollowingMe } from '#/providers/lens/isLensFollowingMe.js';
 import { joinLensChannel } from '#/providers/lens/joinLensChannel.js';
@@ -277,10 +276,6 @@ class LensSocialMedia implements Provider {
 
     async getOrbCommentsByEvent(eventSlug: string, indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
         return getLensPostsByLpt1Item(eventSlug, indicator);
-    }
-
-    async getOrbTimeline(indicator?: PageIndicator): Promise<Pageable<Post, PageIndicator>> {
-        return getLensWorldCupPosts(indicator);
     }
 
     async discoverPosts(

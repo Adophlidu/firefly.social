@@ -6,7 +6,6 @@ const loaders = vi.hoisted(() => ({
     activities: vi.fn(),
     posts: vi.fn(),
     prediction: vi.fn(),
-    worldCup: vi.fn(),
 }));
 
 vi.mock('next/cache.js', () => ({ io: vi.fn() }));
@@ -22,9 +21,6 @@ vi.mock('#/app/[locale]/(normal)/(home)/(discover)/activities/getDiscoverActivit
 vi.mock('#/app/[locale]/(normal)/(home)/(discover)/predictions/getDiscoverPredictionPageData.js', () => ({
     getDiscoverPredictionPageData: loaders.prediction,
 }));
-vi.mock('#/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/getWorldCupFeedPageData.js', () => ({
-    getWorldCupFeedPageData: loaders.worldCup,
-}));
 vi.mock('#/components/Posts/DiscoverPostList.js', () => ({
     DiscoverPostList: () => null,
     DiscoverPostListFallback: () => null,
@@ -37,15 +33,10 @@ vi.mock('#/components/Prediction/DiscoverPredictionTimeline.js', () => ({
     DiscoverPredictionTimeline: () => null,
     DiscoverPredictionTimelineFallback: () => null,
 }));
-vi.mock('#/components/Prediction/WorldCupTimeline.js', () => ({
-    WorldCupTimeline: () => null,
-    WorldCupTimelineFallback: () => null,
-}));
 
 import ActivitiesPage from '#/app/[locale]/(normal)/(home)/(discover)/activities/page.js';
 import PostsPage from '#/app/[locale]/(normal)/(home)/(discover)/posts/page.js';
 import PredictionPage from '#/app/[locale]/(normal)/(home)/(discover)/predictions/page.js';
-import WorldCupFeedPage from '#/app/[locale]/(normal)/(home)/(discover)/world-cup-feed/page.js';
 
 function expectFeedLoadError(element: ReactNode) {
     const html = renderToStaticMarkup(element);
@@ -79,12 +70,6 @@ describe('public Home feed page errors', () => {
         loaders.prediction.mockRejectedValueOnce(new Error('all providers failed'));
 
         expectFeedLoadError(await PredictionPage({ params: Promise.resolve({ locale: 'en' }) }));
-    });
-
-    test('renders the Home feed fallback when the World Cup seed loader fails', async () => {
-        loaders.worldCup.mockRejectedValueOnce(new Error('all providers failed'));
-
-        expectFeedLoadError(await WorldCupFeedPage());
     });
 
     test('does not turn URL resolution failures into feed load failures', async () => {

@@ -49,16 +49,12 @@ describe('HomeEntry', () => {
         { expectedHref: '/following/posts', isLogin: true, pathname: '/zh-Hans/following/posts' },
         { expectedHref: '/following/posts', isLogin: true, pathname: '/following/predictions' },
         { expectedHref: '/following/posts', isLogin: true, pathname: '/following/prediction' },
-        { expectedHref: '/following/posts', isLogin: true, pathname: '/world-cup-feed' },
-        { expectedHref: '/following/posts', isLogin: true, pathname: '/zh-Hant/world-cup-feed' },
         { expectedHref: '/posts', isLogin: false, pathname: '/zh-Hans/following/posts' },
         { expectedHref: '/posts', isLogin: false, pathname: '/posts' },
         { expectedHref: '/posts', isLogin: false, pathname: '/predictions' },
         { expectedHref: '/posts', isLogin: false, pathname: '/prediction' },
         { expectedHref: '/posts', isLogin: false, pathname: '/activities' },
         { expectedHref: '/posts', isLogin: false, pathname: '/zh-Hant/posts' },
-        { expectedHref: '/posts', isLogin: false, pathname: '/world-cup-feed' },
-        { expectedHref: '/posts', isLogin: false, pathname: '/zh-Hans/world-cup-feed' },
     ])('selects Home for $pathname without changing its destination', ({ expectedHref, isLogin, pathname }) => {
         homeState.isLogin = isLogin;
         homeState.pathname = pathname;

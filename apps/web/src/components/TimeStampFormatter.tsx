@@ -10,7 +10,7 @@ export function TimestampFormatter({ time }: { time: string | number | Date | un
     const locale = useLocale();
 
     // Relative timestamps call `new Date()`. Cache Components treats that as
-    // uncached IO and fails prerender of feed routes such as /world-cup-feed.
+    // uncached IO and fails prerender of feed routes such as /posts.
     if (!isMounted || !time) return null;
     return <>{getTwitterFormat(time, locale)}</>;
 }

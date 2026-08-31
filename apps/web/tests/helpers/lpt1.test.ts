@@ -346,7 +346,7 @@ describe('buildOrbComposePayload (root comment + reply composition)', () => {
             expect.arrayContaining(['lpt1_conditionId', 'lpt1_outcome', 'lpt1_shares', 'lpt1_price']),
         );
         // event-discovery tags OMITTED so the reply doesn't match the event Comments
-        // query (`getLensPostsByLpt1Item`) or the Home World Cup feed (`worldcup`).
+        // query (`getLensPostsByLpt1Item`) and render as a standalone root post.
         expect(payload.lpt1Tags).not.toContain(LPT1_TOPIC_POLYMARKET_EVENT);
         expect(payload.lpt1Tags).not.toContain(LPT1_SOURCE_POLYMARKET);
         expect(payload.lpt1Tags).not.toContain(lpt1ItemTag('fifwc-fra-esp-2026-07-14'));

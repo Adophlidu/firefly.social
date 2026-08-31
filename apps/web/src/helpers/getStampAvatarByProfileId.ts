@@ -52,7 +52,6 @@ export function getStampAvatarByProfileId(source: Source, profileId: string, siz
         case Source.Swap:
         case Source.Transactions:
         case Source.Activities:
-        case Source.WorldCup:
         case Source.Perps:
             return '';
         default:

@@ -685,11 +685,6 @@ export interface Provider {
     getOrbCommentsByEvent?: (eventSlug: string, indicator?: PageIndicator) => Promise<Pageable<Post, PageIndicator>>;
 
     /**
-     * Retrieves the global LPT-1 Orb timeline (Lens-only). Powers the Home "World Cup" tab.
-     */
-    getOrbTimeline?: (indicator?: PageIndicator) => Promise<Pageable<Post, PageIndicator>>;
-
-    /**
      * Retrieves recent posts in reverse chronological order.
      *
      * @param indicator Optional PageIndicator for pagination.

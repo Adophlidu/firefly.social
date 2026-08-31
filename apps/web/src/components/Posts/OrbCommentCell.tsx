@@ -45,7 +45,7 @@ export interface OrbCommentCellProps {
  *
  * The badge renders inside the post body, just above the action bar. It
  * resolves its market title + outcome label from the PredictionContext event
- * (event-detail Comments tab). On the World Cup feed the parent
+ * (event-detail Comments tab). In an Orb timeline the parent
  * (`OrbTimelineCell`) resolves them from its own event and supplies its own
  * `bodyFooter` (badge + match card), which takes precedence so the badge isn't
  * duplicated.

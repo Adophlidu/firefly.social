@@ -28,8 +28,8 @@ describe('isFollowingSource', () => {
         expect(isFollowingSource(Source.Transactions)).toBe(true);
     });
 
-    test('rejects Source.WorldCup, which is a discover source but not a following source', () => {
-        expect(isFollowingSource(Source.WorldCup)).toBe(false);
+    test('rejects a source not in the following list', () => {
+        expect(isFollowingSource(Source.Lens)).toBe(false);
     });
 });
 

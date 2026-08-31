@@ -64,12 +64,12 @@ describe('matchPath', () => {
     });
 
     it('should match a parameter value containing hyphens (exact match)', () => {
-        const result = matchPath('/:source', '/world-cup-feed');
-        expect(result).toEqual({ source: 'world-cup-feed' });
+        const result = matchPath('/:source', '/multi-word-source');
+        expect(result).toEqual({ source: 'multi-word-source' });
     });
 
     it('should match a parameter value containing hyphens (fuzzy match)', () => {
-        const result = matchPath('/:source', '/world-cup-feed/extra', true);
-        expect(result).toEqual({ source: 'world-cup-feed' });
+        const result = matchPath('/:source', '/multi-word-source/extra', true);
+        expect(result).toEqual({ source: 'multi-word-source' });
     });
 });

@@ -9,7 +9,6 @@ describe('parseDiscoverPageUrl', () => {
         { pathname: '/activities', source: Source.Activities },
         { pathname: '/predictions', source: Source.Prediction },
         { pathname: '/prediction', source: Source.Prediction },
-        { pathname: '/world-cup-feed', source: Source.WorldCup },
     ])('resolves $pathname to $source', ({ pathname, source }) => {
         expect(parseDiscoverPageUrl(pathname)).toEqual({ source });
     });

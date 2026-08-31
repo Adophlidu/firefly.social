@@ -112,18 +112,6 @@ describe('HomeTabs', () => {
             pathname: '/zh-Hant/activities',
         },
         {
-            expectedSource: Source.Prediction,
-            expectedSourceCount: '3',
-            expectedTab: 'For you',
-            pathname: '/world-cup-feed',
-        },
-        {
-            expectedSource: Source.Prediction,
-            expectedSourceCount: '3',
-            expectedTab: 'For you',
-            pathname: '/zh-Hant/world-cup-feed',
-        },
-        {
             expectedSource: Source.Posts,
             expectedSourceCount: '4',
             expectedTab: 'Following',

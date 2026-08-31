@@ -3576,9 +3576,6 @@ msgstr "限價平倉"
 msgid "{0} Shares"
 msgstr "{0} 份"
 
-msgid "No comments yet. Be the first to post!"
-msgstr "還沒有評論。來發表第一條吧!"
-
 msgid "You've hit rock bottom."
 msgstr "你已經滾到底部啦～"
 

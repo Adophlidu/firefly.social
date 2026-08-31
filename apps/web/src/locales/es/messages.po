@@ -3600,9 +3600,6 @@ msgstr "Cierre con límite"
 msgid "{0} Shares"
 msgstr "{0} acciones"
 
-msgid "No comments yet. Be the first to post!"
-msgstr "Aún no hay comentarios. ¡Sé el primero en publicar!"
-
 msgid "You've hit rock bottom."
 msgstr "Has tocado fondo."
 
