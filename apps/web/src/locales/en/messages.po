@@ -3215,9 +3215,6 @@ msgstr "Owner can change balance"
 msgid "Firefly User"
 msgstr "Firefly User"
 
-msgid "Login to enable all features"
-msgstr "Login to enable all features"
-
 msgid "Next"
 msgstr "Next"
 
@@ -5516,6 +5513,9 @@ msgstr "Price · Change"
 msgid "Users"
 msgstr "Users"
 
+msgid "Sign in to Firefly"
+msgstr "Sign in to Firefly"
+
 msgid "Sanctioned address found."
 msgstr "Sanctioned address found."
 
@@ -6384,6 +6384,9 @@ msgstr "tokens"
 
 msgid "Failed to disconnect."
 msgstr "Failed to disconnect."
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "One account for posts, tokens, DAOs, and predictions"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
 msgid "Like"

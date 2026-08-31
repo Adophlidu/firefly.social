@@ -3195,9 +3195,6 @@ msgstr "オーナーは残高を変更できます"
 msgid "Firefly User"
 msgstr "Firefly ユーザー"
 
-msgid "Login to enable all features"
-msgstr "ログインして全機能を有効化"
-
 msgid "Next"
 msgstr "次へ"
 
@@ -5480,6 +5477,9 @@ msgstr "価格 · 変動"
 msgid "Users"
 msgstr "ユーザー"
 
+msgid "Sign in to Firefly"
+msgstr "Firefly にログイン"
+
 msgid "Sanctioned address found."
 msgstr "制裁対象のアドレスが検出されました。"
 
@@ -6346,6 +6346,9 @@ msgstr "トークン"
 
 msgid "Failed to disconnect."
 msgstr "切断に失敗しました。"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "投稿・トークン・DAO・予測をひとつのアカウントで"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
 msgid "Like"

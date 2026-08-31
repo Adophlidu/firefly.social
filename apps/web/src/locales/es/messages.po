@@ -3216,9 +3216,6 @@ msgstr "El propietario puede cambiar el saldo"
 msgid "Firefly User"
 msgstr "Usuario de Firefly"
 
-msgid "Login to enable all features"
-msgstr "Inicia sesión para habilitar todas las funciones"
-
 msgid "Next"
 msgstr "Siguiente"
 
@@ -5517,6 +5514,9 @@ msgstr "Precio · Cambio"
 msgid "Users"
 msgstr "Usuarios"
 
+msgid "Sign in to Firefly"
+msgstr "Inicia sesión en Firefly"
+
 msgid "Sanctioned address found."
 msgstr "Dirección sancionada encontrada."
 
@@ -6385,6 +6385,9 @@ msgstr "tokens"
 
 msgid "Failed to disconnect."
 msgstr "Error al desconectar."
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "Una sola cuenta para publicaciones, tokens, DAOs y predicciones"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
 msgid "Like"

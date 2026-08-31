@@ -3195,9 +3195,6 @@ msgstr "所有者可以更改余额"
 msgid "Firefly User"
 msgstr "Firefly 用户"
 
-msgid "Login to enable all features"
-msgstr "登录以启用所有功能"
-
 msgid "Next"
 msgstr "下一步"
 
@@ -5480,6 +5477,9 @@ msgstr "价格 · 涨跌幅"
 msgid "Users"
 msgstr "用户"
 
+msgid "Sign in to Firefly"
+msgstr "登录 Firefly"
+
 msgid "Sanctioned address found."
 msgstr "黑名单地址。"
 
@@ -6346,6 +6346,9 @@ msgstr "代币"
 
 msgid "Failed to disconnect."
 msgstr "断开绑定失败。"
+
+msgid "One account for posts, tokens, DAOs, and predictions"
+msgstr "一个账户畅享帖子、代币、DAO 和预测"
 
 #. js-lingui:icu=%7BfollowerCount%2C+plural%2C+one+%7BLike%7D+other+%7BLikes%7D%7D&pluralize_on=followerCount
 msgid "Like"
