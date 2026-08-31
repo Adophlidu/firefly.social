@@ -575,7 +575,7 @@ function ChatSessionView({
         <div className="w-full max-w-2xl">
             <div
                 className={classNames(
-                    'relative flex w-full flex-col gap-3 rounded-3xl border bg-lightBg p-5',
+                    'relative flex w-full flex-col gap-3 rounded-3xl border p-5',
                     isDraggingOver ? 'border-main' : 'border-secondaryLine',
                 )}
                 onDragEnter={(event) => {
@@ -598,6 +598,13 @@ function ChatSessionView({
                     void handleAddFiles(filesFromDataTransfer(event.dataTransfer));
                 }}
             >
+                <div
+                    aria-hidden
+                    className={classNames(
+                        'pointer-events-none absolute inset-0 rounded-3xl bg-lightBg transition-opacity duration-500 ease-out motion-reduce:transition-none',
+                        hasMessages ? 'opacity-100' : 'opacity-0',
+                    )}
+                />
                 <input
                     ref={fileInputRef}
                     type="file"
@@ -838,58 +845,61 @@ function ChatSessionView({
                 </div>
 
                 {hasMessages ? (
-                    <>
-                        <MessageList
-                            ref={messageListRef}
-                            messages={displayMessages}
-                            events={displayThread.events}
-                            status={status}
-                            error={displayError}
-                            onRespond={handleRespond}
-                            onShare={handleShareMessage}
-                            onReload={handleReloadMessage}
-                            sessionId={effectiveSessionId}
-                            onSendFollowup={isArchived ? undefined : handleSendFollowup}
-                            onFollowingChange={setIsFollowingBottom}
-                            className="min-h-0 flex-1 px-4 pb-4 md:px-6"
-                        />
-                        <div className="relative flex w-full justify-center px-4 pb-4 md:px-6">
-                            {!isArchived && !isFollowingBottom ? (
-                                <Tooltip content={t`Scroll to bottom`} placement="top">
-                                    <button
-                                        type="button"
-                                        aria-label={t`Scroll to bottom`}
-                                        className="absolute bottom-full left-1/2 z-10 mb-3 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-primaryBottom text-main shadow-popover transition-transform hover:scale-105 active:scale-95"
-                                        onClick={() => messageListRef.current?.scrollToBottom()}
-                                    >
-                                        <ArrowDownIcon width={16} height={16} strokeWidth={2} />
-                                    </button>
-                                </Tooltip>
-                            ) : null}
-                            {isArchived ? (
-                                <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
-                                    <ArchiveBoxIcon width={20} height={20} className="text-second" />
-                                    <p className="text-sm text-second">
-                                        <Trans>This conversation is archived.</Trans>
-                                    </p>
-                                </div>
-                            ) : (
-                                composer
-                            )}
-                        </div>
-                    </>
-                ) : (
-                    // Sit slightly above geometric center — true centering reads as too low.
-                    <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24">
+                    <MessageList
+                        ref={messageListRef}
+                        messages={displayMessages}
+                        events={displayThread.events}
+                        status={status}
+                        error={displayError}
+                        onRespond={handleRespond}
+                        onShare={handleShareMessage}
+                        onReload={handleReloadMessage}
+                        sessionId={effectiveSessionId}
+                        onSendFollowup={isArchived ? undefined : handleSendFollowup}
+                        onFollowingChange={setIsFollowingBottom}
+                        className="min-h-0 flex-1 px-4 pb-4 md:px-6"
+                    />
+                ) : null}
+
+                <div
+                    className={classNames({
+                        'relative flex w-full justify-center px-4 pb-4 md:px-6': hasMessages,
+                        // Sit slightly above geometric center — true centering reads as too low.
+                        'flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-24': !hasMessages,
+                    })}
+                >
+                    {hasMessages ? (
+                        !isArchived && !isFollowingBottom ? (
+                            <Tooltip content={t`Scroll to bottom`} placement="top">
+                                <button
+                                    type="button"
+                                    aria-label={t`Scroll to bottom`}
+                                    className="absolute bottom-full left-1/2 z-10 mb-3 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-primaryBottom text-main shadow-popover transition-transform hover:scale-105 active:scale-95"
+                                    onClick={() => messageListRef.current?.scrollToBottom()}
+                                >
+                                    <ArrowDownIcon width={16} height={16} strokeWidth={2} />
+                                </button>
+                            </Tooltip>
+                        ) : null
+                    ) : (
                         <div className="mb-2 flex items-center gap-2 text-main">
                             <SparklesIcon width={32} height={32} strokeWidth={1} />
                             <span className="text-2xl">
                                 <Trans>Web3, answered.</Trans>
                             </span>
                         </div>
-                        {composer}
-                    </div>
-                )}
+                    )}
+                    {hasMessages && isArchived ? (
+                        <div className="flex w-full max-w-2xl flex-col items-center gap-2 rounded-3xl border border-secondaryLine bg-lightBg px-5 py-6 text-center">
+                            <ArchiveBoxIcon width={20} height={20} className="text-second" />
+                            <p className="text-sm text-second">
+                                <Trans>This conversation is archived.</Trans>
+                            </p>
+                        </div>
+                    ) : (
+                        composer
+                    )}
+                </div>
             </div>
 
             {embedded ? null : (
