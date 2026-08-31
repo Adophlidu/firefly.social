@@ -1080,6 +1080,12 @@ body {
     inset: 0;
 }
 
+/* White flattens the drifting blobs; a faint lavender wash gives them a
+   canvas so they read as atmosphere rather than disappearing into #fff. */
+.light .ambient-wash {
+    background: radial-gradient(120% 90% at 78% 12%, #f6eef8 0%, #f3f0fa 45%, #faf8fc 100%);
+}
+
 .dark .ambient-wash {
     background: radial-gradient(120% 90% at 78% 12%, #1a0d33 0%, #0c0718 42%, #08050f 100%);
 }
@@ -1096,7 +1102,7 @@ body {
 }
 
 .light .chat-glow {
-    opacity: 0.28;
+    opacity: 0.62;
 }
 
 .dark .chat-glow {
@@ -1142,6 +1148,29 @@ body {
         rgba(240, 108, 224, 0) 68%
     );
     animation: chat-glow-drift-4 76s ease-in-out infinite;
+}
+
+/* About-site glow alphas (~0.42–0.45) on a light canvas. Shared dark
+   stops stay dimmer so they don't blow out the purple wash. */
+.light .chat-glow-pink {
+    background: radial-gradient(circle, rgba(232, 75, 214, 0.42) 0%, rgba(232, 75, 214, 0) 62%);
+}
+
+.light .chat-glow-purple {
+    background: radial-gradient(circle, rgba(91, 75, 255, 0.38) 0%, rgba(91, 75, 255, 0) 64%);
+}
+
+.light .chat-glow-violet {
+    background: radial-gradient(circle, rgba(124, 107, 255, 0.36) 0%, rgba(124, 107, 255, 0) 66%);
+}
+
+.light .chat-glow-magenta {
+    background: radial-gradient(
+        circle,
+        rgba(240, 108, 224, 0.34) 0%,
+        rgba(91, 75, 255, 0.18) 50%,
+        rgba(240, 108, 224, 0) 68%
+    );
 }
 
 @keyframes chat-glow-drift {
@@ -1276,12 +1305,16 @@ body {
 
 .light .chat-spark-pink {
     background: #d96ec8;
-    box-shadow: 0 0 5px 1px rgba(232, 75, 214, 0.32);
+    box-shadow:
+        0 0 8px 2px rgba(232, 75, 214, 0.7),
+        0 0 18px 6px rgba(232, 75, 214, 0.35);
 }
 
 .light .chat-spark-purple {
     background: #8f82ee;
-    box-shadow: 0 0 5px 1px rgba(124, 107, 255, 0.3);
+    box-shadow:
+        0 0 8px 2px rgba(124, 107, 255, 0.65),
+        0 0 18px 6px rgba(124, 107, 255, 0.32);
 }
 
 /* Each path keeps a long visible stretch and a short hop-gap, but the gaps
