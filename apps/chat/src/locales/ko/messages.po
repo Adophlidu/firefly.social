@@ -266,6 +266,9 @@ msgstr "프로필 가져오기"
 msgid "This feature is currently unavailable in your region."
 msgstr "이 기능은 현재 해당 지역에서 사용할 수 없습니다."
 
+msgid "Open in new tab"
+msgstr ""
+
 msgid "Used {count} tools"
 msgstr "도구 {count}개를 사용함"
 
@@ -331,6 +334,9 @@ msgstr "링크가 복사되었습니다."
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 서포터"
+
+msgid "PDF"
+msgstr ""
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
@@ -736,6 +742,9 @@ msgstr "이 미리보기는 만료되었습니다"
 msgid "Download"
 msgstr ""
 
+msgid "Open {title}"
+msgstr ""
+
 msgid "Chain ID"
 msgstr "체인 ID"
 
@@ -946,6 +955,9 @@ msgstr "죄송합니다. 팁을 보낼 수 있는 지갑 주소가 없습니다.
 
 msgid "Flash"
 msgstr "고속"
+
+msgid "Markdown"
+msgstr ""
 
 msgid "Made 1 trade lookup"
 msgstr "거래 조회 1회를 완료함"

@@ -169,6 +169,9 @@ msgstr "Failed to sign in."
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "The gas abuse function is included. The project owner may have the ability to control the contract."
 
+msgid "Loading preview"
+msgstr "Loading preview"
+
 msgid "Projects"
 msgstr "Projects"
 
@@ -1552,6 +1555,9 @@ msgstr "Received time:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "Failed to upload on {0}. Video size exceeds {1}"
 
+msgid "Open in new tab"
+msgstr "Open in new tab"
+
 msgid "Post is decrypting..."
 msgstr "Post is decrypting..."
 
@@ -1939,6 +1945,9 @@ msgstr "Audio Cover"
 
 msgid "Fake Token"
 msgstr "Fake Token"
+
+msgid "PDF"
+msgstr "PDF"
 
 msgid "Recent"
 msgstr "Recent"
@@ -4347,6 +4356,9 @@ msgstr "Empty"
 msgid "All"
 msgstr "All"
 
+msgid "Open {title}"
+msgstr "Open {title}"
+
 msgid "Share to"
 msgstr "Share to"
 
@@ -4873,6 +4885,9 @@ msgstr[1] "# transactions"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
+
+msgid "Failed to load preview"
+msgstr "Failed to load preview"
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "This Bluesky account is already linked to another Firefly account."
@@ -5860,6 +5875,9 @@ msgstr "Set @{0} as primary account"
 
 msgid "1W"
 msgstr "1W"
+
+msgid "Markdown"
+msgstr "Markdown"
 
 msgid "All Chains"
 msgstr "All Chains"

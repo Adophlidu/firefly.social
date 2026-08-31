@@ -167,6 +167,9 @@ msgstr "로그인에 실패했습니다."
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "가스 남용 기능이 포함되어 있습니다. 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
 
+msgid "Loading preview"
+msgstr ""
+
 msgid "Projects"
 msgstr "프로젝트"
 
@@ -1544,6 +1547,9 @@ msgstr "수신 시간:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0}에 업로드하지 못했습니다. 동영상 크기가 {1}을(를) 초과합니다"
 
+msgid "Open in new tab"
+msgstr ""
+
 msgid "Post is decrypting..."
 msgstr "게시물 복호화 중..."
 
@@ -1929,6 +1935,9 @@ msgstr "오디오 커버"
 
 msgid "Fake Token"
 msgstr "가짜 토큰"
+
+msgid "PDF"
+msgstr ""
 
 msgid "Recent"
 msgstr "최근"
@@ -4319,6 +4328,9 @@ msgstr "비어 있음"
 msgid "All"
 msgstr "전체"
 
+msgid "Open {title}"
+msgstr ""
+
 msgid "Share to"
 msgstr "공유 대상"
 
@@ -4841,6 +4853,9 @@ msgstr[0] "트랜잭션 #개"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "다중 기기 로그인을 끄면 예약 게시물이 실패할 수 있습니다. 예약대로 게시되도록 다중 기기 로그인을 켜 두세요."
+
+msgid "Failed to load preview"
+msgstr ""
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "이 Bluesky 계정은 이미 다른 Firefly 계정에 연결되어 있습니다."
@@ -5823,6 +5838,9 @@ msgstr "@{0}을(를) 기본 계정으로 설정"
 
 msgid "1W"
 msgstr "1주"
+
+msgid "Markdown"
+msgstr ""
 
 msgid "All Chains"
 msgstr "모든 체인"

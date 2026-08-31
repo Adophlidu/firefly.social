@@ -266,6 +266,9 @@ msgstr "获取资料"
 msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地区不可用。"
 
+msgid "Open in new tab"
+msgstr ""
+
 msgid "Used {count} tools"
 msgstr "已使用 {count} 个工具"
 
@@ -331,6 +334,9 @@ msgstr "链接已复制。"
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 支持者"
+
+msgid "PDF"
+msgstr ""
 
 msgid "Making 1 wallet lookup"
 msgstr "正在查询 1 个钱包"
@@ -736,6 +742,9 @@ msgstr "此预览已过期"
 msgid "Download"
 msgstr ""
 
+msgid "Open {title}"
+msgstr ""
+
 msgid "Chain ID"
 msgstr "链 ID"
 
@@ -946,6 +955,9 @@ msgstr "对不起，未找到合适的地址用来打赏。"
 
 msgid "Flash"
 msgstr "极速"
+
+msgid "Markdown"
+msgstr ""
 
 msgid "Made 1 trade lookup"
 msgstr "已查询 1 次交易数据"

@@ -167,6 +167,9 @@ msgstr "登入失敗。"
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "包含 Gas 濫用的機制。項目方可能擁有控制合約的權限。"
 
+msgid "Loading preview"
+msgstr ""
+
 msgid "Projects"
 msgstr "項目"
 
@@ -1544,6 +1547,9 @@ msgstr "領取時間："
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "上傳至 {0} 失敗。影片大小超過 {1}"
 
+msgid "Open in new tab"
+msgstr ""
+
 msgid "Post is decrypting..."
 msgstr "貼文解密中..."
 
@@ -1929,6 +1935,9 @@ msgstr "音訊封面"
 
 msgid "Fake Token"
 msgstr "偽造的代幣"
+
+msgid "PDF"
+msgstr ""
 
 msgid "Recent"
 msgstr "最近動態"
@@ -4319,6 +4328,9 @@ msgstr "空"
 msgid "All"
 msgstr "全部"
 
+msgid "Open {title}"
+msgstr ""
+
 msgid "Share to"
 msgstr "分享至"
 
@@ -4841,6 +4853,9 @@ msgstr[0] "# 筆交易"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "關閉多裝置登入將導致排程貼文發送失敗。為確保貼文按計劃發送，請務必保持多裝置登入處於開啟狀態。"
+
+msgid "Failed to load preview"
+msgstr ""
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "此 Bluesky 帳戶已連結至另一個 Firefly 帳戶。"
@@ -5823,6 +5838,9 @@ msgstr "將 @{0} 設為主要帳戶"
 
 msgid "1W"
 msgstr "1週"
+
+msgid "Markdown"
+msgstr ""
 
 msgid "All Chains"
 msgstr "所有鏈"

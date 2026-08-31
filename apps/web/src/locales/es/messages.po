@@ -170,6 +170,9 @@ msgstr "No se pudo iniciar sesión."
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "La función de abuso de gas está incluida. El propietario del proyecto puede tener la capacidad de controlar el contrato."
 
+msgid "Loading preview"
+msgstr ""
+
 msgid "Projects"
 msgstr "Proyectos"
 
@@ -1553,6 +1556,9 @@ msgstr "Hora de recepción:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "No se pudo subir a {0}. El tamaño del vídeo supera {1}"
 
+msgid "Open in new tab"
+msgstr ""
+
 msgid "Post is decrypting..."
 msgstr "Descifrando la publicación..."
 
@@ -1940,6 +1946,9 @@ msgstr "Carátula de audio"
 
 msgid "Fake Token"
 msgstr "Token Falso"
+
+msgid "PDF"
+msgstr ""
 
 msgid "Recent"
 msgstr "Recientes"
@@ -4348,6 +4357,9 @@ msgstr "Vacío"
 msgid "All"
 msgstr "Todos"
 
+msgid "Open {title}"
+msgstr ""
+
 msgid "Share to"
 msgstr "Compartir en"
 
@@ -4874,6 +4886,9 @@ msgstr[1] "# transacciones"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "Desactivar el inicio de sesión multidispositivo provocará que las publicaciones programadas fallen. Para asegurar que las publicaciones se envíen según lo programado, asegúrate de que el inicio de sesión multidispositivo permanezca activado."
+
+msgid "Failed to load preview"
+msgstr ""
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "Esta cuenta de Bluesky ya está vinculada a otra cuenta de Firefly."
@@ -5861,6 +5876,9 @@ msgstr "Establecer @{0} como cuenta principal"
 
 msgid "1W"
 msgstr "1S"
+
+msgid "Markdown"
+msgstr ""
 
 msgid "All Chains"
 msgstr "Todas las Cadenas"

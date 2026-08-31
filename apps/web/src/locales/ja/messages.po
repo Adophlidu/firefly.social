@@ -167,6 +167,9 @@ msgstr "ログインに失敗しました。"
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "ガス悪用の仕組みが含まれています。プロジェクトオーナーがコントラクトを制御できる可能性があります。"
 
+msgid "Loading preview"
+msgstr ""
+
 msgid "Projects"
 msgstr "プロジェクト"
 
@@ -1544,6 +1547,9 @@ msgstr "受信時刻:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0} へのアップロードに失敗しました。動画のサイズが {1} を超えています"
 
+msgid "Open in new tab"
+msgstr ""
+
 msgid "Post is decrypting..."
 msgstr "投稿を復号化しています..."
 
@@ -1929,6 +1935,9 @@ msgstr "オーディオカバー"
 
 msgid "Fake Token"
 msgstr "偽トークン"
+
+msgid "PDF"
+msgstr ""
 
 msgid "Recent"
 msgstr "最近"
@@ -4319,6 +4328,9 @@ msgstr "空"
 msgid "All"
 msgstr "すべて"
 
+msgid "Open {title}"
+msgstr ""
+
 msgid "Share to"
 msgstr "共有先"
 
@@ -4841,6 +4853,9 @@ msgstr[0] "# 件のトランザクション"
 
 msgid "Turning off multi-device login will cause scheduled posts to fail. To ensure that posts are sent as scheduled, please make sure that multi-device login remains turned on."
 msgstr "マルチデバイスログインをオフにすると、予約投稿が失敗します。予定どおりに投稿を送信するには、マルチデバイスログインをオンにしたままにしてください。"
+
+msgid "Failed to load preview"
+msgstr ""
 
 msgid "This Bluesky account is already linked to another Firefly account."
 msgstr "この Bluesky アカウントは既に別の Firefly アカウントにリンクされています。"
@@ -5823,6 +5838,9 @@ msgstr "@{0} をプライマリアカウントに設定"
 
 msgid "1W"
 msgstr "1週"
+
+msgid "Markdown"
+msgstr ""
 
 msgid "All Chains"
 msgstr "すべてのチェーン"

@@ -267,6 +267,9 @@ msgstr "Get Profile"
 msgid "This feature is currently unavailable in your region."
 msgstr "This feature is currently unavailable in your region."
 
+msgid "Open in new tab"
+msgstr "Open in new tab"
+
 msgid "Used {count} tools"
 msgstr "Used {count} tools"
 
@@ -332,6 +335,9 @@ msgstr "Link copied."
 
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Supporter"
+
+msgid "PDF"
+msgstr "PDF"
 
 msgid "Making 1 wallet lookup"
 msgstr "Making 1 wallet lookup"
@@ -744,6 +750,9 @@ msgstr "This preview has expired"
 msgid "Download"
 msgstr "Download"
 
+msgid "Open {title}"
+msgstr "Open {title}"
+
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -956,6 +965,9 @@ msgstr "Sorry, there is no wallet address available for tipping."
 
 msgid "Flash"
 msgstr "Flash"
+
+msgid "Markdown"
+msgstr "Markdown"
 
 msgid "Made 1 trade lookup"
 msgstr "Made 1 trade lookup"

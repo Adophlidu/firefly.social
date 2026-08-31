@@ -18,7 +18,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { memo, type ReactNode } from 'react';
 
 import { LoadingIcon } from '#/LoadingIcon.js';
-import { previewFileExtension, type PreviewFileIcon,previewFileIcon } from '#/previewFileIcon.js';
+import { previewFileExtension, type PreviewFileIcon, previewFileIcon } from '#/previewFileIcon.js';
 
 export type SandboxPreviewCardKind = 'html' | 'pdf' | 'markdown' | 'external';
 

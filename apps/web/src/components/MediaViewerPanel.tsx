@@ -3,18 +3,11 @@
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { ResizableDivider } from '@dimensiondev/ui/ResizableDivider';
 import { classNames } from '@dimensiondev/utils/classNames';
-import {
-    ArrowsPointingInIcon,
-    ArrowsPointingOutIcon,
-    CheckIcon,
-    LinkIcon,
-    XMarkIcon,
-} from '@heroicons/react/24/outline';
+import { ArrowsPointingInIcon, ArrowsPointingOutIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { MediaViewerFrame } from '#/components/MediaViewerFrame.js';
-import { useCopyText } from '#/hooks/useCopyText.js';
 import { mediaViewerWidthAfterDelta, useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
 const CLOSE_ANIMATION_MS = 300;
@@ -39,7 +32,6 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const clear = useMediaViewerStore.use.clear();
     const setWidth = useMediaViewerStore.use.setWidth();
 
-    const [copied, handleCopy] = useCopyText(url, { enqueueSuccessMessage: false });
     const [isRendered, setIsRendered] = useState(isOpen);
     const [isResizing, setIsResizing] = useState(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
@@ -128,18 +120,6 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                             {title}
                         </h2>
                         <div className="flex shrink-0 items-center gap-2">
-                            <IconButton
-                                size={18}
-                                tooltip={copied ? <Trans>Copied</Trans> : <Trans>Copy link</Trans>}
-                                aria-label={copied ? 'Copied' : 'Copy link'}
-                                onClick={() => handleCopy(url)}
-                            >
-                                {copied ? (
-                                    <CheckIcon width={18} height={18} className="text-second" />
-                                ) : (
-                                    <LinkIcon width={18} height={18} className="text-second" />
-                                )}
-                            </IconButton>
                             <IconButton
                                 size={18}
                                 tooltip={isFullscreen ? <Trans>Exit full screen</Trans> : <Trans>Full screen</Trans>}
