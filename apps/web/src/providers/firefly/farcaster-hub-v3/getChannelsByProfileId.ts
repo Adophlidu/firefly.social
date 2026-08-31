@@ -5,6 +5,7 @@ import {
     type Pageable,
     type PageIndicator,
 } from '@dimensiondev/utils/pageable';
+import { isZero } from '@dimensiondev/web3/numbers';
 import urlcat from 'urlcat';
 
 import { fetchJson } from '#/helpers/fetchJson.js';
@@ -25,7 +26,7 @@ export async function getChannelsByProfileId(
     const url = urlcat(settings.FIREFLY_ROOT_URL, '/v3/farcaster-hub/active_channels', {
         fid: profileId,
         size: indicator?.size,
-        cursor: indicator?.id,
+        cursor: indicator?.id && !isZero(indicator.id) ? indicator.id : undefined,
     });
     const response = await fetchJson<Response<ChannelsPageV3 | Channel[]>>(url);
     const { channels, cursor } = normalizeChannelsPage(resolveFireflyResponseData(response));
