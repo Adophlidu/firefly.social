@@ -752,31 +752,58 @@ export async function addAccount(account: Account, options?: AccountOptions) {
     if (!skipSyncAccounts && fireflySession) {
         // no need to wait, and we use another status to record
         useGlobalState.getState().setIsSyncingMetrics(true);
-        checkAndSyncMetrics(account, { bindLensManager, forceUploadMetrics }).finally(async () => {
-            const fireflyAccountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
-            if (!fireflyAccountId) return;
+        checkAndSyncMetrics(account, { bindLensManager, forceUploadMetrics })
+            .finally(async () => {
+                // every exit path must release isSyncingMetrics — the signup page
+                // blocks its redirect on it and a leaked `true` strands the user
+                try {
+                    const fireflyAccountId = useFireflyProfileStore.getState().currentProfileSession?.profileId;
+                    if (!fireflyAccountId) return;
 
-            const newLensAccounts = await runInSafeAsync(
-                () =>
-                    autoLoginLensAccountsInSignup({
-                        fireflyAccountId: fireflyAccountId.toString(),
-                        forceUseCache: true,
-                    }),
-                {
-                    onError: (error) =>
-                        captureException(ExceptionId.RUNTIME_ERROR, error, {
-                            handler: 'account',
-                            op: 'autoLoginLensAccountsInSignup',
-                        }),
-                },
-            );
-            if (newLensAccounts?.length) {
-                await updateLensAccounts(newLensAccounts);
-                queryClient.setQueryData(['auto-login', Source.Lens, fireflyAccountId], newLensAccounts);
-            }
-
-            useGlobalState.getState().setIsSyncingMetrics(false);
-        });
+                    const newLensAccounts = await runInSafeAsync(
+                        () =>
+                            autoLoginLensAccountsInSignup({
+                                fireflyAccountId: fireflyAccountId.toString(),
+                                forceUseCache: true,
+                            }),
+                        {
+                            onError: (error) =>
+                                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                    handler: 'account',
+                                    op: 'autoLoginLensAccountsInSignup',
+                                }),
+                        },
+                    );
+                    if (newLensAccounts?.length) {
+                        await runInSafeAsync(
+                            async () => {
+                                await updateLensAccounts(newLensAccounts);
+                                queryClient.setQueryData(
+                                    ['auto-login', Source.Lens, fireflyAccountId],
+                                    newLensAccounts,
+                                );
+                            },
+                            {
+                                onError: (error) =>
+                                    captureException(ExceptionId.RUNTIME_ERROR, error, {
+                                        handler: 'account',
+                                        op: 'updateLensAccounts',
+                                    }),
+                            },
+                        );
+                    }
+                } finally {
+                    useGlobalState.getState().setIsSyncingMetrics(false);
+                }
+            })
+            .catch((error) => {
+                // .finally re-propagates a checkAndSyncMetrics rejection; swallow it
+                // here so it doesn't surface as an unhandled rejection
+                captureException(ExceptionId.RUNTIME_ERROR, error, {
+                    handler: 'account',
+                    op: 'checkAndSyncMetrics',
+                });
+            });
     }
 
     // account has been added to the store
