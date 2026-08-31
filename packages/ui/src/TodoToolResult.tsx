@@ -30,7 +30,7 @@ export const TodoToolResult = memo(function TodoToolResult({ items }: TodoToolRe
     const { t } = useLingui();
 
     return (
-        <ul className="mt-1 ml-[21px] flex flex-col gap-1">
+        <ul className="mt-1 flex flex-col gap-1">
             {items.map((item, index) => {
                 const done = item.status === 'completed' || item.status === 'cancelled';
                 const label =
