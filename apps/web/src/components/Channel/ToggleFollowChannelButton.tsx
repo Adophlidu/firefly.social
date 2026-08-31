@@ -166,16 +166,15 @@ export const ToggleFollowChannelButton = memo<ToggleFollowChannelButtonProps>(fu
             const provider = resolveSocialMediaProvider(channel.source);
             let lensJoinResult: LensClubJoinOutcome | undefined;
             let otherResult: boolean;
-            if (isFollowing) {
-                if (isLens) otherResult = await leaveLensChannelMembership(channel, profile.profileId);
-                else otherResult = await provider.joinChannel(channel);
-            } else {
-                if (isLens) {
+            if (isLens) {
+                if (isFollowing) {
+                    otherResult = await leaveLensChannelMembership(channel, profile.profileId);
+                } else {
                     lensJoinResult = await joinOrRequestLensChannel(channel, profile.profileId);
                     otherResult = true;
-                } else {
-                    otherResult = await provider.leaveChannel(channel);
                 }
+            } else {
+                otherResult = isFollowing ? await provider.leaveChannel(channel) : await provider.joinChannel(channel);
             }
             if (lensJoinResult === 'pending') return;
             if (!otherResult) throw new Error('Failed to toggle follow channel');
