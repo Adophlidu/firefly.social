@@ -214,7 +214,7 @@ export const ChatEmbed = memo(function ChatEmbed({ sessionId }: ChatEmbedProps) 
 
     return (
         <>
-            <div className="flex h-dvh w-full overflow-hidden md:border-r md:border-line [&:has([data-resizing])_iframe]:pointer-events-none lg:[&:has([data-media-viewer])]:border-r-0">
+            <div className="flex h-dvh w-full overflow-hidden md:border-r md:border-line lg:[&:has([data-media-viewer])]:border-r-0 [&:has([data-resizing])_iframe]:pointer-events-none">
                 <div className={classNames('relative min-w-0 flex-1', isMediaViewerOpen ? 'max-md:hidden' : undefined)}>
                     <iframe
                         ref={iframeRef}

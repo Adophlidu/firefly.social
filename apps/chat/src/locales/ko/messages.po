@@ -266,9 +266,6 @@ msgstr "프로필 가져오기"
 msgid "This feature is currently unavailable in your region."
 msgstr "이 기능은 현재 해당 지역에서 사용할 수 없습니다."
 
-msgid "Open Preview"
-msgstr "미리보기 열기"
-
 msgid "Used {count} tools"
 msgstr "도구 {count}개를 사용함"
 
@@ -413,6 +410,9 @@ msgstr[0] "신원 #개"
 msgid "Today"
 msgstr "오늘"
 
+msgid "Index"
+msgstr ""
+
 msgid "From"
 msgstr "송신"
 
@@ -454,6 +454,9 @@ msgstr "월"
 
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "View {title}"
+msgstr ""
 
 msgid "Unmuting..."
 msgstr "숨김 해제 중..."
@@ -730,6 +733,9 @@ msgstr "나가기"
 msgid "This preview has expired"
 msgstr "이 미리보기는 만료되었습니다"
 
+msgid "Download"
+msgstr ""
+
 msgid "Chain ID"
 msgstr "체인 ID"
 
@@ -792,9 +798,6 @@ msgstr[0] "트랜잭션 #개"
 msgid "Sat"
 msgstr "토"
 
-msgid "Opening..."
-msgstr "여는 중..."
-
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓로 선택 · Enter로 확인"
 
@@ -846,6 +849,9 @@ msgstr "숨기기"
 
 msgid "Checking {count} markets"
 msgstr "마켓 {count}개 확인 중"
+
+msgid "Preview"
+msgstr ""
 
 msgid "Edit 1 file"
 msgstr "파일 1개 편집"

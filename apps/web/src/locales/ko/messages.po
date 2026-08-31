@@ -1544,9 +1544,6 @@ msgstr "수신 시간:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0}에 업로드하지 못했습니다. 동영상 크기가 {1}을(를) 초과합니다"
 
-msgid "Open in new tab"
-msgstr "새 탭에서 열기"
-
 msgid "Post is decrypting..."
 msgstr "게시물 복호화 중..."
 
@@ -2727,6 +2724,9 @@ msgstr "결산된 항목 보기"
 msgid "Live market updates are reconnecting."
 msgstr "실시간 시세 업데이트를 다시 연결하는 중입니다."
 
+msgid "View {title}"
+msgstr ""
+
 msgid "Unmuting..."
 msgstr "숨김 해제 중..."
 
@@ -3350,6 +3350,9 @@ msgstr "토큰화 주식"
 
 msgid "Failed to load groups"
 msgstr "그룹을 불러오지 못했습니다"
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Round of 16"
 msgstr "16강"
@@ -4251,6 +4254,9 @@ msgstr "여러 플랫폼에 교차 게시하고, 친구 거래를 추적하며, 
 msgid "Pts"
 msgstr "점"
 
+msgid "This preview has expired"
+msgstr ""
+
 msgid "Enter number of winners"
 msgstr "수령자 수 입력"
 
@@ -4681,6 +4687,9 @@ msgstr "이 토큰 웹사이트에 승인을 부여하면 자산을 잃을 수 �
 
 msgid "Your Firefly Identity is now active."
 msgstr "Firefly ID가 활성화되었습니다."
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Search conversations"
 msgstr "대화 검색"

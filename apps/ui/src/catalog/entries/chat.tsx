@@ -37,6 +37,7 @@ import {
     SandboxPreviewCardBusyDemo,
     SandboxPreviewCardDemo,
     SandboxPreviewCardExpiredDemo,
+    SandboxPreviewCardFormatsDemo,
 } from '#/components/catalog/chat/SandboxPreviewCardDemo.js';
 import {
     ToolCallCardAskDemo,
@@ -162,25 +163,34 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'sandbox-preview-card',
             title: 'Sandbox Preview Card',
             description:
-                'Live @dimensiondev/ui/SandboxPreviewCard — compact card apps/chat places above the assistant reply to reopen a sandbox HTML preview. The overlay button covers the card; expired cards drop the hit target.',
+                'Live @dimensiondev/ui/SandboxPreviewCard — compact card apps/chat places above the assistant reply to reopen a sandbox HTML preview. The overlay button covers the card except the download control on the right; expired cards drop both.',
             examples: [
                 {
                     label: 'default',
-                    description: 'Click the card to open the preview. The overlay button is the hit target.',
+                    description: 'Click the card to open the preview. The download button sits on the right.',
                     render: <SandboxPreviewCardDemo />,
                     usage: `import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
 
-<SandboxPreviewCard title="Index" onClick={onOpen} />`,
+<SandboxPreviewCard title="Index" onClick={onOpen} onDownload={onDownload} />`,
+                },
+                {
+                    label: 'formats',
+                    description:
+                        'Icon and subtitle follow the file name. HTML, PDF, and Markdown open in the host pane; other files open in a new tab.',
+                    render: <SandboxPreviewCardFormatsDemo />,
+                    usage: `<SandboxPreviewCard title="report.pdf" kind="pdf" onClick={onOpen} onDownload={onDownload} />
+<SandboxPreviewCard title="README.md" kind="markdown" onClick={onOpen} onDownload={onDownload} />
+<SandboxPreviewCard title="photo.png" kind="external" onClick={onOpen} onDownload={onDownload} />`,
                 },
                 {
                     label: 'opening',
                     description: 'Busy state while the host pane is opening.',
                     render: <SandboxPreviewCardBusyDemo />,
-                    usage: `<SandboxPreviewCard title="Index" busy />`,
+                    usage: `<SandboxPreviewCard title="Index" busy onDownload={onDownload} />`,
                 },
                 {
                     label: 'expired',
-                    description: 'Dead sandbox URL — no overlay button, expired copy in place of Preview.',
+                    description: 'Dead sandbox URL — no overlay or download button, expired copy in place of Preview.',
                     render: <SandboxPreviewCardExpiredDemo />,
                     usage: `<SandboxPreviewCard title="Index" expired />`,
                 },

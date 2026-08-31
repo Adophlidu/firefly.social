@@ -9,8 +9,13 @@ import {
     isSandboxPreviewExpired,
     isSandboxPreviewGone,
     latestSandboxPreview,
+    sandboxPreviewContentType,
+    sandboxPreviewFileName,
+    sandboxPreviewKind,
+    sandboxPreviewOpensInPane,
     sandboxPreviewPageName,
 } from '#/lib/sandboxPreview.js';
+import { downloadSandboxPreview } from '#/lib/sandboxPreviewDownload.js';
 import { fetchSandboxPreviewLiveness, resetSandboxPreviewLivenessCache } from '#/lib/sandboxPreviewLiveness.js';
 
 describe('extractSandboxPreviewUrl', () => {
@@ -101,6 +106,51 @@ describe('sandboxPreviewPageName', () => {
     it('uses the last path segment otherwise', () => {
         expect(sandboxPreviewPageName('https://sb-1.vercel.run/about')).toBe('about');
         expect(sandboxPreviewPageName('https://sb-1.vercel.run/docs/guide.html')).toBe('guide.html');
+    });
+});
+
+describe('sandboxPreviewKind', () => {
+    it('classifies pdf and markdown by pathname', () => {
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/doc.pdf')).toBe('pdf');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/README.md')).toBe('markdown');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/notes.markdown')).toBe('markdown');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/')).toBe('html');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/about')).toBe('html');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/page.html')).toBe('html');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/page.htm')).toBe('html');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/data.json')).toBe('external');
+        expect(sandboxPreviewKind('https://sb-1.vercel.run/photo.png')).toBe('external');
+    });
+
+    it('only html, pdf, and markdown open in the side pane', () => {
+        expect(sandboxPreviewOpensInPane('html')).toBe(true);
+        expect(sandboxPreviewOpensInPane('pdf')).toBe(true);
+        expect(sandboxPreviewOpensInPane('markdown')).toBe(true);
+        expect(sandboxPreviewOpensInPane('external')).toBe(false);
+    });
+});
+
+describe('sandboxPreviewContentType', () => {
+    it('forces pdf and markdown types and otherwise keeps the response type', () => {
+        expect(sandboxPreviewContentType('https://sb-1.vercel.run/doc.pdf', 'application/octet-stream')).toBe(
+            'application/pdf',
+        );
+        expect(sandboxPreviewContentType('https://sb-1.vercel.run/README.md')).toBe('text/markdown; charset=utf-8');
+        expect(sandboxPreviewContentType('https://sb-1.vercel.run/', 'text/html; charset=utf-8')).toBe(
+            'text/html; charset=utf-8',
+        );
+    });
+});
+
+describe('sandboxPreviewFileName', () => {
+    it('uses index.html for the site root unless a title is given', () => {
+        expect(sandboxPreviewFileName('https://sb-1.vercel.run')).toBe('index.html');
+        expect(sandboxPreviewFileName('https://sb-1.vercel.run', 'Index')).toBe('Index.html');
+    });
+
+    it('keeps an existing extension and adds .html otherwise', () => {
+        expect(sandboxPreviewFileName('https://sb-1.vercel.run/about')).toBe('about.html');
+        expect(sandboxPreviewFileName('https://sb-1.vercel.run/docs/guide.html')).toBe('guide.html');
     });
 });
 
@@ -253,5 +303,53 @@ describe('fetchSandboxPreviewLiveness', () => {
         expect(await fetchSandboxPreviewLiveness(url)).toBe('live');
         expect(await fetchSandboxPreviewLiveness(url)).toBe('expired');
         expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+});
+
+describe('downloadSandboxPreview', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.restoreAllMocks();
+    });
+
+    function setupDownload({ ok = true, status = 200, statusText = 'OK' } = {}) {
+        const blob = new Blob(['<html></html>'], { type: 'text/html' });
+        const fetchMock = vi.fn(async () => ({ ok, status, statusText, blob: async () => blob }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const revoked: string[] = [];
+        URL.createObjectURL = vi.fn(() => 'blob:preview') as typeof URL.createObjectURL;
+        URL.revokeObjectURL = vi.fn((value: string) => {
+            revoked.push(value);
+        }) as typeof URL.revokeObjectURL;
+
+        const link = { href: '', download: '', style: { display: '' }, click: vi.fn() };
+        const body = { appendChild: vi.fn(), removeChild: vi.fn() };
+        vi.stubGlobal('document', {
+            createElement: vi.fn(() => link),
+            body,
+        });
+
+        return { fetchMock, link, body, revoked };
+    }
+
+    it('fetches the proxy and saves the page under the display title', async () => {
+        const { fetchMock, link, body, revoked } = setupDownload();
+        const url = 'https://sb-1uw01wtihd93.vercel.run';
+
+        expect(await downloadSandboxPreview(url, 'Index')).toBe('ok');
+        expect(fetchMock).toHaveBeenCalledWith(
+            `/chat-iframe/api/sandbox-preview?url=${encodeURIComponent(url)}&download=1`,
+        );
+        expect(link.download).toBe('Index.html');
+        expect(link.click).toHaveBeenCalledOnce();
+        expect(body.appendChild).toHaveBeenCalledWith(link);
+        expect(body.removeChild).toHaveBeenCalledWith(link);
+        expect(revoked).toContain('blob:preview');
+    });
+
+    it('returns expired when the proxy responds 410', async () => {
+        setupDownload({ ok: false, status: 410, statusText: 'Gone' });
+        expect(await downloadSandboxPreview('https://sb-1uw01wtihd93.vercel.run', 'Index')).toBe('expired');
     });
 });

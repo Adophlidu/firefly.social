@@ -1544,9 +1544,6 @@ msgstr "受信時刻:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "{0} へのアップロードに失敗しました。動画のサイズが {1} を超えています"
 
-msgid "Open in new tab"
-msgstr "新しいタブで開く"
-
 msgid "Post is decrypting..."
 msgstr "投稿を復号化しています..."
 
@@ -2727,6 +2724,9 @@ msgstr "決議済みを表示"
 msgid "Live market updates are reconnecting."
 msgstr "リアルタイム市場データを再接続しています。"
 
+msgid "View {title}"
+msgstr ""
+
 msgid "Unmuting..."
 msgstr "ミュート解除中..."
 
@@ -3350,6 +3350,9 @@ msgstr "トークン化株式"
 
 msgid "Failed to load groups"
 msgstr "グループを読み込めませんでした"
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Round of 16"
 msgstr "ベスト16"
@@ -4251,6 +4254,9 @@ msgstr "複数プラットフォームにクロスポスト、友達の取引を
 msgid "Pts"
 msgstr "点"
 
+msgid "This preview has expired"
+msgstr ""
+
 msgid "Enter number of winners"
 msgstr "当選者数を入力"
 
@@ -4681,6 +4687,9 @@ msgstr "このトークンのウェブサイトに承認を与えると、資産
 
 msgid "Your Firefly Identity is now active."
 msgstr "あなたの Firefly ID が有効になりました。"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Search conversations"
 msgstr "会話を検索"

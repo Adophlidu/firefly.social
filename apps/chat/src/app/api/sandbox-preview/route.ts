@@ -1,10 +1,19 @@
-import { isAllowedSandboxPreviewUrl, isSandboxPreviewGone } from '#/lib/sandboxPreview.js';
+import {
+    isAllowedSandboxPreviewUrl,
+    isSandboxPreviewGone,
+    sandboxPreviewContentType,
+    sandboxPreviewFileName,
+} from '#/lib/sandboxPreview.js';
 
 export async function GET(request: Request) {
-    const url = new URL(request.url).searchParams.get('url');
+    const params = new URL(request.url).searchParams;
+    const url = params.get('url');
     if (!url || !isAllowedSandboxPreviewUrl(url)) {
         return Response.json({ expired: false }, { status: 400 });
     }
+
+    if (params.get('download') === '1') return proxy(url, 'attachment');
+    if (params.get('inline') === '1') return proxy(url, 'inline');
 
     try {
         const response = await probe(url);
@@ -13,6 +22,35 @@ export async function GET(request: Request) {
         return Response.json({ expired });
     } catch {
         return Response.json({ expired: false });
+    }
+}
+
+async function proxy(url: string, disposition: 'attachment' | 'inline') {
+    try {
+        const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15_000) });
+        if (response.url && !isAllowedSandboxPreviewUrl(response.url)) {
+            await response.body?.cancel();
+            return Response.json({ expired: false }, { status: 400 });
+        }
+        if (isSandboxPreviewGone(response.status, response.headers.get('x-vercel-error'))) {
+            await response.body?.cancel();
+            return Response.json({ expired: true }, { status: 410 });
+        }
+        if (!response.ok) {
+            await response.body?.cancel();
+            return Response.json({ expired: false }, { status: 502 });
+        }
+
+        const fileName = sandboxPreviewFileName(url);
+        return new Response(response.body, {
+            headers: {
+                'Content-Type': sandboxPreviewContentType(url, response.headers.get('content-type')),
+                'Content-Disposition': `${disposition}; filename="${fileName}"`,
+                'Cache-Control': 'no-store',
+            },
+        });
+    } catch {
+        return Response.json({ expired: false }, { status: 502 });
     }
 }
 

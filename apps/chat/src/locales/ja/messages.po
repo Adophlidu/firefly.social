@@ -266,9 +266,6 @@ msgstr "プロフィールを取得"
 msgid "This feature is currently unavailable in your region."
 msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
 
-msgid "Open Preview"
-msgstr "プレビューを開く"
-
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
 
@@ -413,6 +410,9 @@ msgstr[0] "# 件のアイデンティティ"
 msgid "Today"
 msgstr "今日"
 
+msgid "Index"
+msgstr ""
+
 msgid "From"
 msgstr "送信元"
 
@@ -454,6 +454,9 @@ msgstr "月"
 
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "View {title}"
+msgstr ""
 
 msgid "Unmuting..."
 msgstr "ミュート解除中..."
@@ -730,6 +733,9 @@ msgstr "退出"
 msgid "This preview has expired"
 msgstr "このプレビューは期限切れです"
 
+msgid "Download"
+msgstr ""
+
 msgid "Chain ID"
 msgstr "チェーン ID"
 
@@ -792,9 +798,6 @@ msgstr[0] "# 件のトランザクション"
 msgid "Sat"
 msgstr "土"
 
-msgid "Opening..."
-msgstr "開いています..."
-
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ で選択 · Enter で確定"
 
@@ -846,6 +849,9 @@ msgstr "ミュート"
 
 msgid "Checking {count} markets"
 msgstr "{count} 件のマーケットを確認中"
+
+msgid "Preview"
+msgstr ""
 
 msgid "Edit 1 file"
 msgstr "1 件のファイルを編集"

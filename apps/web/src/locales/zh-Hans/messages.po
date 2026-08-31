@@ -1544,9 +1544,6 @@ msgstr "接收时间："
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "上传至 {0} 失败。视频超过最大限制 {1}"
 
-msgid "Open in new tab"
-msgstr "在新标签页中打开"
-
 msgid "Post is decrypting..."
 msgstr "帖子解密中..."
 
@@ -2727,6 +2724,9 @@ msgstr "查看已结算"
 msgid "Live market updates are reconnecting."
 msgstr "实时行情更新正在重新连接。"
 
+msgid "View {title}"
+msgstr ""
+
 msgid "Unmuting..."
 msgstr "正在取消隐藏…"
 
@@ -3350,6 +3350,9 @@ msgstr "代币化股票"
 
 msgid "Failed to load groups"
 msgstr "加载群组失败"
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Round of 16"
 msgstr "16强"
@@ -4251,6 +4254,9 @@ msgstr "支持跨平台一键发帖，聚合好友交易动态，挖掘社交数
 msgid "Pts"
 msgstr "分"
 
+msgid "This preview has expired"
+msgstr ""
+
 msgid "Enter number of winners"
 msgstr "输入获奖人数"
 
@@ -4681,6 +4687,9 @@ msgstr "如果你授权此代币给这个网站，你可能会丢失您的资产
 
 msgid "Your Firefly Identity is now active."
 msgstr "你的 Firefly 身份已激活"
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Search conversations"
 msgstr "搜索会话"

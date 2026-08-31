@@ -421,6 +421,9 @@ msgstr "Mon"
 msgid "LIVE"
 msgstr "LIVE"
 
+msgid "View {title}"
+msgstr "View {title}"
+
 msgid "Unmuting..."
 msgstr "Unmuting..."
 
@@ -672,6 +675,12 @@ msgstr "Opening 1 site preview"
 msgid "Leave"
 msgstr "Leave"
 
+msgid "This preview has expired"
+msgstr "This preview has expired"
+
+msgid "Download"
+msgstr "Download"
+
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -784,6 +793,9 @@ msgstr "Mute"
 
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
+
+msgid "Preview"
+msgstr "Preview"
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"

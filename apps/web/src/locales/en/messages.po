@@ -1552,9 +1552,6 @@ msgstr "Received time:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "Failed to upload on {0}. Video size exceeds {1}"
 
-msgid "Open in new tab"
-msgstr "Open in new tab"
-
 msgid "Post is decrypting..."
 msgstr "Post is decrypting..."
 
@@ -2741,6 +2738,9 @@ msgstr "View resolved"
 msgid "Live market updates are reconnecting."
 msgstr "Live market updates are reconnecting."
 
+msgid "View {title}"
+msgstr "View {title}"
+
 msgid "Unmuting..."
 msgstr "Unmuting..."
 
@@ -3371,6 +3371,9 @@ msgstr "Tokenized Stock"
 
 msgid "Failed to load groups"
 msgstr "Failed to load groups"
+
+msgid "Exit full screen"
+msgstr "Exit full screen"
 
 msgid "Round of 16"
 msgstr "Round of 16"
@@ -4279,6 +4282,9 @@ msgstr "Cross-post to multiple platforms, track friends' trades, uncover alpha i
 msgid "Pts"
 msgstr "Pts"
 
+msgid "This preview has expired"
+msgstr "This preview has expired"
+
 msgid "Enter number of winners"
 msgstr "Enter number of winners"
 
@@ -4712,6 +4718,9 @@ msgstr "You may lose your assets if giving approval to the website of this token
 
 msgid "Your Firefly Identity is now active."
 msgstr "Your Firefly Identity is now active."
+
+msgid "Full screen"
+msgstr "Full screen"
 
 msgid "Search conversations"
 msgstr "Search conversations"

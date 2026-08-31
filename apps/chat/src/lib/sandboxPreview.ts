@@ -123,6 +123,47 @@ export function sandboxPreviewPageName(url: string): string | null {
     }
 }
 
+export type SandboxPreviewKind = 'html' | 'pdf' | 'markdown' | 'external';
+
+/** Classify a sandbox URL by pathname so the host pane can pick a renderer. */
+export function sandboxPreviewKind(url: string): SandboxPreviewKind {
+    try {
+        const segment = (new URL(url).pathname.replace(/\/+$/, '').split('/').pop() ?? '').toLowerCase();
+        if (!segment?.includes('.')) return 'html';
+        if (segment.endsWith('.pdf')) return 'pdf';
+        if (segment.endsWith('.md') || segment.endsWith('.markdown')) return 'markdown';
+        if (segment.endsWith('.html') || segment.endsWith('.htm')) return 'html';
+        return 'external';
+    } catch {
+        return 'html';
+    }
+}
+
+export function sandboxPreviewOpensInPane(kind: SandboxPreviewKind): boolean {
+    return kind !== 'external';
+}
+
+export function sandboxPreviewContentType(url: string, fromResponse?: string | null): string {
+    switch (sandboxPreviewKind(url)) {
+        case 'pdf':
+            return 'application/pdf';
+        case 'markdown':
+            return 'text/markdown; charset=utf-8';
+        default:
+            return fromResponse || 'text/html; charset=utf-8';
+    }
+}
+
+const FILE_EXT = /\.[a-z0-9]+$/i;
+
+/** Safe download filename. Roots become `index.html` unless a display title is given. */
+export function sandboxPreviewFileName(url: string, title = 'index.html'): string {
+    const fromPath = sandboxPreviewPageName(url);
+    const base = fromPath ?? title;
+    const withExt = FILE_EXT.test(base) ? base : `${base}.html`;
+    return withExt.replace(/["\\\r\n]/g, '_') || 'index.html';
+}
+
 /** Settled `write_file` call ids in thread order — changes when the agent saves a file. */
 export function collectFileWriteSignature<T extends PreviewPart>(
     messages: Iterable<{ readonly parts: Iterable<T> }>,

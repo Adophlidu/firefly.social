@@ -86,7 +86,10 @@ export const ResizableDivider = memo(function ResizableDivider({
             role="separator"
             aria-orientation="vertical"
         >
-            <span aria-hidden className="bg-line pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2" />
+            <span
+                aria-hidden
+                className="bg-line pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2"
+            />
             <span
                 aria-hidden
                 className={classNames(

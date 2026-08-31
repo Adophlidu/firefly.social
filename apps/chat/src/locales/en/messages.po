@@ -267,9 +267,6 @@ msgstr "Get Profile"
 msgid "This feature is currently unavailable in your region."
 msgstr "This feature is currently unavailable in your region."
 
-msgid "Open Preview"
-msgstr "Open Preview"
-
 msgid "Used {count} tools"
 msgstr "Used {count} tools"
 
@@ -415,6 +412,9 @@ msgstr[1] "# identities"
 msgid "Today"
 msgstr "Today"
 
+msgid "Index"
+msgstr "Index"
+
 msgid "From"
 msgstr "From"
 
@@ -456,6 +456,9 @@ msgstr "Mon"
 
 msgid "LIVE"
 msgstr "LIVE"
+
+msgid "View {title}"
+msgstr "View {title}"
 
 msgid "Unmuting..."
 msgstr "Unmuting..."
@@ -738,6 +741,9 @@ msgstr "Leave"
 msgid "This preview has expired"
 msgstr "This preview has expired"
 
+msgid "Download"
+msgstr "Download"
+
 msgid "Chain ID"
 msgstr "Chain ID"
 
@@ -802,9 +808,6 @@ msgstr[1] "# transactions"
 msgid "Sat"
 msgstr "Sat"
 
-msgid "Opening..."
-msgstr "Opening..."
-
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ to choose · Enter to confirm"
 
@@ -856,6 +859,9 @@ msgstr "Mute"
 
 msgid "Checking {count} markets"
 msgstr "Checking {count} markets"
+
+msgid "Preview"
+msgstr "Preview"
 
 msgid "Edit 1 file"
 msgstr "Edit 1 file"

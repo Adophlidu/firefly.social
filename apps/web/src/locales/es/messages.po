@@ -1553,9 +1553,6 @@ msgstr "Hora de recepción:"
 msgid "Failed to upload on {0}. Video size exceeds {1}"
 msgstr "No se pudo subir a {0}. El tamaño del vídeo supera {1}"
 
-msgid "Open in new tab"
-msgstr "Abrir en una pestaña nueva"
-
 msgid "Post is decrypting..."
 msgstr "Descifrando la publicación..."
 
@@ -2742,6 +2739,9 @@ msgstr "Ver resueltos"
 msgid "Live market updates are reconnecting."
 msgstr "Las actualizaciones del mercado en vivo se están reconectando."
 
+msgid "View {title}"
+msgstr ""
+
 msgid "Unmuting..."
 msgstr "Dejando de silenciar..."
 
@@ -3372,6 +3372,9 @@ msgstr "Acción tokenizada"
 
 msgid "Failed to load groups"
 msgstr "No se pudieron cargar los grupos"
+
+msgid "Exit full screen"
+msgstr ""
 
 msgid "Round of 16"
 msgstr "Octavos de final"
@@ -4280,6 +4283,9 @@ msgstr "Publicar en múltiples plataformas, rastrear las operaciones de amigos, 
 msgid "Pts"
 msgstr "Pts"
 
+msgid "This preview has expired"
+msgstr ""
+
 msgid "Enter number of winners"
 msgstr "Ingrese el número de ganadores"
 
@@ -4713,6 +4719,9 @@ msgstr "Podrías perder tus activos si apruebas el sitio web de este token."
 
 msgid "Your Firefly Identity is now active."
 msgstr "Tu identidad de Firefly ahora está activa."
+
+msgid "Full screen"
+msgstr ""
 
 msgid "Search conversations"
 msgstr "Buscar conversaciones"

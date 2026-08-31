@@ -13,6 +13,7 @@ import {
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
+import { MediaViewerFrame } from '#/components/MediaViewerFrame.js';
 import { useCopyText } from '#/hooks/useCopyText.js';
 import { mediaViewerWidthAfterDelta, useMediaViewerStore } from '#/store/useMediaViewerStore.js';
 
@@ -25,7 +26,8 @@ const CLOSE_ANIMATION_MS = 300;
  * so this pane can use the empty side margins and sit on the screen's right
  * edge instead of only shrinking the conversation. Fullscreen keeps this
  * same header and iframe — it is CSS overlay, not the native Fullscreen API,
- * so the iframe is not remounted.
+ * so the iframe is not remounted. Markdown is parsed to HTML in the pane;
+ * PDFs load through the chat sandbox proxy with an inline content type.
  */
 export const MediaViewerPanel = memo(function MediaViewerPanel() {
     const isOpen = useMediaViewerStore.use.isOpen();
@@ -104,7 +106,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                 isFullscreen
                     ? undefined
                     : isOpen
-                      ? 'max-md:border-l max-md:border-line max-md:!w-full md:min-w-[320px]'
+                      ? 'max-md:!w-full max-md:border-l max-md:border-line md:min-w-[320px]'
                       : 'border-l-0',
             )}
             data-resizing={isResizing ? '' : undefined}
@@ -161,15 +163,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                         </div>
                     </div>
                     <div className="min-h-0 flex-1 bg-white">
-                        {url ? (
-                            <iframe
-                                key={`${url}:${refreshKey}`}
-                                title={title}
-                                src={url}
-                                className="size-full border-0"
-                                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
-                            />
-                        ) : null}
+                        {url ? <MediaViewerFrame url={url} title={title} refreshKey={refreshKey} /> : null}
                     </div>
                 </div>
             </div>

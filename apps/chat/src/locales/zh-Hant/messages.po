@@ -266,9 +266,6 @@ msgstr "取得資料"
 msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地區無法使用。"
 
-msgid "Open Preview"
-msgstr "開啟預覽"
-
 msgid "Used {count} tools"
 msgstr "已使用 {count} 個工具"
 
@@ -413,6 +410,9 @@ msgstr[0] "# 個身分"
 msgid "Today"
 msgstr "今天"
 
+msgid "Index"
+msgstr ""
+
 msgid "From"
 msgstr "從"
 
@@ -454,6 +454,9 @@ msgstr "一"
 
 msgid "LIVE"
 msgstr "進行中"
+
+msgid "View {title}"
+msgstr ""
 
 msgid "Unmuting..."
 msgstr "正在取消隐藏……"
@@ -730,6 +733,9 @@ msgstr "離開"
 msgid "This preview has expired"
 msgstr "此預覽已過期"
 
+msgid "Download"
+msgstr ""
+
 msgid "Chain ID"
 msgstr "鏈 ID"
 
@@ -792,9 +798,6 @@ msgstr[0] "# 筆交易"
 msgid "Sat"
 msgstr "六"
 
-msgid "Opening..."
-msgstr "正在開啟…"
-
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ 選擇 · Enter 確認"
 
@@ -846,6 +849,9 @@ msgstr "隱藏"
 
 msgid "Checking {count} markets"
 msgstr "正在查看 {count} 個市場"
+
+msgid "Preview"
+msgstr ""
 
 msgid "Edit 1 file"
 msgstr "編輯了 1 個檔案"

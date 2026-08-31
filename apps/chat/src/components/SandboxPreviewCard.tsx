@@ -6,7 +6,13 @@ import { memo, useEffect, useRef, useState } from 'react';
 
 import { useSandboxPreviewExpired } from '#/hooks/useSandboxPreviewExpired.js';
 import { requestHostOpenMediaViewer } from '#/lib/iframeBridge.js';
-import { type SandboxPreview, sandboxPreviewPageName } from '#/lib/sandboxPreview.js';
+import {
+    type SandboxPreview,
+    sandboxPreviewKind,
+    sandboxPreviewOpensInPane,
+    sandboxPreviewPageName,
+} from '#/lib/sandboxPreview.js';
+import { downloadSandboxPreview } from '#/lib/sandboxPreviewDownload.js';
 import { fetchSandboxPreviewLiveness } from '#/lib/sandboxPreviewLiveness.js';
 
 const autoOpenedUrls = new Set<string>();
@@ -21,21 +27,24 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
     const { t } = useLingui();
     const [clickedExpired, setClickedExpired] = useState(false);
     const [isOpeningPreview, setIsOpeningPreview] = useState(false);
+    const [isDownloading, setIsDownloading] = useState(false);
     const probedExpired = useSandboxPreviewExpired(preview, !autoOpen);
     const previewExpired = clickedExpired || probedExpired;
     const url = preview.url;
     const pageName = sandboxPreviewPageName(url) ?? t`Index`;
+    const kind = sandboxPreviewKind(url);
     const autoOpenedRef = useRef(autoOpenedUrls.has(url));
 
     useEffect(() => {
         if (!autoOpen || previewExpired || autoOpenedRef.current || autoOpenedUrls.has(url)) return;
+        if (!sandboxPreviewOpensInPane(kind)) return;
         autoOpenedRef.current = true;
         autoOpenedUrls.add(url);
         requestHostOpenMediaViewer(url, pageName);
-    }, [autoOpen, pageName, previewExpired, url]);
+    }, [autoOpen, kind, pageName, previewExpired, url]);
 
     const openPreview = () => {
-        if (isOpeningPreview || previewExpired) return;
+        if (isOpeningPreview || isDownloading || previewExpired) return;
         setIsOpeningPreview(true);
         void fetchSandboxPreviewLiveness(url)
             .then((status) => {
@@ -43,7 +52,11 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
                     setClickedExpired(true);
                     return;
                 }
-                requestHostOpenMediaViewer(url, pageName);
+                if (sandboxPreviewOpensInPane(kind)) {
+                    requestHostOpenMediaViewer(url, pageName);
+                    return;
+                }
+                window.open(url, '_blank', 'noopener,noreferrer');
             })
             .catch(() => undefined)
             .finally(() => {
@@ -51,7 +64,28 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
             });
     };
 
+    const downloadPreview = () => {
+        if (isOpeningPreview || isDownloading || previewExpired) return;
+        setIsDownloading(true);
+        void downloadSandboxPreview(url, pageName)
+            .then((status) => {
+                if (status === 'expired') setClickedExpired(true);
+            })
+            .catch(() => undefined)
+            .finally(() => {
+                setIsDownloading(false);
+            });
+    };
+
     return (
-        <UiSandboxPreviewCard title={pageName} expired={previewExpired} busy={isOpeningPreview} onClick={openPreview} />
+        <UiSandboxPreviewCard
+            title={pageName}
+            kind={kind}
+            expired={previewExpired}
+            busy={isOpeningPreview}
+            downloading={isDownloading}
+            onClick={openPreview}
+            onDownload={downloadPreview}
+        />
     );
 });
