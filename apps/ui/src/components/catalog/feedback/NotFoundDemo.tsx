@@ -7,7 +7,7 @@ import { DemoAnchor } from '#/components/catalog/navigation/DemoAnchor.js';
 
 export const NotFoundDemo = memo(function NotFoundDemo() {
     return (
-        <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-line">
+        <div className="relative flex min-h-80 w-full max-w-sm overflow-hidden rounded-2xl border border-line">
             <NotFound
                 text="Nothing here."
                 header={{ backButton: <span className="text-sm text-second">‹</span>, title: 'Post' }}

@@ -20,7 +20,7 @@ export interface NotFoundProps {
 
 export function NotFound({ text, header, search, LinkComponent }: NotFoundProps) {
     return (
-        <>
+        <div className="flex grow flex-col">
             {header ? (
                 <div className="border-line bg-primaryBottom sticky top-0 z-30 flex h-[60px] items-center justify-between border-b px-4">
                     <div className="flex items-center gap-7">
@@ -29,7 +29,7 @@ export function NotFound({ text, header, search, LinkComponent }: NotFoundProps)
                     </div>
                 </div>
             ) : null}
-            <div className="text-secondary flex flex-col items-center py-12">
+            <div className="text-secondary flex grow flex-col items-center justify-center py-12">
                 <GhostHoleIcon width={200} height={143} className="text-third" />
                 <div className="mt-3 text-center font-bold break-all">
                     {text ? <div className="mt-10 text-sm">{text}</div> : null}
@@ -43,6 +43,6 @@ export function NotFound({ text, header, search, LinkComponent }: NotFoundProps)
                     ) : null}
                 </div>
             </div>
-        </>
+        </div>
     );
 }

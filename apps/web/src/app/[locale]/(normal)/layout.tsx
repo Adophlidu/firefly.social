@@ -50,7 +50,7 @@ export default async function Layout({ children, modal, sidebar, subnav }: Props
             <IfPathname isNotOneOf={['/messages', '/chat', '/perpetuals']}>
                 <main
                     className={classNames(
-                        'flex w-full flex-[1_1_100%] flex-col md:border-r md:border-line lg:w-[888px] lg:max-w-[calc(100%-384px)]',
+                        'flex min-h-svh w-full flex-[1_1_100%] flex-col md:border-r md:border-line lg:w-[888px] lg:max-w-[calc(100%-384px)]',
                         SIDEBAR_OFFSET,
                     )}
                 >
