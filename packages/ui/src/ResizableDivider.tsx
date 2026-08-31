@@ -81,12 +81,19 @@ export const ResizableDivider = memo(function ResizableDivider({
 
     return (
         <div
-            className={classNames(
-                'border-line bg-lightBg w-1 shrink-0 cursor-col-resize touch-none border-x select-none',
-            )}
+            className="group relative z-10 flex w-1 shrink-0 cursor-col-resize touch-none items-center justify-center select-none"
             onPointerDown={handlePointerDown}
             role="separator"
             aria-orientation="vertical"
-        />
+        >
+            <span aria-hidden className="bg-line pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2" />
+            <span
+                aria-hidden
+                className={classNames(
+                    'pointer-events-none relative h-8 w-1 rounded-full transition-[opacity,background-color] duration-150',
+                    isDragging ? 'bg-main' : 'bg-third opacity-0 group-hover:opacity-100',
+                )}
+            />
+        </div>
     );
 });

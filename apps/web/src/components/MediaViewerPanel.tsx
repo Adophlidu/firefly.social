@@ -104,7 +104,7 @@ export const MediaViewerPanel = memo(function MediaViewerPanel() {
                 isFullscreen
                     ? undefined
                     : isOpen
-                      ? 'border-l border-line max-md:!w-full md:min-w-[320px]'
+                      ? 'max-md:border-l max-md:border-line max-md:!w-full md:min-w-[320px]'
                       : 'border-l-0',
             )}
             data-resizing={isResizing ? '' : undefined}
