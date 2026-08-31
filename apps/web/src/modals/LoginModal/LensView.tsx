@@ -44,7 +44,6 @@ import { ensureLensResult } from '#/providers/lens/ensureLensResult.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
 import { lensClientHolder } from '#/providers/lens/LensClientHolder.js';
 import { reLoginLensCurrentAccountWithPrivy } from '#/providers/lens/reLoginLensCurrentAccountWithPrivy.js';
-import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import { TelemetryProvider } from '#/providers/telemetry/index.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 import { EventId } from '#/providers/types/Telemetry.js';
@@ -144,7 +143,6 @@ export const LensView = memo(function LensView() {
                 signal: controller.current.signal,
             });
             if (done) {
-                await lensSessionHolder.resumeSession(account.session);
                 closeLoginModal();
                 enqueueSuccessMessage(<Trans>Your {resolveSourceName(Source.Lens)} account is now connected.</Trans>);
 

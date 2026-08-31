@@ -3,12 +3,13 @@ import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-b
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
+import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { openAndWaitForCloseAddLensManagerModal } from '#/controllers/openAddLensManagerModal.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
+import { getWalletClientRequired } from '#/helpers/getWalletClientRequired.js';
 import { getLensProfileOwner } from '#/providers/lens/getLensProfileOwner.js';
 import { getProfilesByAddress } from '#/providers/lens/getProfilesByAddress.js';
-import { getWalletClientForLensChain } from '#/providers/lens/getWalletClientForLensChain.js';
 import type { Account } from '#/providers/types/Account.js';
 
 export async function setPrivyAsLensManager(account: Account): Promise<Boolean> {
@@ -31,7 +32,8 @@ export async function setPrivyAsLensManager(account: Account): Promise<Boolean> 
     if (!ownerAddress) throw new Error('Failed to find lens profile owner.');
 
     // 4. ensure current wallet is owner
-    const walletClient = await getWalletClientForLensChain({ silent: true });
+    const { wagmiConfig } = await loadWagmiClient();
+    const walletClient = await getWalletClientRequired(wagmiConfig, undefined, { silent: true });
     if (!isSameEthereumAddress(walletClient.account.address, ownerAddress))
         throw new Error('Only lens owner can bind manager.');
 
