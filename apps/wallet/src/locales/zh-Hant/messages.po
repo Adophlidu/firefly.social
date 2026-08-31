@@ -150,6 +150,9 @@ msgstr "止損價格"
 msgid "Stop Limit"
 msgstr "止損限價"
 
+msgid "Quote Updated — Review Again"
+msgstr ""
+
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
 msgstr "您的 {0} 地址"
@@ -1500,6 +1503,9 @@ msgstr "永續合約"
 
 msgid "New Total"
 msgstr "新總額"
+
+msgid "Enter at least {minimumAmount}"
+msgstr "至少輸入 {minimumAmount}"
 
 msgid "Good Till Canceled"
 msgstr "取消前有效"

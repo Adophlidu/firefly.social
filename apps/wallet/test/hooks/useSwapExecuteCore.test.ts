@@ -1,8 +1,11 @@
 /// @vitest-environment jsdom
 
+import { web3 } from '@coral-xyz/anchor';
+import { PRIVY_CONNECTOR_ID } from '@dimensiondev/constants/static';
 import { SwapAccessPath } from '@dimensiondev/enums';
 import { i18n } from '@lingui/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import bs58 from 'bs58';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { encodeFunctionData, parseAbi } from 'viem';
@@ -21,6 +24,14 @@ const mocks = vi.hoisted(() => ({
     switchEvmConnectorChain: vi.fn().mockResolvedValue(undefined),
     walletRequest: vi.fn().mockResolvedValue('0xsigned'),
     sendTransaction: vi.fn().mockResolvedValue('0xhash'),
+    switchSolanaConnection: vi.fn().mockResolvedValue(undefined),
+    signAndBroadcastSolanaTransaction: vi.fn().mockResolvedValue('solana-hash'),
+    solanaWallets: [] as Array<{
+        address: string;
+        name: string;
+        connected: boolean;
+        connection: { connectorId: string; accounts: Array<{ address: string }> };
+    }>,
 }));
 
 vi.mock('@dimensiondev/web3/actions', () => ({
@@ -54,12 +65,16 @@ vi.mock('#/helpers/resolveEvmConnector.js', () => ({
     switchEvmConnectorChain: mocks.switchEvmConnectorChain,
 }));
 vi.mock('#/helpers/signAndBroadcastSolanaTransaction.js', () => ({
-    signAndBroadcastSolanaTransaction: vi.fn(),
+    signAndBroadcastSolanaTransaction: mocks.signAndBroadcastSolanaTransaction,
 }));
 vi.mock('#/helpers/swap/executeEvmApproval.js', () => ({ executeEvmApproval: mocks.executeEvmApproval }));
 vi.mock('#/helpers/toastLoading.js', () => ({ toastLoading: vi.fn() }));
-vi.mock('#/hooks/useAppKitSolanaWallets.js', () => ({ useAppKitSolanaWallets: () => [] }));
+vi.mock('#/hooks/useAppKitSolanaWallets.js', () => ({ useAppKitSolanaWallets: () => mocks.solanaWallets }));
 vi.mock('#/lib/Logger.js', () => ({ logger: { error: vi.fn() } }));
+vi.mock('@reown/appkit-controllers', () => ({
+    ConnectionController: { switchConnection: mocks.switchSolanaConnection },
+    ProviderController: { state: { providers: { solana: null } } },
+}));
 vi.mock('#/store/swapEndpoint.js', () => ({
     getSwapEndpoint: () => {
         if (!mocks.endpoint) throw new Error('Missing test endpoint');
@@ -190,6 +205,15 @@ function createQuote(overrides: Partial<StockQuote> = {}): StockQuote {
     };
 }
 
+function createSerializedSolanaTransaction() {
+    const transactionBytes = new Uint8Array(136);
+    transactionBytes[0] = 1;
+    transactionBytes[65] = 128;
+    transactionBytes[66] = 1;
+    transactionBytes[69] = 1;
+    return bs58.encode(transactionBytes);
+}
+
 function createEndpoint() {
     return {
         getStockQuote: vi.fn(),
@@ -284,6 +308,9 @@ beforeEach(() => {
     mocks.walletRequest.mockResolvedValue('0xsigned');
     mocks.sendTransaction.mockResolvedValue('0xhash');
     mocks.estimateSwapGas.mockResolvedValue(21_000n);
+    mocks.switchSolanaConnection.mockResolvedValue(undefined);
+    mocks.signAndBroadcastSolanaTransaction.mockResolvedValue('solana-hash');
+    mocks.solanaWallets.length = 0;
     queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     root = createRoot(document.createElement('div'));
 });
@@ -481,7 +508,7 @@ describe('useSwapExecuteCore stock execution', () => {
         expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.UserRejected);
     });
 
-    it('rejects a fresh quote below the reviewed minimum before signing or ordering', async () => {
+    it('asks for another review when the fresh intent minimum falls below the reviewed minimum', async () => {
         const endpoint = createEndpoint();
         const reviewedQuote = createQuote();
         vi.mocked(endpoint.getStockQuote).mockResolvedValue(
@@ -489,10 +516,8 @@ describe('useSwapExecuteCore stock execution', () => {
                 mode: 'INTENT',
                 quoteId: 'quote-worse',
                 signData: createSignData({ toTokenAmount: '1800000000000000000' }),
-                toAmount: '1.8',
-                rawToAmount: '1800000000000000000',
-                minReceived: '1.7',
-                rawMinReceived: '1700000000000000000',
+                minReceived: '1.8',
+                rawMinReceived: '1800000000000000000',
             }),
         );
         mocks.endpoint = endpoint;
@@ -503,13 +528,15 @@ describe('useSwapExecuteCore stock execution', () => {
 
         expect(mocks.walletRequest).not.toHaveBeenCalled();
         expect(endpoint.createStockOrder).not.toHaveBeenCalled();
-        expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.QuoteExpired);
+        expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.QuoteChanged);
         expect(callbacks.onFromAmountChange).not.toHaveBeenCalled();
     });
 
-    it('fails closed for Solana stock swaps before quote, order, approval, or signing', async () => {
+    it('creates, signs, and confirms a Solana stock transaction', async () => {
         const endpoint = createEndpoint();
         mocks.endpoint = endpoint;
+        const solanaWalletAddress = '11111111111111111111111111111111';
+        const solanaReceiverAddress = 'Vote111111111111111111111111111111111111111';
         const solFromToken: SwapToken = {
             address: 'So11111111111111111111111111111111111111112',
             symbol: 'SOL',
@@ -531,6 +558,31 @@ describe('useSwapExecuteCore stock execution', () => {
             rawFromAmount: '1000000000',
             rawToAmount: '2000000',
             rawMinReceived: '1900000',
+            receiverAddress: solanaReceiverAddress,
+        });
+        const transactionData = createSerializedSolanaTransaction();
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(reviewedQuote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({
+            routerResult: reviewedQuote,
+            tx: {
+                to: '11111111111111111111111111111111',
+                data: transactionData,
+                value: '0',
+                minReceiveAmount: reviewedQuote.rawMinReceived,
+            },
+        });
+        mocks.solanaWallets.push({
+            address: solanaWalletAddress,
+            name: 'Privy',
+            connected: true,
+            connection: {
+                connectorId: PRIVY_CONNECTOR_ID,
+                accounts: [{ address: solanaWalletAddress }],
+            },
+        });
+        const getSignatureStatuses = vi.spyOn(web3.Connection.prototype, 'getSignatureStatuses').mockResolvedValue({
+            context: { slot: 1 },
+            value: [{ slot: 1, confirmations: 1, err: null, confirmationStatus: 'confirmed' }],
         });
         const callbacks = createCallbacks();
         await renderHook(callbacks, {
@@ -538,19 +590,29 @@ describe('useSwapExecuteCore stock execution', () => {
             toToken: solToToken,
             fromChainId: 501,
             toChainId: 501,
-            walletAddress: 'SoWallet111111111111111111111111111111111111',
-            recipientAddress: 'SoReceiver111111111111111111111111111111111',
+            walletAddress: solanaWalletAddress,
+            recipientAddress: solanaReceiverAddress,
         });
 
         await execute(reviewedQuote);
 
-        expect(endpoint.getStockQuote).not.toHaveBeenCalled();
-        expect(endpoint.createStockOrder).not.toHaveBeenCalled();
+        expect(endpoint.getStockQuote).toHaveBeenCalledOnce();
+        expect(endpoint.createStockOrder).toHaveBeenCalledOnce();
         expect(mocks.executeEvmApproval).not.toHaveBeenCalled();
         expect(mocks.walletRequest).not.toHaveBeenCalled();
         expect(mocks.sendTransaction).not.toHaveBeenCalled();
-        expect(callbacks.onSuccess).not.toHaveBeenCalled();
-        expect(currentResult?.error).toContain('not supported on Solana');
+        expect(mocks.switchSolanaConnection).toHaveBeenCalledOnce();
+        expect(mocks.signAndBroadcastSolanaTransaction).toHaveBeenCalledWith(
+            expect.any(Object),
+            expect.any(web3.VersionedTransaction),
+        );
+        expect(callbacks.onFromAmountChange).toHaveBeenCalledWith('');
+        expect(callbacks.onSuccess).toHaveBeenCalledWith(
+            expect.objectContaining({ hash: 'solana-hash', isSolana: true, isCrossChain: false }),
+            expect.any(Object),
+        );
+        expect(currentResult?.error).toBeNull();
+        getSignatureStatuses.mockRestore();
     });
 
     it('waits for token classification before starting execution', async () => {

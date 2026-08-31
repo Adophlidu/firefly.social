@@ -110,6 +110,19 @@ function assertClassicOutputMatchesQuote(tx: SwapTransaction, resultQuote: Stock
     }
 }
 
+function assertSolanaOutputMatchesQuote(resultQuote: StockQuote, displayQuote: StockQuote) {
+    const displayMinimum = parseStockInteger(displayQuote.rawMinReceived, 'reviewed minimum output');
+    const resultOutput = parseStockInteger(resultQuote.rawToAmount, 'result output');
+    if (resultOutput < displayMinimum) {
+        throw new Error('Stock swap output is below the reviewed minimum');
+    }
+
+    const resultMinimum = parseStockInteger(resultQuote.rawMinReceived, 'result minimum output');
+    if (resultMinimum < displayMinimum || resultMinimum > resultOutput) {
+        throw new Error('Stock swap result minimum output does not match the quote');
+    }
+}
+
 function decodeClassicStockCalldata(data: string) {
     try {
         const decoded = decodeFunctionData({ abi: CLASSIC_STOCK_ROUTER_ABI, data: data as Hex });
@@ -195,9 +208,7 @@ export async function createStockSwapExecution({
     if (!isSameSwapChain(fromToken.chainId, chainId) || !isSameSwapChain(toToken.chainId, chainId)) {
         throw new Error('Stock swap token chain does not match the selected chain');
     }
-    if (isSameSwapChain(chainId, 101)) {
-        throw new Error('Tokenized stock swaps are not supported on Solana');
-    }
+    const isSolana = isSameSwapChain(chainId, 101);
     const fromTokenAmount = rightShift(amount, fromToken.decimals).toFixed(0, BigNumber.ROUND_DOWN);
     assertReviewedQuoteMatchesSwap(
         reviewedQuote,
@@ -222,13 +233,19 @@ export async function createStockSwapExecution({
     });
     if (!quote) throw new Error('No liquidity route found');
     assertStockQuoteMatchesSwap(quote, fromToken, toToken, fromTokenAmount);
-    if (parseStockInteger(quote.rawToAmount, 'fresh quote output') < reviewedMinimum) {
+    const freshOutput = parseStockInteger(quote.rawToAmount, 'fresh quote output');
+    const freshMinimum = parseStockInteger(quote.rawMinReceived, 'fresh quote minimum output');
+    if (freshMinimum > freshOutput) {
+        throw new Error('Invalid stock swap fresh quote minimum output');
+    }
+    if (freshOutput < reviewedMinimum || freshMinimum < reviewedMinimum) {
         throw new Error('Quote changed — review again');
     }
 
     const isIntent = quote.mode?.toUpperCase() === 'INTENT';
     let signature: string | undefined;
     if (isIntent) {
+        if (isSolana) throw new Error('Stock intent is not supported on Solana');
         if (!quote.quoteId || !quote.signData) throw new Error('Invalid stock intent quote');
         validateStockIntentContext(quote.signData, {
             chainId,
@@ -271,17 +288,21 @@ export async function createStockSwapExecution({
     }
     if (result.tx?.to && result.tx.data) {
         if (isIntent) throw new Error('Missing stock intent order UID');
-        assertClassicEvmTransaction(
-            result.tx,
-            fromToken,
-            toToken,
-            chainId,
-            walletAddress,
-            recipientAddress ?? walletAddress,
-            fromTokenAmount,
-            result.routerResult,
-            reviewedQuote,
-        );
+        if (isSolana) {
+            assertSolanaOutputMatchesQuote(result.routerResult, reviewedQuote);
+        } else {
+            assertClassicEvmTransaction(
+                result.tx,
+                fromToken,
+                toToken,
+                chainId,
+                walletAddress,
+                recipientAddress ?? walletAddress,
+                fromTokenAmount,
+                result.routerResult,
+                reviewedQuote,
+            );
+        }
         return {
             kind: 'transaction',
             tx: removeBackendFeeEstimates(result.tx),

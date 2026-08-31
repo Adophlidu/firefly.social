@@ -6,6 +6,7 @@ import { memo, type ReactNode, useMemo } from 'react';
 
 import { ActionButton } from '#/components/ActionButton.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.js';
+import { getUserFacingErrorMessage } from '#/helpers/getErrorMessage.js';
 import { useNativeTokenGasReserve } from '#/hooks/swap/useNativeTokenGasReserve.js';
 import { useResolvedSwapTokens } from '#/hooks/swap/useResolvedSwapTokens.js';
 import type { SwapExecutionErrorCode } from '#/hooks/swap/useSwapExecuteCore.js';
@@ -147,28 +148,30 @@ export const SwapActionButton = memo(function SwapActionButton({
             };
         }
 
+        if (executionErrorCode === 'QUOTE_CHANGED') {
+            return {
+                label: <Trans>Quote Updated — Review Again</Trans>,
+                disabled: false,
+                onClick: () => {
+                    onExecutionErrorReset?.();
+                    onClick();
+                },
+            };
+        }
+
         if (quoteError) {
-            const normalizedError = quoteError.toLowerCase();
-            if (normalizedError.includes('expired')) {
+            const userFacingError = getUserFacingErrorMessage(quoteError);
+            if (userFacingError.id === 'stock-quote-expired') {
                 return {
                     label: <Trans>Quote Expired — Refresh</Trans>,
                     disabled: false,
                     onClick: refetchQuote,
                 };
             }
-            if (normalizedError.includes('market') && normalizedError.includes('closed')) {
-                return { label: <Trans>Market Closed</Trans>, disabled: true };
-            }
-            if (normalizedError.includes('suspend')) {
-                return { label: <Trans>Trading Suspended</Trans>, disabled: true };
-            }
-            if (normalizedError.includes('tokenized stocks')) {
-                return { label: <Trans>Not supported for Tokenized Stocks</Trans>, disabled: true };
-            }
-            if (normalizedError.includes('liquidity') || normalizedError.includes('route')) {
-                return { label: <Trans>No liquidity route found</Trans>, disabled: true };
-            }
-            return { label: quoteError, disabled: true };
+            return {
+                label: userFacingError.id === 'unknown' ? quoteError : userFacingError.message,
+                disabled: true,
+            };
         }
 
         if (!quote) {

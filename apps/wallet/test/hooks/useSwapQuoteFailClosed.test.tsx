@@ -8,7 +8,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import { useSwapQuoteCore } from '#/hooks/swap/useSwapQuoteCore.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
-import type { CrossChainQuote, SwapToken } from '#/providers/swap/types.js';
+import type { CrossChainQuote, StockQuote, SwapToken } from '#/providers/swap/types.js';
 
 const mocks = vi.hoisted(() => ({
     endpoint: null as SwapEndpoint | null,
@@ -139,7 +139,7 @@ describe('useSwapQuoteCore fail-closed routing', () => {
         expect(mocks.endpoint?.getCrossChainQuote).not.toHaveBeenCalled();
     });
 
-    it('does not request or expose a stock quote on Solana', async () => {
+    it('requests and exposes a stock quote on Solana', async () => {
         const solanaStock: SwapToken = {
             ...fromToken,
             address: 'SoStockAbC123',
@@ -151,6 +151,18 @@ describe('useSwapQuoteCore fail-closed routing', () => {
             address: 'SoCryptoAbC123',
             chainId: 501,
         };
+        const stockQuote: StockQuote = {
+            fromToken: solanaStock,
+            toToken: solanaCrypto,
+            fromAmount: '1',
+            toAmount: '2',
+            rate: 2,
+            rawFromAmount: '1000000',
+            rawToAmount: '2000000',
+            rawMinReceived: '1900000',
+            receiverAddress: recipientAddress,
+        };
+        vi.mocked(mocks.endpoint!.getStockQuote).mockResolvedValue(stockQuote);
 
         await renderHarness({
             sourceToken: solanaStock,
@@ -158,8 +170,11 @@ describe('useSwapQuoteCore fail-closed routing', () => {
             areTokenKindsResolved: true,
         });
 
-        expect(currentResult?.quote).toBeNull();
-        expect(currentResult?.error).toBe('Not supported for Tokenized Stocks');
-        expect(mocks.endpoint?.getStockQuote).not.toHaveBeenCalled();
+        await act(async () => {
+            await vi.waitFor(() => expect(currentResult?.quote).toEqual(stockQuote));
+        });
+        expect(mocks.endpoint?.getStockQuote).toHaveBeenCalledOnce();
+        expect(mocks.endpoint?.getStockQuote).toHaveBeenCalledWith(expect.objectContaining({ chainId: 501 }));
+        expect(currentResult?.error).toBeNull();
     });
 });

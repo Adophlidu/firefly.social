@@ -150,6 +150,9 @@ msgstr "SL 価格"
 msgid "Stop Limit"
 msgstr "ストップリミット"
 
+msgid "Quote Updated — Review Again"
+msgstr ""
+
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
 msgstr "あなたの {0} アドレス"
@@ -1500,6 +1503,9 @@ msgstr "無期限契約"
 
 msgid "New Total"
 msgstr "新しい合計"
+
+msgid "Enter at least {minimumAmount}"
+msgstr "最低 {minimumAmount} を入力"
 
 msgid "Good Till Canceled"
 msgstr "キャンセルまで有効"

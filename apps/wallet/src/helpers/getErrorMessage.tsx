@@ -43,6 +43,10 @@ interface ErrorHandler {
     renderMessage: (error: unknown, details: string) => ReactNode;
 }
 
+function getStockMinimumAmount(details: string): string | undefined {
+    return /enter at least (.+?) to swap tokenized stocks/i.exec(details)?.[1];
+}
+
 const ERROR_HANDLERS: ErrorHandler[] = [
     {
         id: 'aborted',
@@ -111,8 +115,11 @@ const ERROR_HANDLERS: ErrorHandler[] = [
     },
     {
         id: 'stock-minimum-amount',
-        test: (_error, details) => /enter at least .+tokenized stocks/i.test(details),
-        renderMessage: (_error, details) => details,
+        test: (_error, details) => Boolean(getStockMinimumAmount(details)),
+        renderMessage: (_error, details) => {
+            const minimumAmount = getStockMinimumAmount(details);
+            return minimumAmount ? <Trans>Enter at least {minimumAmount}</Trans> : details;
+        },
     },
     {
         id: 'network',

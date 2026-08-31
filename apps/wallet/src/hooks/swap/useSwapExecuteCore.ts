@@ -53,6 +53,7 @@ export type SwapSuccessParams = Omit<HandleSwapSuccessParams, 'refetchBalances' 
 export type SwapAnalyticsParams = Omit<BuildSwapAnalyticsParamsInput, 'solanaWalletName' | 'evmWalletName'>;
 
 export enum SwapExecutionErrorCode {
+    QuoteChanged = 'QUOTE_CHANGED',
     QuoteExpired = 'QUOTE_EXPIRED',
     UserRejected = 'USER_REJECTED',
     Failed = 'EXECUTION_FAILED',
@@ -68,11 +69,12 @@ function classifySwapExecutionError(error: unknown): SwapExecutionErrorCode {
     const normalizedMessage = error.message.toLowerCase();
     if (
         (normalizedMessage.includes('quote') &&
-            (normalizedMessage.includes('expired') ||
-                normalizedMessage.includes('changed') ||
-                normalizedMessage.includes('does not match the quote'))) ||
+            (normalizedMessage.includes('changed') || normalizedMessage.includes('does not match the quote'))) ||
         normalizedMessage.includes('reviewed minimum')
     ) {
+        return SwapExecutionErrorCode.QuoteChanged;
+    }
+    if (normalizedMessage.includes('quote') && normalizedMessage.includes('expired')) {
         return SwapExecutionErrorCode.QuoteExpired;
     }
     if (
@@ -542,7 +544,7 @@ export function useSwapExecuteCore({
     const [error, setError] = useState<string | null>(null);
     const [executionError, setExecutionError] = useState<SwapExecutionError | null>(null);
     const [txHash, setTxHash] = useState<string | null>(null);
-    const expiredQuoteRefreshKeyRef = useRef<string | null>(null);
+    const stockQuoteRefreshKeyRef = useRef<string | null>(null);
     const queryClient = useQueryClient();
 
     const appKitSolanaWallets = useAppKitSolanaWallets(false);
@@ -579,7 +581,7 @@ export function useSwapExecuteCore({
             }
 
             setTxHash(null);
-            expiredQuoteRefreshKeyRef.current = null;
+            stockQuoteRefreshKeyRef.current = null;
             onStepChange('processing');
 
             const toastId = `swap-${Date.now()}`;
@@ -591,9 +593,6 @@ export function useSwapExecuteCore({
             try {
                 if (shouldUseStockSwap && !reviewedStockQuote) {
                     throw new Error('Quote changed — review again');
-                }
-                if (shouldUseStockSwap && isSolana) {
-                    throw new Error('Tokenized stock swaps are not supported on Solana');
                 }
                 const endpoint = getSwapEndpoint();
                 const isCrossChain = !isSameSwapChain(toChainId, fromChainId);
@@ -628,8 +627,32 @@ export function useSwapExecuteCore({
                     recipientAddress: recipientAddress ?? undefined,
                 };
                 if (isSolana) {
-                    const quoteResult = await fetchSwapQuote(quoteParams);
                     if (!solanaSigningWallet) throw new Error('Selected Solana wallet is not available for signing');
+                    let quoteResult: Awaited<ReturnType<typeof fetchSwapQuote>>;
+                    if (shouldUseStockSwap) {
+                        if (!reviewedStockQuote) throw new Error('Quote changed — review again');
+                        const execution = await createStockSwapExecution({
+                            endpoint,
+                            fromToken,
+                            toToken,
+                            amount: fromAmount,
+                            chainId: fromChainId,
+                            walletAddress,
+                            recipientAddress: recipientAddress ?? undefined,
+                            reviewedQuote: reviewedStockQuote,
+                            autoSlippage: false,
+                            slippagePercent: slippagePercent.toString(),
+                            signIntent: async () => {
+                                throw new Error('Stock intent is not supported on Solana');
+                            },
+                        });
+                        if (execution.kind !== 'transaction') {
+                            throw new Error('Stock intent is not supported on Solana');
+                        }
+                        quoteResult = { tx: execution.tx };
+                    } else {
+                        quoteResult = await fetchSwapQuote(quoteParams);
+                    }
 
                     await executeSolanaSwap({
                         quoteResult,
@@ -704,6 +727,9 @@ export function useSwapExecuteCore({
                     toastLoading(errorMessage, { id: toastId });
                     await delay(2000);
                     toast.dismiss(toastId);
+                } else if (errorCode === SwapExecutionErrorCode.QuoteChanged) {
+                    errorMessage = t`Quote Updated — Review Again`;
+                    toast.error(errorMessage, { id: toastId });
                 } else if (errorCode === SwapExecutionErrorCode.QuoteExpired) {
                     errorMessage = t`Quote Expired — Refresh`;
                     toast.error(errorMessage, { id: toastId });
@@ -721,7 +747,10 @@ export function useSwapExecuteCore({
                 setExecutionError({ code: errorCode, details: errorDetails });
                 onStepChange('input');
 
-                if (errorCode === SwapExecutionErrorCode.QuoteExpired && shouldUseStockSwap) {
+                const shouldRefreshStockQuote =
+                    errorCode === SwapExecutionErrorCode.QuoteChanged ||
+                    errorCode === SwapExecutionErrorCode.QuoteExpired;
+                if (shouldRefreshStockQuote && shouldUseStockSwap) {
                     const queryKey = getStockSwapQuoteQueryKey({
                         fromToken,
                         toToken,
@@ -731,8 +760,8 @@ export function useSwapExecuteCore({
                         recipientAddress,
                     });
                     const refreshKey = JSON.stringify(queryKey);
-                    if (expiredQuoteRefreshKeyRef.current !== refreshKey) {
-                        expiredQuoteRefreshKeyRef.current = refreshKey;
+                    if (stockQuoteRefreshKeyRef.current !== refreshKey) {
+                        stockQuoteRefreshKeyRef.current = refreshKey;
 
                         try {
                             const endpoint = getSwapEndpoint();
@@ -753,7 +782,7 @@ export function useSwapExecuteCore({
                                 retry: false,
                             });
                         } catch (refreshError) {
-                            logger.error('Failed to refresh an expired stock quote:', refreshError);
+                            logger.error('Failed to refresh a stale stock quote:', refreshError);
                         }
                     }
                 }

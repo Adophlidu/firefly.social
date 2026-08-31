@@ -150,6 +150,9 @@ msgstr "SL Price"
 msgid "Stop Limit"
 msgstr "Stop Limit"
 
+msgid "Quote Updated — Review Again"
+msgstr "Quote Updated — Review Again"
+
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
 msgstr "Your {0} Address"
@@ -1500,6 +1503,9 @@ msgstr "Perpetuals"
 
 msgid "New Total"
 msgstr "New Total"
+
+msgid "Enter at least {minimumAmount}"
+msgstr "Enter at least {minimumAmount}"
 
 msgid "Good Till Canceled"
 msgstr "Good Till Canceled"

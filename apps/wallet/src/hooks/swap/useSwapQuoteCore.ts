@@ -73,8 +73,7 @@ export function useSwapQuoteCore({
     const isCrossChain = !!fromChainId && !isSameSwapChain(fromChainId, toChainId);
     const shouldUseStockEndpoint = isStockSwap(fromToken, toToken);
     const hasStockNetworkMismatch = isStockPairNetworkMismatch(fromToken, toToken);
-    const hasUnsupportedSolanaStock = shouldUseStockEndpoint && isSolanaChain(fromChainId);
-    const canResolveQuote = areTokenKindsResolved && !hasUnsupportedSolanaStock;
+    const canResolveQuote = areTokenKindsResolved;
     // OKX DEX aggregator does not cover every EVM chain (e.g. Robinhood), so all EVM swaps route
     // through the cross-chain endpoint (same-chain when origin === destination). Solana same-chain
     // keeps the aggregator/Jupiter path. `isCrossChain` is unchanged for UI labels / analytics.
@@ -258,12 +257,11 @@ export function useSwapQuoteCore({
         isLoading,
         isFetching,
         isPending,
-        error:
-            hasStockNetworkMismatch || hasUnsupportedSolanaStock
-                ? t`Not supported for Tokenized Stocks`
-                : stockNoRoute
-                  ? t`No liquidity route found`
-                  : (error?.message ?? null),
+        error: hasStockNetworkMismatch
+            ? t`Not supported for Tokenized Stocks`
+            : stockNoRoute
+              ? t`No liquidity route found`
+              : (error?.message ?? null),
         refetch: () => {
             if (!canResolveQuote) return;
             if (shouldUseStockEndpoint) {

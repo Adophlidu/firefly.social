@@ -50,6 +50,36 @@ const quote: StockQuote = {
     receiverAddress: walletAddress,
 };
 const receiverQuote: StockQuote = { ...quote, receiverAddress };
+const solanaWalletAddress = '11111111111111111111111111111111';
+const solFromToken = {
+    ...fromToken,
+    address: 'So11111111111111111111111111111111111111112',
+    symbol: 'SOL',
+    name: 'Solana',
+    decimals: 9,
+    chainId: 501,
+};
+const solToToken = {
+    ...toToken,
+    address: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+    decimals: 6,
+    chainId: 501,
+};
+const solQuote: StockQuote = {
+    ...quote,
+    fromToken: solFromToken,
+    toToken: solToToken,
+    rawFromAmount: '1000000000',
+    rawToAmount: '2000000',
+    rawMinReceived: '1900000',
+    receiverAddress: solanaWalletAddress,
+};
+const solTransaction: SwapTransaction = {
+    to: '11111111111111111111111111111111',
+    data: 'serialized-solana-transaction',
+    value: '0',
+    minReceiveAmount: solQuote.rawMinReceived,
+};
 const classicRouterAbi = parseAbi([
     'function dagSwapTo(uint256 orderId, address receiver, (uint256 fromToken, address toToken, uint256 fromTokenAmount, uint256 minReturnAmount, uint256 deadLine) baseRequest, (address[] mixAdapters, address[] assetTo, uint256[] rawData, bytes[] extraData, uint256 fromToken)[] batches)',
 ]);
@@ -226,7 +256,7 @@ describe('createStockSwapExecution', () => {
         ).resolves.toMatchObject({ kind: 'transaction', tx: { to: router } });
     });
 
-    it('rejects a fresh quote below the reviewed minimum before signing or ordering', async () => {
+    it('rejects a fresh intent minimum below the reviewed minimum before signing or ordering', async () => {
         const endpoint = createEndpoint();
         const signIntent = vi.fn();
         vi.mocked(endpoint.getStockQuote).mockResolvedValue({
@@ -234,10 +264,8 @@ describe('createStockSwapExecution', () => {
             mode: 'INTENT',
             quoteId: 'quote-worse',
             signData: createSignData({ toTokenAmount: '1800000000000000000' }),
-            toAmount: '1.8',
-            rawToAmount: '1800000000000000000',
-            minReceived: '1.7',
-            rawMinReceived: '1700000000000000000',
+            minReceived: '1.8',
+            rawMinReceived: '1800000000000000000',
         });
 
         await expect(
@@ -280,15 +308,45 @@ describe('createStockSwapExecution', () => {
         expect(endpoint.createStockOrder).not.toHaveBeenCalled();
     });
 
-    it('fails closed for Solana stock execution before requesting a quote or order', async () => {
+    it('returns a Solana transaction without requesting an intent signature', async () => {
         const endpoint = createEndpoint();
-        const solFromToken = { ...fromToken, address: 'So111', chainId: 501 };
-        const solToToken = { ...toToken, address: 'AAPL111', chainId: 501 };
-        const solQuote = {
-            ...quote,
+        const signIntent = vi.fn();
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(solQuote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({
+            routerResult: solQuote,
+            tx: { ...solTransaction, gas: '999999' },
+        });
+
+        const execution = await createStockSwapExecution({
+            endpoint,
             fromToken: solFromToken,
             toToken: solToToken,
-        };
+            amount: '1',
+            chainId: 501,
+            walletAddress: solanaWalletAddress,
+            reviewedQuote: solQuote,
+            autoSlippage: false,
+            slippagePercent: '0.5',
+            signIntent,
+        });
+
+        expect(execution).toMatchObject({
+            kind: 'transaction',
+            tx: { data: 'serialized-solana-transaction' },
+        });
+        if (execution.kind === 'transaction') expect(execution.tx).not.toHaveProperty('gas');
+        expect(endpoint.getStockQuote).toHaveBeenCalledOnce();
+        expect(endpoint.createStockOrder).toHaveBeenCalledOnce();
+        expect(signIntent).not.toHaveBeenCalled();
+    });
+
+    it('rejects a Solana order whose minimum output is below the reviewed quote', async () => {
+        const endpoint = createEndpoint();
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(solQuote);
+        vi.mocked(endpoint.createStockOrder).mockResolvedValue({
+            routerResult: { ...solQuote, rawMinReceived: '1899999' },
+            tx: { ...solTransaction, minReceiveAmount: '1899999' },
+        });
 
         await expect(
             createStockSwapExecution({
@@ -297,14 +355,41 @@ describe('createStockSwapExecution', () => {
                 toToken: solToToken,
                 amount: '1',
                 chainId: 501,
-                walletAddress: 'SoWallet',
+                walletAddress: solanaWalletAddress,
                 reviewedQuote: solQuote,
                 autoSlippage: false,
                 slippagePercent: '0.5',
                 signIntent: vi.fn(),
             }),
-        ).rejects.toThrow('Tokenized stock swaps are not supported on Solana');
-        expect(endpoint.getStockQuote).not.toHaveBeenCalled();
+        ).rejects.toThrow('Stock swap result minimum output does not match the quote');
+    });
+
+    it('rejects an unsupported Solana intent before signing or ordering', async () => {
+        const endpoint = createEndpoint();
+        const solIntentQuote = {
+            ...solQuote,
+            mode: 'INTENT',
+            quoteId: 'solana-intent',
+            signData: {},
+        };
+        const signIntent = vi.fn();
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(solIntentQuote);
+
+        await expect(
+            createStockSwapExecution({
+                endpoint,
+                fromToken: solFromToken,
+                toToken: solToToken,
+                amount: '1',
+                chainId: 501,
+                walletAddress: solanaWalletAddress,
+                reviewedQuote: solIntentQuote,
+                autoSlippage: false,
+                slippagePercent: '0.5',
+                signIntent,
+            }),
+        ).rejects.toThrow('Stock intent is not supported on Solana');
+        expect(signIntent).not.toHaveBeenCalled();
         expect(endpoint.createStockOrder).not.toHaveBeenCalled();
     });
 

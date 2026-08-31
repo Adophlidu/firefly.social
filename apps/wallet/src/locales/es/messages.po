@@ -150,6 +150,9 @@ msgstr "Precio de SL"
 msgid "Stop Limit"
 msgstr "Stop Limit"
 
+msgid "Quote Updated — Review Again"
+msgstr ""
+
 #. placeholder {0}: selected.name
 msgid "Your {0} Address"
 msgstr "Su dirección de {0}"
@@ -1500,6 +1503,9 @@ msgstr "Perpetuos"
 
 msgid "New Total"
 msgstr "Nuevo total"
+
+msgid "Enter at least {minimumAmount}"
+msgstr "Ingrese al menos {minimumAmount}"
 
 msgid "Good Till Canceled"
 msgstr "Válido hasta cancelar"
