@@ -41,27 +41,6 @@ export function isStockPairNetworkMismatch(fromToken: StockAwareSwapToken | null
     return isStockSwap(fromToken, toToken) && !isSameSwapChain(fromToken?.chainId, toToken?.chainId);
 }
 
-export function resolveTokenSelectorLockedChainId(
-    oppositeToken: StockAwareSwapToken | null,
-    supportedChains: ReadonlyArray<{ chainId: number }>,
-): number | null {
-    if (!oppositeToken?.isStockToken) return null;
-
-    return (
-        supportedChains.find((chain) => isSameSwapChain(chain.chainId, oppositeToken.chainId))?.chainId ??
-        oppositeToken.chainId
-    );
-}
-
-export function filterChainsForLockedNetwork<T extends { chainId: number }>(
-    chains: readonly T[],
-    lockedChainId: number | null,
-): T[] {
-    return lockedChainId === null
-        ? [...chains]
-        : chains.filter((chain) => isSameSwapChain(chain.chainId, lockedChainId));
-}
-
 export type SwapRoute = 'aggregator' | 'cross-chain' | 'stock' | 'unsupported-stock';
 
 export function resolveSwapRoute(

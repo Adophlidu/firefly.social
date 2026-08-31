@@ -2,13 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
     createSwapTokenIdentityKey,
-    filterChainsForLockedNetwork,
     isSameSwapChain,
     isSameSwapToken,
     isStockPairNetworkMismatch,
     isStockSwap,
     resolveSwapRoute,
-    resolveTokenSelectorLockedChainId,
 } from '../../src/helpers/swap/swapPairPolicy.js';
 
 describe('swapPairPolicy', () => {
@@ -83,26 +81,5 @@ describe('swapPairPolicy', () => {
         ).toBe('unsupported-stock');
         expect(resolveSwapRoute({ chainId: 1, address: '0xa' }, { chainId: 1, address: '0xb' })).toBe('cross-chain');
         expect(resolveSwapRoute({ chainId: 101, address: 'a' }, { chainId: 501, address: 'b' })).toBe('aggregator');
-    });
-
-    it('locks only when the opposite token is stock, leaving the current stock token replaceable', () => {
-        const ethereum = { chainId: 1 };
-        const bnb = { chainId: 56 };
-        const solana = { chainId: 501 };
-        const supportedChains = [ethereum, bnb, solana];
-        const crypto = { chainId: 1, address: '0xcrypto' };
-        const bnbStock = { chainId: 56, address: '0xstock', isStockToken: true };
-
-        expect(resolveTokenSelectorLockedChainId(bnbStock, supportedChains)).toBe(56);
-        expect(resolveTokenSelectorLockedChainId(crypto, supportedChains)).toBeNull();
-        expect(filterChainsForLockedNetwork(supportedChains, 56)).toEqual([bnb]);
-    });
-
-    it('resolves the API and wallet Solana aliases to the supported selector chain', () => {
-        const solanaStock = { chainId: 101, address: 'stock', isStockToken: true };
-        const supportedChains = [{ chainId: 1 }, { chainId: 501 }];
-
-        expect(resolveTokenSelectorLockedChainId(solanaStock, supportedChains)).toBe(501);
-        expect(filterChainsForLockedNetwork(supportedChains, 101)).toEqual([{ chainId: 501 }]);
     });
 });

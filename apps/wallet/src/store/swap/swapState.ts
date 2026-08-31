@@ -1,4 +1,5 @@
 import { SwapAccessPath } from '@dimensiondev/enums';
+import { isSolanaChain } from '@dimensiondev/web3/chains';
 import { atom } from 'jotai';
 import { mainnet } from 'viem/chains';
 
@@ -154,15 +155,6 @@ export const hydrateSwapPairAtom = atom(null, (_, set, payload: HydrateSwapPairP
     set(fromAmountAtom, '');
 });
 
-function isOffSelectedStockNetwork(
-    payload: SetSwapTokenPayload,
-    stockToken: SwapToken | null,
-    stockChainId: number | null,
-): boolean {
-    if (!stockToken) return false;
-    return !isSameSwapChain(payload.chainId, stockChainId ?? stockToken.chainId);
-}
-
 /** Set the "from" token with automatic conflict resolution: if it matches "to", switch "to" to the counterpart */
 export const setFromTokenAtom = atom(null, (get, set, payload: SetSwapTokenPayload) => {
     const { address, chainId } = payload;
@@ -172,26 +164,24 @@ export const setFromTokenAtom = atom(null, (get, set, payload: SetSwapTokenPaylo
     const toChain = get(toChainIdAtom);
     const toAddr = get(toAddressAtom);
 
-    // A stock leg fixes the pair's network. Ignore stale or off-network selections instead of
-    // silently deleting the stock leg and changing the user's configured amount.
-    if (isOffSelectedStockNetwork(payload, toStockToken, toChain)) return;
-
-    const shouldMoveOppositeCrypto =
-        selectedStockToken !== null && toStockToken === null && !isSameSwapChain(chainId, toChain);
-    const oppositeCryptoAddress = shouldMoveOppositeCrypto ? getCounterpartAddress(chainId, address) : null;
-    if (shouldMoveOppositeCrypto && !oppositeCryptoAddress) return;
+    // Stock swaps are same-network. The side the user just selected wins when a selection crosses networks.
+    const shouldResetOpposite =
+        !isSameSwapChain(chainId, toChain) && (selectedStockToken !== null || toStockToken !== null);
+    const oppositeCryptoAddress = shouldResetOpposite ? getCounterpartAddress(chainId, address) : null;
+    if (shouldResetOpposite && !oppositeCryptoAddress) return false;
 
     set(fromAddressAtom, address);
     set(fromChainIdAtom, chainId);
     set(fromStockTokenAtom, selectedStockToken);
     set(fromTokenKindAtom, selectedTokenKind);
 
-    if (shouldMoveOppositeCrypto) {
+    if (shouldResetOpposite) {
         set(toAddressAtom, oppositeCryptoAddress);
         set(toChainIdAtom, chainId);
         set(toStockTokenAtom, null);
         set(toTokenKindAtom, 'crypto');
-        return;
+        if (isSolanaChain(chainId) !== isSolanaChain(toChain)) set(selectedReceiveWalletAtom, null);
+        return true;
     }
 
     if (toChain && toAddr && isSameSwapToken({ address, chainId }, { address: toAddr, chainId: toChain })) {
@@ -202,6 +192,7 @@ export const setFromTokenAtom = atom(null, (get, set, payload: SetSwapTokenPaylo
             set(toTokenKindAtom, 'crypto');
         }
     }
+    return true;
 });
 
 /** Set the "to" token with automatic conflict resolution: if it matches "from", switch "from" to the counterpart */
@@ -213,27 +204,25 @@ export const setToTokenAtom = atom(null, (get, set, payload: SetSwapTokenPayload
     const fromChain = get(fromChainIdAtom);
     const fromAddr = get(fromAddressAtom);
 
-    // A stock leg fixes the pair's network. Ignore stale or off-network selections instead of
-    // silently deleting the stock leg and changing the user's configured amount.
-    if (isOffSelectedStockNetwork(payload, fromStockToken, fromChain)) return;
-
-    const shouldMoveOppositeCrypto =
-        selectedStockToken !== null && fromStockToken === null && !isSameSwapChain(chainId, fromChain);
-    const oppositeCryptoAddress = shouldMoveOppositeCrypto ? getCounterpartAddress(chainId, address) : null;
-    if (shouldMoveOppositeCrypto && !oppositeCryptoAddress) return;
+    // Stock swaps are same-network. The side the user just selected wins when a selection crosses networks.
+    const shouldResetOpposite =
+        !isSameSwapChain(chainId, fromChain) && (selectedStockToken !== null || fromStockToken !== null);
+    const oppositeCryptoAddress = shouldResetOpposite ? getCounterpartAddress(chainId, address) : null;
+    if (shouldResetOpposite && !oppositeCryptoAddress) return false;
 
     set(toAddressAtom, address);
     set(toChainIdAtom, chainId);
     set(toStockTokenAtom, selectedStockToken);
     set(toTokenKindAtom, selectedTokenKind);
 
-    if (shouldMoveOppositeCrypto) {
+    if (shouldResetOpposite) {
         set(fromAddressAtom, oppositeCryptoAddress);
         set(fromChainIdAtom, chainId);
         set(fromStockTokenAtom, null);
         set(fromTokenKindAtom, 'crypto');
         set(fromAmountAtom, '');
-        return;
+        if (isSolanaChain(chainId) !== isSolanaChain(fromChain)) set(selectedPayWalletAtom, null);
+        return true;
     }
 
     if (fromChain && fromAddr && isSameSwapToken({ address, chainId }, { address: fromAddr, chainId: fromChain })) {
@@ -245,4 +234,5 @@ export const setToTokenAtom = atom(null, (get, set, payload: SetSwapTokenPayload
             set(fromAmountAtom, '');
         }
     }
+    return true;
 });

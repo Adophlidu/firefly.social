@@ -35,13 +35,7 @@ import { ModalType } from '#/configs/modalRoutes.js';
 import { POLYMARKET_DEPOSIT_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
 import { formatTokenAmount } from '#/helpers/swap/formatSwapAmount.js';
 import { captureWalletTelemetryEvent, WalletTelemetryEventId } from '#/helpers/swap/swapAnalytics.js';
-import {
-    createSwapTokenIdentityKey,
-    filterChainsForLockedNetwork,
-    isSameSwapChain,
-    isSameSwapToken,
-    resolveTokenSelectorLockedChainId,
-} from '#/helpers/swap/swapPairPolicy.js';
+import { createSwapTokenIdentityKey, isSameSwapChain, isSameSwapToken } from '#/helpers/swap/swapPairPolicy.js';
 import { useTrendingTokensForWithdraw } from '#/hooks/bet/useTrendingTokensForWithdraw.js';
 import { useEffectiveSwapWalletAddress } from '#/hooks/swap/useEffectiveSwapWalletAddress.js';
 import { useGoBackAfterSelectToken } from '#/hooks/swap/useGoBackAfterSelectToken.js';
@@ -115,7 +109,7 @@ function toStockTokenItemData(token: SwapToken, supportedChains: readonly Suppor
     };
 }
 
-function SelectTokenPage() {
+export function SelectTokenPage() {
     const { side, from } = useSearch({ from: '/swap/select-token' }) as Partial<SelectTokenSearch>;
     const navigate = useNavigate();
     const location = useLocation();
@@ -129,7 +123,6 @@ function SelectTokenPage() {
     const fromAddress = useAtomValue(fromAddressAtom);
     const { fromToken, toToken } = useResolvedSwapTokens();
     const currentToken = side === 'receive' ? toToken : fromToken;
-    const oppositeToken = side === 'receive' ? fromToken : toToken;
     const supportsTokenCategories = from === SwapFromPage.Swap;
 
     // Get selected wallet address setters
@@ -175,31 +168,19 @@ function SelectTokenPage() {
         () => supportedChains.filter((chain) => chain.isStockSwap === true),
         [supportedChains],
     );
-    const lockedStockChainId = useMemo(
-        () => resolveTokenSelectorLockedChainId(oppositeToken, stockSupportedChains),
-        [oppositeToken, stockSupportedChains],
-    );
-    const activeCryptoChainId = lockedStockChainId ?? selectedChainId;
-    const visibleCryptoSupportedChains = useMemo(
-        () => filterChainsForLockedNetwork(filteredSupportedChains, lockedStockChainId),
-        [filteredSupportedChains, lockedStockChainId],
-    );
+    const activeCryptoChainId = selectedChainId;
     const cryptoSearchChainIds = useMemo(
         () =>
             activeCryptoChainId === null
-                ? visibleCryptoSupportedChains.map((chain) => chain.chainId)
+                ? filteredSupportedChains.map((chain) => chain.chainId)
                 : [activeCryptoChainId],
-        [activeCryptoChainId, visibleCryptoSupportedChains],
-    );
-    const visibleStockSupportedChains = useMemo(
-        () => filterChainsForLockedNetwork(stockSupportedChains, lockedStockChainId),
-        [lockedStockChainId, stockSupportedChains],
+        [activeCryptoChainId, filteredSupportedChains],
     );
     const stockNetworkOptions = useMemo(
-        () => visibleStockSupportedChains.map((chain) => ({ id: chain.chainId, name: chain.chainName })),
-        [visibleStockSupportedChains],
+        () => stockSupportedChains.map((chain) => ({ id: chain.chainId, name: chain.chainName })),
+        [stockSupportedChains],
     );
-    const activeStockChainId = lockedStockChainId ?? selectedStockChainId;
+    const activeStockChainId = selectedStockChainId;
     const stockBalanceWalletChainId = activeStockChainId ?? currentChainId;
     const stockWalletAddress = useEffectiveSwapWalletAddress(side ?? 'pay', stockBalanceWalletChainId);
     const currentTokenIdentity = currentToken ? createSwapTokenIdentityKey(currentToken) : null;
@@ -208,10 +189,6 @@ function SelectTokenPage() {
         if (!supportsTokenCategories || !currentTokenIdentity) return;
         setTokenCategory(currentToken?.isStockToken === true ? TokenCategory.TokenizedStock : TokenCategory.Crypto);
     }, [currentToken?.isStockToken, currentTokenIdentity, supportsTokenCategories]);
-
-    useEffect(() => {
-        if (lockedStockChainId !== null) setSelectedStockChainId(lockedStockChainId);
-    }, [lockedStockChainId]);
 
     const {
         myTokens: rawMyTokens,
@@ -294,8 +271,6 @@ function SelectTokenPage() {
 
     const handleSelect = useCallback(
         (token: SwapToken) => {
-            if (lockedStockChainId !== null && !isSameSwapChain(token.chainId, lockedStockChainId)) return;
-
             if (from && from !== SwapFromPage.Swap) {
                 goBack({
                     address: token.address,
@@ -314,33 +289,21 @@ function SelectTokenPage() {
                         { address: fromAddress, chainId: fromChainId },
                         { address: token.address, chainId: token.chainId },
                     );
-                setFromToken({ address: token.address, chainId: token.chainId, token });
+                const selectionAccepted = setFromToken({ address: token.address, chainId: token.chainId, token });
+                if (!selectionAccepted) return;
                 if (isTokenChanged) {
                     setFromAmount('');
                 }
                 if (currentIsSolana !== newIsSolana) {
                     setSelectedPayWallet(null);
                 }
-                if (
-                    (token.isStockToken || oppositeToken?.isStockToken) &&
-                    !isSameSwapChain(token.chainId, toChainId) &&
-                    isSolanaChain(toChainId) !== newIsSolana
-                ) {
-                    setSelectedReceiveWallet(null);
-                }
             } else {
                 const currentIsSolana = isSolanaChain(toChainId);
                 const newIsSolana = isSolanaChain(token.chainId);
-                setToToken({ address: token.address, chainId: token.chainId, token });
+                const selectionAccepted = setToToken({ address: token.address, chainId: token.chainId, token });
+                if (!selectionAccepted) return;
                 if (currentIsSolana !== newIsSolana) {
                     setSelectedReceiveWallet(null);
-                }
-                if (
-                    (token.isStockToken || oppositeToken?.isStockToken) &&
-                    !isSameSwapChain(token.chainId, fromChainId) &&
-                    isSolanaChain(fromChainId) !== newIsSolana
-                ) {
-                    setSelectedPayWallet(null);
                 }
             }
             goBack();
@@ -357,8 +320,6 @@ function SelectTokenPage() {
             toChainId,
             fromAddress,
             from,
-            lockedStockChainId,
-            oppositeToken?.isStockToken,
         ],
     );
 
@@ -472,21 +433,13 @@ function SelectTokenPage() {
         setShowChainMenu(false);
     }, []);
 
-    const handleStockNetworkChange = useCallback(
-        (chainId: string | number | null) => {
-            if (lockedStockChainId !== null) return;
-            setSelectedStockChainId(typeof chainId === 'number' ? chainId : null);
-        },
-        [lockedStockChainId],
-    );
+    const handleStockNetworkChange = useCallback((chainId: string | number | null) => {
+        setSelectedStockChainId(typeof chainId === 'number' ? chainId : null);
+    }, []);
 
-    const handleCryptoNetworkChange = useCallback(
-        (chainId: number | null) => {
-            if (lockedStockChainId !== null) return;
-            setSelectedChainId(chainId);
-        },
-        [lockedStockChainId],
-    );
+    const handleCryptoNetworkChange = useCallback((chainId: number | null) => {
+        setSelectedChainId(chainId);
+    }, []);
 
     const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -635,40 +588,33 @@ function SelectTokenPage() {
                                 onValueChange={handleStockNetworkChange}
                                 onOpenNetworkMenu={() => setShowChainMenu((open) => !open)}
                                 networkMenuOpen={showChainMenu}
-                                hideAll={lockedStockChainId !== null}
                             />
                             {showChainMenu ? (
                                 <div className="no-scrollbar absolute right-4 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]">
-                                    {lockedStockChainId === null ? (
-                                        <>
-                                            <button
-                                                type="button"
-                                                className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
-                                                onClick={() => {
-                                                    setSelectedStockChainId(null);
-                                                    setShowChainMenu(false);
-                                                }}
-                                            >
-                                                <GlobeIcon className="size-6" />
-                                                <span className="text-sm font-semibold">
-                                                    <Trans>All networks</Trans>
-                                                </span>
-                                                {activeStockChainId === null ? (
-                                                    <SelectedIcon className="ml-auto size-6" />
-                                                ) : null}
-                                            </button>
-                                            <div className="h-px bg-ui-v2-border-subtle" />
-                                        </>
-                                    ) : null}
-                                    {visibleStockSupportedChains.map((chain) => (
+                                    <button
+                                        type="button"
+                                        className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
+                                        onClick={() => {
+                                            setSelectedStockChainId(null);
+                                            setShowChainMenu(false);
+                                        }}
+                                    >
+                                        <GlobeIcon className="size-6" />
+                                        <span className="text-sm font-semibold">
+                                            <Trans>All networks</Trans>
+                                        </span>
+                                        {activeStockChainId === null ? (
+                                            <SelectedIcon className="ml-auto size-6" />
+                                        ) : null}
+                                    </button>
+                                    <div className="h-px bg-ui-v2-border-subtle" />
+                                    {stockSupportedChains.map((chain) => (
                                         <button
                                             key={chain.chainId}
                                             type="button"
                                             className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
                                             onClick={() => {
-                                                if (lockedStockChainId === null) {
-                                                    setSelectedStockChainId(chain.chainId);
-                                                }
+                                                setSelectedStockChainId(chain.chainId);
                                                 setShowChainMenu(false);
                                             }}
                                         >
@@ -693,20 +639,18 @@ function SelectTokenPage() {
                         <div className={cn('flex items-center gap-1.5', supportsTokenCategories ? 'h-12' : 'py-1')}>
                             <div className="relative flex-1 overflow-hidden">
                                 <div ref={scrollRef} className="no-scrollbar flex gap-2 overflow-x-auto">
-                                    {lockedStockChainId === null ? (
-                                        <button
-                                            type="button"
-                                            data-chain-id="all"
-                                            onClick={() => handleCryptoNetworkChange(null)}
-                                            className={getCryptoNetworkPillClassName(
-                                                activeCryptoChainId === null,
-                                                supportsTokenCategories,
-                                            )}
-                                        >
-                                            <Trans>All</Trans>
-                                        </button>
-                                    ) : null}
-                                    {visibleCryptoSupportedChains.map((chain) => (
+                                    <button
+                                        type="button"
+                                        data-chain-id="all"
+                                        onClick={() => handleCryptoNetworkChange(null)}
+                                        className={getCryptoNetworkPillClassName(
+                                            activeCryptoChainId === null,
+                                            supportsTokenCategories,
+                                        )}
+                                    >
+                                        <Trans>All</Trans>
+                                    </button>
+                                    {filteredSupportedChains.map((chain) => (
                                         <button
                                             key={chain.chainId}
                                             type="button"
@@ -754,52 +698,48 @@ function SelectTokenPage() {
                                             supportsTokenCategories ? 'bg-ui-v2-surface-base' : 'bg-primaryBottom',
                                         )}
                                     >
-                                        {lockedStockChainId === null ? (
-                                            <>
-                                                <button
-                                                    type="button"
+                                        <button
+                                            type="button"
+                                            className={cn(
+                                                'flex w-full items-center gap-2 px-4 py-[11px]',
+                                                supportsTokenCategories &&
+                                                    'text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated',
+                                            )}
+                                            onClick={() => {
+                                                handleCryptoNetworkChange(null);
+                                                setShowChainMenu(false);
+                                            }}
+                                        >
+                                            <GlobeIcon
+                                                className={cn(
+                                                    'size-6',
+                                                    supportsTokenCategories ? undefined : 'text-main',
+                                                )}
+                                            />
+                                            <span
+                                                className={cn(
+                                                    'text-sm font-semibold',
+                                                    supportsTokenCategories ? undefined : 'text-main',
+                                                )}
+                                            >
+                                                <Trans>All networks</Trans>
+                                            </span>
+                                            {activeCryptoChainId === null ? (
+                                                <SelectedIcon
                                                     className={cn(
-                                                        'flex w-full items-center gap-2 px-4 py-[11px]',
-                                                        supportsTokenCategories &&
-                                                            'text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated',
-                                                    )}
-                                                    onClick={() => {
-                                                        handleCryptoNetworkChange(null);
-                                                        setShowChainMenu(false);
-                                                    }}
-                                                >
-                                                    <GlobeIcon
-                                                        className={cn(
-                                                            'size-6',
-                                                            supportsTokenCategories ? undefined : 'text-main',
-                                                        )}
-                                                    />
-                                                    <span
-                                                        className={cn(
-                                                            'text-sm font-semibold',
-                                                            supportsTokenCategories ? undefined : 'text-main',
-                                                        )}
-                                                    >
-                                                        <Trans>All networks</Trans>
-                                                    </span>
-                                                    {activeCryptoChainId === null ? (
-                                                        <SelectedIcon
-                                                            className={cn(
-                                                                'ml-auto size-6',
-                                                                supportsTokenCategories ? undefined : 'text-main',
-                                                            )}
-                                                        />
-                                                    ) : null}
-                                                </button>
-                                                <div
-                                                    className={cn(
-                                                        'h-px',
-                                                        supportsTokenCategories ? 'bg-ui-v2-border-subtle' : 'bg-line',
+                                                        'ml-auto size-6',
+                                                        supportsTokenCategories ? undefined : 'text-main',
                                                     )}
                                                 />
-                                            </>
-                                        ) : null}
-                                        {visibleCryptoSupportedChains.map((chain) => (
+                                            ) : null}
+                                        </button>
+                                        <div
+                                            className={cn(
+                                                'h-px',
+                                                supportsTokenCategories ? 'bg-ui-v2-border-subtle' : 'bg-line',
+                                            )}
+                                        />
+                                        {filteredSupportedChains.map((chain) => (
                                             <button
                                                 key={chain.chainId}
                                                 type="button"
