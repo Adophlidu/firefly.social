@@ -94,9 +94,9 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                     <div className="flex items-center gap-2 max-md:flex md:hidden">
                         <Link href={authorUrl} className="z-1">
                             <Avatar
-                                className="size-[15px]"
+                                className="size-[18px]"
                                 src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
-                                size={15}
+                                size={18}
                                 alt={space.name || space.id}
                             />
                         </Link>
@@ -116,9 +116,9 @@ export function SnapshotBody({ snapshot, link, postId, activity, showVote = true
                             <div className="hidden min-w-0 items-center gap-2 md:flex">
                                 <Link href={authorUrl} className="z-1">
                                     <Avatar
-                                        className="size-[15px]"
+                                        className="size-[18px]"
                                         src={`https://cdn.stamp.fyi/space/s:${space.id}?s=40`}
-                                        size={15}
+                                        size={18}
                                         alt={space.name || space.id}
                                     />
                                 </Link>
