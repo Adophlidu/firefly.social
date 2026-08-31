@@ -94,6 +94,31 @@ describe('swapState stock pair policy', () => {
         expect(store.get(fromAmountAtom)).toBe('1');
     });
 
+    it('replaces the current stock receive token with crypto on another network', () => {
+        const solanaStock = { ...stockToken, address: 'SoStock', chainId: 101 };
+        store.set(fromAddressAtom, 'SoCrypto');
+        store.set(fromChainIdAtom, 501);
+        store.set(toAddressAtom, solanaStock.address);
+        store.set(toChainIdAtom, solanaStock.chainId);
+        store.set(toStockTokenAtom, solanaStock);
+        store.set(toTokenKindAtom, 'stock');
+
+        store.set(setToTokenAtom, {
+            address: '0xcrypto',
+            chainId: 1,
+            token: { address: '0xcrypto', symbol: 'ETH', name: 'Ether', decimals: 18, chainId: 1 },
+        });
+
+        expect(store.get(fromAddressAtom)).toBe('SoCrypto');
+        expect(store.get(fromChainIdAtom)).toBe(501);
+        expect(store.get(toAddressAtom)).toBe('0xcrypto');
+        expect(store.get(toChainIdAtom)).toBe(1);
+        expect(store.get(toStockTokenAtom)).toBeNull();
+        expect(store.get(toTokenKindAtom)).toBe('crypto');
+        expect(store.get(fromAmountAtom)).toBe('1');
+        expect(store.get(isCrossChainAtom)).toBe(true);
+    });
+
     it('moves an existing crypto pay token to the network of a selected stock receive token', () => {
         store.set(setToTokenAtom, { address: stockToken.address, chainId: stockToken.chainId, token: stockToken });
 

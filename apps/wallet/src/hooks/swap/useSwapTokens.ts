@@ -1,9 +1,10 @@
 import { isSolanaChain } from '@dimensiondev/web3/chains';
-import { useQuery } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { orderBy } from 'lodash-es';
 import { useMemo } from 'react';
 
 import { SUPPORTED_SWAP_EVM_CHAIN_IDS } from '#/constants/ethereum.js';
+import { createSwapTokenIdentityKey } from '#/helpers/swap/swapPairPolicy.js';
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { normalizeSwapToken } from '#/providers/swap/normalizeSwapToken.js';
 import { type RecentToken, StockFilter, type SupportedChain, type SwapToken } from '#/providers/swap/types.js';
@@ -240,17 +241,45 @@ export function useSwapTokens(options: UseSwapTokensOptions = {}): SwapTokensRes
     };
 }
 
-// Hook to search tokens
-export function useSearchTokens(keyword: string, chain?: string) {
-    return useQuery({
-        queryKey: ['swap-search-tokens', keyword, chain],
-        queryFn: async () => {
-            if (!keyword || keyword.length < 2) return [];
+export function mergeTokenSearchResults(results: ReadonlyArray<readonly SwapToken[]>): SwapToken[] {
+    const identities = new Set<string>();
+    const tokens: SwapToken[] = [];
 
-            const endpoint = getSwapEndpoint();
-            return endpoint.searchToken({ keyword, chain, isFilterStock: true });
-        },
-        enabled: keyword.length >= 2,
-        staleTime: 60 * 1000, // 1 minute
+    for (const result of results) {
+        for (const token of result) {
+            const identity = createSwapTokenIdentityKey(token);
+            if (identities.has(identity)) continue;
+
+            identities.add(identity);
+            tokens.push(token);
+        }
+    }
+
+    return tokens;
+}
+
+interface SearchTokensResult {
+    data: SwapToken[];
+    isLoading: boolean;
+    error: Error | null;
+}
+
+export function useSearchTokens(keyword: string, chainIds: readonly number[]): SearchTokensResult {
+    const results = useQueries({
+        queries: chainIds.map((chainId) => ({
+            queryKey: ['swap-search-tokens', keyword, chainId],
+            queryFn: async () => {
+                const endpoint = getSwapEndpoint();
+                return endpoint.searchToken({ keyword, chain: String(chainId), isFilterStock: true });
+            },
+            enabled: keyword.length >= 2,
+            staleTime: 60 * 1000, // 1 minute
+        })),
     });
+
+    return {
+        data: mergeTokenSearchResults(results.map((result) => result.data ?? [])),
+        isLoading: results.some((result) => result.isLoading),
+        error: results.find((result) => result.error)?.error ?? null,
+    };
 }

@@ -42,16 +42,14 @@ export function isStockPairNetworkMismatch(fromToken: StockAwareSwapToken | null
 }
 
 export function resolveTokenSelectorLockedChainId(
-    currentToken: StockAwareSwapToken | null,
     oppositeToken: StockAwareSwapToken | null,
     supportedChains: ReadonlyArray<{ chainId: number }>,
 ): number | null {
-    const stockToken = oppositeToken?.isStockToken ? oppositeToken : currentToken?.isStockToken ? currentToken : null;
-    if (!stockToken) return null;
+    if (!oppositeToken?.isStockToken) return null;
 
     return (
-        supportedChains.find((chain) => isSameSwapChain(chain.chainId, stockToken.chainId))?.chainId ??
-        stockToken.chainId
+        supportedChains.find((chain) => isSameSwapChain(chain.chainId, oppositeToken.chainId))?.chainId ??
+        oppositeToken.chainId
     );
 }
 

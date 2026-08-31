@@ -1,3 +1,5 @@
+import '#/styles/ui-v2.css';
+
 import GlobeIcon from '@dimensiondev/assets/global.svg';
 import QrCodeIcon from '@dimensiondev/assets/qrcode.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
@@ -73,6 +75,22 @@ function sortStockTokensByVolume(tokens: readonly SwapToken[]): SwapToken[] {
     });
 }
 
+function getCryptoNetworkPillClassName(selected: boolean, isUiV2: boolean): string {
+    if (isUiV2) {
+        return cn(
+            'h-8 shrink-0 rounded-full px-3 text-sm leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background',
+            selected
+                ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
+                : 'bg-ui-v2-surface-base font-medium text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated',
+        );
+    }
+
+    return cn(
+        'shrink-0 rounded-[10px] px-2 py-1.5 font-inter text-[14px] font-semibold leading-[21px]',
+        selected ? 'bg-highlight text-white' : 'bg-primaryBottom text-main',
+    );
+}
+
 function toStockTokenItemData(token: SwapToken, supportedChains: readonly SupportedChain[]): StockTokenItemData {
     const supportedChain = supportedChains.find((chain) => isSameSwapChain(chain.chainId, token.chainId));
     const balance = Number.parseFloat(token.balance ?? '0');
@@ -132,9 +150,11 @@ function SelectTokenPage() {
     const [showFolded, setShowFolded] = useState(false);
     const [showChainMenu, setShowChainMenu] = useState(false);
     const chainMenuRef = useRef<HTMLDivElement>(null);
+    const isTokenizedStockCategory = supportsTokenCategories && tokenCategory === TokenCategory.TokenizedStock;
+    const cryptoSearch = isTokenizedStockCategory ? '' : search;
+    const debouncedCryptoSearch = useDebouncedValue(cryptoSearch, 300);
     const normalizedStockSearch = normalizeRwaSearchKeyword(search);
     const debouncedStockSearch = useDebouncedValue(normalizedStockSearch, 300);
-    const isTokenizedStockCategory = supportsTokenCategories && tokenCategory === TokenCategory.TokenizedStock;
 
     const isBetDeposit = from === SwapFromPage.BetDeposit;
     const isPerpsDeposit = from === SwapFromPage.PerpsDeposit;
@@ -156,13 +176,20 @@ function SelectTokenPage() {
         [supportedChains],
     );
     const lockedStockChainId = useMemo(
-        () => resolveTokenSelectorLockedChainId(currentToken, oppositeToken, stockSupportedChains),
-        [currentToken, oppositeToken, stockSupportedChains],
+        () => resolveTokenSelectorLockedChainId(oppositeToken, stockSupportedChains),
+        [oppositeToken, stockSupportedChains],
     );
     const activeCryptoChainId = lockedStockChainId ?? selectedChainId;
     const visibleCryptoSupportedChains = useMemo(
         () => filterChainsForLockedNetwork(filteredSupportedChains, lockedStockChainId),
         [filteredSupportedChains, lockedStockChainId],
+    );
+    const cryptoSearchChainIds = useMemo(
+        () =>
+            activeCryptoChainId === null
+                ? visibleCryptoSupportedChains.map((chain) => chain.chainId)
+                : [activeCryptoChainId],
+        [activeCryptoChainId, visibleCryptoSupportedChains],
     );
     const visibleStockSupportedChains = useMemo(
         () => filterChainsForLockedNetwork(stockSupportedChains, lockedStockChainId),
@@ -227,8 +254,8 @@ function SelectTokenPage() {
     );
 
     const { data: rawSearchResults = [], isLoading: isSearching } = useSearchTokens(
-        isTokenizedStockCategory ? '' : search,
-        activeCryptoChainId ? String(activeCryptoChainId) : undefined,
+        isTokenizedStockCategory ? '' : debouncedCryptoSearch,
+        cryptoSearchChainIds,
     );
     const searchResults = useMemo(
         () => rawSearchResults.filter((token) => token.isStockToken !== true),
@@ -491,13 +518,14 @@ function SelectTokenPage() {
     const cryptoSearchMode = search.length >= 2;
     const stockSearchMode = normalizedStockSearch.length > 0;
     const isSearchMode = isTokenizedStockCategory ? stockSearchMode : cryptoSearchMode;
+    const isDebouncingCryptoSearch = cryptoSearchMode && search !== debouncedCryptoSearch;
     const isDebouncingStockSearch = stockSearchMode && normalizedStockSearch !== debouncedStockSearch;
     const pageIsLoading = isTokenizedStockCategory
         ? stockSearchMode
             ? isDebouncingStockSearch || isSearchingStockTokens
             : isLoadingChains || isLoadingStockTokens || isLoadingSameStock
         : cryptoSearchMode
-          ? isSearching
+          ? isLoadingChains || isDebouncingCryptoSearch || isSearching
           : isLoading || isLoadingChains;
     const hasNoResults = isTokenizedStockCategory
         ? stockSearchMode
@@ -507,7 +535,7 @@ function SelectTokenPage() {
               ownedStockItems.length === 0 &&
               trendingStockItems.length === 0
         : cryptoSearchMode
-          ? !isSearching && filteredSearchResults.length === 0
+          ? !pageIsLoading && filteredSearchResults.length === 0
           : !isLoading &&
             visibleMyTokens.length === 0 &&
             foldedMyTokens.length === 0 &&
@@ -516,11 +544,25 @@ function SelectTokenPage() {
     const criticalStockError = stockSearchMode ? stockSearchError : stockListError;
     const partialStockError = stockSearchMode ? stockBalancesError : (sameStockError ?? stockBalancesError);
     const blockingStockError = resolveStockSelectorBlockingError(criticalStockError, partialStockError, hasNoResults);
+    const cryptoSectionTitleClassName = supportsTokenCategories
+        ? 'flex h-9 items-center px-4 text-sm font-medium leading-5 text-ui-v2-text-subdued'
+        : 'px-3 text-[13px] font-medium leading-[17px] text-main/60';
 
     return (
-        <main className="flex h-screen w-full flex-col overflow-hidden bg-bg02">
-            <div className="shrink-0 bg-bg02">
-                <NavigationBar onBack={() => goBack()}>
+        <main
+            className={cn(
+                'flex h-screen w-full flex-col overflow-hidden',
+                supportsTokenCategories ? 'ui-v2 bg-ui-v2-surface-background' : 'bg-bg02',
+            )}
+        >
+            <div className={cn('shrink-0', supportsTokenCategories ? 'bg-ui-v2-surface-background' : 'bg-bg02')}>
+                <NavigationBar
+                    onBack={() => goBack()}
+                    className={cn(
+                        supportsTokenCategories &&
+                            'h-12 text-[18px] leading-[26px] text-ui-v2-text-primary [&_button]:hover:bg-ui-v2-surface-elevated [&_button]:focus-visible:ring-ui-v2-text-primary',
+                    )}
+                >
                     {isBetDeposit ? <Trans>Fund via Firefly Wallet</Trans> : <Trans>Select Token</Trans>}
                     {isBetDeposit ? (
                         <NavigationBarRight>
@@ -546,20 +588,34 @@ function SelectTokenPage() {
                     ) : null}
                 </NavigationBar>
 
-                <div className="flex flex-col gap-2 px-4 pb-2">
+                <div className={cn('flex flex-col gap-2 px-4', supportsTokenCategories ? 'pt-2' : 'pb-2')}>
                     <div
                         className={cn(
-                            'flex items-center gap-1 bg-primaryBottom px-3',
-                            supportsTokenCategories ? 'h-11 rounded-[22px]' : 'h-10 rounded-lg',
+                            'flex items-center',
+                            supportsTokenCategories
+                                ? 'h-11 gap-2 rounded-[22px] bg-ui-v2-surface-base px-2.5'
+                                : 'h-10 gap-1 rounded-lg bg-primaryBottom px-3',
                         )}
                     >
-                        <SearchIcon width={18} height={18} className="shrink-0 text-secondary" />
+                        <SearchIcon
+                            width={supportsTokenCategories ? 20 : 18}
+                            height={supportsTokenCategories ? 20 : 18}
+                            className={cn(
+                                'shrink-0',
+                                supportsTokenCategories ? 'text-ui-v2-text-secondary' : 'text-secondary',
+                            )}
+                        />
                         <input
                             type="text"
                             placeholder={t`Search symbol or contract`}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="h-full flex-1 border-none bg-transparent text-[15px] text-main outline-none placeholder:text-secondary focus:ring-0"
+                            className={cn(
+                                'h-full flex-1 border-none bg-transparent text-[15px] outline-none focus:ring-0',
+                                supportsTokenCategories
+                                    ? 'min-w-0 font-medium leading-[22px] text-ui-v2-text-primary placeholder:text-ui-v2-text-disabled'
+                                    : 'text-main placeholder:text-secondary',
+                            )}
                         />
                     </div>
 
@@ -580,36 +636,35 @@ function SelectTokenPage() {
                                 onOpenNetworkMenu={() => setShowChainMenu((open) => !open)}
                                 networkMenuOpen={showChainMenu}
                                 hideAll={lockedStockChainId !== null}
-                                className="bg-bg02 px-4"
                             />
                             {showChainMenu ? (
-                                <div className="no-scrollbar absolute right-4 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-primaryBottom shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]">
+                                <div className="no-scrollbar absolute right-4 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-ui-v2-surface-base shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]">
                                     {lockedStockChainId === null ? (
                                         <>
                                             <button
                                                 type="button"
-                                                className="flex w-full items-center gap-2 px-4 py-[11px]"
+                                                className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
                                                 onClick={() => {
                                                     setSelectedStockChainId(null);
                                                     setShowChainMenu(false);
                                                 }}
                                             >
-                                                <GlobeIcon className="size-6 text-main" />
-                                                <span className="text-sm font-semibold text-main">
+                                                <GlobeIcon className="size-6" />
+                                                <span className="text-sm font-semibold">
                                                     <Trans>All networks</Trans>
                                                 </span>
                                                 {activeStockChainId === null ? (
-                                                    <SelectedIcon className="ml-auto size-6 text-main" />
+                                                    <SelectedIcon className="ml-auto size-6" />
                                                 ) : null}
                                             </button>
-                                            <div className="h-px bg-line" />
+                                            <div className="h-px bg-ui-v2-border-subtle" />
                                         </>
                                     ) : null}
                                     {visibleStockSupportedChains.map((chain) => (
                                         <button
                                             key={chain.chainId}
                                             type="button"
-                                            className="flex w-full items-center gap-2 px-4 py-[11px]"
+                                            className="flex w-full items-center gap-2 px-4 py-[11px] text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated"
                                             onClick={() => {
                                                 if (lockedStockChainId === null) {
                                                     setSelectedStockChainId(chain.chainId);
@@ -617,19 +672,17 @@ function SelectTokenPage() {
                                                 setShowChainMenu(false);
                                             }}
                                         >
-                                            <div className="flex size-6 items-center justify-center overflow-hidden rounded-lg border border-line">
+                                            <div className="flex size-6 items-center justify-center overflow-hidden rounded-lg border border-ui-v2-border-subtle">
                                                 <ChainIcon
                                                     chainId={chain.chainId}
                                                     icon={chain.logoUrl}
                                                     className="rounded-none"
                                                 />
                                             </div>
-                                            <span className="truncate text-sm font-semibold text-main">
-                                                {chain.chainName}
-                                            </span>
+                                            <span className="truncate text-sm font-semibold">{chain.chainName}</span>
                                             {activeStockChainId !== null &&
                                             isSameSwapChain(activeStockChainId, chain.chainId) ? (
-                                                <SelectedIcon className="ml-auto size-6 text-main" />
+                                                <SelectedIcon className="ml-auto size-6" />
                                             ) : null}
                                         </button>
                                     ))}
@@ -637,7 +690,7 @@ function SelectTokenPage() {
                             ) : null}
                         </div>
                     ) : (
-                        <div className="flex items-center gap-1.5 py-1">
+                        <div className={cn('flex items-center gap-1.5', supportsTokenCategories ? 'h-12' : 'py-1')}>
                             <div className="relative flex-1 overflow-hidden">
                                 <div ref={scrollRef} className="no-scrollbar flex gap-2 overflow-x-auto">
                                     {lockedStockChainId === null ? (
@@ -645,11 +698,9 @@ function SelectTokenPage() {
                                             type="button"
                                             data-chain-id="all"
                                             onClick={() => handleCryptoNetworkChange(null)}
-                                            className={cn(
-                                                'shrink-0 rounded-[10px] px-2 py-1.5 font-inter text-[14px] font-semibold leading-[21px]',
-                                                activeCryptoChainId === null
-                                                    ? 'bg-highlight text-white'
-                                                    : 'bg-primaryBottom text-main',
+                                            className={getCryptoNetworkPillClassName(
+                                                activeCryptoChainId === null,
+                                                supportsTokenCategories,
                                             )}
                                         >
                                             <Trans>All</Trans>
@@ -665,74 +716,132 @@ function SelectTokenPage() {
                                                     activeCryptoChainId === chain.chainId ? null : chain.chainId,
                                                 )
                                             }
-                                            className={cn(
-                                                'shrink-0 rounded-[10px] px-2 py-1.5 font-inter text-[14px] font-semibold leading-[21px]',
-                                                activeCryptoChainId === chain.chainId
-                                                    ? 'bg-highlight text-white'
-                                                    : 'bg-primaryBottom text-main',
+                                            className={getCryptoNetworkPillClassName(
+                                                activeCryptoChainId === chain.chainId,
+                                                supportsTokenCategories,
                                             )}
                                         >
                                             {chain.chainName}
                                         </button>
                                     ))}
                                 </div>
-                                <div className="pointer-events-none absolute right-0 top-1/2 h-[33px] w-6 -translate-y-1/2 bg-gradient-to-l from-bg02 to-transparent" />
+                                {supportsTokenCategories ? null : (
+                                    <div className="pointer-events-none absolute right-0 top-1/2 h-[33px] w-6 -translate-y-1/2 bg-gradient-to-l from-bg02 to-transparent" />
+                                )}
                             </div>
                             <div ref={chainMenuRef} className="relative shrink-0">
                                 <button
                                     type="button"
                                     aria-label={t`Choose a network`}
                                     aria-expanded={showChainMenu}
-                                    className="flex items-center justify-center py-1.5"
+                                    className={cn(
+                                        'flex items-center justify-center',
+                                        supportsTokenCategories
+                                            ? 'relative z-10 size-8 rounded-lg bg-ui-v2-surface-background text-ui-v2-text-primary shadow-[-4px_0_4px_rgba(0,0,0,0.08)] outline-none hover:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary'
+                                            : 'py-1.5',
+                                    )}
                                     onClick={() => setShowChainMenu(!showChainMenu)}
                                 >
-                                    <GlobeIcon className="size-5 text-main" aria-hidden />
+                                    <GlobeIcon
+                                        className={cn('size-5', supportsTokenCategories ? undefined : 'text-main')}
+                                        aria-hidden
+                                    />
                                 </button>
                                 {showChainMenu ? (
-                                    <div className="no-scrollbar absolute right-0 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl bg-primaryBottom shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]">
+                                    <div
+                                        className={cn(
+                                            'no-scrollbar absolute right-0 top-full z-20 mt-1 max-h-[70vh] min-w-[200px] overflow-y-auto rounded-xl shadow-[0_8px_64px_0_rgba(0,0,0,0.1)]',
+                                            supportsTokenCategories ? 'bg-ui-v2-surface-base' : 'bg-primaryBottom',
+                                        )}
+                                    >
                                         {lockedStockChainId === null ? (
                                             <>
                                                 <button
                                                     type="button"
-                                                    className="flex w-full items-center gap-2 px-4 py-[11px]"
+                                                    className={cn(
+                                                        'flex w-full items-center gap-2 px-4 py-[11px]',
+                                                        supportsTokenCategories &&
+                                                            'text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated',
+                                                    )}
                                                     onClick={() => {
                                                         handleCryptoNetworkChange(null);
                                                         setShowChainMenu(false);
                                                     }}
                                                 >
-                                                    <GlobeIcon className="size-6 text-main" />
-                                                    <span className="text-sm font-semibold text-main">
+                                                    <GlobeIcon
+                                                        className={cn(
+                                                            'size-6',
+                                                            supportsTokenCategories ? undefined : 'text-main',
+                                                        )}
+                                                    />
+                                                    <span
+                                                        className={cn(
+                                                            'text-sm font-semibold',
+                                                            supportsTokenCategories ? undefined : 'text-main',
+                                                        )}
+                                                    >
                                                         <Trans>All networks</Trans>
                                                     </span>
                                                     {activeCryptoChainId === null ? (
-                                                        <SelectedIcon className="ml-auto size-6 text-main" />
+                                                        <SelectedIcon
+                                                            className={cn(
+                                                                'ml-auto size-6',
+                                                                supportsTokenCategories ? undefined : 'text-main',
+                                                            )}
+                                                        />
                                                     ) : null}
                                                 </button>
-                                                <div className="h-px bg-line" />
+                                                <div
+                                                    className={cn(
+                                                        'h-px',
+                                                        supportsTokenCategories ? 'bg-ui-v2-border-subtle' : 'bg-line',
+                                                    )}
+                                                />
                                             </>
                                         ) : null}
                                         {visibleCryptoSupportedChains.map((chain) => (
                                             <button
                                                 key={chain.chainId}
                                                 type="button"
-                                                className="flex w-full items-center gap-2 px-4 py-[11px]"
+                                                className={cn(
+                                                    'flex w-full items-center gap-2 px-4 py-[11px]',
+                                                    supportsTokenCategories &&
+                                                        'text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated',
+                                                )}
                                                 onClick={() => {
                                                     handleCryptoNetworkChange(chain.chainId);
                                                     setShowChainMenu(false);
                                                 }}
                                             >
-                                                <div className="flex size-6 items-center justify-center overflow-hidden rounded-lg border border-line">
+                                                <div
+                                                    className={cn(
+                                                        'flex size-6 items-center justify-center overflow-hidden rounded-lg border',
+                                                        supportsTokenCategories
+                                                            ? 'border-ui-v2-border-subtle'
+                                                            : 'border-line',
+                                                    )}
+                                                >
                                                     <ChainIcon
                                                         chainId={chain.chainId}
                                                         icon={chain.logoUrl}
                                                         className="rounded-none"
                                                     />
                                                 </div>
-                                                <span className="truncate text-sm font-semibold text-main">
+                                                <span
+                                                    className={cn(
+                                                        'truncate text-sm font-semibold',
+                                                        supportsTokenCategories ? undefined : 'text-main',
+                                                    )}
+                                                >
                                                     {chain.chainName}
                                                 </span>
                                                 {activeCryptoChainId === chain.chainId ? (
-                                                    <SelectedIcon className="ml-auto size-6 text-main" />
+                                                    <SelectedIcon
+                                                        className={cn(
+                                                            'ml-auto size-6',
+                                                            supportsTokenCategories ? undefined : 'text-main',
+                                                        )}
+                                                    />
                                                 ) : null}
                                             </button>
                                         ))}
@@ -749,12 +858,16 @@ function SelectTokenPage() {
                     <LoadingSkeleton
                         hideTrending={isWalletDeposit}
                         hideRecent={isWalletDeposit || isTokenizedStockCategory}
+                        isUiV2={supportsTokenCategories}
                     />
                 ) : isTokenizedStockCategory && blockingStockError ? (
                     <StockTokenLoadError onRetry={() => void refetchStockTokens()} />
                 ) : hasNoResults ? (
                     <NoResultsFallback
-                        className="mt-8"
+                        className={cn(
+                            'mt-8',
+                            supportsTokenCategories && 'text-ui-v2-text-tertiary [&_svg]:text-ui-v2-text-tertiary',
+                        )}
                         message={
                             isSearchMode
                                 ? t`Oops! We couldn't find any tokens matching your search.`
@@ -792,16 +905,17 @@ function SelectTokenPage() {
                             <TrendingTokenItem
                                 key={`search-${token.chainId}-${token.address}`}
                                 token={token}
+                                isUiV2={supportsTokenCategories}
                                 onClick={() => handleSelect(token)}
                             />
                         ))}
                     </div>
                 ) : (
-                    <div className="flex flex-col gap-4">
+                    <div className={cn('flex flex-col', supportsTokenCategories ? 'gap-2' : 'gap-4')}>
                         {visibleMyTokens.length > 0 || foldedMyTokens.length > 0 ? (
                             <div className="flex flex-col">
                                 {isWalletDeposit ? null : (
-                                    <div className="px-3 text-[13px] font-medium leading-[17px] text-main/60">
+                                    <div className={cryptoSectionTitleClassName}>
                                         <Trans>Your tokens</Trans>
                                     </div>
                                 )}
@@ -809,6 +923,7 @@ function SelectTokenPage() {
                                     <MyTokenItem
                                         key={`my-${token.chainId}-${token.address}`}
                                         token={token}
+                                        isUiV2={supportsTokenCategories}
                                         onClick={() => handleSelect(token)}
                                     />
                                 ))}
@@ -816,15 +931,32 @@ function SelectTokenPage() {
                                     <button
                                         type="button"
                                         onClick={() => setShowFolded(!showFolded)}
-                                        className="ml-4 flex items-center gap-1 self-start rounded-[10px] bg-lightBg px-2 py-1.5"
+                                        className={cn(
+                                            'ml-4 flex items-center self-start',
+                                            supportsTokenCategories
+                                                ? 'h-9 gap-1.5 rounded-full bg-ui-v2-surface-elevated px-3 text-ui-v2-text-secondary outline-none hover:bg-ui-v2-surface-base focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary'
+                                                : 'gap-1 rounded-[10px] bg-lightBg px-2 py-1.5',
+                                        )}
                                     >
-                                        <span className="text-[13px] font-medium leading-[17px] text-main/60">
+                                        <span
+                                            className={cn(
+                                                supportsTokenCategories
+                                                    ? 'text-[15px] font-medium leading-[22px]'
+                                                    : 'text-[13px] font-medium leading-[17px] text-main/60',
+                                            )}
+                                        >
                                             {showFolded ? t`Hide assets < 1 USD` : t`Show assets < 1 USD`}
                                         </span>
                                         {showFolded ? (
-                                            <ChevronUp size={14} className="text-secondary" />
+                                            <ChevronUp
+                                                size={14}
+                                                className={cn(supportsTokenCategories ? undefined : 'text-secondary')}
+                                            />
                                         ) : (
-                                            <ChevronDown size={14} className="text-secondary" />
+                                            <ChevronDown
+                                                size={14}
+                                                className={cn(supportsTokenCategories ? undefined : 'text-secondary')}
+                                            />
                                         )}
                                     </button>
                                 ) : null}
@@ -833,6 +965,7 @@ function SelectTokenPage() {
                                           <MyTokenItem
                                               key={`my-${token.chainId}-${token.address}`}
                                               token={token}
+                                              isUiV2={supportsTokenCategories}
                                               onClick={() => handleSelect(token)}
                                           />
                                       ))
@@ -842,13 +975,14 @@ function SelectTokenPage() {
 
                         {filteredRecentTokens.length > 0 ? (
                             <div className="flex flex-col">
-                                <div className="px-3 text-[13px] font-medium leading-[17px] text-main/60">
+                                <div className={cryptoSectionTitleClassName}>
                                     <Trans>Recent</Trans>
                                 </div>
                                 {filteredRecentTokens.map((token) => (
                                     <MyTokenItem
                                         key={`recent-${token.chainId}-${token.address}`}
                                         token={token}
+                                        isUiV2={supportsTokenCategories}
                                         onClick={() => handleSelect(token)}
                                     />
                                 ))}
@@ -857,13 +991,14 @@ function SelectTokenPage() {
 
                         {filteredTrendingTokens.length > 0 ? (
                             <div className="flex flex-col">
-                                <div className="px-3 text-[13px] font-medium leading-[17px] text-main/60">
+                                <div className={cryptoSectionTitleClassName}>
                                     <Trans>Trendings</Trans>
                                 </div>
                                 {filteredTrendingTokens.map((token) => (
                                     <TrendingTokenItem
                                         key={`trending-${token.chainId}-${token.address}`}
                                         token={token}
+                                        isUiV2={supportsTokenCategories}
                                         onClick={() => handleSelect(token)}
                                     />
                                 ))}
@@ -884,17 +1019,17 @@ function StockTokenLoadError({ onRetry }: StockTokenErrorProps) {
     return (
         <div role="alert" className="flex flex-col items-center gap-3 px-4 py-10 text-center">
             <div className="flex flex-col gap-1">
-                <span className="text-sm font-semibold text-main">
+                <span className="text-sm font-semibold text-ui-v2-text-primary">
                     <Trans>Unable to load tokenized stocks</Trans>
                 </span>
-                <span className="text-xs font-medium text-second">
+                <span className="text-xs font-medium text-ui-v2-text-tertiary">
                     <Trans>Check your connection and try again.</Trans>
                 </span>
             </div>
             <button
                 type="button"
                 onClick={onRetry}
-                className="h-8 rounded-full bg-main px-4 text-sm font-semibold text-primaryBottom outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2"
+                className="h-8 rounded-full bg-ui-v2-surface-neutral px-4 text-sm font-semibold text-ui-v2-text-inverse outline-none focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background"
             >
                 <Trans>Try again</Trans>
             </button>
@@ -906,15 +1041,15 @@ function StockTokenPartialError({ onRetry }: StockTokenErrorProps) {
     return (
         <div
             role="status"
-            className="mx-4 mb-3 flex items-center justify-between gap-3 rounded-xl bg-lightBg px-3 py-2"
+            className="mx-4 mb-3 flex items-center justify-between gap-3 rounded-xl bg-ui-v2-surface-elevated px-3 py-2"
         >
-            <span className="text-xs font-medium text-second">
+            <span className="text-xs font-medium text-ui-v2-text-tertiary">
                 <Trans>Some token data could not be loaded.</Trans>
             </span>
             <button
                 type="button"
                 onClick={onRetry}
-                className="shrink-0 text-xs font-semibold text-main outline-none focus-visible:underline"
+                className="shrink-0 text-xs font-semibold text-ui-v2-text-primary outline-none focus-visible:underline"
             >
                 <Trans>Try again</Trans>
             </button>
@@ -922,16 +1057,18 @@ function StockTokenPartialError({ onRetry }: StockTokenErrorProps) {
     );
 }
 
-function SkeletonRow() {
+function SkeletonRow({ isUiV2 = false }: { isUiV2?: boolean }) {
+    const skeletonClassName = isUiV2 ? 'bg-ui-v2-surface-elevated' : 'bg-lightBg dark:bg-white/10';
+
     return (
-        <div className="flex items-center gap-3 px-3 py-4">
-            <div className="size-9 shrink-0 rounded-[20px] bg-lightBg dark:bg-white/10" />
+        <div className={cn('flex items-center', isUiV2 ? 'h-16 gap-2.5 px-4' : 'gap-3 px-3 py-4')}>
+            <div className={cn(isUiV2 ? 'size-10' : 'size-9', 'shrink-0 rounded-[20px]', skeletonClassName)} />
             <div className="flex flex-1 items-start justify-between">
                 <div className="flex flex-col gap-1">
-                    <div className="h-3 w-24 rounded-lg bg-lightBg dark:bg-white/10" />
-                    <div className="h-3 w-12 rounded-lg bg-lightBg dark:bg-white/10" />
+                    <div className={cn('h-3 w-24 rounded-lg', skeletonClassName)} />
+                    <div className={cn('h-3 w-12 rounded-lg', skeletonClassName)} />
                 </div>
-                <div className="h-3 w-24 rounded-lg bg-lightBg dark:bg-white/10" />
+                <div className={cn('h-3 w-24 rounded-lg', skeletonClassName)} />
             </div>
         </div>
     );
@@ -940,37 +1077,50 @@ function SkeletonRow() {
 interface LoadingSkeletonProps {
     hideTrending?: boolean;
     hideRecent?: boolean;
+    isUiV2?: boolean;
 }
 
-function LoadingSkeleton({ hideTrending, hideRecent }: LoadingSkeletonProps) {
+function LoadingSkeleton({ hideTrending, hideRecent, isUiV2 = false }: LoadingSkeletonProps) {
     if (hideTrending && hideRecent) {
         return (
             <div className="w-full">
-                <SkeletonRow />
-                <SkeletonRow />
-                <SkeletonRow />
-                <SkeletonRow />
+                <SkeletonRow isUiV2={isUiV2} />
+                <SkeletonRow isUiV2={isUiV2} />
+                <SkeletonRow isUiV2={isUiV2} />
+                <SkeletonRow isUiV2={isUiV2} />
             </div>
         );
     }
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className={cn('flex flex-col', isUiV2 ? 'gap-2' : 'gap-4')}>
             <div className="flex flex-col">
-                <div className="px-3 text-[13px] font-medium leading-[17px] text-main/60">
+                <div
+                    className={cn(
+                        isUiV2
+                            ? 'flex h-9 items-center px-4 text-sm font-medium leading-5 text-ui-v2-text-subdued'
+                            : 'px-3 text-[13px] font-medium leading-[17px] text-main/60',
+                    )}
+                >
                     <Trans>Your tokens</Trans>
                 </div>
-                <SkeletonRow />
-                <SkeletonRow />
+                <SkeletonRow isUiV2={isUiV2} />
+                <SkeletonRow isUiV2={isUiV2} />
             </div>
             {!hideTrending ? (
                 <div className="flex flex-col">
-                    <div className="px-3 text-[13px] font-medium leading-[17px] text-main/60">
+                    <div
+                        className={cn(
+                            isUiV2
+                                ? 'flex h-9 items-center px-4 text-sm font-medium leading-5 text-ui-v2-text-subdued'
+                                : 'px-3 text-[13px] font-medium leading-[17px] text-main/60',
+                        )}
+                    >
                         <Trans>Trendings</Trans>
                     </div>
-                    <SkeletonRow />
-                    <SkeletonRow />
-                    <SkeletonRow />
+                    <SkeletonRow isUiV2={isUiV2} />
+                    <SkeletonRow isUiV2={isUiV2} />
+                    <SkeletonRow isUiV2={isUiV2} />
                 </div>
             ) : null}
         </div>
@@ -980,6 +1130,7 @@ function LoadingSkeleton({ hideTrending, hideRecent }: LoadingSkeletonProps) {
 interface TokenItemProps {
     token: SwapToken;
     onClick: () => void;
+    isUiV2?: boolean;
 }
 
 interface TokenItemBaseProps {
@@ -987,14 +1138,26 @@ interface TokenItemBaseProps {
     onClick?: () => void;
     subtitle: React.ReactNode;
     children?: React.ReactNode;
+    isUiV2?: boolean;
 }
 
-const TokenItemBase = memo(function TokenItemBase({ token, onClick, subtitle, children }: TokenItemBaseProps) {
+const TokenItemBase = memo(function TokenItemBase({
+    token,
+    onClick,
+    subtitle,
+    children,
+    isUiV2 = false,
+}: TokenItemBaseProps) {
     return (
         <button
             type="button"
             onClick={onClick}
-            className="flex w-full items-center gap-3 px-3 py-4 transition-colors hover:bg-lightBg"
+            className={cn(
+                'flex w-full items-center transition-colors',
+                isUiV2
+                    ? 'h-16 gap-2.5 px-4 text-left outline-none hover:bg-ui-v2-surface-elevated focus-visible:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-v2-text-primary'
+                    : 'gap-3 px-3 py-4 hover:bg-lightBg',
+            )}
         >
             <TokenIcon
                 icon={token.logoURI}
@@ -1002,21 +1165,45 @@ const TokenItemBase = memo(function TokenItemBase({ token, onClick, subtitle, ch
                 name={token.name}
                 chainId={token.chainId}
                 networkType={token.networkType}
-                size={36}
-                badgeSize={16}
-                className="shrink-0 rounded-[18px]"
-                badgeClassName="rounded-md border-[1.5px] border-white"
+                size={isUiV2 ? 40 : 36}
+                badgeSize={isUiV2 ? 14 : 16}
+                roundedSquareBadge={isUiV2}
+                className={cn(
+                    'shrink-0',
+                    isUiV2
+                        ? '[&>span:first-child]:bg-ui-v2-surface-neutral [&>span:first-child]:text-ui-v2-text-inverse'
+                        : 'rounded-[18px]',
+                )}
+                badgeClassName={cn(
+                    isUiV2
+                        ? 'ui-v2-token-badge !border-ui-v2-border-inverse'
+                        : 'rounded-md border-[1.5px] border-white',
+                )}
             />
-            <div className="flex flex-1 flex-col items-start gap-1">
-                <span className="truncate text-sm font-semibold text-main">{token.name}</span>
-                <span className="truncate text-[12px] font-medium leading-[14px] text-main/60">{subtitle}</span>
+            <div className={cn('flex flex-1 flex-col items-start', isUiV2 ? 'min-w-0' : 'gap-1')}>
+                <span
+                    className={cn(
+                        'truncate font-semibold',
+                        isUiV2 ? 'text-[15px] leading-[22px] text-ui-v2-text-primary' : 'text-sm text-main',
+                    )}
+                >
+                    {token.name}
+                </span>
+                <span
+                    className={cn(
+                        'truncate text-xs font-medium',
+                        isUiV2 ? 'font-mono leading-4 text-ui-v2-text-tertiary' : 'leading-[14px] text-main/60',
+                    )}
+                >
+                    {subtitle}
+                </span>
             </div>
             {children}
         </button>
     );
 });
 
-const MyTokenItem = memo(function MyTokenItem({ token, onClick }: TokenItemProps) {
+const MyTokenItem = memo(function MyTokenItem({ token, onClick, isUiV2 = false }: TokenItemProps) {
     const formattedBalance = token.balance ? formatTokenAmount(token.balance) : null;
     const formattedUsdValue = token.usdValue ? formatTokenUSD(token.usdValue, { minDisplay: 0.01 }) : null;
     const truncatedAddress = formatTokenAddress(token.address);
@@ -1026,9 +1213,16 @@ const MyTokenItem = memo(function MyTokenItem({ token, onClick }: TokenItemProps
         : truncatedAddress;
 
     return (
-        <TokenItemBase token={token} onClick={onClick} subtitle={subtitle}>
+        <TokenItemBase token={token} onClick={onClick} subtitle={subtitle} isUiV2={isUiV2}>
             {formattedUsdValue ? (
-                <span className="shrink-0 text-right text-[14px] font-semibold leading-[14px] text-main">
+                <span
+                    className={cn(
+                        'shrink-0 text-right',
+                        isUiV2
+                            ? 'font-mono text-[15px] font-medium leading-[22px] text-ui-v2-text-primary'
+                            : 'text-[14px] font-semibold leading-[14px] text-main',
+                    )}
+                >
                     {formattedUsdValue}
                 </span>
             ) : null}
@@ -1036,7 +1230,7 @@ const MyTokenItem = memo(function MyTokenItem({ token, onClick }: TokenItemProps
     );
 });
 
-const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: TokenItemProps) {
+const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick, isUiV2 = false }: TokenItemProps) {
     const truncatedAddress = formatTokenAddress(token.address);
     const marketCap = token.marketCapUsd ? formatMarketCap(parseFloat(token.marketCapUsd)) : null;
     const priceChange = token.priceChange24h
@@ -1047,21 +1241,33 @@ const TrendingTokenItem = memo(function TrendingTokenItem({ token, onClick }: To
     const subtitle = `${token.symbol}\u{FF5C}${truncatedAddress}`;
 
     return (
-        <TokenItemBase token={token} onClick={onClick} subtitle={subtitle}>
+        <TokenItemBase token={token} onClick={onClick} subtitle={subtitle} isUiV2={isUiV2}>
             {marketCap || priceChange ? (
-                <div className="flex shrink-0 flex-col items-end gap-1">
+                <div className={cn('flex shrink-0 flex-col items-end', isUiV2 ? 'font-mono' : 'gap-1')}>
                     {marketCap ? (
-                        <span className="text-right text-[14px] font-semibold leading-[14px] text-main">
+                        <span
+                            className={cn(
+                                'text-right',
+                                isUiV2
+                                    ? 'text-[15px] font-medium leading-[22px] text-ui-v2-text-primary'
+                                    : 'text-[14px] font-semibold leading-[14px] text-main',
+                            )}
+                        >
                             {marketCap}
                         </span>
                     ) : null}
                     {priceChange ? (
                         <span
                             className={cn(
-                                'text-right text-[12px] font-medium leading-[12px]',
-                                isPriceDown
-                                    ? 'text-[#D61F32] dark:text-[#FF6976]'
-                                    : 'text-[#23751D] dark:text-[#6FD367]',
+                                'text-right text-xs font-medium',
+                                isUiV2 ? 'leading-4' : 'leading-3',
+                                isUiV2
+                                    ? isPriceDown
+                                        ? 'text-ui-v2-text-danger'
+                                        : 'text-ui-v2-text-success'
+                                    : isPriceDown
+                                      ? 'text-[#D61F32] dark:text-[#FF6976]'
+                                      : 'text-[#23751D] dark:text-[#6FD367]',
                             )}
                         >
                             {priceChange}

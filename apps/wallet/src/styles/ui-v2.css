@@ -1,0 +1,47 @@
+/* Scoped tokens for surfaces migrated to the current Firefly UI system. */
+.ui-v2 {
+    --ui-v2-surface-background: 246 248 250;
+    --ui-v2-surface-base: 255 255 255;
+    --ui-v2-surface-neutral: 8 9 10;
+    --ui-v2-surface-elevated: 234 237 240;
+    --ui-v2-text-primary: 8 9 10;
+    --ui-v2-text-secondary: 62 69 75;
+    --ui-v2-text-tertiary: 134 143 151;
+    --ui-v2-text-disabled: 194 201 207;
+    --ui-v2-text-subdued: 148 163 184;
+    --ui-v2-text-accent: 236 78 157;
+    --ui-v2-text-inverse: 234 237 240;
+    --ui-v2-text-success: 12 187 117;
+    --ui-v2-text-danger: 214 31 50;
+    --ui-v2-border-subtle: 234 237 240;
+    --ui-v2-border-inverse: 234 237 240;
+}
+
+.dark .ui-v2 {
+    --ui-v2-surface-background: 8 9 10;
+    --ui-v2-surface-base: 20 23 26;
+    --ui-v2-surface-neutral: 234 237 240;
+    --ui-v2-surface-elevated: 34 38 42;
+    --ui-v2-text-primary: 234 237 240;
+    --ui-v2-text-secondary: 194 201 207;
+    --ui-v2-text-tertiary: 93 100 108;
+    --ui-v2-text-disabled: 62 69 75;
+    --ui-v2-text-subdued: 148 163 184;
+    --ui-v2-text-accent: 239 105 172;
+    --ui-v2-text-inverse: 8 9 10;
+    --ui-v2-text-success: 62 211 151;
+    --ui-v2-text-danger: 255 105 118;
+    --ui-v2-border-subtle: 34 38 42;
+    --ui-v2-border-inverse: 8 9 10;
+}
+
+.ui-v2 .ui-v2-token-badge {
+    right: -2px !important;
+    bottom: -2px;
+    padding: 0;
+    background: transparent;
+}
+
+.ui-v2 .ui-v2-token-badge > img {
+    border-radius: 4px;
+}

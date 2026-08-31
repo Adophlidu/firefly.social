@@ -24,8 +24,10 @@ export interface NetworkFilterBarProps {
 
 function getPillClassName(selected: boolean): string {
     return cn(
-        'h-8 shrink-0 rounded-full px-3 text-sm font-semibold leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2',
-        selected ? 'bg-main text-primaryBottom' : 'bg-primaryBottom text-main hover:bg-lightBg',
+        'h-8 shrink-0 rounded-full px-3 text-sm leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ui-v2-surface-background',
+        selected
+            ? 'bg-ui-v2-surface-neutral font-semibold text-ui-v2-text-inverse'
+            : 'bg-ui-v2-surface-base font-medium text-ui-v2-text-primary hover:bg-ui-v2-surface-elevated',
     );
 }
 
@@ -39,7 +41,7 @@ export const NetworkFilterBar = memo(function NetworkFilterBar({
     className,
 }: NetworkFilterBarProps) {
     return (
-        <div className={cn('flex h-12 items-center gap-1.5 bg-bg02 px-4', className)}>
+        <div className={cn('flex h-12 items-center gap-1.5 bg-ui-v2-surface-background px-4', className)}>
             <div className="relative min-w-0 flex-1 overflow-hidden">
                 <div className="no-scrollbar flex gap-2 overflow-x-auto pr-4">
                     {hideAll ? null : (
@@ -67,14 +69,13 @@ export const NetworkFilterBar = memo(function NetworkFilterBar({
                         );
                     })}
                 </div>
-                <div className="pointer-events-none absolute right-0 top-0 h-8 w-6 bg-gradient-to-l from-bg02 to-transparent" />
             </div>
             <button
                 type="button"
                 aria-label={t`Choose a network`}
                 aria-expanded={networkMenuOpen}
                 onClick={onOpenNetworkMenu}
-                className="flex size-8 shrink-0 items-center justify-center rounded-lg text-main outline-none hover:bg-lightBg focus-visible:ring-2 focus-visible:ring-main"
+                className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-lg bg-ui-v2-surface-background text-ui-v2-text-primary shadow-[-4px_0_4px_rgba(0,0,0,0.08)] outline-none hover:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary"
             >
                 <GlobeIcon className="size-5" aria-hidden />
             </button>

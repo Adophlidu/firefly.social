@@ -69,7 +69,7 @@ export const StockTokenItem = memo(function StockTokenItem({
             aria-label={getStockTokenAccessibleName({ ...token, financialSummary })}
             onClick={handleSelect}
             className={cn(
-                'flex h-16 w-full items-center gap-2.5 px-4 text-left outline-none transition-colors hover:bg-lightBg focus-visible:bg-lightBg focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-main disabled:cursor-not-allowed disabled:opacity-40',
+                'flex h-16 w-full items-center gap-2.5 px-4 text-left outline-none transition-colors hover:bg-ui-v2-surface-elevated focus-visible:bg-ui-v2-surface-elevated focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-v2-text-primary disabled:cursor-not-allowed disabled:opacity-40',
                 className,
             )}
         >
@@ -81,15 +81,17 @@ export const StockTokenItem = memo(function StockTokenItem({
                 name={token.name}
                 symbol={token.symbol}
                 size={40}
-                badgeSize={16}
+                badgeSize={14}
                 roundedSquareBadge
-                className="shrink-0"
-                badgeClassName="border-primaryBottom"
+                className="shrink-0 [&>span:first-child]:bg-ui-v2-surface-neutral [&>span:first-child]:text-ui-v2-text-inverse"
+                badgeClassName="ui-v2-token-badge !border-ui-v2-border-inverse"
             />
 
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex min-w-0 items-center gap-1">
-                    <span className="truncate text-[15px] font-semibold leading-4 text-main">{token.symbol}</span>
+                    <span className="truncate text-[15px] font-semibold leading-[22px] text-ui-v2-text-primary">
+                        {token.symbol}
+                    </span>
                     {token.issuerLogoUrl ? (
                         <Image
                             unoptimized
@@ -100,43 +102,41 @@ export const StockTokenItem = memo(function StockTokenItem({
                             className="size-4 shrink-0 object-contain"
                         />
                     ) : token.issuer ? (
-                        <span className="max-w-20 truncate rounded bg-lightBg px-1 py-0.5 text-[10px] font-medium leading-3 text-second">
+                        <span className="max-w-20 truncate rounded bg-ui-v2-surface-elevated px-1 py-0.5 text-[10px] font-medium leading-3 text-ui-v2-text-secondary">
                             {token.issuer}
                         </span>
                     ) : null}
                 </span>
-                <span className="flex min-w-0 items-center gap-1 text-xs font-medium leading-3 text-main/60">
-                    {hasName ? <span className="truncate">{token.name}</span> : null}
-                    {formattedAddress === '--' ? null : (
-                        <>
-                            {hasName ? (
-                                <span aria-hidden className="shrink-0">
-                                    ｜
-                                </span>
-                            ) : null}
-                            <span className="shrink-0">{formattedAddress}</span>
-                        </>
-                    )}
+                <span className="flex min-w-0 items-center text-xs font-medium leading-4 text-ui-v2-text-tertiary">
+                    {hasName ? (
+                        <span className="truncate">
+                            {token.name}
+                            {formattedAddress === '--' ? null : <span aria-hidden>｜</span>}
+                        </span>
+                    ) : null}
+                    {formattedAddress === '--' ? null : <span className="shrink-0 font-mono">{formattedAddress}</span>}
                 </span>
             </span>
 
             {token.isOwned ? (
-                <span className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="text-right text-sm font-semibold leading-[14px] text-main">
+                <span className="flex shrink-0 flex-col items-end font-mono">
+                    <span className="text-right text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
                         {formattedBalance}
                     </span>
-                    <span className="text-right text-xs font-medium leading-3 text-main/60">{formattedUsdValue}</span>
+                    <span className="text-right text-xs font-medium leading-4 text-ui-v2-text-tertiary">
+                        {formattedUsdValue}
+                    </span>
                 </span>
             ) : (
-                <span className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="text-right text-sm font-semibold leading-[14px] text-main">
+                <span className="flex shrink-0 flex-col items-end font-mono">
+                    <span className="text-right text-[15px] font-medium leading-[22px] text-ui-v2-text-primary">
                         {formattedMarketCap}
                     </span>
                     <span
-                        className={cn('text-right text-xs font-medium leading-3', {
-                            'text-[#23751D] dark:text-[#6FD367]': priceChangeState === 'positive',
-                            'text-[#D61F32] dark:text-[#FF6976]': priceChangeState === 'negative',
-                            'text-main/60': priceChangeState === 'unavailable',
+                        className={cn('text-right text-xs font-medium leading-4', {
+                            'text-ui-v2-text-success': priceChangeState === 'positive',
+                            'text-ui-v2-text-danger': priceChangeState === 'negative',
+                            'text-ui-v2-text-tertiary': priceChangeState === 'unavailable',
                         })}
                     >
                         {formattedPriceChange}

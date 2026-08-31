@@ -39,7 +39,9 @@ function StockTokenSection({
 
     return (
         <section className="flex flex-col">
-            <h2 className="px-4 text-[13px] font-medium leading-[17px] text-main/60">{title}</h2>
+            <h2 className="flex h-9 items-center px-4 text-sm font-medium leading-5 text-ui-v2-text-subdued">
+                {title}
+            </h2>
             {visibleTokens.map((token) => (
                 <StockTokenItem
                     key={token.id}
@@ -53,7 +55,7 @@ function StockTokenSection({
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => onExpandedChange?.(!expanded)}
-                    className="mx-4 mt-1 flex h-8 items-center gap-1 self-start rounded-[10px] bg-lightBg px-2 text-[13px] font-medium leading-[17px] text-main/60 outline-none hover:bg-secondaryLine focus-visible:ring-2 focus-visible:ring-main"
+                    className="mx-4 mt-2 flex h-9 items-center gap-1.5 self-start rounded-full bg-ui-v2-surface-elevated px-3 text-[15px] font-medium leading-[22px] text-ui-v2-text-secondary outline-none hover:bg-ui-v2-surface-base focus-visible:ring-2 focus-visible:ring-ui-v2-text-primary"
                 >
                     {expanded ? <Trans>Show less</Trans> : <Trans>Show all</Trans>}
                     <ArrowDownIcon
@@ -94,7 +96,7 @@ export const StockTokenSections = memo(function StockTokenSections({
     const sameStockTitle = sameStockSymbol ? t`${sameStockSymbol} tokens` : t`Same-stock tokens`;
 
     return (
-        <div className={cn('flex flex-col gap-4 pb-4', className)}>
+        <div className={cn('flex flex-col gap-2 pb-4', className)}>
             {sameStockTokens.length ? (
                 <StockTokenSection
                     title={sameStockTitle}

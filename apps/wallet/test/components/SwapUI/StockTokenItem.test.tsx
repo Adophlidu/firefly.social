@@ -8,7 +8,9 @@ vi.mock('#/components/Image.js', () => ({
     Image: () => <span data-testid="issuer-logo" />,
 }));
 vi.mock('#/components/TokenIcon.js', () => ({
-    TokenIcon: () => <span data-testid="token-icon" />,
+    TokenIcon: ({ badgeSize, badgeClassName }: { badgeSize?: number; badgeClassName?: string }) => (
+        <span data-testid="token-icon" data-badge-size={badgeSize} data-badge-class={badgeClassName} />
+    ),
 }));
 
 const baseToken = {
@@ -37,6 +39,11 @@ describe('StockTokenItem accessibility', () => {
         expect(html).toContain(
             'aria-label="SPCX, SPCX, Ethereum, Dinari, 0x1234...cdef, Balance 2.5 SPCX; value $8.75"',
         );
+        expect(html).toContain('font-mono');
+        expect(html).toContain('leading-[22px]');
+        expect(html).toContain('class="shrink-0 font-mono">0x1234...cdef');
+        expect(html).toContain('data-badge-size="14"');
+        expect(html).toContain('ui-v2-token-badge');
     });
 
     it('announces the visible market cap and 24-hour change', () => {
@@ -50,5 +57,7 @@ describe('StockTokenItem accessibility', () => {
         expect(html).toContain(
             'aria-label="SPCX, SPCX, Ethereum, Dinari, 0x1234...cdef, Market cap $3.5M; 24-hour change -0.64%"',
         );
+        expect(html).toContain('text-ui-v2-text-danger');
+        expect(html).not.toContain('dark:text-[#FF6976]');
     });
 });

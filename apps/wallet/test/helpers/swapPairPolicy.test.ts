@@ -85,7 +85,7 @@ describe('swapPairPolicy', () => {
         expect(resolveSwapRoute({ chainId: 101, address: 'a' }, { chainId: 501, address: 'b' })).toBe('aggregator');
     });
 
-    it('locks both pay and receive selectors to the existing stock network', () => {
+    it('locks only when the opposite token is stock, leaving the current stock token replaceable', () => {
         const ethereum = { chainId: 1 };
         const bnb = { chainId: 56 };
         const solana = { chainId: 501 };
@@ -93,12 +93,8 @@ describe('swapPairPolicy', () => {
         const crypto = { chainId: 1, address: '0xcrypto' };
         const bnbStock = { chainId: 56, address: '0xstock', isStockToken: true };
 
-        expect(resolveTokenSelectorLockedChainId(bnbStock, crypto, supportedChains)).toBe(56);
-        expect(resolveTokenSelectorLockedChainId(crypto, bnbStock, supportedChains)).toBe(56);
-        expect(
-            resolveTokenSelectorLockedChainId(bnbStock, { ...bnbStock, address: '0xstock-2' }, supportedChains),
-        ).toBe(56);
-        expect(resolveTokenSelectorLockedChainId(crypto, crypto, supportedChains)).toBeNull();
+        expect(resolveTokenSelectorLockedChainId(bnbStock, supportedChains)).toBe(56);
+        expect(resolveTokenSelectorLockedChainId(crypto, supportedChains)).toBeNull();
         expect(filterChainsForLockedNetwork(supportedChains, 56)).toEqual([bnb]);
     });
 
@@ -106,7 +102,7 @@ describe('swapPairPolicy', () => {
         const solanaStock = { chainId: 101, address: 'stock', isStockToken: true };
         const supportedChains = [{ chainId: 1 }, { chainId: 501 }];
 
-        expect(resolveTokenSelectorLockedChainId(solanaStock, null, supportedChains)).toBe(501);
+        expect(resolveTokenSelectorLockedChainId(solanaStock, supportedChains)).toBe(501);
         expect(filterChainsForLockedNetwork(supportedChains, 101)).toEqual([{ chainId: 501 }]);
     });
 });
