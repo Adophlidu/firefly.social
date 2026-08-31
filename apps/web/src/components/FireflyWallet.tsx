@@ -137,11 +137,12 @@ export function FireflyWallet() {
         setWallet(NetworkType.Solana, walletAccounts[NetworkType.Solana]);
     }, [walletAccounts, isAuthorized, setWallet]);
 
-    const isWalletDisabledPath = pathname.startsWith(PageRoute.Settings) || pathname.startsWith(PageRoute.Messages);
-    // /chat gets the same collapsed-to-a-mini-FAB treatment as Perpetuals: the closed
-    // drawer disappears entirely (scale-0) instead of peeking a 56px header bar, so
-    // the chat iframe isn't left permanently sharing its bottom edge with that peek.
-    const isMiniWalletPath = pathname.startsWith(PageRoute.Perpetuals) || pathname.startsWith(PageRoute.Chat);
+    const isWalletDisabledPath =
+        pathname.startsWith(PageRoute.Settings) ||
+        pathname.startsWith(PageRoute.Messages) ||
+        pathname.startsWith(PageRoute.Chat);
+    // Perpetuals collapses the closed drawer to a mini FAB instead of peeking a 56px header bar.
+    const isMiniWalletPath = pathname.startsWith(PageRoute.Perpetuals);
 
     useUpdateEffect(() => {
         if (isWalletDisabledPath && isOpen) {
