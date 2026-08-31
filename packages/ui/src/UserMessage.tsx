@@ -1,6 +1,12 @@
 'use client';
 
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, type Ref } from 'react';
+
+import pulseCss from '#/ToolCallCard.module.css';
+import { isUserMessagePending, type UserMessageMetadata } from '#/userMessagePending.js';
+
+export { isUserMessagePending, type UserMessageMetadata };
 
 export function userMessageElementId(messageId: string): string {
     return `user-message-${messageId}`;
@@ -28,7 +34,7 @@ export function getUserImageParts(message: { parts: readonly UserMessageFilePart
 }
 
 interface UserMessageProps {
-    message: { id: string; parts: readonly UserMessageFilePart[] };
+    message: { id: string; parts: readonly UserMessageFilePart[]; metadata?: UserMessageMetadata };
     ref?: Ref<HTMLDivElement>;
 }
 
@@ -36,11 +42,22 @@ export const UserMessage = memo(function UserMessage({ message, ref }: UserMessa
     const text = getMessageText(message);
     const images = getUserImageParts(message);
     if (!text && images.length === 0) return null;
+    const pending = isUserMessagePending(message);
 
     return (
-        <div ref={ref} id={userMessageElementId(message.id)} className="flex w-full flex-col items-end gap-1.5">
+        <div
+            ref={ref}
+            id={userMessageElementId(message.id)}
+            aria-busy={pending || undefined}
+            className="flex w-full flex-col items-end gap-1.5"
+        >
             {images.length > 0 ? (
-                <div className="flex max-w-[min(525px,82%)] flex-wrap justify-end gap-1.5">
+                <div
+                    className={classNames(
+                        'flex max-w-[min(525px,82%)] flex-wrap justify-end gap-1.5',
+                        pending ? pulseCss.pulse : undefined,
+                    )}
+                >
                     {images.map((image, index) => (
                         // Blob and data URLs cannot go through next/image.
                         // eslint-disable-next-line @next/next/no-img-element
@@ -54,7 +71,12 @@ export const UserMessage = memo(function UserMessage({ message, ref }: UserMessa
                 </div>
             ) : null}
             {text ? (
-                <div className="bg-lightBg text-main max-w-[min(525px,82%)] min-w-0 rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere] break-words whitespace-pre-wrap">
+                <div
+                    className={classNames(
+                        'bg-lightBg text-main max-w-[min(525px,82%)] min-w-0 rounded-[22px] px-4 py-2.5 text-base leading-6 [overflow-wrap:anywhere] break-words whitespace-pre-wrap',
+                        pending ? pulseCss.pulse : undefined,
+                    )}
+                >
                     {text}
                 </div>
             ) : null}

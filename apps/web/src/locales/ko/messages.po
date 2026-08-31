@@ -202,7 +202,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/>님이 회원님의 <1>{0, select, Post {게시물} Comment {댓글} Quote {인용} Mirror {리포스트} other {게시물}}</1>을(를) 인용했습니다"
 
 msgid "{displayName} authorization failed."
-msgstr ""
+msgstr "{displayName} 인증에 실패했습니다."
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan 요청 1회 진행 중"
@@ -437,6 +437,9 @@ msgstr "지난 7일"
 msgid "Malicious mining activities found."
 msgstr "악성 채굴 행위가 발견되었습니다."
 
+msgid "Dismiss"
+msgstr ""
+
 msgid "Collecting"
 msgstr "수집 중"
 
@@ -630,7 +633,7 @@ msgid "{0} profile created."
 msgstr "{0} 프로필이 생성되었습니다."
 
 msgid "{displayName} authorization completed."
-msgstr ""
+msgstr "{displayName} 인증이 완료되었습니다."
 
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "10% 이상은 높은 세율로 간주될 수 있습니다. 세율이 50% 이상이면 거래가 불가능할 수 있습니다."
@@ -683,6 +686,9 @@ msgstr "정산까지 남은 시간"
 msgid "Most Inhibitors"
 msgstr "최다 억제기"
 
+msgid "Attach images"
+msgstr ""
+
 msgid "Avg"
 msgstr "평균"
 
@@ -724,6 +730,9 @@ msgstr "최소화"
 
 msgid "Trending"
 msgstr "트렌딩"
+
+msgid "Commands"
+msgstr ""
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "{marketDisplayName} 즐겨찾기 추가"
@@ -796,7 +805,7 @@ msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth가 회원님에게 100 USDC를 팁으로 보냈습니다"
 
 msgid "{displayName} authorization declined."
-msgstr ""
+msgstr "{displayName} 인증이 거부되었습니다."
 
 msgid "Poll"
 msgstr "투표"
@@ -833,7 +842,7 @@ msgid "ACTIVITY"
 msgstr "활동"
 
 msgid "Jump to question"
-msgstr ""
+msgstr "질문으로 이동"
 
 msgid "Adding..."
 msgstr "추가 중..."
@@ -897,6 +906,9 @@ msgstr "청산된 포지션 보기"
 
 msgid "Anti whale can be modified."
 msgstr "반고래 메커니즘을 수정할 수 있습니다."
+
+msgid "Remove image"
+msgstr ""
 
 msgid "I understand"
 msgstr "이해했습니다"
@@ -1624,6 +1636,9 @@ msgstr "사용자 이름을 사용할 수 없습니다"
 
 msgid "Toggle trade view"
 msgstr "거래 보기 전환"
+
+msgid "Ask anything"
+msgstr ""
 
 msgid "Transaction"
 msgstr "거래"
@@ -2844,7 +2859,7 @@ msgid "Open in Messages"
 msgstr "메시지에서 열기"
 
 msgid "Failed to load history."
-msgstr ""
+msgstr "기록을 불러오지 못했습니다."
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "브라우저가 Firefly Bridge를 지원하지 않습니다."
@@ -3065,7 +3080,7 @@ msgid "The hidden owner function is not included. If there is a hidden owner, th
 msgstr "숨겨진 소유자 기능이 포함되어 있지 않습니다. 숨겨진 소유자가 있으면 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
 
 msgid "New chat"
-msgstr ""
+msgstr "새 채팅"
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Firefly에서 스마트 스왑을 발견했습니다! 원탭 카피 트레이딩이 제공됩니다. #OnChainSocial"
@@ -3303,6 +3318,9 @@ msgstr "마켓 선택"
 msgid "Thought briefly"
 msgstr "짧게 생각함"
 
+msgid "Attach"
+msgstr ""
+
 msgid "Back"
 msgstr "뒤로"
 
@@ -3416,6 +3434,9 @@ msgstr "{0} {1}에 저장됨"
 
 msgid "Settled as {outcome}"
 msgstr "{outcome}(으)로 결산됨"
+
+msgid "Select model"
+msgstr ""
 
 msgid "Scroll categories left"
 msgstr "카테고리 왼쪽으로 스크롤"
@@ -3966,7 +3987,7 @@ msgstr "{0}, {1}, {2}님이 팔로우함"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to unblock @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 @{0} 차단 해제에 실패했습니다."
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -4620,7 +4641,7 @@ msgstr "(격리)"
 
 #. placeholder {0}: profile.handle
 msgid "Blocked @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 @{0}을(를) 차단했습니다."
 
 msgid "Failed to login."
 msgstr "로그인에 실패했습니다."
@@ -4939,7 +4960,7 @@ msgid "Search ${symbol}"
 msgstr "${symbol} 검색"
 
 msgid "Confirming..."
-msgstr ""
+msgstr "확인 중..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "중단 가능한 코드가 포함되면 토큰을 매수하거나 매도할 수 없을 수 있습니다(허니팟 위험)."
@@ -5717,7 +5738,7 @@ msgid "Failed to follow /{0} on {sourceName}"
 msgstr "{sourceName}에서 /{0} 팔로우에 실패했습니다"
 
 msgid "Unblock"
-msgstr ""
+msgstr "차단 해제"
 
 msgid "Bad Request. Please check your request."
 msgstr "잘못된 요청입니다. 요청을 확인해 주세요."
@@ -5903,7 +5924,7 @@ msgstr "상세"
 
 #. placeholder {0}: profile.handle
 msgid "Unblocked @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 @{0} 차단을 해제했습니다."
 
 msgid "Undefined user"
 msgstr "정의되지 않은 사용자"
@@ -6290,7 +6311,7 @@ msgid "The whitelist function is not included. If there is a whitelist, some add
 msgstr "화이트리스트 기능이 포함되어 있지 않습니다. 화이트리스트가 있으면 일부 주소는 정상적으로 거래하지 못할 수 있습니다(허니팟 위험)."
 
 msgid "{displayName} authorization timed out."
-msgstr ""
+msgstr "{displayName} 인증 시간이 초과되었습니다."
 
 msgid "No markets found"
 msgstr "마켓을 찾을 수 없습니다"
@@ -6688,7 +6709,7 @@ msgid "Trending Token"
 msgstr "인기 토큰"
 
 msgid "{displayName} connected."
-msgstr ""
+msgstr "{displayName}이(가) 연결되었습니다."
 
 msgid "Both Teams To Score"
 msgstr "양 팀 득점"
@@ -6736,6 +6757,9 @@ msgstr "독점성"
 
 msgid "No darkweb transactions involved."
 msgstr "다크웹 거래가 관련되지 않았습니다."
+
+msgid "Stop"
+msgstr ""
 
 msgid "Opened {count} site previews"
 msgstr "사이트 미리보기 {count}개를 염"
@@ -6823,7 +6847,7 @@ msgstr "Firefly에서 현재 활성화된 계정과 다른 계정을 연결하�
 
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName}에서 @{0} 차단에 실패했습니다."
 
 msgid "GIFs"
 msgstr "GIF"

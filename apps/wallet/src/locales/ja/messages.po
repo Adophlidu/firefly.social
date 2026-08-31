@@ -555,7 +555,7 @@ msgid "Pay Wallet"
 msgstr "支払いウォレット"
 
 msgid "Unable to load tokenized stocks"
-msgstr ""
+msgstr "トークン化株式を読み込めませんでした"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin}ポジションに使用するレバレッジを設定します。最大レバレッジは{max}倍です。"
@@ -1007,7 +1007,7 @@ msgid "Add"
 msgstr "追加"
 
 msgid "Expired"
-msgstr ""
+msgstr "期限切れ"
 
 msgid "Choose a network"
 msgstr "ネットワークを選択"
@@ -1038,7 +1038,7 @@ msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> で"
 
 msgid "Some token data could not be loaded."
-msgstr ""
+msgstr "一部のトークンデータを読み込めませんでした。"
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "レバレッジが高いほど、最大ポジションサイズは小さくなります。"
@@ -1134,7 +1134,7 @@ msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "現在のレバレッジでの最大ポジション: {maxPosition} USDC。"
 
 msgid "Platform Fee"
-msgstr ""
+msgstr "プラットフォーム手数料"
 
 msgid "Total traded"
 msgstr "合計取引量"
@@ -1356,7 +1356,7 @@ msgid "Remove"
 msgstr "削除"
 
 msgid "Price Impact"
-msgstr ""
+msgstr "価格インパクト"
 
 msgid "No history yet"
 msgstr "履歴はまだありません"
@@ -1393,7 +1393,7 @@ msgstr "コントラクトアドレス"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
-msgstr ""
+msgstr "残高 {formattedBalance} {0}、評価額 {formattedUsdValue}"
 
 msgid "Trade Value"
 msgstr "取引金額"
@@ -1402,7 +1402,7 @@ msgid "Cancel order"
 msgstr "注文をキャンセル"
 
 msgid "Deposit via QR code"
-msgstr ""
+msgstr "QR コードで入金"
 
 msgid "into your perps account"
 msgstr "無期限契約アカウントへ"
@@ -1457,7 +1457,7 @@ msgid "Your transaction failed."
 msgstr "トランザクションが失敗しました。"
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
-msgstr ""
+msgstr "時価総額 {formattedMarketCap}、24 時間の変動 {formattedPriceChange}"
 
 msgid "Take Profit / Stop Loss"
 msgstr "テイクプロフィット / ストップロス"
@@ -1597,7 +1597,7 @@ msgid "Sell"
 msgstr "売り"
 
 msgid "12AM ET"
-msgstr ""
+msgstr "東部時間午前 0 時"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "<0>CEX</0>からの直接送金には対応しておらず、最低 <1>${minDepositUsd}</1> が必要です。"

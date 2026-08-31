@@ -555,7 +555,7 @@ msgid "Pay Wallet"
 msgstr "Billetera de pago"
 
 msgid "Unable to load tokenized stocks"
-msgstr ""
+msgstr "No se pudieron cargar las acciones tokenizadas"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "Controla el apalancamiento utilizado para las posiciones de {coin}. El apalancamiento máximo es {max}x."
@@ -1007,7 +1007,7 @@ msgid "Add"
 msgstr "Agregar"
 
 msgid "Expired"
-msgstr ""
+msgstr "Caducado"
 
 msgid "Choose a network"
 msgstr "Elegir una red"
@@ -1038,7 +1038,7 @@ msgid "With <0>{0}</0>"
 msgstr "Con <0>{0}</0>"
 
 msgid "Some token data could not be loaded."
-msgstr ""
+msgstr "No se pudieron cargar algunos datos del token."
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "El tamaño máximo de posición disminuye cuanto mayor es tu apalancamiento."
@@ -1134,7 +1134,7 @@ msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "Posición máxima con el apalancamiento actual: {maxPosition} USDC."
 
 msgid "Platform Fee"
-msgstr ""
+msgstr "Comisión de la plataforma"
 
 msgid "Total traded"
 msgstr "Total operado"
@@ -1356,7 +1356,7 @@ msgid "Remove"
 msgstr "Quitar"
 
 msgid "Price Impact"
-msgstr ""
+msgstr "Impacto en el precio"
 
 msgid "No history yet"
 msgstr "Aún no hay historial"
@@ -1393,7 +1393,7 @@ msgstr "Dirección del contrato"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
-msgstr ""
+msgstr "Saldo {formattedBalance} {0}; valor {formattedUsdValue}"
 
 msgid "Trade Value"
 msgstr "Valor de la operación"
@@ -1402,7 +1402,7 @@ msgid "Cancel order"
 msgstr "Cancelar orden"
 
 msgid "Deposit via QR code"
-msgstr ""
+msgstr "Depositar mediante código QR"
 
 msgid "into your perps account"
 msgstr "en su cuenta de perps"
@@ -1457,7 +1457,7 @@ msgid "Your transaction failed."
 msgstr "Su transacción falló."
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
-msgstr ""
+msgstr "Capitalización de mercado {formattedMarketCap}; variación de 24 horas {formattedPriceChange}"
 
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
@@ -1597,7 +1597,7 @@ msgid "Sell"
 msgstr "Vender"
 
 msgid "12AM ET"
-msgstr ""
+msgstr "Medianoche (hora del Este)"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "No se aceptan transferencias directas desde <0>CEX</0>; mínimo <1>${minDepositUsd}</1> requerido."

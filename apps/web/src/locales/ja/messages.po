@@ -202,7 +202,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> があなたの <1>{0, select, Post {投稿} Comment {コメント} Quote {引用} Mirror {リポスト} other {投稿}}</1> を引用しました"
 
 msgid "{displayName} authorization failed."
-msgstr ""
+msgstr "{displayName} の認証に失敗しました。"
 
 msgid "Making 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行中"
@@ -437,6 +437,9 @@ msgstr "過去7日間"
 msgid "Malicious mining activities found."
 msgstr "悪意のあるマイニング行為が検出されました。"
 
+msgid "Dismiss"
+msgstr ""
+
 msgid "Collecting"
 msgstr "収集中"
 
@@ -630,7 +633,7 @@ msgid "{0} profile created."
 msgstr "{0} のプロフィールが作成されました。"
 
 msgid "{displayName} authorization completed."
-msgstr ""
+msgstr "{displayName} の認証が完了しました。"
 
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "10% 以上は高税率とみなされる可能性があります。50% 以上の税率は取引不可能な場合があります。"
@@ -683,6 +686,9 @@ msgstr "精算までの時間"
 msgid "Most Inhibitors"
 msgstr "インヒビター最多"
 
+msgid "Attach images"
+msgstr ""
+
 msgid "Avg"
 msgstr "平均"
 
@@ -724,6 +730,9 @@ msgstr "最小化"
 
 msgid "Trending"
 msgstr "トレンド"
+
+msgid "Commands"
+msgstr ""
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "{marketDisplayName}をお気に入りに追加"
@@ -796,7 +805,7 @@ msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth があなたに 100 USDC のチップを送りました"
 
 msgid "{displayName} authorization declined."
-msgstr ""
+msgstr "{displayName} の認証が拒否されました。"
 
 msgid "Poll"
 msgstr "アンケート"
@@ -833,7 +842,7 @@ msgid "ACTIVITY"
 msgstr "アクティビティ"
 
 msgid "Jump to question"
-msgstr ""
+msgstr "質問に移動"
 
 msgid "Adding..."
 msgstr "追加中..."
@@ -897,6 +906,9 @@ msgstr "クローズドポジションを見る"
 
 msgid "Anti whale can be modified."
 msgstr "反クジラ機能は変更可能です。"
+
+msgid "Remove image"
+msgstr ""
 
 msgid "I understand"
 msgstr "了解しました"
@@ -1624,6 +1636,9 @@ msgstr "ユーザー名は使用できません"
 
 msgid "Toggle trade view"
 msgstr "取引ビューを切り替え"
+
+msgid "Ask anything"
+msgstr ""
 
 msgid "Transaction"
 msgstr "取引"
@@ -2844,7 +2859,7 @@ msgid "Open in Messages"
 msgstr "メッセージで開く"
 
 msgid "Failed to load history."
-msgstr ""
+msgstr "履歴の読み込みに失敗しました。"
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "お使いのブラウザは Firefly Bridge をサポートしていません。"
@@ -3065,7 +3080,7 @@ msgid "The hidden owner function is not included. If there is a hidden owner, th
 msgstr "隠しオーナー機能は含まれていません。隠しオーナーがいる場合、プロジェクトオーナーがコントラクトを制御できる可能性があります。"
 
 msgid "New chat"
-msgstr ""
+msgstr "新しいチャット"
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Firefly でスマートスワップを発見！ワンタップのコピートレードが利用可能になりました。#OnChainSocial"
@@ -3303,6 +3318,9 @@ msgstr "市場を選択"
 msgid "Thought briefly"
 msgstr "短く思考"
 
+msgid "Attach"
+msgstr ""
+
 msgid "Back"
 msgstr "戻る"
 
@@ -3416,6 +3434,9 @@ msgstr "{0} {1} に保存"
 
 msgid "Settled as {outcome}"
 msgstr "{outcome} で決議"
+
+msgid "Select model"
+msgstr ""
 
 msgid "Scroll categories left"
 msgstr "カテゴリを左にスクロール"
@@ -3966,7 +3987,7 @@ msgstr "{0}、{1}、{2} にフォローされています"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to unblock @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で @{0} のブロック解除に失敗しました。"
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -4620,7 +4641,7 @@ msgstr "(分離)"
 
 #. placeholder {0}: profile.handle
 msgid "Blocked @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で @{0} をブロックしました。"
 
 msgid "Failed to login."
 msgstr "ログインに失敗しました。"
@@ -4939,7 +4960,7 @@ msgid "Search ${symbol}"
 msgstr "${symbol} を検索"
 
 msgid "Confirming..."
-msgstr ""
+msgstr "確認中..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "停止可能なコードが含まれている場合、トークンは売買できない可能性があります（ハニーポットのリスク）。"
@@ -5717,7 +5738,7 @@ msgid "Failed to follow /{0} on {sourceName}"
 msgstr "{sourceName} で /{0} のフォローに失敗しました"
 
 msgid "Unblock"
-msgstr ""
+msgstr "ブロック解除"
 
 msgid "Bad Request. Please check your request."
 msgstr "不正なリクエストです。リクエストを確認してください。"
@@ -5903,7 +5924,7 @@ msgstr "詳細"
 
 #. placeholder {0}: profile.handle
 msgid "Unblocked @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で @{0} のブロックを解除しました。"
 
 msgid "Undefined user"
 msgstr "未定義のユーザー"
@@ -6290,7 +6311,7 @@ msgid "The whitelist function is not included. If there is a whitelist, some add
 msgstr "ホワイトリスト機能は含まれていません。ホワイトリストがある場合、一部のアドレスは正常に取引できない可能性があります（ハニーポットリスク）。"
 
 msgid "{displayName} authorization timed out."
-msgstr ""
+msgstr "{displayName} の認証がタイムアウトしました。"
 
 msgid "No markets found"
 msgstr "マーケットが見つかりません"
@@ -6688,7 +6709,7 @@ msgid "Trending Token"
 msgstr "トレンドトークン"
 
 msgid "{displayName} connected."
-msgstr ""
+msgstr "{displayName} を接続しました。"
 
 msgid "Both Teams To Score"
 msgstr "両チーム得点"
@@ -6736,6 +6757,9 @@ msgstr "排他性"
 
 msgid "No darkweb transactions involved."
 msgstr "ダークウェブ取引は関与していません。"
+
+msgid "Stop"
+msgstr ""
 
 msgid "Opened {count} site previews"
 msgstr "サイトプレビューを {count} 件開きました"
@@ -6823,7 +6847,7 @@ msgstr "Firefly で現在アクティブなアカウントとは異なるアカ�
 
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
-msgstr ""
+msgstr "{sourceName} で @{0} のブロックに失敗しました。"
 
 msgid "GIFs"
 msgstr "GIF"

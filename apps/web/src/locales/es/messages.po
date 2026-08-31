@@ -205,7 +205,7 @@ msgid "<0/> quoted your <1>{0, select, Post {post} Comment {comment} Quote {quot
 msgstr "<0/> citó tu <1>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</1>"
 
 msgid "{displayName} authorization failed."
-msgstr ""
+msgstr "La autorización de {displayName} falló."
 
 msgid "Making 1 Etherscan request"
 msgstr "Haciendo 1 solicitud a Etherscan"
@@ -440,6 +440,9 @@ msgstr "Últimos 7 días"
 msgid "Malicious mining activities found."
 msgstr "Se detectaron actividades de minería maliciosas."
 
+msgid "Dismiss"
+msgstr ""
+
 msgid "Collecting"
 msgstr "Coleccionando"
 
@@ -635,7 +638,7 @@ msgid "{0} profile created."
 msgstr "Perfil de {0} creado."
 
 msgid "{displayName} authorization completed."
-msgstr ""
+msgstr "Autorización de {displayName} completada."
 
 msgid "Above 10% may be considered a high tax rate. More than 50% tax rate means may not be tradable."
 msgstr "Por encima del 10% puede considerarse una tasa impositiva alta. Una tasa impositiva superior al 50% puede significar que no sea negociable."
@@ -688,6 +691,9 @@ msgstr "Cuenta atrás para la liquidación"
 msgid "Most Inhibitors"
 msgstr "Más Inhibidores"
 
+msgid "Attach images"
+msgstr ""
+
 msgid "Avg"
 msgstr "Prom"
 
@@ -730,6 +736,9 @@ msgstr "Minimizar"
 
 msgid "Trending"
 msgstr "Tendencias"
+
+msgid "Commands"
+msgstr ""
 
 msgid "Add {marketDisplayName} favorite"
 msgstr "Añadir {marketDisplayName} a favoritos"
@@ -802,7 +811,7 @@ msgid "firefly.eth tipped you 100 USDC"
 msgstr "firefly.eth te dio 100 USDC"
 
 msgid "{displayName} authorization declined."
-msgstr ""
+msgstr "Autorización de {displayName} rechazada."
 
 msgid "Poll"
 msgstr "Encuesta"
@@ -839,7 +848,7 @@ msgid "ACTIVITY"
 msgstr "ACTIVIDAD"
 
 msgid "Jump to question"
-msgstr ""
+msgstr "Ir a la pregunta"
 
 msgid "Adding..."
 msgstr "Agregando..."
@@ -903,6 +912,9 @@ msgstr "Ver posiciones cerradas"
 
 msgid "Anti whale can be modified."
 msgstr "El Anti whale se puede modificar."
+
+msgid "Remove image"
+msgstr ""
 
 msgid "I understand"
 msgstr "Entiendo"
@@ -1634,6 +1646,9 @@ msgstr "Nombre de Usuario no está disponible"
 
 msgid "Toggle trade view"
 msgstr "Alternar vista de operaciones"
+
+msgid "Ask anything"
+msgstr ""
 
 msgid "Transaction"
 msgstr "Transacción"
@@ -2860,7 +2875,7 @@ msgid "Open in Messages"
 msgstr "Abrir en Mensajes"
 
 msgid "Failed to load history."
-msgstr ""
+msgstr "No se pudo cargar el historial."
 
 msgid "Your browser does not support the Firefly Bridge."
 msgstr "Su navegador no es compatible con Firefly Bridge."
@@ -3084,7 +3099,7 @@ msgid "The hidden owner function is not included. If there is a hidden owner, th
 msgstr "La función de propietario oculto no está incluida. Si existe un propietario oculto, el propietario del proyecto puede tener la capacidad de controlar el contrato."
 
 msgid "New chat"
-msgstr ""
+msgstr "Nuevo chat"
 
 msgid "🔥 Spotted a smart swap on Firefly! One-tap copy trading now available. #OnChainSocial"
 msgstr "🔥 Detectado un intercambio inteligente en Firefly! Trading de copia con un toque ahora disponible. #OnChainSocial"
@@ -3325,6 +3340,9 @@ msgstr "Seleccionar mercado"
 msgid "Thought briefly"
 msgstr "Pensó brevemente"
 
+msgid "Attach"
+msgstr ""
+
 msgid "Back"
 msgstr "Atrás"
 
@@ -3439,6 +3457,9 @@ msgstr "Guardado el {0} a las {1}"
 
 msgid "Settled as {outcome}"
 msgstr "Resuelto como {outcome}"
+
+msgid "Select model"
+msgstr ""
 
 msgid "Scroll categories left"
 msgstr "Desplazar categorías a la izquierda"
@@ -3993,7 +4014,7 @@ msgstr "Seguido por {0}, {1} y {2}"
 
 #. placeholder {0}: profile.handle
 msgid "Failed to unblock @{0} on {sourceName}."
-msgstr ""
+msgstr "No se pudo desbloquear a @{0} en {sourceName}."
 
 #. placeholder {0}: priceAbove[1]
 msgid "Price above {0}"
@@ -4652,7 +4673,7 @@ msgstr "(Aislado)"
 
 #. placeholder {0}: profile.handle
 msgid "Blocked @{0} on {sourceName}."
-msgstr ""
+msgstr "Bloqueaste a @{0} en {sourceName}."
 
 msgid "Failed to login."
 msgstr "No se pudo iniciar sesión."
@@ -4974,7 +4995,7 @@ msgid "Search ${symbol}"
 msgstr "Buscar ${symbol}"
 
 msgid "Confirming..."
-msgstr ""
+msgstr "Confirmando..."
 
 msgid "If a suspendable code is included, the token maybe neither be bought nor sold (honeypot risk)."
 msgstr "Si se incluye un código suspendible, el token quizá no pueda comprarse ni venderse (riesgo de honeypot)."
@@ -5755,7 +5776,7 @@ msgid "Failed to follow /{0} on {sourceName}"
 msgstr "No se pudo seguir /{0} en {sourceName}"
 
 msgid "Unblock"
-msgstr ""
+msgstr "Desbloquear"
 
 msgid "Bad Request. Please check your request."
 msgstr "Solicitud incorrecta. Por favor, compruebe su solicitud."
@@ -5941,7 +5962,7 @@ msgstr "Detalles"
 
 #. placeholder {0}: profile.handle
 msgid "Unblocked @{0} on {sourceName}."
-msgstr ""
+msgstr "Desbloqueaste a @{0} en {sourceName}."
 
 msgid "Undefined user"
 msgstr "Usuario indefinido"
@@ -6329,7 +6350,7 @@ msgid "The whitelist function is not included. If there is a whitelist, some add
 msgstr "La función de lista blanca no está incluida. Si existe una lista blanca, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
 
 msgid "{displayName} authorization timed out."
-msgstr ""
+msgstr "La autorización de {displayName} expiró."
 
 msgid "No markets found"
 msgstr "No se encontraron mercados"
@@ -6728,7 +6749,7 @@ msgid "Trending Token"
 msgstr "Token de Tendencia"
 
 msgid "{displayName} connected."
-msgstr ""
+msgstr "{displayName} conectado."
 
 msgid "Both Teams To Score"
 msgstr "Ambos equipos marcan"
@@ -6776,6 +6797,9 @@ msgstr "Exclusividad"
 
 msgid "No darkweb transactions involved."
 msgstr "No hay transacciones darkweb involucradas."
+
+msgid "Stop"
+msgstr ""
 
 msgid "Opened {count} site previews"
 msgstr "Abrió {count} vistas previas"
@@ -6863,7 +6887,7 @@ msgstr "Estás intentando conectar una cuenta diferente de la que está actualme
 
 #. placeholder {0}: profile.handle
 msgid "Failed to block @{0} on {sourceName}."
-msgstr ""
+msgstr "No se pudo bloquear a @{0} en {sourceName}."
 
 msgid "GIFs"
 msgstr "GIFs"

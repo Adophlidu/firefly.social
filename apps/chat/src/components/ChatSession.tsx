@@ -1,9 +1,8 @@
 'use client';
 
-import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
-import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
-import { ChatModelMenu } from '@dimensiondev/ui/ChatModelMenu';
-import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
+import type { ChatCommand } from '@dimensiondev/ui/ChatCommandMenu';
+import { ChatInput } from '@dimensiondev/ui/ChatInput';
+import type { ChatToastState } from '@dimensiondev/ui/ChatToast';
 import { rememberInputResponse } from '@dimensiondev/ui/inputResponseStore';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { isComposerSendBlocked } from '@dimensiondev/ui/turnActivity';
@@ -11,29 +10,24 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import {
     ArchiveBoxIcon,
     ArrowDownIcon,
-    ArrowUpIcon,
     ArrowUpTrayIcon,
-    ChevronDownIcon,
     ClockIcon,
-    PaperClipIcon,
     PencilSquareIcon,
-    PlusIcon,
     SparklesIcon,
-    StopIcon,
 } from '@heroicons/react/24/outline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ClientError, type MessageStreamEvent } from 'eve/client';
 import { useEveAgent } from 'eve/react';
 import { useRouter } from 'next/navigation.js';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
-import { ComposerImageStrip } from '#/components/ComposerImageStrip.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
 import { useResumeInFlightTurn } from '#/hooks/useResumeInFlightTurn.js';
+import { useSendQueue } from '#/hooks/useSendQueue.js';
 import { cancelSession, type ChatSessionHistory, clearSession, compactSession, resetSession } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 import { createChatReducer, setPendingOptimisticUserTurn } from '#/lib/chatReducer.js';
@@ -52,7 +46,6 @@ import {
 import {
     buildImageUserContent,
     CHAT_IMAGE_ACCEPT,
-    filesFromDataTransfer,
     type ImageAttachmentDraft,
     isAcceptedImageType,
     MAX_CHAT_IMAGES,
@@ -68,9 +61,7 @@ import {
 } from '#/lib/models.js';
 import { appendStreamEvents, applyNewStreamEvents, withResumedEvents } from '#/lib/resumeInFlightTurn.js';
 import { collectSandboxPreviews } from '#/lib/sandboxPreview.js';
-
-const MIN_INPUT_HEIGHT_PX = 24;
-const MAX_INPUT_HEIGHT_PX = 200;
+import { draftToPendingUserMessage, hasDraftContent } from '#/lib/sendQueue.js';
 
 const TOAST_DURATION_MS = 4000;
 const chatReducer = createChatReducer();
@@ -133,9 +124,6 @@ function ChatSessionView({
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [value, setValue] = useState('');
     const [attachments, setAttachments] = useState<ImageAttachmentDraft[]>([]);
-    const [isDraggingOver, setIsDraggingOver] = useState(false);
-    const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
-    const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
     const [toast, setToast] = useState<ChatToastState | null>(null);
     // Resume failures live on a sidecar Client, not `agent.error`. Keep them
     // here so the thread can still show the message after the follower stops.
@@ -151,26 +139,18 @@ function ChatSessionView({
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
         sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
     );
-    const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const commandMenuRef = useRef<HTMLDivElement>(null);
-    const commandButtonRef = useRef<HTMLDivElement>(null);
-    const modelMenuRef = useRef<HTMLDivElement>(null);
-    const modelButtonRef = useRef<HTMLDivElement>(null);
     const messageListRef = useRef<MessageListHandle>(null);
-    const isComposingRef = useRef(false);
     const attachmentsRef = useRef(attachments);
     attachmentsRef.current = attachments;
     const createdUrlsRef = useRef(new Set<string>());
     // Stop (or a settled turn) releases a last-row that stayed `streaming`
     // after the client store went idle, so the composer does not stay locked.
     const [releasedStreamingMessageId, setReleasedStreamingMessageId] = useState<string | null>(null);
-
-    const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
-
-    useOnClickOutside([commandButtonRef, commandMenuRef, textareaRef], () => setIsCommandMenuOpen(false));
-    useOnClickOutside([modelButtonRef, modelMenuRef], () => setIsModelMenuOpen(false));
+    const { pending, pendingRef, enqueue, dropFirst, clear: clearSendQueue } = useSendQueue();
+    const outgoingRef = useRef(false);
+    const selectedModelIdRef = useRef(selectedModelId);
+    selectedModelIdRef.current = selectedModelId;
 
     useEffect(() => {
         setEmbedded(isEmbedded());
@@ -188,15 +168,6 @@ function ChatSessionView({
         },
         [],
     );
-
-    useLayoutEffect(() => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
-        textarea.style.height = 'auto';
-        const nextHeight = Math.max(MIN_INPUT_HEIGHT_PX, Math.min(textarea.scrollHeight, MAX_INPUT_HEIGHT_PX));
-        textarea.style.height = `${nextHeight}px`;
-        textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
-    }, [value]);
 
     // Focus the composer on mount (page open / refresh / session switch). The
     // host also pings `focus-composer` after its history drawer finishes
@@ -320,13 +291,17 @@ function ChatSessionView({
         () => (clearedMessageIds ? messages.filter((message) => !clearedMessageIds.has(message.id)) : messages),
         [clearedMessageIds, messages],
     );
+    const pendingOutgoing = useMemo(() => pending.map(draftToPendingUserMessage), [pending]);
     const liveThread = useMemo(
         () => ({ events: streamEvents, messages: visibleMessages }),
         [streamEvents, visibleMessages],
     );
     const displayThread = useRafCoalescedValue(liveThread, isBusy);
-    const displayMessages = displayThread.messages;
-    const hasMessages = visibleMessages.length > 0;
+    const displayMessages = useMemo(
+        () => (pendingOutgoing.length === 0 ? displayThread.messages : [...displayThread.messages, ...pendingOutgoing]),
+        [displayThread.messages, pendingOutgoing],
+    );
+    const hasMessages = visibleMessages.length > 0 || pendingOutgoing.length > 0;
 
     const lastSyncedPreviewUrls = useRef('');
     useEffect(() => {
@@ -341,13 +316,6 @@ function ChatSessionView({
         requestHostSyncMediaViewerEntries(entries);
     }, [displayMessages, embedded]);
     const availableCommands = hasMessages ? COMMANDS : [];
-    const visibleCommands = isCommandMenuOpen
-        ? commandQuery !== null
-            ? availableCommands.filter((command) => command.name.startsWith(commandQuery))
-            : availableCommands
-        : [];
-    const showCommandMenu = visibleCommands.length > 0;
-    const showCommandEntry = availableCommands.length > 0;
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
         id: option.id,
@@ -360,8 +328,6 @@ function ChatSessionView({
     // requestHostOpenHistory's doc comment). A standalone (non-embedded) load
     // has no host to ask, so it keeps this app's own ChatHistoryPanel.
     const openHistory = embedded ? requestHostOpenHistory : () => setIsHistoryOpen(true);
-
-    const canSend = Boolean(value.trim() || attachments.length);
 
     const handleAddFiles = useCallback(
         async (incoming: readonly File[]) => {
@@ -398,38 +364,71 @@ function ChatSessionView({
         setAttachments(next);
     }, []);
 
-    const handleSend = () => {
-        const message = value.trim();
-        const images = attachmentsRef.current;
-        if ((!message && images.length === 0) || isBusyRef.current) return;
-        isBusyRef.current = true;
+    const dispatchSend = useCallback(
+        (text: string, images: readonly ImageAttachmentDraft[]) => {
+            outgoingRef.current = true;
+            isBusyRef.current = true;
+            setToast(null);
+            setStreamError(null);
+            setPendingOptimisticUserTurn(
+                images.length
+                    ? {
+                          text,
+                          files: images.map((image) => ({
+                              mediaType: image.mediaType,
+                              url: image.previewUrl,
+                              filename: image.filename,
+                              size: image.size,
+                          })),
+                      }
+                    : null,
+            );
+            const payload = images.length ? buildImageUserContent(text, images) : text;
+            void send({ message: payload, headers: { 'x-firefly-model': selectedModelIdRef.current } }).catch(() => {
+                outgoingRef.current = false;
+                isBusyRef.current = false;
+                setPendingOptimisticUserTurn(null);
+                setValue(text);
+                attachmentsRef.current = [...images];
+                setAttachments([...images]);
+            });
+        },
+        [send],
+    );
+
+    const flushNextQueued = useCallback(() => {
+        if (isBusyRef.current || outgoingRef.current) return;
+
+        const next = pendingRef.current[0];
+        if (!next) return;
+        dropFirst();
+        dispatchSend(next.text, next.attachments);
+    }, [dispatchSend, dropFirst, pendingRef]);
+
+    useEffect(() => {
+        if (isBusy) {
+            outgoingRef.current = false;
+            return;
+        }
+        flushNextQueued();
+    }, [flushNextQueued, isBusy, pending]);
+
+    const clearComposerDraft = () => {
         setValue('');
         setAttachments([]);
         attachmentsRef.current = [];
-        setIsCommandMenuOpen(false);
-        setToast(null);
-        setStreamError(null);
-        setPendingOptimisticUserTurn(
-            images.length
-                ? {
-                      text: message,
-                      files: images.map((image) => ({
-                          mediaType: image.mediaType,
-                          url: image.previewUrl,
-                          filename: image.filename,
-                          size: image.size,
-                      })),
-                  }
-                : null,
-        );
-        const payload = images.length ? buildImageUserContent(message, images) : message;
-        void send({ message: payload, headers: { 'x-firefly-model': selectedModelId } }).catch(() => {
-            isBusyRef.current = false;
-            setPendingOptimisticUserTurn(null);
-            setValue(message);
-            attachmentsRef.current = images;
-            setAttachments(images);
-        });
+    };
+
+    const handleSend = () => {
+        const message = value.trim();
+        const images = attachmentsRef.current;
+        if (!hasDraftContent(message, images)) return;
+        clearComposerDraft();
+        if (isBusyRef.current) {
+            enqueue(message, images);
+            return;
+        }
+        dispatchSend(message, images);
     };
 
     const handleRespond = useCallback(
@@ -451,24 +450,17 @@ function ChatSessionView({
 
     const handleSendFollowup = useCallback(
         (text: string) => {
-            if (isBusyRef.current) return;
-            isBusyRef.current = true;
-            setToast(null);
-            setStreamError(null);
-            void send({ message: text, headers: { 'x-firefly-model': selectedModelId } }).catch(() => {
-                isBusyRef.current = false;
-            });
+            if (isBusyRef.current) {
+                enqueue(text, []);
+                return;
+            }
+            dispatchSend(text, []);
         },
-        [send, selectedModelId],
+        [dispatchSend, enqueue],
     );
-
-    const handleAttach = useCallback(() => {
-        fileInputRef.current?.click();
-    }, []);
 
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
-        setIsModelMenuOpen(false);
         if (effectiveSessionId) setStoredModelId(effectiveSessionId, modelId);
     };
 
@@ -522,7 +514,15 @@ function ChatSessionView({
         try {
             await clearSession(token);
             setClearedMessageIds(new Set(messages.map((message) => message.id)));
-            setIsCommandMenuOpen(false);
+
+            for (const draft of pending) {
+                for (const image of draft.attachments) {
+                    createdUrlsRef.current.delete(image.previewUrl);
+                    URL.revokeObjectURL(image.previewUrl);
+                }
+            }
+
+            clearSendQueue();
             setToast({ type: 'success', message: t`Conversation cleared.` });
         } catch (error) {
             setToast({ type: 'error', message: error instanceof Error ? error.message : t`Clear failed.` });
@@ -564,7 +564,6 @@ function ChatSessionView({
 
     const handleSelectCommand = (name: string) => {
         setValue('');
-        setIsCommandMenuOpen(false);
         if (name === 'clear') void handleClear();
         else if (name === 'compact') void handleCompact();
         else if (name === 'reset') void handleReset();
@@ -572,223 +571,35 @@ function ChatSessionView({
     };
 
     const composer = (
-        <div className="w-full max-w-2xl">
-            <div
-                className={classNames(
-                    'relative flex w-full flex-col gap-3 rounded-3xl border p-5',
-                    isDraggingOver ? 'border-main' : 'border-secondaryLine',
-                )}
-                onDragEnter={(event) => {
-                    if (!Array.from(event.dataTransfer.types).includes('Files')) return;
-                    event.preventDefault();
-                    setIsDraggingOver(true);
-                }}
-                onDragOver={(event) => {
-                    if (!Array.from(event.dataTransfer.types).includes('Files')) return;
-                    event.preventDefault();
-                    setIsDraggingOver(true);
-                }}
-                onDragLeave={(event) => {
-                    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
-                    setIsDraggingOver(false);
-                }}
-                onDrop={(event) => {
-                    event.preventDefault();
-                    setIsDraggingOver(false);
-                    void handleAddFiles(filesFromDataTransfer(event.dataTransfer));
-                }}
-            >
-                <div
-                    aria-hidden
-                    className={classNames(
-                        'pointer-events-none absolute inset-0 rounded-3xl bg-lightBg transition-opacity duration-500 ease-out motion-reduce:transition-none',
-                        hasMessages ? 'opacity-100' : 'opacity-0',
-                    )}
-                />
-                <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept={CHAT_IMAGE_ACCEPT}
-                    multiple
-                    className="hidden"
-                    aria-label={t`Attach images`}
-                    onChange={(event) => {
-                        const files = Array.from(event.target.files ?? []);
-                        event.target.value = '';
-                        void handleAddFiles(files);
-                    }}
-                />
-                {toast ? (
-                    <div className="absolute inset-x-0 bottom-full z-20 mb-2">
-                        <ChatToast
-                            type={toast.type}
-                            message={toast.message}
-                            dismissLabel={t`Dismiss`}
-                            onClose={() => setToast(null)}
-                        />
-                    </div>
-                ) : null}
-                {showCommandMenu ? (
-                    <ChatCommandMenu
-                        ref={commandMenuRef}
-                        heading={t`Commands`}
-                        commands={visibleCommands}
-                        highlightedIndex={highlightedCommandIndex}
-                        onHover={setHighlightedCommandIndex}
-                        onSelect={handleSelectCommand}
-                    />
-                ) : null}
-
-                <ComposerImageStrip attachments={attachments} onRemove={handleRemoveAttachment} />
-
-                <textarea
-                    ref={textareaRef}
-                    autoFocus
-                    rows={1}
-                    className="max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 text-main outline-none placeholder:text-second focus:border-0 focus:outline-none focus:ring-0"
-                    placeholder={t`Ask anything`}
-                    value={value}
-                    onChange={(event) => setValue(event.target.value)}
-                    onPaste={(event) => {
-                        const files = filesFromDataTransfer(event.clipboardData).filter((file) =>
-                            isAcceptedImageType(file.type),
-                        );
-                        if (!files.length) return;
-                        event.preventDefault();
-                        void handleAddFiles(files);
-                    }}
-                    onCompositionStart={() => {
-                        isComposingRef.current = true;
-                    }}
-                    onCompositionEnd={() => {
-                        isComposingRef.current = false;
-                    }}
-                    onKeyDown={(event) => {
-                        if (showCommandMenu) {
-                            if (event.key === 'ArrowDown') {
-                                event.preventDefault();
-                                setHighlightedCommandIndex((current) => (current + 1) % visibleCommands.length);
-                                return;
-                            }
-                            if (event.key === 'ArrowUp') {
-                                event.preventDefault();
-                                setHighlightedCommandIndex(
-                                    (current) => (current - 1 + visibleCommands.length) % visibleCommands.length,
-                                );
-                                return;
-                            }
-                            if (event.key === 'Enter' && !event.shiftKey) {
-                                event.preventDefault();
-                                handleSelectCommand(visibleCommands[highlightedCommandIndex].name);
-                                return;
-                            }
-                            if (event.key === 'Escape') {
-                                event.preventDefault();
-                                setIsCommandMenuOpen(false);
-                                if (commandQuery !== null) setValue('');
-                                return;
-                            }
-                        }
-
-                        if (event.key !== 'Enter' || event.shiftKey) return;
-                        if (isComposingRef.current || event.nativeEvent.isComposing) return;
-                        event.preventDefault();
-                        if (isBusyRef.current) return;
-                        handleSend();
-                    }}
-                />
-
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <Tooltip content={t`Attach`} placement="top">
-                            <button
-                                type="button"
-                                aria-label={t`Attach`}
-                                disabled={attachments.length >= MAX_CHAT_IMAGES}
-                                className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line disabled:opacity-40"
-                                onClick={handleAttach}
-                            >
-                                <PaperClipIcon width={16} height={16} className="text-main" />
-                            </button>
-                        </Tooltip>
-                        {showCommandEntry ? (
-                            <div ref={commandButtonRef} className="flex items-center">
-                                <Tooltip content={t`Commands`} placement="top">
-                                    <button
-                                        type="button"
-                                        aria-label={t`Commands`}
-                                        aria-expanded={isCommandMenuOpen}
-                                        className="flex size-8 items-center justify-center rounded-full bg-lightBg hover:bg-line"
-                                        onClick={() => setIsCommandMenuOpen((current) => !current)}
-                                    >
-                                        <PlusIcon width={16} height={16} className="text-main" />
-                                    </button>
-                                </Tooltip>
-                            </div>
-                        ) : null}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <div ref={modelButtonRef} className="relative">
-                            <button
-                                type="button"
-                                aria-label={t`Select model`}
-                                aria-expanded={isModelMenuOpen}
-                                className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs text-main hover:bg-line"
-                                onClick={() => setIsModelMenuOpen((current) => !current)}
-                            >
-                                <ChatModelIcon modelId={selectedModelId} width={14} height={14} className="shrink-0" />
-                                {selectedModelOption.label}
-                                <ChevronDownIcon
-                                    width={12}
-                                    height={12}
-                                    strokeWidth={2.5}
-                                    className={classNames('text-second transition-transform', {
-                                        'rotate-180': isModelMenuOpen,
-                                    })}
-                                />
-                            </button>
-                            {isModelMenuOpen ? (
-                                <ChatModelMenu
-                                    ref={modelMenuRef}
-                                    options={modelMenuOptions}
-                                    selectedId={selectedModelId}
-                                    onSelect={(id) => {
-                                        const parsed = parseChatModelId(id);
-                                        if (parsed) handleSelectModel(parsed);
-                                    }}
-                                />
-                            ) : null}
-                        </div>
-
-                        {isBusy ? (
-                            <Tooltip content={t`Stop`} placement="top">
-                                <button
-                                    type="button"
-                                    aria-label={t`Stop`}
-                                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
-                                    onClick={handleStop}
-                                >
-                                    <StopIcon width={18} height={18} strokeWidth={2} />
-                                </button>
-                            </Tooltip>
-                        ) : (
-                            <Tooltip content={t`Send`} placement="top">
-                                <button
-                                    type="button"
-                                    disabled={!canSend}
-                                    aria-label={t`Send`}
-                                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom disabled:opacity-40"
-                                    onClick={handleSend}
-                                >
-                                    <ArrowUpIcon width={16} height={16} strokeWidth={2} />
-                                </button>
-                            </Tooltip>
-                        )}
-                    </div>
-                </div>
-            </div>
-        </div>
+        <ChatInput
+            className="max-w-2xl"
+            textareaRef={textareaRef}
+            autoFocus
+            filled={hasMessages}
+            value={value}
+            onChange={setValue}
+            attachments={attachments}
+            onRemoveAttachment={handleRemoveAttachment}
+            onAddFiles={handleAddFiles}
+            fileAccept={CHAT_IMAGE_ACCEPT}
+            acceptFile={(file) => isAcceptedImageType(file.type)}
+            attachDisabled={attachments.length >= MAX_CHAT_IMAGES}
+            isBusy={isBusy}
+            onSend={handleSend}
+            onStop={handleStop}
+            commands={availableCommands}
+            onSelectCommand={handleSelectCommand}
+            modelOptions={modelMenuOptions}
+            selectedModelId={selectedModelId}
+            selectedModelLabel={selectedModelOption.label}
+            selectedModelIcon={<ChatModelIcon modelId={selectedModelId} width={14} height={14} className="shrink-0" />}
+            onSelectModel={(id) => {
+                const parsed = parseChatModelId(id);
+                if (parsed) handleSelectModel(parsed);
+            }}
+            toast={toast}
+            onDismissToast={() => setToast(null)}
+        />
     );
 
     return (

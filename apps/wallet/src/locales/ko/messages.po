@@ -555,7 +555,7 @@ msgid "Pay Wallet"
 msgstr "결제 지갑"
 
 msgid "Unable to load tokenized stocks"
-msgstr ""
+msgstr "토큰화된 주식을 불러올 수 없습니다"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "{coin} 포지션에 사용되는 레버리지를 조정합니다. 최대 레버리지는 {max}x입니다."
@@ -1007,7 +1007,7 @@ msgid "Add"
 msgstr "추가"
 
 msgid "Expired"
-msgstr ""
+msgstr "만료됨"
 
 msgid "Choose a network"
 msgstr "네트워크 선택"
@@ -1038,7 +1038,7 @@ msgid "With <0>{0}</0>"
 msgstr "<0>{0}</0> 사용"
 
 msgid "Some token data could not be loaded."
-msgstr ""
+msgstr "일부 토큰 데이터를 불러오지 못했습니다."
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "레버리지가 높을수록 최대 포지션 규모가 줄어듭니다."
@@ -1134,7 +1134,7 @@ msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "현재 레버리지에서 최대 포지션: {maxPosition} USDC."
 
 msgid "Platform Fee"
-msgstr ""
+msgstr "플랫폼 수수료"
 
 msgid "Total traded"
 msgstr "총 거래량"
@@ -1356,7 +1356,7 @@ msgid "Remove"
 msgstr "제거"
 
 msgid "Price Impact"
-msgstr ""
+msgstr "가격 영향"
 
 msgid "No history yet"
 msgstr "아직 내역이 없습니다"
@@ -1393,7 +1393,7 @@ msgstr "컨트랙트 주소"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
-msgstr ""
+msgstr "잔액 {formattedBalance} {0}; 가치 {formattedUsdValue}"
 
 msgid "Trade Value"
 msgstr "거래 금액"
@@ -1402,7 +1402,7 @@ msgid "Cancel order"
 msgstr "주문 취소"
 
 msgid "Deposit via QR code"
-msgstr ""
+msgstr "QR 코드로 입금"
 
 msgid "into your perps account"
 msgstr "퍼페츄얼 계정으로"
@@ -1457,7 +1457,7 @@ msgid "Your transaction failed."
 msgstr "트랜잭션이 실패했습니다."
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
-msgstr ""
+msgstr "시가총액 {formattedMarketCap}; 24시간 변동 {formattedPriceChange}"
 
 msgid "Take Profit / Stop Loss"
 msgstr "테이크 프로핏 / 스탑 로스"
@@ -1597,7 +1597,7 @@ msgid "Sell"
 msgstr "매도"
 
 msgid "12AM ET"
-msgstr ""
+msgstr "동부 시간 오전 12시"
 
 msgid "No direct transfers from <0>CEXs</0> and minimum <1>${minDepositUsd}</1> required."
 msgstr "<0>CEX</0>에서 직접 전송할 수 없으며 최소 <1>${minDepositUsd}</1>이 필요합니다."

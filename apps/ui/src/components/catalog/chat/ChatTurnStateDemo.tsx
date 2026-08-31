@@ -78,6 +78,23 @@ const SWITCHES: readonly ChatSnapshot[] = [
         messages: [SNAPSHOT_USER_MESSAGE],
     },
     {
+        id: 'pending-send',
+        label: 'pending · send',
+        caption:
+            'Follow-up while the turn is still in flight. The new user bubble pulses in the thread until the current turn settles.',
+        status: 'streaming',
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant([REASONING_LIVE, SEARCH_RUNNING], 'streaming'),
+            {
+                id: 'user-pending',
+                role: 'user',
+                metadata: { optimistic: true, status: 'submitted' },
+                parts: [{ type: 'text', text: 'Also compare that to BTC.' }],
+            },
+        ],
+    },
+    {
         id: 'streaming-empty',
         label: 'streaming · empty',
         caption: 'Stream is open, but only step-start / empty parts. Still just the thinking dot.',

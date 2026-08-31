@@ -1,0 +1,381 @@
+'use client';
+
+import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
+import { type ChatCommand, ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
+import { ChatModelMenu, type ChatModelMenuOption } from '@dimensiondev/ui/ChatModelMenu';
+import { ChatToast, type ChatToastState } from '@dimensiondev/ui/ChatToast';
+import { ComposerImageStrip, type ComposerImageStripItem } from '@dimensiondev/ui/ComposerImageStrip';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { classNames } from '@dimensiondev/utils/classNames';
+import { ArrowUpIcon, ChevronDownIcon, PaperClipIcon, PlusIcon } from '@heroicons/react/24/outline';
+import { StopIcon } from '@heroicons/react/24/solid';
+import { useLingui } from '@lingui/react/macro';
+import { memo, type ReactNode, type Ref, useLayoutEffect, useRef, useState } from 'react';
+
+const MIN_INPUT_HEIGHT_PX = 24;
+const MAX_INPUT_HEIGHT_PX = 200;
+
+function filesFromDataTransfer(data: DataTransfer | null): File[] {
+    if (!data) return [];
+    if (data.files.length > 0) return Array.from(data.files);
+
+    const files: File[] = [];
+    for (const item of data.items) {
+        if (item.kind !== 'file') continue;
+        const file = item.getAsFile();
+        if (file) files.push(file);
+    }
+
+    return files;
+}
+
+export type ChatInputAttachment = ComposerImageStripItem;
+
+export interface ChatInputProps {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+    textareaRef?: Ref<HTMLTextAreaElement>;
+    autoFocus?: boolean;
+    className?: string;
+
+    attachments?: readonly ChatInputAttachment[];
+    onRemoveAttachment?: (id: string) => void;
+    onAddFiles?: (files: readonly File[]) => void | Promise<void>;
+    fileAccept?: string;
+    acceptFile?: (file: File) => boolean;
+    attachDisabled?: boolean;
+
+    isBusy?: boolean;
+    onSend: () => void;
+    onStop?: () => void;
+
+    commands?: readonly ChatCommand[];
+    onSelectCommand?: (name: string) => void;
+
+    modelOptions: readonly ChatModelMenuOption[];
+    selectedModelId: string;
+    selectedModelLabel: string;
+    selectedModelIcon: ReactNode;
+    onSelectModel: (id: string) => void;
+
+    toast?: ChatToastState | null;
+    onDismissToast?: () => void;
+
+    /** Fade in the light fill. Off keeps the empty-state composer transparent. */
+    filled?: boolean;
+}
+
+function noop() {
+    return;
+}
+
+export const ChatInput = memo(function ChatInput({
+    value,
+    onChange,
+    placeholder,
+    textareaRef,
+    autoFocus = false,
+    className,
+    attachments = [],
+    onRemoveAttachment = noop,
+    onAddFiles,
+    fileAccept,
+    acceptFile,
+    attachDisabled = false,
+    isBusy = false,
+    onSend,
+    onStop,
+    commands = [],
+    onSelectCommand,
+    modelOptions,
+    selectedModelId,
+    selectedModelLabel,
+    selectedModelIcon,
+    onSelectModel,
+    toast = null,
+    onDismissToast,
+    filled = true,
+}: ChatInputProps) {
+    const { t } = useLingui();
+    const innerTextareaRef = useRef<HTMLTextAreaElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const commandMenuRef = useRef<HTMLDivElement>(null);
+    const commandButtonRef = useRef<HTMLDivElement>(null);
+    const modelMenuRef = useRef<HTMLDivElement>(null);
+    const modelButtonRef = useRef<HTMLDivElement>(null);
+    const isComposingRef = useRef(false);
+    const [isDraggingOver, setIsDraggingOver] = useState(false);
+    const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
+    const [highlightedCommandIndex, setHighlightedCommandIndex] = useState(0);
+    const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
+
+    const setTextareaNode = (node: HTMLTextAreaElement | null) => {
+        innerTextareaRef.current = node;
+        if (typeof textareaRef === 'function') textareaRef(node);
+        else if (textareaRef) textareaRef.current = node;
+    };
+
+    useOnClickOutside([commandButtonRef, commandMenuRef, innerTextareaRef], () => setIsCommandMenuOpen(false));
+    useOnClickOutside([modelButtonRef, modelMenuRef], () => setIsModelMenuOpen(false));
+
+    useLayoutEffect(() => {
+        const textarea = innerTextareaRef.current;
+        if (!textarea) return;
+        textarea.style.height = 'auto';
+        const nextHeight = Math.max(MIN_INPUT_HEIGHT_PX, Math.min(textarea.scrollHeight, MAX_INPUT_HEIGHT_PX));
+        textarea.style.height = `${nextHeight}px`;
+        textarea.style.overflowY = textarea.scrollHeight > MAX_INPUT_HEIGHT_PX ? 'auto' : 'hidden';
+    }, [value]);
+
+    const canSend = Boolean(value.trim() || attachments.length);
+    const showCommandEntry = commands.length > 0;
+    const commandQuery = value.startsWith('/') && !value.slice(1).includes(' ') ? value.slice(1) : null;
+    const visibleCommands = isCommandMenuOpen
+        ? commandQuery !== null
+            ? commands.filter((command) => command.name.startsWith(commandQuery))
+            : commands
+        : [];
+    const showCommandMenu = visibleCommands.length > 0;
+    const resolvedPlaceholder = placeholder ?? t`Ask anything`;
+
+    const handleAddDroppedFiles = (files: readonly File[]) => {
+        if (!onAddFiles || files.length === 0) return;
+        void onAddFiles(files);
+    };
+
+    const handleSelectCommand = (name: string) => {
+        setIsCommandMenuOpen(false);
+        onSelectCommand?.(name);
+    };
+
+    const handleSend = () => {
+        setIsCommandMenuOpen(false);
+        setIsModelMenuOpen(false);
+        onSend();
+    };
+
+    return (
+        <div className={classNames('w-full', className)}>
+            <div
+                className={classNames(
+                    'relative isolate flex w-full flex-col gap-3 rounded-3xl border p-5',
+                    isDraggingOver ? 'border-main' : 'border-secondaryLine',
+                )}
+                onDragEnter={(event) => {
+                    if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
+                    event.preventDefault();
+                    setIsDraggingOver(true);
+                }}
+                onDragOver={(event) => {
+                    if (!onAddFiles || !Array.from(event.dataTransfer.types).includes('Files')) return;
+                    event.preventDefault();
+                    setIsDraggingOver(true);
+                }}
+                onDragLeave={(event) => {
+                    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+                    setIsDraggingOver(false);
+                }}
+                onDrop={(event) => {
+                    event.preventDefault();
+                    setIsDraggingOver(false);
+                    handleAddDroppedFiles(filesFromDataTransfer(event.dataTransfer));
+                }}
+            >
+                <div
+                    aria-hidden
+                    className={classNames(
+                        'bg-lightBg pointer-events-none absolute inset-0 -z-10 rounded-3xl transition-opacity duration-500 ease-out motion-reduce:transition-none',
+                        filled ? 'opacity-100' : 'opacity-0',
+                    )}
+                />
+                {onAddFiles ? (
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept={fileAccept}
+                        multiple
+                        className="hidden"
+                        aria-label={t`Attach images`}
+                        onChange={(event) => {
+                            const files = Array.from(event.target.files ?? []);
+                            event.target.value = '';
+                            handleAddDroppedFiles(files);
+                        }}
+                    />
+                ) : null}
+                {toast ? (
+                    <div className="absolute inset-x-0 bottom-full z-20 mb-2">
+                        <ChatToast
+                            type={toast.type}
+                            message={toast.message}
+                            dismissLabel={t`Dismiss`}
+                            onClose={() => onDismissToast?.()}
+                        />
+                    </div>
+                ) : null}
+                {showCommandMenu ? (
+                    <ChatCommandMenu
+                        ref={commandMenuRef}
+                        heading={t`Commands`}
+                        commands={[...visibleCommands]}
+                        highlightedIndex={highlightedCommandIndex}
+                        onHover={setHighlightedCommandIndex}
+                        onSelect={handleSelectCommand}
+                    />
+                ) : null}
+
+                <ComposerImageStrip attachments={attachments} onRemove={onRemoveAttachment} />
+
+                <textarea
+                    ref={setTextareaNode}
+                    autoFocus={autoFocus}
+                    rows={1}
+                    className="text-main placeholder:text-second max-h-[200px] min-h-6 w-full resize-none border-0 bg-transparent p-0 text-base leading-6 outline-none focus:border-0 focus:ring-0 focus:outline-none"
+                    placeholder={resolvedPlaceholder}
+                    value={value}
+                    onChange={(event) => onChange(event.target.value)}
+                    onPaste={(event) => {
+                        if (!onAddFiles) return;
+                        const files = filesFromDataTransfer(event.clipboardData).filter((file) =>
+                            acceptFile ? acceptFile(file) : file.type.startsWith('image/'),
+                        );
+                        if (!files.length) return;
+                        event.preventDefault();
+                        handleAddDroppedFiles(files);
+                    }}
+                    onCompositionStart={() => {
+                        isComposingRef.current = true;
+                    }}
+                    onCompositionEnd={() => {
+                        isComposingRef.current = false;
+                    }}
+                    onKeyDown={(event) => {
+                        if (showCommandMenu) {
+                            if (event.key === 'ArrowDown') {
+                                event.preventDefault();
+                                setHighlightedCommandIndex((current) => (current + 1) % visibleCommands.length);
+                                return;
+                            }
+                            if (event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                setHighlightedCommandIndex(
+                                    (current) => (current - 1 + visibleCommands.length) % visibleCommands.length,
+                                );
+                                return;
+                            }
+                            if (event.key === 'Enter' && !event.shiftKey) {
+                                event.preventDefault();
+                                handleSelectCommand(visibleCommands[highlightedCommandIndex].name);
+                                return;
+                            }
+                            if (event.key === 'Escape') {
+                                event.preventDefault();
+                                setIsCommandMenuOpen(false);
+                                if (commandQuery !== null) onChange('');
+                                return;
+                            }
+                        }
+
+                        if (event.key !== 'Enter' || event.shiftKey) return;
+                        if (isComposingRef.current || event.nativeEvent.isComposing) return;
+                        event.preventDefault();
+                        handleSend();
+                    }}
+                />
+
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                        {onAddFiles ? (
+                            <Tooltip content={t`Attach`} placement="top">
+                                <button
+                                    type="button"
+                                    aria-label={t`Attach`}
+                                    disabled={attachDisabled}
+                                    className="bg-lightBg hover:bg-line flex size-8 items-center justify-center rounded-full disabled:opacity-40"
+                                    onClick={() => fileInputRef.current?.click()}
+                                >
+                                    <PaperClipIcon width={16} height={16} className="text-main" />
+                                </button>
+                            </Tooltip>
+                        ) : null}
+                        {showCommandEntry ? (
+                            <div ref={commandButtonRef} className="flex items-center">
+                                <Tooltip content={t`Commands`} placement="top">
+                                    <button
+                                        type="button"
+                                        aria-label={t`Commands`}
+                                        aria-expanded={isCommandMenuOpen}
+                                        className="bg-lightBg hover:bg-line flex size-8 items-center justify-center rounded-full"
+                                        onClick={() => setIsCommandMenuOpen((current) => !current)}
+                                    >
+                                        <PlusIcon width={16} height={16} className="text-main" />
+                                    </button>
+                                </Tooltip>
+                            </div>
+                        ) : null}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                        <div ref={modelButtonRef} className="relative">
+                            <button
+                                type="button"
+                                aria-label={t`Select model`}
+                                aria-expanded={isModelMenuOpen}
+                                className="text-main hover:bg-line flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs"
+                                onClick={() => setIsModelMenuOpen((current) => !current)}
+                            >
+                                {selectedModelIcon}
+                                {selectedModelLabel}
+                                <ChevronDownIcon
+                                    width={12}
+                                    height={12}
+                                    strokeWidth={2.5}
+                                    className={classNames('text-second transition-transform', {
+                                        'rotate-180': isModelMenuOpen,
+                                    })}
+                                />
+                            </button>
+                            {isModelMenuOpen ? (
+                                <ChatModelMenu
+                                    ref={modelMenuRef}
+                                    options={modelOptions}
+                                    selectedId={selectedModelId}
+                                    onSelect={(id) => {
+                                        setIsModelMenuOpen(false);
+                                        onSelectModel(id);
+                                    }}
+                                />
+                            ) : null}
+                        </div>
+
+                        {isBusy && !canSend ? (
+                            <Tooltip content={t`Stop`} placement="top">
+                                <button
+                                    type="button"
+                                    aria-label={t`Stop`}
+                                    className="bg-main text-primaryBottom flex size-8 shrink-0 items-center justify-center rounded-full"
+                                    onClick={onStop}
+                                >
+                                    <StopIcon width={18} height={18} />
+                                </button>
+                            </Tooltip>
+                        ) : (
+                            <Tooltip content={t`Send`} placement="top">
+                                <button
+                                    type="button"
+                                    disabled={!canSend}
+                                    aria-label={t`Send`}
+                                    className="bg-main text-primaryBottom flex size-8 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
+                                    onClick={handleSend}
+                                >
+                                    <ArrowUpIcon width={16} height={16} strokeWidth={2} />
+                                </button>
+                            </Tooltip>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+});

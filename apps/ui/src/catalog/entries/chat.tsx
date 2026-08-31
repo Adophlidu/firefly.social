@@ -3,6 +3,7 @@ import { ChatContentStateDemo } from '#/components/catalog/chat/ChatContentState
 import { ChatHistoryDrawerDemo } from '#/components/catalog/chat/ChatHistoryDrawerDemo.js';
 import { ChatHistoryDropdownDemo } from '#/components/catalog/chat/ChatHistoryDropdownDemo.js';
 import { ChatHistorySessionRowDemo } from '#/components/catalog/chat/ChatHistorySessionRowDemo.js';
+import { ChatInputDemo, ChatInputEmptyDemo } from '#/components/catalog/chat/ChatInputDemo.js';
 import { ChatModelMenuDemo } from '#/components/catalog/chat/ChatModelMenuDemo.js';
 import { ChatToolCallsDemo } from '#/components/catalog/chat/ChatToolCallsDemo.js';
 import {
@@ -1064,6 +1065,44 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
   selectedId={selectedId}
   onSelect={onSelect}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-input',
+            title: 'Chat Input',
+            description:
+                'Live @dimensiondev/ui/ChatInput — the chat composer apps/chat renders: image strip, textarea, attach / commands / model, and send or stop. Toggle Agent busy and send to park a follow-up as a pulsing user bubble in the thread.',
+            examples: [
+                {
+                    label: 'busy',
+                    render: <ChatInputDemo />,
+                    usage: `import { ChatInput } from '@dimensiondev/ui/ChatInput';
+
+<ChatInput
+  value={value}
+  onChange={setValue}
+  attachments={attachments}
+  onRemoveAttachment={onRemoveAttachment}
+  onAddFiles={onAddFiles}
+  isBusy={isBusy}
+  onSend={onSend}
+  onStop={onStop}
+  commands={commands}
+  onSelectCommand={onSelectCommand}
+  modelOptions={modelOptions}
+  selectedModelId={selectedModelId}
+  selectedModelLabel={selectedModelLabel}
+  selectedModelIcon={selectedModelIcon}
+  onSelectModel={onSelectModel}
+/>`,
+                },
+                {
+                    label: 'empty',
+                    description:
+                        'New chat — transparent fill, no commands, send stays disabled until there is content.',
+                    render: <ChatInputEmptyDemo />,
+                    usage: `<ChatInput filled={false} value="" onChange={onChange} isBusy={false} onSend={onSend} modelOptions={modelOptions} selectedModelId={selectedId} selectedModelLabel={label} selectedModelIcon={icon} onSelectModel={onSelectModel} />`,
                 },
             ],
         },

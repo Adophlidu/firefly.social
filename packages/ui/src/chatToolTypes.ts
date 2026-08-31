@@ -116,6 +116,7 @@ export interface ChatMessage {
     readonly role?: string;
     readonly parts: readonly ChatMessagePart[];
     readonly metadata?: {
+        readonly optimistic?: boolean;
         readonly status?: string;
         readonly turnId?: string;
     };

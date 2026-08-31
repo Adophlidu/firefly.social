@@ -555,7 +555,7 @@ msgid "Pay Wallet"
 msgstr "支付钱包"
 
 msgid "Unable to load tokenized stocks"
-msgstr ""
+msgstr "无法加载代币化股票"
 
 msgid "Control the leverage used for {coin} positions. The maximum leverage is {max}x."
 msgstr "控制用于 {coin} 仓位的杠杆。最大杠杆为 {max} 倍。"
@@ -1007,7 +1007,7 @@ msgid "Add"
 msgstr "添加"
 
 msgid "Expired"
-msgstr ""
+msgstr "已过期"
 
 msgid "Choose a network"
 msgstr "选择网络"
@@ -1038,7 +1038,7 @@ msgid "With <0>{0}</0>"
 msgstr "使用 <0>{0}</0>"
 
 msgid "Some token data could not be loaded."
-msgstr ""
+msgstr "部分代币数据无法加载。"
 
 msgid "Max position size decreases the higher your leverage."
 msgstr "杠杆越高，最大持仓规模越小。"
@@ -1134,7 +1134,7 @@ msgid "Maximum position at current leverage: {maxPosition} USDC."
 msgstr "当前杠杆下的最大持仓：{maxPosition} USDC。"
 
 msgid "Platform Fee"
-msgstr ""
+msgstr "平台费"
 
 msgid "Total traded"
 msgstr "总交易量"
@@ -1356,7 +1356,7 @@ msgid "Remove"
 msgstr "移除"
 
 msgid "Price Impact"
-msgstr ""
+msgstr "价格影响"
 
 msgid "No history yet"
 msgstr "暂无记录"
@@ -1393,7 +1393,7 @@ msgstr "合约地址"
 
 #. placeholder {0}: token.symbol
 msgid "Balance {formattedBalance} {0}; value {formattedUsdValue}"
-msgstr ""
+msgstr "余额 {formattedBalance} {0}；价值 {formattedUsdValue}"
 
 msgid "Trade Value"
 msgstr "成交额"
@@ -1402,7 +1402,7 @@ msgid "Cancel order"
 msgstr "取消订单"
 
 msgid "Deposit via QR code"
-msgstr ""
+msgstr "通过二维码充值"
 
 msgid "into your perps account"
 msgstr "到您的永续合约账户"
@@ -1457,7 +1457,7 @@ msgid "Your transaction failed."
 msgstr "您的交易失败。"
 
 msgid "Market cap {formattedMarketCap}; 24-hour change {formattedPriceChange}"
-msgstr ""
+msgstr "市值 {formattedMarketCap}；24 小时涨跌 {formattedPriceChange}"
 
 msgid "Take Profit / Stop Loss"
 msgstr "止盈 / 止损"

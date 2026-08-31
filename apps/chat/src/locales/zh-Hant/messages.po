@@ -35,7 +35,7 @@ msgid "Explored {count} sources"
 msgstr "已探索 {count} 個來源"
 
 msgid "{displayName} authorization failed."
-msgstr ""
+msgstr "{displayName} 授權失敗。"
 
 msgid "Making 1 Etherscan request"
 msgstr "正在發起 1 次 Etherscan 請求"
@@ -119,7 +119,7 @@ msgid "Blocked"
 msgstr "已封鎖"
 
 msgid "{displayName} authorization completed."
-msgstr ""
+msgstr "{displayName} 授權已完成。"
 
 msgid "Ran {count} commands"
 msgstr "執行了 {count} 條命令"
@@ -151,7 +151,7 @@ msgid "Get Tweet"
 msgstr "取得推文"
 
 msgid "{displayName} authorization declined."
-msgstr ""
+msgstr "{displayName} 授權已被拒絕。"
 
 msgid "Hack / Phish"
 msgstr "駭客攻擊 / 釣魚詐騙"
@@ -989,7 +989,7 @@ msgid "Get Feed"
 msgstr "取得動態"
 
 msgid "{displayName} authorization timed out."
-msgstr ""
+msgstr "{displayName} 授權已逾時。"
 
 msgid "Members"
 msgstr "成員"
@@ -1071,7 +1071,7 @@ msgid "Following"
 msgstr "正在追蹤"
 
 msgid "{displayName} connected."
-msgstr ""
+msgstr "{displayName} 已連接。"
 
 msgid "Loaded {count} skills"
 msgstr "已載入 {count} 個技能"

@@ -16,7 +16,8 @@ import {
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { ArrowUpIcon, StopIcon } from '@heroicons/react/24/outline';
+import { ArrowUpIcon } from '@heroicons/react/24/outline';
+import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
 import { memo, useState } from 'react';
 
@@ -88,7 +89,7 @@ const SnapshotComposer = memo(function SnapshotComposer({ busy }: { busy: boolea
                                 aria-label={t`Stop`}
                                 className="flex size-8 shrink-0 items-center justify-center rounded-full bg-main text-primaryBottom"
                             >
-                                <StopIcon width={18} height={18} strokeWidth={2} />
+                                <StopIcon width={18} height={18} />
                             </button>
                         </Tooltip>
                     ) : (
