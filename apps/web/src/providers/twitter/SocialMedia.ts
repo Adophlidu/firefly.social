@@ -1,12 +1,13 @@
 import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import { NotImplementedError } from '@dimensiondev/utils/error';
+import { compact } from 'lodash-es';
 
 import { kooSocialMediaProvider } from '#/providers/koo/KooSocialMedia.js';
 import { nitterSocialMediaProvider } from '#/providers/nitter/NitterSocialMedia.js';
 import { type OfficialSocialMedia, officialSocialMediaProvider } from '#/providers/twitter/OfficialSocialMedia.js';
 
-const kooFallback = envs.external.NEXT_PUBLIC_KOO_SOCIAL === STATUS.Enabled ? [kooSocialMediaProvider] : [];
+const KOO_ENABLED = envs.external.NEXT_PUBLIC_KOO_SOCIAL === STATUS.Enabled;
 
 function createProxy<T>(providers: Array<Partial<T>>): T {
     return new Proxy(
@@ -43,14 +44,10 @@ function createProxy<T>(providers: Array<Partial<T>>): T {
 // KooSocial is a metered third-party scraper (100 requests/month on the free
 // tier) proxied by Firefly's own backend — always tried last, after the free
 // official + Nitter sources have both failed or thrown NotImplementedError.
-export const twitterSocialMediaProxy = createProxy<OfficialSocialMedia>([
-    officialSocialMediaProvider,
-    nitterSocialMediaProvider,
-    ...kooFallback,
-]);
+export const twitterSocialMediaProxy = createProxy<OfficialSocialMedia>(
+    compact([officialSocialMediaProvider, nitterSocialMediaProvider, KOO_ENABLED ? kooSocialMediaProvider : null]),
+);
 
-export const nitterSocialMediaProxy = createProxy<OfficialSocialMedia>([
-    nitterSocialMediaProvider,
-    officialSocialMediaProvider,
-    ...kooFallback,
-]);
+export const nitterSocialMediaProxy = createProxy<OfficialSocialMedia>(
+    compact([nitterSocialMediaProvider, officialSocialMediaProvider, KOO_ENABLED ? kooSocialMediaProvider : null]),
+);
