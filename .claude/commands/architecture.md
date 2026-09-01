@@ -11,6 +11,7 @@ Layer 0 (no @dimensiondev deps):
   @dimensiondev/utils
   @dimensiondev/types
   @dimensiondev/assets
+  @dimensiondev/client-tools
 
 Layer 1 (Layer 0 only):
   @dimensiondev/constants

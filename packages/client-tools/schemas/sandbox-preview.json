@@ -1,0 +1,43 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/sandbox-preview",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["sandbox_preview"],
+    "description": "Render a sandbox site preview card inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. After sandbox_preview succeeds, copy the returned https URL into url. Set kind from the URL pathname: html (default, .html/.htm, or no extension), pdf (.pdf), markdown (.md/.markdown), otherwise external. Emit an HTML comment: <!-- firefly-ui then a fenced block with info-string @firefly/sandbox-preview and JSON body {\"url\":\"<https url>\",\"kind\":\"html\",\"ref\":\"<toolCallId>\"}. Do not invent a URL that the server tool did not return.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/sandbox-preview/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "kind"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://",
+                "description": "Preview URL returned by sandbox_preview. The client allowlists https hosts (*.vercel.run). Copy it verbatim; do not invent one."
+            },
+            "kind": {
+                "type": "string",
+                "enum": ["html", "pdf", "markdown", "external"],
+                "description": "Which renderer to use. html: .html/.htm or no file extension. pdf: .pdf. markdown: .md/.markdown. external: any other extension (open in a new tab)."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "sandbox_preview toolCallId this url came from."
+            },
+            "title": {
+                "type": "string",
+                "description": "Optional caption on the preview card."
+            }
+        }
+    }
+}

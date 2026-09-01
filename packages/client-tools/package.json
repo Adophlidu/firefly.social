@@ -1,0 +1,27 @@
+{
+    "name": "@dimensiondev/client-tools",
+    "version": "0.1.0",
+    "description": "Firefly chat client-tool schemas for agent injection",
+    "type": "module",
+    "exports": {
+        "./schemas/meta.schema.json": "./schemas/meta.schema.json",
+        "./schemas/sandbox-preview.json": "./schemas/sandbox-preview.json",
+        "./schemas/price-chart.json": "./schemas/price-chart.json"
+    },
+    "files": [
+        "schemas/*.json",
+        "README.md",
+        "SKILL.md"
+    ],
+    "author": "Firefly Team",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/DimensionDev/firefly.mask.social",
+        "directory": "packages/client-tools"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "access": "restricted"
+    }
+}

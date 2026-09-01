@@ -1,0 +1,49 @@
+{
+    "$schema": "./meta.schema.json",
+    "name": "@firefly/price-chart",
+    "schemaVersion": 1,
+    "execution": "client",
+    "hydrateFrom": ["crypto_quotes_latest"],
+    "description": "Render a token price figure (price, change, sparkline) inline in the reply, after the sentence it supports. This is a client UI tool — do not call it as a server function. After a market quote tool succeeds, emit an HTML comment with info-string @firefly/price-chart. Required payload: ticker (display symbol, e.g. ETH), id (CoinGecko coin id, e.g. ethereum — unique; ticker is not). Optional range 24h|7d|30d. Copy ticker and id from the quote tool; do not guess an id. Never put series points in the payload.",
+    "schema": {
+        "$id": "https://firefly.social/client-tools/@firefly/price-chart/v1",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ticker", "id"],
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "const": 1,
+                "default": 1,
+                "description": "Payload schema version. Omit to use 1."
+            },
+            "ticker": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9.$-]{1,24}$",
+                "description": "Display ticker (ETH, BTC). Not unique — ETH can be native Ether or a namesake token. Always send id as well."
+            },
+            "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "CoinGecko coin id (ethereum, bitcoin). This is Firefly's CEX token id (/token/cex/:id) and the key for price stats. Unique. Bitcoin is bitcoin, Ether is ethereum — not ETH/BTC."
+            },
+            "ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "crypto_quotes_latest toolCallId this quote came from."
+            },
+            "title": {
+                "type": "string",
+                "description": "Optional caption on the figure."
+            },
+            "range": {
+                "type": "string",
+                "enum": ["24h", "7d", "30d"],
+                "description": "Visible window. Must match the window you asked the quote tool for."
+            }
+        }
+    }
+}

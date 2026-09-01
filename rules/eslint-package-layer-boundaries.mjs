@@ -2,7 +2,7 @@
  * Workspace package dependency layers.
  *
  *   Layer 0 – Foundation (no @dimensiondev deps):
- *     utils · types · assets
+ *     utils · types · assets · client-tools
  *
  *   Layer 1 – Core packages (may only import Layer 0):
  *     constants · envs · exception-tracker · hooks
@@ -20,7 +20,12 @@
  * Packages must not import "sideways" into a sibling Layer 1 package.
  * Move shared logic down to @dimensiondev/utils or @dimensiondev/types.
  */
-const LAYER_0_PACKAGES = ['@dimensiondev/utils', '@dimensiondev/types', '@dimensiondev/assets'];
+const LAYER_0_PACKAGES = [
+    '@dimensiondev/utils',
+    '@dimensiondev/types',
+    '@dimensiondev/assets',
+    '@dimensiondev/client-tools',
+];
 const LAYER_1_PACKAGES = [
     '@dimensiondev/constants',
     '@dimensiondev/envs',

@@ -1,0 +1,151 @@
+---
+name: firefly-client-tools
+description: >
+    Use Firefly chat client-tool JSON schemas and emit markdown so the
+    frontend can mount UI (price charts, sandbox previews). Apply when
+    showing inline widgets in a reply, injecting @dimensiondev/client-tools
+    into an agent, adding a new client-tool JSON file, or writing
+    @firefly/price-chart / @firefly/sandbox-preview comments.
+---
+
+# Firefly client tools
+
+This package is a **JSON catalog**, not an SDK. The chat client owns the components. You (the agent) fill a schema-valid payload and emit markdown. You never call a client tool as a server function.
+
+Closed catalog. Unknown `@firefly/…` names are ignored. Do not invent names.
+
+## Load the schemas
+
+After `@dimensiondev/client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
+
+| File                           | `name`                     | Call this server tool first |
+| ------------------------------ | -------------------------- | --------------------------- |
+| `schemas/sandbox-preview.json` | `@firefly/sandbox-preview` | `sandbox_preview`           |
+| `schemas/price-chart.json`     | `@firefly/price-chart`     | `crypto_quotes_latest`      |
+
+```ts
+import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';
+import sandboxPreview from '@dimensiondev/client-tools/schemas/sandbox-preview.json';
+```
+
+Envelope format: `schemas/meta.schema.json`. When listing tools, skip `package.json` and `meta.schema.json`.
+
+Each file has:
+
+- `name` — fence info-string; must match `@firefly/<filename without .json>`
+- `description` — when to emit
+- `execution` — always `"client"`; **do not dispatch**
+- `hydrateFrom` — server tools whose `output` fills the widget
+- `schema` — JSON Schema 2020-12 for the **payload you put in the fence**. Closed object (`additionalProperties: false`)
+
+## Server vs client
+
+|             | Server tool                      | Client tool                                        |
+| ----------- | -------------------------------- | -------------------------------------------------- |
+| Name        | `snake_case` (`sandbox_preview`) | `@firefly/kebab-case` (`@firefly/sandbox-preview`) |
+| You         | Call it; get data                | Emit markdown; client renders                      |
+| `execution` | (normal)                         | `"client"`                                         |
+
+`ref` in the payload is the server `toolCallId`. Copy render fields (`url`, `kind`, …) from that call’s `output`. Do not invent them.
+
+## Use a schema (show UI)
+
+1. Call a server tool listed in `hydrateFrom`. Wait until it is `output-available`.
+2. Write the user-facing sentence first (price, conclusion, “the page is ready”).
+3. Emit **one** `firefly-ui` HTML comment (see below). Fence info-string = `name`. Body = JSON that satisfies `schema`.
+4. Continue the reply after the comment.
+
+Cap **4** client-tool comments per turn. Invalid JSON, extra keys, or an unknown `name` → the client renders nothing. Prefer omit over a bad comment.
+
+### Payload rules
+
+- Only properties listed on that file’s `schema`. Omit unused optionals.
+- `schemaVersion` defaults to `1`; omit it unless you must pin a version.
+- `ref` is required when this turn has more than one matching `hydrateFrom` call. If there is exactly one successful call, you may omit `ref`.
+- JSON must not contain `--` (HTML comments cannot).
+- Copy render fields from the server tool output (`url` + `kind`; `ticker` + CoinGecko `id`). Do not invent a URL or an `id`.
+
+## Markdown the frontend parses
+
+Unsupported clients skip HTML comments, so they never see the JSON. Supporting clients extract the inner fence and mount the component **in place of the comment**.
+
+Canonical — one fence per comment, comment in a `text` part, after the sentence it supports (not inside the tool-call fold):
+
+````markdown
+Lead sentence.
+
+<!-- firefly-ui
+```@firefly/price-chart
+{"ticker":"ETH","id":"ethereum","range":"7d","ref":"<toolCallId>"}
+```
+-->
+
+Interpretation.
+````
+
+Rules:
+
+- First token after `<!--` is exactly `firefly-ui`.
+- Info-string is the catalog `name`, exact match, lowercase.
+- Body is one JSON object (or `{}`). Compact JSON is fine.
+- Do not emit a bare ` ```@firefly/… ` fence outside the comment.
+- Do not emit un-namespaced fences (`chart`, `preview`).
+
+### `@firefly/sandbox-preview`
+
+After `sandbox_preview` succeeds, copy its https `url` and set `kind` from the pathname (`html` | `pdf` | `markdown` | `external`). The frontend cannot render without `url` and `kind`.
+
+````markdown
+The landing page is ready.
+
+<!-- firefly-ui
+```@firefly/sandbox-preview
+{"url":"https://example.vercel.run/index.html","kind":"html","ref":"<sandbox_preview toolCallId>"}
+```
+-->
+````
+
+Do not invent a URL the server tool did not return. `kind`: `html` for `.html`/`.htm` or no extension; `pdf` for `.pdf`; `markdown` for `.md`/`.markdown`; `external` for anything else.
+
+### `@firefly/price-chart`
+
+After `crypto_quotes_latest` succeeds. The frontend cannot tell Bitcoin from Ether without identity fields:
+
+- `ticker` — display symbol (`BTC`, `ETH`). Not unique.
+- `id` — **CoinGecko coin id** (`bitcoin`, `ethereum`). Unique. Same id Firefly uses on `/token/cex/:id` and for price stats. Copy it from the quote tool; do not invent one.
+
+`range` is `24h`, `7d`, or `30d`.
+
+````markdown
+ETH is about $3,421, up 4.2% over 7 days.
+
+<!-- firefly-ui
+```@firefly/price-chart
+{"ticker":"ETH","id":"ethereum","range":"7d","ref":"<crypto_quotes_latest toolCallId>"}
+```
+-->
+
+The move is mostly ETF flow.
+````
+
+Never put series points or prices in the payload. Bitcoin is `{"ticker":"BTC","id":"bitcoin"}`, not `id: "btc"`.
+
+## Add a new schema file
+
+Only when introducing a new client-owned component that already has a frontend renderer.
+
+1. Public name: `@firefly/<kebab-case>` (one slash, lowercase, no underscores — those are server tools).
+2. Create `schemas/<kebab-case>.json`. Set `"$schema": "./meta.schema.json"`.
+3. Fill `name`, `description`, `schemaVersion`, `"execution": "client"`, `hydrateFrom`, and a closed `schema`.
+4. `name` must equal `@firefly/` + filename without `.json`.
+5. Put in `schema.properties` every field the frontend needs to render. Copy values from the `hydrateFrom` server-tool output; do not invent URLs or series.
+6. Add an export in `package.json` (`./schemas/<kebab-case>.json`) and a row in this skill’s catalog table.
+7. Teach the model this file; do not let it guess a name that is not in the catalog.
+
+## Do not
+
+- Call `@firefly/price-chart` / `@firefly/sandbox-preview` as server tools.
+- Show UI just because a server tool ran (side lookups, failed calls).
+- Put widgets in Worked / Explore / Market activity — they belong in the answer.
+- Invent `@firefly/foo`, `@firefly/chart`, or `@firefly/sandbox_preview`.
+- Dump JSON in a visible code block.
