@@ -26,6 +26,7 @@
         "@dimensiondev/workers-ens": "workspace:*",
         "@dimensiondev/workers-farcaster": "workspace:*",
         "@dimensiondev/workers-frame": "workspace:*",
+        "@dimensiondev/workers-gif": "workspace:*",
         "@dimensiondev/workers-iframe-blocker": "workspace:*",
         "@dimensiondev/workers-lens": "workspace:*",
         "@dimensiondev/workers-link-preview": "workspace:*",

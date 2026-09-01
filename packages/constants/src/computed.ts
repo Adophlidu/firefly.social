@@ -339,11 +339,13 @@ export const X_WEBHOOK_WHITELIST_CLIENT_IDS = [
     '635682749', // suji
 ];
 
+// Tenor is kept alongside Klipy so GIFs picked before the Klipy migration
+// (still sitting in an open composer) keep passing ensureGifSource().
 export const GIF_MEDIA_SOURCE_CONFIG: Record<SocialSource, MediaSource[]> = {
-    [Source.Farcaster]: [MediaSource.Giphy, MediaSource.Tenor, MediaSource.Local],
-    [Source.Lens]: [MediaSource.Giphy, MediaSource.Tenor, MediaSource.Local],
-    [Source.Twitter]: [MediaSource.Giphy, MediaSource.Tenor, MediaSource.Local],
-    [Source.Bsky]: [MediaSource.Tenor],
+    [Source.Farcaster]: [MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor, MediaSource.Local],
+    [Source.Lens]: [MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor, MediaSource.Local],
+    [Source.Twitter]: [MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor, MediaSource.Local],
+    [Source.Bsky]: [MediaSource.Klipy, MediaSource.Tenor],
 };
 
 export const SORTED_MEDIA_SOURCES: MediaSource[] = [
@@ -352,6 +354,7 @@ export const SORTED_MEDIA_SOURCES: MediaSource[] = [
     MediaSource.IPFS,
     MediaSource.Imgur,
     MediaSource.Giphy,
+    MediaSource.Klipy,
     MediaSource.Tenor,
     MediaSource.Local,
 ];

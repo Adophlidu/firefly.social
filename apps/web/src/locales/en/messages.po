@@ -163,6 +163,10 @@ msgstr[1] "Followers"
 msgid "Failed to sign in."
 msgstr "Failed to sign in."
 
+msgctxt "GIF category"
+msgid "Happy"
+msgstr "Happy"
+
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "The gas abuse function is included. The project owner may have the ability to control the contract."
 
@@ -1411,6 +1415,10 @@ msgstr "Snapshot unliked."
 
 msgid "Connecting"
 msgstr "Connecting"
+
+msgctxt "GIF category"
+msgid "Recent"
+msgstr "Recent"
 
 msgid "Translated"
 msgstr "Translated"
@@ -3124,6 +3132,10 @@ msgstr "Failed to delete post."
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 
+msgctxt "GIF category"
+msgid "Trending"
+msgstr "Trending"
+
 msgid "New chat"
 msgstr "New chat"
 
@@ -3692,6 +3704,10 @@ msgstr "Cancel repost successfully"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>You</0> retruthed"
+
+msgctxt "GIF category"
+msgid "Love"
+msgstr "Love"
 
 msgid "Show more users"
 msgstr "Show more users"
@@ -5559,6 +5575,10 @@ msgstr "Owner can set a different tax rate for every assigned address."
 msgid "Game Winner"
 msgstr "Game Winner"
 
+msgctxt "GIF category"
+msgid "Party"
+msgstr "Party"
+
 msgid "View on explorer"
 msgstr "View on explorer"
 
@@ -5693,6 +5713,10 @@ msgstr "Failed to unhide token. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "Website should not exceed {maxWebsiteSize} characters"
+
+msgctxt "GIF category"
+msgid "Sad"
+msgstr "Sad"
 
 msgid "Reload page"
 msgstr "Reload page"
@@ -6874,6 +6898,10 @@ msgstr "Search..."
 
 msgid "Feedback"
 msgstr "Feedback"
+
+msgctxt "GIF category"
+msgid "Yes"
+msgstr "Yes"
 
 msgid "Mirror disabled"
 msgstr "Mirror disabled"

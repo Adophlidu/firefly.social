@@ -161,6 +161,10 @@ msgstr[0] "追蹤者"
 msgid "Failed to sign in."
 msgstr "登入失敗。"
 
+msgctxt "GIF category"
+msgid "Happy"
+msgstr "開心"
+
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "包含 Gas 濫用的機制。項目方可能擁有控制合約的權限。"
 
@@ -1403,6 +1407,10 @@ msgstr "已取消按赞。"
 
 msgid "Connecting"
 msgstr "連接中"
+
+msgctxt "GIF category"
+msgid "Recent"
+msgstr "最近"
 
 msgid "Translated"
 msgstr "已翻譯"
@@ -3106,6 +3114,10 @@ msgstr "刪除貼文失敗。"
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "未包含隱藏所有者功能。若有隱藏所有者，項目方可能具備合約控制權。"
 
+msgctxt "GIF category"
+msgid "Trending"
+msgstr "熱門"
+
 msgid "New chat"
 msgstr "新對話"
 
@@ -3669,6 +3681,10 @@ msgstr "取消轉發成功"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>你</0> 已轉發"
+
+msgctxt "GIF category"
+msgid "Love"
+msgstr "愛心"
 
 msgid "Show more users"
 msgstr "顯示更多用戶"
@@ -5523,6 +5539,10 @@ msgstr "擁有者可以為每個指定地址設定不同的稅率。"
 msgid "Game Winner"
 msgstr "單局勝者"
 
+msgctxt "GIF category"
+msgid "Party"
+msgstr "慶祝"
+
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"
 
@@ -5657,6 +5677,10 @@ msgstr "取消隱藏代幣失敗。{message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "網站不得超過 {maxWebsiteSize} 字元"
+
+msgctxt "GIF category"
+msgid "Sad"
+msgstr "難過"
 
 msgid "Reload page"
 msgstr "重新載入頁面"
@@ -6835,6 +6859,10 @@ msgstr "搜尋中..."
 
 msgid "Feedback"
 msgstr "反饋"
+
+msgctxt "GIF category"
+msgid "Yes"
+msgstr "贊同"
 
 msgid "Mirror disabled"
 msgstr "無法轉發"

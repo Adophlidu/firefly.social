@@ -164,6 +164,10 @@ msgstr[1] "Seguidores"
 msgid "Failed to sign in."
 msgstr "No se pudo iniciar sesión."
 
+msgctxt "GIF category"
+msgid "Happy"
+msgstr "Alegría"
+
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "La función de abuso de gas está incluida. El propietario del proyecto puede tener la capacidad de controlar el contrato."
 
@@ -1412,6 +1416,10 @@ msgstr "Instantánea ya no marcada con Me gusta."
 
 msgid "Connecting"
 msgstr "Conectando"
+
+msgctxt "GIF category"
+msgid "Recent"
+msgstr "Recientes"
 
 msgid "Translated"
 msgstr "Traducido"
@@ -3125,6 +3133,10 @@ msgstr "No se pudo eliminar la publicación."
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "La función de propietario oculto no está incluida. Si existe un propietario oculto, el propietario del proyecto puede tener la capacidad de controlar el contrato."
 
+msgctxt "GIF category"
+msgid "Trending"
+msgstr "Tendencias"
+
 msgid "New chat"
 msgstr "Nuevo chat"
 
@@ -3693,6 +3705,10 @@ msgstr "Republicación cancelada correctamente"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>Tú</0> republicaste"
+
+msgctxt "GIF category"
+msgid "Love"
+msgstr "Amor"
 
 msgid "Show more users"
 msgstr "Mostrar más usuarios"
@@ -5560,6 +5576,10 @@ msgstr "El propietario puede establecer una tasa impositiva distinta para cada d
 msgid "Game Winner"
 msgstr "Ganador del juego"
 
+msgctxt "GIF category"
+msgid "Party"
+msgstr "Fiesta"
+
 msgid "View on explorer"
 msgstr "Ver en el explorador"
 
@@ -5694,6 +5714,10 @@ msgstr "No se pudo mostrar el token. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "El sitio web no debe exceder {maxWebsiteSize} caracteres"
+
+msgctxt "GIF category"
+msgid "Sad"
+msgstr "Tristeza"
 
 msgid "Reload page"
 msgstr "Recargar página"
@@ -6875,6 +6899,10 @@ msgstr "Buscar..."
 
 msgid "Feedback"
 msgstr "Comentarios"
+
+msgctxt "GIF category"
+msgid "Yes"
+msgstr "Aprobación"
 
 msgid "Mirror disabled"
 msgstr "Espejo desactivado"

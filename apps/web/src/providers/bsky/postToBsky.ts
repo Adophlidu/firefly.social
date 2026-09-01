@@ -87,6 +87,7 @@ export async function postToBsky({
                         type: AttachmentType.Image,
                         width: media.width,
                         height: media.height,
+                        gifPlayerSlugs: media.gifPlayerSlugs,
                     }),
                 ),
                 ...videos.map(

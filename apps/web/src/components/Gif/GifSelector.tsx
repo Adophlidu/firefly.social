@@ -6,7 +6,7 @@ import { formatFileSize } from '@dimensiondev/utils/formatFileSize';
 import { Trans } from '@lingui/react/macro';
 import { useCallback } from 'react';
 
-import { TenorGifSelector } from '#/components/Gif/TenorGifSelector.js';
+import { KlipyGifSelector } from '#/components/Gif/KlipyGifSelector.js';
 import { dynamic } from '#/esm/dynamic.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getCurrentPostImageLimits } from '#/helpers/getCurrentPostImageLimits.js';
@@ -14,7 +14,7 @@ import { getPostGifSizeLimit } from '#/helpers/getPostLimitation.js';
 import { createGifMediaObject } from '#/helpers/resolveMediaObjectUrl.js';
 import { useCompositePost } from '#/hooks/useCompositePost.js';
 import { useComposeStateStore } from '#/store/useComposeStore.js';
-import type { IGif } from '#/types/giphy.js';
+import type { PickedGif } from '#/types/gif.js';
 
 const DynamicGiphyGifSelector = dynamic(
     () => import('#/components/Gif/GiphyGifSelector.js').then(async (mod) => mod.GiphyGifSelector),
@@ -33,7 +33,7 @@ export function GifSelector({ onSelected }: GifSelectorProps) {
     const maxGifSize = getPostGifSizeLimit(availableSources);
 
     const onGifSelected = useCallback(
-        (gif: IGif) => {
+        (gif: PickedGif) => {
             const gifSize = gif.images.original.size;
             if (gifSize && Number.parseFloat(gifSize) > maxGifSize) {
                 enqueueErrorMessage(<Trans>Failed to upload. Gif size exceeds {formatFileSize(maxGifSize)}</Trans>);
@@ -48,6 +48,6 @@ export function GifSelector({ onSelected }: GifSelectorProps) {
         [maxImageCount, maxGifSize, onSelected, updateImages],
     );
 
-    if (availableSources.includes(Source.Bsky)) return <TenorGifSelector onSelected={onGifSelected} />;
+    if (availableSources.includes(Source.Bsky)) return <KlipyGifSelector onSelected={onGifSelected} />;
     return <DynamicGiphyGifSelector onSelected={onGifSelected} />;
 }

@@ -30,7 +30,7 @@ export async function downloadMediaObjects(medias: MediaObject[], useThumb = fal
             const url =
                 useThumb && media.thumb
                     ? media.thumb
-                    : resolveMediaObjectUrl(media, [MediaSource.Giphy, MediaSource.Tenor]);
+                    : resolveMediaObjectUrl(media, [MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor]);
             return {
                 ...media,
                 file: url ? await downloadUrl(url, media.file.name) : media.file,

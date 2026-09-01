@@ -15,6 +15,7 @@ import { TENOR_GIF_REGEXP } from '#/constants/regexp.js';
 import { createDummyProfile } from '#/helpers/createDummyProfile.js';
 import { isFireflyPostUrl } from '#/helpers/fireflyPostUrl.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
+import { parseKlipyGifUri } from '#/helpers/klipyGif.js';
 import { PostAtUri } from '#/providers/bsky/AtUri.js';
 import { AppBskyEmbed, AppBskyFeed, AppBskyRecord } from '#/providers/bsky/contentChecker.js';
 import { formatBskyModeratorProfile } from '#/providers/bsky/formatBskyModeratorProfile.js';
@@ -46,6 +47,7 @@ function formatBskyMedia(embed: unknown): Post['metadata']['content'] {
     }
     if (AppBskyEmbed.isExternal(embed) && parseBskyGifUri(embed.external.uri)) {
         const [, ns = '', name = ''] = embed.external.uri.match(TENOR_GIF_REGEXP) || [];
+        const klipyGif = parseKlipyGifUri(embed.external.uri);
         if (ns.endsWith('AC') && name && embed.external.thumb) {
             attachments.push({
                 type: AttachmentType.AnimatedGif,
@@ -53,6 +55,15 @@ function formatBskyMedia(embed: unknown): Post['metadata']['content'] {
                 uri: `https://media.tenor.com/${ns.replace(/AC$/, 'P3')}/${name}.webm`,
                 coverUri: embed.external.thumb,
                 title: embed.external.title,
+            });
+        } else if (klipyGif && embed.external.thumb) {
+            attachments.push({
+                type: AttachmentType.AnimatedGif,
+                uri: klipyGif.uri,
+                coverUri: embed.external.thumb,
+                title: embed.external.title,
+                width: klipyGif.width,
+                height: klipyGif.height,
             });
         } else {
             attachments.push({

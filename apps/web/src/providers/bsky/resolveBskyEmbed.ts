@@ -5,10 +5,10 @@ import { blobToBase64 } from '@dimensiondev/utils/blobToBase64';
 import { compressImage } from '@dimensiondev/utils/compressImage';
 import { runInSafeAsync } from '@dimensiondev/utils/runInSafe';
 import { first } from 'lodash-es';
-import urlcat from 'urlcat';
 
 import { BSKY_IMAGE_LIMITATION } from '#/constants/limitation.js';
 import { fetchBlob } from '#/helpers/fetchBlob.js';
+import { buildGifEmbedUri } from '#/helpers/klipyGif.js';
 import { AppBskyEmbed } from '#/providers/bsky/contentChecker.js';
 import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
 import { getPostOembed } from '#/providers/firefly/worker/getPostOembed.js';
@@ -28,7 +28,11 @@ export async function resolveBskyEmbed(post: Post, richText?: RichText, signal?:
             external: {
                 title: gif.title || '',
                 description: `ALT: ${gif.title || ''}`,
-                uri: urlcat(gif.url, { ww: gif.width, hh: gif.height }),
+                uri: buildGifEmbedUri(gif.url, {
+                    width: gif.width,
+                    height: gif.height,
+                    slugs: gif.gifPlayerSlugs,
+                }),
                 thumb: gif.blobRef,
             },
         } satisfies AppBskyEmbedExternal.Main;

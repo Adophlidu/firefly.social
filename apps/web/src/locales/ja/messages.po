@@ -161,6 +161,10 @@ msgstr[0] "フォロワー"
 msgid "Failed to sign in."
 msgstr "ログインに失敗しました。"
 
+msgctxt "GIF category"
+msgid "Happy"
+msgstr "うれしい"
+
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "ガス悪用の仕組みが含まれています。プロジェクトオーナーがコントラクトを制御できる可能性があります。"
 
@@ -1403,6 +1407,10 @@ msgstr "スナップショットのいいねを取り消しました。"
 
 msgid "Connecting"
 msgstr "接続中"
+
+msgctxt "GIF category"
+msgid "Recent"
+msgstr "最近"
 
 msgid "Translated"
 msgstr "翻訳済み"
@@ -3106,6 +3114,10 @@ msgstr "投稿の削除に失敗しました。"
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "隠しオーナー機能は含まれていません。隠しオーナーがいる場合、プロジェクトオーナーがコントラクトを制御できる可能性があります。"
 
+msgctxt "GIF category"
+msgid "Trending"
+msgstr "トレンド"
+
 msgid "New chat"
 msgstr "新しいチャット"
 
@@ -3669,6 +3681,10 @@ msgstr "リポストのキャンセルに成功しました"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>あなた</0> がリトゥルースしました"
+
+msgctxt "GIF category"
+msgid "Love"
+msgstr "愛情"
 
 msgid "Show more users"
 msgstr "ユーザーをもっと表示"
@@ -5523,6 +5539,10 @@ msgstr "オーナーは各指定アドレスに異なる税率を設定できま
 msgid "Game Winner"
 msgstr "ゲームの勝者"
 
+msgctxt "GIF category"
+msgid "Party"
+msgstr "お祝い"
+
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
 
@@ -5657,6 +5677,10 @@ msgstr "トークンの非表示を解除できませんでした。{message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "ウェブサイトは {maxWebsiteSize} 文字以内にしてください"
+
+msgctxt "GIF category"
+msgid "Sad"
+msgstr "悲しい"
 
 msgid "Reload page"
 msgstr "ページを再読み込み"
@@ -6835,6 +6859,10 @@ msgstr "検索..."
 
 msgid "Feedback"
 msgstr "フィードバック"
+
+msgctxt "GIF category"
+msgid "Yes"
+msgstr "賛成"
 
 msgid "Mirror disabled"
 msgstr "ミラー無効"

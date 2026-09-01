@@ -166,7 +166,10 @@ export const FollowingPosts = memo(function FollowingPosts() {
         const signedIn = !!fireflySession || Object.values(sessions).some(Boolean);
         if (!signedIn) return <NotLoginFallback source={Source.Posts} />;
         return (
-            <NoResultsFallback className="mt-20" message={<Trans>Follow more friends to see their posts here.</Trans>} />
+            <NoResultsFallback
+                className="mt-20"
+                message={<Trans>Follow more friends to see their posts here.</Trans>}
+            />
         );
     }
 

@@ -70,4 +70,20 @@ describe('CSP handler', () => {
         expect(policy).toContain('https://api.hyperliquid-testnet.xyz');
         expect(policy).toContain('wss://api.hyperliquid-testnet.xyz');
     });
+
+    test("allows the GIF CDN to be fetched, but not the provider's API", () => {
+        const response = handleCSP(new NextRequest('https://firefly.social/gif'), () => NextResponse.next());
+        const policy =
+            response?.headers.get('Content-Security-Policy') ??
+            response?.headers.get('Content-Security-Policy-Report-Only');
+
+        const connectSrc = policy?.split('; ').find((directive) => directive.startsWith('connect-src '));
+
+        // downloadMediaObjects() fetches the picked GIF from static.klipy.com
+        // before upload, so the CDN needs connect-src, not just img-src.
+        expect(connectSrc).toContain('static.klipy.com');
+        // The listing API is proxied by our own worker, so the browser never
+        // reaches the provider directly.
+        expect(connectSrc).not.toContain('gifs.bsky.app');
+    });
 });

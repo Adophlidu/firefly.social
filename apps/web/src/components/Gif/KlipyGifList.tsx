@@ -4,23 +4,13 @@ import { createIndicator, createNextIndicator, createPageable } from '@dimension
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
 
+import { GifGridItem } from '#/components/Gif/GifGridItem.js';
 import { GridListInPage } from '#/components/GridListInPage.js';
-import { Image } from '#/components/Image.js';
-import { fetchTenorGifs } from '#/services/fetchTenorGifs.js';
-import type { IGif } from '#/types/giphy.js';
+import { fetchKlipyGifs } from '#/services/fetchKlipyGifs.js';
+import type { PickedGif } from '#/types/gif.js';
 
-function getItemContent(gif: IGif, onSelected: (gif: IGif) => void) {
-    return (
-        <div className="h-40 cursor-pointer" onClick={() => onSelected(gif)}>
-            <Image
-                width={160}
-                height={160}
-                className="size-full object-cover"
-                src={gif.images.preview_gif.url}
-                alt={gif.title}
-            />
-        </div>
-    );
+function getItemContent(gif: PickedGif, onSelected: (gif: PickedGif) => void) {
+    return <GifGridItem gif={gif} onSelected={onSelected} />;
 }
 
 function GridList({ className, children, ...props }: GridListProps) {
@@ -35,32 +25,28 @@ function GridItem({ children, ...props }: GridItemProps) {
     return <div {...props}>{children}</div>;
 }
 
-const TenorGifListComponents = {
+const KlipyGifListComponents = {
     List: GridList,
     Item: GridItem,
 };
 
-interface TenorGifListProps {
+interface KlipyGifListProps {
     keyword: string;
-    onSelected: (gif: IGif) => void;
+    onSelected: (gif: PickedGif) => void;
 }
 
-export function TenorGifList({ keyword, onSelected }: TenorGifListProps) {
+export function KlipyGifList({ keyword, onSelected }: KlipyGifListProps) {
     const queryResult = useSuspenseInfiniteQuery({
         initialPageParam: '',
-        queryKey: ['tenor-gif-list', keyword],
+        queryKey: ['klipy-gif-list', keyword],
         queryFn: async ({ pageParam }) => {
-            try {
-                const result = await fetchTenorGifs({ cursor: pageParam, q: keyword || undefined });
+            const result = await fetchKlipyGifs({ cursor: pageParam, q: keyword || undefined });
 
-                return createPageable(
-                    result.data,
-                    createIndicator(),
-                    result.cursor ? createNextIndicator(undefined, result.cursor) : undefined,
-                );
-            } catch {
-                return createPageable([], createIndicator());
-            }
+            return createPageable(
+                result.data,
+                createIndicator(),
+                result.cursor ? createNextIndicator(undefined, result.cursor) : undefined,
+            );
         },
         getNextPageParam: (lastPage) => lastPage?.nextIndicator?.id,
         select: (data) => data.pages.flatMap((page) => page.data ?? EMPTY_LIST),
@@ -74,7 +60,7 @@ export function TenorGifList({ keyword, onSelected }: TenorGifListProps) {
             VirtualGridListProps={{
                 useWindowScroll: false,
                 className: 'no-scrollbar',
-                components: TenorGifListComponents,
+                components: KlipyGifListComponents,
                 itemContent: (_, item) => {
                     return getItemContent(item, onSelected);
                 },

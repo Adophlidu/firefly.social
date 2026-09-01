@@ -27,6 +27,7 @@ import type {
 } from '#/providers/types/Firefly.js';
 import type { Poll } from '#/providers/types/Poll.js';
 import type { Session } from '#/providers/types/Session.js';
+import type { KlipyPlayerSlugs } from '#/types/gif.js';
 import type { RedPacketPayload } from '#/types/rp.js';
 
 export enum ReactionType {
@@ -130,6 +131,8 @@ export interface MediaObject {
     type?: AttachmentType.Image | AttachmentType.Video;
     width?: number;
     height?: number;
+    /** KLIPY video file slugs, needed to build a playable Bluesky GIF embed. */
+    gifPlayerSlugs?: KlipyPlayerSlugs;
 }
 
 export interface Attachment {

@@ -161,6 +161,10 @@ msgstr[0] "팔로워"
 msgid "Failed to sign in."
 msgstr "로그인에 실패했습니다."
 
+msgctxt "GIF category"
+msgid "Happy"
+msgstr "행복"
+
 msgid "The gas abuse function is included. The project owner may have the ability to control the contract."
 msgstr "가스 남용 기능이 포함되어 있습니다. 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
 
@@ -1403,6 +1407,10 @@ msgstr "스냅샷 좋아요가 취소되었습니다."
 
 msgid "Connecting"
 msgstr "연결 중"
+
+msgctxt "GIF category"
+msgid "Recent"
+msgstr "최근"
 
 msgid "Translated"
 msgstr "번역됨"
@@ -3106,6 +3114,10 @@ msgstr "게시물 삭제에 실패했습니다."
 msgid "The hidden owner function is not included. If there is a hidden owner, the project owner may have the ability to control the contract."
 msgstr "숨겨진 소유자 기능이 포함되어 있지 않습니다. 숨겨진 소유자가 있으면 프로젝트 소유자가 컨트랙트를 제어할 수 있습니다."
 
+msgctxt "GIF category"
+msgid "Trending"
+msgstr "인기"
+
 msgid "New chat"
 msgstr "새 채팅"
 
@@ -3669,6 +3681,10 @@ msgstr "리포스트가 취소되었습니다"
 
 msgid "<0>You</0> retruthed"
 msgstr "<0>회원님</0>이 리포스트했습니다"
+
+msgctxt "GIF category"
+msgid "Love"
+msgstr "사랑"
 
 msgid "Show more users"
 msgstr "더 많은 사용자 보기"
@@ -5523,6 +5539,10 @@ msgstr "소유자는 지정된 각 주소에 다른 세율을 설정할 수 있�
 msgid "Game Winner"
 msgstr "게임 승자"
 
+msgctxt "GIF category"
+msgid "Party"
+msgstr "축하"
+
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
 
@@ -5657,6 +5677,10 @@ msgstr "토큰 숨김을 해제하지 못했습니다. {message}"
 
 msgid "Website should not exceed {maxWebsiteSize} characters"
 msgstr "웹사이트는 {maxWebsiteSize}자를 초과할 수 없습니다"
+
+msgctxt "GIF category"
+msgid "Sad"
+msgstr "슬픔"
 
 msgid "Reload page"
 msgstr "페이지 새로고침"
@@ -6835,6 +6859,10 @@ msgstr "검색..."
 
 msgid "Feedback"
 msgstr "피드백"
+
+msgctxt "GIF category"
+msgid "Yes"
+msgstr "찬성"
 
 msgid "Mirror disabled"
 msgstr "미러 비활성화됨"

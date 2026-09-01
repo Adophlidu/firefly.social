@@ -527,6 +527,7 @@ export enum MediaSource {
     S3 = 's3',
     Giphy = 'giphy',
     Tenor = 'tenor',
+    Klipy = 'klipy',
     Host = 'host',
 }
 

@@ -5,7 +5,7 @@ import { createLookupTableResolver } from '@dimensiondev/utils/createLookupTable
 import { UnreachableError } from '@dimensiondev/utils/error';
 
 import type { MediaObject, VideoMetadata } from '#/types/compose.js';
-import type { IGif } from '#/types/giphy.js';
+import type { PickedGif } from '#/types/gif.js';
 import type { TwitterMediaResponse } from '#/types/twitter.js';
 
 export function createLocalMediaObject(file: File, isRpPayloadImage = false): MediaObject {
@@ -32,7 +32,9 @@ export function createVideoMediaObject(file: File, metadata?: VideoMetadata): Me
     };
 }
 
-export function createGifMediaObject(gif: IGif): MediaObject {
+const GIF_SOURCES_WITH_STILL_THUMB: MediaSource[] = [MediaSource.Klipy, MediaSource.Tenor];
+
+export function createGifMediaObject(gif: PickedGif): MediaObject {
     return {
         id: gif.id.toString(),
         width: gif.images.original.width,
@@ -42,7 +44,8 @@ export function createGifMediaObject(gif: IGif): MediaObject {
         urls: {
             [gif.source]: gif.images.original.url,
         },
-        thumb: gif.source === MediaSource.Tenor ? gif.images.preview.url : undefined,
+        thumb: GIF_SOURCES_WITH_STILL_THUMB.includes(gif.source as MediaSource) ? gif.images.preview.url : undefined,
+        gifPlayerSlugs: gif.slugs,
     };
 }
 
@@ -81,10 +84,10 @@ const resolveMediaObjectUploadId = resolveMediaObjectBy('uploadIds');
 
 const resolveImageSources = createLookupTableResolver<SocialSource, MediaSource[]>(
     {
-        [Source.Lens]: [MediaSource.IPFS, MediaSource.S3, MediaSource.Giphy, MediaSource.Tenor],
-        [Source.Farcaster]: [MediaSource.S3, MediaSource.Giphy, MediaSource.Tenor],
+        [Source.Lens]: [MediaSource.IPFS, MediaSource.S3, MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor],
+        [Source.Farcaster]: [MediaSource.S3, MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor],
         [Source.Twitter]: [MediaSource.Twimg],
-        [Source.Bsky]: [MediaSource.S3, MediaSource.Giphy, MediaSource.Tenor],
+        [Source.Bsky]: [MediaSource.S3, MediaSource.Giphy, MediaSource.Klipy, MediaSource.Tenor],
     },
     (source) => {
         throw new UnreachableError('source', source);

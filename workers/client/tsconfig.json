@@ -11,6 +11,7 @@
         { "path": "../ens" },
         { "path": "../farcaster" },
         { "path": "../frame" },
+        { "path": "../gif" },
         { "path": "../iframe-blocker" },
         { "path": "../lens" },
         { "path": "../link-preview" },

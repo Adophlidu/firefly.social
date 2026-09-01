@@ -46,6 +46,10 @@ function buildCSP(): string {
         '*.bsky.network',
         'bsky.social',
         'public.api.bsky.app',
+        // GIF picker (composer). The listing API goes through our own worker, but
+        // downloadMediaObjects() still fetches the picked GIF (or its still thumb)
+        // straight from KLIPY's CDN before uploading it to each platform.
+        'static.klipy.com',
         '*.farcaster.xyz',
         'api.warpcast.com',
 
