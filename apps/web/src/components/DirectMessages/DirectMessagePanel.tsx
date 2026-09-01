@@ -50,6 +50,7 @@ function toConversation(channel: ChatChannel, target: DirectMessagePanelTarget):
         lastReadMessageId: channel.channel_membership.last_read_message_id,
         isMuted: channel.channel_membership.is_muted,
         isPinned: channel.channel_membership.is_pinned,
+        isHidden: channel.channel_membership.is_hidden,
         isRequest: Boolean(channel.channel_membership.chat_request_type),
     };
 }

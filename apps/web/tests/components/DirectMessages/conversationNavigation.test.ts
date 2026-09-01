@@ -11,7 +11,8 @@ import type { DirectMessageConversation } from '#/components/DirectMessages/type
 
 function createConversation(
     id: string,
-    options: Pick<DirectMessageConversation, 'unreadCount' | 'isRequest'> = {
+    options: Pick<DirectMessageConversation, 'unreadCount' | 'isRequest'> &
+        Pick<DirectMessageConversation, 'isHidden'> = {
         unreadCount: 0,
         isRequest: false,
     },
@@ -113,6 +114,68 @@ describe('isConversationVisibleInTab', () => {
 
         expect(isConversationVisibleInTab(readConversation, 'unread', 'selected')).toBe(false);
         expect(isConversationVisibleInTab(acceptedRequest, 'requests', 'request')).toBe(false);
+    });
+
+    test('shows only hidden conversations on the hidden tab, even for the active conversation', () => {
+        const visibleConversation = createConversation('visible', { unreadCount: 0, isRequest: false });
+        const hiddenConversation = createConversation('hidden', {
+            unreadCount: 0,
+            isRequest: false,
+            isHidden: true,
+        });
+
+        expect(isConversationVisibleInTab(hiddenConversation, 'hidden', '')).toBe(true);
+        expect(isConversationVisibleInTab(visibleConversation, 'hidden', 'visible')).toBe(false);
+    });
+
+    test('excludes hidden conversations from the other tabs, even when auto-selected', () => {
+        const hiddenConversation = createConversation('hidden', {
+            unreadCount: 3,
+            isRequest: false,
+            isHidden: true,
+        });
+
+        expect(isConversationVisibleInTab(hiddenConversation, 'all', 'hidden')).toBe(false);
+        expect(isConversationVisibleInTab(hiddenConversation, 'unread', 'hidden')).toBe(false);
+    });
+});
+
+describe('resolveConversationState with hidden conversations', () => {
+    test('never auto-selects a hidden conversation as the default thread', () => {
+        const hiddenConversation = createConversation('hidden', {
+            unreadCount: 0,
+            isRequest: false,
+            isHidden: true,
+        });
+        const visibleConversation = createConversation('visible', { unreadCount: 0, isRequest: false });
+
+        const { activeConversation } = resolveConversationState({
+            activeConversationId: undefined,
+            conversations: [hiddenConversation, visibleConversation],
+            restoredConversation: undefined,
+            retainedConversation: undefined,
+            selectedTab: 'all',
+        });
+
+        expect(activeConversation).toEqual(visibleConversation);
+    });
+
+    test('still opens a hidden conversation that the user explicitly selected', () => {
+        const hiddenConversation = createConversation('hidden', {
+            unreadCount: 0,
+            isRequest: false,
+            isHidden: true,
+        });
+
+        const { activeConversation } = resolveConversationState({
+            activeConversationId: 'hidden',
+            conversations: [hiddenConversation],
+            restoredConversation: undefined,
+            retainedConversation: undefined,
+            selectedTab: 'hidden',
+        });
+
+        expect(activeConversation).toEqual(hiddenConversation);
     });
 });
 

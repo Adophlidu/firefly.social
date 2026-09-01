@@ -1,6 +1,6 @@
 'use client';
 
-import EditIcon from '@dimensiondev/assets/edit.svg';
+import MessageNotifIcon from '@dimensiondev/assets/message-notif.svg';
 import MuteIcon from '@dimensiondev/assets/mute.svg';
 import PinnedIcon from '@dimensiondev/assets/pinned.svg';
 import SearchIcon from '@dimensiondev/assets/search.svg';
@@ -11,22 +11,23 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
 
+import { Avatar } from '#/components/Avatar.js';
 import { isConversationVisibleInTab } from '#/components/DirectMessages/conversationNavigation.js';
 import {
     formatConversationTime,
     getConversationTimeRefreshInterval,
 } from '#/components/DirectMessages/conversationTime.js';
 import type { DirectMessageConversation, InboxTab } from '#/components/DirectMessages/types.js';
+import { formatDmUnreadCount } from '#/components/SideBar/formatDmUnreadCount.js';
 
 interface ConversationListProps {
     activeConversationId: string;
     conversations: DirectMessageConversation[];
+    currentAvatarUrl?: string;
     error: Error | null;
     isLoading: boolean;
-    requestCount: number;
     search: string;
     selectedTab: InboxTab;
-    unreadCount: number;
     onConversationSelect: (conversation: DirectMessageConversation) => void;
     onNewMessage: () => void;
     onRetry: () => void;
@@ -38,17 +39,17 @@ const TABS: Array<{ id: InboxTab; label: React.ReactNode }> = [
     { id: 'all', label: <Trans>All</Trans> },
     { id: 'unread', label: <Trans>Unread</Trans> },
     { id: 'requests', label: <Trans>Requests</Trans> },
+    { id: 'hidden', label: <Trans>Hidden</Trans> },
 ];
 
 export const ConversationList = memo(function ConversationList({
     activeConversationId,
     conversations,
+    currentAvatarUrl,
     error,
     isLoading,
-    requestCount,
     search,
     selectedTab,
-    unreadCount,
     onConversationSelect,
     onNewMessage,
     onRetry,
@@ -81,52 +82,48 @@ export const ConversationList = memo(function ConversationList({
 
     return (
         <section className="flex size-full min-h-0 flex-col bg-primaryBottom md:w-[350px] md:border-r md:border-line">
-            <header className="shrink-0 px-4 pb-3 pt-4">
-                <div className="flex h-10 items-center justify-between">
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h1 className="text-xl font-bold leading-6 text-main">
-                                <Trans>Messages</Trans>
-                            </h1>
-                            {unreadCount ? (
-                                <span className="rounded-full bg-fireflyBrand px-2 py-0.5 text-[11px] font-bold text-white">
-                                    {unreadCount}
-                                </span>
-                            ) : null}
-                        </div>
+            <header className="shrink-0">
+                <div className="flex h-[60px] items-center justify-between border-b border-line px-4">
+                    <div className="flex min-w-0 items-center gap-2">
+                        <h1 className="text-xl font-bold leading-6 text-main">
+                            <Trans>Messages</Trans>
+                        </h1>
+                        {currentAvatarUrl ? (
+                            <Avatar
+                                src={currentAvatarUrl}
+                                size={20}
+                                alt=""
+                                className="shrink-0 rounded-full border border-line"
+                            />
+                        ) : null}
                     </div>
                     <button
                         type="button"
-                        className="grid size-9 place-items-center rounded-md bg-fireflyBrand text-white transition-opacity hover:opacity-90"
+                        className="shrink-0 text-main transition-opacity hover:opacity-70"
                         aria-label={t`New message`}
                         onClick={onNewMessage}
                     >
-                        <EditIcon width={18} height={18} />
+                        <MessageNotifIcon width={24} height={24} />
                     </button>
                 </div>
 
-                <label className="mt-4 flex h-10 items-center gap-2 rounded-md border border-line bg-lightBg px-3 text-second transition-colors focus-within:border-fireflyBrand">
-                    <SearchIcon width={16} height={16} className="shrink-0" />
-                    <input
-                        id="dm-conversation-search"
-                        aria-keyshortcuts="Control+K Meta+K /"
-                        value={search}
-                        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-main outline-none placeholder:text-second focus:ring-0"
-                        placeholder={t`Search conversations`}
-                        onChange={(event) => onSearchChange(event.target.value)}
-                    />
-                    <kbd className="hidden rounded-md border border-line bg-primaryBottom px-1.5 py-0.5 text-[10px] text-second lg:block">
-                        /
-                    </kbd>
-                </label>
+                <div className="px-4 pt-4">
+                    <label className="flex h-10 items-center gap-2 rounded-xl bg-lightBg px-3 text-second transition-colors focus-within:bg-bg">
+                        <SearchIcon width={16} height={16} className="shrink-0" />
+                        <input
+                            id="dm-conversation-search"
+                            aria-keyshortcuts="Control+K Meta+K /"
+                            value={search}
+                            className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-main outline-none placeholder:text-second focus:ring-0"
+                            placeholder={t`Search conversation`}
+                            onChange={(event) => onSearchChange(event.target.value)}
+                        />
+                    </label>
+                </div>
 
-                <div
-                    className="mt-3 flex gap-1 rounded-md border border-secondaryLine bg-thirdBottom p-1"
-                    role="tablist"
-                >
+                <div className="no-scrollbar flex items-center gap-4 overflow-x-auto p-4" role="tablist">
                     {TABS.map((tab) => {
                         const isSelected = selectedTab === tab.id;
-                        const badge = tab.id === 'unread' ? unreadCount : tab.id === 'requests' ? requestCount : 0;
 
                         return (
                             <button
@@ -134,38 +131,22 @@ export const ConversationList = memo(function ConversationList({
                                 type="button"
                                 role="tab"
                                 aria-selected={isSelected}
-                                className={classNames(
-                                    'flex h-8 flex-1 items-center justify-center gap-1.5 rounded text-sm font-medium transition-colors',
-                                    {
-                                        'bg-lightBg text-highlight': isSelected,
-                                        'text-second hover:text-highlight': !isSelected,
-                                    },
-                                )}
+                                className={classNames('shrink-0 rounded-full text-base font-medium transition-colors', {
+                                    'bg-main px-4 py-1.5 text-primaryBottom': isSelected,
+                                    'text-second hover:text-main': !isSelected,
+                                })}
                                 onClick={() => onTabChange(tab.id)}
                             >
                                 {tab.label}
-                                {badge ? (
-                                    <span
-                                        className={classNames(
-                                            'grid min-w-4 place-items-center rounded-full px-1 text-[10px]',
-                                            {
-                                                'bg-fireflyBrand text-white': isSelected,
-                                                'bg-line text-main': !isSelected,
-                                            },
-                                        )}
-                                    >
-                                        {badge}
-                                    </span>
-                                ) : null}
                             </button>
                         );
                     })}
                 </div>
             </header>
 
-            <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+            <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto pb-4">
                 {isLoading ? (
-                    <div className="space-y-2 px-1 py-2">
+                    <div className="space-y-2 px-3 py-2">
                         {Array.from({ length: 5 }, (_, index) => (
                             <div key={index} className="h-[72px] animate-pulse rounded-lg bg-lightBg" />
                         ))}
@@ -187,7 +168,7 @@ export const ConversationList = memo(function ConversationList({
                         </button>
                     </div>
                 ) : filteredConversations.length ? (
-                    <div className="space-y-1">
+                    <div>
                         {filteredConversations.map((conversation) => {
                             const isActive = activeConversationId === conversation.id;
 
@@ -196,7 +177,7 @@ export const ConversationList = memo(function ConversationList({
                                     key={conversation.id}
                                     type="button"
                                     className={classNames(
-                                        'group relative flex w-full items-center gap-3 overflow-hidden rounded-lg p-3 text-left transition-colors',
+                                        'flex w-full items-center gap-3 overflow-hidden px-4 py-3 text-left transition-colors',
                                         {
                                             'bg-lightBg': isActive,
                                             'hover:bg-lightBg': !isActive,
@@ -204,48 +185,40 @@ export const ConversationList = memo(function ConversationList({
                                     )}
                                     onClick={() => onConversationSelect(conversation)}
                                 >
-                                    {isActive ? (
-                                        <span className="absolute inset-y-4 left-0 w-0.5 rounded-full bg-fireflyBrand" />
-                                    ) : null}
                                     <ContactAvatar {...conversation} />
                                     <span className="min-w-0 flex-1">
-                                        <span className="flex items-center gap-1.5">
+                                        <span className="flex items-center justify-between gap-2">
+                                            <span className="flex min-w-0 items-center gap-1.5">
+                                                <span className="truncate text-base font-semibold leading-6 text-main">
+                                                    {conversation.name}
+                                                </span>
+                                                {conversation.isMuted ? (
+                                                    <MuteIcon width={12} height={12} className="shrink-0 text-second" />
+                                                ) : null}
+                                            </span>
+                                            <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-second">
+                                                {conversation.isPinned ? (
+                                                    <PinnedIcon width={12} height={12} className="shrink-0" />
+                                                ) : null}
+                                                {formatConversationTime(conversation.lastMessageAt) ||
+                                                    conversation.timestamp}
+                                            </span>
+                                        </span>
+                                        <span className="mt-0.5 flex items-center justify-between gap-2">
                                             <span
-                                                className={classNames('truncate text-sm leading-5 text-main', {
-                                                    'font-bold': conversation.unreadCount > 0,
-                                                    'font-medium': conversation.unreadCount === 0,
+                                                className={classNames('truncate text-sm leading-5', {
+                                                    'font-semibold text-main': conversation.unreadCount > 0,
+                                                    'text-second': conversation.unreadCount === 0,
                                                 })}
                                             >
-                                                {conversation.name}
+                                                {conversation.preview || <Trans>No messages yet</Trans>}
                                             </span>
-                                            {conversation.isPinned ? (
-                                                <PinnedIcon width={12} height={12} className="shrink-0 text-second" />
+                                            {conversation.unreadCount ? (
+                                                <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-danger px-1.5 text-xs font-medium text-white">
+                                                    {formatDmUnreadCount(conversation.unreadCount)}
+                                                </span>
                                             ) : null}
-                                            {conversation.isMuted ? (
-                                                <MuteIcon width={12} height={12} className="shrink-0 text-second" />
-                                            ) : null}
                                         </span>
-                                        <span
-                                            className={classNames('mt-0.5 block truncate text-xs leading-5', {
-                                                'font-semibold text-main': conversation.unreadCount > 0,
-                                                'text-second': conversation.unreadCount === 0,
-                                            })}
-                                        >
-                                            {conversation.preview || <Trans>No messages yet</Trans>}
-                                        </span>
-                                    </span>
-                                    <span className="flex h-10 shrink-0 flex-col items-end justify-between">
-                                        <span className="text-[10px] font-medium text-second">
-                                            {formatConversationTime(conversation.lastMessageAt) ||
-                                                conversation.timestamp}
-                                        </span>
-                                        {conversation.unreadCount ? (
-                                            <span className="grid min-w-5 place-items-center rounded-full bg-fireflyBrand px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                                {conversation.unreadCount}
-                                            </span>
-                                        ) : (
-                                            <span className="size-5" />
-                                        )}
                                     </span>
                                 </button>
                             );
@@ -256,12 +229,52 @@ export const ConversationList = memo(function ConversationList({
                         <div className="mb-4 grid size-12 place-items-center rounded-full bg-lightBg text-second">
                             <SearchIcon width={22} height={22} />
                         </div>
-                        <p className="text-sm font-bold text-main">
-                            <Trans>No conversations found</Trans>
-                        </p>
-                        <p className="mt-1 max-w-52 text-xs leading-5 text-second">
-                            <Trans>Try another name or start a new conversation.</Trans>
-                        </p>
+                        {search.trim() ? (
+                            <>
+                                <p className="text-sm font-bold text-main">
+                                    <Trans>No conversations found</Trans>
+                                </p>
+                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
+                                    <Trans>Try another name or start a new conversation.</Trans>
+                                </p>
+                            </>
+                        ) : selectedTab === 'hidden' ? (
+                            <>
+                                <p className="text-sm font-bold text-main">
+                                    <Trans>No hidden conversations</Trans>
+                                </p>
+                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
+                                    <Trans>Conversations you hide will show up here.</Trans>
+                                </p>
+                            </>
+                        ) : selectedTab === 'requests' ? (
+                            <>
+                                <p className="text-sm font-bold text-main">
+                                    <Trans>No message requests</Trans>
+                                </p>
+                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
+                                    <Trans>Message requests from new people will show up here.</Trans>
+                                </p>
+                            </>
+                        ) : selectedTab === 'unread' ? (
+                            <>
+                                <p className="text-sm font-bold text-main">
+                                    <Trans>No unread messages</Trans>
+                                </p>
+                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
+                                    <Trans>You are all caught up.</Trans>
+                                </p>
+                            </>
+                        ) : (
+                            <>
+                                <p className="text-sm font-bold text-main">
+                                    <Trans>No conversations yet</Trans>
+                                </p>
+                                <p className="mt-1 max-w-52 text-xs leading-5 text-second">
+                                    <Trans>Start a new conversation to see it here.</Trans>
+                                </p>
+                            </>
+                        )}
                     </div>
                 )}
             </div>

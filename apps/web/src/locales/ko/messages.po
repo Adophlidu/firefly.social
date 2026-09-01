@@ -136,9 +136,6 @@ msgstr "임의 선수 쿼드라 킬"
 msgid "firefly.eth reposted your tips"
 msgstr "firefly.eth가 회원님의 팁을 리포스트했습니다"
 
-msgid "Active now"
-msgstr "현재 온라인"
-
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "이메일 주소를 입력하시면 이메일 확인을 위해 일회성 인증 코드를 보내드립니다."
 
@@ -458,9 +455,6 @@ msgstr "거래 좋아요 취소에 실패했습니다."
 msgid "No"
 msgstr "아니요"
 
-msgid "People"
-msgstr "사용자"
-
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "다중 기기 로그인을 비활성화하는 데 실패했습니다. 나중에 다시 시도해 주세요."
 
@@ -521,6 +515,9 @@ msgstr "게시물 번역"
 
 msgid "Sell / Short"
 msgstr "매도 / 숏"
+
+msgid "Delete conversation"
+msgstr "대화 삭제"
 
 msgid "Set Password"
 msgstr "비밀번호 설정"
@@ -781,6 +778,9 @@ msgstr "외부 호출 기능이 포함되어 있습니다. 프로젝트 소유�
 
 msgid "Solana"
 msgstr "Solana"
+
+msgid "No unread messages"
+msgstr "읽지 않은 메시지가 없습니다"
 
 msgid "Search in profile"
 msgstr "프로필에서 검색"
@@ -1300,6 +1300,9 @@ msgstr "이 QR 코드를 스캔하고 Farcaster 모바일 앱에서 확인하여
 msgid "Made 1 wallet lookup"
 msgstr "지갑 조회 1회를 완료함"
 
+msgid "Follow {displayHandle}"
+msgstr "{displayHandle} 팔로우"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[이미지]} Video {[동영상]} Audio {[오디오]} Poll {[투표]} other {}}"
@@ -1431,6 +1434,9 @@ msgstr "이 토큰은 허니팟일 수 있습니다."
 msgid "<0>today</0><1>${0}</1>"
 msgstr "<0>오늘</0><1>${0}</1>"
 
+msgid "Search conversation"
+msgstr "대화 검색"
+
 msgid "Insufficient Balance for Gas Fee"
 msgstr "가스 수수료를 위한 잔액이 부족합니다"
 
@@ -1439,9 +1445,6 @@ msgstr "출금이 제출되었습니다."
 
 msgid "Current Positions"
 msgstr "현재 포지션"
-
-msgid "Press Enter to send · Shift + Enter for a new line"
-msgstr "Enter로 전송 · Shift + Enter로 줄바꿈"
 
 msgid "Game N Winner"
 msgstr "N 게임 승자"
@@ -1511,9 +1514,6 @@ msgstr "북마크에서 삭제하지 못했습니다"
 
 msgid "Minutes"
 msgstr "분"
-
-msgid "You follow each other on Lens. This conversation is private."
-msgstr "Lens에서 서로 팔로우하고 있습니다. 이 대화는 비공개입니다."
 
 #. placeholder {0}: resolveSourceName(Source.Bsky)
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
@@ -1732,6 +1732,9 @@ msgstr "{recipientName}님에게 메시지"
 
 msgid "FINAL"
 msgstr "FINAL"
+
+msgid "New Message"
+msgstr "새 메시지"
 
 #. placeholder {0}: author.handle
 msgid "Unfollow @{0}"
@@ -2074,6 +2077,9 @@ msgstr "이벤트 상태"
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "{3}에서 <0>@{0}</0>, <1>@{1}</1> 및 <2>외 {2}명</2>에게 답글 중"
 
+msgid "Mute {displayHandle}"
+msgstr "{displayHandle} 음소거"
+
 msgid "Connect Wallet"
 msgstr "지갑 연결"
 
@@ -2121,6 +2127,9 @@ msgstr "/{0}의 모든 게시물이 숨겨집니다"
 
 msgid "Created"
 msgstr "생성됨"
+
+msgid "Hidden"
+msgstr "숨김"
 
 msgid "The content of this account is currently unavailable"
 msgstr "이 계정의 콘텐츠를 현재 이용할 수 없습니다"
@@ -2299,6 +2308,9 @@ msgstr "동영상 미리보기"
 
 msgid "Newest"
 msgstr "최신"
+
+msgid "Conversations you hide will show up here."
+msgstr "숨긴 대화가 여기에 표시됩니다."
 
 msgid "Current price"
 msgstr "현재 가격"
@@ -2694,9 +2706,6 @@ msgstr "오버"
 msgid "Darkweb transactions."
 msgstr "다크웹 거래."
 
-msgid "Add GIF"
-msgstr "GIF 추가"
-
 msgid "Resolution"
 msgstr "결산"
 
@@ -2895,6 +2904,9 @@ msgstr "모바일 앱"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "QR 코드를 스캔하고 Farcaster 모바일 앱에서 확인하여 공개 프로필을 사용하세요."
 
+msgid "Hide conversation"
+msgstr "대화 숨기기"
+
 msgid "The frame server failed to process the request."
 msgstr "frame 서버가 요청을 처리하지 못했습니다."
 
@@ -3052,6 +3064,9 @@ msgstr "월"
 msgid "Failed to un-bookmark post."
 msgstr "게시물 북마크 해제에 실패했습니다."
 
+msgid "Message requests from new people will show up here."
+msgstr "새로운 사람의 메시지 요청이 여기에 표시됩니다."
+
 msgid "Channel"
 msgstr "채널"
 
@@ -3109,6 +3124,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "럭키 드롭이 생성되었습니다"
+
+msgid "This action is not available yet."
+msgstr "이 작업은 아직 사용할 수 없습니다."
 
 msgid "New order size"
 msgstr "새 주문 수량"
@@ -3401,6 +3419,9 @@ msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스
 
 msgid "Order update submitted."
 msgstr "주문 업데이트가 제출되었습니다."
+
+msgid "Choose from your existing conversations, or start a new one."
+msgstr "기존 대화에서 선택하거나 새 대화를 시작하세요."
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
@@ -3820,6 +3841,9 @@ msgstr "마켓"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
 
+msgid "Start Conversation"
+msgstr "대화 시작"
+
 msgid "Executed"
 msgstr "실행됨"
 
@@ -3896,6 +3920,9 @@ msgstr "{0} 주소의 토큰 중 {formatted}을(를) {who}에게 전송"
 msgid "{0} bytes"
 msgstr "{0}바이트"
 
+msgid "Start a new conversation to see it here."
+msgstr "새 대화를 시작하면 여기에 표시됩니다."
+
 msgid "Failed to create anonymous post"
 msgstr "익명 게시물 생성에 실패했습니다"
 
@@ -3951,9 +3978,6 @@ msgstr "문제가 발생했습니다. 나중에 다시 시도해 주세요."
 msgid "Deploy contract"
 msgstr "컨트랙트 배포"
 
-msgid "Messages are tied to your active Lens account."
-msgstr "메시지는 현재 사용 중인 Lens 계정에 연결되어 있습니다."
-
 #. placeholder {0}: channel.name
 msgid "Removed #{0} on {sourceName}"
 msgstr "{sourceName}에서 #{0} 제거함"
@@ -3990,6 +4014,9 @@ msgstr "총 맵"
 
 msgid "Set Handicap"
 msgstr "세트 핸디캡"
+
+msgid "Photo Library"
+msgstr "사진 보관함"
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -4139,6 +4166,9 @@ msgstr "게임을 불러오지 못했습니다"
 msgid "No financial crime involved."
 msgstr "금융 범죄가 관련되어 있지 않습니다."
 
+msgid "No conversations yet"
+msgstr "아직 대화가 없습니다"
+
 msgid "Sign Up"
 msgstr "가입"
 
@@ -4147,9 +4177,6 @@ msgstr "비밀번호 확인에 실패했습니다."
 
 msgid "Any Player Rampage"
 msgstr "임의 선수 램페이지"
-
-msgid "Add media"
-msgstr "미디어 추가"
 
 msgid "Club"
 msgstr "클럽"
@@ -4703,9 +4730,6 @@ msgstr "Firefly ID가 활성화되었습니다."
 msgid "Full screen"
 msgstr ""
 
-msgid "Search conversations"
-msgstr "대화 검색"
-
 msgid "Map Handicap"
 msgstr "맵 핸디캡"
 
@@ -4910,6 +4934,9 @@ msgstr "지갑 연결 중"
 
 msgid "Team to Advance"
 msgstr "진출 팀"
+
+msgid "You are all caught up."
+msgstr "모든 메시지를 확인했습니다."
 
 msgid "Report article"
 msgstr "아티클 신고"
@@ -5175,9 +5202,6 @@ msgstr "클럽 참여에 실패했습니다."
 msgid "Show more tokens with small balances"
 msgstr "소액 잔액 토큰 더 보기"
 
-msgid "Add emoji"
-msgstr "이모지 추가"
-
 msgid "Swapped"
 msgstr "스왑함"
 
@@ -5361,8 +5385,8 @@ msgstr "축하합니다!"
 msgid "Post added to your Bookmarks"
 msgstr "게시물이 북마크에 추가되었습니다"
 
-msgid "Select a conversation or start a new one."
-msgstr "대화를 선택하거나 새 대화를 시작하세요."
+msgid "No hidden conversations"
+msgstr "숨긴 대화가 없습니다"
 
 msgid "Most Kills"
 msgstr "최다 킬"
@@ -5418,6 +5442,9 @@ msgstr "우승자"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "어떤 앱이나 사람과도 공유하지 않는 것을 권장합니다."
+
+msgid "No message requests"
+msgstr "메시지 요청이 없습니다"
 
 msgid "Bookmarked Token"
 msgstr "북마크한 토큰"
@@ -6040,6 +6067,9 @@ msgstr "총 금액"
 msgid "Invalid signer key"
 msgstr "유효하지 않은 서명 키"
 
+msgid "Add attachment"
+msgstr "첨부 파일 추가"
+
 msgid "Unmuted {walletHandle}."
 msgstr "{walletHandle} 숨김을 해제했습니다."
 
@@ -6072,6 +6102,9 @@ msgstr "토큰 숨김이 해제되었습니다."
 
 msgid "Password updated successfully."
 msgstr "비밀번호가 업데이트되었습니다."
+
+msgid "Show conversation"
+msgstr "대화 표시"
 
 msgid "Profile"
 msgstr "프로필"
@@ -6876,6 +6909,9 @@ msgstr "{sourceName}에서 @{0} 차단에 실패했습니다."
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "View Profile"
+msgstr "프로필 보기"
+
 msgid "Hide assets < 1 USD"
 msgstr "1달러 미만 자산 숨기기"
 
@@ -6964,6 +7000,9 @@ msgstr "팁에 좋아요를 눌렀습니다."
 
 msgid "Trades"
 msgstr "거래"
+
+msgid "Unmute {displayHandle}"
+msgstr "{displayHandle} 음소거 해제"
 
 msgid "OK"
 msgstr "확인"

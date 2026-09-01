@@ -3,7 +3,7 @@
 import type { RealtimeChannel, RealtimeClient } from '@supabase/realtime-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { jwtDecode } from 'jwt-decode';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { dmKeys } from '#/hooks/useDmSession.js';
 import { logger } from '#/libs/Logger.js';
@@ -77,13 +77,9 @@ export function shouldRefreshRealtimeToken(token: string | undefined, now = Date
 export function useDmRealtime(account: string | undefined, activeChannelId: string | undefined) {
     const queryClient = useQueryClient();
     const activeChannelIdRef = useRef(activeChannelId);
-    const counterSuppressionGenerationRef = useRef(0);
-    const [isActiveChannelCounterRefreshSuppressed, setIsActiveChannelCounterRefreshSuppressed] = useState(false);
 
     useEffect(() => {
         activeChannelIdRef.current = activeChannelId;
-        counterSuppressionGenerationRef.current += 1;
-        setIsActiveChannelCounterRefreshSuppressed(false);
     }, [activeChannelId]);
 
     useEffect(() => {
@@ -101,7 +97,6 @@ export function useDmRealtime(account: string | undefined, activeChannelId: stri
         const pendingChannelIds = new Set<string>();
         let shouldRefreshChannels = false;
         let shouldRefreshCounters = false;
-        let counterSuppressionReleaseGeneration: number | undefined;
 
         const flush = () => {
             flushTimer = undefined;
@@ -123,15 +118,7 @@ export function useDmRealtime(account: string | undefined, activeChannelId: stri
             }
 
             pendingChannelIds.clear();
-
-            const releaseGeneration = counterSuppressionReleaseGeneration;
-            counterSuppressionReleaseGeneration = undefined;
-            if (releaseGeneration !== undefined) {
-                void Promise.all(refreshes).then(() => {
-                    if (isDisposed || counterSuppressionGenerationRef.current !== releaseGeneration) return;
-                    setIsActiveChannelCounterRefreshSuppressed(false);
-                });
-            }
+            void Promise.all(refreshes);
         };
 
         const scheduleRefresh = (channelId?: string, refreshCounters = true) => {
@@ -141,32 +128,21 @@ export function useDmRealtime(account: string | undefined, activeChannelId: stri
             if (!flushTimer) flushTimer = setTimeout(flush, REALTIME_REFETCH_DEBOUNCE_MS);
         };
 
-        const suppressActiveChannelCounterRefresh = () => {
-            counterSuppressionGenerationRef.current += 1;
-            setIsActiveChannelCounterRefreshSuppressed(true);
-        };
         const handleMessage = (payload: ChangePayload) => {
             const channelId = getPayloadChannelId(payload);
-            const refreshCounters = shouldRefreshDmCounters(channelId, activeChannelIdRef.current);
-            if (!refreshCounters) suppressActiveChannelCounterRefresh();
-            scheduleRefresh(channelId, refreshCounters);
+            scheduleRefresh(channelId, shouldRefreshDmCounters(channelId, activeChannelIdRef.current));
         };
         const handleChannelChange = (payload: ChangePayload) => {
             const channelId = getPayloadChannelId(payload) ?? getPayloadRowId(payload);
-            const refreshCounters = shouldRefreshDmCounters(channelId, activeChannelIdRef.current);
-            if (!refreshCounters) suppressActiveChannelCounterRefresh();
-            scheduleRefresh(channelId, refreshCounters);
+            scheduleRefresh(channelId, shouldRefreshDmCounters(channelId, activeChannelIdRef.current));
         };
         const handleMembershipChange = (payload: ChangePayload) => {
             const channelId = getPayloadChannelId(payload) ?? getPayloadRowId(payload);
             const isActiveChannelRead = getPayloadUnreadCount(payload) === 0;
-            const refreshCounters = shouldRefreshDmCounters(channelId, activeChannelIdRef.current, isActiveChannelRead);
-            if (!refreshCounters) {
-                suppressActiveChannelCounterRefresh();
-            } else if (channelId === activeChannelIdRef.current && isActiveChannelRead) {
-                counterSuppressionReleaseGeneration = counterSuppressionGenerationRef.current;
-            }
-            scheduleRefresh(channelId, refreshCounters);
+            scheduleRefresh(
+                channelId,
+                shouldRefreshDmCounters(channelId, activeChannelIdRef.current, isActiveChannelRead),
+            );
         };
         const handleStatus = (status: string) => {
             if (status === 'SUBSCRIBED' && !hasCaughtUp) {
@@ -273,6 +249,4 @@ export function useDmRealtime(account: string | undefined, activeChannelId: stri
             channels = [];
         };
     }, [account, queryClient]);
-
-    return isActiveChannelCounterRefreshSuppressed;
 }

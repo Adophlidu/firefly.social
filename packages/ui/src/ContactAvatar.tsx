@@ -7,13 +7,14 @@ interface ContactAvatarProps {
     avatarClassName?: string;
     avatarUrl?: string;
     isOnline?: boolean;
-    size?: 'sm' | 'md' | 'lg';
+    size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 const SIZE_CLASS_NAMES = {
     sm: 'size-9 text-[11px]',
     md: 'size-12 text-sm',
     lg: 'size-14 text-base',
+    xl: 'size-20 text-lg',
 } as const;
 
 export const ContactAvatar = memo(function ContactAvatar({

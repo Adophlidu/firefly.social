@@ -1,5 +1,6 @@
 'use client';
 
+import ConversationBoxIcon from '@dimensiondev/assets/conversation-box.svg';
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { Source } from '@dimensiondev/enums';
 import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
@@ -38,7 +39,6 @@ import {
     mergeDmLastMessages,
     useAuthenticatedDmAccount,
     useDmChannels,
-    useDmCounters,
     useDmLastMessages,
     useStartDmChat,
 } from '#/hooks/useDirectMessages.js';
@@ -83,6 +83,7 @@ function toConversation(
         lastReadMessageId: channel.channel_membership.last_read_message_id,
         isMuted: channel.channel_membership.is_muted,
         isPinned: channel.channel_membership.is_pinned,
+        isHidden: channel.channel_membership.is_hidden,
         isRequest,
     };
 }
@@ -115,7 +116,8 @@ export const DirectMessages = memo(function DirectMessages() {
     const targetUserId = searchParams.get('to')?.trim();
     const initialConversationId = searchParams.get('channel')?.trim() || undefined;
     const tabParam = searchParams.get('tab');
-    const initialTab: InboxTab = tabParam === 'unread' || tabParam === 'requests' ? tabParam : 'all';
+    const initialTab: InboxTab =
+        tabParam === 'unread' || tabParam === 'requests' || tabParam === 'hidden' ? tabParam : 'all';
     const { identity, account, authenticatedAccount } = useAuthenticatedDmAccount();
     const [activeConversationId, setActiveConversationId] = useState<string | undefined>(initialConversationId);
     const [retainedConversation, setRetainedConversation] = useState<RetainedConversation>();
@@ -177,18 +179,10 @@ export const DirectMessages = memo(function DirectMessages() {
             }),
         [activeConversationId, conversations, restoredConversation, retainedConversation, selectedTab],
     );
-    const counters = useDmCounters(authenticatedAccount);
     const isThreadVisible = isDmThreadVisible(isDesktop, isMobileThreadOpen);
     const isActiveConversationViewed = isDmThreadActive(Boolean(activeConversation), isDesktop, isMobileThreadOpen);
     const viewedConversationId = isActiveConversationViewed ? activeConversation?.id : undefined;
-    const isActiveChannelCounterRefreshSuppressed = useDmRealtime(authenticatedAccount, viewedConversationId);
-    const visibleUnreadCount = Math.max(
-        0,
-        (counters.data?.total_unread_count ?? 0) -
-            (isActiveConversationViewed && !isActiveChannelCounterRefreshSuppressed
-                ? (activeConversation?.unreadCount ?? 0)
-                : 0),
-    );
+    useDmRealtime(authenticatedAccount, viewedConversationId);
     const visibleConversations = useMemo(
         () => clearViewedConversationUnread(displayedConversations, viewedConversationId),
         [displayedConversations, viewedConversationId],
@@ -390,12 +384,11 @@ export const DirectMessages = memo(function DirectMessages() {
                     <ConversationList
                         activeConversationId={highlightedConversationId}
                         conversations={visibleConversations}
+                        currentAvatarUrl={identity.profile?.pfp}
                         error={channelsQuery.error}
                         isLoading={channelsQuery.isPending}
-                        requestCount={counters.data?.requests_count ?? 0}
                         search={search}
                         selectedTab={selectedTab}
-                        unreadCount={visibleUnreadCount}
                         onConversationSelect={handleConversationSelect}
                         onNewMessage={() => setIsNewMessageOpen(true)}
                         onRetry={() => void channelsQuery.refetch()}
@@ -418,13 +411,28 @@ export const DirectMessages = memo(function DirectMessages() {
                             onConversationListToggle={handleConversationListToggle}
                         />
                     ) : (
-                        <div className="relative flex flex-1 items-center justify-center text-sm text-second">
+                        <div className="relative flex flex-1 flex-col items-center justify-center px-6 text-center">
                             <ConversationListToggle
                                 className="absolute left-4 top-4"
                                 isCollapsed={isConversationListCollapsed}
                                 onToggle={handleConversationListToggle}
                             />
-                            <Trans>Select a conversation or start a new one.</Trans>
+                            <div className="bg-fireflyBrand/10 grid size-16 place-items-center rounded-full text-fireflyBrand">
+                                <ConversationBoxIcon width={36} height={36} />
+                            </div>
+                            <h2 className="mt-4 text-2xl font-semibold leading-9 text-main">
+                                <Trans>Start Conversation</Trans>
+                            </h2>
+                            <p className="mt-1 text-sm text-second">
+                                <Trans>Choose from your existing conversations, or start a new one.</Trans>
+                            </p>
+                            <button
+                                type="button"
+                                className="mt-8 rounded-full bg-main px-4 py-2 text-base font-medium text-primaryBottom transition-opacity hover:opacity-90"
+                                onClick={() => setIsNewMessageOpen(true)}
+                            >
+                                <Trans>New Message</Trans>
+                            </button>
                         </div>
                     )}
                 </div>

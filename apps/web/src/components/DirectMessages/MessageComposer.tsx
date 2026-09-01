@@ -1,11 +1,14 @@
 'use client';
 
+import AddIcon from '@dimensiondev/assets/add-small.svg';
+import ArrowUpIcon from '@dimensiondev/assets/arrow-up-send.svg';
 import GalleryIcon from '@dimensiondev/assets/gallery.svg';
 import GifIcon from '@dimensiondev/assets/gif.svg';
 import PlayIcon from '@dimensiondev/assets/play.svg';
-import SendIcon from '@dimensiondev/assets/send.svg';
-import { ComposerToolButton } from '@dimensiondev/ui/ComposerToolButton';
+import { MenuButton } from '@dimensiondev/ui/MenuButton';
+import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { MenuItem } from '@headlessui/react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import {
@@ -13,28 +16,24 @@ import {
     type ClipboardEvent,
     type KeyboardEvent,
     memo,
-    useCallback,
     useEffect,
     useLayoutEffect,
     useRef,
     useState,
 } from 'react';
 
-import { DmEmojiPicker } from '#/components/DirectMessages/DmEmojiPicker.js';
 import { DmGifPicker } from '#/components/DirectMessages/DmGifPicker.js';
 import type { MessageDraft } from '#/components/DirectMessages/types.js';
 import { useComposerHistory } from '#/components/DirectMessages/useComposerHistory.js';
-import { Tips } from '#/components/Tips/index.js';
+import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
-import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import {
     MAX_CHAT_ATTACHMENT_BYTES,
     MAX_CHAT_ATTACHMENTS,
     MAX_CHAT_MESSAGE_LENGTH,
 } from '#/providers/orb/chat/constants.js';
 import type { DmAttachmentDraft } from '#/providers/orb/chat/types.js';
-import type { FireflyIdentity } from '#/providers/types/Firefly.js';
 
 // Show the character counter as the message approaches the limit.
 const MESSAGE_LENGTH_COUNTER_THRESHOLD = MAX_CHAT_MESSAGE_LENGTH - 80;
@@ -44,11 +43,6 @@ const MAX_COMPOSER_HEIGHT_PX = 112;
 interface MessageComposerProps {
     recipientName: string;
     onSend: (draft: MessageDraft) => void;
-    tip?: {
-        identity: FireflyIdentity;
-        handle: string;
-        onSuccess: (result: TipsSuccessResult) => Promise<void>;
-    };
 }
 
 // The full editable state of the composer. Every edit produces a snapshot of this, so a future
@@ -61,7 +55,7 @@ interface ComposerState {
 
 const EMPTY_COMPOSER_STATE: ComposerState = { content: '', selection: { start: 0, end: 0 }, attachments: [] };
 
-export const MessageComposer = memo(function MessageComposer({ recipientName, onSend, tip }: MessageComposerProps) {
+export const MessageComposer = memo(function MessageComposer({ recipientName, onSend }: MessageComposerProps) {
     const history = useComposerHistory<ComposerState>(EMPTY_COMPOSER_STATE);
     const { content, attachments } = history.state;
     const [isGifPickerOpen, setIsGifPickerOpen] = useState(false);
@@ -106,13 +100,6 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
         textarea.focus();
         textarea.setSelectionRange(history.state.selection.start, history.state.selection.end);
     }, [history.state]);
-
-    const readSelection = useCallback((fallback: number) => {
-        const textarea = textareaRef.current;
-        const start = textarea?.selectionStart ?? fallback;
-        const end = textarea?.selectionEnd ?? start;
-        return { start, end };
-    }, []);
 
     const handleSend = () => {
         const nextContent = content.trim();
@@ -230,16 +217,6 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
         }));
     };
 
-    const handleEmojiSelected = (emoji: string) => {
-        const { start, end } = readSelection(content.length);
-        const nextContent = `${content.slice(0, start)}${emoji}${content.slice(end)}`;
-        if (nextContent.length > MAX_CHAT_MESSAGE_LENGTH) return;
-
-        const caret = start + emoji.length;
-        pendingSelectionRef.current = true;
-        history.commit((prev) => ({ ...prev, content: nextContent, selection: { start: caret, end: caret } }));
-    };
-
     const handleTextChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
         const { value, selectionStart, selectionEnd } = event.target;
         const selection = { start: selectionStart, end: selectionEnd };
@@ -282,58 +259,120 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
     };
 
     return (
-        <div className="shrink-0 border-t border-line bg-primaryBottom px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 md:px-5 md:pb-4">
-            <div className="rounded-xl border border-line bg-lightBg px-3 py-2 transition-colors focus-within:border-fireflyBrand focus-within:bg-primaryBottom">
-                {attachments.length ? (
-                    <div className="no-scrollbar mb-3 flex gap-2 overflow-x-auto px-1">
-                        {attachments.map((attachment) => (
-                            <div
-                                key={attachment.id}
-                                className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-line"
-                            >
-                                {attachment.type.startsWith('video/') ? (
-                                    <>
-                                        <video
-                                            src={attachment.url}
-                                            muted
-                                            playsInline
-                                            preload="metadata"
-                                            className="size-full object-cover"
-                                        />
-                                        <span className="pointer-events-none absolute inset-0 grid place-items-center bg-black/10 text-white">
-                                            <span className="grid size-7 place-items-center rounded-full bg-black/55">
-                                                <PlayIcon width={12} height={12} />
-                                            </span>
-                                        </span>
-                                    </>
-                                ) : (
-                                    // Local object URLs and GIF hosts are not compatible with the Next Image allowlist.
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
+        <div className="shrink-0 bg-primaryBottom px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-3 md:pt-4">
+            {attachments.length ? (
+                <div className="no-scrollbar mb-3 flex gap-2 overflow-x-auto px-1">
+                    {attachments.map((attachment) => (
+                        <div
+                            key={attachment.id}
+                            className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-line"
+                        >
+                            {attachment.type.startsWith('video/') ? (
+                                <>
+                                    <video
                                         src={attachment.url}
-                                        alt=""
+                                        muted
+                                        playsInline
+                                        preload="metadata"
                                         className="size-full object-cover"
-                                        onLoad={(event) => handleImageReady(attachment.id, event.currentTarget)}
                                     />
-                                )}
-                                <button
-                                    type="button"
-                                    className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-black/65 text-xs font-bold text-white"
-                                    aria-label={t`Remove attachment`}
-                                    onClick={() => handleRemoveAttachment(attachment.id)}
+                                    <span className="pointer-events-none absolute inset-0 grid place-items-center bg-black/10 text-white">
+                                        <span className="grid size-7 place-items-center rounded-full bg-black/55">
+                                            <PlayIcon width={12} height={12} />
+                                        </span>
+                                    </span>
+                                </>
+                            ) : (
+                                // Local object URLs and GIF hosts are not compatible with the Next Image allowlist.
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                    src={attachment.url}
+                                    alt=""
+                                    className="size-full object-cover"
+                                    onLoad={(event) => handleImageReady(attachment.id, event.currentTarget)}
+                                />
+                            )}
+                            <button
+                                type="button"
+                                className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-black/65 text-xs font-bold text-white"
+                                aria-label={t`Remove attachment`}
+                                onClick={() => handleRemoveAttachment(attachment.id)}
+                            >
+                                ×
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            ) : null}
+            {content.length > MESSAGE_LENGTH_COUNTER_THRESHOLD ? (
+                <p
+                    className={classNames('mb-1 px-2 text-right text-[10px] font-medium', {
+                        'text-danger': content.length >= MAX_CHAT_MESSAGE_LENGTH,
+                        'text-second': content.length < MAX_CHAT_MESSAGE_LENGTH,
+                    })}
+                >
+                    {content.length}/{MAX_CHAT_MESSAGE_LENGTH}
+                </p>
+            ) : null}
+            <div className="flex min-h-12 items-end gap-3 rounded-3xl bg-lightBg p-1.5">
+                <MoreActionMenu
+                    className="z-10 shrink-0"
+                    loginRequired={false}
+                    buttonProps={{
+                        className: classNames(
+                            'size-9 justify-center rounded-full bg-primaryBottom text-main transition-opacity',
+                            isAttachmentsFull ? 'cursor-not-allowed opacity-50' : 'hover:opacity-80',
+                        ),
+                        disabled: isAttachmentsFull,
+                        'aria-label': t`Add attachment`,
+                    }}
+                    button={<AddIcon width={18} height={18} />}
+                >
+                    {({ close }) => (
+                        <MenuGroup anchor="top start" className="min-w-[200px]">
+                            <MenuItem>
+                                <MenuButton
+                                    onClick={() => {
+                                        close();
+                                        mediaInputRef.current?.click();
+                                    }}
                                 >
-                                    ×
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                ) : null}
+                                    <GalleryIcon width={18} height={18} />
+                                    <span className="font-bold">
+                                        <Trans>Photo Library</Trans>
+                                    </span>
+                                </MenuButton>
+                            </MenuItem>
+                            <MenuItem>
+                                <MenuButton
+                                    onClick={() => {
+                                        close();
+                                        setIsGifPickerOpen(true);
+                                    }}
+                                >
+                                    <GifIcon width={18} height={18} viewBox="0 0 24 24" />
+                                    <span className="font-bold">
+                                        <Trans>GIF</Trans>
+                                    </span>
+                                </MenuButton>
+                            </MenuItem>
+                        </MenuGroup>
+                    )}
+                </MoreActionMenu>
+                <input
+                    ref={mediaInputRef}
+                    type="file"
+                    accept="image/*,video/*"
+                    multiple
+                    className="hidden"
+                    onChange={handleMediaChange}
+                />
                 <textarea
                     ref={textareaRef}
                     rows={1}
                     value={content}
                     maxLength={MAX_CHAT_MESSAGE_LENGTH}
-                    className="block max-h-28 min-h-6 w-full resize-none border-0 bg-transparent px-1 py-0 text-sm leading-5 text-main outline-none placeholder:text-second focus:ring-0"
+                    className="mb-1 block max-h-28 min-h-6 min-w-0 flex-1 resize-none border-0 bg-transparent px-1 py-0 text-sm leading-5 text-main outline-none placeholder:text-second focus:ring-0"
                     placeholder={t`Message ${recipientName}`}
                     onChange={handleTextChange}
                     onPaste={handlePaste}
@@ -366,72 +405,19 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                     }}
                     onKeyDown={handleKeyDown}
                 />
-                <div className="mt-1.5 flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-second">
-                        <ComposerToolButton
-                            icon={<GalleryIcon width={18} height={18} />}
-                            label={t`Add media`}
-                            disabled={isAttachmentsFull}
-                            onClick={() => mediaInputRef.current?.click()}
-                        />
-                        <input
-                            ref={mediaInputRef}
-                            type="file"
-                            accept="image/*,video/*"
-                            multiple
-                            className="hidden"
-                            onChange={handleMediaChange}
-                        />
-                        <ComposerToolButton
-                            icon={<GifIcon width={18} height={18} viewBox="0 0 24 24" />}
-                            label={t`Add GIF`}
-                            disabled={isAttachmentsFull}
-                            onClick={() => setIsGifPickerOpen(true)}
-                        />
-                        <DmEmojiPicker onSelect={handleEmojiSelected} />
-                        {tip ? (
-                            <Tips
-                                identity={tip.identity}
-                                handle={tip.handle}
-                                closeOnSuccess
-                                toolbar
-                                tooltipDisabled
-                                onSuccess={tip.onSuccess}
-                            />
-                        ) : null}
-                    </div>
-                    <div className="flex items-center gap-3">
-                        {content.length > MESSAGE_LENGTH_COUNTER_THRESHOLD ? (
-                            <span
-                                className={classNames('text-[10px] font-medium', {
-                                    'text-red-500': content.length >= MAX_CHAT_MESSAGE_LENGTH,
-                                    'text-second': content.length < MAX_CHAT_MESSAGE_LENGTH,
-                                })}
-                            >
-                                {content.length}/{MAX_CHAT_MESSAGE_LENGTH}
-                            </span>
-                        ) : null}
-                        <button
-                            type="button"
-                            disabled={!canSend}
-                            className={classNames(
-                                'flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-bold transition-colors',
-                                {
-                                    'bg-fireflyBrand text-white hover:opacity-90': canSend,
-                                    'cursor-not-allowed bg-transparent text-second': !canSend,
-                                },
-                            )}
-                            onClick={handleSend}
-                        >
-                            <Trans>Send</Trans>
-                            <SendIcon width={14} height={14} />
-                        </button>
-                    </div>
-                </div>
+                <button
+                    type="button"
+                    disabled={!canSend}
+                    className={classNames('grid size-9 shrink-0 place-items-center rounded-full transition-colors', {
+                        'bg-fireflyBrand text-white hover:opacity-90': canSend,
+                        'cursor-not-allowed bg-line text-second': !canSend,
+                    })}
+                    aria-label={t`Send`}
+                    onClick={handleSend}
+                >
+                    <ArrowUpIcon width={17} height={17} />
+                </button>
             </div>
-            <p className="mt-2 hidden text-center text-xs text-second md:block">
-                <Trans>Press Enter to send · Shift + Enter for a new line</Trans>
-            </p>
             <DmGifPicker
                 open={isGifPickerOpen}
                 onClose={() => setIsGifPickerOpen(false)}

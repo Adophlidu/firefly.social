@@ -1,7 +1,6 @@
 /// @vitest-environment jsdom
 // cspell:ignore nihao pinyin
 
-import { Source } from '@dimensiondev/enums';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -9,63 +8,30 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js';
 import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '#/providers/orb/chat/constants.js';
 
-const { tipsMock } = vi.hoisted(() => ({ tipsMock: vi.fn((_props: unknown) => null) }));
-
 vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueErrorMessage: vi.fn() }));
-vi.mock('@dimensiondev/assets/emoji.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/add-small.svg', () => ({ default: () => null }));
+vi.mock('@dimensiondev/assets/arrow-up-send.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/gallery.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/gif.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/play.svg', () => ({ default: () => null }));
-vi.mock('@dimensiondev/assets/send.svg', () => ({ default: () => null }));
 vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: unknown }) => children }));
 vi.mock('@lingui/core/macro', () => ({
     t: (strings: TemplateStringsArray, ...values: unknown[]) =>
         strings.reduce((acc, part, index) => acc + part + (index < values.length ? String(values[index]) : ''), ''),
 }));
-vi.mock('#/components/DirectMessages/DmEmojiPicker.js', async () => {
-    const { createElement } = await import('react');
-    return {
-        DmEmojiPicker: ({ onSelect }: { onSelect: (emoji: string) => void }) =>
-            createElement('button', { type: 'button', onClick: () => onSelect('🙂') }, 'Add emoji'),
-    };
-});
+// The attach menu wraps the trigger in project-level menu chrome that drags in login state and
+// stores; the composer tests drive the hidden file input directly, so the menu can be inert.
+vi.mock('#/components/MoreActionMenu.js', () => ({ MoreActionMenu: () => null }));
 vi.mock('#/components/DirectMessages/DmGifPicker.js', () => ({ DmGifPicker: () => null }));
-vi.mock('#/components/Tips/index.js', () => ({ Tips: (props: unknown) => tipsMock(props) }));
 vi.mock('#/helpers/getVideoMetadata.js', () => ({
     getVideoMetadata: () => Promise.resolve({ duration: 12, width: 1920, height: 1080 }),
 }));
 
 afterEach(() => {
     cleanup();
-    tipsMock.mockClear();
 });
 
 describe('MessageComposer', () => {
-    test('passes the current recipient to the real Tips flow using toolbar styling', () => {
-        const onSuccess = vi.fn();
-        render(
-            createElement(MessageComposer, {
-                recipientName: 'Alice',
-                onSend: vi.fn(),
-                tip: {
-                    identity: { source: Source.Lens, id: '0xrecipient' },
-                    handle: 'alice',
-                    onSuccess,
-                },
-            }),
-        );
-
-        expect(tipsMock).toHaveBeenCalledWith(
-            expect.objectContaining({
-                identity: { source: Source.Lens, id: '0xrecipient' },
-                handle: 'alice',
-                closeOnSuccess: true,
-                onSuccess,
-                toolbar: true,
-            }),
-        );
-    });
-
     test('grows with multiline content and scrolls only after reaching its maximum height', () => {
         render(createElement(MessageComposer, { recipientName: 'Alice', onSend: vi.fn() }));
         const input = screen.getByRole<HTMLTextAreaElement>('textbox');
@@ -107,17 +73,6 @@ describe('MessageComposer', () => {
 
         expect(onSend).toHaveBeenCalledWith({ content: '你好', attachments: [] });
         expect(input.value).toBe('');
-    });
-
-    test('inserts an emoji at the current selection', () => {
-        render(createElement(MessageComposer, { recipientName: 'Alice', onSend: vi.fn() }));
-        const input = screen.getByRole<HTMLTextAreaElement>('textbox');
-
-        fireEvent.change(input, { target: { value: 'hello' } });
-        input.setSelectionRange(2, 4);
-        fireEvent.click(screen.getByRole('button', { name: 'Add emoji' }));
-
-        expect(input.value).toBe('he🙂o');
     });
 
     test('stages an image and clears it immediately when sent', () => {

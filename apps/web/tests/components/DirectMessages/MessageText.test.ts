@@ -63,7 +63,7 @@ describe('MessageText', () => {
         render(createElement(MessageText, { content: 'firefly.social', isSelf: true }));
 
         const link = screen.getByRole('link');
-        expect(link.classList.contains('!text-white')).toBe(true);
+        expect(link.classList.contains('!text-primaryBottom')).toBe(true);
         expect(link.classList.contains('font-semibold')).toBe(true);
         expect(link.classList.contains('decoration-2')).toBe(true);
         expect(link.classList.contains('underline-offset-2')).toBe(true);

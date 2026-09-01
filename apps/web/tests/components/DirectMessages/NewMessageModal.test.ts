@@ -9,9 +9,13 @@ import type { DirectMessageContact } from '#/components/DirectMessages/types.js'
 
 const { profileSearchMock } = vi.hoisted(() => ({ profileSearchMock: vi.fn() }));
 
+vi.mock('@dimensiondev/assets/close-circle.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/search.svg', () => ({ default: () => null }));
 vi.mock('@lingui/core/macro', () => ({ t: (strings: TemplateStringsArray) => strings[0] }));
-vi.mock('@lingui/react/macro', () => ({ Trans: ({ children }: { children?: ReactNode }) => children }));
+vi.mock('@lingui/react/macro', () => ({
+    Trans: ({ children }: { children?: ReactNode }) => children,
+    useLingui: () => ({ t: (strings: TemplateStringsArray) => strings[0] }),
+}));
 vi.mock('#/components/DirectMessages/ContactAvatar.js', () => ({ ContactAvatar: () => null }));
 vi.mock('#/components/DirectMessages/useDebouncedDmSearch.js', () => ({
     useDebouncedDmSearch: (value: string) => value,

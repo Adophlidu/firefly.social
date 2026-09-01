@@ -2,6 +2,7 @@
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -13,6 +14,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { formatDmHandle } from '#/components/DirectMessages/formatDmHandle.js';
 import type { DirectMessageContact } from '#/components/DirectMessages/types.js';
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { useDmProfileSearch } from '#/hooks/useDirectMessages.js';
@@ -158,10 +160,14 @@ export const NewMessageModal = memo(function NewMessageModal({
                 className="flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors hover:bg-lightBg disabled:cursor-wait disabled:opacity-60"
                 onClick={() => void handleContactSelect(contact)}
             >
-                <ContactAvatar {...contact} />
+                <ContactAvatar {...contact} size="sm" />
                 <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-main">{contact.name}</span>
-                    <span className="mt-0.5 block truncate text-xs text-second">{contact.handle}</span>
+                    <span className="block truncate text-base font-semibold leading-6 text-main">{contact.name}</span>
+                    {contact.handle ? (
+                        <span className="mt-0.5 block truncate text-sm text-second">
+                            {formatDmHandle(contact.handle)}
+                        </span>
+                    ) : null}
                 </span>
             </button>
         ),
@@ -170,8 +176,8 @@ export const NewMessageModal = memo(function NewMessageModal({
 
     const content = (
         <div className="flex min-h-0 flex-col">
-            <div className="px-4 pb-4 pt-1">
-                <label className="flex h-10 items-center gap-2 rounded-md border border-line bg-lightBg px-3 text-second transition-colors focus-within:border-fireflyBrand">
+            <div className="px-4 pb-2 pt-1">
+                <label className="flex h-10 items-center gap-2 rounded-xl border border-line px-3 text-second transition-colors focus-within:border-fireflyBrand">
                     <SearchIcon width={16} height={16} className="shrink-0" />
                     <input
                         autoFocus
@@ -180,17 +186,12 @@ export const NewMessageModal = memo(function NewMessageModal({
                         spellCheck="false"
                         value={search}
                         aria-label={t`Search by name, handle, ENS or address`}
-                        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-main outline-none placeholder:text-second focus:ring-0"
+                        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-main outline-none placeholder:text-second focus:ring-0 [&::-webkit-search-cancel-button]:hidden"
                         placeholder={t`Search by name, handle, ENS or address`}
                         onChange={(event) => setSearch(event.target.value)}
                     />
+                    {search ? <ClearButton size={16} className="shrink-0" onClick={() => setSearch('')} /> : null}
                 </label>
-            </div>
-
-            <div className="border-b border-line px-4 pb-2">
-                <span className="text-xs font-medium text-second">
-                    {search ? <Trans>People</Trans> : <Trans>Recent</Trans>}
-                </span>
             </div>
 
             <div className="min-h-20">
@@ -242,10 +243,6 @@ export const NewMessageModal = memo(function NewMessageModal({
                         </p>
                     </div>
                 )}
-            </div>
-
-            <div className="border-t border-line px-4 py-3 text-center text-xs text-second">
-                <Trans>Messages are tied to your active Lens account.</Trans>
             </div>
         </div>
     );

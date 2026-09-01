@@ -1,6 +1,6 @@
 import type { DmAttachmentDraft, PendingDmTip } from '#/providers/orb/chat/types.js';
 
-export type InboxTab = 'all' | 'unread' | 'requests';
+export type InboxTab = 'all' | 'unread' | 'requests' | 'hidden';
 
 export interface DirectMessageContact {
     id: string;
@@ -21,6 +21,7 @@ export interface DirectMessageConversation extends DirectMessageContact {
     lastReadMessageId: string | null;
     isMuted?: boolean;
     isPinned?: boolean;
+    isHidden?: boolean;
     isRequest?: boolean;
 }
 

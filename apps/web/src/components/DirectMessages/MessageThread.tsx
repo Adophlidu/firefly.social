@@ -11,7 +11,9 @@ import { Plural, Trans } from '@lingui/react/macro';
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { ConversationListToggle } from '#/components/DirectMessages/ConversationListToggle.js';
+import { ConversationMoreMenu } from '#/components/DirectMessages/ConversationMoreMenu.js';
 import { replaceDmConversationInUrl } from '#/components/DirectMessages/dmTargetIntent.js';
+import { formatDmHandle } from '#/components/DirectMessages/formatDmHandle.js';
 import { MessageBubbleShell } from '#/components/DirectMessages/MessageBubbleShell.js';
 import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js';
 import {
@@ -76,10 +78,10 @@ const MessageDateDivider = memo(function MessageDateDivider({ createdAt }: { cre
         );
 
     return (
-        <div className="my-5 flex items-center gap-3 text-xs font-medium text-second">
-            <span className="h-px flex-1 bg-line" />
-            <span>{label}</span>
-            <span className="h-px flex-1 bg-line" />
+        <div className="my-5 flex justify-center">
+            <span className="flex h-6 items-center rounded-full bg-lightBg px-3 text-xs font-medium text-second">
+                {label}
+            </span>
         </div>
     );
 });
@@ -299,12 +301,7 @@ export const MessageThread = memo(function MessageThread({
     const profileIdentity = (
         <>
             <ContactAvatar {...conversation} size="sm" />
-            <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold text-main group-hover:underline">{conversation.name}</h2>
-                <p className="mt-0.5 truncate text-[11px] text-second">
-                    {conversation.isOnline ? <Trans>Active now</Trans> : conversation.handle}
-                </p>
-            </div>
+            <h2 className="truncate text-base font-semibold text-main group-hover:underline">{conversation.name}</h2>
         </>
     );
 
@@ -344,7 +341,14 @@ export const MessageThread = memo(function MessageThread({
                         <div className="flex min-w-0 items-center gap-2.5">{profileIdentity}</div>
                     )}
                 </div>
-                {headerActions ? <div className="ml-2 flex shrink-0 items-center gap-1">{headerActions}</div> : null}
+                <div className="ml-2 flex shrink-0 items-center gap-1">
+                    <ConversationMoreMenu
+                        conversation={conversation}
+                        tipIdentity={tipIdentity}
+                        onTipSuccess={handleTipSuccess}
+                    />
+                    {headerActions}
+                </div>
             </header>
 
             <div className="relative min-h-0 flex-1">
@@ -373,13 +377,33 @@ export const MessageThread = memo(function MessageThread({
                 >
                     <div ref={messageContentRef} className="mx-auto flex w-full min-w-0 max-w-[680px] flex-col">
                         {messages.length ? null : (
-                            <div className="mb-8 flex flex-col items-center pt-3 text-center">
-                                <ContactAvatar {...conversation} size="lg" />
-                                <h3 className="mt-3 text-base font-bold text-main">{conversation.name}</h3>
-                                <p className="mt-1 text-xs text-second">{conversation.handle}</p>
-                                <p className="mt-3 max-w-72 text-xs leading-5 text-second">
-                                    <Trans>You follow each other on Lens. This conversation is private.</Trans>
-                                </p>
+                            <div className="mb-8 flex flex-col items-center gap-8 pt-3 text-center">
+                                <div className="flex flex-col items-center gap-2">
+                                    <ContactAvatar {...conversation} size="xl" />
+                                    <div className="flex flex-col items-center">
+                                        <h3 className="text-2xl font-semibold leading-9 text-main">
+                                            {conversation.name}
+                                        </h3>
+                                        {conversation.handle ? (
+                                            <p className="text-[15px] leading-[22px] text-second">
+                                                {formatDmHandle(conversation.handle)}
+                                            </p>
+                                        ) : null}
+                                    </div>
+                                </div>
+                                {profileUrl ? (
+                                    <Link
+                                        href={profileUrl}
+                                        className="rounded-full bg-main px-4 py-2 text-base font-medium text-primaryBottom transition-opacity hover:opacity-90"
+                                        onClick={() => {
+                                            if (shouldSyncConversationToUrl) {
+                                                replaceDmConversationInUrl(conversation.id);
+                                            }
+                                        }}
+                                    >
+                                        <Trans>View Profile</Trans>
+                                    </Link>
+                                ) : null}
                             </div>
                         )}
 
@@ -510,7 +534,6 @@ export const MessageThread = memo(function MessageThread({
             <MessageComposer
                 key={conversation.id}
                 recipientName={conversation.name}
-                tip={{ identity: tipIdentity, handle: conversation.handle, onSuccess: handleTipSuccess }}
                 onSend={(draft) => {
                     shouldStickToBottomRef.current = true;
                     setIsAtLatest(true);

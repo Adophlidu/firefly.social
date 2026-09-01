@@ -32,7 +32,9 @@ export function retainConversationForTab(
     const conversation =
         selectedTab === 'unread'
             ? { ...retainedConversation.conversation, unreadCount: 0 }
-            : { ...retainedConversation.conversation, isRequest: false };
+            : selectedTab === 'hidden'
+              ? retainedConversation.conversation
+              : { ...retainedConversation.conversation, isRequest: false };
     return [conversation, ...conversations];
 }
 
@@ -61,7 +63,12 @@ export function resolveConversationState({
 
     return {
         activeConversation:
-            queriedActiveConversation ?? retainedActiveConversation ?? restoredActiveConversation ?? conversations[0],
+            queriedActiveConversation ??
+            retainedActiveConversation ??
+            restoredActiveConversation ??
+            // Never auto-open a hidden conversation: it would be read-marked while being invisible
+            // in every non-hidden tab. Explicit selection (the branches above) still reaches it.
+            conversations.find((conversation) => !conversation.isHidden),
         displayedConversations: retainConversationForTab(conversations, retainedConversation, selectedTab),
     };
 }
@@ -71,6 +78,11 @@ export function isConversationVisibleInTab(
     selectedTab: InboxTab,
     activeConversationId: string,
 ) {
+    // The hidden checks run before the active-conversation escape hatch: the escape hatch exists to
+    // keep the selection listed across tab filters, but it must never leak a non-hidden conversation
+    // into the Hidden tab (or a hidden one into the other tabs) just because it is auto-selected.
+    if (selectedTab === 'hidden') return Boolean(conversation.isHidden);
+    if (conversation.isHidden) return false;
     if (conversation.id === activeConversationId) return true;
     if (selectedTab === 'unread') return conversation.unreadCount > 0 && !conversation.isRequest;
     if (selectedTab === 'requests') return Boolean(conversation.isRequest);

@@ -136,9 +136,6 @@ msgstr "いずれかの選手がクアドラキル"
 msgid "firefly.eth reposted your tips"
 msgstr "firefly.eth があなたのチップをリポストしました"
 
-msgid "Active now"
-msgstr "オンライン"
-
 msgid "Enter your email address below, and we’ll send a one-time passcode to confirm your address"
 msgstr "メール アドレスを入力してください。メールを確認するための 1 回限りの確認コードが送信されます。"
 
@@ -458,9 +455,6 @@ msgstr "取引のいいね取り消しに失敗しました。"
 msgid "No"
 msgstr "いいえ"
 
-msgid "People"
-msgstr "ユーザー"
-
 msgid "Failed to disable Multi-device login. Please try again later."
 msgstr "マルチデバイスログインの無効化に失敗しました。後でもう一度お試しください。"
 
@@ -521,6 +515,9 @@ msgstr "投稿を翻訳"
 
 msgid "Sell / Short"
 msgstr "売り / ショート"
+
+msgid "Delete conversation"
+msgstr "会話を削除"
 
 msgid "Set Password"
 msgstr "パスワードを設定"
@@ -781,6 +778,9 @@ msgstr "外部呼び出し機能が含まれています。プロジェクトオ
 
 msgid "Solana"
 msgstr "Solana"
+
+msgid "No unread messages"
+msgstr "未読メッセージはありません"
 
 msgid "Search in profile"
 msgstr "プロフィール内を検索"
@@ -1300,6 +1300,9 @@ msgstr "この QR コードをスキャンし、Farcaster モバイルアプリ�
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
 
+msgid "Follow {displayHandle}"
+msgstr "{displayHandle} をフォロー"
+
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[画像]} Video {[動画]} Audio {[音声]} Poll {[アンケート]} other {}}"
@@ -1431,6 +1434,9 @@ msgstr "このトークンはハニーポットの可能性があります。"
 msgid "<0>today</0><1>${0}</1>"
 msgstr "<0>本日</0><1>${0}</1>"
 
+msgid "Search conversation"
+msgstr "会話を検索"
+
 msgid "Insufficient Balance for Gas Fee"
 msgstr "ガス代の残高が不足しています"
 
@@ -1439,9 +1445,6 @@ msgstr "出金を送信しました。"
 
 msgid "Current Positions"
 msgstr "現在のポジション"
-
-msgid "Press Enter to send · Shift + Enter for a new line"
-msgstr "Enter で送信 · Shift + Enter で改行"
 
 msgid "Game N Winner"
 msgstr "ゲームNの勝者"
@@ -1511,9 +1514,6 @@ msgstr "ブックマークから削除できませんでした"
 
 msgid "Minutes"
 msgstr "分"
-
-msgid "You follow each other on Lens. This conversation is private."
-msgstr "Lens で相互フォローしています。この会話は非公開です。"
 
 #. placeholder {0}: resolveSourceName(Source.Bsky)
 #. placeholder {0}: resolveSourceName(Source.Farcaster)
@@ -1732,6 +1732,9 @@ msgstr "{recipientName} にメッセージ"
 
 msgid "FINAL"
 msgstr "FINAL"
+
+msgid "New Message"
+msgstr "新規メッセージ"
 
 #. placeholder {0}: author.handle
 msgid "Unfollow @{0}"
@@ -2074,6 +2077,9 @@ msgstr "イベントステータス"
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "{3} で <0>@{0}</0>、<1>@{1}</1>、<2>他 {2} 人</2> に返信中"
 
+msgid "Mute {displayHandle}"
+msgstr "{displayHandle} をミュート"
+
 msgid "Connect Wallet"
 msgstr "ウォレットを接続"
 
@@ -2121,6 +2127,9 @@ msgstr "/{0} からの全ての投稿があなたから非表示になります"
 
 msgid "Created"
 msgstr "作成済み"
+
+msgid "Hidden"
+msgstr "非表示"
 
 msgid "The content of this account is currently unavailable"
 msgstr "このアカウントのコンテンツは現在利用できません"
@@ -2299,6 +2308,9 @@ msgstr "動画をプレビュー"
 
 msgid "Newest"
 msgstr "最新"
+
+msgid "Conversations you hide will show up here."
+msgstr "非表示にした会話がここに表示されます。"
 
 msgid "Current price"
 msgstr "現在価格"
@@ -2694,9 +2706,6 @@ msgstr "オーバー"
 msgid "Darkweb transactions."
 msgstr "ダークウェブ取引。"
 
-msgid "Add GIF"
-msgstr "GIF を追加"
-
 msgid "Resolution"
 msgstr "決議"
 
@@ -2895,6 +2904,9 @@ msgstr "モバイルアプリ"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "この QR コードをスキャンし、Farcaster モバイルアプリで確認してパブリックプロフィールの使用を開始してください。"
 
+msgid "Hide conversation"
+msgstr "会話を非表示"
+
 msgid "The frame server failed to process the request."
 msgstr "フレームサーバーがリクエストの処理に失敗しました。"
 
@@ -3052,6 +3064,9 @@ msgstr "月"
 msgid "Failed to un-bookmark post."
 msgstr "投稿のブックマーク解除に失敗しました。"
 
+msgid "Message requests from new people will show up here."
+msgstr "新しい相手からのメッセージリクエストがここに表示されます。"
+
 msgid "Channel"
 msgstr "チャンネル"
 
@@ -3109,6 +3124,9 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "ラッキードロップが正常に作成されました"
+
+msgid "This action is not available yet."
+msgstr "この操作はまだ利用できません。"
 
 msgid "New order size"
 msgstr "新しい注文数量"
@@ -3401,6 +3419,9 @@ msgstr "{0} でこのトランザクションに署名しますか？今はブ�
 
 msgid "Order update submitted."
 msgstr "注文の更新を送信しました。"
+
+msgid "Choose from your existing conversations, or start a new one."
+msgstr "既存の会話から選ぶか、新しい会話を始めましょう。"
 
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
@@ -3820,6 +3841,9 @@ msgstr "マーケット"
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
 
+msgid "Start Conversation"
+msgstr "会話を始める"
+
 msgid "Executed"
 msgstr "実行済み"
 
@@ -3896,6 +3920,9 @@ msgstr "{0} のトークンを {formatted} {who} に送金"
 msgid "{0} bytes"
 msgstr "{0} バイト"
 
+msgid "Start a new conversation to see it here."
+msgstr "新しい会話を始めるとここに表示されます。"
+
 msgid "Failed to create anonymous post"
 msgstr "匿名投稿の作成に失敗しました"
 
@@ -3951,9 +3978,6 @@ msgstr "問題が発生しました。後でもう一度お試しください。
 msgid "Deploy contract"
 msgstr "コントラクトをデプロイ"
 
-msgid "Messages are tied to your active Lens account."
-msgstr "メッセージは現在有効な Lens アカウントに紐づいています。"
-
 #. placeholder {0}: channel.name
 msgid "Removed #{0} on {sourceName}"
 msgstr "{sourceName} で #{0} を削除しました"
@@ -3990,6 +4014,9 @@ msgstr "合計マップ"
 
 msgid "Set Handicap"
 msgstr "セットハンディキャップ"
+
+msgid "Photo Library"
+msgstr "フォトライブラリ"
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -4139,6 +4166,9 @@ msgstr "ゲームの読み込みに失敗しました"
 msgid "No financial crime involved."
 msgstr "金融犯罪は関与していません。"
 
+msgid "No conversations yet"
+msgstr "まだ会話がありません"
+
 msgid "Sign Up"
 msgstr "登録"
 
@@ -4147,9 +4177,6 @@ msgstr "パスワードの検証に失敗しました。"
 
 msgid "Any Player Rampage"
 msgstr "いずれかの選手がランページ"
-
-msgid "Add media"
-msgstr "メディアを追加"
 
 msgid "Club"
 msgstr "クラブ"
@@ -4703,9 +4730,6 @@ msgstr "あなたの Firefly ID が有効になりました。"
 msgid "Full screen"
 msgstr ""
 
-msgid "Search conversations"
-msgstr "会話を検索"
-
 msgid "Map Handicap"
 msgstr "マップハンディキャップ"
 
@@ -4910,6 +4934,9 @@ msgstr "ウォレットを接続中"
 
 msgid "Team to Advance"
 msgstr "勝ち進出チーム"
+
+msgid "You are all caught up."
+msgstr "すべて確認済みです。"
 
 msgid "Report article"
 msgstr "記事を報告"
@@ -5175,9 +5202,6 @@ msgstr "クラブへの参加に失敗しました。"
 msgid "Show more tokens with small balances"
 msgstr "少額残高のトークンをもっと表示"
 
-msgid "Add emoji"
-msgstr "絵文字を追加"
-
 msgid "Swapped"
 msgstr "スワップ済み"
 
@@ -5361,8 +5385,8 @@ msgstr "おめでとうございます！"
 msgid "Post added to your Bookmarks"
 msgstr "投稿がブックマークに追加されました"
 
-msgid "Select a conversation or start a new one."
-msgstr "会話を選択するか、新しい会話を開始してください。"
+msgid "No hidden conversations"
+msgstr "非表示の会話はありません"
 
 msgid "Most Kills"
 msgstr "キル最多"
@@ -5418,6 +5442,9 @@ msgstr "優勝"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "いかなるアプリや人とも共有しないことをお勧めします。"
+
+msgid "No message requests"
+msgstr "メッセージリクエストはありません"
 
 msgid "Bookmarked Token"
 msgstr "ブックマークしたトークン"
@@ -6040,6 +6067,9 @@ msgstr "総額"
 msgid "Invalid signer key"
 msgstr "無効な署名キー"
 
+msgid "Add attachment"
+msgstr "添付ファイルを追加"
+
 msgid "Unmuted {walletHandle}."
 msgstr "{walletHandle} のミュートを解除しました。"
 
@@ -6072,6 +6102,9 @@ msgstr "トークンの非表示を解除しました。"
 
 msgid "Password updated successfully."
 msgstr "パスワードが正常に更新されました。"
+
+msgid "Show conversation"
+msgstr "会話を表示"
 
 msgid "Profile"
 msgstr "プロフィール"
@@ -6876,6 +6909,9 @@ msgstr "{sourceName} で @{0} のブロックに失敗しました。"
 msgid "GIFs"
 msgstr "GIF"
 
+msgid "View Profile"
+msgstr "プロフィールを見る"
+
 msgid "Hide assets < 1 USD"
 msgstr "1ドル未満の資産を非表示"
 
@@ -6964,6 +7000,9 @@ msgstr "チップにいいねしました。"
 
 msgid "Trades"
 msgstr "取引"
+
+msgid "Unmute {displayHandle}"
+msgstr "{displayHandle} のミュートを解除"
 
 msgid "OK"
 msgstr "OK"
