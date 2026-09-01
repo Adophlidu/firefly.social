@@ -12,13 +12,13 @@ interface TodoToolResultProps {
 }
 
 function PendingIcon() {
-    return <span className="block size-[11px] rounded-full border border-current" />;
+    return <span className="block size-3.5 rounded-full border border-current" />;
 }
 
 function statusIcon(status: TodoItemStatus): ReactNode {
-    if (status === 'completed') return <CheckCircleIcon width={14} height={14} />;
-    if (status === 'in_progress') return <EllipsisHorizontalCircleIcon width={14} height={14} />;
-    if (status === 'cancelled') return <XCircleIcon width={14} height={14} />;
+    if (status === 'completed') return <CheckCircleIcon className="size-4" />;
+    if (status === 'in_progress') return <EllipsisHorizontalCircleIcon className="size-4" />;
+    if (status === 'cancelled') return <XCircleIcon className="size-4" />;
     return <PendingIcon />;
 }
 
@@ -44,7 +44,7 @@ export const TodoToolResult = memo(function TodoToolResult({ items }: TodoToolRe
                 return (
                     <li key={`${item.status}:${index}`} className="flex items-start gap-1.5">
                         <span
-                            className="text-second mt-0.5 flex size-3.5 shrink-0 items-center justify-center"
+                            className="text-second flex h-5 w-4 shrink-0 items-center justify-center"
                             aria-label={label}
                         >
                             {statusIcon(item.status)}

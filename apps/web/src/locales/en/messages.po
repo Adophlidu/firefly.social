@@ -5555,9 +5555,6 @@ msgstr "Price · Change"
 msgid "Users"
 msgstr "Users"
 
-msgid "Sign in to Firefly"
-msgstr "Sign in to Firefly"
-
 msgid "Sanctioned address found."
 msgstr "Sanctioned address found."
 

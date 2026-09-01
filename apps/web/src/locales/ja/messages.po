@@ -5519,9 +5519,6 @@ msgstr "価格 · 変動"
 msgid "Users"
 msgstr "ユーザー"
 
-msgid "Sign in to Firefly"
-msgstr "Firefly にログイン"
-
 msgid "Sanctioned address found."
 msgstr "制裁対象のアドレスが検出されました。"
 

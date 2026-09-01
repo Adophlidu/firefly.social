@@ -5519,9 +5519,6 @@ msgstr "가격 · 변동"
 msgid "Users"
 msgstr "사용자"
 
-msgid "Sign in to Firefly"
-msgstr "Firefly에 로그인"
-
 msgid "Sanctioned address found."
 msgstr "제재 대상 주소가 발견되었습니다."
 

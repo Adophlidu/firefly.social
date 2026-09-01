@@ -5519,9 +5519,6 @@ msgstr "價格 | 漲跌幅"
 msgid "Users"
 msgstr "用戶"
 
-msgid "Sign in to Firefly"
-msgstr "登入 Firefly"
-
 msgid "Sanctioned address found."
 msgstr "黑名單地址。"
 

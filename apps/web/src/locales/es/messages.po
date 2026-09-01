@@ -5556,9 +5556,6 @@ msgstr "Precio · Cambio"
 msgid "Users"
 msgstr "Usuarios"
 
-msgid "Sign in to Firefly"
-msgstr "Inicia sesión en Firefly"
-
 msgid "Sanctioned address found."
 msgstr "Dirección sancionada encontrada."
 
