@@ -28,7 +28,7 @@ interface ThreadMessage {
     readonly parts: Array<
         { type: 'text'; text: string } | { type: 'file'; mediaType: string; url: string; filename: string }
     >;
-    readonly metadata?: { readonly optimistic?: boolean; readonly status?: string };
+    readonly metadata?: { readonly optimistic?: boolean; readonly queued?: boolean; readonly status?: string };
 }
 
 interface Draft {
@@ -49,7 +49,7 @@ const USER_MESSAGE: ThreadMessage = {
 const PENDING_FOLLOWUP: ThreadMessage = {
     id: 'pending:seed',
     parts: [{ type: 'text', text: 'Compare that to BTC over the same window.' }],
-    metadata: { optimistic: true, status: 'submitted' },
+    metadata: { optimistic: true, queued: true, status: 'submitted' },
 };
 
 function nextId(): string {
@@ -72,7 +72,7 @@ function draftToThreadMessage(draft: Draft, pending: boolean): ThreadMessage {
     return {
         id: pending ? `pending:${draft.id}` : draft.id,
         parts,
-        metadata: pending ? { optimistic: true, status: 'submitted' } : undefined,
+        metadata: pending ? { optimistic: true, queued: true, status: 'submitted' } : undefined,
     };
 }
 

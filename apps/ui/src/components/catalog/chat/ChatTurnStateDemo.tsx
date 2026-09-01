@@ -89,7 +89,7 @@ const SWITCHES: readonly ChatSnapshot[] = [
             {
                 id: 'user-pending',
                 role: 'user',
-                metadata: { optimistic: true, status: 'submitted' },
+                metadata: { optimistic: true, queued: true, status: 'submitted' },
                 parts: [{ type: 'text', text: 'Also compare that to BTC.' }],
             },
         ],

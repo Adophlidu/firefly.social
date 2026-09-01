@@ -35,13 +35,13 @@ describe('sendQueue', () => {
         expect(hasDraftContent('hi', [])).toBe(true);
     });
 
-    it('projects a pending user row with optimistic submitted metadata', () => {
+    it('projects a queued user row with optimistic submitted metadata', () => {
         const draft = createQueuedDraft('hello', [attachment('shot')], 'q1');
         const message = draftToPendingUserMessage(draft);
 
         expect(message.id).toBe('pending:q1');
         expect(message.role).toBe('user');
-        expect(message.metadata).toEqual({ optimistic: true, status: 'submitted' });
+        expect(message.metadata).toEqual({ optimistic: true, queued: true, status: 'submitted' });
         expect(message.parts).toEqual([
             { type: 'text', text: 'hello' },
             { type: 'file', mediaType: 'image/png', url: 'blob:shot', filename: 'shot.png', size: 1 },

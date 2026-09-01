@@ -1,4 +1,4 @@
-import type { EveMessage, EveMessagePart } from 'eve/client';
+import type { EveMessage, EveMessageMetadata, EveMessagePart } from 'eve/client';
 
 import type { ImageAttachmentDraft } from '#/lib/imageAttachments.js';
 
@@ -32,8 +32,12 @@ export function hasDraftContent(text: string, attachments: readonly unknown[]): 
     return Boolean(text.trim() || attachments.length);
 }
 
-/** Local user row shown until eve accepts the turn and projects `client.message.submitted`. */
-export function draftToPendingUserMessage(draft: QueuedChatDraft): EveMessage {
+export type QueuedUserMessage = EveMessage & {
+    readonly metadata: EveMessageMetadata & { readonly queued: true };
+};
+
+/** Local user row parked behind an in-flight turn. Pulses until eve accepts it. */
+export function draftToPendingUserMessage(draft: QueuedChatDraft): QueuedUserMessage {
     const parts: EveMessagePart[] = [];
     if (draft.text) parts.push({ type: 'text', text: draft.text });
 
@@ -50,7 +54,7 @@ export function draftToPendingUserMessage(draft: QueuedChatDraft): EveMessage {
     return {
         id: `pending:${draft.id}`,
         role: 'user',
-        metadata: { optimistic: true, status: 'submitted' },
+        metadata: { optimistic: true, queued: true, status: 'submitted' },
         parts,
     };
 }
