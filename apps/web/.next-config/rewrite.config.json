@@ -53,5 +53,10 @@
         "staging": "https://chat-staging.firefly.social/chat-iframe",
         "canary": "https://chat-staging.firefly.social/chat-iframe",
         "production": "https://chat.firefly.social/chat-iframe"
+    },
+    "/onramp": {
+        "staging": "https://onramp.firefly.social",
+        "canary": "https://onramp.firefly.social",
+        "production": "https://onramp.firefly.social"
     }
 }
