@@ -1027,6 +1027,9 @@ msgstr "{1}에게 {0} {symbol} 보내기"
 msgid "Search {id}"
 msgstr "{id} 검색"
 
+msgid "Follow more friends to see their posts here."
+msgstr "더 많은 친구를 팔로우하면 여기에 게시물이 표시됩니다."
+
 msgid "Skip"
 msgstr "건너뛰기"
 

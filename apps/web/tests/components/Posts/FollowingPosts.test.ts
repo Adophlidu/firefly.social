@@ -5,7 +5,7 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { discoverPostsById, state, stores, useMultiInfiniteQueryPageable } = vi.hoisted(() => {
+const { discoverPostsById, fallbacks, state, stores, useMultiInfiniteQueryPageable } = vi.hoisted(() => {
     const store = (key: string, source: string) => ({
         key,
         use: {
@@ -26,6 +26,7 @@ const { discoverPostsById, state, stores, useMultiInfiniteQueryPageable } = vi.h
     };
     return {
         discoverPostsById: vi.fn(async () => ({ data: [] })),
+        fallbacks: { noResults: vi.fn(() => null), notLogin: vi.fn(() => null) },
         state,
         stores: {
             bsky: store('bsky', 'Bsky'),
@@ -41,7 +42,8 @@ const { discoverPostsById, state, stores, useMultiInfiniteQueryPageable } = vi.h
 vi.mock('@dimensiondev/hooks/useMultiInfiniteQueryPageable', () => ({ useMultiInfiniteQueryPageable }));
 vi.mock('#/components/FollowingFeedSkeleton.js', () => ({ FollowingFeedSkeleton: () => null }));
 vi.mock('#/components/ListInPage.js', () => ({ ListInPage: () => null }));
-vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: () => null }));
+vi.mock('#/components/NotLoginFallback.js', () => ({ NotLoginFallback: fallbacks.notLogin }));
+vi.mock('@dimensiondev/ui/NoResultsFallback', () => ({ NoResultsFallback: fallbacks.noResults }));
 vi.mock('#/components/VirtualList/getPostItemContent.js', () => ({ getPostItemContent: vi.fn() }));
 vi.mock('#/helpers/getProfileState.js', () => ({
     getProfileState: (source: string) => ({
@@ -99,6 +101,8 @@ describe('FollowingPosts', () => {
         };
         discoverPostsById.mockClear();
         useMultiInfiniteQueryPageable.mockClear();
+        fallbacks.notLogin.mockClear();
+        fallbacks.noResults.mockClear();
     });
 
     afterEach(cleanup);
@@ -154,5 +158,48 @@ describe('FollowingPosts', () => {
         render(createElement(FollowingPosts));
 
         expect(useMultiInfiniteQueryPageable).not.toHaveBeenCalled();
+    });
+
+    test('shows the empty state, not the sign-in prompt, for a signed-in X-only account', () => {
+        // X is whitelist-gated in Following, so an X-only visitor has no source
+        // feeding this timeline even though a Firefly session exists.
+        state.availableSources = [Source.Farcaster, Source.Lens, Source.Bsky];
+        state.requestedSources = [Source.Farcaster, Source.Lens, Source.Bsky];
+        state.hydration = { farcaster: true, lens: true, bsky: true, twitter: true, firefly: true };
+        state.sessions[Source.Lens] = null;
+        state.profiles[Source.Lens] = null;
+        state.sessions[Source.Twitter] = { profileId: 'twitter-profile' };
+        state.profiles[Source.Twitter] = { profileId: 'twitter-profile' };
+        state.sessions[Source.Firefly] = { profileId: 'firefly-profile' };
+
+        render(createElement(FollowingPosts));
+
+        expect(useMultiInfiniteQueryPageable).not.toHaveBeenCalled();
+        expect(fallbacks.notLogin).not.toHaveBeenCalled();
+        expect(fallbacks.noResults).toHaveBeenCalled();
+    });
+
+    test('shows the sign-in prompt when there is no session at all', () => {
+        state.availableSources = [Source.Farcaster, Source.Lens, Source.Bsky];
+        state.requestedSources = [Source.Farcaster, Source.Lens, Source.Bsky];
+        state.hydration = { farcaster: true, lens: true, bsky: true, twitter: true, firefly: true };
+        state.sessions = {
+            [Source.Farcaster]: null,
+            [Source.Lens]: null,
+            [Source.Bsky]: null,
+            [Source.Twitter]: null,
+            [Source.Firefly]: null,
+        };
+        state.profiles = {
+            [Source.Farcaster]: null,
+            [Source.Lens]: null,
+            [Source.Bsky]: null,
+            [Source.Twitter]: null,
+        };
+
+        render(createElement(FollowingPosts));
+
+        expect(fallbacks.notLogin).toHaveBeenCalled();
+        expect(fallbacks.noResults).not.toHaveBeenCalled();
     });
 });

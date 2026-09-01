@@ -1027,6 +1027,9 @@ msgstr "向 {1} 发送 {0} {symbol}"
 msgid "Search {id}"
 msgstr "搜索 {id}"
 
+msgid "Follow more friends to see their posts here."
+msgstr "关注更多好友，他们的帖子就会显示在这里。"
+
 msgid "Skip"
 msgstr "跳过"
 

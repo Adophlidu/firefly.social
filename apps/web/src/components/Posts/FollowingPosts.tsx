@@ -2,6 +2,7 @@
 
 import { AsyncStatus, HomeTab, PostType, ScrollListKey, type SocialDiscoverSource, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
+import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { uniqBy } from 'lodash-es';
@@ -157,7 +158,17 @@ export const FollowingPosts = memo(function FollowingPosts() {
         return !sourceRequiresFirefly(source) || !!fireflySession;
     });
 
-    if (!activeSources.length) return <NotLoginFallback source={Source.Posts} />;
+    if (!activeSources.length) {
+        // A signed-in visitor with no source that feeds this timeline (e.g. an
+        // X-only account while X stays whitelist-gated in Following) must not be
+        // told to "Sign in to Firefly" — they already are. Show an empty state
+        // and keep the sign-in prompt for the genuinely signed-out case.
+        const signedIn = !!fireflySession || Object.values(sessions).some(Boolean);
+        if (!signedIn) return <NotLoginFallback source={Source.Posts} />;
+        return (
+            <NoResultsFallback className="mt-20" message={<Trans>Follow more friends to see their posts here.</Trans>} />
+        );
+    }
 
     const identity = [
         ...activeSources.map((source) => `${source}:${sessions[source]!.profileId}`),

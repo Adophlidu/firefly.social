@@ -1027,6 +1027,9 @@ msgstr "{1} に {0} {symbol} を送信"
 msgid "Search {id}"
 msgstr "{id} を検索"
 
+msgid "Follow more friends to see their posts here."
+msgstr "友達をもっとフォローすると、ここに投稿が表示されます。"
+
 msgid "Skip"
 msgstr "スキップ"
 
