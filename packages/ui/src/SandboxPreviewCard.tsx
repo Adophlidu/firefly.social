@@ -88,7 +88,7 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({
         <div
             className={classNames(
                 'border-line bg-lightBg relative w-full max-w-xs overflow-hidden rounded-2xl border',
-                expired ? 'opacity-70' : undefined,
+                expired ? 'opacity-70' : 'transition-colors hover:bg-secondaryLine',
                 className,
             )}
         >
