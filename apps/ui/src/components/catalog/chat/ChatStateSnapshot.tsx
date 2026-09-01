@@ -73,7 +73,7 @@ const SnapshotComposer = memo(function SnapshotComposer({ busy }: { busy: boolea
 
     return (
         <div className="w-full">
-            <div className="flex w-full flex-col gap-3 rounded-3xl border border-secondaryLine bg-lightBg p-5">
+            <div className="flex w-full flex-col gap-3 rounded-3xl border border-secondaryLine bg-lightBg p-3">
                 <textarea
                     readOnly
                     rows={1}
