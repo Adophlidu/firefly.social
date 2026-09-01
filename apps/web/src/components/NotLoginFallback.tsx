@@ -86,14 +86,9 @@ export const NotLoginFallback = memo<NotLoginFallbackProps>(function NotLoginFal
             <span className="leading-3.5 px-6 text-center text-base text-secondary">
                 {message ??
                     (isNotSocialSource ? (
-                        <>
-                            <span className="block text-lg font-bold text-main">
-                                <Trans>Sign in to Firefly</Trans>
-                            </span>
-                            <span className="mt-1 block leading-tight">
-                                <Trans>One account for posts, tokens, DAOs, and predictions</Trans>
-                            </span>
-                        </>
+                        <span className="block leading-tight">
+                            <Trans>One account for posts, tokens, DAOs, and predictions</Trans>
+                        </span>
                     ) : isTwitter ? (
                         <Trans>Your sign-in process was interrupted, please try again</Trans>
                     ) : (
