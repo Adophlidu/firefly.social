@@ -6,7 +6,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
 import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
 import { range } from 'lodash-es';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export interface DatePickerProps {
     open: boolean;
@@ -14,6 +14,8 @@ export interface DatePickerProps {
     date: Date;
     /** locale date string list */
     allowedDates: string[];
+    /** render the selected-day highlight only when that day is in allowedDates */
+    highlightAllowedOnly?: boolean;
     onChange: (date: Date) => void;
     onMonthChange: (date: Date) => void;
     className?: string;
@@ -25,10 +27,19 @@ export function DatePicker({
     open,
     onToggle,
     allowedDates,
+    highlightAllowedOnly = false,
     onMonthChange,
     className,
 }: DatePickerProps) {
     const [currentDate, setCurrentDate] = useState(date);
+
+    // the selection can change while the picker is closed (e.g. per-tab dates), so re-open on
+    // the month of the current selection and keep the parent's month window in sync with it
+    useEffect(() => {
+        if (!open) return;
+        setCurrentDate(date);
+        onMonthChange(date);
+    }, [open, date, onMonthChange]);
     const monthStart = startOfMonth(currentDate);
     const startingDayOfWeek = monthStart.getDay();
     const daysInMonth = endOfMonth(currentDate).getDate();
@@ -99,6 +110,8 @@ export function DatePicker({
                                                 'text-second flex size-[28px] items-center justify-center rounded-full text-sm leading-5',
                                                 {
                                                     'bg-fireflyBrand !border-none text-white':
+                                                        (!highlightAllowedOnly ||
+                                                            allowedDates.includes(localeDateString)) &&
                                                         date.toDateString() === currentDatePointer.toDateString(),
                                                     'border-second cursor-pointer border':
                                                         allowedDates.includes(localeDateString),

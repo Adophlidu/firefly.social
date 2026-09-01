@@ -35,6 +35,10 @@ function buildCSP(): string {
         '*.r2d2.to',
         'api.firefly.land',
         'api-dev.firefly.land',
+        'mask-network.firefly.land',
+        'mask-network-dev.firefly.land',
+        'stamp.firefly.land',
+        'stamp-dev.firefly.land',
         'firefly.land',
         '*.grove.storage',
 

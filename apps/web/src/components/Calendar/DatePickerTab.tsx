@@ -4,10 +4,10 @@ import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { DatePicker, type DatePickerProps } from '@dimensiondev/ui/DatePicker';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { eachDayOfInterval, endOfWeek, startOfWeek } from 'date-fns';
+import { eachDayOfInterval, endOfWeek, isSameDay, startOfWeek } from 'date-fns';
 import { useMemo, useRef } from 'react';
 
-import { useAvailableDates } from '#/components/Calendar/hooks/useAvailableDates.js';
+import { useAllowedDateStrings } from '#/components/Calendar/hooks/useAvailableDates.js';
 import { EventProvider } from '#/types/calendar.js';
 
 interface DatePickerTabProps extends DatePickerProps {
@@ -22,7 +22,7 @@ export function DatePickerTab(props: DatePickerTabProps) {
     const clickAwayListenerRef = useRef<HTMLDivElement>(null);
     useOnClickOutside(clickAwayListenerRef, () => onToggle(false));
 
-    const { data: allowedDates = EMPTY_LIST } = useAvailableDates(
+    const { data: allowedDates = EMPTY_LIST } = useAllowedDateStrings(
         isNews ? EventProvider.CoinCarp : EventProvider.Luma,
         date,
     );
@@ -36,7 +36,10 @@ export function DatePickerTab(props: DatePickerTabProps) {
                         className={classNames(
                             'flex size-[28px] cursor-pointer items-center justify-center rounded-full border border-secondary text-center text-sm text-secondary',
                             {
-                                '!border-none bg-fireflyBrand text-white': date.getDate() === day.getDate(),
+                                // an unavailable day never renders as selected, even when the
+                                // tab's stored date falls on it (e.g. no available dates at all)
+                                '!border-none bg-fireflyBrand text-white':
+                                    isSameDay(date, day) && allowedDates.includes(localeDateString),
                                 'cursor-default': allowedDates.includes(localeDateString),
                                 '!cursor-not-allowed border-none opacity-50': !allowedDates.includes(localeDateString),
                             },
