@@ -5,13 +5,14 @@ import '@dimensiondev/ui/ThinkingIndicator.css';
 import { useThrottledCallback } from '@dimensiondev/hooks/useThrottledCallback';
 import { MessageQuickNav } from '@dimensiondev/ui/MessageQuickNav';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
-import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '@dimensiondev/ui/turnActivity';
+import { hasVisibleContent, resolveStreamFailure, resolveThinkingPlacement } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import type { UseEveAgentStatus } from 'eve/react';
 import {
+    Fragment,
     memo,
     type Ref,
     useCallback,
@@ -102,8 +103,8 @@ export const MessageList = memo(function MessageList({
 
     const lastMessage = messages.at(-1);
     const streamFailure = resolveStreamFailure(status, error, lastMessage);
-    const thinkingActivity = streamFailure ? null : resolveThinkingActivity(status, lastMessage);
-    const showThinking = thinkingActivity !== null;
+    const thinkingPlacement = streamFailure ? null : resolveThinkingPlacement(status, messages);
+    const showThinking = thinkingPlacement !== null;
 
     const pinToBottom = useCallback(() => {
         if (!followingRef.current || userScrollingRef.current) return;
@@ -290,13 +291,16 @@ export const MessageList = memo(function MessageList({
             <div ref={containerRef} className="overflow-anchor-none h-full overflow-y-auto">
                 <div ref={contentRef} className="mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-4">
                     {messages.map((message, index) => {
+                        const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
                         if (message.role === 'user') {
                             return (
-                                <UserMessage
-                                    key={message.id}
-                                    message={message}
-                                    ref={index === lastUserIndex ? lastUserMessageRef : undefined}
-                                />
+                                <Fragment key={message.id}>
+                                    <UserMessage
+                                        message={message}
+                                        ref={index === lastUserIndex ? lastUserMessageRef : undefined}
+                                    />
+                                    {showThinkingAfter ? <ThinkingIndicator /> : null}
+                                </Fragment>
                             );
                         }
                         // eve creates the assistant row on `step.started` with a zero-height
@@ -308,29 +312,28 @@ export const MessageList = memo(function MessageList({
                         if (!hasVisibleContent(message)) return null;
                         const isLatest = index === messages.length - 1;
                         return (
-                            <AssistantMessage
-                                key={message.id}
-                                message={message}
-                                events={events}
-                                thread={messages}
-                                // HITL parks by emitting `turn.completed` (message status
-                                // becomes `complete`) while the tool stays
-                                // `approval-requested`. Gating on status would hide the
-                                // options of a question that is still waiting for a reply.
-                                interactive={isLatest}
-                                onRespond={onRespond}
-                                onShare={onShare}
-                                onReload={isLatest ? onReload : undefined}
-                                sessionId={sessionId}
-                                onSendFollowup={isLatest ? onSendFollowup : undefined}
-                            />
+                            <Fragment key={message.id}>
+                                <AssistantMessage
+                                    message={message}
+                                    events={events}
+                                    thread={messages}
+                                    // HITL parks by emitting `turn.completed` (message status
+                                    // becomes `complete`) while the tool stays
+                                    // `approval-requested`. Gating on status would hide the
+                                    // options of a question that is still waiting for a reply.
+                                    interactive={isLatest}
+                                    onRespond={onRespond}
+                                    onShare={onShare}
+                                    onReload={isLatest ? onReload : undefined}
+                                    sessionId={sessionId}
+                                    onSendFollowup={isLatest ? onSendFollowup : undefined}
+                                />
+                                {showThinkingAfter ? <ThinkingIndicator /> : null}
+                            </Fragment>
                         );
                     })}
-                    {thinkingActivity ? (
-                        <ThinkingIndicator />
-                    ) : streamFailure ? (
-                        <TurnFailureNotice failure={streamFailure} />
-                    ) : null}
+                    {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
+                    {streamFailure ? <TurnFailureNotice failure={streamFailure} /> : null}
                 </div>
             </div>
             {showQuickNav ? (

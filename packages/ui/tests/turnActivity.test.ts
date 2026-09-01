@@ -8,6 +8,7 @@ import {
     isComposerSendBlocked,
     resolveStreamFailure,
     resolveThinkingActivity,
+    resolveThinkingPlacement,
     shouldShowThinking,
 } from '#/turnActivity.js';
 
@@ -16,6 +17,15 @@ function assistant(
     status: NonNullable<ChatMessage['metadata']>['status'] = 'streaming',
 ): ChatMessage {
     return { id: 'a1', role: 'assistant', metadata: { status }, parts };
+}
+
+function user(id: string, text: string, queued = false): ChatMessage {
+    return {
+        id,
+        role: 'user',
+        parts: [{ type: 'text', text }],
+        metadata: queued ? { queued: true, status: 'submitted' } : undefined,
+    };
 }
 
 function tool(state: ChatToolPart['state']): ChatToolPart {
@@ -150,6 +160,60 @@ describe('resolveThinkingActivity', () => {
 
     it('hides when the assistant message itself has already completed', () => {
         expect(resolveThinkingActivity('streaming', assistant([tool('output-available')], 'complete'))).toBe(null);
+    });
+});
+
+describe('resolveThinkingPlacement', () => {
+    it('pins the indicator after the generating user, not after queued follow-ups', () => {
+        expect(
+            resolveThinkingPlacement('submitted', [user('u1', 'What is ETH doing?'), user('u2', 'And BTC?', true)]),
+        ).toEqual({ activity: { kind: 'starting' }, afterIndex: 0 });
+        expect(
+            resolveThinkingPlacement('streaming', [
+                user('u1', 'What is ETH doing?'),
+                assistant([{ type: 'step-start' }]),
+                user('u2', 'And BTC?', true),
+                user('u3', 'Also SOL.', true),
+            ]),
+        ).toEqual({ activity: { kind: 'thinking' }, afterIndex: 0 });
+    });
+
+    it('keeps consecutive waiting users without an indicator until the earlier turn settles', () => {
+        expect(
+            resolveThinkingPlacement('submitted', [
+                user('u1', 'What is ETH doing?'),
+                user('u2', 'And BTC?'),
+                user('u3', 'Also SOL.'),
+            ]),
+        ).toEqual({ activity: { kind: 'starting' }, afterIndex: 0 });
+        expect(
+            resolveThinkingPlacement('submitted', [
+                user('u1', 'What is ETH doing?'),
+                assistant([{ type: 'text', state: 'done', text: 'ETH is up.' }], 'complete'),
+                user('u2', 'And BTC?'),
+                user('u3', 'Also SOL.', true),
+            ]),
+        ).toEqual({ activity: { kind: 'starting' }, afterIndex: 2 });
+    });
+
+    it('does not show thinking for a live turn that already has visible content, even with queued follow-ups', () => {
+        expect(
+            resolveThinkingPlacement('streaming', [
+                user('u1', 'What is ETH doing?'),
+                assistant([{ type: 'text', state: 'streaming', text: 'ETH is currently' }]),
+                user('u2', 'And BTC?', true),
+            ]),
+        ).toBe(null);
+    });
+
+    it('pins after the live assistant when waiting between tool rounds, before queued follow-ups', () => {
+        expect(
+            resolveThinkingPlacement('streaming', [
+                user('u1', 'What is ETH doing?'),
+                assistant([tool('output-available')]),
+                user('u2', 'And BTC?', true),
+            ]),
+        ).toEqual({ activity: { kind: 'thinking' }, afterIndex: 1 });
     });
 });
 

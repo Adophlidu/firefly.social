@@ -11,7 +11,7 @@ import {
     hasVisibleContent,
     isComposerSendBlocked,
     resolveStreamFailure,
-    resolveThinkingActivity,
+    resolveThinkingPlacement,
 } from '@dimensiondev/ui/turnActivity';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
@@ -19,7 +19,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { ArrowUpIcon } from '@heroicons/react/24/outline';
 import { StopIcon } from '@heroicons/react/24/solid';
 import { useLingui } from '@lingui/react/macro';
-import { memo, useState } from 'react';
+import { Fragment, memo, useState } from 'react';
 
 export type HookStatus = AgentTurnStatus;
 
@@ -123,7 +123,7 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
     const snapshot = switches.find((item) => item.id === selectedId) ?? switches[0]!;
     const lastMessage = snapshot.messages.at(-1);
     const streamFailure = resolveStreamFailure(snapshot.status, snapshot.error, lastMessage);
-    const thinkingActivity = streamFailure ? null : resolveThinkingActivity(snapshot.status, lastMessage);
+    const thinkingPlacement = streamFailure ? null : resolveThinkingPlacement(snapshot.status, snapshot.messages);
     const busy = isComposerSendBlocked(snapshot.status, lastMessage);
 
     return (
@@ -152,27 +152,35 @@ export const ChatStateSnapshotDemo = memo(function ChatStateSnapshotDemo({
             <div className="flex min-h-[32rem] w-full flex-col overflow-hidden rounded-xl border border-secondaryLine bg-primaryBottom">
                 <div className="mx-auto flex min-h-0 w-full min-w-0 max-w-2xl flex-1 flex-col gap-4 overflow-y-auto p-4">
                     {snapshot.messages.map((message, index) => {
+                        const showThinkingAfter = thinkingPlacement !== null && index === thinkingPlacement.afterIndex;
                         if (message.role === 'user') {
-                            return <UserMessage key={message.id} message={message} />;
+                            return (
+                                <Fragment key={message.id}>
+                                    <UserMessage message={message} />
+                                    {showThinkingAfter ? <ThinkingIndicator /> : null}
+                                </Fragment>
+                            );
                         }
                         if (!hasVisibleContent(message)) return null;
                         const isLatest = index === snapshot.messages.length - 1;
                         return (
-                            <AssistantMessage
-                                key={message.id}
-                                message={message}
-                                events={snapshot.events}
-                                thread={snapshot.messages}
-                                interactive={isLatest}
-                                onRespond={noop}
-                                onShare={noop}
-                                onReload={isLatest ? noop : undefined}
-                                onSendFollowup={isLatest && snapshot.showFollowups ? noop : undefined}
-                                followupSuggestions={snapshot.showFollowups ? FOLLOWUPS : []}
-                            />
+                            <Fragment key={message.id}>
+                                <AssistantMessage
+                                    message={message}
+                                    events={snapshot.events}
+                                    thread={snapshot.messages}
+                                    interactive={isLatest}
+                                    onRespond={noop}
+                                    onShare={noop}
+                                    onReload={isLatest ? noop : undefined}
+                                    onSendFollowup={isLatest && snapshot.showFollowups ? noop : undefined}
+                                    followupSuggestions={snapshot.showFollowups ? FOLLOWUPS : []}
+                                />
+                                {showThinkingAfter ? <ThinkingIndicator /> : null}
+                            </Fragment>
                         );
                     })}
-                    {thinkingActivity ? <ThinkingIndicator /> : null}
+                    {thinkingPlacement?.afterIndex === -1 ? <ThinkingIndicator /> : null}
                     {streamFailure ? <TurnFailureNotice failure={streamFailure} /> : null}
                 </div>
                 <div className="mx-auto w-full max-w-2xl px-4 pb-4">

@@ -17,6 +17,7 @@ export interface TurnActivityMessage {
     }>;
     readonly metadata?: {
         readonly status?: string;
+        readonly queued?: boolean;
     };
 }
 
@@ -118,6 +119,67 @@ function hasSettledReplyAfterLastTool(message: TurnActivityMessage): boolean {
 
 export function shouldShowThinking(status: AgentTurnStatus, lastMessage: TurnActivityMessage | undefined): boolean {
     return resolveThinkingActivity(status, lastMessage) !== null;
+}
+
+function isQueuedUser(message: TurnActivityMessage): boolean {
+    return message.role === 'user' && message.metadata?.queued === true;
+}
+
+/**
+ * The turn currently generating a reply. Later queued / consecutive user
+ * rows sit after `afterIndex` and wait — they never get their own indicator.
+ */
+function resolveGeneratingTurn(messages: readonly TurnActivityMessage[]): {
+    activityMessage: TurnActivityMessage | undefined;
+    afterIndex: number;
+} {
+    for (let i = 0; i < messages.length; i += 1) {
+        const message = messages[i];
+        if (message.role !== 'user' || isQueuedUser(message)) continue;
+
+        let assistant: TurnActivityMessage | undefined;
+        let assistantIndex = -1;
+        for (let j = i + 1; j < messages.length; j += 1) {
+            if (messages[j].role === 'user') break;
+            if (messages[j].role === 'assistant') {
+                assistant = messages[j];
+                assistantIndex = j;
+            }
+        }
+
+        if (assistant && isTurnSettled(assistant)) continue;
+
+        return {
+            activityMessage: assistant ?? message,
+            afterIndex: assistant && hasVisibleContent(assistant) ? assistantIndex : i,
+        };
+    }
+
+    return {
+        activityMessage: messages.at(-1),
+        afterIndex: messages.length - 1,
+    };
+}
+
+export interface ThinkingPlacement {
+    readonly activity: ThinkingActivity;
+    /** Insert the single thinking indicator after this message. */
+    readonly afterIndex: number;
+}
+
+/**
+ * One thinking indicator, pinned after the generating turn. Hidden for
+ * follow-ups that arrived while that turn is still in flight; once it
+ * settles, the indicator moves under the next waiting user row.
+ */
+export function resolveThinkingPlacement(
+    status: AgentTurnStatus,
+    messages: readonly TurnActivityMessage[],
+): ThinkingPlacement | null {
+    const { activityMessage, afterIndex } = resolveGeneratingTurn(messages);
+    const activity = resolveThinkingActivity(status, activityMessage);
+    if (!activity) return null;
+    return { activity, afterIndex };
 }
 
 function httpClientError(error: Error): { status: number; body: string } | null {

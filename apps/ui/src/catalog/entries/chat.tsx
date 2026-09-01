@@ -110,7 +110,7 @@ export const chatCategory: CatalogCategory = {
             title: 'Chat Turn States',
             referenceOnly: true,
             description:
-                'Live AssistantMessage / UserMessage / TurnFailureNotice / ThinkingIndicator from @dimensiondev/ui — the same components apps/chat MessageList renders. Empty parts are skipped, the thinking dot shows before visible content and in the wait after tools settle, and HITL authorization or tool approval parks the turn. Two or more consecutive calls of the same tool become a subgroup; expanding it lists every call.',
+                'Live AssistantMessage / UserMessage / TurnFailureNotice / ThinkingIndicator from @dimensiondev/ui — the same components apps/chat MessageList renders. Empty parts are skipped, the thinking dot shows before visible content and in the wait after tools settle, pinned after the generating turn so queued follow-ups wait below it, and HITL authorization or tool approval parks the turn. Two or more consecutive calls of the same tool become a subgroup; expanding it lists every call.',
             examples: [
                 {
                     label: 'turn switch',
@@ -121,7 +121,7 @@ export const chatCategory: CatalogCategory = {
 import { UserMessage } from '@dimensiondev/ui/UserMessage';
 import { TurnFailureNotice } from '@dimensiondev/ui/TurnFailureNotice';
 import { ThinkingIndicator } from '@dimensiondev/ui/ThinkingIndicator';
-import { hasVisibleContent, resolveStreamFailure, resolveThinkingActivity } from '@dimensiondev/ui/turnActivity';`,
+import { hasVisibleContent, resolveStreamFailure, resolveThinkingPlacement } from '@dimensiondev/ui/turnActivity';`,
                 },
                 {
                     label: 'thinking / text / authorization',

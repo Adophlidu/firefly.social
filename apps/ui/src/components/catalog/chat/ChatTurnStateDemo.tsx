@@ -81,13 +81,37 @@ const SWITCHES: readonly ChatSnapshot[] = [
         id: 'pending-send',
         label: 'pending · send',
         caption:
-            'Follow-up while the turn is still in flight. The new user bubble pulses in the thread until the current turn settles.',
+            'Follow-up while the turn is still in flight. The new user bubble pulses below the live reply; thinking stays with the generating turn (hidden here because content is already on screen).',
         status: 'streaming',
         messages: [
             SNAPSHOT_USER_MESSAGE,
             assistant([REASONING_LIVE, SEARCH_RUNNING], 'streaming'),
             {
                 id: 'user-pending',
+                role: 'user',
+                metadata: { optimistic: true, queued: true, status: 'submitted' },
+                parts: [{ type: 'text', text: 'Also compare that to BTC.' }],
+            },
+        ],
+    },
+    {
+        id: 'pending-wait',
+        label: 'pending · wait',
+        caption:
+            'Follow-ups queued while the current turn is still waiting for tokens. The thinking dot stays under the generating question; later user bubbles wait below it.',
+        status: 'streaming',
+        messages: [
+            SNAPSHOT_USER_MESSAGE,
+            assistant(
+                [
+                    { type: 'step-start' },
+                    { type: 'reasoning', state: 'streaming', text: '', stepIndex: 0 },
+                    { type: 'text', state: 'streaming', text: '' },
+                ],
+                'streaming',
+            ),
+            {
+                id: 'user-pending-wait',
                 role: 'user',
                 metadata: { optimistic: true, queued: true, status: 'submitted' },
                 parts: [{ type: 'text', text: 'Also compare that to BTC.' }],
