@@ -31,21 +31,6 @@ export interface SwapPanelProps {
 
 type ReviewQuote = SwapQuote | StockQuote | CrossChainQuote;
 
-function cloneReviewQuote(quote: ReviewQuote | null | undefined): ReviewQuote | null {
-    if (!quote) return null;
-    return {
-        ...quote,
-        fromToken: { ...quote.fromToken },
-        toToken: { ...quote.toToken },
-    };
-}
-
-function getReviewedStockQuote(quote: ReviewQuote | null, isStockTrade: boolean): StockQuote | null {
-    if (!isStockTrade || !quote) return null;
-    const stockQuote = quote as StockQuote;
-    return stockQuote.rawFromAmount && stockQuote.rawToAmount && stockQuote.rawMinReceived ? stockQuote : null;
-}
-
 export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) {
     const [showReview, setShowReview] = useState(false);
     const [reviewQuote, setReviewQuote] = useState<ReviewQuote | null>(null);
@@ -116,21 +101,19 @@ export const SwapPanel = memo(function SwapPanel({ className }: SwapPanelProps) 
 
     const handleAction = useCallback(async () => {
         if (!areTokenKindsResolved) return;
-        const quoteSnapshot = cloneReviewQuote(quote);
         if (skipReview && !isStockTrade) {
             await execute();
         } else {
-            setReviewQuote(quoteSnapshot);
+            setReviewQuote(quote ?? null);
             setShowReview(true);
         }
     }, [areTokenKindsResolved, quote, skipReview, isStockTrade, execute]);
 
     const handleConfirm = useCallback(async () => {
-        const reviewedStockQuote = getReviewedStockQuote(reviewQuote, isStockTrade);
         setShowReview(false);
         setReviewQuote(null);
-        await execute(reviewedStockQuote);
-    }, [execute, isStockTrade, reviewQuote]);
+        await execute();
+    }, [execute]);
 
     const handleReviewOpenChange = useCallback((open: boolean) => {
         setShowReview(open);

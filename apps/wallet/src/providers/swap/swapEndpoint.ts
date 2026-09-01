@@ -539,10 +539,7 @@ export class SwapEndpoint extends Fetch {
         const inner = response.data;
         if (inner?.code !== '0') throw new Error(inner?.msg || 'Failed to get stock quote');
         if (!inner.data?.length) return null;
-        return {
-            ...mapRawStockQuote(inner.data[0], normalizeSolChainId(params.chainId), params.slippagePercent),
-            receiverAddress: params.swapReceiverAddress ?? params.userWalletAddress,
-        };
+        return mapRawStockQuote(inner.data[0], normalizeSolChainId(params.chainId), params.slippagePercent);
     }
 
     async getStockApproveTransaction(params: GetStockApproveTransactionParams): Promise<ApproveTransaction | null> {
@@ -592,10 +589,11 @@ export class SwapEndpoint extends Fetch {
             params.quoteId && params.signData
                 ? { ...raw.routerResult, mode: 'INTENT', signData: params.signData }
                 : raw.routerResult;
-        const routerResult = {
-            ...mapRawStockQuote(rawRouterResult, normalizeSolChainId(params.chainId), params.slippagePercent),
-            receiverAddress: params.swapReceiverAddress ?? params.userWalletAddress,
-        };
+        const routerResult = mapRawStockQuote(
+            rawRouterResult,
+            normalizeSolChainId(params.chainId),
+            params.slippagePercent,
+        );
         return {
             routerResult: applyStockTransactionMinimum(routerResult, tx),
             tx,

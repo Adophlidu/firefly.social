@@ -60,7 +60,6 @@ export interface SwapQuote {
 }
 
 export interface StockQuote extends SwapQuote {
-    receiverAddress?: string;
     mode?: string;
     quoteId?: string;
     signData?: StockIntentSignData;

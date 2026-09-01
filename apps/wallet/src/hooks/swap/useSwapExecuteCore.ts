@@ -43,7 +43,7 @@ import { getStockSwapQuoteQueryKey } from '#/hooks/swap/useSwapQuoteCore.js';
 import { type AppKitSolanaWallet, useAppKitSolanaWallets } from '#/hooks/useAppKitSolanaWallets.js';
 import { logger } from '#/lib/Logger.js';
 import type { SwapEndpoint } from '#/providers/swap/swapEndpoint.js';
-import type { StockIntentSignData, StockQuote, SwapToken, SwapTransaction } from '#/providers/swap/types.js';
+import type { StockIntentSignData, SwapToken, SwapTransaction } from '#/providers/swap/types.js';
 import type { FreeGasTxType } from '#/providers/types/FreeGas.js';
 import { getSlippagePercent, type SlippageValue } from '#/store/swap/swapSettings.js';
 import type { SwapStep } from '#/store/swap/swapState.js';
@@ -67,11 +67,7 @@ export interface SwapExecutionError {
 function classifySwapExecutionError(error: unknown): SwapExecutionErrorCode {
     if (!(error instanceof Error)) return SwapExecutionErrorCode.Failed;
     const normalizedMessage = error.message.toLowerCase();
-    if (
-        (normalizedMessage.includes('quote') &&
-            (normalizedMessage.includes('changed') || normalizedMessage.includes('does not match the quote'))) ||
-        normalizedMessage.includes('reviewed minimum')
-    ) {
+    if (normalizedMessage.includes('quote') && normalizedMessage.includes('changed')) {
         return SwapExecutionErrorCode.QuoteChanged;
     }
     if (normalizedMessage.includes('quote') && normalizedMessage.includes('expired')) {
@@ -133,8 +129,6 @@ interface ExecuteStockEvmSwapParams {
     chainId: number;
     walletAddress: string;
     recipientAddress?: string;
-    reviewedQuote: StockQuote;
-    autoSlippage: boolean;
     slippagePercent: string;
     toastId: string;
     endpoint: SwapEndpoint;
@@ -335,8 +329,6 @@ async function executeStockEvmSwap({
     chainId,
     walletAddress,
     recipientAddress,
-    reviewedQuote,
-    autoSlippage,
     slippagePercent,
     toastId,
     endpoint,
@@ -386,8 +378,6 @@ async function executeStockEvmSwap({
         chainId,
         walletAddress,
         recipientAddress,
-        reviewedQuote,
-        autoSlippage,
         slippagePercent,
         signIntent: async (signData: StockIntentSignData) => {
             return signStockIntent({
@@ -563,257 +553,244 @@ export function useSwapExecuteCore({
         setExecutionError(null);
     }, []);
 
-    const [{ loading }, execute] = useAsyncFn(
-        async (reviewedStockQuote?: StockQuote | null) => {
-            clearError();
-            if (!areTokenKindsResolved) {
-                setError('Token classification is still loading');
-                return;
+    const [{ loading }, execute] = useAsyncFn(async () => {
+        clearError();
+        if (!areTokenKindsResolved) {
+            setError('Token classification is still loading');
+            return;
+        }
+        if (!fromToken || !toToken || !fromAmount || !fromChainId || !isPrivyReady) {
+            setError('Missing swap parameters');
+            return;
+        }
+
+        if (!walletAddress) {
+            setError('Wallet not connected');
+            return;
+        }
+
+        setTxHash(null);
+        stockQuoteRefreshKeyRef.current = null;
+        onStepChange('processing');
+
+        const toastId = `swap-${Date.now()}`;
+        const isSolana = isSolanaChain(fromChainId);
+
+        const slippagePercent = getSlippagePercent(slippage);
+        const shouldUseStockSwap = isStockSwap(fromToken, toToken);
+
+        try {
+            const endpoint = getSwapEndpoint();
+            const isCrossChain = !isSameSwapChain(toChainId, fromChainId);
+            if (isStockPairNetworkMismatch(fromToken, toToken)) {
+                throw new Error(t`Not supported for Tokenized Stocks`);
             }
-            if (!fromToken || !toToken || !fromAmount || !fromChainId || !isPrivyReady) {
-                setError('Missing swap parameters');
-                return;
-            }
 
-            if (!walletAddress) {
-                setError('Wallet not connected');
-                return;
-            }
+            const analyticsParams: SwapAnalyticsParams = {
+                walletAddress,
+                isSolana,
+                fromToken,
+                toToken,
+                fromAmount,
+                fromChainId,
+                toChainId: toChainId ?? fromChainId,
+                isCrossChain,
+                accessPath,
+            };
+            onSwapStart?.(analyticsParams);
 
-            setTxHash(null);
-            stockQuoteRefreshKeyRef.current = null;
-            onStepChange('processing');
-
-            const toastId = `swap-${Date.now()}`;
-            const isSolana = isSolanaChain(fromChainId);
-
-            const slippagePercent = getSlippagePercent(slippage);
-            const shouldUseStockSwap = isStockSwap(fromToken, toToken);
-
-            try {
-                if (shouldUseStockSwap && !reviewedStockQuote) {
-                    throw new Error('Quote changed — review again');
-                }
-                const endpoint = getSwapEndpoint();
-                const isCrossChain = !isSameSwapChain(toChainId, fromChainId);
-                if (isStockPairNetworkMismatch(fromToken, toToken)) {
-                    throw new Error(t`Not supported for Tokenized Stocks`);
-                }
-
-                const analyticsParams: SwapAnalyticsParams = {
-                    walletAddress,
-                    isSolana,
-                    fromToken,
-                    toToken,
-                    fromAmount,
-                    fromChainId,
-                    toChainId: toChainId ?? fromChainId,
-                    isCrossChain,
-                    accessPath,
-                };
-                onSwapStart?.(analyticsParams);
-
-                const quoteParams = {
-                    endpoint,
-                    isCrossChain,
-                    fromTokenAddress: fromToken.address,
-                    toTokenAddress: toToken.address,
-                    amount: fromAmount,
-                    fromChainId,
-                    toChainId: toChainId ?? fromChainId,
-                    fromDecimals: fromToken.decimals,
-                    slippagePercent: slippagePercent.toString(),
-                    walletAddress,
-                    recipientAddress: recipientAddress ?? undefined,
-                };
-                if (isSolana) {
-                    if (!solanaSigningWallet) throw new Error('Selected Solana wallet is not available for signing');
-                    let quoteResult: Awaited<ReturnType<typeof fetchSwapQuote>>;
-                    if (shouldUseStockSwap) {
-                        if (!reviewedStockQuote) throw new Error('Quote changed — review again');
-                        const execution = await createStockSwapExecution({
-                            endpoint,
-                            fromToken,
-                            toToken,
-                            amount: fromAmount,
-                            chainId: fromChainId,
-                            walletAddress,
-                            recipientAddress: recipientAddress ?? undefined,
-                            reviewedQuote: reviewedStockQuote,
-                            autoSlippage: false,
-                            slippagePercent: slippagePercent.toString(),
-                            signIntent: async () => {
-                                throw new Error('Stock intent is not supported on Solana');
-                            },
-                        });
-                        if (execution.kind !== 'transaction') {
-                            throw new Error('Stock intent is not supported on Solana');
-                        }
-                        quoteResult = { tx: execution.tx };
-                    } else {
-                        quoteResult = await fetchSwapQuote(quoteParams);
-                    }
-
-                    await executeSolanaSwap({
-                        quoteResult,
-                        solanaSigningWallet,
+            const quoteParams = {
+                endpoint,
+                isCrossChain,
+                fromTokenAddress: fromToken.address,
+                toTokenAddress: toToken.address,
+                amount: fromAmount,
+                fromChainId,
+                toChainId: toChainId ?? fromChainId,
+                fromDecimals: fromToken.decimals,
+                slippagePercent: slippagePercent.toString(),
+                walletAddress,
+                recipientAddress: recipientAddress ?? undefined,
+            };
+            if (isSolana) {
+                if (!solanaSigningWallet) throw new Error('Selected Solana wallet is not available for signing');
+                let quoteResult: Awaited<ReturnType<typeof fetchSwapQuote>>;
+                if (shouldUseStockSwap) {
+                    const execution = await createStockSwapExecution({
+                        endpoint,
+                        fromToken,
+                        toToken,
+                        amount: fromAmount,
                         chainId: fromChainId,
-                        isCrossChain: shouldUseStockSwap ? false : isCrossChain,
+                        walletAddress,
+                        recipientAddress: recipientAddress ?? undefined,
+                        slippagePercent: slippagePercent.toString(),
+                        signIntent: async () => {
+                            throw new Error('Stock intent is not supported on Solana');
+                        },
+                    });
+                    if (execution.kind !== 'transaction') {
+                        throw new Error('Stock intent is not supported on Solana');
+                    }
+                    quoteResult = { tx: execution.tx };
+                } else {
+                    quoteResult = await fetchSwapQuote(quoteParams);
+                }
+
+                await executeSolanaSwap({
+                    quoteResult,
+                    solanaSigningWallet,
+                    chainId: fromChainId,
+                    isCrossChain: shouldUseStockSwap ? false : isCrossChain,
+                    toastId,
+                    endpoint,
+                    setTxHash,
+                    setFromAmount: onFromAmountChange,
+                    setSwapStep: onStepChange,
+                    onSuccess: (data) => onSuccess(data, analyticsParams),
+                });
+            } else {
+                const canUseHostExternalSigner =
+                    accessPath !== SwapAccessPath.WalletGUI && !evmSigningWallet?.connector;
+                if (!evmSigningWallet?.connector && !canUseHostExternalSigner) {
+                    throw new Error('Selected EVM wallet is not available for signing');
+                }
+                if (shouldUseStockSwap) {
+                    await executeStockEvmSwap({
+                        evmSigningWallet,
+                        fromToken,
+                        toToken,
+                        fromAmount,
+                        chainId: fromChainId,
+                        walletAddress,
+                        recipientAddress: recipientAddress ?? undefined,
+                        slippagePercent: slippagePercent.toString(),
                         toastId,
                         endpoint,
                         setTxHash,
                         setFromAmount: onFromAmountChange,
                         setSwapStep: onStepChange,
                         onSuccess: (data) => onSuccess(data, analyticsParams),
+                        freeGasTxType,
+                        requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
                     });
                 } else {
-                    const canUseHostExternalSigner =
-                        accessPath !== SwapAccessPath.WalletGUI && !evmSigningWallet?.connector;
-                    if (!evmSigningWallet?.connector && !canUseHostExternalSigner) {
-                        throw new Error('Selected EVM wallet is not available for signing');
-                    }
-                    if (shouldUseStockSwap) {
-                        if (!reviewedStockQuote) throw new Error('Quote changed — review again');
-                        await executeStockEvmSwap({
-                            evmSigningWallet,
-                            fromToken,
-                            toToken,
-                            fromAmount,
-                            chainId: fromChainId,
-                            walletAddress,
-                            recipientAddress: recipientAddress ?? undefined,
-                            reviewedQuote: reviewedStockQuote,
-                            // The Review minimum is calculated from this fixed percentage. Adaptive OKX
-                            // slippage is only known after order creation and could silently weaken it.
-                            autoSlippage: false,
-                            slippagePercent: slippagePercent.toString(),
-                            toastId,
-                            endpoint,
-                            setTxHash,
-                            setFromAmount: onFromAmountChange,
-                            setSwapStep: onStepChange,
-                            onSuccess: (data) => onSuccess(data, analyticsParams),
-                            freeGasTxType,
-                            requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
-                        });
-                    } else {
-                        await executeEvmSwap({
-                            quoteParams,
-                            evmSigningWallet,
-                            fromToken,
-                            fromAmount,
-                            chainId: fromChainId,
-                            walletAddress,
-                            isCrossChain,
-                            toastId,
-                            endpoint,
-                            setTxHash,
-                            setFromAmount: onFromAmountChange,
-                            setSwapStep: onStepChange,
-                            onSuccess: (data) => onSuccess(data, analyticsParams),
-                            freeGasTxType,
-                            requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
-                        });
-                    }
-                }
-            } catch (err) {
-                let errorMessage: ReturnType<typeof t> | ReactNode = t`Your transaction failed.`;
-                const errorCode = classifySwapExecutionError(err);
-                const isUserRejection = errorCode === SwapExecutionErrorCode.UserRejected;
-
-                if (isUserRejection) {
-                    errorMessage = t`User rejected`;
-                    // icon of `loading` is exactly matching the design.
-                    toastLoading(errorMessage, { id: toastId });
-                    await delay(2000);
-                    toast.dismiss(toastId);
-                } else if (errorCode === SwapExecutionErrorCode.QuoteChanged) {
-                    errorMessage = t`Quote Updated — Review Again`;
-                    toast.error(errorMessage, { id: toastId });
-                } else if (errorCode === SwapExecutionErrorCode.QuoteExpired) {
-                    errorMessage = t`Quote Expired — Refresh`;
-                    toast.error(errorMessage, { id: toastId });
-                } else {
-                    logger.error('Swap execution failed:', err);
-                    if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
-                        errorMessage = t`Transaction failed: minimum return amount not reached. Try increasing slippage.`;
-                    } else {
-                        errorMessage = getUserFacingErrorMessage(err).message;
-                    }
-                    toast.error(errorMessage, { id: toastId });
-                }
-                const errorDetails = getUserFacingErrorMessage(err).details;
-                setError(errorDetails);
-                setExecutionError({ code: errorCode, details: errorDetails });
-                onStepChange('input');
-
-                const shouldRefreshStockQuote =
-                    errorCode === SwapExecutionErrorCode.QuoteChanged ||
-                    errorCode === SwapExecutionErrorCode.QuoteExpired;
-                if (shouldRefreshStockQuote && shouldUseStockSwap) {
-                    const queryKey = getStockSwapQuoteQueryKey({
+                    await executeEvmSwap({
+                        quoteParams,
+                        evmSigningWallet,
                         fromToken,
-                        toToken,
-                        amount: fromAmount,
-                        slippagePercent,
+                        fromAmount,
+                        chainId: fromChainId,
                         walletAddress,
-                        recipientAddress,
+                        isCrossChain,
+                        toastId,
+                        endpoint,
+                        setTxHash,
+                        setFromAmount: onFromAmountChange,
+                        setSwapStep: onStepChange,
+                        onSuccess: (data) => onSuccess(data, analyticsParams),
+                        freeGasTxType,
+                        requestHostEvmRpc: canUseHostExternalSigner ? requestHostEvmRpc : undefined,
                     });
-                    const refreshKey = JSON.stringify(queryKey);
-                    if (stockQuoteRefreshKeyRef.current !== refreshKey) {
-                        stockQuoteRefreshKeyRef.current = refreshKey;
+                }
+            }
+        } catch (err) {
+            let errorMessage: ReturnType<typeof t> | ReactNode = t`Your transaction failed.`;
+            const errorCode = classifySwapExecutionError(err);
+            const isUserRejection = errorCode === SwapExecutionErrorCode.UserRejected;
 
-                        try {
-                            const endpoint = getSwapEndpoint();
-                            await queryClient.fetchQuery({
-                                queryKey,
-                                queryFn: () =>
-                                    endpoint.getStockQuote({
-                                        fromTokenAddress: fromToken.address,
-                                        toTokenAddress: toToken.address,
-                                        amount: fromAmount,
-                                        chainId: fromChainId,
-                                        fromDecimals: fromToken.decimals,
-                                        userWalletAddress: walletAddress,
-                                        swapReceiverAddress: recipientAddress ?? undefined,
-                                        slippagePercent: slippagePercent.toString(),
-                                    }),
-                                staleTime: 0,
-                                retry: false,
-                            });
-                        } catch (refreshError) {
-                            logger.error('Failed to refresh a stale stock quote:', refreshError);
-                        }
+            if (isUserRejection) {
+                errorMessage = t`User rejected`;
+                // icon of `loading` is exactly matching the design.
+                toastLoading(errorMessage, { id: toastId });
+                await delay(2000);
+                toast.dismiss(toastId);
+            } else if (errorCode === SwapExecutionErrorCode.QuoteChanged) {
+                logger.error('Swap rejected by a quote change:', err);
+                errorMessage = t`Quote Updated — Review Again`;
+                toast.error(errorMessage, { id: toastId });
+            } else if (errorCode === SwapExecutionErrorCode.QuoteExpired) {
+                logger.error('Swap rejected by an expired quote:', err);
+                errorMessage = t`Quote Expired — Refresh`;
+                toast.error(errorMessage, { id: toastId });
+            } else {
+                logger.error('Swap execution failed:', err);
+                if (err instanceof Error && err.message.toLowerCase().includes('min return not reached')) {
+                    errorMessage = t`Transaction failed: minimum return amount not reached. Try increasing slippage.`;
+                } else {
+                    errorMessage = getUserFacingErrorMessage(err).message;
+                }
+                toast.error(errorMessage, { id: toastId });
+            }
+            const errorDetails = getUserFacingErrorMessage(err).details;
+            setError(errorDetails);
+            setExecutionError({ code: errorCode, details: errorDetails });
+            onStepChange('input');
+
+            const shouldRefreshStockQuote =
+                errorCode === SwapExecutionErrorCode.QuoteChanged || errorCode === SwapExecutionErrorCode.QuoteExpired;
+            if (shouldRefreshStockQuote && shouldUseStockSwap) {
+                const queryKey = getStockSwapQuoteQueryKey({
+                    fromToken,
+                    toToken,
+                    amount: fromAmount,
+                    slippagePercent,
+                    walletAddress,
+                    recipientAddress,
+                });
+                const refreshKey = JSON.stringify(queryKey);
+                if (stockQuoteRefreshKeyRef.current !== refreshKey) {
+                    stockQuoteRefreshKeyRef.current = refreshKey;
+
+                    try {
+                        const endpoint = getSwapEndpoint();
+                        await queryClient.fetchQuery({
+                            queryKey,
+                            queryFn: () =>
+                                endpoint.getStockQuote({
+                                    fromTokenAddress: fromToken.address,
+                                    toTokenAddress: toToken.address,
+                                    amount: fromAmount,
+                                    chainId: fromChainId,
+                                    fromDecimals: fromToken.decimals,
+                                    userWalletAddress: walletAddress,
+                                    swapReceiverAddress: recipientAddress ?? undefined,
+                                    slippagePercent: slippagePercent.toString(),
+                                }),
+                            staleTime: 0,
+                            retry: false,
+                        });
+                    } catch (refreshError) {
+                        logger.error('Failed to refresh a stale stock quote:', refreshError);
                     }
                 }
-
-                if (throwError) throw err;
             }
-        },
-        [
-            fromToken,
-            toToken,
-            fromAmount,
-            fromChainId,
-            walletAddress,
-            slippage,
-            toChainId,
-            recipientAddress,
-            isPrivyReady,
-            areTokenKindsResolved,
-            evmSigningWallet,
-            solanaSigningWallet,
-            accessPath,
-            throwError,
-            onStepChange,
-            onFromAmountChange,
-            onSuccess,
-            onSwapStart,
-            freeGasTxType,
-            clearError,
-            queryClient,
-        ],
-    );
+
+            if (throwError) throw err;
+        }
+    }, [
+        fromToken,
+        toToken,
+        fromAmount,
+        fromChainId,
+        walletAddress,
+        slippage,
+        toChainId,
+        recipientAddress,
+        isPrivyReady,
+        areTokenKindsResolved,
+        evmSigningWallet,
+        solanaSigningWallet,
+        accessPath,
+        throwError,
+        onStepChange,
+        onFromAmountChange,
+        onSuccess,
+        onSwapStart,
+        freeGasTxType,
+        clearError,
+        queryClient,
+    ]);
 
     return {
         error,

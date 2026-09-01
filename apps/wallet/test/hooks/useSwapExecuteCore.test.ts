@@ -200,7 +200,6 @@ function createQuote(overrides: Partial<StockQuote> = {}): StockQuote {
         rawFromAmount: '1000000',
         rawToAmount: '2000000000000000000',
         rawMinReceived: '1900000000000000000',
-        receiverAddress,
         ...overrides,
     };
 }
@@ -288,9 +287,9 @@ async function renderHook(
     });
 }
 
-async function execute(reviewedQuote: StockQuote | null = createQuote()) {
+async function execute() {
     await act(async () => {
-        await currentResult?.execute(reviewedQuote);
+        await currentResult?.execute();
     });
 }
 
@@ -508,30 +507,6 @@ describe('useSwapExecuteCore stock execution', () => {
         expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.UserRejected);
     });
 
-    it('asks for another review when the fresh intent minimum falls below the reviewed minimum', async () => {
-        const endpoint = createEndpoint();
-        const reviewedQuote = createQuote();
-        vi.mocked(endpoint.getStockQuote).mockResolvedValue(
-            createQuote({
-                mode: 'INTENT',
-                quoteId: 'quote-worse',
-                signData: createSignData({ toTokenAmount: '1800000000000000000' }),
-                minReceived: '1.8',
-                rawMinReceived: '1800000000000000000',
-            }),
-        );
-        mocks.endpoint = endpoint;
-        const callbacks = createCallbacks();
-        await renderHook(callbacks);
-
-        await execute(reviewedQuote);
-
-        expect(mocks.walletRequest).not.toHaveBeenCalled();
-        expect(endpoint.createStockOrder).not.toHaveBeenCalled();
-        expect(currentResult?.executionError?.code).toBe(SwapExecutionErrorCode.QuoteChanged);
-        expect(callbacks.onFromAmountChange).not.toHaveBeenCalled();
-    });
-
     it('creates, signs, and confirms a Solana stock transaction', async () => {
         const endpoint = createEndpoint();
         mocks.endpoint = endpoint;
@@ -552,23 +527,22 @@ describe('useSwapExecuteCore stock execution', () => {
             chainId: 501,
             isStockToken: true,
         };
-        const reviewedQuote = createQuote({
+        const stockQuote = createQuote({
             fromToken: solFromToken,
             toToken: solToToken,
             rawFromAmount: '1000000000',
             rawToAmount: '2000000',
             rawMinReceived: '1900000',
-            receiverAddress: solanaReceiverAddress,
         });
         const transactionData = createSerializedSolanaTransaction();
-        vi.mocked(endpoint.getStockQuote).mockResolvedValue(reviewedQuote);
+        vi.mocked(endpoint.getStockQuote).mockResolvedValue(stockQuote);
         vi.mocked(endpoint.createStockOrder).mockResolvedValue({
-            routerResult: reviewedQuote,
+            routerResult: stockQuote,
             tx: {
                 to: '11111111111111111111111111111111',
                 data: transactionData,
                 value: '0',
-                minReceiveAmount: reviewedQuote.rawMinReceived,
+                minReceiveAmount: stockQuote.rawMinReceived,
             },
         });
         mocks.solanaWallets.push({
@@ -594,7 +568,7 @@ describe('useSwapExecuteCore stock execution', () => {
             recipientAddress: solanaReceiverAddress,
         });
 
-        await execute(reviewedQuote);
+        await execute();
 
         expect(endpoint.getStockQuote).toHaveBeenCalledOnce();
         expect(endpoint.createStockOrder).toHaveBeenCalledOnce();

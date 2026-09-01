@@ -18,7 +18,6 @@ import {
 } from '#/hooks/swap/useSwapExecuteCore.js';
 import { useSwapContextWalletAddresses } from '#/hooks/useCachedWalletAddresses.js';
 import { usePrivyWallet } from '#/hooks/usePrivyWallet.js';
-import type { StockQuote } from '#/providers/swap/types.js';
 import { slippageAtom } from '#/store/swap/swapSettings.js';
 import { accessPathAtom, fromAmountAtom, swapStepAtom } from '#/store/swap/swapState.js';
 
@@ -27,7 +26,7 @@ export interface UseSwapExecuteResult {
     executionError: SwapExecutionError | null;
     txHash: string | null;
     loading: boolean;
-    execute: (reviewedStockQuote?: StockQuote | null) => Promise<void>;
+    execute: () => Promise<void>;
     clearError: () => void;
 }
 
@@ -107,23 +106,19 @@ export function useSwapExecute(): UseSwapExecuteResult {
         onSwapStart,
     });
 
-    const [{ loading, error }, handleExecute] = useAsyncFn(
-        async (reviewedStockQuote?: StockQuote | null) => {
-            const executeWithQuote = () => execute(reviewedStockQuote);
-            if (!walletAddress || !recipientAddress || !evmAddress || !solanaAddress) return executeWithQuote();
+    const [{ loading, error }, handleExecute] = useAsyncFn(async () => {
+        if (!walletAddress || !recipientAddress || !evmAddress || !solanaAddress) return execute();
 
-            const allAddresses = [evmAddress, solanaAddress];
-            if (
-                allAddresses.some((x) => isSameAddress(x, walletAddress)) &&
-                allAddresses.some((x) => isSameAddress(x, recipientAddress))
-            ) {
-                return withSkipPinCodeCheck(executeWithQuote);
-            }
+        const allAddresses = [evmAddress, solanaAddress];
+        if (
+            allAddresses.some((x) => isSameAddress(x, walletAddress)) &&
+            allAddresses.some((x) => isSameAddress(x, recipientAddress))
+        ) {
+            return withSkipPinCodeCheck(execute);
+        }
 
-            return executeWithQuote();
-        },
-        [walletAddress, recipientAddress, evmAddress, solanaAddress, execute],
-    );
+        return execute();
+    }, [walletAddress, recipientAddress, evmAddress, solanaAddress, execute]);
 
     return {
         ...rest,
