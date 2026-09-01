@@ -5,6 +5,7 @@ import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
 import { ChatBubbleOvalLeftIcon } from '@heroicons/react/24/outline';
+import { ChatBubbleOvalLeftIcon as ChatBubbleOvalLeftSolidIcon } from '@heroicons/react/24/solid';
 import { Trans } from '@lingui/react/macro';
 import { usePathname } from 'next/navigation.js';
 import { memo } from 'react';
@@ -32,8 +33,17 @@ export const ChatMenu = memo<ChatMenuProps>(function ChatMenu({ isSelected, coll
             collapsed={collapsed}
             menuName={<Trans>Chat</Trans>}
             icon={
-                <span className="flex size-5 items-center justify-center">
-                    <ChatBubbleOvalLeftIcon width={size} height={size} />
+                <span className="relative flex size-5 items-center justify-center">
+                    <ChatBubbleOvalLeftIcon
+                        width={size}
+                        height={size}
+                        className={isSelected ? 'hidden' : 'block group-hover:hidden'}
+                    />
+                    <ChatBubbleOvalLeftSolidIcon
+                        width={size}
+                        height={size}
+                        className={isSelected ? 'block' : 'hidden group-hover:block'}
+                    />
                 </span>
             }
             LinkComponent={Link}
