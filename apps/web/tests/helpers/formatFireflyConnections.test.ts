@@ -118,6 +118,19 @@ describe('formatFireflyConnections', () => {
         expect(handles).toEqual(['carol']);
     });
 
+    test('excludes the auto-registered account whose baked-in handle uid diverges from the current firefly uid (FW-8165)', () => {
+        const response = createResponse({
+            account: [createAccount('1544180057')],
+            connectedLens: [createLensConnection('ff-2276548793'), createLensConnection('lowen')],
+            unconnectedLens: [createLensConnection('ff-2276548793')],
+        });
+
+        const result = formatFireflyConnections(response);
+
+        expect(result.lens.connected.flatMap((group) => group.lens.map((x) => x.localName))).toEqual(['lowen']);
+        expect(result.lens.unconnected).toEqual([]);
+    });
+
     test('keeps every Lens account when there is no firefly uid', () => {
         const response = createResponse({
             account: [],

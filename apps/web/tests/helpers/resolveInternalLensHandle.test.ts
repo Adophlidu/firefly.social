@@ -49,4 +49,23 @@ describe('matchesInternalLensHandle', () => {
         expect(matchesInternalLensHandle(null, '123')).toBe(false);
         expect(matchesInternalLensHandle(undefined, '123')).toBe(false);
     });
+
+    // FW-8165: the backend bakes `ff-<uid>` (or `ff1-<uid>` … `ff9-<uid>` on
+    // collision) into the managed Lens account at creation time, and that uid can
+    // no longer match the account's current display uid after a uid-algorithm
+    // change. Match the reserved shape regardless of the passed uid.
+    test('matches the reserved ff-<uid> shape even when the uid diverges', () => {
+        expect(matchesInternalLensHandle('ff-2276548793', '1544180057')).toBe(true);
+        expect(matchesInternalLensHandle('lens/ff-2276548793.lens', '1544180057')).toBe(true);
+        expect(matchesInternalLensHandle('FF-2276548793', undefined)).toBe(true);
+    });
+
+    test('matches the ff1- … ff9- collision-fallback shape', () => {
+        expect(matchesInternalLensHandle('ff3-2276548793', null)).toBe(true);
+    });
+
+    test('does not match vanity ff- handles below the uid digit floor', () => {
+        expect(matchesInternalLensHandle('ff-42', null)).toBe(false);
+        expect(matchesInternalLensHandle('ffdao-2276548793', null)).toBe(false);
+    });
 });
