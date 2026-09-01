@@ -1,5 +1,6 @@
 'use client';
 
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useLingui } from '@lingui/react/macro';
 import { memo } from 'react';
@@ -31,14 +32,16 @@ export const ComposerImageStrip = memo(function ComposerImageStrip({ attachments
                         draggable={false}
                         className="size-16 rounded-2xl object-cover"
                     />
-                    <button
-                        type="button"
-                        aria-label={t`Remove image`}
-                        className="bg-main text-primaryBottom absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full"
-                        onClick={() => onRemove(attachment.id)}
-                    >
-                        <XMarkIcon width={12} height={12} strokeWidth={2.5} />
-                    </button>
+                    <Tooltip content={t`Remove image`} placement="top">
+                        <button
+                            type="button"
+                            aria-label={t`Remove image`}
+                            className="bg-main text-primaryBottom absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full"
+                            onClick={() => onRemove(attachment.id)}
+                        >
+                            <XMarkIcon width={12} height={12} strokeWidth={2.5} />
+                        </button>
+                    </Tooltip>
                 </div>
             ))}
         </div>
