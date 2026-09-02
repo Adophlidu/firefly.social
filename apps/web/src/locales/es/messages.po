@@ -1723,14 +1723,6 @@ msgstr "Visitar mask.io"
 msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
 
-#. placeholder {0}: isCrossChain ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
-#. placeholder {0}: isCrossChainSwap(activity) ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
-#. placeholder {1}: activity.dex_logo ? ( <Image src={activity.dex_logo} alt={activity.dex_name} className="size-4 rounded-full" width={16} height={16} /> ) : null
-#. placeholder {1}: activity.dex_logo ? ( <Image src={activity.dex_logo} alt={activity.dex_name} className="size-4 rounded-full" width={16} height={16} /> ) : null
-#. placeholder {2}: activity.dex_name || formatAddress(activity.router_address, 4)
-msgid "<0><1/><2>{0}</2></0><3>on</3>{1}<4>{2}</4>"
-msgstr "<0><1/><2>{0}</2></0><3>en</3>{1}<4>{2}</4>"
-
 msgid "1D"
 msgstr "1D"
 
@@ -2264,6 +2256,9 @@ msgstr "Función de lista blanca"
 msgid "Sign in via Firefly App"
 msgstr "Iniciar sesión vía Firefly App"
 
+msgid "to"
+msgstr ""
+
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "Tu sesión de X debe actualizarse. Por favor, <0>reconecta</0> antes del 15 de agosto."
 
@@ -2682,6 +2677,9 @@ msgstr "Cerrar Short"
 
 msgid "Failed to open miniapp"
 msgstr "No se pudo abrir la miniapp"
+
+msgid "on"
+msgstr ""
 
 msgid "Past"
 msgstr "Pasado"

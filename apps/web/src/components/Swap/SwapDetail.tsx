@@ -1,6 +1,5 @@
 'use client';
 
-import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import ExportIcon from '@dimensiondev/assets/export.svg';
 import MoreIcon from '@dimensiondev/assets/more-circle.svg';
 import { NetworkType, Source } from '@dimensiondev/enums';
@@ -27,13 +26,14 @@ import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { NoSSR } from '#/components/NoSSR.js';
 import { SwapActions } from '#/components/Swap/SwapActions.js';
+import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
 import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.js';
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
-import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
 import { isIntentSwapDetail } from '#/helpers/isIntentSwapDetail.js';
 import { resolveExplorerLink } from '#/helpers/resolveExplorerLink.js';
+import { getSafeSwapDisplayLabel, resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import {
     isSwapIntentActivity,
     resolveSwapActivityStatus,
@@ -42,6 +42,65 @@ import {
 } from '#/helpers/resolveSwapActivityStatus.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
+import type { SwapToken } from '#/providers/types/Firefly.js';
+
+interface SwapDetailTokenCardProps {
+    token: SwapToken | null;
+    chainId: number;
+    owner: string;
+    traderName?: string;
+    direction: 'pay' | 'receive';
+}
+
+function SwapDetailTokenCard({ token, chainId, owner, traderName, direction }: SwapDetailTokenCardProps) {
+    if (!token) return null;
+
+    const symbol = getSafeSwapDisplayLabel(token.symbol);
+    const name = getSafeSwapDisplayLabel(token.name) ?? symbol;
+
+    return (
+        <Link
+            href={resolveTokenPageUrl({
+                identity: symbol ?? token.address,
+                chainId,
+                trader: owner,
+                traderName,
+                address: token.address,
+            })}
+            className="flex items-center gap-2 rounded-lg bg-bg p-3"
+        >
+            {token.logo ? (
+                <Image src={token.logo} alt={symbol ?? ''} className="size-8 rounded-full" width={32} height={32} />
+            ) : (
+                <div className="flex size-8 items-center justify-center rounded-full bg-bg text-second">
+                    {first(symbol ?? name ?? '')}
+                </div>
+            )}
+            <div className="flex min-w-0 flex-1 flex-col">
+                <div className="flex items-center justify-between gap-2">
+                    <span className="min-w-0 truncate text-base font-medium leading-5 text-lightMain">
+                        {name ?? '—'}
+                    </span>
+                    {token.amount_num ? (
+                        <span
+                            className={classNames('shrink-0 text-base leading-5', {
+                                'text-success': direction === 'receive',
+                            })}
+                        >
+                            {direction === 'pay' ? '- ' : '+ '}
+                            {renderShrankPrice(formatPrice(token.amount_num) ?? '')}
+                        </span>
+                    ) : null}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-second">
+                    <span className="min-w-0 truncate text-sm leading-[18px]">{symbol ?? '—'}</span>
+                    <span className="shrink-0 text-sm leading-[18px]">{formatTokenUSD(token.amount_usd)}</span>
+                </div>
+            </div>
+        </Link>
+    );
+}
 
 interface SwapDetailProps {
     chainId: number;
@@ -95,6 +154,11 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
     const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
     const txStatus = resolveSwapActivityStatus(activity);
     const isFailed = txStatus === 'fail';
+    const presentation = resolveSwapActivityPresentation(activity, { surface: 'detail' });
+
+    if (!presentation) {
+        notFound();
+    }
 
     const avatar = (
         <Avatar
@@ -143,128 +207,23 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
             </div>
 
             <div className="pb-3 pl-[68px] pr-4 pt-1">
-                {activity.dex_name || activity.router_address ? (
-                    <div className="mb-4 flex items-center gap-x-2">
-                        <Trans>
-                            <div className="flex items-center gap-x-1 rounded-lg border border-main px-2 text-main">
-                                <ExchangeIcon className="size-3" />
-                                <span className="text-medium leading-6">
-                                    {isCrossChainSwap(activity) ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>}
-                                </span>
-                            </div>
-                            <span>on</span>
-                            {activity.dex_logo ? (
-                                <Image
-                                    src={activity.dex_logo}
-                                    alt={activity.dex_name}
-                                    className="size-4 rounded-full"
-                                    width={16}
-                                    height={16}
-                                />
-                            ) : null}
-
-                            <span className="text-[14px] font-semibold leading-[18px]">
-                                {activity.dex_name || formatAddress(activity.router_address, 4)}
-                            </span>
-                        </Trans>
-                    </div>
-                ) : null}
+                <SwapActivityHeader activity={activity} presentation={presentation} className="mb-4" />
 
                 <div className="flex flex-col gap-4">
-                    {activity.from_token?.symbol ? (
-                        <div className="flex flex-col gap-2">
-                            <Link
-                                href={resolveTokenPageUrl({
-                                    identity: activity.from_token.symbol,
-                                    chainId: activity.chain_id,
-                                    trader: activity.owner,
-                                    traderName: ensHandle,
-                                    address: activity.from_token.address,
-                                })}
-                                className="flex items-center gap-2 rounded-lg bg-bg p-3"
-                            >
-                                {activity.from_token.logo ? (
-                                    <Image
-                                        src={activity.from_token.logo}
-                                        alt={activity.from_token.symbol}
-                                        className="size-8 rounded-full"
-                                        width={32}
-                                        height={32}
-                                    />
-                                ) : (
-                                    <div className="flex size-8 items-center justify-center rounded-full bg-bg text-second">
-                                        {first(activity.from_token.symbol)}
-                                    </div>
-                                )}
-                                <div className="flex flex-1 flex-col">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-base font-medium leading-5 text-lightMain">
-                                            {activity.from_token.name}
-                                        </span>
-                                        {activity.from_token.amount_num ? (
-                                            <span className="text-base leading-5">
-                                                - {renderShrankPrice(formatPrice(activity.from_token.amount_num) ?? '')}
-                                            </span>
-                                        ) : null}
-                                    </div>
-
-                                    <div className="flex items-center justify-between text-second">
-                                        <span className="text-sm leading-[18px]">{activity.from_token.symbol}</span>
-                                        <span className="text-sm leading-[18px]">
-                                            {formatTokenUSD(activity.from_token.amount_usd)}
-                                        </span>
-                                    </div>
-                                </div>
-                            </Link>
-                        </div>
-                    ) : null}
-                    {activity.to_token?.symbol ? (
-                        <div>
-                            <Link
-                                href={resolveTokenPageUrl({
-                                    identity: activity.to_token.symbol,
-                                    chainId: activity.chain_id,
-                                    trader: activity.owner,
-                                    traderName: ensHandle,
-                                    address: activity.to_token.address,
-                                })}
-                                className="flex items-center gap-2 rounded-lg bg-bg p-3"
-                            >
-                                {activity.to_token.logo ? (
-                                    <Image
-                                        src={activity.to_token.logo}
-                                        alt={activity.to_token.symbol}
-                                        className="size-8 rounded-full"
-                                        width={32}
-                                        height={32}
-                                    />
-                                ) : (
-                                    <div className="flex size-8 items-center justify-center rounded-full bg-bg text-second">
-                                        {first(activity.to_token.symbol)}
-                                    </div>
-                                )}
-                                <div className="flex flex-1 flex-col">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-base font-medium leading-5 text-lightMain">
-                                            {activity.to_token.name}
-                                        </span>
-                                        {activity.to_token.amount_num ? (
-                                            <span className="text-base leading-5 text-success">
-                                                + {renderShrankPrice(formatPrice(activity.to_token.amount_num) ?? '')}
-                                            </span>
-                                        ) : null}
-                                    </div>
-
-                                    <div className="flex items-center justify-between text-second">
-                                        <span className="text-sm leading-[18px]">{activity.to_token.symbol}</span>
-                                        <span className="text-sm leading-[18px]">
-                                            {formatTokenUSD(activity.to_token.amount_usd)}
-                                        </span>
-                                    </div>
-                                </div>
-                            </Link>
-                        </div>
-                    ) : null}
+                    <SwapDetailTokenCard
+                        token={activity.from_token}
+                        chainId={activity.chain_id}
+                        owner={activity.owner}
+                        traderName={ensHandle}
+                        direction="pay"
+                    />
+                    <SwapDetailTokenCard
+                        token={activity.to_token}
+                        chainId={activity.to_chain_id ?? activity.chain_id}
+                        owner={activity.owner}
+                        traderName={ensHandle}
+                        direction="receive"
+                    />
 
                     {!isFailed ? (
                         <NoSSR>
@@ -284,7 +243,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                                 {activity.dex_logo ? (
                                     <Image
                                         src={activity.dex_logo}
-                                        alt={activity.dex_name}
+                                        alt={getSafeSwapDisplayLabel(activity.dex_name) ?? ''}
                                         className="size-4 rounded-full"
                                         width={16}
                                         height={16}

@@ -9,12 +9,13 @@ import { createIndicator } from '@dimensiondev/utils/pageable';
 import { Trans } from '@lingui/react/macro';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { compact } from 'lodash-es';
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
 import { ListInPage, type ListInPageProps } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapActivityItem } from '#/components/Swap/SwapActivityItem.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
+import { resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';
@@ -22,7 +23,23 @@ import { getSwapTimelineByAddress } from '#/providers/firefly/endpoint/getSwapTi
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
 
-function getSwapActivityItemContent(index: number, activity: SwapActivity) {
+function getSwapActivityItemContent(
+    index: number,
+    activity: SwapActivity,
+    tokenChainId?: number,
+    tokenAddress?: string,
+) {
+    if (tokenChainId !== undefined && tokenAddress) {
+        return (
+            <SwapActivityItem
+                activity={activity}
+                surface="token"
+                tokenChainId={tokenChainId}
+                tokenAddress={tokenAddress}
+            />
+        );
+    }
+
     return <SwapActivityItem activity={activity} />;
 }
 
@@ -59,6 +76,7 @@ export function SwapTimeline({
     const profileIds = useCurrentProfileIds();
     const { selectedChainId } = useTransactionsStateStore();
     const chainId = ignoreFilters ? propChainId : propChainId || selectedChainId;
+    const isTokenSurface = propChainId !== undefined && !!tokenAddress;
     const router = useRouter();
     const queryKey = isFollowing
         ? ['swaps', 'following', profileIds, chainId, tokenAddress]
@@ -87,15 +105,36 @@ export function SwapTimeline({
         },
         initialPageParam: '',
         getNextPageParam: (lastPage) => lastPage?.nextIndicator?.id,
-        select: (data) => compact(data.pages.flatMap((p) => p?.data)),
+        select: (data) => {
+            const activities = compact(data.pages.flatMap((p) => p?.data));
+            if (!isTokenSurface) return activities;
+
+            return activities.filter(
+                (activity) =>
+                    resolveSwapActivityPresentation(activity, {
+                        surface: 'token',
+                        chainId: propChainId,
+                        tokenAddress,
+                    }) !== null,
+            );
+        },
     });
+    const { data: activities, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } = queryResult;
+
+    useEffect(() => {
+        if (!isTokenSurface || activities.length > 0 || !hasNextPage || isFetchingNextPage || isFetchNextPageError) {
+            return;
+        }
+
+        void fetchNextPage();
+    }, [activities.length, fetchNextPage, hasNextPage, isFetchNextPageError, isFetchingNextPage, isTokenSurface]);
 
     useLayoutEffect(() => {
-        onActivitiesUpdate?.(queryResult.data);
+        onActivitiesUpdate?.(activities);
         return () => {
             onActivitiesUpdate?.(EMPTY_LIST);
         };
-    }, [onActivitiesUpdate, queryResult.data]);
+    }, [activities, onActivitiesUpdate]);
 
     if (!isLogin && isFollowing) {
         return <NotLoginFallback source={Source.Swap} />;
@@ -127,7 +166,8 @@ export function SwapTimeline({
             VirtualListProps={{
                 listKey: `${ScrollListKey.Swap}:${listSubScope}:${isFollowing ? 'following' : 'profile'}`,
                 computeItemKey: (index, item) => `${item.hash}-${index}`,
-                itemContent: (index, item) => getSwapActivityItemContent(index, item),
+                itemContent: (index, item) =>
+                    getSwapActivityItemContent(index, item, isTokenSurface ? propChainId : undefined, tokenAddress),
             }}
         />
     );

@@ -78,13 +78,14 @@ export const Transactions = memo<Props>(function Transactions({
     const [traderAvatar, setTraderAvatar] = useState<string>();
     const handleActivitiesUpdate = useCallback(
         (data: SwapActivity[] | undefined) => {
-            const records = data?.length
-                ? compact(data.map((activity) => swapActivityToTradeRecord(activity, tokenAddress)))
-                : EMPTY_LIST;
+            const records =
+                data?.length && chainId !== undefined
+                    ? compact(data.map((activity) => swapActivityToTradeRecord(activity, tokenAddress, chainId)))
+                    : EMPTY_LIST;
             setTradeRecords(records);
             if (isTrader && data?.length) setTraderAvatar(getWalletProfileAvatar(data[0].displayInfo));
         },
-        [setTradeRecords, tokenAddress, isTrader],
+        [chainId, setTradeRecords, tokenAddress, isTrader],
     );
     const timelineProps: Omit<SwapTimelineProps, 'isFollowing' | 'address'> = {
         chainId,

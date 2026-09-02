@@ -1798,7 +1798,9 @@ export interface FireflyProfileUpdateParams {
     avatar?: string;
 }
 
-interface SwapToken {
+export type SwapTradeType = 'buy' | 'sell' | 'swap';
+
+export interface SwapToken {
     logo: string;
     symbol: string;
     amount_usd: string;
@@ -1808,6 +1810,8 @@ interface SwapToken {
     name: string;
     decimal: number;
     price: string;
+    history_price?: string | null;
+    price_change_24h?: string | null;
     address: string;
 }
 
@@ -1827,6 +1831,8 @@ export interface SwapActivity {
     block_number: string;
     from_token: SwapToken | null;
     to_token: SwapToken | null;
+    type?: SwapTradeType | null;
+    target_token?: SwapToken | null;
     source: string;
     like_count: number;
     is_like: boolean;

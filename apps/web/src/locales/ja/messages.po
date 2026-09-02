@@ -1713,14 +1713,6 @@ msgstr "mask.io を開く"
 msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
-#. placeholder {0}: isCrossChain ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
-#. placeholder {0}: isCrossChainSwap(activity) ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>
-#. placeholder {1}: activity.dex_logo ? ( <Image src={activity.dex_logo} alt={activity.dex_name} className="size-4 rounded-full" width={16} height={16} /> ) : null
-#. placeholder {1}: activity.dex_logo ? ( <Image src={activity.dex_logo} alt={activity.dex_name} className="size-4 rounded-full" width={16} height={16} /> ) : null
-#. placeholder {2}: activity.dex_name || formatAddress(activity.router_address, 4)
-msgid "<0><1/><2>{0}</2></0><3>on</3>{1}<4>{2}</4>"
-msgstr "<0><1/><2>{0}</2></0><3>on</3>{1}<4>{2}</4>"
-
 msgid "1D"
 msgstr "1日"
 
@@ -2252,6 +2244,9 @@ msgstr "ホワイトリスト機能"
 msgid "Sign in via Firefly App"
 msgstr "Firefly アプリでログイン"
 
+msgid "to"
+msgstr ""
+
 msgid "Your X session needs to be refreshed. Please <0>reconnect</0> again before Aug 15."
 msgstr "X のセッションを更新する必要があります。8月15日までに<0>再接続</0>してください。"
 
@@ -2667,6 +2662,9 @@ msgstr "ショートを決済"
 
 msgid "Failed to open miniapp"
 msgstr "ミニアプリを開けませんでした"
+
+msgid "on"
+msgstr ""
 
 msgid "Past"
 msgstr "過去"

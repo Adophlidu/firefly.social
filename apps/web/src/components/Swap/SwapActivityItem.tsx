@@ -1,7 +1,6 @@
 'use client';
 
 import { useRouter } from '@bprogress/next';
-import ExchangeIcon from '@dimensiondev/assets/exchange.svg';
 import { Source } from '@dimensiondev/enums';
 import { useHover } from '@dimensiondev/hooks/useHover';
 import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
@@ -9,9 +8,9 @@ import { DefiUnitedBadge } from '@dimensiondev/ui/DefiUnitedBadge';
 import { useDisableScrollRestore } from '@dimensiondev/ui/DisableScrollRestore';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { ShareButtonWithAnimationContext } from '@dimensiondev/ui/ShareButtonWithAnimation';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
 import { formatAddress, formatTokenAmount } from '@dimensiondev/web3/utils';
-import { Trans } from '@lingui/react/macro';
 import { BigNumber } from 'bignumber.js';
 import { motion } from 'framer-motion';
 import { first, isUndefined } from 'lodash-es';
@@ -21,9 +20,9 @@ import type { Address } from 'viem';
 import { Avatar } from '#/components/Avatar.js';
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { FeedFollowSource } from '#/components/FeedFollowSource.js';
-import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { SwapActions } from '#/components/Swap/SwapActions.js';
+import { SwapActivityHeader } from '#/components/Swap/SwapActivityHeader.js';
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
 import { WalletBaseMoreAction } from '#/components/WalletBaseMoreAction.js';
@@ -31,13 +30,17 @@ import { getEnsNameFromDisplayInfo } from '#/helpers/getEnsNameFromDisplayInfo.j
 import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
-import { isCrossChainSwap } from '#/helpers/isCrossChainSwap.js';
+import {
+    getSafeSwapDisplayLabel,
+    resolveSwapActivityPresentation,
+    type SwapActivitySurface,
+} from '#/helpers/resolveSwapActivityPresentation.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { resolveTxPageUrl } from '#/helpers/resolveTxPageUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useDefiUnitedBadge } from '#/hooks/useDefiUnitedBadge.js';
 import { captureSwapEvent } from '#/providers/telemetry/captureSwapEvent.js';
-import type { SwapActivity } from '#/providers/types/Firefly.js';
+import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 import { EventId } from '#/providers/types/Telemetry.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 
@@ -45,9 +48,120 @@ interface SwapActivityItemProps {
     activity: SwapActivity;
     listKey?: string;
     index?: number;
+    surface?: Extract<SwapActivitySurface, 'feed' | 'token'>;
+    tokenChainId?: number;
+    tokenAddress?: string;
 }
 
-export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivityItem({ activity, listKey, index }) {
+type SwapTokenCardMode = 'pay' | 'receive' | 'market';
+
+interface SwapTokenCardProps {
+    token: SwapToken | null | undefined;
+    chainId: number;
+    owner: string;
+    traderName?: string;
+    mode: SwapTokenCardMode;
+}
+
+function parseFiniteNumber(value: string | null | undefined) {
+    if (value === null || value === undefined || value === '') return null;
+    const result = Number(value);
+    return Number.isFinite(result) ? result : null;
+}
+
+function formatPercentageChange(value: number) {
+    const sign = value > 0 ? '+' : value < 0 ? '-' : '';
+    const formatted = Math.abs(value)
+        .toFixed(2)
+        .replace(/\.00$/, '')
+        .replace(/(\.\d)0$/, '$1');
+    return `${sign}${formatted}%`;
+}
+
+function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCardProps) {
+    if (!token) return null;
+
+    const symbol = getSafeSwapDisplayLabel(token.symbol);
+    const name = getSafeSwapDisplayLabel(token.name) ?? symbol;
+    const identity = symbol ?? token.address;
+    const price = parseFiniteNumber(token.price);
+    const priceChange = parseFiniteNumber(token.price_change_24h);
+    const isMarketCard = mode === 'market';
+
+    return (
+        <Link
+            href={resolveTokenPageUrl({
+                identity,
+                chainId,
+                trader: owner,
+                traderName,
+                address: token.address,
+            })}
+            className="flex items-center gap-2 rounded-lg bg-bg p-3"
+            onClick={stopPropagation}
+        >
+            <TokenIcon
+                icon={token.logo ?? undefined}
+                address={token.address}
+                alt={symbol ?? ''}
+                name={symbol ?? name ?? undefined}
+                disableBadge
+                size={32}
+            />
+            <div className="flex min-w-0 flex-1 flex-col">
+                <div className="flex items-center justify-between gap-2">
+                    <span
+                        className={classNames('min-w-0 truncate text-base leading-5 text-lightMain', {
+                            'font-semibold': isMarketCard,
+                            'font-medium': !isMarketCard,
+                        })}
+                    >
+                        {name ?? '—'}
+                    </span>
+                    {isMarketCard ? (
+                        <span className="shrink-0 text-base font-semibold leading-5 text-lightMain">
+                            {price === null ? '--' : formatTokenUSD(price)}
+                        </span>
+                    ) : token.amount_num ? (
+                        <span
+                            className={classNames('shrink-0 text-base font-semibold leading-5', {
+                                'text-success': mode === 'receive',
+                            })}
+                        >
+                            {mode === 'pay' ? '- ' : '+ '}
+                            {formatTokenAmount(token.amount_num, { roundingMode: BigNumber.ROUND_HALF_UP })}
+                        </span>
+                    ) : null}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-sm leading-[18px] text-second">
+                    <span className="min-w-0 truncate">{symbol ?? '—'}</span>
+                    {isMarketCard ? (
+                        <span
+                            className={classNames('shrink-0 font-medium', {
+                                'text-success': priceChange !== null && priceChange >= 0,
+                                'text-danger': priceChange !== null && priceChange < 0,
+                            })}
+                        >
+                            {priceChange === null ? '--' : formatPercentageChange(priceChange)}
+                        </span>
+                    ) : (
+                        <span className="shrink-0">{formatTokenUSD(token.amount_usd)}</span>
+                    )}
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivityItem({
+    activity,
+    listKey,
+    index,
+    surface = 'feed',
+    tokenChainId,
+    tokenAddress,
+}) {
     const setScrollIndex = useGlobalState.use.setScrollIndex();
     const router = useRouter();
     const addressName = formatAddress(activity.owner, 4);
@@ -56,10 +170,16 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
     const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id, activity);
     const disableScrollRestore = useDisableScrollRestore();
     const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
-    const isCrossChain = isCrossChainSwap(activity);
+    const presentation = resolveSwapActivityPresentation(activity, {
+        surface,
+        chainId: tokenChainId,
+        tokenAddress,
+    });
     const { data: defiUnitedTier } = useDefiUnitedBadge(activity.owner);
     const root = useRef(null!);
     const isHovered = useHover(root);
+
+    if (!presentation) return null;
 
     return (
         <motion.article
@@ -132,120 +252,37 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
                             <WalletBaseMoreAction address={activity.owner as Address} ens={ensHandle} />
                         </ClickableArea>
                     </div>
-                    {activity.dex_name || activity.router_address ? (
-                        <div className="mb-2 flex items-center gap-x-2">
-                            <Trans>
-                                <div className="flex items-center gap-x-1 rounded-lg border border-main px-2 text-main">
-                                    <ExchangeIcon className="size-3" />
-                                    <span className="text-medium leading-6">
-                                        {isCrossChain ? <Trans>Bridged</Trans> : <Trans>Swapped</Trans>}
-                                    </span>
-                                </div>
-                                <span>on</span>
-                                {activity.dex_logo ? (
-                                    <Image
-                                        src={activity.dex_logo}
-                                        alt={activity.dex_name}
-                                        className="size-4 rounded-full"
-                                        width={16}
-                                        height={16}
-                                    />
-                                ) : null}
-
-                                <span className="text-[14px] font-semibold leading-[18px]">
-                                    {activity.dex_name || formatAddress(activity.router_address, 4)}
-                                </span>
-                            </Trans>
-                        </div>
-                    ) : null}
+                    <SwapActivityHeader activity={activity} presentation={presentation} className="mb-2" />
                     <ClickableArea className="flex flex-col gap-2">
-                        {activity.from_token?.symbol ? (
-                            <Link
-                                href={resolveTokenPageUrl({
-                                    identity: activity.from_token.symbol,
-                                    chainId: activity.chain_id,
-                                    trader: activity.owner,
-                                    traderName: ensHandle,
-                                    address: activity.from_token.address,
-                                })}
-                                className="flex items-center gap-2 rounded-lg bg-bg p-2"
-                                onClick={stopPropagation}
-                            >
-                                <TokenIcon
-                                    icon={activity.from_token.logo}
-                                    address={activity.from_token.address}
-                                    alt={activity.from_token.symbol}
-                                    name={activity.from_token.symbol}
-                                    disableBadge
-                                    size={32}
+                        {presentation.cardMode === 'target' ? (
+                            <SwapTokenCard
+                                token={presentation.targetToken}
+                                chainId={presentation.targetChainId}
+                                owner={activity.owner}
+                                traderName={ensHandle}
+                                mode="market"
+                            />
+                        ) : presentation.cardMode === 'both' ? (
+                            <>
+                                <SwapTokenCard
+                                    token={activity.from_token}
+                                    chainId={activity.chain_id}
+                                    owner={activity.owner}
+                                    traderName={ensHandle}
+                                    mode="pay"
                                 />
-                                <div className="flex flex-1 flex-col">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-sm font-medium text-lightMain">
-                                            {activity.from_token?.name}
-                                        </span>
-                                        {activity.from_token?.amount_num ? (
-                                            <span>
-                                                -{' '}
-                                                {formatTokenAmount(activity.from_token?.amount_num, {
-                                                    roundingMode: BigNumber.ROUND_HALF_UP,
-                                                })}
-                                            </span>
-                                        ) : null}
-                                    </div>
-
-                                    <div className="flex items-center justify-between text-second">
-                                        <span className="text-xs text-second">{activity.from_token?.symbol}</span>
-                                        <span>{formatTokenUSD(activity.from_token?.amount_usd)}</span>
-                                    </div>
-                                </div>
-                            </Link>
-                        ) : null}
-                        {activity.to_token?.symbol ? (
-                            <Link
-                                href={resolveTokenPageUrl({
-                                    identity: activity.to_token.symbol,
-                                    chainId: activity.chain_id,
-                                    trader: activity.owner,
-                                    traderName: ensHandle,
-                                    address: activity.to_token.address,
-                                })}
-                                className="flex items-center gap-2 rounded-lg bg-bg p-2"
-                                onClick={stopPropagation}
-                            >
-                                <TokenIcon
-                                    icon={activity.to_token.logo}
-                                    address={activity.to_token.address}
-                                    alt={activity.to_token.symbol}
-                                    name={activity.to_token.symbol}
-                                    disableBadge
-                                    size={32}
+                                <SwapTokenCard
+                                    token={activity.to_token}
+                                    chainId={activity.to_chain_id ?? activity.chain_id}
+                                    owner={activity.owner}
+                                    traderName={ensHandle}
+                                    mode="receive"
                                 />
-                                <div className="flex flex-1 flex-col">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-sm font-medium text-lightMain">
-                                            {activity.to_token?.name}
-                                        </span>
-                                        {activity.to_token?.amount_num ? (
-                                            <span className="text-success">
-                                                +{' '}
-                                                {formatTokenAmount(activity.to_token?.amount_num, {
-                                                    roundingMode: BigNumber.ROUND_HALF_UP,
-                                                })}
-                                            </span>
-                                        ) : null}
-                                    </div>
-
-                                    <div className="flex items-center justify-between text-second">
-                                        <span className="text-xs text-second">{activity.to_token?.symbol}</span>
-                                        <span>{formatTokenUSD(activity.to_token?.amount_usd)}</span>
-                                    </div>
-                                </div>
-                            </Link>
+                            </>
                         ) : null}
 
                         <ShareButtonWithAnimationContext value={isHovered}>
-                            <SwapActions activity={activity} />
+                            <SwapActions activity={activity} showTrade={presentation.showTrade} />
                         </ShareButtonWithAnimationContext>
                     </ClickableArea>
                 </div>
