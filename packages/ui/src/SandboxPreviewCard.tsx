@@ -19,8 +19,17 @@ import { memo, type ReactNode } from 'react';
 
 import { LoadingIcon } from '#/LoadingIcon.js';
 import { previewFileExtension, type PreviewFileIcon, previewFileIcon } from '#/previewFileIcon.js';
+import type { SandboxPreviewKind } from '#/sandboxPreview.js';
 
-export type SandboxPreviewCardKind = 'html' | 'pdf' | 'markdown' | 'external';
+export type { SandboxPreviewKind, SandboxPreviewPayload } from '#/sandboxPreview.js';
+export {
+    isAllowedSandboxPreviewUrl,
+    parseSandboxPreviewPayload,
+    sandboxPreviewKind,
+    sandboxPreviewPageName,
+} from '#/sandboxPreview.js';
+
+export type SandboxPreviewCardKind = SandboxPreviewKind;
 
 export interface SandboxPreviewCardProps {
     title: string;

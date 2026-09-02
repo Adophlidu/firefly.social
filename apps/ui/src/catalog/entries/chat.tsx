@@ -165,7 +165,7 @@ import { buildTurnTimeline } from '@dimensiondev/ui/turnTimeline';
             slug: 'sandbox-preview-card',
             title: 'Sandbox Preview Card',
             description:
-                'Live @dimensiondev/ui/SandboxPreviewCard — compact card apps/chat places above the assistant reply to reopen a sandbox HTML preview. The overlay button covers the card except the download control on the right; expired cards drop both.',
+                'Live @dimensiondev/ui/SandboxPreviewCard — compact card for a sandbox site. Markdown mounts it from an @firefly/sandbox-preview comment; apps/chat also auto-lifts the last sandbox_preview result after the first text when the agent omitted a comment. The overlay button covers the card except the download control on the right; expired cards drop both.',
             examples: [
                 {
                     label: 'default',

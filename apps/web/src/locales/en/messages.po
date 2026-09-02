@@ -2499,6 +2499,9 @@ msgstr "Repost again"
 msgid "No people found"
 msgstr "No people found"
 
+msgid "Index"
+msgstr "Index"
+
 msgid "New connection via Farcaster"
 msgstr "New connection via Farcaster"
 

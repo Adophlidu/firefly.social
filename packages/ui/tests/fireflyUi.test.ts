@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    markdownHasClientTool,
     MAX_CLIENT_TOOLS_PER_TURN,
     parseFireflyUiComment,
+    partsHaveClientTool,
     splitMarkdownWithClientTools,
     stripFireflyUiComments,
 } from '#/fireflyUi.js';
@@ -114,5 +116,27 @@ describe('stripFireflyUiComments', () => {
         expect(stripFireflyUiComments(`ETH is about $3,421.\n\n${PRICE_CHART}\n\nThe move is mostly ETF flow.`)).toBe(
             'ETH is about $3,421.\n\nThe move is mostly ETF flow.',
         );
+    });
+});
+
+describe('markdownHasClientTool', () => {
+    it('finds a sandbox-preview comment and ignores other tools', () => {
+        const source = `Ready.\n\n${SANDBOX_PREVIEW}\n`;
+        expect(markdownHasClientTool(source, '@firefly/sandbox-preview')).toBe(true);
+        expect(markdownHasClientTool(source, '@firefly/price-chart')).toBe(false);
+        expect(markdownHasClientTool('no widgets', '@firefly/sandbox-preview')).toBe(false);
+    });
+
+    it('scans text parts only', () => {
+        expect(
+            partsHaveClientTool(
+                [
+                    { type: 'dynamic-tool', text: SANDBOX_PREVIEW },
+                    { type: 'text', text: `Lead.\n\n${SANDBOX_PREVIEW}` },
+                ],
+                '@firefly/sandbox-preview',
+            ),
+        ).toBe(true);
+        expect(partsHaveClientTool([{ type: 'text', text: PRICE_CHART }], '@firefly/sandbox-preview')).toBe(false);
     });
 });

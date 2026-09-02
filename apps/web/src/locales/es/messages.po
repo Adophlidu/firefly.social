@@ -2500,6 +2500,9 @@ msgstr "Republicar de nuevo"
 msgid "No people found"
 msgstr "No se encontraron personas"
 
+msgid "Index"
+msgstr ""
+
 msgid "New connection via Farcaster"
 msgstr "Nueva conexión vía Farcaster"
 

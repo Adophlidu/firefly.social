@@ -31,8 +31,8 @@ export const SandboxPreviewCard = memo(function SandboxPreviewCard({ preview, au
     const probedExpired = useSandboxPreviewExpired(preview, !autoOpen);
     const previewExpired = clickedExpired || probedExpired;
     const url = preview.url;
-    const pageName = sandboxPreviewPageName(url) ?? t`Index`;
-    const kind = sandboxPreviewKind(url);
+    const pageName = preview.title ?? sandboxPreviewPageName(url) ?? t`Index`;
+    const kind = preview.kind ?? sandboxPreviewKind(url);
     const autoOpenedRef = useRef(autoOpenedUrls.has(url));
 
     useEffect(() => {

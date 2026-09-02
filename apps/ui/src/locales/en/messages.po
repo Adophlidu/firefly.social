@@ -388,6 +388,9 @@ msgstr[1] "# identities"
 msgid "Today"
 msgstr "Today"
 
+msgid "Index"
+msgstr "Index"
+
 msgid "From"
 msgstr "From"
 

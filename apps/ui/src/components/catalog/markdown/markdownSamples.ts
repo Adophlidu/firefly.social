@@ -206,6 +206,36 @@ The landing page is ready.
 -->
 `,
 
+    sandboxPreview: `The landing page is ready.
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/index.html","kind":"html"}
+\`\`\`
+-->
+`,
+
+    sandboxPreviewFormats: `A few files from the sandbox:
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/report.pdf","kind":"pdf","title":"report.pdf"}
+\`\`\`
+-->
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/README.md","kind":"markdown","title":"README.md"}
+\`\`\`
+-->
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/photo.png","kind":"external","title":"photo.png"}
+\`\`\`
+-->
+`,
+
     streaming: `## Live quote
 
 ETH is holding **$3,240**. I would wait for a close back above *$3,280*.

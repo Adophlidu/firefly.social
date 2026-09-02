@@ -63,6 +63,10 @@
             "types": "./src/markdownLinkView.ts",
             "import": "./src/markdownLinkView.ts"
         },
+        "./sandboxPreview": {
+            "types": "./src/sandboxPreview.ts",
+            "import": "./src/sandboxPreview.ts"
+        },
         "./searchCitations": {
             "types": "./src/searchCitations.ts",
             "import": "./src/searchCitations.ts"

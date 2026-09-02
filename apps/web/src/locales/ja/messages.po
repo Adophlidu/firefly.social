@@ -2485,6 +2485,9 @@ msgstr "再度リポスト"
 msgid "No people found"
 msgstr "ユーザーが見つかりません"
 
+msgid "Index"
+msgstr ""
+
 msgid "New connection via Farcaster"
 msgstr "Farcaster で新規接続"
 

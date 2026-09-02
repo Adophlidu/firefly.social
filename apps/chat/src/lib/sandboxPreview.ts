@@ -1,3 +1,19 @@
+import {
+    isAllowedSandboxPreviewUrl,
+    type SandboxPreviewKind,
+    sandboxPreviewKind,
+    sandboxPreviewOpensInPane,
+    sandboxPreviewPageName,
+} from '@dimensiondev/ui/sandboxPreview';
+
+export {
+    isAllowedSandboxPreviewUrl,
+    type SandboxPreviewKind,
+    sandboxPreviewKind,
+    sandboxPreviewOpensInPane,
+    sandboxPreviewPageName,
+};
+
 interface PreviewPart {
     readonly type: string;
     readonly state?: string;
@@ -7,13 +23,14 @@ interface PreviewPart {
 }
 
 const URL_PATTERN = /^https?:\/\/\S+$/;
-const SANDBOX_PREVIEW_HOST_SUFFIX = '.vercel.run';
 const UNIX_SECONDS_THRESHOLD = 1e12;
 
 export interface SandboxPreview {
     url: string;
     /** Epoch ms when the sandbox session stops. Null if the tool did not send one. */
     expiresAt: number | null;
+    title?: string;
+    kind?: SandboxPreviewKind;
 }
 
 function asPreviewUrl(value: unknown): string | null {
@@ -31,15 +48,6 @@ function parseExpiresAt(value: unknown): number | null {
         return Number.isNaN(parsed) ? null : parsed;
     }
     return null;
-}
-
-export function isAllowedSandboxPreviewUrl(url: string): boolean {
-    try {
-        const parsed = new URL(url);
-        return parsed.protocol === 'https:' && parsed.hostname.endsWith(SANDBOX_PREVIEW_HOST_SUFFIX);
-    } catch {
-        return false;
-    }
 }
 
 export function isSandboxPreviewGone(status: number, vercelError?: string | null): boolean {
@@ -106,41 +114,6 @@ export function collectSandboxPreviews<T extends PreviewPart>(
     }
 
     return found;
-}
-
-/**
- * Display name for the preview card. Null at `/` or `index.html` so the UI
- * can localize "Index".
- */
-export function sandboxPreviewPageName(url: string): string | null {
-    try {
-        const parsed = new URL(url);
-        const segment = parsed.pathname.replace(/\/+$/, '').split('/').pop() ?? '';
-        if (!segment || /^index\.html?$/i.test(segment)) return null;
-        return decodeURIComponent(segment);
-    } catch {
-        return null;
-    }
-}
-
-export type SandboxPreviewKind = 'html' | 'pdf' | 'markdown' | 'external';
-
-/** Classify a sandbox URL by pathname so the host pane can pick a renderer. */
-export function sandboxPreviewKind(url: string): SandboxPreviewKind {
-    try {
-        const segment = (new URL(url).pathname.replace(/\/+$/, '').split('/').pop() ?? '').toLowerCase();
-        if (!segment?.includes('.')) return 'html';
-        if (segment.endsWith('.pdf')) return 'pdf';
-        if (segment.endsWith('.md') || segment.endsWith('.markdown')) return 'markdown';
-        if (segment.endsWith('.html') || segment.endsWith('.htm')) return 'html';
-        return 'external';
-    } catch {
-        return 'html';
-    }
-}
-
-export function sandboxPreviewOpensInPane(kind: SandboxPreviewKind): boolean {
-    return kind !== 'external';
 }
 
 export function sandboxPreviewContentType(url: string, fromResponse?: string | null): string {

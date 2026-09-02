@@ -2,13 +2,14 @@
 
 import { AssistantMessage as UiAssistantMessage } from '@dimensiondev/ui/AssistantMessage';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '@dimensiondev/ui/chatToolTypes';
+import { parseSandboxPreviewPayload } from '@dimensiondev/ui/sandboxPreview';
 import type { EveMessage, MessageStreamEvent } from 'eve/client';
 import { memo, type ReactNode, useCallback } from 'react';
 
 import { MarkdownLink } from '#/components/MarkdownLink.js';
 import { SandboxPreviewCard } from '#/components/SandboxPreviewCard.js';
 import { useFollowupSuggestions } from '#/hooks/useFollowupSuggestions.js';
-import { latestSandboxPreview } from '#/lib/sandboxPreview.js';
+import { collectSandboxPreviews, latestSandboxPreview } from '#/lib/sandboxPreview.js';
 
 interface AssistantMessageProps {
     message: EveMessage;
@@ -77,6 +78,29 @@ export const AssistantMessage = memo(function AssistantMessage({
         [isStreaming],
     );
 
+    const renderClientTool = useCallback(
+        (name: string, payload: Record<string, unknown>) => {
+            if (name !== '@firefly/sandbox-preview') return undefined;
+            const parsed = parseSandboxPreviewPayload(payload);
+            if (!parsed) return null;
+            const hydrated = collectSandboxPreviews([{ parts: message.parts }]).find(
+                (preview) => preview.url === parsed.url,
+            );
+            return (
+                <SandboxPreviewCard
+                    preview={{
+                        url: parsed.url,
+                        expiresAt: hydrated?.expiresAt ?? null,
+                        title: parsed.title,
+                        kind: parsed.kind,
+                    }}
+                    autoOpen={isStreaming}
+                />
+            );
+        },
+        [isStreaming, message.parts],
+    );
+
     return (
         <UiAssistantMessage
             message={message as ChatMessage}
@@ -90,6 +114,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             onBindCredential={onBindCredential}
             followupSuggestions={followupSuggestions}
             LinkComponent={MarkdownLink}
+            renderClientTool={renderClientTool}
             renderPreviewCard={renderPreviewCard}
         />
     );

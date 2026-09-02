@@ -150,17 +150,41 @@ export const markdownCategory: CatalogCategory = {
             slug: 'client-tools',
             title: 'Client Tools',
             description:
-                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. Unknown names, extra keys, and invalid JSON render nothing.',
+                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. @firefly/sandbox-preview mounts SandboxPreviewCard from an allowlisted https URL. Unknown names, extra keys, and invalid JSON render nothing.',
             examples: [
                 {
                     description:
-                        'price-chart fetches a live ETH figure from the payload id. sandbox-preview stays a JSON card until its widget lands.',
+                        'price-chart fetches a live ETH figure from the payload id. sandbox-preview mounts the compact preview card.',
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.clientTools} />,
                     usage: `<!-- firefly-ui
 \`\`\`@firefly/price-chart
 {"ticker":"ETH","id":"ethereum","range":"7d"}
 \`\`\`
 -->`,
+                },
+            ],
+        },
+        {
+            slug: 'sandbox-preview',
+            title: 'Sandbox Preview',
+            description:
+                'Live @dimensiondev/ui/SandboxPreviewCard mounted from an @firefly/sandbox-preview comment. The payload copies url + kind from sandbox_preview. Non-*.vercel.run hosts render nothing. Chat wires open / download / liveness; this catalog page uses the default new-tab click.',
+            examples: [
+                {
+                    label: 'html comment',
+                    description: 'Canonical firefly-ui comment after the sentence it supports.',
+                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.sandboxPreview} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/index.html","kind":"html"}
+\`\`\`
+-->`,
+                },
+                {
+                    label: 'formats',
+                    description: 'PDF, Markdown, and external files pick an icon and subtitle from kind + title.',
+                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.sandboxPreviewFormats} />,
+                    usage: `{"url":"https://example.vercel.run/report.pdf","kind":"pdf","title":"report.pdf"}`,
                 },
             ],
         },

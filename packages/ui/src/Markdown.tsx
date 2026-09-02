@@ -21,7 +21,7 @@ import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
-import { ClientToolCard } from '#/ClientToolCard.js';
+import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '#/ClientToolCard.js';
 import { splitMarkdownWithClientTools } from '#/fireflyUi.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
@@ -31,6 +31,7 @@ import { MarkdownLink, type MarkdownLinkProps } from '#/MarkdownLink.js';
 import { inlineCodeHttpUrl, remoteImageUrl, sanitizeUrl } from '#/markdownSafeUrl.js';
 import { rewriteSearchCitations, type SearchCitationSource } from '#/searchCitations.js';
 
+export type { RenderClientTool } from '#/ClientToolCard.js';
 export type { SearchCitationSource } from '#/searchCitations.js';
 
 export interface MarkdownProps {
@@ -44,6 +45,8 @@ export interface MarkdownProps {
      * `turn0search0` cite tokens into numbered footnote marks.
      */
     citationTurns?: ReadonlyArray<readonly SearchCitationSource[]>;
+    /** Host-owned client-tool cards (sandbox open/download). Omit for the default widgets. */
+    renderClientTool?: RenderClientTool;
 }
 
 const REMARK_PLUGINS = [remarkGfm, remarkCjkFriendlyStrong];
@@ -322,6 +325,7 @@ export const Markdown = memo(function Markdown({
     streaming = false,
     LinkComponent = MarkdownLink,
     citationTurns,
+    renderClientTool,
 }: MarkdownProps) {
     const { text, citations } = useMemo(() => {
         const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
@@ -339,10 +343,12 @@ export const Markdown = memo(function Markdown({
 
     return (
         <LinkComponentContext.Provider value={LinkComponent}>
-            <div className={css.markdown}>
-                {content}
-                {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
-            </div>
+            <RenderClientToolContext.Provider value={renderClientTool}>
+                <div className={css.markdown}>
+                    {content}
+                    {citations.length > 0 ? <SearchCitationFootnotes citations={citations} /> : null}
+                </div>
+            </RenderClientToolContext.Provider>
         </LinkComponentContext.Provider>
     );
 });

@@ -1,20 +1,57 @@
 'use client';
 
 import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
-import { memo } from 'react';
+import { SandboxPreviewCard } from '@dimensiondev/ui/SandboxPreviewCard';
+import { useLingui } from '@lingui/react/macro';
+import { createContext, memo, type ReactNode, useContext } from 'react';
 
 import { parsePriceChartPayload } from '#/priceChartSeries.js';
+import { parseSandboxPreviewPayload, sandboxPreviewPageName } from '#/sandboxPreview.js';
 
 export interface ClientToolCardProps {
     name: string;
     payload: Record<string, unknown>;
 }
 
+/** Return a node to replace the default card, `null` to hide, or `undefined` to fall through. */
+export type RenderClientTool = (name: string, payload: Record<string, unknown>) => ReactNode | undefined;
+
+export const RenderClientToolContext = createContext<RenderClientTool | undefined>(undefined);
+
+const SandboxPreviewClientCard = memo(function SandboxPreviewClientCard({
+    payload,
+}: {
+    payload: Record<string, unknown>;
+}) {
+    const { t } = useLingui();
+    const parsed = parseSandboxPreviewPayload(payload);
+    if (!parsed) return null;
+    const title = parsed.title ?? sandboxPreviewPageName(parsed.url) ?? t`Index`;
+    return (
+        <SandboxPreviewCard
+            className="my-4"
+            title={title}
+            kind={parsed.kind}
+            onClick={() => {
+                window.open(parsed.url, '_blank', 'noopener,noreferrer');
+            }}
+        />
+    );
+});
+
 export const ClientToolCard = memo(function ClientToolCard({ name, payload }: ClientToolCardProps) {
+    const renderClientTool = useContext(RenderClientToolContext);
+    const custom = renderClientTool?.(name, payload);
+    if (custom !== undefined) return custom;
+
     if (name === '@firefly/price-chart') {
         const parsed = parsePriceChartPayload(payload);
         if (!parsed) return null;
         return <PriceChartCard ticker={parsed.ticker} id={parsed.id} title={parsed.title} range={parsed.range} />;
+    }
+
+    if (name === '@firefly/sandbox-preview') {
+        return <SandboxPreviewClientCard payload={payload} />;
     }
 
     return (

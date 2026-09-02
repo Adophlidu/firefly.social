@@ -125,3 +125,20 @@ export function splitMarkdownWithClientTools(source: string): MarkdownSegment[] 
 export function stripFireflyUiComments(source: string): string {
     return source.replace(FIREFLY_UI_COMMENT, '\n').replace(/\n{3,}/g, '\n\n');
 }
+
+export function markdownHasClientTool(source: string, name: string): boolean {
+    return splitMarkdownWithClientTools(source).some(
+        (segment) => segment.type === 'client-tool' && segment.name === name,
+    );
+}
+
+export function partsHaveClientTool(
+    parts: Iterable<{ readonly type: string; readonly text?: string }>,
+    name: string,
+): boolean {
+    for (const part of parts) {
+        if (part.type === 'text' && part.text && markdownHasClientTool(part.text, name)) return true;
+    }
+
+    return false;
+}

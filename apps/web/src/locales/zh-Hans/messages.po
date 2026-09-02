@@ -2485,6 +2485,9 @@ msgstr "再次转发"
 msgid "No people found"
 msgstr "未找到用户"
 
+msgid "Index"
+msgstr ""
+
 msgid "New connection via Farcaster"
 msgstr "使用 Farcaster 新连接"
 

@@ -6,7 +6,7 @@ import { memo, type ReactNode, useMemo } from 'react';
 import { AuthorizationCard } from '#/AuthorizationCard.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
 import { hasVisibleText } from '#/chatToolTypes.js';
-import { stripFireflyUiComments } from '#/fireflyUi.js';
+import { partsHaveClientTool, stripFireflyUiComments } from '#/fireflyUi.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
 import { MessageActions } from '#/MessageActions.js';
@@ -37,9 +37,11 @@ export interface AssistantMessageProps {
     followupSuggestions?: readonly string[];
     /** Override the default markdown link. */
     LinkComponent?: MarkdownProps['LinkComponent'];
+    /** Host-owned client-tool cards (sandbox open/download). */
+    renderClientTool?: MarkdownProps['renderClientTool'];
     renderPreviewButton?: (part: ChatMessagePart) => ReactNode;
     renderPreviewTrailing?: (parts: Iterable<ChatMessagePart>) => ReactNode;
-    /** Card above the first text reply (sandbox HTML preview, etc.). */
+    /** Leftover sandbox card after the first text when the agent omitted a client-tool comment. */
     renderPreviewCard?: (parts: Iterable<ChatMessagePart>) => ReactNode;
 }
 
@@ -67,6 +69,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onBindCredential !== next.onBindCredential ||
         prev.followupSuggestions !== next.followupSuggestions ||
         prev.LinkComponent !== next.LinkComponent ||
+        prev.renderClientTool !== next.renderClientTool ||
         prev.renderPreviewButton !== next.renderPreviewButton ||
         prev.renderPreviewTrailing !== next.renderPreviewTrailing ||
         prev.renderPreviewCard !== next.renderPreviewCard
@@ -104,6 +107,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onBindCredential,
     followupSuggestions = [],
     LinkComponent,
+    renderClientTool,
     renderPreviewButton,
     renderPreviewTrailing,
     renderPreviewCard,
@@ -123,7 +127,9 @@ export const AssistantMessage = memo(function AssistantMessage({
     const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
     const fileThread = thread ?? [message];
-    const previewCard = renderPreviewCard?.(message.parts);
+    const previewCard = partsHaveClientTool(message.parts, '@firefly/sandbox-preview')
+        ? undefined
+        : renderPreviewCard?.(message.parts);
     let previewCardPlaced = false;
 
     const priorFileContent = (part: ChatMessagePart, index: number) => {
@@ -142,6 +148,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                         streaming={part.state === 'streaming'}
                         LinkComponent={LinkComponent}
                         citationTurns={citationTurns}
+                        renderClientTool={renderClientTool}
                     >
                         {part.text}
                     </Markdown>
@@ -227,8 +234,8 @@ export const AssistantMessage = memo(function AssistantMessage({
                                 previewCardPlaced = true;
                                 return (
                                     <div key={node.index} className="flex flex-col gap-4">
-                                        {previewCard}
                                         {renderStandalone(node.part, node.index)}
+                                        {previewCard}
                                     </div>
                                 );
                             }
