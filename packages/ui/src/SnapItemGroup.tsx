@@ -20,6 +20,8 @@ export function SnapItemGroup({ props: { border = false, separator = true, gap }
             className={classNames('w-full', gap ? GAP_MAP[gap] : '', {
                 'border-line1 rounded-xl border': border,
                 'divide-line divide-y': separator && !gap,
+                '[&>*]:p-3': separator && !gap,
+                'p-3': Boolean(border && (!separator || gap)),
             })}
         >
             {children}
