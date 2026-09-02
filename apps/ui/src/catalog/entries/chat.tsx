@@ -22,6 +22,7 @@ import {
 } from '#/components/catalog/chat/ChatToolResultDemos.js';
 import { ChatToolStateDemo } from '#/components/catalog/chat/ChatToolStateDemo.js';
 import { ChatTurnStateDemo } from '#/components/catalog/chat/ChatTurnStateDemo.js';
+import { CredentialFormDialogDemo } from '#/components/catalog/chat/CredentialFormDialogDemo.js';
 import {
     FollowupSuggestionsDemo,
     FollowupSuggestionsEmptyDemo,
@@ -1029,6 +1030,34 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     render: <FollowupSuggestionsEmptyDemo />,
                     usage: `<FollowupSuggestions suggestions={[]} onSelect={onSelect} />
 // -> null`,
+                },
+            ],
+        },
+        {
+            slug: 'credential-form-dialog',
+            title: 'Credential Form Dialog',
+            referenceOnly: true,
+            description:
+                'apps/chat CredentialFormDialog — CEX API-key form (OKX shown here) on the shared @dimensiondev/ui Modal. The panel uses bg-lightBottom / dark:bg-darkBottom so the surface is opaque over the bg-main/25 backdrop. Click Open for the live dialog; the inline card is the same chrome without the portal.',
+            examples: [
+                {
+                    render: <CredentialFormDialogDemo />,
+                    usage: `import { Modal } from '@dimensiondev/ui/Modal';
+
+<Modal
+  open={provider !== null}
+  onClose={onClose}
+  className="w-[calc(100%-40px)] md:w-[420px]"
+  title={info.label}
+  enableClose
+>
+  <form className="flex flex-col gap-4">
+    <p className="text-xs text-second">
+      Only you can use these keys. They are never shown again after they are saved.
+    </p>
+    {/* Key / Secret / Passphrase */}
+  </form>
+</Modal>`,
                 },
             ],
         },
