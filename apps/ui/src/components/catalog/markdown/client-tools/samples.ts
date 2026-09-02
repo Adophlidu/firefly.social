@@ -1,0 +1,50 @@
+/** Markdown sources that mount client-tool cards from firefly-ui comments. */
+
+export const CLIENT_TOOL_SAMPLES = {
+    overview: `ETH is about $3,421, up 4.2% over 7 days.
+
+<!-- firefly-ui
+\`\`\`@firefly/price-chart
+{"ticker":"ETH","id":"ethereum","range":"7d","ref":"quote-1"}
+\`\`\`
+-->
+
+The landing page is ready.
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/index.html","kind":"html","ref":"sandbox-1"}
+\`\`\`
+-->
+`,
+
+    sandboxPreview: `The landing page is ready.
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/index.html","kind":"html"}
+\`\`\`
+-->
+`,
+
+    sandboxPreviewFormats: `A few files from the sandbox:
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/report.pdf","kind":"pdf","title":"report.pdf"}
+\`\`\`
+-->
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/README.md","kind":"markdown","title":"README.md"}
+\`\`\`
+-->
+
+<!-- firefly-ui
+\`\`\`@firefly/sandbox-preview
+{"url":"https://example.vercel.run/photo.png","kind":"external","title":"photo.png"}
+\`\`\`
+-->
+`,
+} as const;

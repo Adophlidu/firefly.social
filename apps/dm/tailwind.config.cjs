@@ -21,7 +21,9 @@ module.exports = {
                 secondaryLine: 'var(--color-line2)',
                 lightMain: 'var(--color-light-main)',
                 lightBg: 'var(--color-light-bg)',
+                input: 'var(--color-input)',
                 success: 'rgb(var(--color-success) / <alpha-value>)',
+                fail: 'rgb(var(--color-fail) / <alpha-value>)',
                 fireflyBrand: 'var(--color-firefly-brand)',
             },
             boxShadow: {

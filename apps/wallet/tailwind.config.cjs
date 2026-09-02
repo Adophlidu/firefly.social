@@ -54,7 +54,6 @@ module.exports = {
                 background: 'hsl(var(--background))',
                 foreground: 'rgb(var(--foreground-rgb) / <alpha-value>)',
                 border: 'hsl(var(--border))',
-                input: 'hsl(var(--input))',
                 ring: 'hsl(var(--ring))',
                 placeholder: 'var(--plyr-range-fill-background)',
                 tabLine: 'var(--color-tab-line)',

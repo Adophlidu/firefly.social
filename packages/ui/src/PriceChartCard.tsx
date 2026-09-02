@@ -279,7 +279,7 @@ export const PriceChartCard = memo(function PriceChartCard({
                             <ClickableButton
                                 key={next.id}
                                 className={classNames(
-                                    'h-6 min-w-10 rounded-lg px-2',
+                                    'h-6 min-w-10 rounded-lg px-2 outline-none',
                                     range === next.id
                                         ? 'bg-input text-main light rounded-[18px] font-bold'
                                         : 'text-secondary bg-transparent',
