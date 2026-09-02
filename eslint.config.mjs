@@ -61,6 +61,8 @@ export default defineConfig([
         '**/*.config.ts',
         '**/*.config.js',
         '**/*.config.cjs',
+        // Shared Tailwind color map — CJS data only, no package tsconfig for projectService.
+        'packages/design/tailwind/**/*.cjs',
         '*.svg',
         'eslint.config.mjs',
         'eslint.shared.mjs',
