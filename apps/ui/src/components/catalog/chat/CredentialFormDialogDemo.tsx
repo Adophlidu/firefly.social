@@ -14,7 +14,7 @@ const CredentialForm = memo(function CredentialForm({ onCancel }: { onCancel?: (
 
     return (
         <form
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-4 text-left"
             onSubmit={(event) => {
                 event.preventDefault();
             }}
@@ -67,8 +67,8 @@ export const CredentialFormDialogDemo = memo(function CredentialFormDialogDemo()
             >
                 Open
             </button>
-            <div className="relative flex w-full items-center justify-center rounded-xl bg-main/25 p-6">
-                <div className="relative flex w-full max-w-[420px] flex-col rounded-md bg-lightBottom dark:bg-darkBottom md:rounded-xl">
+            <div className="relative flex w-full items-center justify-center rounded-xl p-6">
+                <div className="relative flex w-full max-w-[420px] flex-col rounded-md bg-lightBottom text-left dark:bg-darkBottom md:rounded-xl">
                     <div className="flex w-full items-center justify-center gap-2 rounded-t-[12px] p-4">
                         <IconButton aria-label="Close" tooltip="Close" className="cursor-pointer text-main">
                             <CloseIcon width={24} height={24} className="text-main" />
@@ -86,9 +86,10 @@ export const CredentialFormDialogDemo = memo(function CredentialFormDialogDemo()
             <Modal
                 open={open}
                 onClose={() => setOpen(false)}
-                className="w-[calc(100%-40px)] md:w-[420px]"
+                className="w-[calc(100%-40px)] text-left md:w-[420px]"
                 title="OKX exchange API key"
                 enableClose
+                enableBackdrop={false}
             >
                 <CredentialForm onCancel={() => setOpen(false)} />
             </Modal>

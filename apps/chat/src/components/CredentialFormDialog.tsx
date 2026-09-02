@@ -102,12 +102,13 @@ export const CredentialFormDialog = memo(function CredentialFormDialog({
         <Modal
             open={provider !== null}
             onClose={onClose}
-            className="w-[calc(100%-40px)] md:w-[420px]"
+            className="w-[calc(100%-40px)] text-left md:w-[420px]"
             title={info ? info.label : <Trans>Add API key</Trans>}
             enableClose
+            enableBackdrop={false}
         >
             <form
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-4 text-left"
                 onSubmit={(event) => {
                     event.preventDefault();
                     void handleSubmit();

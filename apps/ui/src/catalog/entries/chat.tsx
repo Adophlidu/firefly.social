@@ -1039,7 +1039,7 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
             title: 'Credential Form Dialog',
             referenceOnly: true,
             description:
-                'apps/chat CredentialFormDialog — CEX API-key form (OKX shown here) on the shared @dimensiondev/ui Modal. The panel uses bg-lightBottom / dark:bg-darkBottom so the surface is opaque over the bg-main/25 backdrop. Click Open for the live dialog; the inline card is the same chrome without the portal.',
+                'apps/chat CredentialFormDialog — CEX API-key form (OKX shown here) on the shared @dimensiondev/ui Modal. The panel uses bg-lightBottom / dark:bg-darkBottom so the surface is opaque, with no dim overlay. Click Open for the live dialog; the inline card is the same chrome without the portal.',
             examples: [
                 {
                     render: <CredentialFormDialogDemo />,
@@ -1048,11 +1048,12 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
 <Modal
   open={provider !== null}
   onClose={onClose}
-  className="w-[calc(100%-40px)] md:w-[420px]"
+  className="w-[calc(100%-40px)] text-left md:w-[420px]"
   title={info.label}
   enableClose
+  enableBackdrop={false}
 >
-  <form className="flex flex-col gap-4">
+  <form className="flex flex-col gap-4 text-left">
     <p className="text-xs text-second">
       Only you can use these keys. They are never shown again after they are saved.
     </p>
