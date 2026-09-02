@@ -4,6 +4,7 @@ import { uniqueId } from 'lodash-es';
 
 import { getTargetWindow } from '#/getTargetWindow.js';
 import {
+    DEFAULT_REQUEST_TIMEOUT_MS,
     type IframeBridgeMessage,
     IframeBridgeMethod,
     type IframeBridgeRequestArguments,
@@ -16,6 +17,7 @@ const REQUEST_ONLY_METHODS = [
     IframeBridgeMethod.COMPOSE,
     IframeBridgeMethod.ENQUEUE_MESSAGE,
     IframeBridgeMethod.NAVIGATE,
+    IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA,
     IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
     IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE,
     IframeBridgeMethod.FIREFLY_WALLET_OPEN,
@@ -127,7 +129,7 @@ export class IframeBridgeProvider {
                 // dispatch the request
                 sendMessage(method, requestId, params as IframeBridgeRequestArguments[T], options).catch(reject);
             }),
-            3 * 60 * 1000 /* 3 minute */,
+            options?.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS,
             `[iframe-bridge] request ${method} timeout.`,
         ).finally(() => {
             this.callbacks.delete(requestId);

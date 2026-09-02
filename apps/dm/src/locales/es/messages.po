@@ -16,11 +16,17 @@ msgstr ""
 msgid "Checking 1 market"
 msgstr "Consultando 1 mercado"
 
+msgid "Refunded"
+msgstr "Reembolsado"
+
 msgid "Updated todos"
 msgstr "Tareas actualizadas"
 
 msgid "Older"
 msgstr "Anteriores"
+
+msgid "Send a tip"
+msgstr "Enviar propina"
 
 msgid "To"
 msgstr "Para"
@@ -30,6 +36,9 @@ msgstr "En curso"
 
 msgid "Explored {count} sources"
 msgstr "Exploró {count} fuentes"
+
+msgid "No messages yet"
+msgstr "Aún no hay mensajes"
 
 msgid "{displayName} authorization failed."
 msgstr "La autorización de {displayName} falló."
@@ -82,8 +91,14 @@ msgstr "Cotizaciones cripto"
 msgid "Ended"
 msgstr "Finalizado"
 
+msgid "Not sent"
+msgstr "No enviado"
+
 msgid "More"
 msgstr "Más"
+
+msgid "Delete conversation"
+msgstr "Eliminar conversación"
 
 msgid "Joined"
 msgstr "Unido"
@@ -142,6 +157,9 @@ msgstr "Comandos"
 msgid "Get Tweet"
 msgstr "Obtener tweet"
 
+msgid "No unread messages"
+msgstr "No hay mensajes sin leer"
+
 msgid "{displayName} authorization declined."
 msgstr "Autorización de {displayName} rechazada."
 
@@ -166,14 +184,20 @@ msgstr "Eliminar imagen"
 msgid "Made with AI"
 msgstr "Hecho con IA"
 
+msgid "Payment"
+msgstr "Pago"
+
 msgid "Retry"
-msgstr ""
+msgstr "Reintentar"
 
 msgid "Get Post"
 msgstr "Obtener publicación"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "Solo los seguidores aprobados pueden ver estas publicaciones.<0/>Para solicitar acceso, haz clic en Seguir."
+
+msgid "Hide conversations"
+msgstr "Ocultar conversaciones"
 
 msgid "The connection closed before the agent finished."
 msgstr "La conexión se cerró antes de que el agente terminara."
@@ -189,8 +213,14 @@ msgstr "Copiado"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "¿Firmar estos datos estructurados con tu cartera Firefly?"
 
+msgid "The tip could not be sent."
+msgstr "No se pudo enviar la propina."
+
 msgid "Checking risk"
 msgstr "Comprobando riesgo"
+
+msgid "View profile"
+msgstr "Ver perfil"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -233,8 +263,17 @@ msgstr "Consultando {count} datos on-chain"
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
 
+msgid "Follow {displayHandle}"
+msgstr "Seguir a {displayHandle}"
+
+msgid "Sending"
+msgstr "Enviando"
+
 msgid "Retry Stream"
 msgstr "Reintentar Transmisión"
+
+msgid "Try a complete Lens handle, ENS name, or wallet address."
+msgstr "Prueba con un handle completo de Lens, un nombre ENS o una dirección de monedero."
 
 msgid "Made {count} trade lookups"
 msgstr "Consultó {count} datos de trading"
@@ -246,11 +285,17 @@ msgstr "Error irrecuperable del reproductor."
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "Aprobar que {who} gaste {formatted} {0}"
 
+msgid "Search conversation"
+msgstr "Buscar conversación"
+
 msgid "Grep"
 msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "Obtener perfil"
+
+msgid "Payment requested"
+msgstr "Pago solicitado"
 
 msgid "This feature is currently unavailable in your region."
 msgstr "Esta función no está disponible actualmente en tu región."
@@ -259,7 +304,7 @@ msgid "Open in new tab"
 msgstr "Abrir en una pestaña nueva"
 
 msgid "Recents"
-msgstr ""
+msgstr "Recientes"
 
 msgid "Used {count} tools"
 msgstr "Usó {count} herramientas"
@@ -269,6 +314,9 @@ msgstr "Nombre de Usuario no está disponible"
 
 msgid "Ask anything"
 msgstr "Pregunta lo que quieras"
+
+msgid "Files must be under 50 MB."
+msgstr "Los archivos deben pesar menos de 50 MB."
 
 msgid "JSON"
 msgstr "JSON"
@@ -282,8 +330,14 @@ msgstr "Obtener Cast"
 msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
 
+msgid "Message {recipientName}"
+msgstr "Mensaje a {recipientName}"
+
 msgid "FINAL"
 msgstr "FINAL"
+
+msgid "New Message"
+msgstr "Nuevo mensaje"
 
 msgid "7D"
 msgstr "7D"
@@ -299,6 +353,9 @@ msgstr "Respuestas sugeridas"
 
 msgid "{completed} of {total} done"
 msgstr "{completed} de {total} hechas"
+
+msgid "This video could not be processed. Try an MP4 video under 50 MB."
+msgstr "No se pudo procesar este vídeo. Prueba con un vídeo MP4 de menos de 50 MB."
 
 msgid "Tomorrow"
 msgstr "Mañana"
@@ -318,11 +375,17 @@ msgstr "Editando 1 archivo"
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Haciendo {etherscanCount} solicitudes a Etherscan"
 
+msgid "Load earlier messages"
+msgstr "Cargar mensajes anteriores"
+
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited Colaborador"
 
 msgid "PDF"
 msgstr "PDF"
+
+msgid "Only images, GIFs, and videos are supported."
+msgstr "Solo se admiten imágenes, GIF y vídeos."
 
 msgid "Making 1 wallet lookup"
 msgstr "Consultando 1 wallet"
@@ -341,6 +404,15 @@ msgstr "Eliminar"
 
 msgid "Final Outcome"
 msgstr "Resultado Final"
+
+msgid "Mute {displayHandle}"
+msgstr "Silenciar a {displayHandle}"
+
+msgid "Preview image"
+msgstr "Vista previa de la imagen"
+
+msgid "Hidden"
+msgstr "Ocultas"
 
 msgid "Making {count} wallet lookups"
 msgstr "Consultando {count} wallets"
@@ -372,6 +444,12 @@ msgstr "Bash"
 msgid "Live site"
 msgstr "Sitio en vivo"
 
+msgid "Preview video"
+msgstr "Vista previa del vídeo"
+
+msgid "Conversations you hide will show up here."
+msgstr "Las conversaciones que ocultes aparecerán aquí."
+
 msgid "User Name should not exceed {extra} characters"
 msgstr "El nombre de usuario no debe exceder {extra} caracteres"
 
@@ -385,6 +463,9 @@ msgstr "Puertos {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "Cargando {count} habilidades"
 
+msgid "People could not be loaded"
+msgstr "No se pudieron cargar las personas"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -394,8 +475,11 @@ msgstr[1] "# identidades"
 msgid "Today"
 msgstr "Hoy"
 
+msgid "No people found"
+msgstr "No se encontraron personas"
+
 msgid "Index"
-msgstr ""
+msgstr "Índice"
 
 msgid "From"
 msgstr "De"
@@ -430,8 +514,14 @@ msgstr "Requiere tu aprobación"
 msgid "Thought"
 msgstr "Pensamiento"
 
+msgid "Show conversations"
+msgstr "Mostrar conversaciones"
+
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
+
+msgid "Failed to upload video. Please try again."
+msgstr "No se pudo subir el vídeo. Inténtalo de nuevo."
 
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
@@ -451,6 +541,9 @@ msgstr "Dejando de silenciar..."
 msgid "User Name should be at least {extra} characters"
 msgstr "El nombre de usuario debe tener al menos {extra} caracteres"
 
+msgid "Received"
+msgstr "Recibido"
+
 msgid "Web Fetch"
 msgstr "Obtener página"
 
@@ -465,6 +558,9 @@ msgstr "Trabajó"
 
 msgid "Update File"
 msgstr "Actualizar archivo"
+
+msgid "Hide conversation"
+msgstr "Ocultar conversación"
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
@@ -487,11 +583,17 @@ msgstr[1] "# Casts de {label}"
 msgid "Try searching for something else."
 msgstr "Prueba a buscar otra cosa."
 
+msgid "Sent"
+msgstr "Enviado"
+
 msgid "Collapse"
 msgstr "Contraer"
 
 msgid "Ran command"
 msgstr "Ejecutó un comando"
+
+msgid "Message requests from new people will show up here."
+msgstr "Las solicitudes de mensajes de personas nuevas aparecerán aquí."
 
 msgid "Copy"
 msgstr "Copiar"
@@ -508,6 +610,9 @@ msgstr "Ajustar"
 msgid "New chat"
 msgstr "Nuevo chat"
 
+msgid "This action is not available yet."
+msgstr "Esta acción aún no está disponible."
+
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
@@ -523,8 +628,14 @@ msgstr "Añadido"
 msgid "Reload"
 msgstr "Regenerar"
 
+msgid "Try another name or start a new conversation."
+msgstr "Prueba con otro nombre o inicia una nueva conversación."
+
 msgid "Output truncated"
 msgstr "Salida truncada"
+
+msgid "Sign in with Lens"
+msgstr "Iniciar sesión con Lens"
 
 msgid "Used 1 tool"
 msgstr "Usó 1 herramienta"
@@ -563,8 +674,17 @@ msgstr "Responder"
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquiera que tenga la firma podrá transmitirla más adelante."
 
+msgid "Choose from your existing conversations, or start a new one."
+msgstr "Elige una de tus conversaciones existentes o inicia una nueva."
+
+msgid "Payment request sent"
+msgstr "Solicitud de pago enviada"
+
 msgid "Select model"
 msgstr "Seleccionar modelo"
+
+msgid "Loading payment request"
+msgstr "Cargando solicitud de pago"
 
 msgid "Etherscan Request"
 msgstr "Solicitud de Etherscan"
@@ -579,7 +699,7 @@ msgid "You've hit rock bottom."
 msgstr "Has tocado fondo."
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "No se encontraron GIF"
 
 msgid "Denied"
 msgstr "Denegado"
@@ -633,6 +753,12 @@ msgstr "Solicitud de OKX"
 msgid "Contract"
 msgstr "Contrato"
 
+msgid "GIFs could not be loaded"
+msgstr "No se pudieron cargar los GIF"
+
+msgid "Unread"
+msgstr "No leído"
+
 msgid "Explored 1 source"
 msgstr "Exploró 1 fuente"
 
@@ -641,6 +767,9 @@ msgstr "Lista de wallets"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
+
+msgid "Start Conversation"
+msgstr "Iniciar conversación"
 
 msgid "Executed"
 msgstr "Ejecutado"
@@ -656,6 +785,9 @@ msgstr "Transferir {formatted} del token en {0} a {who}"
 msgid "{0} bytes"
 msgstr "{0} bytes"
 
+msgid "Start a new conversation to see it here."
+msgstr "Inicia una nueva conversación para verla aquí."
+
 msgid "Deploy contract"
 msgstr "Implementar contrato"
 
@@ -664,6 +796,9 @@ msgstr "Opciones de la conversación"
 
 msgid "Web Search"
 msgstr "Búsqueda web"
+
+msgid "Photo Library"
+msgstr "Galería de fotos"
 
 msgid "EVM Transaction Rescue"
 msgstr "Rescate de transacción EVM"
@@ -681,17 +816,32 @@ msgstr "Se creó {name}"
 msgid "Add"
 msgstr "Añadir"
 
+msgid "Expired"
+msgstr "Caducado"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "# publicación de {label}"
 msgstr[1] "# publicaciones de {label}"
 
+msgid "Search by name, handle, ENS or address"
+msgstr "Buscar por nombre, handle, ENS o dirección"
+
 msgid "Sign Message"
 msgstr "Firmar mensaje"
 
+msgid "No conversations yet"
+msgstr "Aún no hay conversaciones"
+
 msgid "Exploring {count} sources"
 msgstr "Explorando {count} fuentes"
+
+msgid "You can attach up to {MAX_CHAT_ATTACHMENTS} files."
+msgstr "Puedes adjuntar hasta {MAX_CHAT_ATTACHMENTS} archivos."
+
+msgid "Check your connection and try again."
+msgstr "Comprueba tu conexión e inténtalo de nuevo."
 
 msgid "Follow"
 msgstr "Seguir"
@@ -702,6 +852,12 @@ msgstr "La respuesta se interrumpió."
 msgid "Opening 1 site preview"
 msgstr "Abriendo 1 vista previa"
 
+msgid "No messages yet. Say hello!"
+msgstr "Aún no hay mensajes. ¡Saluda!"
+
+msgid "New message"
+msgstr "Nuevo mensaje"
+
 msgid "Leave"
 msgstr "Abandonar"
 
@@ -711,11 +867,17 @@ msgstr "Esta vista previa ha caducado"
 msgid "Download"
 msgstr "Descargar"
 
+msgid "All"
+msgstr "Todos"
+
 msgid "Open {title}"
 msgstr "Abrir {title}"
 
 msgid "Chain ID"
 msgstr "ID de cadena"
+
+msgid "New messages"
+msgstr "Nuevos mensajes"
 
 msgid "Unlimited"
 msgstr "Ilimitado"
@@ -729,8 +891,8 @@ msgstr "Abrió 1 vista previa"
 msgid "Wallet Balance"
 msgstr "Saldo de wallet"
 
-msgid "Firefly DM"
-msgstr "Firefly DM"
+msgid "Payment request"
+msgstr "Solicitud de pago"
 
 msgid "Passed"
 msgstr "Aprobado"
@@ -760,6 +922,9 @@ msgstr[1] "# resultados"
 msgid "Unfollow"
 msgstr "Dejar de seguir"
 
+msgid "Back to latest message"
+msgstr "Volver al último mensaje"
+
 msgid "No one can reply"
 msgstr "Nadie puede responder"
 
@@ -781,6 +946,9 @@ msgstr[1] "# transacciones"
 msgid "Sat"
 msgstr "Sáb"
 
+msgid "No conversations found"
+msgstr "No se encontraron conversaciones"
+
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ para elegir · Enter para confirmar"
 
@@ -790,8 +958,14 @@ msgstr "{head} entre {total} wallets"
 msgid "Post has been deleted"
 msgstr "La publicación ha sido eliminada"
 
+msgid "You are all caught up."
+msgstr "Estás al día."
+
 msgid "Making 1 trade lookup"
 msgstr "Consultando 1 dato de trading"
+
+msgid "Requests"
+msgstr "Solicitudes"
 
 msgid "Gas at most"
 msgstr "Gas máximo"
@@ -866,6 +1040,9 @@ msgstr "Nombre para mostrar no debe estar vacío"
 msgid "Get Following"
 msgstr "Obtener seguidos"
 
+msgid "No hidden conversations"
+msgstr "No hay conversaciones ocultas"
+
 msgid "Updating todos {count} times"
 msgstr "Actualizando tareas {count} veces"
 
@@ -875,8 +1052,17 @@ msgstr "Billetera"
 msgid "Sources"
 msgstr "Fuentes"
 
+msgid "No message requests"
+msgstr "No hay solicitudes de mensajes"
+
 msgid "Glob"
 msgstr "Glob"
+
+#. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
+msgid "# new message"
+msgid_plural "# new messages"
+msgstr[0] "# mensaje nuevo"
+msgstr[1] "# mensajes nuevos"
 
 msgid "View on explorer"
 msgstr "Ver en el explorador"
@@ -894,6 +1080,12 @@ msgstr "Eliminar"
 msgid "Ports {list}"
 msgstr "Puertos {list}"
 
+msgid "Failed to send message. Please try again."
+msgstr "No se pudo enviar el mensaje. Inténtalo de nuevo."
+
+msgid "Messages"
+msgstr "Mensajes"
+
 msgid "Updating todos"
 msgstr "Actualizando tareas"
 
@@ -906,11 +1098,20 @@ msgstr "Buscar mercados"
 msgid "Load Skill"
 msgstr "Cargar habilidad"
 
+msgid "Sign in to view messages"
+msgstr "Inicia sesión para ver los mensajes"
+
+msgid "Media attachment"
+msgstr "Archivo multimedia adjunto"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "Conexión de cuenta"
+
+msgid "Your messages follow the currently active Lens account."
+msgstr "Tus mensajes siguen la cuenta de Lens activa en este momento."
 
 msgid "Token"
 msgstr "Token"
@@ -924,8 +1125,14 @@ msgstr "Markdown"
 msgid "Made 1 trade lookup"
 msgstr "Consultó 1 dato de trading"
 
+msgid "Status"
+msgstr "Estado"
+
 msgid "Pending"
 msgstr "Pendiente"
+
+msgid "Remove attachment"
+msgstr "Eliminar adjunto"
 
 msgid "Made 1 on-chain lookup"
 msgstr "Consultó 1 dato on-chain"
@@ -937,17 +1144,32 @@ msgstr "Hacer una pregunta"
 msgid "Call the contract at {0}"
 msgstr "Llamar al contrato en {0}"
 
+msgid "Paid"
+msgstr "Pagado"
+
+msgid "Add attachment"
+msgstr "Añadir archivo adjunto"
+
 msgid "Bio should be at least {extra} characters"
 msgstr "La biografía debe tener al menos {extra} caracteres"
 
 msgid "Fear and Greed"
 msgstr "Miedo y avaricia"
 
+msgid "Show conversation"
+msgstr "Mostrar conversación"
+
 msgid "Swap"
 msgstr "Intercambiar"
 
 msgid "Tue"
 msgstr "Mar"
+
+msgid "Processing"
+msgstr "Procesando"
+
+msgid "Messages could not be loaded"
+msgstr "No se pudieron cargar los mensajes"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
@@ -961,6 +1183,9 @@ msgstr "Error de Transmisión"
 
 msgid "Get Feed"
 msgstr "Obtener feed"
+
+msgid "Payment request details unavailable"
+msgstr "Detalles de la solicitud de pago no disponibles"
 
 msgid "{displayName} authorization timed out."
 msgstr "La autorización de {displayName} expiró."
@@ -992,6 +1217,9 @@ msgstr "Esto otorga a {0} el derecho de retirar este token de la cartera sin otr
 
 msgid "Clear"
 msgstr "Borrar"
+
+msgid "Message"
+msgstr "Mensaje"
 
 msgid "Running command"
 msgstr "Ejecutando comando"
@@ -1063,7 +1291,10 @@ msgid "Loaded 1 skill"
 msgstr "Cargó 1 habilidad"
 
 msgid "Search..."
-msgstr ""
+msgstr "Buscar..."
+
+msgid "Failed to start the conversation."
+msgstr "No se pudo iniciar la conversación."
 
 msgid "Loading"
 msgstr "Cargando"
@@ -1072,7 +1303,13 @@ msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"
 
 msgid "GIFs"
-msgstr ""
+msgstr "GIFs"
+
+msgid "View Profile"
+msgstr "Ver perfil"
+
+msgid "Requested"
+msgstr "Solicitado"
 
 msgid "Close"
 msgstr "Cerrar"
@@ -1092,8 +1329,14 @@ msgstr "Donaste {formattedAmount} {symbol} a DeFiUnited"
 msgid "Share"
 msgstr "Compartir"
 
+msgid "Unmute {displayHandle}"
+msgstr "Dejar de silenciar a {displayHandle}"
+
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
+
+msgid "Declined"
+msgstr "Rechazado"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

@@ -335,7 +335,12 @@ export default defineConfig([
         },
     },
     {
-        files: ['packages/**/*.{ts,tsx,js,jsx,mjs,cjs}', 'apps/web/src/services/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+        files: [
+            'packages/**/*.{ts,tsx,js,jsx,mjs,cjs}',
+            'apps/web/src/services/**/*.{ts,tsx,js,jsx,mjs,cjs}',
+            // apps/dm has no exception tracker of its own; console *is* its diagnostics sink.
+            'apps/dm/src/lib/logger.ts',
+        ],
         rules: {
             'no-console': 'off',
         },

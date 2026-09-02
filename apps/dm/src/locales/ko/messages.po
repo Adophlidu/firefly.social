@@ -16,11 +16,17 @@ msgstr ""
 msgid "Checking 1 market"
 msgstr "마켓 1개 확인 중"
 
+msgid "Refunded"
+msgstr "환불됨"
+
 msgid "Updated todos"
 msgstr "할 일을 업데이트함"
 
 msgid "Older"
 msgstr "이전"
+
+msgid "Send a tip"
+msgstr "팁 보내기"
 
 msgid "To"
 msgstr "수신"
@@ -30,6 +36,9 @@ msgstr "진행 중"
 
 msgid "Explored {count} sources"
 msgstr "소스 {count}개를 탐색함"
+
+msgid "No messages yet"
+msgstr "아직 메시지가 없습니다"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} 인증에 실패했습니다."
@@ -82,8 +91,14 @@ msgstr "암호화폐 시세"
 msgid "Ended"
 msgstr "종료됨"
 
+msgid "Not sent"
+msgstr "전송되지 않음"
+
 msgid "More"
 msgstr "더 보기"
+
+msgid "Delete conversation"
+msgstr "대화 삭제"
 
 msgid "Joined"
 msgstr "참여됨"
@@ -141,6 +156,9 @@ msgstr "명령어"
 msgid "Get Tweet"
 msgstr "트윗 가져오기"
 
+msgid "No unread messages"
+msgstr "읽지 않은 메시지가 없습니다"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} 인증이 거부되었습니다."
 
@@ -165,14 +183,20 @@ msgstr "이미지 제거"
 msgid "Made with AI"
 msgstr "AI로 제작됨"
 
+msgid "Payment"
+msgstr "결제"
+
 msgid "Retry"
-msgstr ""
+msgstr "다시 시도"
 
 msgid "Get Post"
 msgstr "게시물 가져오기"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "승인된 팔로워만 이 게시물을 볼 수 있습니다.<0/>접근을 요청하려면 팔로우를 클릭하세요."
+
+msgid "Hide conversations"
+msgstr "대화 숨기기"
 
 msgid "The connection closed before the agent finished."
 msgstr "에이전트가 완료되기 전에 연결이 끊어졌습니다."
@@ -188,8 +212,14 @@ msgstr "복사됨"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly 지갑으로 이 구조화된 데이터에 서명할까요?"
 
+msgid "The tip could not be sent."
+msgstr "팁을 보내지 못했습니다."
+
 msgid "Checking risk"
 msgstr "위험 확인 중"
+
+msgid "View profile"
+msgstr "프로필 보기"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -232,8 +262,17 @@ msgstr "온체인 조회 {count}회 진행 중"
 msgid "Made 1 wallet lookup"
 msgstr "지갑 조회 1회를 완료함"
 
+msgid "Follow {displayHandle}"
+msgstr "{displayHandle} 팔로우"
+
+msgid "Sending"
+msgstr "전송 중"
+
 msgid "Retry Stream"
 msgstr "스트림 재시도"
+
+msgid "Try a complete Lens handle, ENS name, or wallet address."
+msgstr "전체 Lens 핸들, ENS 이름 또는 지갑 주소를 입력해 보세요."
 
 msgid "Made {count} trade lookups"
 msgstr "거래 조회 {count}회를 완료함"
@@ -245,11 +284,17 @@ msgstr "복구할 수 없는 플레이어 오류입니다."
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who}이(가) {formatted} {0}을(를) 사용하도록 승인"
 
+msgid "Search conversation"
+msgstr "대화 검색"
+
 msgid "Grep"
 msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "프로필 가져오기"
+
+msgid "Payment requested"
+msgstr "결제 요청됨"
 
 msgid "This feature is currently unavailable in your region."
 msgstr "이 기능은 현재 해당 지역에서 사용할 수 없습니다."
@@ -258,7 +303,7 @@ msgid "Open in new tab"
 msgstr "새 탭에서 열기"
 
 msgid "Recents"
-msgstr ""
+msgstr "최근 사용"
 
 msgid "Used {count} tools"
 msgstr "도구 {count}개를 사용함"
@@ -268,6 +313,9 @@ msgstr "사용자 이름을 사용할 수 없습니다"
 
 msgid "Ask anything"
 msgstr "무엇이든 물어보세요"
+
+msgid "Files must be under 50 MB."
+msgstr "파일은 50 MB 미만이어야 합니다."
 
 msgid "JSON"
 msgstr "JSON"
@@ -281,8 +329,14 @@ msgstr "Cast 가져오기"
 msgid "Queried 1 social network"
 msgstr "소셜 네트워크 1개를 조회함"
 
+msgid "Message {recipientName}"
+msgstr "{recipientName}님에게 메시지"
+
 msgid "FINAL"
 msgstr "FINAL"
+
+msgid "New Message"
+msgstr "새 메시지"
 
 msgid "7D"
 msgstr "7일"
@@ -298,6 +352,9 @@ msgstr "추천 답변"
 
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 완료"
+
+msgid "This video could not be processed. Try an MP4 video under 50 MB."
+msgstr "이 동영상을 처리할 수 없습니다. 50 MB 미만의 MP4 동영상을 시도해 보세요."
 
 msgid "Tomorrow"
 msgstr "내일"
@@ -317,11 +374,17 @@ msgstr "파일 1개 편집 중"
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회 진행 중"
 
+msgid "Load earlier messages"
+msgstr "이전 메시지 불러오기"
+
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited 서포터"
 
 msgid "PDF"
 msgstr "PDF"
+
+msgid "Only images, GIFs, and videos are supported."
+msgstr "이미지, GIF, 동영상만 지원됩니다."
 
 msgid "Making 1 wallet lookup"
 msgstr "지갑 조회 1회 진행 중"
@@ -340,6 +403,15 @@ msgstr "삭제"
 
 msgid "Final Outcome"
 msgstr "최종 결과"
+
+msgid "Mute {displayHandle}"
+msgstr "{displayHandle} 음소거"
+
+msgid "Preview image"
+msgstr "이미지 미리보기"
+
+msgid "Hidden"
+msgstr "숨김"
 
 msgid "Making {count} wallet lookups"
 msgstr "지갑 조회 {count}회 진행 중"
@@ -371,6 +443,12 @@ msgstr "Bash"
 msgid "Live site"
 msgstr "라이브 사이트"
 
+msgid "Preview video"
+msgstr "동영상 미리보기"
+
+msgid "Conversations you hide will show up here."
+msgstr "숨긴 대화가 여기에 표시됩니다."
+
 msgid "User Name should not exceed {extra} characters"
 msgstr "사용자 이름은 {extra}자를 초과할 수 없습니다"
 
@@ -384,6 +462,9 @@ msgstr "포트 {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "스킬 {count}개 불러오는 중"
 
+msgid "People could not be loaded"
+msgstr "사용자를 불러올 수 없습니다"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -392,8 +473,11 @@ msgstr[0] "신원 #개"
 msgid "Today"
 msgstr "오늘"
 
+msgid "No people found"
+msgstr "사용자를 찾을 수 없습니다"
+
 msgid "Index"
-msgstr ""
+msgstr "인덱스"
 
 msgid "From"
 msgstr "송신"
@@ -428,8 +512,14 @@ msgstr "승인이 필요합니다"
 msgid "Thought"
 msgstr "생각"
 
+msgid "Show conversations"
+msgstr "대화 표시"
+
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
+
+msgid "Failed to upload video. Please try again."
+msgstr "동영상 업로드에 실패했습니다. 다시 시도해 주세요."
 
 msgid "Sign Typed Data"
 msgstr "타입 데이터 서명"
@@ -449,6 +539,9 @@ msgstr "숨김 해제 중..."
 msgid "User Name should be at least {extra} characters"
 msgstr "사용자 이름은 최소 {extra}자 이상이어야 합니다"
 
+msgid "Received"
+msgstr "수신됨"
+
 msgid "Web Fetch"
 msgstr "웹 페이지 가져오기"
 
@@ -463,6 +556,9 @@ msgstr "작업함"
 
 msgid "Update File"
 msgstr "파일 업데이트"
+
+msgid "Hide conversation"
+msgstr "대화 숨기기"
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
@@ -483,11 +579,17 @@ msgstr[0] "{label}의 Cast #개"
 msgid "Try searching for something else."
 msgstr "다른 항목을 검색해 보세요."
 
+msgid "Sent"
+msgstr "전송됨"
+
 msgid "Collapse"
 msgstr "접기"
 
 msgid "Ran command"
 msgstr "명령을 실행함"
+
+msgid "Message requests from new people will show up here."
+msgstr "새로운 사람의 메시지 요청이 여기에 표시됩니다."
 
 msgid "Copy"
 msgstr "복사"
@@ -504,6 +606,9 @@ msgstr "줄 바꿈"
 msgid "New chat"
 msgstr "새 채팅"
 
+msgid "This action is not available yet."
+msgstr "이 작업은 아직 사용할 수 없습니다."
+
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
@@ -518,8 +623,14 @@ msgstr "추가됨"
 msgid "Reload"
 msgstr "다시 생성"
 
+msgid "Try another name or start a new conversation."
+msgstr "다른 이름을 시도하거나 새 대화를 시작하세요."
+
 msgid "Output truncated"
 msgstr "출력이 잘림"
+
+msgid "Sign in with Lens"
+msgstr "Lens로 로그인"
 
 msgid "Used 1 tool"
 msgstr "도구 1개를 사용함"
@@ -556,8 +667,17 @@ msgstr "답장"
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스트되지 않지만, 서명을 가진 누구나 나중에 브로드캐스트할 수 있습니다."
 
+msgid "Choose from your existing conversations, or start a new one."
+msgstr "기존 대화에서 선택하거나 새 대화를 시작하세요."
+
+msgid "Payment request sent"
+msgstr "결제 요청이 전송되었습니다"
+
 msgid "Select model"
 msgstr "모델 선택"
+
+msgid "Loading payment request"
+msgstr "결제 요청 로딩 중"
 
 msgid "Etherscan Request"
 msgstr "Etherscan 요청"
@@ -572,7 +692,7 @@ msgid "You've hit rock bottom."
 msgstr "더 이상 콘텐츠가 없습니다."
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF를 찾을 수 없습니다"
 
 msgid "Denied"
 msgstr "거부됨"
@@ -626,6 +746,12 @@ msgstr "OKX 요청"
 msgid "Contract"
 msgstr "컨트랙트"
 
+msgid "GIFs could not be loaded"
+msgstr "GIF를 불러올 수 없습니다"
+
+msgid "Unread"
+msgstr "읽지 않음"
+
 msgid "Explored 1 source"
 msgstr "소스 1개를 탐색함"
 
@@ -634,6 +760,9 @@ msgstr "지갑 목록"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 허용량"
+
+msgid "Start Conversation"
+msgstr "대화 시작"
 
 msgid "Executed"
 msgstr "실행됨"
@@ -649,6 +778,9 @@ msgstr "{0} 주소의 토큰 중 {formatted}을(를) {who}에게 전송"
 msgid "{0} bytes"
 msgstr "{0}바이트"
 
+msgid "Start a new conversation to see it here."
+msgstr "새 대화를 시작하면 여기에 표시됩니다."
+
 msgid "Deploy contract"
 msgstr "컨트랙트 배포"
 
@@ -657,6 +789,9 @@ msgstr "대화 옵션"
 
 msgid "Web Search"
 msgstr "웹 검색"
+
+msgid "Photo Library"
+msgstr "사진 보관함"
 
 msgid "EVM Transaction Rescue"
 msgstr "EVM 트랜잭션 복구"
@@ -674,16 +809,31 @@ msgstr "{name}을(를) 생성함"
 msgid "Add"
 msgstr "추가"
 
+msgid "Expired"
+msgstr "만료됨"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "{label}의 게시물 #개"
 
+msgid "Search by name, handle, ENS or address"
+msgstr "이름, 핸들, ENS 또는 주소로 검색"
+
 msgid "Sign Message"
 msgstr "메시지 서명"
 
+msgid "No conversations yet"
+msgstr "아직 대화가 없습니다"
+
 msgid "Exploring {count} sources"
 msgstr "소스 {count}개 탐색 중"
+
+msgid "You can attach up to {MAX_CHAT_ATTACHMENTS} files."
+msgstr "최대 {MAX_CHAT_ATTACHMENTS}개의 파일을 첨부할 수 있습니다."
+
+msgid "Check your connection and try again."
+msgstr "연결을 확인하고 다시 시도해 주세요."
 
 msgid "Follow"
 msgstr "팔로우"
@@ -694,6 +844,12 @@ msgstr "답변이 중단되었습니다."
 msgid "Opening 1 site preview"
 msgstr "사이트 미리보기 1개 여는 중"
 
+msgid "No messages yet. Say hello!"
+msgstr "아직 메시지가 없습니다. 인사를 남겨 보세요!"
+
+msgid "New message"
+msgstr "새 메시지"
+
 msgid "Leave"
 msgstr "나가기"
 
@@ -703,11 +859,17 @@ msgstr "이 미리보기는 만료되었습니다"
 msgid "Download"
 msgstr "다운로드"
 
+msgid "All"
+msgstr "전체"
+
 msgid "Open {title}"
 msgstr "{title} 열기"
 
 msgid "Chain ID"
 msgstr "체인 ID"
+
+msgid "New messages"
+msgstr "새 메시지"
 
 msgid "Unlimited"
 msgstr "무제한"
@@ -721,8 +883,8 @@ msgstr "사이트 미리보기 1개를 염"
 msgid "Wallet Balance"
 msgstr "지갑 잔액"
 
-msgid "Firefly DM"
-msgstr "Firefly DM"
+msgid "Payment request"
+msgstr "결제 요청"
 
 msgid "Passed"
 msgstr "통과"
@@ -751,6 +913,9 @@ msgstr[0] "결과 #개"
 msgid "Unfollow"
 msgstr "팔로우 취소"
 
+msgid "Back to latest message"
+msgstr "최신 메시지로 돌아가기"
+
 msgid "No one can reply"
 msgstr "답글 불가"
 
@@ -771,6 +936,9 @@ msgstr[0] "트랜잭션 #개"
 msgid "Sat"
 msgstr "토"
 
+msgid "No conversations found"
+msgstr "대화를 찾을 수 없습니다"
+
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓로 선택 · Enter로 확인"
 
@@ -780,8 +948,14 @@ msgstr "{head} 외 지갑 {total}개"
 msgid "Post has been deleted"
 msgstr "게시물이 삭제되었습니다"
 
+msgid "You are all caught up."
+msgstr "모든 메시지를 확인했습니다."
+
 msgid "Making 1 trade lookup"
 msgstr "거래 조회 1회 진행 중"
+
+msgid "Requests"
+msgstr "요청"
 
 msgid "Gas at most"
 msgstr "최대 가스"
@@ -856,6 +1030,9 @@ msgstr "표시 이름은 비워 둘 수 없습니다"
 msgid "Get Following"
 msgstr "팔로잉 가져오기"
 
+msgid "No hidden conversations"
+msgstr "숨긴 대화가 없습니다"
+
 msgid "Updating todos {count} times"
 msgstr "할 일을 {count}회 업데이트 중"
 
@@ -865,8 +1042,16 @@ msgstr "지갑"
 msgid "Sources"
 msgstr "출처"
 
+msgid "No message requests"
+msgstr "메시지 요청이 없습니다"
+
 msgid "Glob"
 msgstr "Glob"
+
+#. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
+msgid "# new message"
+msgid_plural "# new messages"
+msgstr[0] "# 새 메시지"
 
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
@@ -884,6 +1069,12 @@ msgstr "제거"
 msgid "Ports {list}"
 msgstr "포트 {list}"
 
+msgid "Failed to send message. Please try again."
+msgstr "메시지 전송에 실패했습니다. 다시 시도해 주세요."
+
+msgid "Messages"
+msgstr "메시지"
+
 msgid "Updating todos"
 msgstr "할 일 업데이트 중"
 
@@ -896,11 +1087,20 @@ msgstr "마켓 검색"
 msgid "Load Skill"
 msgstr "스킬 불러오기"
 
+msgid "Sign in to view messages"
+msgstr "로그인하여 메시지 보기"
+
+msgid "Media attachment"
+msgstr "미디어 첨부파일"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "계정 연결"
+
+msgid "Your messages follow the currently active Lens account."
+msgstr "메시지는 현재 사용 중인 Lens 계정을 따릅니다."
 
 msgid "Token"
 msgstr "토큰"
@@ -914,8 +1114,14 @@ msgstr "Markdown"
 msgid "Made 1 trade lookup"
 msgstr "거래 조회 1회를 완료함"
 
+msgid "Status"
+msgstr "상태"
+
 msgid "Pending"
 msgstr "대기 중"
+
+msgid "Remove attachment"
+msgstr "첨부파일 제거"
 
 msgid "Made 1 on-chain lookup"
 msgstr "온체인 조회 1회를 완료함"
@@ -927,17 +1133,32 @@ msgstr "질문하기"
 msgid "Call the contract at {0}"
 msgstr "{0}의 컨트랙트 호출"
 
+msgid "Paid"
+msgstr "결제됨"
+
+msgid "Add attachment"
+msgstr "첨부 파일 추가"
+
 msgid "Bio should be at least {extra} characters"
 msgstr "소개는 최소 {extra}자 이상이어야 합니다"
 
 msgid "Fear and Greed"
 msgstr "공포와 탐욕 지수"
 
+msgid "Show conversation"
+msgstr "대화 표시"
+
 msgid "Swap"
 msgstr "스왑"
 
 msgid "Tue"
 msgstr "화"
+
+msgid "Processing"
+msgstr "처리 중"
+
+msgid "Messages could not be loaded"
+msgstr "메시지를 불러올 수 없습니다"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
@@ -951,6 +1172,9 @@ msgstr "스트리밍 오류"
 
 msgid "Get Feed"
 msgstr "피드 가져오기"
+
+msgid "Payment request details unavailable"
+msgstr "결제 요청 세부정보를 사용할 수 없습니다"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} 인증 시간이 초과되었습니다."
@@ -982,6 +1206,9 @@ msgstr "이렇게 하면 {0}이(가) 추가 확인 없이 이 토큰을 지갑�
 
 msgid "Clear"
 msgstr "지우기"
+
+msgid "Message"
+msgstr "메시지"
 
 msgid "Running command"
 msgstr "명령 실행 중"
@@ -1053,7 +1280,10 @@ msgid "Loaded 1 skill"
 msgstr "스킬 1개를 불러옴"
 
 msgid "Search..."
-msgstr ""
+msgstr "검색..."
+
+msgid "Failed to start the conversation."
+msgstr "대화를 시작하지 못했습니다."
 
 msgid "Loading"
 msgstr "불러오는 중"
@@ -1062,7 +1292,13 @@ msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 유동성"
 
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
+
+msgid "View Profile"
+msgstr "프로필 보기"
+
+msgid "Requested"
+msgstr "요청됨"
 
 msgid "Close"
 msgstr "닫기"
@@ -1081,8 +1317,14 @@ msgstr "DeFiUnited에 {formattedAmount} {symbol} 기부함"
 msgid "Share"
 msgstr "공유"
 
+msgid "Unmute {displayHandle}"
+msgstr "{displayHandle} 음소거 해제"
+
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan 요청 {etherscanCount}회를 완료함"
+
+msgid "Declined"
+msgstr "거절됨"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

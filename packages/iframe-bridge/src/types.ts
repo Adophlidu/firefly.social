@@ -2,6 +2,9 @@
 // According to EIP-1193 and JSON-RPC 2.0 specification
 export type EvmRpcResult = string | number | boolean | null | unknown[] | Record<string, unknown>;
 
+/** Default window a bridge request waits for its response before rejecting. */
+export const DEFAULT_REQUEST_TIMEOUT_MS = 3 * 60 * 1000;
+
 export type ComposeResult = Record<string, string | null> | void;
 
 export enum SolanaMethod {
@@ -104,6 +107,33 @@ export interface PolymarketShareWinningsBridgeParams {
 
 export type PolymarketShareBridgeParams = PolymarketSharePositionBridgeParams | PolymarketShareWinningsBridgeParams;
 
+/**
+ * Media the DM iframe hands to the host's preview-media modal. Structurally mirrors the host's
+ * `AttachmentType` union without importing it — the bridge package must stay app-free, and the
+ * host narrows the strings back to its own enum when it handles the request.
+ */
+export interface DmPreviewMediaItem {
+    type: 'Image' | 'Video';
+    uri: string;
+    coverUri?: string;
+    width?: number;
+    height?: number;
+}
+
+/**
+ * The slice of the host's `TipsSuccessResult` the DM app needs to post the tip message. Mirrored
+ * structurally (never imported) for the same reason as {@link DmPreviewMediaItem}.
+ */
+export interface DmTipResult {
+    amount: string;
+    hash: string;
+    token: {
+        id: string;
+        symbol: string;
+        chainId: number;
+    };
+}
+
 export enum IframeBridgeMethod {
     // firefly.social
     COMPOSE = 'compose',
@@ -131,6 +161,18 @@ export enum IframeBridgeMethod {
     /** Wallet iframe asks the host to render a Polymarket share image (client-side satori) and return a PNG data URL. */
     FIREFLY_WALLET_GENERATE_SHARE_IMAGE = 'firefly_wallet_generate_share_image',
 
+    // firefly.social/dm-iframe
+    /**
+     * DM iframe asks the host to renew the Lens session and write it back to the shared
+     * `lens-state` storage, then hands the fresh token back. Keeps the Lens SDK and Privy out of
+     * the DM bundle; the normal read path is a same-origin localStorage read, not this RPC.
+     */
+    DM_REFRESH_LENS_SESSION = 'dm_refresh_lens_session',
+    /** DM iframe asks the host to open its TipsModal, and resolves once a tip succeeds. */
+    DM_REQUEST_TIP = 'dm_request_tip',
+    /** DM iframe asks the host to open its full-screen media preview. */
+    DM_OPEN_PREVIEW_MEDIA = 'dm_open_preview_media',
+
     // firefly.social/masko-iframe
     MASKO_PLAY_ANIMATION = 'masko_play_animation',
     MASKO_SHOW_TEXT = 'masko_show_text',
@@ -154,6 +196,13 @@ export interface IframeBridgeRequestOptions {
     awaitResponse?: boolean;
     /** When the host page targets a specific child iframe (e.g. wallet), pass its element id. */
     targetIframeId?: string;
+    /**
+     * How long to wait for the response before rejecting, in milliseconds. Defaults to
+     * {@link DEFAULT_REQUEST_TIMEOUT_MS}, which suits a request the host answers on its own.
+     * Raise it for a method that waits on a person — a modal they have to work through, a wallet
+     * approval — where timing out would abandon an operation that then succeeds anyway.
+     */
+    timeoutMs?: number;
 }
 
 export interface IframeBridgeRequestArguments {
@@ -166,6 +215,12 @@ export interface IframeBridgeRequestArguments {
         type: 'success' | 'error' | 'info' | 'warning';
         message: string;
         duration?: number;
+        /**
+         * Technical detail behind an error — a stack, or the upstream response body an API error
+         * carries. `message` is what the user reads; this is what the host's error snackbar can
+         * expand and report. Optional and additive: a host that predates it simply ignores it.
+         */
+        detail?: string;
     };
     [IframeBridgeMethod.LOGIN]: {
         source?: string;
@@ -216,6 +271,24 @@ export interface IframeBridgeRequestArguments {
         encodedIntent: string;
     };
     [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: {};
+    [IframeBridgeMethod.DM_REFRESH_LENS_SESSION]: {
+        /** Wallet address of the account whose session is stale; the host refuses a mismatch. */
+        account: string;
+    };
+    [IframeBridgeMethod.DM_REQUEST_TIP]: {
+        /** Firefly identity of the tip recipient, e.g. `{ source: 'Lens', id: '0x…' }`. */
+        identity: {
+            source: string;
+            id: string;
+        };
+        /** Recipient handle, shown by the host's tip modal. */
+        handle: string | null;
+    };
+    [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: {
+        index: number;
+        source: string;
+        medias: DmPreviewMediaItem[];
+    };
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: {
         motionType: number;
     };
@@ -271,6 +344,10 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.FIREFLY_WALLET_NOTIFY]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: void;
+    [IframeBridgeMethod.DM_REFRESH_LENS_SESSION]: { token: string | null };
+    /** `null` when the host declined — tips disabled, self-tip, or the user dismissed the modal. */
+    [IframeBridgeMethod.DM_REQUEST_TIP]: DmTipResult | null;
+    [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: void;
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: void;
     [IframeBridgeMethod.MASKO_SHOW_TEXT]: void;
     [IframeBridgeMethod.ENABLE_SYNC_SESSION]: void;

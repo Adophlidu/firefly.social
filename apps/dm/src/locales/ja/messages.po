@@ -16,11 +16,17 @@ msgstr ""
 msgid "Checking 1 market"
 msgstr "1 件のマーケットを確認中"
 
+msgid "Refunded"
+msgstr "返金済み"
+
 msgid "Updated todos"
 msgstr "To-do を更新しました"
 
 msgid "Older"
 msgstr "それ以前"
+
+msgid "Send a tip"
+msgstr "チップを送る"
 
 msgid "To"
 msgstr "宛先"
@@ -30,6 +36,9 @@ msgstr "進行中"
 
 msgid "Explored {count} sources"
 msgstr "{count} 件のソースを探索しました"
+
+msgid "No messages yet"
+msgstr "まだメッセージはありません"
 
 msgid "{displayName} authorization failed."
 msgstr "{displayName} の認証に失敗しました。"
@@ -82,8 +91,14 @@ msgstr "暗号資産相場"
 msgid "Ended"
 msgstr "終了"
 
+msgid "Not sent"
+msgstr "未送信"
+
 msgid "More"
 msgstr "もっと見る"
+
+msgid "Delete conversation"
+msgstr "会話を削除"
 
 msgid "Joined"
 msgstr "参加済み"
@@ -141,6 +156,9 @@ msgstr "コマンド"
 msgid "Get Tweet"
 msgstr "ツイートを取得"
 
+msgid "No unread messages"
+msgstr "未読メッセージはありません"
+
 msgid "{displayName} authorization declined."
 msgstr "{displayName} の認証が拒否されました。"
 
@@ -165,14 +183,20 @@ msgstr "画像を削除"
 msgid "Made with AI"
 msgstr "AIで作成"
 
+msgid "Payment"
+msgstr "支払い"
+
 msgid "Retry"
-msgstr ""
+msgstr "再試行"
 
 msgid "Get Post"
 msgstr "投稿を取得"
 
 msgid "Only approved followers can see these posts.<0/>To request access, click Follow."
 msgstr "承認されたフォロワーのみがこれらの投稿を見ることができます。<0/>アクセスをリクエストするには、フォローをクリックしてください。"
+
+msgid "Hide conversations"
+msgstr "会話を非表示"
 
 msgid "The connection closed before the agent finished."
 msgstr "エージェントが完了する前に接続が切断されました。"
@@ -188,8 +212,14 @@ msgstr "コピーしました"
 msgid "Sign this structured data with your Firefly wallet?"
 msgstr "Firefly ウォレットでこの構造化データに署名しますか？"
 
+msgid "The tip could not be sent."
+msgstr "チップを送信できませんでした。"
+
 msgid "Checking risk"
 msgstr "リスクを確認中"
+
+msgid "View profile"
+msgstr "プロフィールを表示"
 
 #. placeholder {0}: classified.chainName
 msgid "Send this transaction from your Firefly wallet on {0}?"
@@ -232,8 +262,17 @@ msgstr "オンチェーン照会を {count} 件実行中"
 msgid "Made 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行しました"
 
+msgid "Follow {displayHandle}"
+msgstr "{displayHandle} をフォロー"
+
+msgid "Sending"
+msgstr "送信中"
+
 msgid "Retry Stream"
 msgstr "ストリームを再試行"
+
+msgid "Try a complete Lens handle, ENS name, or wallet address."
+msgstr "完全な Lens ハンドル、ENS 名、またはウォレットアドレスを入力してください。"
 
 msgid "Made {count} trade lookups"
 msgstr "取引照会を {count} 件実行しました"
@@ -245,11 +284,17 @@ msgstr "回復できないプレーヤーエラーです。"
 msgid "Approve {who} to spend {formatted} {0}"
 msgstr "{who} が {formatted} {0} を使用することを承認"
 
+msgid "Search conversation"
+msgstr "会話を検索"
+
 msgid "Grep"
 msgstr "Grep"
 
 msgid "Get Profile"
 msgstr "プロフィールを取得"
+
+msgid "Payment requested"
+msgstr "支払いをリクエスト済み"
 
 msgid "This feature is currently unavailable in your region."
 msgstr "この機能は現在、お住まいの地域ではご利用いただけません。"
@@ -258,7 +303,7 @@ msgid "Open in new tab"
 msgstr "新しいタブで開く"
 
 msgid "Recents"
-msgstr ""
+msgstr "最近使用"
 
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
@@ -268,6 +313,9 @@ msgstr "ユーザー名は使用できません"
 
 msgid "Ask anything"
 msgstr "何でも聞いてください"
+
+msgid "Files must be under 50 MB."
+msgstr "ファイルは 50 MB 未満である必要があります。"
 
 msgid "JSON"
 msgstr "JSON"
@@ -281,8 +329,14 @@ msgstr "Cast を取得"
 msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
 
+msgid "Message {recipientName}"
+msgstr "{recipientName} にメッセージ"
+
 msgid "FINAL"
 msgstr "FINAL"
+
+msgid "New Message"
+msgstr "新規メッセージ"
 
 msgid "7D"
 msgstr "7日"
@@ -298,6 +352,9 @@ msgstr "おすすめの回答"
 
 msgid "{completed} of {total} done"
 msgstr "{completed}/{total} 完了"
+
+msgid "This video could not be processed. Try an MP4 video under 50 MB."
+msgstr "この動画を処理できませんでした。50 MB 未満の MP4 動画をお試しください。"
 
 msgid "Tomorrow"
 msgstr "明日"
@@ -317,11 +374,17 @@ msgstr "1 件のファイルを編集中"
 msgid "Making {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行中"
 
+msgid "Load earlier messages"
+msgstr "以前のメッセージを読み込む"
+
 msgid "DeFiUnited Supporter"
 msgstr "DeFiUnited サポーター"
 
 msgid "PDF"
 msgstr "PDF"
+
+msgid "Only images, GIFs, and videos are supported."
+msgstr "画像、GIF、動画のみサポートされています。"
 
 msgid "Making 1 wallet lookup"
 msgstr "ウォレット照会を 1 件実行中"
@@ -340,6 +403,15 @@ msgstr "削除"
 
 msgid "Final Outcome"
 msgstr "最終結果"
+
+msgid "Mute {displayHandle}"
+msgstr "{displayHandle} をミュート"
+
+msgid "Preview image"
+msgstr "画像をプレビュー"
+
+msgid "Hidden"
+msgstr "非表示"
 
 msgid "Making {count} wallet lookups"
 msgstr "ウォレット照会を {count} 件実行中"
@@ -371,6 +443,12 @@ msgstr "Bash"
 msgid "Live site"
 msgstr "公開サイト"
 
+msgid "Preview video"
+msgstr "動画をプレビュー"
+
+msgid "Conversations you hide will show up here."
+msgstr "非表示にした会話がここに表示されます。"
+
 msgid "User Name should not exceed {extra} characters"
 msgstr "ユーザー名は {extra} 文字以内にしてください"
 
@@ -384,6 +462,9 @@ msgstr "ポート {list} · {path}"
 msgid "Loading {count} skills"
 msgstr "スキルを {count} 件読み込み中"
 
+msgid "People could not be loaded"
+msgstr "ユーザーを読み込めませんでした"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+identity%7D+other+%7B%23+identities%7D%7D&pluralize_on=n
 msgid "# identity"
 msgid_plural "# identities"
@@ -392,8 +473,11 @@ msgstr[0] "# 件のアイデンティティ"
 msgid "Today"
 msgstr "今日"
 
+msgid "No people found"
+msgstr "ユーザーが見つかりません"
+
 msgid "Index"
-msgstr ""
+msgstr "インデックス"
 
 msgid "From"
 msgstr "送信元"
@@ -428,8 +512,14 @@ msgstr "承認が必要です"
 msgid "Thought"
 msgstr "思考"
 
+msgid "Show conversations"
+msgstr "会話を表示"
+
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
+
+msgid "Failed to upload video. Please try again."
+msgstr "動画のアップロードに失敗しました。もう一度お試しください。"
 
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
@@ -449,6 +539,9 @@ msgstr "ミュート解除中..."
 msgid "User Name should be at least {extra} characters"
 msgstr "ユーザー名は {extra} 文字以上にしてください"
 
+msgid "Received"
+msgstr "受信済み"
+
 msgid "Web Fetch"
 msgstr "ページを取得"
 
@@ -463,6 +556,9 @@ msgstr "作業済み"
 
 msgid "Update File"
 msgstr "ファイルを更新"
+
+msgid "Hide conversation"
+msgstr "会話を非表示"
 
 #. js-lingui:icu=%7Bcount%2C+plural%2C+one+%7B%23+file+for+%7Bpattern%7D%7D+other+%7B%23+files+for+%7Bpattern%7D%7D%7D&pluralize_on=count
 msgid "# file for {pattern}"
@@ -483,11 +579,17 @@ msgstr[0] "{label} の Cast # 件"
 msgid "Try searching for something else."
 msgstr "別のキーワードで検索してみてください。"
 
+msgid "Sent"
+msgstr "送信済み"
+
 msgid "Collapse"
 msgstr "折りたたむ"
 
 msgid "Ran command"
 msgstr "コマンドを実行しました"
+
+msgid "Message requests from new people will show up here."
+msgstr "新しい相手からのメッセージリクエストがここに表示されます。"
 
 msgid "Copy"
 msgstr "コピー"
@@ -504,6 +606,9 @@ msgstr "折り返す"
 msgid "New chat"
 msgstr "新規チャット"
 
+msgid "This action is not available yet."
+msgstr "この操作はまだ利用できません。"
+
 #. js-lingui:icu=%7Bresults%2C+plural%2C+one+%7B%23+result+for+%7Bquery%7D%7D+other+%7B%23+results+for+%7Bquery%7D%7D%7D&pluralize_on=results
 msgid "# result for {query}"
 msgid_plural "# results for {query}"
@@ -518,8 +623,14 @@ msgstr "追加済み"
 msgid "Reload"
 msgstr "再生成"
 
+msgid "Try another name or start a new conversation."
+msgstr "別の名前を試すか、新しい会話を開始してください。"
+
 msgid "Output truncated"
 msgstr "出力が切り詰められました"
+
+msgid "Sign in with Lens"
+msgstr "Lens でログイン"
 
 msgid "Used 1 tool"
 msgstr "ツールを 1 件使用しました"
@@ -556,8 +667,17 @@ msgstr "返信"
 msgid "Sign this transaction on {0}? It is not broadcast now, but anyone holding the signature can broadcast it later."
 msgstr "{0} でこのトランザクションに署名しますか？今はブロードキャストされませんが、署名を持つ人は後でブロードキャストできます。"
 
+msgid "Choose from your existing conversations, or start a new one."
+msgstr "既存の会話から選ぶか、新しい会話を始めましょう。"
+
+msgid "Payment request sent"
+msgstr "支払いリクエストを送信しました"
+
 msgid "Select model"
 msgstr "モデルを選択"
+
+msgid "Loading payment request"
+msgstr "支払いリクエストを読み込み中"
 
 msgid "Etherscan Request"
 msgstr "Etherscan リクエスト"
@@ -572,7 +692,7 @@ msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
 
 msgid "No GIFs found"
-msgstr ""
+msgstr "GIF が見つかりません"
 
 msgid "Denied"
 msgstr "拒否されました"
@@ -626,6 +746,12 @@ msgstr "OKX リクエスト"
 msgid "Contract"
 msgstr "コントラクト"
 
+msgid "GIFs could not be loaded"
+msgstr "GIF を読み込めませんでした"
+
+msgid "Unread"
+msgstr "未読"
+
 msgid "Explored 1 source"
 msgstr "1 件のソースを探索しました"
 
@@ -634,6 +760,9 @@ msgstr "ウォレット一覧"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 許可額"
+
+msgid "Start Conversation"
+msgstr "会話を始める"
 
 msgid "Executed"
 msgstr "実行済み"
@@ -649,6 +778,9 @@ msgstr "{0} のトークンを {formatted} {who} に送金"
 msgid "{0} bytes"
 msgstr "{0} バイト"
 
+msgid "Start a new conversation to see it here."
+msgstr "新しい会話を始めるとここに表示されます。"
+
 msgid "Deploy contract"
 msgstr "コントラクトをデプロイ"
 
@@ -657,6 +789,9 @@ msgstr "会話のオプション"
 
 msgid "Web Search"
 msgstr "ウェブ検索"
+
+msgid "Photo Library"
+msgstr "フォトライブラリ"
 
 msgid "EVM Transaction Rescue"
 msgstr "EVM トランザクション救援"
@@ -674,16 +809,31 @@ msgstr "{name} を作成しました"
 msgid "Add"
 msgstr "追加"
 
+msgid "Expired"
+msgstr "期限切れ"
+
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+post+for+%7Blabel%7D%7D+other+%7B%23+posts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# post for {label}"
 msgid_plural "# posts for {label}"
 msgstr[0] "{label} の投稿 # 件"
 
+msgid "Search by name, handle, ENS or address"
+msgstr "名前、ハンドル、ENS、またはアドレスで検索"
+
 msgid "Sign Message"
 msgstr "メッセージに署名"
 
+msgid "No conversations yet"
+msgstr "まだ会話がありません"
+
 msgid "Exploring {count} sources"
 msgstr "{count} 件のソースを探索中"
+
+msgid "You can attach up to {MAX_CHAT_ATTACHMENTS} files."
+msgstr "最大 {MAX_CHAT_ATTACHMENTS} 個のファイルを添付できます。"
+
+msgid "Check your connection and try again."
+msgstr "接続を確認してもう一度お試しください。"
 
 msgid "Follow"
 msgstr "フォロー"
@@ -694,6 +844,12 @@ msgstr "返信が中断されました。"
 msgid "Opening 1 site preview"
 msgstr "サイトプレビューを 1 件開いています"
 
+msgid "No messages yet. Say hello!"
+msgstr "まだメッセージはありません。あいさつしてみましょう！"
+
+msgid "New message"
+msgstr "新しいメッセージ"
+
 msgid "Leave"
 msgstr "退出"
 
@@ -703,11 +859,17 @@ msgstr "このプレビューは期限切れです"
 msgid "Download"
 msgstr "ダウンロード"
 
+msgid "All"
+msgstr "すべて"
+
 msgid "Open {title}"
 msgstr "{title} を開く"
 
 msgid "Chain ID"
 msgstr "チェーン ID"
+
+msgid "New messages"
+msgstr "新しいメッセージ"
 
 msgid "Unlimited"
 msgstr "無制限"
@@ -721,8 +883,8 @@ msgstr "サイトプレビューを 1 件開きました"
 msgid "Wallet Balance"
 msgstr "ウォレット残高"
 
-msgid "Firefly DM"
-msgstr "Firefly DM"
+msgid "Payment request"
+msgstr "支払いリクエスト"
 
 msgid "Passed"
 msgstr "可決"
@@ -751,6 +913,9 @@ msgstr[0] "# 件の結果"
 msgid "Unfollow"
 msgstr "フォロー解除"
 
+msgid "Back to latest message"
+msgstr "最新のメッセージに戻る"
+
 msgid "No one can reply"
 msgstr "誰も返信できません"
 
@@ -771,6 +936,9 @@ msgstr[0] "# 件のトランザクション"
 msgid "Sat"
 msgstr "土"
 
+msgid "No conversations found"
+msgstr "会話が見つかりません"
+
 msgid "↑↓ to choose · Enter to confirm"
 msgstr "↑↓ で選択 · Enter で確定"
 
@@ -780,8 +948,14 @@ msgstr "{head} ほか全 {total} 件のウォレット"
 msgid "Post has been deleted"
 msgstr "投稿は削除されました"
 
+msgid "You are all caught up."
+msgstr "すべて確認済みです。"
+
 msgid "Making 1 trade lookup"
 msgstr "取引照会を 1 件実行中"
+
+msgid "Requests"
+msgstr "リクエスト"
 
 msgid "Gas at most"
 msgstr "ガス上限"
@@ -856,6 +1030,9 @@ msgstr "表示名を空にすることはできません"
 msgid "Get Following"
 msgstr "フォロー中を取得"
 
+msgid "No hidden conversations"
+msgstr "非表示の会話はありません"
+
 msgid "Updating todos {count} times"
 msgstr "To-do を {count} 回更新中"
 
@@ -865,8 +1042,16 @@ msgstr "ウォレット"
 msgid "Sources"
 msgstr "出典"
 
+msgid "No message requests"
+msgstr "メッセージリクエストはありません"
+
 msgid "Glob"
 msgstr "Glob"
+
+#. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
+msgid "# new message"
+msgid_plural "# new messages"
+msgstr[0] "# 通の新しいメッセージ"
 
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"
@@ -884,6 +1069,12 @@ msgstr "削除"
 msgid "Ports {list}"
 msgstr "ポート {list}"
 
+msgid "Failed to send message. Please try again."
+msgstr "メッセージの送信に失敗しました。もう一度お試しください。"
+
+msgid "Messages"
+msgstr "メッセージ"
+
 msgid "Updating todos"
 msgstr "To-do を更新中"
 
@@ -896,11 +1087,20 @@ msgstr "マーケットを検索"
 msgid "Load Skill"
 msgstr "スキルを読み込み"
 
+msgid "Sign in to view messages"
+msgstr "ログインしてメッセージを表示"
+
+msgid "Media attachment"
+msgstr "メディア添付"
+
 msgid "Polymarket"
 msgstr "Polymarket"
 
 msgid "Account Connection"
 msgstr "アカウント接続"
+
+msgid "Your messages follow the currently active Lens account."
+msgstr "メッセージは現在有効な Lens アカウントに従います。"
 
 msgid "Token"
 msgstr "トークン"
@@ -914,8 +1114,14 @@ msgstr "Markdown"
 msgid "Made 1 trade lookup"
 msgstr "取引照会を 1 件実行しました"
 
+msgid "Status"
+msgstr "ステータス"
+
 msgid "Pending"
 msgstr "保留中"
+
+msgid "Remove attachment"
+msgstr "添付ファイルを削除"
 
 msgid "Made 1 on-chain lookup"
 msgstr "オンチェーン照会を 1 件実行しました"
@@ -927,17 +1133,32 @@ msgstr "質問する"
 msgid "Call the contract at {0}"
 msgstr "{0} のコントラクトを呼び出し"
 
+msgid "Paid"
+msgstr "支払い済み"
+
+msgid "Add attachment"
+msgstr "添付ファイルを追加"
+
 msgid "Bio should be at least {extra} characters"
 msgstr "自己紹介は {extra} 文字以上にしてください"
 
 msgid "Fear and Greed"
 msgstr "恐怖と貪欲指数"
 
+msgid "Show conversation"
+msgstr "会話を表示"
+
 msgid "Swap"
 msgstr "スワップ"
 
 msgid "Tue"
 msgstr "火"
+
+msgid "Processing"
+msgstr "処理中"
+
+msgid "Messages could not be loaded"
+msgstr "メッセージを読み込めませんでした"
 
 #. placeholder {0}: shortAddress(spender)
 msgid "This is an unlimited approval. {0} can move this token out of the wallet at any time, with no further confirmation, until the approval is revoked."
@@ -951,6 +1172,9 @@ msgstr "ストリーミングエラー"
 
 msgid "Get Feed"
 msgstr "フィードを取得"
+
+msgid "Payment request details unavailable"
+msgstr "支払いリクエストの詳細を取得できません"
 
 msgid "{displayName} authorization timed out."
 msgstr "{displayName} の認証がタイムアウトしました。"
@@ -982,6 +1206,9 @@ msgstr "これにより {0} は追加の確認なしにこのトークンをウ�
 
 msgid "Clear"
 msgstr "クリア"
+
+msgid "Message"
+msgstr "メッセージ"
 
 msgid "Running command"
 msgstr "コマンドを実行中"
@@ -1053,7 +1280,10 @@ msgid "Loaded 1 skill"
 msgstr "スキルを 1 件読み込みました"
 
 msgid "Search..."
-msgstr ""
+msgstr "検索..."
+
+msgid "Failed to start the conversation."
+msgstr "会話の開始に失敗しました。"
 
 msgid "Loading"
 msgstr "読み込み中"
@@ -1062,7 +1292,13 @@ msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
 
 msgid "GIFs"
-msgstr ""
+msgstr "GIF"
+
+msgid "View Profile"
+msgstr "プロフィールを見る"
+
+msgid "Requested"
+msgstr "リクエスト済み"
 
 msgid "Close"
 msgstr "閉じる"
@@ -1081,8 +1317,14 @@ msgstr "DeFiUnitedに{formattedAmount} {symbol}を寄付しました"
 msgid "Share"
 msgstr "共有"
 
+msgid "Unmute {displayHandle}"
+msgstr "{displayHandle} のミュートを解除"
+
 msgid "Made {etherscanCount} Etherscan requests"
 msgstr "Etherscan リクエストを {etherscanCount} 件実行しました"
+
+msgid "Declined"
+msgstr "拒否済み"
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+wallet%7D+other+%7B%23+wallets%7D%7D&pluralize_on=n
 msgid "# wallet"

@@ -312,6 +312,17 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
             throw new NotImplementedError();
         },
+        // The /dm-iframe RPCs land here once the `/messages` page hosts apps/dm. Until then the
+        // standalone DM app is not embedded, so nothing can dispatch them.
+        [IframeBridgeMethod.DM_REFRESH_LENS_SESSION]: async () => {
+            throw new NotImplementedError();
+        },
+        [IframeBridgeMethod.DM_REQUEST_TIP]: async () => {
+            throw new NotImplementedError();
+        },
+        [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: async () => {
+            throw new NotImplementedError();
+        },
         [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: async () => {
             throw new NotImplementedError();
         },

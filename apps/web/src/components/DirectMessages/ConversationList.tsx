@@ -7,6 +7,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useInterval } from '@dimensiondev/hooks/useInterval';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo, useMemo, useState } from 'react';
@@ -18,7 +19,6 @@ import {
     getConversationTimeRefreshInterval,
 } from '#/components/DirectMessages/conversationTime.js';
 import type { DirectMessageConversation, InboxTab } from '#/components/DirectMessages/types.js';
-import { formatDmUnreadCount } from '#/components/SideBar/formatDmUnreadCount.js';
 
 interface ConversationListProps {
     activeConversationId: string;

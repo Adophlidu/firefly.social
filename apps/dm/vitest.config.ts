@@ -12,7 +12,10 @@ export default defineConfig({
         lingui(),
     ],
     test: {
+        // Component and hook suites opt into a DOM with `/// @vitest-environment jsdom`; the pure
+        // helpers stay on the (much faster) node environment.
         environment: 'node',
         include: ['tests/**/*.test.{ts,tsx}'],
+        setupFiles: ['./tests/setup.ts'],
     },
 });

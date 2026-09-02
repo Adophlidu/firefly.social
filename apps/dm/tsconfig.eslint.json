@@ -4,6 +4,7 @@
         "allowJs": true
     },
     "include": [
+        "globals.d.ts",
         "src/**/*.ts",
         "src/**/*.tsx",
         "tests/**/*.ts",

@@ -4,12 +4,12 @@ import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { BaseMenuItem } from '@dimensiondev/ui/BaseMenuItem';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { formatDmUnreadCount } from '@dimensiondev/utils/formatDmUnreadCount';
 import { plural } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
 import { Link } from '#/components/Link.js';
-import { formatDmUnreadCount } from '#/components/SideBar/formatDmUnreadCount.js';
 import { useAuthenticatedDmAccount, useDmCounters } from '#/hooks/useDmSession.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
 

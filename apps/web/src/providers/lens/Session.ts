@@ -18,6 +18,9 @@ export class LensSession extends BaseSession implements Session {
         super(SessionType.Lens, profileId, token, createdAt, expiresAt);
     }
 
+    // ⚠️ apps/dm/src/lib/lensSession.ts parses this exact wire format out of the shared `lens-state`
+    // storage (it reads the token from the base64 body and the address from the third fragment),
+    // because the standalone DM app cannot import SessionFactory. Update both together.
     override serialize(): `${SessionType}:${string}:${string}` {
         return `${super.serialize()}:${this.refreshToken ?? ''}:${this.address ?? ETH_ZERO_ADDRESS}:${this.identityToken || ''}`;
     }

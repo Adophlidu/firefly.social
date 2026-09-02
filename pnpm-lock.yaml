@@ -286,6 +286,15 @@ importers:
 
   apps/dm:
     dependencies:
+      '@dimensiondev/assets':
+        specifier: workspace:^
+        version: link:../../packages/assets
+      '@dimensiondev/auth':
+        specifier: workspace:^
+        version: link:../../packages/auth
+      '@dimensiondev/constants':
+        specifier: workspace:^
+        version: link:../../packages/constants
       '@dimensiondev/design':
         specifier: workspace:^
         version: link:../../packages/design
@@ -295,15 +304,48 @@ importers:
       '@dimensiondev/envs':
         specifier: workspace:^
         version: link:../../packages/envs
+      '@dimensiondev/hooks':
+        specifier: workspace:^
+        version: link:../../packages/hooks
+      '@dimensiondev/iframe-bridge':
+        specifier: workspace:^
+        version: link:../../packages/iframe-bridge
+      '@dimensiondev/orb-chat':
+        specifier: workspace:^
+        version: link:../../packages/orb-chat
       '@dimensiondev/ui':
         specifier: workspace:^
         version: link:../../packages/ui
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@dimensiondev/workers-client':
+        specifier: workspace:*
+        version: link:../../workers/client
+      '@headlessui/react':
+        specifier: ^2.2.10
+        version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@heroicons/react':
+        specifier: ^2.2.0
+        version: 2.2.0(react@19.2.8)
+      '@supabase/realtime-js':
+        specifier: ^2.110.9
+        version: 2.110.9
+      '@tanstack/react-query':
+        specifier: 5.85.9
+        version: 5.85.9(react@19.2.8)
       '@tanstack/react-router':
         specifier: ^1.170.18
         version: 1.170.18(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      dayjs:
+        specifier: ^1.11.23
+        version: 1.11.23
+      jwt-decode:
+        specifier: ^4.0.0
+        version: 4.0.0
+      lodash-es:
+        specifier: 4.18.1
+        version: 4.18.1
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -311,6 +353,9 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@dimensiondev/workers-s3':
+        specifier: workspace:*
+        version: link:../../workers/s3
       '@lingui/cli':
         specifier: ^5.9.5
         version: 5.9.5(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)
@@ -344,6 +389,12 @@ importers:
       '@tanstack/router-plugin':
         specifier: ^1.168.23
         version: 1.168.23(@tanstack/react-router@1.170.18(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(vite@7.3.6(@types/node@22.19.21)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))(webpack@5.107.2(lightningcss@1.32.0)(postcss@8.5.26))
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@types/lodash-es':
+        specifier: ^4.17.12
+        version: 4.17.12
       '@types/node':
         specifier: 22.19.21
         version: 22.19.21
@@ -365,6 +416,9 @@ importers:
       babel-plugin-react-compiler:
         specifier: ^1.0.0
         version: 1.0.0
+      jsdom:
+        specifier: ^27.4.0
+        version: 27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       postcss:
         specifier: '>=8.5.26'
         version: 8.5.26
