@@ -189,23 +189,6 @@ I would wait for a close back above $3,280.[^close]
 Below the rule.
 `,
 
-    clientTools: `ETH is about $3,421, up 4.2% over 7 days.
-
-<!-- firefly-ui
-\`\`\`@firefly/price-chart
-{"ticker":"ETH","id":"ethereum","range":"7d","ref":"quote-1"}
-\`\`\`
--->
-
-The landing page is ready.
-
-<!-- firefly-ui
-\`\`\`@firefly/sandbox-preview
-{"url":"https://example.vercel.run/index.html","kind":"html","ref":"sandbox-1"}
-\`\`\`
--->
-`,
-
     streaming: `## Live quote
 
 ETH is holding **$3,240**. I would wait for a close back above *$3,280*.
