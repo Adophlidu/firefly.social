@@ -677,6 +677,9 @@ msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquier
 msgid "Choose from your existing conversations, or start a new one."
 msgstr "Elige una de tus conversaciones existentes o inicia una nueva."
 
+msgid "Tips are not available right now."
+msgstr "Las propinas no están disponibles en este momento."
+
 msgid "Payment request sent"
 msgstr "Solicitud de pago enviada"
 
@@ -1051,6 +1054,9 @@ msgstr "Billetera"
 
 msgid "Sources"
 msgstr "Fuentes"
+
+msgid "You can't send a tip to yourself."
+msgstr "No puedes enviarte una propina a ti mismo."
 
 msgid "No message requests"
 msgstr "No hay solicitudes de mensajes"

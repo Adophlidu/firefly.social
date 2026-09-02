@@ -30,6 +30,38 @@ function resolveActiveLensSession(
 }
 
 /**
+ * Force a Lens token refresh for `account` and persist it so the rest of the app picks up the new
+ * token too. Mirrors createLensSessionClient's retryOnAutoRefreshError recovery path. Resolves null
+ * when no usable session exists or the renewal failed — both are reported to telemetry here.
+ *
+ * Shared with the `DM_REFRESH_LENS_SESSION` iframe-bridge handler: the standalone DM app reads the
+ * token straight from the same-origin storage but cannot renew it (the Lens SDK and Privy stay in
+ * the host bundle), so it asks the host to run exactly this.
+ */
+export async function refreshActiveLensSession(account: string): Promise<string | null> {
+    const result = resolveActiveLensSession(account);
+    if (!result.session) {
+        captureException(ExceptionId.RUNTIME_ERROR, new Error(NO_SESSION_MESSAGES[result.reason]), {
+            handler: 'orb.refreshActiveLensSession',
+            op: result.reason,
+        });
+        return null;
+    }
+
+    try {
+        const refreshed = await refreshLensSession(result.session);
+        updateCurrentSessionToStorage(Source.Lens, refreshed);
+        return refreshed.token;
+    } catch (error) {
+        captureException(ExceptionId.RUNTIME_ERROR, error, {
+            handler: 'orb.refreshActiveLensSession',
+            op: 'refresh-failed',
+        });
+        return null;
+    }
+}
+
+/**
  * The web app's Orb DM client: the shared implementation from @dimensiondev/orb-chat wired to the
  * Lens session in local storage. Everything Orb-specific lives in the package; this module only
  * answers "which token, and how is it renewed".
@@ -39,30 +71,7 @@ const orbChatClient = createOrbChatClient({
         const result = resolveActiveLensSession(account);
         return result.session?.token ?? null;
     },
-    // Force a Lens token refresh and persist it so the rest of the app picks up the new token too.
-    // Mirrors createLensSessionClient's retryOnAutoRefreshError recovery path.
-    refreshToken: async (account) => {
-        const result = resolveActiveLensSession(account);
-        if (!result.session) {
-            captureException(ExceptionId.RUNTIME_ERROR, new Error(NO_SESSION_MESSAGES[result.reason]), {
-                handler: 'orb.refreshActiveLensSession',
-                op: result.reason,
-            });
-            return null;
-        }
-
-        try {
-            const refreshed = await refreshLensSession(result.session);
-            updateCurrentSessionToStorage(Source.Lens, refreshed);
-            return refreshed.token;
-        } catch (error) {
-            captureException(ExceptionId.RUNTIME_ERROR, error, {
-                handler: 'orb.refreshActiveLensSession',
-                op: 'refresh-failed',
-            });
-            return null;
-        }
-    },
+    refreshToken: refreshActiveLensSession,
     logger,
 });
 

@@ -8,14 +8,17 @@ import { ConversationMoreMenu } from '#/components/DirectMessages/ConversationMo
 import type { DirectMessageConversation } from '#/components/DirectMessages/types.js';
 import { render } from '#tests/helpers/render.js';
 
-const { enqueueMessageFromError, requestTip } = vi.hoisted(() => ({
+const { enqueueInfoMessage, enqueueMessageFromError, requestTip } = vi.hoisted(() => ({
+    enqueueInfoMessage: vi.fn(),
     enqueueMessageFromError: vi.fn(),
     requestTip: vi.fn(),
 }));
 
-vi.mock('#/bridge/host.js', () => ({
-    enqueueInfoMessage: vi.fn(),
+vi.mock('#/bridge/host.js', async () => ({
+    enqueueInfoMessage,
     enqueueMessageFromError,
+    // The real guard, so the test is pinned to the shape the bridge package actually defines.
+    isDmTipIneligible: (await import('@dimensiondev/iframe-bridge')).isDmTipIneligible,
     requestTip,
 }));
 
@@ -92,6 +95,34 @@ describe('ConversationMoreMenu tips', () => {
         });
 
         expect(enqueueMessageFromError).not.toHaveBeenCalled();
+        expect(enqueueInfoMessage).not.toHaveBeenCalled();
+        expect(onTipSuccess).not.toHaveBeenCalled();
+    });
+
+    test('explains a peer the host refuses to tip instead of doing nothing', async () => {
+        // This app can only screen the active account; a peer linked to one of the user's other
+        // profiles gets past its own guard and is refused by the host.
+        requestTip.mockResolvedValue({ ineligible: true, reason: 'self-tip' });
+        const onTipSuccess = renderMenu();
+
+        await act(async () => {
+            fireEvent.click(screen.getByText('Send a tip'));
+        });
+
+        expect(enqueueInfoMessage).toHaveBeenCalledTimes(1);
+        expect(enqueueMessageFromError).not.toHaveBeenCalled();
+        expect(onTipSuccess).not.toHaveBeenCalled();
+    });
+
+    test('leaves the missing-wallet message to the host, which names the peer', async () => {
+        requestTip.mockResolvedValue({ ineligible: true, reason: 'no-wallet' });
+        const onTipSuccess = renderMenu();
+
+        await act(async () => {
+            fireEvent.click(screen.getByText('Send a tip'));
+        });
+
+        expect(enqueueInfoMessage).not.toHaveBeenCalled();
         expect(onTipSuccess).not.toHaveBeenCalled();
     });
 

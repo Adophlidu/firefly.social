@@ -19,7 +19,14 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { memo } from 'react';
 
-import { type DmTipResult, enqueueInfoMessage, enqueueMessageFromError, requestTip } from '#/bridge/host.js';
+import {
+    type DmTipIneligibleReason,
+    type DmTipResult,
+    enqueueInfoMessage,
+    enqueueMessageFromError,
+    isDmTipIneligible,
+    requestTip,
+} from '#/bridge/host.js';
 import { formatDmHandle } from '#/components/DirectMessages/formatDmHandle.js';
 import type { DirectMessageConversation, DmTipIdentity } from '#/components/DirectMessages/types.js';
 
@@ -35,6 +42,23 @@ interface ConversationMoreMenuProps {
 // pending items surface a notice instead of silently doing nothing.
 function notifyNotAvailable() {
     enqueueInfoMessage(t`This action is not available yet.`);
+}
+
+/**
+ * Explains a tip the host refused to offer. `no-wallet` returns nothing on purpose: the host has
+ * already named the peer in its own warning, and a second toast would just repeat it.
+ */
+function resolveIneligibleMessage(reason: DmTipIneligibleReason) {
+    switch (reason) {
+        case 'self-tip':
+            return t`You can't send a tip to yourself.`;
+        case 'tips-disabled':
+            return t`Tips are not available right now.`;
+        case 'no-wallet':
+            return null;
+        default:
+            return null;
+    }
 }
 
 export const ConversationMoreMenu = memo(function ConversationMoreMenu({
@@ -55,9 +79,16 @@ export const ConversationMoreMenu = memo(function ConversationMoreMenu({
 
         try {
             const result = await requestTip(tipIdentity, conversation.handle || null);
-            // A null result is the host declining — the user dismissed the modal, or tips are not
-            // available for this peer. Neither is a failure, so neither gets a toast.
-            if (result) await onTipSuccess(result);
+            // Null means the user simply closed the modal (or was sent to log in) — not a failure,
+            // so no toast. An ineligible marker is the host refusing outright, which the user would
+            // otherwise experience as a button that does nothing.
+            if (!result) return;
+            if (isDmTipIneligible(result)) {
+                const message = resolveIneligibleMessage(result.reason);
+                if (message) enqueueInfoMessage(message);
+                return;
+            }
+            await onTipSuccess(result);
         } catch (error) {
             enqueueMessageFromError(error, t`The tip could not be sent.`);
         }

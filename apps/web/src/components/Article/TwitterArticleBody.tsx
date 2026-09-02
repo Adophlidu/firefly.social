@@ -48,7 +48,7 @@ export function TwitterArticleBody({ cover, title, content, oembedUrls }: Props)
                 as="div"
                 title={title}
                 className="text-base"
-                clampHeightFallback={Boolean(IS_SAFARI && IS_APPLE)}
+                clampHeightFallback={IS_SAFARI ? IS_APPLE : undefined}
             />
             {content ? (
                 <div className="h-[100px]">

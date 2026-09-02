@@ -41,9 +41,24 @@ describe('requestTip', () => {
         expect(options.timeoutMs).toBeGreaterThan(3 * 60 * 1000);
     });
 
-    test('resolves null without touching the host when not embedded', async () => {
-        await expect(requestTip({ source: 'Lens', id: '0xpeer' }, null)).resolves.toBeNull();
+    test('reports ineligibility without touching the host when not embedded', async () => {
+        // Standalone there is no host to tip through, so the menu explains itself instead of
+        // looking like a dead button.
+        await expect(requestTip({ source: 'Lens', id: '0xpeer' }, null)).resolves.toEqual({
+            ineligible: true,
+            reason: 'tips-disabled',
+        });
         expect(request).not.toHaveBeenCalled();
+    });
+
+    test('passes the host verdict straight through', async () => {
+        pretendEmbedded();
+        request.mockResolvedValue({ ineligible: true, reason: 'self-tip' });
+
+        await expect(requestTip({ source: 'Lens', id: '0xpeer' }, null)).resolves.toEqual({
+            ineligible: true,
+            reason: 'self-tip',
+        });
     });
 });
 

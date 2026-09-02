@@ -42,6 +42,8 @@ export default defineConfig([
         'apps/**/setups/**',
         'apps/**/scripts/**',
         'packages/**/scripts/**',
+        // Design-token package: plain .cjs/.css artifacts with no tsconfig for the project service.
+        'packages/design/**',
         'apps/**/src/polyfills',
         'apps/**/src/locales/**',
         'packages/**/src/locales/**',

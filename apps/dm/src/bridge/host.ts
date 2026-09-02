@@ -2,9 +2,12 @@ import { AttachmentType, Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/dm';
 import {
     type DmPreviewMediaItem,
+    type DmTipIneligible,
+    type DmTipIneligibleReason,
     type DmTipResult,
     IframeBridgeMethod,
     iframeBridgeProvider,
+    isDmTipIneligible,
 } from '@dimensiondev/iframe-bridge';
 import { getDetailedErrorMessage } from '@dimensiondev/utils/getDetailedErrorMessage';
 
@@ -159,12 +162,17 @@ export function openPreviewMedia({ index, medias }: DmPreviewMediaOptions) {
 const TIP_REQUEST_TIMEOUT_MS = 30 * 60 * 1000;
 
 /**
- * Opens the host's TipsModal for `identity` and resolves with the confirmed tip, or null when the
- * host declined (tips disabled, self-tip) or the user dismissed the modal. The host — not this
- * app — owns eligibility, wallets and chains.
+ * Opens the host's TipsModal for `identity` and resolves with the confirmed tip, a
+ * {@link DmTipIneligible} marker when the host refuses to offer one at all, or null when the user
+ * dismissed the modal. The host — not this app — owns eligibility, wallets and chains.
+ *
+ * Standalone (unframed) counts as ineligible rather than dismissed: there is no host to tip through.
  */
-export async function requestTip(identity: { source: string; id: string }, handle: string | null) {
-    if (!isEmbedded()) return null;
+export async function requestTip(
+    identity: { source: string; id: string },
+    handle: string | null,
+): Promise<DmTipResult | DmTipIneligible | null> {
+    if (!isEmbedded()) return { ineligible: true, reason: 'tips-disabled' };
 
     try {
         return await iframeBridgeProvider.request(
@@ -178,7 +186,8 @@ export async function requestTip(identity: { source: string; id: string }, handl
     }
 }
 
-export type { DmTipResult };
+export { isDmTipIneligible };
+export type { DmTipIneligible, DmTipIneligibleReason, DmTipResult };
 
 /**
  * Asks the host to renew the Lens session for `account` and write it back to the shared

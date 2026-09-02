@@ -134,6 +134,30 @@ export interface DmTipResult {
     };
 }
 
+/** Why the host will not open its tip modal for this peer at all. */
+export type DmTipIneligibleReason =
+    /** Tipping is switched off on the host. */
+    | 'tips-disabled'
+    /** The peer is one of the signed-in user's own profiles, or one linked to them. */
+    | 'self-tip'
+    /** No wallet is linked to the peer. The host has already told the user so — do not repeat it. */
+    | 'no-wallet';
+
+/**
+ * The host refused to offer the tip, as opposed to the user opening the modal and closing it
+ * without sending (which stays `null`). The DM app cannot reach this verdict itself: it only knows
+ * the active account, while the host screens the peer against every profile linked to the user.
+ */
+export interface DmTipIneligible {
+    ineligible: true;
+    reason: DmTipIneligibleReason;
+}
+
+/** Narrows a {@link IframeBridgeMethod.DM_REQUEST_TIP} answer to the host's refusal. */
+export function isDmTipIneligible(result: DmTipResult | DmTipIneligible | null): result is DmTipIneligible {
+    return !!result && 'ineligible' in result;
+}
+
 export enum IframeBridgeMethod {
     // firefly.social
     COMPOSE = 'compose',
@@ -345,8 +369,11 @@ export interface IframeBridgeResponseResult {
     [IframeBridgeMethod.FIREFLY_WALLET_EXECUTE_PERPS_MODIFY_ORDER]: void;
     [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: void;
     [IframeBridgeMethod.DM_REFRESH_LENS_SESSION]: { token: string | null };
-    /** `null` when the host declined — tips disabled, self-tip, or the user dismissed the modal. */
-    [IframeBridgeMethod.DM_REQUEST_TIP]: DmTipResult | null;
+    /**
+     * The confirmed tip; a {@link DmTipIneligible} marker when the host refuses to offer one at
+     * all; `null` when the user opened the modal and closed it without sending.
+     */
+    [IframeBridgeMethod.DM_REQUEST_TIP]: DmTipResult | DmTipIneligible | null;
     [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: void;
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: void;
     [IframeBridgeMethod.MASKO_SHOW_TEXT]: void;

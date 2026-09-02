@@ -670,6 +670,9 @@ msgstr "在 {0} 上簽署此交易？現在不會廣播，但持有該簽章的�
 msgid "Choose from your existing conversations, or start a new one."
 msgstr "從現有對話中選擇,或發起新對話。"
 
+msgid "Tips are not available right now."
+msgstr "打賞功能目前無法使用。"
+
 msgid "Payment request sent"
 msgstr "付款請求已傳送"
 
@@ -1041,6 +1044,9 @@ msgstr "錢包"
 
 msgid "Sources"
 msgstr "來源"
+
+msgid "You can't send a tip to yourself."
+msgstr "無法給自己發送打賞。"
 
 msgid "No message requests"
 msgstr "暫無訊息請求"

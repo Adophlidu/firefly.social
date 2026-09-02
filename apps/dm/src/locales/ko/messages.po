@@ -670,6 +670,9 @@ msgstr "{0}에서 이 트랜잭션에 서명할까요? 지금은 브로드캐스
 msgid "Choose from your existing conversations, or start a new one."
 msgstr "기존 대화에서 선택하거나 새 대화를 시작하세요."
 
+msgid "Tips are not available right now."
+msgstr "지금은 팁을 사용할 수 없습니다."
+
 msgid "Payment request sent"
 msgstr "결제 요청이 전송되었습니다"
 
@@ -1041,6 +1044,9 @@ msgstr "지갑"
 
 msgid "Sources"
 msgstr "출처"
+
+msgid "You can't send a tip to yourself."
+msgstr "자신에게는 팁을 보낼 수 없습니다."
 
 msgid "No message requests"
 msgstr "메시지 요청이 없습니다"

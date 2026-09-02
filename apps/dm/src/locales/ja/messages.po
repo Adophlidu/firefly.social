@@ -670,6 +670,9 @@ msgstr "{0} でこのトランザクションに署名しますか？今はブ�
 msgid "Choose from your existing conversations, or start a new one."
 msgstr "既存の会話から選ぶか、新しい会話を始めましょう。"
 
+msgid "Tips are not available right now."
+msgstr "現在チップはご利用いただけません。"
+
 msgid "Payment request sent"
 msgstr "支払いリクエストを送信しました"
 
@@ -1041,6 +1044,9 @@ msgstr "ウォレット"
 
 msgid "Sources"
 msgstr "出典"
+
+msgid "You can't send a tip to yourself."
+msgstr "自分自身にチップを送ることはできません。"
 
 msgid "No message requests"
 msgstr "メッセージリクエストはありません"

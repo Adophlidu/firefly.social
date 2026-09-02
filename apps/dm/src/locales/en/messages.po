@@ -677,6 +677,9 @@ msgstr "Sign this transaction on {0}? It is not broadcast now, but anyone holdin
 msgid "Choose from your existing conversations, or start a new one."
 msgstr "Choose from your existing conversations, or start a new one."
 
+msgid "Tips are not available right now."
+msgstr "Tips are not available right now."
+
 msgid "Payment request sent"
 msgstr "Payment request sent"
 
@@ -1051,6 +1054,9 @@ msgstr "Wallet"
 
 msgid "Sources"
 msgstr "Sources"
+
+msgid "You can't send a tip to yourself."
+msgstr "You can't send a tip to yourself."
 
 msgid "No message requests"
 msgstr "No message requests"

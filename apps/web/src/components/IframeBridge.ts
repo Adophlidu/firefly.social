@@ -15,6 +15,11 @@ import { memo, useEffect } from 'react';
 import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';
 
+import {
+    handleDmOpenPreviewMedia,
+    handleDmRefreshLensSession,
+    handleDmRequestTip,
+} from '#/components/dmBridgeHandlers.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
 import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
@@ -218,7 +223,9 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
                     enqueueSuccessMessage(params.message, { duration: params.duration });
                     break;
                 case 'error':
-                    enqueueErrorMessage(params.message, { duration: params.duration });
+                    // `detail` is the technical text behind the message (a stack, an upstream
+                    // body); the error snackbar shows it under "description" and offers to report.
+                    enqueueErrorMessage(params.message, { duration: params.duration, description: params.detail });
                     break;
                 case 'info':
                     enqueueInfoMessage(params.message, { duration: params.duration });
@@ -312,16 +319,12 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         [IframeBridgeMethod.FIREFLY_WALLET_REFRESH]: async () => {
             throw new NotImplementedError();
         },
-        // The /dm-iframe RPCs land here once the `/messages` page hosts apps/dm. Until then the
-        // standalone DM app is not embedded, so nothing can dispatch them.
-        [IframeBridgeMethod.DM_REFRESH_LENS_SESSION]: async () => {
-            throw new NotImplementedError();
-        },
-        [IframeBridgeMethod.DM_REQUEST_TIP]: async () => {
-            throw new NotImplementedError();
-        },
-        [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: async () => {
-            throw new NotImplementedError();
+        // The /dm-iframe RPCs. Implemented in their own module so this one keeps its wallet-only
+        // import graph; see components/dmBridgeHandlers.ts.
+        [IframeBridgeMethod.DM_REFRESH_LENS_SESSION]: handleDmRefreshLensSession,
+        [IframeBridgeMethod.DM_REQUEST_TIP]: handleDmRequestTip,
+        [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: async (params) => {
+            handleDmOpenPreviewMedia(params);
         },
         [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: async () => {
             throw new NotImplementedError();
