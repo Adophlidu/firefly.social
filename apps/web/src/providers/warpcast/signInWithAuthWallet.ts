@@ -6,6 +6,7 @@ import type { SignInOptions } from '@farcaster/miniapp-host';
 import { toHex } from 'viem';
 import { optimism } from 'viem/chains';
 
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { logger } from '#/libs/Logger.js';
 import { createSiwfMessage } from '#/providers/warpcast/signInWithFarcaster.js';
 import type { FrameV2 } from '#/types/frame.js';
@@ -34,11 +35,15 @@ export async function signInWithAuthWallet(
                 message,
             });
         } else {
-            return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE, {
-                chainId: toHex(optimism.id),
-                address,
-                message,
-            });
+            return iframeBridgeProvider.request(
+                IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
+                {
+                    chainId: toHex(optimism.id),
+                    address,
+                    message,
+                },
+                { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+            );
         }
     };
 

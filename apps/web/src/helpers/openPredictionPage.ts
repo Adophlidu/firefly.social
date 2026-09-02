@@ -1,5 +1,6 @@
 import { IframeBridgeMethod, iframeBridgeProvider } from '@dimensiondev/iframe-bridge';
 
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { type BetEventQuery, createBetEventPath } from '#/helpers/createBetEventPath.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
@@ -15,8 +16,10 @@ export async function openPredictionPage(slug: string, options: BetEventQuery) {
     if (!useFireflyWalletStore.getState().isAuthorized) {
         await waitForAuthorization();
     }
-    iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-        path: createBetEventPath(slug, options),
-    });
+    iframeBridgeProvider.request(
+        IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE,
+        { path: createBetEventPath(slug, options) },
+        { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+    );
     useGlobalState.getState().updateFireflyWalletIsOpen(true);
 }

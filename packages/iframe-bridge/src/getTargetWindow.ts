@@ -59,6 +59,33 @@ function isSameOrigin(win: Window): boolean {
     }
 }
 
+/**
+ * The target for a request that names no iframe.
+ *
+ * A host page can hold several same-origin frames at once — a wallet, a floating DM window, a
+ * modal — and DOM order is not intent: taking the first one lets whichever frame happens to mount
+ * first swallow every unaddressed request (fire-and-forget calls vanish, RPCs hang until timeout).
+ * An `id` is how a frame declares itself addressable, so identified frames win the fallback, and
+ * an ambiguous choice is reported rather than made silently. Callers that mean one specific frame
+ * among several must still name it through `targetIframeId`.
+ */
+function resolveUnnamedTarget(document: Document): Window | null {
+    const sameOrigin = Array.from(document.querySelectorAll('iframe')).filter(
+        (iframe) => iframe.contentWindow && isSameOrigin(iframe.contentWindow),
+    );
+    if (!sameOrigin.length) return null;
+
+    const identified = sameOrigin.filter((iframe) => iframe.id);
+    const candidates = identified.length ? identified : sameOrigin;
+    if (candidates.length > 1) {
+        console.warn(
+            `[iframe-bridge] ${candidates.length} same-origin iframes are candidates for a request that names none; using "${candidates[0]?.id || '(no id)'}". Pass targetIframeId to address one.`,
+        );
+    }
+
+    return candidates[0]?.contentWindow ?? null;
+}
+
 export interface GetTargetWindowOptions {
     /** When the host page targets a specific child iframe, pass its element id. */
     iframeId?: string;
@@ -90,15 +117,7 @@ export async function getTargetWindow(options?: GetTargetWindowOptions): Promise
                 return null;
             }
         } else {
-            // Find the first same-origin iframe
-            const iframes = bom.document.querySelectorAll('iframe');
-            for (const iframe of iframes) {
-                if (iframe.contentWindow && isSameOrigin(iframe.contentWindow)) {
-                    targetWindow = iframe.contentWindow;
-                    break;
-                }
-            }
-
+            targetWindow = resolveUnnamedTarget(bom.document);
             if (!targetWindow) {
                 console.warn(`[iframe-bridge] No same-origin iframe found in the document.`);
                 return null;

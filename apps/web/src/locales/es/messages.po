@@ -183,9 +183,6 @@ msgstr "¿Quieres reintentar con el contenido completo o el restante?"
 msgid "Connected wallets"
 msgstr "Billeteras conectadas"
 
-msgid "No messages yet"
-msgstr "Aún no hay mensajes"
-
 msgid "Stealing attack found."
 msgstr "Ataque de robo detectado."
 
@@ -499,9 +496,6 @@ msgstr "Comentar siempre en X"
 msgid "No cryptocurrency mixer found."
 msgstr "No se encontró ningún mezclador de criptomonedas."
 
-msgid "Not sent"
-msgstr "No enviado"
-
 msgid "Market removed from your favorites"
 msgstr "Mercado eliminado de tus marcadores"
 
@@ -523,9 +517,6 @@ msgstr "Traducir publicación"
 
 msgid "Sell / Short"
 msgstr "Vender / Short"
-
-msgid "Delete conversation"
-msgstr "Eliminar conversación"
 
 msgid "Set Password"
 msgstr "Establecer contraseña"
@@ -789,9 +780,6 @@ msgstr "La función de llamada externa está incluida. El propietario del proyec
 msgid "Solana"
 msgstr "Solana"
 
-msgid "No unread messages"
-msgstr "No hay mensajes sin leer"
-
 msgid "Search in profile"
 msgstr "Buscar en el perfil"
 
@@ -935,9 +923,6 @@ msgstr "Más Nashors"
 msgid "Made with AI"
 msgstr "Hecho con IA"
 
-msgid "Payment"
-msgstr "Pago"
-
 msgid "Stocks"
 msgstr "Acciones"
 
@@ -1013,9 +998,6 @@ msgstr "Deshacer republicación"
 msgid "Prediction"
 msgstr "Predicción"
 
-msgid "Hide conversations"
-msgstr "Ocultar conversaciones"
-
 msgid "Tokens"
 msgstr "Tokens"
 
@@ -1065,9 +1047,6 @@ msgstr "Total"
 
 msgid "Scan this QR code to establish a new connection via Farcaster for free."
 msgstr "Escanea este código QR para establecer una nueva conexión a través de Farcaster gratis."
-
-msgid "View profile"
-msgstr "Ver perfil"
 
 msgid "Trading cooldown function."
 msgstr "Función de periodo de espera de operaciones."
@@ -1313,9 +1292,6 @@ msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster
 msgid "Made 1 wallet lookup"
 msgstr "Consultó 1 wallet"
 
-msgid "Follow {displayHandle}"
-msgstr "Seguir a {displayHandle}"
-
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[Imagen]} Video {[Vídeo]} Audio {[Audio]} Poll {[Encuesta]} other {}}"
@@ -1347,9 +1323,6 @@ msgstr "No se pudo seguir a @{0} en {sourceName}."
 
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "No se pudo descifrar la publicación en {sourceName}."
-
-msgid "Try a complete Lens handle, ENS name, or wallet address."
-msgstr "Prueba con un handle completo de Lens, un nombre ENS o una dirección de monedero."
 
 msgid "No predictions found"
 msgstr "No se encontraron predicciones"
@@ -1447,9 +1420,6 @@ msgstr "Quizás el token sea un honeypot."
 msgid "<0>today</0><1>${0}</1>"
 msgstr "<0>hoy</0><1>${0}</1>"
 
-msgid "Search conversation"
-msgstr "Buscar conversación"
-
 msgid "Insufficient Balance for Gas Fee"
 msgstr "Saldo Insuficiente para la Comisión de Gas"
 
@@ -1518,9 +1488,6 @@ msgstr "Conversación con {panelTitle}"
 
 msgid "Buy {firstOutcome}"
 msgstr "Comprar {firstOutcome}"
-
-msgid "Payment requested"
-msgstr "Pago solicitado"
 
 msgid "Failed to remove from favorites"
 msgstr "No se pudo eliminar de tus marcadores"
@@ -1675,9 +1642,6 @@ msgstr "No se pudo eliminar la publicación programada."
 msgid "You haven't bookmarked any tokens."
 msgstr "No has marcado ningún token como favorito."
 
-msgid "Files must be under 50 MB."
-msgstr "Los archivos deben pesar menos de 50 MB."
-
 msgid "The blacklist function is not included. If there is a blacklist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "La función de lista negra no está incluida. Si existe una lista negra, algunas direcciones pueden no poder operar con normalidad (riesgo de honeypot)."
 
@@ -1736,14 +1700,8 @@ msgstr "No se pudo actualizar el perfil."
 msgid "Today at {0}"
 msgstr "Hoy a las {0}"
 
-msgid "Message {recipientName}"
-msgstr "Mensaje a {recipientName}"
-
 msgid "FINAL"
 msgstr "FINAL"
-
-msgid "New Message"
-msgstr "Nuevo mensaje"
 
 #. placeholder {0}: author.handle
 msgid "Unfollow @{0}"
@@ -1842,9 +1800,6 @@ msgstr "Conectar cartera de Ethereum"
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {Añadir un comentario} reply {Publicar tu respuesta} other {{1}}}"
 
-msgid "This video could not be processed. Try an MP4 video under 50 MB."
-msgstr "No se pudo procesar este vídeo. Prueba con un vídeo MP4 de menos de 50 MB."
-
 msgid "<0/>EVM wallets"
 msgstr "<0/>Carteras EVM"
 
@@ -1922,9 +1877,6 @@ msgstr "Sin posiciones abiertas"
 msgid "Available Balance"
 msgstr "Saldo Disponible"
 
-msgid "Load earlier messages"
-msgstr "Cargar mensajes anteriores"
-
 msgid "Follow @thefireflyapp on X"
 msgstr "Sigue a @thefireflyapp en X"
 
@@ -1957,9 +1909,6 @@ msgstr ""
 
 msgid "Recent"
 msgstr "Recientes"
-
-msgid "Only images, GIFs, and videos are supported."
-msgstr "Solo se admiten imágenes, GIF y vídeos."
 
 msgid "Sorry, give edit permission from Orb is necessary to continue."
 msgstr "Lo sentimos, es necesario otorgar permiso de edición desde Orb para continuar."
@@ -2087,9 +2036,6 @@ msgstr "Estado del evento"
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "Respondiendo a <0>@{0}</0>, <1>@{1}</1> y <2>{2} más</2> en {3}"
 
-msgid "Mute {displayHandle}"
-msgstr "Silenciar a {displayHandle}"
-
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
 
@@ -2098,12 +2044,6 @@ msgstr "Ambos equipos marcan - 1.ª parte"
 
 msgid "Custom amount"
 msgstr "Cantidad personalizada"
-
-msgid "Preview image"
-msgstr "Vista previa de la imagen"
-
-msgid "This conversation could not be opened."
-msgstr "No se pudo abrir esta conversación."
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>¡Firefly está lanzando <1>el trading de Polymarket</1>, conectando los mercados de predicción onchain con tu feed social! Te invitamos a unirte como colaborador inicial, ¡empezando por nuestras <2>tareas de recompensa de contenido</2>!</0><3>💰 Los usuarios que produzcan contenido de alta calidad pueden ganar <4>100 USDC</4> cada uno.</3><5>🧩 Crea una publicación en Firefly para compartir tu historia de trading en Polymarket. Puedes hablar de tus predicciones, estrategias de trading, ideas, éxitos o incluso fracasos en Polymarket. Las propuestas se evaluarán según la calidad del contenido, la creatividad, la profundidad, la legibilidad y el alcance. Los ganadores se anunciarán en <6>@thefireflyapp</6> y se les contactará por DM.</5><7>📌 Cómo participar:</7><8><9><10>Crea</10> un artículo o un hilo largo compartiendo tu <11>historia de trading en Polymarket</11>, y publícalo en cualquier plataforma social compatible con Firefly.</9><12><13>Sigue y menciona</13> a <14>@thefireflyapp</14>.</12><15><16>Registra</16> tu propuesta rellenando este formulario.</15></8>"
@@ -2138,9 +2078,6 @@ msgstr "Todas las publicaciones de /{0} se ocultarán para ti"
 
 msgid "Created"
 msgstr "Creado"
-
-msgid "Hidden"
-msgstr "Ocultas"
 
 msgid "The content of this account is currently unavailable"
 msgstr "El contenido de esta cuenta no está disponible actualmente"
@@ -2317,14 +2254,8 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "No se pudo silenciar /{0}."
 
-msgid "Preview video"
-msgstr "Vista previa del vídeo"
-
 msgid "Newest"
 msgstr "Más recientes"
-
-msgid "Conversations you hide will show up here."
-msgstr "Las conversaciones que ocultes aparecerán aquí."
 
 msgid "Current price"
 msgstr "Precio actual"
@@ -2423,9 +2354,6 @@ msgstr "Tiros"
 msgid "Your Firefly Account is now connected"
 msgstr "Tu cuenta de Firefly ahora está conectada"
 
-msgid "People could not be loaded"
-msgstr "No se pudieron cargar las personas"
-
 msgid "Legacy Firefly wallet"
 msgstr "Cartera Firefly heredada"
 
@@ -2490,9 +2418,6 @@ msgstr "Eliminar Opción"
 
 msgid "Repost again"
 msgstr "Republicar de nuevo"
-
-msgid "No people found"
-msgstr "No se encontraron personas"
 
 msgid "Index"
 msgstr ""
@@ -2690,9 +2615,6 @@ msgstr "Saliendo de Firefly"
 msgid "Authentication Failed"
 msgstr "Autenticación Fallida"
 
-msgid "Show conversations"
-msgstr "Mostrar conversaciones"
-
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
 
@@ -2707,9 +2629,6 @@ msgstr "Sugerencias de búsqueda"
 
 msgid "Post Restriction"
 msgstr "Restricción de publicación"
-
-msgid "Failed to upload video. Please try again."
-msgstr "No se pudo subir el vídeo. Inténtalo de nuevo."
 
 msgid "Oops... Not all the requirements have been met"
 msgstr "Ups... No se han cumplido todos los requisitos"
@@ -2928,9 +2847,6 @@ msgstr "Aplicación Móvil"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "Escanea este código QR y confirma en tu aplicación móvil de Farcaster para comenzar a usar tu perfil público."
 
-msgid "Hide conversation"
-msgstr "Ocultar conversación"
-
 msgid "The frame server failed to process the request."
 msgstr "El servidor de fotogramas no pudo procesar la solicitud."
 
@@ -3070,9 +2986,6 @@ msgstr "No se encontró ningún conector para {0}"
 msgid "Unmute /{0}"
 msgstr "Dejar de silenciar /{0}"
 
-msgid "Sent"
-msgstr "Enviado"
-
 msgid "Collapse"
 msgstr "Contraer"
 
@@ -3090,9 +3003,6 @@ msgstr "Mes"
 
 msgid "Failed to un-bookmark post."
 msgstr "No se pudo desmarcar la publicación como favorita."
-
-msgid "Message requests from new people will show up here."
-msgstr "Las solicitudes de mensajes de personas nuevas aparecerán aquí."
 
 msgid "Channel"
 msgstr "Canal"
@@ -3155,9 +3065,6 @@ msgstr "Google Play"
 
 msgid "Lucky drop created successfully"
 msgstr "Botín de la suerte creado con éxito"
-
-msgid "This action is not available yet."
-msgstr "Esta acción aún no está disponible."
 
 msgid "New order size"
 msgstr "Nuevo tamaño de la orden"
@@ -3222,9 +3129,6 @@ msgstr "Compartir Desde"
 
 msgid "Reload"
 msgstr "Recargar"
-
-msgid "Try another name or start a new conversation."
-msgstr "Prueba con otro nombre o inicia una nueva conversación."
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -3455,9 +3359,6 @@ msgstr "¿Firmar esta transacción en {0}? No se transmite ahora, pero cualquier
 msgid "Order update submitted."
 msgstr "Actualización de la orden enviada."
 
-msgid "Choose from your existing conversations, or start a new one."
-msgstr "Elige una de tus conversaciones existentes o inicia una nueva."
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 Tu publicación fue enviada a {0}."
@@ -3485,9 +3386,6 @@ msgstr "Eliminar cuenta de Firefly"
 
 msgid "Estimated network fee"
 msgstr "Tarifa de red estimada"
-
-msgid "Payment request sent"
-msgstr "Solicitud de pago enviada"
 
 msgid "Take Profit Market"
 msgstr "Take Profit Market"
@@ -3546,9 +3444,6 @@ msgstr "Tu publicación se enviará el {0} a las {1} <0>Ver</0>"
 
 msgid "GIF count limit reached"
 msgstr "Límite de GIF alcanzado"
-
-msgid "Loading payment request"
-msgstr "Cargando solicitud de pago"
 
 msgid "Unsaved draft found"
 msgstr "Borrador sin guardar encontrado"
@@ -3856,9 +3751,6 @@ msgstr "Todas las billeteras"
 msgid "GIFs could not be loaded"
 msgstr "No se pudieron cargar los GIF"
 
-msgid "Unread"
-msgstr "No leído"
-
 msgid "Failed to remove bookmark."
 msgstr "No se pudo eliminar el marcador."
 
@@ -3891,9 +3783,6 @@ msgstr "Mercado"
 
 msgid "ERC-20 Allowance"
 msgstr "Allowance ERC-20"
-
-msgid "Start Conversation"
-msgstr "Iniciar conversación"
 
 msgid "Executed"
 msgstr "Ejecutado"
@@ -3971,9 +3860,6 @@ msgstr "Transferir {formatted} del token en {0} a {who}"
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
 msgstr "{0} bytes"
-
-msgid "Start a new conversation to see it here."
-msgstr "Inicia una nueva conversación para verla aquí."
 
 msgid "Failed to create anonymous post"
 msgstr "No se pudo crear la publicación anónima"
@@ -4066,9 +3952,6 @@ msgstr "Mapas totales"
 
 msgid "Set Handicap"
 msgstr "Hándicap de sets"
-
-msgid "Photo Library"
-msgstr "Galería de fotos"
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -4190,9 +4073,6 @@ msgstr[1] "# publicaciones de {label}"
 msgid "Nickname must not contain restricted symbols"
 msgstr "El apodo no debe contener símbolos restringidos"
 
-msgid "Search by name, handle, ENS or address"
-msgstr "Buscar por nombre, handle, ENS o dirección"
-
 msgid "Failed to login lens with orb"
 msgstr "No se pudo iniciar sesión en lens con orb"
 
@@ -4219,9 +4099,6 @@ msgstr "No se pudieron cargar los juegos"
 
 msgid "No financial crime involved."
 msgstr "No hay delitos financieros involucrados."
-
-msgid "No conversations yet"
-msgstr "Aún no hay conversaciones"
 
 msgid "Sign Up"
 msgstr "Registrarse"
@@ -4251,12 +4128,6 @@ msgstr "Recompartir o Citar"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "Recompartir o Citar"
-
-msgid "You can attach up to {MAX_CHAT_ATTACHMENTS} files."
-msgstr "Puedes adjuntar hasta {MAX_CHAT_ATTACHMENTS} archivos."
-
-msgid "Check your connection and try again."
-msgstr "Comprueba tu conexión e inténtalo de nuevo."
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "Ups… Algo salió mal. Por favor inténtalo de nuevo"
@@ -4319,12 +4190,6 @@ msgstr "Contraseña de la cuenta o de la aplicación"
 
 msgid "Total amount shared among all winners"
 msgstr "Cantidad total compartida entre todos los ganadores"
-
-msgid "No messages yet. Say hello!"
-msgstr "Aún no hay mensajes. ¡Saluda!"
-
-msgid "New message"
-msgstr "Nuevo mensaje"
 
 msgid "Post details"
 msgstr "Detalles de la publicación"
@@ -4480,9 +4345,6 @@ msgstr "<0>Hizo una predicción</0><1>por valor de ${0} en <2/></1>"
 msgid "If order B is filled, cancel order C"
 msgstr "Si se ejecuta la orden B, cancelar la orden C"
 
-msgid "New messages"
-msgstr "Nuevos mensajes"
-
 msgid "[Poll]"
 msgstr "Encuesta"
 
@@ -4508,9 +4370,6 @@ msgstr "Saldo de wallet"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "Guardado el {0}"
-
-msgid "Payment request"
-msgstr "Solicitud de pago"
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -4719,9 +4578,6 @@ msgstr "Por favor confirma el inicio de sesión en la app"
 msgid "Website"
 msgstr "Sitio web"
 
-msgid "Sign in to send a message"
-msgstr "Inicia sesión para enviar un mensaje"
-
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>Tú</0> y {0} recompartieron"
@@ -4813,9 +4669,6 @@ msgstr "Dejar de seguir"
 
 msgid "Rank #{tokenRank}"
 msgstr "Rango #{tokenRank}"
-
-msgid "Back to latest message"
-msgstr "Volver al último mensaje"
 
 msgid "No one can reply"
 msgstr "Nadie puede responder"
@@ -4948,9 +4801,6 @@ msgstr "No se pudo enviar la propina."
 msgid "Sat"
 msgstr "Sáb"
 
-msgid "No conversations found"
-msgstr "No se encontraron conversaciones"
-
 msgid "Both Teams Destroy Barracks"
 msgstr "Ambos equipos destruyen barracones"
 
@@ -4993,9 +4843,6 @@ msgstr "Conectando billetera"
 
 msgid "Team to Advance"
 msgstr "Equipo que avanza"
-
-msgid "You are all caught up."
-msgstr "Estás al día."
 
 msgid "Report article"
 msgstr "Denunciar artículo"
@@ -5053,9 +4900,6 @@ msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# mes"
 msgstr[1] "# meses"
-
-msgid "Requests"
-msgstr "Solicitudes"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "Este token es emitido por su equipo declarado. Algunas estafas crearán un token conocido con el mismo nombre para defraudar a sus usuarios de sus activos."
@@ -5446,9 +5290,6 @@ msgstr "¡Felicidades!"
 msgid "Post added to your Bookmarks"
 msgstr "Publicación añadida a tus Marcadores"
 
-msgid "No hidden conversations"
-msgstr "No hay conversaciones ocultas"
-
 msgid "Most Kills"
 msgstr "Más muertes"
 
@@ -5503,9 +5344,6 @@ msgstr "Campeón"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "No recomendamos compartirlo nunca con ninguna aplicación o persona."
-
-msgid "No message requests"
-msgstr "No hay solicitudes de mensajes"
 
 msgid "Bookmarked Token"
 msgstr "Token Marcado Como Favorito"
@@ -5572,12 +5410,6 @@ msgstr "Agregar Token"
 #. placeholder {0}: account?.uid
 msgid "UID: {0}"
 msgstr "ID de usuario: {0}"
-
-#. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
-msgid "# new message"
-msgid_plural "# new messages"
-msgstr[0] "# mensaje nuevo"
-msgstr[1] "# mensajes nuevos"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "El propietario puede establecer una tasa impositiva distinta para cada dirección asignada."
@@ -5669,9 +5501,6 @@ msgstr "La cartera asociada puede estar desactualizada o inexacta. Verifique ant
 msgid "Cryptocurrency mixer."
 msgstr "Mezclador de criptomonedas."
 
-msgid "Failed to send message. Please try again."
-msgstr "No se pudo enviar el mensaje. Inténtalo de nuevo."
-
 msgid "Market categories"
 msgstr "Categorías de mercado"
 
@@ -5714,9 +5543,6 @@ msgstr "Cargar habilidad"
 
 msgid "Odd/Even Total Rounds"
 msgstr "Total de rondas par/impar"
-
-msgid "Sign in to view messages"
-msgstr "Inicia sesión para ver los mensajes"
 
 msgid "Failed to unhide token. {message}"
 msgstr "No se pudo mostrar el token. {message}"
@@ -5780,9 +5606,6 @@ msgstr "<0/> y <1>{0} otros</1>"
 msgid "Token ${symbol} could not be found."
 msgstr "Token ${symbol} no encontrado."
 
-msgid "Media attachment"
-msgstr "Archivo multimedia adjunto"
-
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -5791,9 +5614,6 @@ msgstr "Límite de duración del video alcanzado"
 
 msgid "Account Connection"
 msgstr "Conexión de cuenta"
-
-msgid "Your messages follow the currently active Lens account."
-msgstr "Tus mensajes siguen la cuenta de Lens activa en este momento."
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "¿Confirmar la desconexión de este monedero y su cuenta asociada de Firefly?"
@@ -6026,9 +5846,6 @@ msgstr "Nadie a quien sigues ha comerciado con este token."
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "Explorar - clubes en tendencia de Farcaster, Lens y Bluesky - Firefly"
 
-msgid "Remove attachment"
-msgstr "Eliminar adjunto"
-
 msgid "Search clubs"
 msgstr "Buscar clubes"
 
@@ -6126,9 +5943,6 @@ msgstr "No se pudo crear el perfil de {0}.{1}"
 msgid "Lens Auto login"
 msgstr "Inicio de sesión automático de Lens"
 
-msgid "Paid"
-msgstr "Pagado"
-
 msgid "Download App"
 msgstr "Descargar App"
 
@@ -6137,9 +5951,6 @@ msgstr "Monto total"
 
 msgid "Invalid signer key"
 msgstr "Clave del firmante inválida"
-
-msgid "Add attachment"
-msgstr "Añadir archivo adjunto"
 
 msgid "Unmuted {walletHandle}."
 msgstr "Se quitó el silencio a {walletHandle}."
@@ -6173,9 +5984,6 @@ msgstr "Token visible de nuevo."
 
 msgid "Password updated successfully."
 msgstr "Contraseña actualizada correctamente."
-
-msgid "Show conversation"
-msgstr "Mostrar conversación"
 
 msgid "Profile"
 msgstr "Perfil"
@@ -6268,9 +6076,6 @@ msgstr "Coleccionar"
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "Cuenta deshabilitada por riesgo potencial. Contáctanos en <0>Telegram</0> para restaurar el acceso."
 
-msgid "Processing"
-msgstr "Procesando"
-
 #. placeholder {0}: remainingFailedAt.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+two+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+and+%7BsecondPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+other+%7BYour+posts+failed+to+publish+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D%7D&pluralize_on=0
 msgid "Your posts failed to publish on {firstPlatform} due to an error. Click 'Retry' to attempt posting again."
@@ -6297,9 +6102,6 @@ msgstr "Su proceso de inicio de sesión se interrumpió, por favor inténtelo de
 
 msgid "Access Denied"
 msgstr "Acceso Denegado"
-
-msgid "Messages could not be loaded"
-msgstr "No se pudieron cargar los mensajes"
 
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
@@ -6426,9 +6228,6 @@ msgstr "Precio de Marca"
 
 msgid "Round Total"
 msgstr "Total de rondas"
-
-msgid "Payment request details unavailable"
-msgstr "Detalles de la solicitud de pago no disponibles"
 
 msgid "Show more tokens"
 msgstr "Mostrar más tokens"
@@ -6946,9 +6745,6 @@ msgstr "Para las posiciones aisladas, el margen incluye las pérdidas y ganancia
 msgid "2nd Half Totals"
 msgstr "Totales 2.ª parte"
 
-msgid "Failed to start the conversation."
-msgstr "No se pudo iniciar la conversación."
-
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
 
@@ -6986,18 +6782,12 @@ msgstr "No se pudo bloquear a @{0} en {sourceName}."
 msgid "GIFs"
 msgstr "GIFs"
 
-msgid "View Profile"
-msgstr "Ver perfil"
-
 msgid "Hide assets < 1 USD"
 msgstr "Ocultar activos < 1 USD"
 
 #. placeholder {0}: notification.post.type
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "<0/> <1>añadió a su colección tu </1><2>{0, select, Post {publicación {post}} Comment {comentario {comment}} Quote {cita {quote}} Mirror {republicación {repost}} other {publicación {post}}}</2>"
-
-msgid "Requested"
-msgstr "Solicitado"
 
 msgid "Spread"
 msgstr "Spread"
@@ -7079,9 +6869,6 @@ msgstr "Consejo marcado como me gusta."
 msgid "Trades"
 msgstr "Operaciones"
 
-msgid "Unmute {displayHandle}"
-msgstr "Dejar de silenciar a {displayHandle}"
-
 msgid "OK"
 msgstr "Aceptar"
 
@@ -7144,9 +6931,6 @@ msgstr "Hizo {etherscanCount} solicitudes a Etherscan"
 
 msgid "This token link is not supported."
 msgstr "Este enlace de token no es compatible."
-
-msgid "Declined"
-msgstr "Rechazado"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

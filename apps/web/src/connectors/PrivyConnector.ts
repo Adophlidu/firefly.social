@@ -11,6 +11,7 @@ import { mainnet } from 'viem/chains';
 import { ChainNotConfiguredError, ConnectorChainMismatchError, createConnector, type CreateConnectorFn } from 'wagmi';
 
 import { queryClient } from '#/configs/queryClient.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { getSessionFromStorage } from '#/helpers/getSessionFromStorage.js';
 import { queryMyAllConnections } from '#/helpers/queryMyAllConnections.js';
@@ -18,6 +19,11 @@ import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import { logger } from '#/libs/Logger.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
 import { useGlobalState } from '#/store/useGlobalStore.js';
+
+// Every call below is meant for the wallet iframe specifically. Naming it matters: the page can
+// hold other same-origin frames (the floating DM window, modals), and an unaddressed request goes
+// to whichever the bridge picks — silently dropping fire-and-forget calls and hanging RPCs.
+const WALLET_IFRAME_TARGET = { targetIframeId: FIREFLY_WALLET_IFRAME_ID } as const;
 
 const INTERACTIVE_METHODS = new Set([
     'eth_sendTransaction',
@@ -76,7 +82,11 @@ function getPrivyEvmProvider({
                 await waitForAuthorization();
             }
             if (silent) {
-                await iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY, { visible: false });
+                await iframeBridgeProvider.request(
+                    IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
+                    { visible: false },
+                    WALLET_IFRAME_TARGET,
+                );
             }
             return new Promise(async (resolve, reject) => {
                 // Only watch for user-dismissal if wallet was opened
@@ -90,18 +100,24 @@ function getPrivyEvmProvider({
                     });
                 }
                 iframeBridgeProvider
-                    .request(IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC, {
-                        ...params,
-                        requestOrigin: typeof window !== 'undefined' ? window.location.hostname : undefined,
-                    })
+                    .request(
+                        IframeBridgeMethod.FIREFLY_WALLET_EVM_RPC,
+                        {
+                            ...params,
+                            requestOrigin: typeof window !== 'undefined' ? window.location.hostname : undefined,
+                        },
+                        WALLET_IFRAME_TARGET,
+                    )
                     .then((rpcResult) => {
                         unsubscribe?.();
                         if (didOpen) {
                             useGlobalState.getState().updateFireflyWalletIsOpen(false);
                         } else if (silent) {
-                            iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY, {
-                                visible: true,
-                            });
+                            iframeBridgeProvider.request(
+                                IframeBridgeMethod.FIREFLY_WALLET_VISIBILITY,
+                                { visible: true },
+                                WALLET_IFRAME_TARGET,
+                            );
                         }
                         resolve(rpcResult as T);
                     })

@@ -7,11 +7,11 @@ import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 
 export function handleDisabledRoutes(request: NextRequest) {
     const pathname = stripLocalePathname(request.nextUrl.pathname);
-    const isDmEnabled = envs.external.NEXT_PUBLIC_DM === STATUS.Enabled;
+    const isDmEnabled = FEATURE_FLAGS.messages;
     const isDisabled =
-        // `/messages` serves the standalone DM app when NEXT_PUBLIC_DM is on and the legacy in-app
-        // implementation when NEXT_PUBLIC_PERPS_DM is; it is only gone when neither is enabled.
-        (!FEATURE_FLAGS.messages && !isDmEnabled && pathname === '/messages') ||
+        // `/messages` embeds the standalone DM app, so one flag gates the page and the rewrite it
+        // loads alike.
+        (!isDmEnabled && pathname === '/messages') ||
         (!FEATURE_FLAGS.perpetuals && (pathname === '/perpetuals' || pathname.startsWith('/perpetuals/'))) ||
         (envs.external.NEXT_PUBLIC_CHAT !== STATUS.Enabled &&
             (pathname === '/chat' || pathname.startsWith('/chat/'))) ||

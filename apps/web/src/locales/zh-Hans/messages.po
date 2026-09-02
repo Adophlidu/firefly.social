@@ -180,9 +180,6 @@ msgstr "你想尝试重新发布全部内容，还是仅发布剩余部分？"
 msgid "Connected wallets"
 msgstr "已绑定的钱包"
 
-msgid "No messages yet"
-msgstr "暂无消息"
-
 msgid "Stealing attack found."
 msgstr "发现盗窃攻击。"
 
@@ -495,9 +492,6 @@ msgstr "始终在 X 上评论"
 msgid "No cryptocurrency mixer found."
 msgstr "未涉及加密货币混合器。"
 
-msgid "Not sent"
-msgstr "未发送"
-
 msgid "Market removed from your favorites"
 msgstr "已将市场从收藏夹移除"
 
@@ -519,9 +513,6 @@ msgstr "翻译帖子"
 
 msgid "Sell / Short"
 msgstr "卖出 / 做空"
-
-msgid "Delete conversation"
-msgstr "删除对话"
 
 msgid "Set Password"
 msgstr "设置密码"
@@ -783,9 +774,6 @@ msgstr "包含外部调用功能。项目所有者可能有能力控制合约。
 msgid "Solana"
 msgstr "Solana"
 
-msgid "No unread messages"
-msgstr "暂无未读消息"
-
 msgid "Search in profile"
 msgstr "在个人资料中搜索"
 
@@ -929,9 +917,6 @@ msgstr "最多纳什男爵"
 msgid "Made with AI"
 msgstr "AI 创作"
 
-msgid "Payment"
-msgstr "支付"
-
 msgid "Stocks"
 msgstr "股币"
 
@@ -1006,9 +991,6 @@ msgstr "取消转发"
 msgid "Prediction"
 msgstr "预测"
 
-msgid "Hide conversations"
-msgstr "隐藏会话列表"
-
 msgid "Tokens"
 msgstr "代币"
 
@@ -1057,9 +1039,6 @@ msgstr "总额"
 
 msgid "Scan this QR code to establish a new connection via Farcaster for free."
 msgstr "扫描二维码免费建立新的 Farcaster 连接。"
-
-msgid "View profile"
-msgstr "查看个人资料"
 
 msgid "Trading cooldown function."
 msgstr "交易冷却功能。"
@@ -1304,9 +1283,6 @@ msgstr "扫描此二维码，并在 Farcaster 移动端应用中确认注册认�
 msgid "Made 1 wallet lookup"
 msgstr "已查询 1 个钱包"
 
-msgid "Follow {displayHandle}"
-msgstr "关注 {displayHandle}"
-
 #. placeholder {0}: post.metadata.content.asset.type
 msgid "{0, select, Image {[Image]} Video {[Video]} Audio {[Audio]} Poll {[Poll]} other {}}"
 msgstr "{0, select, Image {[图片]} Video {[视频]} Audio {[音频]} Poll {[投票]} other {}}"
@@ -1338,9 +1314,6 @@ msgstr "在 {sourceName} 上关注 @{0} 失败。"
 
 msgid "Failed to decrypt post on {sourceName}."
 msgstr "无法解密 {sourceName} 上的帖子。"
-
-msgid "Try a complete Lens handle, ENS name, or wallet address."
-msgstr "请输入完整的 Lens 用户名、ENS 域名或钱包地址。"
 
 msgid "No predictions found"
 msgstr "未找到预测结果"
@@ -1438,9 +1411,6 @@ msgstr "该代币可能是陷阱。"
 msgid "<0>today</0><1>${0}</1>"
 msgstr "<0>今天</0><1>${0}</1>"
 
-msgid "Search conversation"
-msgstr "搜索对话"
-
 msgid "Insufficient Balance for Gas Fee"
 msgstr "余额不足以支付手续费"
 
@@ -1509,9 +1479,6 @@ msgstr "与 {panelTitle} 的对话"
 
 msgid "Buy {firstOutcome}"
 msgstr "买入 {firstOutcome}"
-
-msgid "Payment requested"
-msgstr "已请求支付"
 
 msgid "Failed to remove from favorites"
 msgstr "从收藏夹移除失败"
@@ -1665,9 +1632,6 @@ msgstr "删除定时任务失败。"
 msgid "You haven't bookmarked any tokens."
 msgstr "你还没有收藏任何代币。"
 
-msgid "Files must be under 50 MB."
-msgstr "文件大小必须小于 50 MB。"
-
 msgid "The blacklist function is not included. If there is a blacklist, some addresses may not be able to trade normally (honeypot risk)."
 msgstr "黑名单功能未启用。如果启用，有些地址可能无法正常交易（欺诈风险）。"
 
@@ -1726,14 +1690,8 @@ msgstr "更新个人资料失败。"
 msgid "Today at {0}"
 msgstr "今天 {0}"
 
-msgid "Message {recipientName}"
-msgstr "发消息给 {recipientName}"
-
 msgid "FINAL"
 msgstr "已结束"
-
-msgid "New Message"
-msgstr "新建消息"
 
 #. placeholder {0}: author.handle
 msgid "Unfollow @{0}"
@@ -1831,9 +1789,6 @@ msgstr "连接 EVM 兼容钱包"
 msgid "{type, select, compose {{0}} quote {Add a comment} reply {Post your reply} other {{1}}}"
 msgstr "{type, select, compose {{0}} quote {添加评论} reply {发布你的评论} other {{1}}}"
 
-msgid "This video could not be processed. Try an MP4 video under 50 MB."
-msgstr "无法处理此视频，请尝试上传小于 50 MB 的 MP4 视频。"
-
 msgid "<0/>EVM wallets"
 msgstr "<0/>EVM 钱包"
 
@@ -1911,9 +1866,6 @@ msgstr "暂无持仓"
 msgid "Available Balance"
 msgstr "可用余额"
 
-msgid "Load earlier messages"
-msgstr "加载更早的消息"
-
 msgid "Follow @thefireflyapp on X"
 msgstr "在 X 上关注 @thefireflyapp"
 
@@ -1946,9 +1898,6 @@ msgstr ""
 
 msgid "Recent"
 msgstr "最近"
-
-msgid "Only images, GIFs, and videos are supported."
-msgstr "仅支持图片、GIF 和视频。"
 
 msgid "Sorry, give edit permission from Orb is necessary to continue."
 msgstr "抱歉，需通过Orb授予编辑权限方可继续。"
@@ -2076,9 +2025,6 @@ msgstr "赛事状态"
 msgid "Replying to <0>@{0}</0> ,<1>@{1}</1> and <2>{2} others</2> on {3}"
 msgstr "在{3}回复 <0>@{0}</0>，<1>@{1}</1> 和 <2>其他{2} 人</2>"
 
-msgid "Mute {displayHandle}"
-msgstr "静音 {displayHandle}"
-
 msgid "Connect Wallet"
 msgstr "连接钱包"
 
@@ -2087,12 +2033,6 @@ msgstr "双方球队均得分 - 上半场"
 
 msgid "Custom amount"
 msgstr "自定义数额"
-
-msgid "Preview image"
-msgstr "预览图片"
-
-msgid "This conversation could not be opened."
-msgstr "无法打开此对话。"
 
 msgid "<0>Firefly is launching <1>Polymarket trading</1>, connecting onchain prediction markets with your social feed! We welcome you to join as an early contributor, starting with our <2>content bounty tasks</2>!</0><3>💰 Users who produce high-quality content can each earn <4>100 USDC</4>.</3><5>🧩 Create a post on Firefly to share your Polymarket trading story. You can talk about your predictions, trading strategies, insights, successes, or even failures on Polymarket. Submissions will be evaluated based on content quality, creativity, depth, readability, and reach. Winners will be announced on <6>@thefireflyapp</6> and contacted via DM.</5><7>📌 How to participate:</7><8><9><10>Create</10> an article or long thread sharing your <11>Polymarket trading story</11>, and publish it on any social platform supported by Firefly.</9><12><13>Follow & Mention</13> <14>@thefireflyapp</14>.</12><15><16>Register</16> your submission by filling out this form.</15></8>"
 msgstr "<0>Firefly 正在上线 <1>Polymarket 交易</1>，把链上的预测市场带进你的社交动态中！我们诚邀你作为早期贡献者，参与我们的 <2>内容赏金任务</2>！</0><3>💰 产出高质量内容的用户可获得 <4>100 USDC</4> 奖励。</3><5>🧩 在 Firefly 上发布一篇分享你 Polymarket 交易经历的内容。你可以聊聊你的预测、交易策略、洞察、成功，甚至失败。作品将根据内容质量、创意、深度、可读性和传播度进行评审。获奖者将在 <6>@thefireflyapp</6> 公布并通过私信联系。</5><7>📌 参与方式：</7><8><9><10>创作</10> 一篇文章或长线程，分享你的 <11>Polymarket 交易故事</11>，并发布在任意 Firefly 支持的社交平台。</9><12><13>关注并提及</13> <14>@thefireflyapp</14>。</12><15><16>填写表单</16> 完成投稿登记。</15></8>"
@@ -2126,9 +2066,6 @@ msgstr "来自 /{0} 的所有帖子将对你隐藏"
 
 msgid "Created"
 msgstr "已创建"
-
-msgid "Hidden"
-msgstr "已隐藏"
 
 msgid "The content of this account is currently unavailable"
 msgstr "无法获取这个账户的内容"
@@ -2305,14 +2242,8 @@ msgstr "{0} (UTC+8)"
 msgid "Failed to mute /{0}."
 msgstr "隐藏 /{0} 失败。"
 
-msgid "Preview video"
-msgstr "预览视频"
-
 msgid "Newest"
 msgstr "最新"
-
-msgid "Conversations you hide will show up here."
-msgstr "你隐藏的对话会显示在这里。"
 
 msgid "Current price"
 msgstr "当前价格"
@@ -2410,9 +2341,6 @@ msgstr "射门"
 msgid "Your Firefly Account is now connected"
 msgstr "你的 Firefly 账户已连接"
 
-msgid "People could not be loaded"
-msgstr "无法加载用户"
-
 msgid "Legacy Firefly wallet"
 msgstr "旧版 Firefly 钱包"
 
@@ -2475,9 +2403,6 @@ msgstr "删除选项"
 
 msgid "Repost again"
 msgstr "再次转发"
-
-msgid "No people found"
-msgstr "未找到用户"
 
 msgid "Index"
 msgstr ""
@@ -2675,9 +2600,6 @@ msgstr "即将离开 Firefly"
 msgid "Authentication Failed"
 msgstr "认证失败"
 
-msgid "Show conversations"
-msgstr "显示会话列表"
-
 msgid "Preview sticker"
 msgstr "预览贴纸"
 
@@ -2692,9 +2614,6 @@ msgstr "搜索预测"
 
 msgid "Post Restriction"
 msgstr "发帖限制"
-
-msgid "Failed to upload video. Please try again."
-msgstr "视频上传失败，请重试。"
 
 msgid "Oops... Not all the requirements have been met"
 msgstr "哎呀... 并未满足所有要求"
@@ -2912,9 +2831,6 @@ msgstr "移动端应用"
 msgid "Scan this QR code and confirm on your Farcaster mobile app to start using your public profile."
 msgstr "扫描此二维码，并在 Farcaster 移动端应用中确认，即可开始使用你的账户。"
 
-msgid "Hide conversation"
-msgstr "隐藏对话"
-
 msgid "The frame server failed to process the request."
 msgstr "Frame 服务器未能处理请求"
 
@@ -3051,9 +2967,6 @@ msgstr "未找到 {0} 的连接器"
 msgid "Unmute /{0}"
 msgstr "取消隐藏 /{0}"
 
-msgid "Sent"
-msgstr "已发送"
-
 msgid "Collapse"
 msgstr "收起"
 
@@ -3071,9 +2984,6 @@ msgstr "月"
 
 msgid "Failed to un-bookmark post."
 msgstr "取消收藏帖子失败。"
-
-msgid "Message requests from new people will show up here."
-msgstr "新朋友的消息请求会显示在这里。"
 
 msgid "Channel"
 msgstr "圈子"
@@ -3137,9 +3047,6 @@ msgstr "Google Play"
 msgid "Lucky drop created successfully"
 msgstr "红包创建成功"
 
-msgid "This action is not available yet."
-msgstr "该操作暂不可用。"
-
 msgid "New order size"
 msgstr "新委托数量"
 
@@ -3202,9 +3109,6 @@ msgstr "分享自"
 
 msgid "Reload"
 msgstr "重新生成"
-
-msgid "Try another name or start a new conversation."
-msgstr "请尝试其他名称或发起新会话。"
 
 #. placeholder {0}: removeTrailingZeros(toFixedTrimmed(+trade.size, 2))
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+share%7D+other+%7B%23+shares%7D%7D&pluralize_on=0
@@ -3432,9 +3336,6 @@ msgstr "在 {0} 上签署此交易？现在不会广播，但持有该签名的�
 msgid "Order update submitted."
 msgstr "订单更新已提交。"
 
-msgid "Choose from your existing conversations, or start a new one."
-msgstr "从现有对话中选择,或发起新对话。"
-
 #. placeholder {0}: resolveSourceName(source)
 msgid "🎭 Your post was sent to {0}."
 msgstr "🎭 你的帖子已发布至 {0}。"
@@ -3462,9 +3363,6 @@ msgstr "删除 Firefly 账户"
 
 msgid "Estimated network fee"
 msgstr "预估手续费"
-
-msgid "Payment request sent"
-msgstr "支付请求已发送"
 
 msgid "Take Profit Market"
 msgstr "止盈市价"
@@ -3523,9 +3421,6 @@ msgstr "帖子将在 {1} {0} 发布 <0>查看</0>"
 
 msgid "GIF count limit reached"
 msgstr "达到 GIF 数量上限"
-
-msgid "Loading payment request"
-msgstr "正在加载支付请求"
 
 msgid "Unsaved draft found"
 msgstr "发现未保存的草稿"
@@ -3830,9 +3725,6 @@ msgstr "所有钱包"
 msgid "GIFs could not be loaded"
 msgstr "无法加载 GIF"
 
-msgid "Unread"
-msgstr "未读"
-
 msgid "Failed to remove bookmark."
 msgstr "移除收藏失败。"
 
@@ -3865,9 +3757,6 @@ msgstr "市场"
 
 msgid "ERC-20 Allowance"
 msgstr "ERC-20 授权额度"
-
-msgid "Start Conversation"
-msgstr "开始对话"
 
 msgid "Executed"
 msgstr "已执行"
@@ -3944,9 +3833,6 @@ msgstr "将位于 {0} 的代币 {formatted} 转给 {who}"
 #. placeholder {0}: classified.bytecodeBytes
 msgid "{0} bytes"
 msgstr "{0} 字节"
-
-msgid "Start a new conversation to see it here."
-msgstr "发起新对话后会显示在这里。"
 
 msgid "Failed to create anonymous post"
 msgstr "创建匿名帖子失败"
@@ -4039,9 +3925,6 @@ msgstr "总地图数"
 
 msgid "Set Handicap"
 msgstr "盘数让分"
-
-msgid "Photo Library"
-msgstr "相册"
 
 #. placeholder {0}: mutuals[0].displayName
 #. placeholder {1}: mutuals[1].displayName
@@ -4161,9 +4044,6 @@ msgstr[0] "# 篇帖子：{label}"
 msgid "Nickname must not contain restricted symbols"
 msgstr "昵称不可包含违禁字符"
 
-msgid "Search by name, handle, ENS or address"
-msgstr "搜索名称、用户名、ENS 或地址"
-
 msgid "Failed to login lens with orb"
 msgstr "使用 orb 登录 lens 失败"
 
@@ -4190,9 +4070,6 @@ msgstr "比赛加载失败"
 
 msgid "No financial crime involved."
 msgstr "未识别到金融犯罪。"
-
-msgid "No conversations yet"
-msgstr "暂无对话"
 
 msgid "Sign Up"
 msgstr "注册"
@@ -4222,12 +4099,6 @@ msgstr "转发或引用"
 #. js-lingui-explicit-id
 msgid "mirror-tooltip-repost-or-quote"
 msgstr "转发或者引用"
-
-msgid "You can attach up to {MAX_CHAT_ATTACHMENTS} files."
-msgstr "最多可以添加 {MAX_CHAT_ATTACHMENTS} 个文件。"
-
-msgid "Check your connection and try again."
-msgstr "请检查网络连接后重试。"
 
 msgid "Oops… Something went wrong. Please try again"
 msgstr "哎呀！出错了。 请再试一次"
@@ -4290,12 +4161,6 @@ msgstr "账号或应用软件密码"
 
 msgid "Total amount shared among all winners"
 msgstr "所有获奖者共享的总数额"
-
-msgid "No messages yet. Say hello!"
-msgstr "暂无消息，来打个招呼吧！"
-
-msgid "New message"
-msgstr "新私信"
 
 msgid "Post details"
 msgstr "帖子明细"
@@ -4451,9 +4316,6 @@ msgstr "<0>发起了一项预测</0><1>价值 ${0} 于 <2/></1>"
 msgid "If order B is filled, cancel order C"
 msgstr "如果订单 B 成交，取消订单 C"
 
-msgid "New messages"
-msgstr "新消息"
-
 msgid "[Poll]"
 msgstr "[投票]"
 
@@ -4479,9 +4341,6 @@ msgstr "钱包余额"
 #. placeholder {0}: dayjs(draft.createdAt).format('ddd, MMM DD, YYYY [at] h:mm A')
 msgid "Saved on {0}"
 msgstr "已保存在 {0}"
-
-msgid "Payment request"
-msgstr "支付请求"
 
 #. placeholder {0}: error instanceof Error ? ` ${error.message}` : ''
 msgid "Failed to vote.{0}"
@@ -4687,9 +4546,6 @@ msgstr "请在移动端应用确认登录"
 msgid "Website"
 msgstr "网站"
 
-msgid "Sign in to send a message"
-msgstr "登录以发送消息"
-
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0> 你 </0> 和 {0} 转发了"
@@ -4781,9 +4637,6 @@ msgstr "取消关注"
 
 msgid "Rank #{tokenRank}"
 msgstr "排名 #{tokenRank}"
-
-msgid "Back to latest message"
-msgstr "返回最新消息"
 
 msgid "No one can reply"
 msgstr "禁止评论"
@@ -4915,9 +4768,6 @@ msgstr "发送打赏失败。"
 msgid "Sat"
 msgstr "六"
 
-msgid "No conversations found"
-msgstr "未找到会话"
-
 msgid "Both Teams Destroy Barracks"
 msgstr "双方均摧毁兵营"
 
@@ -4959,9 +4809,6 @@ msgstr "连接中钱包"
 
 msgid "Team to Advance"
 msgstr "球队晋级"
-
-msgid "You are all caught up."
-msgstr "你已读完所有消息。"
 
 msgid "Report article"
 msgstr "举报文章"
@@ -5018,9 +4865,6 @@ msgstr "正在查询 1 次交易数据"
 msgid "# month"
 msgid_plural "# months"
 msgstr[0] "# 月"
-
-msgid "Requests"
-msgstr "请求"
 
 msgid "This token is issued by its declared team. Some scams will create a well-known token with the same name to defraud their users of their assets."
 msgstr "此代币由其宣称的团队发行。一些骗局会创建同名的知名代币来骗取用户的资产。"
@@ -5410,9 +5254,6 @@ msgstr "恭喜！"
 msgid "Post added to your Bookmarks"
 msgstr "帖子已添加到收藏夹"
 
-msgid "No hidden conversations"
-msgstr "暂无隐藏的对话"
-
 msgid "Most Kills"
 msgstr "最多击杀"
 
@@ -5467,9 +5308,6 @@ msgstr "冠军"
 
 msgid "We do not recommend ever sharing it with any app or person."
 msgstr "我们强烈不建议将其分享给任何应用或任何人。"
-
-msgid "No message requests"
-msgstr "暂无消息请求"
 
 msgid "Bookmarked Token"
 msgstr "已收藏的代币"
@@ -5536,11 +5374,6 @@ msgstr "添加代币"
 #. placeholder {0}: account?.uid
 msgid "UID: {0}"
 msgstr "UID: {0}"
-
-#. js-lingui:icu=%7BnewMessageCount%2C+plural%2C+one+%7B%23+new+message%7D+other+%7B%23+new+messages%7D%7D&pluralize_on=newMessageCount
-msgid "# new message"
-msgid_plural "# new messages"
-msgstr[0] "# 条新消息"
 
 msgid "Owner can set a different tax rate for every assigned address."
 msgstr "所有者可以为每个指定地址设置不同的税率。"
@@ -5632,9 +5465,6 @@ msgstr "关联钱包可能已过期或不准确，请在转账前验证。"
 msgid "Cryptocurrency mixer."
 msgstr "加密货币混合器。"
 
-msgid "Failed to send message. Please try again."
-msgstr "消息发送失败，请重试。"
-
 msgid "Market categories"
 msgstr "市场分类"
 
@@ -5677,9 +5507,6 @@ msgstr "加载技能"
 
 msgid "Odd/Even Total Rounds"
 msgstr "总回合单双"
-
-msgid "Sign in to view messages"
-msgstr "登录后查看消息"
 
 msgid "Failed to unhide token. {message}"
 msgstr "取消隐藏代币失败。{message}"
@@ -5742,9 +5569,6 @@ msgstr "<0/> 和 <1>其他的 {0} 个用户</1>"
 msgid "Token ${symbol} could not be found."
 msgstr "未找到代币 ${symbol} 。"
 
-msgid "Media attachment"
-msgstr "媒体附件"
-
 msgid "Polymarket"
 msgstr "Polymarket"
 
@@ -5753,9 +5577,6 @@ msgstr "达到视频时长上限"
 
 msgid "Account Connection"
 msgstr "账户连接"
-
-msgid "Your messages follow the currently active Lens account."
-msgstr "消息将跟随当前使用的 Lens 账号。"
 
 msgid "Confirm to disconnect this wallet and its associated account from Firefly?"
 msgstr "确认断开此钱包及相关账户与 Firefly 社交图谱的绑定吗？"
@@ -5988,9 +5809,6 @@ msgstr "你关注的人没有交易过这个代币哦。"
 msgid "Explore - Trending clubs from Farcaster, Lens and Bluesky - Firefly"
 msgstr "探索 - 来自 Farcaster、Lens 和 Bluesky 的热门圈子 - Firefly"
 
-msgid "Remove attachment"
-msgstr "移除附件"
-
 msgid "Search clubs"
 msgstr "搜索圈子"
 
@@ -6088,9 +5906,6 @@ msgstr "创建 {0} 账户失败。{1}"
 msgid "Lens Auto login"
 msgstr "Lens 自动登录"
 
-msgid "Paid"
-msgstr "已支付"
-
 msgid "Download App"
 msgstr "下载 App"
 
@@ -6099,9 +5914,6 @@ msgstr "总数额"
 
 msgid "Invalid signer key"
 msgstr "签名密钥无效"
-
-msgid "Add attachment"
-msgstr "添加附件"
 
 msgid "Unmuted {walletHandle}."
 msgstr "已取消隐藏 {walletHandle}。"
@@ -6135,9 +5947,6 @@ msgstr "已取消隐藏代币。"
 
 msgid "Password updated successfully."
 msgstr "密码修改成功。"
-
-msgid "Show conversation"
-msgstr "显示对话"
 
 msgid "Profile"
 msgstr "个人资料"
@@ -6230,9 +6039,6 @@ msgstr "收集"
 msgid "Account disabled due to potential risk. Contact us on <0>Telegram</0> to restore access."
 msgstr "账户因潜在风险已被禁用。请通过 <0>Telegram</0> 联系我们以恢复访问权限。"
 
-msgid "Processing"
-msgstr "处理中"
-
 #. placeholder {0}: remainingFailedAt.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+two+%7BYour+posts+failed+to+publish+on+%7BfirstPlatform%7D+and+%7BsecondPlatform%7D+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D+other+%7BYour+posts+failed+to+publish+due+to+an+error.+Click+%27Retry%27+to+attempt+posting+again.%7D%7D&pluralize_on=0
 msgid "Your posts failed to publish on {firstPlatform} due to an error. Click 'Retry' to attempt posting again."
@@ -6258,9 +6064,6 @@ msgstr "您的登录流程已中断，请重试"
 
 msgid "Access Denied"
 msgstr "访问被拒绝"
-
-msgid "Messages could not be loaded"
-msgstr "无法加载消息"
 
 #. placeholder {0}: channel.name
 msgid "Joined #{0} on {sourceName}"
@@ -6387,9 +6190,6 @@ msgstr "标记价格"
 
 msgid "Round Total"
 msgstr "回合总数"
-
-msgid "Payment request details unavailable"
-msgstr "暂时无法获取支付请求详情"
 
 msgid "Show more tokens"
 msgstr "展示更多代币"
@@ -6906,9 +6706,6 @@ msgstr "对于逐仓仓位，保证金包含未实现盈亏。"
 msgid "2nd Half Totals"
 msgstr "下半场总分"
 
-msgid "Failed to start the conversation."
-msgstr "发起会话失败。"
-
 msgid "Snapshot DAO"
 msgstr "Snapshot DAO"
 
@@ -6946,18 +6743,12 @@ msgstr "在 {sourceName} 上屏蔽 @{0} 失败。"
 msgid "GIFs"
 msgstr "动图"
 
-msgid "View Profile"
-msgstr "查看主页"
-
 msgid "Hide assets < 1 USD"
 msgstr "隐藏少于 1 美元的资产"
 
 #. placeholder {0}: notification.post.type
 msgid "<0/> <1>collected your </1><2>{0, select, Post {post} Comment {comment} Quote {quote} Mirror {repost} other {post}}</2>"
 msgstr "0/> <1>收藏了你的 </1><2>{0, select, Post {帖子} Comment {评论} Quote {引用} Mirror {转发} other {内容}}</2>"
-
-msgid "Requested"
-msgstr "已请求"
 
 msgid "Spread"
 msgstr "价差"
@@ -7038,9 +6829,6 @@ msgstr "已点赞。"
 msgid "Trades"
 msgstr "交易"
 
-msgid "Unmute {displayHandle}"
-msgstr "取消静音 {displayHandle}"
-
 msgid "OK"
 msgstr "确定"
 
@@ -7102,9 +6890,6 @@ msgstr "已发起 {etherscanCount} 次 Etherscan 请求"
 
 msgid "This token link is not supported."
 msgstr "不支持此代币链接。"
-
-msgid "Declined"
-msgstr "已拒绝"
 
 #. placeholder {0}: channel.id
 msgid "Failed to unfollow /{0} on {sourceName}"

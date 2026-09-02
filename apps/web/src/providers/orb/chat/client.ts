@@ -75,19 +75,7 @@ const orbChatClient = createOrbChatClient({
     logger,
 });
 
-// Only the calls the app actually makes are re-exported. createChat / getChatChannel /
-// getChatChannelByUser stay behind resolveDmChannel, whose deduplication is what keeps two
-// simultaneous "message this profile" clicks from creating two channels.
-export const {
-    completeInteractiveAction,
-    createChatRealtimeSession,
-    createDirectTipInteractiveAction,
-    getChannelCounters,
-    getChatChannels,
-    getChatMessages,
-    getInteractiveAction,
-    markMessageAsRead,
-    resolveDmChannel,
-    searchProfiles,
-    sendMessage,
-} = orbChatClient;
+// Only the calls the app actually makes are re-exported. Conversations moved to the standalone DM
+// app (apps/dm), which builds its own client from the same package — what is left here is the one
+// call the host still makes on its own: the sidebar badge's unread counters.
+export const { getChannelCounters } = orbChatClient;

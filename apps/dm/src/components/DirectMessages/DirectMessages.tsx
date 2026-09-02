@@ -4,6 +4,7 @@ import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import type { ChatChannel, ChatMessage, UserMetadata } from '@dimensiondev/orb-chat';
 import { isSameDmAccount } from '@dimensiondev/orb-chat';
+import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
@@ -39,6 +40,7 @@ import {
     useDmLastMessages,
     useStartDmChat,
 } from '#/hooks/useDirectMessages.js';
+import { useDmPanelVisibility } from '#/hooks/useDmPanelVisibility.js';
 import { useDmRealtime } from '#/hooks/useDmRealtime.js';
 import { useDmSearchParams } from '#/hooks/useDmSearchParams.js';
 
@@ -174,8 +176,11 @@ export const DirectMessages = memo(function DirectMessages() {
             }),
         [activeConversationId, conversations, restoredConversation, retainedConversation, selectedTab],
     );
-    const isThreadVisible = isDmThreadVisible(isDesktop, isMobileThreadOpen);
-    const isActiveConversationViewed = isDmThreadActive(Boolean(activeConversation), isDesktop, isMobileThreadOpen);
+    // A minimized floating window stays mounted, so "on screen" is the host's call, not the DOM's.
+    const isPanelVisible = useDmPanelVisibility(isPanel);
+    const isThreadVisible = isPanelVisible && isDmThreadVisible(isDesktop, isMobileThreadOpen);
+    const isActiveConversationViewed =
+        isPanelVisible && isDmThreadActive(Boolean(activeConversation), isDesktop, isMobileThreadOpen);
     const viewedConversationId = isActiveConversationViewed ? activeConversation?.id : undefined;
     useDmRealtime(authenticatedAccount, viewedConversationId);
     const visibleConversations = useMemo(
@@ -295,6 +300,11 @@ export const DirectMessages = memo(function DirectMessages() {
     ]);
 
     useEffect(() => {
+        // Panel mode is a single conversation with no list behind it: every shortcut here either
+        // reveals that list or switches the peer, which would silently desync the host's chrome
+        // from the conversation on screen.
+        if (isPanel) return;
+
         const handleKeyDown = (event: KeyboardEvent) => {
             const target = event.target instanceof HTMLElement ? event.target : null;
             const isEditable =
@@ -330,7 +340,14 @@ export const DirectMessages = memo(function DirectMessages() {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [activeConversationId, displayedConversations, handleConversationSelect, isMobileThreadOpen, isNewMessageOpen]);
+    }, [
+        activeConversationId,
+        displayedConversations,
+        handleConversationSelect,
+        isMobileThreadOpen,
+        isNewMessageOpen,
+        isPanel,
+    ]);
 
     if (!identity) {
         return (
@@ -367,34 +384,36 @@ export const DirectMessages = memo(function DirectMessages() {
     return (
         <div className="h-dvh min-h-0 w-full overflow-hidden bg-primaryBottom md:border-r md:border-line">
             <div className="flex h-full min-h-0">
-                <div
-                    id="dm-conversation-list"
-                    inert={isDesktop ? isConversationListCollapsed : false}
-                    aria-hidden={isDesktop ? isConversationListCollapsed : false}
-                    className={classNames(
-                        'shrink-0 overflow-hidden transition-[width,opacity] duration-200 ease-out motion-reduce:transition-none',
-                        isMobileThreadOpen ? 'hidden md:flex' : 'flex w-full',
-                        {
-                            'md:pointer-events-none md:w-0 md:opacity-0': isConversationListCollapsed,
-                            'md:w-[350px] md:opacity-100': !isConversationListCollapsed,
-                        },
-                    )}
-                >
-                    <ConversationList
-                        activeConversationId={highlightedConversationId}
-                        conversations={visibleConversations}
-                        currentAvatarUrl={identity.profile?.pfp ?? undefined}
-                        error={channelsQuery.error}
-                        isLoading={channelsQuery.isPending}
-                        search={search}
-                        selectedTab={selectedTab}
-                        onConversationSelect={handleConversationSelect}
-                        onNewMessage={() => setIsNewMessageOpen(true)}
-                        onRetry={() => void channelsQuery.refetch()}
-                        onSearchChange={setSearch}
-                        onTabChange={handleTabChange}
-                    />
-                </div>
+                {isPanel ? null : (
+                    <div
+                        id="dm-conversation-list"
+                        inert={isDesktop ? isConversationListCollapsed : false}
+                        aria-hidden={isDesktop ? isConversationListCollapsed : false}
+                        className={classNames(
+                            'shrink-0 overflow-hidden transition-[width,opacity] duration-200 ease-out motion-reduce:transition-none',
+                            isMobileThreadOpen ? 'hidden md:flex' : 'flex w-full',
+                            {
+                                'md:pointer-events-none md:w-0 md:opacity-0': isConversationListCollapsed,
+                                'md:w-[350px] md:opacity-100': !isConversationListCollapsed,
+                            },
+                        )}
+                    >
+                        <ConversationList
+                            activeConversationId={highlightedConversationId}
+                            conversations={visibleConversations}
+                            currentAvatarUrl={identity.profile?.pfp ?? undefined}
+                            error={channelsQuery.error}
+                            isLoading={channelsQuery.isPending}
+                            search={search}
+                            selectedTab={selectedTab}
+                            onConversationSelect={handleConversationSelect}
+                            onNewMessage={() => setIsNewMessageOpen(true)}
+                            onRetry={() => void channelsQuery.refetch()}
+                            onSearchChange={setSearch}
+                            onTabChange={handleTabChange}
+                        />
+                    </div>
+                )}
 
                 <div className={isMobileThreadOpen ? 'flex min-w-0 flex-1' : 'hidden min-w-0 flex-1 md:flex'}>
                     {activeConversation ? (
@@ -409,6 +428,12 @@ export const DirectMessages = memo(function DirectMessages() {
                             onBack={isPanel ? undefined : () => setIsMobileThreadOpen(false)}
                             onConversationListToggle={conversationListToggle}
                         />
+                    ) : isPanel ? (
+                        // The panel always opens on a target: no conversation yet means the channel
+                        // is still being resolved or created, and there is no list to fall back on.
+                        <div className="grid flex-1 place-items-center">
+                            <LoadingIcon size={24} />
+                        </div>
                     ) : (
                         <div className="relative flex flex-1 flex-col items-center justify-center px-6 text-center">
                             {conversationListToggle ? (
@@ -439,13 +464,15 @@ export const DirectMessages = memo(function DirectMessages() {
                 </div>
             </div>
 
-            <NewMessageModal
-                account={identity.account}
-                contacts={conversations}
-                open={isNewMessageOpen}
-                onClose={() => setIsNewMessageOpen(false)}
-                onSelect={handleContactSelect}
-            />
+            {isPanel ? null : (
+                <NewMessageModal
+                    account={identity.account}
+                    contacts={conversations}
+                    open={isNewMessageOpen}
+                    onClose={() => setIsNewMessageOpen(false)}
+                    onSelect={handleContactSelect}
+                />
+            )}
         </div>
     );
 });

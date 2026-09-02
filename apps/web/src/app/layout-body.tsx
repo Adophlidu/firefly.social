@@ -7,7 +7,7 @@ import { type ReactNode, Suspense } from 'react';
 
 import { useAgent } from '#/components/AgentProvider.js';
 import { AmbientBackground } from '#/components/AmbientBackground.js';
-import { DirectMessagePanelHost } from '#/components/DirectMessages/DirectMessagePanelHost.js';
+import { DirectMessagePanelHost } from '#/components/DirectMessagePanelHost.js';
 import { SilentErrorBoundary } from '#/components/ErrorBoundary/index.js';
 import { HomeSessionCoordinator } from '#/components/HomeSessionCoordinator.js';
 import { IfPathname } from '#/components/IfPathname.js';

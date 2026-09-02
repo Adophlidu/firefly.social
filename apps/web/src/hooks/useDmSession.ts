@@ -1,33 +1,36 @@
 'use client';
 
 import { SessionType } from '@dimensiondev/enums';
-import type { GetChannelsParams } from '@dimensiondev/orb-chat';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import { queryClient } from '#/configs/queryClient.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 import { getChannelCounters } from '#/providers/orb/chat/client.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
-// The sidebar unread badge renders on every page, so these lightweight identity/counter hooks live
-// here — away from the conversation, media, and upload code in useDirectMessages.ts — to keep that
-// heavy graph out of the shared bundle. useDirectMessages.ts re-exports them for back-compat.
+// The conversations themselves live in the standalone DM app (apps/dm), embedded on /messages and
+// in the floating panel. What stays here is what has to keep working on every other page: the DM
+// identity and the sidebar's unread badge, which polls on its own rather than depending on an
+// iframe being mounted.
 
-export const dmKeys = {
-    root: (account: string) => ['dm', account.toLowerCase()] as const,
-    channelsRoot: (account: string) => [...dmKeys.root(account), 'channels'] as const,
-    channels: (account: string, filter: GetChannelsParams, view: 'inbox' | 'requests' = 'inbox') =>
-        [...dmKeys.channelsRoot(account), view, filter] as const,
-    messages: (account: string, channelId: string) => [...dmKeys.root(account), 'messages', channelId] as const,
-    lastMessage: (account: string, channelId: string) => [...dmKeys.root(account), 'last-message', channelId] as const,
-    lastMessageVersion: (account: string, channelId: string, lastMessageAt: string | null) =>
-        [...dmKeys.lastMessage(account, channelId), lastMessageAt] as const,
-    targetChannel: (account: string, targetAccount: string) =>
-        [...dmKeys.root(account), 'target-channel', targetAccount.trim().toLowerCase()] as const,
+const DM_QUERY_ROOT = 'dm';
+
+const dmKeys = {
+    root: (account: string) => [DM_QUERY_ROOT, account.toLowerCase()] as const,
     counters: (account: string) => [...dmKeys.root(account), 'counters'] as const,
-    interactiveAction: (account: string, id: string) => [...dmKeys.root(account), 'interactive-action', id] as const,
-    search: (account: string, query: string) => [...dmKeys.root(account), 'search', query] as const,
 };
+
+/**
+ * Refresh the sidebar badge after a DM surface closes.
+ *
+ * Conversations are read inside the iframe's own query client, so nothing here learns that the
+ * unread count dropped; without this the badge keeps the pre-visit number for up to one poll
+ * interval. Account-agnostic on purpose — the signed-in account may have changed inside the frame.
+ */
+export function invalidateDmCounters() {
+    void queryClient.invalidateQueries({ queryKey: [DM_QUERY_ROOT] });
+}
 
 export function useActiveDmIdentity() {
     const profile = useLensProfileStore.use.currentProfile();

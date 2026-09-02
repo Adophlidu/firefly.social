@@ -4,6 +4,7 @@ import { runInSafe } from '@dimensiondev/utils/runInSafe';
 import { isSameEthereumAddress } from '@dimensiondev/web3/utils';
 
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { openAndWaitForCloseAddLensManagerModal } from '#/controllers/openAddLensManagerModal.js';
 import { closeLoginModal } from '#/controllers/openLoginModal.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
@@ -21,10 +22,14 @@ export async function setPrivyAsLensManager(account: Account): Promise<Boolean> 
 
     // 2. try adding signer for privy
     runInSafe(() =>
-        iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_ADD_SESSION_SIGNER, {
-            address: privyEvmAddress,
-            signers: [], // !: For on-device this should be empty array, only can specify a special signer for TEE
-        }),
+        iframeBridgeProvider.request(
+            IframeBridgeMethod.FIREFLY_WALLET_ADD_SESSION_SIGNER,
+            {
+                address: privyEvmAddress,
+                signers: [], // !: For on-device this should be empty array, only can specify a special signer for TEE
+            },
+            { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+        ),
     );
 
     // 3. get lens owner address

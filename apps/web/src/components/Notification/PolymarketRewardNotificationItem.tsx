@@ -6,6 +6,7 @@ import { Trans } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
 
 import { TimestampFormatter } from '#/components/TimeStampFormatter.js';
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { waitForAuthorization } from '#/helpers/waitForPrivyAuthorization.js';
 import type { PolymarketRewardNotification } from '#/providers/types/Firefly.js';
 import { useFireflyWalletStore } from '#/store/useFireflyWalletStore.js';
@@ -22,9 +23,11 @@ export function PolymarketRewardNotificationItem({ notification }: PolymarketRew
         if (!useFireflyWalletStore.getState().isAuthorized) {
             await waitForAuthorization();
         }
-        iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE, {
-            path: '/bet/history?tab=trading-activities',
-        });
+        iframeBridgeProvider.request(
+            IframeBridgeMethod.FIREFLY_WALLET_NAVIGATE,
+            { path: '/bet/history?tab=trading-activities' },
+            { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+        );
         useGlobalState.getState().updateFireflyWalletIsOpen(true);
     };
 

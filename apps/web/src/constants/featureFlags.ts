@@ -2,6 +2,8 @@ import { STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 
 export const FEATURE_FLAGS = {
-    messages: envs.external.NEXT_PUBLIC_PERPS_DM === STATUS.Enabled,
+    // One switch for every DM surface: the /dm-iframe rewrite, the /messages embed, the floating
+    // panel, and the entry points that open them.
+    messages: envs.external.NEXT_PUBLIC_DM === STATUS.Enabled,
     perpetuals: envs.external.NEXT_PUBLIC_PERPS_FEATURES === STATUS.Enabled,
 } as const;

@@ -972,7 +972,7 @@ Packages with Single Version
  @statoscope/webpack-stats-extension-package-info@5.29.0
  @statoscope/webpack-ui@5.29.0
  @supabase/phoenix@0.4.5
-*@supabase/realtime-js@2.110.9
+ @supabase/realtime-js@2.110.9
  @svgr/babel-plugin-add-jsx-attribute@8.0.0
  @svgr/babel-plugin-remove-jsx-attribute@8.0.0
  @svgr/babel-plugin-remove-jsx-empty-expression@8.0.0

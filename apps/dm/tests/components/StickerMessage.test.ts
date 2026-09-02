@@ -1,9 +1,11 @@
 /// @vitest-environment jsdom
 
 import { StickerMessage } from '@dimensiondev/ui/StickerMessage';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+
+import { render } from '#tests/helpers/render.js';
 
 afterEach(cleanup);
 

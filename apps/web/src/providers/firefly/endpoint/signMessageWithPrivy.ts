@@ -6,6 +6,7 @@ import urlcat from 'urlcat';
 import { toHex } from 'viem';
 import { lens } from 'viem/chains';
 
+import { FIREFLY_WALLET_IFRAME_ID } from '#/constants/fireflyWallet.js';
 import { ensureCreatedFireflyWallet } from '#/helpers/ensureCreatedFireflyWallet.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { fireflySessionHolder } from '#/providers/firefly/SessionHolder.js';
@@ -16,11 +17,15 @@ async function signMessageWithNativePrivy(message: string) {
     const wallet = await ensureCreatedFireflyWallet();
     if (!wallet) throw new Error('Failed to ensure Firefly wallet');
 
-    return iframeBridgeProvider.request(IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE, {
-        chainId: toHex(lens.id),
-        address: wallet.address,
-        message,
-    });
+    return iframeBridgeProvider.request(
+        IframeBridgeMethod.FIREFLY_WALLET_SIGN_MESSAGE,
+        {
+            chainId: toHex(lens.id),
+            address: wallet.address,
+            message,
+        },
+        { targetIframeId: FIREFLY_WALLET_IFRAME_ID },
+    );
 }
 
 export async function signMessageWithPrivy(message: string, encoding = 'utf-8') {

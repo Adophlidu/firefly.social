@@ -1,10 +1,7 @@
-import { STATUS } from '@dimensiondev/enums';
-import { envs } from '@dimensiondev/envs/web';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { notFound } from 'next/navigation.js';
 import { Suspense } from 'react';
 
-import { DirectMessages } from '#/components/DirectMessages/DirectMessages.js';
 import { DmEmbed } from '#/components/DmEmbed.js';
 import { FEATURE_FLAGS } from '#/constants/featureFlags.js';
 
@@ -15,34 +12,20 @@ const fallback = (
 );
 
 /**
- * How the two flags compose:
+ * `FEATURE_FLAGS.messages` (`NEXT_PUBLIC_DM`) is the single switch for DM: it opens the
+ * `/dm-iframe` rewrite (see proxy/handlers/disabledRoutes.ts) and decides that this route embeds
+ * the standalone app served through it. With the flag off, the route 404s.
  *
- * - `NEXT_PUBLIC_DM` is the switch for the standalone DM app. It already opens the `/dm-iframe`
- *   rewrite (see proxy/handlers/disabledRoutes.ts), and here it decides that `/messages` embeds
- *   that app — so one flag turns on both halves of the embed, and it is self-sufficient: it does
- *   not also require the legacy flag, which Phase 4 deletes.
- * - `FEATURE_FLAGS.messages` (`NEXT_PUBLIC_PERPS_DM`) keeps gating the in-app implementation that
- *   stays here as the rollback path, plus the in-app entry points (sidebar, profile actions).
- *
- * With neither on, the route 404s exactly as before.
- *
- * Both branches read the URL's search params (`?channel=` / `?to=`), so both need the Suspense
- * boundary: with `cacheComponents` on, a `useSearchParams` call that is not suspended fails the
- * build's prerender of this route.
+ * `DmEmbed` reads the URL's search params (`?channel=` / `?to=` / `?tab=`), so it needs the
+ * Suspense boundary: with `cacheComponents` on, a `useSearchParams` call that is not suspended
+ * fails the build's prerender of this route.
  */
 export default function Page() {
-    if (envs.external.NEXT_PUBLIC_DM === STATUS.Enabled)
-        return (
-            <Suspense fallback={fallback}>
-                <DmEmbed />
-            </Suspense>
-        );
-
     if (!FEATURE_FLAGS.messages) notFound();
 
     return (
         <Suspense fallback={fallback}>
-            <DirectMessages />
+            <DmEmbed />
         </Suspense>
     );
 }

@@ -1045,9 +1045,6 @@ importers:
       '@solana/web3.js':
         specifier: 1.98.4
         version: 1.98.4(bufferutil@4.1.0)(typescript@7.0.2)(utf-8-validate@6.0.6)
-      '@supabase/realtime-js':
-        specifier: ^2.110.9
-        version: 2.110.9
       '@tanstack/react-query':
         specifier: 5.85.9
         version: 5.85.9(react@19.2.8)
