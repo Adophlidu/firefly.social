@@ -5,6 +5,7 @@ import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { Modal } from '@dimensiondev/ui/Modal';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { delay } from '@dimensiondev/utils/delay';
 import { privyVisibleChains, visibleChains } from '@dimensiondev/web3/chains';
 import { isSameAddress, isValidAddressEthereum } from '@dimensiondev/web3/utils';
@@ -18,7 +19,6 @@ import { readContracts } from 'wagmi/actions';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { FilterPopover } from '#/components/Search/SearchContentPanel.js';
-import { SearchInput } from '#/components/Search/SearchInput.js';
 import { wagmiConfig } from '#/configs/wagmiClient.js';
 import { PRIVY_CONNECTOR_ID } from '#/constants/privy.js';
 import { enqueueSuccessMessage, enqueueWarningMessage } from '#/helpers/enqueueMessage.js';

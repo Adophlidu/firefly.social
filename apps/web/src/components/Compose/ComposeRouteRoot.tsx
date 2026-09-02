@@ -32,8 +32,7 @@ export function ComposeRouteRoot() {
     const pathname = location.pathname;
 
     const isDraft = pathname === '/draft';
-    const isGif = pathname === '/gif';
-    const enableBack = isDraft || isGif;
+    const enableBack = isDraft;
 
     const draftButton = (
         <DraftButton
@@ -69,7 +68,7 @@ export function ComposeRouteRoot() {
                             {[...state.matches].reverse().find((x) => x.context.title)?.context.title ?? (
                                 <Trans>Compose</Trans>
                             )}
-                            {!isMedium && !isDraft && !isGif && !lockThread ? draftButton : null}
+                            {!isMedium && !isDraft && !lockThread ? draftButton : null}
                         </div>
                     }
                     actions={enableBack ? null : isMedium ? lockThread ? null : draftButton : <ComposeSend />}

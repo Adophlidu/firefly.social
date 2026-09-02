@@ -5,6 +5,7 @@ import SearchIcon from '@dimensiondev/assets/search.svg';
 import { ExploreType, PageRoute, SearchType } from '@dimensiondev/enums';
 import { useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { BackButton } from '@dimensiondev/ui/BackButton';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { Section } from '@dimensiondev/ui/Section';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
@@ -13,7 +14,6 @@ import { skipToken, useQuery } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation.js';
 import { type HTMLProps, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { STALE_TIMES } from '#/constants/query.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';

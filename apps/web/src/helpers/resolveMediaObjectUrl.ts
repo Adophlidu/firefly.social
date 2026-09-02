@@ -44,7 +44,7 @@ export function createGifMediaObject(gif: PickedGif): MediaObject {
         urls: {
             [gif.source]: gif.images.original.url,
         },
-        thumb: GIF_SOURCES_WITH_STILL_THUMB.includes(gif.source as MediaSource) ? gif.images.preview.url : undefined,
+        thumb: GIF_SOURCES_WITH_STILL_THUMB.includes(gif.source) ? gif.images.preview?.url : undefined,
         gifPlayerSlugs: gif.slugs,
     };
 }

@@ -1,4 +1,6 @@
-import { gifWorker } from '@dimensiondev/workers-client';
+import { compact } from 'lodash-es';
+
+import { fetchGiphyPage, type GiphyPage, type GiphyResult, toPositiveNumber } from '#/services/fetchGiphyGifs.js';
 
 export interface DmGif {
     id: string;
@@ -8,25 +10,9 @@ export interface DmGif {
     height: number;
 }
 
-interface GiphyImage {
-    url?: string;
-    webp?: string;
-    width?: string;
-    height?: string;
-}
-
-interface GiphyResult {
-    id?: string;
-    images?: {
-        downsized?: GiphyImage;
-        fixed_width?: GiphyImage;
-        original?: GiphyImage;
-    };
-}
-
-function toPositiveNumber(value: string | undefined, fallback: number) {
-    const number = Number(value);
-    return Number.isFinite(number) && number > 0 ? number : fallback;
+interface FetchDmGifsOptions {
+    offset?: number;
+    signal?: AbortSignal;
 }
 
 export function formatDmGif(result: GiphyResult): DmGif | null {
@@ -48,25 +34,14 @@ export function formatDmGif(result: GiphyResult): DmGif | null {
 }
 
 /**
- * Fetches GIPHY results through our own worker rather than calling GIPHY from
- * the browser: the API key stays a worker secret and the worker caches identical
- * pages across users.
- *
- * An empty keyword returns the trending list rather than an empty search.
+ * One page of GIFs for the DM picker. DM sends the GIF as a plain url, so it
+ * picks lighter renditions than the composer does.
  */
-export async function fetchDmGifs(query: string, signal?: AbortSignal): Promise<DmGif[]> {
-    const normalizedQuery = query.trim();
-    const response = await gifWorker.gif.giphy.$get(
-        { query: { q: normalizedQuery || undefined } },
-        { init: { signal } },
-    );
+export async function fetchDmGifs(
+    query: string,
+    { offset, signal }: FetchDmGifsOptions = {},
+): Promise<GiphyPage<DmGif>> {
+    const page = await fetchGiphyPage({ q: query, offset, signal });
 
-    if (!response.ok) throw new Error(`Failed to fetch GIFs (status ${response.status})`);
-
-    const { data } = (await response.json()) as { data?: GiphyResult[] };
-
-    return (data ?? []).flatMap((result) => {
-        const gif = formatDmGif(result);
-        return gif ? [gif] : [];
-    });
+    return { data: compact(page.data.map(formatDmGif)), nextOffset: page.nextOffset };
 }

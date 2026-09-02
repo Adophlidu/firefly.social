@@ -27,6 +27,10 @@
             "types": "./src/cjkFriendlyStrong.ts",
             "import": "./src/cjkFriendlyStrong.ts"
         },
+        "./gifPickerTypes": {
+            "types": "./src/gifPickerTypes.ts",
+            "import": "./src/gifPickerTypes.ts"
+        },
         "./chatToolTypes": {
             "types": "./src/chatToolTypes.ts",
             "import": "./src/chatToolTypes.ts"

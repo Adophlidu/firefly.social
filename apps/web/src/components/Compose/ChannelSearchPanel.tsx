@@ -8,6 +8,7 @@ import { Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { nFormatter } from '@dimensiondev/utils/nFormatter';
 import { PopoverPanel, Transition } from '@headlessui/react';
@@ -15,7 +16,6 @@ import { Trans } from '@lingui/react/macro';
 import { Fragment, type HTMLProps, useState } from 'react';
 
 import { Avatar } from '#/components/Avatar.js';
-import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SocialSourceIcon } from '#/components/SocialSourceIcon.js';
 import { openPostRestrictionModal } from '#/controllers/openPostRestrictionModal.js';
 import { isSameChannel } from '#/helpers/isSameChannel.js';

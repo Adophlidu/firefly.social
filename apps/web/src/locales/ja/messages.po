@@ -1408,10 +1408,6 @@ msgstr "スナップショットのいいねを取り消しました。"
 msgid "Connecting"
 msgstr "接続中"
 
-msgctxt "GIF category"
-msgid "Recent"
-msgstr "最近"
-
 msgid "Translated"
 msgstr "翻訳済み"
 
@@ -1576,6 +1572,9 @@ msgstr "または<0>現在のウォレット</0>からアカウントを選択�
 
 msgid "Sign in Confirmation"
 msgstr "ログイン確認"
+
+msgid "Recents"
+msgstr ""
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -3632,6 +3631,9 @@ msgstr "注文の変更に失敗しました"
 
 msgid "Updating…"
 msgstr "更新中…"
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "拒否されました"

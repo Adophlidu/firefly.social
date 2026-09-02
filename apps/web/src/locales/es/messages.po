@@ -1417,10 +1417,6 @@ msgstr "Instantánea ya no marcada con Me gusta."
 msgid "Connecting"
 msgstr "Conectando"
 
-msgctxt "GIF category"
-msgid "Recent"
-msgstr "Recientes"
-
 msgid "Translated"
 msgstr "Traducido"
 
@@ -1585,6 +1581,9 @@ msgstr "O selecciona una cuenta de tu<0>billetera actual</0>"
 
 msgid "Sign in Confirmation"
 msgstr "Confirmación de Inicio de Sesión"
+
+msgid "Recents"
+msgstr ""
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -3656,6 +3655,9 @@ msgstr "No se pudo modificar la orden"
 
 msgid "Updating…"
 msgstr "Actualizando…"
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "Denegado"

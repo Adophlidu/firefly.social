@@ -1408,10 +1408,6 @@ msgstr "스냅샷 좋아요가 취소되었습니다."
 msgid "Connecting"
 msgstr "연결 중"
 
-msgctxt "GIF category"
-msgid "Recent"
-msgstr "최근"
-
 msgid "Translated"
 msgstr "번역됨"
 
@@ -1576,6 +1572,9 @@ msgstr "또는 <0>현재 지갑</0>에서 계정을 선택하세요"
 
 msgid "Sign in Confirmation"
 msgstr "로그인 확인"
+
+msgid "Recents"
+msgstr ""
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -3632,6 +3631,9 @@ msgstr "주문 수정에 실패했습니다"
 
 msgid "Updating…"
 msgstr "업데이트 중…"
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "거부됨"

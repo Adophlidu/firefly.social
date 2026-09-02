@@ -202,8 +202,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                                                 categorySlug={category.slug}
                                                 group={group}
                                                 expanded={
-                                                    isFiltering ||
-                                                    expanded.has(groupKey(category.slug, group.slug))
+                                                    isFiltering || expanded.has(groupKey(category.slug, group.slug))
                                                 }
                                                 pathname={pathname}
                                                 onToggle={() => toggleExpanded(groupKey(category.slug, group.slug))}

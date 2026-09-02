@@ -53,8 +53,6 @@
         "@dimensiondev/workers-client": "workspace:*",
         "@farcaster/core": "^0.18.11",
         "@farcaster/miniapp-host": "^0.2.16",
-        "@giphy/js-fetch-api": "^5.7.0",
-        "@giphy/react-components": "^10.1.2",
         "@headlessui/react": "^2.2.10",
         "@heroicons/react": "^2.2.0",
         "@lens-chain/storage-client": "^1.0.6",

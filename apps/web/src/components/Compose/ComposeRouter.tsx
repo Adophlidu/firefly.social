@@ -6,7 +6,6 @@ import { createMemoryHistory, createRootRoute, createRoute, createRouter } from 
 import { ComposeRouteRoot } from '#/components/Compose/ComposeRouteRoot.js';
 import { ComposeUI, Title } from '#/components/Compose/ComposeUI.js';
 import { DraftPage } from '#/components/Compose/DraftPage.js';
-import { GifSelector } from '#/components/Gif/GifSelector.js';
 
 const rootRoute = createRootRoute({
     component: ComposeRouteRoot,
@@ -30,16 +29,7 @@ const draftRoute = createRoute({
     }),
 });
 
-const gifRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: 'gif',
-    component: () => <GifSelector onSelected={() => router.navigate({ to: '/', replace: true })} />,
-    beforeLoad: () => ({
-        title: <Trans>GIFs</Trans>,
-    }),
-});
-
-const routeTree = rootRoute.addChildren([composeRoute, draftRoute, gifRoute]);
+const routeTree = rootRoute.addChildren([composeRoute, draftRoute]);
 
 const memoryHistory = createMemoryHistory({
     initialEntries: ['/'],

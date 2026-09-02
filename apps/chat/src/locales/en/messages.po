@@ -175,6 +175,9 @@ msgstr "Remove image"
 msgid "Made with AI"
 msgstr "Made with AI"
 
+msgid "Retry"
+msgstr "Retry"
+
 msgid "Get Post"
 msgstr "Get Post"
 
@@ -275,6 +278,9 @@ msgstr "This feature is currently unavailable in your region."
 
 msgid "Open in new tab"
 msgstr "Open in new tab"
+
+msgid "Recents"
+msgstr "Recents"
 
 msgid "Used {count} tools"
 msgstr "Used {count} tools"
@@ -634,6 +640,9 @@ msgstr "Most capable"
 
 msgid "You've hit rock bottom."
 msgstr "You've hit rock bottom."
+
+msgid "No GIFs found"
+msgstr "No GIFs found"
 
 msgid "Denied"
 msgstr "Denied"
@@ -1167,11 +1176,17 @@ msgstr "Opened {count} site previews"
 msgid "Loaded 1 skill"
 msgstr "Loaded 1 skill"
 
+msgid "Search..."
+msgstr "Search..."
+
 msgid "Loading"
 msgstr "Loading"
 
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 Liquidity"
+
+msgid "GIFs"
+msgstr "GIFs"
 
 msgid "Close"
 msgstr "Close"

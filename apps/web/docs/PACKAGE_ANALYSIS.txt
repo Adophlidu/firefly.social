@@ -570,10 +570,10 @@ Packages with Single Version
  @floating-ui/utils@0.2.11
  @giphy/colors@1.0.1
  @giphy/js-analytics@5.0.0
-*@giphy/js-fetch-api@5.8.0
+ @giphy/js-fetch-api@5.8.0
  @giphy/js-types@5.1.0
  @giphy/js-util@5.2.0
-*@giphy/react-components@10.1.2
+ @giphy/react-components@10.1.2
  @gql.tada/cli-utils@1.7.4
  @gql.tada/internal@1.0.10
  @grpc/grpc-js@1.9.16

@@ -7,6 +7,7 @@ import MenuIcon from '@dimensiondev/assets/menu.svg';
 import { PageRoute } from '@dimensiondev/enums';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { isRoutePathname } from '@dimensiondev/utils/isRoutePathname';
 import { stripLocalePathname } from '@dimensiondev/utils/stripLocalePathname';
@@ -16,7 +17,6 @@ import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 
 
 import { HomeTabs } from '#/components/HomeTab/index.js';
 import { ProfileAvatar } from '#/components/ProfileAvatar.js';
-import { SearchInput } from '#/components/Search/SearchInput.js';
 import { SearchRecommendation } from '#/components/Search/SearchRecommendation.js';
 import { IS_FIREFOX } from '#/constants/browser.js';
 import { parseDiscoverPageUrl } from '#/helpers/parseDiscoverPageUrl.js';

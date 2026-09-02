@@ -418,11 +418,10 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                     <ArrowUpIcon width={17} height={17} />
                 </button>
             </div>
-            <DmGifPicker
-                open={isGifPickerOpen}
-                onClose={() => setIsGifPickerOpen(false)}
-                onSelect={handleGifSelected}
-            />
+            {/* Mounted only while open, so a closed picker holds no query and every open starts fresh. */}
+            {isGifPickerOpen ? (
+                <DmGifPicker open onClose={() => setIsGifPickerOpen(false)} onSelect={handleGifSelected} />
+            ) : null}
         </div>
     );
 });

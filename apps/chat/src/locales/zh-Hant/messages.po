@@ -174,6 +174,9 @@ msgstr "移除圖片"
 msgid "Made with AI"
 msgstr "AI 創作"
 
+msgid "Retry"
+msgstr ""
+
 msgid "Get Post"
 msgstr "取得貼文"
 
@@ -273,6 +276,9 @@ msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地區無法使用。"
 
 msgid "Open in new tab"
+msgstr ""
+
+msgid "Recents"
 msgstr ""
 
 msgid "Used {count} tools"
@@ -627,6 +633,9 @@ msgstr "能力最強"
 
 msgid "You've hit rock bottom."
 msgstr "你已經滾到底部啦～"
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "已拒絕"
@@ -1157,11 +1166,17 @@ msgstr "已開啟 {count} 個網站預覽"
 msgid "Loaded 1 skill"
 msgstr "已載入 1 個技能"
 
+msgid "Search..."
+msgstr ""
+
 msgid "Loading"
 msgstr "正在載入"
 
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
+
+msgid "GIFs"
+msgstr ""
 
 msgid "Close"
 msgstr "關閉"

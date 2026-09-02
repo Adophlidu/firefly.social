@@ -8,16 +8,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { Trans } from '@lingui/react/macro';
 import dayjs from 'dayjs';
-import {
-    type HTMLAttributes,
-    lazy,
-    memo,
-    type ReactNode,
-    Suspense,
-    useCallback,
-    useEffect,
-    useState,
-} from 'react';
+import { type HTMLAttributes, lazy, memo, type ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 
 import { fetchPriceChartSeries, fetchPriceChartTokenLogo } from '#/priceChartFetch.js';
 import {
@@ -95,7 +86,7 @@ function TokenLogo({ src, ticker }: { src?: string; ticker: string }) {
                 <img
                     src={resource.src}
                     alt={ticker}
-                    className="size-full rounded-full border bg-secondary object-cover"
+                    className="bg-secondary size-full rounded-full border object-cover"
                     onError={resource.onError}
                     onLoad={resource.onLoad}
                 />
@@ -191,8 +182,7 @@ export const PriceChartCard = memo(function PriceChartCard({
         hoverRecord && records.some((record) => record.date === hoverRecord.date) ? hoverRecord : undefined;
     const isUp = isPriceSeriesUp(records, activeHover);
     const resolvedChange = priceSeriesChangePercent(records, activeHover) ?? changePercent;
-    const resolvedPrice =
-        price ?? (records.length ? (formatPrice(records[records.length - 1]?.value) ?? '-') : '-');
+    const resolvedPrice = price ?? (records.length ? (formatPrice(records[records.length - 1]?.value) ?? '-') : '-');
     const displayPrice = activeHover ? (formatPrice(activeHover.value) ?? resolvedPrice) : resolvedPrice;
     const empty = emptyProp ?? (!pending && records.length === 0);
     const showRanges = ranges.length > 0 && (shouldFetch || rangeProp !== undefined || rangesProp !== undefined);

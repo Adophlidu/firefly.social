@@ -3,12 +3,11 @@
 import LineArrowUp from '@dimensiondev/assets/line-arrow-up.svg';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { NoResultsFallback, type NoResultsFallbackProps } from '@dimensiondev/ui/NoResultsFallback';
+import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
 import { Trans } from '@lingui/react/macro';
 import { Fragment, type PropsWithChildren, type ReactNode, useEffect, useRef, useState } from 'react';
-
-import { SearchInput } from '#/components/Search/SearchInput.js';
 
 interface FilterPopoverProps<F> {
     placeholder?: string;

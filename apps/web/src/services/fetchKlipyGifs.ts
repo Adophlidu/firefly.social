@@ -4,11 +4,11 @@ import { compact } from 'lodash-es';
 
 import { getKlipyFileSlug, klipyProxyUrl } from '#/helpers/klipyGif.js';
 import type { PickedGif } from '#/types/gif.js';
-import type { IGif } from '#/types/giphy.js';
 
 interface FetchKlipyGifsOptions {
     cursor?: string;
     q?: string;
+    signal?: AbortSignal;
 }
 
 interface KlipyMediaFormat {
@@ -48,24 +48,9 @@ export function formatKlipyGif(gif: KlipyGif): PickedGif | null {
     const still = preview ?? original;
 
     return {
-        type: 'gif',
         id: gif.id,
-        slug: gif.title,
-        url: gif.url,
-        bitly_gif_url: gif.url,
-        bitly_url: gif.url,
-        embed_url: gif.url,
-        username: '',
+        title,
         source: MediaSource.Klipy,
-        rating: 'g',
-        content_url: gif.url,
-        source_tld: '',
-        source_post_url: '',
-        is_indexable: true,
-        is_sticker: false,
-        import_datetime: '',
-        trending_datetime: '',
-        user: {} as unknown as IGif['user'],
         images: {
             original: {
                 url: original.url,
@@ -87,15 +72,7 @@ export function formatKlipyGif(gif: KlipyGif): PickedGif | null {
                 height: tinygif.dims[1],
                 size: tinygif.size?.toString(),
             },
-        } as IGif['images'],
-        title,
-        is_hidden: false,
-        is_scheduled: false,
-        is_removed: false,
-        tags: [],
-        bottle_data: {},
-        response_id: '',
-        analytics_response_payload: '',
+        },
         slugs: {
             mp4: getKlipyFileSlug(mp4?.url),
             webm: getKlipyFileSlug(webm?.url),
@@ -110,15 +87,16 @@ export function formatKlipyGif(gif: KlipyGif): PickedGif | null {
  *
  * An empty keyword returns the featured/trending list rather than an empty search.
  */
-export async function fetchKlipyGifs({ cursor, q }: FetchKlipyGifsOptions): Promise<{
+export async function fetchKlipyGifs({ cursor, q, signal }: FetchKlipyGifsOptions): Promise<{
     data: PickedGif[];
     cursor: string;
 }> {
     const query = { pos: cursor || undefined, locale: resolveLocale() };
+    const init = { init: { signal } };
 
     const response = await (q
-        ? gifWorker.gif.search.$get({ query: { ...query, q } })
-        : gifWorker.gif.featured.$get({ query }));
+        ? gifWorker.gif.search.$get({ query: { ...query, q } }, init)
+        : gifWorker.gif.featured.$get({ query }, init));
 
     if (!response.ok) throw new Error(`Failed to fetch GIFs (status ${response.status})`);
 

@@ -1408,10 +1408,6 @@ msgstr "已取消按赞。"
 msgid "Connecting"
 msgstr "連接中"
 
-msgctxt "GIF category"
-msgid "Recent"
-msgstr "最近"
-
 msgid "Translated"
 msgstr "已翻譯"
 
@@ -1576,6 +1572,9 @@ msgstr "或從您<0>當前錢包</0>中選擇賬戶"
 
 msgid "Sign in Confirmation"
 msgstr "登入確認"
+
+msgid "Recents"
+msgstr ""
 
 #. placeholder {0}: Math.floor(span / DAY_SPAN)
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+day%7D+other+%7B%23+days%7D%7D&pluralize_on=0
@@ -3632,6 +3631,9 @@ msgstr "修改訂單失敗"
 
 msgid "Updating…"
 msgstr "更新中…"
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "已拒絕"

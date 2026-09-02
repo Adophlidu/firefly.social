@@ -36,7 +36,7 @@ describe('formatKlipyGif', () => {
             slugs: { mp4: 'mp4Slug', webm: 'webmSlug' },
         });
         expect(gif?.images.original).toMatchObject({ url: `${BASE}/gifSlug.gif`, width: 498, height: 376 });
-        expect(gif?.images.preview.url).toBe(`${BASE}/previewSlug.jpg`);
+        expect(gif?.images.preview?.url).toBe(`${BASE}/previewSlug.jpg`);
         // Grid thumbnails are proxied so browsing never hits KLIPY directly.
         expect(gif?.images.preview_gif.url).toBe('https://k.gifs.bsky.app/ii/abc123/73/ac/tinySlug.gif');
     });
