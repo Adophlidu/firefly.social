@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+    isolateFireflyUiComments,
     markdownHasClientTool,
     MAX_CLIENT_TOOLS_PER_TURN,
     parseFireflyUiComment,
@@ -87,10 +88,13 @@ describe('splitMarkdownWithClientTools', () => {
         ]);
     });
 
-    it('leaves invalid comments in the markdown segment', () => {
+    it('omits invalid firefly-ui comments from markdown', () => {
         const bad = comment('@firefly/unknown', '{}');
         const source = `Hello.\n\n${bad}\n\nBye.`;
-        expect(splitMarkdownWithClientTools(source)).toEqual([{ type: 'markdown', text: source }]);
+        expect(splitMarkdownWithClientTools(source)).toEqual([
+            { type: 'markdown', text: 'Hello.\n\n' },
+            { type: 'markdown', text: '\n\nBye.' },
+        ]);
     });
 
     it(`caps at ${MAX_CLIENT_TOOLS_PER_TURN} widgets per turn`, () => {
@@ -98,16 +102,97 @@ describe('splitMarkdownWithClientTools', () => {
         const source = Array.from({ length: 5 }, () => PRICE_CHART).join('\n\n') + `\n\n${extra}`;
         const segments = splitMarkdownWithClientTools(source);
         expect(segments.filter((segment) => segment.type === 'client-tool')).toHaveLength(MAX_CLIENT_TOOLS_PER_TURN);
-        const tail = segments.at(-1);
-        expect(tail).toMatchObject({ type: 'markdown' });
-        if (tail?.type === 'markdown') {
-            expect(tail.text).toContain('@firefly/price-chart');
-        }
+        const markdown = segments
+            .filter((segment) => segment.type === 'markdown')
+            .map((segment) => (segment.type === 'markdown' ? segment.text : ''))
+            .join('');
+        expect(markdown).not.toContain('firefly-ui');
+        expect(markdown).not.toContain('@firefly/price-chart');
     });
 
-    it('does not extract an unclosed comment', () => {
+    it('never surfaces firefly-ui markup while the comment is still streaming in', () => {
+        const source = `ETH is about $3,421.\n\n${PRICE_CHART}\n\nThe move is mostly ETF flow.`;
+        let sawCard = false;
+        for (let index = 0; index <= source.length; index += 1) {
+            const segments = splitMarkdownWithClientTools(source.slice(0, index));
+            const markdown = segments
+                .filter((segment) => segment.type === 'markdown')
+                .map((segment) => (segment.type === 'markdown' ? segment.text : ''))
+                .join('');
+            expect(markdown).not.toContain('<!--');
+            expect(markdown).not.toContain('firefly-ui');
+            if (segments.some((segment) => segment.type === 'client-tool')) sawCard = true;
+        }
+        expect(sawCard).toBe(true);
+    });
+
+    it('omits an unclosed firefly-ui comment so streaming does not flash the markup', () => {
         const source = 'Lead.\n\n<!-- firefly-ui\n```@firefly/price-chart\n{"ticker":"ETH","id":"ethereum"}\n```\n';
+        expect(splitMarkdownWithClientTools(source)).toEqual([{ type: 'markdown', text: 'Lead.\n\n' }]);
+    });
+
+    it('omits a trailing comment opener that may become firefly-ui', () => {
+        expect(splitMarkdownWithClientTools('Lead.\n\n<!--')).toEqual([{ type: 'markdown', text: 'Lead.\n\n' }]);
+        expect(splitMarkdownWithClientTools('Lead.\n\n<!-- fi')).toEqual([{ type: 'markdown', text: 'Lead.\n\n' }]);
+        expect(splitMarkdownWithClientTools('<!-- firefly-ui')).toEqual([{ type: 'markdown', text: '' }]);
+    });
+
+    it('keeps an unclosed comment that cannot become firefly-ui', () => {
+        const source = 'Lead.\n\n<!-- TODO';
         expect(splitMarkdownWithClientTools(source)).toEqual([{ type: 'markdown', text: source }]);
+    });
+});
+
+describe('isolateFireflyUiComments', () => {
+    it('breaks an inline firefly-ui opener onto its own line', () => {
+        expect(isolateFireflyUiComments(`ETH is about $3,421.${PRICE_CHART}`)).toBe(
+            `ETH is about $3,421.\n${PRICE_CHART}`,
+        );
+    });
+
+    it('breaks a still-streaming inline opener onto its own line', () => {
+        expect(isolateFireflyUiComments('ETH is about $3,421.<!-- fire')).toBe('ETH is about $3,421.\n<!-- fire');
+        expect(isolateFireflyUiComments('ETH is about $3,421.<!-- firefly-ui\n```@firefly/price-chart\n{')).toBe(
+            'ETH is about $3,421.\n<!-- firefly-ui\n```@firefly/price-chart\n{',
+        );
+    });
+
+    it('leaves an already line-started comment untouched', () => {
+        const source = `ETH is about $3,421.\n${PRICE_CHART}\n\nMore.`;
+        expect(isolateFireflyUiComments(source)).toBe(source);
+    });
+
+    it('leaves a non-firefly-ui inline comment untouched', () => {
+        expect(isolateFireflyUiComments('text <!-- TODO --> more')).toBe('text <!-- TODO --> more');
+        expect(isolateFireflyUiComments('text <!-- TODO')).toBe('text <!-- TODO');
+    });
+
+    it('is a no-op when there is no comment', () => {
+        expect(isolateFireflyUiComments('just prose, no markup')).toBe('just prose, no markup');
+    });
+
+    it('keeps every streamed prefix free of firefly-ui markup once markdown-parsed', async () => {
+        const { IncrementalMarkdownParser } = await import('#/incrementalMarkdown.js');
+        const source = `ETH is about $3,421.${PRICE_CHART}\n\nThe move is mostly ETF flow.\n\nMore context.\n\nStill more.`;
+        const parser = new IncrementalMarkdownParser();
+        let sawCard = false;
+        for (let index = 1; index <= source.length; index += 1) {
+            const text = isolateFireflyUiComments(source.slice(0, index));
+            const { frozen, tail } = parser.update(text);
+            let markdown = '';
+            for (const slice of [...frozen, ...tail]) {
+                const slug = text.slice(slice.start, slice.end);
+                if (!slug) continue;
+                for (const segment of splitMarkdownWithClientTools(slug)) {
+                    if (segment.type === 'client-tool') sawCard = true;
+                    else markdown += segment.text;
+                }
+            }
+            expect(markdown).not.toContain('<!--');
+            expect(markdown).not.toContain('firefly-ui');
+            expect(markdown).not.toContain('```@firefly/');
+        }
+        expect(sawCard).toBe(true);
     });
 });
 

@@ -22,7 +22,7 @@ import remarkGfm from 'remark-gfm';
 
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
 import { ClientToolCard, type RenderClientTool, RenderClientToolContext } from '#/ClientToolCard.js';
-import { splitMarkdownWithClientTools } from '#/fireflyUi.js';
+import { isolateFireflyUiComments, splitMarkdownWithClientTools } from '#/fireflyUi.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
 import css from '#/Markdown.module.css';
@@ -329,7 +329,10 @@ export const Markdown = memo(function Markdown({
 }: MarkdownProps) {
     const { text, citations } = useMemo(() => {
         const rewritten = rewriteSearchCitations(children, citationTurns ?? EMPTY_TURNS);
-        return { text: rewriteInlineFootnotes(rewritten.text), citations: rewritten.citations };
+        return {
+            text: isolateFireflyUiComments(rewriteInlineFootnotes(rewritten.text)),
+            citations: rewritten.citations,
+        };
     }, [children, citationTurns]);
     const streamRef = useRef<StreamingMarkdownRenderer | null>(null);
     const content = useMemo(() => {
