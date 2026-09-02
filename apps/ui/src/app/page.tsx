@@ -1,7 +1,7 @@
-import { CATALOG } from '#/catalog/registry.js';
+import { CATALOG, countCategoryEntries } from '#/catalog/registry.js';
 import { Link } from '#/esm/Link.js';
 
-const totalEntries = CATALOG.reduce((sum, category) => sum + category.entries.length, 0);
+const totalEntries = CATALOG.reduce((sum, category) => sum + countCategoryEntries(category), 0);
 
 const CATEGORIES = [
     { name: 'Colors', href: '/colors', description: 'Theme tokens used across the Firefly product.', count: null },
@@ -9,7 +9,7 @@ const CATEGORIES = [
         name: category.label,
         href: `/${category.slug}/${category.entries[0].slug}`,
         description: category.description,
-        count: category.entries.length,
+        count: countCategoryEntries(category),
     })),
 ];
 

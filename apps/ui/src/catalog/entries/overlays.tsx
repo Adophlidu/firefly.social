@@ -5,8 +5,8 @@ import { ModalBody } from '@dimensiondev/ui/ModalBody';
 import { Menu, MenuItem } from '@headlessui/react';
 import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outline';
 
+import { modelsGroup } from '#/catalog/entries/models.js';
 import type { CatalogCategory } from '#/catalog/types.js';
-import { CredentialFormDialogDemo } from '#/components/catalog/chat/CredentialFormDialogDemo.js';
 import { InteractiveTippyDemo } from '#/components/catalog/overlays/InteractiveTippyDemo.js';
 import { ModalDemo } from '#/components/catalog/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/overlays/ModalTitleDemo.js';
@@ -33,27 +33,6 @@ export const overlaysCategory: CatalogCategory = {
 
 <Modal open={open} onClose={onClose} title="Confirm action" enableClose size="xs">
   <div className="p-4 text-sm text-second">Are you sure you want to continue? This cannot be undone.</div>
-</Modal>`,
-                },
-                {
-                    label: 'credential form',
-                    description:
-                        'apps/chat CredentialFormDialog — OKX API-key form on the shared Modal. The panel uses bg-lightBottom / dark:bg-darkBottom so the surface stays opaque, with no dim overlay.',
-                    render: <CredentialFormDialogDemo />,
-                    usage: `import { Modal } from '@dimensiondev/ui/Modal';
-
-<Modal
-  open={provider !== null}
-  onClose={onClose}
-  className="w-[calc(100%-40px)] text-left md:w-[420px]"
-  title={info.label}
-  enableClose
-  enableBackdrop={false}
->
-  <form className="flex flex-col gap-4 text-left">
-    <p className="text-xs text-second">Only you can use these keys. They are never shown again after they are saved.</p>
-    {/* Key / Secret / Passphrase */}
-  </form>
 </Modal>`,
                 },
             ],
@@ -266,4 +245,5 @@ import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
             ],
         },
     ],
+    groups: [modelsGroup],
 };

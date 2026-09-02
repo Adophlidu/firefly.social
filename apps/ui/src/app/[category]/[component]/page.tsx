@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation.js';
 
-import { FLAT_CATALOG, getAdjacentEntries, getCategory, getEntry } from '#/catalog/registry.js';
+import { FLAT_CATALOG, getAdjacentEntries, getCategory, getEntry, getFlatEntry } from '#/catalog/registry.js';
 import { Breadcrumb } from '#/components/chrome/Breadcrumb.js';
 import { ComponentFooterNav } from '#/components/chrome/ComponentFooterNav.js';
 import { ExampleCard } from '#/components/chrome/ExampleCard.js';
@@ -30,13 +30,22 @@ export default async function ComponentPage({ params }: Props) {
     if (!category || !entry) notFound();
 
     const { prev, next } = getAdjacentEntries(categorySlug, componentSlug);
+    const flat = getFlatEntry(categorySlug, componentSlug);
+    const group = flat?.groupSlug ? category.groups?.find((item) => item.slug === flat.groupSlug) : undefined;
+    const groupHref = group?.entries[0] ? `/${category.slug}/${group.entries[0].slug}` : undefined;
     const examplesWithHtml = await Promise.all(
         entry.examples.map(async (example) => ({ ...example, usageHtml: await highlightCode(example.usage) })),
     );
 
     return (
         <main className="mx-auto max-w-3xl px-6 py-16">
-            <Breadcrumb categoryLabel={category.label} categorySlug={category.slug} title={entry.title} />
+            <Breadcrumb
+                categoryLabel={category.label}
+                categorySlug={category.slug}
+                title={entry.title}
+                groupLabel={flat?.groupLabel}
+                groupHref={groupHref}
+            />
 
             <div className="mt-4 flex items-center gap-2">
                 <h1 className="text-3xl font-bold">{entry.title}</h1>

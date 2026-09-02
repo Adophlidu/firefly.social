@@ -5,9 +5,11 @@ interface BreadcrumbProps {
     categoryLabel: string;
     categorySlug: string;
     title: string;
+    groupLabel?: string;
+    groupHref?: string;
 }
 
-export function Breadcrumb({ categoryLabel, categorySlug, title }: BreadcrumbProps) {
+export function Breadcrumb({ categoryLabel, categorySlug, title, groupLabel, groupHref }: BreadcrumbProps) {
     const firstEntrySlug = getCategory(categorySlug)?.entries[0]?.slug;
     const categoryHref = firstEntrySlug ? `/${categorySlug}/${firstEntrySlug}` : `/${categorySlug}`;
 
@@ -20,6 +22,14 @@ export function Breadcrumb({ categoryLabel, categorySlug, title }: BreadcrumbPro
             <Link href={categoryHref} className="hover:text-fireflyBrand hover:underline">
                 {categoryLabel}
             </Link>
+            {groupLabel && groupHref ? (
+                <>
+                    <span aria-hidden>/</span>
+                    <Link href={groupHref} className="hover:text-fireflyBrand hover:underline">
+                        {groupLabel}
+                    </Link>
+                </>
+            ) : null}
             <span aria-hidden>/</span>
             <span className="text-main">{title}</span>
         </nav>

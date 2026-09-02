@@ -30,14 +30,33 @@ export const CATALOG: CatalogCategory[] = [
 export interface FlatCatalogEntry extends CatalogEntry {
     category: string;
     categoryLabel: string;
+    groupSlug?: string;
+    groupLabel?: string;
 }
 
-export const FLAT_CATALOG: FlatCatalogEntry[] = CATALOG.flatMap((category) =>
-    category.entries.map((entry) => ({ ...entry, category: category.slug, categoryLabel: category.label })),
-);
+export const FLAT_CATALOG: FlatCatalogEntry[] = CATALOG.flatMap((category) => [
+    ...category.entries.map((entry) => ({
+        ...entry,
+        category: category.slug,
+        categoryLabel: category.label,
+    })),
+    ...(category.groups ?? []).flatMap((group) =>
+        group.entries.map((entry) => ({
+            ...entry,
+            category: category.slug,
+            categoryLabel: category.label,
+            groupSlug: group.slug,
+            groupLabel: group.label,
+        })),
+    ),
+]);
 
 export function getCategory(categorySlug: string): CatalogCategory | undefined {
     return CATALOG.find((category) => category.slug === categorySlug);
+}
+
+export function countCategoryEntries(category: CatalogCategory): number {
+    return category.entries.length + (category.groups?.reduce((sum, group) => sum + group.entries.length, 0) ?? 0);
 }
 
 export function getCatalogNav(): CatalogNavCategory[] {
@@ -45,11 +64,25 @@ export function getCatalogNav(): CatalogNavCategory[] {
         slug: category.slug,
         label: category.label,
         entries: category.entries.map((entry) => ({ slug: entry.slug, title: entry.title })),
+        groups: category.groups?.map((group) => ({
+            slug: group.slug,
+            label: group.label,
+            entries: group.entries.map((entry) => ({ slug: entry.slug, title: entry.title })),
+        })),
     }));
 }
 
 export function getEntry(categorySlug: string, entrySlug: string): CatalogEntry | undefined {
-    return getCategory(categorySlug)?.entries.find((entry) => entry.slug === entrySlug);
+    const category = getCategory(categorySlug);
+    if (!category) return undefined;
+    return (
+        category.entries.find((entry) => entry.slug === entrySlug) ??
+        category.groups?.flatMap((group) => group.entries).find((entry) => entry.slug === entrySlug)
+    );
+}
+
+export function getFlatEntry(categorySlug: string, entrySlug: string): FlatCatalogEntry | undefined {
+    return FLAT_CATALOG.find((entry) => entry.category === categorySlug && entry.slug === entrySlug);
 }
 
 export interface AdjacentEntries {

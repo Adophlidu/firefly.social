@@ -5,7 +5,7 @@ import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outli
 import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import type { CatalogNavCategory } from '#/catalog/types.js';
+import type { CatalogNavCategory, CatalogNavGroup } from '#/catalog/types.js';
 import { Link } from '#/esm/Link.js';
 
 interface NavLinkProps {
@@ -13,15 +13,17 @@ interface NavLinkProps {
     active: boolean;
     children: string;
     onNavigate?: () => void;
+    nested?: boolean;
 }
 
-const NavLink = memo(function NavLink({ href, active, children, onNavigate }: NavLinkProps) {
+const NavLink = memo(function NavLink({ href, active, children, onNavigate, nested = false }: NavLinkProps) {
     return (
         <Link
             href={href}
             onClick={onNavigate}
             className={classNames(
-                'block truncate rounded-lg px-3 py-1.5 text-sm transition-colors',
+                'block truncate rounded-lg py-1.5 text-sm transition-colors',
+                nested ? 'pl-6 pr-3' : 'px-3',
                 active ? 'bg-lightBg font-medium text-fireflyBrand' : 'text-second hover:text-main',
             )}
         >
@@ -29,6 +31,10 @@ const NavLink = memo(function NavLink({ href, active, children, onNavigate }: Na
         </Link>
     );
 });
+
+function groupKey(categorySlug: string, groupSlug: string) {
+    return `${categorySlug}/${groupSlug}`;
+}
 
 export interface SidebarProps {
     catalogNav: readonly CatalogNavCategory[];
@@ -41,7 +47,6 @@ export interface SidebarProps {
 
 export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus = false, className }: SidebarProps) {
     const pathname = usePathname();
-    const [query, setQuery] = useState('');
     const searchRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -55,32 +60,70 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                 ?.slug,
         [catalogNav, pathname],
     );
-    const [expanded, setExpanded] = useState<Set<string>>(
-        () => new Set(activeCategorySlug ? [activeCategorySlug] : []),
-    );
+    const activeGroupKey = useMemo(() => {
+        for (const category of catalogNav) {
+            for (const group of category.groups ?? []) {
+                if (group.entries.some((entry) => pathname === `/${category.slug}/${entry.slug}`)) {
+                    return groupKey(category.slug, group.slug);
+                }
+            }
+        }
+
+        return undefined;
+    }, [catalogNav, pathname]);
+
+    const [expanded, setExpanded] = useState<Set<string>>(() => {
+        const initial = new Set<string>();
+        if (activeCategorySlug) initial.add(activeCategorySlug);
+        if (activeGroupKey) initial.add(activeGroupKey);
+        return initial;
+    });
 
     // Sidebar lives in the root layout and stays mounted across client-side
     // navigations, so the initializer above only runs once. Re-expand on every
     // pathname change too, or navigating into a category that was never
     // expanded (e.g. via a footer prev/next link) hides the active entry.
     useEffect(() => {
-        if (!activeCategorySlug) return;
-        setExpanded((prev) => (prev.has(activeCategorySlug) ? prev : new Set(prev).add(activeCategorySlug)));
-    }, [activeCategorySlug]);
+        setExpanded((prev) => {
+            const next = new Set(prev);
+            let changed = false;
+            if (activeCategorySlug && !next.has(activeCategorySlug)) {
+                next.add(activeCategorySlug);
+                changed = true;
+            }
+            if (activeGroupKey && !next.has(activeGroupKey)) {
+                next.add(activeGroupKey);
+                changed = true;
+            }
+            return changed ? next : prev;
+        });
+    }, [activeCategorySlug, activeGroupKey]);
 
+    const [query, setQuery] = useState('');
     const normalizedQuery = query.trim().toLowerCase();
     const isFiltering = normalizedQuery.length > 0;
     const visibleCategories = useMemo(() => {
         if (!isFiltering) return catalogNav;
         return catalogNav
-            .map((category) => ({
-                ...category,
-                entries: category.entries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery)),
-            }))
-            .filter((category) => category.entries.length > 0);
+            .map((category) => {
+                const entries = category.entries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery));
+                const groups = (category.groups ?? [])
+                    .map((group) => {
+                        const matchGroup = group.label.toLowerCase().includes(normalizedQuery);
+                        return {
+                            ...group,
+                            entries: matchGroup
+                                ? group.entries
+                                : group.entries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery)),
+                        };
+                    })
+                    .filter((group) => group.entries.length > 0);
+                return { ...category, entries, groups };
+            })
+            .filter((category) => category.entries.length > 0 || (category.groups?.length ?? 0) > 0);
     }, [catalogNav, isFiltering, normalizedQuery]);
 
-    const toggleCategory = (slug: string) => {
+    const toggleExpanded = (slug: string) => {
         setExpanded((prev) => {
             const next = new Set(prev);
             if (next.has(slug)) {
@@ -129,7 +172,7 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                         <div key={category.slug} className="mb-1">
                             <button
                                 type="button"
-                                onClick={() => toggleCategory(category.slug)}
+                                onClick={() => toggleExpanded(category.slug)}
                                 aria-expanded={isOpen}
                                 className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-main"
                             >
@@ -153,6 +196,21 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                                             </li>
                                         );
                                     })}
+                                    {(category.groups ?? []).map((group) => (
+                                        <li key={group.slug}>
+                                            <SidebarGroup
+                                                categorySlug={category.slug}
+                                                group={group}
+                                                expanded={
+                                                    isFiltering ||
+                                                    expanded.has(groupKey(category.slug, group.slug))
+                                                }
+                                                pathname={pathname}
+                                                onToggle={() => toggleExpanded(groupKey(category.slug, group.slug))}
+                                                onNavigate={onNavigate}
+                                            />
+                                        </li>
+                                    ))}
                                 </ul>
                             ) : null}
                         </div>
@@ -160,5 +218,54 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                 })}
             </div>
         </nav>
+    );
+});
+
+const SidebarGroup = memo(function SidebarGroup({
+    categorySlug,
+    group,
+    expanded,
+    pathname,
+    onToggle,
+    onNavigate,
+}: {
+    categorySlug: string;
+    group: CatalogNavGroup;
+    expanded: boolean;
+    pathname: string;
+    onToggle: () => void;
+    onNavigate?: () => void;
+}) {
+    return (
+        <div>
+            <button
+                type="button"
+                onClick={onToggle}
+                aria-expanded={expanded}
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-second"
+            >
+                <span className="truncate">{group.label}</span>
+                <ChevronRightIcon
+                    className={classNames('size-3 shrink-0 transition-transform', {
+                        'rotate-90': expanded,
+                    })}
+                    aria-hidden
+                />
+            </button>
+            {expanded ? (
+                <ul className="mt-0.5 flex flex-col gap-0.5">
+                    {group.entries.map((entry) => {
+                        const href = `/${categorySlug}/${entry.slug}`;
+                        return (
+                            <li key={entry.slug}>
+                                <NavLink href={href} active={pathname === href} onNavigate={onNavigate} nested>
+                                    {entry.title}
+                                </NavLink>
+                            </li>
+                        );
+                    })}
+                </ul>
+            ) : null}
+        </div>
     );
 });
