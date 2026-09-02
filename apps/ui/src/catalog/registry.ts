@@ -1,33 +1,51 @@
-import { buttonsCategory } from '#/catalog/entries/buttons.js';
-import { chatCategory } from '#/catalog/entries/chat.js';
-import { clientToolsCategory } from '#/catalog/entries/client-tools.js';
-import { dataDisplayCategory } from '#/catalog/entries/data-display.js';
-import { feedbackCategory } from '#/catalog/entries/feedback.js';
-import { formControlsCategory } from '#/catalog/entries/form-controls.js';
-import { layoutCategory } from '#/catalog/entries/layout.js';
-import { listsCategory } from '#/catalog/entries/lists.js';
-import { markdownCategory } from '#/catalog/entries/markdown.js';
-import { mediaIconsCategory } from '#/catalog/entries/media-icons.js';
-import { navigationCategory } from '#/catalog/entries/navigation.js';
-import { overlaysCategory } from '#/catalog/entries/overlays.js';
-import { predictionSportsCategory } from '#/catalog/entries/prediction-sports.js';
-import type { CatalogCategory, CatalogEntry, CatalogNavCategory } from '#/catalog/types.js';
+import { buttonsCategory } from '#/catalog/entries/foundation/buttons.js';
+import { dataDisplayCategory } from '#/catalog/entries/foundation/data-display.js';
+import { feedbackCategory } from '#/catalog/entries/foundation/feedback.js';
+import { formControlsCategory } from '#/catalog/entries/foundation/form-controls.js';
+import { layoutCategory } from '#/catalog/entries/foundation/layout.js';
+import { listsCategory } from '#/catalog/entries/foundation/lists.js';
+import { markdownCategory } from '#/catalog/entries/foundation/markdown.js';
+import { mediaIconsCategory } from '#/catalog/entries/foundation/media-icons.js';
+import { navigationCategory } from '#/catalog/entries/foundation/navigation.js';
+import { overlaysCategory } from '#/catalog/entries/foundation/overlays.js';
+import { articleCategory } from '#/catalog/entries/product/article.js';
+import { chatCategory } from '#/catalog/entries/product/chat.js';
+import { clientToolsCategory } from '#/catalog/entries/product/client-tools.js';
+import { perpsCategory } from '#/catalog/entries/product/perps.js';
+import { predictionCategory } from '#/catalog/entries/product/prediction.js';
+import { snapCategory } from '#/catalog/entries/product/snap.js';
+import { snapshotCategory } from '#/catalog/entries/product/snapshot.js';
+import { sportsCategory } from '#/catalog/entries/product/sports.js';
+import type { CatalogCategory, CatalogEntry, CatalogNavCategory, CatalogSection } from '#/catalog/types.js';
+
+export { CATALOG_SECTIONS } from '#/catalog/types.js';
 
 export const CATALOG: CatalogCategory[] = [
+    // Foundation
     buttonsCategory,
     overlaysCategory,
     feedbackCategory,
     mediaIconsCategory,
-    chatCategory,
-    markdownCategory,
-    clientToolsCategory,
     formControlsCategory,
     dataDisplayCategory,
-    predictionSportsCategory,
     navigationCategory,
     listsCategory,
     layoutCategory,
+    markdownCategory,
+    // Product
+    chatCategory,
+    clientToolsCategory,
+    articleCategory,
+    predictionCategory,
+    sportsCategory,
+    snapshotCategory,
+    perpsCategory,
+    snapCategory,
 ];
+
+export function getCategoriesBySection(section: CatalogSection): CatalogCategory[] {
+    return CATALOG.filter((category) => category.section === section);
+}
 
 export interface FlatCatalogEntry extends CatalogEntry {
     category: string;
@@ -64,6 +82,7 @@ export function countCategoryEntries(category: CatalogCategory): number {
 export function getCatalogNav(): CatalogNavCategory[] {
     return CATALOG.map((category) => ({
         slug: category.slug,
+        section: category.section,
         label: category.label,
         entries: category.entries.map((entry) => ({ slug: entry.slug, title: entry.title })),
         groups: category.groups?.map((group) => ({

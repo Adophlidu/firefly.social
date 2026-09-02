@@ -1,5 +1,5 @@
 import { AttachmentType, Source } from '@dimensiondev/enums';
-import { classNames } from '@dimensiondev/utils/classNames';
+import { ArticleCardTitle } from '@dimensiondev/ui/ArticleCardTitle';
 import { useMemo } from 'react';
 
 import { Link } from '#/components/Link.js';
@@ -44,13 +44,12 @@ export function TwitterArticleBody({ cover, title, content, oembedUrls }: Props)
                     }}
                 />
             ) : null}
-            <div
-                className={classNames('line-clamp-2 text-base font-bold leading-5', {
-                    'max-h-[40px]': IS_SAFARI && IS_APPLE,
-                })}
-            >
-                {title}
-            </div>
+            <ArticleCardTitle
+                as="div"
+                title={title}
+                className="text-base"
+                clampHeightFallback={IS_SAFARI ? IS_APPLE : null}
+            />
             {content ? (
                 <div className="h-[100px]">
                     <ArticleMarkup disableImage className="markup break-words text-sm leading-[18px] text-second">

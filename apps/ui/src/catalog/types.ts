@@ -26,9 +26,23 @@ export interface CatalogGroup {
     entries: CatalogEntry[];
 }
 
+/**
+ * Top-level split shown as a heading in the nav.
+ * - `foundation`: app-agnostic primitives (buttons, overlays, feedback, …).
+ * - `product`: components organised by business domain (chat, prediction, …).
+ */
+export type CatalogSection = 'foundation' | 'product';
+
+/** Nav section order + headings. Pure data — safe to import into client components. */
+export const CATALOG_SECTIONS: ReadonlyArray<{ id: CatalogSection; label: string; description: string }> = [
+    { id: 'foundation', label: 'Foundation', description: 'App-agnostic primitives — safe to use anywhere.' },
+    { id: 'product', label: 'Product', description: 'Components organised by business domain.' },
+];
+
 export interface CatalogCategory {
     /** Unique across the catalog — used as the `[category]` route segment. */
     slug: string;
+    section: CatalogSection;
     label: string;
     description: string;
     /** Shared primitives for this category. */
@@ -51,6 +65,7 @@ export interface CatalogNavGroup {
 
 export interface CatalogNavCategory {
     slug: string;
+    section: CatalogSection;
     label: string;
     entries: CatalogNavEntry[];
     groups?: CatalogNavGroup[];

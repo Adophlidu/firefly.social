@@ -5,7 +5,7 @@ import { ChevronRightIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outli
 import { usePathname } from 'next/navigation.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
-import type { CatalogNavCategory, CatalogNavGroup } from '#/catalog/types.js';
+import { CATALOG_SECTIONS, type CatalogNavCategory, type CatalogNavGroup } from '#/catalog/types.js';
 import { Link } from '#/esm/Link.js';
 
 interface NavLinkProps {
@@ -166,52 +166,70 @@ export const Sidebar = memo(function Sidebar({ catalogNav, onNavigate, autoFocus
                 {visibleCategories.length === 0 ? (
                     <p className="px-3 text-sm text-third">No components match &quot;{query}&quot;.</p>
                 ) : null}
-                {visibleCategories.map((category) => {
-                    const isOpen = isFiltering || expanded.has(category.slug);
+                {CATALOG_SECTIONS.map((section) => {
+                    const sectionCategories = visibleCategories.filter((category) => category.section === section.id);
+                    if (sectionCategories.length === 0) return null;
                     return (
-                        <div key={category.slug} className="mb-1">
-                            <button
-                                type="button"
-                                onClick={() => toggleExpanded(category.slug)}
-                                aria-expanded={isOpen}
-                                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-main"
-                            >
-                                <span className="truncate">{category.label}</span>
-                                <ChevronRightIcon
-                                    className={classNames('size-3 shrink-0 transition-transform', {
-                                        'rotate-90': isOpen,
-                                    })}
-                                    aria-hidden
-                                />
-                            </button>
-                            {isOpen ? (
-                                <ul className="mb-2 mt-1 flex flex-col gap-0.5">
-                                    {category.entries.map((entry) => {
-                                        const href = `/${category.slug}/${entry.slug}`;
-                                        return (
-                                            <li key={entry.slug}>
-                                                <NavLink href={href} active={pathname === href} onNavigate={onNavigate}>
-                                                    {entry.title}
-                                                </NavLink>
-                                            </li>
-                                        );
-                                    })}
-                                    {(category.groups ?? []).map((group) => (
-                                        <li key={group.slug}>
-                                            <SidebarGroup
-                                                categorySlug={category.slug}
-                                                group={group}
-                                                expanded={
-                                                    isFiltering || expanded.has(groupKey(category.slug, group.slug))
-                                                }
-                                                pathname={pathname}
-                                                onToggle={() => toggleExpanded(groupKey(category.slug, group.slug))}
-                                                onNavigate={onNavigate}
+                        <div key={section.id} className="mb-4">
+                            <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-third">
+                                {section.label}
+                            </p>
+                            {sectionCategories.map((category) => {
+                                const isOpen = isFiltering || expanded.has(category.slug);
+                                return (
+                                    <div key={category.slug} className="mb-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleExpanded(category.slug)}
+                                            aria-expanded={isOpen}
+                                            className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-main"
+                                        >
+                                            <span className="truncate">{category.label}</span>
+                                            <ChevronRightIcon
+                                                className={classNames('size-3 shrink-0 transition-transform', {
+                                                    'rotate-90': isOpen,
+                                                })}
+                                                aria-hidden
                                             />
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : null}
+                                        </button>
+                                        {isOpen ? (
+                                            <ul className="mb-2 mt-1 flex flex-col gap-0.5">
+                                                {category.entries.map((entry) => {
+                                                    const href = `/${category.slug}/${entry.slug}`;
+                                                    return (
+                                                        <li key={entry.slug}>
+                                                            <NavLink
+                                                                href={href}
+                                                                active={pathname === href}
+                                                                onNavigate={onNavigate}
+                                                            >
+                                                                {entry.title}
+                                                            </NavLink>
+                                                        </li>
+                                                    );
+                                                })}
+                                                {(category.groups ?? []).map((group) => (
+                                                    <li key={group.slug}>
+                                                        <SidebarGroup
+                                                            categorySlug={category.slug}
+                                                            group={group}
+                                                            expanded={
+                                                                isFiltering ||
+                                                                expanded.has(groupKey(category.slug, group.slug))
+                                                            }
+                                                            pathname={pathname}
+                                                            onToggle={() =>
+                                                                toggleExpanded(groupKey(category.slug, group.slug))
+                                                            }
+                                                            onNavigate={onNavigate}
+                                                        />
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : null}
+                                    </div>
+                                );
+                            })}
                         </div>
                     );
                 })}

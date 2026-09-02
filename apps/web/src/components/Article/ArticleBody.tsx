@@ -1,10 +1,9 @@
 'use client';
 
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
-import { ARTICLE_COVER_FRAME_CLASSNAME } from '@dimensiondev/ui/ArticleExcerptPreview';
-import { ClickableArea } from '@dimensiondev/ui/ClickableArea';
-import { classNames } from '@dimensiondev/utils/classNames';
-import type { MouseEvent, ReactNode } from 'react';
+import { ArticleCard } from '@dimensiondev/ui/ArticleCard';
+import { ArticleCardTitle } from '@dimensiondev/ui/ArticleCardTitle';
+import type { MouseEvent } from 'react';
 
 import { ArticleActions } from '#/components/Article/ArticleActions.js';
 import { ArticleAuthor } from '#/components/Article/ArticleAuthor.js';
@@ -27,13 +26,10 @@ export function ArticleBody({ cover, article, onClick, href, onHrefClick }: Prop
     const isMedium = useIsMedium();
     const hero = cover ?? resolveArticleCoverUrlSync(article) ?? undefined;
 
-    const className =
-        'relative mt-[6px] flex flex-col gap-2 rounded-2xl border border-secondaryLine bg-bg p-3 text-left text-main';
-
-    const children: ReactNode = (
-        <>
-            {hero ? (
-                <div className={classNames('mb-3', ARTICLE_COVER_FRAME_CLASSNAME)}>
+    return (
+        <ArticleCard
+            cover={
+                hero ? (
                     <ImageAsset
                         disableLoadHandler
                         src={hero}
@@ -42,49 +38,23 @@ export function ArticleBody({ cover, article, onClick, href, onHrefClick }: Prop
                         className="size-full object-cover"
                         alt={article.title}
                     />
-                </div>
-            ) : null}
-            <h1
-                className={classNames('line-clamp-2 text-left text-[18px] font-bold leading-5', {
-                    'max-h-[40px]': IS_SAFARI && IS_APPLE,
-                })}
-            >
-                {article.title}
-            </h1>
-            {hero ? null : <ArticleExcerptPreview article={article} />}
-            <div className="flex min-w-0 items-center justify-between">
-                <ArticleAuthor className="relative z-1 min-w-0" article={article} />
-                <div className="hidden h-7 shrink-0 min-[619px]:block">
-                    {isMedium ? <ArticleActions article={article} /> : null}
-                </div>
-            </div>
-        </>
-    );
-
-    const cardLink = href ? (
-        <Link
-            className="absolute inset-0 z-0"
+                ) : undefined
+            }
+            title={
+                <ArticleCardTitle
+                    title={article.title}
+                    className="text-[18px]"
+                    clampHeightFallback={IS_SAFARI ? IS_APPLE : null}
+                />
+            }
+            excerpt={<ArticleExcerptPreview article={article} />}
+            author={<ArticleAuthor className="relative z-1 min-w-0" article={article} />}
+            actions={isMedium ? <ArticleActions article={article} /> : null}
+            onClick={onClick}
             href={href}
-            target="_blank"
-            rel="noreferrer noopener"
-            prefetch={false}
-            onClick={onHrefClick}
-            aria-label={article.title}
+            ariaLabel={article.title}
+            onHrefClick={onHrefClick}
+            LinkComponent={Link}
         />
-    ) : null;
-
-    if (onClick) {
-        return (
-            <ClickableArea as="article" onClick={onClick} className={className}>
-                {children}
-            </ClickableArea>
-        );
-    }
-
-    return (
-        <div className={className}>
-            {children}
-            {cardLink}
-        </div>
     );
 }

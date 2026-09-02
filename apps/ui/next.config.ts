@@ -65,6 +65,17 @@ const config: NextConfig = {
             },
         },
     },
+    // article-excerpt-preview moved out of the `markdown` category into its own
+    // `article` category. basePath (/ui) is prepended automatically.
+    async redirects() {
+        return [
+            {
+                source: '/markdown/article-excerpt-preview',
+                destination: '/article/article-excerpt-preview',
+                permanent: true,
+            },
+        ];
+    },
 };
 
 export default config;

@@ -1,0 +1,137 @@
+import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
+import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
+import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
+import { SportLiveScore } from '@dimensiondev/ui/SportLiveScore';
+import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
+import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
+import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
+
+import type { CatalogCategory } from '#/catalog/types.js';
+import { SportCellFooterDemo } from '#/components/catalog/product/sports/SportCellFooterDemo.js';
+import { SportLineSelectorDemo } from '#/components/catalog/product/sports/SportLineSelectorDemo.js';
+
+export const sportsCategory: CatalogCategory = {
+    slug: 'sports',
+    section: 'product',
+    label: 'Sports',
+    description: 'Live-sports widgets — score displays, penalty shootouts, line selectors, and loading skeletons.',
+    entries: [
+        {
+            slug: 'penalty-shootout-dots',
+            title: 'Penalty Shootout Dots',
+            description:
+                'Live @dimensiondev/ui/PenaltyShootoutDots — one side of a penalty shootout as a row of dots: green = scored, red = missed, gray = pending. Grows past five kicks; renders nothing for an empty/missing outcomes array.',
+            examples: [
+                {
+                    render: (
+                        <div className="space-y-2">
+                            <PenaltyShootoutDots outcomes={[1, 2, 1, 0]} />
+                            <PenaltyShootoutDots outcomes={[1, 1, 1, 1, 1, 2, 1]} />
+                        </div>
+                    ),
+                    usage: `import { PenaltyShootoutDots } from '@dimensiondev/ui/PenaltyShootoutDots';
+
+<PenaltyShootoutDots outcomes={[1, 2, 1, 0]} />`,
+                },
+            ],
+        },
+        {
+            slug: 'sport-line-selector',
+            title: 'Sport Line Selector',
+            description:
+                'Live @dimensiondev/ui/SportLineSelector — a row of toggle chips for picking a spread/total line (e.g. "-2.5" / "+2.5"). Renders nothing for a single-line market. Click a chip to select it.',
+            examples: [
+                {
+                    render: <SportLineSelectorDemo />,
+                    usage: `import { SportLineSelector } from '@dimensiondev/ui/SportLineSelector';
+
+<SportLineSelector lines={availableLines} selectedLine={selectedLine} onSelect={setSelectedLine} />`,
+                },
+            ],
+        },
+        {
+            slug: 'sport-score-display',
+            title: 'Sport Score Display',
+            description:
+                'Live @dimensiondev/ui/Sport{ScoreWithPenalty,TennisScoreValue,LiveScore,FinalScore,CellFooter} — score-display primitives used across the Polymarket sports cell, activity feed, and event-detail views.',
+            examples: [
+                {
+                    label: 'ScoreWithPenalty',
+                    description: 'Score with a penalty-shootout superscript.',
+                    render: <SportScoreWithPenalty score={2} penaltyScore={4} />,
+                    usage: `import { SportScoreWithPenalty } from '@dimensiondev/ui/SportScoreWithPenalty';
+
+<SportScoreWithPenalty score={2} penaltyScore={4} />`,
+                },
+                {
+                    label: 'TennisScoreValue',
+                    description: 'Tennis score with an optional tie-break value.',
+                    render: <SportTennisScoreValue value={7} tieBreakScore={5} />,
+                    usage: `import { SportTennisScoreValue } from '@dimensiondev/ui/SportTennisScoreValue';
+
+<SportTennisScoreValue value={7} tieBreakScore={5} />`,
+                },
+                {
+                    label: 'LiveScore',
+                    render: <SportLiveScore scores={[{ score: [2, 1] }]} period="2nd Half" />,
+                    usage: `import { SportLiveScore } from '@dimensiondev/ui/SportLiveScore';
+
+<SportLiveScore scores={scores} period="2nd Half" />`,
+                },
+                {
+                    label: 'FinalScore',
+                    render: (
+                        <SportFinalScore homeTeam={null} awayTeam={null} scores={[{ score: [3, 1] }]} winResult={0} />
+                    ),
+                    usage: `import { SportFinalScore } from '@dimensiondev/ui/SportFinalScore';
+
+<SportFinalScore homeTeam={home} awayTeam={away} scores={scores} scoreType={scoreType} winResult={0} />`,
+                },
+                {
+                    label: 'CellFooter',
+                    description: 'Start time, volume, and league name row shown under a sports market cell.',
+                    render: <SportCellFooterDemo />,
+                    usage: `import { SportCellFooter } from '@dimensiondev/ui/SportCellFooter';
+
+<SportCellFooter startTime={startTime} volume={volume} leagueName={leagueName} />`,
+                },
+            ],
+        },
+        {
+            slug: 'sport-event-detail-skeleton',
+            title: 'Sport Event Detail Skeleton',
+            description:
+                'Live @dimensiondev/ui/SportEventDetailSkeleton — full-page loading placeholder for the Polymarket sport event detail route.',
+            examples: [
+                {
+                    render: (
+                        <div className="max-h-96 w-full max-w-md overflow-hidden rounded-lg border border-line">
+                            <SportEventDetailSkeleton />
+                        </div>
+                    ),
+                    usage: `import { SportEventDetailSkeleton } from '@dimensiondev/ui/SportEventDetailSkeleton';
+
+<SportEventDetailSkeleton />`,
+                },
+            ],
+        },
+        {
+            slug: 'sport-recommendations-skeleton',
+            title: 'Sport Recommendations Skeleton',
+            description:
+                'Live @dimensiondev/ui/SportRecommendationsSkeleton — loading placeholder for the sport event sidebar recommendations list.',
+            examples: [
+                {
+                    render: (
+                        <div className="w-full max-w-sm">
+                            <SportRecommendationsSkeleton />
+                        </div>
+                    ),
+                    usage: `import { SportRecommendationsSkeleton } from '@dimensiondev/ui/SportRecommendationsSkeleton';
+
+<SportRecommendationsSkeleton />`,
+                },
+            ],
+        },
+    ],
+};
