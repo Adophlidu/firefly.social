@@ -1,4 +1,3 @@
-import { clientToolsGroup } from '#/catalog/entries/client-tools.js';
 import type { CatalogCategory } from '#/catalog/types.js';
 import { ArticleExcerptPreviewDemo } from '#/components/catalog/markdown/ArticleExcerptPreviewDemo.js';
 import { ARTICLE_EXCERPT_PREVIEW_SAMPLES } from '#/components/catalog/markdown/articleExcerptPreviewSamples.js';
@@ -229,5 +228,4 @@ export const markdownCategory: CatalogCategory = {
             ],
         },
     ],
-    groups: [clientToolsGroup],
 };

@@ -1,5 +1,6 @@
 import { buttonsCategory } from '#/catalog/entries/buttons.js';
 import { chatCategory } from '#/catalog/entries/chat.js';
+import { clientToolsCategory } from '#/catalog/entries/client-tools.js';
 import { dataDisplayCategory } from '#/catalog/entries/data-display.js';
 import { feedbackCategory } from '#/catalog/entries/feedback.js';
 import { formControlsCategory } from '#/catalog/entries/form-controls.js';
@@ -19,6 +20,7 @@ export const CATALOG: CatalogCategory[] = [
     mediaIconsCategory,
     chatCategory,
     markdownCategory,
+    clientToolsCategory,
     formControlsCategory,
     dataDisplayCategory,
     predictionSportsCategory,

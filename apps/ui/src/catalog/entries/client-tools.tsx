@@ -1,5 +1,4 @@
-import type { CatalogGroup } from '#/catalog/types.js';
-import { MarkdownDemo } from '#/components/catalog/markdown/MarkdownDemo.js';
+import type { CatalogCategory } from '#/catalog/types.js';
 import {
     PriceChartCardDemo,
     PriceChartCardDownDemo,
@@ -8,10 +7,13 @@ import {
     SimplePriceChartDemo,
 } from '#/components/catalog/markdown/client-tools/PriceChartCardDemo.js';
 import { CLIENT_TOOL_SAMPLES } from '#/components/catalog/markdown/client-tools/samples.js';
+import { MarkdownDemo } from '#/components/catalog/markdown/MarkdownDemo.js';
 
-export const clientToolsGroup: CatalogGroup = {
+export const clientToolsCategory: CatalogCategory = {
     slug: 'client-tools',
     label: 'Client Tools',
+    description:
+        'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. Unknown names, extra keys, and invalid JSON render nothing.',
     entries: [
         {
             slug: 'client-tools',
