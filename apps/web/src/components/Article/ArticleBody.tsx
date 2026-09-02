@@ -44,7 +44,7 @@ export function ArticleBody({ cover, article, onClick, href, onHrefClick }: Prop
                 <ArticleCardTitle
                     title={article.title}
                     className="text-[18px]"
-                    clampHeightFallback={IS_SAFARI && IS_APPLE}
+                    clampHeightFallback={Boolean(IS_SAFARI && IS_APPLE)}
                 />
             }
             excerpt={<ArticleExcerptPreview article={article} />}

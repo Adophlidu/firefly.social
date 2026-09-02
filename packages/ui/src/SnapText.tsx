@@ -8,7 +8,7 @@ interface Props {
 export function SnapText({ props: { content, size = 'md', weight = 'normal', align } }: Props) {
     return (
         <p
-            className={classNames('break-words text-main', {
+            className={classNames('text-main break-words', {
                 'text-sm': size === 'sm',
                 'text-base': size === 'md',
                 'font-bold': weight === 'bold',

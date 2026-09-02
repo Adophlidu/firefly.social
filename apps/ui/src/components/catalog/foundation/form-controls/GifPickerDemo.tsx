@@ -66,9 +66,7 @@ export const GifPickerDemo = memo(function GifPickerDemo() {
     const result = useMemo<GifPickerResult<MockGif>>(() => {
         const q = query.trim().toLowerCase();
         const data = MOCK_GIFS.filter(
-            (gif) =>
-                gif.tab === tab &&
-                (q ? gif.title.toLowerCase().includes(q) : gif.category === category),
+            (gif) => gif.tab === tab && (q ? gif.title.toLowerCase().includes(q) : gif.category === category),
         ).map(toGifItem);
         return {
             data,
