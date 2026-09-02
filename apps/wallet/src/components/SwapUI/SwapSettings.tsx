@@ -83,8 +83,8 @@ export const SwapSettings = memo(function SwapSettings({ trigger }: SwapSettings
 
         // Handle invalid/empty values
         if (isNaN(num) || customSlippage === '') {
-            setCustomSlippage('0.5');
-            setSlippage(0.5);
+            setCustomSlippage('1');
+            setSlippage(1);
             return;
         }
 

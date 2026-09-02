@@ -601,3 +601,69 @@ describe('SwapEndpoint stock data', () => {
         expect(detail).toEqual(expect.objectContaining({ intent_status: 3, is_intent: true }));
     });
 });
+
+describe('SwapEndpoint slippage defaults', () => {
+    let endpoint: SwapEndpoint;
+
+    beforeEach(() => {
+        fetchMock.mockReset();
+        vi.stubGlobal('fetch', fetchMock);
+        endpoint = new SwapEndpoint({ baseURL: API_URL });
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('sends the 1% default slippage when the aggregator quote omits it', async () => {
+        fetchMock.mockResolvedValueOnce(jsonResponse(innerResponse([rawQuote])));
+
+        const result = await endpoint.getSwapQuote({
+            fromTokenAddress: '0xfrom',
+            toTokenAddress: '0xto',
+            amount: '1.5',
+            fromDecimals: 6,
+            fromChainId: 1,
+            userWalletAddress: '0xwallet',
+        });
+
+        expect(getRequest().url.searchParams.get('slippage')).toBe('1');
+        // 3 toTokens with a 1% tolerance floor the minimum at 2.97
+        expect(result?.minReceived).toBe('2.97000000');
+    });
+
+    it('sends the 1% default slippage when the cross-chain quote omits it', async () => {
+        fetchMock.mockResolvedValueOnce(jsonResponse({ code: 0, data: {} }));
+
+        await endpoint.getCrossChainQuote({
+            fromChainId: 1,
+            toChainId: 56,
+            fromTokenAddress: '0xfrom',
+            toTokenAddress: '0xto',
+            amount: '1.5',
+            fromDecimals: 6,
+            userWalletAddress: '0xwallet',
+        });
+
+        expect(JSON.parse(getRequest().init.body as string).slippage).toBe('1');
+    });
+
+    it('computes stock quote minReceived with the 1% default when slippagePercent is omitted', async () => {
+        const nonIntentQuote = { ...rawQuote, mode: 'RFQ', signData: undefined };
+        fetchMock.mockResolvedValueOnce(jsonResponse(innerResponse([nonIntentQuote])));
+
+        const result = await endpoint.getStockQuote({
+            chainId: 1,
+            fromTokenAddress: '0xfrom',
+            toTokenAddress: '0xto',
+            amount: '1.5',
+            fromDecimals: 6,
+            userWalletAddress: '0xwallet',
+        });
+
+        // No explicit slippage on the wire: the backend applies its own default
+        expect(getRequest().url.searchParams.get('slippagePercent')).toBeNull();
+        // 3 toTokens with a 1% tolerance floor the minimum at 2.97
+        expect(result?.minReceived).toBe('2.97000000');
+    });
+});

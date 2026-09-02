@@ -307,7 +307,7 @@ function getStockIntentMinimumToAmount(raw: RawQuoteData): string | undefined {
     return toTokenAmount;
 }
 
-function mapRawStockQuote(raw: RawQuoteData, chainId: number, slippagePercent = '0.5'): StockQuote {
+function mapRawStockQuote(raw: RawQuoteData, chainId: number, slippagePercent = '1'): StockQuote {
     const fromDecimals = parseTokenDecimals(raw.fromToken.decimal);
     const toDecimals = parseTokenDecimals(raw.toToken.decimal);
     const rawToAmount = new BigNumber(raw.toTokenAmount);
@@ -483,7 +483,7 @@ export class SwapEndpoint extends Fetch {
             toTokenAddress: params.toTokenAddress,
             amount: amountInSmallest,
             chainId: params.fromChainId,
-            slippage: params.slippage ?? '0.5',
+            slippage: params.slippage ?? '1',
             userWalletAddress: params.userWalletAddress,
         });
         const result = await this.get<SwapApiResponse<InnerSwapResponse<RawQuoteData>>>(url);
@@ -504,7 +504,7 @@ export class SwapEndpoint extends Fetch {
         const fromAmountNum = Number.parseFloat(fromAmountDecimal);
         const toAmountNum = Number.parseFloat(toAmountDecimal);
         // Calculate min received based on slippage
-        const slippagePercent = Number.parseFloat(params.slippage ?? '0.5');
+        const slippagePercent = Number.parseFloat(params.slippage ?? '1');
         const minReceived = (toAmountNum * (1 - slippagePercent / 100)).toFixed(Math.min(toDecimals, 8));
         return {
             fromToken: mapRawTokenToSwapToken(raw.fromToken, chainId),
@@ -611,7 +611,7 @@ export class SwapEndpoint extends Fetch {
             toTokenAddress: params.toTokenAddress,
             amount: amountInSmallest,
             chainId: params.fromChainId,
-            slippage: params.slippage ?? '0.5',
+            slippage: params.slippage ?? '1',
             userWalletAddress: params.userWalletAddress,
             swapReceiverAddress: params.swapReceiverAddress || undefined,
         });
@@ -633,7 +633,7 @@ export class SwapEndpoint extends Fetch {
         const fromAmountNum = Number.parseFloat(fromAmountDecimal);
         const toAmountNum = Number.parseFloat(toAmountDecimal);
         // Calculate min received based on slippage
-        const slippagePercent = Number.parseFloat(params.slippage ?? '0.5');
+        const slippagePercent = Number.parseFloat(params.slippage ?? '1');
         const minReceived = (toAmountNum * (1 - slippagePercent / 100)).toFixed(Math.min(toDecimals, 8));
         return {
             fromToken: mapRawTokenToSwapToken(raw.routerResult.fromToken, chainId),
@@ -663,7 +663,7 @@ export class SwapEndpoint extends Fetch {
                 originCurrency: params.fromTokenAddress,
                 destinationCurrency: params.toTokenAddress,
                 amount: amountInSmallest,
-                slippage: params.slippage ?? '0.5',
+                slippage: params.slippage ?? '1',
                 user: params.userWalletAddress,
                 recipient: params.recipientWalletAddress ?? params.userWalletAddress,
             },
@@ -683,7 +683,7 @@ export class SwapEndpoint extends Fetch {
             originCurrency: params.fromTokenAddress,
             destinationCurrency: params.toTokenAddress,
             amount: amountInSmallest,
-            slippage: params.slippage ?? '0.5',
+            slippage: params.slippage ?? '1',
             user: params.userWalletAddress,
             recipient: params.recipientWalletAddress ?? params.userWalletAddress,
         });
@@ -739,7 +739,7 @@ export class SwapEndpoint extends Fetch {
         const toAmountNum = Number.parseFloat(toAmountDecimal);
 
         // Get min received from tx.minReceiveAmount or calculate from slippage
-        const slippagePercent = Number.parseFloat(params.slippage ?? '0.5');
+        const slippagePercent = Number.parseFloat(params.slippage ?? '1');
         const minReceived = raw.tx?.minReceiveAmount
             ? leftShift(raw.tx.minReceiveAmount, toToken.decimals).toFixed()
             : (toAmountNum * (1 - slippagePercent / 100)).toFixed(Math.min(toToken.decimals, 8));
@@ -775,7 +775,7 @@ export class SwapEndpoint extends Fetch {
             originCurrency: params.fromTokenAddress,
             destinationCurrency: params.toTokenAddress,
             amount: amountInSmallest,
-            slippage: params.slippage ?? '0.5',
+            slippage: params.slippage ?? '1',
             user: params.userWalletAddress,
             recipient: params.recipientWalletAddress ?? params.userWalletAddress,
         });

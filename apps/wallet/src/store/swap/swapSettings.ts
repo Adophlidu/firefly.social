@@ -34,9 +34,9 @@ export const setSkipReviewAtom = atom(null, (get, set, value: boolean) => {
     set(skipReviewAtom, value);
 });
 
-// Validate slippage value (1-100 with max 2 decimal places)
+// Validate slippage value (0.5-100 with max 2 decimal places)
 export function isValidSlippage(value: number): boolean {
-    if (isNaN(value) || value < 1 || value > 100) {
+    if (isNaN(value) || value < 0.5 || value > 100) {
         return false;
     }
     // Check decimal places (max 2)
@@ -67,7 +67,7 @@ export const setSlippageAtom = atom(null, (get, set, value: SlippageValue) => {
 // Helper to get actual slippage value as number
 export function getSlippagePercent(slippage: SlippageValue): number {
     if (slippage === 'auto') {
-        return 0.5; // Default auto slippage is 0.5%
+        return 1; // Default auto slippage is 1%
     }
     return slippage;
 }
