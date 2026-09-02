@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { EVE_HOST } from '#/constants.js';
-import { cancelSession, fetchFollowupSuggestions } from '#/lib/api.js';
+import { cancelSession, fetchFollowupSuggestions, getCredentials, putCredential } from '#/lib/api.js';
 import { getAuthHeaders } from '#/lib/auth.js';
 
 vi.mock('#/lib/auth.js', () => ({
@@ -75,5 +75,92 @@ describe('fetchFollowupSuggestions', () => {
         );
 
         await expect(fetchFollowupSuggestions('wrun_missing')).rejects.toThrow('No such session.');
+    });
+});
+
+describe('getCredentials', () => {
+    it('GETs the credentials route and returns providers and stored rows', async () => {
+        const fetchMock = vi.fn(async () => ({
+            json: async () => ({
+                ok: true,
+                providers: [
+                    {
+                        provider: 'okx_cex',
+                        label: 'OKX exchange API key',
+                        requiredFields: ['key', 'secret', 'passphrase'],
+                        optionalFields: [],
+                    },
+                ],
+                credentials: [],
+            }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const result = await getCredentials();
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/credentials`, {
+            headers: { Authorization: 'Bearer t' },
+        });
+        expect(result.providers[0].requiredFields).toEqual(['key', 'secret', 'passphrase']);
+    });
+});
+
+describe('putCredential', () => {
+    it('PUTs the fields and passes resumeCallback through verbatim when given', async () => {
+        const fetchMock = vi.fn(async () => ({
+            json: async () => ({
+                ok: true,
+                credential: {
+                    provider: 'okx_cex',
+                    label: 'OKX exchange API key',
+                    fields: { key: '••••d34d' },
+                    updatedAt: 'now',
+                },
+                resumed: true,
+            }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        const result = await putCredential(
+            'okx_cex',
+            { key: 'k', secret: 's', passphrase: 'p' },
+            'https://agent/eve/v1/connections/okx_cex/callback/tok',
+        );
+
+        expect(fetchMock).toHaveBeenCalledWith(`${EVE_HOST}/api/credentials/okx_cex`, {
+            method: 'PUT',
+            body: JSON.stringify({
+                fields: { key: 'k', secret: 's', passphrase: 'p' },
+                resumeCallback: 'https://agent/eve/v1/connections/okx_cex/callback/tok',
+            }),
+            headers: { Authorization: 'Bearer t', 'Content-Type': 'application/json' },
+        });
+        expect(result.resumed).toBe(true);
+    });
+
+    it('omits resumeCallback from the body when not given', async () => {
+        const fetchMock = vi.fn(async () => ({
+            json: async () => ({
+                ok: true,
+                credential: { provider: 'okx_cex', label: 'x', fields: {}, updatedAt: 'now' },
+            }),
+        }));
+        vi.stubGlobal('fetch', fetchMock);
+
+        await putCredential('okx_cex', { key: 'k' });
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            `${EVE_HOST}/api/credentials/okx_cex`,
+            expect.objectContaining({ body: JSON.stringify({ fields: { key: 'k' } }) }),
+        );
+    });
+
+    it('throws the field-validation message when the route answers ok: false', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => ({ json: async () => ({ ok: false, error: 'Missing required field: passphrase' }) })),
+        );
+
+        await expect(putCredential('okx_cex', { key: 'k' })).rejects.toThrow('Missing required field: passphrase');
     });
 });

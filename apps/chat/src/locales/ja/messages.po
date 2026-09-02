@@ -228,9 +228,15 @@ msgstr "トークンの詳細を読み込み中"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "提案された結果: {outcomeLabel}"
 
+msgid "{label} connected."
+msgstr ""
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行しました"
@@ -380,6 +386,9 @@ msgstr "表示できるデータがありません。"
 msgid "Feed"
 msgstr "フィード"
 
+msgid "Cancel"
+msgstr ""
+
 msgid "User Name should not be blank"
 msgstr "ユーザー名を空にすることはできません"
 
@@ -452,6 +461,9 @@ msgstr "思考"
 msgid "Preview sticker"
 msgstr "ステッカーをプレビュー"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "型付きデータに署名"
 
@@ -504,6 +516,9 @@ msgstr "投稿を検索"
 
 msgid "Checked 1 market"
 msgstr "1 件のマーケットを確認しました"
+
+msgid "This service can't be configured here."
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -620,8 +635,14 @@ msgstr "暗号資産メタデータ"
 msgid "chain {0}"
 msgstr "チェーン {0}"
 
+msgid "Saving…"
+msgstr ""
+
 msgid "Queried {networks} social networks"
 msgstr "ソーシャルネットワークを {networks} 件照会しました"
+
+msgid "Add API key"
+msgstr ""
 
 msgid "Updated {name}"
 msgstr "{name} を更新しました"
@@ -784,6 +805,9 @@ msgstr[0] "# 件の結果"
 msgid "Scroll to bottom"
 msgstr "一番下へスクロール"
 
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
+
 msgid "Unfollow"
 msgstr "フォロー解除"
 
@@ -822,6 +846,9 @@ msgstr "取引照会を 1 件実行中"
 msgid "Gas at most"
 msgstr "ガス上限"
 
+msgid "Loading…"
+msgstr ""
+
 msgid "Deploy a new contract"
 msgstr "新しいコントラクトをデプロイ"
 
@@ -846,6 +873,9 @@ msgstr "完了"
 
 msgid "Pin"
 msgstr "ピン留め"
+
+msgid "Could not load the form. Try again."
+msgstr ""
 
 msgid "Read File"
 msgstr "ファイルを読み取り"
@@ -937,6 +967,9 @@ msgstr "マーケットを検索"
 
 msgid "Load Skill"
 msgstr "スキルを読み込み"
+
+msgid "Save"
+msgstr ""
 
 msgid "Polymarket"
 msgstr "Polymarket"

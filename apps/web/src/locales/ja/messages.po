@@ -3715,6 +3715,9 @@ msgstr "トークンが見つかりません"
 msgid "Sorry, we are not able to find this token"
 msgstr "申し訳ありません。このトークンが見つかりません"
 
+msgid "Add API key"
+msgstr ""
+
 msgid "Updated {name}"
 msgstr "{name} を更新しました"
 

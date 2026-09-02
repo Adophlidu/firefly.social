@@ -53,6 +53,8 @@ interface MessageListProps {
     sessionId?: string | null;
     /** Sends a follow-up chip as the next user message; omit to hide suggestions entirely (e.g. an archived thread). */
     onSendFollowup?: (text: string) => void;
+    /** Opens the credential form from a bind card. */
+    onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     onFollowingChange?: (following: boolean) => void;
     className?: string;
     ref?: Ref<MessageListHandle>;
@@ -68,6 +70,7 @@ export const MessageList = memo(function MessageList({
     onReload,
     sessionId = null,
     onSendFollowup,
+    onBindCredential,
     onFollowingChange,
     className,
     ref,
@@ -327,6 +330,7 @@ export const MessageList = memo(function MessageList({
                                     onReload={isLatest ? onReload : undefined}
                                     sessionId={sessionId}
                                     onSendFollowup={isLatest ? onSendFollowup : undefined}
+                                    onBindCredential={onBindCredential}
                                 />
                                 {showThinkingAfter ? <ThinkingIndicator /> : null}
                             </Fragment>

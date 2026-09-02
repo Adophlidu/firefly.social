@@ -228,9 +228,15 @@ msgstr "正在加载代币详情"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "已提议结果：{outcomeLabel}"
 
+msgid "{label} connected."
+msgstr ""
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "授权 {who} 支出位于 {0} 的代币 {formatted}"
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "已发起 1 次 Etherscan 请求"
@@ -380,6 +386,9 @@ msgstr "暂无可显示的数据。"
 msgid "Feed"
 msgstr "帖子"
 
+msgid "Cancel"
+msgstr ""
+
 msgid "User Name should not be blank"
 msgstr "名称不可以为空"
 
@@ -452,6 +461,9 @@ msgstr "思考过程"
 msgid "Preview sticker"
 msgstr "预览贴纸"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "签名类型化数据"
 
@@ -504,6 +516,9 @@ msgstr "搜索帖子"
 
 msgid "Checked 1 market"
 msgstr "已查看 1 个市场"
+
+msgid "This service can't be configured here."
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -620,8 +635,14 @@ msgstr "加密元数据"
 msgid "chain {0}"
 msgstr "链 {0}"
 
+msgid "Saving…"
+msgstr ""
+
 msgid "Queried {networks} social networks"
 msgstr "已查询 {networks} 个社交网络"
+
+msgid "Add API key"
+msgstr ""
 
 msgid "Updated {name}"
 msgstr "已更新 {name}"
@@ -784,6 +805,9 @@ msgstr[0] "# 条结果"
 msgid "Scroll to bottom"
 msgstr "滚动到底部"
 
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
+
 msgid "Unfollow"
 msgstr "取消关注"
 
@@ -822,6 +846,9 @@ msgstr "正在查询 1 次交易数据"
 msgid "Gas at most"
 msgstr "最高 Gas"
 
+msgid "Loading…"
+msgstr ""
+
 msgid "Deploy a new contract"
 msgstr "部署新合约"
 
@@ -846,6 +873,9 @@ msgstr "已完成"
 
 msgid "Pin"
 msgstr "置顶"
+
+msgid "Could not load the form. Try again."
+msgstr ""
 
 msgid "Read File"
 msgstr "读取文件"
@@ -937,6 +967,9 @@ msgstr "搜索市场"
 
 msgid "Load Skill"
 msgstr "加载技能"
+
+msgid "Save"
+msgstr ""
 
 msgid "Polymarket"
 msgstr "Polymarket"

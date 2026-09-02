@@ -3739,6 +3739,9 @@ msgstr "No se encontraron tokens"
 msgid "Sorry, we are not able to find this token"
 msgstr "Lo sentimos, no podemos encontrar este token"
 
+msgid "Add API key"
+msgstr ""
+
 msgid "Updated {name}"
 msgstr "Se actualizó {name}"
 

@@ -228,9 +228,15 @@ msgstr "토큰 정보 불러오는 중"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "제안된 결과: {outcomeLabel}"
 
+msgid "{label} connected."
+msgstr ""
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan 요청 1회를 완료함"
@@ -380,6 +386,9 @@ msgstr "표시할 데이터가 없습니다."
 msgid "Feed"
 msgstr "피드"
 
+msgid "Cancel"
+msgstr ""
+
 msgid "User Name should not be blank"
 msgstr "사용자 이름은 비워 둘 수 없습니다"
 
@@ -452,6 +461,9 @@ msgstr "생각"
 msgid "Preview sticker"
 msgstr "스티커 미리보기"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "타입 데이터 서명"
 
@@ -504,6 +516,9 @@ msgstr "게시물 검색"
 
 msgid "Checked 1 market"
 msgstr "마켓 1개를 확인함"
+
+msgid "This service can't be configured here."
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -620,8 +635,14 @@ msgstr "암호화폐 메타데이터"
 msgid "chain {0}"
 msgstr "체인 {0}"
 
+msgid "Saving…"
+msgstr ""
+
 msgid "Queried {networks} social networks"
 msgstr "소셜 네트워크 {networks}개를 조회함"
+
+msgid "Add API key"
+msgstr ""
 
 msgid "Updated {name}"
 msgstr "{name}을(를) 업데이트함"
@@ -784,6 +805,9 @@ msgstr[0] "결과 #개"
 msgid "Scroll to bottom"
 msgstr "맨 아래로 스크롤"
 
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
+
 msgid "Unfollow"
 msgstr "팔로우 취소"
 
@@ -822,6 +846,9 @@ msgstr "거래 조회 1회 진행 중"
 msgid "Gas at most"
 msgstr "최대 가스"
 
+msgid "Loading…"
+msgstr ""
+
 msgid "Deploy a new contract"
 msgstr "새 컨트랙트 배포"
 
@@ -846,6 +873,9 @@ msgstr "완료됨"
 
 msgid "Pin"
 msgstr "고정"
+
+msgid "Could not load the form. Try again."
+msgstr ""
 
 msgid "Read File"
 msgstr "파일 읽기"
@@ -937,6 +967,9 @@ msgstr "마켓 검색"
 
 msgid "Load Skill"
 msgstr "스킬 불러오기"
+
+msgid "Save"
+msgstr ""
 
 msgid "Polymarket"
 msgstr "Polymarket"

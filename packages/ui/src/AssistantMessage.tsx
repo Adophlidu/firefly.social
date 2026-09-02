@@ -30,6 +30,8 @@ export interface AssistantMessageProps {
     onReload?: () => void;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
     onSendFollowup?: (text: string) => void;
+    /** Opens the app's credential form from a bind card. See {@link AuthorizationCard}. */
+    onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
     /** Suggested follow-ups under a settled reply. Nothing renders when empty. */
     followupSuggestions?: readonly string[];
     /** Override the default markdown link. */
@@ -61,6 +63,7 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onShare !== next.onShare ||
         prev.onReload !== next.onReload ||
         prev.onSendFollowup !== next.onSendFollowup ||
+        prev.onBindCredential !== next.onBindCredential ||
         prev.followupSuggestions !== next.followupSuggestions ||
         prev.LinkComponent !== next.LinkComponent ||
         prev.renderPreviewButton !== next.renderPreviewButton ||
@@ -97,6 +100,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onShare,
     onReload,
     onSendFollowup,
+    onBindCredential,
     followupSuggestions = [],
     LinkComponent,
     renderPreviewButton,
@@ -152,7 +156,7 @@ export const AssistantMessage = memo(function AssistantMessage({
                     />
                 );
             case 'authorization':
-                return <AuthorizationCard key={index} part={part} />;
+                return <AuthorizationCard key={index} part={part} onBindCredential={onBindCredential} />;
             default:
                 return null;
         }

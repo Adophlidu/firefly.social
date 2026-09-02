@@ -25,6 +25,8 @@ interface AssistantMessageProps {
     sessionId?: string | null;
     /** Sends a follow-up chip as the next user message. Only wired on the latest thread message. */
     onSendFollowup?: (text: string) => void;
+    /** Opens the credential form from a bind card. */
+    onBindCredential?: (name: string, resumeCallback: string | undefined) => void;
 }
 
 function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: AssistantMessageProps): boolean {
@@ -35,7 +37,8 @@ function assistantMessagePropsAreEqual(prev: AssistantMessageProps, next: Assist
         prev.onRespond !== next.onRespond ||
         prev.onShare !== next.onShare ||
         prev.onReload !== next.onReload ||
-        prev.onSendFollowup !== next.onSendFollowup
+        prev.onSendFollowup !== next.onSendFollowup ||
+        prev.onBindCredential !== next.onBindCredential
     ) {
         return false;
     }
@@ -56,6 +59,7 @@ export const AssistantMessage = memo(function AssistantMessage({
     onReload,
     sessionId = null,
     onSendFollowup,
+    onBindCredential,
 }: AssistantMessageProps) {
     const isStreaming = message.metadata?.status === 'streaming';
     const followupSuggestions = useFollowupSuggestions(
@@ -83,6 +87,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             onShare={onShare}
             onReload={onReload}
             onSendFollowup={onSendFollowup}
+            onBindCredential={onBindCredential}
             followupSuggestions={followupSuggestions}
             LinkComponent={MarkdownLink}
             renderPreviewCard={renderPreviewCard}

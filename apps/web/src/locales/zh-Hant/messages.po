@@ -3715,6 +3715,9 @@ msgstr "未發現代幣"
 msgid "Sorry, we are not able to find this token"
 msgstr "抱歉，找不到此代幣"
 
+msgid "Add API key"
+msgstr ""
+
 msgid "Updated {name}"
 msgstr "已更新 {name}"
 

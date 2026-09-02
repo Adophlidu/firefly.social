@@ -77,6 +77,12 @@ export type ChatAuthorizationOutcome = 'authorized' | 'declined' | 'failed' | 't
 
 export interface ChatAuthorizationPart {
     readonly type: 'authorization';
+    /**
+     * The authorization source's stable id — `okx_cex` for a credential bind
+     * card, an OAuth connection name otherwise. eve puts it on the projected
+     * part; the card uses it to route its button to the matching form.
+     */
+    readonly name?: string;
     readonly displayName: string;
     readonly description: string;
     readonly state?: string;

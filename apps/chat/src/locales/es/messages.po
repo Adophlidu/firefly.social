@@ -230,9 +230,15 @@ msgstr "Cargando detalles del token"
 msgid "Outcome proposed: {outcomeLabel}"
 msgstr "Resultado propuesto: {outcomeLabel}"
 
+msgid "{label} connected."
+msgstr ""
+
 #. placeholder {0}: shortAddress(token.address ?? '')
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
+
+msgid "{label} (optional)"
+msgstr ""
 
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
@@ -382,6 +388,9 @@ msgstr "No hay datos disponibles para mostrar."
 msgid "Feed"
 msgstr "Noticias"
 
+msgid "Cancel"
+msgstr ""
+
 msgid "User Name should not be blank"
 msgstr "Nombre de usuario no debe estar vacío"
 
@@ -455,6 +464,9 @@ msgstr "Pensamiento"
 msgid "Preview sticker"
 msgstr "Vista previa de la pegatina"
 
+msgid "Could not save. Try again."
+msgstr ""
+
 msgid "Sign Typed Data"
 msgstr "Firmar datos tipados"
 
@@ -508,6 +520,9 @@ msgstr "Buscar publicaciones"
 
 msgid "Checked 1 market"
 msgstr "Consultó 1 mercado"
+
+msgid "This service can't be configured here."
+msgstr ""
 
 #. js-lingui:icu=%7Bn%2C+plural%2C+one+%7B%23+cast+for+%7Blabel%7D%7D+other+%7B%23+casts+for+%7Blabel%7D%7D%7D&pluralize_on=n
 msgid "# cast for {label}"
@@ -628,8 +643,14 @@ msgstr "Metadatos cripto"
 msgid "chain {0}"
 msgstr "cadena {0}"
 
+msgid "Saving…"
+msgstr ""
+
 msgid "Queried {networks} social networks"
 msgstr "Consultó {networks} redes sociales"
+
+msgid "Add API key"
+msgstr ""
 
 msgid "Updated {name}"
 msgstr "Se actualizó {name}"
@@ -794,6 +815,9 @@ msgstr[1] "# resultados"
 msgid "Scroll to bottom"
 msgstr "Desplazarse al final"
 
+msgid "Only you can use these keys. They are never shown again after they are saved."
+msgstr ""
+
 msgid "Unfollow"
 msgstr "Dejar de seguir"
 
@@ -833,6 +857,9 @@ msgstr "Consultando 1 dato de trading"
 msgid "Gas at most"
 msgstr "Gas máximo"
 
+msgid "Loading…"
+msgstr ""
+
 msgid "Deploy a new contract"
 msgstr "Implementar un contrato nuevo"
 
@@ -857,6 +884,9 @@ msgstr "Completado"
 
 msgid "Pin"
 msgstr "Fijar"
+
+msgid "Could not load the form. Try again."
+msgstr ""
 
 msgid "Read File"
 msgstr "Leer archivo"
@@ -948,6 +978,9 @@ msgstr "Buscar mercados"
 
 msgid "Load Skill"
 msgstr "Cargar habilidad"
+
+msgid "Save"
+msgstr ""
 
 msgid "Polymarket"
 msgstr "Polymarket"

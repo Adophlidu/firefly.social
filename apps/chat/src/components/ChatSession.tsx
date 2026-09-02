@@ -23,6 +23,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ChatHistoryPanel } from '#/components/ChatHistoryPanel.js';
 import { ChatModelIcon } from '#/components/ChatModelIcon.js';
+import { CredentialFormDialog } from '#/components/CredentialFormDialog.js';
 import { MessageList, type MessageListHandle } from '#/components/MessageList.js';
 import { EVE_HOST } from '#/constants.js';
 import { useRafCoalescedValue } from '#/hooks/useRafCoalescedValue.js';
@@ -137,6 +138,8 @@ function ChatSessionView({
     const [effectiveSessionId, setEffectiveSessionId] = useState(sessionId);
     const [isArchived, setIsArchived] = useState(initialData?.session.isArchived ?? false);
     const [clearedMessageIds, setClearedMessageIds] = useState<ReadonlySet<string> | null>(null);
+    // A bind card asked for a provider's API keys; drives the credential form.
+    const [bindTarget, setBindTarget] = useState<{ provider: string; resumeCallback?: string } | null>(null);
     const [isFollowingBottom, setIsFollowingBottom] = useState(true);
     const [selectedModelId, setSelectedModelId] = useState<ChatModelId>(() =>
         sessionId ? getStoredModelId(sessionId) : DEFAULT_CHAT_MODEL_ID,
@@ -476,6 +479,10 @@ function ChatSessionView({
         [dispatchSend, enqueue],
     );
 
+    const handleBindCredential = useCallback((provider: string, resumeCallback: string | undefined) => {
+        setBindTarget({ provider, resumeCallback });
+    }, []);
+
     const handleSelectModel = (modelId: ChatModelId) => {
         setSelectedModelId(modelId);
         if (effectiveSessionId) setStoredModelId(effectiveSessionId, modelId);
@@ -684,6 +691,7 @@ function ChatSessionView({
                         onReload={handleReloadMessage}
                         sessionId={effectiveSessionId}
                         onSendFollowup={isArchived ? undefined : handleSendFollowup}
+                        onBindCredential={handleBindCredential}
                         onFollowingChange={setIsFollowingBottom}
                         className="min-h-0 flex-1 px-4 pb-4 md:px-6"
                     />
@@ -729,6 +737,13 @@ function ChatSessionView({
                     )}
                 </div>
             </div>
+
+            <CredentialFormDialog
+                provider={bindTarget?.provider ?? null}
+                resumeCallback={bindTarget?.resumeCallback}
+                onClose={() => setBindTarget(null)}
+                onSaved={({ label }) => setToast({ type: 'success', message: t`${label} connected.` })}
+            />
 
             {embedded ? null : (
                 <ChatHistoryPanel
