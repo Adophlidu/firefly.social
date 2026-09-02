@@ -9,6 +9,7 @@ import { EmojiPickerDemo } from '#/components/catalog/foundation/form-controls/E
 import { ErrorMessageDemo } from '#/components/catalog/foundation/form-controls/ErrorMessageDemo.js';
 import { FormInputDemo } from '#/components/catalog/foundation/form-controls/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/foundation/form-controls/FormTextareaDemo.js';
+import { GifPickerDemo } from '#/components/catalog/foundation/form-controls/GifPickerDemo.js';
 import { NumberSelectorDemo } from '#/components/catalog/foundation/form-controls/NumberSelectorDemo.js';
 import { SwitchDemo } from '#/components/catalog/foundation/form-controls/SwitchDemo.js';
 import { TimePickerDemo } from '#/components/catalog/foundation/form-controls/TimePickerDemo.js';
@@ -19,7 +20,7 @@ export const formControlsCategory: CatalogCategory = {
     slug: 'form-controls',
     section: 'foundation',
     label: 'Form Controls',
-    description: 'Inputs, switches, time, date, and emoji pickers.',
+    description: 'Inputs, switches, time, date, emoji, and GIF pickers.',
     entries: [
         {
             slug: 'switch',
@@ -220,6 +221,44 @@ const [selected, setSelected] = useState<string[]>(['posts']);
 <EmojiPicker theme="light" onSelect={setEmoji}>
   <button type="button">😊</button>
 </EmojiPicker>`,
+                },
+            ],
+        },
+        {
+            slug: 'gif-picker',
+            title: 'GIF Picker',
+            description:
+                'Live @dimensiondev/ui/GifPicker — a provider-neutral, props-driven GIF picker. Renders as a Modal at md+ and a bottom-sheet Popover below it. Data arrives through an InfiniteQueryResultLike-shaped `result` prop (so the package never touches @tanstack/react-query); `raw` on each item round-trips untouched back through `onSelect`. The tab bar only shows from two tabs up, a tab with `searchable: false` hides the search box, and `recentGifs` render above the grid until the viewer types. This demo is wired to mock data — search filters by title, the category pills swap the visible set.',
+            examples: [
+                {
+                    render: <GifPickerDemo />,
+                    usage: `import { GifPicker } from '@dimensiondev/ui/GifPicker';
+import type { GifItem, GifPickerResult } from '@dimensiondev/ui/gifPickerTypes';
+
+const [open, setOpen] = useState(false);
+const [query, setQuery] = useState('');
+// result is an InfiniteQueryResultLike<GifItem<T>> — e.g. a useInfiniteQuery
+// whose \`select\` flattens the pages.
+
+<GifPicker<GiphyGif>
+  open={open}
+  onClose={() => setOpen(false)}
+  tabs={[
+    { id: 'gifs', label: 'GIFs', searchable: true },
+    { id: 'stickers', label: 'Stickers', searchable: true },
+  ]}
+  activeTabId={tab}
+  onTabChange={setTab}
+  categories={[{ id: 'trending', label: 'Trending' }]}
+  activeCategoryId={category}
+  onCategoryChange={setCategory}
+  query={query}
+  onQueryChange={setQuery}
+  result={result}
+  recentGifs={recentGifs}
+  footer={<GiphyAttribution />}
+  onSelect={(item) => insertGif(item.raw)}
+/>`,
                 },
             ],
         },
