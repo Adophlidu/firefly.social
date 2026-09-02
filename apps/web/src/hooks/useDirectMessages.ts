@@ -1,5 +1,24 @@
 'use client';
 
+import type {
+    ChannelCounters,
+    ChatChannel,
+    ChatMessage,
+    ChatRequestType,
+    DmAttachmentDraft,
+    DmTipSendStep,
+    GetChannelsParams,
+    MentionResult,
+    PendingDmTip,
+    UserMetadata,
+} from '@dimensiondev/orb-chat';
+import {
+    CHAT_CHANNEL_PAGE_LIMIT,
+    CHAT_MESSAGE_PAGE_LIMIT,
+    ChatApiError,
+    createDmAttachment,
+    toDmVideoCompatibilityAttachment,
+} from '@dimensiondev/orb-chat';
 import { generateVideoCover } from '@dimensiondev/utils/generateVideoCover';
 import { t } from '@lingui/core/macro';
 import {
@@ -15,31 +34,16 @@ import { useCallback } from 'react';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { dmKeys } from '#/hooks/useDmSession.js';
 import {
-    ChatApiError,
     completeInteractiveAction,
     createDirectTipInteractiveAction,
     getChatChannels,
     getChatMessages,
     getInteractiveAction,
     markMessageAsRead,
+    resolveDmChannel,
     searchProfiles,
     sendMessage,
-} from '#/providers/orb/chat/api.js';
-import { CHAT_CHANNEL_PAGE_LIMIT, CHAT_MESSAGE_PAGE_LIMIT } from '#/providers/orb/chat/constants.js';
-import { createDmAttachment, toDmVideoCompatibilityAttachment } from '#/providers/orb/chat/media.js';
-import { resolveDmChannel } from '#/providers/orb/chat/resolveDmChannel.js';
-import type {
-    ChannelCounters,
-    ChatChannel,
-    ChatMessage,
-    ChatRequestType,
-    DmAttachmentDraft,
-    DmTipSendStep,
-    GetChannelsParams,
-    MentionResult,
-    PendingDmTip,
-    UserMetadata,
-} from '#/providers/orb/chat/types.js';
+} from '#/providers/orb/chat/client.js';
 import { uploadToS3 } from '#/services/uploadToS3.js';
 
 // The identity/auth/counter hooks and dmKeys moved to useDmSession.ts so the sidebar unread badge

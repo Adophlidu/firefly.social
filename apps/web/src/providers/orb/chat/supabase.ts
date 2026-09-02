@@ -1,6 +1,5 @@
+import type { ChatRealtimeSession } from '@dimensiondev/orb-chat';
 import { RealtimeClient, type RealtimeClientOptions } from '@supabase/realtime-js';
-
-import type { ChatRealtimeSession } from '#/providers/orb/chat/types.js';
 
 type HeartbeatStatus = Parameters<NonNullable<RealtimeClientOptions['heartbeatCallback']>>[0];
 

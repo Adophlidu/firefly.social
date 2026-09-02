@@ -11,7 +11,7 @@ import {
     mergeDmLastMessages,
     resolveSentDmMessage,
 } from '#/hooks/useDirectMessages.js';
-import type { ChannelCounters, ChatChannel, ChatMessage, MediaAttachment } from '#/providers/orb/chat/types.js';
+import type { ChannelCounters, ChatChannel, ChatMessage, MediaAttachment } from '@dimensiondev/orb-chat';
 
 function createChannel(id: string, lastMessageAt: string | null, unreadCount = 0): ChatChannel {
     return {

@@ -5,6 +5,7 @@ import CloseIcon from '@dimensiondev/assets/close.svg';
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import MinusIcon from '@dimensiondev/assets/minus.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
+import type { ChatChannel } from '@dimensiondev/orb-chat';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { IconButton } from '@dimensiondev/ui/IconButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -20,7 +21,6 @@ import type { DirectMessagePanelTarget } from '#/controllers/openDirectMessagePa
 import { openLoginModal } from '#/controllers/openLoginModal.js';
 import { useAuthenticatedDmAccount, useDmTargetChannel } from '#/hooks/useDirectMessages.js';
 import { useDmRealtime } from '#/hooks/useDmRealtime.js';
-import type { ChatChannel } from '#/providers/orb/chat/types.js';
 
 interface DirectMessagePanelProps {
     openRequestId: number;

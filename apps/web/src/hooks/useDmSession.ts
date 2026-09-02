@@ -1,12 +1,12 @@
 'use client';
 
 import { SessionType } from '@dimensiondev/enums';
+import type { GetChannelsParams } from '@dimensiondev/orb-chat';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import type { LensSession } from '#/providers/lens/Session.js';
-import { getChannelCounters } from '#/providers/orb/chat/api.js';
-import type { GetChannelsParams } from '#/providers/orb/chat/types.js';
+import { getChannelCounters } from '#/providers/orb/chat/client.js';
 import { useLensProfileStore } from '#/store/useProfileStore/useLensProfileStore.js';
 
 // The sidebar unread badge renders on every page, so these lightweight identity/counter hooks live

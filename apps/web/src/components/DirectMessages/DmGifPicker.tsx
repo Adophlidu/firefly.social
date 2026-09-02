@@ -1,12 +1,12 @@
 'use client';
 
+import type { DmAttachmentDraft } from '@dimensiondev/orb-chat';
+import { createDmGifDraft } from '@dimensiondev/orb-chat';
 import { GifPicker } from '@dimensiondev/ui/GifPicker';
 import type { GifItem } from '@dimensiondev/ui/gifPickerTypes';
 import { memo, useCallback } from 'react';
 
 import { useGifPickerQuery } from '#/hooks/useGifPickerQuery.js';
-import { createDmGifDraft } from '#/providers/orb/chat/media.js';
-import type { DmAttachmentDraft } from '#/providers/orb/chat/types.js';
 import { type DmGif, fetchDmGifs } from '#/services/fetchDmGifs.js';
 
 interface DmGifPickerProps {

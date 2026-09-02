@@ -1,5 +1,6 @@
+import type { ChatMessage } from '@dimensiondev/orb-chat';
+
 import type { DirectMessageItem } from '#/components/DirectMessages/types.js';
-import type { ChatMessage } from '#/providers/orb/chat/types.js';
 
 export function toDirectMessageItem(message: ChatMessage, account: string): DirectMessageItem {
     const isSelf =

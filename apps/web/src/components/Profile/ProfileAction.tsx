@@ -3,6 +3,7 @@
 import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { t } from '@lingui/core/macro';
@@ -22,7 +23,6 @@ import { useCurrentFireflyProfilesAll } from '#/hooks/useCurrentFireflyProfiles.
 import { useCurrentProfile } from '#/hooks/useCurrentProfile.js';
 import { useAuthenticatedDmAccount } from '#/hooks/useDmSession.js';
 import { useRefreshedProfileInProfilePage } from '#/hooks/useRefreshedProfile.js';
-import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface ProfileActionProps {

@@ -2,6 +2,7 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-down.svg';
 import { Source } from '@dimensiondev/enums';
+import type { UserMetadata } from '@dimensiondev/orb-chat';
 import { BackButton } from '@dimensiondev/ui/BackButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { Tooltip } from '@dimensiondev/ui/Tooltip';
@@ -43,7 +44,6 @@ import {
     useSendDmTip,
 } from '#/hooks/useDirectMessages.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
-import type { UserMetadata } from '#/providers/orb/chat/types.js';
 import type { Profile } from '#/providers/types/SocialMedia.js';
 
 interface MessageThreadProps {

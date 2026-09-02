@@ -43,6 +43,7 @@
         { "path": "../../packages/hooks" },
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/native-bridge" },
+        { "path": "../../packages/orb-chat" },
         { "path": "../../packages/short-link" },
         { "path": "../../packages/singleton-modal" },
         { "path": "../../packages/types" },

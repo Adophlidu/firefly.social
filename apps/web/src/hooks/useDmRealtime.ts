@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 
 import { dmKeys } from '#/hooks/useDmSession.js';
 import { logger } from '#/libs/Logger.js';
-import { createChatRealtimeSession } from '#/providers/orb/chat/api.js';
+import { createChatRealtimeSession } from '#/providers/orb/chat/client.js';
 import { getChatRealtimeClient } from '#/providers/orb/chat/supabase.js';
 
 const REALTIME_REFETCH_DEBOUNCE_MS = 500;

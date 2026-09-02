@@ -2,6 +2,7 @@
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { ClearButton } from '@dimensiondev/ui/ClearButton';
 import { ContactAvatar } from '@dimensiondev/ui/ContactAvatar';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
@@ -18,7 +19,6 @@ import { formatDmHandle } from '#/components/DirectMessages/formatDmHandle.js';
 import type { DirectMessageContact } from '#/components/DirectMessages/types.js';
 import { useDebouncedDmSearch } from '#/components/DirectMessages/useDebouncedDmSearch.js';
 import { useDmProfileSearch } from '#/hooks/useDirectMessages.js';
-import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 
 const CONTACT_ITEM_HEIGHT = 72;
 const CONTACT_LIST_MIN_HEIGHT = 80;

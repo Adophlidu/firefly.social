@@ -6,7 +6,7 @@ import { createElement } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js';
-import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '#/providers/orb/chat/constants.js';
+import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '@dimensiondev/orb-chat';
 
 vi.mock('#/helpers/enqueueMessage.js', () => ({ enqueueErrorMessage: vi.fn() }));
 vi.mock('@dimensiondev/assets/add-small.svg', () => ({ default: () => null }));

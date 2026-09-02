@@ -12,6 +12,7 @@ import type { SocialSource } from '@dimensiondev/enums';
 import { PageRoute, Source } from '@dimensiondev/enums';
 import { useEverSeen } from '@dimensiondev/hooks/useEverSeen';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
@@ -43,7 +44,6 @@ import { useRefreshedProfile } from '#/hooks/useRefreshedProfile.js';
 import { useReportPost } from '#/hooks/useReportPost.js';
 import { useToggleMutedChannel } from '#/hooks/useToggleMutedChannel.js';
 import { useToggleMutedProfile } from '#/hooks/useToggleMutedProfile.js';
-import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
 import type { Channel, Post, Profile } from '#/providers/types/SocialMedia.js';
 
 interface MoreProps {

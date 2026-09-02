@@ -1,4 +1,4 @@
-import type { DmAttachmentDraft, PendingDmTip } from '#/providers/orb/chat/types.js';
+import type { DmAttachmentDraft, PendingDmTip } from '@dimensiondev/orb-chat';
 
 export type InboxTab = 'all' | 'unread' | 'requests' | 'hidden';
 

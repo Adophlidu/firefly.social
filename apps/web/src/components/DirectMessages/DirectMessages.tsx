@@ -5,6 +5,8 @@ import MessagesIcon from '@dimensiondev/assets/messages.svg';
 import { Source } from '@dimensiondev/enums';
 import { useLocalStorage } from '@dimensiondev/hooks/useLocalStorage';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import type { ChatChannel, ChatMessage, UserMetadata } from '@dimensiondev/orb-chat';
+import { isSameDmAccount } from '@dimensiondev/orb-chat';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { resolveInitials } from '@dimensiondev/utils/resolveInitials';
 import { t } from '@lingui/core/macro';
@@ -43,8 +45,6 @@ import {
     useStartDmChat,
 } from '#/hooks/useDirectMessages.js';
 import { useDmRealtime } from '#/hooks/useDmRealtime.js';
-import { isSameDmAccount } from '#/providers/orb/chat/isSameDmAccount.js';
-import type { ChatChannel, ChatMessage, UserMetadata } from '#/providers/orb/chat/types.js';
 
 const CONVERSATION_LIST_COLLAPSED_STORAGE_KEY = 'dm-conversation-list-collapsed';
 

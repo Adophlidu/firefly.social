@@ -1,5 +1,6 @@
 /// @vitest-environment jsdom
 
+import type * as OrbChat from '@dimensiondev/orb-chat';
 import type { GifPickerProps } from '@dimensiondev/ui/GifPicker';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -29,7 +30,8 @@ vi.mock('@dimensiondev/ui/GifPicker', () => ({
 
 vi.mock('#/services/fetchDmGifs.js', () => ({ fetchDmGifs: vi.fn() }));
 
-vi.mock('#/providers/orb/chat/media.js', () => ({
+vi.mock('@dimensiondev/orb-chat', async (importOriginal) => ({
+    ...(await importOriginal<typeof OrbChat>()),
     createDmGifDraft: (url: string, width?: number, height?: number) => ({ id: 'draft', url, width, height }),
 }));
 

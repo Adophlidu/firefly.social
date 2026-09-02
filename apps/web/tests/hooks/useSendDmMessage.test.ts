@@ -1,14 +1,13 @@
 /// @vitest-environment jsdom
 
+import { ChatApiError, type ChatMessage, type UserMetadata } from '@dimensiondev/orb-chat';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { dmKeys, flattenMessages, useSendDmMessage, useSendDmTip } from '#/hooks/useDirectMessages.js';
-import type * as OrbChatApi from '#/providers/orb/chat/api.js';
-import { ChatApiError } from '#/providers/orb/chat/api.js';
-import type { ChatMessage, UserMetadata } from '#/providers/orb/chat/types.js';
+import type * as OrbChatClient from '#/providers/orb/chat/client.js';
 
 const {
     completeInteractiveActionMock,
@@ -32,8 +31,8 @@ vi.mock('#/helpers/enqueueMessage.js', () => ({
 vi.mock('@dimensiondev/utils/generateVideoCover', () => ({
     generateVideoCover: (...args: unknown[]) => generateVideoCoverMock(...args),
 }));
-vi.mock('#/providers/orb/chat/api.js', async (importOriginal) => ({
-    ...(await importOriginal<typeof OrbChatApi>()),
+vi.mock('#/providers/orb/chat/client.js', async (importOriginal) => ({
+    ...(await importOriginal<typeof OrbChatClient>()),
     completeInteractiveAction: (...args: unknown[]) => completeInteractiveActionMock(...args),
     createDirectTipInteractiveAction: (...args: unknown[]) => createDirectTipInteractiveActionMock(...args),
     sendMessage: (...args: unknown[]) => sendMessageMock(...args),

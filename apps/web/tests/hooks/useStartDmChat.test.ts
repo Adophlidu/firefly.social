@@ -6,11 +6,11 @@ import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { useStartDmChat } from '#/hooks/useDirectMessages.js';
-import type { ChatChannel } from '#/providers/orb/chat/types.js';
+import type { ChatChannel } from '@dimensiondev/orb-chat';
 
 const { resolveDmChannelMock } = vi.hoisted(() => ({ resolveDmChannelMock: vi.fn() }));
 
-vi.mock('#/providers/orb/chat/resolveDmChannel.js', () => ({
+vi.mock('#/providers/orb/chat/client.js', () => ({
     resolveDmChannel: (...args: unknown[]) => resolveDmChannelMock(...args),
 }));
 

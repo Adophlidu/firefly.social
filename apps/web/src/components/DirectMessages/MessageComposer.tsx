@@ -5,6 +5,8 @@ import ArrowUpIcon from '@dimensiondev/assets/arrow-up-send.svg';
 import GalleryIcon from '@dimensiondev/assets/gallery.svg';
 import GifIcon from '@dimensiondev/assets/gif.svg';
 import PlayIcon from '@dimensiondev/assets/play.svg';
+import type { DmAttachmentDraft } from '@dimensiondev/orb-chat';
+import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS, MAX_CHAT_MESSAGE_LENGTH } from '@dimensiondev/orb-chat';
 import { MenuButton } from '@dimensiondev/ui/MenuButton';
 import { MenuGroup } from '@dimensiondev/ui/MenuGroup';
 import { classNames } from '@dimensiondev/utils/classNames';
@@ -28,12 +30,6 @@ import { useComposerHistory } from '#/components/DirectMessages/useComposerHisto
 import { MoreActionMenu } from '#/components/MoreActionMenu.js';
 import { enqueueErrorMessage } from '#/helpers/enqueueMessage.js';
 import { getVideoMetadata } from '#/helpers/getVideoMetadata.js';
-import {
-    MAX_CHAT_ATTACHMENT_BYTES,
-    MAX_CHAT_ATTACHMENTS,
-    MAX_CHAT_MESSAGE_LENGTH,
-} from '#/providers/orb/chat/constants.js';
-import type { DmAttachmentDraft } from '#/providers/orb/chat/types.js';
 
 // Show the character counter as the message approaches the limit.
 const MESSAGE_LENGTH_COUNTER_THRESHOLD = MAX_CHAT_MESSAGE_LENGTH - 80;
