@@ -7,17 +7,19 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { SwapTimeline } from '#/components/Swap/SwapTimeline.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 
-const { fetchNextPage, resolveSwapActivityPresentation, state, useSuspenseInfiniteQuery } = vi.hoisted(() => ({
-    fetchNextPage: vi.fn(),
-    resolveSwapActivityPresentation: vi.fn(),
-    state: {
-        hasNextPage: false,
-        isLogin: true,
-        pages: [] as Array<{ data: SwapActivity[] } | null>,
-        selectedChainId: 137,
-    },
-    useSuspenseInfiniteQuery: vi.fn(),
-}));
+const { fetchNextPage, resolveRenderableSwapActivityPresentation, state, useSuspenseInfiniteQuery } = vi.hoisted(
+    () => ({
+        fetchNextPage: vi.fn(),
+        resolveRenderableSwapActivityPresentation: vi.fn(),
+        state: {
+            hasNextPage: false,
+            isLogin: true,
+            pages: [] as Array<{ data: SwapActivity[] } | null>,
+            selectedChainId: 137,
+        },
+        useSuspenseInfiniteQuery: vi.fn(),
+    }),
+);
 
 vi.mock('@bprogress/next', () => ({
     useRouter: () => ({ push: vi.fn() }),
@@ -63,7 +65,7 @@ vi.mock('#/components/Swap/SwapActivityItem.js', () => ({
         }),
 }));
 vi.mock('#/helpers/resolveExploreUrl.js', () => ({ resolveExploreUrl: () => '/explore' }));
-vi.mock('#/helpers/resolveSwapActivityPresentation.js', () => ({ resolveSwapActivityPresentation }));
+vi.mock('#/helpers/resolveSwapActivityPresentation.js', () => ({ resolveRenderableSwapActivityPresentation }));
 vi.mock('#/hooks/useCurrentProfile.js', () => ({ useCurrentProfileIds: () => [] }));
 vi.mock('#/hooks/useIsLoginFirefly.js', () => ({ useIsLoginFirefly: () => state.isLogin }));
 vi.mock('#/providers/firefly/endpoint/getFollowingSwapTimeline.js', () => ({
@@ -106,7 +108,8 @@ beforeEach(() => {
     state.pages = [];
     state.selectedChainId = 137;
     fetchNextPage.mockReset();
-    resolveSwapActivityPresentation.mockReset();
+    resolveRenderableSwapActivityPresentation.mockReset();
+    resolveRenderableSwapActivityPresentation.mockReturnValue({ kind: 'swap' });
     useSuspenseInfiniteQuery.mockReset();
     useSuspenseInfiniteQuery.mockImplementation(
         ({ select }: { select: (data: { pages: typeof state.pages }) => SwapActivity[] }) => ({
@@ -124,7 +127,7 @@ afterEach(cleanup);
 describe('SwapTimeline', () => {
     test('filters unmatched token activities before rendering virtual rows and forwards token context', () => {
         state.pages = [{ data: [createActivity('visible'), createActivity('hidden')] }, null];
-        resolveSwapActivityPresentation.mockImplementation((activity: SwapActivity) =>
+        resolveRenderableSwapActivityPresentation.mockImplementation((activity: SwapActivity) =>
             activity.hash === 'hidden' ? null : { kind: 'transaction' },
         );
 
@@ -143,30 +146,34 @@ describe('SwapTimeline', () => {
         expect(items[0]?.getAttribute('data-surface')).toBe('token');
         expect(items[0]?.getAttribute('data-token-chain-id')).toBe('1');
         expect(items[0]?.getAttribute('data-token-address')).toBe('0xtoken');
-        expect(resolveSwapActivityPresentation).toHaveBeenCalledTimes(2);
-        expect(resolveSwapActivityPresentation).toHaveBeenNthCalledWith(1, expect.anything(), {
+        expect(resolveRenderableSwapActivityPresentation).toHaveBeenCalledTimes(2);
+        expect(resolveRenderableSwapActivityPresentation).toHaveBeenNthCalledWith(1, expect.anything(), {
             surface: 'token',
             chainId: 1,
             tokenAddress: '0xtoken',
         });
     });
 
-    test('keeps ordinary feed activities unchanged without an explicit token chain', () => {
+    test('filters unrenderable ordinary feed activities before creating virtual rows', () => {
         state.pages = [{ data: [createActivity('first'), createActivity('second')] }];
+        resolveRenderableSwapActivityPresentation.mockImplementation((activity: SwapActivity) =>
+            activity.hash === 'second' ? null : { kind: 'swap' },
+        );
 
         render(createElement(SwapTimeline, { isFollowing: true, tokenAddress: '0xtoken' }));
 
         const items = screen.getAllByTestId('swap-item');
-        expect(items).toHaveLength(2);
-        expect(items.map((item) => item.getAttribute('data-hash'))).toEqual(['first', 'second']);
+        expect(items).toHaveLength(1);
+        expect(items[0]?.getAttribute('data-hash')).toBe('first');
         expect(items.every((item) => item.getAttribute('data-surface') === '')).toBe(true);
-        expect(resolveSwapActivityPresentation).not.toHaveBeenCalled();
+        expect(resolveRenderableSwapActivityPresentation).toHaveBeenCalledTimes(2);
+        expect(resolveRenderableSwapActivityPresentation).toHaveBeenNthCalledWith(1, expect.anything());
     });
 
-    test('loads the next page when token filtering removes every current row', () => {
+    test('loads the next page when filtering removes every current row', () => {
         state.hasNextPage = true;
         state.pages = [{ data: [createActivity('hidden')] }];
-        resolveSwapActivityPresentation.mockReturnValue(null);
+        resolveRenderableSwapActivityPresentation.mockReturnValue(null);
 
         render(
             createElement(SwapTimeline, {
@@ -178,5 +185,6 @@ describe('SwapTimeline', () => {
         );
 
         expect(fetchNextPage).toHaveBeenCalledOnce();
+        expect(fetchNextPage).toHaveBeenCalledWith({ cancelRefetch: false });
     });
 });

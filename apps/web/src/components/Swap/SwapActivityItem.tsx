@@ -32,7 +32,9 @@ import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.j
 import { getWalletProfileAvatar } from '#/helpers/getWalletProfileAvatar.js';
 import {
     getSafeSwapDisplayLabel,
-    resolveSwapActivityPresentation,
+    getSwapTokenAddress,
+    getSwapTokenIdentity,
+    resolveRenderableSwapActivityPresentation,
     type SwapActivitySurface,
 } from '#/helpers/resolveSwapActivityPresentation.js';
 import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
@@ -83,7 +85,10 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
 
     const symbol = getSafeSwapDisplayLabel(token.symbol);
     const name = getSafeSwapDisplayLabel(token.name) ?? symbol;
-    const identity = symbol ?? token.address;
+    const address = getSwapTokenAddress(token);
+    const identity = getSwapTokenIdentity(token);
+    if (!identity) return null;
+
     const price = parseFiniteNumber(token.price);
     const priceChange = parseFiniteNumber(token.price_change_24h);
     const isMarketCard = mode === 'market';
@@ -95,14 +100,14 @@ function SwapTokenCard({ token, chainId, owner, traderName, mode }: SwapTokenCar
                 chainId,
                 trader: owner,
                 traderName,
-                address: token.address,
+                address,
             })}
             className="flex items-center gap-2 rounded-lg bg-bg p-3"
             onClick={stopPropagation}
         >
             <TokenIcon
                 icon={token.logo ?? undefined}
-                address={token.address}
+                address={address}
                 alt={symbol ?? ''}
                 name={symbol ?? name ?? undefined}
                 disableBadge
@@ -170,7 +175,7 @@ export const SwapActivityItem = memo<SwapActivityItemProps>(function SwapActivit
     const detailUrl = resolveTxPageUrl(activity.hash, activity.chain_id, activity);
     const disableScrollRestore = useDisableScrollRestore();
     const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
-    const presentation = resolveSwapActivityPresentation(activity, {
+    const presentation = resolveRenderableSwapActivityPresentation(activity, {
         surface,
         chainId: tokenChainId,
         tokenAddress,

@@ -4,12 +4,13 @@ import { ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
 import { getAddressType } from '@dimensiondev/web3/utils';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { ListInPage } from '#/components/ListInPage.js';
 import { useWalletMixAddresses } from '#/components/Profile/useWalletMixAddresses.js';
 import { getProfileTransactions } from '#/components/Transactions/getTransactions.js';
 import { getTransactionsItemContent } from '#/components/Transactions/getTransactionsItemContent.js';
+import { isRenderableTransactionsItem } from '#/helpers/isRenderableTransactionsItem.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
 import { TradesFilterNamespace, useTradesTypeFilterStore } from '#/store/useTradesTypeFilterStore.js';
 import { useTransactionsStateStore } from '#/store/useTransactionsStore.js';
@@ -49,9 +50,20 @@ export function ProfileTransactions({ address }: ProfileTransactionsProps) {
             },
         })),
         (data) => {
-            return data.pages.flatMap((page) => page.data).sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
+            return data.pages
+                .flatMap((page) => page.data)
+                .filter(isRenderableTransactionsItem)
+                .sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
         },
     );
+
+    const { data: transactions, fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;
+
+    useEffect(() => {
+        if (transactions.length > 0 || !hasNextPage || isFetching || isFetchNextPageError) return;
+
+        void fetchNextPage({ cancelRefetch: false });
+    }, [fetchNextPage, hasNextPage, isFetchNextPageError, isFetching, transactions.length]);
 
     return (
         <ListInPage

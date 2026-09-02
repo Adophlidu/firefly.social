@@ -33,7 +33,12 @@ import { getProfileUrl } from '#/helpers/getProfileUrl.js';
 import { getStampAvatarByProfileId } from '#/helpers/getStampAvatarByProfileId.js';
 import { isIntentSwapDetail } from '#/helpers/isIntentSwapDetail.js';
 import { resolveExplorerLink } from '#/helpers/resolveExplorerLink.js';
-import { getSafeSwapDisplayLabel, resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
+import {
+    getSafeSwapDisplayLabel,
+    getSwapTokenAddress,
+    getSwapTokenIdentity,
+    resolveSwapActivityPresentation,
+} from '#/helpers/resolveSwapActivityPresentation.js';
 import {
     isSwapIntentActivity,
     resolveSwapActivityStatus,
@@ -57,15 +62,18 @@ function SwapDetailTokenCard({ token, chainId, owner, traderName, direction }: S
 
     const symbol = getSafeSwapDisplayLabel(token.symbol);
     const name = getSafeSwapDisplayLabel(token.name) ?? symbol;
+    const address = getSwapTokenAddress(token);
+    const identity = getSwapTokenIdentity(token);
+    if (!identity) return null;
 
     return (
         <Link
             href={resolveTokenPageUrl({
-                identity: symbol ?? token.address,
+                identity,
                 chainId,
                 trader: owner,
                 traderName,
-                address: token.address,
+                address,
             })}
             className="flex items-center gap-2 rounded-lg bg-bg p-3"
         >

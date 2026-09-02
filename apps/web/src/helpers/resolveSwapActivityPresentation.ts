@@ -33,6 +33,11 @@ function getTargetChainId(activity: SwapActivity, kind: SwapActivityPresentation
     return kind === 'sell' ? activity.chain_id : (activity.to_chain_id ?? activity.chain_id);
 }
 
+function getRenderableTargetToken(activity: SwapActivity): SwapToken | undefined {
+    const token = activity.target_token ?? undefined;
+    return getSwapTokenIdentity(token) ? token : undefined;
+}
+
 function resolveTokenPresentation(
     activity: SwapActivity,
     options: ResolveSwapActivityPresentationOptions,
@@ -46,7 +51,7 @@ function resolveTokenPresentation(
     const kind = isSell ? 'sell' : isBuy ? 'buy' : null;
     if (!kind) return null;
 
-    const targetToken = activity.target_token ?? undefined;
+    const targetToken = getRenderableTargetToken(activity);
     return {
         kind,
         isLegacy: false,
@@ -64,7 +69,7 @@ export function resolveSwapActivityPresentation(
     const surface = options.surface ?? 'feed';
     if (surface === 'token') return resolveTokenPresentation(activity, options);
 
-    const targetToken = activity.target_token ?? undefined;
+    const targetToken = getRenderableTargetToken(activity);
     const tradeType = isSwapTradeType(activity.type) ? activity.type : undefined;
     const hasCurrentPresentation = tradeType !== undefined && targetToken !== undefined;
     let kind: SwapActivityPresentationKind = 'swap';
@@ -85,4 +90,30 @@ export function getSafeSwapDisplayLabel(value: string | null | undefined): strin
     const label = value?.trim();
     if (!label || HEX_ADDRESS_PATTERN.test(label)) return null;
     return label;
+}
+
+export function getSwapTokenIdentity(token: SwapToken | null | undefined): string | null {
+    if (!token) return null;
+
+    return (getSafeSwapDisplayLabel(token.symbol) ?? getSwapTokenAddress(token)) || null;
+}
+
+export function getSwapTokenAddress(token: SwapToken | null | undefined): string {
+    return typeof token?.address === 'string' ? token.address.trim() : '';
+}
+
+export function resolveRenderableSwapActivityPresentation(
+    activity: SwapActivity,
+    options: ResolveSwapActivityPresentationOptions = {},
+): SwapActivityPresentation | null {
+    const presentation = resolveSwapActivityPresentation(activity, options);
+    if (!presentation) return null;
+    if (presentation.cardMode === 'none') return presentation;
+
+    const hasRenderableTokenCard =
+        presentation.cardMode === 'target'
+            ? !!getSwapTokenIdentity(presentation.targetToken)
+            : !!(getSwapTokenIdentity(activity.from_token) || getSwapTokenIdentity(activity.to_token));
+
+    return hasRenderableTokenCard ? presentation : null;
 }

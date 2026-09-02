@@ -202,6 +202,50 @@ describe('SwapActivityItem', () => {
         expect(screen.getByText('To Coin')).toBeTruthy();
     });
 
+    test.each(['', '   '])('skips a token card when its address is %j and its labels are blank', (address) => {
+        const activity = createActivity({
+            type: 'swap',
+            from_token: createToken({ address, symbol: '', name: '' }),
+        });
+
+        const { container } = render(createElement(SwapActivityItem, { activity }));
+
+        expect(container.querySelectorAll('a[href^="/token/"]')).toHaveLength(1);
+        expect(container.querySelector('a[href="/token/TO"]')).not.toBeNull();
+        expect(screen.getByText('To Coin')).toBeTruthy();
+        expect(screen.getByTestId('swap-actions')).toBeTruthy();
+    });
+
+    test.each(['', '   '])(
+        'skips the activity when no token card has a usable identity and an address is %j',
+        (address) => {
+            const invalidToken = createToken({ address, symbol: '', name: '' });
+            const activity = createActivity({
+                type: 'swap',
+                from_token: invalidToken,
+                to_token: invalidToken,
+            });
+
+            const { container } = render(createElement(SwapActivityItem, { activity }));
+
+            expect(container.firstChild).toBeNull();
+            expect(captureSwapActions).not.toHaveBeenCalled();
+        },
+    );
+
+    test('falls back to both amount cards when the target token has no usable identity', () => {
+        const activity = createActivity({
+            type: 'buy',
+            target_token: createToken({ address: '', symbol: '', name: '' }),
+        });
+
+        render(createElement(SwapActivityItem, { activity }));
+
+        expect(screen.getByText('From Coin')).toBeTruthy();
+        expect(screen.getByText('To Coin')).toBeTruthy();
+        expect(screen.getByTestId('swap-actions')).toBeTruthy();
+    });
+
     test('passes showTrade=false to actions on a matching token surface', () => {
         const activity = createActivity();
 

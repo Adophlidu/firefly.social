@@ -214,6 +214,33 @@ describe('SwapDetail', () => {
         expect(screen.getByTestId('contract-address').textContent).toBe(routerAddress);
     });
 
+    test.each(['', '   '])('skips a token card when its address is %j and its labels are blank', (address) => {
+        const activity = createActivity({
+            from_token: createToken({ address, symbol: '', name: '' }),
+        });
+
+        const { container } = renderDetail(activity);
+
+        expect(container.querySelectorAll('a[href^="/token/"]')).toHaveLength(1);
+        expect(container.querySelector('a[href="/token/RECEIVE"]')).not.toBeNull();
+        expect(screen.getByText('Receive Token')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Trade' })).toBeTruthy();
+    });
+
+    test('keeps transaction metadata when neither token card has a usable identity', () => {
+        const invalidToken = createToken({ address: '', symbol: '', name: '' });
+        const activity = createActivity({
+            from_token: invalidToken,
+            to_token: invalidToken,
+        });
+
+        const { container } = renderDetail(activity);
+
+        expect(container.querySelectorAll('a[href^="/token/"]')).toHaveLength(0);
+        expect(screen.getByText('Success')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Trade' })).toBeTruthy();
+    });
+
     test('uses the real token address for navigation when the symbol is address-like', () => {
         const actualAddress = '0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
         const addressLikeSymbol = '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';

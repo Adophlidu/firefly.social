@@ -3,7 +3,7 @@
 import { AsyncStatus, ScrollListKey, Source } from '@dimensiondev/enums';
 import { useMultiInfiniteQueryPageable } from '@dimensiondev/hooks/useMultiInfiniteQueryPageable';
 import type { Pageable, PageIndicator } from '@dimensiondev/utils/pageable';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { FollowingFeedSkeleton } from '#/components/FollowingFeedSkeleton.js';
 import { ListInPage } from '#/components/ListInPage.js';
@@ -13,6 +13,7 @@ import { getTransactionsItemContent } from '#/components/Transactions/getTransac
 import { shuffleTransactions } from '#/components/Transactions/shuffleTransactions.js';
 import { HOME_PERSONALIZED_FEED_TIMEOUT_MS } from '#/constants/homeFeed.js';
 import { followingQueryKeys, resolveFollowingQueryScope } from '#/helpers/followingQueryKeys.js';
+import { isRenderableTransactionsItem } from '#/helpers/isRenderableTransactionsItem.js';
 import { usePersistHydrated } from '#/hooks/usePersistHydrated.js';
 import type { TransactionsItem } from '#/providers/types/Firefly.js';
 import { useFireflyProfileStore } from '#/store/useProfileStore/useFireflyProfileStore.js';
@@ -48,11 +49,19 @@ function FollowingTransactionsTimeline({ scope }: { scope: string }) {
             },
         })),
         (data) => {
-            const feeds = data.pages.flatMap((page) => page.data);
+            const feeds = data.pages.flatMap((page) => page.data).filter(isRenderableTransactionsItem);
             return feeds;
         },
         { formatter: shuffleTransactions, gcTime: 10 * 60 * 1000, staleTime: 10 * 60 * 1000 },
     );
+
+    const { data: transactions, fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;
+
+    useEffect(() => {
+        if (transactions.length > 0 || !hasNextPage || isFetching || isFetchNextPageError) return;
+
+        void fetchNextPage({ cancelRefetch: false });
+    }, [fetchNextPage, hasNextPage, isFetchNextPageError, isFetching, transactions.length]);
 
     return (
         <ListInPage

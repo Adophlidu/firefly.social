@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'vitest';
 
-import { getSafeSwapDisplayLabel, resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
+import {
+    getSafeSwapDisplayLabel,
+    getSwapTokenAddress,
+    getSwapTokenIdentity,
+    resolveRenderableSwapActivityPresentation,
+    resolveSwapActivityPresentation,
+} from '#/helpers/resolveSwapActivityPresentation.js';
 import type { SwapActivity, SwapToken, SwapTradeType } from '#/providers/types/Firefly.js';
 
 function createToken(address: string, symbol: string): SwapToken {
@@ -94,6 +100,16 @@ describe('resolveSwapActivityPresentation feed surface', () => {
 
     test.each([undefined, null] as const)('uses the legacy presentation when target_token is %s', (targetToken) => {
         expect(resolveSwapActivityPresentation(createActivity({ target_token: targetToken }))).toEqual({
+            kind: 'swap',
+            isLegacy: true,
+            targetChainId: 42161,
+            cardMode: 'both',
+            showTrade: true,
+        });
+    });
+
+    test('treats a target token without a usable identity as missing', () => {
+        expect(resolveSwapActivityPresentation(createActivity({ target_token: createToken('', '') }))).toEqual({
             kind: 'swap',
             isLegacy: true,
             targetChainId: 42161,
@@ -274,6 +290,22 @@ describe('resolveSwapActivityPresentation token surface', () => {
         });
     });
 
+    test('uses no card when the target token has no usable identity', () => {
+        expect(
+            resolveSwapActivityPresentation(createActivity({ target_token: createToken('', '') }), {
+                surface: 'token',
+                chainId: 1,
+                tokenAddress: FROM_TOKEN.address,
+            }),
+        ).toEqual({
+            kind: 'sell',
+            isLegacy: false,
+            targetChainId: 1,
+            cardMode: 'none',
+            showTrade: false,
+        });
+    });
+
     test.each([
         ['different address', createActivity(), 1, '0xOther'],
         ['from-token chain mismatch', createActivity(), 42161, FROM_TOKEN.address],
@@ -311,5 +343,54 @@ describe('getSafeSwapDisplayLabel', () => {
         ['0xToken', '0xToken'],
     ] as const)('returns a trimmed display label for %s', (value, expected) => {
         expect(getSafeSwapDisplayLabel(value)).toBe(expected);
+    });
+});
+
+describe('getSwapTokenIdentity', () => {
+    test.each(['', '   '] as const)('returns null when the token address is %j and its symbol is blank', (address) => {
+        expect(getSwapTokenIdentity(createToken(address, ''))).toBeNull();
+    });
+
+    test('prefers a displayable symbol over the token address', () => {
+        expect(getSwapTokenIdentity(createToken('0xToken', ' TOKEN '))).toBe('TOKEN');
+    });
+
+    test('falls back to a normalized token address', () => {
+        expect(getSwapTokenIdentity(createToken('  0xToken  ', ''))).toBe('0xToken');
+    });
+
+    test('rejects a non-string token address from an external response', () => {
+        const token = { ...createToken('', ''), address: null } as unknown as SwapToken;
+
+        expect(getSwapTokenAddress(token)).toBe('');
+        expect(getSwapTokenIdentity(token)).toBeNull();
+    });
+});
+
+describe('resolveRenderableSwapActivityPresentation', () => {
+    test('returns null when neither card in a swap has a usable token identity', () => {
+        const invalidToken = createToken('', '');
+
+        expect(
+            resolveRenderableSwapActivityPresentation(
+                createActivity({ type: 'swap', from_token: invalidToken, to_token: invalidToken }),
+            ),
+        ).toBeNull();
+    });
+
+    test('keeps a swap when one token card still has a usable identity', () => {
+        expect(
+            resolveRenderableSwapActivityPresentation(
+                createActivity({ type: 'swap', from_token: createToken('', '') }),
+            ),
+        ).toMatchObject({ cardMode: 'both' });
+    });
+
+    test('falls back to both cards when the target token has no usable identity', () => {
+        expect(
+            resolveRenderableSwapActivityPresentation(
+                createActivity({ type: 'buy', target_token: createToken('', '') }),
+            ),
+        ).toMatchObject({ kind: 'swap', isLegacy: true, cardMode: 'both' });
     });
 });

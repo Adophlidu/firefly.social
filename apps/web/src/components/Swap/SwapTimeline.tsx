@@ -15,7 +15,7 @@ import { ListInPage, type ListInPageProps } from '#/components/ListInPage.js';
 import { NotLoginFallback } from '#/components/NotLoginFallback.js';
 import { SwapActivityItem } from '#/components/Swap/SwapActivityItem.js';
 import { resolveExploreUrl } from '#/helpers/resolveExploreUrl.js';
-import { resolveSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
+import { resolveRenderableSwapActivityPresentation } from '#/helpers/resolveSwapActivityPresentation.js';
 import { useCurrentProfileIds } from '#/hooks/useCurrentProfile.js';
 import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { getFollowingSwapTimeline } from '#/providers/firefly/endpoint/getFollowingSwapTimeline.js';
@@ -107,27 +107,26 @@ export function SwapTimeline({
         getNextPageParam: (lastPage) => lastPage?.nextIndicator?.id,
         select: (data) => {
             const activities = compact(data.pages.flatMap((p) => p?.data));
-            if (!isTokenSurface) return activities;
-
-            return activities.filter(
-                (activity) =>
-                    resolveSwapActivityPresentation(activity, {
-                        surface: 'token',
-                        chainId: propChainId,
-                        tokenAddress,
-                    }) !== null,
+            return activities.filter((activity) =>
+                isTokenSurface
+                    ? resolveRenderableSwapActivityPresentation(activity, {
+                          surface: 'token',
+                          chainId: propChainId,
+                          tokenAddress,
+                      }) !== null
+                    : resolveRenderableSwapActivityPresentation(activity) !== null,
             );
         },
     });
-    const { data: activities, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } = queryResult;
+    const { data: activities, fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } = queryResult;
 
     useEffect(() => {
-        if (!isTokenSurface || activities.length > 0 || !hasNextPage || isFetchingNextPage || isFetchNextPageError) {
+        if (activities.length > 0 || !hasNextPage || isFetching || isFetchNextPageError) {
             return;
         }
 
-        void fetchNextPage();
-    }, [activities.length, fetchNextPage, hasNextPage, isFetchNextPageError, isFetchingNextPage, isTokenSurface]);
+        void fetchNextPage({ cancelRefetch: false });
+    }, [activities.length, fetchNextPage, hasNextPage, isFetchNextPageError, isFetching]);
 
     useLayoutEffect(() => {
         onActivitiesUpdate?.(activities);
