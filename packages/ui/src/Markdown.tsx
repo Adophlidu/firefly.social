@@ -21,6 +21,8 @@ import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 
 import { remarkCjkFriendlyStrong } from '#/cjkFriendlyStrong.js';
+import { ClientToolCard } from '#/ClientToolCard.js';
+import { splitMarkdownWithClientTools } from '#/fireflyUi.js';
 import { IncrementalMarkdownParser } from '#/incrementalMarkdown.js';
 import { rewriteInlineFootnotes } from '#/inlineFootnotes.js';
 import css from '#/Markdown.module.css';
@@ -254,6 +256,25 @@ function SettledMarkdownDocument({ source }: { source: string }) {
     );
 }
 
+function renderMarkdownSegments(source: string, streaming: boolean, keyPrefix: string | number): ReactNode[] {
+    const segments = splitMarkdownWithClientTools(source);
+    const Doc = streaming ? MarkdownDocument : SettledMarkdownDocument;
+    const nodes: ReactNode[] = [];
+    for (const [index, segment] of segments.entries()) {
+        if (segment.type === 'client-tool') {
+            nodes.push(
+                <ClientToolCard key={`${keyPrefix}:tool:${index}`} name={segment.name} payload={segment.payload} />,
+            );
+            continue;
+        }
+
+        if (segment.text.trim() === '') continue;
+        nodes.push(<Doc key={`${keyPrefix}:md:${index}`} source={segment.text} />);
+    }
+
+    return nodes;
+}
+
 /**
  * Streaming render state for one growing message: frozen blocks stay as
  * cached React elements so per-chunk work tracks the tail, not the whole reply.
@@ -278,7 +299,7 @@ class StreamingMarkdownRenderer {
             const batch = this.frozenElements.slice();
             for (const slice of frozen.slice(this.frozenCount)) {
                 const source = text.slice(slice.start, slice.end);
-                if (source) batch.push(<MarkdownDocument key={slice.key} source={source} />);
+                if (source) batch.push(...renderMarkdownSegments(source, true, slice.key));
             }
 
             this.frozenElements = batch;
@@ -287,7 +308,7 @@ class StreamingMarkdownRenderer {
         const children = this.frozenElements.slice();
         for (const slice of tail) {
             const source = text.slice(slice.start, slice.end);
-            if (source) children.push(<MarkdownDocument key={slice.key} source={source} />);
+            if (source) children.push(...renderMarkdownSegments(source, true, slice.key));
         }
 
         this.lastText = text;
@@ -310,7 +331,7 @@ export const Markdown = memo(function Markdown({
     const content = useMemo(() => {
         if (!streaming) {
             streamRef.current = null;
-            return <SettledMarkdownDocument source={text} />;
+            return renderMarkdownSegments(text, false, 'settled');
         }
         streamRef.current ??= new StreamingMarkdownRenderer();
         return streamRef.current.render(text);

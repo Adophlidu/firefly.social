@@ -6,6 +6,7 @@ import { memo, type ReactNode, useMemo } from 'react';
 import { AuthorizationCard } from '#/AuthorizationCard.js';
 import type { ChatMessage, ChatMessagePart, ChatStreamEvent } from '#/chatToolTypes.js';
 import { hasVisibleText } from '#/chatToolTypes.js';
+import { stripFireflyUiComments } from '#/fireflyUi.js';
 import { FollowupSuggestions } from '#/FollowupSuggestions.js';
 import { Markdown, type MarkdownProps } from '#/Markdown.js';
 import { MessageActions } from '#/MessageActions.js';
@@ -110,13 +111,15 @@ export const AssistantMessage = memo(function AssistantMessage({
     const { t } = useLingui();
     const isStreaming = message.metadata?.status === 'streaming';
     const citationTurns = useMemo(() => citationTurnsFromParts(message.parts), [message.parts]);
-    const copyText = rewriteSearchCitations(
-        message.parts
-            .filter((part) => part.type === 'text')
-            .map((part) => part.text)
-            .join('\n\n'),
-        citationTurns,
-    ).text;
+    const copyText = stripFireflyUiComments(
+        rewriteSearchCitations(
+            message.parts
+                .filter((part) => part.type === 'text')
+                .map((part) => part.text)
+                .join('\n\n'),
+            citationTurns,
+        ).text,
+    );
     const hasQuestion = message.parts.some((part) => part.type === 'dynamic-tool' && isQuestionInputPart(part));
     const timeline = useMemo(() => buildTurnTimeline(message, { events }), [message, events]);
     const fileThread = thread ?? [message];
