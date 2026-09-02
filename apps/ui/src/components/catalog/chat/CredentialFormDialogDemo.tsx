@@ -35,6 +35,28 @@ const CredentialForm = memo(function CredentialForm({ onCancel }: { onCancel?: (
                     />
                 </label>
             ))}
+            <ul className="list-disc space-y-1 pl-4 text-xs">
+                <li>
+                    <a
+                        href="https://www.okx.com/account/my-api"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link underline-offset-2 hover:underline"
+                    >
+                        Create an API key on OKX
+                    </a>
+                </li>
+                <li>
+                    <a
+                        href="https://www.okx.com/help/api-faq"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link underline-offset-2 hover:underline"
+                    >
+                        OKX API FAQ
+                    </a>
+                </li>
+            </ul>
             <div className="mt-1 flex justify-end gap-2">
                 <button
                     type="button"

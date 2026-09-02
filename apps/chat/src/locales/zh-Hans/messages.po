@@ -742,6 +742,9 @@ msgstr[0] "# 篇帖子：{label}"
 msgid "Sign Message"
 msgstr "签名消息"
 
+msgid "OKX API FAQ"
+msgstr "OKX API 常见问题"
+
 msgid "Exploring {count} sources"
 msgstr "正在探索 {count} 个来源"
 
@@ -939,6 +942,9 @@ msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "分享功能即将推出。"
+
+msgid "Create an API key on OKX"
+msgstr "在 OKX 创建 API key"
 
 msgid "View on explorer"
 msgstr "在区块链浏览器查看"

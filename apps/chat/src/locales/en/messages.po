@@ -750,6 +750,9 @@ msgstr[1] "# posts for {label}"
 msgid "Sign Message"
 msgstr "Sign Message"
 
+msgid "OKX API FAQ"
+msgstr "OKX API FAQ"
+
 msgid "Exploring {count} sources"
 msgstr "Exploring {count} sources"
 
@@ -949,6 +952,9 @@ msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "Share is coming soon."
+
+msgid "Create an API key on OKX"
+msgstr "Create an API key on OKX"
 
 msgid "View on explorer"
 msgstr "View on explorer"

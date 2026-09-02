@@ -6,6 +6,9 @@ import { memo, useEffect, useState } from 'react';
 
 import { type CredentialProviderInfo, getCredentials, putCredential, type StoredCredential } from '#/lib/api.js';
 
+const OKX_API_KEYS_URL = 'https://www.okx.com/account/my-api';
+const OKX_API_FAQ_URL = 'https://www.okx.com/help/api-faq';
+
 interface CredentialFormDialogProps {
     /** Provider id from a bind card (e.g. `okx_cex`); `null` keeps the dialog closed. */
     provider: string | null;
@@ -147,6 +150,30 @@ export const CredentialFormDialog = memo(function CredentialFormDialog({
                                 </label>
                             );
                         })}
+                        {provider === 'okx_cex' ? (
+                            <ul className="list-disc space-y-1 pl-4 text-xs">
+                                <li>
+                                    <a
+                                        href={OKX_API_KEYS_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-link underline-offset-2 hover:underline"
+                                    >
+                                        <Trans>Create an API key on OKX</Trans>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href={OKX_API_FAQ_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-link underline-offset-2 hover:underline"
+                                    >
+                                        <Trans>OKX API FAQ</Trans>
+                                    </a>
+                                </li>
+                            </ul>
+                        ) : null}
                     </>
                 ) : null}
 

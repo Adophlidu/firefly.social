@@ -751,6 +751,9 @@ msgstr[1] "# publicaciones de {label}"
 msgid "Sign Message"
 msgstr "Firmar mensaje"
 
+msgid "OKX API FAQ"
+msgstr "Preguntas frecuentes de la API de OKX"
+
 msgid "Exploring {count} sources"
 msgstr "Explorando {count} fuentes"
 
@@ -950,6 +953,9 @@ msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "Compartir estará disponible próximamente."
+
+msgid "Create an API key on OKX"
+msgstr "Crear una clave API en OKX"
 
 msgid "View on explorer"
 msgstr "Ver en el explorador"

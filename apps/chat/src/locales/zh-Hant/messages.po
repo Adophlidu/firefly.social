@@ -742,6 +742,9 @@ msgstr[0] "# 則貼文：{label}"
 msgid "Sign Message"
 msgstr "簽署訊息"
 
+msgid "OKX API FAQ"
+msgstr "OKX API 常見問題"
+
 msgid "Exploring {count} sources"
 msgstr "正在探索 {count} 個來源"
 
@@ -939,6 +942,9 @@ msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "分享功能即將推出。"
+
+msgid "Create an API key on OKX"
+msgstr "在 OKX 建立 API key"
 
 msgid "View on explorer"
 msgstr "在區塊瀏覽器查看"

@@ -742,6 +742,9 @@ msgstr[0] "{label} の投稿 # 件"
 msgid "Sign Message"
 msgstr "メッセージに署名"
 
+msgid "OKX API FAQ"
+msgstr "OKX API よくある質問"
+
 msgid "Exploring {count} sources"
 msgstr "{count} 件のソースを探索中"
 
@@ -939,6 +942,9 @@ msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "共有機能は近日公開予定です。"
+
+msgid "Create an API key on OKX"
+msgstr "OKX で API キーを作成"
 
 msgid "View on explorer"
 msgstr "エクスプローラーで表示"

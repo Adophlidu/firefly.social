@@ -742,6 +742,9 @@ msgstr[0] "{label}의 게시물 #개"
 msgid "Sign Message"
 msgstr "메시지 서명"
 
+msgid "OKX API FAQ"
+msgstr "OKX API FAQ"
+
 msgid "Exploring {count} sources"
 msgstr "소스 {count}개 탐색 중"
 
@@ -939,6 +942,9 @@ msgstr "Glob"
 
 msgid "Share is coming soon."
 msgstr "공유 기능은 곧 제공됩니다."
+
+msgid "Create an API key on OKX"
+msgstr "OKX에서 API 키 만들기"
 
 msgid "View on explorer"
 msgstr "익스플로러에서 보기"
