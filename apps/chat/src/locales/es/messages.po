@@ -304,6 +304,9 @@ msgstr "Consultó 1 red social"
 msgid "FINAL"
 msgstr "FINAL"
 
+msgid "7D"
+msgstr ""
+
 msgid "Wallet Transactions"
 msgstr "Transacciones de wallet"
 
@@ -451,6 +454,9 @@ msgstr "Usando {count} herramientas"
 
 msgid "Making 1 on-chain lookup"
 msgstr "Consultando 1 dato on-chain"
+
+msgid "There is no data available to display"
+msgstr ""
 
 msgid "Active"
 msgstr "Activo"
@@ -633,6 +639,9 @@ msgstr "Has tocado fondo."
 msgid "Denied"
 msgstr "Denegado"
 
+msgid "30D"
+msgstr ""
+
 msgid "Updated todos {count} times"
 msgstr "Actualizó las tareas {count} veces"
 
@@ -805,6 +814,9 @@ msgstr "Desfijar"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transferir {formatted} {0} a {who}"
+
+msgid "24H"
+msgstr ""
 
 msgid "Image Context"
 msgstr "Contexto de imagen"

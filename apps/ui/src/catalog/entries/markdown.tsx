@@ -9,6 +9,13 @@ import {
     SEARCH_CITATION_TURNS,
 } from '#/components/catalog/markdown/MarkdownDemo.js';
 import { MARKDOWN_SAMPLES } from '#/components/catalog/markdown/markdownSamples.js';
+import {
+    PriceChartCardDemo,
+    PriceChartCardDownDemo,
+    PriceChartCardEmptyDemo,
+    PriceChartCardPendingDemo,
+    SimplePriceChartDemo,
+} from '#/components/catalog/markdown/PriceChartCardDemo.js';
 
 const USAGE = `import { Markdown } from '@dimensiondev/ui/Markdown';
 
@@ -143,17 +150,60 @@ export const markdownCategory: CatalogCategory = {
             slug: 'client-tools',
             title: 'Client Tools',
             description:
-                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. Unknown names, extra keys, and invalid JSON render nothing. This catalog shows the JSON placeholder; real widgets replace the card later.',
+                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range. Unknown names, extra keys, and invalid JSON render nothing.',
             examples: [
                 {
                     description:
-                        'price-chart and sandbox-preview payloads as JSON cards. Copy omits the comments so the clipboard stays prose.',
+                        'price-chart fetches a live ETH figure from the payload id. sandbox-preview stays a JSON card until its widget lands.',
                     render: <MarkdownDemo source={MARKDOWN_SAMPLES.clientTools} />,
                     usage: `<!-- firefly-ui
 \`\`\`@firefly/price-chart
 {"ticker":"ETH","id":"ethereum","range":"7d"}
 \`\`\`
 -->`,
+                },
+            ],
+        },
+        {
+            slug: 'price-chart',
+            title: 'Price Chart',
+            description:
+                'Live @dimensiondev/ui/PriceChartCard — @firefly/price-chart figure. Pass ticker + CoinGecko id (+ optional range) and the card fetches /v2/token/token_market_chart. You can still pass records to skip the network. Range chips refetch. Recharts loads behind Suspense.',
+            examples: [
+                {
+                    label: 'token figure',
+                    description: 'Live ETH from Firefly. Range chips refetch 24h / 7d / 30d. Hover pins a point.',
+                    render: <PriceChartCardDemo />,
+                    usage: `import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
+
+<PriceChartCard ticker="ETH" id="ethereum" title="Ethereum" range="7d" />`,
+                },
+                {
+                    label: 'bitcoin',
+                    description: 'Same card with id="bitcoin". Stroke follows the live window.',
+                    render: <PriceChartCardDownDemo />,
+                    usage: `<PriceChartCard ticker="BTC" id="bitcoin" title="Bitcoin" range="7d" />`,
+                },
+                {
+                    label: 'pending',
+                    description: 'Forced skeleton — same state as an in-flight fetch.',
+                    render: <PriceChartCardPendingDemo />,
+                    usage: `<PriceChartCard ticker="ETH" price="-" records={[]} range="7d" pending />`,
+                },
+                {
+                    label: 'empty',
+                    description: 'Settled payload with no points — no JSON leak, no fake series.',
+                    render: <PriceChartCardEmptyDemo />,
+                    usage: `<PriceChartCard ticker="ETH" price="-" records={[]} range="7d" />`,
+                },
+                {
+                    label: 'compact line',
+                    description:
+                        'Live @dimensiondev/ui/SimplePriceChart — ETH 24h from the same Firefly series helper.',
+                    render: <SimplePriceChartDemo />,
+                    usage: `import { SimplePriceChart } from '@dimensiondev/ui/SimplePriceChart';
+
+<SimplePriceChart records={records} variant="line" className="size-full" />`,
                 },
             ],
         },

@@ -3639,6 +3639,9 @@ msgstr "거래 내역"
 msgid "Loading account data…"
 msgstr "계정 데이터를 불러오는 중…"
 
+msgid "30D"
+msgstr ""
+
 msgid "Are you sure you want to report this post?"
 msgstr "이 게시물을 신고하시겠습니까?"
 

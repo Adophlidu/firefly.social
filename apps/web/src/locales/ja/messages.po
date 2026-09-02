@@ -3639,6 +3639,9 @@ msgstr "取引履歴"
 msgid "Loading account data…"
 msgstr "アカウントデータを読み込み中…"
 
+msgid "30D"
+msgstr ""
+
 msgid "Are you sure you want to report this post?"
 msgstr "この投稿を報告してもよろしいですか？"
 

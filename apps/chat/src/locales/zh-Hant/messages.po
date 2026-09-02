@@ -302,6 +302,9 @@ msgstr "已查詢 1 個社交網路"
 msgid "FINAL"
 msgstr "已結束"
 
+msgid "7D"
+msgstr ""
+
 msgid "Wallet Transactions"
 msgstr "錢包交易"
 
@@ -448,6 +451,9 @@ msgstr "正在使用 {count} 個工具"
 
 msgid "Making 1 on-chain lookup"
 msgstr "正在查詢 1 次鏈上資料"
+
+msgid "There is no data available to display"
+msgstr ""
 
 msgid "Active"
 msgstr "活躍中"
@@ -625,6 +631,9 @@ msgstr "你已經滾到底部啦～"
 msgid "Denied"
 msgstr "已拒絕"
 
+msgid "30D"
+msgstr ""
+
 msgid "Updated todos {count} times"
 msgstr "已更新待辦 {count} 次"
 
@@ -796,6 +805,9 @@ msgstr "取消置頂"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "將 {formatted} {0} 轉帳給 {who}"
+
+msgid "24H"
+msgstr ""
 
 msgid "Image Context"
 msgstr "圖像上下文"

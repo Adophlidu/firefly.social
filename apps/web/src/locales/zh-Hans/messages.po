@@ -3639,6 +3639,9 @@ msgstr "交易记录"
 msgid "Loading account data…"
 msgstr "正在加载账户数据…"
 
+msgid "30D"
+msgstr ""
+
 msgid "Are you sure you want to report this post?"
 msgstr "你确定要举报这个帖子吗？"
 

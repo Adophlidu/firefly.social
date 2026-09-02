@@ -302,6 +302,9 @@ msgstr "소셜 네트워크 1개를 조회함"
 msgid "FINAL"
 msgstr "FINAL"
 
+msgid "7D"
+msgstr ""
+
 msgid "Wallet Transactions"
 msgstr "지갑 거래"
 
@@ -448,6 +451,9 @@ msgstr "도구 {count}개 사용 중"
 
 msgid "Making 1 on-chain lookup"
 msgstr "온체인 조회 1회 진행 중"
+
+msgid "There is no data available to display"
+msgstr ""
 
 msgid "Active"
 msgstr "활성"
@@ -625,6 +631,9 @@ msgstr "더 이상 콘텐츠가 없습니다."
 msgid "Denied"
 msgstr "거부됨"
 
+msgid "30D"
+msgstr ""
+
 msgid "Updated todos {count} times"
 msgstr "할 일을 {count}회 업데이트함"
 
@@ -796,6 +805,9 @@ msgstr "고정 해제"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "{formatted} {0}을(를) {who}에게 전송"
+
+msgid "24H"
+msgstr ""
 
 msgid "Image Context"
 msgstr "이미지 컨텍스트"

@@ -303,6 +303,9 @@ msgstr "Queried 1 social network"
 msgid "FINAL"
 msgstr "FINAL"
 
+msgid "7D"
+msgstr "7D"
+
 msgid "Wallet Transactions"
 msgstr "Wallet Transactions"
 
@@ -450,6 +453,9 @@ msgstr "Using {count} tools"
 
 msgid "Making 1 on-chain lookup"
 msgstr "Making 1 on-chain lookup"
+
+msgid "There is no data available to display"
+msgstr "There is no data available to display"
 
 msgid "Active"
 msgstr "Active"
@@ -632,6 +638,9 @@ msgstr "You've hit rock bottom."
 msgid "Denied"
 msgstr "Denied"
 
+msgid "30D"
+msgstr "30D"
+
 msgid "Updated todos {count} times"
 msgstr "Updated todos {count} times"
 
@@ -804,6 +813,9 @@ msgstr "Unpin"
 #. placeholder {0}: token.symbol
 msgid "Transfer {formatted} {0} to {who}"
 msgstr "Transfer {formatted} {0} to {who}"
+
+msgid "24H"
+msgstr "24H"
 
 msgid "Image Context"
 msgstr "Image Context"

@@ -3662,6 +3662,9 @@ msgstr "Trading History"
 msgid "Loading account data…"
 msgstr "Loading account data…"
 
+msgid "30D"
+msgstr "30D"
+
 msgid "Are you sure you want to report this post?"
 msgstr "Are you sure you want to report this post?"
 

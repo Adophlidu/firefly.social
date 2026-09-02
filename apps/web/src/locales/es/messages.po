@@ -3663,6 +3663,9 @@ msgstr "Historial de operaciones"
 msgid "Loading account data…"
 msgstr "Cargando datos de la cuenta…"
 
+msgid "30D"
+msgstr ""
+
 msgid "Are you sure you want to report this post?"
 msgstr "¿Está seguro de que desea denunciar esta publicación?"
 
