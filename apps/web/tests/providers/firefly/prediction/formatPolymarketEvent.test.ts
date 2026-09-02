@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { PredictionCrypto } from '#/constants/bets.js';
 import { formatPolymarketEvent } from '#/providers/firefly/prediction/formatEvents.js';
-import type { PolymarketEvent, PolymarketMarket } from '#/providers/prediction/polymarket/type.js';
+import type { PolymarketEvent, PolymarketMarket, PolymarketSeries } from '#/providers/prediction/polymarket/type.js';
+import { PredictionRecurrence } from '#/types/prediction.js';
 
 /** Minimal active binary (Yes/No) sub-market; only `id`/`description` vary between siblings. */
 function buildMarket(id: string, description: string): PolymarketMarket {
@@ -68,6 +70,30 @@ function buildEvent(
     };
 }
 
+/** Minimal series fixture. Long-period recurrences ('weekly'/'monthly'/'yearly') arrive raw from gamma
+ *  and are NOT PredictionRecurrence members even though the API type claims otherwise — model that. */
+function buildSeries(slug: string, recurrence: PredictionRecurrence | string): PolymarketSeries {
+    return {
+        id: `${slug}-id`,
+        slug,
+        title: slug,
+        seriesType: '',
+        recurrence: recurrence as PredictionRecurrence,
+        image: '',
+        icon: '',
+        active: true,
+        closed: false,
+        archived: false,
+        new: false,
+        publishedAt: '2026-01-01T00:00:00Z',
+        createdAt: '2026-01-01T00:00:00Z',
+        updatedAt: '2026-01-01T00:00:00Z',
+        volume: '0',
+        liquidity: '0',
+        startDate: '2026-01-01T00:00:00Z',
+    };
+}
+
 describe('formatPolymarketEvent — sub-market description plumbing (FW-7955)', () => {
     it('carries each sub-market description into the UI market, distinct from the event description', () => {
         const event = buildEvent([
@@ -98,5 +124,53 @@ describe('formatPolymarketEvent — sub-market description plumbing (FW-7955)', 
         const result = formatPolymarketEvent(event);
         expect(result.markets[0]?.description).toBe(shared);
         expect(result.description).toBe(shared);
+    });
+});
+
+describe('formatPolymarketEvent — long-period crypto series (FW-8147)', () => {
+    it('gives monthly-series crypto events cryptoData with the daily variant and isLongPeriod', () => {
+        const event = {
+            ...buildEvent([buildMarket('btc-hit-150k', 'Bitcoin must touch $150k.')]),
+            slug: 'what-price-will-bitcoin-hit-before-2027',
+            series: [buildSeries('bitcoin-hit-price-monthly', 'monthly')],
+        };
+
+        const result = formatPolymarketEvent(event);
+
+        // Daily = the longest chart variant available; the countdown is hidden via isLongPeriod.
+        // No priceToBeat/finalPrice: multi-strike long-period events carry neither in eventMetadata.
+        expect(result.cryptoData).toEqual({
+            name: PredictionCrypto.Bitcoin,
+            recurrence: PredictionRecurrence.Daily,
+            isLongPeriod: true,
+        });
+        // The raw series recurrence passes through untouched ('monthly' is not a PredictionRecurrence).
+        expect(result.series?.[0]?.originalRecurrence).toBe('monthly');
+    });
+
+    it('leaves short-series (daily) cryptoData without isLongPeriod (no regression)', () => {
+        const event = {
+            ...buildEvent([buildMarket('btc-daily', 'Bitcoin up or down.')]),
+            slug: 'bitcoin-up-or-down-on-january-1-2026',
+            series: [buildSeries('bitcoin-up-or-down', PredictionRecurrence.Daily)],
+        };
+
+        const result = formatPolymarketEvent(event);
+
+        expect(result.cryptoData?.name).toBe(PredictionCrypto.Bitcoin);
+        expect(result.cryptoData?.recurrence).toBe(PredictionRecurrence.Daily);
+        expect(result.cryptoData?.isLongPeriod).toBeFalsy();
+    });
+
+    it('still omits cryptoData for monthly series that are not crypto events', () => {
+        const event = {
+            ...buildEvent([buildMarket('sp-hit-7000', 'The S&P must touch 7000.')]),
+            slug: 'what-price-will-the-sp-hit-before-2027',
+            series: [buildSeries('sp-hit-price-monthly', 'monthly')],
+        };
+
+        const result = formatPolymarketEvent(event);
+
+        expect(result.cryptoData).toBeUndefined();
     });
 });

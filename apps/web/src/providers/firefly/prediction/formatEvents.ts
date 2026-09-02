@@ -262,6 +262,19 @@ const SERIES_TYPES = new Set([
     'soccer_both_teams_to_score',
 ]);
 
+/** Series recurrences that map onto the short-window crypto price chart (5m/15m/4h/hourly/daily). */
+const SHORT_SERIES_RECURRENCES = [
+    PredictionRecurrence.FiveMinutes,
+    PredictionRecurrence.FifteenMinutes,
+    PredictionRecurrence.FourHours,
+    PredictionRecurrence.Daily,
+    PredictionRecurrence.Hour,
+];
+
+/** Long-period series recurrences (weekly/monthly/yearly). These also get the crypto price chart,
+ *  reusing the daily variant — the longest window available — with the countdown hidden (FW-8147). */
+const LONG_PERIOD_SERIES_RECURRENCES = ['weekly', 'monthly', 'yearly'];
+
 export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataForUI {
     const isSameImage = detail.markets?.every((market) => market.image === detail.image);
 
@@ -373,6 +386,10 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
 
     const cryptoName = resolveCryptoFromPolymarketEvent(detail);
     const eventStartTime = first(detail.markets)?.eventStartTime;
+    const hasShortSeries = detail.series?.some((s) => SHORT_SERIES_RECURRENCES.includes(s.recurrence));
+    // gamma returns raw recurrences ('monthly', …) that aren't PredictionRecurrence members.
+    const isLongPeriod =
+        !hasShortSeries && detail.series?.some((s) => LONG_PERIOD_SERIES_RECURRENCES.includes(s.recurrence));
 
     return {
         id: detail.id,
@@ -392,21 +409,15 @@ export function formatPolymarketEvent(detail: PolymarketEvent): BetsEventDataFor
         closed: detail.closed,
         archived: detail.archived,
         cryptoData:
-            cryptoName &&
-            detail.series?.some((s) =>
-                [
-                    PredictionRecurrence.FiveMinutes,
-                    PredictionRecurrence.FifteenMinutes,
-                    PredictionRecurrence.FourHours,
-                    PredictionRecurrence.Daily,
-                    PredictionRecurrence.Hour,
-                ].includes(s.recurrence),
-            )
+            cryptoName && (hasShortSeries || isLongPeriod)
                 ? {
                       name: cryptoName,
-                      recurrence: getPredictionRecurrenceFromPolymarketEvent(detail) ?? undefined,
+                      recurrence: isLongPeriod
+                          ? PredictionRecurrence.Daily
+                          : (getPredictionRecurrenceFromPolymarketEvent(detail) ?? undefined),
                       priceToBeat: detail.eventMetadata?.priceToBeat,
                       finalPrice: detail.eventMetadata?.finalPrice,
+                      isLongPeriod: isLongPeriod || undefined,
                   }
                 : undefined,
         series: detail.series

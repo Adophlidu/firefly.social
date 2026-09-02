@@ -35,6 +35,7 @@ interface AssetPriceChartProps {
     priceToBeat?: number;
     finalPrice?: number;
     isMultiStrike?: boolean;
+    isLongPeriod?: boolean;
 }
 
 export function AssetPriceChart({
@@ -48,6 +49,7 @@ export function AssetPriceChart({
     priceToBeat,
     finalPrice,
     isMultiStrike,
+    isLongPeriod,
 }: AssetPriceChartProps) {
     const [latestPrice, setLatestPrice] = useState<number | null>(null);
 
@@ -67,6 +69,7 @@ export function AssetPriceChart({
                 priceToBeat={priceToBeat}
                 finalPrice={finalPrice}
                 isMultiStrike={isMultiStrike}
+                isLongPeriod={isLongPeriod}
             />
 
             <div className="px-4">

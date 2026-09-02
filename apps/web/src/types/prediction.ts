@@ -150,6 +150,8 @@ export interface BetsEventDataForUI {
         recurrence?: PredictionRecurrence;
         priceToBeat?: number;
         finalPrice?: number;
+        /** Long-period series (weekly/monthly/yearly) reuse the daily chart variant, without the countdown. */
+        isLongPeriod?: boolean;
     };
     sportData?: SportEventData;
     has_bookmarked?: boolean;

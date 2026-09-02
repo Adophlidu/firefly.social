@@ -76,7 +76,7 @@ Packages with Multiple Versions
  @img/sharp-win32-ia32@0.34.5,0.35.3
  @img/sharp-win32-x64@0.34.5,0.35.3
  @jridgewell/trace-mapping@0.3.31,0.3.9
- @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.2,1.2.3
+ @napi-rs/wasm-runtime@1.0.7,1.1.5,1.2.3
 *@next/eslint-plugin-next@16.2.12,16.3.1
  @noble/hashes@1.4.0,1.7.0,1.8.0,2.2.0
  @oxc-project/types@0.127.0,0.142.0

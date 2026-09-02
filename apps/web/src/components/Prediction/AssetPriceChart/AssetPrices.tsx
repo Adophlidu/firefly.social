@@ -35,6 +35,8 @@ interface AssetPricesProps {
     isActive: boolean;
     /** Multi-strike events have no single price-to-beat; show just the crypto symbol per Figma. */
     isMultiStrike?: boolean;
+    /** Long-period events (weekly/monthly/yearly series) have no meaningful countdown; hide it. */
+    isLongPeriod?: boolean;
 }
 
 export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
@@ -47,6 +49,7 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
     crypto,
     isActive,
     isMultiStrike,
+    isLongPeriod,
     ...rest
 }) {
     const { data } = useQuery({
@@ -138,7 +141,7 @@ export const AssetPrices = memo<AssetPricesProps>(function AssetPrices({
 
             {completed ? (
                 <GoLiveButton platform={platform} seriesId={seriesId} recurrence={recurrence} />
-            ) : (
+            ) : isLongPeriod ? null : (
                 <CountdownTimer endTime={new Date(endDate).getTime()} />
             )}
         </div>

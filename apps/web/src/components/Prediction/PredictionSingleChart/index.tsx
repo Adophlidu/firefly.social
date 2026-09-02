@@ -43,6 +43,7 @@ export const PredictionSingleChart = memo(function PredictionSingleChart() {
                 priceToBeat={isSingleMarket ? event.cryptoData?.priceToBeat : undefined}
                 finalPrice={isSingleMarket ? event.cryptoData?.finalPrice : undefined}
                 isMultiStrike={!isSingleMarket}
+                isLongPeriod={event.cryptoData?.isLongPeriod}
             />
         );
     }
