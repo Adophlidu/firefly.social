@@ -165,6 +165,9 @@ msgstr "画像を削除"
 msgid "Made with AI"
 msgstr "AIで作成"
 
+msgid "Retry"
+msgstr ""
+
 msgid "Get Post"
 msgstr "投稿を取得"
 
@@ -253,6 +256,9 @@ msgstr "この機能は現在、お住まいの地域ではご利用いただけ
 
 msgid "Open in new tab"
 msgstr "新しいタブで開く"
+
+msgid "Recents"
+msgstr ""
 
 msgid "Used {count} tools"
 msgstr "ツールを {count} 件使用しました"
@@ -385,6 +391,9 @@ msgstr[0] "# 件のアイデンティティ"
 
 msgid "Today"
 msgstr "今日"
+
+msgid "Index"
+msgstr ""
 
 msgid "From"
 msgstr "送信元"
@@ -561,6 +570,9 @@ msgstr "送信"
 
 msgid "You've hit rock bottom."
 msgstr "最下部に到達しました。"
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "拒否されました"
@@ -1040,11 +1052,17 @@ msgstr "サイトプレビューを {count} 件開きました"
 msgid "Loaded 1 skill"
 msgstr "スキルを 1 件読み込みました"
 
+msgid "Search..."
+msgstr ""
+
 msgid "Loading"
 msgstr "読み込み中"
 
 msgid "Uniswap V3 Liquidity"
 msgstr "Uniswap V3 流動性"
+
+msgid "GIFs"
+msgstr ""
 
 msgid "Close"
 msgstr "閉じる"

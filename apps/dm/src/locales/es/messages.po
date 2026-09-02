@@ -166,6 +166,9 @@ msgstr "Eliminar imagen"
 msgid "Made with AI"
 msgstr "Hecho con IA"
 
+msgid "Retry"
+msgstr ""
+
 msgid "Get Post"
 msgstr "Obtener publicación"
 
@@ -254,6 +257,9 @@ msgstr "Esta función no está disponible actualmente en tu región."
 
 msgid "Open in new tab"
 msgstr "Abrir en una pestaña nueva"
+
+msgid "Recents"
+msgstr ""
 
 msgid "Used {count} tools"
 msgstr "Usó {count} herramientas"
@@ -387,6 +393,9 @@ msgstr[1] "# identidades"
 
 msgid "Today"
 msgstr "Hoy"
+
+msgid "Index"
+msgstr ""
 
 msgid "From"
 msgstr "De"
@@ -568,6 +577,9 @@ msgstr "Enviar"
 
 msgid "You've hit rock bottom."
 msgstr "Has tocado fondo."
+
+msgid "No GIFs found"
+msgstr ""
 
 msgid "Denied"
 msgstr "Denegado"
@@ -1050,11 +1062,17 @@ msgstr "Abrió {count} vistas previas"
 msgid "Loaded 1 skill"
 msgstr "Cargó 1 habilidad"
 
+msgid "Search..."
+msgstr ""
+
 msgid "Loading"
 msgstr "Cargando"
 
 msgid "Uniswap V3 Liquidity"
 msgstr "Liquidez Uniswap V3"
+
+msgid "GIFs"
+msgstr ""
 
 msgid "Close"
 msgstr "Cerrar"

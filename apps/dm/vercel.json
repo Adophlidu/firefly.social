@@ -1,0 +1,44 @@
+{
+    "framework": null,
+    "installCommand": "pnpm install --filter @dimensiondev/firefly-dm... --config.trust-lockfile=true",
+    "buildCommand": "./.vercel-config/setup.sh",
+    "outputDirectory": "dist",
+    "rewrites": [
+        {
+            "source": "/dm-iframe",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/dm-iframe/:path*",
+            "destination": "/:path*"
+        }
+    ],
+    "headers": [
+        {
+            "source": "/(.*)?",
+            "headers": [
+                {
+                    "key": "Referrer-Policy",
+                    "value": "origin-when-cross-origin"
+                },
+                {
+                    "key": "Strict-Transport-Security",
+                    "value": "max-age=63072000; includeSubDomains; preload"
+                },
+                {
+                    "key": "X-Frame-Options",
+                    "value": "SAMEORIGIN"
+                },
+                {
+                    "key": "X-Content-Type-Options",
+                    "value": "nosniff"
+                },
+                {
+                    "key": "X-XSS-Protection",
+                    "value": "1; mode=block"
+                }
+            ]
+        }
+    ],
+    "redirects": []
+}
