@@ -3,29 +3,26 @@
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import DexScreenerIcon from '@dimensiondev/assets/dex-screener.svg';
 import GlobalIcon from '@dimensiondev/assets/global.svg';
-import PriceArrow from '@dimensiondev/assets/price-arrow.svg';
 import TwitterIcon from '@dimensiondev/assets/x-fill.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { SITE_URL } from '@dimensiondev/envs/web';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
 import { CopyTextButton } from '@dimensiondev/ui/CopyTextButton';
+import { PriceChartCard } from '@dimensiondev/ui/PriceChartCard';
 import { TextOverflowTooltip } from '@dimensiondev/ui/TextOverflowTooltip';
 import { classNames } from '@dimensiondev/utils/classNames';
-import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
+import { formatPrice } from '@dimensiondev/utils/formatPrice';
 import { ETH_NATIVE_TOKEN_ADDRESS } from '@dimensiondev/web3/constants';
 import { isZero } from '@dimensiondev/web3/numbers';
 import { formatAddress, isZeroAddress } from '@dimensiondev/web3/utils';
 import { t } from '@lingui/core/macro';
 import { Plural, Trans } from '@lingui/react/macro';
-import dayjs from 'dayjs';
-import { first, isNumber } from 'lodash-es';
+import { first } from 'lodash-es';
 import { type HTMLProps, memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import urlcat from 'urlcat';
 import { mainnet } from 'viem/chains';
 
 import { ChainIcon } from '#/components/ChainIcon.js';
 import { Link } from '#/components/Link.js';
-import { PriceChart } from '#/components/PriceChart/index.js';
 import { useWithinRangeRecords } from '#/components/PriceChart/useWithinRangeRecords.js';
 import { TokenMoreAction } from '#/components/Token/TokenMoreAction.js';
 import { TokenIcon } from '#/components/TokenIcon.js';
@@ -41,7 +38,6 @@ import { resolveTokenPageUrl } from '#/helpers/resolveTokenPageUrl.js';
 import { stopPropagation } from '#/helpers/stopEvent.js';
 import { useCoinPriceStats } from '#/hooks/useCoinPriceStats.js';
 import { useCoinTrending } from '#/hooks/useCoinTrending.js';
-import { useIsPriceUp } from '#/hooks/useIsPriceUp.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { useSingleCoin } from '#/hooks/useSingleCoin.js';
@@ -106,7 +102,7 @@ export const TokenMarketData = memo(function TokenMarketData({
     range,
     traderCount,
     activeTradeHash: propTradeHash,
-    onContractChange,
+    onContractChange: _onContractChange,
     onRangeChange,
     onTradeSelect,
     ...rest
@@ -114,7 +110,7 @@ export const TokenMarketData = memo(function TokenMarketData({
     const ranges = getRanges();
     const { data: tokenPrice } = useTokenPrice(token.id);
     const { data: coin } = useSingleCoin(token.id, token.chainId, token.address);
-    const { data: trending, isPending: isTrendingPending } = useCoinTrending(token.id);
+    const { data: trending } = useCoinTrending(token.id);
     const runtimeAddress = propAddress || token.address;
     const coinChainId = token.id ? resolveCoinGeckoCoinChainId(token.id) : undefined;
     const contracts = useMemo(() => {
@@ -151,7 +147,7 @@ export const TokenMarketData = memo(function TokenMarketData({
 
     const [activeRecord, setActiveRecord] = useState<PriceRecord>();
     const [pendingTradeHash, setPendingTradeHash] = useState<string>();
-    const [rangeId = range, setRangeId] = useState<(typeof ranges)[number]['id']>();
+    const [rangeId = range, setRangeId] = useState<string>();
     const currentRange = ranges.find((x) => x.id === rangeId) || ranges[1];
 
     const { data: priceStats = EMPTY_LIST, isPending } = useCoinPriceStats(
@@ -173,8 +169,8 @@ export const TokenMarketData = memo(function TokenMarketData({
     );
     const [activeTradeHash = propTradeHash, setActiveTradeHash] = useState<string>();
 
-    const { isUp, change } = useIsPriceUp(stats, activeRecord);
     const invalidData = useMemo(() => stats.length === 0 || stats.every((item) => isZero(item.value)), [stats]);
+    const change24h = coin?.market_data?.price_change_percentage_24h ?? token.changePercent24h;
 
     const baseInfo = (
         <>
@@ -195,7 +191,6 @@ export const TokenMarketData = memo(function TokenMarketData({
 
     const tokenRank = rank ?? token.rank;
     const price = tokenPrice ?? coin?.market_data?.token_price_usd ?? token.price;
-    const change24h = change ?? coin?.market_data?.price_change_percentage_24h ?? token.changePercent24h;
 
     const tokenPageUrl = resolveTokenPageUrl({
         identity: token.id || address || token.symbol,
@@ -262,173 +257,119 @@ export const TokenMarketData = memo(function TokenMarketData({
         />
     );
 
-    const handleChartMouseLeave = useCallback(() => {
-        setActiveRecord(undefined);
-    }, []);
-
     return (
-        <div {...rest} className={classNames('flex flex-col gap-1.5 p-3', rest.className)}>
-            <div className="flex items-start">
-                <div className="flex min-w-0 grow flex-col gap-1.5">
-                    <div className="flex min-h-[42px] min-w-0 items-center gap-3">
-                        {wrapLink(icon, tokenPageUrl, linkable)}
-                        <div className="flex min-w-0 flex-col gap-1">
-                            <div className="flex min-w-0 flex-col items-start gap-1 leading-6 text-second md:flex-row md:items-center">
-                                <div className="flex w-full items-center gap-1 truncate md:w-auto">
-                                    {wrapLink(baseInfo, tokenPageUrl, linkable)}
-                                </div>
-                                <div className="flex items-center gap-1">
-                                    {tokenRank ? (
-                                        <span className="inline-flex h-[14px] items-center whitespace-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white">
-                                            <Trans>Rank #{tokenRank}</Trans>
-                                        </span>
-                                    ) : null}
-                                    <div className="ml-1 flex items-center gap-1">
-                                        {socialLinks.map((link) => (
-                                            <Link
-                                                key={link.name}
-                                                href={link.url!}
-                                                target="_blank"
-                                                className="inline-flex size-6 items-center justify-center rounded-lg bg-input dark:bg-bg"
-                                            >
-                                                <link.icon width={16} height={16} />
-                                            </Link>
-                                        ))}
-                                    </div>
+        <PriceChartCard
+            {...rest}
+            bordered={false}
+            className={classNames('gap-1.5 p-3', rest.className)}
+            ticker={token.symbol}
+            title={token.name}
+            records={stats}
+            pending={isPending}
+            empty={invalidData}
+            price={formatPrice(price) ?? '-'}
+            changePercent={typeof change24h === 'number' ? change24h : undefined}
+            range={currentRange.id}
+            ranges={ranges}
+            onRangeChange={(next) => {
+                setRangeId(next);
+                onRangeChange?.(next);
+            }}
+            onHover={setActiveRecord}
+            header={
+                <div className="flex min-h-[42px] min-w-0 items-center gap-3">
+                    {wrapLink(icon, tokenPageUrl, linkable)}
+                    <div className="flex min-w-0 flex-col gap-1">
+                        <div className="flex min-w-0 flex-col items-start gap-1 leading-6 text-second md:flex-row md:items-center">
+                            <div className="flex w-full items-center gap-1 truncate md:w-auto">
+                                {wrapLink(baseInfo, tokenPageUrl, linkable)}
+                            </div>
+                            <div className="flex items-center gap-1">
+                                {tokenRank ? (
+                                    <span className="inline-flex h-[14px] items-center whitespace-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white">
+                                        <Trans>Rank #{tokenRank}</Trans>
+                                    </span>
+                                ) : null}
+                                <div className="ml-1 flex items-center gap-1">
+                                    {socialLinks.map((link) => (
+                                        <Link
+                                            key={link.name}
+                                            href={link.url!}
+                                            target="_blank"
+                                            className="inline-flex size-6 items-center justify-center rounded-lg bg-input dark:bg-bg"
+                                        >
+                                            <link.icon width={16} height={16} />
+                                        </Link>
+                                    ))}
                                 </div>
                             </div>
-                            {traderCount ? (
-                                <div className="text-sm leading-[14px] text-second">
-                                    <Plural
-                                        value={traderCount}
-                                        one="Traded by # person you follow"
-                                        other="Traded by # people you follow"
-                                    />
-                                </div>
-                            ) : null}
                         </div>
-                        <div className="ml-auto flex shrink-0 items-center gap-2 empty:hidden">
-                            <TokenMoreAction
-                                token={token}
-                                chainId={chainId || mainnet.id}
-                                address={address}
-                                link={tokenShareLongUrl}
-                                register={registerTokenShareLink}
-                            />
-                        </div>
+                        {traderCount ? (
+                            <div className="text-sm leading-[14px] text-second">
+                                <Plural
+                                    value={traderCount}
+                                    one="Traded by # person you follow"
+                                    other="Traded by # people you follow"
+                                />
+                            </div>
+                        ) : null}
                     </div>
-                    <div className="mt-[18px] flex flex-col gap-2 leading-[22px]">
-                        <div className="text-2xl font-bold">
-                            ${renderShrankPrice(formatPrice(activeRecord?.value ?? price) ?? '-')}
-                        </div>
-                        <div className="flex min-h-[22.5px] items-center">
-                            {isUp === undefined ? null : (
-                                <>
-                                    <PriceArrow
-                                        width={20}
-                                        height={20}
-                                        className={isUp ? 'text-success' : 'rotate-180 text-fail'}
-                                    />
-                                    <span className={isUp ? 'text-medium text-success' : 'text-medium text-fail'}>
-                                        {isNumber(change24h) ? `${change24h.toFixed(2)}%` : '--%'}
-                                    </span>
-                                </>
-                            )}
-                            {activeRecord ? (
-                                <span className="ml-2 text-sm text-secondary">
-                                    {dayjs(activeRecord.date).format('MMM DD, YYYY, hh:mm A')}
-                                </span>
-                            ) : null}
-                        </div>
+                    <div className="ml-auto flex shrink-0 items-center gap-2 empty:hidden">
+                        <TokenMoreAction
+                            token={token}
+                            chainId={chainId || mainnet.id}
+                            address={address}
+                            link={tokenShareLongUrl}
+                            register={registerTokenShareLink}
+                        />
                     </div>
-                    <TokenSecurityBar security={security || undefined} />
                 </div>
-            </div>
-            <div
-                className={classNames(
-                    'no-scrollbar flex h-[175px] items-center justify-center overflow-auto',
-                    isPending ? 'animate-pulse' : null,
-                )}
-            >
-                {isPending ? (
-                    <div className="mx-2 h-full grow rounded-lg bg-gray-100 dark:bg-gray-800" />
-                ) : invalidData ? (
-                    <div className="mx-2 flex h-full grow items-center justify-center rounded-lg">
-                        <Trans>There is no data available to display</Trans>
-                    </div>
-                ) : (
-                    <PriceChart
-                        className="size-full"
-                        records={stats}
-                        tradeRecords={withinRangeTradeRecords}
-                        activeTradeHash={pendingTradeHash ?? activeTradeHash ?? propTradeHash}
-                        onHover={setActiveRecord}
-                        onMouseLeave={handleChartMouseLeave}
-                        onDotClick={handleDotClick}
-                        onPricePointClick={captureTokenDetailKlineClickEvent}
-                    />
-                )}
-            </div>
-            <div className="flex h-[10px] items-center">
-                {withinRangeTradeRecords.length > 1 ? (
-                    <div className="no-scrollbar flex grow flex-nowrap gap-1 overflow-auto">
-                        {withinRangeTradeRecords.map((trade, i) => {
-                            const activeRecordIndex = activeRecord
-                                ? withinRangeTradeRecords.findIndex((x) => x.date === activeRecord?.date)
-                                : undefined;
-                            return (
-                                <div
-                                    key={i}
-                                    className="group min-w-4 max-w-[60px] shrink-0 grow cursor-pointer py-1 first:ml-auto last:mr-auto"
-                                    onClick={() => {
-                                        setActiveTradeHash((hash) => (trade.hash === hash ? undefined : trade.hash));
-                                    }}
-                                    onMouseEnter={() => {
-                                        setPendingTradeHash(trade.hash);
-                                    }}
-                                    onMouseLeave={() => {
-                                        setPendingTradeHash(undefined);
-                                    }}
-                                >
+            }
+            beforeChart={<TokenSecurityBar security={security || undefined} />}
+            tradeRecords={withinRangeTradeRecords}
+            activeTradeHash={pendingTradeHash ?? activeTradeHash ?? propTradeHash}
+            onDotClick={handleDotClick}
+            onPointClick={captureTokenDetailKlineClickEvent}
+            afterChart={
+                <div className="flex h-[10px] items-center">
+                    {withinRangeTradeRecords.length > 1 ? (
+                        <div className="no-scrollbar flex grow flex-nowrap gap-1 overflow-auto">
+                            {withinRangeTradeRecords.map((trade, i) => {
+                                const activeRecordIndex = activeRecord
+                                    ? withinRangeTradeRecords.findIndex((x) => x.date === activeRecord?.date)
+                                    : undefined;
+                                return (
                                     <div
-                                        className={classNames(
-                                            'h-[2px] grow cursor-pointer rounded-[2px] group-hover:bg-third group-hover:dark:bg-secondary',
-                                            activeTradeHash === trade.hash || activeRecordIndex === i
-                                                ? 'bg-third dark:bg-secondary'
-                                                : 'bg-secondaryLine',
-                                        )}
-                                    />
-                                </div>
-                            );
-                        })}
-                    </div>
-                ) : null}
-            </div>
-
-            <div className="flex gap-2.5">
-                <div className="flex gap-2">
-                    {ranges.map((range) => (
-                        <ClickableButton
-                            className={classNames(
-                                'h-6 min-w-10 rounded-lg px-2',
-                                currentRange.id === range.id
-                                    ? 'light rounded-[18px] bg-input font-bold text-main'
-                                    : 'bg-transparent text-secondary',
-                            )}
-                            key={range.id}
-                            onClick={() => {
-                                setRangeId(range.id);
-                                onRangeChange?.(range.id);
-                            }}
-                        >
-                            {range.label}
-                        </ClickableButton>
-                    ))}
+                                        key={i}
+                                        className="group min-w-4 max-w-[60px] shrink-0 grow cursor-pointer py-1 first:ml-auto last:mr-auto"
+                                        onClick={() => {
+                                            setActiveTradeHash((hash) =>
+                                                trade.hash === hash ? undefined : trade.hash,
+                                            );
+                                        }}
+                                        onMouseEnter={() => {
+                                            setPendingTradeHash(trade.hash);
+                                        }}
+                                        onMouseLeave={() => {
+                                            setPendingTradeHash(undefined);
+                                        }}
+                                    >
+                                        <div
+                                            className={classNames(
+                                                'h-[2px] grow cursor-pointer rounded-[2px] group-hover:bg-third group-hover:dark:bg-secondary',
+                                                activeTradeHash === trade.hash || activeRecordIndex === i
+                                                    ? 'bg-third dark:bg-secondary'
+                                                    : 'bg-secondaryLine',
+                                            )}
+                                        />
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    ) : null}
                 </div>
-                <div className="ml-auto">
-                    <TradeFilter value={tradeDirection} onChange={setTradeDirection} />
-                </div>
-            </div>
-        </div>
+            }
+            rangeTrailing={<TradeFilter value={tradeDirection} onChange={setTradeDirection} />}
+        />
     );
 });

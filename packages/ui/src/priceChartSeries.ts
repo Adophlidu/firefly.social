@@ -3,6 +3,21 @@ export interface PriceRecord {
     value: number;
 }
 
+export interface TradeRecord {
+    chainId: number;
+    hash: string;
+    value: number | undefined;
+    date: number;
+    user: {
+        name?: string;
+        avatar: string;
+    };
+    amount: string;
+    uiAmount: string;
+    decimals: number;
+    type: 'buy' | 'sell';
+}
+
 export const PRICE_CHART_RANGES = ['24h', '7d', '30d'] as const;
 
 export type PriceChartRange = (typeof PRICE_CHART_RANGES)[number];
@@ -57,16 +72,16 @@ export function parseMarketChartPrices(prices: unknown): PriceRecord[] {
     return records;
 }
 
-export function isPriceSeriesUp(records: PriceRecord[]): boolean | undefined {
+export function isPriceSeriesUp(records: PriceRecord[], endRecord?: PriceRecord): boolean | undefined {
     if (!records.length) return undefined;
     const start = records[0]?.value ?? 0;
-    const end = records[records.length - 1]?.value ?? 0;
+    const end = endRecord?.value ?? records[records.length - 1]?.value ?? 0;
     return end > start;
 }
 
-export function priceSeriesChangePercent(records: PriceRecord[]): number | undefined {
+export function priceSeriesChangePercent(records: PriceRecord[], endRecord?: PriceRecord): number | undefined {
     const start = records[0]?.value;
-    const end = records[records.length - 1]?.value;
+    const end = endRecord?.value ?? records[records.length - 1]?.value;
     if (!start || end === undefined) return undefined;
     return ((end - start) / start) * 100;
 }

@@ -150,7 +150,7 @@ export const markdownCategory: CatalogCategory = {
             slug: 'client-tools',
             title: 'Client Tools',
             description:
-                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range. Unknown names, extra keys, and invalid JSON render nothing.',
+                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. @firefly/price-chart loads Firefly market-chart data from ticker + CoinGecko id + range, and the CoinGecko logo from /v2/token/single_token. Unknown names, extra keys, and invalid JSON render nothing.',
             examples: [
                 {
                     description:
@@ -168,7 +168,7 @@ export const markdownCategory: CatalogCategory = {
             slug: 'price-chart',
             title: 'Price Chart',
             description:
-                'Live @dimensiondev/ui/PriceChartCard — @firefly/price-chart figure. Pass ticker + CoinGecko id (+ optional range) and the card fetches /v2/token/token_market_chart. You can still pass records to skip the network. Range chips refetch. Recharts loads behind Suspense.',
+                'Live @dimensiondev/ui/PriceChartCard — same PriceChart as token detail (/token/dex|cex). Pass ticker + CoinGecko id (+ optional range) and the card fetches /v2/token/token_market_chart plus the CoinGecko logo from /v2/token/single_token. You can still pass records to skip the series request. Range chips refetch. Recharts loads behind Suspense.',
             examples: [
                 {
                     label: 'token figure',

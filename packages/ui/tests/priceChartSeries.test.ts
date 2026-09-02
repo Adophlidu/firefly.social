@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { parseTokenLogoUrl } from '#/priceChartFetch.js';
 import {
     isPriceSeriesUp,
     parseMarketChartPrices,
@@ -29,6 +30,10 @@ describe('isPriceSeriesUp', () => {
     it('is false when the last point is at or below the first', () => {
         expect(isPriceSeriesUp(down)).toBe(false);
         expect(isPriceSeriesUp([{ date: 1, value: 100 }])).toBe(false);
+    });
+
+    it('uses the hovered point when provided', () => {
+        expect(isPriceSeriesUp(up, { date: 2, value: 90 })).toBe(false);
     });
 });
 
@@ -73,5 +78,23 @@ describe('parsePriceChartPayload', () => {
     it('defaults range and rejects a bad id', () => {
         expect(parsePriceChartPayload({ ticker: 'ETH', id: 'ethereum' })?.range).toBe('7d');
         expect(parsePriceChartPayload({ ticker: 'ETH', id: 'ETH' })).toBeNull();
+    });
+});
+
+describe('parseTokenLogoUrl', () => {
+    it('prefers small, then thumb, then large', () => {
+        expect(
+            parseTokenLogoUrl({
+                small: 'https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png',
+                thumb: 'https://coin-images.coingecko.com/coins/images/1/thumb/bitcoin.png',
+                large: 'https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png',
+            }),
+        ).toBe('https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png');
+        expect(parseTokenLogoUrl({ large: 'https://example.com/btc.png' })).toBe('https://example.com/btc.png');
+    });
+
+    it('returns undefined for junk', () => {
+        expect(parseTokenLogoUrl(undefined)).toBeUndefined();
+        expect(parseTokenLogoUrl({ small: '' })).toBeUndefined();
     });
 });
