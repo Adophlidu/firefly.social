@@ -322,6 +322,7 @@ function ChatSessionView({
     }, [displayMessages, embedded]);
 
     const lastFileWriteSignature = useRef<string | null>(null);
+    const fileWriteRefreshTimer = useRef<number | null>(null);
     useEffect(() => {
         if (!embedded) return;
         if (collectSandboxPreviews(displayMessages).length === 0) return;
@@ -332,9 +333,24 @@ function ChatSessionView({
         }
         if (signature === lastFileWriteSignature.current) return;
         lastFileWriteSignature.current = signature;
-        const timer = window.setTimeout(() => requestHostRefreshMediaViewer(), FILE_WRITE_REFRESH_DEBOUNCE_MS);
-        return () => window.clearTimeout(timer);
+        // `displayMessages` keeps churning while the turn streams, so this
+        // effect re-runs many times per second. Keep the debounced refresh on
+        // a ref instead of an effect-cleanup timer: a plain cleanup would
+        // cancel the pending refresh on every incidental re-render and the
+        // early-return above stops it from ever being rescheduled, so the
+        // media viewer would never reload after a live file write.
+        if (fileWriteRefreshTimer.current !== null) window.clearTimeout(fileWriteRefreshTimer.current);
+        fileWriteRefreshTimer.current = window.setTimeout(() => {
+            fileWriteRefreshTimer.current = null;
+            requestHostRefreshMediaViewer();
+        }, FILE_WRITE_REFRESH_DEBOUNCE_MS);
     }, [displayMessages, embedded]);
+    useEffect(
+        () => () => {
+            if (fileWriteRefreshTimer.current !== null) window.clearTimeout(fileWriteRefreshTimer.current);
+        },
+        [],
+    );
     const availableCommands = hasMessages ? COMMANDS : [];
     const selectedModelOption = getChatModelOption(selectedModelId);
     const modelMenuOptions = getChatModelOptions().map((option) => ({
