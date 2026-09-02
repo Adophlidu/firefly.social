@@ -9,6 +9,8 @@
     --color-main: 7 16 27; /* #07101b */
     --color-link: 142 150 255;
     --color-bottom: 255 255 255;
+    --color-dark-bottom: #181818;
+    --m-light-bottom: #fff;
     --color-second: #767676;
     --color-danger: 255 53 69;
     --color-warn: 255 177 0;
@@ -37,6 +39,8 @@
     --color-main: 7 16 27;
     --color-link: 142 150 255;
     --color-bottom: 255 255 255;
+    --color-dark-bottom: #181818;
+    --m-light-bottom: #fff;
     --color-second: #767676;
     --color-danger: 255 53 69;
     --color-warn: 255 177 0;
@@ -55,6 +59,8 @@
     --color-main: 245 245 245;
     --color-link: 142 150 255;
     --color-bottom: 3 3 3;
+    --color-dark-bottom: #181818;
+    --m-light-bottom: #000;
     --color-second: rgba(255, 255, 255, 0.78);
     --color-danger: 255 53 69;
     --color-warn: 255 177 0;
@@ -80,6 +86,8 @@
         --color-main: 245 245 245;
         --color-link: 142 150 255;
         --color-bottom: 3 3 3;
+        --color-dark-bottom: #181818;
+        --m-light-bottom: #000;
         --color-second: rgba(255, 255, 255, 0.78);
         --color-danger: 255 53 69;
         --color-warn: 255 177 0;

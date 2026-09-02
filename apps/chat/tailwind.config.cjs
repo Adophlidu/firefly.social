@@ -12,6 +12,8 @@ module.exports = {
                 main: 'rgb(var(--color-main) / <alpha-value>)',
                 link: 'rgb(var(--color-link) / <alpha-value>)',
                 primaryBottom: 'rgb(var(--color-bottom) / <alpha-value>)',
+                lightBottom: 'var(--m-light-bottom)',
+                darkBottom: 'var(--color-dark-bottom)',
                 danger: 'rgb(var(--color-danger) / <alpha-value>)',
                 warn: 'rgb(var(--color-warn) / <alpha-value>)',
                 secondary: 'var(--color-secondary)',
