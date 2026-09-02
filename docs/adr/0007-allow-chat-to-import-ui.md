@@ -16,3 +16,7 @@ This amends the consumer list in [[0005-ui-package-layer-tier]] and `architectur
 - `architecture.md` Layer 2 lists `apps/chat` next to `apps/web` and `apps/ui` as a `@dimensiondev/ui` consumer.
 - `apps/chat` gains an `@dimensiondev/ui` workspace dependency and SVGR (Turbopack) so package components that import `@dimensiondev/assets/*.svg` compile.
 - Inlined `Tooltip`, `LoadingIcon`, and `NoResultsFallback` in `apps/chat` are deleted; call sites import the package. ChatSession tooltips that relied on the local `placement="top"` default pass `placement="top"` explicitly, because the shared Tooltip defaults to `right`.
+
+## Amendment — `apps/dm`
+
+Superseded in scope by [[0008-allow-dm-to-import-ui]]: `apps/dm` (Vite + TanStack Router SPA, iframe-embedded at `/dm-iframe`) joins `apps/web`, `apps/ui`, and `apps/chat` as an allowed consumer. The allowed-consumer test is the Tailwind/React runtime, not the bundler; `apps/wallet` stays excluded.

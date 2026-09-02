@@ -7,6 +7,11 @@
     "description": "Environment configuration for Firefly projects",
     "type": "module",
     "exports": {
+        "./dm": {
+            "types": "./dist/dm.d.ts",
+            "import": "./dist/dm.js",
+            "require": "./dist/dm.cjs"
+        },
         "./wallet": {
             "types": "./dist/wallet.d.ts",
             "import": "./dist/wallet.js",

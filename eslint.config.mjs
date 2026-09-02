@@ -11,7 +11,11 @@ import {
     sharedReactTailwindSettings,
     tsParser,
 } from './eslint.shared.mjs';
-import { walletEnvsImportRestriction, webEnvsImportRestriction } from './rules/eslint-envs-app-boundaries.mjs';
+import {
+    dmEnvsImportRestriction,
+    walletEnvsImportRestriction,
+    webEnvsImportRestriction,
+} from './rules/eslint-envs-app-boundaries.mjs';
 import { importArchitecturalLayerZones } from './rules/eslint-import-architecture-zones.mjs';
 import { webNavigationRestrictedPaths } from './rules/eslint-next-navigation-boundary.mjs';
 import { packageBoundaryConfigs, walletUiBoundaryPatterns } from './rules/eslint-package-layer-boundaries.mjs';
@@ -45,6 +49,9 @@ export default defineConfig([
         'apps/**/.vercel-config/**',
         'apps/**/test/**',
         'apps/**/tests/**',
+        // apps/dm is new enough to have no legacy test-lint debt, so its suite is linted
+        // like the rest of the app rather than being swallowed by the blanket ignore above.
+        '!apps/dm/tests/**',
         'packages/**/__tests__/**',
         'packages/**/tests/**',
         'packages/**/*.test.{js,jsx,ts,tsx}',
@@ -251,6 +258,55 @@ export default defineConfig([
             ],
 
             ...nextPlugin.configs['core-web-vitals'].rules,
+        },
+    },
+    {
+        files: ['apps/dm/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+        plugins: {
+            ...sharedEslintPlugins,
+            'use-client-newline': useClientNewline,
+        },
+
+        languageOptions: {
+            parser: tsParser,
+            ecmaVersion: 'latest',
+            sourceType: 'script',
+
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+                warnOnUnsupportedTypeScriptVersion: false,
+            },
+        },
+        settings: {
+            'import/resolver': {
+                typescript: {
+                    alwaysTryTypes: true,
+                    project: './apps/dm/tsconfig.eslint.json',
+                },
+                node: true,
+            },
+            ...sharedReactTailwindSettings,
+            tailwindcss: {
+                ...sharedReactTailwindSettings.tailwindcss,
+                config: 'apps/dm/tailwind.config.cjs',
+                // Scope CSS scanning to this app; the plugin default is `**/*.css` from repo root.
+                cssFiles: ['apps/dm/**/*.css'],
+            },
+        },
+        rules: {
+            ...sharedEslintRulesWithoutRelativePaths,
+            'use-client-newline/require-newline-after-use-client': 'warn',
+
+            'no-relative-import-paths/no-relative-import-paths': [
+                'warn',
+                {
+                    prefix: '#',
+                    rootDir: 'apps/dm/src',
+                },
+            ],
+
+            'no-restricted-imports': ['error', { patterns: [...dmEnvsImportRestriction[1].patterns] }],
         },
     },
     {

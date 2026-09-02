@@ -2,6 +2,7 @@
     "files": [],
     "references": [
         { "path": "./apps/chat" },
+        { "path": "./apps/dm" },
         { "path": "./apps/ui" },
         { "path": "./apps/wallet" },
         { "path": "./apps/web" }

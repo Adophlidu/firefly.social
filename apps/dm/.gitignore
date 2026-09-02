@@ -1,0 +1,12 @@
+node_modules
+dist
+.turbo
+.vercel
+*.tsbuildinfo
+.eslintcache
+.env*.local
+.DS_Store
+
+# Generated locales
+src/locales/**/*.mjs
+src/locales/**/*.ts
