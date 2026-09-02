@@ -455,6 +455,9 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@dimensiondev/workers-snap':
+        specifier: workspace:*
+        version: link:../../workers/snap
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -1635,6 +1638,9 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
+      '@dimensiondev/workers-snap':
+        specifier: workspace:*
+        version: link:../../workers/snap
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

@@ -3,49 +3,49 @@
 import type { SnapAccentColor, SnapFieldValues } from '@dimensiondev/workers-snap';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
-/** Tailwind classes backed by `--snap-palette-*` (Farcaster snap spec, light/dark in globals.css). */
+/** Tailwind classes backed by `--snap-palette-*` (Farcaster snap spec, shipped in Snap.css). */
 export const ACCENT_COLOR_MAP: Record<SnapAccentColor, string> = {
-    gray: 'bg-snap-gray',
-    blue: 'bg-snap-blue',
-    red: 'bg-snap-red',
-    amber: 'bg-snap-amber',
-    green: 'bg-snap-green',
-    teal: 'bg-snap-teal',
-    purple: 'bg-snap-purple',
-    pink: 'bg-snap-pink',
+    gray: 'bg-[var(--snap-palette-gray)]',
+    blue: 'bg-[var(--snap-palette-blue)]',
+    red: 'bg-[var(--snap-palette-red)]',
+    amber: 'bg-[var(--snap-palette-amber)]',
+    green: 'bg-[var(--snap-palette-green)]',
+    teal: 'bg-[var(--snap-palette-teal)]',
+    purple: 'bg-[var(--snap-palette-purple)]',
+    pink: 'bg-[var(--snap-palette-pink)]',
 };
 
 export const ACCENT_TEXT_MAP: Record<SnapAccentColor, string> = {
-    gray: 'text-snap-gray',
-    blue: 'text-snap-blue',
-    red: 'text-snap-red',
-    amber: 'text-snap-amber',
-    green: 'text-snap-green',
-    teal: 'text-snap-teal',
-    purple: 'text-snap-purple',
-    pink: 'text-snap-pink',
+    gray: 'text-[var(--snap-palette-gray)]',
+    blue: 'text-[var(--snap-palette-blue)]',
+    red: 'text-[var(--snap-palette-red)]',
+    amber: 'text-[var(--snap-palette-amber)]',
+    green: 'text-[var(--snap-palette-green)]',
+    teal: 'text-[var(--snap-palette-teal)]',
+    purple: 'text-[var(--snap-palette-purple)]',
+    pink: 'text-[var(--snap-palette-pink)]',
 };
 
 export const ACCENT_BORDER_MAP: Record<SnapAccentColor, string> = {
-    gray: 'border-snap-gray',
-    blue: 'border-snap-blue',
-    red: 'border-snap-red',
-    amber: 'border-snap-amber',
-    green: 'border-snap-green',
-    teal: 'border-snap-teal',
-    purple: 'border-snap-purple',
-    pink: 'border-snap-pink',
+    gray: 'border-[var(--snap-palette-gray)]',
+    blue: 'border-[var(--snap-palette-blue)]',
+    red: 'border-[var(--snap-palette-red)]',
+    amber: 'border-[var(--snap-palette-amber)]',
+    green: 'border-[var(--snap-palette-green)]',
+    teal: 'border-[var(--snap-palette-teal)]',
+    purple: 'border-[var(--snap-palette-purple)]',
+    pink: 'border-[var(--snap-palette-pink)]',
 };
 
 export const ACCENT_RING_MAP: Record<SnapAccentColor, string> = {
-    gray: 'ring-snap-gray',
-    blue: 'ring-snap-blue',
-    red: 'ring-snap-red',
-    amber: 'ring-snap-amber',
-    green: 'ring-snap-green',
-    teal: 'ring-snap-teal',
-    purple: 'ring-snap-purple',
-    pink: 'ring-snap-pink',
+    gray: 'ring-[var(--snap-palette-gray)]',
+    blue: 'ring-[var(--snap-palette-blue)]',
+    red: 'ring-[var(--snap-palette-red)]',
+    amber: 'ring-[var(--snap-palette-amber)]',
+    green: 'ring-[var(--snap-palette-green)]',
+    teal: 'ring-[var(--snap-palette-teal)]',
+    purple: 'ring-[var(--snap-palette-purple)]',
+    pink: 'ring-[var(--snap-palette-pink)]',
 };
 
 /** Resolves `progress.color` / `bar_chart.color` where the spec allows `"accent"` or a palette name. */

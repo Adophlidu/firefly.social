@@ -3,6 +3,8 @@
 import { useRouter } from '@bprogress/next';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
+import { SnapContextProvider } from '@dimensiondev/ui/SnapContext';
+import { SnapElementRenderer } from '@dimensiondev/ui/SnapElementRenderer';
 import { snapWorker } from '@dimensiondev/workers-client';
 import type {
     Snap,
@@ -17,8 +19,6 @@ import urlcat from 'urlcat';
 
 import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
 import { Link } from '#/components/Link.js';
-import { SnapContextProvider } from '#/components/Snap/SnapContext.js';
-import { SnapElementRenderer } from '#/components/Snap/SnapElementRenderer.js';
 import { snapOpenSendToken } from '#/components/Snap/snapSendToken.js';
 import { getSnapViewTokenPath } from '#/components/Snap/snapViewToken.js';
 import { openAndWaitForCloseComposeModal } from '#/controllers/openComposeModal.js';

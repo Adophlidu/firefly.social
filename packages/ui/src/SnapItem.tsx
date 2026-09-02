@@ -1,8 +1,6 @@
 import type { SnapItemProps } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 
-import { Image } from '#/components/Image.js';
-
 interface Props {
     props: SnapItemProps;
     onPress?: () => void;
@@ -19,15 +17,16 @@ export function SnapItem({ props: { title, description, imageUrl }, onPress, chi
         >
             {imageUrl ? (
                 <div className="relative size-10 shrink-0 overflow-hidden rounded-lg">
-                    <Image src={imageUrl} alt={title} fill className="object-cover" unoptimized sizes="40px" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={imageUrl} alt={title} className="size-full object-cover" loading="lazy" />
                 </div>
             ) : null}
             <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-main">{title}</p>
-                {description ? <p className="truncate text-xs text-secondary">{description}</p> : null}
+                <p className="text-main truncate text-sm font-medium">{title}</p>
+                {description ? <p className="text-secondary truncate text-xs">{description}</p> : null}
             </div>
             {children ? (
-                <div className="flex shrink-0 items-center justify-end gap-1 text-secondary">{children}</div>
+                <div className="text-secondary flex shrink-0 items-center justify-end gap-1">{children}</div>
             ) : null}
         </div>
     );

@@ -28,6 +28,7 @@
     "references": [
         { "path": "../../packages/enums" },
         { "path": "../../packages/ui" },
-        { "path": "../../packages/utils" }
+        { "path": "../../packages/utils" },
+        { "path": "../../workers/snap" }
     ]
 }

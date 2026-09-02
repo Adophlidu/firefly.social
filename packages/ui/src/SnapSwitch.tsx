@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapSwitchProps } from '@dimensiondev/workers-snap';
 import { useLayoutEffect } from 'react';
 
-import { ACCENT_COLOR_MAP, useSnapContext } from '#/components/Snap/SnapContext.js';
+import { ACCENT_COLOR_MAP, useSnapContext } from '#/SnapContext.js';
 
 interface Props {
     props: SnapSwitchProps;
@@ -18,9 +18,10 @@ export function SnapSwitch({ props: { name, label, value, defaultChecked }, acce
     const checked = stored !== undefined ? stored : defaultValue;
 
     useLayoutEffect(() => {
-        if (fields.switches[name] !== undefined) return;
+        if (stored !== undefined) return;
         setSwitch(name, defaultValue);
-    }, [name, fields.switches[name], defaultValue, setSwitch]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [name]);
 
     return (
         <div className="flex w-full items-center justify-between gap-3" onClick={(e) => e.stopPropagation()}>

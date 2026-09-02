@@ -1,0 +1,55 @@
+/**
+ * Farcaster Snap accent palette (Rosé Pine). Consumed via arbitrary-value
+ * classes in SnapContext.tsx (`bg-[var(--snap-palette-blue)]` …), so no
+ * Tailwind config is needed in the host app — just import this file once.
+ *
+ * Mirrors the light/dark structure of apps/web globals.css: `:root` holds the
+ * light values, `@media (prefers-color-scheme: dark)` covers the system
+ * preference, and the explicit `.light` / `.dark` theme classes win.
+ */
+
+:root {
+    --snap-palette-gray: #6e6a86;
+    --snap-palette-blue: #286983;
+    --snap-palette-red: #b4637a;
+    --snap-palette-amber: #ea9d34;
+    --snap-palette-green: #3e8f8f;
+    --snap-palette-teal: #56949f;
+    --snap-palette-purple: #907aa9;
+    --snap-palette-pink: #d7827e;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --snap-palette-gray: #908caa;
+        --snap-palette-blue: #9ccfd8;
+        --snap-palette-red: #eb6f92;
+        --snap-palette-amber: #f6c177;
+        --snap-palette-green: #56d4a4;
+        --snap-palette-teal: #3e8fb0;
+        --snap-palette-purple: #c4a7e7;
+        --snap-palette-pink: #ebbcba;
+    }
+}
+
+.light {
+    --snap-palette-gray: #6e6a86;
+    --snap-palette-blue: #286983;
+    --snap-palette-red: #b4637a;
+    --snap-palette-amber: #ea9d34;
+    --snap-palette-green: #3e8f8f;
+    --snap-palette-teal: #56949f;
+    --snap-palette-purple: #907aa9;
+    --snap-palette-pink: #d7827e;
+}
+
+.dark {
+    --snap-palette-gray: #908caa;
+    --snap-palette-blue: #9ccfd8;
+    --snap-palette-red: #eb6f92;
+    --snap-palette-amber: #f6c177;
+    --snap-palette-green: #56d4a4;
+    --snap-palette-teal: #3e8fb0;
+    --snap-palette-purple: #c4a7e7;
+    --snap-palette-pink: #ebbcba;
+}

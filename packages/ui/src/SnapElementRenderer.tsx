@@ -4,22 +4,22 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAction, SnapUI } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 
-import { SnapBadge } from '#/components/Snap/elements/SnapBadge.js';
-import { SnapBarChart } from '#/components/Snap/elements/SnapBarChart.js';
-import { SnapButton } from '#/components/Snap/elements/SnapButton.js';
-import { SnapCellGrid } from '#/components/Snap/elements/SnapCellGrid.js';
-import { SnapIcon } from '#/components/Snap/elements/SnapIcon.js';
-import { SnapImage } from '#/components/Snap/elements/SnapImage.js';
-import { SnapInput } from '#/components/Snap/elements/SnapInput.js';
-import { SnapItem } from '#/components/Snap/elements/SnapItem.js';
-import { SnapItemGroup } from '#/components/Snap/elements/SnapItemGroup.js';
-import { SnapProgress } from '#/components/Snap/elements/SnapProgress.js';
-import { SnapSeparator } from '#/components/Snap/elements/SnapSeparator.js';
-import { SnapSlider } from '#/components/Snap/elements/SnapSlider.js';
-import { SnapSwitch } from '#/components/Snap/elements/SnapSwitch.js';
-import { SnapText } from '#/components/Snap/elements/SnapText.js';
-import { SnapToggleGroup } from '#/components/Snap/elements/SnapToggleGroup.js';
-import { useSnapContext } from '#/components/Snap/SnapContext.js';
+import { SnapBadge } from '#/SnapBadge.js';
+import { SnapBarChart } from '#/SnapBarChart.js';
+import { SnapButton } from '#/SnapButton.js';
+import { SnapCellGrid } from '#/SnapCellGrid.js';
+import { useSnapContext } from '#/SnapContext.js';
+import { SnapIcon } from '#/SnapIcon.js';
+import { SnapImage } from '#/SnapImage.js';
+import { SnapInput } from '#/SnapInput.js';
+import { SnapItem } from '#/SnapItem.js';
+import { SnapItemGroup } from '#/SnapItemGroup.js';
+import { SnapProgress } from '#/SnapProgress.js';
+import { SnapSeparator } from '#/SnapSeparator.js';
+import { SnapSlider } from '#/SnapSlider.js';
+import { SnapSwitch } from '#/SnapSwitch.js';
+import { SnapText } from '#/SnapText.js';
+import { SnapToggleGroup } from '#/SnapToggleGroup.js';
 
 const GAP_MAP = {
     none: 'gap-0',
