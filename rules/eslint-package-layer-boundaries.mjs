@@ -6,7 +6,7 @@
  *
  *   Layer 1 – Core packages (may only import Layer 0):
  *     constants · envs · exception-tracker · hooks
- *     iframe-bridge · native-bridge · rn-ui
+ *     iframe-bridge · native-bridge · singleton-modal · rn-ui
  *
  *   Layer 1.5 – @dimensiondev/ui (may import Layer 0 + Layer 1):
  *     ui — see docs/adr/0005-ui-package-layer-tier.md. Only Tailwind Next
@@ -33,6 +33,7 @@ const LAYER_1_PACKAGES = [
     '@dimensiondev/hooks',
     '@dimensiondev/iframe-bridge',
     '@dimensiondev/native-bridge',
+    '@dimensiondev/singleton-modal',
 ];
 const LAYER_1_5_PACKAGES = ['@dimensiondev/ui'];
 

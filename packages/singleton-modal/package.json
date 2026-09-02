@@ -1,0 +1,46 @@
+{
+    "name": "@dimensiondev/singleton-modal",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "version": "0.0.1",
+    "description": "Imperative singleton-modal runtime for Firefly apps — class, React hook, and document-event dispatcher. Visual shells stay in @dimensiondev/ui.",
+    "type": "module",
+    "private": true,
+    "exports": {
+        "./*": {
+            "types": "./dist/*.d.ts",
+            "import": "./dist/*.js",
+            "require": "./dist/*.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "src",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsdown",
+        "dev": "tsdown --watch",
+        "typecheck": "pnpm dlx --package typescript@7 tsc --build --pretty",
+        "test": "vitest run",
+        "lint": "eslint --cache --cache-location .eslintcache .",
+        "lint:fix": "eslint --fix --cache --cache-location .eslintcache .",
+        "clean": "rm -rf dist"
+    },
+    "author": "Firefly Team",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/DimensionDev/firefly.mask.social",
+        "directory": "packages/singleton-modal"
+    },
+    "devDependencies": {
+        "@types/react": "^19.2.18",
+        "tsdown": "^0.21.10",
+        "vitest": "^3.2.7"
+    },
+    "peerDependencies": {
+        "react": ">=19.0.0"
+    }
+}

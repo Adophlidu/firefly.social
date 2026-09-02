@@ -1,6 +1,5 @@
+import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
 import type { OptionsObject, SnackbarKey, SnackbarMessage } from '@dimensiondev/ui/Snackbar';
-
-import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 
 export type SnackbarOpenProps =
     | {

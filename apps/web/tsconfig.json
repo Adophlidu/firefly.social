@@ -44,6 +44,7 @@
         { "path": "../../packages/iframe-bridge" },
         { "path": "../../packages/native-bridge" },
         { "path": "../../packages/short-link" },
+        { "path": "../../packages/singleton-modal" },
         { "path": "../../packages/types" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },

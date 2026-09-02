@@ -1,4 +1,5 @@
-import { SingletonModal } from '#/libs/SingletonModal.js';
+import { SingletonModal } from '@dimensiondev/singleton-modal/SingletonModal';
+
 import type { ComposeModalCloseProps, ComposeModalOpenProps } from '#/modals/ComposeModal/types.js';
 
 export enum CloseAction {

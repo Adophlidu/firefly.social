@@ -1,6 +1,5 @@
+import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
 import type { ReactNode } from 'react';
-
-import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 
 export interface DraggablePopoverProps {
     backdrop?: boolean;

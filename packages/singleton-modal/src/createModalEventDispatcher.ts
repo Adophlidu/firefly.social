@@ -1,0 +1,103 @@
+export type ModalEventAction = 'open' | 'close' | 'abort' | 'openAndWaitForClose';
+
+export interface ModalEventDetail<TName extends string = string> {
+    name: TName;
+    action: ModalEventAction;
+    props: unknown;
+    error?: Error;
+    resolve?: (value: unknown) => void;
+    reject?: (error: Error) => void;
+}
+
+export interface CreateModalEventDispatcherOptions<TName extends string> {
+    eventPrefix: string;
+    getDocument?: () => Document | null | undefined;
+    /**
+     * Mount the deferred host for `name`. Return a promise that resolves once
+     * the modal can listen; return null/undefined when the modal is not deferred.
+     */
+    ensureHost?: (name: TName) => Promise<unknown> | null | undefined;
+    /** Called on every dispatch (e.g. warm a related stack). */
+    onDispatch?: (name: TName, action: ModalEventAction) => void;
+    warn?: (message: string) => void;
+    retryInterval?: number;
+    retryAttempts?: number;
+}
+
+export function createModalEventDispatcher<TName extends string>(options: CreateModalEventDispatcherOptions<TName>) {
+    const {
+        eventPrefix,
+        getDocument = () => (typeof document === 'undefined' ? undefined : document),
+        ensureHost,
+        onDispatch,
+        warn = (message) => console.warn(message),
+        retryInterval = 50,
+        retryAttempts = 60,
+    } = options;
+
+    function dispatchCustomEvent(
+        eventName: string,
+        detail: ModalEventDetail<TName>,
+        init?: Omit<CustomEventInit, 'detail'>,
+    ): boolean {
+        // `detail`/`cancelable` last so `init` can never disable handled-detection.
+        const event = new CustomEvent(eventName, { ...init, detail, cancelable: true });
+        getDocument()?.dispatchEvent(event);
+        return event.defaultPrevented;
+    }
+
+    function redispatchUntilHandled(
+        eventName: string,
+        detail: ModalEventDetail<TName>,
+        attempts = retryAttempts,
+    ): void {
+        if (dispatchCustomEvent(eventName, detail)) return;
+        if (attempts <= 0) {
+            warn(`[dispatchModalEvent]: ${detail.name} never mounted; dropping the pending open.`);
+            detail.reject?.(new Error(`Modal ${detail.name} never mounted.`));
+            return;
+        }
+        setTimeout(() => redispatchUntilHandled(eventName, detail, attempts - 1), retryInterval);
+    }
+
+    function dispatchOrActivate(
+        name: TName,
+        detail: ModalEventDetail<TName>,
+        init?: Omit<CustomEventInit, 'detail'>,
+    ): void {
+        onDispatch?.(name, detail.action);
+
+        const eventName = `${eventPrefix}:${name}`;
+        if (dispatchCustomEvent(eventName, detail, init)) return;
+
+        // Close/abort on an unmounted modal is a no-op by definition.
+        if (detail.action !== 'open' && detail.action !== 'openAndWaitForClose') return;
+
+        const pending = ensureHost?.(name);
+        if (!pending) return;
+        void pending.then(() => redispatchUntilHandled(eventName, detail));
+    }
+
+    function dispatch(
+        name: TName,
+        action: 'open' | 'close',
+        payload: unknown,
+        init?: Omit<CustomEventInit, 'detail'>,
+    ): void {
+        dispatchOrActivate(name, { name, action, props: payload }, init);
+    }
+
+    function openAndWaitForClose(name: TName, payload?: unknown): Promise<unknown> {
+        return new Promise((resolve, reject) => {
+            dispatchOrActivate(name, {
+                name,
+                action: 'openAndWaitForClose',
+                props: payload,
+                resolve,
+                reject,
+            });
+        });
+    }
+
+    return { dispatch, openAndWaitForClose };
+}

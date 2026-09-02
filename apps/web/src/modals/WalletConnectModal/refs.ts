@@ -1,6 +1,5 @@
 import type { ClickOrigin, NetworkType } from '@dimensiondev/enums';
-
-import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
+import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
 
 export interface WalletConnectModalOpenProps {
     origin?: ClickOrigin;

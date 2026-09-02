@@ -1,4 +1,5 @@
-import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
+import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
+
 import type { FireflyIdentity, FireflyProfile, FireflyTipsProfile } from '#/providers/types/Firefly.js';
 import type { Post } from '#/providers/types/SocialMedia.js';
 import type { Token } from '#/providers/types/Transfer.js';

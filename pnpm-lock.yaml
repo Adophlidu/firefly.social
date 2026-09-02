@@ -783,6 +783,9 @@ importers:
       '@dimensiondev/short-link':
         specifier: workspace:^
         version: link:../../packages/short-link
+      '@dimensiondev/singleton-modal':
+        specifier: workspace:^
+        version: link:../../packages/singleton-modal
       '@dimensiondev/types':
         specifier: workspace:^
         version: link:../../packages/types
@@ -1407,6 +1410,22 @@ importers:
       tsdown:
         specifier: ^0.21.10
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.20.0)
+
+  packages/singleton-modal:
+    dependencies:
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      tsdown:
+        specifier: ^0.21.10
+        version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.20.0)
+      vitest:
+        specifier: ^3.2.7
+        version: 3.2.7(@types/debug@4.1.13)(@types/node@22.19.21)(jiti@2.7.0)(jsdom@27.4.0(@noble/hashes@2.2.0)(bufferutil@4.1.0)(utf-8-validate@6.0.6))(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0)
 
   packages/types:
     dependencies:

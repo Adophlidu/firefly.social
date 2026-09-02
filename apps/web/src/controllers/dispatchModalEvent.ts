@@ -1,3 +1,4 @@
+import { createModalEventDispatcher } from '@dimensiondev/singleton-modal/createModalEventDispatcher';
 import { bom } from '@dimensiondev/utils/bom';
 
 import { EVENT_MODAL } from '#/constants/event.js';
@@ -105,39 +106,6 @@ const WALLET_FLOW_MODALS: ReadonlySet<keyof ModalEvents> = new Set<keyof ModalEv
     'verified-address-modal',
 ]);
 
-interface ModalEventDetail {
-    name: keyof ModalEvents;
-    action: 'open' | 'close' | 'openAndWaitForClose';
-    props: unknown;
-    resolve?: (value: unknown) => void;
-    reject?: (error: Error) => void;
-}
-
-/** @returns whether a mounted modal handled the event (see `useSingletonModal`). */
-function dispatchModalCustomEvent(
-    eventName: string,
-    detail: ModalEventDetail,
-    init?: Omit<CustomEventInit, 'detail'>,
-): boolean {
-    // `detail`/`cancelable` last so `init` can never disable handled-detection.
-    const event = new CustomEvent(eventName, { ...init, detail, cancelable: true });
-    bom.document?.dispatchEvent(event);
-    return event.defaultPrevented;
-}
-
-const RETRY_INTERVAL = 50;
-const RETRY_ATTEMPTS = 60;
-
-function redispatchUntilHandled(eventName: string, detail: ModalEventDetail, attempts = RETRY_ATTEMPTS): void {
-    if (dispatchModalCustomEvent(eventName, detail)) return;
-    if (attempts <= 0) {
-        logger.warn(`[dispatchModalEvent]: ${detail.name} never mounted; dropping the pending open.`);
-        detail.reject?.(new Error(`Modal ${detail.name} never mounted.`));
-        return;
-    }
-    setTimeout(() => redispatchUntilHandled(eventName, detail, attempts - 1), RETRY_INTERVAL);
-}
-
 /**
  * Ensure the deferred cluster hosting the modal is mounted; resolves once the
  * activation preloads finish. Returns null when the modal is not deferred.
@@ -149,27 +117,15 @@ function ensureModalHost(name: keyof ModalEvents): Promise<unknown> | null {
     return tasks.length ? Promise.all(tasks) : null;
 }
 
-function dispatchOrActivate(
-    name: keyof ModalEvents,
-    detail: ModalEventDetail,
-    init?: Omit<CustomEventInit, 'detail'>,
-): void {
-    // A wallet interaction is starting: warm the wallet stack without blocking
-    // the modal open.
-    if (WALLET_FLOW_MODALS.has(name)) void activateWalletStack();
-
-    const eventName = `${EVENT_MODAL}:${name}`;
-    if (dispatchModalCustomEvent(eventName, detail, init)) return;
-
-    // Close/abort on an unmounted modal is a no-op by definition.
-    if (detail.action !== 'open' && detail.action !== 'openAndWaitForClose') return;
-
-    // The modal is in a deferred cluster that has not mounted yet: mount it,
-    // then re-dispatch the open once the modal's event listener is attached.
-    const pending = ensureModalHost(name);
-    if (!pending) return;
-    void pending.then(() => redispatchUntilHandled(eventName, detail));
-}
+const dispatcher = createModalEventDispatcher<keyof ModalEvents>({
+    eventPrefix: EVENT_MODAL,
+    getDocument: () => bom.document,
+    ensureHost: ensureModalHost,
+    onDispatch: (name) => {
+        if (WALLET_FLOW_MODALS.has(name)) void activateWalletStack();
+    },
+    warn: (message) => logger.warn(message),
+});
 
 export function dispatchModalEvent<K extends keyof ModalEvents>(
     name: K,
@@ -177,20 +133,12 @@ export function dispatchModalEvent<K extends keyof ModalEvents>(
     payload: unknown,
     init?: Omit<CustomEventInit, 'detail'>,
 ): void {
-    dispatchOrActivate(name, { name, action, props: payload }, init);
+    dispatcher.dispatch(name, action, payload, init);
 }
 
 export function openAndWaitForCloseModalEvent<K extends keyof ModalEvents>(
     name: K,
     payload?: unknown,
 ): Promise<unknown> {
-    return new Promise((resolve, reject) => {
-        dispatchOrActivate(name, {
-            name,
-            action: 'openAndWaitForClose',
-            props: payload,
-            resolve,
-            reject,
-        });
-    });
+    return dispatcher.openAndWaitForClose(name, payload);
 }

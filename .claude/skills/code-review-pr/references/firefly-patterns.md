@@ -13,7 +13,7 @@ Layer 0 (no @dimensiondev deps):
   @dimensiondev/utils, @dimensiondev/types, @dimensiondev/assets
        ↓
 Layer 1 (Layer 0 only):
-  @dimensiondev/constants, /envs, /hooks, /web3, /web3-utils,
+  @dimensiondev/constants, /envs, /hooks, /singleton-modal, /web3, /web3-utils,
   /native-bridge, /iframe-bridge, /rn-ui
        ↓
 Layer 1.5 (Layer 0 + 1; Tailwind Next apps only):
@@ -90,7 +90,7 @@ All modals use `SingletonModal` so any layer can open them without importing the
 
 ```typescript
 // src/modals/FooModal/refs.ts
-import { SingletonModal } from '#/libs/SingletonModal.js';
+import { SingletonModal } from '@dimensiondev/singleton-modal/SingletonModal';
 export interface FooModalOpenProps {
     id: string;
 }

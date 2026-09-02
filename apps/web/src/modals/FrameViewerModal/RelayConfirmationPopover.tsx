@@ -1,11 +1,11 @@
 'use client';
 
+import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
 import type { SignInOptions } from '@farcaster/miniapp-host';
 import { Trans } from '@lingui/react/macro';
 import { useState } from 'react';
 
 import { useSingletonModal } from '#/hooks/useSingletonModal.js';
-import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
 import { Popover } from '#/modals/FrameViewerModal/Popover.js';
 import { RelayConfirmationRouter } from '#/modals/FrameViewerModal/RelayConfirmationRouter.js';
 import type { FrameV2 } from '#/types/frame.js';

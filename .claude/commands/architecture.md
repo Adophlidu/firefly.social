@@ -17,6 +17,7 @@ Layer 1 (Layer 0 only):
   @dimensiondev/constants
   @dimensiondev/envs
   @dimensiondev/hooks
+  @dimensiondev/singleton-modal
   @dimensiondev/web3
   @dimensiondev/web3-utils
   @dimensiondev/native-bridge
@@ -102,7 +103,7 @@ All modals use `SingletonModal` so any layer can open them without importing the
 
 ```ts
 // src/modals/FooModal/refs.ts
-import { SingletonModal } from '#/libs/SingletonModal.js';
+import { SingletonModal } from '@dimensiondev/singleton-modal/SingletonModal';
 export interface FooModalOpenProps {
     id: string;
 }

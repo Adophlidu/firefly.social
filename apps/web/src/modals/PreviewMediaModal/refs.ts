@@ -1,4 +1,5 @@
-import { SingletonModal, type SingletonModalRefCreator } from '#/libs/SingletonModal.js';
+import { SingletonModal, type SingletonModalRefCreator } from '@dimensiondev/singleton-modal/SingletonModal';
+
 import type { PreviewMediaModalContentProps } from '#/modals/PreviewMediaModal/PreviewMediaModalContent.js';
 
 export interface PreviewMediaModalOpenProps extends Omit<PreviewMediaModalContentProps, 'open' | 'onClose'> {}

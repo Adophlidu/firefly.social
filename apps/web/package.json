@@ -45,6 +45,7 @@
         "@dimensiondev/perps-core": "^1.3.0",
         "@dimensiondev/perps-react": "^1.3.0",
         "@dimensiondev/short-link": "workspace:^",
+        "@dimensiondev/singleton-modal": "workspace:^",
         "@dimensiondev/types": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

@@ -67,13 +67,13 @@ export const CredentialFormDialogDemo = memo(function CredentialFormDialogDemo()
             >
                 Open
             </button>
-            <div className="bg-main/25 relative flex w-full items-center justify-center rounded-xl p-6">
-                <div className="bg-lightBottom dark:bg-darkBottom relative flex w-full max-w-[420px] flex-col rounded-md md:rounded-xl">
+            <div className="relative flex w-full items-center justify-center rounded-xl bg-main/25 p-6">
+                <div className="relative flex w-full max-w-[420px] flex-col rounded-md bg-lightBottom dark:bg-darkBottom md:rounded-xl">
                     <div className="flex w-full items-center justify-center gap-2 rounded-t-[12px] p-4">
-                        <IconButton aria-label="Close" tooltip="Close" className="text-main cursor-pointer">
+                        <IconButton aria-label="Close" tooltip="Close" className="cursor-pointer text-main">
                             <CloseIcon width={24} height={24} className="text-main" />
                         </IconButton>
-                        <div className="text-main h-6 shrink grow basis-0 text-center text-lg leading-snug font-bold">
+                        <div className="h-6 shrink grow basis-0 text-center text-lg font-bold leading-snug text-main">
                             OKX exchange API key
                         </div>
                         <div className="flex size-8 items-center justify-end" />
