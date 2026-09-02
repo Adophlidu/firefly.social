@@ -8,7 +8,4 @@ export type VerifiedAddressModalCloseProps = void;
 
 export type VerifiedAddressModalRefType = SingletonModalRefCreator<VerifiedAddressModalProps>;
 
-export const VerifiedAddressModalRef = new SingletonModal<
-    VerifiedAddressModalProps,
-    VerifiedAddressModalCloseProps
->();
+export const VerifiedAddressModalRef = new SingletonModal<VerifiedAddressModalProps, VerifiedAddressModalCloseProps>();

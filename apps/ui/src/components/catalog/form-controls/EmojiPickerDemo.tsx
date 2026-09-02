@@ -1,0 +1,21 @@
+'use client';
+
+import EmojiIcon from '@dimensiondev/assets/emoji.svg';
+import { EmojiPicker } from '@dimensiondev/ui/EmojiPicker';
+import { Tooltip } from '@dimensiondev/ui/Tooltip';
+import { memo, useState } from 'react';
+
+export const EmojiPickerDemo = memo(function EmojiPickerDemo({ theme }: { theme: 'light' | 'dark' }) {
+    const [emoji, setEmoji] = useState('🙂');
+
+    return (
+        <div className="flex items-center gap-3">
+            <EmojiPicker theme={theme} onSelect={setEmoji}>
+                <Tooltip content="Emoji" placement="top">
+                    <EmojiIcon className="cursor-pointer text-main" width={24} height={24} />
+                </Tooltip>
+            </EmojiPicker>
+            <span className="text-2xl">{emoji}</span>
+        </div>
+    );
+});

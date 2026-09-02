@@ -1,0 +1,105 @@
+'use client';
+
+import '#/Tooltip.css';
+
+import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { useStateStable } from '@dimensiondev/hooks/useStateStable';
+import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { EmojiPickerPlaceholder } from '@dimensiondev/ui/EmojiPickerPlaceholder';
+import { Popover } from '@dimensiondev/ui/Popover';
+import TippyComponent, { type TippyProps } from '@tippyjs/react';
+import type { PickerProps, Theme } from 'emoji-picker-react';
+import {
+    type ComponentType,
+    type ForwardRefExoticComponent,
+    lazy,
+    memo,
+    type ReactElement,
+    Suspense,
+    useState,
+} from 'react';
+
+const Tippy = TippyComponent as unknown as ForwardRefExoticComponent<TippyProps>;
+
+const EmojiPickerReact = lazy(() =>
+    import('emoji-picker-react').then((mod) => ({
+        default: (mod.default ?? mod) as unknown as ComponentType<PickerProps>,
+    })),
+);
+
+export interface EmojiPickerProps {
+    children: ReactElement;
+    theme?: 'light' | 'dark';
+    onSelect: (emoji: string) => void;
+    onOpen?: () => void;
+}
+
+export const EmojiPicker = memo(function EmojiPicker({
+    children,
+    theme = 'light',
+    onSelect,
+    onOpen,
+}: EmojiPickerProps) {
+    const isMedium = useIsMedium();
+    const [open, setOpen] = useState(false);
+    const [opened] = useStateStable(open);
+
+    const handleOpen = () => {
+        setOpen(true);
+        onOpen?.();
+    };
+
+    const handleSelect = (emoji: string) => {
+        onSelect(emoji);
+        if (isMedium) setOpen(false);
+    };
+
+    const picker = opened ? (
+        <Suspense fallback={<EmojiPickerPlaceholder />}>
+            <EmojiPickerReact
+                skinTonesDisabled
+                previewConfig={{ showPreview: false }}
+                height={300}
+                theme={theme as Theme}
+                lazyLoadEmojis={!isMedium}
+                width={isMedium ? undefined : '100%'}
+                className={isMedium ? undefined : '!border-none'}
+                onEmojiClick={({ emoji }) => handleSelect(emoji)}
+            />
+        </Suspense>
+    ) : (
+        <EmojiPickerPlaceholder />
+    );
+
+    if (isMedium) {
+        return (
+            <Tippy
+                visible={open}
+                onClickOutside={() => setOpen(false)}
+                content={picker}
+                placement="top"
+                className="!bg-transparent"
+                duration={200}
+                arrow={false}
+                interactive
+                appendTo={() => document.body}
+            >
+                <div onClick={handleOpen}>{children}</div>
+            </Tippy>
+        );
+    }
+
+    return (
+        <>
+            <ClickableButton
+                className="text-main flex items-center gap-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                onClick={handleOpen}
+            >
+                {children}
+            </ClickableButton>
+            <Popover open={open} onClose={() => setOpen(false)} dialogPanelClassName="!bg-[#222222]">
+                {picker}
+            </Popover>
+        </>
+    );
+});

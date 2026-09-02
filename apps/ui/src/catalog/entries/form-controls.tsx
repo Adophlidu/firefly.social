@@ -1,8 +1,11 @@
+import '@dimensiondev/ui/Tooltip.css';
+
 import { CircleCheckboxIcon } from '@dimensiondev/ui/CircleCheckboxIcon';
 import { FormErrorText } from '@dimensiondev/ui/FormErrorText';
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { DatePickerDemo } from '#/components/catalog/form-controls/DatePickerDemo.js';
+import { EmojiPickerDemo } from '#/components/catalog/form-controls/EmojiPickerDemo.js';
 import { ErrorMessageDemo } from '#/components/catalog/form-controls/ErrorMessageDemo.js';
 import { FormInputDemo } from '#/components/catalog/form-controls/FormInputDemo.js';
 import { FormTextareaDemo } from '#/components/catalog/form-controls/FormTextareaDemo.js';
@@ -16,7 +19,7 @@ import { Swatch } from '#/components/catalog/shared/Swatch.js';
 export const formControlsCategory: CatalogCategory = {
     slug: 'form-controls',
     label: 'Form Controls',
-    description: 'Inputs, switches, time and date pickers.',
+    description: 'Inputs, switches, time, date, and emoji pickers.',
     entries: [
         {
             slug: 'switch',
@@ -206,6 +209,31 @@ const [selected, setSelected] = useState<string[]>(['posts']);
 
 <NumberSelector label="Days" value={value} numbers={{ min: 0, max: 7 }} onChange={setValue} />
 <NumberSelector label="Days" value={value} numbers={[0, 1, 2, 3, 7, 14]} onChange={setValue} />`,
+                },
+            ],
+        },
+        {
+            slug: 'emoji-picker',
+            title: 'Emoji Picker',
+            description:
+                'Live @dimensiondev/ui/EmojiPicker — click the trigger to open emoji-picker-react. Desktop uses a Tippy popover; below the medium breakpoint it opens as a bottom sheet. Selecting an emoji closes the desktop popover and leaves the sheet open.',
+            examples: [
+                {
+                    render: (
+                        <>
+                            <Swatch label="light">
+                                <EmojiPickerDemo theme="light" />
+                            </Swatch>
+                            <Swatch label="dark">
+                                <EmojiPickerDemo theme="dark" />
+                            </Swatch>
+                        </>
+                    ),
+                    usage: `import { EmojiPicker } from '@dimensiondev/ui/EmojiPicker';
+
+<EmojiPicker theme="light" onSelect={setEmoji}>
+  <button type="button">😊</button>
+</EmojiPicker>`,
                 },
             ],
         },
