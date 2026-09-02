@@ -80,7 +80,7 @@ function PillRow({ items, activeId, className, onSelect }: PillRowProps) {
     return (
         <div
             className={classNames(
-                'no-scrollbar bg-lightBg shrink-0 overflow-x-auto rounded-3xl px-4 py-1 whitespace-nowrap',
+                'no-scrollbar bg-lightBg w-fit max-w-full shrink-0 overflow-x-auto rounded-3xl px-4 py-1 whitespace-nowrap',
                 className,
             )}
         >
