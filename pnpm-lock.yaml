@@ -159,6 +159,9 @@ importers:
       '@dimensiondev/constants':
         specifier: workspace:^
         version: link:../../packages/constants
+      '@dimensiondev/design':
+        specifier: workspace:^
+        version: link:../../packages/design
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -283,6 +286,9 @@ importers:
 
   apps/dm:
     dependencies:
+      '@dimensiondev/design':
+        specifier: workspace:^
+        version: link:../../packages/design
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -383,6 +389,9 @@ importers:
       '@dimensiondev/assets':
         specifier: workspace:^
         version: link:../../packages/assets
+      '@dimensiondev/design':
+        specifier: workspace:^
+        version: link:../../packages/design
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -477,6 +486,9 @@ importers:
       '@dimensiondev/constants':
         specifier: workspace:^
         version: link:../../packages/constants
+      '@dimensiondev/design':
+        specifier: workspace:^
+        version: link:../../packages/design
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -847,6 +859,9 @@ importers:
       '@dimensiondev/constants':
         specifier: workspace:^
         version: link:../../packages/constants
+      '@dimensiondev/design':
+        specifier: workspace:^
+        version: link:../../packages/design
       '@dimensiondev/enums':
         specifier: workspace:^
         version: link:../../packages/enums
@@ -1391,6 +1406,8 @@ importers:
       tsdown:
         specifier: ^0.21.10
         version: 0.21.10(@typescript/typescript6@6.0.2)(oxc-resolver@11.20.0)
+
+  packages/design: {}
 
   packages/enums:
     devDependencies:

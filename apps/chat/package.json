@@ -23,6 +23,7 @@
     "dependencies": {
         "@dimensiondev/auth": "workspace:^",
         "@dimensiondev/constants": "workspace:^",
+        "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/hooks": "workspace:^",
         "@dimensiondev/iframe-bridge": "workspace:^",

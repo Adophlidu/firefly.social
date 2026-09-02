@@ -26,6 +26,7 @@
         "@dimensiondev/assets": "workspace:^",
         "@dimensiondev/auth": "workspace:^",
         "@dimensiondev/constants": "workspace:^",
+        "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/envs": "workspace:^",
         "@dimensiondev/exception-tracker": "workspace:^",

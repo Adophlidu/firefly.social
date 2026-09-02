@@ -20,6 +20,7 @@
     },
     "dependencies": {
         "@dimensiondev/assets": "workspace:^",
+        "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",

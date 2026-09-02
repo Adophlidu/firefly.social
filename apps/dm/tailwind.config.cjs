@@ -1,3 +1,5 @@
+const sharedColors = require('@dimensiondev/design/tailwind/colors.cjs');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: 'class',
@@ -5,26 +7,7 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                main: 'rgb(var(--color-main) / <alpha-value>)',
-                link: 'rgb(var(--color-link) / <alpha-value>)',
-                primaryBottom: 'rgb(var(--color-bottom) / <alpha-value>)',
-                lightBottom: 'var(--m-light-bottom)',
-                darkBottom: 'var(--color-dark-bottom)',
-                danger: 'rgb(var(--color-danger) / <alpha-value>)',
-                warn: 'rgb(var(--color-warn) / <alpha-value>)',
-                secondary: 'var(--color-secondary)',
-                second: 'var(--color-second)',
-                bg: 'var(--color-bg)',
-                primary: 'hsl(var(--primary))',
-                third: 'var(--color-third)',
-                line: 'var(--color-line)',
-                secondaryLine: 'var(--color-line2)',
-                lightMain: 'var(--color-light-main)',
-                lightBg: 'var(--color-light-bg)',
-                input: 'var(--color-input)',
-                success: 'rgb(var(--color-success) / <alpha-value>)',
-                fail: 'rgb(var(--color-fail) / <alpha-value>)',
-                fireflyBrand: 'var(--color-firefly-brand)',
+                ...sharedColors,
             },
             boxShadow: {
                 popover: '0px 0px 16px 0px #65778633',

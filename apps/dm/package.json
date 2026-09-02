@@ -21,6 +21,7 @@
         "lingui": "pnpm run lingui:extract && pnpm run lingui:compile"
     },
     "dependencies": {
+        "@dimensiondev/design": "workspace:^",
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/envs": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
