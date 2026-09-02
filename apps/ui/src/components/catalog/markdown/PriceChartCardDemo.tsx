@@ -36,15 +36,7 @@ export const PriceChartCardDownDemo = memo(function PriceChartCardDownDemo() {
 export const PriceChartCardPendingDemo = memo(function PriceChartCardPendingDemo() {
     return (
         <div className="w-full max-w-lg">
-            <PriceChartCard
-                ticker="ETH"
-                title="Ethereum"
-                price="-"
-                records={[]}
-                range="7d"
-                pending
-                icon={ETH_ICON}
-            />
+            <PriceChartCard ticker="ETH" title="Ethereum" price="-" records={[]} range="7d" pending icon={ETH_ICON} />
         </div>
     );
 });

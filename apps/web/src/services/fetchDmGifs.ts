@@ -1,6 +1,4 @@
-import urlcat from 'urlcat';
-
-import { fetchJson } from '#/helpers/fetchJson.js';
+import { gifWorker } from '@dimensiondev/workers-client';
 
 export interface DmGif {
     id: string;
@@ -49,15 +47,25 @@ export function formatDmGif(result: GiphyResult): DmGif | null {
     };
 }
 
+/**
+ * Fetches GIPHY results through our own worker rather than calling GIPHY from
+ * the browser: the API key stays a worker secret and the worker caches identical
+ * pages across users.
+ *
+ * An empty keyword returns the trending list rather than an empty search.
+ */
 export async function fetchDmGifs(query: string, signal?: AbortSignal): Promise<DmGif[]> {
     const normalizedQuery = query.trim();
-    const response = await fetchJson<{ data?: GiphyResult[] }>(
-        urlcat('/api/giphy', {
-            q: normalizedQuery || undefined,
-        }),
-        { signal },
+    const response = await gifWorker.gif.giphy.$get(
+        { query: { q: normalizedQuery || undefined } },
+        { init: { signal } },
     );
-    return (response.data ?? []).flatMap((result) => {
+
+    if (!response.ok) throw new Error(`Failed to fetch GIFs (status ${response.status})`);
+
+    const { data } = (await response.json()) as { data?: GiphyResult[] };
+
+    return (data ?? []).flatMap((result) => {
         const gif = formatDmGif(result);
         return gif ? [gif] : [];
     });

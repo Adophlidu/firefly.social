@@ -14,14 +14,7 @@ export const ClientToolCard = memo(function ClientToolCard({ name, payload }: Cl
     if (name === '@firefly/price-chart') {
         const parsed = parsePriceChartPayload(payload);
         if (!parsed) return null;
-        return (
-            <PriceChartCard
-                ticker={parsed.ticker}
-                id={parsed.id}
-                title={parsed.title}
-                range={parsed.range}
-            />
-        );
+        return <PriceChartCard ticker={parsed.ticker} id={parsed.id} title={parsed.title} range={parsed.range} />;
     }
 
     return (

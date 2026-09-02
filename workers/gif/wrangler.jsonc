@@ -1,5 +1,9 @@
 {
     "$schema": "./node_modules/wrangler/config-schema.json",
+    // Secrets are not declared here; set them out of band:
+    //   GIPHY_API_KEY — `wrangler secret put GIPHY_API_KEY --config wrangler.jsonc`.
+    // For `wrangler dev` and local runs, put it in an untracked `.dev.vars` file
+    // next to this config instead.
     "name": "firefly-gif-worker",
     "main": "./src/index.ts",
     "compatibility_flags": ["nodejs_compat_v2"],

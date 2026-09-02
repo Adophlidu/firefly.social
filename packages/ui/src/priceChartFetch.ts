@@ -1,6 +1,11 @@
 import { FIREFLY_ROOT_URL } from '@dimensiondev/constants/static';
 
-import { parseMarketChartPrices, PRICE_CHART_RANGE_DAYS, type PriceChartRange, type PriceRecord } from '#/priceChartSeries.js';
+import {
+    parseMarketChartPrices,
+    PRICE_CHART_RANGE_DAYS,
+    type PriceChartRange,
+    type PriceRecord,
+} from '#/priceChartSeries.js';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
     return value !== null && typeof value === 'object' && !Array.isArray(value);

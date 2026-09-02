@@ -92,3 +92,7 @@ apps/web/.ssr-pages/
 /scripts/
 
 workers/**/types/
+
+# local worker secrets for `wrangler dev`
+.dev.vars
+.dev.vars.*

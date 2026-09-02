@@ -96,8 +96,7 @@ export const PriceChartCard = memo(function PriceChartCard({
     const pending = pendingProp || (shouldFetch && fetched.pending);
     const isUp = isPriceSeriesUp(records);
     const resolvedChange = changePercent ?? priceSeriesChangePercent(records);
-    const resolvedPrice =
-        price ?? (records.length ? (formatPrice(records[records.length - 1]?.value) ?? '-') : '-');
+    const resolvedPrice = price ?? (records.length ? (formatPrice(records[records.length - 1]?.value) ?? '-') : '-');
     const activeHover =
         hoverRecord && records.some((record) => record.date === hoverRecord.date) ? hoverRecord : undefined;
     const displayPrice = activeHover ? (formatPrice(activeHover.value) ?? resolvedPrice) : resolvedPrice;
