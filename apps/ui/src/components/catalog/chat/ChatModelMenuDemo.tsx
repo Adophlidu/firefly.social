@@ -14,10 +14,8 @@ export const ChatModelMenuDemo = memo(function ChatModelMenuDemo() {
     const [selectedId, setSelectedId] = useState<string>('terra');
 
     return (
-        <div className="w-full max-w-xs pt-44">
-            <div className="relative pb-4">
-                <ChatModelMenu options={OPTIONS} selectedId={selectedId} onSelect={setSelectedId} />
-            </div>
+        <div className="w-max [&>div]:static [&>div]:m-0">
+            <ChatModelMenu options={OPTIONS} selectedId={selectedId} onSelect={setSelectedId} />
         </div>
     );
 });

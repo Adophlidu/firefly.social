@@ -1,4 +1,5 @@
 import type { CatalogCategory } from '#/catalog/types.js';
+import { ChatCommandMenuDemo } from '#/components/catalog/chat/ChatCommandMenuDemo.js';
 import { ChatContentStateDemo } from '#/components/catalog/chat/ChatContentStateDemo.js';
 import { ChatHistoryDrawerDemo } from '#/components/catalog/chat/ChatHistoryDrawerDemo.js';
 import { ChatHistoryDropdownDemo } from '#/components/catalog/chat/ChatHistoryDropdownDemo.js';
@@ -1119,6 +1120,26 @@ if (view) return <WalletToolResult view={view}>{buttons}</WalletToolResult>;`,
                     usage: `import { ChatHistoryDropdown } from '@dimensiondev/ui/ChatHistoryDropdown';
 
 <ChatHistoryDropdown onRename={onRename} onArchive={onArchive} onDelete={onDelete} />`,
+                },
+            ],
+        },
+        {
+            slug: 'chat-command-menu',
+            title: 'Chat Command Menu',
+            description:
+                'Live @dimensiondev/ui/ChatCommandMenu — slash-command overlay anchored above the composer. Hover a row to highlight it.',
+            examples: [
+                {
+                    render: <ChatCommandMenuDemo />,
+                    usage: `import { ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
+
+<ChatCommandMenu
+  heading="Commands"
+  commands={commands}
+  highlightedIndex={highlightedIndex}
+  onHover={setHighlightedIndex}
+  onSelect={handleSelect}
+/>`,
                 },
             ],
         },

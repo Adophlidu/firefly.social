@@ -13,16 +13,14 @@ export const ChatCommandMenuDemo = memo(function ChatCommandMenuDemo() {
     const [highlightedIndex, setHighlightedIndex] = useState(0);
 
     return (
-        <div className="w-full max-w-md pt-36">
-            <div className="relative pb-4">
-                <ChatCommandMenu
-                    heading="Commands"
-                    commands={COMMANDS}
-                    highlightedIndex={highlightedIndex}
-                    onHover={setHighlightedIndex}
-                    onSelect={() => undefined}
-                />
-            </div>
+        <div className="w-max [&>div]:static [&>div]:m-0">
+            <ChatCommandMenu
+                heading="Commands"
+                commands={COMMANDS}
+                highlightedIndex={highlightedIndex}
+                onHover={setHighlightedIndex}
+                onSelect={() => undefined}
+            />
         </div>
     );
 });

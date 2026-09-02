@@ -7,7 +7,6 @@ import { PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/24/outl
 
 import type { CatalogCategory } from '#/catalog/types.js';
 import { CredentialFormDialogDemo } from '#/components/catalog/chat/CredentialFormDialogDemo.js';
-import { ChatCommandMenuDemo } from '#/components/catalog/overlays/ChatCommandMenuDemo.js';
 import { InteractiveTippyDemo } from '#/components/catalog/overlays/InteractiveTippyDemo.js';
 import { ModalDemo } from '#/components/catalog/overlays/ModalDemo.js';
 import { ModalTitleDemo } from '#/components/catalog/overlays/ModalTitleDemo.js';
@@ -262,26 +261,6 @@ import { MoreActionMenu } from '@dimensiondev/ui/MoreActionMenu';
     <MenuItem>Delete</MenuItem>
   </MenuGroup>
 </MoreActionMenu>`,
-                },
-            ],
-        },
-        {
-            slug: 'chat-command-menu',
-            title: 'Chat Command Menu',
-            description:
-                'Live @dimensiondev/ui/ChatCommandMenu — slash-command overlay anchored above the composer. Hover a row to highlight it.',
-            examples: [
-                {
-                    render: <ChatCommandMenuDemo />,
-                    usage: `import { ChatCommandMenu } from '@dimensiondev/ui/ChatCommandMenu';
-
-<ChatCommandMenu
-  heading="Commands"
-  commands={commands}
-  highlightedIndex={highlightedIndex}
-  onHover={setHighlightedIndex}
-  onSelect={handleSelect}
-/>`,
                 },
             ],
         },
