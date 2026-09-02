@@ -140,6 +140,24 @@ export const markdownCategory: CatalogCategory = {
             ],
         },
         {
+            slug: 'client-tools',
+            title: 'Client Tools',
+            description:
+                'HTML comments the agent emits after a matching server tool. The client pulls the inner @firefly/ fence, validates the JSON against @dimensiondev/client-tools, and mounts a card in place of the comment. Unknown names, extra keys, and invalid JSON render nothing. This catalog shows the JSON placeholder; real widgets replace the card later.',
+            examples: [
+                {
+                    description:
+                        'price-chart and sandbox-preview payloads as JSON cards. Copy omits the comments so the clipboard stays prose.',
+                    render: <MarkdownDemo source={MARKDOWN_SAMPLES.clientTools} />,
+                    usage: `<!-- firefly-ui
+\`\`\`@firefly/price-chart
+{"ticker":"ETH","id":"ethereum","range":"7d"}
+\`\`\`
+-->`,
+                },
+            ],
+        },
+        {
             slug: 'tables',
             title: 'Tables',
             description:

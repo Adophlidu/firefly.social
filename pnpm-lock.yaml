@@ -1426,6 +1426,9 @@ importers:
       '@dimensiondev/assets':
         specifier: workspace:^
         version: link:../assets
+      '@dimensiondev/client-tools':
+        specifier: workspace:^
+        version: link:../client-tools
       '@dimensiondev/constants':
         specifier: workspace:^
         version: link:../constants
