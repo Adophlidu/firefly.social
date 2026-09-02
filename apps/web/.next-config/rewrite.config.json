@@ -55,9 +55,9 @@
         "production": "https://chat.firefly.social/chat-iframe"
     },
     "/dm-iframe": {
-        "staging": "https://dm-staging.firefly.social/dm-iframe",
-        "canary": "https://dm-staging.firefly.social/dm-iframe",
-        "production": "https://dm.firefly.social/dm-iframe"
+        "staging": "https://firefly-social-dm-staging.firefly.social/dm-iframe",
+        "canary": "https://firefly-social-dm-canary.firefly.social/dm-iframe",
+        "production": "https://firefly-social-dm.firefly.social/dm-iframe"
     },
     "/onramp": {
         "staging": "https://onramp.firefly.social",
