@@ -140,7 +140,8 @@ export const MessageList = memo(function MessageList({
             const element = document.getElementById(userMessageElementId(turn.id));
             return element ? element.getBoundingClientRect().top : Number.POSITIVE_INFINITY;
         });
-        const next = resolveActiveTurnIndex(tops, markerY);
+        const atBottom = container.scrollHeight - container.scrollTop - container.clientHeight <= FOLLOW_THRESHOLD_PX;
+        const next = resolveActiveTurnIndex(tops, markerY, atBottom);
         setActiveTurnIndex((current) => (current === next ? current : next));
     });
 

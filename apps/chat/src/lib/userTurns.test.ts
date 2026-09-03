@@ -52,6 +52,14 @@ describe('resolveActiveTurnIndex', () => {
         expect(resolveActiveTurnIndex([10, 200, 400], 200)).toBe(1);
         expect(resolveActiveTurnIndex([10, 200, 400], 450)).toBe(2);
     });
+
+    it('forces the last turn once the thread is scrolled to the bottom', () => {
+        // Short final answer: the last question sits below the marker, but there
+        // is nothing left to scroll, so it must still win.
+        expect(resolveActiveTurnIndex([10, 200, 400], 80, true)).toBe(2);
+        expect(resolveActiveTurnIndex([10, 200, 400], 80, false)).toBe(0);
+        expect(resolveActiveTurnIndex([], 80, true)).toBe(0);
+    });
 });
 
 describe('shouldShowQuickNav', () => {

@@ -41,8 +41,13 @@ function imageTurnLabel(message: EveMessage): string | null {
  * Last section whose top has crossed the scroll-spy marker. A question and its
  * following assistant reply share an index: while the next question is still
  * below the marker, the current pair stays active.
+ *
+ * `atBottom` forces the final turn: once the thread is scrolled to the end there
+ * is nothing further to reach, so a short last answer must not leave an earlier
+ * turn highlighted (which read as the tick "jumping back" after a reply landed).
  */
-export function resolveActiveTurnIndex(sectionTops: readonly number[], markerY: number): number {
+export function resolveActiveTurnIndex(sectionTops: readonly number[], markerY: number, atBottom = false): number {
+    if (atBottom && sectionTops.length > 0) return sectionTops.length - 1;
     let active = 0;
     for (let i = 0; i < sectionTops.length; i += 1) {
         if (sectionTops[i] <= markerY) active = i;
