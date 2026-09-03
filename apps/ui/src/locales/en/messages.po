@@ -270,6 +270,9 @@ msgstr "Grep"
 msgid "Get Profile"
 msgstr "Get Profile"
 
+msgid "Host"
+msgstr "Host"
+
 msgid "This feature is currently unavailable in your region."
 msgstr "This feature is currently unavailable in your region."
 
@@ -747,6 +750,9 @@ msgstr "Follow"
 msgid "The reply was interrupted."
 msgstr "The reply was interrupted."
 
+msgid "Portfolio"
+msgstr "Portfolio"
+
 msgid "Opening 1 site preview"
 msgstr "Opening 1 site preview"
 
@@ -1068,6 +1074,10 @@ msgstr "Continue"
 msgid "Chain"
 msgstr "Chain"
 
+#. placeholder {0}: rank ? ( <span className="bg-highlight inline-flex h-[14px] items-center rounded px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
+msgid "<0>{marketCap}</0><1>MC</1>{0}"
+msgstr "<0>{marketCap}</0><1>MC</1>{0}"
+
 msgid "Working…"
 msgstr "Working…"
 
@@ -1089,6 +1099,10 @@ msgstr "Approve {who} to spend an UNLIMITED amount of the token at {0}"
 
 msgid "No results for \"{keyword}\""
 msgstr "No results for \"{keyword}\""
+
+#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
+msgid "<0/>{0}<1>today</1><2>${price}</2>"
+msgstr "<0/>{0}<1>today</1><2>${price}</2>"
 
 msgid "No dispute"
 msgstr "No dispute"

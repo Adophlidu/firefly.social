@@ -1405,11 +1405,6 @@ msgstr "选择钱包"
 msgid "Search"
 msgstr "搜索"
 
-#. placeholder {0}: market?.price_change_percentage_24h_in_currency !== undefined ? ( <span className={isUp ? 'text-success' : 'text-fail'}> {market.price_change_percentage_24h_in_currency.toFixed(2)}% </span> ) : null
-#. placeholder {1}: renderShrankPrice(formatPrice(price) ?? '-')
-msgid "<0/>{0}<1>today</1><2>${1}</2>"
-msgstr "<0/>{0}<1>今日</1><2>${1}</2>"
-
 msgid "Perhaps the token is a honeypot."
 msgstr "该代币可能是陷阱。"
 
@@ -6336,7 +6331,6 @@ msgid "Wait for signing..."
 msgstr "等待签名中……"
 
 #. placeholder {0}: market_cap ? `$${formatMarketCap(market_cap)}` : '-'
-#. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center rounded bg-highlight px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
 #. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
 msgid "<0>{0}</0><1>MC</1>{1}"
 msgstr "<0>{0}</0><1>市值</1>{1}"
@@ -6495,6 +6489,10 @@ msgstr "取消点赞失败。"
 msgid "Copy frame URL"
 msgstr "复制 Frame URL"
 
+#. placeholder {0}: rank ? ( <span className="bg-highlight inline-flex h-[14px] items-center rounded px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
+msgid "<0>{marketCap}</0><1>MC</1>{0}"
+msgstr "<0>{marketCap}</0><1>市值</1>{0}"
+
 msgid "Sell/Short"
 msgstr "卖出/做空"
 
@@ -6576,6 +6574,10 @@ msgstr "未找到与 \"{keyword}\" 相关的结果"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "如果该功能存在，项目方即使放弃所有权后仍可能重新获得控制权"
+
+#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
+msgid "<0/>{0}<1>today</1><2>${price}</2>"
+msgstr "<0/>{0}<1>今日</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "退款成功。"

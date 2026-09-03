@@ -6,6 +6,8 @@ import {
     MiniAppCardDemo,
     OpenGraphCardDemo,
     PostLinksTimelineDemo,
+    SpaceCardDemo,
+    TokenEmbedCardDemo,
 } from '#/components/catalog/product/post-links/PostLinksDemo.js';
 import { SnapAccentSwatchDemo, SnapCardDemo } from '#/components/catalog/product/post-links/SnapDemo.js';
 
@@ -67,6 +69,58 @@ import { FrameCard } from '@dimensiondev/ui/FrameCard';
   primaryButton={primaryButton}
   onOpen={openViewer}
   fallbackSrc={isDark ? darkFallback : lightFallback}
+  LinkComponent={Link}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'space-card',
+            title: 'Space Card',
+            description:
+                'Live @dimensiondev/ui/post-links/SpaceCard — the X/Twitter Space embed: a purple surface with state pills (live / scheduled / ended / canceled), the Space title, and the host row. The app owns the getSpace fetch, the X login guard, and the tag-string composition; the non-content states (loading, error, empty, auth fallback) reuse SpaceCardShell. See apps/web components/Posts/TweetSpace.tsx.',
+            examples: [
+                {
+                    label: 'live / scheduled / ended / loading / empty',
+                    render: <SpaceCardDemo />,
+                    usage: `import { SpaceCard, SpaceCardShell, SpaceCardLoading } from '@dimensiondev/ui/post-links/SpaceCard';
+
+<SpaceCard
+  href={\`https://x.com/i/spaces/\${space.id}\`}
+  title={space.title}
+  tags={tags}
+  host={creator ? { name: creator.displayName, avatar: <Avatar src={creator.pfp} size={18} />, badge: <ProfileVerifyBadge profile={creator} /> } : undefined}
+  LinkComponent={Link}
+/>`,
+                },
+            ],
+        },
+        {
+            slug: 'token-embed-card',
+            title: 'Token Embed Card',
+            description:
+                'Live @dimensiondev/ui/post-links/TokenEmbedCard — the card shown for a contract-address post link (and Farcaster token URLs): icon + ticker, address with a copy button, market cap / rank, 24h change, price, and a sparkline. The app owns the token / price / security fetches and injects the icon, security badge, swap button and chart as slots. See apps/web components/EmbedCards/TokenCard.tsx.',
+            examples: [
+                {
+                    label: 'full / stablecoin / chart loading',
+                    render: <TokenEmbedCardDemo />,
+                    usage: `import { TokenEmbedCard } from '@dimensiondev/ui/post-links/TokenEmbedCard';
+
+<TokenEmbedCard
+  symbol={token.symbol}
+  tokenPageUrl={resolveTokenPageUrl({ identity: token.symbol, address, chainId })}
+  address={address}
+  addressLabel={formatAddress(address, 4)}
+  marketCap={market_cap ? \`$\${formatMarketCap(market_cap)}\` : undefined}
+  rank={rank}
+  changePercent={market?.price_change_percentage_24h_in_currency ?? null}
+  price={renderShrankPrice(formatPrice(price) ?? '-')}
+  isUp={isUp}
+  isChartLoading={isPending}
+  icon={<TokenIcon icon={token.logoURL} chainId={chainId} name={token.name} width={30} height={30} />}
+  securityBadge={tokenSecurity ? <SecurityBadge security={tokenSecurity} /> : undefined}
+  swapButton={tradable ? <SwapButton … /> : undefined}
+  chart={<SimplePriceChart records={priceStats} className="size-full" />}
   LinkComponent={Link}
 />`,
                 },

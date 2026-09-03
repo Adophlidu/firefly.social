@@ -1414,11 +1414,6 @@ msgstr "Seleccionar cartera"
 msgid "Search"
 msgstr "Buscar"
 
-#. placeholder {0}: market?.price_change_percentage_24h_in_currency !== undefined ? ( <span className={isUp ? 'text-success' : 'text-fail'}> {market.price_change_percentage_24h_in_currency.toFixed(2)}% </span> ) : null
-#. placeholder {1}: renderShrankPrice(formatPrice(price) ?? '-')
-msgid "<0/>{0}<1>today</1><2>${1}</2>"
-msgstr "<0/>{0}<1>hoy</1><2>${1}</2>"
-
 msgid "Perhaps the token is a honeypot."
 msgstr "Quizás el token sea un honeypot."
 
@@ -6375,7 +6370,6 @@ msgid "Wait for signing..."
 msgstr "Esperando la firma..."
 
 #. placeholder {0}: market_cap ? `$${formatMarketCap(market_cap)}` : '-'
-#. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center rounded bg-highlight px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
 #. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
 msgid "<0>{0}</0><1>MC</1>{1}"
 msgstr "<0>{0}</0><1>CM</1>{1}"
@@ -6534,6 +6528,10 @@ msgstr "No se pudo quitar el me gusta del artículo."
 msgid "Copy frame URL"
 msgstr "Copiar URL del marco"
 
+#. placeholder {0}: rank ? ( <span className="bg-highlight inline-flex h-[14px] items-center rounded px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
+msgid "<0>{marketCap}</0><1>MC</1>{0}"
+msgstr "<0>{marketCap}</0><1>CM</1>{0}"
+
 msgid "Sell/Short"
 msgstr "Vender/Short"
 
@@ -6615,6 +6613,10 @@ msgstr "No hay resultados para \"{keyword}\""
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "Si esta función existe, es posible que el propietario del proyecto recupere la propiedad incluso después de haberla cedido"
+
+#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
+msgid "<0/>{0}<1>today</1><2>${price}</2>"
+msgstr "<0/>{0}<1>hoy</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "Reembolso realizado con éxito."

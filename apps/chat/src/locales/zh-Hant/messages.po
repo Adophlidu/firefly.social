@@ -290,6 +290,9 @@ msgstr "Grep"
 msgid "Get Profile"
 msgstr "取得資料"
 
+msgid "Host"
+msgstr "主持人"
+
 msgid "This feature is currently unavailable in your region."
 msgstr "此功能目前在您所在的地區無法使用。"
 
@@ -820,6 +823,9 @@ msgstr "追蹤"
 msgid "The reply was interrupted."
 msgstr "回覆已中斷。"
 
+msgid "Portfolio"
+msgstr "投資組合"
+
 msgid "Opening 1 site preview"
 msgstr "正在開啟 1 個網站預覽"
 
@@ -1175,6 +1181,10 @@ msgstr "繼續"
 msgid "Chain"
 msgstr "鏈"
 
+#. placeholder {0}: rank ? ( <span className="bg-highlight inline-flex h-[14px] items-center rounded px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
+msgid "<0>{marketCap}</0><1>MC</1>{0}"
+msgstr "<0>{marketCap}</0><1>市值</1>{0}"
+
 msgid "Working…"
 msgstr "工作中…"
 
@@ -1196,6 +1206,10 @@ msgstr "核准 {who} 無限量支出位於 {0} 的代幣"
 
 msgid "No results for \"{keyword}\""
 msgstr "未找到與 \"{keyword}\" 相關的結果"
+
+#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
+msgid "<0/>{0}<1>today</1><2>${price}</2>"
+msgstr "<0/>{0}<1>今日</1><2>${price}</2>"
 
 msgid "No dispute"
 msgstr "無爭議"

@@ -1405,11 +1405,6 @@ msgstr "지갑 선택"
 msgid "Search"
 msgstr "검색"
 
-#. placeholder {0}: market?.price_change_percentage_24h_in_currency !== undefined ? ( <span className={isUp ? 'text-success' : 'text-fail'}> {market.price_change_percentage_24h_in_currency.toFixed(2)}% </span> ) : null
-#. placeholder {1}: renderShrankPrice(formatPrice(price) ?? '-')
-msgid "<0/>{0}<1>today</1><2>${1}</2>"
-msgstr "<0/>{0}<1>오늘</1><2>${1}</2>"
-
 msgid "Perhaps the token is a honeypot."
 msgstr "이 토큰은 허니팟일 수 있습니다."
 
@@ -6336,7 +6331,6 @@ msgid "Wait for signing..."
 msgstr "서명 대기 중..."
 
 #. placeholder {0}: market_cap ? `$${formatMarketCap(market_cap)}` : '-'
-#. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center rounded bg-highlight px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
 #. placeholder {1}: rank ? ( <span className="inline-flex h-[14px] items-center text-nowrap rounded bg-highlight px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
 msgid "<0>{0}</0><1>MC</1>{1}"
 msgstr "<0>{0}</0><1>시가총액</1>{1}"
@@ -6495,6 +6489,10 @@ msgstr "아티클 좋아요 취소에 실패했습니다."
 msgid "Copy frame URL"
 msgstr "Frame URL 복사"
 
+#. placeholder {0}: rank ? ( <span className="bg-highlight inline-flex h-[14px] items-center rounded px-1 py-0.5 text-[10px] text-white"> Rank #{rank} </span> ) : null
+msgid "<0>{marketCap}</0><1>MC</1>{0}"
+msgstr "<0>{marketCap}</0><1>시가총액</1>{0}"
+
 msgid "Sell/Short"
 msgstr "매도/숏"
 
@@ -6576,6 +6574,10 @@ msgstr "\"{keyword}\"에 대한 결과가 없습니다"
 
 msgid "If this function exists, it is possible for the project owner to regain ownership even after relinquishing it"
 msgstr "이 기능이 존재하면 프로젝트 소유자가 소유권을 포기한 후에도 다시 획득할 수 있습니다"
+
+#. placeholder {0}: typeof changePercent === 'number' ? ( <span className={isUp ? 'text-success' : 'text-fail'}>{changePercent.toFixed(2)}%</span> ) : null
+msgid "<0/>{0}<1>today</1><2>${price}</2>"
+msgstr "<0/>{0}<1>오늘</1><2>${price}</2>"
 
 msgid "Refund successfully."
 msgstr "환불되었습니다."

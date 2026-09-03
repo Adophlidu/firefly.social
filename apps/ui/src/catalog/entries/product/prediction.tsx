@@ -13,6 +13,7 @@ import { ChartTooltipDemo } from '#/components/catalog/product/prediction/ChartT
 import { CountdownTimerDemo } from '#/components/catalog/product/prediction/CountdownTimerDemo.js';
 import { EventTimeDemo } from '#/components/catalog/product/prediction/EventTimeDemo.js';
 import { PredictionMarketResolutionDemo } from '#/components/catalog/product/prediction/PredictionMarketResolutionDemo.js';
+import { PredictionPortfolioCardDemo } from '#/components/catalog/product/prediction/PredictionPortfolioCardDemo.js';
 import { Swatch } from '#/components/catalog/shared/Swatch.js';
 
 export const predictionCategory: CatalogCategory = {
@@ -213,6 +214,32 @@ import { Tooltip } from 'recharts';
                     usage: `import { PredictionMarketResolution } from '@dimensiondev/ui/PredictionMarketResolution';
 
 <PredictionMarketResolution market={market} />`,
+                },
+            ],
+        },
+        {
+            slug: 'prediction-portfolio-card',
+            title: 'Prediction Portfolio Card',
+            description:
+                'Live @dimensiondev/ui/PredictionPortfolioCard — the embed shown for a `prediction_profile` post link: platform icon + name, proxy-wallet address with a copy button, and the Portfolio / PnL stat pair. The app owns the route, the telemetry, and the number formatting (it passes pre-formatted strings); see apps/web components/Prediction/PredictionProfileCardUI.tsx.',
+            examples: [
+                {
+                    label: 'profit / loss',
+                    render: <PredictionPortfolioCardDemo />,
+                    usage: `import { PredictionPortfolioCard } from '@dimensiondev/ui/PredictionPortfolioCard';
+
+<PredictionPortfolioCard
+  platform={profile.platform}
+  platformName={profile.platform_name}
+  proxyAddress={profile.proxy}
+  proxyLabel={formatAddressEthereum(profile.proxy, 4, 2)}
+  portfolio={\`$\${formatPrice(profile.balance.toFixed(2))}\`}
+  pnl={formatPolymarketNumber(profile.pnl, { sign: true })}
+  pnlNegative={profile.pnl < 0}
+  href={RouteResolver.betsProfile(profile.proxy, { platform: profile.platform })}
+  onClick={handleProfileClick}
+  LinkComponent={Link}
+/>`,
                 },
             ],
         },

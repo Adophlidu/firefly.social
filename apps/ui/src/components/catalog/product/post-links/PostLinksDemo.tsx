@@ -4,8 +4,16 @@ import type { FootnoteLinkLinkProps } from '@dimensiondev/ui/FootnoteLink';
 import { FrameCard } from '@dimensiondev/ui/post-links/FrameCard';
 import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
 import { OpenGraphCard, type OpenGraphCardLinkProps } from '@dimensiondev/ui/post-links/OpenGraphCard';
+import {
+    SpaceCard,
+    type SpaceCardLinkProps,
+    SpaceCardLoading,
+    SpaceCardShell,
+} from '@dimensiondev/ui/post-links/SpaceCard';
+import { TokenEmbedCard, type TokenEmbedCardLinkProps } from '@dimensiondev/ui/post-links/TokenEmbedCard';
 import type { PureLinkLinkProps } from '@dimensiondev/ui/PureLink';
 import { classNames } from '@dimensiondev/utils/classNames';
+import { renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { memo, type ReactNode, useState } from 'react';
 
 import {
@@ -18,9 +26,33 @@ import {
 } from '#/components/catalog/product/post-links/postLinksFixtures.js';
 
 /** A plain anchor standing in for the app's Next.js link shim. */
-function DemoLink(props: OpenGraphCardLinkProps & PureLinkLinkProps & FootnoteLinkLinkProps) {
+function DemoLink(
+    props: OpenGraphCardLinkProps &
+        PureLinkLinkProps &
+        FootnoteLinkLinkProps &
+        SpaceCardLinkProps &
+        TokenEmbedCardLinkProps,
+) {
     return <a {...props} />;
 }
+
+const DEMO_TOKEN_ICON = (
+    <span className="flex size-[30px] items-center justify-center rounded-full bg-highlight text-xs font-bold text-white">
+        F
+    </span>
+);
+
+const DEMO_SPARKLINE = (
+    <svg viewBox="0 0 120 40" className="size-full" preserveAspectRatio="none" aria-hidden>
+        <polyline
+            points="0,30 20,24 40,28 60,14 80,18 100,6 120,10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="text-success"
+        />
+    </svg>
+);
 
 interface DemoPost {
     name: string;
@@ -174,6 +206,96 @@ export const FrameCardDemo = memo(function FrameCardDemo() {
             <p className="mt-2 text-xs text-third">
                 last press: <span className="text-second">{lastPress}</span>
             </p>
+        </div>
+    );
+});
+
+export const SpaceCardDemo = memo(function SpaceCardDemo() {
+    return (
+        <div className="flex w-full max-w-[480px] flex-col gap-4">
+            <SpaceCard
+                href="https://x.com/i/spaces/1abc"
+                title="Building on Farcaster — live Q&A with the Firefly team"
+                tags={[{ label: 'Live' }, { label: '1,204 listening' }]}
+                host={{
+                    name: 'vitalik.eth',
+                    avatar: <img src={AV_1} alt="" className="size-full rounded-full" loading="lazy" />,
+                }}
+                LinkComponent={DemoLink}
+            />
+            <SpaceCard
+                href="https://x.com/i/spaces/2abc"
+                title="Weekly protocol sync"
+                tags={[{ label: 'Today at 18:00' }]}
+                LinkComponent={DemoLink}
+            />
+            <SpaceCard
+                href="https://x.com/i/spaces/3abc"
+                title="Retro: what shipped this cycle"
+                tags={[{ label: 'Ended on Feb 21' }, { label: '842 turned in' }]}
+                host={{
+                    name: 'firefly.eth',
+                    avatar: <img src={AV_5} alt="" className="size-full rounded-full" loading="lazy" />,
+                }}
+                LinkComponent={DemoLink}
+            />
+            <SpaceCardLoading />
+            <SpaceCardShell>
+                <p className="text-[13px] font-semibold leading-6">This space does not exist.</p>
+            </SpaceCardShell>
+        </div>
+    );
+});
+
+export const TokenEmbedCardDemo = memo(function TokenEmbedCardDemo() {
+    return (
+        <div className="flex w-full max-w-[480px] flex-col gap-4">
+            <TokenEmbedCard
+                symbol="degen"
+                tokenPageUrl="#"
+                address="0x4ed4e862860bed51a9570b96d89af5e1b0efefed"
+                addressLabel="0x4e…efed"
+                marketCap="$312.4M"
+                rank={148}
+                changePercent={4.62}
+                price={renderShrankPrice('0.0{4}1234')}
+                isUp
+                icon={DEMO_TOKEN_ICON}
+                chart={DEMO_SPARKLINE}
+                swapButton={
+                    <button
+                        type="button"
+                        className="shrink-0 rounded-full border border-line px-3 py-2 text-xs font-medium text-second"
+                    >
+                        Swap
+                    </button>
+                }
+                LinkComponent={DemoLink}
+            />
+            <TokenEmbedCard
+                symbol="usdc"
+                tokenPageUrl="#"
+                address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+                addressLabel="0xa0…eb48"
+                changePercent={-0.13}
+                price={renderShrankPrice('1.00')}
+                isUp={false}
+                icon={DEMO_TOKEN_ICON}
+                chart={DEMO_SPARKLINE}
+                LinkComponent={DemoLink}
+            />
+            <TokenEmbedCard
+                symbol="pepe"
+                tokenPageUrl="#"
+                address="0x6982508145454ce325ddbe47a25d4ec3d2311933"
+                addressLabel="0x69…1933"
+                marketCap="$1.8B"
+                price={renderShrankPrice('0.0{5}812')}
+                isChartLoading
+                icon={DEMO_TOKEN_ICON}
+                chart={DEMO_SPARKLINE}
+                LinkComponent={DemoLink}
+            />
         </div>
     );
 });
