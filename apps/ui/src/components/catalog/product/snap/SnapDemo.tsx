@@ -1,7 +1,7 @@
 'use client';
 
-import { SnapContextProvider } from '@dimensiondev/ui/SnapContext';
-import { SnapElementRenderer } from '@dimensiondev/ui/SnapElementRenderer';
+import { SnapContextProvider } from '@dimensiondev/ui/snap/SnapContext';
+import { SnapElementRenderer } from '@dimensiondev/ui/snap/SnapElementRenderer';
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapUI } from '@dimensiondev/workers-snap';
 import { memo, useState } from 'react';

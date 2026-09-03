@@ -2,7 +2,7 @@
 
 import type { SnapInputProps } from '@dimensiondev/workers-snap';
 
-import { useSnapContext } from '#/SnapContext.js';
+import { useSnapContext } from '#/snap/SnapContext.js';
 
 interface Props {
     props: SnapInputProps;

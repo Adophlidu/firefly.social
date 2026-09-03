@@ -455,6 +455,12 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@dimensiondev/workers-frame':
+        specifier: workspace:*
+        version: link:../../workers/frame
+      '@dimensiondev/workers-oembed':
+        specifier: workspace:*
+        version: link:../../workers/oembed
       '@dimensiondev/workers-snap':
         specifier: workspace:*
         version: link:../../workers/snap
@@ -1635,6 +1641,12 @@ importers:
       '@dimensiondev/utils':
         specifier: workspace:^
         version: link:../utils
+      '@dimensiondev/workers-frame':
+        specifier: workspace:*
+        version: link:../../workers/frame
+      '@dimensiondev/workers-oembed':
+        specifier: workspace:*
+        version: link:../../workers/oembed
       '@dimensiondev/workers-snap':
         specifier: workspace:*
         version: link:../../workers/snap

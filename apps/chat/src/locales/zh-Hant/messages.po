@@ -241,6 +241,9 @@ msgstr "核准 {who} 支出位於 {0} 代幣中的 {formatted}"
 msgid "{label} (optional)"
 msgstr ""
 
+msgid "Type something here..."
+msgstr ""
+
 msgid "Made 1 Etherscan request"
 msgstr "已發起 1 次 Etherscan 請求"
 

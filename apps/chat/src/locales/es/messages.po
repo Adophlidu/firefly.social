@@ -243,6 +243,9 @@ msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 msgid "{label} (optional)"
 msgstr ""
 
+msgid "Type something here..."
+msgstr ""
+
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
 

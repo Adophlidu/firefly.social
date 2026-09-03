@@ -3,8 +3,8 @@
 import { useRouter } from '@bprogress/next';
 import { SocialProfileCategory, Source } from '@dimensiondev/enums';
 import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
-import { SnapContextProvider } from '@dimensiondev/ui/SnapContext';
-import { SnapElementRenderer } from '@dimensiondev/ui/SnapElementRenderer';
+import { SnapContextProvider } from '@dimensiondev/ui/snap/SnapContext';
+import { SnapElementRenderer } from '@dimensiondev/ui/snap/SnapElementRenderer';
 import { snapWorker } from '@dimensiondev/workers-client';
 import type {
     Snap,

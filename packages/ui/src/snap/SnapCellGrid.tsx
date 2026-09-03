@@ -4,7 +4,7 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapCellGridProps } from '@dimensiondev/workers-snap';
 import type { CSSProperties } from 'react';
 
-import { ACCENT_COLOR_MAP, ACCENT_RING_MAP, useSnapContext } from '#/SnapContext.js';
+import { ACCENT_COLOR_MAP, ACCENT_RING_MAP, useSnapContext } from '#/snap/SnapContext.js';
 
 const SNAP_PALETTE_KEYS = new Set<SnapAccentColor>(['gray', 'blue', 'red', 'amber', 'green', 'teal', 'purple', 'pink']);
 

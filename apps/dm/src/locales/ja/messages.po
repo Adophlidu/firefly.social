@@ -253,6 +253,9 @@ msgstr "提案された結果: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who} が {0} のトークンを {formatted} 使用することを承認"
 
+msgid "Type something here..."
+msgstr ""
+
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan リクエストを 1 件実行しました"
 

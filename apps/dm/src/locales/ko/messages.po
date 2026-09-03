@@ -253,6 +253,9 @@ msgstr "제안된 결과: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "{who}이(가) {0} 주소의 토큰 중 {formatted}을(를) 사용하도록 승인"
 
+msgid "Type something here..."
+msgstr ""
+
 msgid "Made 1 Etherscan request"
 msgstr "Etherscan 요청 1회를 완료함"
 

@@ -29,6 +29,8 @@
         { "path": "../../packages/enums" },
         { "path": "../../packages/ui" },
         { "path": "../../packages/utils" },
+        { "path": "../../workers/frame" },
+        { "path": "../../workers/oembed" },
         { "path": "../../workers/snap" }
     ]
 }

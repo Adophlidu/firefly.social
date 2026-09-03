@@ -1,15 +1,13 @@
 import { type AppRouterProgressInstance, useRouter } from '@bprogress/next';
 import { SITE_NAME } from '@dimensiondev/constants/static';
 import { SessionType, Source } from '@dimensiondev/enums';
-import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
-import { FootnoteLink } from '@dimensiondev/ui/FootnoteLink';
+import { MiniAppCard } from '@dimensiondev/ui/post-links/MiniAppCard';
 import type { Context, SetPrimaryButton } from '@farcaster/miniapp-host';
 import { memo, useMemo, useState } from 'react';
 import type { z } from 'zod';
 
 import { frameComposeCast } from '#/components/Frame/V2/frameComposeCast.js';
 import { frameSwapToken } from '#/components/Frame/V2/frameSwapToken.js';
-import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 import { closeFrameViewerModal, openFrameViewerModal } from '#/controllers/openFrameViewerModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
@@ -162,43 +160,12 @@ export const Card = memo<CardProps>(function Card({ post, frame }) {
     };
 
     return (
-        <div className="flex flex-col" data-prevent-progress="true">
-            <div className="flex flex-col overflow-hidden rounded-xl">
-                <Image
-                    className="h-auto w-full"
-                    style={{
-                        backgroundColor: frame.button.action.splashBackgroundColor,
-                        aspectRatio: '1.5 / 1',
-                        objectFit: 'cover',
-                        objectPosition: 'center center',
-                    }}
-                    width={530}
-                    height={350}
-                    src={frame.imageUrl ?? frame.x_manifest?.frame.imageUrl}
-                    fallback={isDarkMode ? '/image/miniapps-fallback-dark.png' : '/image/miniapps-fallback-light.png'}
-                    alt={frame.x_url}
-                />
-                {primaryButton?.hidden ? null : (
-                    <ClickableButton
-                        className="bg-lightBg px-1 py-3 font-bold text-lightHighlight dark:bg-fireflyBrand dark:text-white"
-                        disabled={primaryButton?.loading || primaryButton?.disabled}
-                        onClick={onClick}
-                        aria-label={
-                            primaryButton?.text ||
-                            frame.button.title ||
-                            frame.x_manifest?.frame.buttonTitle ||
-                            frame.button.action.name ||
-                            'Frame action'
-                        }
-                    >
-                        {primaryButton?.text ||
-                            frame.button.title ||
-                            frame.x_manifest?.frame.buttonTitle ||
-                            frame.button.action.name}
-                    </ClickableButton>
-                )}
-            </div>
-            <FootnoteLink href={frame.x_url} LinkComponent={Link} />
-        </div>
+        <MiniAppCard
+            frame={frame}
+            primaryButton={primaryButton}
+            onOpen={onClick}
+            fallbackSrc={isDarkMode ? '/image/miniapps-fallback-dark.png' : '/image/miniapps-fallback-light.png'}
+            LinkComponent={Link}
+        />
     );
 });

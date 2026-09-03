@@ -24,6 +24,8 @@
         "@dimensiondev/enums": "workspace:^",
         "@dimensiondev/ui": "workspace:^",
         "@dimensiondev/utils": "workspace:^",
+        "@dimensiondev/workers-frame": "workspace:*",
+        "@dimensiondev/workers-oembed": "workspace:*",
         "@dimensiondev/workers-snap": "workspace:*",
         "@headlessui/react": "^2.2.10",
         "@heroicons/react": "^2.2.0",

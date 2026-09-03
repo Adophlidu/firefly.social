@@ -254,6 +254,9 @@ msgstr "Resultado propuesto: {outcomeLabel}"
 msgid "Approve {who} to spend {formatted} of the token at {0}"
 msgstr "Aprobar que {who} gaste {formatted} del token en {0}"
 
+msgid "Type something here..."
+msgstr ""
+
 msgid "Made 1 Etherscan request"
 msgstr "Hizo 1 solicitud a Etherscan"
 
