@@ -1,12 +1,16 @@
 /// @vitest-environment jsdom
 // cspell:ignore nihao pinyin
 
+import type { ClickOutsideRef } from '@dimensiondev/hooks/useOnClickOutside';
 import { MAX_CHAT_ATTACHMENT_BYTES, MAX_CHAT_ATTACHMENTS } from '@dimensiondev/orb-chat';
+import type * as HeadlessUI from '@headlessui/react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createElement } from 'react';
+import { createElement, type ReactNode, type Ref } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { MessageComposer } from '#/components/DirectMessages/MessageComposer.js';
+// The menu panel renders `<Trans>`, which throws outside an I18nProvider.
+import { render as renderWithProviders } from '#tests/helpers/render.js';
 
 vi.mock('#/bridge/host.js', () => ({ enqueueErrorMessage: vi.fn() }));
 vi.mock('@dimensiondev/assets/add-small.svg', () => ({ default: () => null }));
@@ -14,16 +18,46 @@ vi.mock('@dimensiondev/assets/arrow-up-send.svg', () => ({ default: () => null }
 vi.mock('@dimensiondev/assets/gallery.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/gif.svg', () => ({ default: () => null }));
 vi.mock('@dimensiondev/assets/play.svg', () => ({ default: () => null }));
+const { menuState, gifPicker } = vi.hoisted(() => ({
+    // Off by default: most tests drive the hidden file input directly and want the menu inert.
+    menuState: { renderPanel: false },
+    gifPicker: { props: null as { anchorTriggerRef?: readonly ClickOutsideRef[] } | null },
+}));
+
 // The attach menu wraps the trigger in project-level menu chrome that drags in login state and
-// stores; the composer tests drive the hidden file input directly, so the menu can be inert.
-vi.mock('@dimensiondev/ui/MoreActionMenu', () => ({ MoreActionMenu: () => null }));
-vi.mock('#/components/DirectMessages/DmGifPicker.js', () => ({ DmGifPicker: () => null }));
+// stores, and headlessui's Menu parts throw outside a real `Menu`. Stand in for the chrome so the
+// panel and its GIF row can still be rendered by the tests that need them.
+vi.mock('@dimensiondev/ui/MoreActionMenu', () => ({
+    MoreActionMenu: ({ children }: { children?: unknown }) =>
+        menuState.renderPanel && typeof children === 'function'
+            ? (children as (ctx: { open: boolean; close: () => void }) => ReactNode)({
+                  open: true,
+                  close: () => undefined,
+              })
+            : null,
+}));
+vi.mock('@dimensiondev/ui/MenuGroup', () => ({
+    MenuGroup: ({ ref, children }: { ref?: Ref<HTMLElement>; children?: ReactNode }) =>
+        createElement('div', { ref, 'data-testid': 'attachment-menu-panel' }, children),
+}));
+vi.mock('@headlessui/react', async (importOriginal) => ({
+    ...(await importOriginal<typeof HeadlessUI>()),
+    MenuItem: ({ children }: { children?: ReactNode }) => children,
+}));
+vi.mock('#/components/DirectMessages/DmGifPicker.js', () => ({
+    DmGifPicker: (props: { anchorTriggerRef?: readonly ClickOutsideRef[] }) => {
+        gifPicker.props = props;
+        return createElement('div', { 'data-testid': 'dm-gif-picker' });
+    },
+}));
 vi.mock('#/lib/getVideoMetadata.js', () => ({
     getVideoMetadata: () => Promise.resolve({ duration: 12, width: 1920, height: 1080 }),
 }));
 
 afterEach(() => {
     cleanup();
+    menuState.renderPanel = false;
+    gifPicker.props = null;
 });
 
 describe('MessageComposer', () => {
@@ -241,5 +275,36 @@ describe('MessageComposer', () => {
 
         fireEvent.keyDown(input, { key: 'z', metaKey: true, shiftKey: true });
         expect(input.value).toBe('hello');
+    });
+
+    describe('GIF picker', () => {
+        function openMenu() {
+            menuState.renderPanel = true;
+            renderWithProviders(createElement(MessageComposer, { recipientName: 'Alice', onSend: vi.fn() }));
+            return screen.getByRole('button', { name: 'GIF' });
+        }
+
+        test('the GIF row toggles the picker instead of only opening it', () => {
+            const gifRow = openMenu();
+
+            fireEvent.click(gifRow);
+            expect(screen.queryByTestId('dm-gif-picker')).toBeTruthy();
+
+            fireEvent.click(gifRow);
+            expect(screen.queryByTestId('dm-gif-picker')).toBeNull();
+        });
+
+        test('exempts the attachment menu button and its panel from the picker outside-click', () => {
+            // An anchored MenuItems is portaled to <body>, so the panel is not inside the button
+            // that opens it: a mousedown on the panel would otherwise read as a click outside and
+            // close the picker before the GIF row's click could toggle it.
+            const gifRow = openMenu();
+            fireEvent.click(gifRow);
+
+            const refs = gifPicker.props?.anchorTriggerRef;
+            expect(refs).toHaveLength(2);
+            expect(refs?.some((ref) => ref.current === screen.getByTestId('attachment-menu-panel'))).toBe(true);
+            expect(refs?.some((ref) => ref.current instanceof HTMLElement && ref.current.contains(gifRow))).toBe(true);
+        });
     });
 });

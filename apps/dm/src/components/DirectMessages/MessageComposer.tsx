@@ -17,8 +17,10 @@ import {
     type ClipboardEvent,
     type KeyboardEvent,
     memo,
+    useCallback,
     useEffect,
     useLayoutEffect,
+    useMemo,
     useRef,
     useState,
 } from 'react';
@@ -55,6 +57,13 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
     const [isGifPickerOpen, setIsGifPickerOpen] = useState(false);
     const mediaInputRef = useRef<HTMLInputElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+    // Everything that toggles the GIF picker, so none of it reads as a click outside the picker
+    // — otherwise the picker closes on mousedown and reopens on the click that follows. Two refs,
+    // because an anchored MenuItems is portaled to <body>: the panel holding the GIF row is not a
+    // descendant of the button that opens it, so neither ref covers the other.
+    const attachmentMenuButtonRef = useRef<HTMLDivElement>(null);
+    const attachmentMenuPanelRef = useRef<HTMLElement>(null);
+    const gifPickerTriggerRefs = useMemo(() => [attachmentMenuButtonRef, attachmentMenuPanelRef], []);
     const isComposingRef = useRef(false);
     // The composer state captured when an IME composition starts, so compositionend can commit one
     // undo step whose target is the pre-composition state rather than an intermediate pinyin string.
@@ -191,10 +200,18 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
         history.commit((prev) => ({ ...prev, attachments: prev.attachments.filter((a) => a.id !== id) }));
     };
 
-    const handleGifSelected = (attachment: DmAttachmentDraft) => {
-        if (attachments.length >= MAX_CHAT_ATTACHMENTS) return;
-        history.commit((prev) => ({ ...prev, attachments: [...prev.attachments, attachment] }));
-    };
+    // Stable identities, so `memo(DmGifPicker)` actually holds while the message is being typed.
+    // `commit` is itself stable; only the wrapper object around it is rebuilt each render.
+    const { commit } = history;
+    const handleGifSelected = useCallback(
+        (attachment: DmAttachmentDraft) => {
+            if (attachments.length >= MAX_CHAT_ATTACHMENTS) return;
+            commit((prev) => ({ ...prev, attachments: [...prev.attachments, attachment] }));
+        },
+        [attachments.length, commit],
+    );
+
+    const handleGifPickerClose = useCallback(() => setIsGifPickerOpen(false), []);
 
     const handleImageReady = (id: string, image: HTMLImageElement) => {
         const width = image.naturalWidth;
@@ -306,50 +323,54 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                     {content.length}/{MAX_CHAT_MESSAGE_LENGTH}
                 </p>
             ) : null}
-            <div className="flex min-h-12 items-end gap-3 rounded-3xl bg-lightBg p-1.5">
-                <MoreActionMenu
-                    className="z-10 shrink-0"
-                    buttonProps={{
-                        className: classNames(
-                            'size-9 justify-center rounded-full bg-primaryBottom text-main transition-opacity',
-                            isAttachmentsFull ? 'cursor-not-allowed opacity-50' : 'hover:opacity-80',
-                        ),
-                        disabled: isAttachmentsFull,
-                        'aria-label': t`Add attachment`,
-                    }}
-                    button={<AddIcon width={18} height={18} />}
-                >
-                    {({ close }) => (
-                        <MenuGroup anchor="top start" className="min-w-[200px]">
-                            <MenuItem>
-                                <MenuButton
-                                    onClick={() => {
-                                        close();
-                                        mediaInputRef.current?.click();
-                                    }}
-                                >
-                                    <GalleryIcon width={18} height={18} />
-                                    <span className="font-bold">
-                                        <Trans>Photo Library</Trans>
-                                    </span>
-                                </MenuButton>
-                            </MenuItem>
-                            <MenuItem>
-                                <MenuButton
-                                    onClick={() => {
-                                        close();
-                                        setIsGifPickerOpen(true);
-                                    }}
-                                >
-                                    <GifIcon width={18} height={18} viewBox="0 0 24 24" />
-                                    <span className="font-bold">
-                                        <Trans>GIF</Trans>
-                                    </span>
-                                </MenuButton>
-                            </MenuItem>
-                        </MenuGroup>
-                    )}
-                </MoreActionMenu>
+            {/* `relative` anchors the desktop GIF panel, which opens above this row. */}
+            <div className="relative flex min-h-12 items-end gap-3 rounded-3xl bg-lightBg p-1.5">
+                <div ref={attachmentMenuButtonRef} className="shrink-0">
+                    <MoreActionMenu
+                        className="z-10 shrink-0"
+                        buttonProps={{
+                            className: classNames(
+                                'size-9 justify-center rounded-full bg-primaryBottom text-main transition-opacity',
+                                isAttachmentsFull ? 'cursor-not-allowed opacity-50' : 'hover:opacity-80',
+                            ),
+                            disabled: isAttachmentsFull,
+                            'aria-label': t`Add attachment`,
+                        }}
+                        button={<AddIcon width={18} height={18} />}
+                    >
+                        {({ close }) => (
+                            <MenuGroup ref={attachmentMenuPanelRef} anchor="top start" className="min-w-[200px]">
+                                <MenuItem>
+                                    <MenuButton
+                                        onClick={() => {
+                                            close();
+                                            mediaInputRef.current?.click();
+                                        }}
+                                    >
+                                        <GalleryIcon width={18} height={18} />
+                                        <span className="font-bold">
+                                            <Trans>Photo Library</Trans>
+                                        </span>
+                                    </MenuButton>
+                                </MenuItem>
+                                <MenuItem>
+                                    <MenuButton
+                                        onClick={() => {
+                                            close();
+                                            // Toggle, so reaching for GIF again puts the open picker away.
+                                            setIsGifPickerOpen((open) => !open);
+                                        }}
+                                    >
+                                        <GifIcon width={18} height={18} viewBox="0 0 24 24" />
+                                        <span className="font-bold">
+                                            <Trans>GIF</Trans>
+                                        </span>
+                                    </MenuButton>
+                                </MenuItem>
+                            </MenuGroup>
+                        )}
+                    </MoreActionMenu>
+                </div>
                 <input
                     ref={mediaInputRef}
                     type="file"
@@ -408,11 +429,16 @@ export const MessageComposer = memo(function MessageComposer({ recipientName, on
                 >
                     <ArrowUpIcon width={17} height={17} />
                 </button>
+                {/* Mounted only while open, so a closed picker holds no query and every open starts fresh. */}
+                {isGifPickerOpen ? (
+                    <DmGifPicker
+                        open
+                        anchorTriggerRef={gifPickerTriggerRefs}
+                        onClose={handleGifPickerClose}
+                        onSelect={handleGifSelected}
+                    />
+                ) : null}
             </div>
-            {/* Mounted only while open, so a closed picker holds no query and every open starts fresh. */}
-            {isGifPickerOpen ? (
-                <DmGifPicker open onClose={() => setIsGifPickerOpen(false)} onSelect={handleGifSelected} />
-            ) : null}
         </div>
     );
 });

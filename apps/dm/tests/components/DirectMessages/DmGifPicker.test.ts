@@ -69,6 +69,26 @@ describe('DmGifPicker', () => {
         expect(pickerProps.current?.result.hasNextPage).toBe(true);
     });
 
+    test('asks for the anchored form factor, not a modal centered in the iframe', () => {
+        renderPicker();
+
+        expect(pickerProps.current?.variant).toBe('anchored');
+    });
+
+    test('forwards the composer trigger nodes so they do not read as clicks outside', () => {
+        const trigger = { current: null };
+        render(
+            createElement(DmGifPicker, {
+                open: true,
+                anchorTriggerRef: [trigger],
+                onClose: vi.fn(),
+                onSelect: vi.fn(),
+            }),
+        );
+
+        expect(pickerProps.current?.anchorTriggerRef).toEqual([trigger]);
+    });
+
     test('turns a pick into a GIF attachment draft with the original url and dimensions', async () => {
         const onSelect = renderPicker();
 

@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 
-interface ClickOutsideRef {
+/** Structural, so a `useRef` of any element satisfies it. */
+export interface ClickOutsideRef {
     readonly current: Node | null;
 }
 
-function toRefList(ref: ClickOutsideRef | readonly ClickOutsideRef[]): readonly ClickOutsideRef[] {
+/** Normalizes the one-or-many argument, for callers that merge their own refs into the list. */
+export function toClickOutsideRefs(ref: ClickOutsideRef | readonly ClickOutsideRef[]): readonly ClickOutsideRef[] {
     // `Array.isArray` does not narrow `readonly T[]` away from `T` under tsgo.
     if ('current' in ref) return [ref];
     return ref;
@@ -43,7 +45,7 @@ export function useOnClickOutside(
             const target = getEventNode(event);
             if (!target?.isConnected) return;
 
-            const nodes = toRefList(refsRef.current)
+            const nodes = toClickOutsideRefs(refsRef.current)
                 .map((item) => item.current)
                 .filter((node) => node !== null);
             if (nodes.length === 0) return;

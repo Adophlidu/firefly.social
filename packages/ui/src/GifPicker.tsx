@@ -2,7 +2,9 @@
 
 import SearchIcon from '@dimensiondev/assets/search.svg';
 import { useIsMedium } from '@dimensiondev/hooks/useMediaQuery';
+import { type ClickOutsideRef, toClickOutsideRefs, useOnClickOutside } from '@dimensiondev/hooks/useOnClickOutside';
 import { ClickableButton } from '@dimensiondev/ui/ClickableButton';
+import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import {
     type GifItem,
     type GifPickerCategory,
@@ -22,7 +24,7 @@ import { Popover } from '@dimensiondev/ui/Popover';
 import { SearchInput } from '@dimensiondev/ui/SearchInput';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { Trans } from '@lingui/react/macro';
-import { memo, type ReactNode, useCallback, useState } from 'react';
+import { memo, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { GridItemProps, GridListProps } from 'react-virtuoso';
 
 interface GifPickerCellProps<T> {
@@ -132,6 +134,24 @@ const GIF_GRID_COMPONENTS = {
 export interface GifPickerProps<T = unknown> {
     open: boolean;
     onClose: () => void;
+    /**
+     * Desktop form factor. `modal` (the default) centers the picker over the page, which is
+     * what a compose dialog wants. `anchored` drops the overlay and renders the panel above
+     * its trigger instead — the chat-composer form factor, and the only one that reads right
+     * inside an iframe, where a centered modal centers in the frame rather than on the page.
+     * The caller owns the anchor: the panel is absolutely positioned, so it needs a
+     * `relative` ancestor wrapping the trigger. Below the md breakpoint both variants use the
+     * same bottom sheet.
+     */
+    variant?: 'modal' | 'anchored';
+    /**
+     * Nodes that open or toggle the picker, one ref or several. A click on (or inside) any of
+     * them does not count as a click outside, so the trigger's own `mousedown` cannot close
+     * the panel before its `click` runs — without this, a trigger that toggles would close and
+     * immediately reopen the picker, losing the search text and flickering. Only meaningful
+     * with `variant: 'anchored'`; the modal and the bottom sheet dismiss themselves.
+     */
+    anchorTriggerRef?: ClickOutsideRef | readonly ClickOutsideRef[];
     /** Defaults to "GIFs". */
     title?: ReactNode;
     /** The tab bar is hidden unless there are at least two tabs. */
@@ -160,6 +180,8 @@ export interface GifPickerProps<T = unknown> {
 function GifPickerInner<T>({
     open,
     onClose,
+    variant = 'modal',
+    anchorTriggerRef,
     title,
     tabs,
     activeTabId,
@@ -178,6 +200,50 @@ function GifPickerInner<T>({
     footer,
 }: GifPickerProps<T>) {
     const isMedium = useIsMedium();
+    const titleId = useId();
+    const panelRef = useRef<HTMLDivElement>(null);
+    const isAnchoredPanel = open && isMedium && variant === 'anchored';
+    // Read through a ref so a caller's inline `onClose` does not re-subscribe the listeners
+    // below on every keystroke — the same shape useOnClickOutside uses internally.
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
+
+    // Dismissal the Modal and the bottom sheet get from headlessui. Only the anchored panel
+    // takes this ref, so in the other two the ref stays null and the hook does nothing.
+    // The trigger refs join in only while that panel is up: a trigger stays mounted after the
+    // picker closes, and a live node in the list would keep the hook running (it stands down
+    // only once every ref is null) and close an already-closed picker.
+    const triggerRefs = isAnchoredPanel && anchorTriggerRef ? toClickOutsideRefs(anchorTriggerRef) : [];
+    useOnClickOutside([panelRef, ...triggerRefs], onClose);
+
+    useEffect(() => {
+        if (!isAnchoredPanel) return;
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            // A headlessui layer above the picker (the open attachment menu, say) handles Escape
+            // first and marks it; closing the picker on the same keypress would collapse both.
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
+            onCloseRef.current();
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isAnchoredPanel]);
+
+    // Minimal focus handling, not a trap: the panel takes focus so the keyboard lands inside it
+    // (and Escape reaches the handler above), and hands it back to whatever opened it.
+    useEffect(() => {
+        if (!isAnchoredPanel) return;
+
+        const previouslyFocused = document.activeElement;
+        panelRef.current?.focus({ preventScroll: true });
+
+        return () => {
+            // The trigger may be gone by now (a menu item that unmounted with its menu).
+            if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+                previouslyFocused.focus({ preventScroll: true });
+            }
+        };
+    }, [isAnchoredPanel]);
 
     const view = resolveGifPickerView({
         errorText,
@@ -276,6 +342,28 @@ function GifPickerInner<T>({
             {footer ? <div className="mt-2 shrink-0">{footer}</div> : null}
         </div>
     );
+
+    if (isAnchoredPanel) {
+        // 60dvh keeps the panel inside the viewport — and inside a clipping composer column —
+        // without measuring anything: it always fits in the space above its trigger.
+        return (
+            <div
+                ref={panelRef}
+                role="dialog"
+                aria-labelledby={titleId}
+                tabIndex={-1}
+                className="border-line bg-lightBottom dark:bg-darkBottom shadow-popover z-modal absolute bottom-full left-0 mb-2 flex h-[min(480px,60dvh)] w-[min(400px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl border"
+            >
+                <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-3 pb-2">
+                    <span id={titleId} className="text-main truncate text-base leading-snug font-bold">
+                        {resolvedTitle}
+                    </span>
+                    <CloseButton size={20} onClick={onClose} />
+                </div>
+                {content}
+            </div>
+        );
+    }
 
     if (isMedium) {
         return (

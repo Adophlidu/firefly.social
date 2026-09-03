@@ -1,13 +1,36 @@
+import { THEME_COLOR_DARK, THEME_COLOR_LIGHT, THEME_INIT_SCRIPT } from '@dimensiondev/utils/resolveIsDarkMode';
 import { lingui } from '@lingui/vite-plugin';
 import svgrJsx from '@svgr/plugin-jsx';
 import svgrSvgo from '@svgr/plugin-svgo';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import svgr from 'vite-plugin-svgr';
 import viteTsconfigPaths from 'vite-tsconfig-paths';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/dm-iframe';
+
+/**
+ * Injects the canonical pre-paint theme script into <head>, in both dev and build. The class has
+ * to be on <html> before the first paint or every `dark:` variant renders light; injecting it
+ * from the shared package here beats hand-copying it into index.html, which cannot import.
+ *
+ * The style tag paints the themed page background before any stylesheet arrives — in dev Vite
+ * ships CSS through JS modules, so without it the iframe's first paint is the UA's white canvas
+ * (a visible flash over the host's dark page). The hexes are the `--color-bottom` token values,
+ * shared with the theme-color constants; the real tokens take over as soon as globals.css lands.
+ */
+const themeInit: Plugin = {
+    name: 'dm-theme-init',
+    transformIndexHtml: () => [
+        { tag: 'script', children: THEME_INIT_SCRIPT, injectTo: 'head-prepend' },
+        {
+            tag: 'style',
+            children: `html{background-color:${THEME_COLOR_LIGHT}}html.dark{background-color:${THEME_COLOR_DARK}}`,
+            injectTo: 'head-prepend',
+        },
+    ],
+};
 
 export default defineConfig({
     base: BASE_PATH,
@@ -26,6 +49,7 @@ export default defineConfig({
         cors: true,
     },
     plugins: [
+        themeInit,
         viteTsconfigPaths(),
         tanstackRouter({
             target: 'react',

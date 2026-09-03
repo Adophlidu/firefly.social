@@ -212,4 +212,187 @@ describe('GifPicker', () => {
         expect(screen.getByText('GIFs')).toBeTruthy();
         expect(screen.getAllByRole('button', { name: /^gif / })).toHaveLength(2);
     });
+
+    test('centers the picker in a modal by default', () => {
+        renderPicker();
+
+        expect(document.querySelector('[aria-modal="true"]')).toBeTruthy();
+    });
+});
+
+describe('GifPicker (anchored)', () => {
+    test('drops the modal wrapper but keeps the whole picker on medium screens', () => {
+        renderPicker({ variant: 'anchored' });
+
+        // No dialog overlay: the panel is positioned against the caller's anchor instead.
+        expect(document.querySelector('[aria-modal="true"]')).toBeNull();
+        expect(screen.getByText('GIFs')).toBeTruthy();
+        expect(screen.getByRole('searchbox')).toBeTruthy();
+        expect(screen.getAllByRole('button', { name: /^gif / })).toHaveLength(2);
+    });
+
+    test('labels the panel with its title and closes from the header button', () => {
+        const { onClose } = renderPicker({ variant: 'anchored' });
+
+        const panel = screen.getByRole('dialog');
+        expect(panel.getAttribute('aria-labelledby')).toBe(screen.getByText('GIFs').id);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(onClose).toHaveBeenCalledOnce();
+    });
+
+    test('closes on Escape and on a click outside, but not on a click inside', () => {
+        const { onClose } = renderPicker({ variant: 'anchored' });
+
+        fireEvent.mouseDown(screen.getByRole('dialog'));
+        expect(onClose).not.toHaveBeenCalled();
+
+        fireEvent.mouseDown(document.body);
+        expect(onClose).toHaveBeenCalledOnce();
+
+        fireEvent.keyDown(document, { key: 'Escape' });
+        expect(onClose).toHaveBeenCalledTimes(2);
+    });
+
+    test('leaves an Escape another layer already handled alone', () => {
+        const { onClose } = renderPicker({ variant: 'anchored' });
+
+        // The open attachment menu handles Escape first and marks the event; collapsing the
+        // picker on the same keypress would close both at once.
+        const handled = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+        handled.preventDefault();
+        document.dispatchEvent(handled);
+        expect(onClose).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(document, { key: 'Escape' });
+        expect(onClose).toHaveBeenCalledOnce();
+    });
+
+    test('takes focus on open and hands it back on close', () => {
+        const trigger = document.createElement('button');
+        document.body.append(trigger);
+        trigger.focus();
+
+        const onClose = vi.fn();
+        const props = {
+            variant: 'anchored',
+            onClose,
+            query: '',
+            onQueryChange: vi.fn(),
+            result: createResult([createGif('a')]),
+            onSelect: vi.fn(),
+        } as const;
+
+        const { rerender } = render(createElement(GifPicker<RawGif>, { ...props, open: true }));
+        expect(document.activeElement).toBe(screen.getByRole('dialog'));
+
+        rerender(createElement(GifPicker<RawGif>, { ...props, open: false }));
+        expect(document.activeElement).toBe(trigger);
+
+        trigger.remove();
+    });
+
+    test('does not treat its own trigger as an outside click', () => {
+        // Without the exclusion the trigger's mousedown closes the panel before its click can
+        // toggle it, so the picker blinks and reopens instead of closing.
+        const trigger = document.createElement('button');
+        document.body.append(trigger);
+
+        const { onClose } = renderPicker({ variant: 'anchored', anchorTriggerRef: { current: trigger } });
+
+        fireEvent.mouseDown(trigger);
+        expect(onClose).not.toHaveBeenCalled();
+
+        fireEvent.mouseDown(document.body);
+        expect(onClose).toHaveBeenCalledOnce();
+
+        trigger.remove();
+    });
+
+    test('excludes every trigger when given several', () => {
+        const menu = document.createElement('div');
+        const item = document.createElement('button');
+        const inside = document.createElement('span');
+        menu.append(inside);
+        document.body.append(menu, item);
+
+        const { onClose } = renderPicker({
+            variant: 'anchored',
+            anchorTriggerRef: [{ current: menu }, { current: item }],
+        });
+
+        fireEvent.mouseDown(item);
+        // A descendant of an excluded node counts as excluded too.
+        fireEvent.mouseDown(inside);
+        expect(onClose).not.toHaveBeenCalled();
+
+        fireEvent.mouseDown(document.body);
+        expect(onClose).toHaveBeenCalledOnce();
+
+        menu.remove();
+        item.remove();
+    });
+
+    test('stops excluding the trigger once the picker is closed', () => {
+        const trigger = document.createElement('button');
+        document.body.append(trigger);
+        const onClose = vi.fn();
+        const props = {
+            variant: 'anchored',
+            anchorTriggerRef: { current: trigger },
+            onClose,
+            query: '',
+            onQueryChange: vi.fn(),
+            result: createResult([createGif('a')]),
+            onSelect: vi.fn(),
+        } as const;
+
+        const { rerender } = render(createElement(GifPicker<RawGif>, { ...props, open: true }));
+        rerender(createElement(GifPicker<RawGif>, { ...props, open: false }));
+
+        // A live trigger ref must not keep the hook running for a picker that is already gone.
+        fireEvent.mouseDown(document.body);
+        expect(onClose).not.toHaveBeenCalled();
+
+        trigger.remove();
+    });
+
+    test('keeps the bottom sheet below the medium breakpoint', () => {
+        mediaState.isMedium = false;
+        renderPicker({ variant: 'anchored' });
+
+        expect(document.querySelector('[aria-modal="true"]')).toBeTruthy();
+        expect(screen.getAllByRole('button', { name: /^gif / })).toHaveLength(2);
+    });
+
+    test('leaves no listener behind once closed', () => {
+        const onClose = vi.fn();
+        const { rerender } = render(
+            createElement(GifPicker<RawGif>, {
+                open: true,
+                variant: 'anchored',
+                onClose,
+                query: '',
+                onQueryChange: vi.fn(),
+                result: createResult([createGif('a')]),
+                onSelect: vi.fn(),
+            }),
+        );
+
+        rerender(
+            createElement(GifPicker<RawGif>, {
+                open: false,
+                variant: 'anchored',
+                onClose,
+                query: '',
+                onQueryChange: vi.fn(),
+                result: createResult([createGif('a')]),
+                onSelect: vi.fn(),
+            }),
+        );
+
+        fireEvent.mouseDown(document.body);
+        fireEvent.keyDown(document, { key: 'Escape' });
+        expect(onClose).not.toHaveBeenCalled();
+    });
 });

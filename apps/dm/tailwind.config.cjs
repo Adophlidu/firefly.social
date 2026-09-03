@@ -17,6 +17,9 @@ module.exports = {
             },
             zIndex: {
                 modal: '40',
+                // Above `modal`, matching apps/web: MenuGroup's panel has to paint over the
+                // anchored GIF picker, which shares its rect.
+                menu: '41',
             },
         },
         screens: {
