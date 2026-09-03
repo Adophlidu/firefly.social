@@ -1,3 +1,5 @@
+import '@dimensiondev/ui/post-links/snap/Snap.css';
+
 import type { CatalogCategory } from '#/catalog/types.js';
 import {
     FrameCardDemo,
@@ -5,13 +7,14 @@ import {
     OpenGraphCardDemo,
     PostLinksTimelineDemo,
 } from '#/components/catalog/product/post-links/PostLinksDemo.js';
+import { SnapAccentSwatchDemo, SnapCardDemo } from '#/components/catalog/product/post-links/SnapDemo.js';
 
 export const postLinksCategory: CatalogCategory = {
     slug: 'post-links',
     section: 'product',
     label: 'Post Links',
     description:
-        'The rich embeds a timeline post renders below its text — OpenGraph link cards, Farcaster mini apps (Frame V2), and Frames (V1). The worker classifies each URL in a cast; these @dimensiondev/ui primitives render the result. apps/web wraps them with the oembed fetch, the isLarge sizing, the Farcaster frame host, the viewer modal, and the auth guard (components/Oembed, components/Frame, components/Posts/PostLinks.tsx).',
+        'The rich embeds a timeline post renders below its text — OpenGraph link cards, Farcaster mini apps (Frame V2), Frames (V1), and Snaps (the server-driven JSON UI protocol). The worker classifies each URL in a cast; these @dimensiondev/ui primitives render the result. apps/web wraps them with the oembed fetch, the isLarge sizing, the Farcaster frame host, the Snap JFS submit / open-url / token actions, the viewer modal, and the auth guard (components/Oembed, components/Frame, components/Snap, components/Posts/PostLinks.tsx).',
     entries: [
         {
             slug: 'timeline',
@@ -86,6 +89,38 @@ import { FrameCard } from '@dimensiondev/ui/FrameCard';
   onButtonClick={handleClick}
   LinkComponent={Link}
 />`,
+                },
+            ],
+        },
+        {
+            slug: 'snap-card',
+            title: 'Snap Element Renderer',
+            description:
+                'Live @dimensiondev/ui/post-links/snap/SnapElementRenderer + SnapContextProvider — the recursive renderer for a Snap UI tree. Every interactive element (input, slider, switch, toggle group, cell grid) reads and writes field state through SnapContextProvider; the accent theme colour drives buttons, badges, charts, and progress. Pick an accent above; interact with the fields; `onAction` fires on button press. Toggle `pending` to pass `loading` — the app sets it while a submit is in flight, which disables every SnapButton.',
+            examples: [
+                {
+                    render: <SnapCardDemo />,
+                    usage: `import { SnapContextProvider } from '@dimensiondev/ui/post-links/snap/SnapContext';
+import { SnapElementRenderer } from '@dimensiondev/ui/post-links/snap/SnapElementRenderer';
+import '@dimensiondev/ui/post-links/snap/Snap.css';
+
+<SnapContextProvider accent={snap.theme?.accent ?? 'purple'} loading={submitting} onFieldsChange={setFields}>
+  <SnapElementRenderer elementId={snap.ui.root} ui={snap.ui} onAction={dispatch} />
+</SnapContextProvider>`,
+                },
+            ],
+        },
+        {
+            slug: 'accent-colors',
+            title: 'Accent Colors',
+            description:
+                'The eight Farcaster Snap accent colours (Rosé Pine), shipped as CSS custom properties in @dimensiondev/ui/post-links/snap/Snap.css and consumed through arbitrary-value classes (bg-[var(--snap-palette-blue)] …), so no Tailwind config is required. Light/dark values switch with the theme class.',
+            examples: [
+                {
+                    render: <SnapAccentSwatchDemo />,
+                    usage: `import '@dimensiondev/ui/post-links/snap/Snap.css';
+
+<span className="bg-[var(--snap-palette-blue)]" />`,
                 },
             ],
         },

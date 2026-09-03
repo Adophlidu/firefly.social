@@ -4,22 +4,22 @@ import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAction, SnapUI } from '@dimensiondev/workers-snap';
 import type { ReactNode } from 'react';
 
-import { SnapBadge } from '#/snap/SnapBadge.js';
-import { SnapBarChart } from '#/snap/SnapBarChart.js';
-import { SnapButton } from '#/snap/SnapButton.js';
-import { SnapCellGrid } from '#/snap/SnapCellGrid.js';
-import { useSnapContext } from '#/snap/SnapContext.js';
-import { SnapIcon } from '#/snap/SnapIcon.js';
-import { SnapImage } from '#/snap/SnapImage.js';
-import { SnapInput } from '#/snap/SnapInput.js';
-import { SnapItem } from '#/snap/SnapItem.js';
-import { SnapItemGroup } from '#/snap/SnapItemGroup.js';
-import { SnapProgress } from '#/snap/SnapProgress.js';
-import { SnapSeparator } from '#/snap/SnapSeparator.js';
-import { SnapSlider } from '#/snap/SnapSlider.js';
-import { SnapSwitch } from '#/snap/SnapSwitch.js';
-import { SnapText } from '#/snap/SnapText.js';
-import { SnapToggleGroup } from '#/snap/SnapToggleGroup.js';
+import { SnapBadge } from '#/post-links/snap/SnapBadge.js';
+import { SnapBarChart } from '#/post-links/snap/SnapBarChart.js';
+import { SnapButton } from '#/post-links/snap/SnapButton.js';
+import { SnapCellGrid } from '#/post-links/snap/SnapCellGrid.js';
+import { useSnapContext } from '#/post-links/snap/SnapContext.js';
+import { SnapIcon } from '#/post-links/snap/SnapIcon.js';
+import { SnapImage } from '#/post-links/snap/SnapImage.js';
+import { SnapInput } from '#/post-links/snap/SnapInput.js';
+import { SnapItem } from '#/post-links/snap/SnapItem.js';
+import { SnapItemGroup } from '#/post-links/snap/SnapItemGroup.js';
+import { SnapProgress } from '#/post-links/snap/SnapProgress.js';
+import { SnapSeparator } from '#/post-links/snap/SnapSeparator.js';
+import { SnapSlider } from '#/post-links/snap/SnapSlider.js';
+import { SnapSwitch } from '#/post-links/snap/SnapSwitch.js';
+import { SnapText } from '#/post-links/snap/SnapText.js';
+import { SnapToggleGroup } from '#/post-links/snap/SnapToggleGroup.js';
 
 const GAP_MAP = {
     none: 'gap-0',

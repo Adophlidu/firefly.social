@@ -3,8 +3,8 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapAction, SnapButtonProps } from '@dimensiondev/workers-snap';
 
-import { ACCENT_BORDER_MAP, ACCENT_COLOR_MAP, ACCENT_TEXT_MAP } from '#/snap/SnapContext.js';
-import { SnapIcon } from '#/snap/SnapIcon.js';
+import { ACCENT_BORDER_MAP, ACCENT_COLOR_MAP, ACCENT_TEXT_MAP } from '#/post-links/snap/SnapContext.js';
+import { SnapIcon } from '#/post-links/snap/SnapIcon.js';
 
 interface Props {
     props: SnapButtonProps;

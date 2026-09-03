@@ -1,7 +1,7 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapBarChartProps } from '@dimensiondev/workers-snap';
 
-import { ACCENT_COLOR_MAP, resolveSnapPaletteKey } from '#/snap/SnapContext.js';
+import { ACCENT_COLOR_MAP, resolveSnapPaletteKey } from '#/post-links/snap/SnapContext.js';
 
 interface Props {
     props: SnapBarChartProps;

@@ -3,7 +3,7 @@
 import { classNames } from '@dimensiondev/utils/classNames';
 import type { SnapAccentColor, SnapToggleGroupProps } from '@dimensiondev/workers-snap';
 
-import { ACCENT_COLOR_MAP, useSnapContext } from '#/snap/SnapContext.js';
+import { ACCENT_COLOR_MAP, useSnapContext } from '#/post-links/snap/SnapContext.js';
 
 interface Props {
     props: SnapToggleGroupProps;

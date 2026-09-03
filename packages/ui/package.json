@@ -14,7 +14,7 @@
         },
         "./CodeBlock.css": "./src/CodeBlock.css",
         "./Highlight.css": "./src/Highlight.css",
-        "./snap/Snap.css": "./src/snap/Snap.css",
+        "./post-links/snap/Snap.css": "./src/post-links/snap/Snap.css",
         "./Tooltip.css": "./src/Tooltip.css",
         "./FootballLoading.css": "./src/FootballLoading.css",
         "./ShareButtonWithAnimation.css": "./src/ShareButtonWithAnimation.css",

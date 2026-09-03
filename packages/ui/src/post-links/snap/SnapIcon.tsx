@@ -51,7 +51,7 @@ import {
 } from '@heroicons/react/24/outline';
 import type { ComponentType } from 'react';
 
-import { ACCENT_TEXT_MAP, useSnapContext } from '#/snap/SnapContext.js';
+import { ACCENT_TEXT_MAP, useSnapContext } from '#/post-links/snap/SnapContext.js';
 
 function iconTextClass(color: SnapIconProps['color'], themeAccent: SnapAccentColor): string {
     if (!color) return 'text-secondary';

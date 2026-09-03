@@ -14,7 +14,6 @@ import { clientToolsCategory } from '#/catalog/entries/product/client-tools.js';
 import { perpsCategory } from '#/catalog/entries/product/perps.js';
 import { postLinksCategory } from '#/catalog/entries/product/post-links.js';
 import { predictionCategory } from '#/catalog/entries/product/prediction.js';
-import { snapCategory } from '#/catalog/entries/product/snap.js';
 import { snapshotCategory } from '#/catalog/entries/product/snapshot.js';
 import { sportsCategory } from '#/catalog/entries/product/sports.js';
 import type { CatalogCategory, CatalogEntry, CatalogNavCategory, CatalogSection } from '#/catalog/types.js';
@@ -42,7 +41,6 @@ export const CATALOG: CatalogCategory[] = [
     sportsCategory,
     snapshotCategory,
     perpsCategory,
-    snapCategory,
 ];
 
 export function getCategoriesBySection(section: CatalogSection): CatalogCategory[] {
