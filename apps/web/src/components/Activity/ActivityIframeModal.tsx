@@ -3,6 +3,7 @@
 import { nativeBridgeProvider } from '@dimensiondev/native-bridge';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
+import { classNames } from '@dimensiondev/utils/classNames';
 import { memo, useEffect, useState } from 'react';
 
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
@@ -13,6 +14,8 @@ interface ActivityIframeModalProps {
     src: string;
     title?: string;
     onClose: () => void;
+    /** Dark theme: transparent surface + light spinner, matching the legacy campaign pages. */
+    dark?: boolean;
 }
 
 /**
@@ -25,6 +28,7 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
     onClose,
     src,
     title,
+    dark = false,
 }: ActivityIframeModalProps) {
     const [isLoaded, setIsLoaded] = useState(false);
     const [showIframe, setShowIframe] = useState(false);
@@ -52,10 +56,15 @@ export const ActivityIframeModal = memo(function ActivityIframeModal({
                     aria-label="Close"
                 />
             </div>
-            <div className="relative flex-1 overflow-hidden bg-white md:rounded-t-[32px]">
+            <div
+                className={classNames(
+                    'relative flex-1 overflow-hidden md:rounded-t-[32px]',
+                    dark ? undefined : 'bg-white',
+                )}
+            >
                 {!isLoaded ? (
                     <div className="flex size-full items-center justify-center">
-                        <LoadingIcon className="text-main" size={40} />
+                        <LoadingIcon className={dark ? 'text-white' : 'text-main'} size={40} />
                     </div>
                 ) : null}
                 {showIframe ? (
