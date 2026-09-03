@@ -1623,6 +1623,9 @@ msgstr ""
 msgid "Transaction"
 msgstr "取引"
 
+msgid "Failed to unmute {displayName} on {sourceName}."
+msgstr ""
+
 msgid "Paragraph article"
 msgstr "Paragraph 記事"
 
@@ -1676,6 +1679,9 @@ msgstr "mask.io を開く"
 
 msgid "Queried 1 social network"
 msgstr "ソーシャルネットワークを 1 件照会しました"
+
+msgid "Failed to mute {displayName} on {sourceName}."
+msgstr ""
 
 msgid "1D"
 msgstr "1日"
@@ -1751,6 +1757,9 @@ msgstr "おすすめの回答"
 
 msgid "My Wallets"
 msgstr "マイウォレット"
+
+msgid "Failed to unfollow {displayName} on {sourceName}."
+msgstr ""
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "パスワードは連続または繰り返しの数字にできません。もう一度お試しください。"
@@ -3692,6 +3701,9 @@ msgstr "フォロワーを取得"
 msgid "Deposit"
 msgstr "入金"
 
+msgid "Failed to follow {displayName} on {sourceName}."
+msgstr ""
+
 msgid "<0/> Loading"
 msgstr "<0/> 読み込み中"
 
@@ -4549,6 +4561,9 @@ msgstr "アプリでログインを確認してください"
 msgid "Website"
 msgstr "ウェブサイト"
 
+msgid "All posts from {displayName} will be hidden from you"
+msgstr ""
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>あなた</0> と {0} がリキャストしました"
@@ -5199,6 +5214,9 @@ msgstr "ミュート解除"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果: {outcomeLabel}"
+
+msgid "Mute {displayName}"
+msgstr ""
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} バイト"

@@ -121,6 +121,26 @@ export interface DmPreviewMediaItem {
 }
 
 /**
+ * A Firefly identity as the DM app sends it across the bridge, e.g. `{ source: 'Lens', id: '0x…' }`.
+ * A narrowed stand-in for the host's `FireflyIdentity`, which the host re-widens on receipt — the
+ * bridge package must stay app-free, as with {@link DmPreviewMediaItem}.
+ */
+export interface DmBridgeIdentity {
+    source: string;
+    id: string;
+}
+
+/**
+ * How the host's signed-in account relates to the DM peer's social profile. The DM app renders its
+ * Follow/Mute menu labels from this rather than from any chat-side field, because the actions
+ * target the social profile and not the conversation.
+ */
+export interface DmProfileRelation {
+    following: boolean;
+    muted: boolean;
+}
+
+/**
  * The slice of the host's `TipsSuccessResult` the DM app needs to post the tip message. Mirrored
  * structurally (never imported) for the same reason as {@link DmPreviewMediaItem}.
  */
@@ -196,6 +216,16 @@ export enum IframeBridgeMethod {
     DM_REQUEST_TIP = 'dm_request_tip',
     /** DM iframe asks the host to open its full-screen media preview. */
     DM_OPEN_PREVIEW_MEDIA = 'dm_open_preview_media',
+    /**
+     * DM iframe asks the host how the signed-in account relates to the peer's social profile, so
+     * the conversation menu can label its Follow/Mute items. Answers `null` when the host cannot
+     * say — nobody signed in to that network, or the lookup failed.
+     */
+    DM_GET_PROFILE_RELATION = 'dm_get_profile_relation',
+    /** DM iframe asks the host to follow or unfollow the peer's social profile. */
+    DM_TOGGLE_FOLLOW = 'dm_toggle_follow',
+    /** DM iframe asks the host to mute or unmute the peer's social profile. */
+    DM_TOGGLE_MUTE = 'dm_toggle_mute',
 
     // firefly.social/masko-iframe
     MASKO_PLAY_ANIMATION = 'masko_play_animation',
@@ -301,10 +331,7 @@ export interface IframeBridgeRequestArguments {
     };
     [IframeBridgeMethod.DM_REQUEST_TIP]: {
         /** Firefly identity of the tip recipient, e.g. `{ source: 'Lens', id: '0x…' }`. */
-        identity: {
-            source: string;
-            id: string;
-        };
+        identity: DmBridgeIdentity;
         /** Recipient handle, shown by the host's tip modal. */
         handle: string | null;
     };
@@ -312,6 +339,28 @@ export interface IframeBridgeRequestArguments {
         index: number;
         source: string;
         medias: DmPreviewMediaItem[];
+    };
+    [IframeBridgeMethod.DM_GET_PROFILE_RELATION]: {
+        /** Firefly identity of the peer, e.g. `{ source: 'Lens', id: '0x…' }`. */
+        identity: DmBridgeIdentity;
+        /** Peer handle, used by the host for diagnostics only. */
+        handle: string | null;
+    };
+    [IframeBridgeMethod.DM_TOGGLE_FOLLOW]: {
+        identity: DmBridgeIdentity;
+        /** Peer handle, named in the host's own copy where it needs one. */
+        handle: string | null;
+        /**
+         * The follow state the DM app is currently showing. The host toggles away from it rather
+         * than re-reading the relation, so the action always matches the label the user clicked.
+         */
+        currentlyFollowing: boolean;
+    };
+    [IframeBridgeMethod.DM_TOGGLE_MUTE]: {
+        identity: DmBridgeIdentity;
+        handle: string | null;
+        /** The mute state the DM app is currently showing; see `currentlyFollowing`. */
+        currentlyMuted: boolean;
     };
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: {
         motionType: number;
@@ -375,6 +424,18 @@ export interface IframeBridgeResponseResult {
      */
     [IframeBridgeMethod.DM_REQUEST_TIP]: DmTipResult | DmTipIneligible | null;
     [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: void;
+    /** The relation, or `null` when the host cannot say — see the method's own note. */
+    [IframeBridgeMethod.DM_GET_PROFILE_RELATION]: DmProfileRelation | null;
+    /**
+     * The follow state after the toggle. `null` means nothing changed and nothing is wrong: the
+     * host opened its login modal instead, so the DM app stays quiet.
+     */
+    [IframeBridgeMethod.DM_TOGGLE_FOLLOW]: { following: boolean } | null;
+    /**
+     * The mute state after the toggle. `null` as for {@link IframeBridgeMethod.DM_TOGGLE_FOLLOW},
+     * and additionally when the user dismissed the host's mute confirmation.
+     */
+    [IframeBridgeMethod.DM_TOGGLE_MUTE]: { muted: boolean } | null;
     [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: void;
     [IframeBridgeMethod.MASKO_SHOW_TEXT]: void;
     [IframeBridgeMethod.ENABLE_SYNC_SESSION]: void;

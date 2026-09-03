@@ -1623,6 +1623,9 @@ msgstr ""
 msgid "Transaction"
 msgstr "交易"
 
+msgid "Failed to unmute {displayName} on {sourceName}."
+msgstr ""
+
 msgid "Paragraph article"
 msgstr "Paragraph 文章"
 
@@ -1676,6 +1679,9 @@ msgstr "訪問 mask.io"
 
 msgid "Queried 1 social network"
 msgstr "已查詢 1 個社交網路"
+
+msgid "Failed to mute {displayName} on {sourceName}."
+msgstr ""
 
 msgid "1D"
 msgstr "1 天"
@@ -1751,6 +1757,9 @@ msgstr "建議回答"
 
 msgid "My Wallets"
 msgstr "我的錢包"
+
+msgid "Failed to unfollow {displayName} on {sourceName}."
+msgstr ""
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "密碼不能是連續或重複的數字。請重試。"
@@ -3692,6 +3701,9 @@ msgstr "取得追蹤者"
 msgid "Deposit"
 msgstr "充值"
 
+msgid "Failed to follow {displayName} on {sourceName}."
+msgstr ""
+
 msgid "<0/> Loading"
 msgstr "<0/> 載入中"
 
@@ -4549,6 +4561,9 @@ msgstr "請在行動版應用確認登入"
 msgid "Website"
 msgstr "網站"
 
+msgid "All posts from {displayName} will be hidden from you"
+msgstr ""
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>您</0>與 {0} 轉發了"
@@ -5199,6 +5214,9 @@ msgstr "取消隱藏"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "最終結果：{outcomeLabel}"
+
+msgid "Mute {displayName}"
+msgstr ""
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} 位元組"

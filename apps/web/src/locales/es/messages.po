@@ -1633,6 +1633,9 @@ msgstr ""
 msgid "Transaction"
 msgstr "Transacción"
 
+msgid "Failed to unmute {displayName} on {sourceName}."
+msgstr ""
+
 msgid "Paragraph article"
 msgstr "Artículo de párrafo"
 
@@ -1686,6 +1689,9 @@ msgstr "Visitar mask.io"
 
 msgid "Queried 1 social network"
 msgstr "Consultó 1 red social"
+
+msgid "Failed to mute {displayName} on {sourceName}."
+msgstr ""
 
 msgid "1D"
 msgstr "1D"
@@ -1761,6 +1767,9 @@ msgstr "Respuestas sugeridas"
 
 msgid "My Wallets"
 msgstr "Mis billeteras"
+
+msgid "Failed to unfollow {displayName} on {sourceName}."
+msgstr ""
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "La contraseña no puede ser una secuencia o dígitos repetidos. Por favor, inténtelo de nuevo."
@@ -3718,6 +3727,9 @@ msgstr "Obtener seguidores"
 msgid "Deposit"
 msgstr "Depositar"
 
+msgid "Failed to follow {displayName} on {sourceName}."
+msgstr ""
+
 msgid "<0/> Loading"
 msgstr "<0/> Cargando"
 
@@ -4581,6 +4593,9 @@ msgstr "Por favor confirma el inicio de sesión en la app"
 msgid "Website"
 msgstr "Sitio web"
 
+msgid "All posts from {displayName} will be hidden from you"
+msgstr ""
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>Tú</0> y {0} recompartieron"
@@ -5235,6 +5250,9 @@ msgstr "Dejar de silenciar"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Resultado final: {outcomeLabel}"
+
+msgid "Mute {displayName}"
+msgstr ""
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} bytes"

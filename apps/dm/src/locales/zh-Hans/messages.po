@@ -192,6 +192,9 @@ msgstr "AI 创作"
 msgid "Payment"
 msgstr "支付"
 
+msgid "Unfollow {displayHandle}"
+msgstr ""
+
 msgid "Retry"
 msgstr "重试"
 
@@ -221,6 +224,9 @@ msgstr "使用你的 Firefly 钱包签署此结构化数据？"
 msgid "The tip could not be sent."
 msgstr "打赏发送失败。"
 
+msgid "Unfollowed {displayHandle}"
+msgstr ""
+
 msgid "Checking risk"
 msgstr "正在检查风险"
 
@@ -245,6 +251,9 @@ msgstr "搜索身份"
 
 msgid "Only people who follow you"
 msgstr "仅限关注您的人"
+
+msgid "Muted {displayHandle}"
+msgstr ""
 
 msgid "Search Tweets"
 msgstr "搜索推文"
@@ -338,6 +347,9 @@ msgstr "获取 Cast"
 msgid "Queried 1 social network"
 msgstr "已查询 1 个社交网络"
 
+msgid "Unmuted {displayHandle}"
+msgstr ""
+
 msgid "Message {recipientName}"
 msgstr "发消息给 {recipientName}"
 
@@ -367,6 +379,9 @@ msgstr "无法处理此视频，请尝试上传小于 50 MB 的 MP4 视频。"
 
 msgid "Tomorrow"
 msgstr "明天"
+
+msgid "Failed to follow {displayHandle}."
+msgstr ""
 
 msgid "Preview Site"
 msgstr "预览站点"
@@ -421,6 +436,9 @@ msgstr "静音 {displayHandle}"
 
 msgid "Preview image"
 msgstr "预览图片"
+
+msgid "Failed to unfollow {displayHandle}."
+msgstr ""
 
 msgid "Hidden"
 msgstr "已隐藏"
@@ -514,6 +532,9 @@ msgstr "正在查询 1 次链上数据"
 
 msgid "There is no data available to display"
 msgstr "没有可显示的数据"
+
+msgid "Followed {displayHandle}"
+msgstr ""
 
 msgid "Active"
 msgstr "进行中"
@@ -1156,6 +1177,9 @@ msgstr "确认中"
 msgid "Remove attachment"
 msgstr "移除附件"
 
+msgid "Failed to unmute {displayHandle}."
+msgstr ""
+
 msgid "Made 1 on-chain lookup"
 msgstr "已查询 1 次链上数据"
 
@@ -1296,6 +1320,9 @@ msgstr "正在关注"
 
 msgid "{displayName} connected."
 msgstr "{displayName} 已连接。"
+
+msgid "Failed to mute {displayHandle}."
+msgstr ""
 
 msgid "Loaded {count} skills"
 msgstr "已加载 {count} 个技能"

@@ -3,6 +3,7 @@ import { SORTED_SOCIAL_SOURCES } from '@dimensiondev/constants/computed';
 import { AttachmentType, type SocialSource, Source, STATUS } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/web';
 import type {
+    DmProfileRelation,
     DmTipIneligible,
     DmTipIneligibleReason,
     DmTipResult,
@@ -12,8 +13,10 @@ import type {
 import { t } from '@lingui/core/macro';
 import { compact, first, uniqBy } from 'lodash-es';
 
+import { queryMutedProfile } from '#/batches/queryMutedProfiles.js';
 import { queryClient } from '#/configs/queryClient.js';
 import { STALE_TIMES } from '#/constants/query.js';
+import { openAndWaitForCloseConfirmModal } from '#/controllers/openConfirmModal.js';
 import { openLoginModalWithGuard } from '#/controllers/openLoginModal.js';
 import { openPreviewMediaModal } from '#/controllers/openPreviewMediaModal.js';
 import { openAndWaitForCloseTipsModal } from '#/controllers/openTipsModal.js';
@@ -22,14 +25,17 @@ import { formatFireflyProfilesFromWalletProfiles } from '#/helpers/formatFirefly
 import { getProfileState } from '#/helpers/getProfileState.js';
 import { isSameFireflyIdentity } from '#/helpers/isSameFireflyIdentity.js';
 import { toFireflyIdentityId } from '#/helpers/isSameProfile.js';
+import { isSocialSource } from '#/helpers/isSource.js';
 import { resolveFireflyIdentity } from '#/helpers/resolveFireflyProfileId.js';
+import { resolveSocialMediaProvider } from '#/helpers/resolveSocialMediaProvider.js';
+import { resolveSourceName } from '#/helpers/resolveSourceName.js';
 import { logger } from '#/libs/Logger.js';
 import type { TipsSuccessResult } from '#/modals/TipsModal/refs.js';
 import { getAllPlatformProfileByIdentity } from '#/providers/firefly/endpoint/getAllPlatformProfileByIdentity.js';
 import { getAllPlatformProfileFromFirefly } from '#/providers/firefly/endpoint/getAllPlatformProfileFromFirefly.js';
 import { refreshActiveLensSession } from '#/providers/orb/chat/client.js';
 import type { FireflyIdentity, FireflyProfile } from '#/providers/types/Firefly.js';
-import type { Attachment, Profile } from '#/providers/types/SocialMedia.js';
+import type { Attachment, Profile, Provider } from '#/providers/types/SocialMedia.js';
 
 /**
  * Host-side implementations of the `/dm-iframe` bridge RPCs. They live next to `IframeBridge.ts`
@@ -216,6 +222,175 @@ export async function handleDmRequestTip({
         logger.error('[dm bridge] the tip request failed:', error);
         throw error;
     }
+}
+
+/**
+ * Narrows a DM peer identity onto a social source the host can act on. DM only ever names a Lens
+ * peer today, but the check keeps a future source — or a garbled message — away from the provider
+ * layer instead of throwing deep inside it.
+ */
+function resolveDmPeerSource(source: string): SocialSource | null {
+    const resolved = resolveBridgeSource(source);
+    if (resolved && isSocialSource(resolved)) return resolved;
+
+    logger.error('[dm bridge] refused a profile action for an unknown source:', source);
+    return null;
+}
+
+/**
+ * `DM_GET_PROFILE_RELATION`: report how the signed-in account relates to the DM peer's social
+ * profile, so the conversation menu can label Follow/Unfollow and Mute/Unmute correctly.
+ *
+ * Answers `null` whenever the host cannot say — nobody is signed in to that network, or the lookup
+ * failed. That is not an error the user needs to see: the DM app simply keeps its default labels,
+ * and a toggle they press afterwards still does the right thing.
+ */
+export async function handleDmGetProfileRelation({
+    identity,
+}: IframeBridgeRequestArguments[IframeBridgeMethod.DM_GET_PROFILE_RELATION]): Promise<DmProfileRelation | null> {
+    const source = resolveDmPeerSource(identity.source);
+    if (!source) return null;
+
+    // With no signed-in profile there is no "me" for the peer to be related to.
+    if (!getCurrentProfile(source)) return null;
+
+    try {
+        const provider: Provider = resolveSocialMediaProvider(source);
+        const [following, muted] = await Promise.all([
+            // Optional on the interface — a network without it reports "not following" rather than
+            // blocking the whole relation, so the mute label still resolves.
+            provider.isFollowedByMe?.(identity.id) ?? false,
+            // The batched query `useIsProfileMuted` runs, writing the same cache entry, so a mute
+            // toggled from DM and one toggled from a profile page agree with each other.
+            queryMutedProfile(source, identity.id),
+        ]);
+
+        return { following, muted: !!muted };
+    } catch (error) {
+        logger.error('[dm bridge] failed to resolve the peer relation:', error);
+        return null;
+    }
+}
+
+/**
+ * Refuses the action when nobody is signed in to `source`, opening the login modal exactly as the
+ * profile UI's own hooks do. `false` tells the caller to answer `null`: nothing happened, and the
+ * host has already put the next step in front of the user.
+ */
+function ensureSignedInFor(source: SocialSource): boolean {
+    if (getCurrentProfile(source)) return true;
+
+    openLoginModalWithGuard({ source });
+    return false;
+}
+
+/** How the host names the peer in its own copy, matching the profile UI's `@handle` form. */
+function resolvePeerDisplayName(identity: { id: string }, handle: string | null) {
+    return handle ? `@${handle}` : identity.id;
+}
+
+/**
+ * These providers report a refusal by resolving `false`, not by throwing, and the profile
+ * decorators treat that as a failure — `SetQueryDataForMuteProfile` has already rolled the host's
+ * cache back by the time we see it. Turning it into a rejection is what keeps the DM app from
+ * toasting success over a change that never happened.
+ *
+ * The message is localized here rather than in the DM app because only a rejection *with* a message
+ * survives the bridge, and the host renders in the user's locale anyway.
+ */
+function ensureProviderApplied(applied: boolean, message: string) {
+    if (applied) return;
+
+    logger.error('[dm bridge] the provider refused the profile action:', message);
+    throw new Error(message);
+}
+
+/**
+ * `DM_TOGGLE_FOLLOW`: follow or unfollow the DM peer's social profile through the same provider
+ * calls `useToggleFollow` makes, so the provider's decorators keep apps/web's own follow query data
+ * in step and a profile page opened afterwards agrees with the DM menu.
+ *
+ * Not full parity with the hook: it also emits `captureProfileActionEvent`, which this path skips
+ * because the bridge carries an identity and a handle rather than the full `Profile` that telemetry
+ * wants. A follow made from DM is therefore absent from the profile-action analytics.
+ *
+ * Toggles away from the state the DM app is showing rather than re-reading the relation, so the
+ * action always matches the label the user clicked. Failures reject: the DM app turns them into its
+ * own localized snackbar, so a toast here would double it.
+ */
+export async function handleDmToggleFollow({
+    identity,
+    handle,
+    currentlyFollowing,
+}: IframeBridgeRequestArguments[IframeBridgeMethod.DM_TOGGLE_FOLLOW]): Promise<{ following: boolean } | null> {
+    const source = resolveDmPeerSource(identity.source);
+    if (!source) return null;
+    if (!ensureSignedInFor(source)) return null;
+
+    const displayName = resolvePeerDisplayName(identity, handle);
+    const sourceName = resolveSourceName(source);
+    const provider = resolveSocialMediaProvider(source);
+
+    if (currentlyFollowing) {
+        ensureProviderApplied(
+            await provider.unfollow(identity.id),
+            t`Failed to unfollow ${displayName} on ${sourceName}.`,
+        );
+    } else {
+        ensureProviderApplied(await provider.follow(identity.id), t`Failed to follow ${displayName} on ${sourceName}.`);
+    }
+
+    return { following: !currentlyFollowing };
+}
+
+/**
+ * `DM_TOGGLE_MUTE`: mute or unmute the DM peer's social profile, mirroring `useToggleMutedProfile`
+ * — including the confirmation apps/web always shows before a mute (never before an unmute). The
+ * host owns that modal, so the DM menu inherits the same guard; a dismissal answers `null`, which
+ * the DM app treats as "nothing happened", exactly like the login case.
+ *
+ * As with the follow handler, the hook's `captureMuteEvent` telemetry is deliberately skipped: the
+ * bridge does not carry the full `Profile` it takes.
+ */
+export async function handleDmToggleMute({
+    identity,
+    handle,
+    currentlyMuted,
+}: IframeBridgeRequestArguments[IframeBridgeMethod.DM_TOGGLE_MUTE]): Promise<{ muted: boolean } | null> {
+    const source = resolveDmPeerSource(identity.source);
+    if (!source) return null;
+    if (!ensureSignedInFor(source)) return null;
+
+    const displayName = resolvePeerDisplayName(identity, handle);
+
+    if (!currentlyMuted) {
+        const confirmed = await openAndWaitForCloseConfirmModal({
+            title: t`Mute ${displayName}`,
+            variant: 'normal',
+            content: t`All posts from ${displayName} will be hidden from you`,
+            contentClass: 'text-main',
+        });
+        if (!confirmed) return null;
+    }
+
+    const provider: Provider = resolveSocialMediaProvider(source);
+    // The block fallback is `useToggleMutedProfile`'s, for a network that only implements blocking.
+    // Lens — the only source DM sends today — implements mute directly.
+    const mute = provider.muteProfile ?? provider.blockProfile;
+    const unmute = provider.unmuteProfile ?? provider.unblockProfile;
+    if (!mute || !unmute) {
+        logger.error('[dm bridge] the source cannot mute profiles:', source);
+        return null;
+    }
+
+    const sourceName = resolveSourceName(source);
+    if (currentlyMuted) {
+        ensureProviderApplied(await unmute(identity.id), t`Failed to unmute ${displayName} on ${sourceName}.`);
+    } else {
+        ensureProviderApplied(await mute(identity.id), t`Failed to mute ${displayName} on ${sourceName}.`);
+    }
+
+    return { muted: !currentlyMuted };
 }
 
 /** `DM_OPEN_PREVIEW_MEDIA`: open the host's full-screen media preview over the iframe. */

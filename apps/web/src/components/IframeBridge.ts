@@ -16,9 +16,12 @@ import { type Address, isHex, toHex, type WalletClient } from 'viem';
 import { getWalletClient } from 'wagmi/actions';
 
 import {
+    handleDmGetProfileRelation,
     handleDmOpenPreviewMedia,
     handleDmRefreshLensSession,
     handleDmRequestTip,
+    handleDmToggleFollow,
+    handleDmToggleMute,
 } from '#/components/dmBridgeHandlers.js';
 import { loadWagmiClient } from '#/configs/wagmiClientLoader.js';
 import { IS_MOBILE_DEVICE } from '#/constants/browser.js';
@@ -326,6 +329,9 @@ const createAllEvents = (router: ReturnType<typeof useRouter>) => {
         [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: async (params) => {
             handleDmOpenPreviewMedia(params);
         },
+        [IframeBridgeMethod.DM_GET_PROFILE_RELATION]: handleDmGetProfileRelation,
+        [IframeBridgeMethod.DM_TOGGLE_FOLLOW]: handleDmToggleFollow,
+        [IframeBridgeMethod.DM_TOGGLE_MUTE]: handleDmToggleMute,
         [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: async () => {
             throw new NotImplementedError();
         },

@@ -1,7 +1,9 @@
 import { AttachmentType, Source } from '@dimensiondev/enums';
 import { envs } from '@dimensiondev/envs/dm';
 import {
+    type DmBridgeIdentity,
     type DmPreviewMediaItem,
+    type DmProfileRelation,
     type DmTipIneligible,
     type DmTipIneligibleReason,
     type DmTipResult,
@@ -29,6 +31,15 @@ function isEmbedded() {
         // A cross-origin parent throws on access; that still means we are framed.
         return true;
     }
+}
+
+/**
+ * Whether there is a host to ask at all. Components use it to tell "the host declined" apart from
+ * "there is no host": an action that can only ever run through firefly.social has to say so
+ * standalone rather than present a button that quietly does nothing.
+ */
+export function isHostAvailable() {
+    return isEmbedded();
 }
 
 function resolveHostUrl(path: string) {
@@ -102,6 +113,10 @@ export function enqueueInfoMessage(message: string) {
     enqueueMessage('info', message);
 }
 
+export function enqueueSuccessMessage(message: string) {
+    enqueueMessage('success', message);
+}
+
 /**
  * Reports a failed operation: the thrown error's own message when it carries one (an Orb API
  * rejection usually explains itself better than a generic line), otherwise `fallback`. The
@@ -155,11 +170,12 @@ export function openPreviewMedia({ index, medias }: DmPreviewMediaOptions) {
 }
 
 /**
- * How long a tip request may stay open. Unlike every other bridge call, this one waits on a person
- * working through a modal and approving a wallet transaction; the bridge's three-minute default
- * would abandon a tip that then settles on-chain, leaving the payment made and no message posted.
+ * How long a host request that waits on a *person* may stay open — a modal they have to work
+ * through, a wallet approval they have to sign. The bridge's three-minute default would abandon
+ * such a request while it is still going: a tip that then settles on-chain leaves the payment made
+ * and no message posted, and a Lens follow that needs a signature is no different.
  */
-const TIP_REQUEST_TIMEOUT_MS = 30 * 60 * 1000;
+const INTERACTIVE_REQUEST_TIMEOUT_MS = 30 * 60 * 1000;
 
 /**
  * Opens the host's TipsModal for `identity` and resolves with the confirmed tip, a
@@ -169,7 +185,7 @@ const TIP_REQUEST_TIMEOUT_MS = 30 * 60 * 1000;
  * Standalone (unframed) counts as ineligible rather than dismissed: there is no host to tip through.
  */
 export async function requestTip(
-    identity: { source: string; id: string },
+    identity: DmBridgeIdentity,
     handle: string | null,
 ): Promise<DmTipResult | DmTipIneligible | null> {
     if (!isEmbedded()) return { ineligible: true, reason: 'tips-disabled' };
@@ -178,7 +194,7 @@ export async function requestTip(
         return await iframeBridgeProvider.request(
             IframeBridgeMethod.DM_REQUEST_TIP,
             { identity, handle },
-            { timeoutMs: TIP_REQUEST_TIMEOUT_MS },
+            { timeoutMs: INTERACTIVE_REQUEST_TIMEOUT_MS },
         );
     } catch (error) {
         logger.error('The host could not complete the tip.', error);
@@ -186,8 +202,79 @@ export async function requestTip(
     }
 }
 
+/**
+ * Asks the host how the signed-in account relates to the peer's social profile — followed, muted —
+ * so the conversation menu can label its Follow/Mute items.
+ *
+ * Never rejects: a relation the host cannot supply (nobody signed in there, a failed lookup, or no
+ * host at all) is not worth a snackbar, and the menu falls back to its default labels.
+ */
+export async function getProfileRelation(
+    identity: DmBridgeIdentity,
+    handle: string | null,
+): Promise<DmProfileRelation | null> {
+    if (!isEmbedded()) return null;
+
+    try {
+        return await iframeBridgeProvider.request(IframeBridgeMethod.DM_GET_PROFILE_RELATION, { identity, handle });
+    } catch (error) {
+        logger.error('The host could not resolve the peer relation.', error);
+        return null;
+    }
+}
+
+/**
+ * Follows or unfollows the peer's social profile through the host, which owns the social sessions
+ * and the wallet. Resolves with the new state, or null when nothing changed and nothing is wrong —
+ * the host sent the user to log in, or there is no host to act through.
+ *
+ * Rejects only on a real failure, which the caller reports; the toggle can outlast the bridge
+ * default because the host may have to take the user through a wallet signature.
+ */
+export async function toggleProfileFollow(
+    identity: DmBridgeIdentity,
+    handle: string | null,
+    currentlyFollowing: boolean,
+): Promise<{ following: boolean } | null> {
+    if (!isEmbedded()) return null;
+
+    try {
+        return await iframeBridgeProvider.request(
+            IframeBridgeMethod.DM_TOGGLE_FOLLOW,
+            { identity, handle, currentlyFollowing },
+            { timeoutMs: INTERACTIVE_REQUEST_TIMEOUT_MS },
+        );
+    } catch (error) {
+        logger.error('The host could not change the follow state.', error);
+        throw error;
+    }
+}
+
+/**
+ * Mutes or unmutes the peer's social profile through the host. Null carries the same meaning as in
+ * {@link toggleProfileFollow}, plus the case where the user dismissed the host's mute confirmation.
+ */
+export async function toggleProfileMute(
+    identity: DmBridgeIdentity,
+    handle: string | null,
+    currentlyMuted: boolean,
+): Promise<{ muted: boolean } | null> {
+    if (!isEmbedded()) return null;
+
+    try {
+        return await iframeBridgeProvider.request(
+            IframeBridgeMethod.DM_TOGGLE_MUTE,
+            { identity, handle, currentlyMuted },
+            { timeoutMs: INTERACTIVE_REQUEST_TIMEOUT_MS },
+        );
+    } catch (error) {
+        logger.error('The host could not change the mute state.', error);
+        throw error;
+    }
+}
+
 export { isDmTipIneligible };
-export type { DmTipIneligible, DmTipIneligibleReason, DmTipResult };
+export type { DmBridgeIdentity, DmProfileRelation, DmTipIneligible, DmTipIneligibleReason, DmTipResult };
 
 /**
  * Asks the host to renew the Lens session for `account` and write it back to the shared

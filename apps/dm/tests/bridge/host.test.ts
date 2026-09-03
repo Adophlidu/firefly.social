@@ -3,7 +3,15 @@
 import { IframeBridgeMethod } from '@dimensiondev/iframe-bridge';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { enqueueMessageFromError, requestTip, resolveHostPath } from '#/bridge/host.js';
+import {
+    enqueueMessageFromError,
+    getProfileRelation,
+    isHostAvailable,
+    requestTip,
+    resolveHostPath,
+    toggleProfileFollow,
+    toggleProfileMute,
+} from '#/bridge/host.js';
 
 const { request } = vi.hoisted(() => ({ request: vi.fn() }));
 
@@ -59,6 +67,108 @@ describe('requestTip', () => {
             ineligible: true,
             reason: 'self-tip',
         });
+    });
+});
+
+const PEER = { source: 'Lens', id: '0xpeer' };
+
+describe('isHostAvailable', () => {
+    test('reports whether there is a host to act through', () => {
+        // Components need this to tell "the host declined" apart from "there is no host", so an
+        // action that only exists through firefly.social can say so instead of doing nothing.
+        expect(isHostAvailable()).toBe(false);
+
+        pretendEmbedded();
+        expect(isHostAvailable()).toBe(true);
+    });
+});
+
+describe('getProfileRelation', () => {
+    test('asks the host for the peer relation on the bridge default timeout', async () => {
+        pretendEmbedded();
+        request.mockResolvedValue({ following: true, muted: false });
+
+        await expect(getProfileRelation(PEER, 'peer.lens')).resolves.toEqual({ following: true, muted: false });
+
+        const [method, params, options] = request.mock.calls[0];
+        expect(method).toBe(IframeBridgeMethod.DM_GET_PROFILE_RELATION);
+        expect(params).toEqual({ identity: PEER, handle: 'peer.lens' });
+        // A plain lookup needs no room for a person, so it keeps the default window.
+        expect(options).toBeUndefined();
+    });
+
+    test('answers null instead of rejecting when the host cannot say', async () => {
+        // The labels simply stay at their defaults; a failed relation is not worth a snackbar.
+        pretendEmbedded();
+        request.mockRejectedValue(new Error('no lens session'));
+
+        await expect(getProfileRelation(PEER, null)).resolves.toBeNull();
+    });
+
+    test('answers null without touching the host when not embedded', async () => {
+        await expect(getProfileRelation(PEER, null)).resolves.toBeNull();
+        expect(request).not.toHaveBeenCalled();
+    });
+});
+
+describe('toggleProfileFollow', () => {
+    test('sends the state the menu is showing and gives the host time to sign', async () => {
+        pretendEmbedded();
+        request.mockResolvedValue({ following: true });
+
+        await expect(toggleProfileFollow(PEER, 'peer.lens', false)).resolves.toEqual({ following: true });
+
+        const [method, params, options] = request.mock.calls[0];
+        expect(method).toBe(IframeBridgeMethod.DM_TOGGLE_FOLLOW);
+        expect(params).toEqual({ identity: PEER, handle: 'peer.lens', currentlyFollowing: false });
+        // A Lens follow can take the user through a wallet signature, which routinely outlasts the
+        // bridge's three-minute default.
+        expect(options.timeoutMs).toBeGreaterThan(3 * 60 * 1000);
+    });
+
+    test('passes the host null through — a login prompt is not a failure', async () => {
+        pretendEmbedded();
+        request.mockResolvedValue(null);
+
+        await expect(toggleProfileFollow(PEER, null, true)).resolves.toBeNull();
+    });
+
+    test('rejects so the menu can report a genuine failure', async () => {
+        pretendEmbedded();
+        request.mockRejectedValue(new Error('lens said no'));
+
+        await expect(toggleProfileFollow(PEER, null, false)).rejects.toThrow('lens said no');
+    });
+
+    test('answers null without touching the host when not embedded', async () => {
+        await expect(toggleProfileFollow(PEER, null, false)).resolves.toBeNull();
+        expect(request).not.toHaveBeenCalled();
+    });
+});
+
+describe('toggleProfileMute', () => {
+    test('sends the state the menu is showing and gives the host time to confirm', async () => {
+        pretendEmbedded();
+        request.mockResolvedValue({ muted: true });
+
+        await expect(toggleProfileMute(PEER, 'peer.lens', false)).resolves.toEqual({ muted: true });
+
+        const [method, params, options] = request.mock.calls[0];
+        expect(method).toBe(IframeBridgeMethod.DM_TOGGLE_MUTE);
+        expect(params).toEqual({ identity: PEER, handle: 'peer.lens', currentlyMuted: false });
+        expect(options.timeoutMs).toBeGreaterThan(3 * 60 * 1000);
+    });
+
+    test('rejects so the menu can report a genuine failure', async () => {
+        pretendEmbedded();
+        request.mockRejectedValue(new Error('lens said no'));
+
+        await expect(toggleProfileMute(PEER, null, true)).rejects.toThrow('lens said no');
+    });
+
+    test('answers null without touching the host when not embedded', async () => {
+        await expect(toggleProfileMute(PEER, null, false)).resolves.toBeNull();
+        expect(request).not.toHaveBeenCalled();
     });
 });
 

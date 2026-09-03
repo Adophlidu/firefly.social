@@ -1632,6 +1632,9 @@ msgstr "Ask anything"
 msgid "Transaction"
 msgstr "Transaction"
 
+msgid "Failed to unmute {displayName} on {sourceName}."
+msgstr "Failed to unmute {displayName} on {sourceName}."
+
 msgid "Paragraph article"
 msgstr "Paragraph article"
 
@@ -1685,6 +1688,9 @@ msgstr "Visit mask.io"
 
 msgid "Queried 1 social network"
 msgstr "Queried 1 social network"
+
+msgid "Failed to mute {displayName} on {sourceName}."
+msgstr "Failed to mute {displayName} on {sourceName}."
 
 msgid "1D"
 msgstr "1D"
@@ -1760,6 +1766,9 @@ msgstr "Suggested answers"
 
 msgid "My Wallets"
 msgstr "My Wallets"
+
+msgid "Failed to unfollow {displayName} on {sourceName}."
+msgstr "Failed to unfollow {displayName} on {sourceName}."
 
 msgid "Password cannot be a sequence or repeated digits. Please try again."
 msgstr "Password cannot be a sequence or repeated digits. Please try again."
@@ -3717,6 +3726,9 @@ msgstr "Get Followers"
 msgid "Deposit"
 msgstr "Deposit"
 
+msgid "Failed to follow {displayName} on {sourceName}."
+msgstr "Failed to follow {displayName} on {sourceName}."
+
 msgid "<0/> Loading"
 msgstr "<0/> Loading"
 
@@ -4580,6 +4592,9 @@ msgstr "Please confirm login in the app"
 msgid "Website"
 msgstr "Website"
 
+msgid "All posts from {displayName} will be hidden from you"
+msgstr "All posts from {displayName} will be hidden from you"
+
 #. placeholder {0}: post.mirrors.find((profile) => !isSameProfile(profile, currentProfile)) ?.displayName
 msgid "<0>You</0> and {0} recasted"
 msgstr "<0>You</0> and {0} recasted"
@@ -5234,6 +5249,9 @@ msgstr "Unmute"
 
 msgid "Final outcome: {outcomeLabel}"
 msgstr "Final outcome: {outcomeLabel}"
+
+msgid "Mute {displayName}"
+msgstr "Mute {displayName}"
 
 msgid "{bytecodeBytes} bytes"
 msgstr "{bytecodeBytes} bytes"

@@ -135,6 +135,15 @@ export const FireflyWalletIframeBridge = memo(function IframeBridge() {
             [IframeBridgeMethod.DM_OPEN_PREVIEW_MEDIA]: async () => {
                 throw new Error('Not implemented');
             },
+            [IframeBridgeMethod.DM_GET_PROFILE_RELATION]: async () => {
+                throw new Error('Not implemented');
+            },
+            [IframeBridgeMethod.DM_TOGGLE_FOLLOW]: async () => {
+                throw new Error('Not implemented');
+            },
+            [IframeBridgeMethod.DM_TOGGLE_MUTE]: async () => {
+                throw new Error('Not implemented');
+            },
             [IframeBridgeMethod.MASKO_PLAY_ANIMATION]: async () => {
                 throw new Error('Not implemented');
             },

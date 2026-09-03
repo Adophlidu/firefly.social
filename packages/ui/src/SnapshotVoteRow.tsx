@@ -28,7 +28,7 @@ export const SnapshotVoteRow = memo<SnapshotVoteRowProps>(function SnapshotVoteR
             {voter}
             <div className="flex-1">
                 <TextOverflowTooltip className="max-sm:block" placement="top-start" content={choiceLabel}>
-                    <span className="truncate text-main">{choiceLabel}</span>
+                    <span className="text-main truncate">{choiceLabel}</span>
                 </TextOverflowTooltip>
             </div>
 
