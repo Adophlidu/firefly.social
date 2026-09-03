@@ -9,6 +9,7 @@ import { mediaIconsCategory } from '#/catalog/entries/foundation/media-icons.js'
 import { navigationCategory } from '#/catalog/entries/foundation/navigation.js';
 import { overlaysCategory } from '#/catalog/entries/foundation/overlays.js';
 import { articleCategory } from '#/catalog/entries/product/article.js';
+import { calendarCategory } from '#/catalog/entries/product/calendar.js';
 import { chatCategory } from '#/catalog/entries/product/chat.js';
 import { clientToolsCategory } from '#/catalog/entries/product/client-tools.js';
 import { perpsCategory } from '#/catalog/entries/product/perps.js';
@@ -41,6 +42,7 @@ export const CATALOG: CatalogCategory[] = [
     sportsCategory,
     snapshotCategory,
     perpsCategory,
+    calendarCategory,
 ];
 
 export function getCategoriesBySection(section: CatalogSection): CatalogCategory[] {

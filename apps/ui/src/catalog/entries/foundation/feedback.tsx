@@ -1,7 +1,6 @@
 import '@dimensiondev/ui/FootballLoading.css';
 
 import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
-import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { CardSkeleton } from '@dimensiondev/ui/CardSkeleton';
 import { CollapsedContent } from '@dimensiondev/ui/CollapsedContent';
 import { FootballLoading } from '@dimensiondev/ui/FootballLoading';
@@ -311,24 +310,6 @@ import { Link } from '#/components/Link.js';
                     usage: `import { AdvertisementSkeleton } from '@dimensiondev/ui/AdvertisementSkeleton';
 
 <AdvertisementSkeleton />`,
-                },
-            ],
-        },
-        {
-            slug: 'calendar-card-skeleton',
-            title: 'Calendar Card Skeleton',
-            description:
-                'Live @dimensiondev/ui/CalendarCardSkeleton — loading placeholder for the calendar events/news card, including its tab bar and date picker rows.',
-            examples: [
-                {
-                    render: (
-                        <div className="max-h-96 w-full max-w-md overflow-hidden rounded-lg border border-line">
-                            <CalendarCardSkeleton />
-                        </div>
-                    ),
-                    usage: `import { CalendarCardSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
-
-<CalendarCardSkeleton />`,
                 },
             ],
         },

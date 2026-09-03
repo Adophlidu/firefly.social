@@ -266,7 +266,7 @@ const [query, setQuery] = useState('');
             slug: 'date-picker',
             title: 'Date Picker',
             description:
-                'Live @dimensiondev/ui/DatePicker — a month-grid calendar popover, used for scheduling posts and Luma-event date filtering. Day-of-week abbreviations are translated via t (lingui). Click the button to open, disabled dates are outside allowedDates.',
+                'Live @dimensiondev/ui/DatePicker — a month-grid calendar popover, used for scheduling posts and Luma-event date filtering. Day-of-week abbreviations are translated via t (lingui). Click the button to open, disabled dates are outside allowedDates. The Calendar card (Product › Calendar) composes this primitive.',
             examples: [
                 {
                     render: <DatePickerDemo />,
