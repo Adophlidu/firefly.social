@@ -42,6 +42,7 @@
         "@dimensiondev/iframe-bridge": "workspace:^",
         "@dimensiondev/kline-core": "^1.3.0",
         "@dimensiondev/kline-hyperliquid": "^1.3.0",
+        "@dimensiondev/md5": "workspace:^",
         "@dimensiondev/native-bridge": "workspace:^",
         "@dimensiondev/orb-chat": "workspace:^",
         "@dimensiondev/perps-core": "^1.3.0",

@@ -1,4 +1,4 @@
-import { Md5 } from '@dimensiondev/workers-shared/helpers/md5.js';
+import { Md5 } from '@dimensiondev/md5';
 import type { Context } from 'hono';
 
 import { getParagraphArticleIdWithLink } from '#/getParagraphArticleIdWithLink.js';

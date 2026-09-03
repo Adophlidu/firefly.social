@@ -1,5 +1,5 @@
 import { useAsyncFn } from '@dimensiondev/hooks/useAsyncFn';
-import { Md5 } from '@dimensiondev/utils/md5';
+import { Md5 } from '@dimensiondev/md5';
 import { Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';

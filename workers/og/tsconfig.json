@@ -7,6 +7,7 @@
     "include": ["src/**/*"],
     "references": [
         { "path": "../../packages/enums" },
+        { "path": "../../packages/md5" },
         { "path": "../bsky" },
         { "path": "../frame" },
         { "path": "../oembed" },
