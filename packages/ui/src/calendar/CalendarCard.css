@@ -1,0 +1,52 @@
+/* Tab-bar styling for CalendarCard. Import once per app that renders it
+   (apps/web also ships an identical copy inside its globals.css). */
+
+.calendar-tab-list .tabItem {
+    color: #fff;
+}
+
+.calendar-tab-list .activeTabItem {
+    background-color: #fff;
+    color: rgba(7 16 27); /* #07101b */
+}
+
+@media (prefers-color-scheme: dark) {
+    .calendar-tab-list {
+        background:
+            linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%),
+            linear-gradient(90deg, rgba(28, 104, 243, 0.2) 0%, rgba(69, 163, 251, 0.2) 100%), rgb(255, 255, 255);
+    }
+
+    .calendar-tab-list .tabItem {
+        color: #767f8d;
+    }
+
+    .calendar-tab-list .activeTabItem {
+        background-color: #000;
+        color: #fff;
+    }
+}
+
+.light .calendar-tab-list .tabItem {
+    color: #fff;
+}
+
+.light .calendar-tab-list .activeTabItem {
+    background-color: #fff;
+    color: rgba(7 16 27); /* #07101b */
+}
+
+.dark .calendar-tab-list {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%),
+        linear-gradient(90deg, rgba(28, 104, 243, 0.2) 0%, rgba(69, 163, 251, 0.2) 100%), rgb(255, 255, 255);
+}
+
+.dark .calendar-tab-list .tabItem {
+    color: #767f8d;
+}
+
+.dark .calendar-tab-list .activeTabItem {
+    background-color: #000;
+    color: #fff;
+}

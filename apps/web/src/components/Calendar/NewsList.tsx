@@ -2,6 +2,8 @@
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
+import { CalendarNewsItem } from '@dimensiondev/ui/calendar/CalendarNewsItem';
+import type { ParsedEvent } from '@dimensiondev/ui/calendar/calendarTypes';
 import { EventSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { Loading } from '@dimensiondev/ui/Loading';
@@ -10,9 +12,7 @@ import { Trans } from '@lingui/react/macro';
 import { useMemo, useRef } from 'react';
 
 import { useNewsList } from '#/components/Calendar/hooks/useEventList.js';
-import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
-import type { ParsedEvent } from '#/types/calendar.js';
 
 interface NewsListProps {
     date: Date;
@@ -84,33 +84,7 @@ export function NewsList({ date }: NewsListProps) {
                     <div className="text-sm" key={group.label}>
                         <p className="p-2 font-bold leading-none">{group.label}</p>
                         {group.events.map((event) => (
-                            <Link
-                                className="flex cursor-pointer flex-col gap-2 border-b border-line p-2 outline-none last:border-none hover:no-underline"
-                                key={event.event_url}
-                                href={event.event_url}
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <div className="flex w-full justify-between">
-                                    {event.project ? (
-                                        <div className="flex items-center gap-2">
-                                            <Image
-                                                className="overflow-hidden rounded-full"
-                                                src={event.project.logo}
-                                                width={24}
-                                                height={24}
-                                                alt={event.project.name}
-                                            />
-                                            <p className="text-xs font-bold text-main">{event.project.name}</p>
-                                        </div>
-                                    ) : null}
-                                    <p className="flex items-center justify-center rounded-md bg-bg px-2 py-1 text-center text-xs text-main">
-                                        {event.event_type}
-                                    </p>
-                                </div>
-                                <p className="text-main">{event.event_title}</p>
-                                <p className="text-xs text-second">{event.event_description}</p>
-                            </Link>
+                            <CalendarNewsItem key={event.event_url} event={event} LinkComponent={Link} />
                         ))}
                     </div>
                 );

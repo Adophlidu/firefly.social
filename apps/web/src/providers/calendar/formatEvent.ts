@@ -1,7 +1,7 @@
+import type { Event, ParsedEvent } from '@dimensiondev/ui/calendar/calendarTypes';
 import { compact } from 'lodash-es';
 
 import { formatEventDate } from '#/providers/calendar/formatEventDate.js';
-import type { Event, ParsedEvent } from '#/types/calendar.js';
 
 interface LumaRawEvent {
     calendar: {

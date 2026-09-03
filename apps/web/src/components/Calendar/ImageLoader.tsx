@@ -1,7 +1,5 @@
-import { LoadingIcon } from '@dimensiondev/ui/LoadingIcon';
-import { useState } from 'react';
+import { CalendarPosterImage } from '@dimensiondev/ui/calendar/CalendarPosterImage';
 
-import { Image } from '#/components/Image.js';
 import { useIsDarkMode } from '#/hooks/useIsDarkMode.js';
 
 interface ImageLoaderProps {
@@ -13,32 +11,5 @@ const MASK_LIGHT_FALLBACK = new URL('./assets/mask.light.svg', import.meta.url).
 
 export function ImageLoader({ src }: ImageLoaderProps) {
     const isDark = useIsDarkMode();
-
-    const [loaded, setLoaded] = useState(false);
-    const [failed, setFailed] = useState(false);
-
-    return (
-        <div className="relative flex h-[156px] w-full items-center justify-center rounded-md bg-bg">
-            {!failed ? (
-                <Image
-                    alt="poster"
-                    src={src}
-                    width={450}
-                    height={150}
-                    className="h-[156px] w-full rounded-md object-cover"
-                    onLoad={() => setLoaded(true)}
-                    onError={() => {
-                        setFailed(true);
-                    }}
-                />
-            ) : (
-                <Image src={isDark ? MASK_DARK_FALLBACK : MASK_LIGHT_FALLBACK} width={60} height={60} alt="mask" />
-            )}
-            {!loaded && !failed ? (
-                <div className="absolute left-1/2 top-1/2 text-main">
-                    <LoadingIcon size={20} />
-                </div>
-            ) : null}
-        </div>
-    );
+    return <CalendarPosterImage src={src} fallbackSrc={isDark ? MASK_DARK_FALLBACK : MASK_LIGHT_FALLBACK} />;
 }

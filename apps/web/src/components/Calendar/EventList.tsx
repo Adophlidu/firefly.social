@@ -1,20 +1,16 @@
 'use client';
 
-import CalendarIcon from '@dimensiondev/assets/calendar.svg';
-import LocationIcon from '@dimensiondev/assets/location.svg';
 import { EMPTY_LIST } from '@dimensiondev/constants';
 import { useUpdateEffect } from '@dimensiondev/hooks/useUpdateEffect';
+import { CalendarEventItem } from '@dimensiondev/ui/calendar/CalendarEventItem';
 import { EventSkeleton } from '@dimensiondev/ui/CalendarCardSkeleton';
 import { ElementAnchor } from '@dimensiondev/ui/ElementAnchor';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { NoResultsFallback } from '@dimensiondev/ui/NoResultsFallback';
 import { Trans } from '@lingui/react/macro';
-import { format } from 'date-fns';
 import { useRef } from 'react';
 
 import { useLumaEvents } from '#/components/Calendar/hooks/useLumaEvents.js';
-import { ImageLoader } from '#/components/Calendar/ImageLoader.js';
-import { Image } from '#/components/Image.js';
 import { Link } from '#/components/Link.js';
 
 interface EventListProps {
@@ -61,42 +57,9 @@ export function EventList({ date }: EventListProps) {
             ref={listRef}
         >
             <div className="pt-3">
-                {data.map((event) => {
-                    return (
-                        <Link
-                            key={event.event_id}
-                            className="flex cursor-pointer flex-col gap-2 border-b border-line p-2 text-main outline-none last:border-none hover:no-underline"
-                            href={event.event_url}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                        >
-                            {event.host_name && event.host_avatar ? (
-                                <div className="flex w-full justify-between">
-                                    <div className="flex items-center gap-2">
-                                        <Image
-                                            src={event.host_avatar}
-                                            className="overflow-hidden rounded-full"
-                                            width={24}
-                                            height={24}
-                                            alt={event.host_name}
-                                        />
-                                        <p className="text-xs font-bold leading-4">{event.host_name}</p>
-                                    </div>
-                                </div>
-                            ) : null}
-                            <p className="text-sm">{event.event_description || event.event_title}</p>
-                            <p className="flex items-center gap-3 text-[13px] leading-[18px] text-main">
-                                <LocationIcon width={18} height={18} className="shrink-0" />
-                                {event.event_full_location}
-                            </p>
-                            <p className="flex items-center gap-3 text-[13px] leading-[18px] text-main">
-                                <CalendarIcon className="shrink-0" width={18} height={18} />
-                                {format(event.event_date, 'MMM dd, yyyy HH:mm')}
-                            </p>
-                            <ImageLoader src={event.poster_url} />
-                        </Link>
-                    );
-                })}
+                {data.map((event) => (
+                    <CalendarEventItem key={event.event_id} event={event} LinkComponent={Link} />
+                ))}
                 {hasNextPage ? (
                     <ElementAnchor className="h-8" callback={() => fetchNextPage()}>
                         {isFetching ? <Loading className="text-main" /> : null}

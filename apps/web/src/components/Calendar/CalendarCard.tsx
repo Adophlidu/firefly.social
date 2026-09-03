@@ -1,38 +1,36 @@
 'use client';
 
 import { EMPTY_LIST } from '@dimensiondev/constants';
-import { classNames } from '@dimensiondev/utils/classNames';
-import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
+import { CalendarCard as CalendarCardUI } from '@dimensiondev/ui/calendar/CalendarCard';
+import { EventProvider } from '@dimensiondev/ui/calendar/calendarTypes';
 import { Trans } from '@lingui/react/macro';
 import { isSameDay } from 'date-fns';
 import { minBy } from 'lodash-es';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { DatePickerTab } from '#/components/Calendar/DatePickerTab.js';
 import { EventList } from '#/components/Calendar/EventList.js';
 import { useAllowedDateStrings, useAvailableDates } from '#/components/Calendar/hooks/useAvailableDates.js';
 import { NewsList } from '#/components/Calendar/NewsList.js';
-import { EventProvider } from '#/types/calendar.js';
+
+const TAB_IDS = ['news', 'events'] as const;
 
 export function CalendarCard() {
-    const tabs = [
-        {
-            label: <Trans>News</Trans>,
-            value: 'news',
-        },
-        {
-            label: <Trans>Events</Trans>,
-            value: 'events',
-        },
-    ] as const;
+    const tabs = useMemo(
+        () => [
+            { id: 'news', label: <Trans>News</Trans> },
+            { id: 'events', label: <Trans>Events</Trans> },
+        ],
+        [],
+    );
 
     const [currentTabIndex, setCurrentTabIndex] = useState(0);
     const isNews = currentTabIndex === 0;
     const provider = isNews ? EventProvider.CoinCarp : EventProvider.Luma;
+
     const [date, setDate] = useState(() => {
-        const d = new Date(Math.floor(Date.now() / 1000) * 1000);
-        return tabs.map(() => d);
-    }); // round to seconds
+        const d = new Date(Math.floor(Date.now() / 1000) * 1000); // round to seconds
+        return TAB_IDS.map(() => d);
+    });
     const [pickerDate, setPickerDate] = useState(date);
     const [open, setOpen] = useState(false);
 
@@ -63,43 +61,23 @@ export function CalendarCard() {
     const onMonthChange = useCallback((date: Date) => setPickerDate(replaceCurrentTab(date)), [replaceCurrentTab]);
 
     return (
-        <div className="relative flex flex-col rounded-xl">
-            <TabGroup selectedIndex={currentTabIndex} onChange={setCurrentTabIndex}>
-                <TabList className="calendar-tab-list flex rounded-t-xl bg-[#9250FF80] bg-none px-4 pt-2">
-                    {tabs.map((x, i) => (
-                        <Tab
-                            className={classNames(
-                                'flex-1 rounded-t-xl px-4 py-[11px] font-bold leading-none outline-none',
-                                {
-                                    tabItem: currentTabIndex !== i,
-                                    activeTabItem: currentTabIndex === i,
-                                },
-                            )}
-                            key={x.value}
-                        >
-                            {x.label}
-                        </Tab>
-                    ))}
-                </TabList>
-                <DatePickerTab
-                    isNews={isNews}
-                    open={open}
-                    onToggle={setOpen}
-                    date={date[currentTabIndex]}
-                    allowedDates={allowedDates}
-                    highlightAllowedOnly
-                    onChange={onDateChange}
-                    onMonthChange={onMonthChange}
-                />
-                <TabPanels className="rounded-b-xl border border-t-0 border-line px-2">
-                    <TabPanel>
-                        <NewsList date={date[currentTabIndex]} />
-                    </TabPanel>
-                    <TabPanel>
-                        <EventList date={date[currentTabIndex]} />
-                    </TabPanel>
-                </TabPanels>
-            </TabGroup>
-        </div>
+        <CalendarCardUI
+            tabs={tabs}
+            activeTabId={TAB_IDS[currentTabIndex]}
+            onTabChange={(id) => setCurrentTabIndex(id === 'news' ? 0 : 1)}
+            date={date[currentTabIndex]}
+            onDateChange={onDateChange}
+            pickerOpen={open}
+            onPickerToggle={setOpen}
+            allowedDates={allowedDates}
+            onMonthChange={onMonthChange}
+            renderPanel={(id) =>
+                id === 'news' ? (
+                    <NewsList date={date[currentTabIndex]} />
+                ) : (
+                    <EventList date={date[currentTabIndex]} />
+                )
+            }
+        />
     );
 }

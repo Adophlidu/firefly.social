@@ -1,8 +1,8 @@
+import type { EventProvider } from '@dimensiondev/ui/calendar/calendarTypes';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { addDays, startOfMonth } from 'date-fns';
 
 import { getAvailableDates } from '#/providers/calendar/getAvailableDates.js';
-import type { EventProvider } from '#/types/calendar.js';
 
 function availableDatesOptions(type: EventProvider, date: Date, enabled: boolean) {
     const startTime = startOfMonth(date).getTime();
