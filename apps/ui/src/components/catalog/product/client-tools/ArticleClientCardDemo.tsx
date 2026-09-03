@@ -1,6 +1,6 @@
 'use client';
 
-import { type ArticleCardData,ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
+import { type ArticleCardData, ArticleClientCard } from '@dimensiondev/ui/ArticleClientCard';
 import { memo } from 'react';
 
 const WITH_COVER: ArticleCardData = {

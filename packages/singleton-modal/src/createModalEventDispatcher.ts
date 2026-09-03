@@ -19,6 +19,13 @@ export interface CreateModalEventDispatcherOptions<TName extends string> {
     ensureHost?: (name: TName) => Promise<unknown> | null | undefined;
     /** Called on every dispatch (e.g. warm a related stack). */
     onDispatch?: (name: TName, action: ModalEventAction) => void;
+    /**
+     * Called on the dispatch a listener actually handled — the first one when the modal is
+     * already mounted, otherwise the retry that lands once its deferred host mounts. For an
+     * open that is the moment the dialog appears, which the unhandled dispatches before it
+     * are not: they can precede it by seconds while the host chunk loads.
+     */
+    onHandled?: (name: TName, action: ModalEventAction) => void;
     warn?: (message: string) => void;
     retryInterval?: number;
     retryAttempts?: number;
@@ -30,6 +37,7 @@ export function createModalEventDispatcher<TName extends string>(options: Create
         getDocument = () => (typeof document === 'undefined' ? undefined : document),
         ensureHost,
         onDispatch,
+        onHandled,
         warn = (message) => console.warn(message),
         retryInterval = 50,
         retryAttempts = 60,
@@ -43,7 +51,10 @@ export function createModalEventDispatcher<TName extends string>(options: Create
         // `detail`/`cancelable` last so `init` can never disable handled-detection.
         const event = new CustomEvent(eventName, { ...init, detail, cancelable: true });
         getDocument()?.dispatchEvent(event);
-        return event.defaultPrevented;
+        if (!event.defaultPrevented) return false;
+
+        onHandled?.(detail.name, detail.action);
+        return true;
     }
 
     function redispatchUntilHandled(

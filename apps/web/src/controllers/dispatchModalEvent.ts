@@ -117,12 +117,36 @@ function ensureModalHost(name: keyof ModalEvents): Promise<unknown> | null {
     return tasks.length ? Promise.all(tasks) : null;
 }
 
+/**
+ * Hands focus back to the host document at the moment a dialog opens over an iframe.
+ *
+ * headless-ui's outside-click detection counts "the window lost focus while `activeElement` is an
+ * iframe" as a click outside the dialog. On `/messages` everything under a host modal *is* the DM
+ * iframe, so focus left inside it can dismiss the modal on the next window blur without the user
+ * touching anything — the tips modal and the media preview both open with a live `onClose` there.
+ *
+ * It runs on the handled dispatch rather than at the call site because the deferred cluster can
+ * mount seconds later; blurring earlier leaves the whole gap for focus to return to the iframe.
+ * The tradeoff: the iframe loses its caret as the dialog covers it, and every real dismissal
+ * (close button, Escape, backdrop) is untouched.
+ */
+function releaseIframeFocus() {
+    // Matched on `tagName` rather than `instanceof`: this module is reachable from the RSC layer,
+    // where the DOM constructors are not globals.
+    const active = bom.document?.activeElement;
+    if (active?.tagName === 'IFRAME') (active as HTMLIFrameElement).blur();
+}
+
 const dispatcher = createModalEventDispatcher<keyof ModalEvents>({
     eventPrefix: EVENT_MODAL,
     getDocument: () => bom.document,
     ensureHost: ensureModalHost,
     onDispatch: (name) => {
         if (WALLET_FLOW_MODALS.has(name)) void activateWalletStack();
+    },
+    onHandled: (_, action) => {
+        // Opens only: on close, focus belongs back inside whatever the dialog covered.
+        if (action === 'open' || action === 'openAndWaitForClose') releaseIframeFocus();
     },
     warn: (message) => logger.warn(message),
 });
