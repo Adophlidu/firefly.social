@@ -1,5 +1,6 @@
 import { type RestrictionType, Source } from '@dimensiondev/enums';
 
+import { SOCIAL_API_URL } from '#/constants/socialApi.js';
 import { fetch } from '#/helpers/fetch.js';
 import { updateCurrentSessionToStorage } from '#/helpers/updateCurrentSessionToStorage.js';
 import { ensureLensSessionIsValid } from '#/providers/lens/ensureLensSessionIsValid.js';
@@ -7,8 +8,6 @@ import { formatLensPostRules } from '#/providers/lens/formatLensPostRules.js';
 import type { LensSession } from '#/providers/lens/Session.js';
 import { lensSessionHolder } from '#/providers/lens/SessionHolder.js';
 import type { ProfileEditable } from '#/providers/types/SocialMedia.js';
-
-const LENS_SOCIAL_API_URL = 'https://firefly-graph.r2d2.to';
 
 interface LensSocialApiPostOptions {
     feed?: string;
@@ -59,7 +58,7 @@ async function createLensPost(
 ): Promise<{ postId: string }> {
     const session = await getValidLensSession();
     const response = await fetch(
-        `${LENS_SOCIAL_API_URL}/v1/posts/lens${path}`,
+        `${SOCIAL_API_URL}/v1/posts/lens${path}`,
         {
             method: 'POST',
             headers: {
@@ -86,7 +85,7 @@ async function createLensPost(
 async function requestLensPostAction(path: string, method: 'DELETE' | 'POST'): Promise<LensSocialApiResponse['data']> {
     const session = await getValidLensSession();
     const response = await fetch(
-        `${LENS_SOCIAL_API_URL}/v1/posts/lens${path}`,
+        `${SOCIAL_API_URL}/v1/posts/lens${path}`,
         {
             method,
             headers: {
@@ -111,7 +110,7 @@ async function requestLensProfileAction(
 ): Promise<LensSocialApiResponse['data']> {
     const session = await getValidLensSession();
     const response = await fetch(
-        `${LENS_SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/${action}`,
+        `${SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/${action}`,
         {
             method,
             headers: {
@@ -134,7 +133,7 @@ async function getLensProfileFriendship(
 ): Promise<{ isFollowing: boolean; isFollowedBack: boolean } | null> {
     const session = await getValidLensSession();
     const response = await fetch(
-        `${LENS_SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/friendship`,
+        `${SOCIAL_API_URL}/v1/profiles/lens/${encodeURIComponent(profileId)}/friendship`,
         {
             headers: {
                 'X-Platform-Token': encodePlatformToken(session.token),
@@ -260,7 +259,7 @@ export async function reportLensProfileViaSocialApi(profileId: string): Promise<
 export async function updateLensProfileViaSocialApi(profile: ProfileEditable): Promise<boolean> {
     const session = await getValidLensSession();
     const response = await fetch(
-        `${LENS_SOCIAL_API_URL}/v1/profiles/lens/me`,
+        `${SOCIAL_API_URL}/v1/profiles/lens/me`,
         {
             method: 'PUT',
             headers: {

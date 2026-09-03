@@ -88,7 +88,14 @@ describe('parseSwapDetail', () => {
     });
 
     it('returns null when a token leg is missing', () => {
-        expect(parseSwapDetail({ data: [{ from_token: { symbol: 'ETH', amount_num: '1' }, to_token: null }] }, 1, HASH, SITE)).toBeNull();
+        expect(
+            parseSwapDetail(
+                { data: [{ from_token: { symbol: 'ETH', amount_num: '1' }, to_token: null }] },
+                1,
+                HASH,
+                SITE,
+            ),
+        ).toBeNull();
         expect(parseSwapDetail({ data: [] }, 1, HASH, SITE)).toBeNull();
     });
 });

@@ -18,16 +18,16 @@ Closed catalog. Unknown `@firefly/…` names are ignored. Do not invent names.
 
 After `@dimensiondev/client-tools` is installed, each public tool is one JSON file in `schemas/`, named after the tool id without the `@firefly/` prefix:
 
-| File                              | `name`                       | Call this server tool first |
-| --------------------------------- | ---------------------------- | --------------------------- |
-| `schemas/sandbox-preview.json`    | `@firefly/sandbox-preview`   | `sandbox_preview`           |
-| `schemas/price-chart.json`        | `@firefly/price-chart`       | `crypto_quotes_latest`      |
-| `schemas/token-card.json`         | `@firefly/token-card`        | `crypto_quotes_latest`      |
-| `schemas/prediction-event.json`   | `@firefly/prediction-event`  | `prediction_events_search`  |
-| `schemas/prediction-trader.json`  | `@firefly/prediction-trader` | `prediction_traders_search` |
-| `schemas/article-card.json`       | `@firefly/article-card`      | `article_search`            |
-| `schemas/wallet-card.json`        | `@firefly/wallet-card`       | `wallet_identity_lookup`    |
-| `schemas/transaction-card.json`   | `@firefly/transaction-card`  | `onchain_swaps_lookup`      |
+| File                             | `name`                       | Call this server tool first |
+| -------------------------------- | ---------------------------- | --------------------------- |
+| `schemas/sandbox-preview.json`   | `@firefly/sandbox-preview`   | `sandbox_preview`           |
+| `schemas/price-chart.json`       | `@firefly/price-chart`       | `crypto_quotes_latest`      |
+| `schemas/token-card.json`        | `@firefly/token-card`        | `crypto_quotes_latest`      |
+| `schemas/prediction-event.json`  | `@firefly/prediction-event`  | `prediction_events_search`  |
+| `schemas/prediction-trader.json` | `@firefly/prediction-trader` | `prediction_traders_search` |
+| `schemas/article-card.json`      | `@firefly/article-card`      | `article_search`            |
+| `schemas/wallet-card.json`       | `@firefly/wallet-card`       | `wallet_identity_lookup`    |
+| `schemas/transaction-card.json`  | `@firefly/transaction-card`  | `onchain_swaps_lookup`      |
 
 ```ts
 import priceChart from '@dimensiondev/client-tools/schemas/price-chart.json';

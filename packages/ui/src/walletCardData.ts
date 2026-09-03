@@ -89,11 +89,7 @@ export function parseWalletProfileInfo(raw: unknown, address: string, siteUrl: s
     const ensList = toArray(firstWallet.ens).filter((x): x is string => typeof x === 'string');
 
     const name =
-        firstNonEmpty(
-            toStr(account.displayName),
-            toStr(firstWallet.primary_ens),
-            ensList[0],
-        ) ?? shortAddress(address);
+        firstNonEmpty(toStr(account.displayName), toStr(firstWallet.primary_ens), ensList[0]) ?? shortAddress(address);
 
     const farcaster = toArray(data.farcasterProfiles).filter(isPlainObject)[0];
     const twitter = toArray(data.twitterProfiles).filter(isPlainObject)[0];

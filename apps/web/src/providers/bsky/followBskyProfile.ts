@@ -1,6 +1,5 @@
-import { bskySessionHolder } from '#/providers/bsky/SessionHolder.js';
+import { followBskyProfileViaSocialApi } from '#/providers/bsky/bskySocialApi.js';
 
 export async function followBskyProfile(profileId: string): Promise<boolean> {
-    await bskySessionHolder.agent.follow(profileId);
-    return true;
+    return followBskyProfileViaSocialApi(profileId);
 }
