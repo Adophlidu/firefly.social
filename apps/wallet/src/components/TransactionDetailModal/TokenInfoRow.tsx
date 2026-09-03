@@ -80,8 +80,9 @@ export function TokenInfoRow({
                 </div>
             ) : null}
             <div className={cn('flex items-center justify-between gap-2 rounded-lg bg-bg p-3', containerClassName)}>
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 flex-1 items-center gap-2">
                     <Link
+                        className="shrink-0"
                         to={tokenPageUrl}
                         onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
                             if (!onNavigate || !tokenPageUrl || !shouldHandleNavigation(event)) return;
@@ -103,8 +104,9 @@ export function TokenInfoRow({
                             </div>
                         ) : null}
                     </Link>
-                    <div className="flex flex-col">
+                    <div className="flex min-w-0 flex-col">
                         <Link
+                            className="min-w-0"
                             to={tokenPageUrl}
                             onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
                                 if (!onNavigate || !tokenPageUrl || !shouldHandleNavigation(event)) return;
@@ -112,16 +114,16 @@ export function TokenInfoRow({
                                 onNavigate(tokenPageUrl);
                             }}
                         >
-                            <div className="text-sm font-medium text-lightMain">{tokenName}</div>
+                            <div className="truncate text-sm font-medium text-lightMain">{tokenName}</div>
                         </Link>
                         <div className="flex items-center justify-between text-second">
-                            <span className="text-xs">{tokenSymbol}</span>
+                            <span className="truncate text-xs">{tokenSymbol}</span>
                         </div>
                     </div>
                 </div>
-                <div className="flex flex-col items-end">
+                <div className="flex shrink-0 flex-col items-end">
                     {amountText ? (
-                        <span className={cn('text-sm font-medium', amountClassName)}>
+                        <span className={cn('whitespace-nowrap text-sm font-medium', amountClassName)}>
                             {amountPrefix ? (
                                 <>
                                     {`${amountPrefix} `}

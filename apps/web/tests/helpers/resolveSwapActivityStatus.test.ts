@@ -1,4 +1,4 @@
-import type { SwapActivity } from '#/providers/types/Firefly.js';
+import type { SwapActivity, SwapToken } from '#/providers/types/Firefly.js';
 import { describe, expect, test } from 'vitest';
 
 import {
@@ -7,6 +7,21 @@ import {
     resolveSwapDetailRefetchInterval,
     shouldKeepSwapDetailPending,
 } from '#/helpers/resolveSwapActivityStatus.js';
+
+function createToken(overrides: Partial<SwapToken> = {}): SwapToken {
+    return {
+        logo: '',
+        symbol: 'ETH',
+        amount_usd: '1',
+        amount_num: '1',
+        amount_str: '1',
+        name: 'Ether',
+        decimal: 18,
+        price: '1',
+        address: '0x2222222222222222222222222222222222222222',
+        ...overrides,
+    };
+}
 
 function createActivity(overrides: Partial<SwapActivity> = {}): SwapActivity {
     return {
@@ -118,7 +133,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
         (transactionStatus) => {
             expect(
                 resolveSwapDetailRefetchInterval({
-                    activity: { owner: '0x1', is_intent: true, tx_status: transactionStatus },
+                    activity: { is_intent: true, tx_status: transactionStatus },
                     polling: false,
                     isIntent: false,
                 }),
@@ -129,7 +144,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('keeps polling an intent whose transaction fallback is pending', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: { owner: '0x1', is_intent: true, tx_status: 'pending' },
+                activity: { is_intent: true, tx_status: 'pending' },
                 polling: false,
                 isIntent: false,
             }),
@@ -139,7 +154,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('recognizes camel-case intent metadata while polling', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: { owner: '0x1', isIntent: true, intentStatus: 99, txStatus: 'success' },
+                activity: { isIntent: true, intentStatus: 99, txStatus: 'success' },
                 polling: false,
                 isIntent: false,
             }),
@@ -149,7 +164,7 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test('keeps polling intent status metadata even when the intent flag is absent', () => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: { owner: '0x1', intent_status: 5, tx_status: 'success' },
+                activity: { intent_status: 5, tx_status: 'success' },
                 polling: false,
                 isIntent: false,
             }),
@@ -159,10 +174,84 @@ describe('resolveSwapDetailRefetchInterval', () => {
     test.each([-1, 1])('stops polling terminal intent status %i', (intentStatus) => {
         expect(
             resolveSwapDetailRefetchInterval({
-                activity: createActivity({ owner: '', is_intent: true, intent_status: intentStatus }),
+                activity: createActivity({ is_intent: true, intent_status: intentStatus }),
                 polling: true,
                 isIntent: true,
             }),
         ).toBe(false);
+    });
+
+    test('stops polling a fully indexed swap', () => {
+        expect(
+            resolveSwapDetailRefetchInterval({
+                activity: createActivity({
+                    tx_status: 'success',
+                    from_token: createToken(),
+                    to_token: createToken(),
+                }),
+                polling: true,
+                isIntent: false,
+            }),
+        ).toBe(false);
+    });
+
+    test('stops polling a failed swap even before its token legs are indexed', () => {
+        expect(
+            resolveSwapDetailRefetchInterval({
+                activity: createActivity({ owner: '', tx_status: 'fail' }),
+                polling: true,
+                isIntent: false,
+            }),
+        ).toBe(false);
+    });
+
+    test.each([
+        ['both legs missing', { from_token: null, to_token: null }],
+        ['only the receiving leg missing', { from_token: createToken(), to_token: null }],
+    ] as const)('keeps polling a successful swap with %s', (_, tokens) => {
+        expect(
+            resolveSwapDetailRefetchInterval({
+                activity: createActivity({ tx_status: 'success', ...tokens }),
+                polling: true,
+                isIntent: false,
+            }),
+        ).toBe(2000);
+    });
+
+    // A shared link never carries `polling=true`, so an unindexed swap opened from one still has
+    // to refresh itself or it renders a blank owner and a missing token card until a manual reload.
+    test('keeps polling an unindexed swap opened outside the post-swap flow', () => {
+        expect(
+            resolveSwapDetailRefetchInterval({
+                activity: createActivity({
+                    owner: '',
+                    tx_status: 'success',
+                    from_token: createToken(),
+                    to_token: createToken(),
+                }),
+                polling: false,
+                isIntent: false,
+            }),
+        ).toBe(2000);
+    });
+
+    test('gives up once the poll window is spent', () => {
+        const options = {
+            activity: createActivity({ tx_status: 'pending' }),
+            polling: true,
+            isIntent: false,
+        };
+
+        expect(resolveSwapDetailRefetchInterval({ ...options, elapsedMs: 119_000 })).toBe(2000);
+        expect(resolveSwapDetailRefetchInterval({ ...options, elapsedMs: 120_000 })).toBe(false);
+    });
+
+    // Stopping the poll is not enough on its own: the page would otherwise spin forever on a
+    // request nothing is retrying any more, so the pending gate has to release too.
+    test('releases the pending gate once the poll window is spent', () => {
+        const options = { activity: null, polling: true, isIntent: false };
+
+        expect(shouldKeepSwapDetailPending({ ...options, elapsedMs: 119_000 })).toBe(true);
+        expect(shouldKeepSwapDetailPending({ ...options, elapsedMs: 120_000 })).toBe(false);
     });
 });

@@ -12,11 +12,6 @@ interface ChainFilterProps {
 export const ChainFilter = memo(function ChainFilter({ networkType }: ChainFilterProps) {
     const { selectedChainId, validChains, setSelectedChainId } = useTransactionsStateStore(networkType);
     return (
-        <FilterPanel
-            selectedChainId={selectedChainId}
-            validChains={validChains}
-            onChainChange={setSelectedChainId}
-            networkType={networkType}
-        />
+        <FilterPanel selectedChainId={selectedChainId} validChains={validChains} onChainChange={setSelectedChainId} />
     );
 });

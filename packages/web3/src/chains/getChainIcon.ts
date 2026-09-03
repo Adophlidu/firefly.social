@@ -24,7 +24,7 @@ import {
 } from 'viem/chains';
 
 import { robinhood } from '#/chains/robinhood.js';
-import { solana, solanaDevnet, solanaTestnet } from '#/chains/sol.js';
+import { solana, SOLANA_BACKEND_CHAIN_ID, solanaDevnet, solanaTestnet } from '#/chains/sol.js';
 
 export const CHAIN_ICON_MAP: Readonly<Record<number, string>> = {
     [mainnet.id]: '/image/chains/ethereum.png',
@@ -50,6 +50,7 @@ export const CHAIN_ICON_MAP: Readonly<Record<number, string>> = {
     [lens.id]: '/image/chains/gho.png',
     [mantle.id]: '/image/chains/mantle.jpg',
     [solana.id]: '/image/chains/solana.png',
+    [SOLANA_BACKEND_CHAIN_ID]: '/image/chains/solana.png',
     [solanaDevnet.id]: '/image/chains/solana.png',
     [solanaTestnet.id]: '/image/chains/solana.png',
     [robinhood.id]: '/image/chains/robinhood.png',

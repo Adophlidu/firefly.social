@@ -39,7 +39,10 @@ vi.mock('@dimensiondev/utils/formatPrice', () => ({
     renderShrankPrice: (value: string) => value,
 }));
 vi.mock('@dimensiondev/utils/formatTokenUSD', () => ({ formatTokenUSD: (value: string) => `$${value}` }));
-vi.mock('@dimensiondev/web3/chains', () => ({ chains: [{ id: 1, name: 'Ethereum' }] }));
+vi.mock('@dimensiondev/web3/chains', () => ({
+    chains: [{ id: 1, name: 'Ethereum' }],
+    isSolanaChain: (chainId: number) => chainId === 101 || chainId === 501,
+}));
 vi.mock('@dimensiondev/web3/utils', () => ({ formatAddress: () => '0x1111...1111' }));
 vi.mock('@lingui/react/macro', () => ({
     Select: ({ value, other, ...labels }: { value: string; other: string; [key: string]: string }) =>
@@ -58,7 +61,10 @@ vi.mock('#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js', () 
     TxLink: ({ children }: { children?: ReactNode }) => createElement('span', null, children),
 }));
 vi.mock('#/components/Avatar.js', () => ({ Avatar: () => createElement('span', { 'data-testid': 'avatar' }) }));
-vi.mock('#/components/ChainIcon.js', () => ({ ChainIcon: () => null }));
+vi.mock('#/components/ChainIcon.js', () => ({
+    ChainIcon: ({ chainId }: { chainId?: number }) =>
+        createElement('span', { 'data-testid': 'chain-icon', 'data-chain-id': String(chainId) }),
+}));
 vi.mock('#/components/Comeback.js', () => ({ Comeback: () => null }));
 vi.mock('#/components/Image.js', () => ({ Image: () => null }));
 vi.mock('#/components/Link.js', () => ({
@@ -66,8 +72,8 @@ vi.mock('#/components/Link.js', () => ({
 }));
 vi.mock('#/components/NoSSR.js', () => ({ NoSSR: ({ children }: { children?: ReactNode }) => children }));
 vi.mock('#/components/Swap/SwapActions.js', () => ({
-    SwapActions: ({ isDetail }: { isDetail?: boolean }) =>
-        createElement('button', { 'data-is-detail': isDetail ? 'true' : 'false' }, 'Trade'),
+    SwapActions: ({ isIntent }: { isIntent?: boolean }) =>
+        createElement('button', { 'data-is-intent': isIntent ? 'true' : 'false' }, 'Trade'),
 }));
 vi.mock('#/components/TokenIcon.js', () => ({ TokenIcon: () => null }));
 vi.mock('#/components/WalletBaseMoreAction.js', () => ({ WalletBaseMoreAction: () => null }));
@@ -179,7 +185,7 @@ describe('SwapDetail', () => {
             expect(screen.getByText('TARGET')).toBeTruthy();
             expect(screen.getByText('Uniswap')).toBeTruthy();
             expectTwoAmountCards(container);
-            expect(screen.getByRole('button', { name: 'Trade' }).getAttribute('data-is-detail')).toBe('true');
+            expect(screen.getByRole('button', { name: 'Trade' }).getAttribute('data-is-intent')).toBe('false');
         },
     );
 
@@ -252,5 +258,14 @@ describe('SwapDetail', () => {
 
         expect(container.querySelector(`a[href="/token/${actualAddress}"]`)).not.toBeNull();
         expect(container.querySelector(`a[href="/token/${addressLikeSymbol}"]`)).toBeNull();
+    });
+
+    // The backend reports Solana as 501 while `solana.id` is 101, and the network row used to
+    // compare against 101 alone, falling through to the EVM branch for every Solana swap.
+    test.each([101, 501])('names the network Solana for chain id %i', (chainId) => {
+        renderDetail(createActivity({ chain_id: chainId }));
+
+        expect(screen.getByText('Solana')).toBeTruthy();
+        expect(screen.getByTestId('chain-icon').getAttribute('data-chain-id')).toBe(String(chainId));
     });
 });

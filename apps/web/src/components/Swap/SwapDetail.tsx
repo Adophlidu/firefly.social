@@ -2,20 +2,20 @@
 
 import ExportIcon from '@dimensiondev/assets/export.svg';
 import MoreIcon from '@dimensiondev/assets/more-circle.svg';
-import { NetworkType, Source } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { EnsName } from '@dimensiondev/ui/EnsName';
 import { Loading } from '@dimensiondev/ui/Loading';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { formatPrice, renderShrankPrice } from '@dimensiondev/utils/formatPrice';
 import { formatTokenUSD } from '@dimensiondev/utils/formatTokenUSD';
-import { chains } from '@dimensiondev/web3/chains';
+import { chains, isSolanaChain } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { Select, Trans } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { first } from 'lodash-es';
 import { notFound, useSearchParams } from 'next/navigation.js';
-import { memo } from 'react';
+import { memo, useRef } from 'react';
 import type { Address } from 'viem';
 
 import { AddressLink, TxLink } from '#/app/[locale]/(normal)/tx/[chain_id]/[hash]/components/TxLink.js';
@@ -120,14 +120,26 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
     const polling = searchParams.get('polling') === 'true';
     const isIntent = isIntentSwapDetail(searchParams.get('intent'), searchParams.get('is_intent'));
 
+    // Bounds polling by wall-clock from this mount, so a revisit within the query cache's lifetime
+    // gets a fresh window rather than inheriting a spent one.
+    const mountedAtRef = useRef(Date.now());
+
     const { data: activity, isLoading } = useQuery({
         queryKey: ['swap-detail', hash, chainId, polling, isIntent],
-        queryFn: () => getSwapActivityByHash(hash, chainId, { polling, waitForToken: false, isIntent }),
-        refetchInterval: (query) => resolveSwapDetailRefetchInterval({ activity: query.state.data, polling, isIntent }),
+        queryFn: () => getSwapActivityByHash(hash, chainId, { waitForToken: false, isIntent }),
+        refetchInterval: (query) =>
+            resolveSwapDetailRefetchInterval({
+                activity: query.state.data,
+                polling,
+                isIntent,
+                elapsedMs: Date.now() - mountedAtRef.current,
+            }),
         retry: 8,
     });
 
-    if (isLoading || shouldKeepSwapDetailPending({ activity, polling, isIntent })) {
+    const elapsedMs = Date.now() - mountedAtRef.current;
+
+    if (isLoading || shouldKeepSwapDetailPending({ activity, polling, isIntent, elapsedMs })) {
         return (
             <div className="flex flex-col">
                 <div className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-line bg-primaryBottom px-4">
@@ -152,13 +164,15 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
     const addressName = formatAddress(activity.owner ?? '', 4);
     const profileUrl = activity.owner ? getProfileUrl({ source: Source.Wallet, profileId: activity.owner }) : '';
 
-    const chain = activity.chain_id !== 101 ? chains.find((x) => x.id === activity.chain_id) : null;
+    // The backend reports Solana as 501, which no EVM chain list knows about.
+    const isSolana = isSolanaChain(activity.chain_id);
+    const chain = isSolana ? null : chains.find((x) => x.id === activity.chain_id);
     const isIntentActivity = isSwapIntentActivity(activity, isIntent);
     const explorerLink = isIntentActivity
         ? null
-        : activity.chain_id !== 101
-          ? resolveExplorerLink(activity.chain_id, activity.hash, 'tx')
-          : `https://solscan.io/tx/${activity.hash}`;
+        : isSolana
+          ? `https://solscan.io/tx/${activity.hash}`
+          : resolveExplorerLink(activity.chain_id, activity.hash, 'tx');
     const ensHandle = getEnsNameFromDisplayInfo(activity, activity.owner);
     const txStatus = resolveSwapActivityStatus(activity);
     const isFailed = txStatus === 'fail';
@@ -235,7 +249,7 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
 
                     {!isFailed ? (
                         <NoSSR>
-                            <SwapActions activity={activity} isDetail isIntent={isIntentActivity} />
+                            <SwapActions activity={activity} isIntent={isIntentActivity} />
                         </NoSSR>
                     ) : null}
                 </div>
@@ -311,12 +325,8 @@ export const SwapDetail = memo<SwapDetailProps>(function SwapDetail({ chainId, h
                             <Trans>Network</Trans>
                         </span>
                         <div className="flex items-center gap-1">
-                            <span className="text-lightMain">{activity.chain_id === 101 ? 'Solana' : chain?.name}</span>
-                            <ChainIcon
-                                chainId={activity.chain_id}
-                                size={15}
-                                networkType={activity.chain_id === 101 ? NetworkType.Solana : NetworkType.Ethereum}
-                            />
+                            <span className="text-lightMain">{isSolana ? 'Solana' : chain?.name}</span>
+                            <ChainIcon chainId={activity.chain_id} size={15} />
                         </div>
                     </div>
                     <div className="flex items-center justify-between text-sm">

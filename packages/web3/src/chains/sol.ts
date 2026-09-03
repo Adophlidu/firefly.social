@@ -3,6 +3,12 @@ export const solana = {
     name: 'Solana',
 };
 
+/**
+ * Firefly's backend identifies Solana mainnet by its SLIP-44 coin type rather than by `solana.id`,
+ * so both numbers reach the app and every lookup keyed on a chain id has to accept the pair.
+ */
+export const SOLANA_BACKEND_CHAIN_ID = 501;
+
 export const solanaTestnet = {
     id: 102,
     name: 'Solana Testnet',

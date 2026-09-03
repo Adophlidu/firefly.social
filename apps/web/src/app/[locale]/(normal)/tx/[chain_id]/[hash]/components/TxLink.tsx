@@ -2,7 +2,7 @@
 
 import { classNames } from '@dimensiondev/utils/classNames';
 import { runInSafe } from '@dimensiondev/utils/runInSafe';
-import { isValidChainIdSolana } from '@dimensiondev/web3/chains';
+import { isSolanaChain, isValidChainIdSolana } from '@dimensiondev/web3/chains';
 import { formatAddress } from '@dimensiondev/web3/utils';
 import { type PropsWithChildren, useMemo } from 'react';
 
@@ -15,8 +15,16 @@ interface TxLinkProps extends PropsWithChildren {
     hash: string;
 }
 
+/**
+ * `isValidChainIdSolana` covers mainnet/testnet/devnet (101-103); `isSolanaChain` adds the 501 the
+ * backend reports for mainnet. Both are needed — neither is a superset of the other.
+ */
+function isSolanaTransactionChain(chainId: number) {
+    return isValidChainIdSolana(chainId) || isSolanaChain(chainId);
+}
+
 function getTransactionLink(chainId: number, txHash: string) {
-    if (isValidChainIdSolana(chainId)) {
+    if (isSolanaTransactionChain(chainId)) {
         return `https://solscan.io/tx/${txHash}`;
     }
 
@@ -49,7 +57,7 @@ export function TxLink({ chainId, hash, children }: TxLinkProps) {
 }
 
 function getAddressLink(chainId: number, address: string) {
-    if (isValidChainIdSolana(chainId)) {
+    if (isSolanaChain(chainId)) {
         return `https://solscan.io/account/${address}`;
     }
 

@@ -1,6 +1,5 @@
 'use client';
 
-import type { NetworkType } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getChainIcon, resolveDebankChain } from '@dimensiondev/web3/chains';
 import type { HTMLProps } from 'react';
@@ -9,7 +8,6 @@ import { Image } from '#/components/Image.js';
 import { resolveCoinGeckoChainIcon } from '#/helpers/resolveCoinGeckoChainIcon.js';
 
 interface ChainIconProps extends HTMLProps<HTMLImageElement> {
-    networkType?: NetworkType;
     chainId: number | undefined;
     coingeckoChain?: string;
     size?: number;

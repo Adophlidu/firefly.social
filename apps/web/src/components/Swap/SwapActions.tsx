@@ -36,20 +36,17 @@ import { useIsLoginFirefly } from '#/hooks/useIsLoginFirefly.js';
 import { useShareUrl } from '#/hooks/useShareUrl.js';
 import { useShortShareUrl } from '#/hooks/useShortShareUrl.js';
 import { createTxReaction } from '#/providers/firefly/endpoint/createTxReaction.js';
-import { getSwapActivityByHash } from '#/providers/firefly/endpoint/getSwapActivityByHash.js';
 import { captureShareIconClickEvent } from '#/providers/telemetry/captureClickEvent.js';
 import type { SwapActivity } from '#/providers/types/Firefly.js';
 
 interface SwapActionsProps {
     activity: SwapActivity;
-    isDetail?: boolean;
     isIntent?: boolean;
     showTrade?: boolean;
 }
 
 export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     activity,
-    isDetail = false,
     isIntent: intent,
     showTrade = true,
 }) {
@@ -65,14 +62,12 @@ export const SwapActions = memo<SwapActionsProps>(function SwapActions({
     const shouldReverseSwap = !activity.is_cross_chain && activity.type === 'sell' && !!activity.target_token;
     const destinationChainId = activity.to_chain_id ?? activity.chain_id;
 
+    // The caller already loaded this activity and passes it down, so only subscribe to the cache
+    // that the like/repost handlers write into — refetching here would duplicate that request.
     const { data = activity } = useQuery({
-        enabled: isDetail,
+        enabled: false,
         queryKey: swapQueryKey,
-        queryFn: async () => {
-            if (!activity) return;
-            const data = await getSwapActivityByHash(activity.hash, activity.chain_id, { isIntent });
-            return data;
-        },
+        queryFn: () => activity,
     });
 
     const [{ loading: handleMirrorLoading }, handleMirror] = useAsyncFn(async () => {

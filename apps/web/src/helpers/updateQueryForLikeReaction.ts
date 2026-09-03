@@ -129,10 +129,10 @@ function updateQueryForSwap(activity: SwapActivity, isLiked: boolean) {
         }
     });
 
+    // Seed from `activity` when the entry is absent: the detail page renders SwapActions from a
+    // prop and only subscribes to this key, so bailing on a cache miss would drop the update.
     queryClient.setQueryData<SwapActivity>(['swap', activity.hash, activity.chain_id], (old) => {
-        if (!old) return old;
-
-        return produce(old, (draft) => {
+        return produce(old ?? activity, (draft) => {
             draft.is_like = !isLiked;
             draft.like_count = draft.like_count + (isLiked ? -1 : 1);
         });

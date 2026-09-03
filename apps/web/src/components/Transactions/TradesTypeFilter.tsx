@@ -59,7 +59,6 @@ export const TradesTypeFilter = memo<TradesTypeFilterProps>(function TradesTypeF
                 <div className="flex flex-col gap-4 p-4">
                     <ChainFilterSection
                         selectedChainId={selectedChainId}
-                        networkType={networkType}
                         validChains={validChains}
                         onChainChange={setSelectedChainId}
                         disableChainChange={chainDisabled}

@@ -1,4 +1,3 @@
-import type { NetworkType } from '@dimensiondev/enums';
 import { useResourceFallback } from '@dimensiondev/hooks/useResourceFallback';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { first } from 'lodash-es';
@@ -10,7 +9,6 @@ import { optimizeCDNImageSize } from '#/helpers/optimizeCDNImageSize.js';
 import { resolveTokenLogoURL } from '#/helpers/resolveTokenLogoURL.js';
 
 export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
-    networkType?: NetworkType;
     chainId?: number;
     address?: string;
     name?: string;
@@ -26,7 +24,6 @@ export interface TokenIconProps extends HTMLProps<HTMLSpanElement> {
 }
 
 export const TokenIcon = memo(function TokenIcon({
-    networkType,
     chainId,
     coingeckoChain,
     address,
@@ -106,13 +103,7 @@ export const TokenIcon = memo(function TokenIcon({
                             alt="chain"
                         />
                     ) : chainId || coingeckoChain ? (
-                        <ChainIcon
-                            size={badgeSize}
-                            networkType={networkType}
-                            chainId={chainId}
-                            coingeckoChain={coingeckoChain}
-                            allowEmpty
-                        />
+                        <ChainIcon size={badgeSize} chainId={chainId} coingeckoChain={coingeckoChain} allowEmpty />
                     ) : null}
                 </span>
             ) : null}

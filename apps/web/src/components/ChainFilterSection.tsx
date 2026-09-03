@@ -14,7 +14,6 @@ import { chainsList } from '#/store/useTransactionsStore.js';
 
 interface ChainFilterSectionProps {
     selectedChainId: number | null;
-    networkType?: NetworkType;
     validChains?: Array<{ id: number; name: string; networkType: NetworkType }>;
     onChainChange: (chainId: number | null) => void;
     disableChainChange?: boolean;
@@ -29,7 +28,6 @@ interface ChainFilterSectionProps {
  */
 export const ChainFilterSection = memo(function ChainFilterSection({
     selectedChainId,
-    networkType,
     validChains,
     onChainChange,
     disableChainChange = false,
@@ -52,7 +50,7 @@ export const ChainFilterSection = memo(function ChainFilterSection({
             >
                 {selectedChainId ? (
                     <div className="flex items-center gap-2 text-sm font-normal text-main">
-                        <ChainIcon chainId={selectedChainId} size={15} networkType={networkType} />
+                        <ChainIcon chainId={selectedChainId} size={15} />
                         {chains.find(({ id }) => id === selectedChainId)?.name}
                     </div>
                 ) : (
@@ -87,7 +85,7 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                             {!selectedChainId ? <CheckIcon width={15} height={15} className="text-highlight" /> : null}
                         </div>
                     </div>
-                    {chains.map(({ id, name, networkType }) => (
+                    {chains.map(({ id, name }) => (
                         <div
                             key={id}
                             className="flex w-full cursor-pointer flex-row items-center gap-2 rounded-lg bg-clip-padding p-2 hover:bg-bg"
@@ -99,7 +97,7 @@ export const ChainFilterSection = memo(function ChainFilterSection({
                             }}
                         >
                             <div className="flex h-[20px] items-center gap-2 text-sm font-normal text-main">
-                                <ChainIcon chainId={id} size={15} networkType={networkType} />
+                                <ChainIcon chainId={id} size={15} />
                                 <span>{name}</span>
                             </div>
                             <div className="ml-auto">

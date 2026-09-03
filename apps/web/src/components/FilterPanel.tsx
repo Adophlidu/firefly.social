@@ -2,7 +2,8 @@
 
 import ArrowDownIcon from '@dimensiondev/assets/arrow-line-down.svg';
 import FilterIcon from '@dimensiondev/assets/filter.svg';
-import { NetworkType, TimeRangeFilter } from '@dimensiondev/enums';
+import type { NetworkType} from '@dimensiondev/enums';
+import { TimeRangeFilter } from '@dimensiondev/enums';
 import { classNames } from '@dimensiondev/utils/classNames';
 import { getEnumAsArray } from '@dimensiondev/utils/getEnumAsArray';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
@@ -16,7 +17,6 @@ import { resolveTimeRangeName, resolveTimeRangeShortName } from '#/helpers/resol
 interface FilterPanelProps {
     selectedChainId: number | null;
     selectedTimeRange?: TimeRangeFilter;
-    networkType?: NetworkType;
     validChains?: Array<{ id: number; name: string; networkType: NetworkType }>;
     onChainChange: (chainId: number | null) => void;
     onTimeRangeChange?: (timeRange: TimeRangeFilter) => void;
@@ -29,7 +29,6 @@ interface FilterPanelProps {
 
 export const FilterPanel = memo(function FilterPanel({
     selectedChainId,
-    networkType,
     validChains,
     onChainChange,
     selectedTimeRange,
@@ -42,11 +41,7 @@ export const FilterPanel = memo(function FilterPanel({
 }: FilterPanelProps) {
     const [timeRangeExpanded, setTimeRangeExpanded] = useState(false);
     const Icon = useMemo(() => {
-        if (selectedChainId === 101) {
-            return <ChainIcon chainId={101} networkType={NetworkType.Solana} size={chainIconSize} />;
-        } else if (selectedChainId === null) {
-            return <FilterIcon width={iconSize} height={iconSize} />;
-        }
+        if (selectedChainId === null) return <FilterIcon width={iconSize} height={iconSize} />;
         return <ChainIcon chainId={selectedChainId} size={chainIconSize} />;
     }, [selectedChainId, iconSize, chainIconSize]);
 
@@ -67,7 +62,6 @@ export const FilterPanel = memo(function FilterPanel({
                 <div className="flex flex-col gap-4 p-4">
                     <ChainFilterSection
                         selectedChainId={selectedChainId}
-                        networkType={networkType}
                         validChains={validChains}
                         onChainChange={onChainChange}
                         disableChainChange={disableChainChange}

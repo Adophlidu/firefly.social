@@ -4,6 +4,7 @@ import urlcat from 'urlcat';
 import type { Address, Hex } from 'viem';
 
 import { EmailCodeLimitExceededError, InvalidPolymarketAccountError } from '#/constants/error.js';
+import { decodeRobinhoodTokenNames } from '#/helpers/decodeRobinhoodTokenNames.js';
 import { resolveFireflyResponseData } from '#/helpers/resolveFireflyResponseData.js';
 import { resolveSourceInUrlForApi } from '#/helpers/resolveSourceInUrl.js';
 import { Fetch } from '#/lib/Fetch.js';
@@ -124,7 +125,9 @@ export class FireflyEndpoint extends Fetch {
             cursor: options?.cursor,
         });
         const result = await this.get<WalletHistoryTransactionsResponse>(url);
-        return resolveFireflyResponseData(result.data);
+        const data = resolveFireflyResponseData(result.data);
+        if (!data?.list) return data;
+        return { ...data, list: data.list.map(decodeRobinhoodTokenNames) };
     }
 
     async searchIdentity(

@@ -11,7 +11,7 @@ import LinkIcon from '@dimensiondev/assets/link-square.svg';
 import LoadingIcon from '@dimensiondev/assets/loader2.svg';
 import Repost from '@dimensiondev/assets/repost.svg';
 import TickSquareIcon from '@dimensiondev/assets/tick-square.svg';
-import { NetworkType, Source } from '@dimensiondev/enums';
+import { Source } from '@dimensiondev/enums';
 import { ActionButton } from '@dimensiondev/ui/ActionButton';
 import { CloseButton } from '@dimensiondev/ui/CloseButton';
 import { Modal } from '@dimensiondev/ui/Modal';
@@ -231,7 +231,6 @@ export function RequirementsModal({
                                                 >
                                                     <TokenIcon
                                                         className="shrink-0"
-                                                        networkType={NetworkType.Ethereum}
                                                         chainId={+x.chainId}
                                                         icon={x.icon}
                                                         name={x.name}
