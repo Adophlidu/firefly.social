@@ -15,7 +15,6 @@ import {
     OG_LARGE,
     OG_NO_IMAGE,
     OG_SMALL,
-    placeholderImage,
 } from '#/components/catalog/product/post-links/postLinksFixtures.js';
 
 /** A plain anchor standing in for the app's Next.js link shim. */
@@ -72,11 +71,16 @@ function useBriefLoading() {
     };
 }
 
-const AV_1 = placeholderImage('V', 80, 80, '#f97316');
-const AV_2 = placeholderImage('D', 80, 80, '#0ea5e9');
-const AV_3 = placeholderImage('N', 80, 80, '#8b5cf6');
-const AV_4 = placeholderImage('F', 80, 80, '#059669');
-const AV_5 = placeholderImage('L', 80, 80, '#db2777');
+/** Real avatars via Firefly's stamp service — falls back to a deterministic
+ *  gradient for handles it can't resolve, so the timeline still reads cleanly. */
+const avatarURL = (handle: string) => `https://stamp.firefly.land/avatar/${handle}?s=160`;
+
+const AV_1 = avatarURL('vitalik.eth');
+const AV_2 = avatarURL('dwr.eth');
+const AV_3 = avatarURL('yoink');
+const AV_4 = avatarURL('neynar');
+const AV_5 = avatarURL('firefly.eth');
+const AV_6 = avatarURL('frameswin');
 
 export const OpenGraphCardDemo = memo(function OpenGraphCardDemo() {
     return (
@@ -229,7 +233,7 @@ export const PostLinksTimelineDemo = memo(function PostLinksTimelineDemo() {
             name: 'Frames Win',
             handle: 'frameswin',
             time: '10h',
-            avatar: AV_4,
+            avatar: AV_6,
             text: 'Try the new mini app — manifest-driven, no image tag needed.',
             embed: (
                 <MiniAppCard
